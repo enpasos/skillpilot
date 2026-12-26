@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "314602de-f5fd-5e1c-ab7c-8a68a6e45225",
+ "label": "interpreting-fractional-exponents-as-roots",
+ "title": "Gebrochene Exponenten als Wurzeln lesen",
+ "taskId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+ "contentSha256": "sha256:76739acd0db0a6b438bcbee4f8f04e80f79c6aa398a2b5aca2ad38a16adf5f19",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 190,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/autopilot/walk-autopilot-transcript-190.json",
+   "finalSha256": "sha256:a101ab98738d33acd0913de5e137a1b7014e9fa7f65db481b4123b5a6cbbb068",
+   "sha256": "sha256:1f97b04be610139d062f41834a451327cb7ab7f5c69ac291d66b351c5fdd0f3c",
+   "bytes": 583270,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eecaf889181bb52c32f20bbceba6fa2f3e0c5d28038aaf2f78905e0c10a19dfc",
+    "rubricRevision": "sha256:a6f3d3a555d733be84a5a6095bb0f67f0bc2c27d0b3a2719fc5788176cf116f4",
+    "fingerprint": "sha256:370a6e1fa5760bc0226923c997d89aca1edae05087d53e0524476e41f14086af",
+    "passedAt": "2026-12-26T08:47:48.458970Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eecaf889181bb52c32f20bbceba6fa2f3e0c5d28038aaf2f78905e0c10a19dfc",
+    "rubricRevision": "sha256:a6f3d3a555d733be84a5a6095bb0f67f0bc2c27d0b3a2719fc5788176cf116f4",
+    "fingerprint": "sha256:370a6e1fa5760bc0226923c997d89aca1edae05087d53e0524476e41f14086af",
+    "passedAt": "2026-12-26T08:47:48.458970Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+   "toTitle": "Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden",
+   "to": {
+    "block": "nets-of-pyramids-and-cones",
+    "unitId": "5ad27d30-48da-5a4b-a629-6b0a584dd16a"
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 8,
+   "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 17
+  },
+  {
+   "turn": 9,
+   "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:45:55.593Z",
+   "endedAt": "2026-12-26T08:46:19.406Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:46:20.097Z",
+   "endedAt": "2026-12-26T08:47:53.884Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "88abc886-cce8-55cf-b86c-eb4ba45a92d7": "Potenzen mit rationalen Exponenten als Wurzel- und Bruchausdrücke deuten",
+  "fe053883-73f2-591e-8acf-b5c35e1511f7": "Von Taste zu Taste",
+  "74d29d0c-80b3-4d46-a5f5-3c2f609e8483": "Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.4576,
+  "learnerUsd": 0.0597,
+  "totalUsd": 0.5173
+ },
+ "startedAt": "2026-12-26T08:45:55.593Z",
+ "finishedAt": "2026-12-26T08:47:53.884Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Potenzen mit rationalen Exponenten als Wurzel- und Bruchausdrücke deuten\n\nDu kannst schon Wurzelterme potenzieren und vereinfachen. Jetzt geht es darum, was ein **Bruch in der Hochzahl** bedeutet.\n\n**Ein Beispiel:** Wasserlinsen sind kleine Schwimmpflanzen. Auf einem Teich wird die von ihnen bedeckte Fläche in drei Wochen $64$-mal so groß, und zwar jede Woche mit demselben Faktor.\n\nZu drei Wochen gehört also der Faktor $64^1$. Zu einer Woche, also einem Drittel der Zeit, gehört dann $64^{\\frac{1}{3}}$.\n\n**Was meinst du: Welche Zahl ist $64^{\\frac{1}{3}}$, und warum?**\n\nEine erste Vermutung reicht. Wenn dir das noch ganz neu ist, sag es einfach, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, $64^{\\frac{1}{3}} = 4$: Jede Woche kommt derselbe Faktor dazu, und nach drei Wochen muss insgesamt $64$ herauskommen, also $4 \\cdot 4 \\cdot 4 = 64$. Das ist also die dritte Wurzel aus $64$.",
+   "coach": [
+    "**Richtig, $64^{\\frac{1}{3}} = \\sqrt[3]{64} = 4$**, und deine Begründung passt. Nur eine Feinheit: Der Faktor kommt nicht *dazu*, sondern es wird jede Woche damit **multipliziert**. Genau so hast du auch gerechnet.\n\nProbier das jetzt an einer neuen Situation aus, in der es noch etwas weitergeht.\n\n### Spülgang für Spülgang\n\nEin frisch gefärbtes Tuch gibt beim Spülen überschüssigen Farbstoff ab. In jedem Spülgang bleibt derselbe Anteil davon im Tuch. Nach vier Spülgängen ist noch $\\frac{1}{81}$ da.\n\n1. Welcher Anteil bleibt bei einem einzigen Spülgang übrig? Schreibe ihn als Potenz mit der Basis $\\frac{1}{81}$ und als Wurzel, und berechne ihn.\n2. Berechne auch $\\left(\\frac{1}{81}\\right)^{\\frac{3}{4}}$ und sage, was diese Zahl über das Tuch aussagt.\n3. Ines hält $\\left(\\frac{1}{81}\\right)^{-\\frac{1}{2}}$ für eine negative Zahl. Welchen Wert hat die Potenz, und was bedeutet er hier?\n4. Schreibe zuletzt $\\frac{1}{\\sqrt[7]{a^3}}$ mit $a>0$ als Potenz.\n\nSchreib deine Rechenwege kurz dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch offen. Wenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Potenzen mit rationalen Exponenten als Wurzel- und Bruchausdrücke deuten\n\nDu hast schon Potenzen von Wurzeltermen vereinfacht. Jetzt geht es darum, was ein **Bruch in der Hochzahl** bedeutet.\n\n**Unsere Frage:** Wasserlinsen sind kleine Schwimmpflanzen. Auf einem Teich wird die von ihnen bedeckte Fläche in drei Wochen **64-mal so groß**, und zwar jede Woche mit demselben Faktor.\n\nZu drei Wochen gehört also der Faktor $64^1$. Zu einer Woche, einem Drittel der Zeit, gehört dann $64^{\\frac{1}{3}}$.\n\n**Was könnte $64^{\\frac{1}{3}}$ für eine Zahl sein, und warum?**\n\nProbier ruhig eine erste Idee aus, auch wenn du unsicher bist. Wenn dir das Thema ganz neu ist, sag „Erklär es mir“, dann gehen wir es gemeinsam an dem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: 64^(1/3) ist 4. Wenn die Fläche jede Woche mit demselben Faktor q wächst, muss nach drei Wochen q · q · q = 64 sein, und 4 · 4 · 4 = 64. Also ist es wohl die dritte Wurzel aus 64. (Durch 3 teilen, also etwa 21,3, passt nicht, weil man die Faktoren multipliziert und nicht addiert.)",
+   "coach": [
+    "**Genau, das stimmt, und deine Begründung trägt.** Dreimal derselbe Faktor wird multipliziert, also $q^3 = 64$ und damit $q = 4$. Auch dein Einwand gegen 21,3 sitzt.\n\nDas passt zum Potenzgesetz, das weiter gelten soll: $\\left(64^{\\frac13}\\right)^3 = 64^1$. Man schreibt $64^{\\frac13} = \\sqrt[3]{64} = 4$.\n\nJetzt gehst du einen Schritt weiter, mit demselben Teich:\n\n1. Welcher Faktor gehört zu **zwei Wochen**? Schreib ihn als Potenz von 64 und mit Wurzel, und berechne ihn.\n2. Was müsste dann $64^{-\\frac23}$ sein, also der Blick **zwei Wochen zurück**? Begründe kurz, was das Minus bewirkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwei Wochen**\n\nZwei Wochen heißt zweimal der Wochenfaktor:\n64^(2/3) = (∛64)² = 4² = 16\n\nDie Fläche wird also 16-mal so groß. Man könnte auch ∛(64²) = ∛4096 schreiben, das ist auch 16, weil 16 · 16 · 16 = 4096.\n\n**2. Zwei Wochen zurück**\n\n64^(-2/3) = 1 / 64^(2/3) = 1/16\n\nDas Minus bedeutet, dass man rückwärts in der Zeit geht. Statt mit dem Faktor zu multiplizieren, teilt man durch ihn, also nimmt man den Kehrwert. Vor zwei Wochen war die bedeckte Fläche nur 1/16 so groß wie jetzt. Die Zahl wird dabei nicht negativ.\n\nProbe: 16 · 1/16 = 1. Zwei Wochen vor und zwei zurück ergibt wieder die Ausgangsfläche, und das passt zu 64^(2/3) · 64^(-2/3) = 64^0 = 1.",
+   "coach": [
+    "**Beides ist richtig**, und deine Probe mit $64^0 = 1$ zeigt, warum das Minus zum Kehrwert führen muss. Du hast auch beide Reihenfolgen gezeigt: erst Wurzel und dann quadrieren, oder umgekehrt.\n\nProbier das jetzt ohne meine Hilfe an einer neuen Situation aus, mit einer Richtung, die noch fehlt:\n\n**Spülgang für Spülgang**\n\nEin frisch gefärbtes Tuch gibt beim Spülen überschüssigen Farbstoff ab. In jedem Spülgang bleibt derselbe Anteil davon im Tuch. Nach vier Spülgängen ist noch $\\frac{1}{81}$ da.\n\n1. Welcher Anteil bleibt bei einem einzigen Spülgang übrig? Schreib ihn als Potenz mit der Basis $\\frac{1}{81}$ und als Wurzel, und berechne ihn.\n2. Berechne auch $\\left(\\frac{1}{81}\\right)^{\\frac34}$ und sag, was diese Zahl über das Tuch aussagt.\n3. Ines hält $\\left(\\frac{1}{81}\\right)^{-\\frac12}$ für eine negative Zahl. Welchen Wert hat die Potenz, und was bedeutet er hier?\n4. Schreib zuletzt $\\dfrac{1}{\\sqrt[7]{a^3}}$ mit $a>0$ als Potenz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Ein Spülgang**\n\nBei jedem Spülgang wird mit demselben Faktor q multipliziert, nach vier Spülgängen also q⁴ = 1/81. Ein Spülgang ist ein Viertel davon:\n\nq = (1/81)^(1/4) = ⁴√(1/81) = 1/3\n\nProbe: (1/3)⁴ = 1/81. Bei jedem Spülgang bleibt also ein Drittel des Farbstoffs im Tuch.\n\n**2. (1/81)^(3/4)**\n\n(1/81)^(3/4) = (⁴√(1/81))³ = (1/3)³ = 1/27\n\n3/4 von vier Spülgängen sind drei Spülgänge. Nach drei Spülgängen ist also noch 1/27 des Farbstoffs im Tuch.\n\n**3. (1/81)^(-1/2)**\n\n(1/81)^(-1/2) = 81^(1/2) = √81 = 9\n\nDie Zahl ist nicht negativ. Das Minus im Exponenten bildet den Kehrwert und macht kein negatives Vorzeichen.\n\nBedeutung: -1/2 von vier Spülgängen heißt zwei Spülgänge zurück. Zwei Spülgänge vorher war 9-mal so viel Farbstoff im Tuch wie zu dem Zeitpunkt, von dem aus man schaut. Probe: 9 · (1/3)² = 1. Das gilt natürlich nur, wenn es diese zwei Spülgänge vorher wirklich gab. Vor dem ersten Spülen kann man so nicht zurückrechnen.\n\n**4. Als Potenz**\n\n⁷√(a³) = a^(3/7), und weil das im Nenner steht:\n\n1/⁷√(a³) = a^(-3/7)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Du hast das Lernziel gemeistert, und das ist gespeichert.**\n\n- Den Wochenfaktor und den Spülgang hast du richtig als Wurzel gedeutet, mit passender Begründung.\n- Zähler und Nenner der Hochzahl hast du sicher gelesen: $\\left(\\frac1{81}\\right)^{\\frac34} = \\frac1{27}$, der Rest nach drei Spülgängen.\n- Das Minus hast du als Kehrwert erklärt, nicht als negatives Vorzeichen. Auch dein Hinweis, dass man nicht vor den ersten Spülgang zurückrechnen kann, ist gut.\n- Den Rückweg vom Bruch mit Wurzel zur Potenz $a^{-\\frac37}$ hast du auch geschafft.\n\nAls Nächstes sind **2 Karteikarten** aus dieser Einheit fällig. Danach suchen wir das nächste Lernziel aus.\n\n**Ist es okay, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zu den Potenzen bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fe053883-73f2-591e-8acf-b5c35e1511f7"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit sind **2 Karteikarten** fällig. Übe sie in der Kartenansicht und schreib mir danach „fertig“, dann geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, es ist eine kleine Prüfung. Hier kommt sie.",
+    "Dein aktives Lernziel: Von Taste zu Taste\n\nDas ist eine **Prüfung** mit maximal **12 Punkten**. Bearbeite sie allein und gib alles auf einmal ab. Tipps und Rückmeldung gibt es erst nach deiner Abgabe.\n\n---\n\nDie Frequenz eines Tons sagt, wie oft die Saite in einer Sekunde schwingt. Gehst du auf dem Klavier eine Taste nach rechts, wird die Frequenz immer mit demselben Faktor multipliziert. Dabei zählen weiße und schwarze Tasten, und zwölf Tasten nach rechts ergeben genau die doppelte Frequenz.\n\n**A.** Wie lautet der Faktor für eine Taste nach rechts? Schreibe ihn als Potenz mit der Basis $2$ und als Wurzel. Begründe. Welcher Faktor gehört zu vier Tasten nach rechts? Schreibe ihn mit einer möglichst einfachen Wurzel.\n\n**B.** Du gehst acht Tasten nach links. Schreibe den Faktor als Potenz mit der Basis $2$ und als Bruch mit einer Wurzel im Nenner. Ist die neue Frequenz größer oder kleiner als die Hälfte der alten? Begründe.\n\n**C.** Eine Taste hat das $\\frac{1}{\\sqrt[4]{8}}$-fache der Frequenz einer anderen Taste. Wie viele Tasten liegt sie von der anderen entfernt, und in welcher Richtung? Zeige deinen Weg. Ausprobieren genügt nicht.\n\n**D.** Toni überlegt: „Bei $60$ Tasten nach rechts wird die Frequenz $32$-mal so groß. Aber $32^{-\\frac{3}{5}}$ kann kein Faktor für eine Frequenz sein. Das sind minus drei Fünftel von $32$, also eine negative Zahl.“ Was sagst du dazu? Berechne den Wert ohne Taschenrechner und zeige, was die $5$, die $3$ und das Minus in der Hochzahl dabei bewirken. Welcher Weg auf den Tasten gehört dazu?\n\n---\n\nDu kannst alles als Text abgeben. Schreibe zum Beispiel „zehnte Wurzel aus $7$“ oder „$5$ hoch $2/9$“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe053883-73f2-591e-8acf-b5c35e1511f7"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe053883-73f2-591e-8acf-b5c35e1511f7"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Eine Taste und vier Tasten nach rechts**\n\nJede Taste multipliziert mit demselben Faktor q. Nach zwölf Tasten ist die Frequenz doppelt so groß, also:\n\nq¹² = 2, daher q = 2^(1/12) = zwölfte Wurzel aus 2\n\nDie Frequenz wird nicht in zwölf gleiche Summanden geteilt, sondern der Faktor 2 in zwölf gleiche Faktoren.\n\nVier Tasten: q⁴ = (2^(1/12))⁴ = 2^(4/12) = 2^(1/3) = ∛2\n\nProbe: Dreimal vier Tasten sind zwölf Tasten, und (∛2)³ = 2.\n\n**B. Acht Tasten nach links**\n\nNach links wird durch q geteilt, also ist der Exponent negativ:\n\n2^(-8/12) = 2^(-2/3) = 1/2^(2/3) = 1/∛(2²) = 1/∛4\n\nDie neue Frequenz ist **größer** als die Hälfte der alten. Begründung: ∛4 < ∛8 = 2. Der Nenner ist also kleiner als 2, und damit ist 1/∛4 > 1/2. Das passt auch zu den Tasten: Die Hälfte erreicht man erst bei zwölf Tasten nach links, ich bin nur acht gegangen.\n\n**C. Faktor 1/⁴√8**\n\nIch schreibe den Faktor als Potenz von 2:\n\n1/⁴√8 = 1/⁴√(2³) = 1/2^(3/4) = 2^(-3/4)\n\nn Tasten entsprechen dem Faktor 2^(n/12), also:\n\nn/12 = -3/4, daher n = -9\n\nDie Taste liegt **9 Tasten nach links** von der anderen.\n\n**D. Tonis Überlegung**\n\nToni hat nicht recht. 32^(-3/5) bedeutet nicht (-3/5) · 32. Die Hochzahl ist kein Malfaktor, und die Potenz ist nicht negativ.\n\n32^(-3/5) = 1/32^(3/5) = 1/(⁵√32)³ = 1/2³ = 1/8\n\n- **Die 5:** Die fünfte Wurzel zerlegt den Faktor 32 in fünf gleiche Faktoren. ⁵√32 = 2, das gehört zu 60 : 5 = 12 Tasten.\n- **Die 3:** Drei solche Schritte ergeben 2³ = 8, das gehört zu 3 · 12 = 36 Tasten.\n- **Das Minus:** Es bildet den Kehrwert, aus 8 wird 1/8. Auf dem Klavier geht man nach links statt nach rechts.\n\nDer Weg auf den Tasten ist also: **36 Tasten nach links**, das sind drei Fünftel der 60 Tasten in die Gegenrichtung. Die Frequenz ist dann ein Achtel der alten, also kleiner, aber immer noch positiv.\n\nProbe: 2^(-36/12) = 2^(-3) = 1/8.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Von Taste zu Taste“ ist damit aus meiner Sicht gemeistert, und das ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast $2^{\\frac1{12}} = \\sqrt[12]{2}$ damit begründet, dass zwölf gleiche Faktoren zusammen 2 ergeben, und für vier Tasten $\\sqrt[3]{2}$ angegeben. |\n| **B** | 3 / 3 | $2^{-\\frac23} = \\frac1{\\sqrt[3]{4}}$ ist richtig. Du hast sauber begründet, warum das größer als $\\frac12$ ist. |\n| **C** | 3 / 3 | Du bist über die Potenz $2^{-\\frac34}$ rechnerisch auf 9 Tasten nach links gekommen, ohne zu probieren. |\n| **D** | 3 / 3 | Du hast Toni widersprochen, $\\frac18$ berechnet, die Rollen von 5, 3 und Minus erklärt und den Weg mit 36 Tasten nach links angegeben. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen mit ihr überein. Sie hebt bei D zusätzlich hervor, dass Tonis **erster Satz richtig** ist: 60 Tasten sind fünf Verdopplungen, also $2^5 = 32$. Falsch ist erst sein Schluss auf eine negative Zahl.\n\nAls Nächstes käme ein Thema aus der Geometrie: **Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 9.7
+   }
+  }
+ ]
+}

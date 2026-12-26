@@ -1,0 +1,905 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "314602de-f5fd-5e1c-ab7c-8a68a6e45225",
+ "label": "interpreting-fractional-exponents-as-roots",
+ "title": "Gebrochene Exponenten als Wurzeln lesen",
+ "taskId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+ "contentSha256": "sha256:76739acd0db0a6b438bcbee4f8f04e80f79c6aa398a2b5aca2ad38a16adf5f19",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eecaf889181bb52c32f20bbceba6fa2f3e0c5d28038aaf2f78905e0c10a19dfc",
+    "rubricRevision": "sha256:a6f3d3a555d733be84a5a6095bb0f67f0bc2c27d0b3a2719fc5788176cf116f4",
+    "fingerprint": "sha256:370a6e1fa5760bc0226923c997d89aca1edae05087d53e0524476e41f14086af",
+    "passedAt": "2026-12-26T08:47:21.686094Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eecaf889181bb52c32f20bbceba6fa2f3e0c5d28038aaf2f78905e0c10a19dfc",
+    "rubricRevision": "sha256:a6f3d3a555d733be84a5a6095bb0f67f0bc2c27d0b3a2719fc5788176cf116f4",
+    "fingerprint": "sha256:370a6e1fa5760bc0226923c997d89aca1edae05087d53e0524476e41f14086af",
+    "passedAt": "2026-12-26T08:47:21.686094Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+   "toTitle": "Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden",
+   "to": {
+    "block": "nets-of-pyramids-and-cones",
+    "unitId": "5ad27d30-48da-5a4b-a629-6b0a584dd16a"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:45:40.706Z",
+   "endedAt": "2026-12-26T08:46:05.545Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:46:06.202Z",
+   "endedAt": "2026-12-26T08:47:38.934Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "88abc886-cce8-55cf-b86c-eb4ba45a92d7": "Potenzen mit rationalen Exponenten als Wurzel- und Bruchausdrücke deuten",
+  "fe053883-73f2-591e-8acf-b5c35e1511f7": "Von Taste zu Taste",
+  "74d29d0c-80b3-4d46-a5f5-3c2f609e8483": "Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e": "Rotationskörper beschreiben und deuten"
+ },
+ "cost": {
+  "coachUsd": 0.4664,
+  "learnerUsd": 0.0546,
+  "totalUsd": 0.521
+ },
+ "startedAt": "2026-12-26T08:45:40.706Z",
+ "finishedAt": "2026-12-26T08:47:38.934Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel ausgewählt, wir starten jetzt.\n\n**Dein aktives Lernziel: Potenzen mit rationalen Exponenten als Wurzel- und Bruchausdrücke deuten**\n\nWasserlinsen sind kleine Schwimmpflanzen. Auf einem Teich wird ihre Fläche in drei Wochen **64-mal** so groß, und zwar jede Woche mit demselben Faktor.\n\nZu drei Wochen gehört der Faktor $64^1$. Zu einer Woche, also einem Drittel der Zeit, gehört dann $64^{\\frac{1}{3}}$.\n\n**Was könnte $64^{\\frac{1}{3}}$ sein, und warum?**\n\nEin Tipp zum Einstieg: Der Wochenfaktor wirkt dreimal nacheinander und soll dabei insgesamt 64 ergeben.\n\nSchreib einfach deine Idee auf, auch wenn du unsicher bist. Wenn dir das Thema ganz neu ist, erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "88abc886-cce8-55cf-b86c-eb4ba45a92d7"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: $64^{\\frac{1}{3}}$ ist 4. Der Wochenfaktor wirkt dreimal nacheinander und soll insgesamt 64 ergeben, und $4 \\cdot 4 \\cdot 4 = 64$. Also ist es die dritte Wurzel aus 64, nicht einfach $64 : 3$.",
+   "coach": [
+    "Richtig, und gut begründet: Gesucht ist die Zahl, die dreimal als Faktor 64 ergibt. Deshalb ist $64^{\\frac{1}{3}} = \\sqrt[3]{64} = 4$. Mit $64 : 3$ würdest du die Zahl in drei gleiche **Summanden** zerlegen, hier brauchen wir aber drei gleiche **Faktoren**.\n\nProbier das jetzt an einer neuen Situation aus.\n\n**Spülgang für Spülgang**\n\nEin frisch gefärbtes Tuch gibt beim Spülen überschüssigen Farbstoff ab. In jedem Spülgang bleibt derselbe Anteil davon im Tuch. Nach vier Spülgängen ist noch $\\frac{1}{81}$ da.\n\n1. Welcher Anteil bleibt bei einem einzigen Spülgang übrig? Schreibe ihn als Potenz mit der Basis $\\frac{1}{81}$ und als Wurzel, und berechne ihn.\n2. Berechne $\\left(\\frac{1}{81}\\right)^{\\frac{3}{4}}$. Was sagt diese Zahl über das Tuch aus?\n3. Ines hält $\\left(\\frac{1}{81}\\right)^{-\\frac{1}{2}}$ für eine negative Zahl. Welchen Wert hat die Potenz, und was bedeutet er hier?\n4. Schreibe $\\frac{1}{\\sqrt[7]{a^3}}$ mit $a>0$ als Potenz.\n\nSchreib zu jedem Teil kurz deinen Weg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Begründung zur dritten Wurzel war ein guter Anfang. Das Lernziel ist noch offen und noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Potenzen mit rationalen Exponenten als Wurzel- und Bruchausdrücke deuten\n\n**Worum geht's?** Wasserlinsen sind kleine Schwimmpflanzen. Auf einem Teich wird ihre Fläche in drei Wochen $64$-mal so groß, und zwar jede Woche mit demselben Faktor.\n\n- Zu drei Wochen gehört der Faktor $64^1$.\n- Zu einer Woche, also einem Drittel der Zeit, gehört dann $64^{\\frac13}$.\n\nAber was soll eine Hochzahl wie $\\frac13$ bedeuten? \"$64$ ein Drittel Mal mit sich selbst malnehmen\" ergibt ja keinen Sinn.\n\n**Deine erste Idee:** Welchen Wochenfaktor vermutest du, und wie kannst du prüfen, ob er stimmt?\n\nRate ruhig. Wenn dir das Thema ganz neu ist, sag es, dann erkläre ich es dir Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Wochenfaktor ist $4$, also $64^{\\frac13}=4$. Prüfen kann ich das, indem ich den Faktor dreimal nacheinander anwende: $4\\cdot4\\cdot4=16\\cdot4=64$, das passt zu drei Wochen.",
+   "coach": [
+    "**Genau richtig**, und deine Probe ist genau das passende Argument: Dreimal derselbe Faktor muss zusammen $64$ ergeben.\n\nDas passt auch zum Potenzgesetz $(a^m)^n=a^{m\\cdot n}$:\n\n$$\\left(64^{\\frac13}\\right)^3=64^{\\frac13\\cdot 3}=64^1=64$$\n\nDarum ist $64^{\\frac13}=\\sqrt[3]{64}$, die **dritte Wurzel** aus $64$. Allgemein gilt für $a>0$: $a^{\\frac1n}=\\sqrt[n]{a}$. Der Nenner der Hochzahl sagt also, welche Wurzel du ziehst.\n\n**Nächster Schritt:** Jetzt steht oben nicht mehr nur eine $1$.\n\n1. Um welchen Faktor wächst die Fläche in **zwei** Wochen? Schreibe ihn als Potenz von $64$ und als Wurzelausdruck, und berechne ihn.\n2. Was bedeutet dann $64^{-\\frac23}$, also der Blick **zwei Wochen zurück**? Welchen Wert hat die Potenz, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. In zwei Wochen wird der Wochenfaktor $4$ zweimal angewendet, und zwei Wochen sind $\\frac23$ der drei Wochen:\n$$64^{\\frac23}=\\left(\\sqrt[3]{64}\\right)^2=4^2=16$$\nProbe: Man kann auch $\\sqrt[3]{64^2}=\\sqrt[3]{4096}=16$ rechnen, denn $16^3=4096$.\n\n2. $64^{-\\frac23}$ bedeutet zwei Wochen zurück. Dabei macht man das Wachstum rückgängig, also teilt man durch $16$, statt mit $16$ malzunehmen:\n$$64^{-\\frac23}=\\frac{1}{64^{\\frac23}}=\\frac{1}{\\left(\\sqrt[3]{64}\\right)^2}=\\frac1{16}$$\nVor zwei Wochen war die Fläche also nur $\\frac1{16}$ so groß wie heute. Probe: $\\frac1{16}\\cdot16=1$, nach zwei Wochen bin ich wieder bei der heutigen Fläche. Auch das Potenzgesetz passt: $64^{-\\frac23}\\cdot64^{\\frac23}=64^0=1$.",
+   "coach": [
+    "**Alles richtig**, mit zwei sauberen Proben. Du hast erkannt, dass der Nenner die Wurzel angibt, der Zähler das Potenzieren, und dass das Minus zum **Kehrwert** führt und nicht zu einer negativen Zahl.\n\nJetzt fehlt noch die **Rückrichtung**, also vom Wurzel- oder Bruchausdruck zur Potenz.\n\nSchreibe jeweils als eine einzige Potenz und sage kurz, wie du auf die Hochzahl kommst:\n\n1. $\\dfrac{1}{\\sqrt[7]{a^3}}$ mit $a>0$\n2. $\\sqrt[5]{27}$, und zwar mit der Basis $3$"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. $\\dfrac{1}{\\sqrt[7]{a^3}}=a^{-\\frac37}$\n\n Die 7. Wurzel gibt den Nenner $7$ an und $a^3$ den Zähler $3$, also $\\sqrt[7]{a^3}=a^{\\frac37}$. Weil der Ausdruck im Nenner steht, ist es der Kehrwert, deshalb kommt ein Minus davor.\n Probe: $a^{-\\frac37}\\cdot a^{\\frac37}=a^0=1$.\n\n2. $\\sqrt[5]{27}=3^{\\frac35}$\n\n Zuerst schreibe ich $27=3^3$. Dann ist $\\sqrt[5]{27}=(3^3)^{\\frac15}=3^{3\\cdot\\frac15}=3^{\\frac35}$.\n Probe: $\\left(3^{\\frac35}\\right)^5=3^3=27$.",
+   "coach": [
+    "**Stark gelöst.** Dieses Lernziel hast du aus meiner Sicht gemeistert, und es ist gespeichert. ✅\n\nDu wechselst sicher in beide Richtungen:\n- **Von der Potenz zu Wurzel und Bruch:** $64^{\\frac23}=16$ und $64^{-\\frac23}=\\frac1{16}$, auch im Sachzusammenhang richtig gedeutet.\n- **Von Wurzel und Bruch zur Potenz:** $a^{-\\frac37}$ und $3^{\\frac35}$, jeweils mit passender Begründung.\n\nDeine Proben waren besonders gut, damit kannst du dich selbst kontrollieren.\n\nIn dieser Einheit sind jetzt **2 Karteikarten fällig**. Danach käme die Prüfungsaufgabe „Von Taste zu Taste“, in der es um gebrochene Hochzahlen am Klavier geht.\n\n**Möchtest du mit den 2 Karten weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "88abc886-cce8-55cf-b86c-eb4ba45a92d7",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fe053883-73f2-591e-8acf-b5c35e1511f7"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **2 fälligen Karten** sind bereit. Bearbeite sie direkt im Kartenfenster: erst selbst antworten, dann aufdecken und dich einschätzen.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit „Von Taste zu Taste“ weiter. Falls du kein Kartenfenster siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Von Taste zu Taste\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Abgabe** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nDie Frequenz eines Tons sagt, wie oft die Saite in einer Sekunde schwingt. Gehst du auf dem Klavier eine Taste nach rechts, wird die Frequenz immer mit demselben Faktor multipliziert. Dabei zählen weiße und schwarze Tasten, und zwölf Tasten nach rechts ergeben genau die doppelte Frequenz.\n\n**A.** Wie lautet der Faktor für eine Taste nach rechts? Schreibe ihn als Potenz mit der Basis $2$ und als Wurzel. Begründe. Welcher Faktor gehört zu vier Tasten nach rechts? Schreibe ihn mit einer möglichst einfachen Wurzel.\n\n**B.** Du gehst acht Tasten nach links. Schreibe den Faktor als Potenz mit der Basis $2$ und als Bruch mit einer Wurzel im Nenner. Ist die neue Frequenz größer oder kleiner als die Hälfte der alten? Begründe.\n\n**C.** Eine Taste hat das $\\frac{1}{\\sqrt[4]{8}}$-fache der Frequenz einer anderen Taste. Wie viele Tasten liegt sie von der anderen entfernt, und in welcher Richtung? Zeige deinen Weg. Ausprobieren genügt nicht.\n\n**D.** Toni überlegt: „Bei $60$ Tasten nach rechts wird die Frequenz $32$-mal so groß. Aber $32^{-\\frac{3}{5}}$ kann kein Faktor für eine Frequenz sein. Das sind minus drei Fünftel von $32$, also eine negative Zahl.“ Was sagst du dazu? Berechne den Wert ohne Taschenrechner und zeige, was die $5$, die $3$ und das Minus in der Hochzahl dabei bewirken. Welcher Weg auf den Tasten gehört dazu?\n\n---\n\nDu kannst alles als Text abgeben. Schreibe zum Beispiel „zehnte Wurzel aus $7$“ oder „$5$ hoch $2/9$“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe053883-73f2-591e-8acf-b5c35e1511f7"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zu „Von Taste zu Taste“**\n\n**A.** Ich nenne den Faktor für eine Taste $q$. Zwölf Tasten heißt zwölfmal mit $q$ malnehmen, und das soll das Doppelte ergeben:\n$$q^{12}=2 \\quad\\Rightarrow\\quad q=2^{\\frac1{12}}=\\sqrt[12]{2}$$\n($q$ ist positiv, weil es ein Faktor für Frequenzen ist.)\n\nVier Tasten nach rechts:\n$$q^4=\\left(2^{\\frac1{12}}\\right)^4=2^{\\frac4{12}}=2^{\\frac13}=\\sqrt[3]{2}$$\nProbe: Dreimal vier Tasten sind zwölf Tasten, und $(\\sqrt[3]{2})^3=2$.\n\n**B.** Nach links wird jedes Mal durch $q$ geteilt, deshalb ist die Hochzahl negativ:\n$$q^{-8}=2^{-\\frac8{12}}=2^{-\\frac23}=\\frac{1}{\\sqrt[3]{2^2}}=\\frac1{\\sqrt[3]{4}}$$\nDie neue Frequenz ist **größer** als die Hälfte der alten. Es ist $4<8$, also $\\sqrt[3]{4}<\\sqrt[3]{8}=2$. Bei gleichem Zähler $1$ gibt der kleinere Nenner den größeren Bruch: $\\frac1{\\sqrt[3]{4}}>\\frac12$.\nDas passt auch zu den Tasten: Die Hälfte hätte man erst nach zwölf Tasten nach links, ich bin nur acht gegangen.\n\n**C.**\n$$\\frac1{\\sqrt[4]{8}}=\\frac1{\\sqrt[4]{2^3}}=2^{-\\frac34}$$\nEine Taste entspricht $\\frac1{12}$ in der Hochzahl, also schreibe ich mit Nenner $12$:\n$$2^{-\\frac34}=2^{-\\frac9{12}}=\\left(2^{\\frac1{12}}\\right)^{-9}$$\nDie Taste liegt **9 Tasten nach links** von der anderen.\nProbe: $(2^{-\\frac9{12}})^4=2^{-3}=\\frac18$, und $\\left(\\frac1{\\sqrt[4]{8}}\\right)^4=\\frac18$.\n\n**D.** Toni hat nicht recht. Die Hochzahl $-\\frac35$ heißt nicht „mal $-\\frac35$“, sondern sagt, welche Wurzel man zieht, wie oft man potenziert und dass man den Kehrwert nimmt.\n$$32^{-\\frac35}=\\frac{1}{\\left(\\sqrt[5]{32}\\right)^3}=\\frac1{2^3}=\\frac18$$\nDer Wert ist positiv und kann also ein Frequenzfaktor sein.\n\nAuf den Tasten, ausgehend davon, dass $60$ Tasten nach rechts zum Faktor $32$ gehören:\n- Die **5** (fünfte Wurzel) teilt den Weg in fünf gleiche Teile: $60:5=12$ Tasten nach rechts, Faktor $2$.\n- Die **3** (hoch drei) nimmt drei solche Teile: $36$ Tasten nach rechts, Faktor $8$.\n- Das **Minus** dreht die Richtung um: $36$ Tasten **nach links**, Faktor $\\frac18$.\n\nProbe: $2^{-\\frac{36}{12}}=2^{-3}=\\frac18$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden mit 12 von 12 Punkten 🎉\n\nZum Bestehen waren 10 Punkte nötig. Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast $q^{12}=2$ sauber begründet, beide Schreibweisen genannt und $\\sqrt[3]{2}$ für vier Tasten bestimmt. |\n| **B** | 3 / 3 | Du hast den Weg nach links als Division gedeutet, $\\frac{1}{\\sqrt[3]{4}}$ angegeben und \"größer als die Hälfte\" mit $4<8$ und am Klavier begründet. |\n| **C** | 3 / 3 | Du bist ohne Ausprobieren von der Wurzel über $2^{-\\frac34}=2^{-\\frac9{12}}$ auf 9 Tasten nach links gekommen. |\n| **D** | 3 / 3 | Du hast Toni mit Begründung widersprochen, $\\frac18$ berechnet und $5$, $3$ und Minus am Weg über 36 Tasten erklärt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern mit ihr überein. Sie begründet in D zusätzlich, warum Tonis *erster* Satz stimmt: $60$ Tasten sind fünf Verdopplungen, und $2^5=32$. Du hast das als gegeben genutzt. Das war nicht verlangt und kostet keinen Punkt.\n\nAls Nächstes schlage ich **„Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden“** vor.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden\n\n**Worum geht's?** Eine Eisdiele hat zwei geschlossene Kartons für Eiskonfekt:\n- eine **Pyramide** mit quadratischer Grundfläche,\n- einen **geraden Kegel** mit kreisförmiger Grundfläche.\n\nBei beiden liegt die Spitze senkrecht über der Mitte der Grundfläche.\n\n**Zwei Begriffe vorweg:**\n- **Grundfläche** ist die Fläche, auf der der Körper steht.\n- **Mantelfläche** (kurz Mantel) ist alles andere.\n\nUm so einen Karton zuzuschneiden, braucht man sein **Netz**: alle Flächen aufgeklappt und in wahrer Größe nebeneinander.\n\n**Deine erste Idee:** Stell dir vor, du schneidest beide Mäntel auf und legst sie flach auf den Tisch.\n1. Aus welchen Figuren besteht der Mantel der **Pyramide**?\n2. Welche Form hat der Mantel des **Kegels**, und warum vermutest du das?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

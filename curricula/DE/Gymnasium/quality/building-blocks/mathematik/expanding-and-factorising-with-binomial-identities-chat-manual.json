@@ -1,0 +1,952 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c8955f30-347f-56e6-a3c4-a2fc2f3f1184",
+ "label": "expanding-and-factorising-with-binomial-identities",
+ "title": "Binomische Formeln vorwärts und rückwärts",
+ "taskId": "d145150c-8537-5782-9904-185ced04027e",
+ "contentSha256": "sha256:ade956c45f73a153bb5ead237ac836bc81636a43c009d096bffb4c0bf4486843",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d63fb5f6da26dc1c7dcf5313ce37713b57be7804793c7af24cc6f499f6d16973",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 181,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/manual/walk-manual-transcript-181.json",
+   "finalSha256": "sha256:a21c15eb3003c3e061d0f386c555125d49cad6e3db1af3eece8ec09c90e7533a",
+   "sha256": "sha256:2303e24bda1c935452b0fc402b56f32322e579c3ff2a7b653dde2ca6a74ef0af",
+   "bytes": 552120,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 147,
+   "firstGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 146
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+     "completed": true,
+     "turn": 153,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 149,
+   "conversation": 19,
+   "stoppedAtGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 150,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d145150c-8537-5782-9904-185ced04027e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5561774689fe3a815707fcf54ff44a12cf7fe1bdc919af1ff8d5d3d6264fcb46",
+    "rubricRevision": "sha256:ce3db3e1c34602cb57aaa53ffaec4fe3ace44e10831d786da49eb98dbc247793",
+    "fingerprint": "sha256:681ea9befb84b21a76e90b1214f2ed7d5d42293f5c5459be77384d3fdeb22ef9",
+    "passedAt": "2026-12-26T08:46:08.440140Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 155,
+   "taskCoverage": 1,
+   "handedInTurn": 156,
+   "evaluatedInTurn": 156,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 156,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 156,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5561774689fe3a815707fcf54ff44a12cf7fe1bdc919af1ff8d5d3d6264fcb46",
+    "rubricRevision": "sha256:ce3db3e1c34602cb57aaa53ffaec4fe3ace44e10831d786da49eb98dbc247793",
+    "fingerprint": "sha256:681ea9befb84b21a76e90b1214f2ed7d5d42293f5c5459be77384d3fdeb22ef9",
+    "passedAt": "2026-12-26T08:46:08.440140Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+   "toTitle": "Begriffe des Zinseszinses erläutern",
+   "to": {
+    "block": "compound-interest-on-savings",
+    "unitId": "4f18fbba-682f-54db-880d-623c50f4ccdc"
+   },
+   "turn": 157,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 146,
+   "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 155,
+   "goalId": "d145150c-8537-5782-9904-185ced04027e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 157,
+   "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:44:10.114Z",
+   "endedAt": "2026-12-26T08:44:32.010Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:44:32.720Z",
+   "endedAt": "2026-12-26T08:46:25.461Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e322310f-f33a-485d-bc23-2412a6b8fa12": "Quadratische Terme mit binomischen Formeln umformen",
+  "d145150c-8537-5782-9904-185ced04027e": "Mosaikbilder mit Rahmen",
+  "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e": "Begriffe des Zinseszinses erläutern",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "1842da92-ca2c-5fed-a946-e6413a6285bb": "Zinssatz tabellarisch näherungsweise bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.5225,
+  "learnerUsd": 0.0775,
+  "totalUsd": 0.6
+ },
+ "startedAt": "2026-12-26T08:44:10.114Z",
+ "finishedAt": "2026-12-26T08:46:25.461Z",
+ "transcript": [
+  {
+   "index": 146,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quadratische Terme mit binomischen Formeln umformen\n\nHier formst du Terme in **beide Richtungen** um: Klammern ausmultiplizieren und Summen wieder als Produkt schreiben (faktorisieren). Probier es direkt aus. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid.\n\n**Pixelbilder zuschneiden**\n\nEin quadratisches Pixelbild hat \\(x\\) Zeilen mit je \\(x\\) Pixeln. Pixel sind die kleinen Bildpunkte auf einem Bildschirm. Die Zahl \\(x\\) ist größer als \\(4\\). Rechts und unten wird je ein Streifen abgeschnitten, der \\(4\\) Pixel breit ist. Übrig bleibt ein kleineres Quadrat.\n\n**a)** Schreibe die Anzahl der übrigen Pixel ohne Klammern. Nora erwartet am Ende \\(-16\\), weil zweimal etwas wegfällt. Erkläre am Bild, warum dort \\(+16\\) steht.\n\n**b)** Zwei weitere Bilder haben \\(25x^2+20x+4\\) und \\(x^2-49\\) Pixel. Schreibe beide Terme als Produkt aus zwei Klammern. Welches der beiden Bilder kann für jedes \\(x\\) ab \\(8\\) ein Quadrat sein?\n\n**c)** Für ein letztes Bild behauptet Nora: \\(x^2+8x+25=(x+5)^2\\). Prüfe das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 111
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quadratische Terme mit binomischen Formeln umformen\n\nEs geht darum, Klammern wie (x + 3)² auszumultiplizieren, den Weg auch rückwärts zu gehen (faktorisieren) und zu begründen, warum beide Formen gleichwertig sind.\n\n**Zum Einstieg:** Eine quadratische Terrasse hat x Reihen mit je x Platten, also x² Platten. Nun wird sie nach rechts und nach unten um je 3 Plattenreihen größer. Sie hat dann (x + 3)² Platten.\n\nJemand behauptet: **„(x + 3)² ist dasselbe wie x² + 9.“**\n\nWas meinst du: Stimmt das? Begründe deine Idee, zum Beispiel mit einer Skizze der Terrasse oder mit einer Zahl für x.\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Und falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, das stimmt nicht. Für x = 2 ist (2 + 3)² = 25, aber 2² + 9 = 13. In der Skizze fehlen bei x² + 9 die zwei Rechtecke mit je 3 · x Platten neben und unter dem alten Quadrat, also ist (x + 3)² = x² + 6x + 9.",
+   "coach": [
+    "Genau richtig. Dein Gegenbeispiel widerlegt die Behauptung, und deine Skizze zeigt, was fehlt: die beiden Rechtecke mit je 3x Platten. Weil diese Zerlegung für jede Reihenzahl x funktioniert, ist auch begründet, dass (x + 3)² und x² + 6x + 9 gleichwertig sind.\n\nJetzt geht es mit Minus und auch rückwärts weiter:\n\n**Pixelbilder zuschneiden**\n\nEin quadratisches Pixelbild hat x Zeilen mit je x Pixeln. Pixel sind die kleinen Bildpunkte auf einem Bildschirm. Die Zahl x ist größer als 4. Rechts und unten wird je ein Streifen abgeschnitten, der 4 Pixel breit ist. Übrig bleibt ein kleineres Quadrat.\n\n1. Schreibe die Anzahl der übrigen Pixel ohne Klammern. Nora erwartet am Ende −16, weil zweimal etwas wegfällt. Erkläre am Bild, warum dort **+16** steht.\n2. Zwei weitere Bilder haben 25x² + 20x + 4 und x² − 49 Pixel. Schreibe beide Terme als Produkt aus zwei Klammern. Welches der beiden Bilder kann für jedes x ab 8 ein Quadrat sein?\n3. Für ein letztes Bild behauptet Nora: x² + 8x + 25 = (x + 5)². Prüfe das."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine Erklärung mit der Terrasse war richtig gut.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert, weil noch das Minus und das Rückwärtsrechnen fehlen. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Sag mir dann kurz, dass du die Terrassenaufgabe zu (x + 3)² schon gelöst hast, dann knüpfen wir dort an.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Quadratische Terme mit binomischen Formeln umformen**\n\nAm Ende kannst du solche Terme in beide Richtungen umformen (Klammern ausmultiplizieren und wieder in ein Produkt zurückverwandeln) und begründen, warum beide Formen gleichwertig sind.\n\n**Zum Einstieg:** Eine quadratische Terrasse hat \\(x\\) Reihen mit je \\(x\\) Platten, also \\(x^2\\) Platten. Nun wird sie nach rechts und nach unten um je 3 Platten größer. Sie hat dann \\((x+3)^2\\) Platten.\n\n**Warum sind das nicht einfach \\(x^2+9\\) Platten?**\n\nBeschreib deine Idee in eigenen Worten, gern mit einer Skizze. Eine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Dann machen wir mit einer neuen Aufgabe dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Beim Vergrößern kommen nicht nur die 3·3 = 9 Platten in der Ecke dazu, sondern auch rechts ein Streifen mit 3·x Platten und unten noch einer mit 3·x Platten. Insgesamt sind es also x² + 6x + 9 Platten, zum Beispiel bei x = 2: 5² = 25 = 4 + 12 + 9, während x² + 9 nur 13 wäre.",
+   "coach": [
+    "Deine Idee stimmt. Du hast die beiden Streifen mit je \\(3x\\) Platten erkannt, die bei \\(x^2+9\\) fehlen, und am Bild begründet, warum \\((x+3)^2 = x^2+6x+9\\) ist. Dein Zahlenbeispiel passt auch: 25 statt 13. Das Beispiel prüft nur \\(x=2\\), dein Streifenargument gilt dagegen für jede Anzahl \\(x\\) von Reihen.\n\nJetzt gehst du in die andere Richtung, mit Minus und auch rückwärts:\n\n**Pixelbilder zuschneiden**\n\nEin quadratisches Pixelbild hat \\(x\\) Zeilen mit je \\(x\\) Pixeln. Pixel sind die kleinen Bildpunkte auf einem Bildschirm. Die Zahl \\(x\\) ist größer als 4. Rechts und unten wird je ein Streifen abgeschnitten, der 4 Pixel breit ist. Übrig bleibt ein kleineres Quadrat.\n\n1. Schreibe die Anzahl der übrigen Pixel ohne Klammern.\n2. Nora erwartet am Ende \\(-16\\), weil zweimal etwas wegfällt. Erkläre am Bild, warum dort \\(+16\\) steht.\n3. Zwei weitere Bilder haben \\(25x^2+20x+4\\) und \\(x^2-49\\) Pixel. Schreibe beide Terme als Produkt aus zwei Klammern. Welches der beiden Bilder kann für jedes \\(x\\) ab 8 ein Quadrat sein?\n4. Für ein letztes Bild behauptet Nora: \\(x^2+8x+25=(x+5)^2\\). Prüfe das.\n\nRechne und begründe selbst. Du kannst alles auf einmal oder Schritt für Schritt schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Übrig bleibt ein Quadrat mit der Seitenlänge x − 4:\n\n(x − 4)² = (x − 4)·(x − 4) = x² − 4x − 4x + 16 = **x² − 8x + 16**\n\nProbe mit x = 10: 6² = 36 und 100 − 80 + 16 = 36. Passt.\n\n**2.** Der Streifen rechts hat 4·x Pixel und der Streifen unten auch. Die beiden überlappen sich aber unten rechts in einem 4×4-Quadrat. Wenn ich von x² zweimal 4x abziehe, habe ich diese 16 Eckpixel doppelt abgezogen, obwohl es sie nur einmal gibt. Deshalb muss ich sie einmal wieder dazuzählen, also +16.\n\n**3.**\n- 25x² + 20x + 4 = (5x)² + 2·5x·2 + 2² = **(5x + 2)·(5x + 2)**\n- x² − 49 = x² − 7² = **(x + 7)·(x − 7)**\n\nProbe: (x + 7)(x − 7) = x² − 7x + 7x − 49 = x² − 49.\n\nDas erste Bild kann für jedes x ab 8 ein Quadrat sein, weil beide Seiten gleich lang sind, nämlich 5x + 2.\n\nBeim zweiten sind die Seiten x + 7 und x − 7 verschieden lang, das ist also ein Rechteck. Man könnte die Pixel auch nicht immer anders zu einem Quadrat legen: Bei x = 8 sind es 15 Pixel, und 15 ist keine Quadratzahl.\n\n**4.** Nora hat nicht recht: (x + 5)² = x² + 10x + 25. Ihr Term hat nur 8x, es fehlen also 2x. Zum Beispiel x = 1: 1 + 8 + 25 = 34, aber 6² = 36.",
+   "coach": [
+    "Alles richtig.\n\n- **Ausmultiplizieren und Eckquadrat:** \\((x-4)^2 = x^2-8x+16\\) stimmt, und du hast genau erklärt, warum die 16 Eckpixel wieder dazukommen.\n- **Faktorisieren:** Beide Produkte stimmen.\n- **Quadrat oder nicht:** Dein Gegenbeispiel mit 15 Pixeln ist hier wichtig. Die ungleichen Seiten allein reichen nämlich nicht, denn bei \\(x=25\\) lassen sich die \\(576\\) Pixel doch zu einem \\(24\\times24\\)-Quadrat legen. Aber eben nicht für jedes \\(x\\).\n- **Noras Behauptung:** Du hast sie mit der Mitte und einem Zahlenbeispiel widerlegt.\n\nEin Fall fehlt noch, nämlich rückwärts mit einem Minus in der Mitte:\n\n**Schreibe \\(9x^2-24x+16\\) als Produkt und begründe kurz, warum deine Formel passt, auch beim Vorzeichen am Ende.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "9x² − 24x + 16 = (3x)² − 2·3x·4 + 4² = **(3x − 4)·(3x − 4) = (3x − 4)²**\n\n**Warum das passt:** Das ist die Formel (a − b)² = a² − 2ab + b² mit a = 3x und b = 4. Außen stehen die Quadrate 9x² = (3x)² und 16 = 4². In der Mitte muss dann −2·3x·4 = −24x stehen, und das stimmt.\n\n**Vorzeichen am Ende:** Die 16 ist positiv, weil beim Ausmultiplizieren (−4)·(−4) = +16 entsteht. Am Bild heißt das: Von einem Quadrat mit der Seite 3x zieht man zwei Streifen mit je 4·3x = 12x ab. Dabei ist das 4×4-Eckquadrat doppelt weggenommen, also kommt es einmal wieder dazu.\n\n**Probe** mit x = 2: 36 − 48 + 16 = 4 und (6 − 4)² = 4. Passt.",
+   "coach": [
+    "Richtig: \\(9x^2-24x+16=(3x-4)^2\\). Du hast die Quadrate außen erkannt, die Mitte geprüft und das Plus bei der 16 erklärt. Das Streifenbild gilt, solange \\(3x\\) größer als 4 ist. Die Rechnung \\((-4)\\cdot(-4)=16\\) gilt für jedes \\(x\\).\n\n**Das Lernziel „Quadratische Terme mit binomischen Formeln umformen“ ist damit gemeistert und gespeichert.** Du hast in beide Richtungen umgeformt, die Gleichwertigkeit begründet und eine falsche Behauptung widerlegt.\n\nIn dieser Lerneinheit sind **3 Karteikarten fällig**. Danach wäre die Abschlussaufgabe **„Mosaikbilder mit Rahmen“** dran.\n\nMöchtest du mit den Karteikarten weitermachen, oder hast du noch Fragen zu den binomischen Formeln?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+      "savedMastery": 1,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d145150c-8537-5782-9904-185ced04027e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die **3 Karteikarten** sind gestartet. Du bearbeitest und bewertest sie direkt in der Kartenansicht.\n\nWenn du fertig bist, komm zurück und schreib **„weiter“**. Dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "c8955f30-347f-56e6-a3c4-a2fc2f3f1184",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 112,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Mosaikbilder mit Rahmen**\n\nDas ist die Abschlussaufgabe der Einheit und läuft wie eine Klassenarbeit. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alles allein und gib **einmal vollständig** ab. Vorher prüfe ich nichts und gebe keine Tipps.\n\n---\n\nEine Werkstatt legt quadratische Mosaikbilder aus gleich großen Steinen. \\(x\\) steht immer für eine natürliche Zahl, die groß genug ist.\n\n**A.** Ein Bild hat \\(x\\) Reihen mit je \\(x\\) Steinen. Ringsum kommt ein Rahmen dazu, der überall \\(4\\) Steine breit ist. Wie viele Steine sind es mit dem Rahmen insgesamt? Schreibe einen Term ohne Klammern und sage, was seine Teile im Bild zählen.\n\n**B.** Ein anderes Bild hat mit seinem Rahmen \\(x\\) Reihen mit je \\(x\\) Steinen. Nimmt man den Rahmen weg, bleibt ein Quadrat aus \\(x^2-12x+36\\) Steinen. Wie breit war der Rahmen, wenn er überall gleich breit war? Zeige, dass deine Antwort nicht nur für einzelne Zahlen stimmt.\n\n**C.** Für ein drittes Bild liegen \\(9x^2+30x+18\\) Steine bereit. Für jedes \\(x\\) fehlt dieselbe Anzahl Steine zu einem vollen Quadrat. Wie viele Steine liegen im vollen Quadrat in einer Reihe, und wie viele fehlen noch? Begründe.\n\n**D.** Samu legt ein Quadrat aus \\(x\\) Reihen mit je \\(x\\) Steinen, lässt aber die vier Steine in den Ecken weg. Er schreibt dafür \\((x-2)^2\\) und sagt: „Für \\(x=2\\) habe ich es geprüft, beide Male kommt \\(0\\) heraus.“ Was sagst du dazu?\nSamu möchte alle seine Steine zu einem vollen Rechteck umlegen. Beide Seiten sollen sich von \\(x\\) nur um eine feste Zahl unterscheiden. Welche Seiten passen für jedes \\(x\\) ab \\(3\\)? Zeige es.\n\n---\n\nDu kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d145150c-8537-5782-9904-185ced04027e"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d145150c-8537-5782-9904-185ced04027e",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 116
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d145150c-8537-5782-9904-185ced04027e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d145150c-8537-5782-9904-185ced04027e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**A. Bild mit Rahmen**\n\nDer Rahmen kommt links und rechts bzw. oben und unten dazu. Die neue Seite ist also x + 4 + 4 = x + 8.\n\n(x + 8)² = **x² + 16x + 64**\n\n- x²: die Steine des ursprünglichen Bildes in der Mitte\n- 16x: die vier Streifen an den Seiten, jeder mit 4·x Steinen\n- 64: die vier Eckquadrate des Rahmens, jedes mit 4·4 = 16 Steinen\n\nProbe mit x = 2: 10² = 100 und 4 + 32 + 64 = 100.\n\n**B. Rahmenbreite**\n\nx² − 12x + 36 = x² − 2·x·6 + 6² = (x − 6)²\n\nDas innere Quadrat hat also die Seite x − 6. Gegenüber x fehlen 6 Steine, verteilt auf zwei gegenüberliegende Seiten. Der Rahmen ist **3 Steine breit**.\n\nFür alle x: Bei der Rahmenbreite b ist die innere Seite x − 2b, und (x − 2b)² = x² − 4bx + 4b². Damit das für jedes x gleich x² − 12x + 36 ist, muss 4b = 12 sein, also b = 3. Dann passt auch 4b² = 36.\n\n**C. Volles Quadrat**\n\n9x² = (3x)² und 30x = 2·3x·5. Dazu gehört\n\n(3x + 5)² = 9x² + 30x + 25\n\nVorhanden sind 9x² + 30x + 18 Steine. **In einer Reihe liegen 3x + 5 Steine, und es fehlen 25 − 18 = 7 Steine.**\n\nWarum keine andere Seite geht: Bei der Seite 3x + c fehlen (3x + c)² − (9x² + 30x + 18) = (6c − 30)·x + c² − 18 Steine. Das ist nur dann für jedes x gleich viel, wenn 6c − 30 = 0 ist, also c = 5. Dann fehlen 25 − 18 = 7.\n\n**D. Samus Quadrat ohne Ecken**\n\nSamu hat x² Steine und lässt 4 weg, er hat also **x² − 4** Steine.\n\nSein Term (x − 2)² = x² − 4x + 4 ist falsch. Dass bei x = 2 beide Male 0 herauskommt, zeigt nur, dass die Terme an dieser einen Stelle gleich sind. Bei x = 3 ist x² − 4 = 5, aber (x − 2)² = 1. Im Bild wäre (x − 2)² nur das innere Quadrat, wenn man den ganzen Rand der Breite 1 wegnimmt und nicht nur die Ecken.\n\nRechteck: x² − 4 = x² − 2² = **(x + 2)·(x − 2)**\n\nNachweis: (x + 2)(x − 2) = x² − 2x + 2x − 4 = x² − 4. Das gilt für jedes x, und ab x = 3 sind beide Seiten positiv (x − 2 ist mindestens 1).\n\nDass nur diese Seiten passen: (x + m)(x + n) = x² + (m + n)x + mn. Damit das für jedes x gleich x² − 4 ist, muss m + n = 0 und mn = −4 sein. Also ist m = 2 und n = −2 (oder umgekehrt).\n\nProbe mit x = 5: 25 − 4 = 21 = 7·3.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). **„Mosaikbilder mit Rahmen“** ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Seite \\(x+8\\), ausmultipliziert zu \\(x^2+16x+64\\), und alle drei Teile im Bild gedeutet |\n| **B** | 3 / 3 | \\((x-6)^2\\) erkannt und die Rahmenbreite 3 allgemein begründet, weil auf zwei Seiten je 3 Steine wegfallen |\n| **C** | 3 / 3 | Aus der Mitte \\(30x\\) auf \\((3x+5)^2\\) geschlossen: \\(3x+5\\) Steine je Reihe, 7 fehlen |\n| **D** | 3 / 3 | Samus Probe richtig beurteilt, \\(x^2-4=(x+2)(x-2)\\) gefunden und nachgewiesen |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern mit ihr überein. In B, C und D bist du sogar weiter gegangen und hast mit allgemeinen Ansätzen (\\(b\\), \\(c\\), \\(m\\) und \\(n\\)) gezeigt, dass unter diesen Ansätzen nur deine Lösung passt. In D nennt die Musterlösung als Gegenbeispiel \\(x=5\\) (21 statt 9 Steine), dein \\(x=3\\) (5 statt 1) widerlegt Samu genauso gut.\n\nAls Nächstes käme das Thema **„Begriffe des Zinseszinses erläutern“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Aufgabe klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d145150c-8537-5782-9904-185ced04027e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d145150c-8537-5782-9904-185ced04027e",
+      "expectedStateVersion": 116,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d145150c-8537-5782-9904-185ced04027e",
+      "savedMastery": 1,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Begriffe des Zinseszinses erläutern**\n\nHier geht es darum, mit den richtigen Fachwörtern zu erklären, wie ein Guthaben oder etwas anderes über mehrere Jahre wächst.\n\n**Zum Einstieg:** Auf einem Sparbuch liegen 1 250 € bei 4 % Zinsen pro Jahr. Die Zinsen werden am Ende jedes Jahres dem Guthaben gutgeschrieben, sonst ändert sich nichts.\n\n- Im 1. Jahr gibt es 50 € Zinsen.\n- Im 2. Jahr gibt es 52 € Zinsen.\n\n**Warum sind es im zweiten Jahr 2 € mehr, obwohl der Prozentsatz gleich bleibt?**\n\nErklär es in deinen eigenen Worten und benutze dabei die Fachwörter, die du schon kennst. Wenn dir das Thema neu ist, erkläre ich dir zuerst die Begriffe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 118
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1842da92-ca2c-5fed-a946-e6413a6285bb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

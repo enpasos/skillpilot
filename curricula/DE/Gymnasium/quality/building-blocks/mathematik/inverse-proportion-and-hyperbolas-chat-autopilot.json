@@ -1,0 +1,1198 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "86b920dc-38c0-53d6-8458-5b75ed648603",
+ "label": "inverse-proportion-and-hyperbolas",
+ "title": "Umgekehrte Proportionalität und Hyperbeln",
+ "taskId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+ "contentSha256": "sha256:fafe0c7b864459358afbb756ef568ab49f0d74b465f7de035f70df20e102154a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 161,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/autopilot/walk-autopilot-transcript-161.json",
+   "finalSha256": "sha256:ef6ae8c292f051a457b22c98c4ec4589614c03a6d49b79d35908fa84df11772d",
+   "sha256": "sha256:72f3fde67e16ccd65fe45c6fa9685c961427a26a5dd5f9949158a1d980cdf614",
+   "bytes": 458235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+   "chosenBy": "backend",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+     "completed": true,
+     "turn": 69,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+     "completed": true,
+     "turn": 74,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+     "completed": true,
+     "turn": 80,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3f1a97d2-7de6-5799-81f2-39782c3e54d7",
+     "completed": true,
+     "turn": 82,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 75,
+   "conversation": 9,
+   "stoppedAtGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 76,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bb803c36a1a24d22aef7b7f05775ef9b7340e86b1188911a349c4001bbb868c3",
+    "rubricRevision": "sha256:85d19c62d8695782a736dd221d783d7cf88e651f45e60c0cd8fd912e18aec125",
+    "fingerprint": "sha256:a567259d8dfe3214953f56486bd5a746b9c647a1494ff2064790248a9ee83ae6",
+    "passedAt": "2026-12-26T08:30:02.034676Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 83,
+   "taskCoverage": 1,
+   "handedInTurn": 84,
+   "evaluatedInTurn": 84,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 84,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 84,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bb803c36a1a24d22aef7b7f05775ef9b7340e86b1188911a349c4001bbb868c3",
+    "rubricRevision": "sha256:85d19c62d8695782a736dd221d783d7cf88e651f45e60c0cd8fd912e18aec125",
+    "fingerprint": "sha256:a567259d8dfe3214953f56486bd5a746b9c647a1494ff2064790248a9ee83ae6",
+    "passedAt": "2026-12-26T08:30:02.034676Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+   "toTitle": "Anwendbarkeitsbedingungen prüfen",
+   "to": {
+    "block": "rearranging-formulae-and-solving-equations-with-fractions",
+    "unitId": "2098577e-dad4-5ee7-a61c-dd673c7e7304"
+   },
+   "turn": 84,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 69,
+   "goalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "3f1a97d2-7de6-5799-81f2-39782c3e54d7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 84,
+   "goalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:27:01.723Z",
+   "endedAt": "2026-12-26T08:28:16.894Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:28:17.452Z",
+   "endedAt": "2026-12-26T08:30:06.800Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fa72cf74-a31e-402e-90d7-422c118f4a5b": "Umgekehrt proportionale Größen mit Hyperbeln beschreiben",
+  "be18cef8-ad5b-56d4-9ecf-9ba45bad211e": "Parametereinfluss auf einfache gebrochen-rationale Graphen beschreiben",
+  "bc6e4c14-d4f7-537e-8e83-9b5c0086e807": "Graphen einfacher Hyperbeln mit Asymptoten zeichnen",
+  "3f1a97d2-7de6-5799-81f2-39782c3e54d7": "Parameter einfacher Hyperbeln aus Graphen bestimmen",
+  "5b18abf9-b120-5f97-88b2-474496fa616e": "Fotos mit weißem Rand",
+  "08259bad-eb0c-5bd3-b2a1-b6673f796605": "Anwendbarkeitsbedingungen prüfen",
+  "692df834-cd1a-5900-a8fa-d31431bc041b": "Wer zahlt den Bus?",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.7105,
+  "learnerUsd": 0.1376,
+  "totalUsd": 0.8481
+ },
+ "startedAt": "2026-12-26T08:27:01.723Z",
+ "finishedAt": "2026-12-26T08:30:06.800Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Definitionsmenge**\n\n$D=\\mathbb{Q}\\setminus\\{4\\}$, denn bei $x=4$ ist der Nenner $x-4=0$, und durch null darf man nicht teilen. Im Sachzusammenhang hieße das: Alle 4 fahren umsonst und niemand zahlt.\n\nEine Zahl, die man einsetzen darf, die aber keinen Sinn ergibt, ist $x=2$:\n$f(2)=\\frac{480-16}{2-4}=\\frac{464}{-2}=-232$.\nSie passt nicht, weil nicht 4 Personen umsonst fahren können, wenn nur 2 im Bus sitzen. Außerdem wäre der Preis negativ.\n\n**B. Tariks Zeichen**\n\n1. $[10;50]$ bedeutet alle Zahlen von $10$ bis $50$, also auch $10{,}5$. Personen gibt es aber nur ganz. Richtig ist die Menge $\\{10;11;12;\\dots;50\\}$.\n2. $\\{2;3\\}$ bedeutet nur genau $2$ oder genau $3$ Stunden. Die Dauer kann aber auch z. B. $2{,}5$ Stunden sein. Richtig ist das Intervall $[2;3]$.\n3. $f(8)=32$ bedeutet: Bei $8$ Personen im Bus zahlt jede zahlende Person $32$ Euro. Eingabe und Wert sind vertauscht. Richtig ist $f(32)=8$.\nProbe: $f(32)=\\frac{480-256}{28}=\\frac{224}{28}=8$ ✓. (Tatsächlich ist $f(8)=\\frac{416}{4}=104$.)\n\n**C. Schnittpunkt mit der x-Achse**\n\n- Die Lücke bei $x=5$ heißt, dass der Nenner dort $0$ ist, also $d=5$.\n- $g(0)=\\frac{c}{-5}=-90$, also $c=450$.\n- Damit ist $g(x)=\\frac{450-10x}{x-5}$.\n- Nullstelle: Zähler $450-10x=0$, also $x=45$. Der Nenner ist dort $40\\neq0$.\n\nDer Punkt ist $(45\\,|\\,0)$.\nBedeutung: Bei $45$ Personen im Bus muss niemand etwas bezahlen ($0$ Euro je zahlende Person), weil das Geschenk $45\\cdot10=450$ Euro den ganzen Buspreis deckt.\n\n**D. Neles Aussage**\n\nNele hat nicht recht. Bei $x=3$ ist der Zähler $0$, aber auch der Nenner. Also ist $h(3)$ nicht definiert, und $(3\\,|\\,0)$ gehört nicht zum Graphen.\n\nFür $x\\neq3$ gilt: $h(x)=\\frac{6(x-3)}{x-3}=6$.\n- x-Achse: Der Wert ist immer $6$ und nie $0$, also gibt es keinen Schnittpunkt.\n- y-Achse: $h(0)=\\frac{-18}{-3}=6$, also $(0\\,|\\,6)$.\n\nDer Graph ist die waagerechte Gerade $y=6$ mit einem Loch bei $(3\\,|\\,6)$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Einschätzung ist die Prüfung „Wer zahlt den Bus?“ gemeistert, und das Ergebnis ist **gespeichert**.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Definitionsmenge | 3 / 3 | $D=\\mathbb{Q}\\setminus\\{4\\}$ mit Begründung über den Nenner. $x=2$ ist ein passendes Gegenbeispiel: Von 2 Personen können nicht 4 umsonst fahren, und der Preis wäre negativ. |\n| **B** Tariks Zeichen | 3 / 3 | Alle drei Zeilen gedeutet und richtig verbessert: Menge ganzer Zahlen, Intervall $[2;3]$ und $f(32)=8$. |\n| **C** Zweite Busfahrt | 3 / 3 | $d=5$, $c=450$ und $x=45$ richtig hergeleitet. Auch die Deutung stimmt: Bei 45 Personen zahlt niemand etwas. |\n| **D** Neles Aussage | 3 / 3 | Die Lücke bei $x=3$ erkannt. Keine Nullstelle, Schnittpunkt mit der $y$-Achse bei $(0\\mid6)$. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. In A nennt sie andere Beispiele, die ebenfalls möglich sind: $5{,}5$ (halbe Personen gibt es nicht) oder $0$ (leerer Bus mit $-120$ Euro je Person).\n\nAls Nächstes käme **„Umgekehrt proportionale Größen mit Hyperbeln beschreiben“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Umgekehrt proportionale Größen mit Hyperbeln beschreiben**\n\nBis zur Jugendherberge sind es 90 km. Wie lange die Fahrt dauert, hängt vom Tempo ab:\n\n| Tempo $x$ in km/h | Fahrzeit $y$ in h |\n|---:|---:|\n| 30 | 3 |\n| 45 | 2 |\n| 60 | 1,5 |\n\nWas bleibt in allen drei Zeilen gleich, wenn du Tempo und Zeit miteinander verrechnest? Und wie könntest du damit die Fahrzeit $y$ für ein beliebiges Tempo $x$ berechnen?\n\nSchreib einfach deine erste Idee auf, auch wenn du noch unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "be18cef8-ad5b-56d4-9ecf-9ba45bad211e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Wenn man Tempo mal Zeit rechnet, kommt immer 90 raus (30·3 = 90, 45·2 = 90, 60·1,5 = 90), das ist die Strecke in km. Dann müsste die Fahrzeit für ein beliebiges Tempo y = 90 : x sein, zum Beispiel bei 90 km/h genau 1 h.",
+   "coach": [
+    "Das stimmt genau. Das Produkt aus Tempo und Zeit ist immer die Strecke, also 90, und daraus folgt $y=\\frac{90}{x}$. Zwei Größen mit immer gleichem Produkt heißen **umgekehrt proportional**. Den Graphen einer solchen Funktion nennt man **Hyperbel**.\n\nProbier das jetzt an einer neuen Situation aus:\n\n**Der Fahrroboter und die Stoppuhr**\n\nEin kleiner Fahrroboter fährt viermal dieselbe gerade Strecke, jedes Mal mit einem anderen, gleichmäßigen Tempo. 0,5 m/s heißt: in jeder Sekunde einen halben Meter. Eine der Zeiten ist falsch aufgeschrieben.\n\n| Tempo $x$ in m/s | Zeit $y$ in s |\n|---:|---:|\n| 0,5 | 12 |\n| 0,8 | 7,5 |\n| 1,2 | 6 |\n| 1,5 | 4 |\n\n1. Welche Zeit ist falsch, und wie heißt sie richtig?\n2. Gib die Funktion an.\n3. Mit welchem Tempo braucht der Roboter 10 s?\n4. Was erzählt der Punkt $(0{,}8 \\mid 7{,}5)$ auf dem Graphen?\n5. Warum liegt kein Punkt des Graphen auf der $x$-Achse?\n\nSchreib kurz dazu, wie du jeweils darauf kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Falsche Zeit:** Ich rechne Tempo mal Zeit, das müsste immer die Streckenlänge sein:\n0,5 · 12 = 6, 0,8 · 7,5 = 6, **1,2 · 6 = 7,2**, 1,5 · 4 = 6.\nAlso ist die Zeit bei 1,2 m/s falsch. Richtig ist 6 : 1,2 = **5 s**.\n\n2. **Funktion:** Die Strecke ist 6 m lang, also y = 6 : x, bzw. $y=\\frac{6}{x}$ (für x > 0).\n\n3. **10 s:** Aus x · 10 = 6 folgt x = 6 : 10 = **0,6 m/s**. Probe: 0,6 · 10 = 6 ✓\n\n4. **Punkt (0,8 | 7,5):** Wenn der Roboter mit 0,8 m/s fährt, braucht er für die 6 m genau 7,5 s.\n\n5. **Kein Punkt auf der x-Achse:** Dort wäre y = 0, der Roboter bräuchte also 0 Sekunden. Das geht nicht, weil x · 0 = 0 ist und nie 6. Auch bei sehr großem Tempo wird die Zeit nur sehr klein, aber nicht null, z. B. bei 600 m/s noch 0,01 s.",
+   "coach": [
+    "Alles richtig, und gut begründet:\n\n- **Falsche Zeit:** Über die Produkte hast du den Ausreißer gefunden und richtig auf 5 s korrigiert.\n- **Funktion und Tempo:** $y=\\frac{6}{x}$ und 0,6 m/s stimmen.\n- **Graph:** Du hast den Punkt als konkrete Fahrt gedeutet. Und du hast erklärt, warum die Zeit beliebig klein, aber nie 0 wird.\n\nDamit beherrschst du aus meiner Sicht das Lernziel **„Umgekehrt proportionale Größen mit Hyperbeln beschreiben“**, und es ist gespeichert. 🎉\n\nIn dieser Einheit ist gerade **1 Lernkarte** fällig. Danach ginge es damit weiter, wie Zahlen in der Funktionsgleichung die Hyperbel verschieben und strecken. Ist es für dich okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Hyperbel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** fällig. Übe sie jetzt im Kartenfenster.\n\nWenn du fertig bist, schreib mir einfach „weiter“. Dann geht es mit dem nächsten Lernziel los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "86b920dc-38c0-53d6-8458-5b75ed648603",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Parametereinfluss auf einfache gebrochen-rationale Graphen beschreiben**\n\nDie Frage ist jetzt: Was passiert mit einer Hyperbel, wenn man an ihrer Formel etwas ändert?\n\nEin Bus kostet 60 Euro. Fahren $x$ Personen mit, zahlt jede $\\frac{60}{x}$ Euro, bei 12 Personen also 5 Euro.\n\nNun zahlt jede Person **zusätzlich 4 Euro Eintritt**.\n\n1. Wie lautet der neue Term, und was passiert mit dem Punkt $(12 \\mid 5)$?\n2. Welchem Wert nähert sich der Preis, wenn sehr viele Personen mitfahren? Kann er ihn genau erreichen?\n\nSag mir deine Idee. Wenn du lieber erst eine Erklärung möchtest, ist das auch in Ordnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "08259bad-eb0c-5bd3-b2a1-b6673f796605"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Der neue Term ist y = 60/x + 4, der Punkt (12 | 5) rutscht um 4 nach oben auf (12 | 9), so wie der ganze Graph. Bei sehr vielen Personen nähert sich der Preis 4 Euro, erreicht sie aber nie, weil 60/x zwar immer kleiner, aber nie 0 wird.",
+   "coach": [
+    "Genau. Der ganze Graph rückt um 4 nach oben. Die waagerechte Gerade $y=4$, der er sich beliebig nähert, ohne sie zu erreichen, heißt **Asymptote**.\n\nJetzt kannst du selbst untersuchen, was noch alles passieren kann:\n\n**Mit Pause und Gegenwind**\n\nEine Radtour ist 40 km lang. Beim Tempo $x$ in km/h dauert sie $y=\\frac{40}{x}$ Stunden. Der Graph geht durch $(20 \\mid 2)$.\n\nJetzt kommen eine Pause von 1,5 Stunden und Gegenwind dazu. Wer bei Windstille das Tempo $x$ schafft, fährt nur noch mit $x-5$. Die Tour dauert nun\n$$f(x)=\\frac{40}{x-5}+1{,}5$$\nStunden.\n\n1. Nenne die beiden Asymptoten.\n2. Wohin rückt der Punkt $(20 \\mid 2)$?\n3. Lea sagt: „Wegen des Minus rückt der Graph um 5 nach links.“ Prüfe das mit Zahlen.\n4. Was ändert sich am Graphen von $f$, wenn die Tour 80 km lang ist?\n5. Ohne Rad, für alle $x \\neq 5$: Wo liegen die beiden Äste von $g(x)=\\frac{-40}{x-5}+1{,}5$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Asymptoten:** x = 5 und y = 1,5.\nBei x = 5 wäre der Nenner 0. Bei x = 5 käme man wegen des Gegenwinds auch gar nicht voran, und knapp darüber wird die Zeit riesig. Für sehr großes x wird 40 : (x − 5) fast 0, dann bleibt nur die Pause von 1,5 h übrig.\n\n**2. Punkt (20 | 2):** Er rückt um 5 nach rechts und um 1,5 nach oben, also auf **(25 | 3,5)**.\nProbe: f(25) = 40 : 20 + 1,5 = 3,5 ✓\n\n**3. Lea hat nicht recht,** der Graph rückt um 5 nach **rechts**.\nWürde er nach links rücken, läge der Punkt bei x = 15. Aber f(15) = 40 : 10 + 1,5 = 5,5 und nicht 3,5. Man braucht x = 25, damit im Nenner wieder 20 steht. Man muss also 5 km/h schneller sein, um den Gegenwind auszugleichen.\n\n**4. 80 km:** Dann ist f(x) = 80 : (x − 5) + 1,5. Die Asymptoten bleiben gleich. Der Graph wird von der Geraden y = 1,5 aus mit dem Faktor 2 nach oben gestreckt: Die Fahrzeit verdoppelt sich, die Pause aber nicht.\nBeispiel: Aus (25 | 3,5) wird (25 | 5,5), denn 80 : 20 + 1,5 = 5,5.\n\n**5. g(x) = −40 : (x − 5) + 1,5:** Die Äste liegen **links oben** und **rechts unten** vom Schnittpunkt der Asymptoten (5 | 1,5).\n- Für x > 5 ist der Bruch negativ, der Graph liegt also unter y = 1,5, z. B. g(15) = −4 + 1,5 = −2,5.\n- Für x < 5 ist der Bruch positiv, der Graph liegt also über y = 1,5, z. B. g(−5) = 4 + 1,5 = 5,5.",
+   "coach": [
+    "Alle fünf Teile stimmen, und deine Begründungen und Proben sind sehr sauber. Besonders gut ist, dass du gesehen hast: Beim doppelten Zähler verdoppelt sich nur der Abstand zu $y=1{,}5$, nicht die Pause.\n\nBisher waren $d$ und $e$ positiv, und der Faktor hat den Graphen gestreckt. Noch eine kurze Aufgabe zu den anderen Fällen:\n\n$$h(x)=\\frac{0{,}5}{x+3}-2$$\n\n1. Nenne die Asymptoten.\n2. Wie ist der Graph von $y=\\frac{0{,}5}{x}$ verschoben worden, damit $h$ entsteht?\n3. Wo liegen die beiden Äste, bezogen auf die Asymptoten?\n4. Ist der Graph von $h$ im Vergleich zu einer Hyperbel mit Zähler 1 und denselben Asymptoten gestreckt oder gestaucht? Woran erkennt man das?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Asymptoten:** x = −3 (dort wäre der Nenner 0) und y = −2 (für sehr große x wird der Bruch fast 0).\n\n2. **Verschiebung:** Der Graph von y = 0,5 : x wird um **3 nach links** und um **2 nach unten** verschoben. Probe: Aus dem Punkt (1 | 0,5) wird (−2 | −1,5), und h(−2) = 0,5 : 1 − 2 = −1,5 ✓\n\n3. **Äste:** Sie liegen **rechts oben** und **links unten** vom Schnittpunkt (−3 | −2), weil der Zähler positiv ist.\n- Für x > −3 ist der Bruch positiv, z. B. h(−2) = −1,5, das liegt über −2.\n- Für x < −3 ist der Bruch negativ, z. B. h(−4) = 0,5 : (−1) − 2 = −2,5, das liegt unter −2.\n\n4. **Gestaucht** (zur Geraden y = −2 hin, mit dem Faktor 0,5). Das erkennt man am Zähler 0,5, der kleiner als 1 ist: Bei gleichem x ist der Abstand zu y = −2 nur halb so groß. Bei x = −2 liegt h bei −1,5, also 0,5 über der Asymptote. Mit Zähler 1 wäre es −1, also 1 darüber.",
+   "coach": [
+    "Alles richtig.\n\n- **Asymptoten und Verschiebung:** Auch bei $x+3$ und $-2$ hast du die Richtungen korrekt bestimmt (3 nach links, 2 nach unten) und mit einem Punkt geprüft.\n- **Äste:** Du hast ihre Lage für positiven und negativen Zähler mit Beispielwerten begründet.\n- **Streckung und Stauchung:** Du hast beides über den Abstand zur waagerechten Asymptote erklärt.\n\nDamit beherrschst du aus meiner Sicht das Lernziel **„Parametereinfluss auf einfache gebrochen-rationale Graphen beschreiben“**, und es ist gespeichert. 🎉\n\nIn dieser Einheit ist gerade **1 Lernkarte** fällig. Danach geht es ums Zeichnen solcher Hyperbeln mit ihren Asymptoten. Dafür brauchst du am besten Kästchenpapier und einen Stift. Ist es für dich okay weiterzumachen, oder möchtest du noch bei Fragen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be18cef8-ad5b-56d4-9ecf-9ba45bad211e",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Heute hast du zwei Lernziele geschafft, und beide sind gespeichert. Gute Arbeit, vor allem deine Proben mit Zahlen!\n\nWenn du weitermachen möchtest, wähle einfach auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“. Bis bald und schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie im Kartenfenster und schreib mir danach „weiter“, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "08259bad-eb0c-5bd3-b2a1-b6673f796605"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "86b920dc-38c0-53d6-8458-5b75ed648603",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Graphen einfacher Hyperbeln mit Asymptoten zeichnen\n\nWie Parameter solche Graphen verändern, hast du schon nachgewiesen. Jetzt geht es darum, daraus selbst eine saubere Zeichnung zu machen. Der Trick: Zuerst zeichnest du zwei Hilfsgeraden, die **Asymptoten**, an die sich die Kurve anschmiegt. Danach brauchst du nur noch wenige Punkte.\n\nProbier mal deine erste Idee an diesem Beispiel:\n\n$$f(x)=\\frac{6}{x+2}-1$$\n\n**Wo liegen die senkrechte und die waagerechte Asymptote, und warum gerade dort?**\n\nWenn du unsicher bist, sag einfach „erklär es mir“, dann zeige ich dir den Weg Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "08259bad-eb0c-5bd3-b2a1-b6673f796605"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n- **Senkrechte Asymptote bei x = −2**, weil dort der Nenner x + 2 null wird. Durch null darf man nicht teilen, und ganz nah bei −2 werden die Funktionswerte riesig (positiv oder negativ).\n- **Waagerechte Asymptote bei y = −1**, weil der Bruch 6/(x+2) für sehr große oder sehr kleine x fast null wird. Dann bleibt nur die −1 übrig.",
+   "coach": [
+    "Beides stimmt, und du hast es auch gut begründet: Der Nenner liefert die senkrechte Asymptote, und weil der Bruch weit außen fast verschwindet, ergibt sich die waagerechte.\n\nJetzt zeichnest du selbst, am besten auf Kästchenpapier.\n\n**Eine Hyperbel auf Kästchenpapier**\n\nZeichne den Graphen von\n\n$$f(x)=\\frac{3}{x-2}+1$$\n\nNimm 1 cm für jede Einheit.\n\n1. Nenne die Asymptoten und auf jedem Ast zwei Punkte, durch die du gezeichnet hast.\n2. Lies dann ab, wie hoch deine Kurve bei x = 8 ist, und prüfe den Wert am Term.\n3. Omar hat denselben Graphen gezeichnet. Bei ihm sind beide Äste über x = 2 hinweg zu einer Linie verbunden. Was ist daran falsch?\n\nSchick mir ein Foto deiner Zeichnung und schreib deine Antworten dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich nicht schicken, deshalb beschreibe ich dir meine Zeichnung (Kästchenpapier, 1 cm pro Einheit, x von −5 bis 9, y von −6 bis 8).\n\n**Asymptoten** (gestrichelt mit dem Lineal gezeichnet):\n- senkrecht x = 2, weil dort der Nenner null ist\n- waagerecht y = 1, weil der Bruch weit außen fast null wird\n\n**Wertetabelle:**\n\n| x | −4 | −1 | 0 | 1 | 1,5 | 2,5 | 3 | 4 | 5 | 8 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| f(x) | 0,5 | 0 | −0,5 | −2 | −5 | 7 | 4 | 2,5 | 2 | 1,5 |\n\n**1. Punkte auf den Ästen**\n- Rechter Ast: (3 | 4) und (5 | 2), außerdem (2,5 | 7), (4 | 2,5) und (8 | 1,5). Er liegt rechts von x = 2 und oberhalb von y = 1. Er kommt steil von oben an x = 2 herunter und nähert sich dann nach rechts der Linie y = 1.\n- Linker Ast: (1 | −2) und (−1 | 0), außerdem (1,5 | −5), (0 | −0,5) und (−4 | 0,5). Er liegt links von x = 2 und unterhalb von y = 1. Nach links nähert er sich y = 1, nahe x = 2 geht er steil nach unten.\n\nBeide Äste habe ich als glatte Kurven gezeichnet, die die Asymptoten nicht berühren.\n\n**2. Ablesen bei x = 8**\nIch lese etwa y = 1,5 ab, also einen halben Zentimeter über der waagerechten Asymptote.\nProbe: f(8) = 3/(8 − 2) + 1 = 3/6 + 1 = 1,5. Das passt.\n\n**3. Omars Fehler**\nBei x = 2 ist die Funktion nicht definiert, denn man müsste durch 0 teilen. Es gibt dort also keinen Punkt, und die Kurve darf nicht über x = 2 hinweg verbunden werden. Links davon gehen die Werte immer weiter nach unten und rechts davon immer weiter nach oben. Es sind zwei getrennte Äste.",
+   "coach": [
+    "Alles richtig: Asymptoten, alle zehn Werte, die Probe bei x = 8 und die Begründung zu Omar. Dein Blatt kann ich nicht sehen, aber deine Beschreibung von Punkten und Verlauf passt genau zum Term.\n\nBisher war die Zahl über dem Bruchstrich immer positiv. Deshalb noch ein anderer Fall:\n\n$$g(x)=\\frac{-4}{x+1}-2$$\n\nZeichne auch diesen Graphen und beschreibe ihn mir:\n\n1. die beiden Asymptoten,\n2. auf jedem Ast zwei Punkte, durch die du zeichnest,\n3. wo die Äste relativ zu den Asymptoten liegen und wie sie verlaufen,\n4. warum sie anders liegen als bei f. Begründe das am Term."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Asymptoten**\n- senkrecht: x = −1, weil dort der Nenner x + 1 null ist\n- waagerecht: y = −2, weil der Bruch −4/(x+1) weit außen fast null wird\n\n**2. Punkte**\n\n| x | −5 | −3 | −2 | −1,5 | 0 | 1 | 3 |\n|---|---|---|---|---|---|---|---|\n| g(x) | −1 | 0 | 2 | 6 | −6 | −4 | −3 |\n\n- Linker Ast: (−3 | 0) und (−2 | 2), außerdem (−5 | −1) und (−1,5 | 6)\n- Rechter Ast: (0 | −6) und (1 | −4), außerdem (3 | −3)\n\nProbe für einen Punkt: g(−3) = −4/(−2) − 2 = 2 − 2 = 0. Passt.\n\n**3. Lage und Verlauf**\n- Der linke Ast liegt links von x = −1 und **oberhalb** von y = −2. Ganz links liegt er knapp über y = −2, und zur senkrechten Asymptote hin steigt er steil nach oben.\n- Der rechte Ast liegt rechts von x = −1 und **unterhalb** von y = −2. Nahe x = −1 kommt er steil von ganz unten, dann steigt er und nähert sich von unten y = −2.\n\nBeide Äste sind getrennt und berühren die Asymptoten nicht.\n\n**4. Warum anders als bei f?**\nDer Zähler ist hier negativ.\n- Rechts von x = −1 ist x + 1 positiv. Also ist −4/(x+1) negativ, und man landet unter −2.\n- Links von x = −1 ist x + 1 negativ. Minus durch Minus ist positiv, also landet man über −2.\n\nBei f war der Zähler 3 positiv, deshalb lag der rechte Ast oben und der linke unten. Bei g ist es genau umgekehrt.",
+   "coach": [
+    "Alles stimmt. Deine Werte für g sind richtig, und du hast die Lage der Äste sauber mit den Vorzeichen begründet: Bei negativem Zähler liegt der linke Ast oben und der rechte unten.\n\n**„Graphen einfacher Hyperbeln mit Asymptoten zeichnen“** ist damit nachgewiesen und gespeichert. Du hast die Asymptoten bestimmt, Punkte berechnet und den Verlauf für positiven und negativen Zähler passend beschrieben.\n\nAls Nächstes käme die umgekehrte Richtung: **Parameter einfacher Hyperbeln aus Graphen bestimmen**, also vom fertigen Graphen zurück zum Term.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Zeichnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bc6e4c14-d4f7-537e-8e83-9b5c0086e807",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f1a97d2-7de6-5799-81f2-39782c3e54d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f1a97d2-7de6-5799-81f2-39782c3e54d7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parameter einfacher Hyperbeln aus Graphen bestimmen\n\nJetzt drehst du den Weg um: Du hast den fertigen Graphen und suchst den Term dazu. Die Asymptoten kennst du ja schon als Schlüssel.\n\n**Der verschwundene Term**\n\nIn einem Heft ist eine Hyperbel gezeichnet, der Term ist verwischt. Der Graph nähert sich den Geraden $x=4$ und $y=-2$. Er geht durch $(5\\mid-5)$ und $(1\\mid-1)$.\n\n1. Bestimme $a$, $d$ und $e$ in $f(x)=\\dfrac{a}{x-d}+e$.\n2. Prüfe deinen Term so, dass auch ein falsch abgelesenes $d$ auffallen würde.\n3. Woran siehst du schon an der Zeichnung, welches Vorzeichen $a$ hat?\n\nProbier es gleich selbst. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3f1a97d2-7de6-5799-81f2-39782c3e54d7",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f1a97d2-7de6-5799-81f2-39782c3e54d7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Parameter bestimmen**\n- Die senkrechte Asymptote ist x = 4, also ist **d = 4**.\n- Die waagerechte Asymptote ist y = −2, also ist **e = −2**.\n- Für a setze ich den Punkt (5 | −5) ein: −5 = a/(5 − 4) − 2, also −5 = a − 2 und damit **a = −3**.\n\nDer Term ist f(x) = −3/(x − 4) − 2.\n\n**2. Probe**\nIch nehme den zweiten Punkt (1 | −1), den ich für a nicht benutzt habe:\nf(1) = −3/(1 − 4) − 2 = −3/(−3) − 2 = 1 − 2 = −1. Das passt.\n\nEin falsches d würde hier auffallen. Hätte ich zum Beispiel d = −4 abgelesen, käme aus (5 | −5) a = −27 heraus. Dann wäre f(1) = −27/5 − 2 = −7,4 und nicht −1.\n\nNur mit dem Punkt (5 | −5) zu prüfen würde nichts bringen, weil a genau so berechnet wurde, dass er passt.\n\n**3. Vorzeichen von a**\nDer Punkt (5 | −5) liegt rechts von x = 4 und unterhalb von y = −2. Der Punkt (1 | −1) liegt links davon und oberhalb. Die Äste liegen also links oben und rechts unten von den Asymptoten, deshalb ist a negativ.",
+   "coach": [
+    "Alles richtig: d = 4, e = −2 und a = −3, also\n\n$$f(x)=\\frac{-3}{x-4}-2$$\n\nBesonders gut ist deine Probe. Du hast den unbenutzten Punkt genommen und an d = −4 gezeigt, warum ein Fehler damit auffallen würde. Auch das Vorzeichen hast du richtig aus der Lage der Äste begründet.\n\n**„Parameter einfacher Hyperbeln aus Graphen bestimmen“** ist damit nachgewiesen und gespeichert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Fotos mit weißem Rand“** (höchstens 12 Punkte). Sie läuft wie eine Klassenarbeit: Du bekommst alle Teile auf einmal, arbeitest allein ohne Hilfen und gibst einmal komplett ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3f1a97d2-7de6-5799-81f2-39782c3e54d7",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3f1a97d2-7de6-5799-81f2-39782c3e54d7",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fotos mit weißem Rand\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab.\n\n---\n\nZwei Klassen drucken Fotos in verschiedenen Größen. Jede Klasse zeichnet dazu einen Graphen. Ein Punkt $(x\\mid y)$ steht für ein Foto mit der Breite $x$ und der Höhe $y$ in $\\mathrm{cm}$.\n\n| Klasse | Punkte auf dem Graphen |\n|---|---|\n| Rot | $(4\\mid9)$, $(6\\mid6)$, $(10\\mid3{,}6)$ |\n| Blau | $(4\\mid9)$, $(6\\mid7)$, $(10\\mid3)$ |\n\n**A.** In welcher Klasse sind Breite und Höhe umgekehrt proportional, in welcher nicht? Begründe und gib für die passende Klasse eine Funktion an.\n\n**B.** Jedes Foto dieser Klasse bekommt einen weißen Rand. Die fertige Karte ist $3\\,\\mathrm{cm}$ breiter und $4\\,\\mathrm{cm}$ höher als ihr Foto. Nun ist $x$ die Breite der Karte und $f(x)$ ihre Höhe. Selma sagt: „Zur Breite kommt etwas dazu, also ersetze ich $x$ durch $x+3$.“ Stimmt das? Begründe, gib den richtigen Term an und beschreibe, wohin der Graph der Fotos rückt.\n\n**C.** Auf die Rückseite kommt als Muster der Graph von $g(x)=\\dfrac{-4}{x+1}+2$. Zeichne ihn für $x$ von $-5$ bis $3$ mit $1\\,\\mathrm{cm}$ je Einheit. Nenne seine Asymptoten. Welcher Ast liegt über der waagerechten Asymptote, und woran liegt das im Term? Zeichne nun die Gerade durch $(-5\\mid5)$ und $(3\\mid-3)$ dazu. Lies alle Punkte, in denen sie den Graphen schneidet, auf eine Stelle nach dem Komma ab.\n\n**D.** Auch eine dritte Klasse druckt Karten mit Rand. Ihre Fotos haben alle denselben Flächeninhalt, und jedes bekommt den gleichen Rand. Der Graph für ihre Karten ist wieder eine Hyperbel. Sie nähert sich den Geraden $x=2$ und $y=5$ und geht durch $(8\\mid13)$ und $(14\\mid9)$. Bestimme den Term. Zeig an einem Punkt, den du dafür nicht benutzt hast, dass er stimmt. Welchen Flächeninhalt haben die Fotos dieser Klasse?\n\nBei Begründungen genügen Stichworte. Gib alles als Text ab. Von der Zeichnung genügt, was du abgelesen hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Bei umgekehrter Proportionalität muss x · y immer gleich sein.\n- Rot: 4 · 9 = 36, 6 · 6 = 36, 10 · 3,6 = 36. Das Produkt ist immer gleich, also sind Breite und Höhe **umgekehrt proportional**: y = 36/x (mit x > 0).\n- Blau: 4 · 9 = 36, 6 · 7 = 42, 10 · 3 = 30. Das Produkt ist verschieden, also **nicht** umgekehrt proportional.\n\n**B.** Selma hat **nicht** recht.\n- x ist jetzt die Breite der Karte. Das Foto ist 3 cm schmaler, also x − 3 breit.\n- Die Fotohöhe ist dann 36/(x − 3), und die Karte ist 4 cm höher.\n- **f(x) = 36/(x − 3) + 4** (mit x > 3)\n- Der Graph rückt **3 nach rechts und 4 nach oben**. Die Asymptoten sind jetzt x = 3 und y = 4.\n- Probe: Das Foto (4 | 9) wird zur Karte (7 | 13). f(7) = 36/4 + 4 = 13. Passt.\n\n**C.** g(x) = −4/(x + 1) + 2\n- Asymptoten: **x = −1** und **y = 2**\n- Punkte für die Zeichnung:\n\n| x | −5 | −3 | −2 | −1,5 | −0,5 | 0 | 1 | 3 |\n|---|---|---|---|---|---|---|---|---|\n| g(x) | 3 | 4 | 6 | 10 | −6 | −2 | 0 | 1 |\n\n- Der **linke Ast** (x < −1) liegt über y = 2. Dort ist x + 1 negativ, und weil der Zähler −4 auch negativ ist, ist der Bruch positiv. Es kommt also zu der 2 etwas dazu.\n- Die Gerade durch (−5 | 5) und (3 | −3) habe ich mit dem Lineal gezeichnet (sie ist y = −x).\n- Abgelesene Schnittpunkte: **S₁ ≈ (−3,6 | 3,6)** und **S₂ ≈ (0,6 | −0,6)**\n\n**D.**\n- Aus den Asymptoten folgt d = 2 und e = 5, also h(x) = a/(x − 2) + 5.\n- Mit (8 | 13): 13 = a/6 + 5, also a/6 = 8 und a = 48.\n- **h(x) = 48/(x − 2) + 5**\n- Probe mit dem unbenutzten Punkt (14 | 9): h(14) = 48/12 + 5 = 4 + 5 = 9. Passt.\n- Der Rand macht die Karte 2 cm breiter und 5 cm höher. Das Foto ist also x − 2 breit und 48/(x − 2) hoch. Breite mal Höhe ergibt den **Flächeninhalt 48 cm²**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten. Die Prüfung „Fotos mit weißem Rand“ ist bestanden und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Rot am gleichen Produkt 36 erkannt, y = 36/x angegeben und Blau mit verschiedenen Produkten ausgeschlossen |\n| **B** | 3 / 3 | Selma widersprochen, f(x) = 36/(x − 3) + 4 und die Verschiebung um 3 nach rechts und 4 nach oben, mit passender Probe |\n| **C** | 3 / 3 | Asymptoten x = −1 und y = 2, Lage der Äste mit dem negativen Zähler begründet, beide Schnittpunkte (−3,6 \\| 3,6) und (0,6 \\| −0,6) |\n| **D** | 3 / 3 | h(x) = 48/(x − 2) + 5 bestimmt, mit dem zweiten Punkt geprüft und den Flächeninhalt 48 cm² gefunden |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In B zeigt sie zusätzlich, dass Selmas x + 3 bei der 7 cm breiten Karte nur 7,6 cm Höhe liefern würde statt 13 cm. So kann man den Fehler auch direkt widerlegen.\n\nAls Nächstes käme das Lernziel **„Anwendbarkeitsbedingungen prüfen“**: Wann darf man ein Rechenverfahren überhaupt benutzen, und passt das Ergebnis dann zur Sache?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 10.5
+   }
+  }
+ ]
+}

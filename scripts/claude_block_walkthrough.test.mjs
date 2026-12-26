@@ -182,6 +182,12 @@ test('formulas are compared without their typesetting, systems line by line, and
   const chains = note => `Du hast **12 von 12 BE** erreicht.\n\n- **Teil A (3 von 3 BE):** Du hast ${note} berechnet.`
   for (const note of ['492 / 41 = 12 Ketten', '6/12 = 0,5 mol', '$30/60 \\approx 0{,}5$']) assert.ok(scoreStated(chains(note), 12, 12), note)
   assert.ok(!scoreStated(chains('11/12 = 92 %'), 12, 12))
+  // The observed grading of „Das Spiel mit dem Unterschied“: the result of the quotient is a fraction itself, in a table row and in a sentence.
+  const draws = (mark, note = 'Du hast 10 von 30 = 1/3 berechnet und richtig mit 5/18 verglichen.') => `## Ergebnis: ${mark} von 12 Punkten, bestanden\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **D** | 3 / 3 | ${note} |`
+  assert.ok(scoreStated(draws(12), 12, 12))
+  assert.ok(!scoreStated(draws(11), 12, 12))
+  assert.ok(scoreStated(chains('10 von 30 = 1/3'), 12, 12))
+  assert.ok(!scoreStated('Du hast 10 von 30 Punkten = 1/3.', 12, 12))
   assert.ok(scoreStated('Du hast 11/12 = 92 %.', 12, 11))
   // The observed grading of a Markov task: column sums in the explanation have the denominator of the point scale.
   const markov = (note, head = '# Ergebnis: 12 von 12 Punkten') => `${head}\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| Markov-Test $P, Q$ | 0,5 / 0,5 | ${note} |\n| Fixvektor | 11,5 / 11,5 | geprüft |`
