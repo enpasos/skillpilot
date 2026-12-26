@@ -1,0 +1,971 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "524adb87-d9a9-5a29-8137-098a012b3509",
+ "label": "solving-number-puzzles-by-working-backwards",
+ "title": "Zahlenrätsel durch Rückwärtsrechnen lösen",
+ "taskId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+ "contentSha256": "sha256:203d783068c5bc144db372cf712d36f5cfa98f011c3e10a588fb8dc93f573173",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 109,
+   "firstGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+   "chosenBy": "backend",
+   "startedInTurn": 108
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+     "completed": true,
+     "turn": 110,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "295f61e0-0f47-515b-be57-27170a5eee7a",
+     "completed": true,
+     "turn": 112,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "54148506-c23f-41b8-959b-068dd194cf15",
+     "completed": true,
+     "turn": 116,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b5de0574-93ed-409c-80ee-312211420cd6",
+     "completed": true,
+     "turn": 118,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 113,
+   "conversation": 15,
+   "stoppedAtGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 114,
+   "newLearningSession": true,
+   "resumedAtGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1072c16bccf049c96f6fb642120ad0aa8e0a5372c48b851df120ac0c68471389",
+    "rubricRevision": "sha256:cd5e12c3eafb7024cdcb1bc20cfcf7b9a5063f083ce4613bc969a6b929a0b90e",
+    "fingerprint": "sha256:e581484aae74339bf35bb460e17775a18715f356d90dfb354ec8cc33b37e4bd9",
+    "passedAt": "2026-12-25T22:56:44.162982Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 119,
+   "taskCoverage": 1,
+   "handedInTurn": 120,
+   "evaluatedInTurn": 120,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 120,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 120,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1072c16bccf049c96f6fb642120ad0aa8e0a5372c48b851df120ac0c68471389",
+    "rubricRevision": "sha256:cd5e12c3eafb7024cdcb1bc20cfcf7b9a5063f083ce4613bc969a6b929a0b90e",
+    "fingerprint": "sha256:e581484aae74339bf35bb460e17775a18715f356d90dfb354ec8cc33b37e4bd9",
+    "passedAt": "2026-12-25T22:56:44.162982Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+   "toTitle": "Aufgabe 5 (Jahrgangsstufe 5, 6 BE)",
+   "to": {
+    "outside": true
+   },
+   "turn": 120,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 108,
+   "goalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 110,
+   "goalId": "295f61e0-0f47-515b-be57-27170a5eee7a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 112,
+   "goalId": "54148506-c23f-41b8-959b-068dd194cf15",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 116,
+   "goalId": "b5de0574-93ed-409c-80ee-312211420cd6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 118,
+   "goalId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 120,
+   "goalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:54:27.835Z",
+   "endedAt": "2026-12-25T22:55:17.961Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:55:18.447Z",
+   "endedAt": "2026-12-25T22:56:48.788Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bd637a72-6609-54f5-bb33-8a9e898bf7a0": "Heuristik auswählen und begründen",
+  "295f61e0-0f47-515b-be57-27170a5eee7a": "Vorwärts- und Rückwärtsarbeiten anwenden",
+  "54148506-c23f-41b8-959b-068dd194cf15": "Einfache multiplikative Gleichungen in einem vorgegebenen Zahlenbereich lösen",
+  "b5de0574-93ed-409c-80ee-312211420cd6": "Problemstellungen mit ganzen Zahlen heuristisch lösen und Rechenwege dokumentieren",
+  "c850f270-753b-5ad5-8039-3eb0952a99e8": "Punkte hinter dem Sternentor",
+  "c43cbab4-18f6-5079-bc82-389df9f7ea5e": "Aufgabe 5 (Jahrgangsstufe 5, 6 BE)",
+  "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3": "Zeichen auf dem Weg zum Schatz"
+ },
+ "cost": {
+  "coachUsd": 0.5234,
+  "learnerUsd": 0.0963,
+  "totalUsd": 0.6197
+ },
+ "startedAt": "2026-12-25T22:54:27.835Z",
+ "finishedAt": "2026-12-25T22:56:48.788Z",
+ "transcript": [
+  {
+   "index": 108,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Plan**\n\n1. **Was:** alle möglichen Zeichen finden. **Wie:** geordnete Liste (wie ein Baumdiagramm), von oben nach unten. **Dafür brauche ich:** 3 Farben, 3 Bänder pro Zeichen und die Regel, dass nie zwei gleiche Farben direkt übereinander hängen.\n2. **Was:** Anzahl aller Bänder. **Wie:** Anzahl der Zeichen mal 3. **Dafür:** das Ergebnis aus Schritt 1.\n3. **Was:** benötigte Länge. **Wie:** Anzahl der Bänder mal 20 cm. **Dafür:** die Länge eines Bandes.\n4. **Was:** mit dem Vorrat vergleichen. **Wie:** 7 m in cm umrechnen und vergleichen. **Dafür:** den Vorrat von 7 m.\n\n**B. Ausführen**\n\nR = Rot, G = Gelb, B = Blau, gelesen von oben nach unten:\n\n- oben R: RGR, RGB, RBR, RBG\n- oben G: GRG, GRB, GBG, GBR\n- oben B: BRB, BRG, BGB, BGR\n\nOben gibt es 3 Farben. In der Mitte sind es nur noch 2, weil die Farbe von oben wegfällt. Unten sind es wieder 2, weil nur die Farbe aus der Mitte wegfällt (die obere darf wiederkommen).\n3 · 2 · 2 = **12 Zeichen**\n\nEs fehlt keines, weil ich bei jedem Band alle erlaubten Farben durchgegangen bin. Doppelt ist keines, weil sich je zwei Einträge an mindestens einer Stelle unterscheiden.\n\n12 · 3 = 36 Bänder\n36 · 20 cm = 720 cm = 7,20 m\n7,20 m > 7 m\n\n**Antwort:** Das Band reicht nicht, es fehlen 20 cm (also genau ein Band). Dabei ist noch nichts zum Festknoten eingerechnet.\n\n**C. Karte und Kompass**\n\nNele hat nicht recht, es sind **90** Möglichkeiten. Die beiden Aufgaben sind verschieden. Bei Ali und Ben ist \"Ali trägt die Karte, Ben den Kompass\" etwas anderes als \"Ben trägt die Karte, Ali den Kompass\". Diese Paare sind also nicht doppelt, und man darf nicht durch 2 teilen.\n\n45 wäre richtig, wenn beide dieselbe Aufgabe haben, zum Beispiel: \"Zwei von zehn Kindern tragen zusammen die Schatzkiste.\" Dann sind Ali–Ben und Ben–Ali dasselbe Team, und es sind 90 : 2 = 45.\n\n**D. Anhänger**\n\nDie Reihenfolge zählt nicht, und gleiche Farben sind erlaubt. Ich nehme zu jeder Farbe nur Partner, die dieselbe oder eine spätere Farbe in der Liste sind. Bei n Farben sind das n + (n − 1) + … + 1 Anhänger.\n\n- 3 Farben: 3 + 2 + 1 = 6\n- 4 Farben: 10\n- 5 Farben: 15\n- 6 Farben: 21\n\nEs sind also **6 Farben**.\n\n**6 Anhänger** haben zweimal dieselbe Farbe, weil es zu jeder der 6 Farben genau einen solchen gibt (1-1, 2-2, …, 6-6).\nProbe: Mit zwei verschiedenen Farben sind es 6 · 5 : 2 = 15, und 15 + 6 = 21. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Großartig!** Nach meiner Einschätzung hast du die Aufgabe „Zeichen auf dem Weg zum Schatz“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was gelungen ist |\n|---|---|---|\n| **A. Plan** | 3 / 3 | Die Schritte bauen aufeinander auf, jeder nennt, was er braucht, und du sagst, wie du zählst. |\n| **B. Zählen** | 3 / 3 | Alle 12 Zeichen geordnet erfasst, Vollständigkeit begründet und richtig entschieden: 720 cm sind mehr als 700 cm. |\n| **C. Karte und Kompass** | 3 / 3 | Du widersprichst Nele, zeigst den Tausch an zwei Kindern und nennst mit der Schatzkiste eine passende Aufgabe für 45. |\n| **D. Anhänger** | 3 / 3 | 6 Farben hergeleitet, 6 gleichfarbige Anhänger begründet und mit 15 + 6 = 21 geprüft. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. Stark ist dein Hinweis in B, dass unten die obere Farbe wiederkommen darf. Dass fürs Festknoten zusätzliches Band nötig wäre, ist ein guter praktischer Gedanke.\n\nAls Nächstes kommt **„Heuristik auswählen und begründen“**: Du wählst zu einer Aufgabe eine passende Lösungsstrategie, zum Beispiel Rückwärtsarbeiten, und begründest die Wahl.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Heuristik auswählen und begründen\n\nEine **Heuristik** ist eine Lösungsstrategie, zum Beispiel Rückwärtsarbeiten, systematisches Probieren oder das Testen eines kleinen Spezialfalls. Welche passt, verrät dir meist die Frage selbst. Wichtig ist deshalb auch das **Warum**.\n\n**Drei Fragen in der Sternwarte**\n\nIn einer Sternwarte gibt es drei Fragen.\n\n1. $14$ Gäste gehen nach Hause. Die übrigen verteilen sich auf drei Fernrohre, an jedem stehen neun. Wie viele Gäste waren es vorher?\n2. $36$ Stühle stehen in gleich langen Reihen. Die Zahl der Reihen und die Zahl der Stühle je Reihe ergeben zusammen $15$. Wie stehen die Stühle?\n3. An der Wand hängen $40$ Lampen nebeneinander. Je zwei Nachbarn sind mit einem Kabel verbunden. Wie viele Kabel sind es?\n\nWähle zu jeder Frage eine Strategie und begründe deine Wahl mit der Frage. Löse dann alle drei.\n\nDu kannst auch erst mit einer Frage anfangen. Wenn du lieber vorher ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54148506-c23f-41b8-959b-068dd194cf15"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Frage 1: Rückwärtsarbeiten**\nWarum: Das Ende ist bekannt (drei Fernrohre mit je 9 Gästen), gesucht ist der Anfang. Also mache ich die Schritte rückgängig.\n3 · 9 = 27, dann 27 + 14 = 41.\nEs waren **41 Gäste**.\nProbe: 41 − 14 = 27 und 27 : 3 = 9 ✓\n\n**Frage 2: Systematisches Probieren**\nWarum: Es gibt nur wenige Möglichkeiten, 36 als Produkt zu schreiben, und eine davon muss die Summe 15 haben.\n\n| Produkt | Summe |\n|---|---|\n| 1 · 36 | 37 |\n| 2 · 18 | 20 |\n| 3 · 12 | 15 ✓ |\n| 4 · 9 | 13 |\n| 6 · 6 | 12 |\n\nEs sind **3 Reihen mit je 12 Stühlen** oder 12 Reihen mit je 3 Stühlen. Aus der Frage allein kann man nicht erkennen, was davon Reihen und was Stühle sind.\n\n**Frage 3: Kleine Spezialfälle testen**\nWarum: 40 Lampen sind viele zum Aufzeichnen, aber das Muster bleibt bei wenigen Lampen dasselbe.\n2 Lampen: 1 Kabel, 3 Lampen: 2 Kabel, 4 Lampen: 3 Kabel.\nEs ist immer ein Kabel weniger als Lampen, weil jede neue Lampe genau ein neues Kabel braucht. Also sind es **39 Kabel**.",
+   "coach": [
+    "Stark, alle drei Lösungen stimmen, und jede Wahl hast du mit der Frage begründet. **„Heuristik auswählen und begründen“ ist nach meiner Einschätzung gemeistert und gespeichert.** ✓\n\n- **Frage 1:** Du hast das bekannte Ende genutzt, die Schritte in umgekehrter Reihenfolge rückgängig gemacht und mit einer Probe geprüft.\n- **Frage 2:** Du bist der Reihe nach vorgegangen und hast so keine Möglichkeit ausgelassen. Gut bemerkt ist auch, dass offenbleibt, ob es 3 oder 12 Reihen sind.\n- **Frage 3:** Du hast nicht nur ein Muster gesehen, sondern auch erklärt, warum es gilt: Jede weitere Lampe braucht genau ein neues Kabel.\n\nAls Nächstes kommt **„Vorwärts- und Rückwärtsarbeiten anwenden“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "295f61e0-0f47-515b-be57-27170a5eee7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "295f61e0-0f47-515b-be57-27170a5eee7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vorwärts- und Rückwärtsarbeiten anwenden\n\nRückwärts hast du schon gearbeitet. Jetzt geht es darum, beide Richtungen bewusst zu nutzen:\n\n- **Rückwärts** startest du beim Ziel und fragst jedes Mal: Was war direkt davor?\n- **Zwischenziele** sind die Zahlen, die du unterwegs erreichen willst.\n- **Vorwärts** rechnest du vom Anfang zum Ziel, zum Beispiel als Probe.\n\n**Ein Rätsel statt des Codes**\n\nEnno hat den Code seines Fahrradschlosses nicht aufgeschrieben. Auf seinem Zettel steht nur ein Rätsel: „Verdopple den Code und ziehe dann $500$ ab. Du erhältst $-26$.“\n\nEnno rechnet $-26:2=-13$ und dann $-13+500=487$.\n\n1. Zeige mit einer Probe, dass $487$ nicht der Code ist.\n2. Was hat er falsch gemacht?\n3. Finde den richtigen Code. Schreibe dabei dein Zwischenziel auf.\n4. Prüfe vorwärts."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "295f61e0-0f47-515b-be57-27170a5eee7a",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "295f61e0-0f47-515b-be57-27170a5eee7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Probe mit 487**\n2 · 487 = 974, dann 974 − 500 = 474.\nEs kommt 474 heraus und nicht −26, also ist 487 nicht der Code.\n\n**2. Fehler**\nEnno hat die richtigen Umkehraufgaben benutzt (:2 und +500), aber in der falschen Reihenfolge. Im Rätsel wird zuerst verdoppelt und dann 500 abgezogen. Rückwärts muss man das zuletzt Gemachte zuerst rückgängig machen, also erst + 500 und dann : 2.\n\n**3. Richtiger Code**\nZwischenziel ist das Doppelte des Codes, also die Zahl direkt vor dem Abziehen:\n−26 + 500 = 474\nDann das Verdoppeln rückgängig machen:\n474 : 2 = 237\nDer Code ist **237**.\n\n**4. Probe vorwärts**\n2 · 237 = 474, dann 474 − 500 = −26 ✓",
+   "coach": [
+    "Alles richtig, und du hast auch Ennos Fehler genau erklärt. **„Vorwärts- und Rückwärtsarbeiten anwenden“ ist nach meiner Einschätzung gemeistert und gespeichert.** ✓\n\n- **Probe:** Mit 487 kommt 474 statt −26 heraus. Das widerlegt Ennos Lösung eindeutig.\n- **Fehler:** Die Umkehrrechnungen waren richtig, nur ihre Reihenfolge nicht. Genau das hast du erkannt.\n- **Zwischenziel:** Du hast 474 berechnet und auch gesagt, was die Zahl bedeutet, nämlich das Doppelte des Codes.\n- **Vorwärtsprobe:** 2 · 237 − 500 = −26 bestätigt den Code.\n\nAls Nächstes kommt **„Einfache multiplikative Gleichungen in einem vorgegebenen Zahlenbereich lösen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum Rückwärtsarbeiten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "295f61e0-0f47-515b-be57-27170a5eee7a",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "295f61e0-0f47-515b-be57-27170a5eee7a",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Du hast heute zwei Lernziele geschafft, beide sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache multiplikative Gleichungen in einem vorgegebenen Zahlenbereich lösen\n\nEs geht um Zahlenrätsel, die du durch Rückwärtsrechnen knackst.\n\n**Ein Beispiel zum Einstieg:** In einer klaren Nacht wird es jede Stunde gleich viel kälter. In 4 Stunden ändert sich die Temperatur um $-12$ Grad. Für die Änderung $x$ in einer Stunde gilt also:\n\n$$4 \\cdot x = -12$$\n\n**Was denkst du:** Welche Zahl ist $x$, wie kommst du darauf, und wie kannst du prüfen, ob sie stimmt?\n\nSchreib einfach deine Idee auf, sie muss noch nicht perfekt sein. Wenn dir das neu ist, erkläre ich es dir zuerst. Und falls du an diesem Ziel schon gearbeitet hast: Welche Arten von Gleichungen hast du bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b5de0574-93ed-409c-80ee-312211420cd6"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "54148506-c23f-41b8-959b-068dd194cf15",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: x = −3, also wird es jede Stunde um 3 Grad kälter.\n\nIch habe rückwärts gerechnet: In 4·x = −12 wird x mit 4 multipliziert, also teile ich durch 4: x = −12 : 4 = −3. Das Ergebnis ist negativ, weil eine negative Zahl durch eine positive geteilt wird.\n\nProbe: 4 · (−3) = −12. Das stimmt.",
+   "coach": [
+    "Richtig, $x = -3$. Du hast passend rückwärts gerechnet, das Vorzeichen begründet und mit der Probe bestätigt: Es wird jede Stunde um 3 Grad kälter.\n\nJetzt kommen andere Arten von Gleichungen. In einem Spiel zählt jede Perle eine ganze Zahl an Punkten, auch unter $0$. **Löse die drei Gleichungen und kontrolliere jede Lösung durch Einsetzen.**\n\n| Situation | Gleichung |\n|---|---|\n| a) Fünf schwarze Perlen zählen zusammen $-40$ Punkte. Eine zählt $x$. | $5 \\cdot x = -40$ |\n| b) Eine goldene Perle zählt $x$ Punkte. Sechs Kinder teilen sich die Punkte, jedes bekommt $7$. | $x : 6 = 7$ |\n| c) Neun rote Perlen zählen zusammen $-45$ Punkte. Eine zählt $x$. | $-45 : x = 9$ |\n\nEine silberne Perle zählt $-6$ Punkte, eine weiße $0$.\n\nd) Kann man nur mit silbernen Perlen genau $-50$ Punkte sammeln? Begründe.\n\ne) Kann man nur mit weißen Perlen genau $12$ Punkte sammeln? Begründe.\n\nSchreib bei b) und c) kurz dazu, warum du so rechnest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 5 · x = −40\nx wird mit 5 multipliziert, also rechne ich rückwärts: x = −40 : 5 = **−8**\nProbe: 5 · (−8) = −40 ✓\n\n**b)** x : 6 = 7\nx wird durch 6 geteilt. Die Umkehrung davon ist mal 6: x = 7 · 6 = **42**\nProbe: 42 : 6 = 7 ✓\n\n**c)** −45 : x = 9\nHier ist x die Zahl, durch die geteilt wird. Aus −45 : x = 9 folgt 9 · x = −45, also x = −45 : 9 = **−5**. Mal 45 zu rechnen wäre hier falsch.\nProbe: −45 : (−5) = 9 ✓\n\n**d)** Nein. Gesucht wäre eine Anzahl n mit n · (−6) = −50. 8 Perlen geben −48 Punkte und 9 Perlen schon −54. Dazwischen gibt es keine ganze Anzahl, weil 50 nicht durch 6 teilbar ist.\n\n**e)** Nein. Jede weiße Perle zählt 0, und n · 0 = 0, egal wie viele Perlen ich nehme. Es kommt also nie 12 heraus.",
+   "coach": [
+    "Alles richtig. Aus meiner Sicht hast du dieses Lernziel erreicht, und es ist als gemeistert gespeichert.\n\n- **Rückwärtsrechnen:** In a) bis c) hast du jeweils die passende Umkehrung gewählt und jede Lösung mit der Probe bestätigt.\n- **x als Teiler:** Bei c) hast du erkannt, dass daraus $9 \\cdot x = -45$ wird und du deshalb teilen musst.\n- **Gibt es eine Lösung?** Bei d) hast du gezeigt, dass keine ganze Anzahl passt, und bei e), dass mal $0$ nie $12$ ergeben kann.\n\nAls Nächstes käme **„Problemstellungen mit ganzen Zahlen heuristisch lösen und Rechenwege dokumentieren“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei den Gleichungen bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "54148506-c23f-41b8-959b-068dd194cf15",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "54148506-c23f-41b8-959b-068dd194cf15",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5de0574-93ed-409c-80ee-312211420cd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5de0574-93ed-409c-80ee-312211420cd6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Problemstellungen mit ganzen Zahlen heuristisch lösen und Rechenwege dokumentieren\n\nJetzt steckt das Zahlenrätsel in einer Geschichte. Es zählt nicht nur das Ergebnis, sondern auch, wie du vorgehst und es so aufschreibst, dass andere es verstehen.\n\n**Die Kiste im Brunnen**\n\nEine Schatzkiste hängt an einem Seil in einem Brunnen. Der Rand des Brunnens hat die Höhe $0\\,\\mathrm{m}$, der Boden liegt bei $-25\\,\\mathrm{m}$. Zuerst rutscht die Kiste $5\\,\\mathrm{m}$ tiefer. Dann hebt eine Kurbel sie wieder. Jede der sechs Umdrehungen hebt sie um $2\\,\\mathrm{m}$. Jetzt hängt sie auf der Höhe $-9\\,\\mathrm{m}$.\n\n**Auf welcher Höhe hing sie am Anfang?**\n\n1. Ordne die Angaben: Was ist bekannt, was ist gesucht?\n2. Wähle eine Strategie und begründe, warum sie passt.\n3. Rechne und schreib zu jeder Rechnung, was sie bedeutet.\n4. Prüfe dein Ergebnis an der Geschichte.\n5. Bela erhält $-26\\,\\mathrm{m}$. Woran siehst du am Text, dass das nicht stimmen kann?\n\nProbier es einfach. Wenn du nicht weißt, wie du anfangen sollst, frag mich, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b5de0574-93ed-409c-80ee-312211420cd6",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5de0574-93ed-409c-80ee-312211420cd6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bekannt und gesucht**\n- Rand 0 m, Boden −25 m\n- Zuerst rutscht die Kiste 5 m tiefer.\n- Dann wird sie mit 6 Umdrehungen um je 2 m gehoben.\n- Am Ende hängt sie bei −9 m.\n- Gesucht ist die Höhe am Anfang.\n\n**2. Strategie: Rückwärtsarbeiten**\nIch kenne das Ende und alle Schritte, aber nicht den Anfang. Deshalb gehe ich vom Ende aus zurück und kehre jeden Schritt um: Aus Heben wird Senken, aus Rutschen nach unten wird Hochgehen.\n\nAnfang → (−5) → ? → (+12) → −9\n\n**3. Rechnung**\n- 6 · 2 m = 12 m: So weit hat die Kurbel die Kiste insgesamt gehoben.\n- −9 m − 12 m = −21 m: Dort hing sie nach dem Rutschen, vor dem Kurbeln.\n- −21 m + 5 m = **−16 m**: Dort hing sie am Anfang, vor dem Rutschen.\n\n**4. Probe (vorwärts)**\n−16 m − 5 m = −21 m, dann −21 m + 12 m = −9 m ✓\nAlle Höhen liegen zwischen Boden (−25 m) und Rand (0 m), das passt also zur Geschichte.\n\nAntwort: Am Anfang hing die Kiste auf der Höhe −16 m.\n\n**5. Belas Ergebnis**\nDer Boden liegt bei −25 m. −26 m wäre 1 m unter dem Boden, dort kann die Kiste nicht an ihrem Seil hängen. Ich vermute, Bela hat −9 − 12 − 5 gerechnet, also das Rutschen beim Zurückgehen nicht umgekehrt.",
+   "coach": [
+    "Sehr gut gelöst. Aus meiner Sicht hast du auch dieses Lernziel erreicht, und es ist als gemeistert gespeichert.\n\n- **Geordnet und begründet:** Du hast Bekanntes und Gesuchtes getrennt und erklärt, warum Rückwärtsarbeiten passt.\n- **Nachvollziehbar gerechnet:** Du hast jeden Schritt richtig umgekehrt und zu jeder Rechnung ihre Bedeutung geschrieben.\n- **Geprüft:** Deine Vorwärtsprobe stimmt, und $-26\\,\\mathrm{m}$ läge tatsächlich unter dem Brunnenboden. Auch deine Vermutung zu Belas Fehler passt, denn $-9 - 12 - 5 = -26$.\n\nAls Nächstes käme die Prüfungsaufgabe **„Punkte hinter dem Sternentor“** mit 12 Punkten. Sie läuft wie eine Klassenarbeit: Du bearbeitest alles allein und gibst einmal komplett ab, Tipps gibt es erst nach der Bewertung.\n\nMöchtest du damit starten, oder hast du vorher noch Fragen zum Bisherigen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b5de0574-93ed-409c-80ee-312211420cd6",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b5de0574-93ed-409c-80ee-312211420cd6",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punkte hinter dem Sternentor\n\nMaximal **12 Punkte**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\nIn einem Computerspiel fliegst du durch Sternentore, und jedes Tor verändert deine Punkte. Das grüne Tor zieht zuerst $10$ ab und multipliziert das Ergebnis dann mit $-4$. Punkte sind immer ganze Zahlen, auch unter $0$.\n\n**A.** Hinter dem grünen Tor hast du $60$ Punkte. Wie viele waren es davor? Rechne rückwärts und zeige deinen Weg. Schreibe zu deiner Zwischenzahl, was sie bedeutet.\n\n**B.** Eine Punktzahl kommt aus dem grünen Tor genauso heraus, wie sie hineingeht. Finde sie und zeige deinen Weg. Begründe, warum deine Strategie zu dieser Frage passt. Stichworte genügen.\n\n**C.** Das rote Tor teilt $-48$ durch deine Punkte und zeigt das Ergebnis an. Juna sagt: „Teilen mache ich mit Malnehmen rückgängig. Bei der Anzeige $6$ hatte ich $-48 \\cdot 6 = -288$ Punkte, bei der Anzeige $0$ hatte ich $0$ Punkte.“ Stimmt das? Finde zu jeder Anzeige eine passende Punktzahl, oder begründe, warum es keine gibt. Mache bei einer gefundenen Zahl die Probe.\n\n**D.** In der nächsten Runde triffst du Sterne und Schwarze Löcher. Jeder Stern bringt $5$ Punkte, jedes Schwarze Loch $-3$ Punkte. Du beginnst mit $0$ Punkten und hast nach genau zehn Treffern $-14$. Wie viele Sterne waren dabei? Schreibe deinen Weg so auf, dass ihn jemand nachrechnen kann. Prüfe am Text, ob alles passt.\n\n---\n\nDu kannst alles als Text abgeben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Rückwärts rechnen**\n\nDas grüne Tor rechnet: erst −10, dann · (−4). Ich kehre das in umgekehrter Reihenfolge um: erst : (−4), dann +10.\n\n- 60 : (−4) = −15. Das ist die Zwischenzahl, also der Punktestand nach dem Abziehen der 10 und vor dem Malnehmen.\n- −15 + 10 = −5\n\n**Vorher waren es −5 Punkte.**\nProbe: (−5 − 10) · (−4) = (−15) · (−4) = 60 ✓\n\n**B. Gleiche Zahl hinein und heraus**\n\nStrategie: systematisches Probieren mit einer Tabelle.\nWarum: Rückwärtsrechnen geht hier nicht direkt, weil ich die Endzahl nicht kenne. Ich weiß nur, dass sie gleich der Anfangszahl ist.\n\n| hinein | Rechnung | heraus |\n|---|---|---|\n| 0 | (−10) · (−4) | 40 (zu groß) |\n| 10 | 0 · (−4) | 0 (zu klein) |\n| 5 | (−5) · (−4) | 20 (zu groß) |\n| 8 | (−2) · (−4) | 8 ✓ |\n\n**Die Punktzahl ist 8.**\nEs gibt auch keine andere: Wenn ich 1 mehr hineinstecke, kommen 4 weniger heraus. Der Unterschied „heraus minus hinein“ sinkt also jedes Mal um 5 und ist nur an einer Stelle 0.\n\n**C. Rotes Tor**\n\nDas Tor rechnet −48 : x. Juna hat nicht recht, denn x ist hier die Zahl, **durch** die geteilt wird.\n\n- **Anzeige 6:** −48 : x = 6, also 6 · x = −48 und x = −48 : 6 = **−8**.\n  Probe: −48 : (−8) = 6 ✓\n  Junas −288 passt nicht, weil −48 : (−288) kleiner als 1 ist und nicht 6.\n- **Anzeige 0:** −48 : x = 0 würde bedeuten 0 · x = −48. Mal 0 ergibt aber immer 0 und nie −48. **Es gibt keine passende Punktzahl.** Junas 0 Punkte gehen auch nicht, weil man nicht durch 0 teilen darf.\n\n**D. Sterne und Schwarze Löcher**\n\nBekannt: 10 Treffer, Stern +5, Loch −3, am Ende −14. Gesucht: Anzahl der Sterne.\n\nStrategie: Ich nehme erst an, alle Treffer waren Löcher, und tausche dann aus.\n- 10 · (−3) = −30: Punktestand bei 10 Löchern.\n- Tausche ich ein Loch gegen einen Stern, kommen 3 + 5 = 8 Punkte dazu.\n- −14 − (−30) = 16: So viele Punkte fehlen noch.\n- 16 : 8 = 2: So oft muss ich tauschen.\n\n**Es waren 2 Sterne** (und 8 Schwarze Löcher).\nProbe am Text: 2 + 8 = 10 Treffer ✓, und 2 · 5 + 8 · (−3) = 10 − 24 = −14 ✓. Beide Anzahlen sind ganze Zahlen und nicht negativ.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfungsaufgabe „Punkte hinter dem Sternentor“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| A | 3 / 3 | Schritte in umgekehrter Reihenfolge rückgängig gemacht, $-5$ gefunden und die Zwischenzahl $-15$ gedeutet |\n| B | 3 / 3 | $8$ gefunden, das Probieren passend begründet und in einer Tabelle gezeigt |\n| C | 3 / 3 | $-8$ mit Probe gefunden und begründet, warum es zur Anzeige $0$ keine Punktzahl gibt |\n| D | 3 / 3 | $2$ Sterne, gut nachrechenbar, am Text geprüft |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Dort werden $5$, $6$, $7$ und $8$ der Reihe nach getestet. Dein Weg geht einen Schritt weiter, weil du auch begründet hast, dass $8$ die **einzige** Lösung ist.\n- **D:** Die Musterlösung probiert geordnet mit $0$, $1$ und $2$ Sternen. Dein Tauschverfahren wird dort als schnellerer Weg genannt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Aufgabe 5 (Jahrgangsstufe 5, 6 BE)“**. Möchtest du damit weitermachen, oder hast du noch Fragen zum Sternentor?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+      "expectedStateVersion": 58,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c850f270-753b-5ad5-8039-3eb0952a99e8",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 11.6
+   }
+  }
+ ]
+}

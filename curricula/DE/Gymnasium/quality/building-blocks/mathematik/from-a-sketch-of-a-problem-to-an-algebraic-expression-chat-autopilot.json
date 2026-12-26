@@ -1,0 +1,1462 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "edea0111-bcdd-5759-9c50-bd4c39279306",
+ "label": "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+ "title": "Von der Sachskizze zum Term mit Variablen",
+ "taskId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+ "contentSha256": "sha256:827cbdceac947235d96877d29e1f398df908fbc08e9bb38606488cd06eb4cf9e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "choosing-the-base-value-for-a-percentage",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 226,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/autopilot/walk-autopilot-transcript-226.json",
+   "finalSha256": "sha256:373332ee6fb6df80a0707c01ebacdd44ff75334c8fc9e29435c87c9c5324ed41",
+   "sha256": "sha256:ed19746c4da47ac791b97ea7f35b8fd4753009593dcc55d8a53a9501f94b24bd",
+   "bytes": 652838,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 105,
+   "firstGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+   "chosenBy": "backend",
+   "startedInTurn": 106
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+     "completed": true,
+     "turn": 109,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+     "completed": true,
+     "turn": 112,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+     "completed": true,
+     "turn": 114,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+     "completed": true,
+     "turn": 119,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+     "completed": true,
+     "turn": 122,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+     "completed": true,
+     "turn": 124,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+     "completed": true,
+     "turn": 126,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 115,
+   "conversation": 17,
+   "stoppedAtGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 116,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6c27a30b4f27ae0f75467b6adcaa910923246bb0fb4a2bcec17c8e6dcb07f2c",
+    "rubricRevision": "sha256:426ba234df90144b324d761bd3b62d135473d57ed592be9b757172f0219f1449",
+    "fingerprint": "sha256:fdac89e3baf35a5d09a5be622b7ae2182cc761904e61ae70502c50bc79bedaa5",
+    "passedAt": "2026-12-26T01:06:26.004669Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 127,
+   "taskCoverage": 1,
+   "handedInTurn": 128,
+   "evaluatedInTurn": 128,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 128,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 128,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6c27a30b4f27ae0f75467b6adcaa910923246bb0fb4a2bcec17c8e6dcb07f2c",
+    "rubricRevision": "sha256:426ba234df90144b324d761bd3b62d135473d57ed592be9b757172f0219f1449",
+    "fingerprint": "sha256:fdac89e3baf35a5d09a5be622b7ae2182cc761904e61ae70502c50bc79bedaa5",
+    "passedAt": "2026-12-26T01:06:26.004669Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+   "toTitle": "Terme im Bereich rationaler Zahlen äquivalent umformen",
+   "to": {
+    "block": "rewriting-sums-and-products-in-equivalent-forms",
+    "unitId": "fd5e24fe-6c49-52dd-b399-590287b20b73"
+   },
+   "turn": 128,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 106,
+   "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 109,
+   "goalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 112,
+   "goalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 114,
+   "goalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 119,
+   "goalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 122,
+   "goalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 124,
+   "goalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 126,
+   "goalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 128,
+   "goalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:02:19.732Z",
+   "endedAt": "2026-12-26T01:04:17.170Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:04:17.672Z",
+   "endedAt": "2026-12-26T01:06:30.435Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5bba4ec2-3781-4624-8b62-e24b38f7f76e": "Variablen in Sachsituationen einführen und deuten",
+  "8d126397-a8b0-528c-8986-614d56fa0749": "Sachskizze mit Variablen erstellen",
+  "f08d06dc-139d-5fd2-892c-8cc919b1e4fc": "Terme mit Variablen lesen und deuten",
+  "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee": "Variablen in Termen, Gleichungen und Formeln verwenden und deuten",
+  "a6469c01-6ca3-5eb2-a82c-94f3d0560b32": "Termwerte durch Einsetzen berechnen",
+  "fd860da9-73ba-47cd-a1a8-452424915a80": "Sachsituationen in Terme mit Variablen übersetzen",
+  "7e1b43e2-40f9-5751-9735-d97763eb4ea2": "Variablen und Annahmen festlegen",
+  "be85d5b8-418a-52ac-9886-6abfaea7362e": "Ein Auslauf für Hühner und Enten",
+  "2c4830e6-a8d5-48d0-9202-3b7d18a419c2": "Terme im Bereich rationaler Zahlen äquivalent umformen",
+  "bb736def-061a-5371-b5c9-cc695f85cd3a": "Aufgabe 6 (Jahrgangsstufe 7, 4 BE)",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.7833,
+  "learnerUsd": 0.1402,
+  "totalUsd": 0.9235
+ },
+ "startedAt": "2026-12-26T01:02:19.732Z",
+ "finishedAt": "2026-12-26T01:06:30.435Z",
+ "transcript": [
+  {
+   "index": 105,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgabe 6 (Jahrgangsstufe 7, 4 BE)\n\nDas ist eine Prüfungsaufgabe, du bearbeitest sie also wie in einer Klassenarbeit allein. Maximal erreichbar sind **4 BE**.\n\n---\n\n**Aufgabe**\n\nDie Klasse legt 350 € für ein Jahr zu 2 % Zinsen an. Danach gibt es auf eine Materialrechnung von 240 € einen Rabatt von 15 %.\n\n1. Berechne den Zins und den neuen Kontostand. (2 BE)\n2. Berechne den Rabatt und den Endpreis der Materialrechnung. (2 BE)\n\n---\n\nSchick mir deine Lösung zu beiden Teilen **zusammen in einer Abgabe**, getippt oder als gut lesbares Foto. Danach bewerte ich sie und wir besprechen sie."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5bba4ec2-3781-4624-8b62-e24b38f7f76e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Aufgabe 6\n\n**1. Zins und neuer Kontostand**\n\nZins: 2 % von 350 € = 350 € · 0,02 = **7 €**\n\nNeuer Kontostand: 350 € + 7 € = **357 €**\n\n**2. Rabatt und Endpreis**\n\nRabatt: 15 % von 240 € = 240 € · 0,15 = **36 €**\n(10 % sind 24 €, 5 % sind 12 €, zusammen 36 €)\n\nEndpreis: 240 € − 36 € = **204 €**\n\nProbe: 240 € · 0,85 = 204 € ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 4 von 4 BE.** Die Aufgabe gilt damit nach meiner Bewertung als gemeistert und ist gespeichert.\n\nBewertet wird das Anwenden von Zins- und Prozentrechnung in einer Finanzsituation aus dem Alltag:\n\n| Teil | Deine Lösung | Bewertung |\n|---|---|---|\n| 1. Zins und Kontostand (2 BE) | 350 € · 0,02 = 7 €, neuer Stand 357 € | richtig und vollständig |\n| 2. Rabatt und Endpreis (2 BE) | 240 € · 0,15 = 36 €, Endpreis 204 € | richtig und vollständig |\n\nDeine Ergebnisse stimmen mit der Musterlösung überein. Dazu hast du zweimal selbst kontrolliert: den Rabatt über 10 % + 5 % und den Endpreis über den Faktor 0,85. Mit diesem Faktor kannst du den Endpreis auch direkt in einem Schritt berechnen.\n\nAls Nächstes käme **„Variablen in Sachsituationen einführen und deuten“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+      "expectedStateVersion": 60,
+      "earnedPoints": 4,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Variablen in Sachsituationen einführen und deuten\n\nEs geht darum, wie man eine Situation so aufschreibt, dass die Rechnung für **jede beliebige Anzahl** passt.\n\n**Ein Beispiel**\n\nEin Lieferdienst fährt Getränkekisten aus, jede wiegt 14 kg. Wie schwer die Ladung ist, hängt davon ab, wie viele Kisten im Wagen stehen. Für Zahlen, die noch offen sind, schreiben wir Buchstaben, sogenannte **Variablen**:\n\n- **k** ist die Anzahl der Kisten.\n- **M** ist die Masse der Ladung in Kilogramm.\n\n**Die Abhängigkeit**\n\n- In Worten: Die Masse in Kilogramm ist immer 14-mal so groß wie die Anzahl der Kisten.\n- Als Gleichung: **M = 14 · k**\n- Bei 5 Kisten: M = 14 · 5 = 70, die Ladung wiegt also 70 kg.\n\n**Wichtig:** k steht nicht für „Kiste“, sondern für eine **Zahl**, nämlich *wie viele* Kisten es sind.\n\n**Jetzt du**\n\nIn jeder Kiste stehen 12 Flaschen. Lege fest, wofür deine Buchstaben stehen, und beschreibe in Worten und mit einer Gleichung, wie die Gesamtzahl der Flaschen von der Anzahl der Kisten abhängt.\n\nProbier es einfach aus. Wenn dir etwas unklar ist, frag vorher nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich lege zuerst die Buchstaben fest:\n\n- **k** = Anzahl der Kisten\n- **F** = Gesamtzahl der Flaschen\n\n**In Worten:** Die Gesamtzahl der Flaschen ist immer 12-mal so groß wie die Anzahl der Kisten.\n\n**Als Gleichung:** F = 12 · k\n\n**Probe:** Bei 3 Kisten ist F = 12 · 3 = 36. Nachgezählt: 12 + 12 + 12 = 36 ✓",
+   "coach": [
+    "**Alles richtig.** Du hast beide Buchstaben als Anzahlen festgelegt, die Abhängigkeit in Worten und als Gleichung beschrieben und sie mit 3 Kisten geprüft.\n\nDiese Aufgabe war noch sehr nah am Kistenbeispiel. Deshalb kommt jetzt eine neue Situation, diesmal mit einer Maßeinheit und einem Fehler, den du aufspüren sollst.\n\n**Popcorn in Tüten**\n\nIm Zirkus füllt eine Maschine Popcorn ab, in jede Tüte 80 g. Wie viel Popcorn gebraucht wird, hängt davon ab, wie viele Tüten gefüllt werden.\n\n1. Lege zwei Variablen fest und schreibe zu jeder einen genauen Satz.\n2. Beschreibe die Abhängigkeit in Worten und mit einer Gleichung.\n3. Lotte notiert: „t heißt Tüte, P heißt Popcorn. Eine Tüte sind 80 Gramm Popcorn, also t = 80 · P.“ Prüfe ihre Gleichung mit drei Tüten und erkläre den Fehler."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Variablen**\n\n- **t** ist die Anzahl der Tüten, die gefüllt werden.\n- **P** ist die Masse des Popcorns in Gramm, das man dafür insgesamt braucht.\n\n**2. Abhängigkeit**\n\nIn Worten: Die Popcornmasse in Gramm ist immer 80-mal so groß wie die Anzahl der Tüten.\n\nAls Gleichung: **P = 80 · t**\n\n**3. Lottes Gleichung prüfen**\n\nBei drei Tüten braucht man 80 g + 80 g + 80 g = 240 g. Also muss t = 3 und P = 240 sein.\n\nIn Lottes Gleichung t = 80 · P eingesetzt: 3 = 80 · 240 = 19 200. Das stimmt nicht.\n\nIhr Fehler: Sie benutzt t und P wie Abkürzungen für die Wörter „Tüte“ und „Popcorn“ und schreibt den Satz „Eine Tüte sind 80 g Popcorn“ einfach der Reihe nach ab. Die Buchstaben müssen aber für Zahlen stehen, nämlich für die Anzahl der Tüten und die Gramm Popcorn. Weil es viel mehr Gramm als Tüten sind, muss man die **Anzahl der Tüten** mit 80 multiplizieren.\n\nProbe mit meiner Gleichung: P = 80 · 3 = 240 ✓",
+   "coach": [
+    "**Sehr gut gelöst, dieses Lernziel ist nach meiner Bewertung gemeistert und gespeichert.**\n\n- **Variablen:** Du hast genau gesagt, wofür t und P stehen, bei der Masse auch die Einheit Gramm.\n- **Abhängigkeit:** Deine Beschreibung in Worten passt zu P = 80 · t.\n- **Fehleranalyse:** Du hast Lottes Gleichung mit drei Tüten widerlegt (3 ist nicht 19 200) und den Grund erklärt: Ein Buchstabe steht für eine Zahl und ist keine Abkürzung für ein Wort.\n\nAls Nächstes käme **„Sachskizze mit Variablen erstellen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sachskizze mit Variablen erstellen\n\nWenn noch keine Zahlen bekannt sind, hilft eine **Sachskizze**: eine einfache Zeichnung, die nur das zeigt, was für die Frage wichtig ist. Sie muss nicht maßstabsgetreu sein.\n\n**Beispiel:** Um ein rechteckiges Blumenbeet führt ein Weg, der überall gleich breit ist.\n\n- Man zeichnet ein Rechteck für das Beet und außen herum ein größeres.\n- **a** ist die Länge der langen Beetseite, **b** die Länge der kurzen Beetseite und **w** die Breite des Weges, alles in Metern.\n\nZwei Regeln sind wichtig:\n\n- **Gleiche Länge, gleicher Name:** Der Weg heißt überall w.\n- **Ein Name, eine Bedeutung:** Die lange Außenseite darf nicht auch a heißen. Sie besteht aus Weg, Beet und Weg, also **w + a + w**.\n\n**Jetzt du: Ein Sandkasten in der Ecke**\n\nEin rechteckiger Rasen bekommt in einer Ecke einen rechteckigen Sandkasten. Zwei Seiten des Sandkastens liegen genau am Rand des Rasens. Alle Längen sind noch offen.\n\n1. Zeichne eine Sachskizze und lege vier Variablen fest.\n2. Der Rest des Rasens hat sechs Seiten. Gehe einmal außen herum und schreibe auf, welche Länge an jeder Seite steht. Benutze dabei nur deine vier Variablen.\n\nAm besten schickst du mir ein Foto deiner Skizze und dazu deine Variablen und die sechs Längen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Skizze** (auf Kästchenpapier, nicht maßstabsgetreu)\n\nIch habe ein großes Rechteck für den Rasen gezeichnet, die lange Seite waagerecht. Unten links in der Ecke liegt ein kleines Rechteck für den Sandkasten. Seine linke und seine untere Seite liegen auf dem Rand des Rasens.\n\nDie Eckpunkte vom Rest des Rasens habe ich A bis F genannt:\n\n```\nE ------------------------------- D\n|                                 |\n|                                 |\nF --------- G                     |\n| Sandkasten|                     |\n+ --------- A ------------------- C\n```\n\nG ist die Ecke des Sandkastens, die mitten im Rasen liegt. A liegt unten, wo der Sandkasten am unteren Rand aufhört. Die linke untere Ecke (+) gehört nicht mehr zum Rest. Mir fehlt also kein B, ich nenne die sechs Ecken einfach A, C, D, E, F, G.\n\n**Variablen** (alle Längen in Metern)\n\n- **a** = Länge der langen Rasenseite\n- **b** = Länge der kurzen Rasenseite\n- **c** = Länge der Sandkastenseite, die am unteren Rand liegt\n- **d** = Länge der Sandkastenseite, die am linken Rand liegt\n\n**Die sechs Seiten, einmal außen herum**\n\n1. AC (unten): **a − c**\n2. CD (rechts): **b**\n3. DE (oben): **a**\n4. EF (links): **b − d**\n5. FG (obere Sandkastenseite): **c**\n6. GA (rechte Sandkastenseite): **d**\n\n**Kontrolle:** Waagerecht ergeben unten und die Sandkastenseite (a − c) + c = a, so lang wie oben. Senkrecht ergeben (b − d) + d = b, so lang wie rechts. ✓",
+   "coach": [
+    "**Alles richtig.** Deine vier Variablen sind eindeutig, alle sechs Seiten stimmen, und mit den beiden Kontrollen hast du gezeigt, dass die Längen zusammenpassen.\n\nZu diesem Lernziel gehört noch eine zweite Darstellung. Bei Preisen oder Zeiten passt oft ein **Streifendiagramm** besser als eine Skizze: Jeder Betrag bekommt einen Streifen, und alle Streifen liegen in einer Reihe.\n\n**Jetzt du: Ein Ausflug in den Zoo**\n\nEine Familie kauft 2 Erwachsenenkarten und 3 Kinderkarten. Dazu kommt ein Lageplan für 80 Cent. Die Kartenpreise sind noch unbekannt, gerechnet werden soll in Euro.\n\n1. Lege die Variablen fest.\n2. Zeichne ein Streifendiagramm für den gesamten Betrag und beschrifte jeden Streifen. Eine Textzeichnung wie eben reicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Variablen**\n\n- **e** = Preis einer Erwachsenenkarte in Euro\n- **k** = Preis einer Kinderkarte in Euro\n\nDer Lageplan braucht keine Variable, weil sein Preis bekannt ist: 80 Cent = **0,80 €**.\n\n**2. Streifendiagramm**\n\n```\n|      e      |      e      |    k    |    k    |    k    | 0,80 |\n|<--- 2 Erwachsenenkarten ->|<----- 3 Kinderkarten ------->| Plan |\n|<------------------- gesamter Betrag G in Euro ------------------>|\n```\n\nDie beiden e-Streifen sind gleich lang und die drei k-Streifen auch, weil gleiche Karten gleich viel kosten. Die e-Streifen habe ich länger gezeichnet, weil ich annehme, dass Erwachsene mehr bezahlen. Die Längen sind nicht maßstabsgetreu.\n\nAus dem Diagramm lese ich ab: **G = 2 · e + 3 · k + 0,80**\n\n**Probe** mit ausgedachten Preisen, e = 10 und k = 6: G = 20 + 18 + 0,80 = 38,80 €. Einzeln addiert: 10 + 10 + 6 + 6 + 6 + 0,80 = 38,80 € ✓",
+   "coach": [
+    "**Stark gelöst, dieses Lernziel ist nach meiner Bewertung gemeistert und gespeichert.**\n\n- **Sachskizze:** Beim Sandkasten hast du vier eindeutige Variablen festgelegt und allen sechs Seiten die richtige Länge zugeordnet.\n- **Streifendiagramm:** Gleiche Preise haben denselben Namen und gleich lange Streifen. Die 80 Cent hast du richtig in 0,80 € umgerechnet.\n- **Kontrolle:** Deine Probe mit ausgedachten Preisen bestätigt G = 2 · e + 3 · k + 0,80.\n\nAls Nächstes käme **„Terme mit Variablen lesen und deuten“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d126397-a8b0-528c-8986-614d56fa0749",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Terme mit Variablen lesen und deuten\n\nJetzt geht es andersherum: Der Term ist schon da, und du liest heraus, **was er erzählt**.\n\n**Beispiel:** Aus Streichhölzern entstehen Sechsecke in einer Reihe, wobei sich Nachbarn eine Seite teilen. Für n Sechsecke braucht man **5n + 1** Hölzer.\n\n- **5n** bedeutet 5 · n.\n- **Aufbau:** Zuletzt wird addiert, der Term ist also eine **Summe**.\n- **n** ist die **Variable**: die Anzahl der Sechsecke.\n- **5** ist der **Koeffizient** (die Zahl vor der Variablen): fünf neue Hölzer je Sechseck.\n- **1** ist die **Konstante** (der Teil ohne Variable): das erste Holz ganz links.\n\nBei einer Klammer wie **5(n + 1)** wird dagegen zuletzt multipliziert, der Term ist ein **Produkt**. Frag dich bei jeder Zahl: **Was zählt sie?**\n\n**Jetzt du: Fehlende Brötchen**\n\nEin Lieferdienst bringt Brötchen in Tüten. In jede Tüte gehören 6 Brötchen, und n ist die Anzahl der bestellten Tüten. An zwei Tagen fehlte etwas:\n\n- Am Montag kamen **6n − 2** Brötchen an.\n- Am Dienstag kamen **6(n − 2)** Brötchen an.\n\n1. Welche Rechnung kommt in jedem Term zuletzt, und wie heißt der Term deshalb?\n2. Benenne die Bestandteile. Was bedeutet der Koeffizient 6?\n3. Was ist an jedem der beiden Tage passiert, und was zählt jeweils die 2?\n4. Prüfe deine Deutung mit n = 5."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Rechnung kommt zuletzt?**\n\n- **6n − 2:** Zuerst rechnet man 6 · n, zuletzt wird 2 abgezogen. Der Term ist also eine **Differenz**.\n- **6(n − 2):** Zuerst rechnet man die Klammer n − 2, zuletzt wird mit 6 multipliziert. Der Term ist also ein **Produkt**.\n\n**2. Bestandteile**\n\n- **n** ist in beiden Termen die Variable: die Anzahl der bestellten Tüten.\n- **6** ist in 6n − 2 der Koeffizient von n. In 6(n − 2) ist die 6 ein Faktor vor der Klammer. Sie bedeutet beide Male: **6 Brötchen pro Tüte**.\n- **2** ist in beiden Termen eine Zahl ohne Variable, also eine Konstante. In 6(n − 2) steht sie in der Klammer.\n\n**3. Was ist passiert?**\n\n- **Montag:** Die 2 zählt **Brötchen**. Alle n Tüten sollten kommen, aber am Ende fehlten 2 Brötchen.\n- **Dienstag:** Die 2 zählt **Tüten**. Es fehlten 2 ganze Tüten, also 2 · 6 = 12 Brötchen.\n\n**4. Prüfung mit n = 5**\n\nBestellt waren 6 · 5 = 30 Brötchen.\n\n- Montag: 6 · 5 − 2 = 28, es fehlen 30 − 28 = **2 Brötchen** ✓\n- Dienstag: 6 · (5 − 2) = 6 · 3 = 18, es kamen nur 3 statt 5 Tüten, es fehlen 30 − 18 = **12 Brötchen** ✓",
+   "coach": [
+    "**Ausgezeichnet, dieses Lernziel ist nach meiner Bewertung gemeistert und gespeichert.**\n\n- **Aufbau:** Du hast die Differenz 6n − 2 und das Produkt 6(n − 2) an der letzten Rechnung erkannt.\n- **Bestandteile:** Du hast Variable, Koeffizient, Faktor und Konstante passend benannt und die 6 als Brötchen pro Tüte gedeutet.\n- **Bedeutung:** Du hast klar unterschieden, dass die 2 am Montag einzelne Brötchen zählt und am Dienstag ganze Tüten, und das mit n = 5 belegt.\n\nJetzt ist in dieser Einheit **1 Lernkarte fällig**. Wollen wir zuerst die Karte üben und danach mit **„Variablen in Termen, Gleichungen und Formeln verwenden und deuten“** weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine bestandenen Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zuerst ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Karten-Ansicht und schreib mir danach „weiter“, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fd860da9-73ba-47cd-a1a8-452424915a80"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 64,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Variablen in Termen, Gleichungen und Formeln verwenden und deuten\n\nDu bist in der Einheit „Von der Sachskizze zum Term mit Variablen“. Heute geht es darum, dass ein Buchstabe je nach Situation verschiedene Rollen haben kann.\n\nEin Zirkus zieht von Stadt zu Stadt. Was eine Gruppe bezahlt, berechnet er so:\n\n$$K = p \\cdot n + 4$$\n\n- $K$: Gesamtpreis in Euro\n- $p$: Preis einer Karte in Euro, den der Zirkus für jede Stadt neu festlegt\n- $n$: Anzahl der Karten\n- $4$: Parkgebühr in Euro\n\nIn der ersten Stadt kostet eine Karte $9$ Euro. Dort gibt es zwei Situationen:\n\n1. Am Kassenhäuschen hängt eine Preisliste für Gruppen verschiedener Größe: $9n + 4$.\n2. Eine Gruppe hat $67$ Euro bezahlt: $9n + 4 = 67$.\n\n**Was meinst du: Worin unterscheidet sich die Rolle von $n$ in den beiden Situationen? Und was ist am Buchstaben $p$ anders als an $n$?**\n\nSchreib einfach deine erste Idee in eigenen Worten, Fachbegriffe brauchst du noch nicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fd860da9-73ba-47cd-a1a8-452424915a80"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei der Preisliste 9n + 4 kann n verschiedene Zahlen sein, je nachdem, wie groß die Gruppe ist. Bei 9n + 4 = 67 ist n eine ganz bestimmte Zahl, die man noch nicht kennt und ausrechnen kann (9n = 63, also n = 7). p ist dagegen für eine Stadt fest vorgegeben, hier 9, und ändert sich erst in der nächsten Stadt.",
+   "coach": [
+    "Das ist eine sehr gute erste Idee: Du hast alle drei Rollen richtig auseinandergehalten, und $n = 7$ stimmt. Dafür gibt es diese Fachbegriffe:\n\n- **Veränderliche:** Der Buchstabe darf verschiedene Werte annehmen, wie $n$ in der Preisliste.\n- **Unbekannte:** Es wird eine bestimmte Zahl gesucht, wie $n$ in $9n + 4 = 67$.\n- **Parameter:** Der Wert ist für einen Fall fest, kann aber von Fall zu Fall anders sein, wie $p$ von Stadt zu Stadt.\n\nProbier das jetzt an einer neuen Situation aus.\n\n**Was kostet der Zaun?**\n\nMehrere Firmen bauen Zäune und rechnen mit der Formel $K = 25x + a$. Dabei ist $K$ der Preis in Euro und $x$ die Länge des Zauns in Metern. $a$ ist der Preis für die Anfahrt in Euro. Ihn legt jede Firma selbst fest.\n\n1. Eine Firma verlangt $a = 40$. Frau Kaya vergleicht, was bei ihr verschieden lange Zäune kosten.\n2. Herr Brandt hat dieser Firma $290$ Euro bezahlt. Er hat vergessen, wie lang sein Zaun ist.\n\n- Welche Rolle hat $x$ in jeder der beiden Situationen, und warum?\n- Warum ist $a$ hier ein Parameter?\n- Wie lang ist der Zaun von Herrn Brandt? Schreib auch die Gleichung auf, mit der du rechnest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rolle von x**\n1. Beim Vergleichen ist x eine **Veränderliche**: Frau Kaya kann verschiedene Längen einsetzen und bekommt jeweils einen anderen Preis, mit dem Term 25x + 40. Zum Beispiel kosten 4 m dann 140 € und 8 m kosten 240 €.\n2. Bei Herrn Brandt ist x eine **Unbekannte**: Sein Zaun hat eine ganz bestimmte Länge, die wir nur noch nicht kennen und aus dem Preis ausrechnen.\n\n**Warum a ein Parameter ist**\nBei einer Firma ist a fest (hier 40 €) und bleibt gleich, egal wie lang der Zaun ist. Bei einer anderen Firma kann a aber anders sein.\n\n**Länge von Herrn Brandts Zaun**\n25x + 40 = 290 | −40\n25x = 250 | :25\nx = 10\n\nProbe: 25 · 10 + 40 = 290 ✓\n\nDer Zaun ist also 10 m lang.",
+   "coach": [
+    "Richtig, alles passt! 🎉 Du hast $x$ einmal als **Veränderliche** und einmal als **Unbekannte** erkannt und beides an der Situation begründet. Du hast erklärt, warum $a$ ein **Parameter** ist, und Herrn Brandts Zaunlänge mit Gleichung und Probe richtig berechnet: $10$ m.\n\nDamit ist das Lernziel **„Variablen in Termen, Gleichungen und Formeln verwenden und deuten“** gemeistert und gespeichert.\n\nAls Nächstes kommt **„Termwerte durch Einsetzen berechnen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Variablen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Termwerte durch Einsetzen berechnen\n\nEben hast du $x = 4$ und $x = 8$ in $25x + 40$ eingesetzt. Jetzt kommen auch negative Zahlen dazu.\n\nEine Kurierin bekommt pro Lieferung $20 - 3v$ Punkte, wobei $v$ ihre Verspätung in Minuten ist. Kommt sie $4$ Minuten **zu früh**, ist $v = -4$:\n\n$$20 - 3 \\cdot (-4) = 20 - (-12) = 32$$\n\nDabei sind drei Dinge wichtig:\n- Der **Malpunkt**, der in $3v$ nicht geschrieben wird, taucht beim Einsetzen wieder auf.\n- Eine **negative Zahl** kommt in Klammern.\n- Das Ergebnis heißt **Termwert**.\n\n**Heizen im Zirkuszelt**\n\nEin Zirkuszelt wird für jede Vorstellung geheizt. Das kostet ungefähr $90 - 4{,}5a$ Euro. Dabei ist $a$ die Außentemperatur in Grad Celsius. Der Term gilt von $-15$ bis $15$ Grad.\n\n1. Berechne die Kosten bei $8$ Grad und bei $-6$ Grad. Schreibe in jede Zeile den ganzen Term.\n2. Malte rechnet bei $-6$ Grad so: $90 - 4{,}5 - 6 = 79{,}5$. Was hat er falsch gemacht? Woran erkennst du an der Situation, dass sein Ergebnis nicht stimmen kann?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kosten berechnen**\n\nBei 8 Grad:\n90 − 4,5 · 8 = 90 − 36 = 54, also 54 €\n\nBei −6 Grad:\n90 − 4,5 · (−6) = 90 − (−27) = 90 + 27 = 117, also 117 €\n\n**2. Maltes Fehler**\n\nEr hat den Malpunkt und die Klammer weggelassen. Aus 4,5 · (−6) ist bei ihm \"4,5 − 6\" geworden, also zwei einzelne Abzüge statt eines Produkts.\n\nAn der Situation merkt man es so: Bei 0 Grad kostet das Heizen 90 − 4,5 · 0 = 90 €. Bei −6 Grad ist es kälter als bei 0 Grad, also muss das Heizen **mehr** als 90 € kosten. Maltes 79,50 € sind aber weniger. Meine 117 € passen dazu.",
+   "coach": [
+    "Alles richtig: $54$ € und $117$ €. Du hast die negative Zahl in Klammern eingesetzt, Maltes Fehler gefunden und mit dem Vergleich bei $0$ Grad sehr gut begründet, warum sein Ergebnis nicht stimmen kann. 👍\n\nEine Sache fehlt noch: Terme mit **zwei Variablen**, bei denen eine **mehrmals vorkommt**.\n\nBerechne den Termwert von\n\n$$4a - 3b + a \\cdot b$$\n\nfür $a = -2$ und $b = 5$. Schreib auch hier in jede Zeile den ganzen Term."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 4
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "4a − 3b + a · b mit a = −2 und b = 5:\n\n4 · (−2) − 3 · 5 + (−2) · 5\n= −8 − 15 + (−10)\n= −8 − 15 − 10\n= −33\n\nDer Termwert ist −33. Ich habe zur Probe die Teile einzeln geprüft: 4a = −8, 3b = 15 und a · b = −10, also −8 − 15 − 10 = −33.",
+   "coach": [
+    "Richtig, der Termwert ist $-33$. 🎉 Du hast für $a$ an beiden Stellen dieselbe Zahl eingesetzt, $b$ seinen eigenen Wert gegeben und die negativen Zahlen sauber in Klammern geschrieben.\n\nDamit ist **„Termwerte durch Einsetzen berechnen“** gemeistert und gespeichert.\n\nAls Nächstes kommt **„Sachsituationen in Terme mit Variablen übersetzen“**, also der umgekehrte Weg: Du stellst den Term selbst auf. Wollen wir damit weitermachen, oder hast du noch eine Frage zum Einsetzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sachsituationen in Terme mit Variablen übersetzen\n\nBisher war der Term vorgegeben, jetzt stellst du ihn selbst auf. Dabei hilft dieses Vorgehen:\n\n1. **Mit einer Beispielzahl anfangen** und die Rechnung aufschreiben, ohne sie auszurechnen.\n2. Schauen, **welche Zahlen gleich bleiben** und welche sich mit der Anzahl ändern. Die sich ändernden drückst du mit der Variablen aus.\n3. **Dazuschreiben, wofür die Variable steht.**\n4. Den Term **mit einer kleinen Zahl prüfen**.\n\n**Eine Straße aus Streichhölzern**\n\nAus Streichhölzern entsteht eine Straße. Jedes Haus besteht aus sechs Hölzern. Zwischen zwei Nachbarhäusern liegt immer ein einzelnes Holz als Weg. Die Anzahl der Häuser ist noch offen.\n\n- Stelle einen Term für die Anzahl der Hölzer auf und schreibe dazu, wofür deine Variable steht.\n- Prüfe den Term mit einem einzigen Haus.\n- Warum passt $6n + n$ nicht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Erst mit einer Beispielzahl**\n\nBei 4 Häusern sind es 4 · 6 Hölzer für die Häuser. Dazu kommen 3 Wege, weil zwischen 4 Häusern nur 3 Lücken sind: 4 · 6 + 3.\n\nDie 6 bleibt gleich. Die Anzahl der Häuser ändert sich und damit auch die Anzahl der Wege, die immer um 1 kleiner ist.\n\n**Term**\n\nn ist die Anzahl der Häuser (1, 2, 3, …).\n\n6n + (n − 1), zusammengefasst 7n − 1\n\n**Prüfung mit einem Haus**\n\n6 · 1 + (1 − 1) = 6 + 0 = 6\n\nDas stimmt, denn ein einzelnes Haus hat 6 Hölzer und keinen Weg.\n\nZur Sicherheit noch 2 Häuser: 7 · 2 − 1 = 13, und gezählt sind es 6 + 1 + 6 = 13 ✓\n\n**Warum 6n + n nicht passt**\n\nDamit rechnet man für jedes Haus einen Weg, also genauso viele Wege wie Häuser. Es gibt aber einen Weg weniger, weil Wege nur *zwischen* zwei Häusern liegen. Bei einem Haus käme 6 + 1 = 7 heraus, obwohl es nur 6 Hölzer sind.",
+   "coach": [
+    "Richtig, dein Term stimmt! 🎉 $6n + (n-1) = 7n - 1$, und du hast dazugeschrieben, wofür $n$ steht. Deine Prüfungen mit einem und zwei Häusern passen, und du hast den Fehler in $6n + n$ genau erklärt: Es gibt immer einen Weg weniger als Häuser.\n\nDamit ist **„Sachsituationen in Terme mit Variablen übersetzen“** gemeistert und gespeichert.\n\nAls Nächstes kommt **„Variablen und Annahmen festlegen“**. Dort fehlen in der Aufgabe Angaben, und du entscheidest selbst, welche Variablen und Annahmen du brauchst. Wollen wir damit weitermachen, oder hast du noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Variablen und Annahmen festlegen\n\nOft fehlen in einer Frage Angaben. Dann entscheidest du selbst zwei Dinge:\n\n- **Variablen:** Alles, was du für den Term brauchst und nicht kennst, bekommt einen Buchstaben, mit Bedeutung und Einheit.\n- **Annahmen:** Alles, was die Situation offenlässt, sprichst du offen aus, und zwar so genau, dass es deine Rechnung festlegt.\n\nEin Beispiel: Ein rechteckiges Beet liegt mit einer langen Seite an einer Mauer. $l$ ist die Länge der langen, $b$ die der kurzen Seite in Metern. Die Annahme „Entlang der ganzen Mauerseite braucht es keinen Zaun“ führt zum Term $l + 2b$. Ohne diese Annahme wäre es $2l + 2b$.\n\n**Wie lange dauert die Lieferrunde?**\n\nEine Fahrerin bringt Pakete zu mehreren Häusern. Wie viele Minuten ist sie unterwegs? In der Frage fehlen fast alle Angaben.\n\n1. Lege passende Variablen fest, jede mit Bedeutung und wenn nötig mit Einheit.\n2. Nenne zwei Annahmen, die du für deinen Term brauchst, und stelle den Term auf.\n3. In einem Haus ist der Aufzug kaputt. Dort braucht sie $7$ Minuten länger als sonst. Welche Annahme stimmt nicht mehr, und wie heißt der Term jetzt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Variablen**\n- n: Anzahl der Häuser, zu denen sie Pakete bringt\n- f: Fahrzeit für eine Strecke (von einem Halt zum nächsten), in Minuten\n- z: Zeit, die sie an einem Haus zum Abliefern braucht, in Minuten\n\n**2. Annahmen und Term**\n- Jede Fahrstrecke dauert gleich lang, nämlich f Minuten, auch die vom Lager zum ersten Haus und die vom letzten Haus zurück.\n- An jedem Haus braucht sie gleich lange, nämlich z Minuten.\n\nAußerdem nehme ich an, dass sie im Lager startet, dort auch wieder endet und keine Pause macht.\n\nBeispiel mit 3 Häusern: Das sind 4 Fahrstrecken und 3 Halte, also 4 · f + 3 · z. Allgemein:\n\n**(n + 1) · f + n · z**\n\nPrüfung mit 1 Haus: (1 + 1) · f + 1 · z = 2f + z. Das passt: hinfahren, abliefern, zurückfahren.\n\n**3. Kaputter Aufzug**\nJetzt stimmt die Annahme nicht mehr, dass sie an jedem Haus gleich lange braucht. An einem Haus sind es z + 7 Minuten. Der neue Term ist:\n\n**(n + 1) · f + n · z + 7**\n\nDie 7 wird nur einmal addiert und nicht mit n multipliziert, weil nur in einem Haus der Aufzug kaputt ist.",
+   "coach": [
+    "Sehr gut! 🎉 Deine Variablen haben klare Bedeutungen und Einheiten, deine Annahmen stehen offen da, und der Term $(n+1) \\cdot f + n \\cdot z$ passt dazu. Beim kaputten Aufzug hast du die richtige Annahme genannt und die $7$ Minuten zu Recht nur einmal addiert.\n\nDamit ist **„Variablen und Annahmen festlegen“** gemeistert und gespeichert.\n\nAls Nächstes kommt eine **Prüfungsaufgabe**: „Ein Auslauf für Hühner und Enten“ (12 Punkte). Sie funktioniert wie eine kleine Klassenarbeit:\n\n- Du siehst alle Teile auf einmal.\n- Du arbeitest ohne Hinweise.\n- Du gibst alles zusammen einmal ab, Text genügt.\n\nWillst du jetzt mit der Prüfung starten, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Auslauf für Hühner und Enten\n\n**Prüfungsaufgabe (12 Punkte)**\n\nEine Familie baut für Hühner und Enten einen rechteckigen Auslauf mit Zaun ringsum. Ein weiterer Zaun führt gerade von der Mitte der einen langen Seite zur Mitte der anderen. In einer langen Seite bleiben zwei Lücken für Tore frei, jede $1\\,\\mathrm m$ breit.\n\n**A.** Wie viel Zaun braucht die Familie? Wie lang und wie breit der Auslauf wird, ist noch offen. Zeichne eine Skizze, lege Variablen fest und schreibe auf, wofür jede steht. Welche Länge steht in deiner Skizze an jeder der vier Seiten und am Zaun in der Mitte? Gib dann einen Term für die ganze Zaunlänge an.\n\n**B.** Die Familie hat $27\\,\\mathrm m$ Zaun und will ihn ganz verbrauchen. Jede kurze Seite soll $4\\,\\mathrm m$ lang werden. Stelle mit deinem Term eine Gleichung auf. Welche Variable ist jetzt die Unbekannte? Bestimme ihren Wert.\n\n**C.** Ein Händler nennt für die Pfosten den Preis $12(p+2)+30$ in Euro. Dabei ist $p$ die Anzahl der Pfosten im Plan der Familie. Ida liest das so: „Jeder Pfosten kostet $12$ Euro. Dazu kommen $2$ Euro für die Verpackung und $30$ Euro für die Lieferung.“ Im Plan stehen $13$ Pfosten. Berechne den Preis Schritt für Schritt. Beurteile dann Idas Deutung und berichtige, was nicht stimmt.\n\n**D.** Wie viele Kilogramm Futter brauchen $h$ Hühner in $t$ Tagen? Dafür fehlt eine Angabe. Lege für sie eine Variable fest und erkläre ihre Bedeutung genau. Stelle mit $h$, $t$ und deiner Variablen einen Term auf. Welche Annahme muss gelten, damit er stimmt?\n\nStichworte genügen. Du kannst alles als Text abgeben, die Skizze als Liste ihrer Längen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zaunlänge**\n\nSkizze: ein Rechteck mit zwei langen und zwei kurzen Seiten. Der Mittelzaun verbindet die Mitten der langen Seiten, läuft also parallel zu den kurzen Seiten.\n\n- l: Länge einer langen Seite in Metern\n- b: Länge einer kurzen Seite in Metern\n\nLängen in der Skizze:\n- lange Seite oben: l\n- lange Seite unten (mit den zwei Toren): l − 2\n- kurze Seite links: b\n- kurze Seite rechts: b\n- Zaun in der Mitte: b\n\nIch nehme an, dass in den Torlücken kein Zaun gebraucht wird.\n\nTerm: l + (l − 2) + 3b = **2l + 3b − 2**\n\n**B. 27 m Zaun, b = 4**\n\nDie Unbekannte ist jetzt l.\n\n2l + 3 · 4 − 2 = 27\n2l + 10 = 27 | −10\n2l = 17 | :2\nl = 8,5\n\nJede lange Seite wird 8,5 m lang.\nProbe: 8,5 + 6,5 + 3 · 4 = 27 ✓\n\n**C. Pfosten**\n\n12 · (13 + 2) + 30\n= 12 · 15 + 30\n= 180 + 30\n= 210\n\nDer Preis ist 210 €.\n\nIdas Deutung stimmt nur zum Teil. Dass ein Pfosten 12 € kostet, passt. Die 2 sind aber keine 2 € für Verpackung: Sie stehen in der Klammer bei p, sind also eine Anzahl. Es werden 2 Pfosten mehr berechnet, als im Plan stehen (vielleicht als Reserve), und jeder davon kostet auch 12 €, zusammen 24 €. Die 30 € fallen nur einmal an und können die Lieferung sein.\n\nNach Idas Lesart wären es 12 · 13 + 2 + 30 = 188 €, also nicht 210 €.\n\n**D. Futter**\n\nf: Futtermenge in Kilogramm, die **ein** Huhn an **einem** Tag frisst\n\nTerm: **h · t · f** (in kg)\n\nAnnahme: Jedes Huhn frisst an jedem Tag gleich viel, nämlich f kg. Außerdem bleibt die Zahl der Hühner in den t Tagen gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** 🎉 Die Prüfung ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Zaunlänge | 3 / 3 | Variablen mit Bedeutung und Einheit, alle fünf Stellen richtig beschriftet, Mittelzaun mit $b$, beide Torlücken abgezogen: $2l + 3b - 2$ |\n| **B** Gleichung | 3 / 3 | $b = 4$ eingesetzt, $l$ als Unbekannte benannt, $l = 8{,}5$ m, dazu eine Probe |\n| **C** Pfosten | 3 / 3 | $210$ € richtig berechnet und erkannt, dass die $2$ zwei zusätzliche Pfosten zählt und keine Euro |\n| **D** Futter | 3 / 3 | $f$ genau erklärt (ein Huhn, ein Tag), Term $h \\cdot t \\cdot f$ und passende Annahme |\n\n**Vergleich mit der Musterlösung:** Deine Lösungen stimmen in allen Teilen damit überein. Besonders stark war in C der Gegenvergleich: Nach Idas Lesart kämen $188$ € statt $210$ € heraus.\n\nAls Nächstes kommt **„Terme im Bereich rationaler Zahlen äquivalent umformen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+      "expectedStateVersion": 69,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 9.6
+   }
+  }
+ ]
+}

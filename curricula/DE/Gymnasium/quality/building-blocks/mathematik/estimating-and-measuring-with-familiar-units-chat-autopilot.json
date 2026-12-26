@@ -1,0 +1,1397 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "5618b03b-3071-55f9-a1e8-a0786a734e3c",
+ "label": "estimating-and-measuring-with-familiar-units",
+ "title": "Größen mit vertrauten Maßen schätzen und messen",
+ "taskId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+ "contentSha256": "sha256:5526d926574840337d2c0ed19e14e266e9e67b38593d42f9bdf270cc18dace84",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 148,
+   "firstGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+   "chosenBy": "backend",
+   "startedInTurn": 147
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+     "completed": true,
+     "turn": 150,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+     "completed": true,
+     "turn": 153,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+     "completed": true,
+     "turn": 157,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+     "completed": true,
+     "turn": 160,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "03a87896-088d-4b21-a37b-d0604d784540",
+     "completed": true,
+     "turn": 163,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+     "completed": true,
+     "turn": 166,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 158,
+   "conversation": 21,
+   "stoppedAtGoalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 159,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:ee38ca56def77d8035ef1815491a8b6246d50ce5eb986f7ed764c5e6c2578559",
+    "rubricRevision": "sha256:801977c2ee9a3230122e2b7d74074ed1a20a5284897c64df0020bf67986c3616",
+    "fingerprint": "sha256:6ec1f24f6822db9f0570c640c35bd52d726ea73fa357bde613409ac128386026",
+    "passedAt": "2026-12-25T23:05:30.848333Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 167,
+   "taskCoverage": 0.968,
+   "handedInTurn": 168,
+   "evaluatedInTurn": 168,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 168,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 168,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:ee38ca56def77d8035ef1815491a8b6246d50ce5eb986f7ed764c5e6c2578559",
+    "rubricRevision": "sha256:801977c2ee9a3230122e2b7d74074ed1a20a5284897c64df0020bf67986c3616",
+    "fingerprint": "sha256:6ec1f24f6822db9f0570c640c35bd52d726ea73fa357bde613409ac128386026",
+    "passedAt": "2026-12-25T23:05:30.848333Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2c97548a-77d2-57ef-98f7-a6d06aab48c9",
+   "toTitle": "Eine Länge fachgerecht messen",
+   "to": {
+    "outside": true
+   },
+   "turn": 168,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 147,
+   "goalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 150,
+   "goalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 153,
+   "goalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 157,
+   "goalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 160,
+   "goalId": "03a87896-088d-4b21-a37b-d0604d784540",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 163,
+   "goalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 166,
+   "goalId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 168,
+   "goalId": "2c97548a-77d2-57ef-98f7-a6d06aab48c9",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:01:53.037Z",
+   "endedAt": "2026-12-25T23:03:29.015Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T23:03:29.506Z",
+   "endedAt": "2026-12-25T23:05:37.518Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bb4569bc-01ac-5bf9-8c85-05df42d70698": "Größen und Einheiten identifizieren",
+  "f2e42af5-67a6-477e-82ea-e65b09cc6cb3": "Größen und Einheiten vergleichen und umrechnen",
+  "25a3cc39-976e-58a5-b882-73baee5c037c": "Maßangaben aus Quellenmaterial entnehmen",
+  "ad26e4d9-b025-57ec-8f25-df4a2415cc62": "Größen mit geeigneten Messmitteln erfassen",
+  "03a87896-088d-4b21-a37b-d0604d784540": "Größen in Sachsituationen mithilfe von Bezugsgrößen schätzen",
+  "bfbaedb9-b138-590a-87e8-4d87784dda0e": "Annahmen und Idealisierungen formulieren",
+  "7e8f38de-db93-5101-8c27-cb60ea8c9b2d": "Ein Aquarium für den Flur",
+  "2c97548a-77d2-57ef-98f7-a6d06aab48c9": "Eine Länge fachgerecht messen",
+  "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3": "Perlen in Kisten und auf Ketten",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "ca623958-c204-5d1b-bdd0-3f76765674cb": "Mit Größen einheitengerecht rechnen und Ergebnisse deuten"
+ },
+ "cost": {
+  "coachUsd": 0.7897,
+  "learnerUsd": 0.1523,
+  "totalUsd": 0.942
+ },
+ "startedAt": "2026-12-25T23:01:53.037Z",
+ "finishedAt": "2026-12-25T23:05:37.518Z",
+ "transcript": [
+  {
+   "index": 147,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- Nord, volle Palette: Es gibt 5 Verpackungsschritte mit je 4, also $4^5 = 4\\cdot4\\cdot4\\cdot4\\cdot4 = 1024$ Perlen.\n- Süd, volle Kiste: Es gibt 4 Schritte mit je 5, also $5^4 = 5\\cdot5\\cdot5\\cdot5 = 625$ Perlen.\n- Auf der Palette von Nord sind mehr Perlen, nämlich $1024-625=399$ mehr.\n- Die Basis sagt, wie viele Teile bei jedem Schritt in die nächste Verpackung kommen (4 bzw. 5). Der Exponent sagt, wie viele Verpackungsschritte es gibt (5 bzw. 4).\n\n**B.**\n- $\\square^3=-343$: Die Zahl ist $-7$. Probe: $(-7)\\cdot(-7)\\cdot(-7) = 49\\cdot(-7) = -343$.\n- $\\square^4=-81$: Hier gibt es keine ganze Zahl. Bei einer positiven Zahl sind vier gleiche positive Faktoren positiv. Bei einer negativen Zahl ergeben je zwei negative Faktoren etwas Positives, und positiv mal positiv bleibt positiv. Bei $0$ kommt $0$ heraus. Also kann nie $-81$ entstehen. ($3^4$ und $(-3)^4$ sind beide $+81$.)\n\n**C.**\n- $3\\cdot10^7+2\\cdot10^5 = 30\\,000\\,000 + 200\\,000 = 30\\,200\\,000$\n- Die Zeitung liegt also falsch. Die 2 gehört zu $10^5$, also an die Hunderttausenderstelle (5 Stellen dahinter). In $32\\,000\\,000$ steht die 2 an der Millionenstelle ($10^6$). Das sind $1\\,800\\,000$ Perlen zu viel.\n- Mit der Größenordnung hat sie recht: Beide Zahlen haben 8 Stellen, also 7 Stellen hinter der ersten Ziffer. Beide haben die Größenordnung $10^7$.\n\n**D.**\n- $60\\,\\mathrm{cm} = 600\\,\\mathrm{mm}$\n- $600 : 4 = 150$, es sind also ungefähr 150 Perlen. Probe: $150\\cdot4\\,\\mathrm{mm}=600\\,\\mathrm{mm}$.\n- Das Etikett kann nicht stimmen. $10^6$ Perlen wären $4\\,000\\,000\\,\\mathrm{mm} = 4000\\,\\mathrm{m} = 4\\,\\mathrm{km}$ lang.\n- $150 = 1\\cdot10^2+5\\cdot10^1$, die richtige Größenordnung ist also $10^2$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Perlen in Kisten und auf Ketten“ hast du nach meiner Bewertung gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | $4^5=1024$ und $5^4=625$ passend zu den Verpackungsschritten, Nord als größer erkannt, Basis und Exponent richtig gedeutet |\n| **B** | 3 / 3 | $-7$ mit Probe, und vollständig begründet, warum $\\square^4=-81$ keine ganze Lösung hat |\n| **C** | 3 / 3 | $30\\,200\\,000$ über die Stellen erklärt und die Größenordnung $10^7$ begründet |\n| **D** | 3 / 3 | Länge umgerechnet, 150 Perlen berechnet, Etikett widerlegt und Größenordnung $10^2$ angegeben |\n\nDeine Lösung stimmt inhaltlich mit der Musterlösung überein. Ein Gedanke daraus zu **B**: Bei vier negativen Faktoren kann man sie zu zwei Paaren zusammenfassen. Jedes Paar ist positiv, also auch das Ergebnis. Genau das hast du erklärt.\n\nAls Nächstes käme **„Größen und Einheiten identifizieren“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+      "expectedStateVersion": 73,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Größen und Einheiten identifizieren\n\nBevor man rechnet, sortiert man: Was weiß ich, was suche ich, und was brauche ich gar nicht? Probier es an diesem Beispiel:\n\n> Ein Paket soll in ein Schließfach der Post. Auf dem Zettel steht: Länge 45 cm, Masse 3 kg, Preis 7 Euro. Das Fach ist 60 cm tief.\n> **Wie viel Platz bleibt hinter dem Paket?**\n\nSchreib mir in deinen eigenen Worten:\n\n1. Was ist **gegeben**, das du für diese Frage brauchst? Nenne jeweils, was gemessen wird und in welcher Einheit.\n2. Was ist **gesucht**, und in welcher Einheit?\n3. Welche Angaben brauchst du nicht?\n\nDu darfst einfach raten oder nur einen Teil beantworten. Wenn dir „Größe“ und „Einheit“ noch nichts sagen, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f2e42af5-67a6-477e-82ea-e65b09cc6cb3"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Gegeben, was ich brauche:\n - Die Länge des Pakets: 45 cm (gemessen wird eine Länge, Einheit Zentimeter).\n - Die Tiefe des Fachs: 60 cm (auch eine Länge, in Zentimetern).\n\n2. Gesucht ist der Platz hinter dem Paket, also auch eine Länge in cm.\n\n3. Die Masse (3 kg) und den Preis (7 Euro) brauche ich nicht.\n\nRechnung: 60 cm − 45 cm = 15 cm. Probe: 45 cm + 15 cm = 60 cm, passt. Dabei nehme ich an, dass das Paket mit der Länge nach hinten ins Fach geschoben wird.",
+   "coach": [
+    "Das ist richtig. Du hast Gegebenes und Gesuchtes sauber getrennt, die unnötigen Angaben aussortiert und bei jeder Länge gesagt, wessen Länge es ist. Auch deine Probe stimmt, und du hast deine Annahme über die Lage des Pakets offengelegt.\n\nJetzt eine neue Situation mit anderen Größen und zwei Fragen:\n\n> **Zwei Fragen an ein Beet**\n> Zwei Kinder gießen im Schulgarten ein 5 m langes Beet. Sie tragen vier Kannen. In jeder Kanne sind 10 Liter Wasser. Für eine Kanne brauchen sie 3 Minuten.\n>\n> **Frage 1:** Wie viel Wasser bekommt das Beet?\n> **Frage 2:** Wie lange dauert das Gießen?\n\n1. Schreib zu **jeder** Frage auf, was gegeben und was gesucht ist. Nenne jedes Mal die Größe und die Einheit.\n2. Welche Angabe brauchst du für keine der beiden Fragen?\n3. Beantworte beide Fragen.\n4. Ruben hat zu Frage 1 notiert: „Gesucht: Liter.“ Was fehlt ihm?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Frage 1: Wie viel Wasser bekommt das Beet?**\n- Gegeben: die Anzahl der Kannen (4 Stück) und das Wasservolumen pro Kanne (10 Liter).\n- Gesucht: das Wasservolumen für das ganze Beet, in Litern.\n\n**Frage 2: Wie lange dauert das Gießen?**\n- Gegeben: die Anzahl der Kannen (4 Stück) und die Zeit pro Kanne (3 Minuten).\n- Gesucht: die Zeit für das ganze Gießen, in Minuten.\n\n**Nicht gebraucht:** die Länge des Beets (5 m), für keine der beiden Fragen.\n\n**Antworten:**\n- 4 · 10 l = 40 l. Das Beet bekommt 40 Liter Wasser.\n- 4 · 3 min = 12 min. Das Gießen dauert 12 Minuten. Dabei nehme ich an, dass die Kannen nacheinander drankommen und jede gleich lange braucht. Wenn die zwei Kinder gleichzeitig je eine Kanne gießen würden, ginge es schneller.\n\n**Ruben:** Ihm fehlt die Größe, also *was* gesucht ist. „Liter“ ist nur die Einheit. Richtig wäre: „Gesucht: die Wassermenge (das Volumen), die das Beet bekommt, in Litern.“",
+   "coach": [
+    "Richtig gelöst: Du hast zu beiden Fragen die passenden Angaben samt Größe und Einheit herausgesucht, die Länge des Beets als überflüssig erkannt und beide Ergebnisse richtig berechnet (40 Liter, 12 Minuten). Bei Ruben hast du genau den Punkt getroffen: „Liter“ ist nur die Einheit, gesucht ist die Wassermenge. Gut war auch dein Hinweis, dass die 12 Minuten nur gelten, wenn die Kannen nacheinander drankommen.\n\n**„Größen und Einheiten identifizieren“ ist damit nach meiner Einschätzung geschafft und gespeichert.** 🎉\n\nAls Nächstes käme **„Größen und Einheiten vergleichen und umrechnen“**, also zum Beispiel, wer weiter gesprungen ist, wenn ein Sprung in Metern und Zentimetern und der andere nur in Zentimetern angegeben ist.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Größen und Einheiten vergleichen und umrechnen\n\nZum Vergleichen bringst du alle Angaben in **dieselbe Einheit**. Probier gleich, was du schon kannst:\n\n> **Drei Eimer Fischfutter**\n> Im Aquarium stehen drei Eimer mit Fischfutter. Auf den Eimern steht: 2 kg 70 g, 2 500 g und 2 kg 300 g.\n>\n> 1. Schreibe alle drei Massen in Gramm und ordne sie von leicht nach schwer.\n> 2. Karim hat für den ersten Eimer 2 700 g aufgeschrieben. Was hat er falsch gemacht?\n> 3. Erkläre ihm auch, warum das Futter nicht schwerer wird, wenn man aus 2 kg die Angabe 2 000 g macht.\n> 4. Welche Einheit passt zur Masse eines Wals, welche zur Länge einer kleinen Garnele und welche zur Dauer einer Führung durch das Aquarium?\n\nWenn du lieber zuerst eine Erklärung zum Umrechnen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. In Gramm umrechnen** (1 kg = 1 000 g):\n- Eimer 1: 2 kg 70 g = 2 000 g + 70 g = **2 070 g**\n- Eimer 2: **2 500 g** (steht schon in Gramm)\n- Eimer 3: 2 kg 300 g = 2 000 g + 300 g = **2 300 g**\n\nVon leicht nach schwer: 2 070 g < 2 300 g < 2 500 g, also Eimer 1, Eimer 3, Eimer 2.\n\n**2. Karims Fehler:** Er hat aus den 70 g wohl 700 g gemacht, also die 7 an die Hunderterstelle geschrieben. Die 70 g sind aber nur 7 Zehner. Richtig ist 2 000 g + 70 g = 2 070 g.\n\n**3. Warum das Futter nicht schwerer wird:** Die Zahl wird zwar größer (2 → 2 000), aber die Einheit wird dafür 1 000-mal kleiner. 1 kg sind genauso viel wie 1 000 g, also sind 2 kg und 2 000 g dieselbe Masse, nur anders aufgeschrieben. Im Eimer ändert sich nichts.\n\n**4. Passende Einheiten:**\n- Masse eines Wals: Tonnen (t)\n- Länge einer kleinen Garnele: Zentimeter (cm), bei ganz winzigen auch Millimeter\n- Dauer einer Führung: Minuten (min), bei einer langen auch Stunden",
+   "coach": [
+    "Alles richtig. Du hast sicher in Gramm umgerechnet und geordnet, Karims verrutschte 7 erklärt und gut begründet, warum die Masse gleich bleibt: Die Einheit wird kleiner, dafür die Zahl größer. Auch deine Einheiten für Wal, Garnele und Führung passen.\n\nBisher hast du in die **kleinere** Einheit umgerechnet. Eine kurze Aufgabe fehlt noch, diesmal auch in die andere Richtung und mit Zeit:\n\n1. Ein Wal wiegt 42 000 kg. Wie viele **Tonnen** sind das? Begründe, warum die Zahl jetzt kleiner ist, der Wal aber nicht leichter.\n2. Im Aquarium dauert Führung A **1 h 15 min** und Führung B **4 800 s**. Welche dauert länger, und um wie viele Minuten? Schreib deine Rechnung dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wal in Tonnen** (1 t = 1 000 kg):\n42 000 kg : 1 000 = **42 t**\n\nDie Zahl ist kleiner, weil die Einheit größer ist: Eine Tonne fasst 1 000 kg auf einmal, deshalb braucht man 1 000-mal weniger davon. 42 t und 42 000 kg sind dieselbe Masse, der Wal ist also nicht leichter. Probe: 42 · 1 000 kg = 42 000 kg.\n\n**2. Führungen**, beide in Minuten:\n- Führung A: 1 h 15 min = 60 min + 15 min = 75 min\n- Führung B: 4 800 s : 60 = 80 min\n\n80 min − 75 min = 5 min. **Führung B dauert 5 Minuten länger.**\n\nProbe in Sekunden: 75 · 60 s = 4 500 s und 4 800 s − 4 500 s = 300 s = 5 min, passt.",
+   "coach": [
+    "Richtig: 42 000 kg sind 42 t, und Führung B dauert mit 80 Minuten 5 Minuten länger als Führung A mit 75 Minuten. Du hast jetzt auch in die größere Einheit und mit Zeiten sicher umgerechnet, das Gleichbleiben der Masse gut begründet und deine Ergebnisse mit einer Probe geprüft.\n\n**„Größen und Einheiten vergleichen und umrechnen“ ist damit nach meiner Einschätzung geschafft und gespeichert.** 🎉\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach käme **„Maßangaben aus Quellenmaterial entnehmen“**, also Zahlen richtig aus Tabellen, Skizzen und Karten lesen.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zum Umrechnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 76,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "25a3cc39-976e-58a5-b882-73baee5c037c",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Maßangaben aus Quellenmaterial entnehmen\n\nHier kommt es darauf an, genau zu lesen: Welche Zahl gehört wozu, in welcher Einheit, und worauf bezieht sie sich?\n\n> **Neue Linien in der Turnhalle**\n> Eine Skizze der Turnhalle zeigt ein Rechteck. An der langen Seite steht 27, an der kurzen Seite 15. Eine Mittellinie teilt die Halle, sie ist so lang wie die kurze Seite. Unter der Skizze steht: „Maße in m. Alle Linien 5 cm breit.“ Auf dem Klebeband steht: „25 m je Rolle“.\n\n1. Die Mittellinie und die beiden kurzen Seiten werden neu geklebt. Wie viel Meter Band sind das, und wie viele Rollen braucht man?\n2. Schreibe zu jeder Zahl, die du benutzt, ihre Einheit und worauf sie sich bezieht.\n3. Mina sagt: „Eine Linie ist nur 5 cm lang, dann genügt ein kleines Stück Band.“ Was hat sie falsch gelesen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ad26e4d9-b025-57ec-8f25-df4a2415cc62"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wie viel Band und wie viele Rollen?**\nDie Mittellinie ist so lang wie die kurze Seite, also 15 m. Dazu kommen die zwei kurzen Seiten mit je 15 m.\n3 · 15 m = **45 m** Band.\nEine Rolle hat 25 m. 1 Rolle reicht nicht (25 m < 45 m), 2 Rollen sind 50 m. Man braucht also **2 Rollen**, und 5 m bleiben übrig. Dabei nehme ich an, dass man ohne Überlappung klebt und das Reststück der ersten Rolle mitverwenden kann.\n\n**2. Die benutzten Zahlen**\n- **15** (Meter): Länge der kurzen Seite der Halle, also auch der Mittellinie. Die Einheit steht unter der Skizze bei „Maße in m“.\n- **25** (Meter je Rolle): Länge des Bandes auf einer Rolle.\n- Die 3 ist die Anzahl der Linien (Mittellinie und zwei kurze Seiten), sie hat keine Längeneinheit.\n\nDie 27 (lange Seite in m) und die 5 cm brauche ich nicht.\n\n**3. Minas Fehler**\nDie 5 cm sind die **Breite** der Linie, nicht ihre Länge. Jede Linie ist 5 cm breit, aber 15 m lang.",
+   "coach": [
+    "Sehr gut gelöst: 45 m Band und 2 Rollen stimmen. Du hast zu jeder Zahl Einheit und Bezug genannt, die 27 und die 5 cm richtig aussortiert und Minas Verwechslung von Breite und Länge erklärt.\n\nEine Skizze hast du damit sicher gelesen. Jetzt fehlen noch **Karte** und **Tabelle**, hier beides in einer Aufgabe:\n\n> **Rundweg im Tierpark**\n> Auf der Karte ist ein Balken mit „200 m“ beschriftet. Der Rundweg vom Eingang zurück zum Eingang ist auf der Karte genau 6-mal so lang wie der Balken.\n>\n> Neben der Karte steht diese Tabelle:\n>\n> | Gruppe | Weg in m je Minute | Pause in min |\n> |---|---:|---:|\n> | Familien | 40 | 15 |\n> | Schulklassen | 50 | 20 |\n\nEine Schulklasse geht den Rundweg einmal und macht unterwegs ihre Pause.\n\n1. Wie lang ist der Rundweg in Wirklichkeit?\n2. Wie lange ist die Klasse insgesamt unterwegs, mit Pause?\n3. Schreib zu jeder Angabe, die du aus Karte und Tabelle nimmst, die Einheit und worauf sie sich bezieht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Länge des Rundwegs**\nDer Balken steht für 200 m in Wirklichkeit, und der Rundweg ist 6-mal so lang:\n6 · 200 m = **1 200 m** (also 1,2 km)\n\n**2. Zeit der Schulklasse**\nGehzeit: Die Klasse schafft 50 m in jeder Minute.\n1 200 m : 50 m = 24, also 24 min.\nMit Pause: 24 min + 20 min = **44 min**\n\nProbe: 24 · 50 m = 1 200 m, passt. Dabei nehme ich an, dass die Klasse immer gleich schnell geht.\n\n**3. Die benutzten Angaben**\n- **200 m** (Karte): Die Länge in Wirklichkeit, für die der Balken steht.\n- **6** (Karte): So oft passt der Balken in den Rundweg. Das ist eine Anzahl ohne Einheit.\n- **50 m je Minute** (Tabelle, Zeile Schulklassen): Weg, den eine Schulklasse in einer Minute geht.\n- **20 min** (Tabelle, Zeile Schulklassen): Dauer der Pause einer Schulklasse.\n\nDie Zeile für die Familien (40 m je Minute, 15 min Pause) brauche ich nicht.",
+   "coach": [
+    "Alles richtig: Der Rundweg ist 1 200 m lang, und die Schulklasse ist mit 24 Minuten Gehzeit und 20 Minuten Pause 44 Minuten unterwegs. Du hast aus Karte und Tabelle genau die passenden Angaben entnommen, sie mit Einheit und Bezug benannt, die Familienzeile aussortiert und deine Rechnung mit einer Probe geprüft.\n\n**„Maßangaben aus Quellenmaterial entnehmen“ ist damit nach meiner Einschätzung geschafft und gespeichert.** 🎉\n\nAls Nächstes käme **„Größen mit geeigneten Messmitteln erfassen“**. Da misst du selbst etwas nach, also leg dir am besten ein Lineal und ein Buch bereit.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25a3cc39-976e-58a5-b882-73baee5c037c",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine geschafften Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn der jetzige Zugang gilt nur 24 Stunden. Bis dann! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Größen mit geeigneten Messmitteln erfassen\n\nEs geht darum, selbst nachzumessen, ob etwas passt, und zu wissen, wie sehr du deinem Ergebnis trauen kannst. Falls du dazu schon etwas gelöst hast, schreib mir kurz, was. Sonst probier gleich diese Aufgabe:\n\n**Passt dein Buch in den Briefkasten?**\n\nDu willst ein Buch mit der Post verschicken. Der Schlitz des Briefkastens ist 3 cm hoch. Such dir ein Buch, das du messen kannst.\n\n1. Welche Größe des Buchs musst du kennen?\n2. Womit misst du sie, und warum passt dieses Messmittel?\n3. Worauf achtest du beim Anlegen?\n4. Miss an drei verschiedenen Stellen und schreibe alle drei Werte auf.\n5. Gib ein Ergebnis mit Einheit an und sage, wie genau es ist.\n6. Passt dein Buch durch den Schlitz?\n\nWenn du lieber erst eine Erklärung mit einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03a87896-088d-4b21-a37b-d0604d784540"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe einen Roman mit festem Einband genommen und nachgemessen.\n\n1. **Größe:** die Dicke des Buchs, weil es flach durch den Schlitz soll. Breite und Höhe müssten auch zum Schlitz passen, aber wie lang der ist, steht nicht in der Aufgabe.\n2. **Messmittel:** mein Geodreieck. Es hat eine Millimeter-Einteilung und ist lang genug für ein paar Zentimeter.\n3. **Anlegen:** Das Buch liegt flach und zugeklappt auf dem Tisch, ohne dass ich draufdrücke. Die Null muss genau auf Höhe der Tischplatte sein, und ich schaue waagerecht auf die Skala. Beim Geodreieck liegt die Null nicht am Rand, das hatte ich beim ersten Versuch übersehen. Deshalb habe ich dann ein Lineal genommen, das bei 0 beginnt, und es senkrecht auf den Tisch gestellt.\n4. **Messwerte:**\n   - am Buchrücken: 2,6 cm\n   - vorne an der offenen Seite, oben: 2,4 cm\n   - vorne an der offenen Seite, unten: 2,4 cm\n5. **Ergebnis:** Im Mittel (2,6 + 2,4 + 2,4) : 3 = 7,4 : 3 ≈ 2,5 cm. Ich würde sagen, auf etwa 1 mm genau ablesbar. Die Werte unterscheiden sich aber um 2 mm, weil der Rücken dicker ist.\n6. **Passt es?** Ja. Hier zählt die dickste Stelle, nicht der Mittelwert: 2,6 cm + 0,1 cm = 2,7 cm, und das ist kleiner als 3 cm. Es bleiben mindestens 3 mm Platz. Mit dicker Verpackung könnte es aber knapp werden.",
+   "coach": [
+    "Das ist richtig gelöst. **„Größen mit geeigneten Messmitteln erfassen“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Größe und Messmittel:** Du hast die Dicke als entscheidende Größe erkannt und ein passendes Messmittel gewählt. Gut bemerkt, dass die Null beim Geodreieck nicht am Rand liegt und du deshalb gewechselt hast.\n- **Ergebnis:** 2,5 cm auf etwa 1 mm genau schließt alle drei Werte ein (2,4 cm bis 2,6 cm).\n- **Entscheidung:** Besonders stark ist, dass du für den Briefkasten die dickste Stelle genommen hast und nicht den Mittelwert. Auch mit 1 mm Spielraum nach oben bleibt das Buch unter 3 cm.\n\nAls Nächstes käme **„Größen in Sachsituationen mithilfe von Bezugsgrößen schätzen“**: Da geht es darum, Größen auch ohne Messgerät sinnvoll einzuschätzen. Wollen wir damit weitermachen, oder hast du noch eine Frage zum Messen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad26e4d9-b025-57ec-8f25-df4a2415cc62",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03a87896-088d-4b21-a37b-d0604d784540",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03a87896-088d-4b21-a37b-d0604d784540",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Größen in Sachsituationen mithilfe von Bezugsgrößen schätzen\n\nSchätzen heißt nicht raten: Du vergleichst mit etwas, dessen Maß du kennst, der **Bezugsgröße**. Eine Tür ist zum Beispiel etwa 2 m hoch. Passen an einer Hallenwand ungefähr drei Türen übereinander, ist die Halle etwa 6 m hoch.\n\nJetzt du:\n\n**Eine Kette am Gartenzaun**\n\nAm Schulgarten steht ein Zaun, der 30 m lang ist. 25 Kinder deiner Klasse stellen sich davor nebeneinander auf. Alle strecken die Arme zur Seite aus und geben sich die Hände. Reicht die Kette am ganzen Zaun entlang?\n\n1. Schätze die Länge der Kette. Nimm eine Bezugsgröße, die du von dir selbst kennst.\n2. Begründe, warum deine Schätzung plausibel ist.\n3. Thea sagt: „Die Kette ist genau 35 m 12 cm lang.“ Was antwortest du ihr?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "03a87896-088d-4b21-a37b-d0604d784540",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03a87896-088d-4b21-a37b-d0604d784540",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Bezugsgröße:** Ich bin etwa 1,50 m groß, und mit ausgestreckten Armen ist man von Fingerspitze zu Fingerspitze ungefähr so breit, wie man groß ist. Beim Händegeben überlappen sich die Hände, deshalb rechne ich pro Kind nur etwa 1,40 m.\n   25 · 1,40 m = 35 m. Die Kette ist also ungefähr 35 m lang und **reicht am 30 m langen Zaun entlang**.\n\n2. **Plausibel:** Auch wenn viele Kinder kleiner sind oder die Arme etwas hängen lassen und jedes nur 1,30 m schafft, sind es 25 · 1,30 m = 32,5 m. Das ist immer noch mehr als 30 m. Erst bei weniger als 1,20 m pro Kind würde es nicht reichen, weil 30 m : 25 = 1,20 m ist.\n\n3. **An Thea:** „So genau kannst du das nicht wissen. Wir haben nur geschätzt, die Kinder sind verschieden groß und halten die Arme verschieden. Sag lieber: ungefähr 35 m. Für die 12 cm müsste man die Kette wirklich mit einem Maßband messen, und selbst dann ändert sie sich, sobald jemand wackelt.“",
+   "coach": [
+    "Stark geschätzt! Deine Bezugsgröße stammt von dir selbst, und du hast die überlappenden Hände berücksichtigt. Mit 1,30 m pro Kind und der Grenze von 1,20 m zeigst du überzeugend, dass die Kette auch bei vorsichtiger Schätzung reicht. Auch Thea hast du richtig geantwortet.\n\nEine Sache möchte ich noch sehen: Schätzen bei einer anderen Größe als der Länge, mit einer Gegenprobe über einen zweiten Vergleich.\n\n**Hält das Regalbrett?**\n\nEin Regalbrett darf höchstens 15 kg tragen. Du willst 30 Schulbücher daraufstellen.\n\n1. Schätze die Masse aller Bücher zusammen. Vergleiche dafür mit etwas, dessen Masse du aus dem Alltag kennst.\n2. Prüfe deine Schätzung mit einer **zweiten, anderen** Bezugsgröße.\n3. Würdest du die Bücher auf das Brett stellen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03a87896-088d-4b21-a37b-d0604d784540",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schätzung mit der Milchpackung**\nEine volle 1-Liter-Packung Milch wiegt etwa 1 kg. Mein Mathebuch fühlt sich in der Hand etwas leichter an, ich schätze es auf ungefähr 0,7 kg.\n30 · 0,7 kg = 21 kg, also **ungefähr 20 kg**.\n\n**2. Gegenprobe mit Druckerpapier**\nEin Paket mit 500 Blatt A4 wiegt etwa 2,5 kg, also wiegen 100 Blatt ungefähr 0,5 kg.\nMein Mathebuch hat ungefähr 250 Seiten, das sind 125 Blätter. Die Seiten sind etwa so groß wie A4 oder ein bisschen kleiner. Damit komme ich auf rund 0,6 kg, und mit dem festen Einband auf etwa 0,7 kg.\nFür 30 Bücher sind das wieder ungefähr 20 kg. Das passt zur ersten Schätzung.\n\n**3. Aufs Brett stellen?**\n**Nein, nicht alle 30.** 20 kg sind deutlich mehr als 15 kg. Selbst wenn ein Buch im Schnitt nur 0,6 kg wiegt, sind es 30 · 0,6 kg = 18 kg. Erst bei höchstens 0,5 kg pro Buch würde es gerade gehen, weil 15 kg : 30 = 0,5 kg ist.\nIch würde nur etwa 20 Bücher daraufstellen (20 · 0,7 kg = 14 kg) und die anderen woanders hin. Wenn lauter dünne Hefte dabei wären, müsste ich nachwiegen.",
+   "coach": [
+    "Sehr gut überlegt. **„Größen in Sachsituationen mithilfe von Bezugsgrößen schätzen“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Zwei Wege:** Über die Milchpackung und über das Druckerpapier kommst du beide Male auf etwa 20 kg. Das macht deine Schätzung glaubwürdig.\n- **Entscheidung:** Auch mit nur 0,6 kg pro Buch wären es 18 kg, also zu viel. Deine Grenze von 0,5 kg pro Buch zeigt das sehr klar.\n- **Lösung:** Höchstens etwa 20 Bücher aufzustellen und bei Zweifeln nachzuwiegen, ist vernünftig.\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme **„Annahmen und Idealisierungen formulieren“**. Wollen wir mit der Karte weitermachen, oder hast du noch eine Frage zum Schätzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "03a87896-088d-4b21-a37b-d0604d784540",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "03a87896-088d-4b21-a37b-d0604d784540",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie im Kartenfenster und schreib mir danach „weiter“, dann geht es mit den Annahmen und Idealisierungen los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 81,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Annahmen und Idealisierungen formulieren\n\nWenn du rechnest, setzt du oft etwas voraus, das du nicht sicher weißt. Das ist eine **Annahme**, zum Beispiel: „Alle meine Schritte sind gleich lang.“ Vereinfachst du dabei absichtlich die Wirklichkeit, nennt man das **Idealisierung**. Eine gute Annahme sprichst du offen aus und begründest sie.\n\n**Zehn Runden in der Halle**\n\nLevi will in der Turnhalle zehn Runden laufen. Für die erste Runde braucht er 30 Sekunden. Er rechnet: 10 · 30 s = 300 s = 5 min.\n\n1. Welche Annahme steckt in dieser Rechnung?\n2. Warum ist sie für den Anfang vernünftig?\n3. Ida schreibt als Annahme auf: „Levi braucht 5 Minuten.“ Warum ist das keine gute Annahme?\n4. Wird Levi am Ende eher mehr oder eher weniger als 5 Minuten brauchen? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ca623958-c204-5d1b-bdd0-3f76765674cb"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Annahme:** Levi braucht für jede der zehn Runden gleich lang, nämlich 30 s. Er läuft also immer im gleichen Tempo und macht keine Pause.\n\n2. **Für den Anfang vernünftig:** Er kennt nur die Zeit der ersten Runde, etwas Besseres hat er noch nicht. Die Runden in der Halle sind auch alle gleich lang (wenn er immer dieselbe Bahn läuft). Deshalb kann man damit gut eine erste ungefähre Zeit ausrechnen.\n\n3. **Idas Satz:** „Levi braucht 5 Minuten“ ist keine Annahme, sondern schon das Ergebnis der Rechnung. Er sagt nicht, was man vorausgesetzt hat, um darauf zu kommen. Besser wäre: „Ich nehme an, dass jede Runde so lange dauert wie die erste, also 30 s.“\n\n4. **Eher mehr als 5 Minuten:** In der ersten Runde ist man noch frisch. Später wird man müde und läuft langsamer, vielleicht geht man sogar kurz. Wenn er zum Beispiel für die ersten 5 Runden je 30 s und für die letzten 5 je 36 s braucht, sind das 5 · 30 s + 5 · 36 s = 150 s + 180 s = 330 s = 5 min 30 s.\nSicher ist das aber nicht: Wenn er die erste Runde absichtlich ganz langsam zum Aufwärmen läuft, könnte er auch schneller fertig sein.",
+   "coach": [
+    "Das ist sehr gut durchdacht. **„Annahmen und Idealisierungen formulieren“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Annahme und Begründung:** Du hast klar gesagt, was Levi voraussetzt, und warum das als erste Rechnung taugt.\n- **Ergebnis oder Annahme:** Idas Satz hast du richtig entlarvt und gleich eine bessere Formulierung geliefert.\n- **Vorhersage:** „Eher mehr“ mit Grund und Zahlenbeispiel, und dazu der Hinweis, dass es nicht sicher ist. Das ist besonders gut.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Ein Aquarium für den Flur“** (15 Punkte). Du bearbeitest sie allein und gibst einmal alles zusammen ab. Hinweise oder Zwischenkontrollen gibt es dabei nicht.\n\nWollen wir damit weitermachen, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bfbaedb9-b138-590a-87e8-4d87784dda0e",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Aquarium für den Flur\n\nDas ist eine Prüfungsaufgabe mit höchstens **15 Punkten**. Bearbeite alle Teile allein und gib sie einmal zusammen ab. Stichworte genügen, und du kannst alles als Text schreiben.\n\n---\n\nIm Flur deiner Schule soll bald ein Aquarium stehen. Dazu gibt es diese Angaben:\n\n| Angabe | Wert |\n|---|---|\n| Länge | 980 mm |\n| Masse ohne Wasser | 17 kg |\n| Füllmenge | 90 Liter |\n| Dünger für die Pflanzen | 2 ml je 10 Liter Wasser, einmal pro Woche |\n| Inhalt der Düngerflasche | 180 ml |\n\n**A.** Das Aquarium ist ganz gefüllt. Wie viele Wochen reicht die Düngerflasche? Schreibe zuerst auf, welche Größen du brauchst und welche Größe gesucht ist, immer mit Einheit.\n\n**B.** Das Aquarium soll auf einen Tisch, der 1 m 4 cm lang ist. Passt daneben noch eine Futterdose, die 8 cm breit ist? Zeige deine Umrechnung. Erkläre in einem Satz, warum die Länge dabei gleich bleibt, obwohl sich die Zahl ändert.\n\n**C.** Drei Kinder messen nacheinander, wie lang dieselbe Wasserpflanze ist. Sie lesen 412 mm, 421 mm und 416 mm ab. Es gab ein Lineal von 30 cm und ein Maßband von 2 m, beide mit Millimeterstrichen. Welches Messmittel passt besser? Welches Ergebnis schreibst du auf, und wie genau ist es? Begründe beides kurz.\n\n**D.** Ein alter Schrank trägt höchstens 80 kg. Stell dir vor, das Aquarium steht darauf. Schätze, wie viele Liter Wasser dann höchstens hineindürfen. Zeige deine Rechnung. Nenne die Bezugsgröße aus dem Alltag, mit der du schätzt.\n\n**E.** Zum Testen steht das Aquarium zuerst auf dem Boden. Selma füllt es mit einem Eimer, in den 10 Liter passen. Sie sagt: „Neun Eimer, dann ist es voll.“ Nach neun Eimern ist es aber noch nicht voll. Was hat Selma angenommen, ohne es zu sagen? Warum ist diese Annahme trotzdem vernünftig? Was war in Wirklichkeit wohl anders?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Dünger**\n\n- **Gegeben:** Füllmenge 90 l; Dünger 2 ml je 10 l pro Woche; Flasche 180 ml\n- **Gesucht:** Zeit in Wochen, die die Flasche reicht\n- 90 l : 10 l = 9\n- 9 · 2 ml = 18 ml pro Woche\n- 180 ml : 18 ml = 10\n\nDie Flasche reicht **10 Wochen**. Probe: 10 · 18 ml = 180 ml.\n\n**B. Tisch und Futterdose**\n\n- 980 mm = 98 cm, weil 10 mm = 1 cm sind\n- 1 m 4 cm = 104 cm\n- 104 cm − 98 cm = 6 cm\n\nDie Dose ist 8 cm breit, also **passt sie nicht daneben**. Es fehlen 2 cm.\n\nDie Länge bleibt gleich, obwohl sich die Zahl ändert, weil 1 cm zehnmal so lang ist wie 1 mm und man deshalb nur ein Zehntel so viele Einheiten braucht.\n\n**C. Wasserpflanze**\n\n- **Messmittel:** das Maßband. Die Pflanze ist über 41 cm lang, das Lineal nur 30 cm. Man müsste es umsetzen, und dabei entstehen leicht Fehler.\n- **Ergebnis:** (412 + 421 + 416) mm : 3 = 1249 mm : 3 ≈ **416 mm**\n- **Genauigkeit:** ungefähr ± 5 mm. Die Werte gehen von 412 mm bis 421 mm, obwohl es Millimeterstriche gibt. Eine Wasserpflanze ist weich und biegt sich, deshalb kann man sie nicht auf 1 mm genau angeben.\n\n**D. Alter Schrank**\n\n- **Bezugsgröße:** 1 Liter Wasser wiegt etwa 1 kg, wie eine 1-Liter-Packung Milch.\n- 80 kg − 17 kg = 63 kg bleiben für das Wasser\n- 63 kg entsprechen etwa 63 l\n\nEs dürfen **höchstens etwa 60 Liter** hinein. Kies, Steine und Deko wiegen auch etwas, dann müsste es noch weniger Wasser sein.\n\n**E. Selmas Eimer**\n\n- **Annahme:** In jedem Eimer sind genau 10 l, und alles davon landet im Aquarium. Dann wären 9 · 10 l = 90 l.\n- **Warum vernünftig:** In den Eimer passen 10 l, und ohne Messbecher ist das der beste Wert, den sie zum Rechnen hat.\n- **Wirklichkeit:** Wahrscheinlich hat sie den Eimer nicht bis zum Rand gefüllt, weil er sonst beim Tragen überschwappt, oder sie hat etwas verschüttet. Bei zum Beispiel nur 9 l pro Eimer wären es erst 9 · 9 l = 81 l.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** 🎉 Aus meiner Sicht ist **„Ein Aquarium für den Flur“** damit gemeistert, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Dünger** | 3/3 | Du hast Gegebenes und Gesuchtes mit Einheiten notiert, richtig auf 18 ml pro Woche gerechnet, 10 Wochen erhalten und die Probe gemacht. |\n| **B. Tisch** | 3/3 | Du hast in cm umgerechnet, die 6 cm Lücke mit den 8 cm der Dose verglichen und erklärt, warum die Länge gleich bleibt. |\n| **C. Wasserpflanze** | 3/3 | Das Maßband ist richtig begründet. 416 mm ± 5 mm schließt alle drei Werte ein. |\n| **D. Schrank** | 3/3 | Du hast die 17 kg abgezogen, eine Bezugsgröße genannt und vorsichtig auf etwa 60 Liter abgerundet. |\n| **E. Eimer** | 3/3 | Du hast die versteckte Annahme genannt, begründet und erklärt, was in Wirklichkeit wohl anders war. |\n\n**Zum Vergleich mit der Musterlösung:** Bei C steht dort „etwa 42 cm, auf 1 cm genau“. Deine Angabe ist genauso richtig. Sonst stimmen deine Wege und Ergebnisse im Wesentlichen mit ihr überein.\n\nAls Nächstes käme eine weitere Prüfungsaufgabe: **„Eine Länge fachgerecht messen“** (6 Punkte). Dabei musst du in einer Abbildung etwas ablesen. Wollen wir damit weitermachen, oder hast du noch Fragen zum Aquarium?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+      "expectedStateVersion": 83,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7e8f38de-db93-5101-8c27-cb60ea8c9b2d",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c97548a-77d2-57ef-98f7-a6d06aab48c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c97548a-77d2-57ef-98f7-a6d06aab48c9",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 10.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,800 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "b80123ac-1cfa-5e1b-8933-6f39a5ceffab",
+ "label": "temperature-and-expansion-in-the-particle-model",
+ "title": "Temperatur und Ausdehnung im Teilchenmodell",
+ "taskId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+ "contentSha256": "sha256:5f4b28fac9b852a816314f5a82696623486f7c7a0639b3fd9d0f0468876305a8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8250ef7b1b2d39e93ccf603717a3511bd7a6f5b63b7db99bce1ad304966143f6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 4,
+  "sequence": [
+   "comparing-masses-using-a-balance",
+   "finding-volume-from-dimensions-or-by-water-displacement",
+   "temperature-and-how-warm-things-feel",
+   "temperature-and-expansion-in-the-particle-model"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Thermische Ausdehnung aus Beobachtungen deuten"
+  ],
+  "status": "complete",
+  "turns": 41,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-6/autopilot/walk-autopilot-transcript-41.json",
+   "finalSha256": "sha256:2491946948f1307783d9a1c83807a5be56e1734ab34b49df4ddd2958e785a96a",
+   "sha256": "sha256:68f47a47301e11096665b7d8de71b93cb347536607f0969d4a4a4b04a669bf33",
+   "bytes": 118912,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 29,
+   "firstGoalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+   "chosenBy": "backend",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+     "completed": true,
+     "turn": 33,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+     "completed": true,
+     "turn": 38,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 7,
+   "stoppedAtGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:77acbec868c9a82f6e09add36a219d363d1b48c9e23297338d714045108be1c2",
+    "rubricRevision": "sha256:531b525cbf173bd836d5faec3409155e2658899e9d22786bafffd98be26431ff",
+    "fingerprint": "sha256:dd08a3491585fbc787b6d93c37a40cc7b066c78eff742d9b5b9ba8fbaf83bf54",
+    "passedAt": "2026-12-25T21:24:41.082813Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 39,
+   "taskCoverage": 0.97,
+   "handedInTurn": 40,
+   "evaluatedInTurn": 40,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 40,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 40,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:77acbec868c9a82f6e09add36a219d363d1b48c9e23297338d714045108be1c2",
+    "rubricRevision": "sha256:531b525cbf173bd836d5faec3409155e2658899e9d22786bafffd98be26431ff",
+    "fingerprint": "sha256:dd08a3491585fbc787b6d93c37a40cc7b066c78eff742d9b5b9ba8fbaf83bf54",
+    "passedAt": "2026-12-25T21:24:41.082813Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "44ada28b-8635-5481-8d09-2d91686d352b",
+   "toTitle": "Prüfungsaufgabe: Thermische Ausdehnung aus Beobachtungen deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 40,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 33,
+   "goalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "44ada28b-8635-5481-8d09-2d91686d352b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:22:41.529Z",
+   "endedAt": "2026-12-25T21:23:38.036Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T21:23:38.513Z",
+   "endedAt": "2026-12-25T21:24:45.646Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9ac4973a-21d5-48a5-90b4-eb90e10391ae": "Teilchenmodell für Temperaturänderungen nutzen",
+  "b60f63b6-e70b-5557-9f54-86d42fa80325": "Thermische Ausdehnung fester, flüssiger und gasförmiger Stoffe deuten",
+  "d63c5ab3-98dc-5cc4-9f45-da7a1425838c": "Warm und kalt bei der Museumsbahn",
+  "44ada28b-8635-5481-8d09-2d91686d352b": "Prüfungsaufgabe: Thermische Ausdehnung aus Beobachtungen deuten",
+  "ef2bb474-89e1-5deb-81c4-c6b05d174bbd": "Prüfungsaufgabe: Eine Temperatur fachgerecht messen"
+ },
+ "cost": {
+  "coachUsd": 0.394,
+  "learnerUsd": 0.073,
+  "totalUsd": 0.467
+ },
+ "startedAt": "2026-12-25T21:22:41.529Z",
+ "finishedAt": "2026-12-25T21:24:45.646Z",
+ "transcript": [
+  {
+   "index": 29,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Eine Temperatur fachgerecht messen\n\nDas ist eine Prüfung mit maximal **15 BE**. Bearbeite sie allein und gib alle vier Teile zusammen in einer Nachricht ab. Vorher prüfe oder bespreche ich keinen Teil. Wenn du irgendwo nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen.\n\n---\n\n**Praktische Messstation:**\nFür ein Wasserbad wird eine Temperatur zwischen 15 °C und 35 °C erwartet. Änderungen von 0,5 °C sollen sicher erkennbar sein. Zur Wahl stehen:\n\n- **Thermometer A:** −20 °C bis 120 °C, Skalenteilung 1 °C\n- **Thermometer B:** 0 °C bis 50 °C, Skalenteilung 0,1 °C\n- **Thermometer C:** 30 °C bis 45 °C, Skalenteilung 0,1 °C\n\n**Aufgaben:**\n\n1. Wählen Sie ein geeignetes Thermometer und begründen Sie die Wahl mit Messbereich und Auflösung. **(4 BE)**\n2. Bringen Sie den Messfühler vollständig in guten thermischen Kontakt mit dem Wasser, ohne Gefäßwand oder Boden zu berühren. Beschreiben Sie zwei Handlungen, die einen belastbaren Messwert sichern. **(4 BE)**\n3. Nach jeweils 30 s werden 24,8 °C, 24,7 °C und 24,7 °C abgelesen. Entscheiden Sie, ob ein stabiler Wert erreicht ist, und geben Sie das Messergebnis mit sinnvoller Genauigkeit und Einheit an. **(4 BE)**\n4. Erklären Sie, warum ein an der Gefäßwand anliegender oder nur teilweise eingetauchter Fühler das Ergebnis verfälschen kann. **(3 BE)**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ac4973a-21d5-48a5-90b4-eb90e10391ae"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Wahl des Thermometers**\n\nIch nehme **Thermometer B** (0 °C bis 50 °C, Skalenteilung 0,1 °C).\n- **Messbereich:** Erwartet werden 15 °C bis 35 °C, und das liegt ganz innerhalb von 0 °C bis 50 °C.\n- **Auflösung:** Ein Skalenteil ist 0,1 °C. Eine Änderung von 0,5 °C sind also 0,5 : 0,1 = 5 Skalenteile, das erkennt man sicher.\n- **A** deckt den Bereich zwar ab, aber 0,5 °C sind dort nur ein halber Skalenteil. Das müsste man schätzen, also ist es nicht sicher erkennbar.\n- **C** ist fein genug, beginnt aber erst bei 30 °C. Temperaturen von 15 °C bis unter 30 °C kann man damit nicht messen.\n\n**Aufgabe 2: Zwei Handlungen für einen belastbaren Messwert**\n\nDer Fühler ist ganz im Wasser und berührt weder Wand noch Boden. Zusätzlich:\n1. Ich rühre das Wasser vorsichtig um, damit die Temperatur überall gleich ist.\n2. Ich warte, bis sich die Anzeige nicht mehr merklich ändert, und lese erst dann ab. Dabei bleibt der Fühler im Wasser, und ich schaue senkrecht auf die Skala, damit es keinen Ablesefehler durch schrägen Blick gibt.\n\n**Aufgabe 3: Stabiler Wert?**\n\nDie Werte sind 24,8 °C, 24,7 °C und 24,7 °C.\n- Vom ersten zum zweiten Wert ändert sich die Anzeige um 0,1 °C, vom zweiten zum dritten um 0,0 °C.\n- 0,1 °C ist nur ein Skalenteil und viel kleiner als die 0,5 °C, die erkannt werden sollen. Die letzten beiden Werte sind gleich. Deshalb ist der Wert für diesen Zweck **stabil**.\n- **Messergebnis: ϑ ≈ 24,7 °C**, auf 0,1 °C genau angegeben, passend zur Skalenteilung. Mehr Stellen wären nicht sinnvoll.\n\n**Aufgabe 4: Warum die Lage des Fühlers wichtig ist**\n\n- **An der Gefäßwand:** Die Wand steht außen mit der Luft in Kontakt und kann eine andere Temperatur haben als das Wasser. Der Fühler nimmt dann eine Mischung aus Wand- und Wassertemperatur an. Ist die Wand kälter, zeigt er zu wenig an, ist sie wärmer (z. B. beheizt), zu viel.\n- **Nur teilweise eingetaucht:** Ein Teil des Fühlers ist in der Luft und tauscht mit ihr Wärme aus. Er erreicht dann nicht die Wassertemperatur, sondern liegt zwischen Wasser- und Lufttemperatur. Bei kühlerer Luft ist die Anzeige also zu niedrig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 BE.** Die Prüfung „Eine Temperatur fachgerecht messen“ ist damit gemeistert und gespeichert.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| 1. Wahl des Thermometers | **4 / 4** | Du hast B mit Messbereich und Auflösung begründet (0,5 °C = 5 Skalenteile) und auch A und C richtig ausgeschlossen. |\n| 2. Belastbarer Messwert | **4 / 4** | Fühler frei im Wasser, umrühren und auf eine stabile Anzeige warten. Das senkrechte Ablesen war ein guter Zusatz. |\n| 3. Stabiler Wert | **4 / 4** | Du hast die Stabilität erkannt, sie mit der geforderten Erkennbarkeit von 0,5 °C begründet und 24,7 °C passend angegeben. |\n| 4. Fehlerquellen | **3 / 3** | Du hast für Wandkontakt und teilweises Eintauchen Ursache und Wirkung erklärt, auch in welche Richtung die Anzeige abweicht. |\n\n**Vergleich mit der Musterlösung:** Deine Lösung stimmt in allen wesentlichen Punkten damit überein. Sie nennt außerdem, dass Umrühren und Warten Temperaturunterschiede im Wasser ausgleichen und so Ablesefehler verringern.\n\nAls Nächstes käme **„Teilchenmodell für Temperaturänderungen nutzen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+      "expectedStateVersion": 22,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Teilchenmodell für Temperaturänderungen nutzen\n\nAlle Stoffe bestehen im **Teilchenmodell** aus winzigen Teilchen, die nie stillstehen. In einem festen Stoff schwingen sie um ihre Plätze, in einer Flüssigkeit schieben sie sich aneinander vorbei. Sie sind nicht alle gleich schnell. Deshalb gilt: **Je höher die Temperatur, desto stärker bewegen sich die Teilchen im Mittel.**\n\n**Beispiel:** Ein Löffel mit 20 °C kommt in Kakao mit 60 °C. An der Oberfläche stoßen die Kakaoteilchen gegen die Löffelteilchen und geben dabei im Mittel Energie an sie ab. Die Löffelteilchen schwingen dann stärker, der Löffel wird wärmer. Die Kakaoteilchen bewegen sich etwas schwächer, der Kakao kühlt ab.\n\n**Jetzt bist du dran:** Nach kurzer Zeit wird auch der Griff des Löffels warm, obwohl er gar nicht im Kakao steckt. Wie erklärst du das mit den Teilchen?\n\nEine erste Idee reicht. Du kannst auch nachfragen, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Löffelteilchen im Kakao schwingen stärker und stoßen dabei ihre Nachbarteilchen an, die dadurch auch heftiger schwingen. So wird die Energie von Teilchen zu Teilchen bis zum Griff weitergegeben, ohne dass die Teilchen selbst ihren Platz verlassen.",
+   "coach": [
+    "Genau richtig. Die Energie wandert durch Stöße von Nachbar zu Nachbar, während jedes Teilchen an seinem Platz bleibt. Damit hast du die Wärmeübertragung **innerhalb** eines Stoffes erklärt.\n\nJetzt eine neue Situation, in der **zwei** Stoffe beteiligt sind:\n\n**Ein kalter Stein im warmen Wasser**\n\nEin Stein hat im Keller gelegen und ist 6 °C kalt. Er kommt in ein Aquarium mit Wasser von 26 °C. Später haben Stein und Wasser beide 25 °C.\n\n1. Beschreibe im Teilchenmodell, wie sich die Bewegung der Teilchen im Stein und im Wasser ändert.\n2. Warum wird auch die Mitte des Steins warm?\n3. Warum wird der Stein nicht wärmer als das Wasser?\n4. Mila sagt: „Warme Wasserteilchen sind in den Stein gewandert.“ Was sagst du dazu?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bewegung der Teilchen:** Wo der Stein das Wasser berührt, stoßen die schnelleren Wasserteilchen gegen die Teilchen des Steins und geben dabei im Mittel Energie ab. Die Steinteilchen schwingen dann stärker um ihre Plätze, der Stein wird von 6 °C auf 25 °C warm. Die Wasserteilchen bewegen sich im Mittel etwas schwächer, das Wasser kühlt von 26 °C auf 25 °C ab.\n\n**2. Mitte des Steins:** Die äußeren Steinteilchen schwingen zuerst stärker und stoßen ihre Nachbarn weiter innen an. So wird die Energie von Teilchen zu Teilchen bis in die Mitte weitergegeben, wie beim Löffelgriff.\n\n**3. Nicht wärmer als das Wasser:** Wenn beide 25 °C haben, stoßen die Teilchen an der Grenze zwar immer noch aneinander, aber im Mittel geht gleich viel Energie in beide Richtungen. Deshalb fließt insgesamt keine Energie mehr vom Wasser zum Stein, und er kann nicht noch wärmer werden.\n\n**4. Zu Mila:** Das stimmt nicht. Die Wasserteilchen bleiben im Wasser, es wandert nur Energie durch Stöße in den Stein. (Ein poröser Stein könnte zwar etwas Wasser aufsaugen, aber das ist nicht der Grund, warum er warm wird.)",
+   "coach": [
+    "Sehr gut, alle vier Antworten stimmen. **Das Lernziel „Teilchenmodell für Temperaturänderungen nutzen“ ist gemeistert und gespeichert.**\n\n- **Bewegung:** Du hast beide Seiten beschrieben, die stärkere Schwingung im Stein und die schwächere Bewegung im Wasser.\n- **Mitte des Steins:** Die Weitergabe von Nachbar zu Nachbar hast du sicher auf eine neue Situation übertragen.\n- **Ende der Erwärmung:** Besonders stark ist, dass die Teilchen auch bei gleicher Temperatur weiter stoßen, die Energie sich aber im Mittel ausgleicht.\n- **Mila:** Du hast klar zwischen wandernder Energie und wandernden Teilchen unterschieden. Auch dein Hinweis zum porösen Stein ist richtig.\n\nAls Nächstes käme **„Thermische Ausdehnung fester, flüssiger und gasförmiger Stoffe deuten“**. Möchtest du weitermachen, oder hast du noch Fragen zum Teilchenmodell?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ac4973a-21d5-48a5-90b4-eb90e10391ae",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal! Wenn du weiterlernen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu. Schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Thermische Ausdehnung fester, flüssiger und gasförmiger Stoffe deuten\n\nAm Ende einer Stahlbrücke ist zwischen Brücke und Straße absichtlich eine kleine Lücke. An einem kalten Wintertag ist sie breit, an einem heißen Sommertag schmal.\n\n**Was meinst du: Wie kommt das, und was passiert dabei mit den Teilchen im Stahl?**\n\nEine erste Vermutung reicht völlig, sie muss noch nicht stimmen. Wenn dir das Thema neu ist, sag einfach „Erklär mal“. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, im Sommer wird der Stahl warm und dehnt sich aus, dadurch wird die Lücke schmaler, und im Winter zieht er sich wieder zusammen. Die Teilchen werden dabei nicht größer, sondern bewegen bzw. wackeln bei Wärme stärker und brauchen deshalb mehr Platz, also rücken sie etwas weiter auseinander.",
+   "coach": [
+    "Das ist richtig und gut erklärt. Vor allem hast du den Punkt getroffen, bei dem viele stolpern: Nicht die Teilchen wachsen, sondern ihr mittlerer Abstand.\n\nJetzt schauen wir, ob sich das auf Flüssigkeiten und Gase übertragen lässt:\n\n**Randvoll in der warmen Küche**\n\nEin Becher aus Glas ist bis zum Rand mit genau 1000 ml kaltem Wasser gefüllt. Er steht nun in der warmen Küche. Nach einer Stunde sind einige Tropfen übergelaufen, obwohl niemand etwas dazugegossen hat.\n\nDaneben liegt ein weicher, zugeklebter Beutel. Darin waren am Anfang 1000 ml Luft, und er ist genauso warm geworden.\n\n1. Was hat sich stärker ausgedehnt, das Glas oder das Wasser? Woran erkennst du das?\n2. Ist das Volumen der Luft mehr oder weniger gewachsen als das des Wassers? Begründe mit den Teilchen.\n3. Was geschieht mit Wasser und Luft, wenn beide wieder kalt werden?\n4. Stell dir statt des Beutels eine starre, fest verschlossene Metalldose voller Luft vor, die ebenfalls warm wird. Kann sich die Luft darin ausdehnen? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das Wasser hat sich stärker ausgedehnt als das Glas. Beide wurden wärmer, und der Becher ist dabei auch ein bisschen größer geworden, also passt etwas mehr hinein. Trotzdem ist Wasser übergelaufen. Also ist das Volumen des Wassers mehr gewachsen als der Platz im Becher.\n\n2. Die Luft wächst stärker als das Wasser. Im Wasser liegen die Teilchen dicht beieinander und ziehen sich noch ziemlich an, deshalb können sie nur ein wenig weiter auseinanderrücken. In der Luft sind die Teilchen weit voneinander entfernt und halten sich fast gar nicht fest. Wenn sie wärmer sind, fliegen sie schneller, stoßen kräftiger gegen die Beutelwand und drücken den weichen Beutel nach außen, bis der Druck innen wieder so groß ist wie außen.\n\n3. Beide ziehen sich wieder zusammen. Die Teilchen werden langsamer, und der mittlere Abstand wird kleiner. Wasser und Luft haben dann wieder 1000 ml, wenn nichts entwichen ist. Im Becher steht das Wasser aber etwas unter dem Rand, weil ja ein paar Tropfen übergelaufen sind und fehlen.\n\n4. In der Metalldose kann sich die Luft (fast) nicht ausdehnen, weil die Wand starr ist und nicht nachgibt. Die Teilchen haben also nicht mehr Platz und ihr Abstand bleibt gleich. Sie werden aber trotzdem schneller und stoßen öfter und stärker gegen die Wand, deshalb steigt der Druck in der Dose.",
+   "coach": [
+    "Alle vier Antworten stimmen. Stark ist, dass du mitgedacht hast, dass auch der Becher größer wird und dass nach dem Abkühlen die übergelaufenen Tropfen fehlen. Auch bei der Dose trennst du sauber: kaum mehr Platz, aber höherer Druck.\n\nEine Sache fehlt noch, nämlich der feste Stoff im Vergleich. Drei gleich große Portionen Eisen, Speiseöl und Luft werden gleich stark erwärmt und haben alle genug Platz.\n\n**Ordne sie danach, wie stark ihr Volumen wächst, und erkläre mit den Teilchen, warum das Eisen gerade an dieser Stelle steht.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Von am stärksten zu am schwächsten wächst das Volumen so: **Luft > Speiseöl > Eisen**.\n\nBeim Eisen sitzen die Teilchen dicht beieinander auf festen Plätzen und halten sich sehr stark fest. Wenn es wärmer wird, wackeln sie zwar stärker um ihren Platz, aber wegen der starken Anziehung rückt der mittlere Abstand nur ganz wenig auseinander. Deshalb wächst Eisen am wenigsten.\n\nBeim Öl sind die Teilchen auch dicht beieinander, aber sie halten sich schwächer und können sich gegeneinander verschieben, also gewinnen sie etwas mehr Abstand. In der Luft halten sie sich fast gar nicht, deshalb wächst ihr Volumen am meisten.",
+   "coach": [
+    "Richtig, sowohl die Reihenfolge als auch die Begründung. Du erklärst den Unterschied damit, wie stark die Teilchen sich festhalten: beim Eisen sehr stark, beim Öl schwächer, in der Luft fast gar nicht.\n\n**Dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.** Du hast die Ausdehnung und das Zusammenziehen bei festen Stoffen, Flüssigkeiten und Gasen erklärt, sie im Teilchenmodell verglichen und auch den Fall mit der starren Dose richtig gelöst.\n\nSollen wir zum nächsten Schritt weitergehen, oder hast du noch Fragen zur Ausdehnung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b60f63b6-e70b-5557-9f54-86d42fa80325",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Warm und kalt bei der Museumsbahn\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alles auf einmal ab. Vorher gebe ich keine Hinweise und kommentiere keine Teile. Text genügt, Stichworte reichen.\n\n---\n\nBei einer Museumsbahn spielt die Temperatur oft eine Rolle.\n\n**A.** Ein Radreifen ist ein Ring aus Stahl, der außen auf ein Eisenbahnrad kommt. Kalt ist er ein wenig zu eng. Nun wird nur der Ring stark erhitzt. Jetzt passt er über das Rad. Erkläre das mit den Teilchen im Stahl. Warum sitzt der Ring nach dem Abkühlen fest?\n\n**B.** Über dem Gleis hängt ein langer Draht aus Kupfer. Ein Ende ist fest. Das andere läuft über eine Rolle nach unten. Dort zieht ein Gewicht den Draht straff. An drei Tagen im Jahr wird gemessen, wie hoch das Gewicht über dem Boden hängt.\n\n| Tag | Höhe des Gewichts |\n|---|---|\n| K | 140 cm |\n| L | 105 cm |\n| M | 155 cm |\n\nOrdne die Tage vom kältesten zum wärmsten. Begründe. Wie viel länger oder kürzer war der Draht am Tag L als am Tag K?\n\n**C.** Eine Schiene hat am Nachmittag 35 °C. In der Nacht ist die Luft 15 °C warm. Am Morgen hat auch die Schiene 15 °C. Rosa sagt: „Die Kälte ist aus der Luft in die Schiene gewandert. Nun stehen ihre Teilchen still.“ Verbessere beide Sätze mit dem Teilchenmodell.\n\n**D.** Eine leere Glasflasche mit festem Deckel und ein Luftballon kommen aus dem kühlen Keller in die Sonne. Der Ballon wird größer, die Flasche sieht aus wie vorher. Tamer sagt: „In der Flasche hat sich die Luft nicht ausgedehnt. Also bewegen sich ihre Teilchen auch nicht stärker.“ Stimmt das? Begründe. Warum hat sich die Luft in der Flasche nicht so ausgedehnt wie die Luft im Ballon? Auch das Glas ist wärmer geworden. Warum hat es sich viel weniger ausgedehnt als die Luft im Ballon?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Beim Erhitzen wackeln die Teilchen im Stahl stärker und brauchen mehr Platz. Ihr mittlerer Abstand wird etwas größer, die Teilchen selbst wachsen aber nicht. Dadurch wird der ganze Ring länger, also auch das Loch in der Mitte größer, und er passt über das Rad.\nBeim Abkühlen wackeln die Teilchen schwächer, der Abstand wird kleiner und der Ring will wieder so eng werden wie vorher. Das Rad ist aber im Weg. Deshalb kann er sich nicht ganz zusammenziehen, drückt fest auf das Rad und sitzt fest.\n\n**B.** Reihenfolge vom kältesten zum wärmsten: **M, K, L**.\nJe wärmer es ist, desto länger ist der Kupferdraht. Das eine Ende ist fest, also sinkt das Gewicht am anderen Ende tiefer. Bei M hängt es am höchsten (155 cm), der Draht ist also am kürzesten und es ist am kältesten. Bei L hängt es am tiefsten (105 cm), da ist es am wärmsten.\nL im Vergleich zu K: 140 cm − 105 cm = 35 cm. Der Draht war am Tag L **35 cm länger** als am Tag K (bei einer einfachen Rolle geht das Gewicht genau so weit runter, wie der Draht länger wird).\n\n**C.**\nSatz 1: Es wandert keine Kälte, sondern Wärme (Energie) geht von der wärmeren Schiene an die kältere Luft. Die schnell wackelnden Teilchen im Stahl stoßen mit den Teilchen der Luft zusammen und geben dabei Energie ab, bis beide 15 °C haben.\nSatz 2: Die Teilchen in der Schiene stehen nicht still. Sie wackeln bei 15 °C immer noch um ihre Plätze, nur schwächer als bei 35 °C.\n\n**D.** Tamer hat nicht recht. Die Luft in der Flasche ist auch wärmer geworden, deshalb bewegen sich ihre Teilchen schneller. Sie stoßen öfter und kräftiger gegen die Wand, der Druck in der Flasche steigt.\nAusdehnen konnte sie sich (fast) nicht, weil die Glaswand und der Deckel starr sind und nicht nachgeben. Die weiche Ballonhaut gibt dagegen nach, so dass die Teilchen weiter auseinanderrücken können.\nDas Glas ist ein fester Stoff: Seine Teilchen sitzen dicht auf festen Plätzen und halten sich sehr stark fest. Beim Erwärmen rückt ihr Abstand nur ganz wenig auseinander. Die Luftteilchen halten sich fast gar nicht fest, deshalb wächst das Volumen der Luft viel stärker.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Radreifen | 3 / 3 | Größerer Teilchenabstand, deshalb wird auch das Loch weiter. Beim Abkühlen drückt der Ring auf das Rad, weil er sich nicht ganz zusammenziehen kann. |\n| **B** Fahrleitung | 3 / 3 | Reihenfolge M, K, L richtig begründet, Draht am Tag L 35 cm länger. |\n| **C** Schiene | 3 / 3 | Energie geht von der Schiene an die Luft, und die Teilchen wackeln auch bei 15 °C noch. |\n| **D** Flasche und Ballon | 3 / 3 | Tamer widersprochen, starre Wand gegen weiche Hülle abgegrenzt, Glas mit dem festen Zusammenhalt erklärt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Antworten stimmen inhaltlich mit ihr überein. In A und D erklärst du sogar etwas genauer, warum der Ring festsitzt und was in der Flasche mit dem Druck passiert.\n\nIst es okay, wenn wir zum nächsten Thema weitergehen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44ada28b-8635-5481-8d09-2d91686d352b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44ada28b-8635-5481-8d09-2d91686d352b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 8.3
+   }
+  }
+ ]
+}

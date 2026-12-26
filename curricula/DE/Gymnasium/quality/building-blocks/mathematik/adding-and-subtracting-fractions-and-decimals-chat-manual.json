@@ -1,0 +1,927 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "189fc8e1-aa16-57dd-afc9-6ae315a9b499",
+ "label": "adding-and-subtracting-fractions-and-decimals",
+ "title": "Brüche und Dezimalzahlen addieren und subtrahieren",
+ "taskId": "c6534ca4-945c-5055-b65a-edc28e234717",
+ "contentSha256": "sha256:f3ce1afecd6e5c9089fa1acc8a6a275808509d3c7caff8821cf60e1bfa8dfb8d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:63e0c0c97ec189ac74979b1f819961a2b5589f14a71e82ab4370759699d6fc06"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 19,
+  "sequence": [
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "from-fractions-to-decimals",
+   "adding-and-subtracting-fractions-and-decimals",
+   "calculating-shares-and-portions-using-fractions",
+   "average-speed-from-distance-and-time",
+   "number-sets-and-the-density-of-rational-numbers",
+   "organising-measurements-in-tables",
+   "reading-values-and-changes-from-charts",
+   "comparing-counts-and-proportions-across-groups",
+   "spotting-misleading-bars-in-charts",
+   "finding-areas-by-splitting-and-completing-shapes",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "views-and-oblique-drawings-of-solids",
+   "volume-of-cuboids-and-solids-made-from-cuboids",
+   "how-the-dimensions-of-a-cuboid-change",
+   "density-as-mass-per-unit-volume",
+   "patterns-and-relationships-in-number-sequences",
+   "the-unitary-method-and-scale",
+   "median-mode-and-mean"
+  ],
+  "leftOpen": [
+   "Diagramme mit Dezimalskalen und Kategorien lesen",
+   "Quaderdarstellungen zeichnen und verknüpfen",
+   "Kennwerte und Trends: Gleichstand und Plateau",
+   "Modalwerte in Daten erkennen und deuten"
+  ],
+  "status": "complete",
+  "turns": 292,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-6/manual/walk-manual-transcript-292.json",
+   "finalSha256": "sha256:30c2b669f49a1eed4af5e70e074071b9cee56754c2a453797809ba7e14d91ac4",
+   "sha256": "sha256:ed7d50a8223424898df73c15e1ee63156b806936a07e4f7de9b92dd9d644f82d",
+   "bytes": 1016744,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+     "completed": true,
+     "turn": 38,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 35,
+   "conversation": 5,
+   "stoppedAtGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 36,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c6534ca4-945c-5055-b65a-edc28e234717",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:42f626944deeaedc584063325cd89dd474caf257157a705218b5e8b3839b782f",
+    "rubricRevision": "sha256:836fa1dfb4141710efca2b4724c22ed30dad5ae10f1f581075746c5c2d211f9f",
+    "fingerprint": "sha256:e006f9894bd231e762eb0026c83a7c7451b5247c1724843bec8a5e035af47571",
+    "passedAt": "2026-12-25T23:42:19.435482Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 1,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:42f626944deeaedc584063325cd89dd474caf257157a705218b5e8b3839b782f",
+    "rubricRevision": "sha256:836fa1dfb4141710efca2b4724c22ed30dad5ae10f1f581075746c5c2d211f9f",
+    "fingerprint": "sha256:e006f9894bd231e762eb0026c83a7c7451b5247c1724843bec8a5e035af47571",
+    "passedAt": "2026-12-25T23:42:19.435482Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ee48e811-4c9c-5080-9836-8403fc9f0810",
+   "toTitle": "Rationale Zahlen multiplizieren und dividieren",
+   "to": {
+    "block": "calculating-shares-and-portions-using-fractions",
+    "unitId": "d4c8639a-fbfc-5e45-9a67-ae38907eb14e"
+   },
+   "turn": 42,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "c6534ca4-945c-5055-b65a-edc28e234717",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 42,
+   "goalId": "ee48e811-4c9c-5080-9836-8403fc9f0810",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:40:44.786Z",
+   "endedAt": "2026-12-25T23:41:06.982Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T23:41:07.528Z",
+   "endedAt": "2026-12-25T23:42:35.823Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f": "Rationale Zahlen addieren und subtrahieren",
+  "c6534ca4-945c-5055-b65a-edc28e234717": "Läufer aus Teppichresten",
+  "ee48e811-4c9c-5080-9836-8403fc9f0810": "Rationale Zahlen multiplizieren und dividieren",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "035b7fc6-830d-5f41-9c5d-2495808c09d4": "Sachverhalt vereinfachen und strukturieren"
+ },
+ "cost": {
+  "coachUsd": 0.5402,
+  "learnerUsd": 0.0606,
+  "totalUsd": 0.6008
+ },
+ "startedAt": "2026-12-25T23:40:44.786Z",
+ "finishedAt": "2026-12-25T23:42:35.823Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rationale Zahlen addieren und subtrahieren\n\nZusammenzählen kann man nur gleich große Teile. Ein halber und ein viertel Liter ergeben zum Beispiel $\\frac{2}{4} + \\frac{1}{4} = \\frac{3}{4}$ Liter. Genau darum geht es jetzt, auch mit Kommazahlen und mit Ergebnissen unter null.\n\n**Probier deine eigene Idee aus** und schreib deine Rechenwege dazu:\n\n1. Berechne $\\frac{2}{3} + \\frac{1}{4}$.\n2. Berechne $0{,}35 - \\frac{4}{5}$.\n3. Berechne möglichst geschickt $\\frac{5}{7} + 1{,}8 + \\frac{2}{7}$ und erkläre deinen Vorteil.\n4. Jonas rechnet $\\frac{7}{8} + \\frac{11}{12} = \\frac{18}{20}$. Zeig **ohne genaues Rechnen**, dass das nicht stimmen kann.\n\nWenn dir etwas davon neu ist, sag einfach „Erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ee48e811-4c9c-5080-9836-8403fc9f0810"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rationale Zahlen addieren und subtrahieren\n\nStell dir vor, in einem Krug ist ein halber Liter Saft, und du gießt noch einen Drittel Liter dazu. Wie viel ist dann drin? Am Ende kannst du mit Brüchen, Dezimalzahlen und auch negativen Zahlen sicher plus und minus rechnen und schnell überschlagen, ob dein Ergebnis stimmen kann.\n\n**Deine erste Idee:** Jemand rechnet so:\n\n$$\\frac{1}{2}+\\frac{1}{3}=\\frac{2}{5}$$\n\nKann das stimmen? Begründe kurz, warum oder warum nicht, und sag, wie du rechnen würdest.\n\nDu darfst einfach drauflos überlegen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ee48e811-4c9c-5080-9836-8403fc9f0810"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das kann nicht stimmen, denn 2/5 ist kleiner als 1/2. Wenn man zum halben Liter noch etwas dazugießt, muss doch mehr als ein halber Liter im Krug sein.\n\nIch würde erst auf den gleichen Nenner bringen, also Sechstel: 1/2 = 3/6 und 1/3 = 2/6, zusammen 5/6 Liter. Das passt, weil es mehr als 1/2 und weniger als 1 ist.",
+   "coach": [
+    "Genau richtig. Du hast zuerst überschlagen: Das Ergebnis muss größer als ½ sein, also kann ⅖ nicht stimmen. Danach hast du mit Sechsteln sauber auf ⅚ Liter gerechnet und das Ergebnis noch einmal geprüft.\n\nJetzt kommen Dezimalzahlen, Minusrechnen und geschicktes Rechnen dazu:\n\n**Kuchenteig in der Schüssel**\n\nIn eine Schüssel kommen $\\frac{5}{8}\\,\\mathrm{kg}$ Mehl, $0{,}4\\,\\mathrm{kg}$ Joghurt und $\\frac{3}{8}\\,\\mathrm{kg}$ Zucker.\n\n1. Wie viel wiegt der Teig? Rechne geschickt.\n2. Femi schreibt $\\frac{5}{8}+\\frac{3}{8}=\\frac{8}{16}$. Zeige mit einem Überschlag, dass das nicht stimmen kann.\n3. Vom Teig bleibt $\\frac{1}{6}\\,\\mathrm{kg}$ in der Schüssel kleben. Wie viel kommt in die Form?\n4. In einen anderen Teig rührt Femi noch $0{,}25\\,\\mathrm{kg}$ Nüsse. Danach wiegt er $\\frac{11}{12}\\,\\mathrm{kg}$. Wie viel wog er vorher?\n\nSchreib deine Rechenwege kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Begründung mit dem halben Liter und die Rechnung mit Sechsteln waren richtig stark. Das Lernziel ist noch nicht abgeschlossen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. In einem neuen Chat sehe ich deine Antworten von heute nicht, sag mir dann einfach kurz, was du schon gelöst hast. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rationale Zahlen addieren und subtrahieren\n\nHier geht es darum, Brüche und Dezimalzahlen so umzuschreiben, dass du sie geschickt addieren und subtrahieren kannst, und dein Ergebnis mit einem Überschlag zu prüfen.\n\n**Kuchenteig in der Schüssel**\n\n1. In eine Schüssel kommen $\\frac{5}{8}$ kg Mehl, $0{,}4$ kg Joghurt und $\\frac{3}{8}$ kg Zucker. Wie viel wiegt der Teig? Rechne geschickt.\n2. Femi schreibt $\\frac{5}{8}+\\frac{3}{8}=\\frac{8}{16}$. Zeige mit einem Überschlag, dass das nicht stimmen kann.\n3. Vom Teig bleibt $\\frac{1}{6}$ kg in der Schüssel kleben. Wie viel kommt in die Form?\n4. In einen anderen Teig rührt Femi noch $0{,}25$ kg Nüsse. Danach wiegt er $\\frac{11}{12}$ kg. Wie viel wog er vorher?\n\nProbier es einfach und schreib deine Rechenwege dazu. Du kannst auch mit nur einem Teil anfangen. Wenn du lieber erst eine Erklärung mit einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ee48e811-4c9c-5080-9836-8403fc9f0810"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich rechne zuerst die Achtel zusammen, weil die den gleichen Nenner haben:\n$\\frac58+\\frac38=\\frac88=1$\n$1+0{,}4=1{,}4$\nDer Teig wiegt **1,4 kg**.\n\n**2.** $\\frac58$ ist schon mehr als die Hälfte ($\\frac48$), und es kommt noch etwas dazu. Die Summe muss also größer als $\\frac12$ sein. $\\frac{8}{16}$ ist aber genau $\\frac12$, also kann das nicht stimmen. Femi hat auch die Nenner addiert, obwohl die gleich bleiben müssen.\n\n**3.** $\\frac16$ kann man nicht genau als Dezimalzahl schreiben, deshalb rechne ich mit Brüchen:\n$1{,}4=\\frac{14}{10}=\\frac75$\n$\\frac75-\\frac16=\\frac{42}{30}-\\frac{5}{30}=\\frac{37}{30}=1\\frac{7}{30}$\nIn die Form kommen **$1\\frac{7}{30}$ kg**, also ungefähr 1,23 kg.\nÜberschlag: $1{,}4-0{,}2=1{,}2$. Das passt.\n\n**4.** Ich rechne rückwärts und ziehe die Nüsse wieder ab. $0{,}25=\\frac14=\\frac{3}{12}$\n$\\frac{11}{12}-\\frac{3}{12}=\\frac{8}{12}=\\frac23$\nVorher wog der Teig **$\\frac23$ kg**.\nProbe: $\\frac23+\\frac14=\\frac{8}{12}+\\frac{3}{12}=\\frac{11}{12}$. Stimmt.",
+   "coach": [
+    "Alle vier Teile stimmen. Du hast die Achtel geschickt zuerst zusammengefasst, bei $\\frac16$ passend zu Brüchen gewechselt und in Teil 2 gut begründet, warum $\\frac{8}{16}$ zu klein ist. Auch Überschlag und Probe sitzen.\n\nEine Sache fehlt noch: das Rechnen mit **negativen** Zahlen. Probier dazu diese beiden Aufgaben:\n\n**a)** $-\\frac35-0{,}7$\n\n**b)** $\\frac13-(-0{,}25)-1{,}5$\n\nÜberlege bei **b)** vor dem Rechnen kurz mit einem Überschlag, ob das Ergebnis positiv oder negativ sein muss und wie groß es ungefähr ist. Rechne dann genau."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** $-\\frac35 = -0{,}6$, also\n$-0{,}6-0{,}7=-1{,}3$\n\nIch starte bei $-0{,}6$ und gehe noch $0{,}7$ weiter nach links. Das Ergebnis ist **$-1{,}3$**.\n\n**b)** Überschlag: Minus eine negative Zahl wird zu Plus. Also rechne ich ungefähr $0{,}3+0{,}3-1{,}5=-0{,}9$. Das Ergebnis muss negativ sein und knapp bei $-1$ liegen.\n\nGenau rechne ich mit Zwölfteln, weil $\\frac13$ keine abbrechende Dezimalzahl ist:\n$\\frac13-(-0{,}25)-1{,}5=\\frac13+\\frac14-\\frac32$\n$=\\frac{4}{12}+\\frac{3}{12}-\\frac{18}{12}=-\\frac{11}{12}$\n\nDas Ergebnis ist **$-\\frac{11}{12}$**, also ungefähr $-0{,}92$. Das passt zum Überschlag.",
+   "coach": [
+    "Beide Ergebnisse stimmen. Bei **a)** bist du sicher im Negativen weitergerechnet. Bei **b)** hast du das Minus vor der negativen Zahl richtig behandelt, mit Zwölfteln genau gerechnet und dein Ergebnis mit dem Überschlag verglichen.\n\nDamit ist **Rationale Zahlen addieren und subtrahieren** nach meiner Einschätzung geschafft und gespeichert. 🎉\n\nAus dieser Einheit ist gerade **1 Lernkarte** fällig. Danach käme als Nächstes **Läufer aus Teppichresten**, eine Prüfungsaufgabe mit Längen und Überschlag.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch eine Frage zum Rechnen von eben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c6534ca4-945c-5055-b65a-edc28e234717"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist bereit. Beantworte und bewerte sie direkt in der angezeigten Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Falls keine Karte zu sehen ist, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j6",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 33,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Läufer aus Teppichresten\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Du bearbeitest sie allein und gibst alle Teile zusammen ab. Vor der Abgabe gebe ich keine Tipps und prüfe nichts.\n\n---\n\nEine Werkstatt näht Teppichreste der Länge nach aneinander. So entstehen Läufer, also lange, schmale Teppiche.\n\n**A.** Drei Reste sind $1{,}75\\,\\mathrm{m}$, $\\frac{5}{6}\\,\\mathrm{m}$ und $\\frac{1}{4}\\,\\mathrm{m}$ lang. Reichen sie zusammen für einen Flur von $3\\,\\mathrm{m}$ Länge? Rechne genau und möglichst geschickt. Gib an, wie viel fehlt oder übrig bleibt.\n\n**B.** Von einem anderen Läufer wird $\\frac{1}{6}\\,\\mathrm{m}$ abgeschnitten. Danach wird ein Stück von $0{,}3\\,\\mathrm{m}$ angenäht. Jetzt ist er genau $1\\,\\mathrm{m}$ lang. Wie lang war er am Anfang? Zeige deine Rechnung und mache eine Probe.\n\n**C.** Milo will $\\frac{7}{8}\\,\\mathrm{m}$ und $\\frac{9}{10}\\,\\mathrm{m}$ zusammenzählen. Er sagt: „Beide Stücke sind fast $1\\,\\mathrm{m}$ lang. Zusammen sind es also $2-\\frac{1}{8}+\\frac{1}{10}$ Meter.“ Was ist an seiner Idee gut? Wo steckt der Fehler? Erkläre, warum es einer ist. Rechne seinen Weg richtig zu Ende.\n\n**D.** Eine App rechnet immer „vorhanden minus gebraucht“ in Metern:\n\n| Raum | vorhanden | gebraucht | Anzeige |\n|---|---:|---:|---:|\n| Flur | $2{,}3$ | $0{,}45$ | $1{,}85$ |\n| Treppe | $\\frac{3}{8}$ | $\\frac{11}{12}$ | $\\frac{13}{24}$ |\n| Keller | $3{,}1$ | $0{,}08$ | $2{,}3$ |\n\nWelche Anzeigen können stimmen, welche nicht? Entscheide jedes Mal nur mit einem Überschlag und schreibe ihn auf.\n\n---\n\nDu kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c6534ca4-945c-5055-b65a-edc28e234717"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c6534ca4-945c-5055-b65a-edc28e234717",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c6534ca4-945c-5055-b65a-edc28e234717",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ee48e811-4c9c-5080-9836-8403fc9f0810"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6534ca4-945c-5055-b65a-edc28e234717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Ich fasse zuerst $1{,}75$ und $\\frac14$ zusammen, weil das glatt aufgeht:\n$1{,}75+\\frac14=1{,}75+0{,}25=2$\n$2+\\frac56=2\\frac56$\n\n$2\\frac56\\,\\mathrm{m}$ ist weniger als $3\\,\\mathrm{m}$. Die Reste **reichen also nicht**, es **fehlt $\\frac16\\,\\mathrm{m}$** (denn $3-2\\frac56=\\frac16$).\n\n**B.** Ich rechne rückwärts: Das angenähte Stück ziehe ich wieder ab, das abgeschnittene zähle ich wieder dazu.\n$1-0{,}3+\\frac16=\\frac{7}{10}+\\frac16=\\frac{21}{30}+\\frac{5}{30}=\\frac{26}{30}=\\frac{13}{15}$\n\nAm Anfang war der Läufer **$\\frac{13}{15}\\,\\mathrm{m}$** lang.\n\nProbe: $\\frac{26}{30}-\\frac{5}{30}=\\frac{21}{30}=0{,}7$ und $0{,}7+0{,}3=1$. Stimmt.\n\n**C.** Gut an Milos Idee ist, dass er von $1\\,\\mathrm{m}$ aus rechnet: Beide Stücke zusammen sind $2\\,\\mathrm{m}$ minus das, was jeweils fehlt. So kann man leicht rechnen.\n\nDer Fehler ist das $+\\frac{1}{10}$. Es ist $\\frac{9}{10}=1-\\frac{1}{10}$, also fehlt auch beim zweiten Stück etwas, und das muss man abziehen. Mit Plus wäre das zweite Stück $1\\frac{1}{10}\\,\\mathrm{m}$ lang statt $\\frac{9}{10}\\,\\mathrm{m}$.\n\nRichtig:\n$2-\\frac18-\\frac{1}{10}=\\frac{80}{40}-\\frac{5}{40}-\\frac{4}{40}=\\frac{71}{40}=1\\frac{31}{40}$\n\nZusammen sind es **$1\\frac{31}{40}\\,\\mathrm{m}=1{,}775\\,\\mathrm{m}$**.\n\n**D.**\n- **Flur:** $2{,}3-0{,}45\\approx 2{,}3-0{,}5=1{,}8$. Die Anzeige $1{,}85$ **kann stimmen**.\n- **Treppe:** $\\frac38$ ist weniger als $\\frac12$, und $\\frac{11}{12}$ ist fast $1$. Es wird mehr gebraucht, als vorhanden ist, das Ergebnis muss also negativ sein (ungefähr $0{,}4-0{,}9=-0{,}5$). Die Anzeige $\\frac{13}{24}$ ist positiv und **kann nicht stimmen**.\n- **Keller:** $3{,}1-0{,}08\\approx 3{,}1-0{,}1=3$. Die Anzeige $2{,}3$ **kann nicht stimmen**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** 🎉 Die Prüfung ist nach meiner Einschätzung geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Geschickt zuerst $1{,}75+\\frac14=2$ gerechnet, $2\\frac56$ m erhalten und angegeben, dass $\\frac16$ m fehlt. |\n| **B** | 3 / 3 | Beide Schritte richtig umgekehrt, $\\frac{13}{15}$ m berechnet und mit einer Probe belegt. |\n| **C** | 3 / 3 | Die gute Idee erkannt, erklärt, warum auch $\\frac{1}{10}$ abgezogen werden muss, und zu Ende gerechnet. |\n| **D** | 3 / 3 | Alle drei Anzeigen mit Überschlägen richtig beurteilt. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Bei B rechnet sie in zwei Schritten ($1-0{,}3=0{,}7$, dann $0{,}7+\\frac16$), du hast beides in einer Zeile erledigt. Bei C hast du zusätzlich gezeigt, wie lang das zweite Stück mit Milos Plus wäre. Das macht den Fehler gut sichtbar.\n\nAls Nächstes käme **Rationale Zahlen multiplizieren und dividieren**. Ist es okay, damit weiterzumachen, oder möchtest du noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c6534ca4-945c-5055-b65a-edc28e234717",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c6534ca4-945c-5055-b65a-edc28e234717",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c6534ca4-945c-5055-b65a-edc28e234717",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ee48e811-4c9c-5080-9836-8403fc9f0810"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rationale Zahlen multiplizieren und dividieren\n\nNach Plus und Minus geht es jetzt um Mal und Geteilt: wann du einen **Anteil von etwas** suchst, wann du fragst, **wie oft etwas hineinpasst**, und wie du dabei geschickt rechnest.\n\n**Orange Farbe in Gläsern**\n\n1. In einem Topf sind $\\frac{5}{6}$ Liter orange Farbe. $\\frac{3}{10}$ davon sind rote Farbe. Wie viel Liter Rot sind das? Kürze vor dem Ausrechnen.\n2. In einem zweiten Topf sind $2\\frac14$ Liter. Sie kommen in Gläser mit je $\\frac38$ Liter. Wie viele Gläser werden voll? Erkläre am Einfüllen, warum du dabei mit dem Kehrwert malnimmst.\n3. Juri rechnet $0{,}7\\cdot0{,}3=2{,}1$. Woran siehst du ohne genaue Rechnung, dass das falsch ist? Rechne richtig.\n4. Dann kommen $\\frac45$ Liter Farbe gleichmäßig in drei Becher. Wie viel ist in jedem?\n5. Rechne zum Schluss noch ohne Farbe: $-\\frac29\\cdot\\frac34$ und $-1{,}2:(-0{,}4)$. Begründe beide Vorzeichen.\n\nProbier es mit deinen Rechenwegen. Du kannst auch mit einem Teil anfangen oder dir das Thema erst an einem Beispiel erklären lassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ee48e811-4c9c-5080-9836-8403fc9f0810",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee48e811-4c9c-5080-9836-8403fc9f0810",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "035b7fc6-830d-5f41-9c5d-2495808c09d4"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ee48e811-4c9c-5080-9836-8403fc9f0810",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee48e811-4c9c-5080-9836-8403fc9f0810",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,1061 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "65c5a2d5-d966-53e5-ab52-b756a994585a",
+ "label": "drawing-shapes-to-scale",
+ "title": "Figuren maßstäblich abbilden",
+ "taskId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+ "contentSha256": "sha256:ff590b70d4b11710710de294cf97533ce7b5bebe97ac3c4b30b62b375bce6ba9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 101,
+   "firstGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 100
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+     "completed": true,
+     "turn": 103,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+     "completed": true,
+     "turn": 109,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 106,
+   "conversation": 13,
+   "stoppedAtGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 107,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8c7d546964b8e85c64ee52ba9377ade8ad75a2b54514c823e16408847d747df9",
+    "rubricRevision": "sha256:382785034aa074d72cfd42ed60a5f7d743b042a5bdaf7b5ad9e9da42d56d9351",
+    "fingerprint": "sha256:24fc6163bb62997e844e8c3e76f150e40495acbb449c5312426aeb455dfcb26d",
+    "passedAt": "2026-12-26T01:04:22.233091Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 110,
+   "taskCoverage": 0.985,
+   "handedInTurn": 111,
+   "evaluatedInTurn": 111,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 111,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 111,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8c7d546964b8e85c64ee52ba9377ade8ad75a2b54514c823e16408847d747df9",
+    "rubricRevision": "sha256:382785034aa074d72cfd42ed60a5f7d743b042a5bdaf7b5ad9e9da42d56d9351",
+    "fingerprint": "sha256:24fc6163bb62997e844e8c3e76f150e40495acbb449c5312426aeb455dfcb26d",
+    "passedAt": "2026-12-26T01:04:22.233091Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "92b246e4-8abc-5c6b-add2-367044181be0",
+   "toTitle": "Dreiecke planen, konstruieren und besondere Linien prüfen",
+   "to": {
+    "outside": true
+   },
+   "turn": 112,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 100,
+   "goalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 105,
+   "goalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 110,
+   "goalId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 112,
+   "goalId": "92b246e4-8abc-5c6b-add2-367044181be0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:01:42.516Z",
+   "endedAt": "2026-12-26T01:02:52.703Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:02:53.198Z",
+   "endedAt": "2026-12-26T01:04:40.485Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6833664b-bd8b-44a2-95bc-c0b78ff89e31": "Kongruente und ähnliche Figuren erkennen und Eigenschaften geometrischer Abbildungen beschreiben",
+  "2041f4ec-620d-4a20-9922-6ebf16f8f8fa": "Kongruente sowie maßstäblich vergrößerte und verkleinerte Figuren zeichnen und begründen",
+  "13751354-0d38-5a2a-94f7-c64d8ddb55fe": "Ein Fenster für die Kulisse",
+  "92b246e4-8abc-5c6b-add2-367044181be0": "Dreiecke planen, konstruieren und besondere Linien prüfen",
+  "c1f50bcc-7848-4e49-b9de-0ec030cc6bca": "Proportionale Zusammenhänge mit Quotientengleichheit prüfen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.6206,
+  "learnerUsd": 0.1003,
+  "totalUsd": 0.7209
+ },
+ "startedAt": "2026-12-26T01:01:42.516Z",
+ "finishedAt": "2026-12-26T01:04:40.485Z",
+ "transcript": [
+  {
+   "index": 100,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kongruente und ähnliche Figuren erkennen und Eigenschaften geometrischer Abbildungen beschreiben\n\nStell dir vor, eine Drohne fotografiert ein Landefeld senkrecht von oben. Auf dem ersten Foto ist das Feld ein Viereck mit parallelen Gegenseiten. Seine Seiten sind 4 cm und 2 cm lang, und an der Ecke A liegt ein Winkel von 60°.\n\n- **Foto 2:** Die Drohne hat sich in gleicher Höhe weitergedreht. Das Feld liegt jetzt schräg im Bild.\n- **Foto 3:** Die Drohne fliegt tiefer. Die Seiten sind jetzt 12 cm und 6 cm lang.\n\n**Was denkst du:** Was bleibt in Foto 2 und in Foto 3 gegenüber dem ersten Foto gleich, und was ändert sich? Wie könnte man die beiden Fälle nennen?\n\nEine erste Vermutung in Stichworten reicht. Wenn dir die Begriffe „kongruent“ und „ähnlich“ noch neu sind, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1f50bcc-7848-4e49-b9de-0ec030cc6bca"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kongruente und ähnliche Figuren erkennen und Eigenschaften geometrischer Abbildungen beschreiben\n\nBeim maßstäblichen Planen eines Platzes muss das Bild kleiner sein als das Original, aber die Form muss stimmen. Heute geht es darum, wann das so ist.\n\n**Stell dir vor:** Eine Drohne fotografiert senkrecht von oben ein Feld. Auf dem Foto ist es ein Viereck mit parallelen Gegenseiten. Die Seiten sind 4 cm und 2 cm lang, an einer Ecke liegt ein Winkel von 60°.\n\nNun gibt es drei weitere Bilder, wieder mit parallelen Gegenseiten:\n\n| Bild | Seiten | Winkel an der entsprechenden Ecke |\n|---|---|---|\n| 1 | 4 cm und 2 cm, nur gedreht | 60° |\n| 2 | 12 cm und 6 cm | 60° |\n| 3 | 12 cm und 10 cm | 60° |\n\n**Was meinst du: Welche Bilder zeigen dieselbe Form wie das erste Foto, und woran erkennst du das?**\n\nEine erste Vermutung reicht völlig. Wenn dir „kongruent“ und „ähnlich“ noch nichts sagen, erkläre ich es dir zuerst. Und falls du zu diesem Ziel schon Aufgaben gelöst hast, schreib mir kurz welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1f50bcc-7848-4e49-b9de-0ec030cc6bca"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Bild 1 und Bild 2 haben dieselbe Form wie das erste Foto. Bei Bild 1 ist alles gleich, nur gedreht. Bei Bild 2 sind beide Seiten dreimal so lang (4 · 3 = 12 und 2 · 3 = 6) und der Winkel bleibt 60°. Bild 3 passt nicht, weil 4 · 3 = 12, aber 2 · 5 = 10 ist, also wird nicht alles gleich vergrößert.",
+   "coach": [
+    "Deine Vermutung stimmt, und deine Begründung auch: Bei Bild 2 werden **beide** Seiten mit demselben Faktor malgenommen, bei Bild 3 nicht (mal 3 und mal 5).\n\nDazu die Fachwörter:\n- **Kongruent** sind Figuren, die genau aufeinanderpassen (Bild 1).\n- **Ähnlich** sind Figuren mit derselben Form, die auch vergrößert oder verkleinert sein dürfen (Bild 2). Der gemeinsame Faktor heißt **Streckfaktor**, hier 3.\n\n**Jetzt du, mit einem neuen Fall.** Das Original ist das Dreieck ABC mit AB = 6 cm, BC = 4 cm und CA = 5 cm.\n\n- **Dreieck DEF** entsteht durch Spiegeln von ABC. Es hat DE = 4 cm, EF = 6 cm und FD = 5 cm.\n- **Dreieck GHI** hat GH = 7,5 cm, HI = 9 cm und IG = 6 cm.\n\n1. Welches Dreieck ist zu ABC kongruent, welches ähnlich? Wie groß ist gegebenenfalls der Streckfaktor?\n2. Welche Ecke von GHI gehört zu A, welche zu B und welche zu C?\n3. Was passiert beim Übergang von ABC zu GHI mit den Winkeln und mit dem Verhältnis AB : BC? Was bleibt beim Spiegeln zu DEF gleich?\n4. Jemand behauptet: „Zwei Vierecke sind immer ähnlich, wenn ihre Seiten im gleichen Verhältnis stehen.“ Stimmt das? Begründe oder gib ein Gegenbeispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kongruent oder ähnlich?**\nIch vergleiche die Seiten der Größe nach. ABC hat 4, 5 und 6 cm.\n\n- **DEF** hat auch 4, 5 und 6 cm. Es ist also **kongruent** zu ABC (Streckfaktor 1).\n- **GHI** hat 6, 7,5 und 9 cm. Es gilt 6 : 4 = 1,5, 7,5 : 5 = 1,5 und 9 : 6 = 1,5. Es ist also **ähnlich** zu ABC mit **Streckfaktor 1,5**.\n\n**2. Zuordnung der Ecken**\nDie entsprechenden Seiten sind AB (6) ↔ HI (9), BC (4) ↔ IG (6) und CA (5) ↔ GH (7,5). Eine Ecke liegt dort, wo sich zwei Seiten treffen:\n\n- A liegt an AB und CA, also an HI und GH: **A ↔ H**\n- B liegt an AB und BC, also an HI und IG: **B ↔ I**\n- C liegt an BC und CA, also an IG und GH: **C ↔ G**\n\n**3. Was ändert sich, was bleibt?**\nVon ABC zu GHI bleiben die Winkel gleich groß. Das Verhältnis bleibt auch gleich: AB : BC = 6 : 4 = 1,5 und HI : IG = 9 : 6 = 1,5. Nur die Längen werden 1,5-mal so groß.\n\nBeim Spiegeln zu DEF bleiben Längen, Winkel, Verhältnisse und damit auch der Flächeninhalt gleich. Nur der Umlaufsinn dreht sich um: Liegen A, B, C gegen den Uhrzeigersinn, dann liegen ihre Bildpunkte im Uhrzeigersinn.\n\n**4. Die Behauptung stimmt nicht.**\nGegenbeispiel: ein Quadrat mit 3 cm Seitenlänge und eine Raute mit 3 cm Seitenlänge und Winkeln von 60° und 120°. Alle Seiten stehen im gleichen Verhältnis (3 : 3 = 1), aber die Winkel sind verschieden. Die Formen sind also nicht ähnlich. Bei Vierecken müssen deshalb auch die entsprechenden Winkel übereinstimmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alles richtig. Dieses Lernziel ist jetzt geschafft und gespeichert.**\n\n- Du hast Kongruenz und Ähnlichkeit sicher erkannt und den Streckfaktor 1,5 mit allen drei Seitenpaaren belegt.\n- Die Ecken hast du sauber über die anliegenden Seiten zugeordnet.\n- Du hast beschrieben, was erhalten bleibt und was sich ändert, auch den umgekehrten Umlaufsinn beim Spiegeln.\n- Dein Gegenbeispiel mit Quadrat und Raute zeigt genau, warum gleiche Seitenverhältnisse bei Vierecken nicht reichen.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach ginge es weiter mit „Kongruente sowie maßstäblich vergrößerte und verkleinerte Figuren zeichnen und begründen“.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2041f4ec-620d-4a20-9922-6ebf16f8f8fa"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit, 1 Karte ist fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit dem Zeichnen kongruenter sowie vergrößerter und verkleinerter Figuren los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 75,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kongruente sowie maßstäblich vergrößerte und verkleinerte Figuren zeichnen und begründen\n\nEben hast du Figuren verglichen, jetzt zeichnest du sie selbst. Das brauchst du, um einen Platz maßstäblich zu planen. Die Grundidee: Im Maßstab 1 : 50 steht 1 cm im Plan für 50 cm in Wirklichkeit. Wenn dir unklar ist, wie man so etwas konstruiert, frag einfach, dann mache ich es an einem Beispiel vor.\n\n**Eine Flugzone auf Papier**\n\nAuf einer Wiese ist eine dreieckige Zone für Drohnen abgesteckt. Von der Ecke A aus ist eine Seite 120 m lang, die andere 90 m. Zwischen ihnen liegt ein Winkel von 80°.\n\n1. Zeichne die Zone im Maßstab 1 : 1000. Miss die dritte Seite und bestimme ihre Länge in Wirklichkeit.\n2. Auf der Nachbarwiese liegt eine zweite Zone, spiegelverkehrt. Auch dort treffen sich eine Seite von 120 m und eine von 90 m in einem Winkel von 80°. Wie lang ist die dritte Seite dort? Begründe ohne neue Zeichnung.\n3. Mit einem Geometrieprogramm soll aus deinem Plan ein Plan im Maßstab 1 : 500 werden. Welchen Streckfaktor gibst du ein? Begründe.\n\nZeichne mit Lineal und Geodreieck oder mit einem Geometrieprogramm. **Schick mir dann ein Foto oder einen Screenshot deiner Zeichnung** und dazu deine Antworten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2041f4ec-620d-4a20-9922-6ebf16f8f8fa"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1f50bcc-7848-4e49-b9de-0ec030cc6bca"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Bis bald und eine schöne Zeit!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kongruente sowie maßstäblich vergrößerte und verkleinerte Figuren zeichnen und begründen\n\nDie Frage dahinter: **Wie bringst du einen echten Raum aufs Papier, ohne dass sich seine Form verzerrt?**\n\n**Ein Beispiel:** Ein Probenraum hat eine schräge Ecke.\n\n- Die Vorderwand AB ist 6 m lang.\n- Senkrecht darauf stehen links die Wand AE (4 m) und rechts die Wand BC (2 m).\n- Die Rückwand ED ist 4 m lang und steht senkrecht auf AE.\n- Von C nach D läuft die schräge Wand.\n\n**Maßstab 1 : 50** heißt, dass 1 cm im Plan für 50 cm im Raum steht. Die Vorderwand wird also 600 cm : 50 = **12 cm** lang. Die rechten Winkel bleiben rechte Winkel. So sind Plan und Raum **ähnlich**: gleiche Form, andere Größe.\n\n**Jetzt du:**\n\n1. Wie lang zeichnest du die drei anderen Wände AE, BC und ED?\n2. Im fertigen Plan misst du die schräge Wand CD mit 5,7 cm und den Winkel bei C mit 135°. Wie lang ist die Wand in Wirklichkeit, und wie groß ist der Winkel im Raum? Begründe kurz.\n\nZeichne gern mit und schick mir ein Foto. Wenn dir etwas neu ist, frag einfach, dann erkläre ich es dir. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1f50bcc-7848-4e49-b9de-0ec030cc6bca"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Daran habe ich noch nicht gearbeitet, ich probiere es direkt.\n\n**1. Längen im Plan** (1 cm steht für 50 cm, also teile ich durch 50):\n- AE: 400 cm : 50 = **8 cm**\n- BC: 200 cm : 50 = **4 cm**\n- ED: 400 cm : 50 = **8 cm**\n\n**Gezeichnet** (auf Kästchenpapier mit Geodreieck): Zuerst AB = 12 cm waagerecht. In A senkrecht nach oben AE = 8 cm, in B senkrecht nach oben BC = 4 cm. In E im rechten Winkel zu AE nach rechts ED = 8 cm. Dann habe ich C mit D verbunden.\n\n**2. Schräge Wand und Winkel**\n- Vom Plan zum Raum rechne ich mal 50: 5,7 cm · 50 = 285 cm = **2,85 m**.\n- Der Winkel bei C ist auch im Raum **135°**. Beim maßstäblichen Verkleinern werden alle Längen mit demselben Faktor geändert, die Form bleibt gleich und damit auch die Winkel.\n\n**Probe:** Von C nach D geht es im Plan 4 cm nach links (12 cm − 8 cm) und 4 cm nach oben (8 cm − 4 cm). Mit Pythagoras ist CD = √32 cm ≈ 5,66 cm, das passt zu den gemessenen 5,7 cm. Genauer wäre die Wand also etwa 2,83 m lang, die 2 cm Unterschied kommen vom Messen.",
+   "coach": [
+    "Alles richtig. 👍\n\n- **Längen und Zeichnung:** 8 cm, 4 cm und 8 cm stimmen, und dein Aufbau mit den rechten Winkeln passt.\n- **Zurückrechnen:** Die Längen rechnest du mal 50, den Winkel lässt du unverändert. Deine Begründung mit dem gleichen Faktor und der gleichen Form trifft den Kern: Plan und Raum sind ähnlich.\n- **Probe:** Stark, dass du mit Pythagoras nachgeprüft hast. 2 cm Unterschied auf rund 2,8 m sind eine normale Messabweichung.\n\nJetzt kommen noch **deckungsgleiche (kongruente) Figuren** und das **Geometrieprogramm** dazu.\n\n**Eine Flugzone auf Papier**\n\nAuf einer Wiese ist eine dreieckige Zone für Drohnen abgesteckt. Von der Ecke A aus ist eine Seite 120 m lang, die andere 90 m. Zwischen ihnen liegt ein Winkel von 80°.\n\n1. Zeichne die Zone im Maßstab 1 : 1000. Miss die dritte Seite und bestimme ihre Länge in Wirklichkeit.\n2. Auf der Nachbarwiese liegt eine zweite Zone, spiegelverkehrt. Auch dort treffen sich eine Seite von 120 m und eine von 90 m in einem Winkel von 80°. Wie lang ist die dritte Seite dort? Begründe **ohne neue Zeichnung**.\n3. Zeichne danach die gespiegelte Zone zu deinem Plan und beschreibe kurz, wie du vorgegangen bist.\n4. Mit einem Geometrieprogramm soll aus deinem Plan ein Plan im Maßstab 1 : 500 werden. Welche Funktion nutzt du, was gibst du ein, und wie kontrollierst du das Ergebnis?\n\nAm besten schickst du mir ein Foto deiner Zeichnungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto habe ich nicht, deshalb beschreibe ich meine Zeichnungen.\n\n**1. Zone im Maßstab 1 : 1000** (1 cm steht für 10 m)\n- 120 m werden zu 12 cm, 90 m zu 9 cm.\n- Ich habe AB = 12 cm waagerecht gezeichnet, in A mit dem Geodreieck 80° angetragen, auf dem Schenkel AC = 9 cm abgemessen und B mit C verbunden.\n- Gemessen: BC ≈ **13,7 cm**, in Wirklichkeit also 13,7 · 1000 cm = **137 m**.\n\n**2. Nachbarwiese**\nDie dritte Seite ist dort auch **137 m** lang. Beide Dreiecke stimmen in zwei Seiten (120 m, 90 m) und dem eingeschlossenen Winkel (80°) überein. Nach dem Kongruenzsatz SWS sind sie deckungsgleich, auch wenn eines gespiegelt ist.\n\n**3. Gespiegelte Zone**\n- Ich habe 1 cm rechts von B eine senkrechte Spiegelachse gezeichnet.\n- Von A, B und C bin ich jeweils senkrecht zur Achse gegangen und habe denselben Abstand auf der anderen Seite abgetragen.\n- A liegt 13 cm vor der Achse, also liegt A' 13 cm dahinter. B' liegt 1 cm dahinter. C liegt etwa 11,4 cm vor der Achse und ca. 8,9 cm über der Linie AB, C' entsprechend gespiegelt.\n- Kontrolle: A'B' = 12 cm, A'C' = 9 cm, der Winkel bei A' ist 80° und B'C' ≈ 13,7 cm.\n\n**4. Maßstab 1 : 500 mit GeoGebra**\nBei 1 : 500 steht 1 cm für 5 m, alle Längen müssen also **doppelt so lang** werden.\n- Eingabe: `A=(0,0)`, `B=(12,0)`, `C=(9; 80°)`, dann `Vieleck(A,B,C)`.\n- Dann `Strecke(Vieleck, 2, A)` bzw. das Werkzeug „Zentrische Streckung“ mit Zentrum A und Faktor 2. Den Namen des Vielecks setze ich dabei für „Vieleck“ ein.\n- Kontrolle mit „Abstand“ und „Winkel“: A'B' = 24, A'C' = 18, B'C' ≈ 27,39, Winkel bei A = 80°.\n- Probe: 27,39 cm · 500 ≈ 13 695 cm ≈ 137 m. Das ist dieselbe wirkliche Länge wie vorher.",
+   "coach": [
+    "Sehr gut gelöst, alle vier Teile stimmen:\n\n- **Zeichnen und Messen:** Die Konstruktion mit 12 cm, 80° und 9 cm passt, ebenso die 137 m.\n- **Begründung:** SWS mit beiden Seiten und dem *eingeschlossenen* Winkel ist genau das richtige Argument, und die Spiegelung ändert daran nichts.\n- **Gespiegelte Zone:** Du hast jeden Punkt senkrecht zur Achse mit gleichem Abstand übertragen und danach Längen und Winkel kontrolliert.\n- **Programm:** Zentrische Streckung mit Faktor 2 ist richtig. Deine Probe zeigt, dass die wirkliche Länge gleich bleibt.\n\n**Dieses Lernziel hast du nach meiner Einschätzung gemeistert, und es ist gespeichert.** 🎉\n\nAls Nächstes ist **„Ein Fenster für die Kulisse“** vorgeschlagen. Das ist eine Prüfungsaufgabe, die du ohne Hilfen bearbeitest und einmal vollständig abgibst. Darin prüfst und planst du einen Fensterrahmen, zeichnest zwei schräge Latten im Maßstab und begründest, wann zwei Drähte gleich lang sind. Für die Zeichnung brauchst du dort voraussichtlich ein Foto, eine Beschreibung reicht in Prüfungen nicht.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2041f4ec-620d-4a20-9922-6ebf16f8f8fa",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "13751354-0d38-5a2a-94f7-c64d8ddb55fe"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 11
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Fenster für die Kulisse\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab.\n\nIch habe vorhin gesagt, dass du für die Zeichnung wohl ein Foto brauchst. Das stimmt nicht: Du kannst alles als Text abgeben.\n\n---\n\nEine Theatergruppe baut ein Haus als Kulisse. Ein rechteckiges Fenster darin ist 100 cm breit und 60 cm hoch.\n\n**A.** Um das Fenster kommt ein Rahmen, der ringsum 30 cm breit ist. Jette sagt: „Der Rahmen ist überall gleich breit. Also hat sein Außenrand dieselbe Form wie das Fenster.“ Stimmt das? Begründe mit Maßen.\n\n**B.** Für ein zweites Fenster mit denselben Maßen ist ein anderer Rahmen geplant. Sein Außenrand soll dieselbe Form haben wie das Fenster, nur größer. Oben und unten ist dieser Rahmen je 15 cm breit. Der linke und der rechte Teil sind gleich breit. Wie breit muss jeder davon sein? Zeige deinen Weg. Jette soll das Fenster in einem Geometrieprogramm auf die Größe des Außenrands strecken. Welche Zahl gibt sie ein?\n\n**C.** Hinter dem Haus tragen zwei Latten eine Lampe. Sie stehen in P und Q auf dem Boden, 4 m voneinander entfernt. Sie sind zueinander geneigt und treffen sich oben in R. Innen liegt zwischen Boden und Latte bei P ein Winkel von 60°, bei Q einer von 45°. Wie hoch über dem Boden ist R in Wirklichkeit? Zeichne im Maßstab 1 : 50 und miss. Schreibe auf, mit welchen Maßen du zeichnest und was du misst.\n\n**D.** Zwei Drähte sollen im Fenster jeweils von einer Ecke zur gegenüberliegenden Ecke laufen. Erkan misst nur einen Draht und schneidet den zweiten genauso lang ab. Begründe ohne Messen, dass das richtig ist. Klappt es auch bei einem schiefen Fenster? Seine vier Seiten sind genauso lang wie beim rechteckigen, aber unten links liegen 75° und unten rechts 105°. Begründe auch diese Antwort.\n\n---\n\nDeine Zeichnung bleibt bei dir. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 79
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1f50bcc-7848-4e49-b9de-0ec030cc6bca"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Jettes Behauptung stimmt nicht.**\n- Der Außenrand ist 100 + 2·30 = **160 cm** breit und 60 + 2·30 = **120 cm** hoch.\n- Breite: 160 : 100 = 1,6. Höhe: 120 : 60 = 2.\n- Die Faktoren sind verschieden, also hat der Außenrand nicht dieselbe Form (nicht ähnlich). Anders gesagt: Das Fenster hat Breite : Höhe = 5 : 3, der Außenrand 4 : 3.\n\n**B. Links und rechts je 25 cm, Streckfaktor 1,5**\n- Höhe außen: 60 + 2·15 = 90 cm, also Faktor 90 : 60 = **1,5**.\n- Breite außen: 100 · 1,5 = 150 cm.\n- Jeder Seitenteil: (150 − 100) : 2 = **25 cm**.\n- Jette gibt **1,5** ein (zentrische Streckung, Zentrum in der Fenstermitte, damit der Rahmen richtig um das Fenster liegt).\n- Probe: 150 : 90 = 5 : 3 = 100 : 60.\n\n**C. R ist etwa 2,55 m hoch**\n- Maßstab 1 : 50: 400 cm : 50 = **8 cm**.\n- Ich zeichne PQ = 8 cm waagerecht, trage in P 60° und in Q 45° jeweils nach innen an. Der Schnittpunkt der Schenkel ist R.\n- Dann zeichne ich mit dem Geodreieck das Lot von R auf PQ.\n- Gemessen: Höhe ≈ **5,1 cm** (der Fußpunkt liegt etwa 2,9 cm von P entfernt).\n- Wirklichkeit: 5,1 cm · 50 = 255 cm ≈ **2,55 m**.\n\n**D. Drähte**\n\n*Rechteckiges Fenster ABCD* (A unten links, B unten rechts):\n- Ich vergleiche die Dreiecke ABC und BAD.\n- AB ist in beiden enthalten (100 cm), BC = AD = 60 cm, und die eingeschlossenen Winkel bei B und A sind beide 90°.\n- Nach SWS sind die Dreiecke kongruent, also ist AC = BD. Erkan hat recht.\n\n*Schiefes Fenster* (75° bei A, 105° bei B):\n- Hier klappt es **nicht**.\n- Im Dreieck ABD liegen die Seiten 100 cm und 60 cm um einen Winkel von 75°. Im Dreieck BAC liegen die gleichen Seiten um einen Winkel von 105°.\n- SWS passt also nicht mehr, weil die eingeschlossenen Winkel verschieden sind.\n- Bei gleichen zwei Seiten gehen die Enden weiter auseinander, je größer der Winkel dazwischen ist (wie beim Öffnen eines Zirkels). Deshalb ist die gegenüberliegende Seite bei 105° länger als bei 75°.\n- Also ist AC länger als BD, und Erkan muss beide Drähte einzeln messen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Nach meiner Einschätzung hast du „Ein Fenster für die Kulisse“ gemeistert, und es ist gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3 / 3 | Du hast Jettes Behauptung mit den Außenmaßen 160 cm und 120 cm und den Faktoren 1,6 und 2 widerlegt. |\n| **B** | 3 / 3 | Faktor 1,5 aus der Höhe, auf die Breite übertragen, 25 cm je Seite und die Eingabe 1,5 stimmen. |\n| **C** | 3 / 3 | Du hast 8 cm, 60° und 45° genannt und 5,1 cm gemessen, also etwa 2,55 m. |\n| **D** | 3 / 3 | Die Kongruenz nach SWS ist sauber begründet, und beim schiefen Fenster hast du richtig verneint. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Dort wird gezeigt, dass bei doppelter Breite 200 cm statt 160 cm nötig wären. Dein Vergleich der Faktoren ist gleichwertig.\n- **D, rechteckiges Fenster:** Man könnte auch an der senkrechten Mittellinie spiegeln. Dann landet ein Draht genau auf dem anderen.\n- **D, schiefes Fenster:** Die Musterlösung argumentiert rückwärts: Wären die Drähte gleich lang, wären die Dreiecke nach SSS kongruent und die Winkel gleich. Das sind sie aber nicht. Dein Zirkel-Argument gilt ebenfalls und zeigt sogar, *welcher* Draht länger ist.\n\nAls Nächstes ist **„Dreiecke planen, konstruieren und besondere Linien prüfen“** vorgeschlagen, wieder eine Prüfungsaufgabe. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+      "expectedStateVersion": 79,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13751354-0d38-5a2a-94f7-c64d8ddb55fe",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c1f50bcc-7848-4e49-b9de-0ec030cc6bca"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Dreiecke planen, konstruieren und besondere Linien prüfen\n\nDas ist eine Prüfungsaufgabe mit **maximal 18 BE (Punkten)**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab.\n\n**Wichtig:** Anders als beim Fenster brauchst du diesmal **echte Zeichnungen**. Für Teil B, C2 und C3 lade bitte gut lesbare Fotos hoch, eine Beschreibung ersetzt sie nicht. Wenn du gerade nicht fotografieren kannst, kannst du die Prüfung auch später abgeben oder ohne Bewertung verlassen.\n\n---\n\n### Teil A: Lösbarkeit (6 BE)\nEntscheide jeweils, ob kein, genau ein oder mehr als ein Dreieck möglich ist. Begründe geometrisch.\n\n1. a = 5 cm, b = 6 cm, c = 7 cm. (2 BE)\n2. a = 2 cm, b = 3 cm, c = 6 cm. (2 BE)\n3. AB = 7 cm, AC = 5 cm und ∠ABC = 30°. Betrachte die Schnittpunkte des Winkelschenkels mit einem Kreis um A mit Radius 5 cm. (2 BE)\n\n### Teil B: Konstruktion (4 BE)\nKonstruiere das Dreieck aus Teil A.1 mit Zirkel und Lineal. Markiere die gegebenen Seitenlängen und beschreibe kurz, warum die Konstruktion eindeutig ist.\n\n### Teil C: Besondere Linien (8 BE)\n1. Ordne den vier Beschreibungen die Fachbegriffe **Höhe**, **Mittelsenkrechte**, **Seitenhalbierende** und **Winkelhalbierende** zu: (2 BE)\n   - Gerade durch einen Eckpunkt, senkrecht zur Gegenseite\n   - Gerade durch den Mittelpunkt einer Seite, senkrecht zu dieser Seite\n   - Verbindung eines Eckpunkts mit dem Mittelpunkt der Gegenseite\n   - Gerade, die einen Innenwinkel in zwei gleich große Winkel teilt\n2. Konstruiere in deinem Dreieck alle drei Höhen. Prüfe an jeder Höhe Eckpunkt und rechten Winkel. (3 BE)\n3. Konstruiere in deinem Dreieck alle drei Seitenhalbierenden. Prüfe an jeder Seitenhalbierenden Seitenmittelpunkt und gegenüberliegenden Eckpunkt. (3 BE)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "92b246e4-8abc-5c6b-add2-367044181be0",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "92b246e4-8abc-5c6b-add2-367044181be0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1f50bcc-7848-4e49-b9de-0ec030cc6bca"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92b246e4-8abc-5c6b-add2-367044181be0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.5
+   }
+  }
+ ]
+}

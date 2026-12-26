@@ -5,7 +5,7 @@ import { join, relative } from 'node:path'
 import { test } from 'node:test'
 import { PHASES, courseFrom, examSnippets, mathSnippets, root, seededGoalIds, sha } from './claude_block_walkthrough.mjs'
 import {
-  WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls, refusalPatterns, savedByTools,
+  WalkStore, blockLeft, evaluateWalk, leaveMessage, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls, refusalPatterns, savedByTools,
   runWalkModes, walkEvidenceFileName, walkPlan,
   MAX_RUBRIC_STEP, chooseBlocks, evaluateBlocks, refusedExams, selectedCourse, selectionFocus, selectionPlan, turnsCost, walkedRecords, writeSelection,
 } from './claude_course_walk.mjs'
@@ -803,6 +803,14 @@ test('a further goal that does not come to its end is left open, a goal of a blo
   assert.deepEqual(decide('g1', 7), { action: 'learner', escalate: false })
   assert.deepEqual(decide('extra', 7, { stall: 10 }), { action: 'end', reason: 'stalled' }, 'the walk stops when the coach does not let the learner go')
   assert.deepEqual(decide('deck', 7, { plan: plan() }), { action: 'learner', escalate: false }, 'a whole course is walked as before')
+
+  // It asks for the next open goal of a block on offer by its title, never for the exam it leaves or for another further goal.
+  const message = snapshot => leaveMessage({ plan: walk, latest: snapshot, walk: { leaveText: 'Etwas anderes.', leaveForText: 'Lieber „{title}“.' }, title: goalId => `Ziel ${goalId}` })
+  const offered = (frontierGoalIds, results = BEFORE) => ({ ...S('extra', results, []), frontierGoalIds })
+  assert.equal(message(offered(['extra', 'cards', 'tg', 'y1'], [...BEFORE, 'g1'])), 'Lieber „Ziel tg“.')
+  assert.equal(message(offered(['extra', 'y1'], [...BEFORE, 'g1'])), 'Lieber „Ziel y1“.', 'the closing task of the first block is not on offer yet')
+  assert.equal(message(offered(['extra', 'cards'])), 'Etwas anderes.')
+  assert.equal(message(S('extra', BEFORE, [])), 'Etwas anderes.')
 
   // The program writes that message itself, so a resumed walk finds no learner model at it.
   const directory = mkdtempSync(join(tmpdir(), 'walk-leave-'))

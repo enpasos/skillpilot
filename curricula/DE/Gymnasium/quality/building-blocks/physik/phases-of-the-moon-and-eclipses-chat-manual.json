@@ -1,0 +1,1203 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "d257f34d-e70d-58a6-8696-f0c5dad0ed5e",
+ "label": "phases-of-the-moon-and-eclipses",
+ "title": "Mondphasen und Finsternisse",
+ "taskId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+ "contentSha256": "sha256:3d6e9f03b36fd4b2b8a09f80ce902d01bc8ba8f307787d3cd0206061003d26e3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order phases-of-the-moon-and-eclipses: goals outside the block became active before its closing task: 1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:20cf8fae78a9faf3f6a9d29f8534e8f5122b8eb3b215771937eada5bf032b802"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 33,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "shadows-and-images-in-the-ray-model-of-light",
+   "conduction-convection-and-thermal-radiation",
+   "effects-of-electric-current",
+   "scattering-and-absorption-of-light",
+   "phases-of-the-moon-and-eclipses",
+   "reading-a-journey-from-a-distance-time-graph",
+   "how-sound-travels-through-different-materials",
+   "pitch-and-loudness-in-musical-instruments",
+   "hearing-and-hearing-protection",
+   "kinetic-gravitational-potential-and-elastic-potential-energy",
+   "finding-the-density-of-a-sample",
+   "magnetic-poles-and-field-lines",
+   "average-rate-of-change-of-a-measured-quantity-over-time",
+   "power-as-energy-transferred-per-unit-time",
+   "the-law-of-reflection-and-images-in-mirrors",
+   "refraction-of-light-and-apparent-depth"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen",
+   "Prüfungsaufgabe: Brechung und scheinbare Lage in drei Anordnungen"
+  ],
+  "status": "complete",
+  "turns": 238,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-7/manual/walk-manual-transcript-238.json",
+   "finalSha256": "sha256:5fc96ab8b5cf863b7a90354ccbdcd5d3807928f534ca85fcc0cde85e919ce5f8",
+   "sha256": "sha256:b5ab0112bd5ea005611be8741b23ec2c2819ee9dbd9dc5407996a4acae4eb52e",
+   "bytes": 827968,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 43,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+     "completed": true,
+     "turn": 57,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+     "completed": true,
+     "turn": 62,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 59,
+   "conversation": 9,
+   "stoppedAtGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 60,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2520729c9f6d497d548c6e5eb1d5389cebb7dae42173e525edebfb1f093a411c",
+    "rubricRevision": "sha256:58442d02af981baa32727575f3c3c1114d8b5f3e925f732a1564fd4db473c913",
+    "fingerprint": "sha256:cad9fc847b3694959e38622d8255f31f97daed95c5cf8b971bfa7397fe18eaa0",
+    "passedAt": "2026-12-25T21:43:03.277838Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 66,
+   "taskCoverage": 1,
+   "handedInTurn": 67,
+   "evaluatedInTurn": 67,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 67,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 67,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2520729c9f6d497d548c6e5eb1d5389cebb7dae42173e525edebfb1f093a411c",
+    "rubricRevision": "sha256:58442d02af981baa32727575f3c3c1114d8b5f3e925f732a1564fd4db473c913",
+    "fingerprint": "sha256:cad9fc847b3694959e38622d8255f31f97daed95c5cf8b971bfa7397fe18eaa0",
+    "passedAt": "2026-12-25T21:43:03.277838Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+   "toTitle": "Reflexionsgesetz experimentell prüfen",
+   "to": {
+    "block": "the-law-of-reflection-and-images-in-mirrors",
+    "unitId": "97a19673-216d-5259-8cfa-35d6ec08c98e"
+   },
+   "turn": 68,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 58,
+   "goalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 68,
+   "goalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:39:49.885Z",
+   "endedAt": "2026-12-25T21:40:40.053Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:40:40.535Z",
+   "endedAt": "2026-12-25T21:43:17.902Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "33e3417c-e062-5f4a-8df9-3195dca50089": "Mondphasen mit Beleuchtung und Blickrichtung erklären",
+  "f0046ae8-cbfc-526b-8414-04e3595b6075": "Sonnen- und Mondfinsternisse mit Schattenräumen erklären",
+  "0656689b-3590-5859-9fe9-c50fd9cb30d8": "Die Kamera auf dem Mond",
+  "1a0dd12c-f30f-5e62-860b-93e393db9ce8": "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+  "3c8e5510-a12d-5770-8a01-e5fe741b259c": "Reflexionsgesetz experimentell prüfen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "ae67bcf1-f3ee-50d6-9a12-25a159dff659": "Bewegungen mit Weg-Zeit-Diagrammen beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.7442,
+  "learnerUsd": 0.1097,
+  "totalUsd": 0.8539
+ },
+ "startedAt": "2026-12-25T21:39:49.885Z",
+ "finishedAt": "2026-12-25T21:43:17.902Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mondphasen mit Beleuchtung und Blickrichtung erklären\n\n**Die Idee an einem Versuch**\n\nAn einem sonnigen Nachmittag steht ein halber Mond am Himmel. Du hältst einen Tischtennisball so hoch, dass du ihn dicht neben dem Mond siehst. Auch der Ball ist nun halb hell, auf derselben Seite wie der Mond. Das Licht der fernen Sonne kommt nämlich bei beiden aus derselben Richtung.\n\nDahinter stecken zwei Hälften:\n- **Beleuchtung:** Die Sonne beleuchtet immer die Hälfte, die ihr zugewandt ist.\n- **Blickrichtung:** Du siehst immer nur die Hälfte, die dir zugewandt ist.\n\nHell erscheint dir, was zu **beiden** Hälften gehört. Weil der Mond in rund vier Wochen um die Erde läuft, ändert sich, wie viel das ist.\n\n**Jetzt du: Drei Einträge im Mondkalender**\n\nIn einem Mondkalender steht an Tag 5 Neumond, an Tag 12 Halbmond und an Tag 20 Vollmond.\n\n1. Wie steht der Mond an diesen drei Tagen zu Sonne und Erde? Welchen Teil seiner hellen Hälfte siehst du jeweils?\n2. Das Bild für Tag 16 fehlt. Ist der Mond da eine Sichel oder mehr als halb hell? Begründe.\n3. Unter Tag 12 hat jemand geschrieben: „Heute bedeckt der Erdschatten den halben Mond.“ Berichtige den Satz.\n\nVersuch es ruhig mit deinen eigenen Worten. Wenn du erst noch etwas fragen möchtest, ist das auch gut."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0046ae8-cbfc-526b-8414-04e3595b6075"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mondphasen mit Beleuchtung und Blickrichtung erklären\n\nStell dir vor, an einem sonnigen Nachmittag steht ein **halber Mond** am Himmel. Du hältst einen Tischtennisball so hoch, dass du ihn direkt neben dem Mond siehst. Der Ball ist dann auch **halb hell, und zwar auf derselben Seite wie der Mond**.\n\n**Was meinst du: Warum sehen Ball und Mond gleich aus?** Überlege dabei, welche Hälfte die Sonne beleuchtet und welche Hälfte du sehen kannst.\n\nEine erste Vermutung in eigenen Worten reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0046ae8-cbfc-526b-8414-04e3595b6075"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Sonne beleuchtet immer die Hälfte, die zu ihr zeigt, beim Ball genauso wie beim Mond. Weil die Sonne so weit weg ist, kommt das Licht bei beiden aus fast derselben Richtung, und ich schaue auch aus derselben Richtung hin, also sehe ich bei beiden gleich viel von der hellen Hälfte, nämlich die Hälfte davon.",
+   "coach": [
+    "Das ist richtig und gut begründet. Du hast beides auseinandergehalten: Die **Sonne** legt fest, welche Hälfte hell ist, und deine **Blickrichtung** legt fest, wie viel du davon siehst.\n\nJetzt wendest du das auf den ganzen Umlauf an:\n\n**Drei Einträge im Mondkalender**\n\nIn einem Mondkalender steht an Tag 5 Neumond, an Tag 12 Halbmond und an Tag 20 Vollmond.\n\n1. Wie steht der Mond an diesen drei Tagen zu Sonne und Erde? Welchen Teil seiner hellen Hälfte siehst du jeweils?\n2. Das Bild für Tag 16 fehlt. Ist der Mond da eine Sichel oder mehr als halb hell? Begründe.\n3. Unter Tag 12 hat jemand geschrieben: „Heute bedeckt der Erdschatten den halben Mond.“ Berichtige den Satz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stellung und sichtbarer Teil**\n- **Tag 5, Neumond:** Der Mond steht ungefähr zwischen Sonne und Erde. Die helle Hälfte zeigt zur Sonne, also von mir weg, deshalb sehe ich nichts davon.\n- **Tag 12, Halbmond:** Von der Erde aus liegen Sonne und Mond etwa im rechten Winkel (90°). Ich schaue seitlich auf den Mond und sehe die Hälfte der hellen Hälfte.\n- **Tag 20, Vollmond:** Die Erde steht ungefähr zwischen Sonne und Mond. Ich schaue aus der Richtung der Sonne auf den Mond und sehe die ganze helle Hälfte. Er steht aber meistens etwas über oder unter der Linie, sodass die Erde das Licht nicht abdeckt.\n\n**2. Tag 16**\nEr ist **mehr als halb hell**. Tag 16 liegt zwischen Halbmond (Tag 12) und Vollmond (Tag 20), also wächst der sichtbare helle Teil von der Hälfte bis zum Ganzen. Eine Sichel gäbe es zwischen Neumond und Halbmond, also zwischen Tag 5 und 12.\n\n**3. Berichtigter Satz**\n„Heute sehe ich von der Hälfte des Mondes, die die Sonne beleuchtet, nur die Hälfte. Der Rest, den ich sehe, ist dunkel, weil er von der Sonne abgewandt ist.“\n\nMit dem Erdschatten hat das nichts zu tun: Der zeigt von der Sonne weg, der Halbmond steht aber um 90° daneben. In den Erdschatten kann der Mond nur bei Vollmond geraten, das ist dann eine Mondfinsternis.",
+   "coach": [
+    "Alle drei Teile stimmen. Besonders gut ist, dass du beim Vollmond erklärt hast, warum die Erde dem Mond meist nicht das Licht nimmt. Auch deine Berichtigung zum Erdschatten trifft genau.\n\nEins fehlt noch, nämlich der Weg **rückwärts**, vom Aussehen zur Stellung:\n\nDu siehst vom Mond nur eine **ganz schmale Sichel**. Wo steht er dann ungefähr im Vergleich zur Sonne, eher in ihrer Nähe oder ihr gegenüber? Begründe mit der hellen Hälfte und deiner Blickrichtung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Er steht dann **in der Nähe der Sonne**.\n\n**Begründung:** Die helle Hälfte des Mondes zeigt immer zur Sonne. Steht der Mond von mir aus fast in Richtung der Sonne, also beinahe zwischen Sonne und Erde, dann zeigt die helle Hälfte größtenteils von mir weg. Ich sehe fast nur die dunkle Seite und am Rand einen schmalen Streifen der hellen Hälfte, und das ist die Sichel.\n\n**Kurze Prüfung:** Stünde er der Sonne gegenüber, würde ich aus der Richtung der Sonne auf ihn schauen und fast die ganze helle Hälfte sehen, also annähernd Vollmond. Das passt nicht zu einer schmalen Sichel. Die Sichel gehört zu den Tagen kurz vor oder nach Neumond.",
+   "coach": [
+    "Richtig: Eine schmale Sichel heißt, der Mond steht von dir aus nahe bei der Sonne. Die helle Hälfte zeigt dann größtenteils von dir weg.\n\n**„Mondphasen mit Beleuchtung und Blickrichtung erklären“ hast du damit gemeistert, und das ist gespeichert.** Du kannst von der Stellung auf die Phase schließen und umgekehrt, und du kannst erklären, warum der Erdschatten nicht dahintersteckt.\n\nAls Nächstes passt **„Sonnen- und Mondfinsternisse mit Schattenräumen erklären“**. Dort geht es darum, wann wirklich ein Schatten im Spiel ist.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Mondphasen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "33e3417c-e062-5f4a-8df9-3195dca50089",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f0046ae8-cbfc-526b-8414-04e3595b6075"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sonnen- und Mondfinsternisse mit Schattenräumen erklären\n\nStell dir alles verkleinert vor: Die Erde ist eine Murmel, der Mond eine kleine Perle, und die Sonne ist ein **viel größerer leuchtender Ball** weit weg.\n\nHalte in Gedanken die Perle in das Sonnenlicht. Weil die Sonne kein einzelner Punkt ist, sondern eine große leuchtende Fläche, ist der Schatten hinter der Perle nicht überall gleich dunkel.\n\n**Was meinst du: Wie kommt es, dass es hinter der Perle ganz dunkle und nur halbdunkle Stellen gibt?** Überlege, wie viel von der Sonne man von einer Stelle aus noch sehen könnte.\n\nEine erste Idee reicht. Ich kann dir die beiden Schattenräume auch zuerst erklären, wenn dir das lieber ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c8e5510-a12d-5770-8a01-e5fe741b259c"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Frohe Weihnachten und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Sonnen- und Mondfinsternisse mit Schattenräumen erklären**\n\nWir machen genau hier weiter. Es geht darum, warum manchmal die Sonne und manchmal der Mond dunkel wird.\n\n**Was hast du zu diesem Thema schon selbst gelöst, oder ist es noch neu für dich?**\n\nWenn du magst, leg direkt mit dieser Aufgabe los:\n\n> Lea sieht an einem Tag, dass von der Sonne ein Stück fehlt. Ihr Cousin steht zur selben Zeit an einem anderen Ort und sieht die Sonne ganz verdeckt.\n>\n> 1. Skizziere, wie Sonne, Mond und Erde stehen, und zeichne Kern- und Halbschatten ein. Du kannst mir ein Foto schicken.\n> 2. Markiere, wo Lea und wo ihr Cousin stehen, und begründe das.\n\nFalls das Thema neu ist, sag einfach „Erklär es mir“. Dann fangen wir mit einem Beispiel an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c8e5510-a12d-5770-8a01-e5fe741b259c"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das Thema kenne ich ein bisschen aus der Schule. Ich habe es auf Kästchenpapier gezeichnet, nicht maßstabsgetreu:\n\n**Skizze**\n- Alle Mittelpunkte liegen auf einer waagerechten Geraden, in der Reihenfolge Sonne, Mond, Erde.\n- Sonne: Mittelpunkt bei 0 cm, Radius 3 cm\n- Mond: Mittelpunkt bei 9 cm, Radius 0,8 cm\n- Erde: Mittelpunkt bei 14,5 cm, Radius 2,5 cm (die sonnenzugewandte Seite beginnt also bei 12 cm)\n- **Kernschatten:** Ich habe die äußeren Tangenten gezogen, also Sonne oben an Mond oben und Sonne unten an Mond unten. Sie laufen hinter dem Mond spitz zusammen, bei etwa 12,3 cm. Die Spitze trifft gerade noch die Erde, als ganz kleiner Fleck.\n- **Halbschatten:** Das sind die überkreuzten Tangenten, also Sonne oben an Mond unten und umgekehrt. Sie gehen hinter dem Mond auseinander. Auf Höhe der Erde ist der Halbschatten ungefähr 2 cm nach oben und 2 cm nach unten breit.\n\n**Standorte**\n- Der **Cousin** steht in dem kleinen Fleck vorne auf der Erde, auf der Mittellinie (im Kernschatten). Von dort verdeckt der Mond die ganze Sonne, es kommt also von keinem Teil der Sonne Licht an.\n- **Lea** steht etwa 1 cm über der Mittellinie auf der Erdoberfläche (im Halbschatten, außerhalb des Kernschattens). Von dort verdeckt der Mond nur einen Teil der Sonne, und am anderen Teil kann sie noch vorbeischauen. Deshalb fehlt für sie nur ein Stück.\n\nKurz geprüft: Es ist eine Sonnenfinsternis, weil der Mond zwischen Sonne und Erde steht und sein Schatten auf die Erde fällt.",
+   "coach": [
+    "**Das ist richtig, und zwar gut begründet.** Deine Schatten passen zu deinen Maßen: Die Spitze des Kernschattens liegt bei etwa 12,3 cm, und der Halbschatten reicht bei 12 cm rund 2 cm nach jeder Seite. Stark ist auch, dass du die Standorte damit erklärst, wie viel von der Sonne man von dort noch sehen kann.\n\nJetzt zur anderen Art von Finsternis. Arbeite wieder allein, gern auf Kästchenpapier:\n\n> Jonas schaut nachts zum Mond. Zuerst ist nur ein Teil der Mondscheibe stark verdunkelt, eine Stunde später die ganze.\n>\n> 1. Skizziere, wie Sonne, Erde und Mond dabei stehen, mit Kern- und Halbschatten. Zeige, wo der Mond zum ersten und zum zweiten Zeitpunkt ist, und erkläre, was Jonas jeweils sieht.\n> 2. Jonas meint: „Bei jedem Vollmond steht die Erde zwischen Sonne und Mond. Also müsste es jeden Monat so eine Finsternis geben.“ Was antwortest du ihm?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Skizze** (Kästchenpapier, nicht maßstabsgetreu)\n\n- Alle Mittelpunkte liegen zuerst auf einer Geraden, in der Reihenfolge Sonne, Erde, Mond.\n- Sonne: bei 0 cm, Radius 2 cm\n- Erde: bei 8 cm, Radius 1,2 cm\n- Mond: bei 12 cm, Radius 0,3 cm\n- **Kernschatten der Erde:** Die äußeren Tangenten (Sonne oben an Erde oben, unten an unten) laufen hinter der Erde zusammen. Die Spitze liegt bei 20 cm. Beim Mond (12 cm) reicht der Kernschatten 0,8 cm nach oben und unten.\n- **Halbschatten:** Die überkreuzten Tangenten gehen auseinander. Bei 12 cm reicht er bis 2,8 cm nach oben und unten.\n\n**Mondpositionen**\n- **Zeitpunkt 1:** Mondmitte 0,8 cm über der Achse, also genau auf dem Rand des Kernschattens. Die untere Hälfte liegt im Kernschatten, die obere im Halbschatten. Jonas sieht einen Teil stark verdunkelt und den Rest noch ziemlich hell (partielle Mondfinsternis).\n- **Zeitpunkt 2:** Mondmitte auf der Achse. Der Mond reicht von −0,3 bis 0,3 cm und liegt damit ganz im Kernschatten. Jonas sieht die ganze Scheibe dunkel (totale Mondfinsternis). Ich glaube, er ist dann nicht ganz schwarz, sondern rötlich, weil die Lufthülle der Erde etwas Licht in den Schatten lenkt.\n\nDer Mond leuchtet ja nicht selbst. Er wird dunkel, weil die Erde ihm das Sonnenlicht wegnimmt.\n\n**2. Antwort an Jonas**\n\nBei Vollmond steht die Erde nur *ungefähr* zwischen Sonne und Mond. Die Mondbahn ist gegen die Erdbahn um etwa 5° geneigt. Deshalb läuft der Vollmond meistens über oder unter dem Erdschatten vorbei. Eine Finsternis gibt es nur, wenn bei Vollmond der Mond gerade nahe an der Ebene der Erdbahn ist, also dort, wo sich die beiden Bahnen kreuzen. Das passiert nicht jeden Monat.",
+   "coach": [
+    "**In meiner Einschätzung hast du dieses Lernziel erreicht, und das ist gespeichert.**\n\n- **Sonnenfinsternis:** Du hast die Reihenfolge und beide Schattenräume richtig konstruiert und erklärt, wer die Sonne ganz und wer sie nur teilweise verdeckt sieht.\n- **Mondfinsternis:** Deine Maße passen: Der Kernschatten reicht beim Mond 0,8 cm und der Halbschatten 2,8 cm nach jeder Seite. Partielle und totale Finsternis hast du sauber unterschieden, und deine Vermutung zur rötlichen Farbe stimmt.\n- **Antwort an Jonas:** Die Neigung der Mondbahn um etwa 5° ist genau der Grund. Eine Finsternis gibt es nur, wenn der Vollmond nahe an einem Kreuzungspunkt der Bahnen steht.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme die „Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären“.\n\n**Wollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu den Finsternissen?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0046ae8-cbfc-526b-8414-04e3595b6075",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit der Prüfungsaufgabe zu Mondphasen und Finsternissen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j7",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären**\n\nDas funktioniert wie eine schriftliche Klassenarbeit: Du bearbeitest alle Teile allein und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Insgesamt sind **24 BE** erreichbar.\n\n---\n\n**Modellvorgabe:**\nFür die Phasenskizzen betrachten Sie das System senkrecht von der Nordseite der Erdbahnebene. Die Erde liegt in der Mitte, die Sonne weit links außerhalb der Skizze; paralleles Sonnenlicht läuft von links nach rechts. Der Mond bewegt sich in dieser Draufsicht gegen den Uhrzeigersinn. Größen und Abstände sind nicht maßstäblich.\n\n**Aufgaben:**\n\n**1.** Tragen Sie Neumond, erstes Viertel und Vollmond an den dadurch eindeutig festgelegten Stellen der Mondbahn ein. Markieren Sie jeweils die von der Sonne beleuchtete Mondhälfte und leiten Sie den von der Erde sichtbaren beleuchteten Anteil ab. **(8 BE)**\n\n**2.** Begründen Sie, warum die regelmäßigen Mondphasen nicht durch den Erdschatten entstehen. Nutzen Sie insbesondere die räumliche Stellung beim ersten Viertel. **(4 BE)**\n\n**3.** Fertigen Sie getrennte Strahlenskizzen für eine Sonnenfinsternis und eine Mondfinsternis an. Stellen Sie die Sonne in beiden Finsternisskizzen als ausgedehnte Lichtquelle dar und verwenden Sie Randstrahlen von gegenüberliegenden Sonnenrändern, um Kern- und Halbschatten abzugrenzen. Ordnen Sie bei der **Sonnenfinsternis** Orte auf der Erdoberfläche einer totalen beziehungsweise partiellen Sonnenfinsternis zu. Zeichnen Sie bei der **Mondfinsternis** einmal den Mond vollständig im Kernschatten der Erde und einmal nur teilweise im Kernschatten und erklären Sie daraus totale beziehungsweise partielle Mondfinsternis. **(8 BE)**\n\n**4.** Erklären Sie, warum trotz Neu- beziehungsweise Vollmond meistens keine Finsternis eintritt. Nutzen Sie dazu qualitativ die Neigung der Mondbahnebene gegenüber der Erdbahnebene. **(4 BE)**\n\n---\n\nDie Skizzen musst du wirklich zeichnen, zum Beispiel auf Papier, und als gut lesbare Fotos hier hochladen. Eine Beschreibung in Worten ersetzt sie nicht. Die Erklärungen kannst du tippen oder mit auf das Blatt schreiben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0656689b-3590-5859-9fe9-c50fd9cb30d8"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Kamera auf dem Mond**\n\nWieder eine Prüfung: Bearbeite alle Teile allein und gib **einmal vollständig** ab. Es sind **12 BE** erreichbar.\n\n---\n\nEine Kamera steht auf dem Mond und blickt immer zur Erde. Ein Team vergleicht ihre Bilder mit dem, was man von der Erde aus sieht.\n\n**A.** Auf dem ersten Bild ist die ganze Erdscheibe hell, eine Woche später nur noch die Hälfte. Wie sieht der Mond an den beiden Tagen von der Erde aus? Begründe mit der Stellung von Sonne, Erde und Mond.\n\n**B.** An einem anderen Abend sieht Yusuf von der Erde aus eine schmale Mondsichel. Sie steht dicht neben der Stelle, an der gerade die Sonne untergegangen ist. Yusuf sagt: „Der größte Teil des Mondes liegt jetzt im Schatten der Erde.“ Kann das sein? Begründe mit der Stellung von Sonne, Erde und Mond. Was ist der dunkle Teil wirklich?\n\n**C.** Auf einem weiteren Bild hat die helle Erdscheibe einen kleinen, sehr dunklen Fleck. In einem breiten Ring um ihn herum ist sie etwas dunkler als sonst. Welche Finsternis ist das, und in welcher Reihenfolge stehen Sonne, Erde und Mond? Erkläre Fleck und Ring mit den passenden Schattenräumen. Was sehen Menschen im Fleck und im Ring von der Sonne?\n\n**D.** Das Team will totale Mondfinsternisse vom Mond aus filmen. Mila sagt: „In diesem Jahr ist zwölfmal Vollmond. Also können wir zwölf Mondfinsternisse filmen.“ Was ist an Milas Überlegung richtig, was falsch? Begründe. Was sieht die Kamera während einer totalen Mondfinsternis von der Sonne?\n\n---\n\nStichworte genügen. Skizzen können dir helfen, abgeben musst du nur Text."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c8e5510-a12d-5770-8a01-e5fe741b259c"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A. Die zwei Bilder von der Erde\n\n- **Erster Tag, ganze Erdscheibe hell:** Die Kamera sieht genau die von der Sonne beleuchtete Erdhälfte. Also steht die Sonne \"im Rücken\" der Kamera, in der Reihenfolge **Sonne – Mond – Erde**. Von der Erde aus sieht man dann die unbeleuchtete Mondseite: **Neumond**.\n- **Eine Woche später, halbe Erdscheibe hell:** Der Mond ist etwa ein Viertel seiner Bahn weitergelaufen. Die Linien Erde–Sonne und Erde–Mond bilden ungefähr einen rechten Winkel. Von der Erde sieht man den Mond **halb beleuchtet (erstes Viertel, zunehmender Halbmond)**.\n- Kurz geprüft: Von Neumond bis zum ersten Viertel dauert es etwa eine Woche, das passt.\n\n## B. Yusufs Sichel\n\n- **Das kann nicht sein.**\n- Die Sichel steht am Himmel dicht bei der Sonne. Der Mond steht also von der Erde aus fast in Richtung Sonne, kurz nach Neumond.\n- Der Erdschatten zeigt immer von der Sonne **weg**. Der Mond ist auf der anderen Seite und kann nicht darin sein.\n- Der dunkle Teil ist die **sonnenabgewandte Hälfte des Mondes**, dort ist auf dem Mond Nacht. Wir sehen größtenteils auf diese Hälfte und nur auf einen schmalen Streifen der beleuchteten.\n\n## C. Fleck und Ring\n\n- Es ist eine **Sonnenfinsternis**, Reihenfolge **Sonne – Mond – Erde**.\n- **Dunkler Fleck:** Kernschatten des Mondes. Dorthin kommt von keinem Teil der Sonne direktes Licht. Die Menschen dort sehen die Sonne **ganz verdeckt** (totale Sonnenfinsternis).\n- **Ring:** Halbschatten des Mondes. Dorthin kommt nur von einem Teil der Sonne Licht. Die Menschen dort sehen die Sonne **teilweise verdeckt** (partielle Sonnenfinsternis).\n\n## D. Milas Überlegung\n\n- **Richtig:** Eine Mondfinsternis ist nur bei Vollmond möglich, weil nur dann die Erde ungefähr zwischen Sonne und Mond steht. (Meistens gibt es 12 Vollmonde im Jahr, manchmal 13.)\n- **Falsch:** Nicht bei jedem Vollmond gibt es eine Finsternis. Die Mondbahn ist um etwa 5° gegen die Erdbahnebene geneigt, deshalb läuft der Mond meistens über oder unter dem Erdschatten vorbei. Nur wenn bei Vollmond der Mond nahe an einem Knoten steht, trifft er den Schatten. Zwölf Mondfinsternisse in einem Jahr gibt es also nicht.\n- **Kamera während einer totalen Mondfinsternis:** Der Mond ist ganz im Kernschatten der Erde. Die Kamera sieht die Sonne **vollständig von der Erde verdeckt**, also vom Mond aus eine totale Sonnenfinsternis. Zu sehen ist die dunkle Nachtseite der Erde, vermutlich mit einem schmalen rötlichen Ring aus Licht, das durch die Lufthülle gelenkt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 BE\n\nIn meiner Einschätzung hast du dieses Lernziel erreicht, und das ist gespeichert.\n\n| Teil | BE | Was du gezeigt hast |\n|---|---|---|\n| A. Zwei Bilder der Erde | 3 / 3 | Aus der hellen Erdscheibe hast du auf Neumond geschlossen und den Halbmond eine Woche später mit dem rechten Winkel begründet. |\n| B. Yusufs Sichel | 3 / 3 | Der Erdschatten zeigt von der Sonne weg, und der dunkle Teil ist die sonnenabgewandte Mondseite. |\n| C. Fleck und Ring | 3 / 3 | Sonnenfinsternis, Kern- und Halbschatten sowie die Sicht auf die Sonne stimmen. |\n| D. Milas Überlegung | 3 / 3 | Du hast richtig und falsch sauber getrennt und auch die Sicht der Kamera beschrieben. |\n\nStark ist in D dein Perspektivwechsel: Was wir als Mondfinsternis sehen, ist vom Mond aus eine Sonnenfinsternis.\n\nAls Nächstes schlägt SkillPilot **„Reflexionsgesetz experimentell prüfen“** vor.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu den Mondphasen und Finsternissen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0656689b-3590-5859-9fe9-c50fd9cb30d8",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c8e5510-a12d-5770-8a01-e5fe741b259c"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Reflexionsgesetz experimentell prüfen**\n\nWir starten die neue Einheit „Reflexionsgesetz und Spiegelbild“. Die Frage ist: In welche Richtung wirft ein Spiegel das Licht zurück, und wie kann man das durch Messen überprüfen?\n\nStell dir diesen Versuch vor: Im dunklen Zimmer steht ein Taschenspiegel aufrecht auf einem Blatt Papier. Eine Taschenlampe mit schmalem Schlitz davor schickt einen Lichtstreifen schräg auf den Spiegel, und er läuft auf dem Papier wieder davon.\n\n**Wie würdest du vorgehen, um herauszufinden, ob es dafür eine Regel gibt?** Beschreibe kurz, was du einzeichnest, welche Winkel du misst und was beim Messen ungenau werden kann.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ae67bcf1-f3ee-50d6-9a12-25a159dff659"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

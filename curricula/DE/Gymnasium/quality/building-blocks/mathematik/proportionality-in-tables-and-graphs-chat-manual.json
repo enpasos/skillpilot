@@ -1,0 +1,1063 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e98d9da5-3703-5055-ab1a-7a0d754ce41a",
+ "label": "proportionality-in-tables-and-graphs",
+ "title": "Proportionalität in Wertetabelle und Graph",
+ "taskId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+ "contentSha256": "sha256:469d2326f5c6a9df201a6ba73cdf35282f32167ea9f86f5193af0bb33ee43709",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 113,
+   "firstGoalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 115
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+     "completed": true,
+     "turn": 116,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+     "completed": true,
+     "turn": 122,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 118,
+   "conversation": 15,
+   "stoppedAtGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 119,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6ac0af4807137567f3573bdd04a32b0ee0209a22b0ad3434dc69735966299ba2",
+    "rubricRevision": "sha256:861596b73676876a850b2fe91b412d32ba6ad54b369afa803709d8da4a4565b4",
+    "fingerprint": "sha256:876c82299038b60c19fed7212425cc0d5a8110d4eb51128117452bf50c6fb1ec",
+    "passedAt": "2026-12-26T01:07:47.318337Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 124,
+   "taskCoverage": 1,
+   "handedInTurn": 125,
+   "evaluatedInTurn": 125,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 125,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 125,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6ac0af4807137567f3573bdd04a32b0ee0209a22b0ad3434dc69735966299ba2",
+    "rubricRevision": "sha256:861596b73676876a850b2fe91b412d32ba6ad54b369afa803709d8da4a4565b4",
+    "fingerprint": "sha256:876c82299038b60c19fed7212425cc0d5a8110d4eb51128117452bf50c6fb1ec",
+    "passedAt": "2026-12-26T01:07:47.318337Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+   "toTitle": "Variablen in Sachsituationen einführen und deuten",
+   "to": {
+    "block": "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+    "unitId": "edea0111-bcdd-5759-9c50-bd4c39279306"
+   },
+   "turn": 126,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 115,
+   "goalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 124,
+   "goalId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 126,
+   "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:04:40.985Z",
+   "endedAt": "2026-12-26T01:06:17.870Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:06:18.439Z",
+   "endedAt": "2026-12-26T01:08:03.163Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c1f50bcc-7848-4e49-b9de-0ec030cc6bca": "Proportionale Zusammenhänge mit Quotientengleichheit prüfen",
+  "f3167cab-bb23-4bb9-8a27-22e3c5015d44": "Proportionale Zuordnungen als Ursprungsgeraden deuten und darstellen",
+  "bac1dd75-a55a-5cc6-94cc-e050917f4c9d": "Holunder für das Schulfest",
+  "5bba4ec2-3781-4624-8b62-e24b38f7f76e": "Variablen in Sachsituationen einführen und deuten",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee": "Variablen in Termen, Gleichungen und Formeln verwenden und deuten"
+ },
+ "cost": {
+  "coachUsd": 0.5879,
+  "learnerUsd": 0.0806,
+  "totalUsd": 0.6685
+ },
+ "startedAt": "2026-12-26T01:04:40.985Z",
+ "finishedAt": "2026-12-26T01:08:03.163Z",
+ "transcript": [
+  {
+   "index": 113,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dreiecke planen, konstruieren und besondere Linien prüfen\n\nDas ist eine **Prüfungsaufgabe** mit maximal **18 BE**. Du bearbeitest sie wie eine Klassenarbeit: allein und mit einer einzigen Abgabe am Ende. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teile.\n\n---\n\n### Teil A — Lösbarkeit (6 BE)\nEntscheide jeweils, ob kein, genau ein oder mehr als ein Dreieck möglich ist. Begründe geometrisch.\n\n1. a = 5 cm, b = 6 cm, c = 7 cm. (2 BE)\n2. a = 2 cm, b = 3 cm, c = 6 cm. (2 BE)\n3. AB = 7 cm, AC = 5 cm und ∠ABC = 30°. Betrachte die Schnittpunkte des Winkelschenkels mit einem Kreis um A mit Radius 5 cm. (2 BE)\n\n### Teil B — Konstruktion (4 BE)\nKonstruiere das Dreieck aus Teil A.1 mit Zirkel und Lineal. Markiere die gegebenen Seitenlängen und beschreibe kurz, warum die Konstruktion eindeutig ist.\n\n### Teil C — Besondere Linien (8 BE)\n1. Ordne den vier Beschreibungen die Fachbegriffe **Höhe**, **Mittelsenkrechte**, **Seitenhalbierende** und **Winkelhalbierende** zu: (2 BE)\n   - Gerade durch einen Eckpunkt, senkrecht zur Gegenseite;\n   - Gerade durch den Mittelpunkt einer Seite, senkrecht zu dieser Seite;\n   - Verbindung eines Eckpunkts mit dem Mittelpunkt der Gegenseite;\n   - Gerade, die einen Innenwinkel in zwei gleich große Winkel teilt.\n2. Konstruiere in deinem Dreieck alle drei Höhen. Prüfe an jeder Höhe Eckpunkt und rechten Winkel. (3 BE)\n3. Konstruiere in deinem Dreieck alle drei Seitenhalbierenden. Prüfe an jeder Seitenhalbierenden Seitenmittelpunkt und gegenüberliegenden Eckpunkt. (3 BE)\n\n---\n\n**Abgabe:** Begründungen und Zuordnungen kannst du hier schreiben. Die Konstruktionen brauche ich als echte Zeichnungen, zum Beispiel als gut lesbare Fotos; eine Beschreibung allein ersetzt sie nicht. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\nViel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "92b246e4-8abc-5c6b-add2-367044181be0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1f50bcc-7848-4e49-b9de-0ec030cc6bca"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92b246e4-8abc-5c6b-add2-367044181be0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proportionale Zusammenhänge mit Quotientengleichheit prüfen\n\nZwei Firmen verleihen E-Roller:\n\n| Zeit in min | Firma A in € | Firma B in € |\n|---:|---:|---:|\n| 5 | 1,50 | 2 |\n| 10 | 3 | 3 |\n| 20 | 6 | 5 |\n\nBei beiden kostet eine längere Fahrt mehr. Proportional ist der Preis aber nur, wenn **Preis : Zeit** immer dasselbe ergibt.\n\n- **Firma A:** 1,50 : 5 = 3 : 10 = 6 : 20 = **0,30 €/min**. Die Quotienten sind gleich, also ist der Preis proportional zur Zeit.\n- **Firma B:** 2 : 5 = 0,40, aber 3 : 10 = 0,30. Die Quotienten sind verschieden, also ist der Preis nicht proportional.\n\nBei B kostet zwar jede weitere Minute gleich viel (0,20 €), dazu kommt aber 1 € Grundgebühr. **Gleichmäßiges Wachsen allein reicht also nicht.**\n\n**Jetzt du:** Zwei Fähren bringen Gruppen zu einer Insel. Jede Fähre rechnet für alle Gruppen nach derselben Regel.\n\n| Personen | Fähre Nord in € | Fähre Süd in € |\n|---:|---:|---:|\n| 3 | 15 | 13,50 |\n| 4 | 18 | 18 |\n| 10 | 36 | 45 |\n\n1. Prüfe für beide Fähren, ob der Preis proportional zur Zahl der Personen ist. Begründe mit den Quotienten.\n2. Emil sagt über die Fähre Nord: „Jede weitere Person kostet 3 €. Also ist der Preis proportional.“ Was hat er übersehen?\n3. Bei Fähre Süd zahlt eine Gruppe 54 €. Wie viele Personen sind es?\n\nWenn dir etwas unklar ist, frag einfach, bevor du rechnest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5bba4ec2-3781-4624-8b62-e24b38f7f76e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Quotienten Preis : Personen**\n\n- Fähre Nord: 15 : 3 = 5, 18 : 4 = 4,50, 36 : 10 = 3,60. Die Quotienten sind verschieden, also ist der Preis **nicht proportional**.\n- Fähre Süd: 13,50 : 3 = 4,50, 18 : 4 = 4,50, 45 : 10 = 4,50. Alle sind gleich (4,50 € pro Person), also ist der Preis **proportional**.\n\n**2.** Emil hat die Grundgebühr übersehen. Von 3 auf 4 Personen steigt der Preis um 3 €, von 4 auf 10 Personen um 18 € = 6 · 3 €. 3 Personen würden aber allein nur 3 · 3 € = 9 € kosten, es sind jedoch 15 €. Also kommen 6 € fest dazu. Gleichmäßiges Wachsen reicht nicht, denn bei 0 Personen müsste der Preis auch 0 € sein.\n\n**3.** 54 : 4,50 = **12 Personen**. Probe: 12 · 4,50 € = 54 €.",
+   "coach": [
+    "**Alles richtig.** Ich sehe das Lernziel als gemeistert an, und es ist gespeichert.\n\n- **Quotienten:** Du hast beide Fähren vollständig geprüft. Nord ist nicht proportional, Süd ist mit konstant 4,50 € pro Person proportional.\n- **Emils Fehler:** Du hast die 6 € Grundgebühr gefunden und erklärt, warum gleichmäßiges Wachsen nicht reicht.\n- **Rückwärts gerechnet:** 54 : 4,50 = 12 Personen, mit Probe.\n\nVon dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach käme „Proportionale Zuordnungen als Ursprungsgeraden deuten und darstellen“.\n\nMöchtest du zuerst die Lernkarte machen? Du kannst auch direkt zum neuen Thema gehen oder noch Fragen zu diesem stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1f50bcc-7848-4e49-b9de-0ec030cc6bca",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f3167cab-bb23-4bb9-8a27-22e3c5015d44"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proportionale Zuordnungen als Ursprungsgeraden deuten und darstellen\n\n**Beispiel:** Taxi Nord verlangt 2,50 € je Kilometer und sonst nichts.\n\n| Strecke in km | 0 | 2 | 4 | 6 |\n|---|---:|---:|---:|---:|\n| Preis in € | 0 | 5 | 10 | 15 |\n\n- Jedes Wertepaar wird ein Punkt, zum Beispiel (2 | 5). Alle Punkte liegen auf einer Geraden durch den Ursprung (0 | 0), einer **Ursprungsgeraden**.\n- Die **Steigung** sagt, wie weit es nach oben geht, wenn man 1 nach rechts geht. Hier sind es 2,5.\n- Das ist genau der Quotient Preis : Strecke, etwa 15 : 6 = 2,5. Bei der Strecke 0 gibt es ihn nicht, weil man nicht durch 0 teilen kann.\n\n**Jetzt du: Kleidung nach Gewicht**\n\nEin Laden verkauft gebrauchte Kleidung im Schlussverkauf nach Gewicht. Der Preis ist proportional zum Gewicht. Eine Tasche mit 5 kg kostet 30 €.\n\n1. Erstelle eine Tabelle für 0 kg, 2 kg und 5 kg.\n2. Zeichne den Graphen. Nimm nach rechts 1 cm für 1 kg und nach oben 1 cm für 5 €.\n3. Lies am Graphen ab, wie viel Kleidung du für 21 € bekommst.\n4. Welche Steigung hat die Gerade? Wie hängt sie mit dem Preis zusammen?\n5. Ein zweiter Laden verlangt 10 € Eintritt und dann 4 € für jedes Kilogramm. Enno sagt: „Auch hier liegen die Punkte auf einer Geraden. Also ist das, was man zahlt, proportional zum Gewicht.“ Was antwortest du?\n\nZeichne den Graphen auf Papier. Falls du wieder kein Foto schicken kannst, beschreibe, wo deine Punkte in cm liegen, wie die Gerade verläuft und wie du beim Ablesen vorgehst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5bba4ec2-3781-4624-8b62-e24b38f7f76e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Proportionale Zuordnungen als Ursprungsgeraden deuten und darstellen\n\n**Zuerst zur Wahl:** 1 Lernkarte dieser Einheit ist fällig. Wenn du sie zuerst machen möchtest, sag „Karte“.\n\n**Oder wir starten direkt mit dem Thema.** Stell dir vor: Ein Taxi verlangt 2,50 € je Kilometer und sonst nichts. Du zeichnest einen Graphen mit der Strecke nach rechts und dem Preis nach oben.\n\n**Was vermutest du: Wo beginnt der Graph, und wie verläuft er? Warum?**\n\nEine erste Idee reicht. Wenn dir das Thema noch neu ist, sag „Erklär mal“, dann zeige ich es dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5bba4ec2-3781-4624-8b62-e24b38f7f76e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Graph beginnt im Ursprung (0|0), weil 0 km auch 0 € kosten, und verläuft als gerade Linie nach oben, weil jeder Kilometer gleich viel, nämlich 2,50 €, dazukommt.",
+   "coach": [
+    "Genau richtig, und beides gut begründet: 0 km kosten 0 €, deshalb startet der Graph im Ursprung. Und weil jeder Kilometer gleich viel dazubringt, bleibt er gerade. So eine Linie heißt **Ursprungsgerade**. Wie viel es nach oben geht, wenn man 1 nach rechts geht, heißt **Steigung**.\n\nJetzt du, mit einer neuen Situation:\n\n**Kleidung nach Gewicht**\n\nEin Laden verkauft gebrauchte Kleidung im Schlussverkauf nach Gewicht. Der Preis ist proportional zum Gewicht. Eine Tasche mit 5 kg kostet 30 €.\n\n1. Erstelle eine Tabelle für 0 kg, 2 kg und 5 kg.\n2. Zeichne den Graphen. Nimm nach rechts 1 cm für 1 kg und nach oben 1 cm für 5 €.\n3. Lies am Graphen ab, wie viel Kleidung du für 21 € bekommst.\n4. Welche Steigung hat die Gerade? Wie hängt sie mit dem Preis zusammen?\n5. Ein zweiter Laden verlangt 10 € Eintritt und dann 4 € für jedes Kilogramm. Enno sagt: „Auch hier liegen die Punkte auf einer Geraden. Also ist das, was man zahlt, proportional zum Gewicht.“ Was antwortest du?\n\nSchick mir die Zeichnung am besten als Foto, den Rest kannst du einfach schreiben. Wenn du irgendwo hängst, frag nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tabelle**\n\nFür 1 kg zahlt man 30 € : 5 = 6 €.\n\n| Gewicht in kg | 0 | 2 | 5 |\n|---|---|---|---|\n| Preis in € | 0 | 12 | 30 |\n\n**2. Zeichnung** (ich beschreibe sie)\n\n- x-Achse: Gewicht in kg, 1 cm für 1 kg, von 0 bis 6\n- y-Achse: Preis in €, 1 cm für 5 €, von 0 bis 35\n- Punkte: A(0|0) im Ursprung, B(2|12) also 2 cm nach rechts und 2,4 cm nach oben, C(5|30) also 5 cm nach rechts und 6 cm nach oben\n- Mit dem Lineal habe ich eine Gerade vom Ursprung durch B und C gezogen.\n\n**3. Ablesen bei 21 €**\n\n21 € liegen 4,2 cm hoch. Von dort gehe ich waagerecht bis zur Geraden und dann senkrecht nach unten und lande bei **3,5 kg**.\nProbe: 3,5 · 6 € = 21 € ✓\n\n**4. Steigung**\n\nWenn ich 1 kg nach rechts gehe, geht es 6 € nach oben, also ist die Steigung **6**. Das ist genau der Preis pro Kilogramm. (Auf dem Papier sind das 1 cm nach rechts und 1,2 cm nach oben.)\n\n**5. Enno**\n\nEnno hat nicht recht. Die Punkte liegen zwar auf einer Geraden, aber sie geht nicht durch den Ursprung: Bei 0 kg zahlt man schon 10 € Eintritt. Proportional ist es deshalb nicht.\nKontrolle: 2 kg kosten 10 € + 2 · 4 € = 18 €, 4 kg kosten 10 € + 4 · 4 € = 26 €. Doppelt so viel Gewicht kostet also nicht doppelt so viel (das wären 36 €).",
+   "coach": [
+    "Alles richtig. Die Tabelle stimmt, deine Punkte und die Höhen auf dem Papier passen, und du hast 3,5 kg korrekt abgelesen und mit einer Probe bestätigt. Bei Enno triffst du den Kern: Die Gerade geht nicht durch den Ursprung. Dein Vergleich mit dem doppelten Gewicht zeigt das zusätzlich.\n\nEin Punkt fehlt noch, nämlich der Zusammenhang zwischen Tabelle und Steigung:\n\n**Teile in deiner Tabelle vom ersten Laden in jeder Spalte den Preis durch das Gewicht. Was fällt dir auf, was hat das mit der Geraden zu tun, und warum? Gilt das für alle drei Spalten?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich teile in jeder Spalte den Preis durch das Gewicht:\n\n- 2 kg: 12 € : 2 kg = 6 € pro kg\n- 5 kg: 30 € : 5 kg = 6 € pro kg\n- 0 kg: 0 : 0 **geht nicht**, weil man nicht durch 0 teilen kann.\n\nEs gilt also nicht für alle drei Spalten, sondern nur für die zwei mit einem Gewicht über 0. Dort kommt immer 6 heraus, und das ist genau die Steigung der Geraden.\n\n**Warum:** Die Gerade startet in (0|0). Bis zum Punkt (2|12) gehe ich also 2 nach rechts und 12 nach oben, bis (5|30) 5 nach rechts und 30 nach oben. \"Preis durch Gewicht\" heißt deshalb \"wie viel nach oben pro 1 nach rechts\". Weil die Gerade überall gleich steil ist, kommt bei jedem Punkt dasselbe heraus. Die Spalte mit 0 kg passt trotzdem zur Geraden, denn 6 · 0 = 0.\n\nBeim zweiten Laden klappt das nicht: 18 : 2 = 9, aber 26 : 4 = 6,5. Die Geraden-Steigung ist dort 4, aber wegen der 10 € Eintritt ist der Quotient nicht gleich.",
+   "coach": [
+    "Sehr gut erklärt. In beiden Spalten mit Gewicht über 0 kommt 6 heraus, und du hast begründet, warum das die Steigung ist: Vom Ursprung aus ist „Preis durch Gewicht“ genau „nach oben pro 1 nach rechts“. Auch den Sonderfall 0 kg hast du richtig behandelt. Dein Gegenbeispiel zeigt außerdem, dass eine Gerade allein noch keine Proportionalität bedeutet.\n\n**Das Lernziel „Proportionale Zuordnungen als Ursprungsgeraden deuten und darstellen“ hast du aus meiner Sicht erreicht, und es ist gespeichert.** ✅\n\nAls Nächstes sind **2 Lernkarten dieser Einheit fällig**. Danach wäre die Prüfungsaufgabe **„Holunder für das Schulfest“** an der Reihe.\n\n**Möchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f3167cab-bb23-4bb9-8a27-22e3c5015d44",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bac1dd75-a55a-5cc6-94cc-e050917f4c9d"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: 2 sind fällig. Bearbeite sie in der Kartenansicht und bewerte dich dort selbst.\n\nWenn du fertig bist, sag einfach „weiter“. Falls keine Kartenansicht erscheint, gib mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 86,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Holunder für das Schulfest\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Antwort ab. Erst danach bewerte ich und bespreche sie mit dir.\n\n---\n\nBeim Schulfest mischen zwei Teams in großen Kannen Wasser und Holundersirup. Je mehr Sirup in derselben Menge Wasser ist, desto süßer schmeckt das Getränk.\n\n| Wasser in l | Team Rot: Sirup in ml | Team Blau: Sirup in ml |\n|---:|---:|---:|\n| 2 | 150 | 110 |\n| 4 | 240 | 220 |\n| 6 | 330 | 330 |\n\n**A.** Beide Teams sagen: „Bei uns schmecken alle drei Kannen gleich süß.“ Prüfe beide Aussagen mit Rechnungen. Begründe mit Fachwörtern.\n\n**B.** In einer weiteren Kanne sind 4 l Wasser und 385 ml Sirup. Das ist zu süß. Es soll genauso schmecken wie in der Kanne von Team Blau, in der 2 l Wasser sind. Dafür darf nur noch Wasser dazukommen. Wie viel? Zeige deinen Weg.\n\n**C.** Zeichne ein Koordinatensystem. Nach rechts steht das Wasser mit 1 cm für 1 l, nach oben der Sirup mit 1 cm für 50 ml. Trage die Punkte beider Teams ein. Ziehe durch die Punkte jedes Teams eine Gerade bis zur senkrechten Achse. Wo trifft jede Gerade die Achse? Was verrät das über die beiden Rezepte? Was bedeutet der abgelesene Wert für die Kannen von Team Rot?\n\n**D.** Zu einem dritten Rezept gehört im selben Koordinatensystem eine Gerade durch den Ursprung. Auf ihr liegen (4 | 140) und (6 | 210). Jonas sagt: „Von einem Punkt zum nächsten geht es um 70 nach oben. Also ist die Steigung 70.“ Stimmt das? Wie bekommst du die Steigung schon aus einem einzigen der beiden Punkte? Was sagt sie über das Getränk?\n\n---\n\nDu kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir. Stichworte genügen, wenn man deinen Weg erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bac1dd75-a55a-5cc6-94cc-e050917f4c9d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5bba4ec2-3781-4624-8b62-e24b38f7f76e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schmecken alle drei Kannen gleich süß?**\n\nIch rechne Sirup durch Wasser, also ml Sirup je 1 l Wasser.\n\n- Team Rot: 150 : 2 = 75, 240 : 4 = 60, 330 : 6 = 55\n- Team Blau: 110 : 2 = 55, 220 : 4 = 55, 330 : 6 = 55\n\n**Team Rot hat nicht recht.** Die Quotienten sind verschieden, die Zuordnung Wasser → Sirup ist also nicht proportional. Die 2-l-Kanne ist am süßesten, die 6-l-Kanne am wenigsten süß. Zwar kommen je 2 l Wasser immer 90 ml Sirup dazu, aber das reicht nicht.\n\n**Team Blau hat recht.** Die Quotienten sind gleich (quotientengleich), die Zuordnung ist proportional mit dem Proportionalitätsfaktor 55 ml je Liter.\n\n**B. Wie viel Wasser muss dazu?**\n\nBlau braucht 55 ml Sirup je 1 l Wasser. Für 385 ml Sirup braucht man also 385 : 55 = 7 l Wasser. 4 l sind schon drin: 7 l − 4 l = **3 l Wasser dazugeben**.\nProbe: 7 · 55 = 385 ✓\n\n**C. Zeichnung**\n\n- Rechtsachse: Wasser, 1 cm für 1 l. Hochachse: Sirup, 1 cm für 50 ml.\n- Rot: (2|150), (4|240), (6|330), auf dem Papier 3 cm, 4,8 cm und 6,6 cm hoch\n- Blau: (2|110), (4|220), (6|330), also 2,2 cm, 4,4 cm und 6,6 cm hoch\n\nDie blaue Gerade trifft die senkrechte Achse bei **0 ml**, also im Ursprung. Die rote Gerade trifft sie bei **60 ml** (1,2 cm hoch).\nKontrolle: Je 1 l kommen bei Rot 45 ml dazu, und 150 − 2 · 45 = 60 ✓\n\nDas verrät: Blau mischt proportional, Rot nicht. Bei Rot stecken in jeder Kanne **60 ml Sirup als fester Grundbetrag**, unabhängig von der Wassermenge, und dazu kommen 45 ml je Liter Wasser. Bei wenig Wasser fallen die 60 ml stärker ins Gewicht, deshalb schmeckt die kleine Kanne süßer.\n\nDie beiden Geraden schneiden sich bei (6|330): Die 6-l-Kannen beider Teams schmecken gleich.\n\n**D. Jonas**\n\n**Jonas hat nicht recht.** Von (4|140) zu (6|210) geht es zwar 70 nach oben, aber dabei **2 nach rechts**. Die Steigung gilt für 1 nach rechts: 70 : 2 = **35**.\n\nAus einem einzigen Punkt geht das, weil die Gerade durch den Ursprung läuft: 140 : 4 = 35 oder 210 : 6 = 35.\n\nFür das Getränk heißt das: Auf 1 l Wasser kommen 35 ml Sirup. Es schmeckt also in jeder Kanne gleich und weniger süß als das von Team Blau (55 ml je Liter).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** 🎉 „Holunder für das Schulfest“ ist aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle Quotienten berechnet, nur Team Blau recht gegeben und mit „quotientengleich“ und „proportional“ begründet. |\n| **B** | 3 / 3 | Über 55 ml je Liter auf 7 l insgesamt gekommen und klar geantwortet: 3 l Wasser dazu. |\n| **C** | 3 / 3 | Die Achsenschnitte 0 ml und 60 ml richtig angegeben und beide gedeutet: Blau proportional, Rot mit festem Grundbetrag. |\n| **D** | 3 / 3 | Jonas widersprochen, 35 als Quotient aus einem Punkt berechnet und als 35 ml je Liter gedeutet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt in allen Teilen damit überein. Stark ist, dass du bei A selbst bemerkt hast, dass „je 2 l immer 90 ml mehr“ noch nicht proportional bedeutet. Zusätzlich hast du in C den Schnittpunkt (6 | 330) richtig gedeutet, obwohl das nicht gefragt war.\n\nAls Nächstes käme **„Variablen in Sachsituationen einführen und deuten“**.\n\n**Sollen wir damit weitermachen, oder möchtest du noch Fragen zur Aufgabe stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+      "expectedStateVersion": 89,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bac1dd75-a55a-5cc6-94cc-e050917f4c9d",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5bba4ec2-3781-4624-8b62-e24b38f7f76e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Variablen in Sachsituationen einführen und deuten\n\nManchmal hängt eine Größe davon ab, wie groß eine andere ist, und diese Zahl steht noch nicht fest. Dafür benutzt man Buchstaben.\n\n**Deine erste Idee:** Ein Lieferdienst fährt Getränkekisten aus, und jede Kiste wiegt 14 kg. Wie schwer die Ladung ist, hängt davon ab, wie viele Kisten im Wagen stehen.\n\n**Wie würdest du das mit Buchstaben aufschreiben, und was genau bedeutet jeder deiner Buchstaben?**\n\nWenn du lieber erst eine Erklärung möchtest, sag „Erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.9
+   }
+  }
+ ]
+}

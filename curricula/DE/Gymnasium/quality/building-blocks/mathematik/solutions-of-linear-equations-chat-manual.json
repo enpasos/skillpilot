@@ -1,0 +1,1620 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3c09ffb4-2847-5723-abeb-bb839e1b3cf9",
+ "label": "solutions-of-linear-equations",
+ "title": "Lösungen linearer Gleichungen",
+ "taskId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+ "contentSha256": "sha256:f10b41d706c47a1180402a9d0b95fa9277fbb8c3ab7b5388b50c5889e49e324a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 179,
+   "firstGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 178
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+     "completed": true,
+     "turn": 180,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+     "completed": true,
+     "turn": 185,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+     "completed": true,
+     "turn": 190,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+     "completed": true,
+     "turn": 193,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+     "completed": true,
+     "turn": 196,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 187,
+   "conversation": 23,
+   "stoppedAtGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 188,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3216482dc0eb2a1d9afbc953e126b05839a8d67a025dcf3133f97b9a4e0222ef",
+    "rubricRevision": "sha256:7cb0fb9005ff9cfa247d63a05a5cee4a6dc37235b9a6cf0c4386c7b19103e042",
+    "fingerprint": "sha256:26090719a6153f91e21acd24df4a822a31a351b17b56f0a081e6e60497f05ece",
+    "passedAt": "2026-12-26T01:23:02.033145Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 197,
+   "taskCoverage": 1,
+   "handedInTurn": 198,
+   "evaluatedInTurn": 198,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 198,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 198,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3216482dc0eb2a1d9afbc953e126b05839a8d67a025dcf3133f97b9a4e0222ef",
+    "rubricRevision": "sha256:7cb0fb9005ff9cfa247d63a05a5cee4a6dc37235b9a6cf0c4386c7b19103e042",
+    "fingerprint": "sha256:26090719a6153f91e21acd24df4a822a31a351b17b56f0a081e6e60497f05ece",
+    "passedAt": "2026-12-26T01:23:02.033145Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+   "toTitle": "Verhältnisgleichungen lösen und prüfen",
+   "to": {
+    "block": "solving-equations-involving-ratios",
+    "unitId": "ac879213-1d46-5436-bcd5-ef04b78d4705"
+   },
+   "turn": 199,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 178,
+   "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 182,
+   "goalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 186,
+   "goalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 191,
+   "goalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 194,
+   "goalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 197,
+   "goalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 199,
+   "goalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:18:59.762Z",
+   "endedAt": "2026-12-26T01:20:31.639Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:20:32.152Z",
+   "endedAt": "2026-12-26T01:23:18.497Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "325771e1-602d-4bca-a199-a8f39a2d3dee": "Lineare Gleichungen systematisch lösen",
+  "ae2ca565-928d-55f4-b804-7155cf210120": "Zwischenschritte dokumentieren",
+  "2e40a879-b62e-5dbf-aa45-020c0625a902": "Rechenregeln und Umformungen begründen",
+  "cc60f759-1168-5fc0-8ff5-5f7a2533e61c": "Lösbarkeit und Lösungsvielfalt linearer Gleichungen untersuchen",
+  "4a630596-6e2f-593e-bac6-2a6d8fa58e2f": "Ergebnisse sichern und prüfen",
+  "e5529507-50d0-5b8a-acd0-0efb48f2188e": "Der Zahlenautomat mit der Lampe",
+  "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6": "Verhältnisgleichungen lösen und prüfen",
+  "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2": "Spannweite und Quartile bestimmen und Boxplots erstellen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.9984,
+  "learnerUsd": 0.1514,
+  "totalUsd": 1.1498
+ },
+ "startedAt": "2026-12-26T01:18:59.762Z",
+ "finishedAt": "2026-12-26T01:23:18.497Z",
+ "transcript": [
+  {
+   "index": 178,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Gleichungen systematisch lösen\n\nStell dir eine Balkenwaage im Gleichgewicht vor: Du darfst etwas verändern, solange du es **auf beiden Seiten gleich** machst. Mit dieser Idee bekommst du die Unbekannte Schritt für Schritt allein.\n\n### Gleich viel Holz für zwei Flugzeuge\n\nZwei Modellflugzeuge brauchen gleich viele Zentimeter Holzleiste. Für das erste schneidest du sieben gleich lange Stücke und noch $15\\,\\mathrm{cm}$. Für das zweite sind es drei solche Stücke und noch $59\\,\\mathrm{cm}$. Ein Stück ist $x$ Zentimeter lang.\n\n1. Stelle eine Gleichung auf und löse sie. Erkläre beim ersten Schritt, warum die Lösung gleich bleibt.\n2. Löse danach $6(x+2)=4x+2$.\n3. Mach beide Proben.\n\nProbier es gern direkt. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 127
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Lineare Gleichungen systematisch lösen**\n\nEs geht darum, eine Gleichung Schritt für Schritt nach $x$ aufzulösen, zu begründen, warum die Schritte erlaubt sind, und das Ergebnis mit einer Probe zu prüfen.\n\n**Aufgabe: Gleich viel Holz für zwei Flugzeuge**\n\nZwei Modellflugzeuge brauchen gleich viele Zentimeter Holzleiste. Für das erste schneidest du sieben gleich lange Stücke und noch $15\\,\\mathrm{cm}$. Für das zweite sind es drei solche Stücke und noch $59\\,\\mathrm{cm}$. Ein Stück ist $x$ Zentimeter lang.\n\n1. Stelle eine Gleichung auf und löse sie. Erkläre beim ersten Schritt, warum die Lösung gleich bleibt.\n2. Löse danach $6(x+2)=4x+2$.\n3. Mach beide Proben.\n\nSchreib deine Rechenschritte so auf, wie du sie dir denkst. Falls du an diesem Thema schon gearbeitet hast, schreib auch kurz dazu, was du bereits gelöst hast. Und wenn dir das Thema neu ist oder du unsicher bist, sag Bescheid, dann erkläre ich es dir erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Flugzeuge**\n\nGleichung: $7x + 15 = 3x + 59$\n\n- $\\;| -3x$: $4x + 15 = 59$\n- $\\;| -15$: $4x = 44$\n- $\\;| :4$: $x = 11$\n\nWarum beim ersten Schritt die Lösung gleich bleibt: Ich nehme auf beiden Seiten dasselbe weg, nämlich $3x$. Wenn beide Seiten vorher gleich groß waren, sind sie es danach auch noch, wie bei einer Waage. Man kann den Schritt auch rückgängig machen, indem man wieder $+3x$ rechnet. Deshalb kommt keine Lösung dazu und es geht keine verloren.\n\nEin Stück ist also $11\\,\\mathrm{cm}$ lang.\n\n**2. $6(x+2) = 4x + 2$**\n\n- Ausmultiplizieren: $6x + 12 = 4x + 2$\n- $\\;| -4x$: $2x + 12 = 2$\n- $\\;| -12$: $2x = -10$\n- $\\;| :2$: $x = -5$\n\n**3. Proben** (in die ursprünglichen Gleichungen eingesetzt)\n\n- Zu 1: links $7 \\cdot 11 + 15 = 92$, rechts $3 \\cdot 11 + 59 = 92$ ✓\n- Zu 2: links $6 \\cdot (-5 + 2) = 6 \\cdot (-3) = -18$, rechts $4 \\cdot (-5) + 2 = -18$ ✓\n\nBei 2 ist $x$ negativ. Das geht hier, weil es nur eine Zahlengleichung ist. Bei den Holzstücken wäre eine negative Länge nicht möglich.",
+   "coach": [
+    "Alles richtig: $x = 11$ und $x = -5$, und beide Proben stimmen. Du hast die Gleichung selbst aufgestellt, die Klammer korrekt ausmultipliziert und schrittweise umgeformt. Deine Begründung trifft den Kern: Auf beiden Seiten passiert dasselbe, und der Schritt lässt sich rückgängig machen. Gut ist auch dein Hinweis, dass eine negative Lösung bei einer Länge keinen Sinn hätte.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Lineare Gleichungen systematisch lösen“, und es ist gespeichert.**\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach ginge es mit dem Thema „Zwischenschritte dokumentieren“ weiter.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zu den Gleichungen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+      "savedMastery": 1,
+      "stateVersion": 128,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ae2ca565-928d-55f4-b804-7155cf210120"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht, nicht hier im Chat. Wenn du fertig bist, schreib **„weiter“**, dann geht es mit „Zwischenschritte dokumentieren“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 128,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 128,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwischenschritte dokumentieren**\n\nRechnen kannst du solche Gleichungen schon. Jetzt geht es darum, den Weg so aufzuschreiben, dass andere jede Zeile nachprüfen können, ohne dich zu fragen.\n\n**Aufgabe: Der Zettel aus der Backstube**\n\nFür zwei Bleche Müsliriegel kommen auf jedes Blech vier gleiche Portionen Haferflocken und $30$ Gramm Honig. Am Ende streut man $40$ Gramm Nüsse darüber. Alles zusammen wiegt $500$ Gramm. Eine Portion Haferflocken wiegt $x$ Gramm.\n\nAuf einem Zettel steht:\n\n$$2(4x+30)+40=500=8x+100=400=50$$\n\nDas Ergebnis $50$ ist richtig.\n\n1. Was ist an dem Zettel trotzdem falsch?\n2. Schreib den Weg neu auf, mit einem Schritt je Zeile.\n3. Nenne zu jedem Schritt die Regel oder das, was du auf beiden Seiten tust.\n\nWenn du lieber erst ein Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ae2ca565-928d-55f4-b804-7155cf210120"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 130
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 130,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2e40a879-b62e-5dbf-aa45-020c0625a902"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was falsch ist**\n\nDie Gleichheitszeichen stimmen nicht. Ein $=$ bedeutet, dass links und rechts gleich viel ist. Auf dem Zettel steht aber zum Beispiel $500 = 8x+100 = 400 = 50$, also auch $500 = 400 = 50$, und das ist falsch. Die Umformungen wurden einfach aneinandergehängt. Außerdem sieht man nicht, was gerechnet wurde, und am Ende fehlt \"$x =$\" vor der $50$.\n\n**2. und 3. Neuer Weg**\n\n$x$: Gewicht einer Portion Haferflocken in Gramm\n\n| Zeile | Gleichung | Was ich tue |\n|---|---|---|\n| (1) | $2(4x+30)+40 = 500$ | Gleichung aufstellen: 2 Bleche mit je 4 Portionen und 30 g Honig, dazu 40 g Nüsse |\n| (2) | $8x+60+40 = 500$ | Klammer ausmultiplizieren (Distributivgesetz) |\n| (3) | $8x+100 = 500$ | links zusammenfassen: $60+40=100$ |\n| (4) | $8x = 400$ | auf beiden Seiten $-100$ |\n| (5) | $x = 50$ | auf beiden Seiten $:8$ |\n\n**Probe:** $2\\cdot(4\\cdot 50+30)+40 = 2\\cdot 230+40 = 500$ ✓\n\n**Antwort:** Eine Portion Haferflocken wiegt $50$ Gramm.",
+   "coach": [
+    "Diese Aufgabe hast du vollständig und richtig gelöst:\n\n- **Fehler erkannt:** Die Kette behauptet $500 = 400 = 50$, obwohl diese Zahlen nicht gleich sind.\n- **Sauber dokumentiert:** Jede Zeile enthält eine eigene Gleichung und lässt sich nachprüfen.\n- **Richtig benannt:** Du nennst das Distributivgesetz, das Zusammenfassen und die Umformungen auf beiden Seiten. Die Festlegung von $x$, die Probe und der Antwortsatz sind eine gute Ergänzung.\n\nFür das ganze Lernziel fehlt mir noch ein Fall: das Dokumentieren, wenn ein **Minus vor der Klammer** steht. Dort kommt es darauf an, den richtigen Faktor zu verwenden.\n\nWollen wir dazu noch eine kurze Aufgabe machen? Ich kann dir den Fall auch vorher erklären."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 5
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Aufgabe: Minus vor der Klammer**\n\nLöse die Gleichung und dokumentiere deinen Weg:\n\n$$7x-3(x-5)=39$$\n\nSchreib einen Schritt je Zeile und nenne jeweils die Regel oder das, was du auf beiden Seiten tust. Erkläre beim Auflösen der Klammer auch kurz, **mit welchem Faktor** du rechnest und was mit den Vorzeichen passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe: $7x-3(x-5)=39$**\n\n| Zeile | Gleichung | Regel bzw. was ich tue |\n|---|---|---|\n| (1) | $7x-3(x-5) = 39$ | Ausgangsgleichung |\n| (2) | $7x-3x+15 = 39$ | Klammer auflösen (Distributivgesetz) mit dem Faktor $-3$ |\n| (3) | $4x+15 = 39$ | links zusammenfassen: $7x-3x=4x$ |\n| (4) | $4x = 24$ | auf beiden Seiten $-15$ |\n| (5) | $x = 6$ | auf beiden Seiten $:4$ |\n\n**Zum Faktor:** Das Minus gehört zur $3$, ich rechne also mit $-3$ und multipliziere **beide** Glieder in der Klammer damit:\n\n- $(-3)\\cdot x = -3x$\n- $(-3)\\cdot(-5) = +15$\n\nAus dem $-5$ in der Klammer wird also $+15$, weil Minus mal Minus Plus ergibt. Ein typischer Fehler wäre $7x-3x-15$.\n\n**Probe:** $7\\cdot 6-3\\cdot(6-5) = 42-3 = 39$ ✓",
+   "coach": [
+    "Alles richtig: $x = 6$, und die Probe stimmt. Du hast mit dem Faktor $-3$ **beide** Glieder in der Klammer multipliziert, die Vorzeichen korrekt erklärt und jeden Schritt nachvollziehbar notiert. Auch den typischen Fehler $-15$ statt $+15$ hast du selbst benannt.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Zwischenschritte dokumentieren“, und es ist gespeichert.**\n\nAls Nächstes käme „Rechenregeln und Umformungen begründen“. Wollen wir damit weitermachen, oder hast du noch Fragen zum Dokumentieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae2ca565-928d-55f4-b804-7155cf210120",
+      "savedMastery": 1,
+      "stateVersion": 131,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2e40a879-b62e-5dbf-aa45-020c0625a902"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Rechenregeln und Umformungen begründen**\n\nBisher hast du notiert, *was* du tust. Jetzt geht es darum, *warum* du es darfst und *wozu* der Schritt dient.\n\n**Aufgabe: Zwei Vorschläge für den Käse**\n\nAuf einer Balkenwaage liegt links ein ganzer Käse. Rechts liegen zwei Drittel eines gleich schweren Käses und noch $4\\,\\mathrm{kg}$. Die Waage steht waagerecht. Wiegt der ganze Käse $x$ Kilogramm, gilt\n\n$$x=\\frac{2}{3}x+4$$\n\nMika will beide Seiten mit $3$ malnehmen, Lina will beide Seiten mit $0$ malnehmen.\n\n1. Beurteile beide Vorschläge: Ist der Schritt erlaubt? Wozu dient er?\n2. Löse die Gleichung und nenne zu jedem Schritt den Grund und den Zweck.\n\nWenn dir etwas unklar ist, erkläre ich es dir gern erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+      "expectedStateVersion": 131,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 132
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 132,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cc60f759-1168-5fc0-8ff5-5f7a2533e61c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+      "expectedStateVersion": 132,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Lineare Gleichungen systematisch lösen“ und „Zwischenschritte dokumentieren“ sind gespeichert, gut gemacht!\n\nWenn du weitermachen möchtest und dieser Lernzugang abgelaufen ist (er gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rechenregeln und Umformungen begründen\n\nBeim Lösen einer Gleichung helfen dir bei jedem Schritt zwei Fragen: **Warum darf ich das?** Und **wozu tue ich es?**\n\n**Zwei Vorschläge für den Käse**\n\nAuf einer Balkenwaage liegt links ein ganzer Käse. Rechts liegen zwei Drittel eines gleich schweren Käses und noch $4\\,\\mathrm{kg}$. Die Waage steht waagerecht. Wiegt der ganze Käse $x$ Kilogramm, gilt\n\n$$x=\\frac{2}{3}x+4$$\n\nMika will beide Seiten mit $3$ malnehmen, Lina will beide Seiten mit $0$ malnehmen.\n\n1. Beurteile beide Vorschläge: Ist der Schritt erlaubt? Wozu dient er?\n2. Löse die Gleichung und nenne zu jedem Schritt den Grund und den Zweck.\n\nSchreib einfach deine erste Idee auf. Wenn du lieber zuerst eine Erklärung mit einem anderen Beispiel möchtest, sag Bescheid. Und falls du an diesem Lernziel schon früher gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 132,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cc60f759-1168-5fc0-8ff5-5f7a2533e61c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+      "expectedStateVersion": 132,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die Vorschläge**\n\n- **Mika (mal 3):** Das ist erlaubt, weil beide Seiten gleich schwer sind. Das Dreifache ist dann auf beiden Seiten auch gleich. Man kann den Schritt mit „durch 3“ wieder rückgängig machen, deshalb bleibt die Lösung dieselbe. Er dient dazu, den Bruch loszuwerden.\n- **Lina (mal 0):** Rechnen darf man das, aus einer wahren Gleichung wird nichts Falsches. Es kommt aber $0=0$ heraus, und das stimmt für jedes $x$. Man kann den Schritt nicht rückgängig machen, weil man nicht durch 0 teilen darf. Die Information über den Käse ist also weg, und der Schritt bringt nichts.\n\n**2. Lösung**\n\n$x=\\frac{2}{3}x+4 \\quad | \\cdot 3$\nGrund: Mit einer Zahl ungleich 0 malnehmen ändert die Lösung nicht. Zweck: Bruch weg.\n\n$3x=2x+12 \\quad | -2x$\nGrund: Auf beiden Seiten dasselbe wegnehmen, dann bleibt die Waage im Gleichgewicht, und mit $+2x$ kann man es rückgängig machen. Zweck: $x$ steht nur noch auf einer Seite.\n\n$x=12$\n\n**Probe:** $\\frac{2}{3}\\cdot 12+4=8+4=12$ ✓\n\nDer Käse wiegt also $12\\,\\mathrm{kg}$.",
+   "coach": [
+    "Das ist richtig gelöst und gut begründet. Stark ist vor allem, dass du bei Mika und Lina mit dem **Rückweg** argumentierst: Durch 3 teilen geht, durch 0 teilen nicht. Auch die Probe stimmt.\n\nEin Punkt fehlt noch. Bisher hast du Schritte begründet, die **beide Seiten** verändern. Manchmal wird aber nur ein Term auf einer Seite umgeschrieben, und auch dafür braucht man einen Grund.\n\n**Jos Lösungsweg**\n\n| Zeile | Gleichung |\n|---|---|\n| Start | $5\\cdot(x-2)=x+x+x+4$ |\n| A | $5x-10=x+x+x+4$ |\n| B | $5x-10=3x+4$ |\n| C | $2x-10=4$ |\n| D | $2x=14$ |\n| E | $x=7$ |\n\nBegründe jeden Schritt von A bis E:\n\n1. **Warum darf Jo das?** Ist der Grund eine Definition (sie legt fest, was eine Schreibweise bedeutet), ein Satz (eine Rechenregel, die immer gilt) oder eine Äquivalenzumformung? Nenne jeweils genau, welche.\n2. **Wozu macht Jo den Schritt?**\n3. Bei manchen Schritten ändert Jo nur eine Seite. Warum ist das erlaubt, obwohl auf der anderen Seite nichts passiert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Jos Schritte**\n\n| Schritt | Warum darf Jo das? | Wozu? |\n|---|---|---|\n| A: $5(x-2)=5x-10$ | **Satz:** Distributivgesetz, $a(b-c)=ab-ac$ | Klammer auflösen, damit man an das $x$ herankommt |\n| B: $x+x+x=3x$ | **Definition** des Malnehmens: $3x$ heißt $x+x+x$ | rechte Seite zusammenfassen |\n| C: $-3x$ | **Äquivalenzumformung:** auf beiden Seiten dasselbe subtrahieren (rückgängig mit $+3x$) | $x$ nur noch auf einer Seite |\n| D: $+10$ | **Äquivalenzumformung:** auf beiden Seiten dasselbe addieren (rückgängig mit $-10$) | die $-10$ wegbekommen, $2x$ steht allein |\n| E: $:2$ | **Äquivalenzumformung:** beide Seiten durch dieselbe Zahl ungleich 0 teilen (rückgängig mit $\\cdot 2$) | von $2x$ auf $x$ kommen |\n\n**3. Warum darf man nur eine Seite ändern?**\nBei A und B wird der Term nur anders geschrieben. Er hat vorher und nachher für jedes $x$ denselben Wert. Auf der Waage ist das so, als würde ich die Sachen auf einer Seite nur umpacken: Das Gewicht bleibt gleich. Deshalb stimmt die neue Gleichung für genau dieselben $x$ wie die alte, und auf der anderen Seite muss nichts passieren.\n\n**Probe** mit $x=7$ in der Startgleichung: links $5\\cdot(7-2)=25$, rechts $7+7+7+4=25$ ✓",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Rechenregeln und Umformungen begründen“ ist damit aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Drei Arten von Gründen:** Du hast Satz (Distributivgesetz), Definition ($3x = x+x+x$) und Äquivalenzumformung sauber unterschieden.\n- **Zweck und Rückweg:** Zu jedem Schritt hast du gesagt, wozu er dient, und bei C, D und E auch, wie man ihn rückgängig macht.\n- **Nur eine Seite ändern:** Das war besonders gut. Der Term hat für jedes $x$ denselben Wert, deshalb bleiben die Lösungen gleich. Dein Bild vom Umpacken auf der Waage passt genau.\n\nAls Nächstes käme **„Lösbarkeit und Lösungsvielfalt linearer Gleichungen untersuchen“**: Wann hat eine Gleichung genau eine Lösung, keine oder unendlich viele? Dein $0=0$ bei Lina ist dafür ein guter Anknüpfungspunkt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+      "expectedStateVersion": 132,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2e40a879-b62e-5dbf-aa45-020c0625a902",
+      "savedMastery": 1,
+      "stateVersion": 133,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cc60f759-1168-5fc0-8ff5-5f7a2533e61c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lösbarkeit und Lösungsvielfalt linearer Gleichungen untersuchen\n\nHat jede lineare Gleichung genau eine Lösung? Das kannst du an ein paar Handytarifen untersuchen.\n\n**Drei Angebote für zwei Monate**\n\nBei Handytarif A kosten zwei Monate mit je $x$ Gigabyte zusammen $2(3x+5)$ Euro. Drei andere Anbieter verlangen für dieselben zwei Monate:\n\n1. $6x+10$ Euro\n2. $6x+14$ Euro\n3. $4x+18$ Euro\n\nVergleiche Tarif A mit jedem Angebot: **Bei welchem Verbrauch kosten beide gleich viel?**\n\n- Forme um, bis du es sicher weißt.\n- Sag jedes Mal, was die letzte Zeile bedeutet und wie die Lösungsmenge heißt.\n\nProbier es gern direkt. Wenn dir „Lösungsmenge“ oder ihre Schreibweise noch neu ist, erkläre ich sie dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+      "expectedStateVersion": 133,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 134
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 134,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a630596-6e2f-593e-bac6-2a6d8fa58e2f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+      "expectedStateVersion": 134,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Tarif A:** $2\\cdot(3x+5)=6x+10$ (Distributivgesetz)\n\n**1. Vergleich mit $6x+10$**\n\n$6x+10=6x+10 \\quad | -6x$\n$10=10$\n\nDie letzte Zeile ist immer wahr, egal was $x$ ist. Also kosten beide Tarife bei **jedem** Verbrauch gleich viel.\nLösungsmenge: $L=\\mathbb{Q}$ (alle Zahlen). Beim Handytarif sind aber nur $x\\ge 0$ sinnvoll, weil man nicht weniger als 0 GB verbrauchen kann.\n\n**2. Vergleich mit $6x+14$**\n\n$6x+10=6x+14 \\quad | -6x$\n$10=14$\n\nDie letzte Zeile ist falsch, egal was $x$ ist. Die Tarife kosten also **nie** gleich viel. Angebot 2 ist immer 4 € teurer.\nLösungsmenge: $L=\\{\\,\\}$ (leere Menge)\n\n**3. Vergleich mit $4x+18$**\n\n$6x+10=4x+18 \\quad | -4x$\n$2x+10=18 \\quad | -10$\n$2x=8 \\quad | :2$\n$x=4$\n\nDie letzte Zeile ist nur für $x=4$ wahr. Bei **4 GB pro Monat** kosten beide gleich viel.\nLösungsmenge: $L=\\{4\\}$\n\n**Probe:** A: $2\\cdot(3\\cdot 4+5)=34$, Angebot 3: $4\\cdot 4+18=34$ ✓",
+   "coach": [
+    "Alle drei Vergleiche stimmen. Du hast die drei Fälle richtig gedeutet (immer, nie, genau bei $4$) und auch mitgedacht, dass beim Tarif nur $x\\ge 0$ sinnvoll ist. 👍\n\nZwei Kleinigkeiten:\n- Von $10=10$ kommst du mit $-10$ auf $0=0$, von $10=14$ auf $0=4$. Die Aussage bleibt dieselbe.\n- Für „alle Zahlen der Zahlengeraden“ schreibt man $L=\\mathbb{R}$. $\\mathbb{Q}$ umfasst nur die Bruchzahlen.\n\n**Jetzt andersherum: Du baust die Gleichungen selbst**\n\n$$5\\cdot(x+2)-2x=\\square\\cdot x+\\triangle$$\n\nSetze für $\\square$ und $\\triangle$ Zahlen so ein, dass\n\n- **a)** jede Zahl die Gleichung löst,\n- **b)** keine Zahl sie löst,\n- **c)** genau die Zahl $0$ sie löst.\n\nForme jeweils bis zur letzten Zeile um und gib die Lösungsmenge an. Sag außerdem bei jedem Fall: Gibt es nur **eine** passende Wahl für $\\square$ und $\\triangle$ oder mehrere? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zuerst die linke Seite:**\n$5(x+2)-2x=5x+10-2x=3x+10$\n(erst Distributivgesetz, dann $5x-2x=3x$ zusammengefasst)\n\n**a) Jede Zahl ist Lösung:** $\\square=3$, $\\triangle=10$\n\n$3x+10=3x+10 \\quad | -3x$\n$10=10 \\quad | -10$\n$0=0$\n\nDas ist immer wahr, also $L=\\mathbb{R}$.\n**Nur eine Wahl:** Beide Seiten müssen für jedes $x$ gleich sein. Bei $x=0$ folgt daraus $\\triangle=10$, und bei $x=1$ dann $13=\\square+10$, also $\\square=3$.\n\n**b) Keine Zahl ist Lösung:** $\\square=3$, $\\triangle=12$\n\n$3x+10=3x+12 \\quad | -3x$\n$10=12 \\quad | -10$\n$0=2$\n\nDas ist immer falsch, also $L=\\{\\,\\}$.\n**Viele Wahlen:** $\\square$ muss $3$ sein, damit das $x$ wegfällt. $\\triangle$ darf jede Zahl außer $10$ sein.\n\n**c) Genau die $0$ ist Lösung:** $\\square=5$, $\\triangle=10$\n\n$3x+10=5x+10 \\quad | -3x$\n$10=2x+10 \\quad | -10$\n$0=2x \\quad | :2$\n$x=0$\n\nAlso $L=\\{0\\}$.\n**Viele Wahlen:** $\\triangle$ muss $10$ sein, denn beim Einsetzen von $x=0$ steht links $10$ und rechts $\\triangle$. $\\square$ darf jede Zahl außer $3$ sein. Bei $\\square=3$ wäre es Fall a), dann wäre nicht nur die $0$ eine Lösung.\n\n**Probe zu c):** links $5\\cdot(0+2)-0=10$, rechts $5\\cdot 0+10=10$ ✓",
+   "coach": [
+    "Stark, alle drei Fälle stimmen. **Das Lernziel „Lösbarkeit und Lösungsvielfalt linearer Gleichungen“ ist damit aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **a)** Richtig, und du hast auch bewiesen, dass es nur diese eine Wahl gibt, indem du $x=0$ und $x=1$ eingesetzt hast.\n- **b)** Genau: $\\square=3$, damit $x$ wegfällt, und $\\triangle\\neq 10$, damit ein Widerspruch bleibt.\n- **c)** Sehr sauber. Du unterscheidest $x=0$ (genau eine Lösung) klar von $0=0$ (jede Zahl ist Lösung). Das wird oft verwechselt.\n\nAußerdem sind **2 Lernkarten** dieser Einheit fällig. Danach käme als nächstes Thema **„Ergebnisse sichern und prüfen“**.\n\nMöchtest du zuerst die Karten üben? Wenn du noch Fragen zum bisherigen Thema hast, klären wir die vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+      "expectedStateVersion": 134,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc60f759-1168-5fc0-8ff5-5f7a2533e61c",
+      "savedMastery": 1,
+      "stateVersion": 135,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4a630596-6e2f-593e-bac6-2a6d8fa58e2f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ergebnisse sichern und prüfen\n\nAuch wer gut rechnet, verrechnet sich mal. Entscheidend ist, dass du den Fehler selbst findest und berichtigst.\n\n**Wo ist der Fehler im Zahlenrätsel?**\n\nEin Zahlenrätsel lautet: *Zieh von meiner Zahl $2$ ab und nimm das Ergebnis mal $3$. Es kommt so viel heraus wie bei meiner Zahl plus $8$.*\n\nZoe rechnet so:\n\n$$\n\\begin{aligned}3(x-2)&=x+8\\\\3x-6&=x+8\\\\2x-6&=8\\\\2x&=2\\\\x&=1\\end{aligned}\n$$\n\n1. Prüfe ihr Ergebnis am Rätsel.\n2. Finde den falschen Schritt, indem du die $1$ in die Zeilen einsetzt.\n3. Berichtige ab dort und mach wieder die Probe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+      "expectedStateVersion": 135,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 136
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 136,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+      "expectedStateVersion": 136,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Probe am Rätsel mit $x=1$**\n\n$(1-2)\\cdot 3=-3$, aber $1+8=9$. Wegen $-3\\ne 9$ ist Zoes Ergebnis falsch.\n\n**2. $x=1$ in die Zeilen einsetzen**\n\n| Zeile | links | rechts | stimmt? |\n|---|---|---|---|\n| $3(x-2)=x+8$ | $-3$ | $9$ | nein |\n| $3x-6=x+8$ | $-3$ | $9$ | nein |\n| $2x-6=8$ | $-4$ | $8$ | nein |\n| $2x=2$ | $2$ | $2$ | ja |\n| $x=1$ | $1$ | $1$ | ja |\n\nZwischen $2x-6=8$ und $2x=2$ kippt es von falsch zu wahr, also steckt dort der Fehler. Um die $-6$ wegzubekommen, muss man auf beiden Seiten $6$ **addieren**. Zoe hat links $+6$ gerechnet, rechts aber $8-6=2$.\n\n**3. Berichtigung**\n\n$2x-6=8 \\quad | +6$\n$2x=14 \\quad | :2$\n$x=7$\n\n**Probe am Rätsel:** $(7-2)\\cdot 3=15$ und $7+8=15$ ✓\n\nDie gesuchte Zahl ist $7$.",
+   "coach": [
+    "Das ist vollständig richtig: Du hast das Ergebnis am Rätsel geprüft, den Fehler durch Einsetzen genau zwischen der dritten und vierten Zeile gefunden, ihn erklärt und berichtigt. 👍\n\nZum Prüfen gehört auch die **Plausibilität**, also die Frage, ob ein Ergebnis überhaupt sein kann. Dazu noch eine Aufgabe:\n\n**Toms Stall**\n\nIn einem Stall leben Hühner und Kaninchen. Zusammen sind es $20$ Tiere mit $56$ Beinen. Wie viele Kaninchen sind es?\n\nTom nennt die Zahl der Kaninchen $x$ und rechnet:\n\n$$\n\\begin{aligned}4x+2(x-20)&=56\\\\6x-40&=56\\\\6x&=96\\\\x&=16\\end{aligned}\n$$\n\nEr macht die Probe: $4\\cdot 16+2\\cdot(16-20)=64-8=56$ ✓\nSeine Antwort: „Es sind $16$ Kaninchen und $4$ Hühner.“\n\n1. Prüfe **ohne die Gleichung neu zu lösen**, ob Toms Antwort sein kann.\n2. Toms Probe geht auf. Warum hat sie den Fehler trotzdem nicht gefunden?\n3. Berichtige und prüfe dein Ergebnis."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kann Toms Antwort sein?**\nNein. $16$ Kaninchen haben allein schon $16\\cdot 4=64$ Beine, das sind mehr als $56$. Mit den $4$ Hühnern wären es $64+8=72$ Beine.\nMan sieht auch: Lauter Hühner hätten $40$ Beine, jedes Kaninchen bringt $2$ dazu. $56-40=16$, also können es nur $8$ Kaninchen sein.\n\n**2. Warum hat die Probe den Fehler nicht gefunden?**\nTom hat $x=16$ nur in seine eigene Gleichung eingesetzt und nicht am Text geprüft. Die Gleichung ist aber schon falsch aufgestellt: Die Zahl der Hühner ist $20-x$ und nicht $x-20$. Die Probe zeigt also nur, dass er richtig umgeformt hat. In seiner Probe steht sogar $16-20=-4$, also „minus 4 Hühner“, und das geht nicht.\n\n**3. Berichtigung**\n$x$ = Zahl der Kaninchen, $20-x$ = Zahl der Hühner\n\n$4x+2(20-x)=56$\n$4x+40-2x=56$ (Distributivgesetz)\n$2x+40=56 \\quad | -40$\n$2x=16 \\quad | :2$\n$x=8$\n\n**Probe am Text:** $8$ Kaninchen und $12$ Hühner sind zusammen $20$ Tiere. Beine: $8\\cdot 4+12\\cdot 2=32+24=56$ ✓\n\nEs sind $8$ Kaninchen und $12$ Hühner.",
+   "coach": [
+    "Das ist rundum richtig. **Das Lernziel „Ergebnisse sichern und prüfen“ ist damit aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Plausibilität:** Mit den $64$ Beinen hast du Toms Antwort sofort widerlegt, ganz ohne Gleichung.\n- **Grenze der Probe:** Du hast erkannt, dass eine Probe in der eigenen Gleichung nur das Umformen prüft, nicht das Aufstellen.\n- **Berichtigung:** $20-x$ statt $x-20$, sauber gelöst und am Text geprüft.\n\nEs sind **2 Lernkarten** dieser Einheit fällig. Danach käme **„Der Zahlenautomat mit der Lampe“**. Das ist eine Prüfungsaufgabe, die du allein bearbeitest und einmal vollständig abgibst.\n\nMöchtest du zuerst die Karten üben? Wenn du noch Fragen zum bisherigen Thema hast, klären wir die vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+      "expectedStateVersion": 136,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+      "savedMastery": 1,
+      "stateVersion": 137,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e5529507-50d0-5b8a-acd0-0efb48f2188e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Zahlenautomat mit der Lampe\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab.\n\n---\n\nEin Zahlenautomat rechnet mit jeder Zahl $x$, die du eintippst, auch mit negativen Zahlen und Dezimalzahlen. Zwei Programme starten beide mit dieser Zahl. Sind ihre Ergebnisse gleich, leuchtet eine Lampe.\n\n| Teil | linkes Programm | rechtes Programm |\n|---|---|---|\n| **A** | $7x-3(x-5)$ | $2x+8$ |\n| **B** | $3(x+4)-x$ | $\\square\\cdot x+\\square$ |\n| **C** | $5x$ | $8x$ |\n| **D** | $6x-10$ | $2x+14$ |\n\n**A.** Bei welcher Zahl leuchtet die Lampe? Dokumentiere deinen Weg so, dass andere jeden Schritt ohne Nachfrage nachprüfen können. Schreib neben jeden Schritt, was du tust. Mach die Probe.\n\n**B.** Im rechten Programm fehlen zwei Zahlen. Fülle die Lücken so, dass die Lampe bei jeder Zahl leuchtet. Fülle sie dann so, dass sie bei keiner Zahl leuchtet. Begründe beides.\n\n**C.** Tarik sagt: „Ich teile beide Seiten durch $x$ und erhalte $5=8$. Also leuchtet die Lampe nie.“ Beurteile seinen Schritt. Nenne einen ersten Schritt, der wirklich weiterhilft, und sag, wozu er dient. Bei welcher Zahl leuchtet die Lampe, falls es eine gibt?\n\n**D.** Nele rechnet so:\n\n$$\n\\begin{aligned}6x-10&=2x+14\\\\3x-5&=x+14\\\\2x&=19\\\\x&=9{,}5\\end{aligned}\n$$\n\nLeuchtet die Lampe bei $9{,}5$? Prüfe es mit beiden Programmen. Ist etwas falsch, nenne die Zeile, in der es passiert, und berichtige ab dort.\n\n---\n\nBei Begründungen genügen Stichworte. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+      "expectedStateVersion": 137,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 138
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 138,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wann leuchtet die Lampe?**\n\n$$\n\\begin{aligned}\n7x-3(x-5)&=2x+8 &&\\text{links Klammer auflösen (Distributivgesetz, } -3\\cdot(-5)=+15)\\\\\n7x-3x+15&=2x+8 &&\\text{links zusammenfassen}\\\\\n4x+15&=2x+8 &&|-2x\\\\\n2x+15&=8 &&|-15\\\\\n2x&=-7 &&|:2\\\\\nx&=-3{,}5\n\\end{aligned}\n$$\n\n**Probe:**\n- links: $7\\cdot(-3{,}5)-3\\cdot(-3{,}5-5)=-24{,}5+25{,}5=1$\n- rechts: $2\\cdot(-3{,}5)+8=1$ ✓\n\nDie Lampe leuchtet bei $x=-3{,}5$.\n\n**B. Lücken füllen**\n\nLinks: $3(x+4)-x=3x+12-x=2x+12$\n\n- **Immer:** $2\\cdot x+12$. Beide Programme sind dann derselbe Term und liefern für jedes $x$ dasselbe. Die letzte Zeile ist $0=0$, also $L=\\mathbb{R}$.\n- **Nie:** $2\\cdot x+13$. Aus $2x+12=2x+13$ wird mit $-2x$ die Zeile $12=13$. Das ist immer falsch, also $L=\\{\\,\\}$. Das rechte Ergebnis ist immer um 1 größer.\n\n**C. Tariks Schritt**\n\nDurch $x$ teilen darf man nur, wenn $x\\neq 0$ ist, denn durch 0 kann man nicht teilen. Aus $5=8$ folgt deshalb nur, dass keine Zahl **außer 0** die Lampe zum Leuchten bringt. Den Fall $x=0$ hat Tarik verloren.\n\nBesser ist als erster Schritt $-5x$. Das ist immer erlaubt, und danach steht $x$ nur noch auf einer Seite:\n\n$5x=8x \\quad |-5x$\n$0=3x \\quad |:3$\n$x=0$\n\n**Probe:** $5\\cdot 0=0$ und $8\\cdot 0=0$ ✓\nDie Lampe leuchtet bei $0$.\n\n**D. Neles Rechnung**\n\n**Prüfung mit $9{,}5$:**\n- links: $6\\cdot 9{,}5-10=47$\n- rechts: $2\\cdot 9{,}5+14=33$\n\n$47\\neq 33$, die Lampe leuchtet also nicht.\n\n**Fehler:** Er passiert in der zweiten Zeile, $3x-5=x+14$. Nele teilt durch 2, aber rechts nur die $2x$ und nicht die $14$. Man muss jeden Summanden teilen.\n\n**Berichtigung:**\n$3x-5=x+7 \\quad |-x$\n$2x-5=7 \\quad |+5$\n$2x=12 \\quad |:2$\n$x=6$\n\n**Probe:** links $6\\cdot 6-10=26$, rechts $2\\cdot 6+14=26$ ✓\nDie Lampe leuchtet bei $6$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten 🎉\n\nDie Prüfungsaufgabe **„Der Zahlenautomat mit der Lampe“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n| Teil | Punkte | Das war gut |\n|---|---|---|\n| **A** | 3 / 3 | Jeder Schritt ist beschriftet, die Klammer mit $+15$ richtig aufgelöst, $x=-3{,}5$, Probe mit $1=1$. |\n| **B** | 3 / 3 | $2x+12$ für „immer“, $2x+13$ für „nie“, beide Fälle begründet. |\n| **C** | 3 / 3 | Teilen durch $x$ abgelehnt, weil $x=0$ sein kann. $-5x$ mit Zweck genannt und $0$ als Lösung gefunden. |\n| **D** | 3 / 3 | $47\\neq 33$ gezeigt, den Fehler in Zeile 2 benannt, auf $x=6$ berichtigt und geprüft. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt damit überein. Bei B steht dort für „nie“ zum Beispiel $2x+7$. Dein $2x+13$ ist genauso richtig, denn jede Zahl außer $12$ funktioniert.\n\nBesonders stark war bei C deine Bemerkung, dass Tarik durch das Teilen genau die einzige Lösung $x=0$ verliert.\n\nEs sind **2 Lernkarten** fällig. Danach käme **„Verhältnisgleichungen lösen und prüfen“**.\n\nMöchtest du zuerst die Karten üben? Wenn du noch Fragen zur Prüfung hast, klären wir die vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+      "expectedStateVersion": 138,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+      "savedMastery": 1,
+      "stateVersion": 139,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhältnisgleichungen lösen und prüfen\n\nBei einem Modellbau muss das Verhältnis stimmen, sonst sieht das Modell verzerrt aus. Eine Gleichung zwischen zwei Verhältnissen heißt **Verhältnisgleichung**. Steht dabei die Unbekannte im Nenner, muss man aufpassen.\n\n**Vom großen Flugzeug zum Modell**\n\nEin Flugzeug ist $14\\,\\mathrm m$ lang. Seine Spannweite, das ist der Abstand der beiden Flügelspitzen, beträgt $21\\,\\mathrm m$. Ein Modell hat dasselbe Verhältnis von Länge zu Spannweite und ist $18\\,\\mathrm{cm}$ lang. Wie groß ist die Spannweite $x$ des Modells in Zentimetern?\n\n1. Stelle eine Verhältnisgleichung auf und nenne ihre Bedingung.\n2. Löse sie, begründe den ersten Schritt und mach die Probe.\n3. Löse genauso: $\\dfrac{x+7}{x-1}=\\dfrac{5}{3}$\n\nProbier es gern direkt. Wenn du vorher ein Beispiel mit anderen Zahlen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+      "expectedStateVersion": 139,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 140
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 140,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+      "expectedStateVersion": 140,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,971 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "88ef3d8d-3941-5e3d-8116-70fad6a8faef",
+ "label": "reflection-in-a-line-and-in-a-point",
+ "title": "Achsenspiegelung und Punktspiegelung",
+ "taskId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+ "contentSha256": "sha256:84ca269962a005d145b368d05efa53f7954a67605790e051a3520a773156ae99",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "choosing-the-base-value-for-a-percentage",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 226,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/autopilot/walk-autopilot-transcript-226.json",
+   "finalSha256": "sha256:373332ee6fb6df80a0707c01ebacdd44ff75334c8fc9e29435c87c9c5324ed41",
+   "sha256": "sha256:ed19746c4da47ac791b97ea7f35b8fd4753009593dcc55d8a53a9501f94b24bd",
+   "bytes": 652838,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8da730f1-8947-498d-9e78-7fb20b00a994",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0bbd44be66b046d412c3db74ce6d962fd2b21196788c6dfcb4dceacd63642bf6",
+    "rubricRevision": "sha256:f1efb12e397274b779d8d3aa39fb07c2426a92d8c3b0ee78f36b502a0e73f557",
+    "fingerprint": "sha256:06486ded4f1ccd1928a90fe937a077ccff693e3e9033e1d09a398345351e9f7a",
+    "passedAt": "2026-12-26T00:42:19.642215Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0bbd44be66b046d412c3db74ce6d962fd2b21196788c6dfcb4dceacd63642bf6",
+    "rubricRevision": "sha256:f1efb12e397274b779d8d3aa39fb07c2426a92d8c3b0ee78f36b502a0e73f557",
+    "fingerprint": "sha256:06486ded4f1ccd1928a90fe937a077ccff693e3e9033e1d09a398345351e9f7a",
+    "passedAt": "2026-12-26T00:42:19.642215Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1cab2bd9-d79a-5468-89dc-05cc63026584",
+   "toTitle": "Punktspiegelung an einem gegebenen Zentrum konstruieren und prüfen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "8da730f1-8947-498d-9e78-7fb20b00a994",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 13
+  },
+  {
+   "turn": 11,
+   "goalId": "1cab2bd9-d79a-5468-89dc-05cc63026584",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T00:39:50.358Z",
+   "endedAt": "2026-12-26T00:40:32.281Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T00:40:32.837Z",
+   "endedAt": "2026-12-26T00:42:26.777Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2f3d24e7-2450-55d8-97c2-3e106d2854c6": "Achsenspiegelungen konstruieren",
+  "50e4ecab-d462-5496-b493-b30d699eb100": "Punktspiegelungen konstruieren",
+  "8da730f1-8947-498d-9e78-7fb20b00a994": "Symmetrien in Figuren erkennen und beschreiben",
+  "b0342d14-c69a-5404-9d34-c0d6446c4c58": "Zeichen einer erfundenen Schrift",
+  "1cab2bd9-d79a-5468-89dc-05cc63026584": "Punktspiegelung an einem gegebenen Zentrum konstruieren und prüfen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "34200b88-c616-58f6-aa03-efb9fd766f88": "Mittelsenkrechten konstruieren und begründen"
+ },
+ "cost": {
+  "coachUsd": 0.5185,
+  "learnerUsd": 0.0726,
+  "totalUsd": 0.5911
+ },
+ "startedAt": "2026-12-26T00:39:50.358Z",
+ "finishedAt": "2026-12-26T00:42:26.777Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Achsenspiegelungen konstruieren\n\nEin Stempel druckt sein Muster seitenverkehrt. Damit der Abdruck richtig herauskommt, muss also auf der Gummiplatte das **Spiegelbild** stehen. Wie man so ein Spiegelbild genau zeichnet, darum geht es jetzt.\n\n**Was meinst du?** Du hast eine schräge Gerade g und daneben einen Punkt A. Stell dir vor, du faltest das Blatt an g, und A drückt sich auf der anderen Seite ab. Dort liegt der Bildpunkt A′.\n\n- Wie würdest du A′ mit dem Geodreieck finden?\n- Woran könntest du prüfen, ob A′ wirklich richtig liegt?\n\nEine erste Vermutung reicht völlig. Wenn das Thema neu für dich ist oder du lieber erst ein Beispiel sehen möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "50e4ecab-d462-5496-b493-b30d699eb100"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde das Geodreieck mit der Mittellinie auf g legen und so verschieben, dass die lange Kante durch A geht. Dann messe ich den Abstand von A zu g und trage ihn auf der anderen Seite genauso weit ab, dort ist A′. Prüfen könnte ich das, indem ich schaue, ob die Strecke AA′ senkrecht auf g steht und von g halbiert wird, oder indem ich das Blatt entlang g falte und A und A′ aufeinanderliegen.",
+   "coach": [
+    "Das stimmt, und du hast beide Bedingungen genannt: **AA′ steht senkrecht auf g, und g halbiert AA′.** Auch die Faltprobe passt als anschauliche Kontrolle. Beim Zeichnen ist wichtig, dass du die Linie durch A über g hinaus verlängerst und den Abstand auf dieser Linie abträgst.\n\nJetzt probier es an einer ganzen Figur aus. Nimm Karopapier und ein Koordinatensystem, eine Einheit ist 1 cm.\n\n**Ein Segeltuch falten**\n\nEin Segeltuch wird an der Geraden g durch (3 | 2) und (6 | 8) gefaltet. Auf dem Tuch bilden drei nasse Farbpunkte das Dreieck PRS mit P(2 | 5), R(1 | 8) und S(6 | 8). Beim Falten drücken sie sich auf der anderen Seite ab.\n\n1. Zeichne die Abdrücke P′, R′ und S′ und gib ihre Koordinaten an.\n2. Prüfe an der Strecke von R zu R′ mit zwei Messungen, ob dein Abdruck stimmt. Nenne die Messwerte.\n3. Jonas geht von R waagerecht bis zu g und dahinter genauso weit weiter. Er landet bei (11 | 8). Warum ist das nicht der Abdruck von R?\n\nDu kannst ein Foto deiner Zeichnung schicken oder mir die Koordinaten, Messwerte und deine Begründung schreiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abdrücke**\n\nIch habe g durch (3 | 2) und (6 | 8) gezeichnet. Dann habe ich das Geodreieck mit der Mittellinie auf g gelegt, durch jeden Punkt die Senkrechte gezogen, über g hinaus verlängert und den Abstand auf der anderen Seite abgetragen.\n\n- **P′(6 | 3)**: Die Senkrechte trifft g in (4 | 4).\n- **R′(9 | 4)**: Die Senkrechte trifft g in (5 | 6).\n- **S′ = S(6 | 8)**: S liegt auf g (von (3 | 2) aus 3 nach rechts und 6 nach oben), deshalb bleibt er beim Falten, wo er ist.\n\nDanach habe ich P′, R′ und S′ zum Dreieck verbunden.\n\n**2. Prüfung an RR′**\n\nDer Schnittpunkt mit g ist M(5 | 6).\n- Längen: RM ≈ 4,5 cm und MR′ ≈ 4,5 cm, also halbiert g die Strecke.\n- Winkel zwischen RR′ und g: 90°.\n\nBeides passt, also stimmt der Abdruck.\n\n**3. Jonas**\n\nWaagerecht von R(1 | 8) trifft er g genau in S(6 | 8). Das sind 5 cm, und noch einmal 5 cm führen zu (11 | 8). g halbiert seine Strecke also, aber sie steht nicht senkrecht auf g. Ich messe etwa 63° statt 90°. Beim Falten würde R deshalb nicht auf (11 | 8) landen, sondern auf (9 | 4). Es reicht also nicht, dass nur die Hälften gleich lang sind.",
+   "coach": [
+    "Sehr gut gelöst! **„Achsenspiegelungen konstruieren“ hast du damit gemeistert, und das ist gespeichert.**\n\n- **Konstruktion:** Alle drei Bildpunkte stimmen. Du hast auch erkannt, dass S auf der Achse liegt und deshalb an seiner Stelle bleibt.\n- **Prüfung:** Du hast beides kontrolliert, die gleichen Längen und den rechten Winkel.\n- **Jonas' Fehler:** Du hast genau den Kern getroffen. Gleich lange Hälften reichen nicht, die Strecke muss auch senkrecht auf g stehen.\n\nAls Nächstes wäre **„Punktspiegelungen konstruieren“** dran: Dabei spiegelst du nicht an einer Geraden, sondern an einem Punkt. Wollen wir damit weitermachen, oder hast du noch Fragen zur Achsenspiegelung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2f3d24e7-2450-55d8-97c2-3e106d2854c6",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine Achsenspiegelung ist gespeichert, und beim nächsten Mal kannst du mit den Punktspiegelungen weitermachen.\n\nFalls du dann einen neuen Chat beginnst und die Sitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Punktspiegelungen konstruieren\n\nStell dir eine Wiese mit einem Brunnen bei **Z(6 | 5)** vor. Daneben liegt ein dreieckiges Beet mit den Ecken **A(2 | 3)**, **B(5 | 1)** und **C(3 | 6)**. Auf der anderen Seite des Brunnens soll ein gleiches Beet entstehen. Jede neue Ecke soll der alten **genau gegenüber** vom Brunnen liegen und **gleich weit** von ihm entfernt sein. Das nennt man eine **Punktspiegelung**, und Z ist das **Spiegelzentrum**.\n\n**Was meinst du: Wo landet die Ecke A, und wie bist du darauf gekommen?**\n\nEine erste Vermutung reicht, du kannst es auf Kästchenpapier ausprobieren. Wenn dir das Thema noch neu ist, sag einfach „erklär mir das“, dann gehen wir A gemeinsam Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8da730f1-8947-498d-9e78-7fb20b00a994"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: A liegt 4 Kästchen links und 2 unter dem Brunnen, also muss die neue Ecke 4 Kästchen rechts und 2 über Z liegen, das ist A'(10 | 7).",
+   "coach": [
+    "**Richtig, A'(10 | 7) stimmt.** Du hast den Schritt von A zum Brunnen (4 nach rechts, 2 nach oben) von Z aus noch einmal in dieselbe Richtung gemacht. So liegt Z genau in der Mitte zwischen A und A'.\n\nProbier das jetzt selbst an einer neuen Situation:\n\n**Das Zierbrett im Giebel**\n\nEin Zierbrett hängt an einem einzigen Nagel im Giebel. Auf dem Plan sitzt der Nagel bei **Z(5 | 6)**, eine Einheit ist 1 cm. Bei einer halben Drehung um den Nagel wandern die drei Ecken **A(2 | 5)**, **B(4 | 2)** und **C(1 | 8)** an neue Stellen.\n\n1. Finde die drei neuen Ecken.\n2. Ein Loch im Brett sitzt vorher bei **D(7 | 3)**. Auf einem alten Zettel steht als neue Stelle **(3 | 10)**. Prüfe diese Angabe mit den Bedingungen der Punktspiegelung und berichtige sie, wenn nötig.\n\nSchreib bei Nummer 2 auch dazu, **woran** du erkennst, ob die Angabe stimmt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Neue Ecken**\n\nIch gehe von jeder Ecke zum Nagel Z(5 | 6) und dann denselben Schritt noch einmal weiter.\n\n- A(2 | 5): 3 nach rechts, 1 nach oben, also **A'(8 | 7)**\n- B(4 | 2): 1 nach rechts, 4 nach oben, also **B'(6 | 10)**\n- C(1 | 8): 4 nach rechts, 2 nach unten, also **C'(9 | 4)**\n\n**2. Das Loch D(7 | 3)**\n\nVon D zu Z sind es 2 nach links und 3 nach oben. Von Z aus noch einmal so weit ergibt **D'(3 | 9)**. Die Angabe (3 | 10) auf dem Zettel ist also falsch.\n\nWoran man das erkennt: Bei einer Punktspiegelung müssen D, Z und D' auf einer Geraden liegen, und Z muss genau in der Mitte sein.\n\n- Beim Zettel geht es von D zu Z (−2 | +3), von Z zu (3 | 10) aber (−2 | +4). Das ist nicht derselbe Schritt, deshalb gibt es einen Knick bei Z, und der Abstand ist auch größer.\n- Bei D'(3 | 9) ist die Mitte von D und D' gleich ((7+3):2 | (3+9):2) = (5 | 6) = Z. Das passt.",
+   "coach": [
+    "**Alles richtig.** A'(8 | 7), B'(6 | 10), C'(9 | 4) und D'(3 | 9) stimmen.\n\nBesonders gut ist deine Prüfung des Zettels. Du hast gezeigt, dass bei (3 | 10) der zweite Schritt nicht zum ersten passt, sodass D, Z und dieser Punkt nicht auf einer Geraden liegen und auch der Abstand nicht stimmt. Deine Kontrolle von D'(3 | 9) über den Mittelpunkt ist ein sauberer zweiter Weg.\n\n**„Punktspiegelungen konstruieren“ hast du damit erreicht, und das ist gespeichert.** 🎉\n\nAls Nächstes käme **„Symmetrien in Figuren erkennen und beschreiben“**: Dabei untersuchst du, welche Figuren man falten oder halb drehen kann, sodass sie wieder gleich aussehen.\n\n**Sollen wir damit weitermachen, oder hast du noch eine Frage zur Punktspiegelung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50e4ecab-d462-5496-b493-b30d699eb100",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8da730f1-8947-498d-9e78-7fb20b00a994",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da730f1-8947-498d-9e78-7fb20b00a994",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Symmetrien in Figuren erkennen und beschreiben\n\nDie Punktspiegelung kannst du hier gleich weiterverwenden. Eine Figur kann zwei Arten von Symmetrie haben:\n\n- **Achsensymmetrisch:** Du kannst sie an einer Geraden falten, und beide Hälften liegen genau aufeinander. Diese Gerade heißt **Symmetrieachse**.\n- **Punktsymmetrisch:** Du drehst sie um einen Punkt halb herum (180°), und sie sieht genauso aus wie vorher. Dieser Punkt heißt **Symmetriezentrum**.\n\nSchau dir die großen Druckbuchstaben **A**, **H** und **S** an (schlicht und gleichmäßig geschrieben).\n\n**Welche Symmetrien hat jeder der drei?** Sag bei jeder Achse, wie sie verläuft (zum Beispiel senkrecht oder waagerecht), und bei einem Zentrum, wo es liegt.\n\nProbier es ruhig erst selbst, zum Beispiel indem du die Buchstaben aufschreibst und das Blatt drehst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8da730f1-8947-498d-9e78-7fb20b00a994",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da730f1-8947-498d-9e78-7fb20b00a994",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A:** achsensymmetrisch mit **einer senkrechten Achse** durch die Spitze und die Mitte des Querstrichs. Links und rechts liegen beim Falten aufeinander. Waagerecht geht es nicht, weil die Spitze dann auf die offenen Füße fallen würde. Punktsymmetrisch ist es auch nicht: Halb gedreht zeigt die Spitze nach unten.\n\n**H:** achsensymmetrisch mit **zwei Achsen**:\n- eine senkrechte genau in der Mitte zwischen den beiden langen Strichen\n- eine waagerechte entlang des Querstrichs\n\nEs ist auch **punktsymmetrisch**. Das Zentrum liegt in der Mitte des Querstrichs, dort wo sich die beiden Achsen schneiden. Halb gedreht sieht es genauso aus.\n\n**S:** **keine Symmetrieachse**, aber **punktsymmetrisch**. Das Zentrum liegt genau in der Mitte des S, auf halber Höhe und halber Breite. Ich habe das Blatt um 180° gedreht, und das S sah wieder gleich aus. Beim senkrechten oder waagerechten Falten zeigen die Bögen dagegen in die falsche Richtung und decken sich nicht. Schräg klappt es auch nicht.",
+   "coach": [
+    "**Das ist alles richtig, und sehr genau beschrieben.**\n\n- **A:** eine senkrechte Achse, keine Punktsymmetrie\n- **H:** zwei Achsen und ein Zentrum in ihrem Schnittpunkt\n- **S:** keine Achse, aber ein Zentrum in der Mitte\n\nStark ist, dass du nicht nur sagst, *was* passt, sondern auch begründest, warum etwas *nicht* passt, etwa dass beim A die Spitze auf die offenen Füße fallen würde.\n\n**„Symmetrien in Figuren erkennen und beschreiben“ hast du damit erreicht, und das ist gespeichert.** 🎉\n\nJetzt ist zuerst **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du ein neues Thema wählen, zum Beispiel **„Mittelsenkrechten konstruieren und begründen“**.\n\n**Wollen wir mit der Lernkarte weitermachen, oder hast du vorher noch eine Frage zur Symmetrie?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8da730f1-8947-498d-9e78-7fb20b00a994",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8da730f1-8947-498d-9e78-7fb20b00a994",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b0342d14-c69a-5404-9d34-c0d6446c4c58"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** dieser Einheit ist fällig. Übe sie im Kartenbereich und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, und ich habe den nächsten Schritt geöffnet. Das ist eine Prüfungsaufgabe.\n\nDein aktives Lernziel: Zeichen einer erfundenen Schrift\n\nSie funktioniert wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal alles zusammen ab. Bis dahin gebe ich keine Hinweise. **Erreichbar sind 12 Punkte.**\n\n---\n\nFür ein Spiel entsteht eine neue Schrift. Alle Zeichen bestehen aus geraden Strichen und werden auf Kästchenpapier entworfen. Eine Einheit ist 1 cm.\n\n**A.** Ein Strich geht von A(2 | 6) nach B(10 | 2). Er wird an einer Geraden gespiegelt. Vom Spiegelbild ist nur der Bildpunkt A′(4 | 0) bekannt. Finde die Gerade und den Bildpunkt B′. Nenne zwei Punkte der Geraden. Prüfe B′ mit Messwerten.\n\n**B.** Emre spiegelt P(2 | 1) am Punkt Z(6 | 4) und erhält (9 | 8). Er sagt: „Beide Punkte sind 5 cm von Z entfernt, also stimmt es.“ Beurteile Emres Prüfung und gib den richtigen Bildpunkt an.\n\n**C.** Ein Zeichen ist ein Viereck EFGH. Nach einer halben Drehung um M(7 | 4) sieht es genauso aus wie vorher. Bekannt sind E(2 | 3), F(9 | 1) und G(12 | 5). Finde H und nenne die Symmetrie. Lina sagt: „Die Gerade EG teilt das Viereck in zwei gleiche Hälften. Also ist sie eine Symmetrieachse.“ Stimmt das? Begründe in einem Satz.\n\n**D.** Ein Haken geht von (1 | 2) über (1 | 6) nach (3 | 6). Ein zweiter geht von (7 | 2) über (9 | 2) nach (9 | 6). Der zweite entstand aus dem ersten durch eine einzige Spiegelung. Woran wurde gespiegelt? Belege es mit allen drei Punkten.\n\n---\n\nStichworte genügen. Du kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir.\n\nWenn du lieber erst ein anderes Thema lernen möchtest, zum Beispiel die Mittelsenkrechten, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b0342d14-c69a-5404-9d34-c0d6446c4c58"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b0342d14-c69a-5404-9d34-c0d6446c4c58"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34200b88-c616-58f6-aa03-efb9fd766f88"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gerade und B′**\n\nA′ ist das Spiegelbild von A, also ist die Spiegelgerade die Mittelsenkrechte von AA′. Ich habe sie mit dem Zirkel konstruiert.\n\n- Mitte von AA′: (3 | 3)\n- Von A nach A′ geht es 2 nach rechts und 6 nach unten. Senkrecht dazu ist „3 nach rechts, 1 nach oben“.\n- Zwei Punkte der Geraden: **(0 | 2)** und **(6 | 4)**\n\nDann habe ich von B mit dem Geodreieck senkrecht zur Geraden gemessen und auf der anderen Seite den gleichen Abstand abgetragen: **B′(8 | 8)**. Der Fußpunkt ist (9 | 5), von dort sind es zu B und B′ je etwa 3,2 cm.\n\nPrüfung mit Messwerten:\n- Von (0 | 2) sind B und B′ beide 10 cm entfernt.\n- Von (6 | 4) sind beide etwa 4,5 cm entfernt.\n- AB und A′B′ sind beide etwa 8,9 cm lang.\n\n**B. Emres Prüfung**\n\nDie Prüfung reicht nicht. Der gleiche Abstand von 5 cm gilt für alle Punkte auf einem Kreis um Z. Zusätzlich müssen P, Z und der Bildpunkt auf einer Geraden liegen, mit Z in der Mitte.\n\nVon P nach Z geht es 4 rechts und 3 hoch, von Z nach (9 | 8) aber 3 rechts und 4 hoch. Richtig ist **P′(10 | 7)**.\n\n**C. Viereck**\n\nH liegt F gegenüber von M. Von F(9 | 1) nach M(7 | 4) geht es 2 links und 3 hoch, noch einmal so weit ergibt **H(5 | 7)**. Kontrolle: Die Mitte von EG ist auch (7 | 4).\n\nSymmetrie: **punktsymmetrisch mit Zentrum M** (ein Parallelogramm).\n\nLina hat nicht recht: Die beiden Hälften sind zwar gleich groß und deckungsgleich, aber beim Falten an EG landet F ungefähr bei (7,7 | 7,5) und nicht auf H(5 | 7), sie passen nur durch eine halbe Drehung aufeinander.\n\n**D. Die Haken**\n\nGespiegelt wurde **am Punkt (5 | 4)**, also eine Punktspiegelung.\n\n| Punkt am 1. Haken | Punkt am 2. Haken | Mitte |\n|---|---|---|\n| (1 \\| 2) | (9 \\| 6) | (5 \\| 4) |\n| (1 \\| 6) | (9 \\| 2) | (5 \\| 4) |\n| (3 \\| 6) | (7 \\| 2) | (5 \\| 4) |\n\nAlle drei Paare haben dieselbe Mitte. Die Zuordnung passt auch zu den Längen: Der lange Strich (4 cm) geht auf den langen, der kurze (2 cm) auf den kurzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** 🎉 „Zeichen einer erfundenen Schrift“ ist nach meiner Bewertung erreicht und gespeichert.\n\n| Teil | Punkte | Was dafür zählt |\n|---|---|---|\n| **A** | 3 / 3 | Gerade durch (0 \\| 2) und (6 \\| 4) richtig bestimmt und B′(8 \\| 8) gefunden. Du hast senkrecht gemessen und auf beiden Seiten etwa 3,2 cm erhalten. |\n| **B** | 3 / 3 | Du hast erkannt, dass gleicher Abstand allein nicht reicht, und P′(10 \\| 7) angegeben. |\n| **C** | 3 / 3 | H(5 \\| 7) und die Punktsymmetrie zu M stimmen. Du hast Lina richtig widersprochen. |\n| **D** | 3 / 3 | Punktspiegelung an (5 \\| 4), mit allen drei Paaren belegt. |\n\n**Vergleich mit der Musterlösung**\n\n- **A:** Sie nennt (0 | 2) und (9 | 5) als Punkte der Geraden. Dein (6 | 4) liegt genauso darauf.\n- **B:** Dein Bild vom Kreis um Z zeigt sehr klar, warum Emres Prüfung nicht genügt.\n- **C:** Die Musterlösung argumentiert, dass FH nicht senkrecht auf EG steht (nur etwa 68°). Du hast ausgerechnet, wo F beim Falten landet. Beides ist ein gültiger Beleg.\n- **D:** Die Musterlösung schließt zusätzlich die Spiegelung an der senkrechten Geraden durch (5 | 0) aus: (3 | 6) käme dabei auf (7 | 6), und dort ist kein Punkt. Das ist eine typische Falle, weil zwei der drei Punkte passen. Für die Punkte brauchtest du das nicht.\n\nAls Nächstes käme eine kürzere Prüfungsaufgabe mit 6 Punkten: **„Punktspiegelung an einem gegebenen Zentrum konstruieren und prüfen“**.\n\n**Sollen wir damit weitermachen, oder möchtest du vorher noch etwas zu dieser Aufgabe besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b0342d14-c69a-5404-9d34-c0d6446c4c58",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1cab2bd9-d79a-5468-89dc-05cc63026584",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1cab2bd9-d79a-5468-89dc-05cc63026584",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 13.3
+   }
+  }
+ ]
+}

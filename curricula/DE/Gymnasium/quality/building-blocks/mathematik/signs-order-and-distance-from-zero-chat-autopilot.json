@@ -1,0 +1,1075 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "cd83e34b-fc34-538a-af3b-05f46fd404ab",
+ "label": "signs-order-and-distance-from-zero",
+ "title": "Vorzeichen, Reihenfolge und Abstand von null",
+ "taskId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+ "contentSha256": "sha256:05094bb044b02b92950b1bea7bf3255c81e56b4723b17d104326a74a6942d4dd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+   "chosenBy": "backend",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+     "completed": true,
+     "turn": 49,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+     "completed": true,
+     "turn": 53,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+     "completed": true,
+     "turn": 56,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 50,
+   "conversation": 5,
+   "stoppedAtGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 51,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f04269232642c2cc46416cd45332031e95c45c1369133324023e74c356fbf45e",
+    "rubricRevision": "sha256:a29fb6f69178fa463e41552c0935421619e0bcf0ad174aaade2a7a4a0ac0b64e",
+    "fingerprint": "sha256:2409fa0ee3c54cc259a9f704410964aef3685de82a7944985e80328d47db922c",
+    "passedAt": "2026-12-25T22:45:21.609714Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 58,
+   "taskCoverage": 1,
+   "handedInTurn": 59,
+   "evaluatedInTurn": 59,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 59,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 59,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f04269232642c2cc46416cd45332031e95c45c1369133324023e74c356fbf45e",
+    "rubricRevision": "sha256:a29fb6f69178fa463e41552c0935421619e0bcf0ad174aaade2a7a4a0ac0b64e",
+    "fingerprint": "sha256:2409fa0ee3c54cc259a9f704410964aef3685de82a7944985e80328d47db922c",
+    "passedAt": "2026-12-25T22:45:21.609714Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+   "toTitle": "Ganze Zahlen addieren",
+   "to": {
+    "block": "adding-and-subtracting-positive-and-negative-numbers",
+    "unitId": "c0819613-262b-510f-a162-1006c961aa95"
+   },
+   "turn": 59,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 53,
+   "goalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 10
+  },
+  {
+   "turn": 59,
+   "goalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:43:02.562Z",
+   "endedAt": "2026-12-25T22:43:35.904Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:43:36.409Z",
+   "endedAt": "2026-12-25T22:45:26.225Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "199fe2ed-2576-4611-b8de-fd56fb9f78fc": "Positive und negative Zahlen an der Zahlengeraden veranschaulichen",
+  "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe": "Ganze Zahlen ordnen und an der Zahlengeraden darstellen",
+  "44cb7404-114e-5b14-b33a-ddee41952d46": "Betrag einer Zahl angeben",
+  "6977a393-bc4f-549a-a038-11cf8adec57d": "Knapp daneben beim Schätzspiel",
+  "4b67bed9-06da-40b2-a306-24e9e7dfd390": "Ganze Zahlen addieren",
+  "cc69515d-0066-539f-8bcf-b494fa80850b": "Theater in der Turnhalle",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.5932,
+  "learnerUsd": 0.0856,
+  "totalUsd": 0.6788
+ },
+ "startedAt": "2026-12-25T22:43:02.562Z",
+ "finishedAt": "2026-12-25T22:45:26.225Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gegeben und Nebenbedingung**\n\n- 8 Reihen mit je 27 Stühlen\n- 155 Karten schon verkauft\n- Sportverein: 40 Leute\n- **Nebenbedingung:** 25 Stühle müssen für die Familien frei bleiben.\n\nNicht gebraucht: Uhrzeit (15:30 Uhr) und Kartenpreis (3 Euro).\n\n**B. Mathematische Aufgabe**\n\nx ist die Anzahl der Karten, die noch verkauft werden können.\n\n155 + 25 + x = 8 · 27\n\nGilt x ≥ 40?\n\n**C. Lösung**\n\n1. 8 · 27 = 216, weil es 8 gleich lange Reihen sind. So viele Stühle gibt es insgesamt.\n2. 216 − 25 = 191, weil die Familienplätze nicht verkauft werden dürfen. So viele Karten kann es höchstens geben.\n3. 191 − 155 = 36, weil die verkauften Karten schon weg sind. Also ist x = 36.\n4. 36 < 40\n\n**Wichtigster Schritt:** das Abziehen der 25 Familienplätze. Vergisst man sie, erhält man 216 − 155 = 61 und würde fälschlich „ja“ antworten.\n\nProbe: 155 + 25 + 36 = 216 ✓\n\n**Antwort:** Nein, nicht alle 40 bekommen eine Karte. Es gibt nur noch 36, für 4 Personen reicht es nicht.\n\n**D. Jonas' Ergebnis**\n\nUmkehrrechnung: 148 · 4 = 592\n\n**Wenn** 588 Euro eingenommen werden und ein Teller 4 Euro kostet, **dann** können es nicht 148 Teller sein, **denn** 148 · 4 = 592 und 592 ≠ 588.\n\nFalsch ist der dritte Teilschritt: 28 : 4 = 7, nicht 8.\n\nRichtig: 100 + 40 + 7 = **147 Teller**\nProbe: 147 · 4 = 588 ✓\n\n**E. Gäste**\n\ng ist die Anzahl der Gäste, die gegangen sind.\n\n183 + 17 − g = 162\n200 − g = 162\ng + 162 = 200\ng = 200 − 162 = **38**\n\nProbe: 183 + 17 − 38 = 162 ✓\n\nEs sind 38 Gäste gegangen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten!** 🎉 Damit ist **„Theater in der Turnhalle“ gemeistert und gespeichert**. Zum Bestehen waren 12,5 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Gegebenes | 3/3 | Alle Angaben mit Bedeutung, Nebenbedingung genannt, Uhrzeit und Preis weggelassen |\n| **B** Aufgabe mit Platzhalter | 3/3 | x erklärt, passende Gleichung und Vergleich mit 40, noch nicht gerechnet |\n| **C** Lösung | 3/3 | 36 Karten mit Grund zu jeder Rechnung, wichtigster Schritt hervorgehoben, klare Antwort |\n| **D** Jonas prüfen | 3/3 | Mit 148 · 4 = 592 widerlegt, vollständige Aussage, falschen Teilschritt 28 : 4 gefunden |\n| **E** Gäste | 3/3 | Beide Änderungen berücksichtigt, Gleichung mit g, 38 Gäste |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt auf dieselben Ergebnisse. Bei B nennt sie nur „k bestimmen und mit 40 vergleichen“. Deine Gleichung 155 + 25 + x = 8 · 27 ist ein ebenso guter Weg. Besonders stark ist in C, dass du gezeigt hast, welche falsche Antwort ohne die 25 Familienplätze herauskäme.\n\nAls Nächstes kommt ein neues Thema: **„Positive und negative Zahlen an der Zahlengeraden veranschaulichen“**. Dort geht es auch um Zahlen links von der 0.\n\nWollen wir damit weitermachen, oder hast du noch eine Frage zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+      "expectedStateVersion": 26,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Positive und negative Zahlen an der Zahlengeraden veranschaulichen\n\nStell dir die Anzeige in einem Aufzug vor, nur quer: Die **0** ist das Erdgeschoss, rechts davon stehen 1, 2, 3 (obere Stockwerke), links davon −1, −2, −3 (Keller). Genau so funktioniert die **Zahlengerade**:\n\n- Rechts von 0 liegen die positiven Zahlen, links die negativen. Die 0 ist weder das eine noch das andere.\n- Alle Striche haben den gleichen Abstand. Die **Skala** sagt, wie viel ein Schritt zählt.\n- **Je weiter rechts eine Zahl liegt, desto größer ist sie**, auch links von der 0.\n\n**Probier es aus:** Auf einer Zahlengeraden zählt jeder Schritt **5**. Welche Zahl steht **einen Strich rechts von −20**? Und wie kommst du darauf?\n\nDu kannst einfach raten und deine Idee beschreiben, oder du fragst nach, wenn etwas unklar ist. Falls du zu diesem Thema schon Aufgaben gelöst hast, sag mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, es ist **−15**.\n\nJeder Strich nach rechts zählt 5 dazu, also −20 + 5 = −15. Zur Kontrolle: Rechts heißt größer, und −15 ist größer als −20, weil es näher an der 0 liegt (−20, −15, −10, −5, 0).",
+   "coach": [
+    "**Richtig, −15!** Du hast den Schritt von 5 richtig genutzt und gut begründet: Rechts von −20 liegt die größere Zahl, und sie ist näher an der 0.\n\n**Jetzt planst du selbst eine Zahlengerade.** Darauf sollen diese Zahlen Platz haben:\n\n**−40, 30, −10, 15**\n\n1. Wie viel soll ein Schritt zählen, und warum passt diese Skala?\n2. Wo liegt jede der vier Zahlen? Nenne die Seite von der 0 und die Anzahl der Striche.\n3. Mila sagt: „−40 ist größer als 30, weil −40 weiter von der 0 weg ist.“ Hat sie recht? Begründe mit der Lage auf der Zahlengeraden.\n\nDu kannst die Gerade gern aufzeichnen und ein Foto schicken, eine Beschreibung reicht aber auch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Skala:** Ein Strich zählt **5**. Alle vier Zahlen (−40, −10, 15, 30) sind durch 5 teilbar und liegen deshalb genau auf einem Strich. Die Gerade reicht von −40 bis 30, das sind 14 Schritte und passt gut ins Heft, mit 1 cm pro Strich also 14 cm.\n\n**2. Lage:**\n- −40: links von 0, 8 Striche (40 : 5 = 8)\n- −10: links von 0, 2 Striche\n- 15: rechts von 0, 3 Striche\n- 30: rechts von 0, 6 Striche\n\nSo sieht meine Gerade aus:\n\n`−40 … −10 · −5 · 0 · 5 · 10 · 15 … 30`\n\nKontrolle: Von links nach rechts ist die Reihenfolge −40, −10, 15, 30.\n\n**3. Mila** hat nicht recht. −40 liegt zwar weiter von der 0 weg (8 Striche statt 6), aber es liegt **links**, und 30 liegt rechts. Weiter rechts heißt größer, also ist **30 > −40**. Der Abstand zur 0 sagt allein nicht, welche Zahl größer ist.",
+   "coach": [
+    "**Alles richtig, stark gemacht!**\n\n- **Skala:** 5 pro Strich passt, weil alle vier Zahlen genau auf Striche fallen und die Gerade mit 14 Schritten ins Heft passt.\n- **Lage:** Seiten und Strichzahlen stimmen alle.\n- **Mila:** Du hast genau den entscheidenden Punkt erkannt. Für „größer“ zählt, was weiter **rechts** liegt, nicht, was weiter von der 0 entfernt ist.\n\nDamit hast du aus meiner Sicht das Lernziel **„Positive und negative Zahlen an der Zahlengeraden veranschaulichen“** erreicht, und es ist als gemeistert gespeichert. ✅\n\nAls Nächstes käme **„Ganze Zahlen ordnen und an der Zahlengeraden darstellen“**, dabei geht es um Situationen aus dem Alltag wie Kontostände, Höhen und Temperaturen. Wollen wir damit weitermachen, oder hast du noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein erreichtes Lernziel ist gespeichert.\n\nWenn du später weitermachen willst und diese Sitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ganze Zahlen ordnen und an der Zahlengeraden darstellen\n\nGanze Zahlen sind …, −3, −2, −1, 0, 1, 2, 3, … Auf der Zahlengeraden gilt: **Je weiter links eine Zahl liegt, desto kleiner ist sie.**\n\nProbier gleich deine erste Idee aus. An einem Wintermorgen werden an vier Orten diese Temperaturen gemessen:\n\n| Ort | Temperatur |\n|---|---:|\n| Schulhof | −3 °C |\n| Bushaltestelle | 2 °C |\n| Bergwiese | −7 °C |\n| Teich | 0 °C |\n\n1. Ordne die Orte vom kältesten zum wärmsten.\n2. Jemand sagt: „−3 ist kleiner als −7, weil 3 kleiner als 7 ist.“ Stimmt das? Erkläre es mit der Lage der beiden Zahlen auf der Zahlengeraden.\n\nWenn dir das noch neu ist oder du hier schon einmal etwas gelöst hast, sag es mir. Ich kann es dir auch zuerst an einem Beispiel erklären."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "44cb7404-114e-5b14-b33a-ddee41952d46"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Vom kältesten zum wärmsten: Bergwiese (−7 °C), Schulhof (−3 °C), Teich (0 °C), Bushaltestelle (2 °C).\n\n2. Das stimmt nicht. Auf der Zahlengeraden liegt −7 sieben Schritte links von der 0, −3 nur drei Schritte links davon. −7 liegt also weiter links und ist deshalb kleiner: −7 < −3. Dass 3 kleiner als 7 ist, gilt nur für den Abstand zur 0, bei negativen Zahlen dreht sich die Reihenfolge um. Probe mit der Temperatur: −7 °C ist kälter als −3 °C, das passt.",
+   "coach": [
+    "Alles richtig, und gut begründet. Du hast die Lage auf der Zahlengeraden benutzt und erkannt, warum sich die Reihenfolge der Ziffern bei negativen Zahlen umdreht. Jetzt fehlt noch, dass du die Zahlengerade selbst zeichnest.\n\n**Vom Deck bis zum Wrack**\n\nEin Tauchteam notiert Höhen. Die Wasseroberfläche hat die Höhe 0.\n\n| Ort | Höhe in m |\n|---|---:|\n| Taucherin | −9 |\n| Deck | 3 |\n| Wrack | −23 |\n| Boje | 0 |\n| Kamera | −14 |\n\n1. Zeichne eine Zahlengerade, trage die fünf Höhen ein und nenne deine Skala.\n2. Ordne die Orte vom tiefsten zum höchsten.\n3. Eine Stimme im Funk sagt: „Die Kamera ist höher als die Taucherin, denn 14 ist größer als 9.“ Was antwortest du?\n\nDie Zeichnung kannst du auf Papier machen und mir als Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Zahlengerade** (ein Foto schicke ich nicht, ich beschreibe sie dir): Ich habe auf Kästchenpapier eine waagerechte Gerade von −25 bis 5 gezeichnet, mit Pfeil nach rechts.\n   **Skala:** 1 Kästchen (0,5 cm) = 1 m. Die Gerade ist also 15 cm lang, und alle 5 Kästchen steht ein beschrifteter Strich (−25, −20, −15, −10, −5, 0, 5).\n   Eingetragen sind von links nach rechts:\n   - Wrack bei −23 (11,5 cm links von der 0)\n   - Kamera bei −14 (7 cm links von der 0)\n   - Taucherin bei −9 (4,5 cm links von der 0)\n   - Boje bei 0\n   - Deck bei 3 (1,5 cm rechts von der 0)\n\n2. **Vom tiefsten zum höchsten:** Wrack (−23 m) < Kamera (−14 m) < Taucherin (−9 m) < Boje (0 m) < Deck (3 m)\n\n3. **Antwort an die Funkstimme:** „Das stimmt nicht. Die Kamera ist 14 m *unter* Wasser, die Taucherin nur 9 m. Die Kamera ist also tiefer. Auf der Zahlengeraden liegt −14 links von −9, deshalb ist −14 < −9. Dass 14 größer als 9 ist, heißt hier nur, dass die Kamera weiter von der Wasseroberfläche weg ist, und zwar nach unten.“\n\nProbe: Von der Kamera muss man 5 m nach oben, um zur Taucherin zu kommen (−14 + 5 = −9). Das passt.",
+   "coach": [
+    "Auch das stimmt alles. **Dieses Lernziel ist aus meiner Sicht geschafft und gespeichert.**\n\n- **Zahlengerade:** Deine Skala passt, alle fünf Höhen liegen an der richtigen Stelle, auch die Boje bei 0.\n- **Ordnen:** Die Reihenfolge vom Wrack bis zum Deck ist richtig.\n- **Begründen:** Du hast die Funkstimme mit der Lage auf der Zahlengeraden widerlegt. Du hast auch sauber getrennt, was die 14 bedeutet (Abstand zur Wasseroberfläche) und was „höher“ bedeutet. Deine Probe mit den 5 m stimmt ebenfalls.\n\nAls Nächstes käme **„Betrag einer Zahl angeben“**. Dabei geht es genau um diesen Abstand zur 0, den du gerade schon benutzt hast.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Betrag einer Zahl angeben\n\nEine Möwe fliegt 18 m über dem Meer, ein Rochen schwimmt auf der Höhe −18 m. Beide sind **gleich weit von der Wasseroberfläche entfernt**, nur auf verschiedenen Seiten.\n\nDer **Betrag** einer Zahl ist ihr **Abstand von 0** auf der Zahlengeraden. Man schreibt ihn mit zwei senkrechten Strichen:\n\n|18| = 18 und |−18| = 18\n\nProbier es an einem neuen Beispiel. Ein Kaufhausaufzug hält in jedem Stockwerk von −4 bis 6, das Erdgeschoss ist 0.\n\n1. Gib |−4| und |6| an. Was bedeuten die Ergebnisse hier?\n2. Jale steigt in einem Stockwerk mit dem Betrag 3 aus. Wo kann sie sein?\n3. Nenne zwei Stockwerke, bei denen das tiefere den größeren Betrag hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. |−4| = 4 und |6| = 6. Das heißt, das Stockwerk −4 ist 4 Stockwerke vom Erdgeschoss entfernt (nach unten) und das Stockwerk 6 ist 6 Stockwerke entfernt (nach oben). Der Betrag sagt nur, wie weit es ist, nicht in welche Richtung.\n\n2. Gesucht sind alle Stockwerke mit Abstand 3 von der 0. Jale kann also im Stockwerk 3 oder im Stockwerk −3 sein, weil |3| = 3 und |−3| = 3. Beide hält der Aufzug an, denn sie liegen zwischen −4 und 6.\n\n3. Zum Beispiel −4 und 2: −4 ist tiefer (−4 < 2), hat aber den größeren Betrag, weil |−4| = 4 und |2| = 2 ist, also 4 > 2.",
+   "coach": [
+    "Alle drei Antworten sind richtig. Du hast den Betrag als Abstand gedeutet, beide Stockwerke mit Betrag 3 gefunden und an −4 und 2 gezeigt, dass die kleinere Zahl den größeren Betrag haben kann.\n\nEin Fall fehlt noch, nämlich was bei der 0 selbst passiert. Dazu eine letzte Aufgabe:\n\nTom behauptet: **„Um den Betrag zu bekommen, dreht man einfach das Vorzeichen um.“**\n\nPrüfe seine Regel an der **7** und bestimme außerdem den Betrag der **0**. Erkläre beides mit dem Abstand auf der Zahlengeraden. Gibt es außer der 0 noch eine andere Zahl mit dem Betrag 0?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Regel „Vorzeichen umdrehen“ stimmt so nicht.\n\n**Probe an der 7:** Dreht man das Vorzeichen um, bekommt man −7. Auf der Zahlengeraden liegt die 7 aber 7 Schritte rechts von der 0, ihr Abstand ist also 7 und damit |7| = 7. Ein Abstand kann nicht negativ sein. Toms Regel klappt nur bei negativen Zahlen, zum Beispiel wird aus −7 die 7.\n\n**Betrag der 0:** |0| = 0, denn von der 0 bis zur 0 sind es 0 Schritte.\n\n**Andere Zahlen mit Betrag 0:** Es gibt keine. Jede andere Zahl liegt links oder rechts von der 0 und ist mindestens einen Schritt entfernt, wenn man bei den ganzen Zahlen bleibt. Ihr Betrag ist deshalb größer als 0.\n\n**Richtige Regel:** Bei positiven Zahlen und bei der 0 bleibt die Zahl, wie sie ist. Nur bei negativen Zahlen lässt man das Minus weg.",
+   "coach": [
+    "Richtig, und **damit ist auch dieses Lernziel aus meiner Sicht geschafft und gespeichert.**\n\nDu hast Toms Regel mit der 7 widerlegt, |0| = 0 über den Abstand erklärt und eine richtige Regel formuliert. Eine kleine Ergänzung: Nur die 0 hat den Betrag 0, und das gilt auch über die ganzen Zahlen hinaus. Zum Beispiel ist |−0,5| = 0,5 und damit ebenfalls größer als 0.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du dein nächstes Thema wählen, zum Beispiel **„Ganze Zahlen addieren“** oder die Prüfungsaufgabe **„Knapp daneben beim Schätzspiel“**.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zum Betrag?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6977a393-bc4f-549a-a038-11cf8adec57d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und bewerte dich dort selbst.\n\nSchreib mir danach **„fertig“**, dann suchen wir dein nächstes Thema aus. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 30,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich habe dein nächstes Thema gestartet, eine kleine Prüfung. Hier kommt die ganze Aufgabe.\n\nDein aktives Lernziel: Knapp daneben beim Schätzspiel\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alles selbstständig und gib es einmal vollständig ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teile.\n\nBei einem Schätzspiel raten alle, wie viele Murmeln in einem Glas sind. Auf jeder Karte steht, wie weit die Schätzung danebenliegt: −4 heißt vier zu wenig, 4 heißt vier zu viel.\n\n**A.** Zeichne für die Karten eine 10 cm lange Zahlengerade mit −12 am linken und 18 am rechten Ende. Wie viele Zentimeter vom linken Ende entfernt liegt die 0, und wie viele die −6? Erkläre, wie du die Stellen gefunden hast.\n\n**B.** Auf fünf Karten steht: Ada −7, Bela 5, Cleo 0, Dario −11, Emmi 10. Schreibe die fünf Zahlen geordnet mit dem Zeichen < auf. Wer hat die niedrigste Zahl von Murmeln geschätzt? Begründe die Reihenfolge von Ada und Dario.\n\n**C.** Finjas Karte fehlt. Sie hat weniger Murmeln geschätzt als Ada. Trotzdem lag sie näher an der richtigen Anzahl als Emmi. Welche ganzen Zahlen können auf ihrer Karte stehen? Finde alle und begründe. Gib auch die Beträge dieser Zahlen an und sage, was sie hier bedeuten.\n\n**D.** In der nächsten Runde liegen die Karten −9, −2, 3 und 8 auf dem Tisch. Gewonnen hat, wer am nächsten an der richtigen Anzahl liegt. Theo sagt: „Die kleinste Zahl gewinnt. Also gewinnt die −2.“ Was stimmt daran, was stimmt nicht? Begründe und schreibe eine richtige Regel auf.\n\nDu kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6977a393-bc4f-549a-a038-11cf8adec57d"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6977a393-bc4f-549a-a038-11cf8adec57d"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b67bed9-06da-40b2-a306-24e9e7dfd390"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zahlengerade**\n\nVon −12 bis 18 sind es 12 + 18 = 30 Schritte. Diese 30 Schritte sind 10 cm lang, also ist 1 cm = 3 Schritte.\n\n- **0:** Sie liegt 12 Schritte rechts von −12. 12 : 3 = 4, also **4 cm** vom linken Ende.\n- **−6:** Sie liegt 6 Schritte rechts von −12. 6 : 3 = 2, also **2 cm** vom linken Ende.\n\nProbe: Von der 0 bis zur 18 bleiben 6 cm, und 6 · 3 = 18. Das passt.\n\n**B. Ordnen**\n\n**−11 < −7 < 0 < 5 < 10** (Dario, Ada, Cleo, Bela, Emmi)\n\n**Dario** hat die niedrigste Zahl von Murmeln geschätzt, nämlich 11 zu wenig.\n\nZu Ada und Dario: −11 liegt auf der Zahlengeraden links von −7, also ist −11 < −7. Dario liegt 11 unter der richtigen Anzahl, Ada nur 7.\n\n**C. Finjas Karte**\n\n- Sie hat weniger geschätzt als Ada, also liegt ihre Zahl links von −7: −8, −9, −10, −11, …\n- Sie lag näher dran als Emmi. Emmi hat den Betrag |10| = 10, also muss Finjas Betrag kleiner als 10 sein.\n\nBeides zusammen erfüllen nur **−8 und −9**.\n\nDie −10 geht nicht, weil sie genauso weit daneben ist wie Emmi und nicht näher. Alle Zahlen links von −10 sind noch weiter weg. Die −7 geht nicht, weil das nicht weniger als Ada ist.\n\nDie Beträge sind **|−8| = 8** und **|−9| = 9**. Sie bedeuten, dass Finja um 8 bzw. 9 Murmeln danebenlag. Ob zu viel oder zu wenig, sagt der Betrag nicht.\n\n**D. Theos Aussage**\n\nDie Beträge sind |−9| = 9, |−2| = 2, |3| = 3 und |8| = 8.\n\n- **Richtig:** Die −2 gewinnt, weil sie mit 2 den kleinsten Betrag hat und damit am nächsten an der 0 liegt.\n- **Falsch:** Die −2 ist nicht die kleinste Zahl. Es gilt −9 < −2 < 3 < 8, die kleinste Zahl ist also die −9, und die ist sogar am weitesten daneben.\n\n**Richtige Regel:** Es gewinnt die Karte mit dem **kleinsten Betrag**, also mit dem kleinsten Abstand zur 0. Haben zwei Karten denselben kleinsten Betrag (zum Beispiel −2 und 2), gibt es einen Gleichstand.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Knapp daneben beim Schätzspiel“ damit geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Zahlengerade | 3 / 3 | 30 Schritte auf 10 cm, die 0 bei 4 cm, die −6 bei 2 cm, klar erklärt und mit Probe geprüft. |\n| **B** Ordnen | 3 / 3 | −11 < −7 < 0 < 5 < 10, Dario als niedrigste Schätzung, begründet mit der Lage und den fehlenden Murmeln. |\n| **C** Finjas Karte | 3 / 3 | Genau −8 und −9, beide Bedingungen begründet, −10 und −7 ausgeschlossen, Beträge richtig gedeutet. |\n| **D** Theos Regel | 3 / 3 | Die −2 gewinnt zwar, aber nicht weil sie die kleinste Zahl ist. Deine Regel mit dem kleinsten Betrag ist richtig. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösungen stimmen mit ihr überein. In C und D gehst du sogar weiter: Du schließt die Grenzfälle −10 und −7 ausdrücklich aus und denkst an den Gleichstand bei −2 und 2.\n\nAls Nächstes käme **„Ganze Zahlen addieren“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 9
+   }
+  }
+ ]
+}

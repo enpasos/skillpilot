@@ -1,0 +1,1109 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "10c3ca09-6290-54a8-97ad-b8530cbc54aa",
+ "label": "comparing-distributions-using-box-plots",
+ "title": "Verteilungen mit Boxplots vergleichen",
+ "taskId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+ "contentSha256": "sha256:603e2b8be3455cb93d0376231413d16a552d9ae1a54a0b6ab6fec2c16a096ff5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 211,
+   "firstGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 210
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+     "completed": true,
+     "turn": 214,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+     "completed": true,
+     "turn": 220,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 217,
+   "conversation": 27,
+   "stoppedAtGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 218,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a0141b9c0d1e9e1db93a3f456ed1445cae233beadadbfe69d2a1b9e1ae4a248c",
+    "rubricRevision": "sha256:a4ca1dcfd9c0ac27672601d24a7bff2ad3c904bf9d0ad4aa44efdb5ffb0f778a",
+    "fingerprint": "sha256:c7a928c203597005c2c728eb15c4fb3ef83e551bb00b5516a23920dbdefa8586",
+    "passedAt": "2026-12-26T01:27:52.097787Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 221,
+   "taskCoverage": 1,
+   "handedInTurn": 222,
+   "evaluatedInTurn": 222,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 222,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 222,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a0141b9c0d1e9e1db93a3f456ed1445cae233beadadbfe69d2a1b9e1ae4a248c",
+    "rubricRevision": "sha256:a4ca1dcfd9c0ac27672601d24a7bff2ad3c904bf9d0ad4aa44efdb5ffb0f778a",
+    "fingerprint": "sha256:c7a928c203597005c2c728eb15c4fb3ef83e551bb00b5516a23920dbdefa8586",
+    "passedAt": "2026-12-26T01:27:52.097787Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+   "toTitle": "Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben",
+   "to": {
+    "block": "estimating-probabilities-from-experiments",
+    "unitId": "ca30ffd1-b3d1-558c-a8a3-b0ad8ea9416e"
+   },
+   "turn": 223,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 210,
+   "goalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 216,
+   "goalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 221,
+   "goalId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 223,
+   "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:25:23.593Z",
+   "endedAt": "2026-12-26T01:26:33.784Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:26:34.280Z",
+   "endedAt": "2026-12-26T01:28:08.919Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2": "Spannweite und Quartile bestimmen und Boxplots erstellen",
+  "b819973b-4cad-48a4-9f7e-f74b5e75ea6c": "Datenverteilungen mithilfe von Kenngrößen und Boxplots vergleichen und deuten",
+  "b81906c5-b467-5c25-ba4c-682db88a2b16": "Umbau im Dunkeln",
+  "3019e775-1420-510f-850b-5a29acc47a64": "Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "8823e26e-694c-581b-9adf-4db7db6f43c9": "Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen"
+ },
+ "cost": {
+  "coachUsd": 0.6032,
+  "learnerUsd": 0.0916,
+  "totalUsd": 0.6948
+ },
+ "startedAt": "2026-12-26T01:25:23.593Z",
+ "finishedAt": "2026-12-26T01:28:08.919Z",
+ "transcript": [
+  {
+   "index": 210,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spannweite und Quartile bestimmen und Boxplots erstellen\n\nMit Boxplots sieht man auf einen Blick, wie weit Werte streuen und wo ungefähr die mittlere Hälfte liegt. Probier es gern direkt aus. Wenn dir Quartile oder Boxplots neu sind, sag Bescheid, dann erkläre ich sie dir zuerst an einem Beispiel.\n\n**Wie lange hält der Akku?**\n\nZwölf Akkus einer Drohne wurden getestet. Sie hielten $26$, $18$, $21$, $31$, $17$, $24$, $27$, $18$, $23$, $14$, $26$ und $20$ Minuten.\n\n1. Bestimme Spannweite, Median und beide Quartile. Die Quartile sind die Mediane der unteren und der oberen Hälfte.\n2. Zeichne den Boxplot mit $1\\,\\mathrm{cm}$ für zwei Minuten. Die Skala beginnt bei $10$. Wie lang ist deine Box auf dem Papier, und wo liegt der Medianstrich?\n3. Beim Abschreiben wird aus der $31$ aus Versehen eine $51$. Welche der Kenngrößen ändern sich, welche nicht? Begründe.\n\nDeine Rechnungen kannst du als Text schreiben, die Zeichnung schickst du am besten als gut lesbares Foto."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+      "expectedStateVersion": 148,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 149
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 149,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3019e775-1420-510f-850b-5a29acc47a64"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spannweite und Quartile bestimmen und Boxplots erstellen\n\nDamit kannst du mit wenigen Zahlen und einem Bild zeigen, wie weit Daten streuen und wo sich ungefähr die mittlere Hälfte der Werte befindet.\n\nZum Einstieg ein Beispiel: An einer Theaterkasse wurde gestoppt, wie viele Minuten elf Leute warten. Der Größe nach geordnet sind das:\n\n$$2,\\ 4,\\ 5,\\ 5,\\ 7,\\ 8,\\ 9,\\ 12,\\ 12,\\ 15,\\ 20$$\n\n**Deine erste Idee:** Jemand fragt dich: „Wie unterschiedlich lange warten die Leute?“ Welche Zahl oder Zahlen würdest du nennen, um das zu beschreiben, und warum?\n\nDu darfst einfach vermuten. Wenn dir Spannweite, Quartile oder Boxplot noch nichts sagen, schreib „erklär mal“, dann gehen wir es zusammen am Beispiel durch. Falls du an diesem Thema schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 149,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3019e775-1420-510f-850b-5a29acc47a64"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, die Wartezeiten reichen von 2 bis 20 Minuten, also liegen 18 Minuten zwischen der kürzesten und der längsten. Außerdem würde ich 8 Minuten als Mitte nennen (der 6. von 11 Werten), weil die 20 eher ein Ausreißer nach oben ist und die meisten kürzer warten.",
+   "coach": [
+    "Das passt beides. Die 18 Minuten heißen **Spannweite**, die 8 ist der **Median**: Links und rechts davon stehen je fünf Werte. Du hast auch etwas Wichtiges gesehen: Die 20 liegt weit oben. Die Spannweite reagiert stark auf so einen Wert. Hätte die letzte Person 50 Minuten gewartet, wäre sie 48, der Median bliebe aber 8.\n\nDie Spannweite sagt allerdings nur etwas über die beiden Enden. Um zu sehen, wie dicht die Werte in der Mitte liegen, teilt man jede Hälfte noch einmal durch ihren eigenen Median. Diese beiden Werte heißen **unteres und oberes Quartil**. Bei ungerader Anzahl, wie hier, gehört die 8 zu keiner Hälfte.\n\n$$\\underbrace{2,\\ 4,\\ 5,\\ 5,\\ 7}_{\\text{untere Hälfte}},\\quad 8,\\quad \\underbrace{9,\\ 12,\\ 12,\\ 15,\\ 20}_{\\text{obere Hälfte}}$$\n\n**Probier es selbst:**\n1. Wie groß sind die beiden Quartile?\n2. Was verraten sie dir über die Wartezeiten, was du an der Spannweite nicht siehst?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das **untere Quartil** ist der Median der unteren Hälfte 2, 4, **5**, 5, 7, also 5 Minuten. Das **obere Quartil** ist der Median der oberen Hälfte 9, 12, **12**, 15, 20, also 12 Minuten.\n\n2. Die mittlere Hälfte der Leute wartet ungefähr zwischen 5 und 12 Minuten, also in einem Bereich von nur 7 Minuten. An der Spannweite von 18 Minuten sieht man das nicht, weil sie nur vom kleinsten und größten Wert abhängt.\n\nKurze Probe: Zwischen 5 und 12 (einschließlich) liegen 5, 5, 7, 8, 9, 12, 12, das sind 7 von 11 Werten. Das ist etwas mehr als die Hälfte, weil die Randwerte mitgezählt sind und doppelt vorkommen.",
+   "coach": [
+    "Alles richtig, auch deine Probe: Weil 5 und 12 doppelt vorkommen und am Rand der Box mitzählen, sind es 7 von 11 Werten. „Ungefähr die Hälfte“ ist deshalb die richtige Formulierung.\n\nEin **Boxplot** macht daraus ein Bild über einer gleichmäßigen Skala:\n- eine **Box** vom unteren bis zum oberen Quartil,\n- ein **Strich** in der Box beim Median,\n- zwei **Antennen** von der Box bis zum kleinsten und zum größten Wert.\n\nJetzt bist du mit neuen Daten dran. Diesmal ist die Anzahl gerade: Du teilst die geordnete Liste genau in der Mitte, und der Median liegt mitten zwischen den beiden mittleren Werten. In einer Hälfte mit gerader Anzahl gehst du genauso vor.\n\n**Wie lange hält der Akku?**\n\nZwölf Akkus einer Drohne wurden getestet. Sie hielten 26, 18, 21, 31, 17, 24, 27, 18, 23, 14, 26 und 20 Minuten.\n\n1. Bestimme Spannweite, Median und beide Quartile.\n2. Zeichne den Boxplot mit 1 cm für zwei Minuten. Die Skala beginnt bei 10. Wie lang ist deine Box auf dem Papier, und wo liegt der Medianstrich?\n3. Beim Abschreiben wird aus der 31 aus Versehen eine 51. Welche der Kenngrößen ändern sich, welche nicht? Begründe.\n\nSchick mir am besten ein Foto deiner Zeichnung zusammen mit deinen Rechnungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Geordnet:** 14, 17, 18, 18, 20, 21 | 23, 24, 26, 26, 27, 31 (12 Werte)\n\n**1. Kenngrößen**\n- Spannweite: 31 − 14 = **17 min**\n- Median: (21 + 23) : 2 = **22 min**\n- Unteres Quartil (untere Hälfte 14 bis 21): (18 + 18) : 2 = **18 min**\n- Oberes Quartil (obere Hälfte 23 bis 31): (26 + 26) : 2 = **26 min**\n\n**2. Boxplot**\nEin Foto kann ich nicht schicken, deshalb beschreibe ich meine Zeichnung. Die Skala beginnt bei 10, und 1 cm steht für 2 min. Die Abstände messe ich vom Skalenanfang:\n\n| Stelle | Wert | Abstand von der 10 |\n|---|---|---|\n| Ende linke Antenne | 14 | 2 cm |\n| linker Boxrand | 18 | 4 cm |\n| Medianstrich | 22 | 6 cm |\n| rechter Boxrand | 26 | 8 cm |\n| Ende rechte Antenne | 31 | 10,5 cm |\n\nDie Box ist also (26 − 18) : 2 = **4 cm** lang. Der Medianstrich liegt bei 6 cm, also genau in der Mitte der Box.\n\n**3. 51 statt 31**\n- Die **Spannweite ändert sich**: 51 − 14 = 37 min, weil sie direkt vom größten Wert abhängt. Die rechte Antenne wird auch länger und geht bis 20,5 cm.\n- **Median und beide Quartile bleiben gleich** (22, 18, 26). Der geänderte Wert war schon vorher der größte und steht auch danach ganz hinten. Die Werte in der Mitte der Hälften und der ganzen Liste sind dieselben. Deshalb bleibt auch die Box gleich.",
+   "coach": [
+    "Stark, alles richtig: Du hast bei gerader Anzahl Median und Quartile korrekt zwischen zwei Werten bestimmt, alle fünf Stellen des Boxplots passend zum Maßstab angegeben und begründet, warum der Schreibfehler nur den größten Wert, die rechte Antenne und die Spannweite ändert.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, **„Spannweite und Quartile bestimmen und Boxplots erstellen“**, und das ist gespeichert.\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach käme als nächstes Thema „Datenverteilungen mithilfe von Kenngrößen und Boxplots vergleichen und deuten“.\n\nIst es für dich in Ordnung, mit den 2 Karten weiterzumachen, oder möchtest du noch bei Fragen zum Boxplot bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+      "savedMastery": 1,
+      "stateVersion": 150,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b819973b-4cad-48a4-9f7e-f74b5e75ea6c"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung mit deinen **2 fälligen Lernkarten** gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht. Schreib mir danach „weiter“, dann geht es mit dem Vergleichen von Boxplots weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 150,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 150,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Datenverteilungen mithilfe von Kenngrößen und Boxplots vergleichen und deuten\n\nBisher hast du aus Daten einen Boxplot gemacht. Jetzt geht es andersherum: Du liest aus den Kennzahlen heraus, was sie über zwei Gruppen verraten und was nicht.\n\nZwei Gruppen springen weit. Das sind die Kennzahlen ihrer Boxplots in Zentimetern:\n\n| Kenngröße | Gruppe A | Gruppe B |\n|---|---:|---:|\n| kleinster Wert | 250 | 230 |\n| unteres Quartil | 290 | 260 |\n| Median | 310 | 310 |\n| oberes Quartil | 330 | 360 |\n| größter Wert | 380 | 390 |\n\nJemand behauptet: **„Gruppe B springt besser als Gruppe A.“**\n\nWas hältst du davon? Begründe deine Meinung mit Zahlen aus der Tabelle. Eine erste Einschätzung reicht, und wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 152,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b819973b-4cad-48a4-9f7e-f74b5e75ea6c"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+      "expectedStateVersion": 152,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 153
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 153,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3019e775-1420-510f-850b-5a29acc47a64"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+      "expectedStateVersion": 153,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die jetzige Lernsitzung läuft nach 24 Stunden ab.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Datenverteilungen mithilfe von Kenngrößen und Boxplots vergleichen und deuten\n\nDabei geht es um zwei Fragen: Wo liegt die **Mitte** (Median), und wie weit **streuen** die Werte (z. B. Länge der Box, also oberes minus unteres Quartil)? Probier es gleich an diesem Beispiel aus.\n\n**Warten an zwei Haltestellen**\n\nAn zwei Haltestellen wurden Wartezeiten gemessen. Die Tabelle nennt die fünf Zahlen der Boxplots in Minuten.\n\n| Kenngröße | Nord | Süd |\n|---|---:|---:|\n| kleinster Wert | 1 | 0 |\n| unteres Quartil | 4 | 2 |\n| Median | 6 | 6 |\n| oberes Quartil | 8 | 11 |\n| größter Wert | 15 | 14 |\n\n1. Schreibe einen Satz zur **Lage** und einen zur **Streuung**. Nenne dabei Zahlen.\n2. Beurteile diese drei Aussagen und begründe jeweils kurz:\n   - a) „In Süd wurden mehr Leute befragt, denn die Box ist länger.“\n   - b) „In Nord wartet ungefähr die Hälfte der Leute zwischen 4 und 8 Minuten.“\n   - c) „Das arithmetische Mittel ist an beiden Haltestellen gleich.“\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei schon gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 153,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3019e775-1420-510f-850b-5a29acc47a64"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+      "expectedStateVersion": 153,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lage und Streuung**\n\n- **Lage:** An beiden Haltestellen ist der Median 6 Minuten. Ungefähr die Hälfte wartet also höchstens 6 Minuten, die andere Hälfte mindestens 6 Minuten.\n- **Streuung:** In Süd streuen die mittleren Werte stärker. Die Box ist dort 11 − 2 = 9 Minuten lang, in Nord nur 8 − 4 = 4 Minuten. Die Spannweite ist aber gleich: Nord 15 − 1 = 14 und Süd 14 − 0 = 14.\n\n**2. Aussagen**\n\n- **a) Falsch.** Die Länge der Box zeigt nur, wie weit die mittlere Hälfte der Werte auseinanderliegt. Wie viele Leute befragt wurden, sieht man am Boxplot nicht. In jeder Box liegt ungefähr die Hälfte, egal ob es 20 oder 200 Leute sind.\n- **b) Richtig.** 4 ist das untere und 8 das obere Quartil in Nord, und dazwischen liegt ungefähr die mittlere Hälfte der Werte.\n- **c) Das kann man nicht wissen.** Gleich ist nur der Median. Das arithmetische Mittel steht nicht im Boxplot, dafür bräuchte man alle einzelnen Werte. Es könnte gleich sein, muss aber nicht. Ich vermute, dass es in Süd etwas größer ist, weil die Box nach oben weiter reicht (6 bis 11) als nach unten (2 bis 6), sicher ist das aber nicht.",
+   "coach": [
+    "Das ist alles richtig und gut begründet. Besonders gut: Du hast gesehen, dass die Spannweite gleich ist, obwohl die Box in Süd viel länger ist. Auch bei c) liegst du richtig. Deine Vermutung zum Mittelwert hast du zu Recht als unsicher markiert, denn auch die Werte außerhalb der Box beeinflussen ihn.\n\nBisher hattest du die Zahlen fertig in einer Tabelle. Jetzt fehlt nur noch, dass du sie selbst **aus gezeichneten Boxplots** herausliest und damit urteilst.\n\n**Wartezeiten an zwei weiteren Haltestellen (in Minuten)**\n\n```\nOst           |-------[   |   ]-----------|\nWest      |-------[           |   ]---|\n      +---+---+---+---+---+---+---+---+---+---+\n      0   2   4   6   8   10  12  14  16  18  20\n```\n\n`|---` sind die äußeren Linien bis zum kleinsten und größten Wert, `[ ]` ist die Box, und der Strich in der Box ist der Median.\n\nJemand sagt: **„An der Haltestelle West wartet man immer länger als an der Haltestelle Ost.“**\n\n1. Beurteile die Aussage. Vergleiche dafür Lage und Streuung mit Zahlen aus dem Bild.\n2. Formuliere eine bessere Aussage, die durch die Boxplots wirklich gedeckt ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgelesene Werte** (auf der Achse sind 2 Zeichen 1 Minute):\n\n| | Ost | West |\n|---|---:|---:|\n| kleinster Wert | 4 | 2 |\n| unteres Quartil | 8 | 6 |\n| Median | 10 | 12 |\n| oberes Quartil | 12 | 14 |\n| größter Wert | 18 | 16 |\n\n**1. Beurteilung: Die Aussage ist falsch.**\n\n- **Lage:** Der Median ist in West mit 12 Minuten um 2 Minuten größer als in Ost mit 10 Minuten. Typischerweise wartet man in West also eher länger.\n- **Streuung:** Die Box ist in West 14 − 6 = 8 Minuten lang, in Ost nur 12 − 8 = 4 Minuten. Die Wartezeiten in West schwanken in der Mitte also stärker. Die Spannweite ist gleich: 16 − 2 = 14 und 18 − 4 = 14.\n- **Warum nicht „immer“:** Die kürzeste Wartezeit in West (2 min) ist kleiner als die kürzeste in Ost (4 min), und die längste Wartezeit überhaupt gibt es in Ost (18 min gegenüber 16 min). Außerdem warten in West ungefähr 25 % höchstens 6 Minuten, in Ost ungefähr 75 % mindestens 8 Minuten.\n\n**2. Bessere Aussage:**\n„In West ist die mittlere Wartezeit (Median) um 2 Minuten länger als in Ost. Dafür sind die Wartezeiten in West unterschiedlicher, man kann also auch mal deutlich kürzer warten als in Ost.“",
+   "coach": [
+    "Stark, beides stimmt. Deine Werte hast du alle richtig abgelesen. Du hast Lage und Streuung getrennt verglichen und das Wort „immer“ mit passenden Zahlen widerlegt. Auch deine bessere Aussage ist durch die Boxplots gedeckt, weil du „kann auch mal kürzer warten“ vorsichtig formuliert hast.\n\n**Das Lernziel „Datenverteilungen mithilfe von Kenngrößen und Boxplots vergleichen und deuten“ ist damit erreicht und gespeichert.**\n\nAls Nächstes passt die Prüfungsaufgabe **„Umbau im Dunkeln“** zum Abschluss dieser Einheit. Darin wertest du Umbauzeiten von Kulissenteams mit Boxplots aus. Du bearbeitest sie wie in einer Klassenarbeit allein und gibst alles auf einmal ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zu den Boxplots?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+      "expectedStateVersion": 153,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+      "savedMastery": 1,
+      "stateVersion": 154,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b81906c5-b467-5c25-ba4c-682db88a2b16"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 7
+   }
+  },
+  {
+   "index": 221,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Umbau im Dunkeln\n\nDas ist eine Prüfungsaufgabe mit **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab. Rückmeldung gibt es erst danach.\n\n---\n\nZwischen zwei Szenen bauen Teams im Dunkeln die Kulissen um. Bei jedem Umbau wurde die Zeit in Sekunden gestoppt.\n\n**A.** Das Team Rot brauchte 60, 66, 53, 75, 57, 64, 69, 49, 62, 63 und 59 Sekunden. Quartile sind hier die Mediane der unteren und der oberen Hälfte, ohne den mittleren Wert. Skizziere den Boxplot. Beschreibe ihn mit Zahlen so genau, dass ihn jemand am Telefon nachzeichnen kann. Wie groß ist die Spannweite?\n\n**B.** Auch das Team Grün hat elf Zeiten notiert. Zwei davon sind unlesbar. Die anderen neun sind der Größe nach 47, 52, 55, 55, 59, 68, 71, 71 und 80. Das Team weiß noch: Der Median aller elf Zeiten war 64, die Spannweite 50. Welche beiden Zeiten fehlen? Begründe kurz.\n\n**C.** Das Team Blau hat 20 Umbauten gemacht, alle verschieden lang.\n\n| Kenngröße | Team Blau |\n|---|---:|\n| kleinster Wert | 45 |\n| unteres Quartil | 50 |\n| Median | 56 |\n| oberes Quartil | 76 |\n| größter Wert | 108 |\n\nIn der Vorstellung darf der Umbau höchstens 70 Sekunden dauern. Welches Team schafft das zuverlässiger, Rot oder Blau? Begründe mit Kenngrößen und der Grenze von 70 Sekunden. Was spricht für das andere Team?\n\n**D.** Smilla sieht den Boxplot vom Team Blau: „Die rechte Antenne ist der längste Teil. Also dauerten die meisten Umbauten länger als 76 Sekunden.“ Was sagst du dazu? Begründe kurz. Wie viele Umbauten dauerten wirklich länger als 76 Sekunden?\n\n---\n\nDu kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+      "expectedStateVersion": 154,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 155
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 155,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3019e775-1420-510f-850b-5a29acc47a64"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 222,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Team Rot**\n\nSortiert: 49, 53, 57, 59, 60, **62**, 63, 64, 66, 69, 75 (11 Werte)\n\n- Median (6. Wert): 62\n- Unteres Quartil (Median von 49, 53, 57, 59, 60): 57\n- Oberes Quartil (Median von 63, 64, 66, 69, 75): 66\n\n**Fürs Telefon:** Zeichne eine Achse in Sekunden von 45 bis 80. Die Box geht von 57 bis 66, mit einem Strich bei 62. Die linke Antenne geht von der Box bis 49, die rechte bis 75.\n\n**Spannweite:** 75 − 49 = 26 Sekunden\n\n**B. Team Grün**\n\n- Bei 11 Werten ist der Median der 6. Wert, also eine wirklich gemessene Zeit. Die 64 steht nicht unter den neun Zeiten, also **fehlt die 64**.\n- Die neun Zeiten haben nur die Spannweite 80 − 47 = 33. Für 50 muss die andere fehlende Zeit ein neuer Rand sein: 47 + 50 = 97 oder 80 − 50 = 30.\n- Mit 30 wäre der 6. Wert 59 statt 64, das passt nicht. Mit 97 ist er 64.\n\n**Es fehlen 64 s und 97 s.**\nProbe: 47, 52, 55, 55, 59, **64**, 68, 71, 71, 80, 97\n\n**C. Rot oder Blau?**\n\n**Rot ist zuverlässiger.**\n- Bei Rot liegt das obere Quartil bei 66, also unter 70. Nur eine Zeit (75) ist zu lang, 10 von 11 schaffen die Grenze (etwa 91 %).\n- Bei Blau liegt das obere Quartil bei 76, also über 70. Mindestens ein Viertel der Umbauten dauert zu lang, höchstens etwa 75 % schaffen die Grenze. Außerdem geht es bis 108 s.\n\n**Für Blau spricht:** Der Median ist mit 56 s kleiner als bei Rot (62 s). Mindestens die Hälfte der Umbauten dauert also höchstens 56 s. Auch der kleinste Wert (45 gegen 49) und das untere Quartil (50 gegen 57) sind besser. Blau ist oft schneller, aber schwankt stärker.\n\n**D. Smillas Aussage**\n\nDas stimmt nicht. Die rechte Antenne ist zwar am längsten (108 − 76 = 32 s), aber die Länge zeigt nur, wie weit die Werte auseinanderliegen, nicht wie viele es sind. Oberhalb des oberen Quartils liegt nur etwa ein Viertel.\n\nBei 20 verschiedenen Zeiten liegt das obere Quartil 76 in der Mitte zwischen dem 15. und dem 16. Wert. Also dauerten genau **5 Umbauten** länger als 76 Sekunden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten!** Die Prüfungsaufgabe „Umbau im Dunkeln“ ist damit erledigt und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Team Rot | 3 / 3 | Die Quartile 57 und 66, den Median 62, die Antennen bis 49 und 75 und die Spannweite 26 hast du richtig bestimmt. |\n| **B** Team Grün | 3 / 3 | Du hast 64 und 97 gefunden, beide begründet und die 30 mit dem Median ausgeschlossen. |\n| **C** Rot oder Blau | 3 / 3 | Du hast Rot gewählt, mit den oberen Quartilen 66 und 76 im Vergleich zur Grenze 70 begründet und auch die Vorteile von Blau genannt. |\n| **D** Smilla | 3 / 3 | Du hast Länge und Anzahl sauber getrennt und die 5 Umbauten angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Bei B argumentiert sie etwas anders. Unter 64 liegen schon fünf Zeiten. Deshalb kann die zweite fehlende Zeit nicht auch darunter liegen, sonst stünde die 64 nicht auf Platz 6. Also bleibt 47 die kleinste Zeit, und die größte ist 47 + 50 = 97. Dein Weg, beide Möglichkeiten durchzuprobieren, ist genauso gut.\n\nAls Nächstes käme **„Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+      "expectedStateVersion": 155,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b81906c5-b467-5c25-ba4c-682db88a2b16",
+      "savedMastery": 1,
+      "stateVersion": 156,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3019e775-1420-510f-850b-5a29acc47a64"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 223,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben\n\n**Kurz erklärt am Glücksrad:** Ein Rad hat die Felder 1 bis 8, und du notierst die gedrehte Zahl.\n\n- **Ergebnis:** das, was bei einem Versuch herauskommt, z. B. 7.\n- **Ergebnismenge Ω:** alle möglichen Ergebnisse, also Ω = {1, 2, 3, 4, 5, 6, 7, 8}.\n- **Ereignis:** eine Menge von Ergebnissen, die zu einer Frage passt. „Mindestens 6“ ist E = {6, 7, 8}. Kommt die 7, ist E **eingetreten**, bei der 4 nicht.\n\n**Jetzt du: Eine Karte aus dem Wort THEATER**\n\nFür ein Bühnenbild stehen die Buchstaben des Wortes THEATER auf sieben gleichen Karten. Eine Karte wird blind gezogen, und der Buchstabe wird aufgeschrieben.\n\n1. Gib die Ergebnismenge Ω an. Nele hat sieben Ergebnisse gezählt. Was hat sie übersehen?\n2. Schreibe zwei Ereignisse als Mengen:\n   - F: „Der Buchstabe ist ein Selbstlaut.“\n   - G: „Der Buchstabe kommt im Wort mehrmals vor.“\n3. Gezogen wird ein T. Welche der beiden Ereignisse sind eingetreten?\n4. Beschreibe das Ereignis {H, A, R} in Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+      "expectedStateVersion": 156,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 157
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 157,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8823e26e-694c-581b-9adf-4db7db6f43c9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+      "expectedStateVersion": 157,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.4
+   }
+  }
+ ]
+}

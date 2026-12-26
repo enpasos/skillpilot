@@ -39,7 +39,8 @@ digest of its block.
 
 Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 394 blocks with
 lessons, exercises, closing tasks and the readings of path, level and approval. The 210 of the
-upper secondary have M9, the 184 of grades 5 to 10 still need the walk in chat, and the 107 extensions follow. The new closing tasks of grades 5 to 10 and eight new goals
+upper secondary and 71 of the 184 of grades 5 to 10 have M9: Mathematics and Physics of grades 5 to 7 except two Physics blocks
+(26 December 2026). The other 113 still need the walk in chat, and the 107 extensions follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
 task its complete route once it places it.

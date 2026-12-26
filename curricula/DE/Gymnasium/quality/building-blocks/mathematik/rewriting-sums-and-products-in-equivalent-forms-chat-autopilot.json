@@ -1,0 +1,1204 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "fd5e24fe-6c49-52dd-b399-590287b20b73",
+ "label": "rewriting-sums-and-products-in-equivalent-forms",
+ "title": "Summen und Produkte gleichwertig umformen",
+ "taskId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+ "contentSha256": "sha256:dcf9e9b3fe39de53a8c2edb4e590c06890112c9cd6efa12aba70eab3a5135c8b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "choosing-the-base-value-for-a-percentage",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 226,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/autopilot/walk-autopilot-transcript-226.json",
+   "finalSha256": "sha256:373332ee6fb6df80a0707c01ebacdd44ff75334c8fc9e29435c87c9c5324ed41",
+   "sha256": "sha256:ed19746c4da47ac791b97ea7f35b8fd4753009593dcc55d8a53a9501f94b24bd",
+   "bytes": 652838,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 129,
+   "firstGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+   "chosenBy": "backend",
+   "startedInTurn": 128
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+     "completed": true,
+     "turn": 131,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+     "completed": true,
+     "turn": 134,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+     "completed": true,
+     "turn": 139,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+     "completed": true,
+     "turn": 144,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 135,
+   "conversation": 19,
+   "stoppedAtGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 136,
+   "newLearningSession": true,
+   "resumedAtGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f10dedb739c8c592572ab47bdeef70f294e003e7c73f480889b7251356e8fa83",
+    "rubricRevision": "sha256:dab0690f7e23ef95979f6db8353a71350deb9b6abfa99e26479cf8e9e1a89ab3",
+    "fingerprint": "sha256:ae0976e38fe1a1fae2c703360a6e25c251c50c33f016d472114d7bff37f4ef27",
+    "passedAt": "2026-12-26T01:09:29.616360Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 145,
+   "taskCoverage": 1,
+   "handedInTurn": 146,
+   "evaluatedInTurn": 146,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 146,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 146,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f10dedb739c8c592572ab47bdeef70f294e003e7c73f480889b7251356e8fa83",
+    "rubricRevision": "sha256:dab0690f7e23ef95979f6db8353a71350deb9b6abfa99e26479cf8e9e1a89ab3",
+    "fingerprint": "sha256:ae0976e38fe1a1fae2c703360a6e25c251c50c33f016d472114d7bff37f4ef27",
+    "passedAt": "2026-12-26T01:09:29.616360Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+   "toTitle": "Verschiebungen zeichnen und verketten",
+   "to": {
+    "block": "drawing-translations-using-arrows",
+    "unitId": "d5728a03-20d8-5eed-b72d-ab4fe65e661d"
+   },
+   "turn": 146,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 128,
+   "goalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 131,
+   "goalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 134,
+   "goalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 139,
+   "goalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 144,
+   "goalId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 146,
+   "goalId": "06194412-59dc-5768-96e0-71ca206b473c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:06:30.969Z",
+   "endedAt": "2026-12-26T01:07:47.025Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:07:47.528Z",
+   "endedAt": "2026-12-26T01:09:34.165Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2c4830e6-a8d5-48d0-9202-3b7d18a419c2": "Terme im Bereich rationaler Zahlen äquivalent umformen",
+  "959cc50b-6c81-4fa1-800f-4804a707b1ee": "Terme mit Rechengesetzen und Distributivgesetz äquivalent umformen",
+  "74dc4b0d-a167-564c-bdc1-5cf510aee280": "Algebraische Terme ausmultiplizieren",
+  "96c55cb6-d2c7-5145-8567-b5f570f55a8a": "Algebraische Terme faktorisieren",
+  "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e": "Platten für den Schulgarten",
+  "06194412-59dc-5768-96e0-71ca206b473c": "Verschiebungen zeichnen und verketten",
+  "be85d5b8-418a-52ac-9886-6abfaea7362e": "Ein Auslauf für Hühner und Enten",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.6533,
+  "learnerUsd": 0.1147,
+  "totalUsd": 0.768
+ },
+ "startedAt": "2026-12-26T01:06:30.969Z",
+ "finishedAt": "2026-12-26T01:09:34.165Z",
+ "transcript": [
+  {
+   "index": 128,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zaunlänge**\n\nSkizze: ein Rechteck mit zwei langen und zwei kurzen Seiten. Der Mittelzaun verbindet die Mitten der langen Seiten, läuft also parallel zu den kurzen Seiten.\n\n- l: Länge einer langen Seite in Metern\n- b: Länge einer kurzen Seite in Metern\n\nLängen in der Skizze:\n- lange Seite oben: l\n- lange Seite unten (mit den zwei Toren): l − 2\n- kurze Seite links: b\n- kurze Seite rechts: b\n- Zaun in der Mitte: b\n\nIch nehme an, dass in den Torlücken kein Zaun gebraucht wird.\n\nTerm: l + (l − 2) + 3b = **2l + 3b − 2**\n\n**B. 27 m Zaun, b = 4**\n\nDie Unbekannte ist jetzt l.\n\n2l + 3 · 4 − 2 = 27\n2l + 10 = 27 | −10\n2l = 17 | :2\nl = 8,5\n\nJede lange Seite wird 8,5 m lang.\nProbe: 8,5 + 6,5 + 3 · 4 = 27 ✓\n\n**C. Pfosten**\n\n12 · (13 + 2) + 30\n= 12 · 15 + 30\n= 180 + 30\n= 210\n\nDer Preis ist 210 €.\n\nIdas Deutung stimmt nur zum Teil. Dass ein Pfosten 12 € kostet, passt. Die 2 sind aber keine 2 € für Verpackung: Sie stehen in der Klammer bei p, sind also eine Anzahl. Es werden 2 Pfosten mehr berechnet, als im Plan stehen (vielleicht als Reserve), und jeder davon kostet auch 12 €, zusammen 24 €. Die 30 € fallen nur einmal an und können die Lieferung sein.\n\nNach Idas Lesart wären es 12 · 13 + 2 + 30 = 188 €, also nicht 210 €.\n\n**D. Futter**\n\nf: Futtermenge in Kilogramm, die **ein** Huhn an **einem** Tag frisst\n\nTerm: **h · t · f** (in kg)\n\nAnnahme: Jedes Huhn frisst an jedem Tag gleich viel, nämlich f kg. Außerdem bleibt die Zahl der Hühner in den t Tagen gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** 🎉 Die Prüfung ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Zaunlänge | 3 / 3 | Variablen mit Bedeutung und Einheit, alle fünf Stellen richtig beschriftet, Mittelzaun mit $b$, beide Torlücken abgezogen: $2l + 3b - 2$ |\n| **B** Gleichung | 3 / 3 | $b = 4$ eingesetzt, $l$ als Unbekannte benannt, $l = 8{,}5$ m, dazu eine Probe |\n| **C** Pfosten | 3 / 3 | $210$ € richtig berechnet und erkannt, dass die $2$ zwei zusätzliche Pfosten zählt und keine Euro |\n| **D** Futter | 3 / 3 | $f$ genau erklärt (ein Huhn, ein Tag), Term $h \\cdot t \\cdot f$ und passende Annahme |\n\n**Vergleich mit der Musterlösung:** Deine Lösungen stimmen in allen Teilen damit überein. Besonders stark war in C der Gegenvergleich: Nach Idas Lesart kämen $188$ € statt $210$ € heraus.\n\nAls Nächstes kommt **„Terme im Bereich rationaler Zahlen äquivalent umformen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+      "expectedStateVersion": 69,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be85d5b8-418a-52ac-9886-6abfaea7362e",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Terme im Bereich rationaler Zahlen äquivalent umformen\n\nDie Frage dahinter ist: **Kann man einen Term einfacher schreiben, ohne seinen Wert zu verändern?**\n\nZwei Terme sind **äquivalent** (gleichwertig), wenn sie bei *jeder* zulässigen Zahl denselben Wert haben. Zum Beispiel ist $3a + 2a = 5a$, denn nach dem Distributivgesetz gilt $3a + 2a = (3+2)\\cdot a$. Eine einzige passende Zahl reicht als Beweis nicht. Eine einzige unpassende Zahl zeigt aber, dass zwei Terme *nicht* äquivalent sind.\n\n**Probier es an diesem Zaun aus:**\n\nEin gerader Zaun hat $n$ Felder. Jedes Feld besteht aus vier Brettern. Pfosten stehen zwischen den Feldern und an beiden Enden, es gibt also einen Pfosten mehr als Felder. Drei Leute zählen Bretter und Pfosten zusammen:\n\n- Ayla schreibt $4n + (n+1)$\n- Bruno schreibt $5n + 1$\n- Clara schreibt $6n$\n\nClara sagt: „Bei einem Feld stimmt mein Term, also ist er richtig.“\n\n1. Welche der drei Terme sind gleichwertig? Begründe das für jede zulässige Zahl.\n2. Zeige, dass der dritte Term nicht dazugehört.\n3. Welche Zahlen sind für $n$ zulässig?\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unfertig ist. Wenn du lieber zuerst noch ein Beispiel erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "06194412-59dc-5768-96e0-71ca206b473c"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ayla und Bruno sind gleichwertig, denn für jedes n gilt 4n + (n+1) = 4n + n + 1 = (4+1)·n + 1 = 5n + 1. Claras 6n gehört nicht dazu: Bei n = 1 kommt zwar überall 6 raus, aber bei n = 2 ist 5·2 + 1 = 11 und 6·2 = 12.\n\nZulässig sind für n nur die natürlichen Zahlen 1, 2, 3, …, weil es keine halben oder negativen Zaunfelder gibt.",
+   "coach": [
+    "Richtig, alle drei Fragen stimmen. Du hast $4n + (n+1)$ mit dem Distributivgesetz zu $5n + 1$ umgeformt, sodass es für jedes $n$ gilt. Claras Term hast du mit $n = 2$ widerlegt, und auch die zulässigen Zahlen passen.\n\nBisher kamen nur natürliche Zahlen vor. Zum Lernziel gehören aber auch **rationale Zahlen**, also negative Zahlen und Brüche.\n\n**Nächste Aufgabe (ohne Sachsituation):**\n\n$$(-4)\\cdot(0{,}25x) + (3 + x) - \\tfrac{1}{2}x - 5$$\n\n1. Vereinfache den Term so weit wie möglich, Schritt für Schritt.\n2. Begründe, warum dein neuer Term denselben Wert hat wie der alte, und nenne dabei die Rechengesetze, die du benutzt.\n3. Welche Zahlen darf man hier für $x$ einsetzen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vereinfachen**\n\n(−4)·(0,25x) + (3 + x) − ½x − 5\n\n= ((−4)·0,25)·x + 3 + x − ½x − 5\n= −x + 3 + x − ½x − 5\n= (−x + x − ½x) + (3 − 5)\n= (−1 + 1 − ½)·x − 2\n= **−½x − 2**\n\n**2. Begründung**\n\n- Beim ersten Produkt habe ich das **Assoziativgesetz** benutzt: (−4)·(0,25·x) = ((−4)·0,25)·x = −1·x.\n- Die Klammer (3 + x) kann ich weglassen, weil davor ein Plus steht (Assoziativgesetz der Addition).\n- Dann habe ich mit dem **Kommutativgesetz** umsortiert. Die Minuszeichen nehme ich dabei mit, also −5 als + (−5).\n- Zum Schluss habe ich x mit dem **Distributivgesetz** ausgeklammert.\n\nDiese Gesetze gelten für alle rationalen Zahlen. Deshalb ändert sich bei keinem Schritt der Wert, egal was man für x einsetzt.\n\nProbe mit x = 2:\n- alt: (−4)·0,5 + 5 − 1 − 5 = −2 + 5 − 1 − 5 = −3\n- neu: −1 − 2 = −3 ✓\n\n**3. Zulässige Zahlen**\n\nFür x darf man alle rationalen Zahlen einsetzen, also auch negative Zahlen, Brüche und 0. Es wird nirgends durch x geteilt, und es gibt keine Sachsituation, die etwas ausschließt.",
+   "coach": [
+    "Alles richtig: $-\\tfrac12 x - 2$ stimmt, und deine Probe passt dazu.\n\n- **Umformen:** Du bist sicher mit dem negativen Faktor, dem Bruch und den mitgenommenen Vorzeichen umgegangen.\n- **Begründen:** Du hast die Rechengesetze benannt und erklärt, warum der Wert dadurch für jedes $x$ gleich bleibt. Die Probe mit $x = 2$ ist eine gute Kontrolle, der Beweis sind aber die Gesetze.\n- **Zulässige Zahlen:** Ohne Sachsituation sind es alle rationalen Zahlen, anders als beim Zaun.\n\nDamit ist **„Terme im Bereich rationaler Zahlen äquivalent umformen“** aus meiner Sicht gemeistert und gespeichert. 🎉\n\nAls Nächstes geht es um das Umformen mit Rechengesetzen, besonders mit dem Distributivgesetz. Wollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Terme mit Rechengesetzen und Distributivgesetz äquivalent umformen\n\nJetzt steht oft eine **Klammer mit einem Faktor davor** im Term, und du gibst zu jedem Schritt an, welches Gesetz ihn erlaubt.\n\n**Die Idee dahinter:** Zwei rechteckige Beete liegen nebeneinander. Beide sind $7\\,\\mathrm m$ lang, das eine ist $x$ Meter breit, das andere $y$ Meter. Du kannst die Flächen einzeln addieren oder beide als ein großes Rechteck sehen:\n\n$$7\\cdot(x+y) = 7x + 7y$$\n\nDas ist das **Distributivgesetz**: Der Faktor $7$ trifft *jeden* Summanden in der Klammer.\n\n**Deine Aufgabe:**\n\nKim legt aus Streichhölzern fünf gleiche Figuren mit je $2a+3$ Hölzern. Daneben liegt eine Reihe aus $4a$ Hölzern. Für die Anzahl aller Hölzer schreibt Kim:\n\n$$\\begin{aligned}5(2a+3)+4a &= 5\\cdot 2a+5\\cdot 3+4a\\\\ &= 10a+15+4a\\\\ &= 10a+4a+15\\\\ &= 14a+15\\\\ &= 29a\\end{aligned}$$\n\n1. Ein Schritt ist nicht erlaubt. Finde ihn und begründe, warum.\n2. Widerlege ihn mit einer Zahl.\n3. Nenne zu jedem erlaubten Schritt das Rechengesetz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Der falsche Schritt**\n\nDer letzte Schritt **14a + 15 = 29a** ist nicht erlaubt. 14a sind Vielfache von a, die 15 ist aber eine Zahl ohne a. Mit dem Distributivgesetz kann man nur zusammenfassen, wenn in beiden Summanden derselbe Faktor steckt. In 15 steckt kein a, also kann man a nicht ausklammern. Kim hat einfach 14 + 15 = 29 gerechnet und das a drangehängt.\n\n**2. Widerlegung mit einer Zahl**\n\nIch nehme a = 2:\n- 14·2 + 15 = 43\n- 29·2 = 58\n\n43 ≠ 58, also sind die Terme nicht äquivalent. a = 1 darf man dafür nicht nehmen, weil da zufällig beides 29 ergibt.\n\n**3. Gesetze bei den erlaubten Schritten**\n\n- 5(2a+3) + 4a = 5·2a + 5·3 + 4a: **Distributivgesetz**\n- = 10a + 15 + 4a: **Assoziativgesetz** der Multiplikation, 5·(2·a) = (5·2)·a, danach nur ausgerechnet\n- = 10a + 4a + 15: **Kommutativgesetz** der Addition\n- = 14a + 15: **Distributivgesetz** rückwärts, 10a + 4a = (10+4)·a\n\nRichtig ist also **14a + 15**. Probe mit a = 2: vorher 5·7 + 8 = 43, nachher 43 ✓",
+   "coach": [
+    "Alles richtig. Du hast den falschen Schritt gefunden, mit dem fehlenden Faktor $a$ begründet und mit $a = 2$ widerlegt. Auch alle Gesetze stimmen. Gut bemerkt, dass $a = 1$ den Fehler nicht zeigt.\n\nBisher hast du Kims Schritte geprüft. Jetzt formst du selbst um, mit zwei Klammern, die du auflösen musst:\n\n$$6(2x+5) - 4(x-3) - 2$$\n\n1. Vereinfache den Term Schritt für Schritt und nenne zu jedem Schritt das Gesetz.\n2. Schreibe dein Ergebnis anschließend als **Produkt**, also als Zahl mal Klammer."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vereinfachen**\n\n6(2x+5) − 4(x−3) − 2\n\n= 6·2x + 6·5 + (−4)·x + (−4)·(−3) − 2: **Distributivgesetz** (ich nehme −4 als Faktor mit Vorzeichen)\n\n= 12x + 30 − 4x + 12 − 2: **Assoziativgesetz** der Multiplikation bei 6·(2·x) = (6·2)·x, dann ausgerechnet\n\n= 12x − 4x + 30 + 12 − 2: **Kommutativgesetz** der Addition (die Vorzeichen wandern mit)\n\n= (12 − 4)·x + 40: **Distributivgesetz** rückwärts, die Zahlen mit dem **Assoziativgesetz** zusammengefasst\n\n= **8x + 40**\n\n**2. Als Produkt**\n\n8x + 40 = 8·x + 8·5 = **8·(x + 5)**: wieder das **Distributivgesetz** rückwärts (ausklammern)\n\n**Probe mit x = 1:**\n- am Anfang: 6·7 − 4·(−2) − 2 = 42 + 8 − 2 = 48\n- am Ende: 8·6 = 48 ✓",
+   "coach": [
+    "Alles richtig: $8x+40 = 8(x+5)$. Du hast den negativen Faktor $-4$ sauber auf beide Summanden angewendet, auch $(-4)\\cdot(-3) = +12$. Du hast jeden Schritt begründet, ausgeklammert und mit einer Probe kontrolliert.\n\nDamit ist **„Terme mit Rechengesetzen und Distributivgesetz äquivalent umformen“** aus meiner Sicht gemeistert und gespeichert. 🎉\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme das Thema „Algebraische Terme ausmultiplizieren“.\n\nIst es okay, mit der Karte weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "959cc50b-6c81-4fa1-800f-4804a707b1ee",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Heute hast du zwei Lernziele zum Umformen von Termen gemeistert, beide sind gespeichert. Stark gemacht!\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist gerade **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach kurz „fertig“, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "06194412-59dc-5768-96e0-71ca206b473c"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 72,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Algebraische Terme ausmultiplizieren\n\nEin Beispiel zum Einstieg: Du bestellst drei Pizzen zu je \\(x\\) Euro. Auf **jede** gibt es 2 € Rabatt, und du zahlst mit 60 €. Dein Rückgeld ist dann\n\n\\[60 - 3(x-2)\\]\n\n**Wie würdest du diesen Term ohne Klammer schreiben, und warum?** Eine erste Idee reicht, auch wenn du noch unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "06194412-59dc-5768-96e0-71ca206b473c"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: \\(60 - 3x + 6 = 66 - 3x\\). Die 3 gehört zu beiden Summanden in der Klammer, und das Minus davor dreht die Vorzeichen um. Man zahlt ja drei Pizzen zu je \\(x\\) Euro, bekommt aber 3 · 2 € = 6 € Rabatt zurück, deshalb ist das Rückgeld um 6 € größer als bei \\(60 - 3x\\).",
+   "coach": [
+    "Das stimmt, und deine Begründung passt: Die \\(-3\\) wirkt auf beide Summanden, deshalb wird aus \\(-2\\) ein \\(+6\\). Am Rabatt hast du auch gut erklärt, warum das Rückgeld größer wird.\n\nJetzt eine neue Aufgabe ohne Pizza-Geschichte:\n\n\\[7x - 3(4 - 2x) + 5\\]\n\n**Vereinfache den Term so weit wie möglich und überprüfe dein Ergebnis.** Schreib auch auf, wie du geprüft hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "\\(7x - 3(4 - 2x) + 5\\)\n\n1. Klammer ausmultiplizieren. Die \\(-3\\) wirkt auf beide Summanden: \\(-3 \\cdot 4 = -12\\) und \\(-3 \\cdot (-2x) = +6x\\).\n \\(= 7x - 12 + 6x + 5\\)\n2. Gleichartige Terme zusammenfassen: \\(7x + 6x = 13x\\) und \\(-12 + 5 = -7\\).\n \\(= 13x - 7\\)\n\n**Probe:** Ich setze in den Anfangsterm und in mein Ergebnis dieselbe Zahl ein.\n\n- \\(x = 2\\): vorher \\(14 - 3 \\cdot (4 - 4) + 5 = 14 - 0 + 5 = 19\\), nachher \\(26 - 7 = 19\\) ✓\n- \\(x = 1\\): vorher \\(7 - 3 \\cdot 2 + 5 = 6\\), nachher \\(13 - 7 = 6\\) ✓\n\nBeide Male kommt dasselbe heraus, also ist das Ergebnis \\(13x - 7\\).",
+   "coach": [
+    "Richtig: \\(13x - 7\\). ✓\n\nDu hast die \\(-3\\) auf beide Summanden angewendet, nur die gleichartigen Terme zusammengefasst und dein Ergebnis selbstständig durch Einsetzen geprüft. Nach meiner Einschätzung beherrschst du **„Algebraische Terme ausmultiplizieren“**, und das ist jetzt gespeichert.\n\nEin Tipp für künftige Proben: Bei \\(x = 2\\) wird die Klammer \\(4 - 2x\\) zu null. Eine Zahl wie \\(x = 3\\) testet die Klammer deutlicher mit.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach folgt **„Algebraische Terme faktorisieren“**. Wollen wir so weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach wieder „fertig“, dann geht es mit dem Faktorisieren los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 74,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Algebraische Terme faktorisieren\n\nJetzt gehst du den umgekehrten Weg: Aus einer Summe wird wieder ein Produkt mit Klammer.\n\nStell dir vor, auf dem Tisch liegen \\(x\\) volle Schachteln mit je 12 Streichhölzern und dazu 18 einzelne Hölzer, zusammen also\n\n\\[12x + 18\\]\n\nAus **allen** Hölzern sollen einzelne Sechsecke gelegt werden, jedes aus 6 Hölzern.\n\n**Geht das immer auf, egal wie viele Schachteln es sind? Wie könntest du den Term so umschreiben, dass man das sieht?** Eine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "06194412-59dc-5768-96e0-71ca206b473c"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: \\(12x + 18 = 6 \\cdot (2x + 3)\\), also geht es immer auf und man bekommt \\(2x + 3\\) Sechsecke, weil sowohl die 12 Hölzer jeder Schachtel als auch die 18 einzelnen durch 6 teilbar sind.",
+   "coach": [
+    "Richtig: \\(12x + 18 = 6(2x+3)\\). Du hast auch gut begründet, warum es immer aufgeht: In beiden Summanden steckt die 6, also erhält man stets \\(2x+3\\) Sechsecke.\n\nJetzt ein Term, der etwas mehr in sich hat:\n\n\\[14xy - 21x + 7x^2\\]\n\n**Klammere so viel wie möglich aus und prüfe dein Ergebnis durch Rückmultiplikation.** Schreib auch die Prüfung auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "\\(14xy - 21x + 7x^2\\)\n\n1. **Gemeinsamen Faktor suchen:** Die Zahlen 14, 21 und 7 sind alle durch 7 teilbar. Außerdem steckt in jedem Summanden ein \\(x\\). Das \\(y\\) kommt nur im ersten Summanden vor, also kann ich es nicht ausklammern. Der größte gemeinsame Faktor ist damit \\(7x\\).\n\n2. **Jeden Summanden durch \\(7x\\) teilen:**\n \\(14xy = 7x \\cdot 2y\\)\n \\(-21x = 7x \\cdot (-3)\\)\n \\(7x^2 = 7x \\cdot x\\)\n\n Also: \\(14xy - 21x + 7x^2 = 7x\\,(2y - 3 + x)\\)\n\n**Prüfung durch Rückmultiplikation:**\n\\(7x \\cdot 2y + 7x \\cdot (-3) + 7x \\cdot x = 14xy - 21x + 7x^2\\) ✓\n\nIn der Klammer haben \\(2y\\), \\(-3\\) und \\(x\\) keinen gemeinsamen Faktor mehr, deshalb ist so viel wie möglich ausgeklammert.",
+   "coach": [
+    "Das ist vollständig richtig: \\(7x(2y - 3 + x)\\). Du hast Zahl und Variable ausgeklammert, begründet, warum \\(y\\) nicht mit hinausdarf, und durch Rückmultiplikation geprüft. ✓\n\nEine Sache möchte ich noch sehen:\n\n\\[12a^2 - 8ab + 4a\\]\n\n**Klammere wieder so viel wie möglich aus und prüfe durch Rückmultiplikation.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 4
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "\\(12a^2 - 8ab + 4a\\)\n\n1. **Gemeinsamen Faktor suchen:** Die Zahlen 12, 8 und 4 sind alle durch 4 teilbar, und in jedem Summanden steckt ein \\(a\\). Das \\(b\\) kommt nur in einem Summanden vor. Der größte gemeinsame Faktor ist also \\(4a\\).\n\n2. **Jeden Summanden durch \\(4a\\) teilen:**\n \\(12a^2 = 4a \\cdot 3a\\)\n \\(-8ab = 4a \\cdot (-2b)\\)\n \\(4a = 4a \\cdot 1\\)\n\n Also: \\(12a^2 - 8ab + 4a = 4a\\,(3a - 2b + 1)\\)\n\n**Prüfung durch Rückmultiplikation:**\n\\(4a \\cdot 3a + 4a \\cdot (-2b) + 4a \\cdot 1 = 12a^2 - 8ab + 4a\\) ✓\n\nDie \\(1\\) in der Klammer darf nicht fehlen: Der letzte Summand ist genau der ausgeklammerte Faktor, und ohne die \\(1\\) würde beim Zurückmultiplizieren das \\(4a\\) verloren gehen.",
+   "coach": [
+    "Alles richtig: \\(4a(3a - 2b + 1)\\). ✓ Besonders gut ist deine Erklärung zur \\(1\\): Ohne sie ginge beim Zurückmultiplizieren das \\(4a\\) verloren.\n\nDu hast Zahlen und Variablen als gemeinsame Faktoren erkannt, ausgeklammert und jedes Mal durch Rückmultiplikation geprüft. Nach meiner Einschätzung beherrschst du **„Algebraische Terme faktorisieren“**, und das ist gespeichert.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Platten für den Schulgarten“** (12 Punkte). Sie läuft wie eine kleine Klassenarbeit: Du bearbeitest alle Teile selbstständig, ohne Hinweise, und gibst einmal ab.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Platten für den Schulgarten\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab. Stichworte genügen, du kannst alles als Text abgeben.\n\n---\n\nIm Schulgarten entstehen Wege aus gleich großen quadratischen Platten. Beim ersten Weg liegen in jeder Reihe links \\(x\\) graue und rechts \\(5\\) rote Platten. Wie groß \\(x\\) wird, ist noch offen.\n\n**A.** Der erste Weg bekommt \\(6\\) Reihen, also braucht man \\(6(x+5)\\) Platten. Elif schreibt dafür \\(11x\\). Sie setzt \\(x=6\\) ein, und beide Terme ergeben \\(66\\). „Damit ist bewiesen, dass sie gleichwertig sind“, sagt sie. Sind die beiden Terme gleichwertig? Belege deine Antwort. Gib dann einen richtigen Term ohne Klammer an.\n\n**B.** Im Lager liegen \\(9\\) Stapel mit je \\(s\\) Platten und \\(8\\) einzelne Platten. Eine Treppe hat \\(4\\) Stufen, und jede Stufe braucht \\(s-3\\) Platten. Übrig bleiben \\(8+9s-4(s-3)\\) Platten. Schreibe diesen Term ohne Klammer und so kurz wie möglich. Prüfe dein Ergebnis mit einer Zahl.\n\n**C.** Zwei Leute zählen die Platten einer Terrasse verschieden. Mia schreibt \\(2(3a+5)+4a\\), Paul schreibt \\(5(2a+2)\\). Zeige mit Rechengesetzen, dass beide für jede Zahl \\(a\\) dasselbe Ergebnis bekommen. Nenne zu jedem Schritt das Gesetz.\n\n**D.** In jeder Reihe des zweiten Weges liegen \\(4b\\) graue Platten und eine feste Anzahl roter Platten. Zusammen sind es \\(28b+70\\) Platten, egal wie groß \\(b\\) ist. Wie viele Reihen hat der Weg, und wie viele rote Platten liegen in jeder Reihe? Schreibe dazu die Gesamtzahl als Produkt und mache die Probe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe „Platten für den Schulgarten“**\n\n**A.** Nein, die Terme \\(6(x+5)\\) und \\(11x\\) sind **nicht** gleichwertig.\n\n- Gegenbeispiel \\(x=1\\): \\(6 \\cdot (1+5) = 36\\), aber \\(11 \\cdot 1 = 11\\).\n- Gleichwertig heißt, dass für **jede** Zahl dasselbe herauskommt. Dass es bei \\(x=6\\) passt (beide 66), beweist das nicht, denn das ist nur eine einzelne Zahl. Ein Gegenbeispiel reicht dagegen zum Widerlegen.\n- Richtiger Term ohne Klammer: \\(6(x+5) = 6x+30\\)\n\n**B.**\n\\(8+9s-4(s-3)\\)\n\\(= 8+9s-4s+12\\) (die \\(-4\\) wirkt auf \\(s\\) und auf \\(-3\\))\n\\(= 5s+20\\)\n\nProbe mit \\(s=10\\):\n- vorher: \\(8+90-4 \\cdot 7 = 98-28 = 70\\)\n- nachher: \\(50+20 = 70\\) ✓\n\n**C.** Mias Term:\n\\(2(3a+5)+4a\\)\n\\(= 2 \\cdot (3a) + 2 \\cdot 5 + 4a\\) (Distributivgesetz)\n\\(= (2 \\cdot 3)a + 10 + 4a = 6a+10+4a\\) (Assoziativgesetz der Multiplikation)\n\\(= 6a+4a+10\\) (Kommutativgesetz der Addition)\n\\(= (6+4)a+10 = 10a+10\\) (Distributivgesetz)\n\nPauls Term:\n\\(5(2a+2)\\)\n\\(= 5 \\cdot (2a) + 5 \\cdot 2\\) (Distributivgesetz)\n\\(= (5 \\cdot 2)a + 10 = 10a+10\\) (Assoziativgesetz der Multiplikation)\n\nBeide Terme lassen sich zu \\(10a+10\\) umformen. Die Gesetze gelten für alle Zahlen, also liefern Mia und Paul für jedes \\(a\\) dasselbe Ergebnis.\n\n**D.** Gesamtzahl = Anzahl der Reihen · Platten pro Reihe. Pro Reihe sind es \\(4b\\) graue und \\(r\\) rote Platten, bei \\(n\\) Reihen also \\(n(4b+r) = 4n \\cdot b + n \\cdot r\\).\n\nDas soll für jedes \\(b\\) gleich \\(28b+70\\) sein:\n- Anteil mit \\(b\\): \\(4n = 28\\), also \\(n=7\\)\n- Anteil ohne \\(b\\): \\(7r = 70\\), also \\(r=10\\)\n\nAls Produkt: \\(28b+70 = 7(4b+10)\\)\n\nEs sind also **7 Reihen** mit je **10 roten Platten**.\n\n(Man könnte auch \\(14(2b+5)\\) ausklammern, aber dann stünden in der Klammer nur \\(2b\\) statt \\(4b\\) graue Platten. Das passt nicht zum Weg.)\n\nProbe: \\(7(4b+10) = 28b+70\\) ✓, und mit \\(b=1\\): 7 Reihen · 14 Platten = 98 und \\(28+70=98\\) ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** 🎉 Die Prüfung **„Platten für den Schulgarten“** ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3 / 3 | Mit \\(x=1\\) (36 gegen 11) hast du die Gleichwertigkeit widerlegt und erklärt, warum die passende Zahl 6 nichts beweist. \\(6x+30\\) stimmt. |\n| **B** | 3 / 3 | Die \\(-4\\) hast du richtig auf beide Summanden angewendet, \\(5s+20\\) stimmt, und die Probe mit \\(s=10\\) passt. |\n| **C** | 3 / 3 | Beide Terme hast du zu \\(10a+10\\) umgeformt, die Gesetze genannt und daraus auf jede Zahl \\(a\\) geschlossen. |\n| **D** | 3 / 3 | \\(7(4b+10)\\), also 7 Reihen mit je 10 roten Platten, samt Probe. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt damit im Wesentlichen überein. In A lässt sich auch ohne Zahlen argumentieren: Die 6 trifft auch die 5, also gibt es immer 30 rote Platten, egal wie groß \\(x\\) ist. In D war besonders gut, dass du erklärt hast, warum \\(14(2b+5)\\) zwar richtig ausgeklammert ist, aber nicht zum Weg passt.\n\nAls Nächstes kommt das Thema **„Verschiebungen zeichnen und verketten“**. Dafür brauchst du am besten Kästchenpapier und ein Lineal. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+      "expectedStateVersion": 76,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b15036d1-e03e-5c7d-bf4f-cc8437d6af2e",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 9.6
+   }
+  }
+ ]
+}

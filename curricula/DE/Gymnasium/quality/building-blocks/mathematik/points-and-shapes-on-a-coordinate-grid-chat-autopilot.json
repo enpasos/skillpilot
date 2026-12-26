@@ -1,0 +1,912 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "bdf30f07-234f-55ac-b98f-c4cbb992bde6",
+ "label": "points-and-shapes-on-a-coordinate-grid",
+ "title": "Punkte und Figuren im Koordinatensystem",
+ "taskId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+ "contentSha256": "sha256:a2e28caad4997924f35a32ac8d1adb333ab20fd89a5fd53980469ac272b2939c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 185,
+   "firstGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+   "chosenBy": "backend",
+   "startedInTurn": 184
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+     "completed": true,
+     "turn": 186,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+     "completed": true,
+     "turn": 190,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 187,
+   "conversation": 25,
+   "stoppedAtGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 188,
+   "newLearningSession": true,
+   "resumedAtGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2350a1255c886c15059292e3fffe53577303b294b827634107b5dd188f6b7f5f",
+    "rubricRevision": "sha256:86465fa7b3a950cc4f5b4ee8044176c126fc5a8b7936afe82133ed29591c9003",
+    "fingerprint": "sha256:de55c14d879038f786d18f0b203a756cd0d6ed335fc1637c82e315b6061e5f40",
+    "passedAt": "2026-12-25T23:10:32.141326Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 192,
+   "taskCoverage": 1,
+   "handedInTurn": 193,
+   "evaluatedInTurn": 193,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 193,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 193,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2350a1255c886c15059292e3fffe53577303b294b827634107b5dd188f6b7f5f",
+    "rubricRevision": "sha256:86465fa7b3a950cc4f5b4ee8044176c126fc5a8b7936afe82133ed29591c9003",
+    "fingerprint": "sha256:de55c14d879038f786d18f0b203a756cd0d6ed335fc1637c82e315b6061e5f40",
+    "passedAt": "2026-12-25T23:10:32.141326Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2331caf2-ccb2-5492-9fc6-48763b848bae",
+   "toTitle": "Winkel messen, zeichnen und benennen",
+   "to": {
+    "block": "measuring-angles-and-drawing-straight-lines",
+    "unitId": "1d35deb2-c74f-5fda-8cc3-6bf6c9d68429"
+   },
+   "turn": 193,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 184,
+   "goalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 186,
+   "goalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 192,
+   "goalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 193,
+   "goalId": "2331caf2-ccb2-5492-9fc6-48763b848bae",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:08:40.407Z",
+   "endedAt": "2026-12-25T23:09:09.183Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T23:09:09.698Z",
+   "endedAt": "2026-12-25T23:10:36.564Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "25593605-5e13-55cc-9a05-8f3d737e15e9": "Punkte, Strecken und Geraden im Koordinatensystem darstellen",
+  "121e3fdf-54d2-4d46-bc2d-f6e725f10f41": "Figuren im Koordinatensystem darstellen und Koordinatendarstellungen geometrischen Situationen zuordnen",
+  "48f5666b-530f-5f7f-bc67-5337b127c0c3": "Ein Fliesenbild für die Halle",
+  "2331caf2-ccb2-5492-9fc6-48763b848bae": "Winkel messen, zeichnen und benennen",
+  "820891a5-cd72-5e0c-bbf7-31d419972c75": "Honig mit der Post",
+  "28d098ab-f33f-5baf-8261-f1c0c0f711fa": "Voraussetzung und Folgerung in Wenn-Dann-Aussagen unterscheiden",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.5002,
+  "learnerUsd": 0.072,
+  "totalUsd": 0.5722
+ },
+ "startedAt": "2026-12-25T23:08:40.407Z",
+ "finishedAt": "2026-12-25T23:10:36.564Z",
+ "transcript": [
+  {
+   "index": 184,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wie viele Gläser?**\n- Umrechnen: 10 kg = 10 000 g, Karton: 1 kg 40 g = 1 040 g\n- Platz für Gläser: 10 000 g − 1 040 g = 8 960 g\n- 8 960 g : 800 g = 11 Rest 160 g\n\nEs dürfen **höchstens 11 Gläser** hinein.\n\nProbe: 11 · 800 g + 1 040 g = 9 840 g = 9 kg 840 g, das ist unter 10 kg. Mit 12 Gläsern wären es 10 640 g, also zu schwer.\n\n**B. Nuris Anzeige**\n- Prüfung 1 (Abschätzung): 218 liegt zwischen 200 und 220. 200 · 800 g = 160 000 g und 220 · 800 g = 176 000 g. 224 800 liegt nicht dazwischen.\n- Prüfung 2 (anders zerlegt): 200 · 800 g + 18 · 800 g = 160 000 g + 14 400 g = 174 400 g\n\nDie Anzeige ist **falsch**. Vermutlich hat Nuri 281 statt 218 getippt (Zahlendreher), denn 281 · 800 = 224 800.\n\nRichtig sind **174 400 g = 174,4 kg** (174 kg 400 g).\n\n**C. Levkes Klebestreifen**\n- 26 m sind 2 600 cm und nicht 260 cm.\n- 1 m 30 cm = 130 cm hat sie richtig.\n- Länge : Länge ergibt eine **Anzahl** ohne Einheit, also kann nicht „2 cm“ herauskommen. Auch 260 : 130 = 2 gehört nur zu ihrer falschen Umrechnung.\n\nRichtig: 2 600 cm : 130 cm = 20. Eine Rolle reicht für **20 Pakete**.\n\nProbe: 20 · 1,30 m = 26 m\n\n**D. Der Plan am Freitag**\n\nDie 360 sind **360 Minuten** Packzeit für alle 24 Pakete, also 6 Stunden.\n\nAntwort an die Gruppe: „Nacheinander wären wir erst um 15:00 Uhr fertig, das Postauto kommt aber schon um 13:00 Uhr, der Plan klappt also nicht. Ich schlage vor, dass zwei Teams gleichzeitig packen, jedes 12 Pakete. Wenn jedes Team auch 15 Minuten pro Paket braucht, sind wir nach 180 Minuten um 12:00 Uhr fertig.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Honig mit der Post“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Gläser | 3 / 3 | Du hast alles in Gramm umgerechnet, zuerst den Karton abgezogen und 11 Gläser erhalten. Deine Probe zeigt auch, dass 12 Gläser zu schwer wären. |\n| **B** Nuris Anzeige | 3 / 3 | Abschätzung und zweiter Rechenweg widerlegen die Anzeige, und 174 400 g stimmt. |\n| **C** Klebestreifen | 3 / 3 | Du hast beide Fehler gefunden, die falsche Umrechnung und die Länge statt einer Anzahl, und richtig mit 20 Paketen geantwortet. |\n| **D** Packtag | 3 / 3 | Du hast 360 als Minuten (6 Stunden) gedeutet, in drei Sätzen geantwortet und einen Plan vorgeschlagen, der klappt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In A verglich sie 11 und 12 Gläser direkt, du hast mit Rest geteilt. Beides ist richtig. Deine Erklärung in B mit dem Zahlendreher (281 statt 218) geht sogar weiter, denn die Musterlösung vermutet nur, dass Nuri sich vertippt hat.\n\nAls Nächstes käme **„Punkte, Strecken und Geraden im Koordinatensystem darstellen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+      "expectedStateVersion": 90,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Punkte, Strecken und Geraden im Koordinatensystem darstellen\n\nEs geht darum, Orte mit zwei Zahlen genau festzulegen und zu verstehen, worin sich eine Strecke und eine Gerade unterscheiden. Falls du daran schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel.\n\nSonst probier direkt diese Aufgabe:\n\n**Wo endet der Strich?**\n\nEin kleiner Wagen fährt an einem Maßband entlang. Auf einem Blatt ist Platz für acht Kästchen nach rechts und vier nach oben.\n\n1. Zeichne ein Koordinatensystem für Zeiten von 0 bis 8 Sekunden und Positionen von 0 bis 40 Zentimetern.\n2. Trage die Messpunkte $A(2\\mid30)$ und $B(4\\mid30)$ ein. Die erste Zahl ist jeweils die Zeit.\n3. Zeichne die Strecke AB und beschreibe, was du für die Gerade durch A und B ändern würdest.\n4. Kannst du allein aus den beiden Messpunkten sagen, wo der Wagen nach 6 Sekunden war? Begründe.\n\nAm besten zeichnest du auf Kästchenpapier und schickst mir ein Foto, zusammen mit deinen Antworten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28d098ab-f33f-5baf-8261-f1c0c0f711fa"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto habe ich nicht, deshalb beschreibe ich meine Zeichnung.\n\n1. Die Achse nach rechts ist die Zeit in s von 0 bis 8, mit 1 Kästchen = 1 s. Die Achse nach oben ist die Position in cm von 0 bis 40, mit 1 Kästchen = 10 cm.\n2. Für A gehe ich vom Ursprung 2 Kästchen nach rechts und 3 nach oben. Für B gehe ich 4 Kästchen nach rechts und 3 nach oben.\n3. Die Strecke AB ist ein waagerechter Strich von A nach B, 2 Kästchen lang. Sie hört bei A und B auf. Für die Gerade würde ich den Strich über beide Punkte hinaus bis zum Blattrand verlängern, links bis (0|30) und rechts bis (8|30). Eigentlich geht eine Gerade in beide Richtungen endlos weiter, gezeichnet ist also nur ein Stück davon.\n4. Nein. Die Messpunkte sagen nur, dass der Wagen nach 2 s und nach 4 s bei 30 cm war. Was danach passiert ist, wurde nicht gemessen. Er könnte weitergefahren oder zurückgefahren sein. Auf der Geraden läge zwar (6|30), aber das stimmt nur, wenn man annimmt, dass er dort stehen bleibt. Auch zwischen 2 s und 4 s könnte er sich bewegt haben und wieder zurückgekommen sein.",
+   "coach": [
+    "Sehr gut gelöst! **„Punkte, Strecken und Geraden im Koordinatensystem darstellen“ hast du gemeistert, und das ist gespeichert.**\n\n- **Achsen und Punkte:** Beschriftung und Maßstab passen, und A(2|30) und B(4|30) liegen richtig.\n- **Strecke und Gerade:** Du hast klar erklärt, dass die Strecke bei A und B endet, die Gerade aber in beide Richtungen endlos weitergeht und du nur ein Stück davon zeichnen kannst.\n- **Wagen nach 6 Sekunden:** Das war besonders stark. Du hast zwischen dem Punkt auf der Geraden und einer tatsächlichen Messung unterschieden und auch an Bewegungen zwischen 2 s und 4 s gedacht.\n\nAls Nächstes kommen Figuren im Koordinatensystem, auch links vom Ursprung und darunter. Wollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein gemeistertes Lernziel ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Feiertage noch und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Figuren im Koordinatensystem darstellen und Koordinatendarstellungen geometrischen Situationen zuordnen\n\nStell dir den Plan einer Minigolfanlage vor. Das Kassenhaus ist der **Ursprung (0 | 0)**, und eine Einheit ist ein Meter. Manche Bahnen liegen links vom Kassenhaus oder darunter, deshalb gehen beide Achsen auch ins Negative. So entstehen vier Felder, die **Quadranten**: I rechts oben, II links oben, III links unten und IV rechts unten.\n\n**Deine erste Idee:** Das Loch einer Bahn liegt 2 Meter **links** vom Kassenhaus und 1 Meter **darüber**.\n\n1. Welche Koordinaten hat das Loch?\n2. In welchem Quadranten liegt es, und woran erkennst du das?\n\nWenn das noch neu für dich ist oder du unsicher bist, sag einfach „Erklär mir das“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2331caf2-ccb2-5492-9fc6-48763b848bae"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das Loch liegt bei (−2 | 1): 2 nach links heißt x = −2, und 1 nach oben heißt y = 1. Das ist Quadrant II, weil x negativ und y positiv ist, also links oben.",
+   "coach": [
+    "Genau richtig: (−2 | 1) liegt in Quadrant II, und du hast beides sauber begründet. Auch die Reihenfolge stimmt: zuerst links/rechts (x), dann unten/oben (y).\n\nJetzt kommt eine ganze Figur dran. **Das Beet am Wasserhahn:**\n\nIn einem Garten ist der Wasserhahn der Ursprung. Eine Einheit ist ein Meter. Ein Beet hat die Ecken A(−5 | −3), B(1 | −4), C(2 | 2) und D(−4 | 3).\n\n1. **Zeichne** das Beet in ein Koordinatensystem (beide Achsen etwa von −6 bis 4).\n2. In welchem Quadranten liegt jede der vier Ecken?\n3. Ein Sprenger steht 4 Meter links vom Hahn und 1 Meter darunter. Welche Koordinaten hat er? Steht er im Beet?\n4. Auf einem Handy zeichnet ein Geometrieprogramm statt des Beets zwei Dreiecke, die sich nur in einem Punkt berühren. Alle vier Ecken sind richtig eingetippt. Was ist passiert?\n\nSchick mir am besten ein Foto deiner Zeichnung und schreib die Antworten dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich kann kein Foto schicken, deshalb beschreibe ich meine Zeichnung.\n\n**1. Zeichnung:** Auf Kästchenpapier habe ich beide Achsen von −6 bis 4 gezeichnet, 1 Einheit = 1 cm. Dann habe ich die Punkte eingetragen:\n- A: 5 nach links, 3 nach unten\n- B: 1 nach rechts, 4 nach unten\n- C: 2 nach rechts, 2 nach oben\n- D: 4 nach links, 3 nach oben\n\nDanach habe ich A–B–C–D–A mit dem Lineal verbunden. Es entsteht ein Viereck, das fast wie ein leicht gekipptes Quadrat aussieht.\n\n**2. Quadranten:**\n- A(−5 | −3): III (x negativ, y negativ)\n- B(1 | −4): IV (x positiv, y negativ)\n- C(2 | 2): I (beide positiv)\n- D(−4 | 3): II (x negativ, y positiv)\n\n**3. Sprenger:** 4 nach links und 1 nach unten ergibt S(−4 | −1). In meiner Zeichnung liegt er im Beet, knapp rechts von der linken Seite AD. Zur Kontrolle: Auf der Höhe y = −1 liegt die linke Seite bei etwa x = −4,7 und die rechte bei x = 1,5. −4 liegt dazwischen.\n\n**4. Handy:** Ich glaube, die Ecken wurden in der falschen Reihenfolge verbunden, zum Beispiel A–B–D–C–A. Dann sind BD und CA Seiten, obwohl sie eigentlich die Diagonalen sind. Die beiden kreuzen sich, und so entstehen zwei Dreiecke, die sich nur in diesem Kreuzungspunkt berühren. Die Punkte selbst stimmen, man muss das Vieleck nur in der Reihenfolge A, B, C, D anklicken.",
+   "coach": [
+    "Alles richtig, sehr gut gemacht. **Das Lernziel „Figuren im Koordinatensystem darstellen …“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Zeichnung und Quadranten:** Alle vier Ecken sind nach deiner Beschreibung richtig eingetragen und zugeordnet.\n- **Sprenger:** S(−4 | −1) liegt im Beet. Stark, dass du nicht nur geschaut, sondern mit den Seitenrändern bei y = −1 nachgeprüft hast.\n- **Handy:** Die falsche Reihenfolge ist die Erklärung. Bei A–B–D–C–A werden die Diagonalen zu Seiten, kreuzen sich und bilden zwei Dreiecke.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig, danach kann es mit einem neuen Thema weitergehen. Wollen wir mit der Karte weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "121e3fdf-54d2-4d46-bc2d-f6e725f10f41",
+      "savedMastery": 1,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "48f5666b-530f-5f7f-bc67-5337b127c0c3"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie im Kartenfenster: erst selbst antworten, dann aufdecken und bewerten.\n\nSag mir danach einfach Bescheid, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 93,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Karte geübt und bewertet, es kann mit dem nächsten Thema weitergehen.",
+   "coach": [
+    "Ich habe das nächste Lernziel gestartet, hier kommt die Aufgabe.\n\nDein aktives Lernziel: Ein Fliesenbild für die Halle\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite sie allein und gib alles auf einmal ab. Rückmeldung gibt es erst nach deiner vollständigen Abgabe.\n\n---\n\nFür eine Halle wird ein Bild aus Fliesen geplant. Die Mitte der Halle ist der Ursprung (0 | 0). Alle Koordinaten sind in Zentimetern angegeben. Stichworte genügen überall.\n\n**A.** Ein blaues Viereck hat die Ecken A(−50 | −10), B(10 | −30), C(30 | 30) und D(−40 | 70). Zeichne es am besten auf Kästchenpapier und nenne deine Skala. Die Strecken AC und BD kreuzen sich in einem Punkt. Welche Koordinaten hat er, und in welcher Richtung liegt er von der Mitte aus?\n\n**B.** Ein rotes Rechteck hat eine Ecke bei (40 | 20). Seine Seiten verlaufen in Richtung der Achsen. Die y-Achse teilt es in zwei gleiche Hälften. Von der x-Achse aus reicht es doppelt so weit nach unten wie nach oben. Wo liegen die drei anderen Ecken? Erkläre kurz, wie du sie gefunden hast.\n\n**C.** Naim gibt ein Dreieck in ein Geometrieprogramm ein. Eine Ecke soll 40 cm links von der Mitte und 30 cm darüber liegen. Naim tippt (30 | −40). Das Dreieck sieht falsch aus, und Naim sagt: „Das Programm hat einen Fehler.“ Was sagst du dazu, und was muss Naim eintippen? Nenne auch eine Kontrolle, die schon vor dem Eintippen hilft.\n\n**D.** Eine Reihe gelber Fliesen liegt genau auf der Strecke von P(−60 | 40) nach Q(0 | 10). Lampen dürfen nur auf der Geraden durch P und Q stehen. Prüfe die Punkte R(40 | −10) und S(40 | 0). An welchem der beiden Punkte darf eine Lampe stehen? Liegt dort auch eine gelbe Fliese? Begründe beide Antworten kurz.\n\n---\n\nDu kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "48f5666b-530f-5f7f-bc67-5337b127c0c3"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "48f5666b-530f-5f7f-bc67-5337b127c0c3"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2331caf2-ccb2-5492-9fc6-48763b848bae"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Viereck**\n\nSkala: 1 Kästchen auf dem Papier sind 10 cm in der Halle. Ich habe die x-Achse von −60 bis 50 und die y-Achse von −50 bis 80 gezeichnet, A, B, C, D eingetragen, reihum verbunden und dann AC und BD gezogen.\n\n**Kreuzungspunkt: (−10 | 10)**, von der Mitte aus nach **links oben** (Quadrant II), 10 cm nach links und 10 cm nach oben.\n\nKontrolle:\n- Auf AC geht es immer 20 nach rechts und 10 nach oben: (−50 | −10), (−30 | 0), **(−10 | 10)**, (10 | 20), (30 | 30).\n- Auf BD geht es immer 10 nach links und 20 nach oben: (10 | −30), (0 | −10), **(−10 | 10)**, …, (−40 | 70).\n\n**B. Rotes Rechteck**\n\nDie drei anderen Ecken sind **(−40 | 20), (−40 | −40) und (40 | −40)**.\n\n- Die y-Achse halbiert das Rechteck: Rechts reicht es 40 weit, also auch links 40. Damit ist x = −40.\n- (40 | 20) liegt über der x-Achse, also reicht das Rechteck 20 nach oben. Nach unten ist es doppelt so weit, also 40. Damit ist y = −40.\n\nKontrolle: Das Rechteck ist 80 cm breit und 60 cm hoch.\n\n**C. Naims Dreieck**\n\nDas Programm hat keinen Fehler, Naim hat falsch eingetippt. Er muss **(−40 | 30)** eingeben.\n\n- Zuerst kommt x (links/rechts): 40 nach links ist −40.\n- Dann kommt y (unten/oben): 30 darüber ist +30.\n\nEr hat die Zahlen vertauscht. Sein Punkt (30 | −40) liegt 30 cm rechts und 40 cm unter der Mitte.\n\nKontrolle vorher: erst den Quadranten überlegen. „Links oben“ ist Quadrant II, also muss x negativ und y positiv sein.\n\n**D. Gelbe Fliesen und Lampen**\n\nVon P(−60 | 40) nach Q(0 | 10) geht es 60 nach rechts und 30 nach unten, also immer 20 nach rechts und 10 nach unten. Von Q aus weiter: (20 | 0), (40 | −10).\n\n- **R(40 | −10)** liegt auf der Geraden, dort **darf** eine Lampe stehen.\n- **S(40 | 0)** liegt nicht auf der Geraden, weil sie bei x = 40 die Höhe −10 hat. S ist 10 cm darüber, dort darf keine Lampe stehen.\n- **Bei R liegt keine gelbe Fliese.** Die Fliesen liegen nur auf der Strecke von P bis Q, also für x von −60 bis 0. R hat x = 40 und liegt hinter Q. Die Gerade geht dort weiter, die Strecke nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Ein Fliesenbild für die Halle“ ist nach meiner Einschätzung geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Viereck | 3 / 3 | Kreuzungspunkt (−10 \\| 10), passende Skala, Lage „links oben“. Deine Kontrolle mit gleichen Schritten auf beiden Strecken belegt den Punkt sauber. |\n| **B** Rechteck | 3 / 3 | Alle drei Ecken stimmen, und du hast sowohl die Halbierung als auch „doppelt so weit nach unten“ erklärt. |\n| **C** Naims Dreieck | 3 / 3 | Der Fehler liegt in der Eingabe, richtig ist (−40 \\| 30). Der Quadranten-Check vorher ist eine gute Kontrolle. |\n| **D** Fliesen und Lampen | 3 / 3 | Lampe nur bei R, keine Fliese dort. Du unterscheidest klar zwischen der **Geraden**, die weiterläuft, und der **Strecke**, die bei Q endet. |\n\nDeine Lösungen stimmen in allen Teilen mit der Musterlösung überein. Sie zeigt in D denselben Weg: von Q in gleichen Schritten über (20 | 0) zu R(40 | −10).\n\nAls Nächstes käme **„Winkel messen, zeichnen und benennen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+      "expectedStateVersion": 95,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "48f5666b-530f-5f7f-bc67-5337b127c0c3",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2331caf2-ccb2-5492-9fc6-48763b848bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2331caf2-ccb2-5492-9fc6-48763b848bae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 11.5
+   }
+  }
+ ]
+}

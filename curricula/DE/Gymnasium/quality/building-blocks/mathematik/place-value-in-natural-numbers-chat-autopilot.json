@@ -1,0 +1,1447 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b6ab915b-f4eb-5986-9b1e-41062c355471",
+ "label": "place-value-in-natural-numbers",
+ "title": "Natürliche Zahlen im Stellenwertsystem",
+ "taskId": "51709e90-3484-5725-8422-05ec68098250",
+ "contentSha256": "sha256:027c94a29de42827b23724d07ea960c8a8d5669b314382b8bf392a40c4a1e6dc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+     "completed": true,
+     "turn": 7,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cf474eab-1379-4877-907e-58b0892ce734",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+     "completed": true,
+     "turn": 16,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+     "completed": true,
+     "turn": 20,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 8,
+   "conversation": 1,
+   "stoppedAtGoalId": "cf474eab-1379-4877-907e-58b0892ce734",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 9,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cf474eab-1379-4877-907e-58b0892ce734",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "51709e90-3484-5725-8422-05ec68098250",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:419ab0800171d52b026f46afb1d4c6764a3595feb9de0e5cc9ab7fab09e96589",
+    "rubricRevision": "sha256:fd4a3339a6f1513cfc53a392c1b182b5a5abf04d90b1b3b3d71c5dac594296b7",
+    "fingerprint": "sha256:60132a3211c2407b08ba6e716a94a583f400b6c2779adaa57913e259d462f004",
+    "passedAt": "2026-12-25T22:38:03.714227Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:419ab0800171d52b026f46afb1d4c6764a3595feb9de0e5cc9ab7fab09e96589",
+    "rubricRevision": "sha256:fd4a3339a6f1513cfc53a392c1b182b5a5abf04d90b1b3b3d71c5dac594296b7",
+    "fingerprint": "sha256:60132a3211c2407b08ba6e716a94a583f400b6c2779adaa57913e259d462f004",
+    "passedAt": "2026-12-25T22:38:03.714227Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "49507f95-d079-5113-8aac-1a08299473a3",
+   "toTitle": "Natürliche Zahlen darstellen, am Zahlenstrahl verorten und ordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 22,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "cf474eab-1379-4877-907e-58b0892ce734",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "51709e90-3484-5725-8422-05ec68098250",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "49507f95-d079-5113-8aac-1a08299473a3",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:34:26.434Z",
+   "endedAt": "2026-12-25T22:35:42.069Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:35:42.584Z",
+   "endedAt": "2026-12-25T22:38:08.789Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "624764d6-becd-5f9b-ada3-0d4f9d143073": "Dezimalsystem als Stellenwertsystem erklären und vergleichen",
+  "50b9426f-ebec-526d-8b9d-e61d9707a46e": "Annahmen und Begriffe klären",
+  "4a53a441-3c2a-53aa-8a1a-e08a6898e826": "Begriffe präzise verwenden",
+  "cf474eab-1379-4877-907e-58b0892ce734": "Natürliche Zahlen darstellen und am Zahlenstrahl verorten",
+  "9ef6c4fa-b97a-5d7a-86c1-96690f02d916": "Natürliche Zahlen ordnen und vergleichen",
+  "fe07241a-b779-5f35-a82d-7aa51ae74f42": "Natürliche Zahlen runden",
+  "1a25ef44-f310-4c23-9ba8-44baec60d3b0": "Unbegrenztheit der natürlichen Zahlen mit dem Nachfolgerprinzip begründen",
+  "51709e90-3484-5725-8422-05ec68098250": "Zahlen von früher und heute",
+  "49507f95-d079-5113-8aac-1a08299473a3": "Natürliche Zahlen darstellen, am Zahlenstrahl verorten und ordnen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "a288231e-e4bb-5c65-b018-b79a51ca87d8": "Gegebenes und Gesuchtes bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.7655,
+  "learnerUsd": 0.1346,
+  "totalUsd": 0.9001
+ },
+ "startedAt": "2026-12-25T22:34:26.434Z",
+ "finishedAt": "2026-12-25T22:38:08.789Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dezimalsystem als Stellenwertsystem erklären und vergleichen\n\nStell dir vor, du packst Wertmarken für das Schulfest: **10 Marken** kommen in eine Tüte, **10 Tüten** in eine Schachtel und **10 Schachteln** in eine Kiste.\n\nDu hast **4 074 Marken** und packst so weit wie möglich in die größeren Behälter.\n\n1. Wie viele Kisten, Schachteln, Tüten und einzelne Marken bekommst du?\n2. In 4 074 kommt die Ziffer 4 zweimal vor. Ist sie beide Male gleich viel wert? Warum?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "50b9426f-ebec-526d-8b9d-e61d9707a46e"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **4 Kisten, 0 Schachteln, 7 Tüten und 4 einzelne Marken.**\nIn eine Kiste passen 10 · 10 · 10 = 1000 Marken, in eine Schachtel 100 und in eine Tüte 10.\n4074 : 1000 = 4 Rest 74. Für eine Schachtel reichen 74 Marken nicht. 74 : 10 = 7 Rest 4.\nProbe: 4 · 1000 + 0 · 100 + 7 · 10 + 4 = 4074 ✓\n\n2. Nein, die beiden 4en sind nicht gleich viel wert. Die vordere steht an der Tausenderstelle und bedeutet 4000 (4 Kisten), die hintere steht an der Einerstelle und bedeutet nur 4 (4 einzelne Marken). Der Wert hängt also davon ab, an welcher Stelle die Ziffer steht. Die 0 braucht man, damit die vordere 4 auf der Tausenderstelle bleibt, sonst stünde da 474.",
+   "coach": [
+    "Alles richtig, und sehr klar begründet. Du hast die Zahl in ihre Stellenwerte zerlegt und erklärt, warum die 0 nicht fehlen darf.\n\nJetzt fehlt noch der Vergleich mit einem anderen Zahlensystem:\n\n**Die Jahreszahl am alten Bahnhof**\n\nAm alten Bahnhof steht das Baujahr in römischen Zeichen: **MDCCCLXXXI**. Dabei ist M = 1 000, D = 500, C = 100, L = 50, X = 10 und I = 1. Hier darfst du einfach alle Werte addieren.\n\n1. Schreibe das Baujahr in unserem Dezimalsystem und zerlege die Zahl in ihre Stellenwerte.\n2. In deiner Zahl kommen gleiche Ziffern vor. Vergleiche: Was sind zwei gleiche römische Zeichen wert, und was sind zwei gleiche Ziffern bei dir wert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Baujahr**\n\nM + D + CCC + L + XXX + I = 1000 + 500 + 300 + 50 + 30 + 1 = **1881**\n\nStellenwerte: 1881 = 1 · 1000 + 8 · 100 + 8 · 10 + 1 · 1, also 1 Tausender, 8 Hunderter, 8 Zehner und 1 Einer.\nProbe: 1000 + 800 + 80 + 1 = 1881 ✓\n\n**2. Vergleich**\n\n- **Römisch:** Gleiche Zeichen sind hier jedes Mal gleich viel wert, egal wo sie stehen. Jedes C zählt 100, zwei C sind also 200. Jedes X zählt 10, zwei X sind 20.\n- **Dezimalsystem:** Gleiche Ziffern können verschieden viel wert sein. Die vordere 8 bedeutet 800, die hintere 80. Die vordere 1 bedeutet 1000, die hintere nur 1. Von den beiden 8en ist die linke zehnmal so viel wert wie die rechte.\n\nDas Dezimalsystem ist also ein Stellenwertsystem, weil die Stelle mitbestimmt, was eine Ziffer wert ist. Bei den römischen Zahlen legt das Zeichen selbst den Wert fest. Deshalb brauchen sie hier auch so viele Zeichen (10 statt 4 Ziffern).",
+   "coach": [
+    "Sehr gut gemacht! Nach meiner Einschätzung hast du das Lernziel **„Dezimalsystem als Stellenwertsystem erklären und vergleichen“** erreicht, und es ist als gemeistert gespeichert.\n\nDas hast du selbstständig gezeigt:\n- **Stellenwerte zerlegen:** Du hast 4 074 und 1881 richtig zerlegt.\n- **Den Wert einer Ziffer erklären:** Er hängt von der Stelle ab, und die 0 hält die anderen Ziffern an ihrem Platz.\n- **Zahlensysteme vergleichen:** Ein römisches C oder X zählt in deiner Jahreszahl immer gleich viel, eine 8 dagegen 800 oder 80.\n\nAls Nächstes käme **„Annahmen und Begriffe klären“**. Passt es, wenn wir damit weitermachen, oder hast du noch Fragen zu den Zahlensystemen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "624764d6-becd-5f9b-ada3-0d4f9d143073",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Annahmen und Begriffe klären\n\nIn Mathe streitet man manchmal, obwohl niemand falsch gerechnet hat. Ein Wort wird dann verschieden verstanden, oder es ist nicht gesagt, für welche Zahlen ein Satz gilt. Probier das hier aus:\n\n**Welche Lose gewinnen?**\n\nBei der Tombola auf dem Schulfest steht: **„Alle Lose zwischen 40 und 50 gewinnen.“** Auf jedem Los steht eine natürliche Zahl, und jede kommt genau einmal vor. Zwei Kinder zählen die Gewinnlose und bekommen verschiedene Ergebnisse. Keines hat sich verzählt.\n\n1. Welches Wort ist unklar?\n2. Zähle die Gewinnlose für beide Bedeutungen.\n3. Schreibe für eine der Bedeutungen einen Satz, bei dem niemand mehr nachfragen muss.\n\nWenn du lieber zuerst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Unklar ist das Wort **„zwischen“**. Man weiß nicht, ob die Lose 40 und 50 selbst auch gewinnen.\n\n2. \n- **Ohne 40 und 50:** Es gewinnen 41, 42, 43, …, 49, also **9 Lose**.\n- **Mit 40 und 50:** Es gewinnen 40, 41, …, 50, also **11 Lose**.\n\nProbe: Von 1 bis 50 sind es 50 Zahlen, von 1 bis 39 sind es 39, und 50 − 39 = 11 ✓. Ohne die beiden Randzahlen sind es 11 − 2 = 9 ✓\n\n3. „Alle Lose mit einer Nummer von 40 bis 50 gewinnen, die 40 und die 50 gehören auch dazu.“",
+   "coach": [
+    "Richtig gelöst! Du hast „zwischen“ als unklares Wort erkannt, beide Bedeutungen richtig gezählt und einen eindeutigen Satz geschrieben.\n\nEins möchte ich noch sehen: ob du auch bei einer Rechenregel klären kannst, **für welche Zahlen sie gilt**.\n\nMia behauptet: **„Das Doppelte einer Zahl ist immer größer als die Zahl.“**\n\n1. Sag genau, was „das Doppelte einer Zahl“ bedeutet.\n2. Prüfe, ob der Satz wirklich für jede natürliche Zahl stimmt. Die 0 zählt hier zu den natürlichen Zahlen.\n3. Formuliere den Satz so, dass er wahr ist und klar sagt, für welche Zahlen er gilt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Das Doppelte** einer Zahl heißt: die Zahl mal 2, also die Zahl plus sich selbst (2 · n = n + n).\n\n2. Der Satz stimmt **nicht** für jede natürliche Zahl. Ich probiere ein paar aus:\n- n = 5: 10 > 5 ✓\n- n = 1: 2 > 1 ✓\n- n = 0: 2 · 0 = 0, und 0 ist nicht größer als 0 ✗\n\nDie 0 ist also ein Gegenbeispiel.\n\n3. **„Das Doppelte jeder natürlichen Zahl, die größer als 0 ist, ist größer als die Zahl selbst.“**\n\nBegründung: Das Doppelte ist n + n, man legt also zu n noch einmal n dazu. Wenn n mindestens 1 ist, kommt wirklich etwas dazu, und das Ergebnis ist größer. Bei n = 0 kommt nichts dazu.",
+   "coach": [
+    "Stark! Nach meiner Einschätzung hast du auch **„Annahmen und Begriffe klären“** erreicht, und das Lernziel ist als gemeistert gespeichert.\n\nDas hast du gezeigt:\n- **Begriffe klären:** Du hast erkannt, dass „zwischen“ zwei Bedeutungen haben kann, und „das Doppelte“ genau erklärt (2 · n = n + n).\n- **Geltungsbereich angeben:** Dein Satz gilt für jede natürliche Zahl, die größer als 0 ist. Genau diese Einschränkung brauchte er.\n- **Prüfen und begründen:** Du hast mit der 0 ein Gegenbeispiel gefunden. Außerdem hast du erklärt, warum der Satz ab 1 immer stimmt, statt dich nur auf Beispiele zu verlassen.\n\nAls Nächstes käme **„Begriffe präzise verwenden“**. Dort geht es um Wörter wie Zahl, Ziffer und Stellenwert. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Begriffe präzise verwenden\n\nIn Mathe klingen manche Wörter fast gleich, meinen aber Verschiedenes. Eine **Ziffer** ist ein einzelnes Zeichen von 0 bis 9. Eine **Zahl** wird mit Ziffern geschrieben und sagt hier, wie viele es sind. Der **Stellenwert** sagt, was an einer Stelle gezählt wird, zum Beispiel Einer, Zehner oder Hunderter.\n\n**Lesezeichen in Päckchen**\n\nDie Bücherei hat **3 482 Lesezeichen** bestellt. Je **100** kommen in ein Päckchen. Emil sagt:\n\n> „Die Zahl 4 steht bei den Hundertern. Also werden es vier volle Päckchen.“\n\n1. Schreibe Emils ersten Satz mit den richtigen Wörtern.\n2. Erkläre, warum sein zweiter Satz falsch ist.\n3. Wie viele volle Päckchen sind es wirklich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Emils erster Satz richtig:**\n„Die **Ziffer** 4 steht an der **Hunderterstelle**.“\nDie 4 ist hier nur ein Zeichen in der Zahl 3482. Ihr Stellenwert ist Hunderter, deshalb bedeutet sie 4 · 100 = 400.\n\n**2. Warum der zweite Satz falsch ist:**\nDie 4 zeigt nur, wie viele Hunderter an der Hunderterstelle stehen. In den 3 Tausendern stecken aber auch noch Hunderter: 3 Tausender sind 30 Hunderter. Die kann man auch in Päckchen zu 100 packen, und Emil hat sie vergessen.\n\n**3. Volle Päckchen:**\n3482 : 100 = 34 Rest 82\nEs sind also **34 volle Päckchen**, und 82 Lesezeichen bleiben übrig.\nProbe: 34 · 100 + 82 = 3400 + 82 = 3482 ✓",
+   "coach": [
+    "Sehr gut! Nach meiner Einschätzung hast du **„Begriffe präzise verwenden“** erreicht, und das Lernziel ist als gemeistert gespeichert.\n\nDas hast du gezeigt:\n- **Richtige Wörter:** 4 ist hier eine **Ziffer**, 3 482 ist die **Zahl**, und die Ziffer steht an der **Hunderterstelle**.\n- **Verwechslung erklärt:** Die Ziffer an der Hunderterstelle zählt nicht alle Hunderter der Zahl, denn in den 3 Tausendern stecken noch 30 weitere.\n- **Richtig gerechnet:** Es sind 34 volle Päckchen, und 82 Lesezeichen bleiben übrig.\n\nAls Nächstes käme **„Natürliche Zahlen darstellen und am Zahlenstrahl verorten“**. Dafür brauchst du Stift, Papier und Lineal, und am besten schickst du mir ein Foto deiner Zeichnung.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf474eab-1379-4877-907e-58b0892ce734",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf474eab-1379-4877-907e-58b0892ce734",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die erreichten Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, falls diese Lernsitzung dann schon abgelaufen ist (sie gilt 24 Stunden). Bis bald und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf474eab-1379-4877-907e-58b0892ce734",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Natürliche Zahlen darstellen und am Zahlenstrahl verorten\n\nHier geht es darum, Zahlen in Ziffern und Worten zu schreiben und am Zahlenstrahl zu begründen, **warum** sie genau an ihrer Stelle liegen. Probier es an dieser Aufgabe aus:\n\n**Fahrgäste auf dem Zahlenstrahl**\n\nAn einem Bahnhof steigen im Mai sechzigtausendachthundert Menschen ein, im Juni 64 500.\n\n1. Schreibe die erste Zahl in Ziffern und die zweite in Worten.\n2. Zeichne einen Ausschnitt des Zahlenstrahls von 60 000 bis 65 000, der 10 cm lang ist.\n3. Setze vier Striche dazwischen, alle in gleichen Abständen. Für welche Zahlen stehen sie?\n4. Trage beide Fahrgastzahlen ein und gib an, wie viele Millimeter vom linken Ende sie liegen.\n\nBegründe die Lage beider Zahlen damit, was ein Abschnitt oder ein Millimeter wert ist.\n\nDeine Zeichnung kannst du als Foto schicken. Du kannst auch erst mit einem Teil oder einer Idee anfangen. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf474eab-1379-4877-907e-58b0892ce734",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fe07241a-b779-5f35-a82d-7aa51ae74f42"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf474eab-1379-4877-907e-58b0892ce734",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf474eab-1379-4877-907e-58b0892ce734",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schreibweise**\n- sechzigtausendachthundert = **60 800**\n- 64 500 = **vierundsechzigtausendfünfhundert**\n\n**2. und 3. Zeichnung**\nIch habe mit dem Lineal eine 10 cm lange Strecke gezeichnet. Links (0 mm) steht 60 000, rechts (100 mm) steht 65 000.\n\nVier Striche dazwischen ergeben **5** Abschnitte. Jeder ist 10 cm : 5 = 2 cm lang. Von 60 000 bis 65 000 sind es 5000, also ist ein Abschnitt 5000 : 5 = **1000** wert.\n\nDie Striche liegen bei 20, 40, 60 und 80 mm und stehen für **61 000, 62 000, 63 000 und 64 000**.\n\n**4. Fahrgastzahlen**\nEin Abschnitt ist 20 mm lang und 1000 wert, also ist 1 mm = 1000 : 20 = **50** wert.\n\n- **60 800:** Das sind 800 mehr als 60 000. 800 : 50 = 16, also liegt der Punkt **16 mm** vom linken Ende, kurz vor dem Strich für 61 000.\n- **64 500:** Das sind 4500 mehr als 60 000. 4500 : 50 = 90, also liegt der Punkt **90 mm** vom linken Ende.\n\n**Probe:** 64 500 liegt genau in der Mitte zwischen 64 000 (80 mm) und 65 000 (100 mm), also bei 90 mm. Das passt.",
+   "coach": [
+    "Alles richtig, und gut begründet. **„Natürliche Zahlen darstellen und am Zahlenstrahl verorten“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Ziffern und Worte:** Du hast beide Richtungen richtig umgeschrieben.\n- **Skala:** Du hast erkannt, dass vier Striche **fünf** Abschnitte ergeben, und daraus 1000 pro Abschnitt und 50 pro Millimeter bestimmt.\n- **Lage der Zahlen:** 16 mm und 90 mm stimmen. Deine Probe mit der Mitte zwischen 64 000 und 65 000 ist eine schöne zweite Kontrolle.\n\nAls Nächstes käme **„Natürliche Zahlen ordnen und vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Zahlenstrahl?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cf474eab-1379-4877-907e-58b0892ce734",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cf474eab-1379-4877-907e-58b0892ce734",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Natürliche Zahlen ordnen und vergleichen\n\nAm Zahlenstrahl steht die kleinere Zahl weiter links. Jetzt geht es darum, das auch ohne Zeichnung direkt an den Ziffern zu erkennen und zu begründen.\n\n**Wie viele Bohnen sind im Glas?**\n\nBeim Schulfest schätzen vier Kinder, wie viele Bohnen in einem Glas sind:\n\n| Kind | Schätzung |\n|---|---|\n| Carla | 1089 |\n| Bjarne | 987 |\n| Mina | 1102 |\n| David | 1098 |\n\n1. Ordne die vier Zahlen mit dem Zeichen **<**. Beginne mit der kleinsten.\n2. Erkläre, woran du die Reihenfolge erkennst:\n   - bei Bjarne und Carla,\n   - bei Carla und David."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reihenfolge**\n\n**987 < 1089 < 1098 < 1102**\n\n**2. Begründungen**\n\n- **Bjarne und Carla (987 und 1089):** 987 hat nur 3 Stellen, 1089 hat 4 Stellen. Carlas Zahl hat also einen Tausender und Bjarnes keinen. Alle dreistelligen Zahlen sind höchstens 999 und damit kleiner als jede vierstellige. Also ist 987 < 1089.\n- **Carla und David (1089 und 1098):** Beide haben 4 Stellen, deshalb vergleiche ich von links Stelle für Stelle. Die Tausender (1 und 1) und die Hunderter (0 und 0) sind gleich. Bei den Zehnern steht 8 gegen 9. 8 Zehner sind weniger als 9 Zehner, also ist 1089 < 1098. Die Einer (9 und 8) ändern daran nichts, weil sie zusammen weniger als ein ganzer Zehner ausmachen.\n\n**Probe:** 1098 − 1089 = 9, David liegt also 9 weiter rechts auf dem Zahlenstrahl. 1102 ist die größte Zahl, weil sie 1 Hunderter hat, während 1089 und 1098 keinen haben.",
+   "coach": [
+    "Alles richtig. **„Natürliche Zahlen ordnen und vergleichen“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Reihenfolge:** Alle vier Zahlen stehen richtig, mit passendem Zeichen.\n- **Stellenanzahl:** Du hast begründet, warum jede dreistellige Zahl kleiner ist als jede vierstellige.\n- **Erste verschiedene Ziffer:** Du hast die Zehner als entscheidende Stelle erkannt und erklärt, warum die Einer nichts mehr ändern können.\n\nZum Merken für das zweite Zeichen: 1089 < 1098 kannst du auch umgekehrt als 1098 > 1089 schreiben. Die Spitze zeigt immer zur kleineren Zahl.\n\nAus diesem Abschnitt ist jetzt **1 Lernkarte** fällig. Die würde ich zuerst mit dir üben, danach geht es mit **„Natürliche Zahlen runden“** weiter. Ist das okay für dich, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie im Lernkartenfenster.\n\nWenn du fertig bist, schreib mir einfach „weiter“, dann geht es mit dem nächsten Thema los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Natürliche Zahlen runden\n\nBeim Runden ersetzt du eine genaue Zahl durch eine einfachere in der Nähe. Spannend ist auch, was man danach **nicht** mehr weiß.\n\n**Seiten im Lesesommer**\n\nIm Lesesommer der Bücherei liest eine Klasse 5648 Seiten. Für ein Plakat wird auf Hunderter gerundet.\n\n1. Runde die Zahl und begründe mit der Mitte.\n2. Eine zweite Klasse schreibt „rund 4300 Seiten“, auch auf Hunderter gerundet. Welche Seitenzahl ist dafür die kleinste, welche die größte?\n3. Eine dritte Klasse meldet ebenfalls rund 4300 Seiten. Die Klasse mit mehr Seiten soll einen Preis bekommen. Reichen die gerundeten Zahlen dafür?\n\nProbier es einfach. Wenn du lieber zuerst ein erklärtes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a25ef44-f310-4c23-9ba8-44baec60d3b0"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Runden auf Hunderter**\n\n5648 liegt zwischen 5600 und 5700. Die Mitte ist 5650. Weil 5648 um 2 kleiner als die Mitte ist, liegt die Zahl näher an 5600.\n\n**5648 ≈ 5600**\n\nProbe: Bis 5600 sind es 48, bis 5700 sind es 52.\n\n**2. Kleinste und größte Seitenzahl bei „rund 4300“**\n\n- **Kleinste: 4250.** Das ist genau die Mitte zwischen 4200 und 4300, und bei der Mitte wird aufgerundet. 4249 würde schon zu 4200 werden.\n- **Größte: 4349.** Die Mitte zwischen 4300 und 4400 ist 4350, und die würde schon auf 4400 aufgerundet.\n\n**3. Reicht das für den Preis?**\n\nNein. Beide Klassen können irgendeine Zahl von 4250 bis 4349 haben. Zum Beispiel könnte die zweite Klasse 4260 Seiten haben und die dritte 4340, oder auch umgekehrt. Beide melden dann „rund 4300“. Man braucht also die genauen Seitenzahlen, um zu wissen, wer mehr gelesen hat (oder ob es gleich viele sind).",
+   "coach": [
+    "Alle drei Teile stimmen. Du hast mit der Mitte begründet, beide Grenzen richtig bestimmt und erklärt, was „rund 4300“ offenlässt.\n\nEin Punkt fehlt noch: Bisher war die Stelle immer vorgegeben. Jetzt entscheidest du selbst.\n\n**Zuschauer im Stadion**\n\nEin Fußballverein hatte beim ersten Heimspiel **27 620** Zuschauer und beim zweiten **28 340**. Die Vereinszeitung möchte möglichst einfache, gerundete Zahlen drucken. Man soll an ihnen aber noch erkennen, dass beim zweiten Spiel mehr Leute da waren.\n\n1. Auf welche Stelle würdest du runden? Begründe, warum diese Stelle passt und eine gröbere nicht.\n2. Was bedeutet deine gerundete Zahl für das erste Spiel: Wie viele Zuschauer könnten es gewesen sein, wenn man nur diese Zahl kennt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Auf welche Stelle?**\n\nIch probiere von grob nach fein:\n\n| gerundet auf | 1. Spiel (27 620) | 2. Spiel (28 340) | Unterschied sichtbar? |\n|---|---|---|---|\n| Zehntausender | 30 000 | 30 000 | nein |\n| Tausender | 28 000 | 28 000 | nein |\n| Hunderter | 27 600 | 28 300 | ja |\n\nIch würde auf **Hunderter** runden: **rund 27 600** und **rund 28 300** Zuschauer.\n\nTausender sind zu grob: 27 620 liegt über der Mitte 27 500 und wird auf 28 000 aufgerundet, 28 340 liegt unter der Mitte 28 500 und wird auf 28 000 abgerundet. Dann sieht es so aus, als wären gleich viele da gewesen. Auf Zehner zu runden würde auch gehen (27 620 und 28 340), ist aber nicht so einfach wie nötig.\n\n**2. Was heißt „rund 27 600“?**\n\nEs können **27 550 bis 27 649** Zuschauer gewesen sein. 27 550 ist die Mitte zwischen 27 500 und 27 600 und wird aufgerundet. 27 650 würde schon zu 27 700.\n\nProbe: 27 620 liegt in diesem Bereich.",
+   "coach": [
+    "Richtig gelöst, und der Weg von grob nach fein war sehr klug. **„Natürliche Zahlen runden“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Vorgegebene Stelle:** Du hast mit der Mitte gerundet (5648 ≈ 5600).\n- **Passende Stelle:** Du hast Hunderter als die gröbste Stelle gefunden, bei der der Unterschied sichtbar bleibt.\n- **Bedeutung des Näherungswerts:** Du hast erklärt, dass hinter einer gerundeten Zahl ein ganzer Bereich steckt, etwa 27 550 bis 27 649.\n\nEs ist wieder **1 Lernkarte** fällig. Die kommt zuerst, danach geht es mit **„Unbegrenztheit der natürlichen Zahlen mit dem Nachfolgerprinzip begründen“** weiter, also mit der Frage, ob es eine größte Zahl gibt. Ist das okay, oder hast du noch Fragen zum Runden?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe07241a-b779-5f35-a82d-7aa51ae74f42",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie im Lernkartenfenster und schreib mir danach wieder „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unbegrenztheit der natürlichen Zahlen mit dem Nachfolgerprinzip begründen\n\nGibt es eine größte Zahl? Vermutlich ahnst du die Antwort schon. Spannend ist der Grund, denn er muss für **jede** Zahl gelten, und ein einzelnes Beispiel reicht dafür nicht.\n\n**Gehen die Comicnummern aus?**\n\nIn der Bücherei enden alle Comicnummern auf 7: 7, 17, 27 und so weiter. Eine Nummer darf beliebig viele Stellen haben.\n\n1. Welche Comicnummer kommt direkt nach 9997?\n2. Enno sagt: „Irgendwann ist die größte Comicnummer erreicht.“ Widerlege ihn mit einem Grund, der für jede Comicnummer gilt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a288231e-e4bb-5c65-b018-b79a51ca87d8"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nummer nach 9997**\n\nDie Comicnummern gehen immer in Zehnerschritten weiter (7, 17, 27, …). Also ist die nächste 9997 + 10 = **10007**.\n\nProbe: Sie endet auf 7. Dazwischen liegt keine weitere Nummer mit 7 am Ende, denn von 9998 bis 10006 endet keine Zahl auf 7.\n\n**2. Warum Enno nicht recht hat**\n\nAngenommen, Enno nennt irgendeine Comicnummer n und sagt, das sei die größte. Dann rechne ich **n + 10**. Dabei gilt:\n\n- n + 10 **endet auch auf 7**, weil sich beim Addieren von 10 die Einerziffer nicht ändert. Es ist also wieder eine Comicnummer.\n- n + 10 ist **größer als n**, sie liegt auf dem Zahlenstrahl 10 Schritte weiter rechts.\n- Wenn links ein Übertrag entsteht, wie bei 9997 → 10007, bekommt die Zahl eine Stelle mehr. Das ist erlaubt, weil eine Nummer beliebig viele Stellen haben darf.\n\nAlso gibt es zu **jeder** Comicnummer eine größere. Egal welche Enno nennt, sie ist nicht die größte. Deshalb gibt es keine größte Comicnummer.",
+   "coach": [
+    "Sehr gut argumentiert. 10007 stimmt, und du hast beides gezeigt, worauf es ankommt: n + 10 ist wieder eine Comicnummer **und** größer als n. Auch an den Übertrag hast du gedacht.\n\nBisher ging es nur um die Comicnummern. Jetzt fehlt noch der Schritt zu **allen** natürlichen Zahlen.\n\n**Linas Riesenzahl**\n\nLina sagt: „Ich kenne die größte natürliche Zahl. Sie besteht aus hundert Neunen hintereinander.“\n\n1. Gib eine natürliche Zahl an, die direkt nach Linas Zahl kommt, und beschreibe, wie sie aussieht.\n2. Lina antwortet: „Gut, dann nehme ich eben eine noch viel größere.“ Begründe allgemein, warum es überhaupt keine größte natürliche Zahl geben kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die Zahl direkt nach Linas Zahl**\n\nDirekt danach kommt Linas Zahl **+ 1**. Ich probiere es erst mit kleinen Zahlen: 99 + 1 = 100 und 999 + 1 = 1000.\n\nBei hundert Neunen ist es genauso: Jede Neun wird zu 0, der Übertrag wandert bis ganz nach links, und vorne kommt eine 1 dazu. Die Zahl ist also **eine 1 mit hundert Nullen** und hat 101 Stellen.\n\n**2. Warum es keine größte natürliche Zahl gibt**\n\nAngenommen, jemand nennt eine beliebige natürliche Zahl n und sagt, sie sei die größte. Dann bilde ich den Nachfolger **n + 1**.\n\n- n + 1 ist wieder eine natürliche Zahl, denn jede natürliche Zahl hat einen Nachfolger.\n- n + 1 ist größer als n, weil es auf dem Zahlenstrahl einen Schritt weiter rechts liegt.\n\nAlso war n doch nicht die größte. Das gilt für jede Zahl, auch für Linas \"noch viel größere\", egal wie viele Stellen sie hat. Deshalb kann es keine größte natürliche Zahl geben.",
+   "coach": [
+    "Stimmt vollständig. **„Unbegrenztheit der natürlichen Zahlen“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Nachfolger:** Auf Linas hundert Neunen folgt eine 1 mit hundert Nullen, also eine Zahl mit 101 Stellen.\n- **Allgemeiner Grund:** Zu jedem n ist n + 1 wieder eine natürliche Zahl und größer. Damit hast du den Schritt von den Comicnummern zu allen natürlichen Zahlen geschafft.\n\nAls Nächstes kommt keine Übung, sondern eine **Prüfungsaufgabe: „Zahlen von früher und heute“** mit 15 Punkten. Sie funktioniert wie eine Klassenarbeit: Du bearbeitest alle Teile allein und ohne Hilfen und gibst einmal ab. Die Bewertung bekommst du danach.\n\nMöchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51709e90-3484-5725-8422-05ec68098250",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51709e90-3484-5725-8422-05ec68098250",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zahlen von früher und heute\n\n**Prüfungsaufgabe (15 Punkte)**\n\nDu prüfst Zahlen und Behauptungen aus einer Ausstellung der Bücherei und stellst sie richtig. Bearbeite alle Teile allein und schick mir deine Lösung dann vollständig.\n\nDie Stadtbücherei zeigt in einer Ausstellung ein altes Heft mit Zeichen für Zahlen.\n\n| Punkt | Kreuz | Kreis | Stern |\n|---:|---:|---:|---:|\n| 1 | 10 | 100 | 1000 |\n\n**A.** Eine Zeile zeigt zwei Sterne, neun Kreise, zwölf Kreuze und vier Punkte. Mira zählt die Zeichen und schreibt dafür in unserem Dezimalsystem 29 124. Welche Zahl ist wirklich gemeint? Zeige, wie du sie findest. Erkläre dann Miras Fehler. Stichworte genügen.\n\n**B.** Zwei Zeitungen melden, wie viele Bücher die Bücherei heute hat. Die eine rundet auf Hunderter und schreibt „rund 8500“. Die andere rundet auf Tausender und schreibt „rund 8000“. Beide haben dieselbe genaue Zahl richtig gerundet. Wie viele Bücher sind es mindestens, wie viele höchstens? Nenne zu jeder Grenze einen kurzen Grund.\n\n**C.** Auf einer Tafel ist ein Ausschnitt des Zahlenstrahls. Am linken Ende steht 5200. Genau 40 mm weiter rechts steht 6000. Wie viele Millimeter vom linken Ende liegt die Zahl sechstausendsechzig? Begründe mit der Skala.\n\n**D.** Auf einem Plakat steht: „Die Zahl mit der größeren Zahl vorne ist größer.“ Zeige mit zwei natürlichen Zahlen und dem Zeichen < oder >, dass der Satz nicht immer stimmt. Schreibe den Satz dann so um, dass er immer stimmt. Er soll sagen, wann es auf den Anfang der Zahlen ankommt. Benutze die Wörter Zahl und Ziffer richtig.\n\n**E.** Ida schreibt zwölf Neunen hintereinander ins Gästebuch. Daneben steht: „Das ist die größte natürliche Zahl.“ Wie viele Stellen hat die Zahl, die direkt danach kommt? Kann Ida mit einer noch längeren Zahl recht haben? Begründe so, dass es für alle natürlichen Zahlen gilt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51709e90-3484-5725-8422-05ec68098250",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Welche Zahl ist gemeint?**\n\n2 Sterne = 2 · 1000 = 2000\n9 Kreise = 9 · 100 = 900\n12 Kreuze = 12 · 10 = 120\n4 Punkte = 4 · 1 = 4\n\nZusammen: 2000 + 900 + 120 + 4 = **3024**\n\nMiras Fehler:\n- Sie hat nur die Anzahlen der Zeichen hintereinandergeschrieben (2, 9, 12, 4).\n- Im Dezimalsystem passt an jede Stelle nur eine Ziffer von 0 bis 9.\n- Man muss bündeln: 12 Kreuze = 1 Kreis und 2 Kreuze. Dann sind es 10 Kreise = 1 Stern. Also hat man 3 Sterne, 0 Kreise, 2 Kreuze und 4 Punkte, das ergibt 3024.\n\n**Teil B: Bücher in der Bücherei**\n\n- Auf Hunderter „rund 8500“: 8450 bis 8549\n- Auf Tausender „rund 8000“: 7500 bis 8499\n\nBeides muss gleichzeitig stimmen, also **mindestens 8450, höchstens 8499**.\n\n- Untere Grenze: 8449 würde auf Hunderter zu 8400 gerundet.\n- Obere Grenze: 8500 würde auf Tausender zu 9000 gerundet.\n\n**Teil C: Zahlenstrahl**\n\nVon 5200 bis 6000 sind es 800, und das sind 40 mm. Also ist 1 mm = 800 : 40 = 20 wert.\n\nSechstausendsechzig = 6060. Von 5200 bis 6060 sind es 860, und 860 : 20 = 43.\n\n6060 liegt **43 mm** vom linken Ende.\nProbe: 6000 liegt bei 40 mm, 60 mehr sind 3 mm mehr.\n\n**Teil D: Der Satz auf dem Plakat**\n\nGegenbeispiel: **9 < 10**. Bei 9 steht vorne eine 9, bei 10 nur eine 1. Trotzdem ist 10 größer.\n\nNeuer Satz: „Von zwei natürlichen Zahlen ist die Zahl mit mehr Stellen größer. Haben beide Zahlen gleich viele Stellen, dann vergleicht man die Ziffern von links: An der ersten Stelle, an der sie verschieden sind, hat die größere Zahl die größere Ziffer.“\n\n**Teil E: Idas Zahl**\n\nDirekt danach kommt die Zahl mit zwölf Neunen + 1. Alle Neunen werden durch den Übertrag zu 0 und vorne kommt eine 1 dazu. Das ist eine 1 mit zwölf Nullen, sie hat **13 Stellen**.\n\nIda kann auch mit einer längeren Zahl **nicht** recht haben. Egal welche natürliche Zahl n sie nennt: n + 1 ist auch eine natürliche Zahl und größer als n. Also ist n nicht die größte, und deshalb gibt es keine größte natürliche Zahl.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden mit 15 von 15 Punkten.** 🎉 „Zahlen von früher und heute“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A | 3 / 3 | 3024 richtig hergeleitet und Miras Fehler über „eine Ziffer pro Stelle“ erklärt. |\n| B | 3 / 3 | Beide Meldungen verbunden, die Grenzen 8450 und 8499 bestimmt und beide begründet. |\n| C | 3 / 3 | 1 mm steht für 20, also liegt 6060 bei 43 mm. |\n| D | 3 / 3 | Passendes Gegenbeispiel und eine vollständige Regel, Zahl und Ziffer richtig verwendet. |\n| E | 3 / 3 | 13 Stellen und ein Grund, der für jede natürliche Zahl gilt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Dein Umbündeln zu 3 Sternen, 0 Kreisen, 2 Kreuzen und 4 Punkten entspricht ihr. Sie ergänzt: Weil die 12 zwei Stellen braucht, rutschen bei Mira die 2 und die 9 eine Stelle zu weit nach links.\n- **D:** Die Musterlösung nutzt 95 < 102 und beschränkt den Satz auf Zahlen mit gleich vielen Stellen: Dann ist die Zahl mit der größeren ersten Ziffer größer. Deine Regel geht weiter, weil sie jeden Vergleich zweier verschiedener Zahlen entscheidet.\n\nAls Nächstes käme eine weitere Prüfungsaufgabe, **„Natürliche Zahlen darstellen, am Zahlenstrahl verorten und ordnen“** mit 12 Punkten. Möchtest du damit weitermachen, oder hast du noch Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "51709e90-3484-5725-8422-05ec68098250",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51709e90-3484-5725-8422-05ec68098250",
+      "expectedStateVersion": 16,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51709e90-3484-5725-8422-05ec68098250",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49507f95-d079-5113-8aac-1a08299473a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49507f95-d079-5113-8aac-1a08299473a3",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 10.8
+   }
+  }
+ ]
+}

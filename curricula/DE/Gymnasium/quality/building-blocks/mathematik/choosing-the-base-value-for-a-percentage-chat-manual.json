@@ -1,0 +1,1609 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c6c49663-fb13-58f6-9daf-a2d81cccd6eb",
+ "label": "choosing-the-base-value-for-a-percentage",
+ "title": "Prozente und der passende Grundwert",
+ "taskId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+ "contentSha256": "sha256:f86d33902cb6a49b3b2ce8bf7f492b38c3bf25f40e6c1427f6da1baefe918e0a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 68,
+   "firstGoalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 76
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+     "completed": true,
+     "turn": 78,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+     "completed": true,
+     "turn": 82,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+     "completed": true,
+     "turn": 88,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+     "completed": true,
+     "turn": 92,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 85,
+   "conversation": 10,
+   "stoppedAtGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 11,
+   "turn": 86,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:294d3405f5237b020629e98f4ac69e8242a060ff0d2f531e3db4e19a03ca0a53",
+    "rubricRevision": "sha256:d0b127dbe7d311bded4295e50e2d5eee1fa38576f10fbdd6f4dd5ef0a49157df",
+    "fingerprint": "sha256:948601a4ba9b514ece26befd230c65891e5bf2744bd06e248b3b971701cbc0c0",
+    "passedAt": "2026-12-26T01:00:14.416551Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 93,
+   "taskCoverage": 1,
+   "handedInTurn": 94,
+   "evaluatedInTurn": 94,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 94,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 94,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:294d3405f5237b020629e98f4ac69e8242a060ff0d2f531e3db4e19a03ca0a53",
+    "rubricRevision": "sha256:d0b127dbe7d311bded4295e50e2d5eee1fa38576f10fbdd6f4dd5ef0a49157df",
+    "fingerprint": "sha256:948601a4ba9b514ece26befd230c65891e5bf2744bd06e248b3b971701cbc0c0",
+    "passedAt": "2026-12-26T01:00:14.416551Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+   "toTitle": "Aufgabe 6 (Jahrgangsstufe 7, 4 BE)",
+   "to": {
+    "outside": true
+   },
+   "turn": 95,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 76,
+   "goalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 90,
+   "goalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 93,
+   "goalId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 95,
+   "goalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T00:55:01.626Z",
+   "endedAt": "2026-12-26T00:58:35.019Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 11,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T00:58:35.512Z",
+   "endedAt": "2026-12-26T01:00:27.145Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "71d43fcc-d787-4874-ae4a-2336364e9c0a": "Grundaufgaben der Prozentrechnung lösen",
+  "72b6bfa5-8e34-4029-8f85-0277207c485e": "Prozentangaben in Texten deuten und prüfen",
+  "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a": "Einfache Zinsrechnung im Prozentkontext anwenden",
+  "804d7443-9976-5d81-a47d-1601f42f7e0e": "Prozentrechnungen in anspruchsvolleren Sachzusammenhängen anwenden",
+  "31429c52-dc82-5e2c-862f-db2cdf7361d7": "Pullis der Schülerfirma",
+  "bb736def-061a-5371-b5c9-cc695f85cd3a": "Aufgabe 6 (Jahrgangsstufe 7, 4 BE)",
+  "dcda6fdf-108f-5ea1-bce7-6f30d6443517": "Seitenhalbierende in Dreiecken konstruieren",
+  "d051857c-0707-544f-ae7a-f20690d182b2": "Höhen in Dreiecken konstruieren",
+  "4302e49e-22c3-58a2-b79f-d2aabb014e79": "Leinen am Sonnensegel",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 1.0851,
+  "learnerUsd": 0.1172,
+  "totalUsd": 1.2023
+ },
+ "startedAt": "2026-12-26T00:55:01.626Z",
+ "finishedAt": "2026-12-26T01:00:27.145Z",
+ "transcript": [
+  {
+   "index": 68,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Höhen in Dreiecken konstruieren\n\nEine **Höhe** ist eine Senkrechte durch einen Eckpunkt zur **Geraden**, auf der die gegenüberliegende Seite liegt. Die Gerade darfst du dabei über die Seite hinaus verlängern.\n\n**Deine Aufgabe: Wege in der dreieckigen Wiese**\n\nEine dreieckige Gemeindewiese hat auf dem Plan die Ecken A(0|2), B(6|4) und C(10|12). Eine Einheit ist 1 cm.\n\n1. Zeichne die Höhe durch B und die Höhe durch C.\n2. Gib beide Fußpunkte an.\n3. Prüfe jede Höhe mit den zwei Fragen, die dazugehören.\n4. Miss den Winkel bei B und erkläre damit, warum ein Fußpunkt außerhalb der Wiese liegt.\n\nZeichne mit dem Geodreieck auf Kästchenpapier und schick mir ein Foto davon. Fußpunkte, Prüfung und Erklärung kannst du dazuschreiben.\n\nWenn du zuerst ein vorgerechnetes Beispiel möchtest, sag einfach Bescheid. Und falls du zu diesem Ziel schon etwas gelöst hast: Was war es?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dcda6fdf-108f-5ea1-bce7-6f30d6443517"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prozentrechnung genommen. Falls du lieber ein anderes Thema möchtest, sag Bescheid.\n\nDein aktives Lernziel: Grundaufgaben der Prozentrechnung lösen\n\nFrag bei Prozentaufgaben zuerst: **Welche Zahl ist das Ganze?** Das Ganze ist der **Grundwert G** (100 %). Der Teil davon ist der **Prozentwert W**, und der **Prozentsatz p %** gibt seinen Anteil an. Die Grundgleichung lautet:\n\n**W = p/100 · G**\n\n**Deine Aufgabe: Wie viel Saft ist drin?**\n\nAn einer Getränkebar stehen drei Mischungen.\n\n1. **Apfelschorle:** Sie hat 650 ml. Davon sind 40 % Saft. Wie viel Saft ist das?\n2. **Eistee:** In 500 ml sind 35 ml Sirup. Wie viel Prozent sind das?\n3. **Kirschschorle:** Darin sind 180 ml Saft. Das sind 45 %. Wie groß ist die ganze Schorle?\n\nNenne jedes Mal den Grundwert. Benutze mindestens einmal den Dreisatz und mindestens einmal die Grundgleichung.\n\n4. Selin rechnet bei der Kirschschorle 45 % von 180 ml aus und erhält 81 ml. Woran merkst du sofort, dass das nicht die ganze Schorle sein kann?\n\nHier brauchst du keine Zeichnung. Wenn du zuerst ein vorgerechnetes Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Apfelschorle** (Grundgleichung)\nGrundwert: die ganze Schorle, G = 650 ml\nW = 40/100 · 650 ml = 0,4 · 650 ml = **260 ml Saft**\nProbe: 10 % sind 65 ml, also sind 40 % = 4 · 65 ml = 260 ml ✓\n\n**2. Eistee** (Dreisatz)\nGrundwert: der ganze Eistee, G = 500 ml\n500 ml → 100 %\n1 ml → 0,2 %\n35 ml → **7 %**\nProbe: 7 % von 500 ml = 0,07 · 500 ml = 35 ml ✓\n\n**3. Kirschschorle** (Dreisatz)\nGrundwert: die ganze Schorle, sie ist gesucht. Die 180 ml Saft sind der Prozentwert.\n45 % → 180 ml\n1 % → 4 ml\n100 % → **400 ml**\nProbe: 0,45 · 400 ml = 180 ml ✓\n\n**4. Selins Ergebnis**\nDie 180 ml Saft sind nur ein Teil der Schorle, also muss die ganze Schorle mehr als 180 ml sein. 81 ml ist sogar weniger als der Saft allein, das kann nicht sein. Selin hat die 180 ml als Grundwert genommen, obwohl sie der Prozentwert sind.",
+   "coach": [
+    "**Alle vier Teile stimmen.** Du hast jedes Mal den richtigen Grundwert genannt, mit Proben abgesichert und Selins Fehler genau erklärt.\n\nDie Grundgleichung hast du bisher vorwärts genutzt, um W zu berechnen. Jetzt fehlt noch, mit ihr auch die anderen beiden Größen zu bestimmen. Rechne deshalb **beide Aufgaben mit der Grundgleichung**:\n\n1. **Sparkonto:** Es gibt 2 % Zinsen pro Jahr. Nach einem Jahr hat Mira 18 € Zinsen bekommen. Wie viel Geld lag auf dem Konto?\n2. **Jacke:** Sie kostete 80 € und wird im Schlussverkauf für 68 € angeboten. Wie viel Prozent Rabatt sind das?\n\nSchreib jeweils dazu, was Grundwert und was Prozentwert ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sparkonto**\nGrundwert: das Guthaben auf dem Konto, G ist gesucht. Prozentwert: die Zinsen, W = 18 €. Prozentsatz: p % = 2 %.\n\nW = p/100 · G\n18 € = 0,02 · G | : 0,02\n**G = 900 €**\n\nProbe: 1 % von 900 € sind 9 €, also sind 2 % = 18 € ✓\n\n**2. Jacke**\nGrundwert: der alte Preis, G = 80 €. Prozentwert: der Rabatt, also das, was man spart: W = 80 € − 68 € = 12 €.\n\nW = p/100 · G\n12 € = p/100 · 80 € | : 80 €\np/100 = 0,15\n**p % = 15 % Rabatt**\n\nProbe: 15 % von 80 € sind 8 € + 4 € = 12 €, und 80 € − 12 € = 68 € ✓\n\nMan darf hier nicht 68 € als Prozentwert für den Rabatt nehmen. 68/80 = 85 % ist der Anteil, den man noch bezahlt, und 100 % − 85 % = 15 % passt auch.",
+   "coach": [
+    "**„Grundaufgaben der Prozentrechnung lösen“ ist damit gemeistert und gespeichert.**\n\n- **Sparkonto:** G = 900 € stimmt. Du hast die Grundgleichung rückwärts nach G aufgelöst.\n- **Jacke:** 15 % Rabatt stimmt. Du hast den Ersparnisbetrag von 12 € als Prozentwert genommen.\n- **Deine Ergänzung:** Die 85 % sind der Anteil, den man noch bezahlt. Diese Unterscheidung ist sehr nützlich.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme **„Prozentangaben in Texten deuten und prüfen“**.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zur Prozentrechnung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "confirmed": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib „weiter“. Dann geht es mit **„Prozentangaben in Texten deuten und prüfen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 58,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Prozentangaben in Texten deuten und prüfen\n\nBei Prozentangaben in Texten lohnt sich immer die Frage: **Prozent wovon?** Achte außerdem auf den Unterschied zwischen zwei Begriffen:\n\n- **Prozentpunkte:** der Abstand zwischen zwei Prozentsätzen\n- **Prozent mehr oder weniger:** die Änderung, bezogen auf den Ausgangswert\n\n**Deine Aufgabe: Kontrolle im Bus**\n\nIn der Zeitung steht:\n\n> „In diesem Winter wurden in den Bussen 1500 Fahrgäste kontrolliert, die meisten am Abend. 6 % hatten keine gültige Fahrkarte. Im Winter davor waren es 8 %. Der Anteil ist also um 2 % gesunken. Trotzdem fährt noch jeder Sechste ohne gültige Karte.“\n\n1. Prüfe die beiden letzten Sätze und schreibe sie richtig auf.\n2. Wie viele der kontrollierten Fahrgäste hatten in diesem Winter keine gültige Karte?\n3. Welche Angabe im Text hast du nie gebraucht?\n\nBegründe deine Korrekturen kurz mit einer Rechnung. Wenn du zuerst ein Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Korrekturen**\n\n**„Der Anteil ist also um 2 % gesunken.“**\nDas stimmt so nicht. 8 % − 6 % = 2 **Prozentpunkte**. Die Änderung in Prozent bezieht sich auf den alten Anteil von 8 %: 2/8 = 0,25 = **25 %**.\n\nRichtig: *„Der Anteil ist also um 2 Prozentpunkte gesunken, das sind 25 % weniger als im Winter davor.“*\n\n**„Trotzdem fährt noch jeder Sechste ohne gültige Karte.“**\nDas ist auch falsch. Jeder Sechste wäre 1/6 ≈ 16,7 %. Hier sind es 6 %, also 6 von 100, und 100 : 6 ≈ 16,7.\n\nRichtig: *„Trotzdem fährt noch etwa jeder Siebzehnte der Kontrollierten ohne gültige Karte.“*\n\nDa wurde wohl „6 %“ mit „jeder Sechste“ verwechselt.\n\n**2. Ohne gültige Karte**\nGrundwert: die 1500 Kontrollierten\nW = 0,06 · 1500 = **90 Fahrgäste**\nProbe: 1 % sind 15, also sind 6 % = 90 ✓\n\n**3. Nicht gebrauchte Angabe**\nDass die meisten **am Abend** kontrolliert wurden, habe ich für keine Rechnung gebraucht.",
+   "coach": [
+    "**Alles richtig.** Du hast Prozentpunkte und Prozent sauber getrennt, „jeder Sechste“ mit einer Rechnung widerlegt, die 90 Fahrgäste bestimmt und die unnötige Angabe gefunden.\n\nZum Abschluss des Lernziels fehlt noch ein kurzer Text mit zwei anderen Fällen:\n\n**Aus dem Sportverein**\n\n> „Letztes Jahr waren 25 % unserer Mitglieder Jugendliche, dieses Jahr sind es 20 %. Wir haben also jetzt weniger Jugendliche als letztes Jahr. Außerdem spielen drei von acht Mitgliedern Handball, das sind mehr als 40 %.“\n\n1. Kann man aus den beiden Prozentsätzen wirklich schließen, dass es jetzt weniger Jugendliche sind? Begründe, gern mit selbst gewählten Zahlen.\n2. Stimmt die Aussage über die Handballer? Rechne nach und korrigiere sie, falls nötig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weniger Jugendliche?**\nNein, das kann man daraus nicht schließen. Die 25 % und die 20 % haben verschiedene Grundwerte, nämlich die Mitgliederzahl im letzten Jahr und die in diesem Jahr. Wie groß diese sind, steht nicht im Text.\n\nBeispiel mit mehr Jugendlichen:\n- Letztes Jahr 80 Mitglieder: 0,25 · 80 = 20 Jugendliche\n- Dieses Jahr 120 Mitglieder: 0,20 · 120 = **24 Jugendliche**\n\nDer Anteil ist gesunken, die Anzahl aber gestiegen.\n\nEs *kann* auch weniger sein: Bei beide Male 100 Mitgliedern wären es erst 25 und dann 20. Sicher ist nur, dass der Anteil um 5 Prozentpunkte gesunken ist.\n\nRichtig: *„Der Anteil der Jugendlichen ist kleiner als letztes Jahr. Ob es auch weniger Jugendliche sind, hängt von der Mitgliederzahl ab.“*\n\n**2. Handball**\n3 von 8 sind 3/8 = 0,375 = **37,5 %**. Das ist weniger als 40 %, also stimmt die Aussage nicht.\nProbe: 40 % von 8 wären 3,2, und 3 ist weniger als 3,2 ✓\n\nRichtig: *„Außerdem spielen drei von acht Mitgliedern Handball, das sind 37,5 %, also etwas weniger als 40 %.“*",
+   "coach": [
+    "**„Prozentangaben in Texten deuten und prüfen“ ist damit gemeistert und gespeichert.**\n\n- **Anteil und Anzahl:** Du hast erkannt, dass beide Prozentsätze verschiedene Grundwerte haben können. Dein Beispiel zeigt, dass der Anteil sinken und die Anzahl trotzdem steigen kann.\n- **Handball:** 37,5 % stimmt, also liegt der Anteil unter 40 %.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme **„Einfache Zinsrechnung im Prozentkontext anwenden“**.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72b6bfa5-8e34-4029-8f85-0277207c485e",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib „weiter“. Dann geht es mit **„Einfache Zinsrechnung im Prozentkontext anwenden“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 61,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Zinsrechnung im Prozentkontext anwenden\n\n**Zinsen** sind der Preis für geliehenes Geld. Wer spart, bekommt sie von der Bank. Wer sich Geld leiht, zahlt sie zusätzlich zurück. Rechnen kannst du das mit der Prozentrechnung, die du schon kennst.\n\n**Deine Aufgabe: Ein Boot mit geliehenem Geld**\n\nEin Ruderverein leiht sich bei der Bank 2400 € für ein Boot. Der Zinssatz ist 5 %. Nach 7 Monaten zahlt der Verein das geliehene Geld und die Zinsen auf einmal zurück.\n\n1. Was ist hier der Grundwert, was der Prozentsatz?\n2. Wie viel muss der Verein zurückzahlen?\n3. Henri kommt auf 840 € Zinsen. Was hat er falsch verstanden?\n4. Ein anderer Verein zahlt bei demselben Zinssatz für ein ganzes Jahr 65 € Zinsen. Wie viel Geld hat er sich geliehen?\n\nSchreib deine Rechenschritte dazu. Wenn du zuerst ein Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 10,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Aufgabe zum Ruderboot bleibt offen.\n\nWenn du weitermachen möchtest und dieser Zugang abgelaufen ist (er gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 11,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Zinsrechnung im Prozentkontext anwenden\n\nZinsen sind Prozentrechnung mit neuen Namen. Amira legt **1 500 €** auf ein Sparkonto, und die Bank zahlt ihr dafür **2 % Zinsen**:\n\n| bei Prozenten | bei Zinsen | auf Amiras Konto |\n|---|---|---:|\n| Grundwert | Kapital (das angelegte Geld) | 1 500 € |\n| Prozentsatz | Zinssatz | 2 % |\n| Prozentwert | Zinsen für ein Jahr | 30 € |\n\n1 % von 1 500 € sind 15 €, also sind 2 % genau 30 €.\n\nWichtig: Der Zinssatz gilt immer für **ein ganzes Jahr**, wenn nichts anderes dabeisteht. Die Bank verteilt die Zinsen gleichmäßig auf die zwölf Monate.\n\n**Jetzt du:** Amira hebt schon nach **5 Monaten** alles ab. Jemand rechnet: „5 · 30 € = 150 € Zinsen.“\n\n1. Was ist daran falsch?\n2. Wie viel Geld bekommt Amira insgesamt ausgezahlt?\n\nSchreib mir deinen Rechenweg, eine erste Idee reicht auch. Wenn du hier schon Aufgaben gelöst oder noch Fragen zur Erklärung hast, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Falsch ist, dass die 30 € die Zinsen für ein **ganzes Jahr** sind und nicht für einen Monat. Wer 5 · 30 € rechnet, tut so, als gäbe es jeden Monat 30 €.\n\nMein Rechenweg:\n- Zinsen für 1 Monat: 30 € : 12 = 2,50 €\n- Zinsen für 5 Monate: 5 · 2,50 € = 12,50 €\n- Auszahlung: 1 500 € + 12,50 € = **1 512,50 €**\n\nKurz geprüft: 5 Monate sind etwas weniger als ein halbes Jahr. Für ein halbes Jahr gäbe es 15 €, da passen 12,50 €.",
+   "coach": [
+    "**Alles richtig.** 👍 Du hast den Fehler genau benannt, sauber über einen Monat gerechnet und auch an die Auszahlung gedacht. Deine Probe mit dem halben Jahr ist eine gute Idee.\n\nJetzt ein neuer Fall, den du ganz allein bearbeitest: **Ein Boot mit geliehenem Geld**\n\nEin Ruderverein leiht sich bei der Bank **2 400 €** für ein Boot. Der Zinssatz ist **5 %**. Nach **7 Monaten** zahlt der Verein das geliehene Geld und die Zinsen auf einmal zurück.\n\n1. Was ist hier der Grundwert, was der Prozentsatz?\n2. Wie viel muss der Verein zurückzahlen?\n3. Henri kommt auf **840 €** Zinsen. Was hat er falsch verstanden?\n4. Ein anderer Verein zahlt bei demselben Zinssatz für ein ganzes Jahr **65 €** Zinsen. Wie viel Geld hat er sich geliehen?\n\nSchreib zu 2 und 4 deinen Rechenweg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der Grundwert (das Kapital) ist **2 400 €**, der Prozentsatz (Zinssatz) ist **5 %**.\n\n**2.**\n- Zinsen für ein Jahr: 1 % von 2 400 € sind 24 €, also sind 5 % = 5 · 24 € = 120 €\n- Zinsen für 1 Monat: 120 € : 12 = 10 €\n- Zinsen für 7 Monate: 7 · 10 € = 70 €\n- Rückzahlung: 2 400 € + 70 € = **2 470 €**\n\n**3.** Henri hat 7 · 120 € = 840 € gerechnet. Er hat also die Zinsen für ein ganzes Jahr so behandelt, als wären es die Zinsen für einen Monat. 7 Monate sind aber weniger als ein Jahr, deshalb müssen es weniger als 120 € sein.\n\n**4.** Hier ist der Grundwert gesucht. 65 € sind 5 %.\n- 1 % = 65 € : 5 = 13 €\n- 100 % = 13 € · 100 = **1 300 €**\n\nProbe: 5 % von 1 300 € = 13 € · 5 = 65 € ✓",
+   "coach": [
+    "**Stark gelöst, alle vier Teile stimmen.** 🎉\n\n- Du hast Kapital und Zinssatz richtig als Grundwert und Prozentsatz erkannt.\n- Die Rückzahlung von 2 470 € stimmt. Beim Leihen kommen die Zinsen zum geliehenen Geld dazu.\n- Du hast Henris Fehler klar erklärt.\n- Auch rückwärts bist du sicher auf 1 300 € gekommen und hast das Ergebnis geprüft.\n\nAus meiner Sicht kannst du die einfache Zinsrechnung. Das Lernziel ist **als gemeistert gespeichert**.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach wäre **„Prozentrechnungen in anspruchsvolleren Sachzusammenhängen anwenden“** dran.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zu den Zinsen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd8fd6d5-7155-45a5-96f0-008a4e9acb3a",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit: **1 fällige Karte** aus den Lernkarten der Klasse 7. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib mir danach **„weiter“**, dann geht es mit den Prozentrechnungen in anspruchsvolleren Sachzusammenhängen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 64,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Prozentrechnungen in anspruchsvolleren Sachzusammenhängen anwenden\n\nNeu ist hier, dass sich **der Grundwert von Schritt zu Schritt ändern kann**.\n\nEine Ferienkarte kostet 100 €. Erst gibt es 20 % Rabatt, später 20 % Aufschlag:\n\n| Schritt | Grundwert | Änderung | neuer Preis |\n|---|---:|---:|---:|\n| Rabatt | 100 € | − 20 € | 80 € |\n| Aufschlag | 80 € | + 16 € | 96 € |\n\nDie Karte kostet am Ende nicht wieder 100 €, weil sich der Aufschlag nur auf 80 € bezieht.\n\n- **Prüfen:** Nach einem Rabatt muss der Preis kleiner sein, nach einem Aufschlag größer.\n- **Rückwärts:** Kostet eine Karte nach 20 % Rabatt 56 €, dann sind 56 € nur 80 % des alten Preises. 1 % sind 0,70 €, der alte Preis war also 70 €.\n\n**Jetzt du: Taxi mit Kundenkarte**\n\nEine Taxifahrt zum Bahnhof kostete im letzten Jahr **25 €**. Zum neuen Jahr stiegen die Preise um **12 %**. Mit einer Kundenkarte gibt es auf den neuen Preis **10 % Rabatt**.\n\n1. Was kostet die Fahrt jetzt mit Karte? Prüfe jedes Zwischenergebnis.\n2. Worauf beziehen sich die beiden Prozentsätze jeweils?\n3. Ben rechnet: „12 % mehr und 10 % weniger, also ist die Fahrt um 2 % teurer.“ Was sagst du dazu?\n4. Eine Fahrt zum Flughafen kostet nach der Erhöhung ohne Karte **84 €**. Was kostete sie im letzten Jahr?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.**\n- Erhöhung: 1 % von 25 € sind 0,25 €, also sind 12 % = 3 €. Neuer Preis: 25 € + 3 € = **28 €**. Prüfung: Nach einem Aufschlag ist der Preis größer ✓\n- Rabatt: 10 % von 28 € sind 2,80 €. Mit Karte: 28 € − 2,80 € = **25,20 €**. Prüfung: Nach einem Rabatt ist der Preis kleiner ✓\n\n**2.** Die 12 % beziehen sich auf den alten Preis (25 €), die 10 % auf den neuen Preis (28 €).\n\n**3.** Ben liegt falsch. Man darf die Prozentsätze nicht einfach verrechnen, weil sie verschiedene Grundwerte haben. 10 % von 28 € sind 2,80 € und nicht nur 2,50 €. Die Fahrt ist nur 0,20 € teurer als früher, und 0,20 € von 25 € sind **0,8 %**, nicht 2 %.\n\n**4.** 84 € sind 112 % des alten Preises.\n- 1 % = 84 € : 112 = 0,75 €\n- 100 % = **75 €**\n\nProbe: 12 % von 75 € = 9 €, und 75 € + 9 € = 84 € ✓",
+   "coach": [
+    "**Alles richtig.** 👍 Besonders gut ist, dass du Ben nicht nur widersprochen, sondern auch den wirklichen Unterschied ausgerechnet hast: 0,20 €, also 0,8 %. Auch deine Probe beim Flughafen passt.\n\nEine Sache fehlt mir noch: Rückwärts hast du bisher nur nach einem **Aufschlag** gerechnet, noch nicht nach einem **Rabatt**.\n\n**Kinokarte**\n\nMit 15 % Schülerrabatt kostet eine Kinokarte **10,20 €**.\n\n1. Was kostet sie ohne Rabatt? Schreib deinen Rechenweg auf und prüfe das Ergebnis.\n2. Mia schlägt einfach 15 % auf die 10,20 € auf. Warum klappt das nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Mit Rabatt bezahlt man noch 100 % − 15 % = 85 % des normalen Preises. 10,20 € sind also 85 %.\n- 1 % = 10,20 € : 85 = 0,12 €\n- 100 % = 0,12 € · 100 = **12 €**\n\nProbe: 15 % von 12 € sind 1,80 €, und 12 € − 1,80 € = 10,20 € ✓\n\n**2.** Die 15 % Rabatt beziehen sich auf den **ursprünglichen Preis** (12 €), nicht auf die 10,20 €. Mia nimmt den falschen Grundwert. 15 % von 10,20 € sind nur 1,53 €, so käme sie auf 11,73 €. Das sind 0,27 € zu wenig, weil beim Rabatt 1,80 € abgezogen wurden.",
+   "coach": [
+    "**Richtig, und sehr klar erklärt.** 🎉 Du hast mit 85 % auf 12 € zurückgerechnet, das Ergebnis geprüft und gezeigt, warum Mia den falschen Grundwert nimmt.\n\nAus meiner Sicht beherrschst du jetzt Prozentrechnungen in mehrschrittigen Zusammenhängen. Das Lernziel ist **als gemeistert gespeichert**.\n\nAls Nächstes käme die Prüfungsaufgabe **„Pullis der Schülerfirma“** zum Abschluss der Einheit, mit Prozenten, einem früheren Preis, Zinsen und Rabatten. Sie läuft wie eine Klassenarbeit: Du löst sie allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nIst es okay, wenn wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "804d7443-9976-5d81-a47d-1601f42f7e0e",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pullis der Schülerfirma\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nArbeite allein und gib **alle Teile auf einmal** ab.\n\nEine Schülerfirma verkauft Kapuzenpullis mit dem Namen der Schule.\n\n**A.** Im Mai und im Juli befragte sie jeweils $200$ Personen. Im Mai kannte jeder Vierte die Firma, im Juli waren es zwei von fünf. Im Bericht steht: „Der Anteil ist um $15\\,\\%$ gestiegen.“ Prüfe den Satz und begründe mit beiden Anteilen. Wie heißt es richtig, einmal in Prozentpunkten und einmal in Prozent?\n\n**B.** Ein Pulli wurde zuerst um $45\\,\\%$ billiger und später um $50\\,\\%$ teurer. Jetzt kostet er $33$ Euro. Was kostete er ganz am Anfang? Zeige deinen Weg. Prüfe dein Ergebnis mit einer Rechnung vorwärts.\n\n**C.** Die Firma legt $600$ Euro bei einer Bank an. Der Zinssatz ist $3\\,\\%$, und jeder Monat zählt gleich viel. Sobald mit den Zinsen $612$ Euro zusammen sind, kauft sie eine Maschine. Nach wie vielen Monaten ist das? Zeige deinen Weg.\n\n**D.** Im nächsten Jahr soll es einen Aufschlag von $20\\,\\%$ und einen Rabatt von $30\\,\\%$ geben. Linus sagt: „Erst der Aufschlag, dann der Rabatt. So ist der Rabatt größer, und alle zahlen weniger als in der anderen Reihenfolge.“ Prüfe beide Behauptungen an einem Preis deiner Wahl. Um wie viel Prozent ist der Pulli am Ende billiger als am Anfang?\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Weg erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- Mai: jeder Vierte = 1/4 = **25 %** (50 von 200)\n- Juli: zwei von fünf = 2/5 = **40 %** (80 von 200)\n- Der Satz ist falsch. 40 % − 25 % = 15 ist der Unterschied in **Prozentpunkten**, nicht in Prozent. Für die Prozentangabe ist der Grundwert der Anteil vom Mai: 15 : 25 = 0,6 = 60 %.\n- Richtig: „Der Anteil ist um **15 Prozentpunkte** gestiegen“ oder „Der Anteil ist um **60 %** gestiegen.“\n\n**B.**\n- Nach der Verbilligung um 45 % sind noch 55 % übrig. Danach 50 % teurer, also 150 % vom neuen Preis.\n- 33 € sind 150 %, also 1 % = 0,22 € und 100 % = 22 € (Preis nach der Verbilligung)\n- 22 € sind 55 %, also 1 % = 0,40 € und 100 % = **40 €**\n- Probe vorwärts: 45 % von 40 € = 18 €, 40 € − 18 € = 22 €. 50 % von 22 € = 11 €, 22 € + 11 € = 33 € ✓\n\n**C.**\n- Nötige Zinsen: 612 € − 600 € = 12 €\n- Zinsen für ein Jahr: 3 % von 600 € = 18 €\n- Zinsen für einen Monat: 18 € : 12 = 1,50 €\n- 12 € : 1,50 € = 8, also nach **8 Monaten**\n- Probe: 600 € + 8 · 1,50 € = 612 € ✓\n\n**D.** Ich nehme einen Preis von 100 €.\n- Erst Aufschlag, dann Rabatt: 100 € + 20 € = 120 €. 30 % von 120 € = 36 €, also 120 € − 36 € = **84 €**\n- Erst Rabatt, dann Aufschlag: 100 € − 30 € = 70 €. 20 % von 70 € = 14 €, also 70 € + 14 € = **84 €**\n- Erste Behauptung: Der Rabatt ist in Euro wirklich größer (36 € statt 30 €), weil er sich auf den höheren Preis bezieht.\n- Zweite Behauptung: Sie ist falsch. Alle zahlen gleich viel, denn der Aufschlag ist dann auch größer (20 € statt 14 €). Man rechnet beide Male mit den Faktoren 1,2 und 0,7, und die darf man vertauschen: 1,2 · 0,7 = 0,84.\n- Am Ende ist der Pulli **16 %** billiger als am Anfang (100 € − 84 € = 16 € von 100 €).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden! 🎉\n\nAus meiner Sicht beherrschst du die Aufgabe. Sie ist **als gemeistert gespeichert**.\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---:|---|\n| **A** Bericht prüfen | 3 / 3 | 25 % und 40 % richtig gelesen, den Satz abgelehnt und beide Formulierungen angegeben (15 Prozentpunkte bzw. 60 %) |\n| **B** Früherer Preis | 3 / 3 | Beide Änderungen mit dem richtigen Grundwert rückgängig gemacht (22 €, dann 40 €) und vorwärts geprüft |\n| **C** Zinsen | 3 / 3 | 18 € Jahreszinsen auf 1,50 € pro Monat verteilt und auf 8 Monate geschlossen |\n| **D** Linus | 3 / 3 | Beide Behauptungen getrennt geprüft und 16 % richtig angegeben |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. Besonders stark ist in D deine Begründung mit 1,2 · 0,7 = 0,84. Sie zeigt, dass die Reihenfolge bei **jedem** Preis egal ist, nicht nur bei 100 €.\n\nAls Nächstes käme eine weitere Prüfungsaufgabe: **„Aufgabe 6 (Jahrgangsstufe 7, 4 BE)“** zu Zins- und Prozentrechnung in einem Finanzkontext.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zu dieser Aufgabe besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+      "expectedStateVersion": 68,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31429c52-dc82-5e2c-862f-db2cdf7361d7",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgabe 6 (Jahrgangsstufe 7, 4 BE)\n\n**Prüfungsaufgabe (maximal 4 Punkte)**\n\nArbeite allein und gib **beide Teile auf einmal** ab.\n\nDie Klasse legt $350$ EUR für ein Jahr zu $2\\,\\%$ Zinsen an. Danach gibt es auf eine Materialrechnung von $240$ EUR einen Rabatt von $15\\,\\%$.\n\n1. Berechne den Zins und den neuen Kontostand. (2 BE)\n2. Berechne den Rabatt und den Endpreis der Materialrechnung. (2 BE)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb736def-061a-5371-b5c9-cc695f85cd3a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.7
+   }
+  }
+ ]
+}

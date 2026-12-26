@@ -1,0 +1,1843 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "6f8a36c7-cddf-5c3e-93a9-079234d811b1",
+ "label": "choosing-the-right-calculation-for-a-word-problem",
+ "title": "Die passende Rechnung zur Sachfrage",
+ "taskId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+ "contentSha256": "sha256:d5f05a65bfc264e12f4139e20b84ec282b77be125c49628639ee8ebccf1eb758",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 282,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/manual/walk-manual-transcript-282.json",
+   "finalSha256": "sha256:eeecb2dc36aa4c11314a2529ac77009f556241c0a80e673eea0f9a9c5bbfe3c8",
+   "sha256": "sha256:dbab13a2c29e013b9f32984c7cbdc3f5accb78e5c9adb48c9899fd408eab7b5a",
+   "bytes": 900774,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 23,
+   "firstGoalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 28
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+     "completed": true,
+     "turn": 29,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+     "completed": true,
+     "turn": 32,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+     "completed": true,
+     "turn": 35,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+     "completed": true,
+     "turn": 40,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+     "completed": true,
+     "turn": 43,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fcb4cef1-b17a-5682-924c-41498fc6c9b2",
+     "completed": true,
+     "turn": 45,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+     "completed": true,
+     "turn": 47,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 3,
+   "stoppedAtGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:a04ac74cef57a5f54f3d0375a6250b3bb5b6d00da2bd8e8b215e827743e5a753",
+    "rubricRevision": "sha256:d5efb83175b3b1882cc85b419cae909da7cfd3b38a4db0b8a70c469dff783859",
+    "fingerprint": "sha256:46f8efa71967feaf0b02a6df05acccb40ec1b5bd49aa3416ff91d396ad948667",
+    "passedAt": "2026-12-25T22:44:19.625983Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 48,
+   "taskCoverage": 1,
+   "handedInTurn": 49,
+   "evaluatedInTurn": 49,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 49,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 49,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:a04ac74cef57a5f54f3d0375a6250b3bb5b6d00da2bd8e8b215e827743e5a753",
+    "rubricRevision": "sha256:d5efb83175b3b1882cc85b419cae909da7cfd3b38a4db0b8a70c469dff783859",
+    "fingerprint": "sha256:46f8efa71967feaf0b02a6df05acccb40ec1b5bd49aa3416ff91d396ad948667",
+    "passedAt": "2026-12-25T22:44:19.625983Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+   "toTitle": "Positive und negative Zahlen an der Zahlengeraden veranschaulichen",
+   "to": {
+    "block": "signs-order-and-distance-from-zero",
+    "unitId": "cd83e34b-fc34-538a-af3b-05f46fd404ab"
+   },
+   "turn": 50,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 28,
+   "goalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "fcb4cef1-b17a-5682-924c-41498fc6c9b2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 46,
+   "goalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 50,
+   "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:38:34.747Z",
+   "endedAt": "2026-12-25T22:41:55.163Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:41:55.718Z",
+   "endedAt": "2026-12-25T22:44:36.005Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a288231e-e4bb-5c65-b018-b79a51ca87d8": "Gegebenes und Gesuchtes bestimmen",
+  "14173f5e-d3ba-51e5-b510-49ecd0abad90": "Zielfrage mathematisch formulieren",
+  "d825f7ce-e19b-594a-8181-eff199c21d93": "Vier Grundrechenarten mit natürlichen Zahlen in Sachsituationen auswählen und prüfen",
+  "e82d8d3a-9012-5482-afe6-ab0d727a49bb": "Rechnungen mit Umkehroperationen überprüfen",
+  "11e3cf89-9224-5894-8e4a-ae8ff5af0119": "Einfache additive Gleichungen durch Umkehraufgaben lösen",
+  "fcb4cef1-b17a-5682-924c-41498fc6c9b2": "Aussagen strukturiert formulieren",
+  "121ef4c5-c1c2-5294-9582-86bab2355907": "Lösung nachvollziehbar erklären",
+  "cc69515d-0066-539f-8bcf-b494fa80850b": "Theater in der Turnhalle",
+  "199fe2ed-2576-4611-b8de-fd56fb9f78fc": "Positive und negative Zahlen an der Zahlengeraden veranschaulichen",
+  "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe": "Ganze Zahlen ordnen und an der Zahlengeraden darstellen"
+ },
+ "cost": {
+  "coachUsd": 1.2909,
+  "learnerUsd": 0.1441,
+  "totalUsd": 1.435
+ },
+ "startedAt": "2026-12-25T22:38:34.747Z",
+ "finishedAt": "2026-12-25T22:44:36.005Z",
+ "transcript": [
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Natürliche Zahlen darstellen, am Zahlenstrahl verorten und ordnen\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 BE**. Bearbeite alle drei Teile selbstständig und gib sie zusammen ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nBeim Spendenlauf haben vier Klassen ihre Schritte gezählt.\n\n| Klasse | Schritte |\n| --- | --- |\n| 5a | \\(1\\,090\\,400\\) |\n| 5b | eine Million neuntausendneunhundertneunundneunzig |\n| 5c | neunhundertneunzigtausendneunhundertneunundneunzig |\n| 5d | \\(1\\,090\\,040\\) |\n\nSchreibe deine Zahlen, Zahlwörter und Vergleichszeichen auf. Du kannst tippen oder ein Foto schicken. Deine Gründe kannst du auch mündlich erklären.\n\n1. Schreibe die Schrittzahlen von 5b und 5c in Ziffern, die von 5a und 5d ganz in Worten. **(4 BE)**\n\n2. Ordne die vier Klassen nach ihrer Schrittzahl. Verbinde sie mit passenden Zeichen (\\(<\\) oder \\(>\\)). Woran erkennst du die Reihenfolge von 5b und 5c? Und woran die von 5a und 5d? **(4 BE)**\n\n3. Auf einem Zahlenstrahl stehen links \\(900\\,000\\) und rechts \\(1\\,100\\,000\\). Dazwischen liegen neun weitere Teilstriche. Die Abstände sind gleich. Zeige, wie groß ein Schritt ist. Markiere eine Million, die Schrittzahl von 5b und die von 5c. Du kannst die Plätze auch mit den Zahlen an den Teilstrichen beschreiben. Welcher Nachbarstrich liegt bei 5b näher, welcher bei 5c? Begründe deine Wahl für jede Zahl. **(4 BE)**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49507f95-d079-5113-8aac-1a08299473a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a288231e-e4bb-5c65-b018-b79a51ca87d8"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49507f95-d079-5113-8aac-1a08299473a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gegebenes und Gesuchtes bestimmen\n\nBevor man rechnet, sortiert man, was in einer Sachaufgabe steckt. Dann weiß man, welche Zahlen man wirklich braucht.\n\n**Beispiel:** Eine Klasse fährt mit dem Zug ins Museum. Es fahren 24 Kinder und 2 Lehrkräfte. Der Zug startet um 8:15 Uhr. Eine Gruppenkarte kostet 19 Euro und gilt für höchstens 5 Personen. Was kosten alle Karten zusammen?\n\n| Was? | Notiz |\n| --- | --- |\n| **Gegeben** | 24 Kinder, 2 Lehrkräfte, 19 Euro je Karte |\n| **Gesucht** | Preis für alle Karten in Euro |\n| **Nebenbedingung** | höchstens 5 Personen je Karte |\n\n- Eine **Nebenbedingung** ist eine Regel, an die sich die Lösung halten muss. Oft erkennst du sie an Wörtern wie „höchstens“, „mindestens“ oder „sollen übrig bleiben“.\n- Die **Abfahrtszeit** fehlt in der Tabelle, weil sie den Preis nicht ändert.\n- Jede Zahl bekommt eine **Bedeutung**. Nur „24, 2, 19, 5“ zu notieren, hilft bald niemandem mehr.\n\nDanach wird das Rechnen leicht: Es sind 26 Personen. 5 Karten reichen nur für 25, also braucht die Klasse 6 Karten für 6 · 19 = 114 Euro.\n\n---\n\n**Jetzt du: Saft für die Lesenacht**\n\nZur Lesenacht in der Bücherei kommen 23 Kinder und 3 Erwachsene. Beginn ist um 19 Uhr. Jede Person bekommt 2 Becher Saft. Eine Flasche reicht für 6 Becher und kostet 2 Euro. Der Saft darf höchstens 20 Euro kosten. Kann die Bücherei genug Saft kaufen?\n\nSchreibe übersichtlich auf, was **gegeben** und was **gesucht** ist und welche **Nebenbedingung** gilt. Welche Zahl brauchst du nicht? Begründe. Ausrechnen musst du noch nichts.\n\nWenn dir vorher etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d825f7ce-e19b-594a-8181-eff199c21d93"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gegeben:**\n- 23 Kinder und 3 Erwachsene kommen zur Lesenacht.\n- Jede Person bekommt 2 Becher Saft.\n- Eine Flasche reicht für 6 Becher.\n- Eine Flasche kostet 2 Euro.\n- Höchstbetrag für den Saft: 20 Euro\n\n**Gesucht:** Reicht das Geld für genug Saft? Die Antwort ist also ja oder nein. Dafür muss man herausfinden, wie viele Flaschen nötig sind und was sie zusammen kosten.\n\n**Nebenbedingungen:**\n- Der Saft darf **höchstens** 20 Euro kosten (genau 20 Euro wären also noch erlaubt).\n- Der Saft muss für alle reichen, also 2 Becher für jede Person. Man kann nur ganze Flaschen kaufen, das steht zwar nicht im Text, nehme ich aber an.\n\n**Nicht gebraucht:** die **19 Uhr**. Die Uhrzeit ändert weder die Zahl der Personen noch die Saftmenge oder den Preis.\n\nKurz geprüft: Alle anderen Zahlen (23, 3, 2 Becher, 6 Becher, 2 Euro, 20 Euro) brauche ich für die Antwort.",
+   "coach": [
+    "**Sehr gut, das Lernziel ist gemeistert und gespeichert.**\n\n- **Gegeben und gesucht** hast du sauber getrennt, und jede Zahl hat eine klare Bedeutung.\n- Bei der **Nebenbedingung** hast du „höchstens“ richtig gedeutet: Genau 20 Euro wären noch erlaubt.\n- Die **19 Uhr** hast du zu Recht weggelassen und das gut begründet.\n\nStark ist auch, dass du die unausgesprochene Bedingung bemerkt hast, dass man nur **ganze Flaschen** kaufen kann. Du hast sie offen als deine Annahme gekennzeichnet.\n\nAls Nächstes käme **„Zielfrage mathematisch formulieren“**: aus der Frage einer Sachaufgabe einen klaren Rechenauftrag machen und die gesuchte Größe benennen.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a288231e-e4bb-5c65-b018-b79a51ca87d8",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "14173f5e-d3ba-51e5-b510-49ecd0abad90"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zielfrage mathematisch formulieren\n\nDie Frage „Reicht das?“ ist noch keine Rechenaufgabe. Du musst sie erst übersetzen.\n\n**Beispiel:** Reichen 84 Bonbons für sieben Kinder, wenn jedes zwölf bekommt und fünf übrig bleiben sollen?\n\n1. **Gib der gesuchten Größe einen Namen:** \\(b\\) ist die Anzahl der benötigten Bonbons. So ein Buchstabe heißt **Platzhalter**. Er steht für eine Zahl, nicht für ein Bonbon.\n2. **Formuliere einen genauen Auftrag:**\n   - „Bestimme …“: Gesucht ist eine Zahl.\n   - „Vergleiche …“: Welche von zwei Zahlen ist größer, oder sind sie gleich?\n   - „Zeige …“: Eine Behauptung soll begründet werden.\n\n| schwach | gut |\n| --- | --- |\n| Rechne mit 84, 7, 12 und 5. | Bestimme die Anzahl \\(b\\) der benötigten Bonbons. Vergleiche \\(b\\) mit 84. |\n\n3. **Löse die Aufgabe:** \\(b = 7 \\cdot 12 + 5 = 89\\), und \\(89 > 84\\). Die Bonbons reichen also **nicht**.\n\n---\n\n**Jetzt du: Essen im Zug**\n\nVier Freunde möchten im Zug je ein Menü für 7 Euro kaufen. Zusammen haben sie 30 Euro. Danach brauchen sie noch 4 Euro für den Bus. Sie fragen: „Kommen wir mit dem Geld hin?“\n\nGib der gesuchten Größe einen Namen. Schreibe die Frage dann als genaue mathematische Aufgabe. Benutze „Bestimme“ und „Vergleiche“. Beantworte sie zum Schluss."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d825f7ce-e19b-594a-8181-eff199c21d93"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nenne **b** den Geldbetrag in Euro, den die vier Freunde insgesamt brauchen (für die Menüs und den Bus).\n\n**Aufgabe:** Bestimme den benötigten Geldbetrag b in Euro. Vergleiche b mit 30.\n\n**Rechnung:**\nb = 4 · 7 + 4 = 28 + 4 = 32\n\n**Vergleich:** 32 > 30\n\n**Antwort:** Nein, das Geld reicht nicht. Es fehlen 32 − 30 = **2 Euro**.\n\nKurz geprüft: Nach den Menüs bleiben 30 − 28 = 2 Euro übrig, der Bus kostet aber 4 Euro. Also fehlen auch so 2 Euro.\n\nIch habe dabei angenommen, dass die 4 Euro für den Bus für alle vier zusammen gelten und nicht pro Person.",
+   "coach": [
+    "Alles richtig. Du hast genau gesagt, wofür **b** steht, das Busgeld mitgezählt und die Frage mit „Nein, es fehlen 2 Euro“ beantwortet. Die Kontrolle über den Rest nach den Menüs ist gut, und deine Annahme zum Busgeld ist sinnvoll, denn so steht es im Text.\n\nIn dieser Aufgabe waren die Wörter „Bestimme“ und „Vergleiche“ schon vorgegeben. Probier deshalb noch eine, bei der du das passende Wort **selbst wählst**:\n\n**Stühle im Saal**\n\nIn einem Saal stehen 6 Reihen mit je 15 Stühlen. Es kommen 82 Gäste, und 5 Stühle sollen für Helfer frei bleiben. Die Leiterin behauptet: „Unsere Stühle reichen.“ Du sollst andere davon überzeugen, dass sie recht hat.\n\n1. Formuliere dazu einen genauen mathematischen Auftrag. Wähle das passende Auftragswort selbst und benenne die Größen, die du brauchst.\n2. Führe den Auftrag aus."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Auftrag:** Ich wähle „**Zeige**“, weil eine Behauptung begründet werden soll.\n\n- **s** ist die Anzahl der Stühle im Saal.\n- **n** ist die Anzahl der benötigten Stühle (für die Gäste und die freien Stühle für Helfer).\n\n**Zeige, dass n ≤ s gilt, die vorhandenen Stühle also reichen.**\n\n**Ausführung:**\n- s = 6 · 15 = 90\n- n = 82 + 5 = 87\n- 87 < 90, also ist n ≤ s.\n\n**Antwort:** Die Leiterin hat recht, die Stühle reichen. Es bleiben sogar 90 − 87 = 3 Stühle übrig, zusätzlich zu den 5 freien für die Helfer.\n\nProbe: 90 − 82 = 8 Stühle sind nach den Gästen noch frei, und 8 ist mehr als 5.",
+   "coach": [
+    "**Sehr gut, das Lernziel ist gemeistert und gespeichert.**\n\n- Du hast selbst **„Zeige“** gewählt und begründet, warum es passt.\n- Mit **s** und **n** hast du beide Größen klar benannt.\n- Aus „Die Stühle reichen“ hast du die prüfbare Aussage **n ≤ s** gemacht und sie mit 87 < 90 belegt.\n- Auch die 3 Stühle, die zusätzlich zu den 5 Helferstühlen übrig bleiben, sind richtig.\n\nAls Nächstes käme **„Vier Grundrechenarten mit natürlichen Zahlen in Sachsituationen auswählen und prüfen“**: die passende Rechenart wählen, den Rechenweg begründen und das Ergebnis mit einem Überschlag kontrollieren.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "14173f5e-d3ba-51e5-b510-49ecd0abad90",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d825f7ce-e19b-594a-8181-eff199c21d93"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vier Grundrechenarten mit natürlichen Zahlen in Sachsituationen auswählen und prüfen\n\nWelche Rechenart passt, entscheidet nicht ein einzelnes Wort, sondern **was in der Geschichte geschieht**:\n\n| Das geschieht | Rechenart |\n| --- | --- |\n| Mengen kommen zusammen | addieren |\n| Etwas kommt weg, oder du suchst einen Unterschied | subtrahieren |\n| Gleich große Gruppen kommen zusammen | multiplizieren |\n| Etwas wird gleichmäßig verteilt oder in gleiche Gruppen gepackt | dividieren |\n\n**Beispiel:** Im blauen Regal stehen 342 Bücher. Das sind 87 **mehr** als im roten. Wie viele stehen im roten?\n\n- „Mehr“ lockt zum Addieren. Im roten Regal stehen aber **weniger** Bücher, also rechnest du 342 − 87 = **255**.\n- **Überschlag:** 340 − 90 = 250. Das liegt nah bei 255.\n\nEin Überschlag findet große Rechenfehler, aber **keine falsche Rechenart**. Die prüfst du an der Geschichte.\n\n---\n\n**Jetzt du: Muffins für das Schulfest**\n\nFür das Schulfest haben die fünften Klassen 468 Muffins gebacken. Das sind 37 weniger als bei den sechsten Klassen.\n\n1. Wie viele Muffins haben die sechsten Klassen gebacken?\n2. Die 468 Muffins der fünften Klassen kommen in Schachteln zu je 6 Stück. Wie viele Schachteln werden voll?\n\nBegründe jedes Mal mit der Geschichte, warum deine Rechenart passt. Prüfe beide Ergebnisse mit einem Überschlag."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcb4cef1-b17a-5682-924c-41498fc6c9b2"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Muffins der sechsten Klassen**\n\n468 sind **37 weniger** als bei den sechsten Klassen. Also haben die sechsten Klassen mehr gebacken, und ich muss die 37 dazurechnen, obwohl im Text „weniger“ steht.\n\n468 + 37 = **505**\n\n- Überschlag: 470 + 40 = 510. Das liegt nah bei 505.\n- Probe an der Geschichte: 505 − 37 = 468. Die fünften Klassen haben also wirklich 37 weniger.\n\n**2. Schachteln**\n\nDie 468 Muffins werden in gleich große Gruppen zu je 6 gepackt. Deshalb dividiere ich und finde heraus, wie oft 6 in 468 passt.\n\n468 : 6 = **78**, denn 420 : 6 = 70 und 48 : 6 = 8.\n\nEs werden also **78 Schachteln** voll, und es bleibt kein Muffin übrig.\n\n- Überschlag: 480 : 6 = 80. Das liegt nah bei 78.\n- Probe: 78 · 6 = 468",
+   "coach": [
+    "Beides ist richtig: **505 Muffins** und **78 Schachteln**. Besonders gut ist, dass du trotz des Wortes „weniger“ addiert und das mit der Geschichte begründet hast. Deine Überschläge und Proben passen.\n\nAddieren und Dividieren hast du damit gezeigt. Jetzt fehlen noch die beiden anderen Rechenarten:\n\n**Saftstand beim Schulfest**\n\nFür den Saftstand werden 24 Kisten mit je 12 Flaschen geliefert. Am Ende des Festes sind noch 39 Flaschen übrig, alle anderen wurden verkauft. Wie viele Flaschen wurden verkauft?\n\nBegründe jeden Rechenschritt mit der Geschichte, rechne aus und prüfe jedes Ergebnis mit einem Überschlag."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wie viele Flaschen wurden geliefert?**\n\nEs kommen 24 gleich große Gruppen (Kisten) mit je 12 Flaschen zusammen, deshalb **multipliziere** ich.\n\n24 · 12 = 240 + 48 = **288 Flaschen**\n\nÜberschlag: 25 · 10 = 250. Das ist etwas weniger als 288, aber in der gleichen Größenordnung.\n\n**2. Wie viele Flaschen wurden verkauft?**\n\nVon den 288 Flaschen sind am Ende noch 39 übrig. Die übrigen nehme ich von der Lieferung weg, was bleibt, wurde verkauft. Deshalb **subtrahiere** ich.\n\n288 − 39 = **249 Flaschen**\n\nÜberschlag: 290 − 40 = 250. Das passt gut zu 249.\n\nProbe: 249 + 39 = 288\n\n**Antwort:** Es wurden 249 Flaschen verkauft.",
+   "coach": [
+    "**Sehr gut, das Lernziel ist gemeistert und gespeichert.** 249 verkaufte Flaschen stimmen.\n\n- **Multiplizieren** hast du mit den gleich großen Kisten begründet, **Subtrahieren** damit, dass der Rest von der Lieferung wegfällt.\n- Zusammen mit den Muffins hast du jetzt alle vier Rechenarten sicher gewählt und geprüft.\n\n**Ein kleiner Tipp zum Überschlag:** Bei 25 · 10 = 250 hast du beide Zahlen verändert und liegst deshalb etwas weit von 288 weg. Näher kommst du, wenn du nur eine rundest, etwa 25 · 12 = 300.\n\nAls Nächstes käme **„Rechnungen mit Umkehroperationen überprüfen“**: Ergebnisse mit der Gegenrechnung kontrollieren und Fehler in Rechenwegen finden. Deine Proben waren dafür schon ein guter Anfang.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d825f7ce-e19b-594a-8181-eff199c21d93",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e82d8d3a-9012-5482-afe6-ab0d727a49bb"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rechnungen mit Umkehroperationen überprüfen\n\nWer eine Rechnung nur noch einmal genauso rechnet, macht leicht denselben Fehler. Sicherer ist es, sie **rückgängig** zu machen:\n\n| Rechnung | Umkehroperation zur Probe |\n| --- | --- |\n| addieren | subtrahieren |\n| subtrahieren | addieren |\n| multiplizieren | dividieren |\n| dividieren | multiplizieren |\n\n**Beispiel:** Noah rechnet 538 − 172 = 446.\n\n- **Probe:** 446 + 172 = 618. Es müsste aber wieder 538 herauskommen, also ist das Ergebnis falsch.\n- **Fehlersuche:** Bei den Zehnern hat er 7 − 3 statt 3 − 7 gerechnet. Richtig ist es, einen Hunderter in zehn Zehner zu wechseln: 13 − 7 = 6.\n- **Berichtigt:** 538 − 172 = 366, und die Probe 366 + 172 = 538 passt.\n\n---\n\n**Jetzt du: Wie viele Sitzplätze hat der Zug?**\n\nEin Zug hat sieben Wagen mit je 86 Sitzplätzen. Rania rechnet 7 · 80 = 560 und 7 · 6 = 42. Dann schreibt sie als Ergebnis **562**.\n\n1. Prüfe die 562 mit einer Umkehrrechnung.\n2. Finde den Fehler in ihrem Weg und berichtige ihn.\n3. Prüfe auch dein eigenes Ergebnis."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcb4cef1-b17a-5682-924c-41498fc6c9b2"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weiterlernen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“. Schöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rechnungen mit Umkehroperationen überprüfen\n\nBeim Schulfest lagen 538 Luftballons bereit, 172 sind schon verteilt. Noah will wissen, wie viele noch da sind, und rechnet:\n\n$$538 - 172 = 446$$\n\nRechnet man einfach noch einmal genauso, macht man leicht denselben Fehler wieder.\n\n**Wie könntest du Noahs Ergebnis anders prüfen?** Schreib mir deine Idee und deine Rechnung dazu. Und was sagt dir das Ergebnis deiner Prüfung?\n\nWenn dir das Thema neu ist, sag einfach „Erklär mal“, dann zeige ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcb4cef1-b17a-5682-924c-41498fc6c9b2"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Ich prüfe mit der Umkehroperation. Wenn 538 − 172 = 446 stimmt, muss 446 + 172 wieder 538 ergeben.\n\nRechnung: 446 + 172 = 618 (6 + 2 = 8, dann 40 + 70 = 110, also 1 Hunderter Übertrag, dann 400 + 100 + 100 = 600)\n\n618 ist nicht 538, also ist Noahs Ergebnis falsch. Er hat wohl bei den Zehnern das Entbündeln vergessen: 3 − 7 geht nicht, man muss einen Hunderter wechseln.\n\nRichtig: 538 − 172 = 366\nProbe: 366 + 172 = 538 ✓\n\nEs sind also noch 366 Luftballons da.",
+   "coach": [
+    "Das ist sehr gut gemacht. Du hast mit der Gegenrechnung geprüft und daran gesehen, dass 446 nicht stimmen kann. Dann hast du den Fehler bei den Zehnern gefunden, berichtigt und dein eigenes Ergebnis noch einmal geprüft.\n\nJetzt fehlen noch **Malnehmen und Teilen**:\n\n**a)** Ein Zug hat sieben Wagen mit je 86 Sitzplätzen. Rania rechnet 7 · 80 = 560 und 7 · 6 = 42. Dann schreibt sie als Ergebnis 562. Prüfe die 562 mit einer Umkehrrechnung. Finde dann den Fehler in ihrem Weg und berichtige ihn. Prüfe auch dein eigenes Ergebnis.\n\n**b)** Ben rechnet 624 : 6 = 14. Prüfe das ebenfalls mit der Umkehroperation und berichtige, falls nötig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Umkehrung vom Malnehmen ist das Teilen. Wenn 562 stimmt, muss 562 : 7 = 86 sein.\n562 : 7 = 80 Rest 2, denn 7 · 80 = 560. Also kann 562 nicht stimmen.\n\nDer Fehler liegt beim Zusammenzählen: Die beiden Teilergebnisse 560 und 42 sind richtig, aber Rania hat nur die 2 von der 42 dazugezählt und die 40 vergessen.\nRichtig: 560 + 42 = 602\nProbe: 602 : 7 = 86 ✓ (560 : 7 = 80 und 42 : 7 = 6)\n\nIm Zug sind also 602 Sitzplätze.\n\n**b)** Die Umkehrung vom Teilen ist das Malnehmen: 14 · 6 = 84. Das ist nicht 624, also ist 14 falsch.\n\nNeu gerechnet: 600 : 6 = 100 und 24 : 6 = 4, zusammen 104.\nProbe: 104 · 6 = 600 + 24 = 624 ✓\n\nBen hat wohl die Null bei den Zehnern vergessen: Die 2 Zehner kann man nicht durch 6 teilen, also muss dort eine 0 stehen.",
+   "coach": [
+    "Beides stimmt, **602 Sitzplätze** und **624 : 6 = 104**, und beide Proben passen.\n\n- **a)** Du hast die 562 durch Teilen widerlegt und den Fehler beim Zusammenzählen gefunden: Von der 42 fehlten die 40.\n- **b)** Du hast mit Malnehmen geprüft. Deine Erklärung mit der fehlenden 0 an der Zehnerstelle trifft es genau.\n\nDamit hast du Umkehroperationen bei allen vier Rechenarten sicher eingesetzt und Fehler gefunden und berichtigt. Das Lernziel **„Rechnungen mit Umkehroperationen überprüfen“** ist aus meiner Sicht erreicht und gespeichert. 🎉\n\nAls Nächstes käme **„Einfache additive Gleichungen durch Umkehraufgaben lösen“**, zum Beispiel Aufgaben wie 7 + x = 15. Dort kannst du die Umkehroperationen gleich weiter nutzen.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "11e3cf89-9224-5894-8e4a-ae8ff5af0119"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache additive Gleichungen durch Umkehraufgaben lösen\n\nBisher hast du mit der Umkehroperation Ergebnisse geprüft. Jetzt findest du damit eine **fehlende Zahl**. Wir nennen sie x.\n\n**In der Bücherei fehlen auf drei Zetteln Zahlen:**\n\n1. **Hörbücher:** Von 64 sind einige ausgeliehen, 27 stehen noch im Regal. Wie viele sind ausgeliehen?\n2. **Spiele:** Zu den alten kommen 18 neue dazu, nun sind es 52. Wie viele gab es vorher?\n3. **Filme:** 15 werden aussortiert, danach sind noch 46 da. Wie viele gab es vorher?\n\nSchreibe jedes Mal eine Gleichung mit x auf, sag, wofür x steht, und löse sie. Setze deine Zahl zur Probe ein.\n\nProbier es ruhig direkt aus. Wenn dir Gleichungen noch neu sind, sag „Erklär mal“, dann zeige ich dir zuerst ein Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcb4cef1-b17a-5682-924c-41498fc6c9b2"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Hörbücher:** x = Anzahl der ausgeliehenen Hörbücher\nx + 27 = 64\nUmkehraufgabe: x = 64 − 27 = 37\nProbe: 37 + 27 = 64 ✓\nEs sind 37 Hörbücher ausgeliehen.\n\n**2. Spiele:** x = Anzahl der Spiele vorher\nx + 18 = 52\nUmkehraufgabe: x = 52 − 18 = 34\nProbe: 34 + 18 = 52 ✓\nVorher gab es 34 Spiele.\n\n**3. Filme:** x = Anzahl der Filme vorher\nx − 15 = 46\nHier wird abgezogen, also ist die Umkehrung Plus: x = 46 + 15 = 61\nProbe: 61 − 15 = 46 ✓\nVorher gab es 61 Filme.",
+   "coach": [
+    "Alle drei stimmen: **37**, **34** und **61**. Du hast jedes Mal gesagt, wofür x steht, passend umgekehrt und die Probe gemacht.\n\nZwei Arten fehlen noch:\n\n**a)** Hier wird x selbst abgezogen:\n$$72 - x = 28$$\nLöse die Gleichung, erkläre kurz, warum du so rechnest, und mach die Probe.\n\n**b)** Hier ändert sich zweimal etwas: Mila hat etwas Geld in ihrer Spardose. Sie bekommt 25 € dazu und gibt danach 18 € aus. Jetzt sind 40 € darin. Wie viel Geld war am Anfang in der Dose? Stelle eine Gleichung auf, löse sie und mach die Probe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 72 − x = 28\n\nx ist die Zahl, die von 72 weggenommen wird. 72 besteht also aus dem weggenommenen Teil x und dem Rest 28: x + 28 = 72.\nDeshalb rechne ich x = 72 − 28 = 44. Hier darf man nicht einfach 28 + 72 rechnen, weil x selbst abgezogen wird und nicht von x etwas abgezogen wird.\n\nProbe: 72 − 44 = 28 ✓\n\n**b)** x = Geld, das am Anfang in der Spardose war (in €)\n\nx + 25 − 18 = 40\n\nIch kehre rückwärts um, das Letzte zuerst:\n- Vor dem Ausgeben waren es 40 + 18 = 58.\n- Vor den 25 € dazu waren es 58 − 25 = 33.\n\nAlso x = 33.\n\nProbe: 33 + 25 = 58 und 58 − 18 = 40 ✓\n\nAm Anfang waren 33 € in der Dose.",
+   "coach": [
+    "Beides ist richtig: **x = 44** und **33 €**, jeweils mit passender Probe.\n\n- **a)** Du hast erklärt, warum hier minus und nicht plus gerechnet wird: 72 besteht aus dem weggenommenen Teil und dem Rest.\n- **b)** Du hast rückwärts gerechnet und die letzte Änderung zuerst rückgängig gemacht. Deine Probe ist in der richtigen Reihenfolge vorwärts gerechnet.\n\nDamit ist **„Einfache additive Gleichungen durch Umkehraufgaben lösen“** aus meiner Sicht erreicht und gespeichert. 🎉 Du hast heute schon zwei Lernziele geschafft.\n\nAls Nächstes käme **„Aussagen strukturiert formulieren“**. Dabei geht es darum, bei mathematischen Aussagen Bedingung und Schlussfolgerung klar zu trennen und sauber aufzuschreiben.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zu den Gleichungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fcb4cef1-b17a-5682-924c-41498fc6c9b2"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aussagen strukturiert formulieren\n\nRichtig rechnen kannst du schon. Jetzt geht es darum, es so aufzuschreiben, dass andere es eindeutig verstehen.\n\n**Fahrräder im Zug**\n\n**a)** Eine Radgruppe mit 26 Fahrrädern will mit dem Zug fahren. Er hat drei Wagen mit Platz für je acht Fahrräder. Auf einem Zettel steht: „3 · 8 = 24 − 26, reicht nicht.“\nSchreibe daraus eine klare Aussage mit **Bedingung, Schlussfolgerung und Grund**.\n\n**b)** Ein zweiter Zettel nennt die freien Sitzplätze: „5 · 14 = 70 − 8 = 62.“\nWas behauptet diese Zeile mit dem ersten Gleichheitszeichen? Schreibe sie richtig auf.\n\n**c)** Auf einem dritten Zettel steht zu den Fahrradplätzen: „x = Anzahl der Wagen, also x = 3. Plätze: x · 8 = x = 24.“\nWas ist mit dem x schiefgelaufen? Schreibe es sauber auf.\n\nDu kannst direkt loslegen. Wenn du zuerst ein Beispiel sehen möchtest, sag „Erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fcb4cef1-b17a-5682-924c-41498fc6c9b2",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcb4cef1-b17a-5682-924c-41498fc6c9b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "199fe2ed-2576-4611-b8de-fd56fb9f78fc"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcb4cef1-b17a-5682-924c-41498fc6c9b2",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcb4cef1-b17a-5682-924c-41498fc6c9b2",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** **Wenn** 26 Fahrräder mitfahren sollen und der Zug drei Wagen mit Platz für je acht Fahrräder hat, **dann** reicht der Platz nicht für alle, **weil** es nur 3 · 8 = 24 Plätze gibt und 24 < 26 ist. Es fehlen 26 − 24 = 2 Plätze.\n\nDie Zeile auf dem Zettel war falsch, weil 3 · 8 nicht gleich 24 − 26 ist.\n\n**b)** Bis zum ersten Gleichheitszeichen und weiter gelesen steht da: 5 · 14 = 70 − 8, also 70 = 62. Das stimmt nicht, denn ein Gleichheitszeichen heißt, dass links und rechts dasselbe herauskommt.\n\nRichtig:\n5 · 14 = 70\n70 − 8 = 62\n\nOder in einer Zeile: 5 · 14 − 8 = 62.\nAntwortsatz: Es sind 62 Sitzplätze frei. (Ich nehme an, dass es 5 Wagen mit je 14 Plätzen sind und 8 davon besetzt sind.)\n\n**c)** Das x bedeutet zuerst die Anzahl der Wagen (x = 3) und am Ende plötzlich die Anzahl der Plätze (x = 24). Ein Buchstabe darf in einer Rechnung aber nicht zwei verschiedene Sachen bedeuten, sonst wäre ja 3 = 24.\n\nRichtig:\nx = Anzahl der Wagen, x = 3\np = Anzahl der Fahrradplätze\np = x · 8 = 3 · 8 = 24\n\nEs gibt also 24 Fahrradplätze.",
+   "coach": [
+    "Das ist alles richtig und sehr klar geschrieben:\n\n- **a)** Bedingung, Schlussfolgerung und Grund sind deutlich erkennbar, und du nennst auch, dass 2 Plätze fehlen.\n- **b)** Du hast erkannt, dass die erste Gleichheit „70 = 62“ behauptet. Beide Schreibweisen von dir sind korrekt.\n- **c)** Du hast den Fehler genau getroffen: Ein x darf nicht gleichzeitig Wagen und Plätze bedeuten. Mit p für die Plätze ist es eindeutig.\n\nDas Lernziel **„Aussagen strukturiert formulieren“** ist aus meiner Sicht erreicht und gespeichert. 🎉\n\nAls Nächstes käme **„Lösung nachvollziehbar erklären“**. Dort beschreibst du einen ganzen Lösungsweg so, dass andere jeden wichtigen Schritt und den Grund dafür verstehen.\n\nSollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fcb4cef1-b17a-5682-924c-41498fc6c9b2",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fcb4cef1-b17a-5682-924c-41498fc6c9b2",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "121ef4c5-c1c2-5294-9582-86bab2355907"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geöffnet, hier ist die Aufgabe dazu.\n\nDein aktives Lernziel: Lösung nachvollziehbar erklären\n\nBisher hast du einzelne Aussagen sauber formuliert. Jetzt erklärst du einen ganzen Lösungsweg. Zu jedem Schritt gehört: **Was** wird gerechnet, **warum** und **was bedeutet** das Ergebnis?\n\n**Wimpel für die Girlande**\n\nFür eine Girlande beim Schulfest braucht eine Klasse 240 Wimpel. 90 sind schon fertig. Sechs Kinder basteln den Rest, jedes gleich viele.\n\nLevke schreibt nur: „240 − 90 = 150, 150 : 6 = 25.“\n\nSchreibe dazu eine Erklärung für jemanden, der nicht dabei war:\n- Begründe jeden Schritt und sage, was das Ergebnis bedeutet.\n- Hebe den wichtigsten Schritt hervor und sag, warum er wichtig ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "199fe2ed-2576-4611-b8de-fd56fb9f78fc"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "199fe2ed-2576-4611-b8de-fd56fb9f78fc"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schritt: Wie viele Wimpel fehlen noch?**\n240 − 90 = 150\n*Warum:* Gebraucht werden 240 Wimpel, 90 sind schon fertig. Die fertigen muss niemand mehr basteln, deshalb ziehe ich sie ab.\n*Bedeutung:* Es müssen noch 150 Wimpel gebastelt werden.\n\n**2. Schritt: Wie viele Wimpel bastelt jedes Kind?**\n150 : 6 = 25\n*Warum:* Die fehlenden 150 Wimpel werden auf 6 Kinder verteilt, und jedes macht gleich viele. Gerecht verteilen heißt teilen.\n*Bedeutung:* Jedes Kind muss 25 Wimpel basteln.\n\n**Wichtigster Schritt:** Das ist für mich der erste, also erst den Rest ausrechnen. Verteilt werden dürfen nämlich nur die Wimpel, die noch fehlen. Würde man gleich 240 : 6 = 40 rechnen, müsste jedes Kind 40 basteln. Das wären zusammen 240, und mit den 90 fertigen dann 330, also 90 zu viel.\n\n**Probe:** 6 · 25 = 150 und 150 + 90 = 240 ✓\n\n**Antwort:** Jedes der sechs Kinder bastelt 25 Wimpel, dann sind alle 240 Wimpel für die Girlande fertig.",
+   "coach": [
+    "Das ist eine sehr gute Erklärung, der auch jemand folgen kann, der nicht dabei war.\n\n- Bei beiden Schritten sagst du, was du rechnest, warum es passt und was das Ergebnis bedeutet.\n- Den wichtigsten Schritt hast du hervorgehoben und gut begründet: Ohne das Abziehen wären es am Ende 90 Wimpel zu viel.\n\nDas Lernziel **„Lösung nachvollziehbar erklären“** ist aus meiner Sicht erreicht und gespeichert. 🎉\n\nAls Nächstes käme die Prüfung **„Theater in der Turnhalle“**. Darin planst und prüfst du den Kartenverkauf für eine Aufführung beim Schulfest. Sie läuft wie eine Klassenarbeit: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal ab. Danach bekommst du Punkte und eine Rückmeldung.\n\nMöchtest du mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "121ef4c5-c1c2-5294-9582-86bab2355907",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cc69515d-0066-539f-8bcf-b494fa80850b"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Theater in der Turnhalle\n\nDas ist eine Prüfung mit höchstens **15 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Nachricht** ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nBeim Schulfest spielt die Theatergruppe um 15:30 Uhr in der Turnhalle. Dort stehen 8 Reihen mit je 27 Stühlen, und eine Karte kostet 3 Euro. Es sind schon 155 Karten verkauft, und 25 Stühle müssen für die Familien der Theatergruppe frei bleiben.\n\n**A.** Ein Sportverein fragt an der Kasse: „Wir sind 40 Leute. Bekommen wir alle noch eine Karte?“ Notiere übersichtlich, was gegeben ist und welche Nebenbedingung gilt. Lass weg, was du nicht brauchst. Stichworte genügen.\n\n**B.** Schreibe die Frage des Sportvereins als genaue mathematische Aufgabe mit einem Platzhalter. Rechne hier noch nicht.\n\n**C.** Löse deine Aufgabe und beantworte die Frage. Nenne zu jeder Rechnung kurz den Grund. Hebe den wichtigsten Schritt hervor.\n\n**D.** In der Pause gibt es Nudeln, ein Teller kostet 4 Euro. Dafür kommen genau 588 Euro in die Kasse. Jonas berechnet die Anzahl der Teller: 400 : 4 = 100, 160 : 4 = 40 und 28 : 4 = 8, zusammen 148. Prüfe sein Ergebnis mit einer Umkehrrechnung. Schreibe dein Urteil als Aussage mit Bedingung, Schlussfolgerung und Grund. Welcher Teilschritt ist falsch?\n\n**E.** Vor der Pause sind 183 Gäste in der Halle. In der Pause kommen 17 neue Gäste dazu, und einige gehen nach Hause. Danach sind 162 Gäste da. Wie viele sind gegangen? Nenne diese Zahl g. Schreibe eine passende Gleichung auf und löse sie."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "199fe2ed-2576-4611-b8de-fd56fb9f78fc"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gegeben und Nebenbedingung**\n- 8 Reihen mit je 27 Stühlen\n- 155 Karten schon verkauft\n- Sportverein: 40 Leute\n- Nebenbedingung: 25 Stühle müssen für die Familien frei bleiben, dafür dürfen also keine Karten verkauft werden.\n\nDie Uhrzeit (15:30 Uhr) und der Preis (3 €) werden nicht gebraucht.\n\n**B. Aufgabe mit Platzhalter**\nx = Anzahl der Karten, die noch verkauft werden können\n155 + 25 + x = 8 · 27\nDann prüfen: Ist x mindestens 40 (x ≥ 40)?\n\n**C. Lösung**\n1. 8 · 27 = 216, weil es 8 Reihen mit je 27 Stühlen sind. Die Halle hat also 216 Stühle.\n2. 216 − 25 = 191, weil die Familienplätze nicht verkauft werden dürfen. Es können also höchstens 191 Karten verkauft werden.\n3. x = 191 − 155 = 36, weil 155 Karten schon weg sind. Es gibt also noch 36 Karten.\n\nProbe: 155 + 25 + 36 = 216 ✓\n\n**Wichtigster Schritt:** Die 25 Familienplätze abzuziehen. Ohne diesen Schritt käme man auf 216 − 155 = 61 Karten und würde fälschlich denken, dass es für alle reicht.\n\n**Antwort:** Nein, nicht alle 40 Leute bekommen eine Karte. Es gibt nur noch 36 Karten, weil 36 < 40 ist. Für 4 Leute fehlt eine Karte.\n\n**D. Jonas prüfen**\nUmkehrrechnung: 148 · 4 = 592, aber es sind 588 € in der Kasse.\n\n**Aussage:** Wenn ein Teller 4 € kostet und genau 588 € eingenommen wurden, dann wurden nicht 148 Teller verkauft, weil 148 Teller 592 € ergeben würden und 592 ≠ 588 ist.\n\nFalsch ist der dritte Teilschritt: 28 : 4 = 7 und nicht 8, denn 7 · 4 = 28.\nRichtig: 100 + 40 + 7 = 147\nProbe: 147 · 4 = 588 ✓\nEs wurden also 147 Teller verkauft.\n\n**E. Gäste**\ng = Anzahl der Gäste, die gegangen sind\n183 + 17 − g = 162\n200 − g = 162 (erst die neuen Gäste dazuzählen)\ng = 200 − 162 = 38 (200 besteht aus den Gegangenen und den Gebliebenen)\n\nProbe: 183 + 17 − 38 = 162 ✓\nEs sind 38 Gäste gegangen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten, bestanden!** 🎉 Die Prüfung **„Theater in der Turnhalle“** ist aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Gegebenes | 3 / 3 | Die Angaben mit Bedeutung, die Familienplätze als Nebenbedingung, Uhrzeit und Preis weggelassen |\n| **B** Aufgabe mit Platzhalter | 3 / 3 | x erklärt, eine passende Gleichung und den Vergleich mit 40 genannt |\n| **C** Lösung | 3 / 3 | 36 Karten, jeden Schritt begründet, das Abziehen der Familienplätze hervorgehoben |\n| **D** Jonas prüfen | 3 / 3 | Mit 148 · 4 = 592 widerlegt, als Wenn-dann-Aussage mit Grund, 28 : 4 = 8 als Fehler gefunden |\n| **E** Gäste | 3 / 3 | Gleichung mit g, beide Änderungen beachtet, 38 mit Probe |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In B stellt die Musterlösung nur die Frage „Bestimme die Zahl der noch verkäuflichen Karten und vergleiche sie mit 40“. Deine Gleichung 155 + 25 + x = 8 · 27 ist genauso gut und sogar sehr genau.\n\nAls Nächstes käme **„Positive und negative Zahlen an der Zahlengeraden veranschaulichen“**, also Zahlen unter null, wie bei Temperaturen.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+      "expectedStateVersion": 45,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc69515d-0066-539f-8bcf-b494fa80850b",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "199fe2ed-2576-4611-b8de-fd56fb9f78fc"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Positive und negative Zahlen an der Zahlengeraden veranschaulichen\n\nDen Zahlenstrahl ab 0 kennst du schon. Die **Zahlengerade** geht über die 0 hinaus nach links weiter: Dort liegen die Zahlen mit Minuszeichen, so wie die Kellergeschosse unter dem Erdgeschoss.\n\n**Der Stein auf der Punkteleiste**\n\nEin Brettspiel hat eine waagerechte Punkteleiste. Alle Striche haben den gleichen Abstand. An einem Strich steht −12. Am dritten Strich rechts davon steht 0.\n\n**a)** Wie viel zählt ein Schritt?\n\n**b)** Ein Stein liegt auf dem Strich direkt rechts von −12. Enes liest −16 ab. Welche Zahl ist richtig, und was hat Enes falsch gemacht?\n\n**c)** Auf welcher Seite von 0 und wie viele Striche entfernt liegt 8?\n\n**d)** Welche Zahl ist größer, die unter dem Stein oder 8? Begründe mit der Lage auf der Leiste.\n\nProbier es direkt aus, oder sag „Erklär mal“, wenn du zuerst ein Beispiel sehen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

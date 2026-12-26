@@ -1,0 +1,1152 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "deaf2026-e0bb-58f4-b91d-f76bb4941ae3",
+ "label": "spotting-divisors-and-finding-prime-factors",
+ "title": "Teiler erkennen und Primfaktoren finden",
+ "taskId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+ "contentSha256": "sha256:e8dad7370f910e794702b5e643b4e22adbcb0c6c1f8d2c369e6da840813df795",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 121,
+   "firstGoalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+   "chosenBy": "backend",
+   "startedInTurn": 122
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+     "completed": true,
+     "turn": 124,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+     "completed": true,
+     "turn": 128,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+     "completed": true,
+     "turn": 132,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 125,
+   "conversation": 17,
+   "stoppedAtGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 126,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:178a7dfc1b05aff0fd99ac82a08221907ec7be275143a4778daa11f801c5d7af",
+    "rubricRevision": "sha256:854de162558a83a6632759d638ca636c2127e11f0c63ab1ea51b43ddcfd8e404",
+    "fingerprint": "sha256:a15d9c51e4bd446685c5dd725aab966116b81656f05cfa1c3952749d1a2881e2",
+    "passedAt": "2026-12-25T22:59:41.745619Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 134,
+   "taskCoverage": 1,
+   "handedInTurn": 135,
+   "evaluatedInTurn": 135,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 135,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 135,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:178a7dfc1b05aff0fd99ac82a08221907ec7be275143a4778daa11f801c5d7af",
+    "rubricRevision": "sha256:854de162558a83a6632759d638ca636c2127e11f0c63ab1ea51b43ddcfd8e404",
+    "fingerprint": "sha256:a15d9c51e4bd446685c5dd725aab966116b81656f05cfa1c3952749d1a2881e2",
+    "passedAt": "2026-12-25T22:59:41.745619Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+   "toTitle": "Potenzen mit natürlichen Exponenten deuten und berechnen",
+   "to": {
+    "block": "powers-and-the-zeros-in-large-numbers",
+    "unitId": "0691227d-32b9-5ff3-92a3-111a38edb55d"
+   },
+   "turn": 135,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 122,
+   "goalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 124,
+   "goalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 128,
+   "goalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 134,
+   "goalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 10
+  },
+  {
+   "turn": 135,
+   "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:56:49.284Z",
+   "endedAt": "2026-12-25T22:57:46.541Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:57:47.091Z",
+   "endedAt": "2026-12-25T22:59:46.414Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "09e85220-afc3-5357-b5bc-c4b2c17e85aa": "Vermutungen mit Beispielen testen",
+  "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077": "Teilbarkeit durch 2, 3, 5 und 10 prüfen und begründen",
+  "a4c2b831-02f0-5d55-a300-7823a71352c4": "Natürliche Zahlen in Primfaktoren zerlegen",
+  "d1b616ef-6b43-5947-8c2e-e0763af6921a": "Münzen in fünf Truhen",
+  "d658e26a-e351-4bca-824e-f346deaa87c5": "Potenzen mit natürlichen Exponenten deuten und berechnen",
+  "c43cbab4-18f6-5079-bc82-389df9f7ea5e": "Aufgabe 5 (Jahrgangsstufe 5, 6 BE)",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.654,
+  "learnerUsd": 0.0965,
+  "totalUsd": 0.7505
+ },
+ "startedAt": "2026-12-25T22:56:49.284Z",
+ "finishedAt": "2026-12-25T22:59:46.414Z",
+ "transcript": [
+  {
+   "index": 121,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgabe 5 (Jahrgangsstufe 5, 6 BE)\n\nDas ist eine Prüfungsaufgabe und läuft wie eine Klassenarbeit. Bearbeite alle drei Teile selbstständig und gib sie zusammen **in einem Mal** ab. Vorher gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse. Du kannst maximal **6 BE** erreichen.\n\n---\n\n**Für eine Forscher-AG werden Plätze und Materialboxen geplant.**\n\nEs sollen insgesamt $58$ Namenskarten vorbereitet werden. $23$ Namenskarten sind schon fertig. Die fehlende Anzahl heißt $x$.\n\nFür $65$ Messgeräte werden Materialboxen gepackt. In jede Box kommen genau $5$ Messgeräte. Die Anzahl der Boxen heißt $y$.\n\nAußerdem melden sich $43$ Kinder an. In einer Arbeitsgruppe sollen höchstens $4$ Kinder sein.\n\n1. Stelle die Gleichung für die fehlenden Namenskarten auf und löse sie. Kontrolliere mit der Umkehraufgabe. **(2 BE)**\n2. Stelle die Gleichung für die Materialboxen auf und löse sie. Kontrolliere mit der Umkehraufgabe. **(2 BE)**\n3. Entscheide, wie viele Arbeitsgruppen für $43$ Kinder nötig sind. Begründe, warum die Division allein noch nicht die ganze praktische Entscheidung liefert. **(2 BE)**\n\n---\n\nSchreib deine Lösung einfach hier in den Chat oder lade ein gut lesbares Foto davon hoch. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09e85220-afc3-5357-b5bc-c4b2c17e85aa"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Namenskarten**\n\nGleichung: 23 + x = 58\n\nLösen: x = 58 − 23 = 35\n\nKontrolle mit der Umkehraufgabe: 23 + 35 = 58 ✓\n\nEs fehlen noch 35 Namenskarten.\n\n**Teil 2: Materialboxen**\n\nGleichung: 5 · y = 65\n\nLösen: y = 65 : 5 = 13\n\nKontrolle mit der Umkehraufgabe: 13 · 5 = 65 ✓\n\nEs werden 13 Boxen gebraucht.\n\n**Teil 3: Arbeitsgruppen**\n\n43 : 4 = 10 Rest 3, denn 10 · 4 = 40 und 40 + 3 = 43.\n\nEs sind **11 Arbeitsgruppen** nötig.\n\nBegründung: Die Division sagt nur, dass man 10 Gruppen ganz mit 4 Kindern füllen kann und 3 Kinder übrig bleiben. Diese 3 Kinder sollen auch mitmachen, und in eine der vollen Gruppen dürfen sie nicht, weil höchstens 4 Kinder in einer Gruppe sein sollen. Deshalb braucht man noch eine weitere Gruppe, also muss man aufrunden. 10 Gruppen hätten nur Platz für 40 Kinder, 11 Gruppen haben Platz für 44 Kinder.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 6 von 6 BE, bestanden.** Nach meiner Bewertung beherrschst du „Aufgabe 5 (Jahrgangsstufe 5, 6 BE)“, und das ist gespeichert.\n\n| Teil | Was du gezeigt hast | BE |\n|---|---|---|\n| 1. Namenskarten | Gleichung richtig aufgestellt, $x = 35$, mit der Umkehraufgabe kontrolliert und im Antwortsatz gedeutet | 2 / 2 |\n| 2. Materialboxen | Gleichung richtig aufgestellt, $y = 13$, kontrolliert und im Antwortsatz gedeutet | 2 / 2 |\n| 3. Arbeitsgruppen | $43 : 4 = 10$ Rest $3$, richtig auf $11$ Gruppen aufgerundet und begründet | 2 / 2 |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. Du hast in Teil 1 $23 + x = 58$ geschrieben, die Musterlösung $x + 23 = 58$. Beides ist gleichwertig, weil man beim Addieren die Summanden vertauschen darf.\n\nBesonders gut war deine Begründung in Teil 3: Du hast erklärt, warum die 3 übrigen Kinder eine eigene Gruppe brauchen, und mit den 40 und 44 Plätzen gezeigt, dass 10 Gruppen nicht reichen, 11 aber schon.\n\nAls Nächstes käme **„Vermutungen mit Beispielen testen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu dieser Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+      "expectedStateVersion": 59,
+      "language": "de",
+      "earnedPoints": 6
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c43cbab4-18f6-5079-bc82-389df9f7ea5e",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vermutungen mit Beispielen testen\n\nEine **Vermutung** ist eine Behauptung, von der du noch nicht weißt, ob sie immer stimmt. Mit Beispielen kannst du sie auf die Probe stellen.\n\n**Ein Beispiel:** „Eine größere Zahl hat immer mehr Teiler.“\n\n- Mit $2, 4, 6, 12$ scheint das zu stimmen: Sie haben $2, 3, 4$ und $6$ Teiler.\n- Aber $13$ ist größer als $12$ und hat nur die Teiler $1$ und $13$. Die Vermutung ist also **falsch**.\n\nDaran siehst du:\n\n- **Wähle verschiedene Arten von Beispielen:** kleine und große, gerade und ungerade, dazu Sonderfälle wie $0$ oder $1$, wenn sie zur Vermutung passen.\n- **Ein einziges Gegenbeispiel** genügt, um eine Vermutung zu widerlegen.\n- **Auch viele passende Beispiele** beweisen sie nicht. Sie machen sie nur glaubhaft.\n\n**Jetzt bist du dran: Stühle für den Sternenabend**\n\nFür einen Sternenabend stellst du Stühle im Rechteck auf. Eine Reihe hat immer zwei Stühle mehr, als es Reihen gibt. Bei einer Reihe sind es $1 \\cdot 3 = 3$ Stühle, bei zwei Reihen $2 \\cdot 4 = 8$ und bei drei Reihen $3 \\cdot 5 = 15$.\n\n1. Berechne noch einige Anzahlen. Was fällt dir auf?\n2. Schreibe eine eigene Vermutung über die Zahl der Stühle als ganzen Satz auf.\n3. Teste sie mit verschiedenen Arten von Reihenzahlen: kleine und große, gerade und ungerade und einen Sonderfall.\n4. Was weißt du danach über deine Vermutung, und was weißt du nicht?\n\nProbier es einfach aus, deine erste Idee muss noch nicht perfekt sein. Wenn du vorher eine Frage hast, frag gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weitere Anzahlen**\n\n- 4 Reihen: 4 · 6 = 24\n- 5 Reihen: 5 · 7 = 35\n- 6 Reihen: 6 · 8 = 48\n\nMir fällt auf: 3, 8, 15, 24, 35, 48 sind alle genau 1 kleiner als eine Quadratzahl (4, 9, 16, 25, 36, 49).\n\n**2. Meine Vermutung**\n\nDie Zahl der Stühle ist immer um 1 kleiner als die Quadratzahl von „Reihenzahl plus 1“.\n\n**3. Test mit anderen Reihenzahlen**\n\n| Art | Reihen | Stühle | Vergleich |\n|---|---|---|---|\n| Sonderfall | 0 | 0 · 2 = 0 | 1 · 1 − 1 = 0 ✓ |\n| klein, ungerade | 7 | 7 · 9 = 63 | 8 · 8 − 1 = 63 ✓ |\n| gerade | 10 | 10 · 12 = 120 | 11 · 11 − 1 = 120 ✓ |\n| groß, ungerade | 25 | 25 · 27 = 675 | 26 · 26 − 1 = 675 ✓ |\n| groß, gerade | 100 | 100 · 102 = 10200 | 101 · 101 − 1 = 10200 ✓ |\n\n0 Reihen ist beim Stühlestellen eigentlich kein echtes Rechteck, aber rechnen passt trotzdem.\n\n**4. Was ich weiß und was nicht**\n\nIch weiß, dass die Vermutung bei allen getesteten Zahlen stimmt und ich kein Gegenbeispiel gefunden habe. Sie ist dadurch glaubhaft. Ich weiß aber nicht sicher, ob sie für **jede** Reihenzahl gilt, weil ich nicht alle ausprobieren kann. Die Beispiele sind also kein Beweis.",
+   "coach": [
+    "**Sehr gut gemacht. Nach meiner Bewertung beherrschst du das Lernziel „Vermutungen mit Beispielen testen“, und das ist gespeichert.**\n\n- Du hast selbst ein Muster entdeckt und als klaren Satz formuliert.\n- Du hast geschickt ausgewählt: klein und groß, gerade und ungerade, dazu den Sonderfall $0$.\n- Du hast richtig unterschieden: Ohne Gegenbeispiel ist die Vermutung **glaubhaft**, aber noch **nicht bewiesen**.\n\n**Zum Weiterdenken:** Deine Vermutung stimmt tatsächlich für jede Reihenzahl. Stell dir ein Quadrat mit „Reihenzahl plus 1“ Stühlen an jeder Seite vor. Nimmst du die letzte Reihe weg und stellst sie als zusätzliche Spalte an die Seite, fehlt ihr genau ein Stuhl an Länge und er bleibt übrig. So entsteht das Rechteck mit genau einem Stuhl weniger. Das ist ein Grund, der immer gilt, und nicht nur ein weiteres Beispiel.\n\nAls Nächstes käme **„Teilbarkeit durch 2, 3, 5 und 10 prüfen und begründen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Du hast heute die Prüfungsaufgabe mit **6 von 6 BE** bestanden und das Lernziel „Vermutungen mit Beispielen testen“ geschafft. Beides ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald und noch schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Teilbarkeit durch 2, 3, 5 und 10 prüfen und begründen\n\nStell dir vor, du sollst **534 Klebesterne** gleichmäßig und ohne Rest auf Zimmer verteilen. Du willst vorher wissen, ob das aufgeht, ohne schriftlich zu teilen.\n\n**Bei welchen Anzahlen klappt es: 2, 3, 5 oder 10 Zimmer? Und woran erkennst du das?**\n\nSchreib einfach deine erste Idee auf, auch wenn du noch unsicher bist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du dazu schon etwas bearbeitet hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d658e26a-e351-4bca-824e-f346deaa87c5"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n- **2 Zimmer:** klappt, weil 534 auf 4 endet, also gerade ist.\n- **5 und 10 Zimmer:** klappt nicht, weil die Zahl nicht auf 0 oder 5 endet (für 10 bräuchte man eine 0).\n- **3 Zimmer:** klappt, weil die Quersumme 5 + 3 + 4 = 12 ist und 12 durch 3 teilbar ist.\n\nZur Probe: 534 : 2 = 267 und 534 : 3 = 178, beides ohne Rest.\n\nWarum man bei der 3 auf die Quersumme schaut und nicht auf die letzte Ziffer, weiß ich aber nicht so richtig. Kannst du mir das erklären?",
+   "coach": [
+    "Deine Entscheidungen stimmen alle, und deine Proben bestätigen die 2 und die 3.\n\n**Warum bei der 3 die Quersumme zählt**\n\nStell dir vor, du verteilst die Sterne päckchenweise auf 3 Zimmer:\n\n- Von einem **Zehner** kommen 9 Sterne glatt in die Zimmer, **1 bleibt übrig** (10 = 9 + 1).\n- Von einem **Hunderter** kommen 99 glatt hinein, wieder **bleibt 1 übrig** (100 = 99 + 1).\n- Die **Einer** legst du erst einmal alle zum Rest.\n\nBei 534 bleiben also übrig:\n\n| Teil | Reststerne |\n|---|---|\n| 5 Hunderter | 5 |\n| 3 Zehner | 3 |\n| 4 Einer | 4 |\n| **zusammen** | **12** |\n\nDie übrigen Sterne sind genau so viele, wie die **Quersumme** angibt. Alles andere war schon glatt verteilt. Deshalb muss man nur noch prüfen, ob sich diese 12 auf 3 Zimmer verteilen lassen.\n\nDie letzte Ziffer reicht hier nicht, weil auch Hunderter und Zehner Reste hinterlassen. 13 endet zum Beispiel auf 3, ist aber nicht durch 3 teilbar.\n\n**Jetzt du: Speichen in Bündeln**\n\nEine Fahrradwerkstatt packt 735 Speichen in gleich große Bündel.\n\n1. Gehen Bündel zu 2, 3, 5 oder 10 Speichen ohne Rest auf? Entscheide ohne schriftliches Teilen.\n2. Erkläre mit Hundertern, Zehnern und Einern, warum deine Regel für die 3 stimmt.\n3. Erkläre auch, warum bei 2, 5 und 10 die letzte Ziffer genügt.\n4. Thea sagt: „Die Quersumme von 614 ist 11. Also ist 614 nicht durch 2 teilbar.“ Was ist daran falsch?\n5. Auf einem Lieferschein steht eine dreistellige Zahl. Vorn steht 8, hinten 4, die Ziffer dazwischen ist verwischt. Die Zahl ist durch 3 teilbar. Welche Ziffern können in der Mitte stehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Danke, mit den Reststernen habe ich es verstanden.\n\n**1. 735 Speichen**\n- 2er-Bündel: nein, 735 endet auf 5 und ist ungerade.\n- 3er-Bündel: ja, die Quersumme ist 7 + 3 + 5 = 15, und 15 : 3 = 5.\n- 5er-Bündel: ja, die letzte Ziffer ist 5.\n- 10er-Bündel: nein, die letzte Ziffer ist nicht 0.\n\nProbe: 735 : 3 = 245 und 735 : 5 = 147.\n\n**2. Warum die Regel für die 3 stimmt**\n735 = 7 · 100 + 3 · 10 + 5\n= 7 · (99 + 1) + 3 · (9 + 1) + 5\n= 7 · 99 + 3 · 9 + (7 + 3 + 5)\n\n7 · 99 und 3 · 9 gehen immer durch 3, weil 99 und 9 durch 3 teilbar sind. Es kommt also nur auf den Rest 7 + 3 + 5 = 15 an, und das ist die Quersumme.\n\n**3. Warum bei 2, 5 und 10 die letzte Ziffer genügt**\n10 ist durch 2, 5 und 10 teilbar. Deshalb gehen alle Zehner ohne Rest auf, und die Hunderter auch, weil ein Hunderter aus 10 Zehnern besteht. Übrig bleiben können nur die Einer, also muss man nur die letzte Ziffer prüfen.\n\n**4. Theas Fehler**\nDie Quersumme hilft bei der 3, aber nicht bei der 2. Bei der 2 zählt die letzte Ziffer. 614 endet auf 4, ist also durch 2 teilbar (614 : 2 = 307). Aus der Quersumme 11 folgt nur, dass 614 nicht durch 3 teilbar ist.\n\n**5. Lieferschein 8_4**\nDie Quersumme ist 8 + x + 4 = 12 + x. 12 ist schon durch 3 teilbar, also muss auch x durch 3 teilbar sein: **x = 0, 3, 6 oder 9**.\n\nProbe: 804 : 3 = 268, 834 : 3 = 278, 864 : 3 = 288, 894 : 3 = 298.",
+   "coach": [
+    "Alles richtig, sehr gut gelöst. **„Teilbarkeit durch 2, 3, 5 und 10 prüfen und begründen“ ist damit gemeistert und gespeichert.**\n\n- **735:** Alle vier Entscheidungen stimmen.\n- **Regel für die 3:** Deine Zerlegung mit 99 + 1 und 9 + 1 zeigt genau, warum nur die Quersumme übrig bleibt.\n- **Letzte Ziffer:** Du hast sauber begründet, dass Zehner und Hunderter bei 2, 5 und 10 immer aufgehen.\n- **Thea und Lieferschein:** Du hast die Regeln richtig auseinandergehalten und alle vier Ziffern gefunden.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach folgt „Natürliche Zahlen in Primfaktoren zerlegen“.\n\nWollen wir mit den Karten weitermachen, oder hast du noch eine Frage zur Teilbarkeit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 8
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit sind **2 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir einfach „weiter“, dann geht es mit den Primfaktoren los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 62,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Natürliche Zahlen in Primfaktoren zerlegen\n\nDein Fahrradschloss hat vier Ringe, und auf deinem Merkzettel steht nur **90**. Der Code besteht aus den **Primfaktoren** von 90, der Größe nach geordnet.\n\nZur Erinnerung: Eine **Primzahl** ist größer als 1 und nur durch 1 und sich selbst teilbar, zum Beispiel 2, 3, 5, 7 oder 11. „Primfaktoren zerlegen“ heißt, eine Zahl als Malaufgabe aus lauter Primzahlen zu schreiben.\n\n**Wie würdest du 90 zerlegen, und wie lautet dann der Code?** Schreib deine Schritte dazu. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d658e26a-e351-4bca-824e-f346deaa87c5"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "90 ist gerade, also teile ich zuerst durch die kleinste Primzahl:\n\n- 90 : 2 = 45\n- 45 : 3 = 15 (Quersumme 9, also durch 3 teilbar)\n- 15 : 3 = 5\n- 5 ist selbst eine Primzahl, also bin ich fertig.\n\n**90 = 2 · 3 · 3 · 5**, der Code ist also **2-3-3-5**.\n\nProbe: 2 · 3 = 6, 6 · 3 = 18 und 18 · 5 = 90. Alle vier Faktoren sind Primzahlen, und es passt genau zu den vier Ringen.",
+   "coach": [
+    "Stimmt: **90 = 2 · 3 · 3 · 5**, der Code ist 2-3-3-5. Du bist sauber Schritt für Schritt vorgegangen und hast mit der Rückmultiplikation geprüft.\n\nOffen ist noch, was passiert, wenn man eine Zerlegung **anders beginnt**. Dafür gibt es diese Aufgabe:\n\n**Das Armband mit der geheimen Zahl**\n\nJede Primzahl hat eine Farbe: 2 ist rot, 3 blau, 5 gelb und 7 grün. Du zerlegst eine Zahl vollständig in Primfaktoren und fädelst für jeden Faktor eine Perle auf.\n\n1. Welche Perlen brauchst du für **84**? Zerlege die Zahl auf **zwei Wegen, die verschieden beginnen**, und vergleiche.\n2. Piet zerlegt 84 = 4 · 3 · 7 und sucht eine Farbe für die 4. Was sagst du ihm?\n3. Ein anderes Armband hat eine rote, zwei gelbe und eine grüne Perle. Welche Zahl verrät es?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Perlen für 84**\n\nWeg 1 (mit der 2 beginnen):\n84 = 2 · 42 = 2 · 2 · 21 = 2 · 2 · 3 · 7\n\nWeg 2 (mit der 7 beginnen):\n84 = 7 · 12 = 7 · 3 · 4 = 7 · 3 · 2 · 2\n\nBeide Wege liefern dieselben Faktoren, nur in anderer Reihenfolge. Ich brauche also **2 rote, 1 blaue und 1 grüne Perle**.\nProbe: 2 · 2 · 3 · 7 = 4 · 21 = 84.\n\n**2. Piet**\nDie 4 bekommt keine Farbe, weil sie keine Primzahl ist: Sie ist auch durch 2 teilbar. Er muss sie noch in 4 = 2 · 2 zerlegen und nimmt dafür zwei rote Perlen.\n\n**3. Das andere Armband**\nRot, gelb, gelb, grün heißt 2 · 5 · 5 · 7 = 10 · 35 = **350**.",
+   "coach": [
+    "Richtig gelöst. **„Natürliche Zahlen in Primfaktoren zerlegen“ ist damit gemeistert und gespeichert.**\n\n- **Zwei Wege:** Mit der 2 und mit der 7 begonnen, kommst du beide Male auf 2 · 2 · 3 · 7.\n- **Piet:** Du hast erkannt, dass die 4 keine Primzahl ist und noch in 2 · 2 zerlegt werden muss.\n- **Armband:** 350 stimmt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach suchst du dir das nächste Thema aus.\n\nWollen wir mit der Karte weitermachen, oder hast du noch eine Frage zu den Primfaktoren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a4c2b831-02f0-5d55-a300-7823a71352c4",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d1b616ef-6b43-5947-8c2e-e0763af6921a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit ist **1 Lernkarte** fällig. Übe sie jetzt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir „weiter“, dann wählen wir dein nächstes Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 65,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dein nächstes Ziel gestartet, eine Prüfungsaufgabe. Hier ist sie.\n\nDein aktives Lernziel: Münzen in fünf Truhen\n\nDas funktioniert wie eine schriftliche Arbeit: Bearbeite alle Teile selbstständig und gib sie **einmal zusammen** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Es sind höchstens **12 Punkte** erreichbar.\n\n---\n\nBei einer Schatzsuche stehen fünf Truhen in einer Reihe. In jeder Truhe liegt genau eine Münze mehr als in der Truhe davor.\n\n**A.** Liegt in der ersten Truhe eine Münze, sind es zusammen 1 + 2 + 3 + 4 + 5 = 15 Münzen. Liegen dort zwei, sind es 20. Schreibe eine Vermutung auf: Durch welche Zahl über 1 ist die Summe immer teilbar? Teste sie mit mindestens drei weiteren Anzahlen für die erste Truhe und erkläre deine Auswahl. Was weißt du danach sicher, und was nicht?\n\n**B.** Auf einem alten Zettel steht, wie viele Münzen es früher waren: eine vierstellige Zahl. Zwei Ziffern sind verwischt: **4 □ 7 □**. Die Münzen konnte man ohne Rest an 3 Kinder verteilen und auch an 5, aber nicht an 2. Welche Zahlen können auf dem Zettel stehen? Finde alle und begründe mit den Ziffern.\n\n**C.** Karim verteilt 413 Münzen gleichmäßig auf Beutel. Er sagt: „Ich schaue nur auf die letzte Ziffer, die 3. Bei zwei Beuteln bleibt eine Münze übrig, bei drei Beuteln keine.“ Was sagst du dazu? Wie viele Münzen bleiben jeweils übrig? Erkläre mit Hundertern, Zehnern und Einern. Dividiere nicht schriftlich.\n\n**D.** In einem Säckchen liegen Karten, und auf jeder steht eine Primzahl. Multipliziert man alle Zahlen, erhält man 132. Welche Karten sind es? Zeige zwei Wege, die verschieden beginnen, und mache eine Probe. Kann das Säckchen auch andere Karten enthalten?\n\n---\n\nDu kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1b616ef-6b43-5947-8c2e-e0763af6921a"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1b616ef-6b43-5947-8c2e-e0763af6921a"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d658e26a-e351-4bca-824e-f346deaa87c5"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Münzen in fünf Truhen**\n\n**Vermutung:** Die Summe ist immer durch **5** teilbar.\n\n**Tests** (Zahl = Münzen in der ersten Truhe):\n- 3: 3 + 4 + 5 + 6 + 7 = 25 = 5 · 5\n- 10: 10 + 11 + 12 + 13 + 14 = 60 = 5 · 12\n- 98: 98 + 99 + 100 + 101 + 102 = 500 = 5 · 100\n\n**Auswahl:** eine kleine ungerade Zahl, eine gerade Zahl mit 0 am Ende und eine größere Zahl, damit es nicht nur ähnliche Fälle sind.\n\n**Was ich sicher weiß:** Durch die Tests nur, dass es für die geprüften Zahlen stimmt. Ob es immer gilt, zeigen Beispiele allein nicht. Sicher ist aber, dass keine andere Primzahl immer passt, denn 15 und 20 haben außer der 1 nur den Teiler 5 gemeinsam.\n\n**Begründung für alle Fälle:** Liegen in der ersten Truhe n Münzen, dann sind es zusammen\nn + (n+1) + (n+2) + (n+3) + (n+4) = 5 · n + 10 = 5 · (n + 2).\nDas ist immer durch 5 teilbar.\n\n**B. Der alte Zettel: 4 □ 7 □**\n\n- Durch 5 teilbar: Die letzte Ziffer ist 0 oder 5.\n- Nicht durch 2 teilbar: Die 0 fällt weg, also ist die letzte Ziffer **5**.\n- Durch 3 teilbar: Die Quersumme 4 + x + 7 + 5 = 16 + x muss durch 3 teilbar sein. Von 16 bis 25 sind das 18, 21 und 24, also x = 2, 5 oder 8.\n\nMögliche Zahlen: **4275, 4575, 4875**. Mehr gibt es nicht, weil ich alle Ziffern von 0 bis 9 für die Lücke abgedeckt habe.\n\n**C. Karims 413 Münzen**\n\n413 = 4 · 100 + 1 · 10 + 3\n\n- **2 Beutel:** Hunderter und Zehner gehen ohne Rest auf, weil 100 und 10 gerade sind. Es bleiben die 3 Einer, davon geht noch eine 2 weg. **Rest 1**, hier hat Karim recht.\n- **3 Beutel:** Hier hat Karim unrecht, die letzte Ziffer reicht nicht. 100 = 99 + 1 und 10 = 9 + 1, also bleibt von jedem Hunderter und Zehner 1 übrig. Zusammen sind das 4 + 1 + 3 = 8 Münzen. Davon gehen noch 6 auf die Beutel. Es bleiben **2 Münzen** übrig.\n\n**D. Die Karten mit dem Produkt 132**\n\nWeg 1: 132 = 2 · 66 = 2 · 2 · 33 = 2 · 2 · 3 · 11\nWeg 2: 132 = 11 · 12 = 11 · 3 · 4 = 11 · 3 · 2 · 2\n\nDie Karten sind **2, 2, 3, 11**.\nProbe: 2 · 2 = 4, 4 · 3 = 12, 12 · 11 = 132.\n\n**Andere Karten sind nicht möglich**, weil jede Zahl nur eine Primfaktorzerlegung hat, abgesehen von der Reihenfolge. Jede Karte muss ein Teiler von 132 sein, und die einzigen Primteiler sind 2, 3 und 11. Die 2 kommt genau zweimal vor, die 3 und die 11 je einmal. Eine Karte mit 1 gibt es auch nicht, weil 1 keine Primzahl ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Münzen in fünf Truhen“ ist damit nach meiner Bewertung gemeistert und gespeichert. Eine starke Arbeit!\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Vermutung | 3 / 3 | Drei Tests mit begründeter Auswahl, und du hast Beispiele klar von einem Beweis getrennt. |\n| **B** Verwischte Ziffern | 3 / 3 | Endziffer und Quersumme richtig genutzt und alle drei Zahlen gefunden: 4275, 4575, 4875. |\n| **C** Karims Münzen | 3 / 3 | Bei 2 und 3 Beuteln richtig entschieden und mit den Stellenwerten erklärt. |\n| **D** Primzahlkarten | 3 / 3 | Zwei verschiedene Wege, Probe und Begründung, warum keine anderen Karten möglich sind. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt bei B bis D auf dieselben Ergebnisse. Bei A testet sie andere Zahlen (0, 9 und 100) und bleibt dabei, dass die Vermutung damit nur glaubhaft ist. Du bist weiter gegangen: Mit 5 · n + 10 = 5 · (n + 2) hast du **für jede Anzahl bewiesen**, dass die Summe durch 5 teilbar ist.\n\nAls Nächstes folgt „Potenzen mit natürlichen Exponenten deuten und berechnen“. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+      "expectedStateVersion": 67,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1b616ef-6b43-5947-8c2e-e0763af6921a",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 12.6
+   }
+  }
+ ]
+}

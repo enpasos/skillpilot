@@ -1,0 +1,1119 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "7d45a18a-5aa8-598b-8dea-5306dd6970e6",
+ "label": "thales-circle-as-the-locus-of-right-angles",
+ "title": "Der Thaleskreis als Ort rechter Winkel",
+ "taskId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+ "contentSha256": "sha256:54dad1e254261271d311a92e5dacfb42d46ce6fa60e86ea841408e5485ea29bd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "choosing-the-base-value-for-a-percentage",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 226,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/autopilot/walk-autopilot-transcript-226.json",
+   "finalSha256": "sha256:373332ee6fb6df80a0707c01ebacdd44ff75334c8fc9e29435c87c9c5324ed41",
+   "sha256": "sha256:ed19746c4da47ac791b97ea7f35b8fd4753009593dcc55d8a53a9501f94b24bd",
+   "bytes": 652838,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 209,
+   "firstGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+   "chosenBy": "backend",
+   "startedInTurn": 208
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+     "completed": true,
+     "turn": 212,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+     "completed": true,
+     "turn": 219,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+     "completed": true,
+     "turn": 223,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 213,
+   "conversation": 31,
+   "stoppedAtGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 214,
+   "newLearningSession": true,
+   "resumedAtGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:80270e1cd79f656bfe7a5ea79077f2c18bd5c2c8ad007cb738be63f3929d2d87",
+    "rubricRevision": "sha256:f8605be6942f4c9ed4485ec0365520f89b6aef269d04e6fdc8aa5a6df9e2a7a0",
+    "fingerprint": "sha256:d1de326baf37b7185e404fcf3e12d749a24b3642f6240c5651e3cdfe8ad819e7",
+    "passedAt": "2026-12-26T01:24:55.660411Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 224,
+   "taskCoverage": 1,
+   "handedInTurn": 225,
+   "evaluatedInTurn": 225,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 225,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 225,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:80270e1cd79f656bfe7a5ea79077f2c18bd5c2c8ad007cb738be63f3929d2d87",
+    "rubricRevision": "sha256:f8605be6942f4c9ed4485ec0365520f89b6aef269d04e6fdc8aa5a6df9e2a7a0",
+    "fingerprint": "sha256:d1de326baf37b7185e404fcf3e12d749a24b3642f6240c5651e3cdfe8ad819e7",
+    "passedAt": "2026-12-26T01:24:55.660411Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "af96c2fc-194e-55af-ac0f-8afda17bf3cd",
+   "toTitle": "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)",
+   "to": {
+    "outside": true
+   },
+   "turn": 225,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 208,
+   "goalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 212,
+   "goalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 219,
+   "goalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 223,
+   "goalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 225,
+   "goalId": "af96c2fc-194e-55af-ac0f-8afda17bf3cd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:21:34.073Z",
+   "endedAt": "2026-12-26T01:22:19.341Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T01:22:19.891Z",
+   "endedAt": "2026-12-26T01:25:00.126Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "21342eb9-9cfd-4fbf-b28e-60aa2b48f702": "Lage- und Winkelbeziehungen am Kreis begründen und nutzen",
+  "36728db8-da44-4add-97b8-0fdd7cfd9c41": "Satz des Thales begründen und anwenden",
+  "cf8c5677-f3c5-5563-8f0a-68443fbab7bf": "Geometrische Probleme mit Ortslinien konstruieren",
+  "326a96fb-1cd4-5746-8d4a-a50b188dee1d": "Die Drehbrücke",
+  "af96c2fc-194e-55af-ac0f-8afda17bf3cd": "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)",
+  "172ba345-3523-517c-b9a1-a0abd8883d8d": "Der gezinkte Würfel fürs Theater",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.618,
+  "learnerUsd": 0.1644,
+  "totalUsd": 0.7824
+ },
+ "startedAt": "2026-12-26T01:21:34.073Z",
+ "finishedAt": "2026-12-26T01:25:00.126Z",
+ "transcript": [
+  {
+   "index": 208,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ergebnismenge**\n\nKian hat die Augenzahlen aufgeschrieben, also das, was bei *einem* Wurf oben liegen kann. Notiert wird hier aber, *wie oft* bei zwei Würfen die Sechs kommt.\n\n- Ω = {0, 1, 2}\n- „Die Sechs kommt mindestens einmal“ = {1, 2}\n\n**B. Drei Regeln für den neuen Versuch**\n\n1. **Immer gleich werfen:** Ich halte den Würfel in Schulterhöhe, drehe ihn ein paarmal in den Händen und lasse ihn auf den freien Boden fallen.\n   Das verhindert, dass wie bei Kian mal gerollt und mal fallen gelassen wird. Dann wären die Würfe nicht vergleichbar.\n2. **Ungültige Würfe vorher festlegen:** Lehnt der Würfel an der Wand oder an etwas anderem, wird immer neu geworfen, egal welche Zahl fast oben liegt.\n   Das verhindert, dass Kian die Sechsen behält und nur andere Zahlen wiederholt. Dadurch bekäme er zu viele Sechsen.\n3. **Anzahl vorher festlegen:** Es werden genau 100 gültige Würfe gemacht.\n   Das verhindert, dass man gerade dann aufhört, wenn das Ergebnis „gut aussieht“.\n\n**Aufschreiben:** Nach jedem Wurf mache ich sofort einen Strich bei der Zahl, die oben liegt (Strichliste von 1 bis 6). Ungültige Würfe notiere ich extra. Am Ende prüfe ich, ob die Summe 100 ist.\n\n**C. Mehr als 4**\n\nMehr als 4 heißt 5 oder 6.\n\n- Absolute Häufigkeit: 30 + 90 = 120\n- Relative Häufigkeit: 120 / 200 = 0,6\n- Die Wahrscheinlichkeit ist also ungefähr 0,6.\n- Probe: 6 + 25 + 27 + 22 + 30 + 90 = 200. Passt.\n\n**Antwort an Ida:** 0,8 ist nicht die genaue Wahrscheinlichkeit, sondern nur die relative Häufigkeit bei deinen Würfen (8 von 10). Bei so wenigen Würfen schwankt sie stark, beim nächsten Mal könnten es auch 5 von 10 sein. Die 200 Würfe liefern die verlässlichere Schätzung von etwa 0,6, aber auch das ist kein exakter Wert.\n\n**D. Die letzten 100 Würfe**\n\n- Insgesamt gelungen: 0,62 · 300 = 186\n- Davon in den ersten 200 Würfen: 120\n- In den letzten 100 Würfen: 186 − 120 = **66-mal**\n- Probe: (120 + 66) / (200 + 100) = 186 / 300 = 0,62. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Aufgabe ist damit aus meiner Sicht geschafft und gespeichert. 🎉\n\n| Teil | Punkte | Was gezählt hat |\n|---|---:|---|\n| **A** Ergebnismenge | 3 / 3 | Ω = {0, 1, 2}, Ereignis {1, 2} und Kians Irrtum erklärt: Er hat die Augenzahlen statt der Anzahl der Sechsen notiert. |\n| **B** Versuchsplan | 3 / 3 | Drei Regeln, jede mit dem Fehler, den sie verhindert, dazu die Strichliste. |\n| **C** Schätzen und Ida | 3 / 3 | 120/200 = 0,6, klar als Schätzwert benannt, und Ida mit der kleinen Wurfzahl widerlegt. |\n| **D** Rückwärts rechnen | 3 / 3 | 186 − 120 = 66, mit Probe. |\n\n**Vergleich mit der Musterlösung:** Deine Lösungswege stimmen inhaltlich mit ihr überein. In B nennt sie als Beispiel 200 Würfe aus Brusthöhe. Deine 100 Würfe aus Schulterhöhe sind genauso gültig, weil es darauf ankommt, dass beides vorher feststeht. Mehr Würfe würden allerdings eine verlässlichere Schätzung geben.\n\nAls Nächstes käme ein Geometriethema: **„Lage- und Winkelbeziehungen am Kreis begründen und nutzen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+      "expectedStateVersion": 104,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+      "savedMastery": 1,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lage- und Winkelbeziehungen am Kreis begründen und nutzen\n\nStell dir ein rundes Zelt vor. In der Mitte steht ein Mast **M**, und der Rand des Zelts ist ein Kreis. Quer durch das Zelt hängt ein Tuch von einem Randpunkt **A** zu einem Randpunkt **B**. So eine Strecke zwischen zwei Punkten der Kreislinie heißt **Sehne**.\n\nVerbindest du M mit A und mit B, entsteht das Dreieck ABM. Der Winkel bei M zwischen MA und MB ist **110°**.\n\n**Was meinst du: Wie groß sind die Winkel bei A und bei B, und warum?**\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest oder an diesem Thema schon gearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "af96c2fc-194e-55af-ac0f-8afda17bf3cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "MA und MB sind beide Radien, also gleich lang. Deshalb ist das Dreieck ABM gleichschenklig, und die Winkel bei A und bei B sind gleich groß.\n\nMit der Winkelsumme: (180° − 110°) : 2 = 35°. Also sind beide Winkel 35° groß. Probe: 35° + 35° + 110° = 180°.",
+   "coach": [
+    "Richtig, und sauber begründet: gleich lange Radien, also gleichschenklig, dann die Winkelsumme.\n\nJetzt kommt im selben Zelt ein dritter Punkt dazu. Jemand steht am Rand in **C**, und zwar so, dass der Mast M **innerhalb** des Dreiecks ABC liegt. Den Winkel bei C zwischen CA und CB nennt man **Umfangswinkel** über der Sehne AB. Der Winkel bei M ist weiterhin 110°.\n\n**Wie groß ist der Winkel bei C, und warum?**\n\nMach dafür am besten eine Skizze. Wenn du nicht weiterkommst, gebe ich dir einen Tipp."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Skizze:** Ich habe mit dem Zirkel einen Kreis um M gezeichnet, A und B so gesetzt, dass ∠AMB = 110° ist, und C auf die gegenüberliegende Seite des Kreises, sodass M im Dreieck ABC liegt. Dann habe ich M mit C verbunden.\n\n**Rechnung:**\nMC ist auch ein Radius, also sind die Dreiecke AMC und BMC gleichschenklig. Die Strecke MC teilt den Winkel bei C in zwei Teile x und y.\n\n- Im Dreieck AMC ist der Winkel bei A auch x, also ∠AMC = 180° − 2x.\n- Im Dreieck BMC ist der Winkel bei B auch y, also ∠BMC = 180° − 2y.\n\nUm M herum ergeben die drei Winkel zusammen 360°:\n\n110° + (180° − 2x) + (180° − 2y) = 360°\n470° − 2x − 2y = 360°\n2 · (x + y) = 110°\nx + y = 55°\n\nDer Winkel bei C ist also **55°**, genau halb so groß wie der Winkel bei M.\n\n**Probe:** Mit x = 30° und y = 25° sind die Winkel bei M 110°, 120° und 130°, zusammen 360°. Das passt.\n\nMir fällt auf, dass es egal ist, wie groß x und y einzeln sind. Also müsste C auf dem Bogen verschoben werden können, solange M im Dreieck bleibt, und es kommen immer 55° heraus.",
+   "coach": [
+    "Stark, das ist ein vollständiger Beweis, und du hast ihn selbst geführt. Deine Vermutung stimmt auch: Alle Umfangswinkel über AB **auf derselben Seite** der Sehne sind gleich groß. Das gilt sogar, wenn M nicht im Dreieck ABC liegt.\n\nJetzt fehlt noch eine Lagebeziehung. Ein gerader Weg läuft am Zelt vorbei und berührt den Zeltrand nur in einem einzigen Punkt **P**. So eine Gerade heißt **Tangente**.\n\nAuf dem Weg liegt ein zweiter Punkt **Q**. Du verbindest M mit P und mit Q. Der Winkel bei M zwischen MP und MQ ist **65°**.\n\n**Wie groß ist der Winkel bei Q im Dreieck MPQ? Begründe jeden Schritt, auch warum das, was du bei P benutzt, immer gilt.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Behauptung:** Der Winkel bei Q ist **25°**.\n\n**1. Bei P ist ein rechter Winkel.** Das gilt bei jeder Tangente, weil der Radius zum Berührpunkt senkrecht auf ihr steht. Begründung:\n\n- Die Tangente hat mit dem Kreis nur den Punkt P gemeinsam. Alle anderen Punkte der Geraden liegen außerhalb des Kreises. Läge nämlich einer innerhalb, würde die Gerade in beide Richtungen wieder aus dem Kreis herauslaufen und ihn zweimal schneiden.\n- Also ist jeder andere Punkt auf der Tangente weiter als der Radius von M entfernt. Damit ist P der Punkt der Geraden, der M am nächsten liegt.\n- Die kürzeste Verbindung von M zu einer Geraden ist das Lot. Angenommen, der Lotfußpunkt F wäre nicht P. Dann hätte das Dreieck MFP bei F einen rechten Winkel, und MP wäre die Hypotenuse, also länger als MF. Das geht nicht, weil P schon der nächste Punkt ist.\n\nAlso ist F = P, und MP steht senkrecht auf der Tangente: ∠MPQ = 90°.\n\n**2. Winkelsumme im Dreieck MPQ:**\n\n∠MQP = 180° − 90° − 65° = **25°**\n\n**Probe:** 90° + 65° + 25° = 180°. Außerdem ist MQ die Hypotenuse und damit länger als der Radius MP. Das passt dazu, dass Q außerhalb des Kreises liegt.",
+   "coach": [
+    "Deine 25° sind richtig, und auch die Begründung trägt. Du hast nicht nur „Tangente steht senkrecht auf dem Radius“ benutzt, sondern gezeigt, warum: P ist der Punkt der Geraden, der M am nächsten liegt, und der kürzeste Abstand ist das Lot.\n\nZusammen mit deinem Sehnendreieck und deinem Beweis zum Umfangswinkel ist das Ziel **„Lage- und Winkelbeziehungen am Kreis begründen und nutzen“** aus meiner Sicht erreicht und **gespeichert**.\n\nAls Nächstes ist **eine Lernkarte** aus dieser Einheit fällig. Danach folgt der **Satz des Thales**, und dein Beweis mit den drei Radien ist dafür eine sehr gute Grundlage.\n\n**Sollen wir so weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Das Ziel zu den Lagen und Winkeln am Kreis ist gespeichert, du kannst also einfach hier aufhören.\n\nWenn du später weitermachst, hol dir bei Bedarf auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ einen neuen Start, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie im Lernkartenfeld und schreib mir danach kurz „weiter“. Dann machen wir mit dem Satz des Thales weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "af96c2fc-194e-55af-ac0f-8afda17bf3cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 106,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Satz des Thales begründen und anwenden\n\nStell dir ein Fußballtor vor: Die Pfosten **A** und **B** stehen 5 m auseinander. Von deinem Platz **C** aus gehen zwei Blicklinien zu den Pfosten, und dazwischen liegt ein Winkel.\n\n**Wo musst du stehen, damit dieser Winkel genau 90° groß ist?**\n\nDie Antwort hängt mit einem Kreis zusammen: Seine Mitte **M** liegt genau zwischen den Pfosten, und sein Radius ist 2,5 m. Du stehst irgendwo auf diesem Kreis, aber nicht direkt an einem Pfosten.\n\nZeichne dir das kurz auf und verbinde **M** mit **C**. Dann entstehen die zwei Dreiecke **AMC** und **BMC**.\n\n**Was fällt dir an diesen beiden Dreiecken auf, und was folgt daraus für ihre Winkel?**\n\nSchreib einfach deine erste Idee, auch wenn sie noch unfertig ist. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "af96c2fc-194e-55af-ac0f-8afda17bf3cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mir fällt auf, dass beide Dreiecke gleichschenklig sind, weil MA, MB und MC alle 2,5 m lang sind (Radius). Dann sind jeweils die Basiswinkel gleich, also der Winkel bei A gleich dem Winkel bei C in AMC und der bei B gleich dem bei C in BMC, und zusammen müsste das bei C wohl die Hälfte von 180° sein, also 90°.",
+   "coach": [
+    "Ja, das ist genau der Kern des Beweises: Die drei Radien machen beide Dreiecke gleichschenklig, und deshalb ist der Winkel bei C so groß wie die Winkel bei A und bei B zusammen.\n\nBeim letzten Schritt hast du „müsste wohl“ geschrieben. Den kannst du noch sicher machen. Nenne den Winkel bei A **α** und den bei B **β**:\n\n1. **Schreib die Winkelsumme im großen Dreieck ABC nur mit α und β auf.** Warum muss der Winkel bei C dann genau 90° sein?\n2. **Gilt das nur, wenn du genau vor der Tormitte stehst, oder auch an anderen Stellen des Kreises?** Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Winkelsumme:**\nDer Winkel bei C wird durch die Strecke MC in zwei Teile geteilt. Weil die Dreiecke gleichschenklig sind, ist der Teil im Dreieck AMC gleich α und der Teil im Dreieck BMC gleich β. Also ist der Winkel bei C gleich α + β.\n\nIm Dreieck ABC gilt dann:\nα + β + (α + β) = 180°\n2α + 2β = 180°\nα + β = 90°\n\nDer Winkel bei C ist genau α + β, also 90°.\n\n**2. Andere Stellen:**\nDas gilt überall auf dem Kreis, nicht nur vor der Tormitte. Im Beweis habe ich nur benutzt, dass MA = MB = MC = 2,5 m ist, und das stimmt für jeden Punkt C auf dem Kreis. α und β ändern sich zwar, wenn ich woanders stehe, aber ihre Summe bleibt 90°. Nur direkt bei A oder B geht es nicht, weil es dann kein Dreieck gibt.\n\nProbe mit einem Beispiel: Ist α = 30°, dann ist der Winkel bei M im Dreieck AMC 120° und im Dreieck BMC 60°. Damit ist β = 60°, und α + β = 90°. Passt.",
+   "coach": [
+    "Das ist vollständig und sauber begründet. Du hast auch richtig erkannt, dass der Beweis nur die gleich langen Radien braucht und deshalb an jeder Stelle des Kreises gilt, außer bei A und B. Deine Probe mit 30° passt ebenfalls.\n\nJetzt wendest du den Satz selbst an.\n\n**Die Katze auf der Leiter**\n\nEine 4 m lange Leiter lehnt an einer senkrechten Hauswand. Unten steht sie in **A** auf dem waagerechten Boden, oben berührt sie die Wand in **B**. In der Ecke **C** treffen sich Wand und Boden.\n\n**a)** Der Fuß A ist 1,5 m von C entfernt. Zeichne AB mit **2 cm für 1 m**. Konstruiere dann C **nur mit zwei Kreisen**. Wie hoch reicht die Leiter in Wirklichkeit? Begründe, warum deine Konstruktion den richtigen Punkt liefert.\n\n**b)** Genau in der Mitte **M** der Leiter sitzt eine Katze. Die Leiter rutscht langsam ab, bis sie flacher steht. Nele sagt: „Dabei kommt die Katze der Ecke C immer näher.“ Stimmt das? Begründe.\n\n**c)** Zurück zum Tor mit dem 5 m breiten Abstand der Pfosten: Du stehst 2 m von der Tormitte entfernt, aber nicht auf der Torlinie. Siehst du das Tor unter einem spitzen, rechten oder stumpfen Winkel? Begründe mit dem Thaleskreis, ohne zu messen.\n\nSchick mir zu a) am besten ein Foto deiner Zeichnung. b) und c) kannst du einfach schreiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zeichnung und Konstruktion** (2 cm für 1 m)\n\n1. Ich habe AB = 8 cm gezeichnet (4 m Leiter) und bei 4 cm die Mitte M markiert.\n2. Kreis 1: um M mit r = 4 cm (Thaleskreis über AB).\n3. Kreis 2: um A mit r = 3 cm (1,5 m).\n4. Ein Schnittpunkt der beiden Kreise ist C. Von den zwei Schnittpunkten habe ich den genommen, der unter der Leiter liegt. Dann habe ich C mit A (Boden) und mit B (Wand) verbunden.\n\nGemessen: BC ≈ 7,4 cm, also reicht die Leiter etwa **3,7 m** hoch. Der Winkel bei A ist etwa 68°.\n\n**Warum C richtig ist:** Wand und Boden stehen senkrecht aufeinander, also muss bei C ein rechter Winkel sein. Weil C auf dem Thaleskreis liegt, ist das so. Weil C auf Kreis 2 liegt, ist außerdem AC = 3 cm, also in echt 1,5 m.\n\nProbe mit Pythagoras: √(4² − 1,5²) = √13,75 ≈ 3,71 m. Passt.\n\n**b) Katze**\n\nNele hat **nicht** recht. Der Winkel bei C bleibt immer 90°, egal wie die Leiter steht. Dann liegt C auf dem Kreis um M mit dem Durchmesser AB (das ist der Satz des Thales umgekehrt). Also ist MC ein Radius und immer halb so lang wie die Leiter, nämlich **2 m**. Die Katze bleibt gleich weit von der Ecke entfernt und bewegt sich beim Rutschen auf einem Viertelkreis um C.\n\n**c) Tor**\n\nIch sehe das Tor unter einem **stumpfen** Winkel. Der Thaleskreis hat den Radius 2,5 m, ich stehe aber nur 2 m von M entfernt, also **innerhalb** des Kreises.\n\nBegründung: Ich verlängere AC über C hinaus, bis die Gerade den Kreis in D trifft. Dort ist der Winkel ADB = 90° (Thales). Im Dreieck BCD ist der Winkel ACB ein Außenwinkel, also so groß wie 90° + Winkel DBC. Das ist mehr als 90°.",
+   "coach": [
+    "Alles drei stimmt.\n\n- **a)** Deine Konstruktion passt, beide Kreise haben ihren klaren Zweck, und die 3,7 m bestätigst du mit Pythagoras.\n- **b)** Du hast den Satz richtig umgekehrt: Aus dem rechten Winkel folgt, dass C auf dem Kreis liegt, also bleibt MC = 2 m.\n- **c)** Der Außenwinkel im Dreieck BCD ist ein sehr schönes Argument.\n\nEin Fall fehlt noch: **Jetzt stehst du 4 m von der Tormitte entfernt, wieder nicht auf der Torlinie.**\n\n**Siehst du das Tor unter einem spitzen, rechten oder stumpfen Winkel?** Begründe es wie in c) mit einer Hilfslinie und dem Thaleskreis. Deine Vermutung allein reicht noch nicht, mich interessiert das Warum."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich sehe das Tor unter einem **spitzen** Winkel. Mit 4 m Abstand von M stehe ich weiter weg als der Radius 2,5 m, also **außerhalb** des Thaleskreises.\n\n**Hilfslinie:** Die Strecke AC schneidet den Kreis außer in A noch in einem Punkt D, der zwischen A und C liegt. Dann verbinde ich D mit B.\n\n**Begründung:**\n- D liegt auf dem Thaleskreis, also ist der Winkel ADB = 90°.\n- A, D und C liegen auf einer Geraden, also ist der Nebenwinkel BDC auch 90°.\n- Im Dreieck BCD gilt: Winkel bei C = 180° − 90° − Winkel DBC = 90° − Winkel DBC.\n- Weil D nicht auf C liegt, ist der Winkel DBC größer als 0°. Also ist der Winkel bei C **kleiner als 90°**.\n\n**Ein Sonderfall:** Wenn ich sehr weit seitlich stehe, kann der Winkel bei A 90° oder größer sein. Dann trifft die Strecke AC den Kreis nicht noch einmal zwischen A und C. In dem Fall braucht man die Hilfslinie aber gar nicht: Ein Dreieck hat nur 180°, also muss der Winkel bei C dann sowieso kleiner als 90° sein.",
+   "coach": [
+    "Stimmt, du stehst unter einem **spitzen** Winkel. Deine Begründung ist vollständig: Der Winkel bei D ist 90°, deshalb bleibt im Dreieck BCD für den Winkel bei C weniger als 90°. Auch den Sonderfall, in dem die Hilfslinie nicht funktioniert, hast du selbst bemerkt und richtig gelöst.\n\n**Du beherrschst den Satz des Thales, und das Lernziel ist gespeichert.** Du hast ihn bewiesen, für eine Konstruktion genutzt, umgekehrt angewendet und die Fälle innerhalb und außerhalb des Kreises begründet.\n\nAls Nächstes ist **1 Lernkarte** fällig, danach kommt „Geometrische Probleme mit Ortslinien konstruieren“. Ist es okay, wenn wir so weitermachen, oder hast du noch Fragen zum Thaleskreis?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36728db8-da44-4add-97b8-0fdd7cfd9c41",
+      "savedMastery": 1,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In der Einheit ist **1 Lernkarte** fällig. Übe sie im Lernkartenfeld und schreib mir danach wieder „weiter“. Dann starten wir mit den Ortslinien."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 108,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 221,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geometrische Probleme mit Ortslinien konstruieren\n\nDie Idee kennst du schon vom Thaleskreis: Eine **Ortslinie** besteht aus allen Punkten, die eine bestimmte Bedingung erfüllen. Beim Thaleskreis lautet die Bedingung: „Von hier erscheint die Strecke unter einem rechten Winkel.“ Sollen zwei Bedingungen gleichzeitig gelten, sucht man die Schnittpunkte der beiden Linien.\n\nProbier das gleich aus:\n\n**Ein Platz für das Zelt**\n\nAuf einem Zeltplatz beginnen zwei gerade Wege am Eingang **E(0|0)**. Der erste verläuft auf der x-Achse nach rechts, der zweite führt durch den Punkt **(3|4)**. Dein Zelt soll zwischen den Wegen stehen, von beiden gleich weit entfernt. Vom Brunnen **W(6|−2)** soll es genau **5 Einheiten** entfernt sein. Eine Einheit ist im Heft 1 cm lang.\n\n**a)** Welche Ortslinien brauchst du? Begründe deine Wahl.\n\n**b)** Konstruiere und gib alle möglichen Plätze mit Koordinaten an. Warum erfüllen genau sie beide Bedingungen?\n\n**c)** Das Zelt soll außerdem mindestens 2 Einheiten von jedem Weg entfernt sein. Welcher Platz bleibt übrig?\n\nZu b) kannst du gern ein Foto deiner Zeichnung schicken. Wenn du erst eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "af96c2fc-194e-55af-ac0f-8afda17bf3cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 222,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ortslinien**\n- „Von beiden Wegen gleich weit entfernt“ ergibt die **Winkelhalbierende** des Winkels bei E. Spiegelt man an ihr, wird ein Weg auf den anderen abgebildet, also sind die Abstände gleich.\n- „Genau 5 Einheiten vom Brunnen“ ergibt den **Kreis um W mit r = 5 cm**.\n\n**b) Konstruktion**\n1. Koordinatensystem mit 1 cm pro Einheit gezeichnet, dazu beide Wege und W(6|−2).\n2. Kreis um E mit r = 5 cm. Er schneidet die Wege in P(5|0) und Q(3|4).\n3. Kreise um P und um Q mit r = 4 cm. Die Gerade von E durch ihren Schnittpunkt ist die Winkelhalbierende. Sie geht durch (4|2), also y = 0,5x.\n4. Kreis um W mit r = 5 cm. Er schneidet die Winkelhalbierende in **Z₁(2|1)** und **Z₂(6|3)**.\n\nDiese Punkte erfüllen beide Bedingungen, weil sie auf beiden Ortslinien liegen. Jeder andere Punkt zwischen den Wegen liegt mindestens auf einer der beiden Linien nicht und verletzt dann diese Bedingung.\n\nProbe mit Pythagoras:\n- WZ₁ = √(4² + 3²) = 5\n- WZ₂ = √(0² + 5²) = 5\n\n**c) Mindestens 2 Einheiten von jedem Weg**\n- Z₁(2|1) ist nur 1 Einheit von der x-Achse entfernt, wegen der gleichen Abstände auch vom zweiten Weg. Er fällt weg.\n- Z₂(6|3) ist 3 Einheiten von der x-Achse entfernt, und vom zweiten Weg auch. Gemessen mit dem Geodreieck, senkrecht zum Weg, sind es 3 cm.\n\nÜbrig bleibt also **Z₂(6|3)**.",
+   "coach": [
+    "Alles richtig. Du hast beide Ortslinien begründet, beide Schnittpunkte gefunden, mit Pythagoras geprüft und in c) den passenden Platz ausgewählt.\n\nJetzt kommen andere Ortslinien dran. Welche du brauchst, entscheidest du selbst.\n\n**Im Park** (1 Einheit = 1 cm)\n\nZwei gerade, parallele Wege verlaufen entlang **y = 0** und **y = 8**. Auf dem unteren Weg stehen zwei Laternen **A(0|0)** und **B(10|0)**.\n\n**a)** Eine Bank soll von beiden Wegen gleich weit entfernt sein. Von der Bank aus soll man die Strecke AB unter einem **rechten Winkel** sehen. Konstruiere alle möglichen Plätze, begründe deine Ortslinien und prüfe beide Bedingungen durch Nachmessen.\n\n**b)** Der obere Weg verläuft jetzt stattdessen bei **y = 12**. Wie viele Plätze gibt es für die Bank nun? Begründe.\n\n**c)** Der obere Weg liegt wieder bei **y = 8**. Ein Brunnen soll von beiden Wegen gleich weit entfernt sein und außerdem gleich weit von A und vom Punkt **C(6|8)**. Konstruiere ihn, begründe deine Ortslinien und prüfe nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 223,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Bank**\n\n*Ortslinien:*\n- „Von beiden Wegen gleich weit entfernt“ ergibt die **Mittelparallele y = 4**. Jeder ihrer Punkte hat zu beiden Wegen den Abstand 4.\n- „AB unter einem rechten Winkel sehen“ ergibt den **Thaleskreis über AB**, also den Kreis um M(5|0) mit r = 5 (ohne A und B).\n\n*Konstruktion:*\n1. Beide Wege, A und B gezeichnet.\n2. Senkrecht zum unteren Weg eine Strecke bis zum oberen gezogen (8 cm), bei 4 cm markiert und dort die Parallele gezeichnet.\n3. M als Mitte von AB markiert und den Kreis mit r = 5 cm gezeichnet.\n4. Die Schnittpunkte sind **P₁(2|4)** und **P₂(8|4)**.\n\n*Nachmessen:* Beide Punkte sind 4 cm von jedem Weg entfernt. Die Winkel AP₁B und AP₂B messe ich mit 90°. Bei P₁ ist AP₁ ≈ 4,5 cm und BP₁ ≈ 8,9 cm. Rechnerisch ist AP₁² + BP₁² = 20 + 80 = 100 = AB². Bei P₂ ist es spiegelbildlich.\n\n**b) Oberer Weg bei y = 12**\n\nEs gibt **keinen** Platz. Die Mittelparallele ist jetzt y = 6. Der Thaleskreis hat den Radius 5 und reicht deshalb höchstens bis y = 5. Die beiden Ortslinien schneiden sich also nicht.\n\n**c) Brunnen**\n\n*Ortslinien:*\n- Gleich weit von beiden Wegen: wieder die Mittelparallele y = 4.\n- Gleich weit von A und C: die **Mittelsenkrechte von AC**, denn auf ihr liegen genau die Punkte mit gleichem Abstand zu A und C.\n\n*Konstruktion:* Ich habe Kreise um A und um C mit r = 7 cm gezeichnet und die beiden Schnittpunkte verbunden. Diese Gerade schneidet y = 4 in **F(3|4)**.\n\n*Prüfen:* F ist 4 cm von jedem Weg entfernt. FA = √(3² + 4²) = 5 und FC = √(3² + 4²) = 5. Gemessen sind es auch je 5 cm. Es gibt nur diesen einen Punkt, weil sich die zwei Geraden nur einmal schneiden. F ist übrigens genau die Mitte von AC.",
+   "coach": [
+    "Alles stimmt, auch b): Der Thaleskreis reicht nur bis y = 5, die Mittelparallele liegt aber bei y = 6. In c) hast du richtig die Mittelsenkrechte gewählt.\n\n**Das Lernziel zu den Ortslinien ist damit gemeistert und gespeichert.** Du hast passende Ortslinien ausgewählt und begründet und Fälle mit zwei, einer und keiner Lösung bearbeitet.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Die Drehbrücke“** mit maximal 12 Punkten. Sie läuft wie eine Klassenarbeit: Du bearbeitest alles allein und gibst einmal ab, ohne Hinweise von mir.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen zu den Ortslinien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+      "savedMastery": 1,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 224,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Drehbrücke\n\n**Prüfungsaufgabe, maximal 12 Punkte**\n\nEine Drehbrücke ist \\(40\\,\\mathrm m\\) lang. Sie dreht sich waagerecht über dem Wasser um ihre Mitte \\(M\\). Ihre beiden Enden laufen dabei auf einem Kreis.\n\n**A.** Ein gerader Steg beginnt in \\(P\\) auf diesem Kreis, berührt ihn nur dort und endet in \\(S\\). Die Strecke \\(MS\\) schneidet den Kreis in \\(R\\). Zwischen \\(MP\\) und \\(MS\\) liegen \\(52^\\circ\\). Wie groß sind im Dreieck \\(PRS\\) die Winkel bei \\(S\\) und bei \\(R\\)? Begründe jeden kurz.\n\n**B.** Lea steht fest an einem Punkt \\(C\\) des Kreises. Sie vermutet: „Wenn sich die Brücke dreht, ändert sich der Winkel, unter dem ich ihre beiden Enden sehe.“ Was sagst du dazu? Begründe deine Antwort in wenigen Sätzen. Wenn du dabei einen bekannten Satz über Winkel am Kreis benutzt, begründe auch ihn. Den Augenblick, in dem ein Ende genau bei Lea ist, lässt du weg.\n\n**C.** Juri steht in \\(D\\) und sieht die beiden Enden der Brücke unter einem Winkel von \\(118^\\circ\\). Was folgt daraus für seinen Abstand von \\(M\\)? Begründe in einem Satz.\n\n**D.** Auf einem kleinen Plan steht die Brücke still, ihre Enden sind \\(A(0\\mid0)\\) und \\(B(8\\mid0)\\). Eine Einheit ist \\(1\\,\\mathrm{cm}\\). Eine Lampe soll von den Masten \\(K(0\\mid5)\\) und \\(L(4\\mid7)\\) gleich weit entfernt sein. Außerdem sollen \\(A\\) und \\(B\\) von ihr aus unter einem rechten Winkel erscheinen. Konstruiere alle möglichen Plätze und gib ihre Koordinaten an. Schreib auf, was du dafür zeichnest. Begründe in einem Satz, warum gerade diese Plätze passen.\n\nDu kannst alles als Text abgeben, Stichworte genügen. Bearbeite die Aufgabe allein und gib alle Teile zusammen in einer Nachricht ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 225,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe „Die Drehbrücke“**\n\n**A. Winkel im Dreieck PRS**\n- Der Steg berührt den Kreis nur in P, ist also eine Tangente. Sie steht senkrecht auf dem Radius MP, also ist der Winkel MPS = 90°.\n- **Winkel bei S:** Im Dreieck MPS gilt wegen der Winkelsumme 180° − 90° − 52° = **38°**.\n- **Winkel bei R:** MP = MR (Radien), also ist das Dreieck MPR gleichschenklig. Der Winkel MRP ist (180° − 52°) : 2 = 64°. M, R und S liegen auf einer Geraden, also ist der Winkel PRS als Nebenwinkel 180° − 64° = **116°**.\n- Probe: Der Winkel RPS ist 90° − 64° = 26°, und 38° + 116° + 26° = 180°.\n\n**B. Leas Vermutung**\n\nSie stimmt nicht. Die Enden A und B liegen bei jeder Stellung auf dem Kreis, und AB geht durch M, ist also ein Durchmesser. C liegt auch auf dem Kreis. Nach dem Satz des Thales sieht Lea die Enden deshalb immer unter **90°**.\n\nBegründung des Satzes: MA = MB = MC = 20 m, also sind AMC und BMC gleichschenklig. Mit α bei A und β bei B ist der Winkel bei C gleich α + β. Aus der Winkelsumme in ABC folgt α + β + (α + β) = 180°, also α + β = 90°.\n\n**C. Juri**\n\nJuri steht **weniger als 20 m** von M entfernt (innerhalb des Kreises), denn auf dem Kreis sieht man die Brücke unter 90° und außerhalb unter weniger als 90°, sein Winkel von 118° ist aber größer als 90°.\n\n**D. Lampe**\n\n*Ortslinien:*\n- Gleich weit von K und L: die Mittelsenkrechte von KL.\n- A und B unter rechtem Winkel: der Thaleskreis über AB (ohne A und B).\n\n*Konstruktion:*\n1. Koordinatensystem gezeichnet (1 cm je Einheit), A, B, K und L eingetragen.\n2. Kreise um K und um L mit r = 4 cm, die beiden Schnittpunkte durch eine lange Gerade verbunden. Sie geht durch (2|6) und (5|0).\n3. Kreis um M(4|0) mit r = 4 cm.\n4. Die Gerade schneidet den Kreis zweimal.\n\n*Abgelesen:* **Z₁ ≈ (3,1|3,9)** und **Z₂ ≈ (6,5|−3,1)**\n\n*Probe:* Die Gerade ist y = −2x + 10. Eingesetzt in (x − 4)² + y² = 16 ergibt das 5x² − 48x + 100 = 0, also x ≈ 3,06 oder x ≈ 6,54. Das passt zur Zeichnung.\n\nGenau diese Punkte passen, weil nur sie auf beiden Ortslinien liegen und damit gleich weit von K und L entfernt sind und A und B unter 90° erscheinen lassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Die Drehbrücke“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3 / 3 | Du hast den rechten Winkel zwischen Tangente und Radius genutzt und 38° sowie 116° richtig hergeleitet, mit Probe. |\n| **B** | 3 / 3 | Du hast Lea widersprochen, den Satz des Thales selbst begründet und erklärt, warum er bei jeder Stellung gilt. |\n| **C** | 3 / 3 | Juri steht weniger als 20 m von M entfernt, richtig begründet über den Vergleich mit 90°. |\n| **D** | 3 / 3 | Beide Ortslinien passen, du hast beide Plätze gefunden und begründet. Deine rechnerische Probe ging sogar über die Aufgabe hinaus. |\n\nDeine Lösung stimmt in allen Ergebnissen mit der Musterlösung überein: 38° und 116°, immer 90°, weniger als 20 m sowie die Lampenplätze bei etwa (3,1 | 3,9) und (6,5 | −3,1). Auch deine Lösungswege entsprechen ihr im Wesentlichen.\n\nAls Nächstes käme eine weitere Prüfungsaufgabe: **„Aufgabe 5 (Jahrgangsstufe 7, 7 BE)“** zu Termen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Drehbrücke?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+      "expectedStateVersion": 110,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+      "savedMastery": 1,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af96c2fc-194e-55af-ac0f-8afda17bf3cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af96c2fc-194e-55af-ac0f-8afda17bf3cd",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 14.3
+   }
+  }
+ ]
+}

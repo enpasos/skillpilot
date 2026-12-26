@@ -1,0 +1,878 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "2f50d1d9-a867-597f-8948-802f7a33c722",
+ "label": "average-rate-of-change-of-a-measured-quantity-over-time",
+ "title": "Mittlere Änderung eines Messwerts pro Zeit",
+ "taskId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+ "contentSha256": "sha256:3e62bb9c54eb1387479e4c4108986306a4ec157db91aba861c30051b559c0f9e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 150 the backend offered 13b338eb-f761-5817-9058-11043b9cb253 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:20cf8fae78a9faf3f6a9d29f8534e8f5122b8eb3b215771937eada5bf032b802"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "shadows-and-images-in-the-ray-model-of-light",
+   "effects-of-electric-current",
+   "scattering-and-absorption-of-light",
+   "reading-a-journey-from-a-distance-time-graph",
+   "conduction-convection-and-thermal-radiation",
+   "how-sound-travels-through-different-materials",
+   "pitch-and-loudness-in-musical-instruments",
+   "hearing-and-hearing-protection",
+   "kinetic-gravitational-potential-and-elastic-potential-energy",
+   "finding-the-density-of-a-sample",
+   "average-rate-of-change-of-a-measured-quantity-over-time",
+   "magnetic-poles-and-field-lines",
+   "power-as-energy-transferred-per-unit-time"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+   "Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen",
+   "Prüfungsaufgabe: Brechung und scheinbare Lage in drei Anordnungen"
+  ],
+  "status": "interrupted",
+  "turns": 202,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-7/autopilot/walk-autopilot-transcript-202.json",
+   "finalSha256": "sha256:d2c932fb1cfac4335338470c84cac73b323833276b5f43387ca5122c6233f84c",
+   "sha256": "sha256:d8ad242b3638de0fedd4b0c8a5cf8e2ecadc2773d68783af4575e30c00f53b38",
+   "bytes": 665374,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 43,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 145,
+   "firstGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 150
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "13b338eb-f761-5817-9058-11043b9cb253",
+     "completed": true,
+     "turn": 155,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 152,
+   "conversation": 24,
+   "stoppedAtGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 25,
+   "turn": 153,
+   "newLearningSession": true,
+   "resumedAtGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7b4b47c0bcf71ff63a937a60f58594582a5af52d7f612353cfe9099e6fa3684d",
+    "rubricRevision": "sha256:c44c008847ca6792df17c888716831caa73bec1ac772313ebfbe39a0a8dc805e",
+    "fingerprint": "sha256:167d87b62f06c3f3c423d314c9d88babe4ec8632e7f662bc1230c63a5e1c2d5f",
+    "passedAt": "2026-12-25T22:01:38.798837Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 157,
+   "taskCoverage": 1,
+   "handedInTurn": 158,
+   "evaluatedInTurn": 158,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 158,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 158,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7b4b47c0bcf71ff63a937a60f58594582a5af52d7f612353cfe9099e6fa3684d",
+    "rubricRevision": "sha256:c44c008847ca6792df17c888716831caa73bec1ac772313ebfbe39a0a8dc805e",
+    "fingerprint": "sha256:167d87b62f06c3f3c423d314c9d88babe4ec8632e7f662bc1230c63a5e1c2d5f",
+    "passedAt": "2026-12-25T22:01:38.798837Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+   "toTitle": "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 158,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 150,
+   "goalId": "13b338eb-f761-5817-9058-11043b9cb253",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 157,
+   "goalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 158,
+   "goalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 24,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:58:34.837Z",
+   "endedAt": "2026-12-25T22:00:17.726Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 25,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:00:18.226Z",
+   "endedAt": "2026-12-25T22:01:45.241Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "13b338eb-f761-5817-9058-11043b9cb253": "Messwertänderungen pro Zeitintervall bestimmen",
+  "aaa70a60-9541-55a4-8a9e-31923d362bda": "Der Wasserstand in der Badewanne",
+  "1a0dd12c-f30f-5e62-860b-93e393db9ce8": "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.514,
+  "learnerUsd": 0.0761,
+  "totalUsd": 0.5901
+ },
+ "startedAt": "2026-12-25T21:58:34.837Z",
+ "finishedAt": "2026-12-25T22:01:45.241Z",
+ "transcript": [
+  {
+   "index": 145,
+   "conversation": 24,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Masse, Volumen und Dichte experimentell bestimmen\n\nDas ist eine Prüfung wie eine schriftliche Arbeit: Bearbeite alle Teile selbstständig und **gib alles zusammen in einem Mal ab**. Rückmeldung bekommst du erst danach. Maximal sind **22 BE** erreichbar.\n\n---\n\n**Praktische Station, falls die Geräte real vorliegen:** Ein Metallquader und ein vollständig eintauchbarer unregelmäßiger Stein, zwei Waagen (A: bis 200 g, 0,1 g; B: bis 5 kg, 1 g), Messschieber, Messzylinder und Wasser. Führen Sie dann die verlangten Messungen selbst aus.\n\n**Textbasierter Ersatzpfad nur für Planung, Instrumentablesung und Auswertung:** Die Nullanzeigen sind Waage A: 0,0 g, Waage B: 0 g und Messschieber: 0,00 cm. Nach Auflegen zeigt Waage A für den Quader 78,0 g und für den Stein 64,0 g. Am Quader werden 5,00 cm × 2,00 cm × 1,00 cm abgelesen. Der untere Meniskus im Messzylinder steht vor dem vollständigen Eintauchen des Steins bei 50,0 mL und danach bei 74,0 mL. Verwenden Sie diese Instrumentanzeigen und erläutern Sie jeweils das Vorgehen, statt eine praktische Durchführung zu behaupten.\n\n*Der Ersatzpfad weist die praktische Gerätehandhabung nicht nach. Für den vollständigen Nachweis des Messziels sind eine reale Station und die Beobachtung durch eine Lehrkraft erforderlich. Sonst wird die praktische Teilkompetenz als nicht beobachtet gekennzeichnet.*\n\n**Für beide Pfade:** Dichtetabelle: Aluminium 2,70 g/cm³, Stahl 7,8 g/cm³, Kupfer 8,9 g/cm³. **Kennzeichnen Sie, welchen Pfad Sie bearbeiten.**\n\n1. Wählen Sie für jeden Körper eine geeignete Waage, kontrollieren beziehungsweise beurteilen Sie den Nullpunkt und messen Sie beide Massen oder lesen Sie sie im Ersatzpfad ab. Protokollieren und vergleichen Sie die Massen mit Einheit und angemessener Genauigkeit. **(5 BE)**\n\n2. Messen Sie Länge, Breite und Höhe des Quaders oder werten Sie die Messschieberanzeigen aus, berechnen Sie sein Volumen und prüfen Sie Einheit und Größenordnung. **(5 BE)**\n\n3. Bestimmen Sie das Volumen des Steins aus den Flüssigkeitsständen vor und nach vollständigem Eintauchen. Lesen beziehungsweise beurteilen Sie den Meniskus fachgerecht und erklären Sie den Einfluss anhaftender Luftblasen. **(6 BE)**\n\n4. Berechnen Sie für beide Körper die Dichte. Ordnen Sie den Quader anhand der Tabelle einem Material zu. Bei gleicher Masse: Erklären Sie, wie sich unterschiedliche Dichten auf das Volumen auswirken. **(6 BE)**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d304cfd0-f87c-51f7-8dee-f5f405da4b3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d304cfd0-f87c-51f7-8dee-f5f405da4b3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Nummer 1: **Messwertänderungen pro Zeitintervall bestimmen**.",
+   "coach": [
+    "Dein aktives Lernziel: Messwertänderungen pro Zeitintervall bestimmen\n\nHier geht es darum, Änderungen **fair zu vergleichen, wenn sie unterschiedlich lange gedauert haben**.\n\nEin Bollerwagen rollt zweimal an einem Maßband entlang, jedes Mal nur in eine Richtung:\n\n| Fahrt | erste Messung | zweite Messung |\n|---|---|---|\n| 1 | nach 2 s bei 5 m | nach 6 s bei 11 m |\n| 2 | nach 1 s bei 14 m | nach 9 s bei 6 m |\n\nBei Fahrt 2 ändert sich der Ort um mehr Meter, sie dauert aber auch länger.\n\n**Was meinst du: Bei welcher Fahrt kommt im Mittel mehr auf eine Sekunde?** Schreib auf, wie du darauf kommst. Eine erste Idee reicht und darf auch falsch sein. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "13b338eb-f761-5817-9058-11043b9cb253",
+      "expectedStateVersion": 70,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13b338eb-f761-5817-9058-11043b9cb253",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, bei Fahrt 1 kommt mehr auf eine Sekunde: Das sind 6 m in 4 s, also 1,5 m pro Sekunde, bei Fahrt 2 nur 8 m in 8 s, also 1 m pro Sekunde (der Wagen rollt da zurück, weil der Ort kleiner wird).",
+   "coach": [
+    "Ja, genau: **Fahrt 1** ist im Mittel schneller. Du hast jeweils die Änderung durch die Zeit*spanne* geteilt, und dass der Wagen bei Fahrt 2 zurückrollt, hast du richtig erkannt.\n\nDas Zurückrollen kann man direkt in die Rechnung schreiben: „neu minus alt“ ergibt 6 m − 14 m = **−8 m**, also **−1 m/s**. Das Minus zeigt, dass der Wert am Maßband kleiner wird. Das Tempo beträgt trotzdem 1 m pro Sekunde.\n\n**Jetzt etwas Kniffligeres:** Ein Wagen ist nach 2 s bei 30 cm, nach 5 s bei 12 cm und nach 8 s wieder bei 30 cm.\n\n1. Wie ändert sich sein Ort im Mittel pro Sekunde von 2 s bis 5 s? Und von 2 s bis 8 s? Erkläre das Vorzeichen und die Einheit.\n2. Ben meint, am Ende müsse der Wagen stillstehen. Was kannst du aus den Messungen darüber sagen? Beschreibe zwei Fahrten, die zu allen drei Werten passen und sich in diesem Punkt unterscheiden.\n3. Mia rechnet für den Zeitpunkt 5 s einfach 12 cm : 5 s. Was hältst du davon?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 24,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. **Messwertänderungen pro Zeitintervall** ist noch nicht als gemeistert gespeichert, du kannst also später daran weiterarbeiten. Die Mondphasen-Prüfung bleibt ebenfalls offen.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nDu hast heute zwei Prüfungen bestanden und beim neuen Thema gut angefangen. Schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 25,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Messwertänderungen pro Zeitintervall bestimmen\n\nEs geht darum, wie stark sich ein Messwert im Mittel pro Sekunde, Minute usw. ändert. Falls du daran schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?\n\nHier ist eine neue Aufgabe:\n\n**Hat sich der Wagen bewegt?**\n\nNach $2\\,\\mathrm s$ ist der Wagen bei $30\\,\\mathrm{cm}$, nach $5\\,\\mathrm s$ bei $12\\,\\mathrm{cm}$ und nach $8\\,\\mathrm s$ wieder bei $30\\,\\mathrm{cm}$.\n\n1. Wie ändert sich sein Ort im Mittel pro Sekunde von $2\\,\\mathrm s$ bis $5\\,\\mathrm s$? Und von $2\\,\\mathrm s$ bis $8\\,\\mathrm s$? Erkläre das Vorzeichen und die Einheit.\n2. Ben meint, am Ende müsse der Wagen stillstehen. Was kannst du aus den Messungen darüber sagen? Beschreibe zwei Fahrten, die zu allen drei Werten passen und sich in diesem Punkt unterscheiden.\n\nSchreib einfach deine Ideen auf, auch wenn du noch unsicher bist. Wenn du lieber erst ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13b338eb-f761-5817-9058-11043b9cb253",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Von 2 s bis 5 s:**\nOrtsänderung: 12 cm − 30 cm = −18 cm\nZeit: 5 s − 2 s = 3 s\n−18 cm : 3 s = **−6 cm/s**\nDas Minus heißt, dass der Ort kleiner wird, der Wagen fährt also im Mittel zurück Richtung Nullpunkt. cm/s bedeutet, um wie viele Zentimeter sich der Ort pro Sekunde ändert.\n\n**Von 2 s bis 8 s:**\n30 cm − 30 cm = 0 cm, Zeit 6 s, also 0 cm : 6 s = **0 cm/s**\nEs gibt kein Vorzeichen, weil Anfangs- und Endort gleich sind. Das heißt aber nicht, dass er sich nicht bewegt hat, denn bei 5 s war er ja woanders.\n\n**2.** Ob er am Ende stillsteht, kann man aus den Messungen nicht sagen. Die 0 cm/s vergleichen nur den Ort bei 2 s und bei 8 s.\n\n- Fahrt A: Er fährt von 30 cm zurück bis 12 cm (bei 5 s), dann wieder vor, kommt bei 7 s bei 30 cm an und bleibt dort stehen. Bei 8 s steht er also.\n- Fahrt B: Er fährt von 30 cm zurück bis 12 cm und dann gleichmäßig mit 6 cm/s wieder vor. Bei 8 s ist er bei 12 cm + 3 s · 6 cm/s = 30 cm und fährt einfach weiter.",
+   "coach": [
+    "**Das ist alles richtig.** Du hast beide Änderungen mit Vorzeichen und Einheit berechnet. Deine zwei Fahrten zeigen außerdem sehr schön, warum die Messungen nicht verraten, ob der Wagen bei $8\\,\\mathrm s$ steht.\n\nEine Kleinigkeit zur Formulierung: $0\\,\\mathrm{cm/s}$ hat kein Vorzeichen, weil sich Anfangs- und Endort nicht unterscheiden, so wie du es gesagt hast.\n\nJetzt fehlt noch das Ablesen aus einem Diagramm, diesmal mit einer anderen Größe. Beim Erwärmen von Wasser wurde zweimal die Temperatur gemessen (● = Messpunkt):\n\n```\nTemperatur in °C\n50 |                 ●\n40 |\n30 |\n20 |     ●\n10 |\n 0 +--+--+--+--+--+--+--+--+\n   0  1  2  3  4  5  6  7  8   Zeit in min\n```\n\n1. Lies beide Messwerte ab und bestimme, wie sich die Temperatur im Mittel pro Minute ändert.\n2. Mia rechnet $50\\,^\\circ\\mathrm C : 6\\,\\mathrm{min} \\approx 8{,}3\\,^\\circ\\mathrm C/\\mathrm{min}$. Was hältst du davon? Erkläre auch, was die $50\\,^\\circ\\mathrm C$ für sich allein aussagen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ablesen:**\nErster Punkt: bei 2 min sind es 20 °C.\nZweiter Punkt: bei 6 min sind es 50 °C.\n\nTemperaturänderung: 50 °C − 20 °C = 30 °C\nZeit: 6 min − 2 min = 4 min\n30 °C : 4 min = **7,5 °C/min**\n\nDie Temperatur steigt also im Mittel um 7,5 °C pro Minute. Probe: 20 °C + 4 · 7,5 °C = 50 °C, passt.\n\n**2. Mias Rechnung:**\nDas stimmt so nicht. Sie teilt den Endwert durch den Endzeitpunkt und tut damit so, als wäre das Wasser bei 0 min bei 0 °C gewesen und als hätte die Messung dort angefangen. Das wissen wir aber nicht. Man muss die Änderung durch die dazugehörige Zeitspanne teilen, also 30 °C durch 4 min.\n\nDie 50 °C allein sagen nur, wie warm das Wasser bei 6 min war. Sie sagen nicht, um wie viel oder wie schnell es wärmer geworden ist.",
+   "coach": [
+    "**Beides stimmt.** Du hast die Punkte richtig abgelesen, $+7{,}5\\,^\\circ\\mathrm C/\\mathrm{min}$ berechnet und mit deiner Probe bestätigt. Du hast auch Mias Fehler erklärt: $50\\,^\\circ\\mathrm C$ ist nur ein einzelner Messwert und keine Änderung in einer Zeitspanne.\n\nDamit ist das Lernziel **„Messwertänderungen pro Zeitintervall bestimmen“** aus meiner Sicht erreicht, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist **1 Lernkarte** zum Grundwissen fällig. Danach kannst du dir das nächste Lernziel aussuchen.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13b338eb-f761-5817-9058-11043b9cb253",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13b338eb-f761-5817-9058-11043b9cb253",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gerade ist **1 Lernkarte** aus diesem Abschnitt fällig. Übe sie im Kartenfenster. Wenn du fertig bist, schreib mir einfach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j7",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 72,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, ich habe die nächste Aufgabe für dich geöffnet. Es ist eine Prüfungsaufgabe.\n\nDein aktives Lernziel: Der Wasserstand in der Badewanne\n\n**Maximal 12 Punkte.** Bearbeite alle Teile A bis D selbstständig und gib sie zusammen in einer Nachricht ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAus einer Badewanne läuft Wasser ab. Ein Messgerät zeichnet den Wasserstand in ein Diagramm auf Kästchenpapier, beide Achsen beginnen bei $0$. Ein Kästchen nach rechts zählt $2\\,\\mathrm{min}$, ein Kästchen nach oben zählt $4\\,\\mathrm{cm}$.\n\n| Punkt | Kästchen nach rechts | Kästchen nach oben |\n|---|---|---|\n| $K$ | $2$ | $9$ |\n| $L$ | $5$ | $3$ |\n\n**A.** Um wie viel ändert sich der Wasserstand zwischen $K$ und $L$ im Mittel pro Minute? Zeige deine Rechnung und erkläre das Vorzeichen.\n\n**B.** Am nächsten Abend läuft Wasser ein. Von $18{:}05$ Uhr bis $18{:}13$ Uhr ändert sich der Wasserstand im Mittel um $+2{,}5\\,\\mathrm{cm/min}$. Um $18{:}13$ Uhr steht das Wasser $31\\,\\mathrm{cm}$ hoch. Wie hoch stand es um $18{:}05$ Uhr? Zeige deinen Weg.\n\n**C.** Zwei andere Wannen werden geleert und beide von Minute $2$ bis Minute $8$ beobachtet. Finn kennt nur die mittleren Änderungen: $-3{,}5\\,\\mathrm{cm/min}$ in der ersten Wanne und $-2{,}5\\,\\mathrm{cm/min}$ in der zweiten. Er sagt: „In Minute $8$ steht das Wasser in der ersten Wanne tiefer.“ Ist das sicher? Begründe und rechne ein eigenes Beispiel vor.\n\n**D.** Zurück zu den Punkten $K$ und $L$. In den ersten $2\\,\\mathrm{min}$ nach $K$ war der Abfluss verstopft, und der Wasserstand blieb gleich. Till sagt: „Dann stimmt deine mittlere Änderung von $K$ bis $L$ nicht mehr.“ Beurteile das. Wie groß war die mittlere Änderung pro Minute in der restlichen Zeit bis $L$?\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Weg erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nAblesen (1 Kästchen nach rechts = 2 min, 1 Kästchen nach oben = 4 cm):\nK: 2 · 2 min = 4 min und 9 · 4 cm = 36 cm\nL: 5 · 2 min = 10 min und 3 · 4 cm = 12 cm\n\nÄnderung: 12 cm − 36 cm = −24 cm\nZeit: 10 min − 4 min = 6 min\n−24 cm : 6 min = **−4 cm/min**\n\nDas Minus heißt, dass der Wasserstand sinkt, im Mittel um 4 cm pro Minute.\nProbe: 36 cm − 6 · 4 cm = 12 cm, passt.\n\n**B.**\nZeit von 18:05 bis 18:13 Uhr: 8 min\nÄnderung: 8 min · 2,5 cm/min = +20 cm\nDer Stand vorher ist der Endstand minus die Änderung: 31 cm − 20 cm = **11 cm**\nProbe: 11 cm + 20 cm = 31 cm, passt.\n\n**C.**\n**Nein, das ist nicht sicher.** Die mittleren Änderungen sagen nur, um wie viel das Wasser gesunken ist, aber nicht, bei welcher Höhe es angefangen hat.\nVon Minute 2 bis 8 sind es 6 min:\nWanne 1: 6 · (−3,5 cm) = −21 cm\nWanne 2: 6 · (−2,5 cm) = −15 cm\n\nBeispiel:\nWanne 1 beginnt bei 50 cm: 50 cm − 21 cm = 29 cm\nWanne 2 beginnt bei 30 cm: 30 cm − 15 cm = 15 cm\nIn Minute 8 steht das Wasser in der ersten Wanne also **höher**, obwohl es dort schneller gesunken ist.\n\n**D.**\nTill hat nicht recht. Die mittlere Änderung von K bis L hängt nur vom Anfangswert, vom Endwert und von der gesamten Zeit ab. Die ändern sich durch die Verstopfung nicht, also bleibt es bei −4 cm/min. Der Mittelwert sagt nur nicht, dass das Wasser in jeder Minute um 4 cm gesunken ist.\n\nRestliche Zeit: K ist bei 4 min, die Verstopfung geht bis 6 min, der Wasserstand ist dann noch 36 cm.\nVon 6 min bis 10 min sind es 4 min.\n(12 cm − 36 cm) : 4 min = −24 cm : 4 min = **−6 cm/min**\nProbe: 2 min · 0 cm/min + 4 min · (−6 cm/min) = −24 cm, passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Der Wasserstand in der Badewanne“ aus meiner Sicht geschafft und als gemeistert gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Beide Skalen richtig umgerechnet, $-24\\,\\mathrm{cm} : 6\\,\\mathrm{min} = -4\\,\\mathrm{cm/min}$, und das Minus als Sinken erklärt. |\n| **B** | 3/3 | Aus 8 min die Änderung von $+20\\,\\mathrm{cm}$ bestimmt und richtig auf $11\\,\\mathrm{cm}$ zurückgerechnet. |\n| **C** | 3/3 | Finn widersprochen, weil die Anfangshöhe unbekannt ist, und das mit einem Gegenbeispiel belegt. |\n| **D** | 3/3 | Erklärt, warum der Mittelwert $-4\\,\\mathrm{cm/min}$ trotz Verstopfung gilt, und für die restliche Zeit $-6\\,\\mathrm{cm/min}$ berechnet. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen damit überein. In C nimmt sie als Anfangshöhen $40\\,\\mathrm{cm}$ und $30\\,\\mathrm{cm}$, du hast $50\\,\\mathrm{cm}$ und $30\\,\\mathrm{cm}$ gewählt. Beides zeigt, dass die erste Wanne am Ende höher stehen kann.\n\nAls Nächstes käme die **Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären**. Dafür brauchst du Papier und Stift zum Zeichnen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Badewannen-Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+      "expectedStateVersion": 74,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aaa70a60-9541-55a4-8a9e-31923d362bda",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 8.3
+   }
+  }
+ ]
+}
