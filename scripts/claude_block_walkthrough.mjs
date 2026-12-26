@@ -448,6 +448,9 @@ function withoutRowFormulas(text) {
 const PASS_MARK = /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu
 const OWN_PASS_MARK = /^\s*(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)(?:\s*:|\s+(?:sind|waren|ist|war|liegt|lag|brauchst|brauchtest|reichen|reichten|genügen|genügten|hätten|you\s+need(?:ed)?)(?:\s+(?:du|man|bei|nur|schon|mindestens))*)\s+\d/iu
 
+/** The names of a complete paper, whose points add up those of its tasks. */
+const PAPER = /(?:(?:Abschluss|Abitur)(?:arbeit|klausur|prüfung)|(?:ganze[nr]?|gesamte[nr]?)\s+(?:Arbeit|Klausur)|(?:complete|whole|entire|final)\s+paper)(?!\p{L})/iu
+
 /** Overall marks in a grading, separating explicit results from standalone point values. */
 function reportedScores(text, maxPoints) {
   // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
@@ -482,7 +485,7 @@ function reportedScores(text, maxPoints) {
       }
     }
     // Keep parentheses with their labels, as in "Teil a (4 Punkte)" and "a) 4 Punkte".
-    return line.split(/[.,](?!\d)|[;!?\n]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
+    return line.split(/[.,](?!\d)|[;!?\n]|[–—]|\s+(?:aber|und|but|and)\s+/iu).map(clause => [clause, line])
   })
   const scores = new Set()
   const unlabeled = new Set()
@@ -490,7 +493,7 @@ function reportedScores(text, maxPoints) {
   let wrongScale = inconsistent
   const deductions = []
   const points = /(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:(?:(?:Punkte?|points?)\s+)?(?:von|\/|of|out of|aus)\s*(?:den\s+|insgesamt\s+|möglichen\s+|maximal\s+)*(\d+(?:[.,]\d+)?)(?:\s*(?:Punkt(?:e[n]?)?|points?)\b)?|(?:Punkt(?:e[n]?)?|points?)\b)/giu
-  for (const clause of clauses) {
+  for (const [clause, line] of clauses) {
     const matches = [...clause.matchAll(points)]
     for (const [i, match] of matches.entries()) {
       const previous = matches[i - 1]
@@ -503,9 +506,12 @@ function reportedScores(text, maxPoints) {
       // So does "alle Ziele erreicht (55 von 55)", with the counted things in front.
       if (!/(?:Punkt|point)/iu.test(match[0]) && /(?<!\p{L})(?:(?:Lern|Teil)?ziele?n?|Bausteine?n?|(?:Lern)?karten?|goals?|blocks?|(?:flash)?cards?)(?!\p{L})(?:\s+(?!Punkt|point)\p{L}+){0,3}\s*:?\s*$/iu.test(before) && /\(\s*$/u.test(prefix)) continue
       // "Das Ergebnis 49 von 260 ist hervorgehoben" counts trials of the task: a complete paper has at most 120 points, no exam more than 150.
-      if (match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) > 150) continue
-      // "Damit hast du alle vier Aufgaben der Abschlussarbeit mit 60 von 60 Punkten geschafft" adds up the whole paper after its last task.
-      if (match[2] !== undefined && number(match[2]) > maxPoints && /(?:(?:Abschluss|Abitur)(?:arbeit|klausur|prüfung)|(?:ganze[nr]?|gesamte[nr]?)\s+(?:Arbeit|Klausur)|(?:complete|whole|entire|final)\s+paper)(?!\p{L})/iu.test(before + after)) continue
+      // A total named as the one of the exam stays its mark on any scale.
+      const total = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|total|score)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
+      if (match[2] !== undefined && !total && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) > 150) continue
+      // "Damit hast du alle vier Aufgaben der Abschlussarbeit mit 60 von 60 Punkten geschafft" adds up the tasks of the paper, so the scale
+      // is at least twice the one of this task. "Abschlussarbeit, dritte Aufgabe, Gesamtergebnis: 11 von 16 Punkten" is a second mark.
+      if (match[2] !== undefined && number(match[2]) >= 2 * maxPoints && PAPER.test(line.split(/[.!?](?!\d)/u).find(sentence => sentence.includes(clause)) ?? '')) continue
       // "Schutzpunkte (3/3)" and "Messergebnis (3/3)" name a part of the task, "Gesamtpunkte" and "Endergebnis" the whole.
       const explicit = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)?-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
       // "Du hast den Faktor 6 aus 90 : 15 hergeleitet" retells a calculation, and "Du hast 3 von 4 Proben erkannt" counts samples.
