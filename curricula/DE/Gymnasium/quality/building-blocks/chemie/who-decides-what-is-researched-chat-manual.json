@@ -1,0 +1,921 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2c3167ce-8831-594b-83c2-082e56f7133a",
+ "label": "who-decides-what-is-researched",
+ "title": "Wer bestimmt, woran geforscht wird?",
+ "taskId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+ "contentSha256": "sha256:38aa81a320d68c23be892cb9810bc35a36f1c3ee50a979b821cfe1cd4a027dc7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment who-decides-what-is-researched: 2 learner message(s) before the hand-in",
+  "pause Wer bestimmt, woran geforscht wird?: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:61452888e9b018cdaecfc4b1eac95d477b12cc7f9b5de9cfe69197bc213221c5",
+   "sha256": "sha256:929e8ab20acf1c4c668519e006f69e2cea10eb0b17bb0506155949b8ffcd1773",
+   "bytes": 370637,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 98,
+   "firstGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 97
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+     "completed": true,
+     "turn": 100,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 102,
+   "conversation": 19,
+   "stoppedAtGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 103,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dfa031a18dcd059ce1a69e9d425f87a752a8d4530710e26ef34993f6f0f02d99",
+    "rubricRevision": "sha256:27d5166c313924c35a6e955d39ceaff0692e0332d71bf87cf0d121c9cd599ee5",
+    "fingerprint": "sha256:e84693e94fa64f20cf9fc367eb437de54411917f61f7dc4bc7bc751611f34770",
+    "passedAt": "2026-12-26T14:44:03.638401Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 101,
+   "taskCoverage": 1,
+   "handedInTurn": 104,
+   "evaluatedInTurn": 104,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 104,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 104,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dfa031a18dcd059ce1a69e9d425f87a752a8d4530710e26ef34993f6f0f02d99",
+    "rubricRevision": "sha256:27d5166c313924c35a6e955d39ceaff0692e0332d71bf87cf0d121c9cd599ee5",
+    "fingerprint": "sha256:e84693e94fa64f20cf9fc367eb437de54411917f61f7dc4bc7bc751611f34770",
+    "passedAt": "2026-12-26T14:44:03.638401Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "toTitle": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 106,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 97,
+   "goalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 101,
+   "goalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:42:22.461Z",
+   "endedAt": "2026-12-26T14:43:18.826Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T14:43:19.581Z",
+   "endedAt": "2026-12-26T14:44:41.814Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37": "Gesellschaft und Forschung in Wechselwirkung beschreiben",
+  "bd3c0676-adc0-53d4-a2c6-322a3ec65890": "Die Schürzen der Schulküchen",
+  "9b56d01e-c2d7-51d8-b78e-237592c1ed20": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
+  "c7de7c1b-acd2-5692-8b98-03045e548524": "Wohin gehören die Fluoratome?"
+ },
+ "cost": {
+  "coachUsd": 0.6192,
+  "learnerUsd": 0.0771,
+  "totalUsd": 0.6963
+ },
+ "startedAt": "2026-12-26T14:42:22.461Z",
+ "finishedAt": "2026-12-26T14:44:41.814Z",
+ "transcript": [
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesellschaft und Forschung in Wechselwirkung beschreiben\n\nDein Kühlschrank hält den Joghurt kalt. Dafür sorgt ein **Kältemittel**, das innen Wärme aufnimmt und außen wieder abgibt. Frühe Geräte enthielten teils giftige oder brennbare Stoffe. Später nahm man **FCKW** (Fluorchlorkohlenwasserstoffe), die kaum giftig sind und nicht brennen. Trotzdem suchten Forschende danach jahrzehntelang wieder nach Ersatz.\n\n**Was vermutest du:** Wer oder was gab der Forschung hier jeweils die Richtung vor? Und was hat die Forschung umgekehrt in der Gesellschaft verändert?\n\nEine erste Idee reicht. Wenn dir die Geschichte neu ist, erzähle ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gesellschaft und Forschung in Wechselwirkung beschreiben\n\nEs geht darum, dass sich Gesellschaft und chemische Forschung **gegenseitig** beeinflussen.\n\n**Eine Frage aus der Küche:** In frühen Kühlschränken steckten teils giftige oder brennbare Kältemittel. Ab den 1930er-Jahren nutzte man stattdessen FCKW (Fluorchlorkohlenwasserstoffe). Die kühlten gut, waren kaum giftig und brannten nicht. Trotzdem suchten Forschende später jahrzehntelang nach Ersatz.\n\n**Was meinst du: Warum?** Und wer hat dabei wen beeinflusst?\n\nSchreib einfach deine erste Idee, sie muss nicht vollständig sein. Wenn dir das Thema neu ist, sag „erklär mal“, dann gehen wir die Geschichte zuerst zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vermutlich haben Forschende später gemerkt, dass FCKW der Umwelt schadet, zum Beispiel der Ozonschicht. Die Gesellschaft hat dann wohl Druck gemacht, und die Forschung hat Ersatzstoffe entwickelt. Gleichzeitig hat die Forschung ja erst gezeigt, dass FCKW ein Problem ist.",
+   "coach": [
+    "**Gute Idee, und dein letzter Satz trifft den Kern:** Die Forschung hat das Problem erst sichtbar gemacht und damit selbst verändert, was die Gesellschaft von ihr verlangt.\n\nAus dem „Druck“ wurde dabei etwas Verbindliches:\n\n- **1974** sagten Molina und Rowland voraus, dass FCKW Ozon abbauen können.\n- **1985** wurde über das „Ozonloch“ berichtet, einen starken Ozonrückgang über der Antarktis.\n- **1987** begrenzten Staaten im Montrealer Protokoll Herstellung und Verbrauch bestimmter FCKW. Dadurch wurde die Suche nach Ersatz dringender.\n\nProbier das jetzt selbst an einem neuen Fall aus.\n\n### Was bleibt am Schiff hängen?\n\nAlgen und Muscheln am Schiffsrumpf bremsen ein Schiff. Es braucht dann bei gleicher Geschwindigkeit mehr Treibstoff. Seit den 1960er-Jahren gab es dagegen Anstriche mit Tributylzinn, kurz TBT. Der Stoff gelangte aus dem Anstrich ins Meer. Forschende zeigten, dass TBT bei Austern zu verformten Schalen führen kann. Die Schäden trugen zu einem internationalen Abkommen bei. Es trat 2008 in Kraft. Auf den erfassten Schiffen verbietet es neue Anstriche mit TBT gegen Bewuchs. Alte müssen entfernt oder dicht überstrichen sein.\n\n**1.** Wie hat die Forschung das Handeln der Staaten verändert? Erkläre auch, warum der alte Anstrich zunächst gefragt war.\n\n*Ab hier ist der Fall erfunden.* Wegen des Verbots bezahlt ein Fährbetrieb den Vergleich zweier erlaubter Anstriche. Seine Fähren liegen oft lange am Steg. Das Team hat wenig Zeit, den Belag vom Rumpf zu bürsten.\n\nDas Labor vergleicht den üblichen Anstrich mit einer glatten Schicht aus Silikon, einem elastischen Material. Auf je 40 gleich großen Feldern sitzt anfangs gleich viel vom selben Belag. Das Team streicht mit derselben Bürste und gleichem Druck einmal über jedes Feld. Beim üblichen Anstrich ist danach auf 26 Feldern noch Belag zu sehen, bei Silikon auf 10. Wegen des Ergebnisses lässt der Betrieb eine Fähre mit Silikon beschichten.\n\n**2.** Welche Frage hat der Betrieb wegen des Verbots und der knappen Zeit untersuchen lassen? Begründe an der Messung, ob es um die Reinigung ging oder darum, wie schnell der Belag wächst. Beschreibe mit den Zahlen, was der Befund beim Betrieb bewirkt hat.\n\n**3.** Weiß der Betrieb jetzt auch, ob und wie viel Arbeitszeit er beim Reinigen spart? Begründe und beschreibe einen fairen Vergleich, mit dem sich das prüfen lässt.\n\nAntworte in deinen eigenen Worten, Stichsätze reichen. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Forschung hat gezeigt, dass TBT aus dem Anstrich ins Meer gelangt und Austern schädigt. Dadurch wurde aus einem Umweltproblem ein belegtes Risiko, und die Staaten haben ein Abkommen beschlossen, das neue TBT-Anstriche verbietet. Der alte Anstrich war zunächst gefragt, weil er gegen Algen und Muscheln wirkte. Das Schiff wurde dadurch weniger gebremst und brauchte weniger Treibstoff. Das war für die Betriebe günstig, und die Schäden an der Umwelt kannte man noch nicht.\n\n**2.** Der Betrieb durfte wegen des Verbots TBT nicht mehr nehmen und musste einen erlaubten Anstrich wählen. Weil das Team wenig Zeit zum Bürsten hat, wollte er wissen, welcher Anstrich sich leichter reinigen lässt. Das zeigt die Messung: Alle Felder hatten am Anfang gleich viel Belag, dann wurde einmal gebürstet, und danach wurde geschaut, wie viel Belag noch da ist. Es ging also um die Reinigung und nicht darum, wie schnell der Belag wächst, denn Wachstum wurde gar nicht gemessen. Zahlen: Beim üblichen Anstrich blieb Belag auf 26 von 40 Feldern (65 %), bei Silikon auf 10 von 40 (25 %). Bei Silikon war also deutlich öfter nach einem Strich alles sauber (30 statt 14 Felder). Deshalb hat der Betrieb eine Fähre mit Silikon beschichten lassen.\n\n**3.** Nein, so genau weiß er es noch nicht. Das Labor hat nur gezeigt, dass nach einem Bürstenstrich weniger Belag übrig bleibt. Es hat keine Arbeitszeit gemessen, und im Labor ist es anders als auf einer echten Fähre im Meer. Ob und wie viel Zeit er spart, weiß er also nicht. Fairer Vergleich: Zwei ähnliche Fähren oder zwei Rumpfhälften derselben Fähre, eine mit üblichem Anstrich und eine mit Silikon. Beide liegen gleich lange im gleichen Wasser und haben gleich viel Zeit am Steg. Dann reinigt das Team beide mit derselben Bürste, gleichem Druck und der gleichen Methode, bis alles sauber ist. Man stoppt die Zeit und wiederholt das mehrmals, damit Zufall nicht entscheidet.",
+   "coach": [
+    "**Sehr gut gelöst.** Aus meiner Sicht hast du das Lernziel „Gesellschaft und Forschung in Wechselwirkung beschreiben“ erreicht, und das ist jetzt gespeichert.\n\n- **Beide Richtungen:** Du hast erklärt, warum TBT gefragt war, wie die Befunde zum Abkommen beitrugen und wie das Verbot wiederum eine neue Forschungsfrage ausgelöst hat.\n- **Messung:** Deine Zahlen stimmen. Du hast auch sauber begründet, dass es um die Reinigung ging, weil Wachstum gar nicht gemessen wurde.\n- **Grenzen:** Du hast erkannt, dass aus „weniger Belag nach einem Strich“ noch keine gesparte Arbeitszeit folgt. Dein Zeitvergleich ist fair.\n\nEin kleiner Zusatz zu deinem Vergleich: Wenn du zwei Rumpfhälften nimmst, sollte man beachten, dass eine Seite mehr Sonne oder Strömung abbekommen kann. Die Seiten bei mehreren Durchgängen zu tauschen, gleicht das aus.\n\nAls Nächstes käme die Abschlussprüfung dieser Einheit, **„Die Schürzen der Schulküchen“**. Dort arbeitest du allein und gibst einmal ab. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bd3c0676-adc0-53d4-a2c6-322a3ec65890"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Schürzen der Schulküchen\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite alles allein und gib **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n## A · Der fehlende Auftrag\n\nBeide Fälle mit allen Beteiligten und Messwerten sind erfunden. Mehrere Schulküchen waschen ihre Schürzen bisher mit Pulver P bei 60 °C. Sie können nur einen von zwei Plänen bezahlen. Das Labor führt genau den gewählten Plan aus.\n\nDie Küchen wollen entweder Strom beim Aufheizen sparen oder mit weniger Pulver auskommen. Das Labor soll dafür entweder die Waschtemperatur oder die Pulvermenge senken. Zuerst testet das Labor P und ändert dabei nur diese eine Bedingung.\n\nDer Auftrag ist verloren gegangen. Laut Laborbuch hat das Team aus P zwei neue Pulver entwickelt. P enthält einen Füllstoff, der hier nichts zur Reinigung beiträgt. Für R und S ersetzt das Team gleich viel davon durch jeweils ein anderes Enzym. Das sind hier Stoffe, die die Spaltung von Fett beschleunigen. Das kann helfen, Fettflecken zu entfernen.\n\nIn jedem Durchgang wäscht das Team 24 gleiche Stoffstücke mit je einem Fleck aus gleich viel Speiseöl. Das Team verwendet immer gleich viel Pulver. Nur die in der Tabelle genannten Bedingungen unterscheiden sich.\n\n| Pulver | Temperatur | Stücke ohne sichtbaren Fleck |\n|---|---|---|\n| P | 60 °C | 22 |\n| P | 30 °C | 15 |\n| R | 30 °C | 22 |\n| S | 30 °C | 19 |\n\nWelches Ziel haben die Küchen finanziert? Leite es aus dem Laborbuch ab. Welcher Vergleich fehlt für das andere Ziel?\n\nWelche Frage zur Wirkung der Zusätze ergibt sich aus dem Ziel, für das die Küchen bezahlt haben? Belege deine Antwort mit dem passenden Vergleich für beide neuen Pulver. Wozu braucht das Team zusätzlich die erste Zeile?\n\nIm Küchenbuch steht „Wegen der Testergebnisse haben wir unsere Wäsche umgestellt. Wir haben die neue Mischung gewählt, mit der im Test mindestens so viele Stücke fleckenfrei aussahen wie bisher.“\n\nErkläre mit den Daten, wie das Ergebnis die Waschroutine verändert hat. Nenne Pulver und Temperatur vorher und nachher. Wie würdest du mit einer weiteren Messung die alte und die neue Routine fair vergleichen, um die tatsächliche Einsparung pro Wäsche zu prüfen?\n\n## B · Der Wunsch der Firma\n\nDie Schule verbietet Duftstoffe im Waschmittel für Tischdecken. Deshalb bezahlt eine Firma einen Test mit zwei Mischungen ohne Duftstoffe. Sie lässt nur zwei Mittel an Tomatenflecken vergleichen, ihr eigenes Mittel T und Mittel U. Sie erwartet einen Sieg von T. Bei gleichen Bedingungen bleiben von je 18 Flecken mit T noch 7 sichtbar, mit U noch 4.\n\nEine Notiz lautet „Die Firma hat nach dem Verbot den Vergleich ausgewählt. Damit hat sie auch festgelegt, welche Mischung im Test besser abschneidet.“\n\nPrüfe beide Sätze am Beispiel. Um wie viele sichtbare Flecken unterscheiden sich die Ergebnisse? Erkläre kurz, wie weit der Einfluss der Firma nach dem Verbot reicht.\n\n---\n\nSchick mir deine Antworten zu A und B, wenn du fertig bist. Sprechen oder Schreiben ist beides in Ordnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel zu Gesellschaft und Forschung ist gespeichert. Die Prüfung „Die Schürzen der Schulküchen“ ist nicht bewertet, weil du noch nichts abgegeben hast.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Schürzen der Schulküchen\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie gesammelt in einer Antwort ab. Vorher gibt es keine Hinweise und keine Zwischenkontrolle.\n\n---\n\n## A · Der fehlende Auftrag\n\nBeide Fälle mit allen Beteiligten und Messwerten sind erfunden. Mehrere Schulküchen waschen ihre Schürzen bisher mit Pulver P bei 60 °C. Sie können nur einen von zwei Plänen bezahlen. Das Labor führt genau den gewählten Plan aus.\n\nDie Küchen wollen entweder Strom beim Aufheizen sparen oder mit weniger Pulver auskommen. Das Labor soll dafür entweder die Waschtemperatur oder die Pulvermenge senken. Zuerst testet das Labor P und ändert dabei nur diese eine Bedingung.\n\nDer Auftrag ist verloren gegangen. Laut Laborbuch hat das Team aus P zwei neue Pulver entwickelt. P enthält einen Füllstoff, der hier nichts zur Reinigung beiträgt. Für R und S ersetzt das Team gleich viel davon durch jeweils ein anderes Enzym. Das sind hier Stoffe, die die Spaltung von Fett beschleunigen. Das kann helfen, Fettflecken zu entfernen.\n\nIn jedem Durchgang wäscht das Team 24 gleiche Stoffstücke mit je einem Fleck aus gleich viel Speiseöl. Das Team verwendet immer gleich viel Pulver. Nur die in der Tabelle genannten Bedingungen unterscheiden sich.\n\n| Pulver | Temperatur | Stücke ohne sichtbaren Fleck |\n| --- | --- | --- |\n| P | 60 °C | 22 |\n| P | 30 °C | 15 |\n| R | 30 °C | 22 |\n| S | 30 °C | 19 |\n\n1. Welches Ziel haben die Küchen finanziert? Leite es aus dem Laborbuch ab. Welcher Vergleich fehlt für das andere Ziel?\n2. Welche Frage zur Wirkung der Zusätze ergibt sich aus dem Ziel, für das die Küchen bezahlt haben? Belege deine Antwort mit dem passenden Vergleich für beide neuen Pulver. Wozu braucht das Team zusätzlich die erste Zeile?\n\nIm Küchenbuch steht: „Wegen der Testergebnisse haben wir unsere Wäsche umgestellt. Wir haben die neue Mischung gewählt, mit der im Test mindestens so viele Stücke fleckenfrei aussahen wie bisher.“\n\n3. Erkläre mit den Daten, wie das Ergebnis die Waschroutine verändert hat. Nenne Pulver und Temperatur vorher und nachher. Wie würdest du mit einer weiteren Messung die alte und die neue Routine fair vergleichen, um die tatsächliche Einsparung pro Wäsche zu prüfen?\n\n## B · Der Wunsch der Firma\n\nDie Schule verbietet Duftstoffe im Waschmittel für Tischdecken. Deshalb bezahlt eine Firma einen Test mit zwei Mischungen ohne Duftstoffe. Sie lässt nur zwei Mittel an Tomatenflecken vergleichen, ihr eigenes Mittel T und Mittel U. Sie erwartet einen Sieg von T. Bei gleichen Bedingungen bleiben von je 18 Flecken mit T noch 7 sichtbar, mit U noch 4.\n\nEine Notiz lautet: „Die Firma hat nach dem Verbot den Vergleich ausgewählt. Damit hat sie auch festgelegt, welche Mischung im Test besser abschneidet.“\n\n4. Prüfe beide Sätze am Beispiel. Um wie viele sichtbare Flecken unterscheiden sich die Ergebnisse? Erkläre kurz, wie weit der Einfluss der Firma nach dem Verbot reicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A1:** Im Laborbuch steht, dass das Labor zuerst P testet und dabei nur eine Bedingung ändert. In der Tabelle ist P bei 60 °C und bei 30 °C getestet, die Pulvermenge ist gleich geblieben. Geändert wurde also die Temperatur. Die Küchen haben damit das Ziel „Strom beim Aufheizen sparen\" finanziert. Für das andere Ziel fehlt der Vergleich von P bei 60 °C mit normaler Pulvermenge gegen P bei 60 °C mit weniger Pulver. Alles andere müsste gleich bleiben.\n\n**A2:** Die Frage lautet: Können die Enzyme in R und S den Reinigungsverlust bei 30 °C ausgleichen, sodass man mit kühlerem Wasser wäscht und trotzdem gut sauber wird?\nVergleich bei 30 °C, gleiche Menge und gleiche Flecken:\n- P: 15 von 24 fleckenfrei\n- R: 22 von 24, also 22 − 15 = +7 gegenüber P\n- S: 19 von 24, also 19 − 15 = +4 gegenüber P\n\nBeide Zusätze verbessern das Ergebnis bei 30 °C, R stärker als S.\nDie erste Zeile (P, 60 °C, 22) braucht das Team als Referenz. Sie zeigt, was bisher erreicht wurde. Erst damit sieht man, ob R und S bei 30 °C das alte Ergebnis erreichen. P bei 30 °C zeigt außerdem den Verlust durch die niedrigere Temperatur: 22 − 15 = 7 Stücke weniger.\n\n**A3:** Die Bedingung war „mindestens so viele fleckenfrei wie bisher\", also mindestens 22.\n- R bei 30 °C: 22 ≥ 22, erfüllt.\n- S bei 30 °C: 19 < 22, nicht erfüllt.\n- P bei 30 °C: 15 < 22, nicht erfüllt.\n\nGewählt wurde also R. Vorher wuschen die Küchen mit Pulver P bei 60 °C, nachher mit Pulver R bei 30 °C.\nFür die tatsächliche Einsparung messe ich den Stromverbrauch pro Wäsche mit einem Steckdosen-Energiemessgerät in kWh. Beide Routinen laufen mit gleicher Wäschemenge, gleichem Programm, gleicher Wassermenge und gleicher Pulvermenge. Ich wiederhole die Messung mehrmals und vergleiche die Mittelwerte. Die Einsparung ist dann kWh(alt) − kWh(neu).\nDie Reinigung ist nur gleich gut, nicht besser (22 gleich 22). Wegen des kleinen Tests wäre eine Wiederholung sinnvoll.\n\n**B4:** Die Firma ließ nur T und U vergleichen.\n- T: 7 Flecken noch sichtbar\n- U: 4 Flecken noch sichtbar\n- Unterschied: 7 − 4 = 3 sichtbare Flecken. U schneidet besser ab, obwohl die Firma einen Sieg von T erwartet hat.\n\nDer erste Satz stimmt: Die Firma hat den Vergleich ausgewählt, nämlich welche Mittel und welche Flecken verglichen werden. Der zweite Satz stimmt nicht. Die Auswahl legt nicht fest, welche Mischung besser abschneidet. Das zeigt der Test bei gleichen Bedingungen. Der Einfluss der Firma reicht also bis zur Frage und zum Aufbau des Tests (Mittel, Flecken, Bedingungen), aber nicht bis zum Ergebnis. Mit nur 18 Flecken pro Mittel ist der Unterschied von 3 allerdings klein. Zufall kann nicht ausgeschlossen werden, daher wäre eine Wiederholung gut.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Die Schürzen der Schulküchen“ ist damit gemeistert und gespeichert. Sehr saubere Arbeit!\n\n| Teil | Punkte | Das hat überzeugt |\n| --- | --- | --- |\n| **A1** Finanziertes Ziel | 3 / 3 | Du hast aus der geänderten Temperatur bei gleicher Pulvermenge auf das Stromsparen geschlossen und den fehlenden Vergleich richtig genannt. |\n| **A2** Wirkung der Zusätze | 3 / 3 | Du hast P, R und S alle bei 30 °C verglichen (15, 22, 19) und die erste Zeile als Maßstab gedeutet. |\n| **A3** Neue Waschroutine | 3 / 3 | Der Wechsel von P bei 60 °C zu R bei 30 °C ist mit dem Gleichstand 22 zu 22 begründet, und du misst den Stromverbrauch pro Wäsche bei gleicher Beladung. |\n| **B** Einfluss der Firma | 3 / 3 | Du hast die beiden Sätze getrennt beurteilt: Die Firma wählt den Vergleich, aber nicht das Ergebnis. U liegt um 3 Flecken vorn. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich stimmst du mit ihr überein. Sie nennt für die Strommessung noch zwei Punkte: dieselbe Maschine für beide Verfahren und gleich warmes Wasser beim Einlaufen. Das zweite lohnt sich zu merken, denn wärmeres Zulaufwasser muss weniger aufgeheizt werden und würde den Vergleich verfälschen.\n\nGut war auch dein Hinweis, dass der Test klein ist und wiederholt werden sollte.\n\nIm aktuellen Lernbereich sind jetzt alle 24 Ziele gemeistert. **Möchtest du den nächsten Lernbereich auswählen, oder hast du erst noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+      "expectedStateVersion": 68,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd3c0676-adc0-53d4-a2c6-322a3ec65890",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Das Zulaufwasser hatte ich nicht bedacht, das merke ich mir. Ich habe keine offene Frage zur Prüfung und möchte gern weiterlernen. Welchen Lernbereich schlägst du als Nächstes vor?",
+   "coach": [
+    "Ich schlage **„Wasser verstehen“** vor. Der Bereich ist mit 11 Lernzielen überschaubar, und von seinen 5 Pflichtprüfungen hast du eine schon bestanden („Drei Gläser im Schulfilm“).\n\nWenn du lieber etwas Größeres angehen möchtest:\n\n- **Vom Kochsalz und seinen Ionen:** 14 Lernziele, 2 von 7 Pflichtprüfungen bestanden\n- **Klasse 9:** 59 Lernziele, 6 von 25 Pflichtprüfungen bestanden\n- **Klasse 8:** 80 Lernziele, 2 von 29 Pflichtprüfungen bestanden\n\nAuch Klasse 10, die gesamte Sekundarstufe I und das ganze Fach Chemie stehen zur Wahl.\n\n**Sollen wir mit „Wasser verstehen“ weitermachen, oder möchtest du einen anderen Bereich?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, gern mit „Wasser verstehen“. Das passt gut, weil ich „Drei Gläser im Schulfilm“ schon bestanden habe und der Bereich überschaubar ist.",
+   "coach": [
+    "Ich habe „Wasser verstehen“ eingestellt und das erste Thema vorbereitet, los geht's.\n\nDein aktives Lernziel: Einfache Bindungswinkel mit dem EPA-Modell erklären\n\nAuf einem Kompass bilden die vier Himmelsrichtungen ein Kreuz. So zeichnet man oft auch die vier Bindungen in Methan, CH₄:\n\n```\n      H\n      |\n  H — C — H\n      |\n      H\n```\n\nIn dieser Zeichnung liegen zwischen benachbarten Bindungen 90°. Aber Methan ist ein räumliches Molekül, und das Blatt ist flach.\n\n**Was meinst du: Sind die Bindungswinkel im echten Methanmolekül auch 90°?** Begründe kurz mit dem EPA-Modell, also damit, wie sich die Elektronengruppen am C-Atom anordnen.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:fc51898f-a44e-5ebc-bba8-139331dce26e",
+       "composition:de-de-gym-seki-chemistry:structure:dc1bb7df-77b2-57d3-89ea-28fdf909a0de",
+       "composition:de-de-gym-seki-chemistry:structure:1bd5fc6e-f5cc-5276-bed0-9992ad1f9567",
+       "composition:de-de-gym-seki-chemistry:structure:e77bbc14-9744-54a9-ab39-d88e7a5b4efa",
+       "composition:de-de-gym-seki-chemistry:structure:0e2c582b-689c-51f2-93be-6dc3815dd410",
+       "composition:de-de-gym-seki-chemistry:structure:a656b7d6-01ea-5e23-a834-7207e99c8574",
+       "composition:de-de-gym-seki-chemistry:structure:ae320008-0d5a-5c7c-a322-040608efdd5a",
+       "composition:de-de-gym-seki-chemistry:structure:2c3167ce-8831-594b-83c2-082e56f7133a",
+       "composition:de-de-gym-seki-chemistry:structure:9174f1f3-d5ba-5fa5-ba77-d7abd4cbaac8",
+       "composition:de-de-gym-seki-chemistry:structure:f5bcbe0d-f533-5ff4-99c0-2fa3dec07ffa"
+      ],
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c7de7c1b-acd2-5692-8b98-03045e548524"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 2.2
+   }
+  }
+ ]
+}

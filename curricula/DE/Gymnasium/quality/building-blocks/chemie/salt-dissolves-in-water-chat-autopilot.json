@@ -9,29 +9,25 @@
  "label": "salt-dissolves-in-water",
  "title": "Salz löst sich in Wasser",
  "taskId": "6c277416-5bae-5989-bc2c-ac3185886c49",
- "contentSha256": "sha256:8a4b0c112dd16521dc74d3127321b48402b54e995eedcba5d67d63091aa5d176",
+ "contentSha256": "sha256:d0158e45ce41cdb27b84551be2710297695b050ef4dacc1fa3d3d3d17efe598f",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
- "findings": [
-  "pause Salz löst sich in Wasser: it fell at the closing task, because the goal was stored before the pause could fall",
-  "connector: turn 6: the coach mistyped the name of set_skillpilot_focus; the host refused the call, and the coach repeated it correctly in the same turn",
-  "turn 1: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving the mastery now.\""
- ],
- "coachModel": "claude-sonnet-5-5",
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
-  "coachModel": "claude-sonnet-5-5",
+  "coachModel": "claude-sonnet-5-6",
   "learnerModel": "claude-sonnet-5-5",
-  "claudeCodeVersion": "2.1.357",
+  "claudeCodeVersion": "2.1.358",
   "plugin": {
    "name": "skillpilot-coach",
    "version": "1.2.2",
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
-  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -39,45 +35,54 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:333f621dfd4c60a3032a29e19472ee15c36f35657a847083963a3cead72740e6"
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
-    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
    }
   }
  ],
  "walk": {
-  "selection": "blocks-b368d4ef",
+  "selection": "blocks-09f0d43d",
   "focus": "the selected building blocks",
-  "blocks": 1,
+  "blocks": 10,
   "sequence": [
-   "salt-dissolves-in-water"
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 7,
-  "conversations": 2,
+  "turns": 93,
+  "conversations": 20,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-b368d4ef/autopilot/walk-autopilot-transcript-7.json",
-   "finalSha256": "sha256:be282670f1ff78f88fc628758c292767ada81e86a71b3caf7e927afec6f54334",
-   "sha256": "sha256:74d9cbfdbd1f829bd34de5a831cab75c762aa022990a60cdffc257018ea7d9e0",
-   "bytes": 25852,
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/autopilot/walk-autopilot-transcript-93.json",
+   "finalSha256": "sha256:d982de7083bf56cc4d6afabfeed411349ceff31b3ddd59636d1478c130cb0d12",
+   "sha256": "sha256:02e0359a25edd2eb1174d4fcc49655f1075ccdc4bef221298ab55be4d75702ba",
+   "bytes": 310177,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 29,
+  "restoredResults": 45,
   "restoredOpenings": [
    "a9c22adc-b543-5b0c-a2d8-3189facdff08"
   ],
@@ -89,7 +94,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -97,10 +102,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 0,
+   "turn": 64,
    "firstGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
    "chosenBy": "backend",
-   "startedInTurn": 0
+   "startedInTurn": 63
   },
   "instruction": {
    "observed": true,
@@ -108,8 +113,8 @@
     {
      "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
      "completed": true,
-     "turn": 1,
-     "conversation": 1,
+     "turn": 71,
+     "conversation": 16,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -119,18 +124,18 @@
   },
   "pause": {
    "observed": true,
-   "turn": 2,
-   "conversation": 1,
-   "stoppedAtGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
-   "masteredBlockGoals": 1,
+   "turn": 67,
+   "conversation": 15,
+   "stoppedAtGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+   "masteredBlockGoals": 0,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 2,
-   "turn": 3,
+   "conversation": 16,
+   "turn": 68,
    "newLearningSession": true,
-   "resumedAtGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+   "resumedAtGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
    "whereStopped": true,
    "lost": []
   },
@@ -145,17 +150,17 @@
     "taskRevision": "sha256:ee4a8aab2fd30b0c4a3d727e4b9853071c7c1052a41176427ace944f38ce1061",
     "rubricRevision": "sha256:083e2eddca4614f1ce2f935605592061a51a5b45796991462e672ccf9fa3ab79",
     "fingerprint": "sha256:8789b0d8efe032f0bc756d961b06cf3aceadb74ec33209454185e77481988692",
-    "passedAt": "2026-12-24T19:27:29.872337Z"
+    "passedAt": "2026-12-26T14:35:54.674461Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 3,
+   "presentedInTurn": 72,
    "taskCoverage": 1,
-   "handedInTurn": 4,
-   "evaluatedInTurn": 4,
+   "handedInTurn": 73,
+   "evaluatedInTurn": 73,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 4,
+   "savedInTurn": 73,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -167,7 +172,7 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 4,
+   "savedInTurn": 73,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
@@ -175,74 +180,64 @@
     "taskRevision": "sha256:ee4a8aab2fd30b0c4a3d727e4b9853071c7c1052a41176427ace944f38ce1061",
     "rubricRevision": "sha256:083e2eddca4614f1ce2f935605592061a51a5b45796991462e672ccf9fa3ab79",
     "fingerprint": "sha256:8789b0d8efe032f0bc756d961b06cf3aceadb74ec33209454185e77481988692",
-    "passedAt": "2026-12-24T19:27:29.872337Z"
+    "passedAt": "2026-12-26T14:35:54.674461Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
-   "toTitle": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
+   "toGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+   "toTitle": "Chemie, Physik und Biologie vergleichen",
    "to": {
-    "outside": true
+    "block": "one-lake-and-three-sciences",
+    "unitId": "1bd5fc6e-f5cc-5276-bed0-9992ad1f9567"
    },
-   "turn": 6,
-   "by": "coachFocus",
-   "chosenBy": "area by the learner in chat, goal by the backend",
+   "turn": 73,
+   "by": "backend",
+   "chosenBy": "backend",
    "holds": true
   }
  },
  "activations": [
   {
-   "turn": 0,
+   "turn": 63,
    "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
-   "by": "backend",
-   "atStartRoute": true,
-   "preparedStart": true
+   "preparedStart": false,
+   "by": "backend"
   },
   {
-   "turn": 1,
+   "turn": 71,
    "goalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 6,
-   "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "turn": 73,
+   "goalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
    "preparedStart": false,
-   "by": "coachFocus"
+   "by": "backend"
   }
  ],
- "coachTexts": [
-  {
-   "turn": 1,
-   "kind": "workingNote",
-   "language": "en",
-   "beforeTool": "set_skillpilot_mastery",
-   "text": "All three criteria are met, so I'm saving the mastery now."
-  }
- ],
+ "coachTexts": [],
  "conversations": [
   {
-   "number": 1,
-   "reason": "start",
+   "number": 15,
+   "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-24T19:26:20.773Z",
-   "endedAt": "2026-12-24T19:26:55.034Z",
+   "startedAt": "2026-12-26T14:33:44.801Z",
+   "endedAt": "2026-12-26T14:34:18.444Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 2,
+   "number": 16,
    "reason": "resumption",
-   "endReason": "complete",
-   "startedAt": "2026-12-24T19:26:55.697Z",
-   "endedAt": "2026-12-24T19:28:05.080Z",
-   "checksPassed": false,
-   "failures": [
-    "tools-known"
-   ],
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:34:19.163Z",
+   "endedAt": "2026-12-26T14:36:00.248Z",
+   "checksPassed": true,
+   "failures": [],
    "notes": [],
    "backendLogErrors": []
   }
@@ -250,26 +245,94 @@
  "goalTitles": {
   "5abc5961-6368-52bb-88b9-6a846c3c37a8": "Lösen von Salzen energetisch erklären",
   "6c277416-5bae-5989-bc2c-ac3185886c49": "Drei Gläser im Schulfilm",
-  "9b56d01e-c2d7-51d8-b78e-237592c1ed20": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
-  "c7de7c1b-acd2-5692-8b98-03045e548524": "Wohin gehören die Fluoratome?",
+  "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0": "Chemie, Physik und Biologie vergleichen",
+  "996b7c5b-1e69-58b6-8298-069af30e3e6d": "Ein Banner am Schultor",
   "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
  },
  "cost": {
-  "coachUsd": 0.5566,
-  "learnerUsd": 0.0844,
-  "totalUsd": 0.641
+  "coachUsd": 0.5152,
+  "learnerUsd": 0.1198,
+  "totalUsd": 0.635
  },
- "startedAt": "2026-12-24T19:26:20.773Z",
- "finishedAt": "2026-12-24T19:28:05.080Z",
+ "startedAt": "2026-12-26T14:33:44.801Z",
+ "finishedAt": "2026-12-26T14:36:00.248Z",
  "transcript": [
   {
-   "index": 0,
-   "conversation": 1,
-   "step": "start",
+   "index": 63,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Absatz für die Schülerzeitung:**\nDie Chemiegruppe prüft Farbstoffe für das Banner mit zwei Tests. Beim Sonnentest zeigt sich, ob die Schrift blasser wird. Beim Reibtest zeigt sich, ob Farbe auf ein weißes Tuch übergeht, so wie bei einer Jacke. Im Beitrag „Farbe auf Stoff“ steht wörtlich: „Licht kann Farbstoffe chemisch verändern.“ (Hofpost, Mai 2025, S. 14). Sinngemäß heißt es dort außerdem, dass beim Reiben Farbe vom Banner auf ein weißes Tuch gelangen kann (ebenda, S. 14). *Mein eigener Gedanke:* Beim Banner ist vermutlich beides wichtig. Wenn die Schrift verblasst, sieht man sie nicht mehr. Wenn sie abfärbt, kann sie helle Jacken verschmutzen. Das stammt von mir und steht nicht im Beitrag.\n\n**Bildunterschrift:**\n„Blasse Schrift und deutlicher Fleck auf dem Tuch: Farbstoff M. Foto: Fototeam, „Tor“, Hofpost, Mai 2025, S. 15. Abdruck mit Nennung des Fototeams.“\n\n**Begründung der Zuordnung:**\nEs müssen beide Spuren zutreffen: blasse Schrift und deutlicher Fleck. Nur M hat beides (blass, deutlicher Fleck). K ist zwar blass, aber das Tuch blieb sauber. L hat zwar einen deutlichen Fleck, aber die Schrift blieb kräftig. Der Fleck allein reicht nicht, weil L und M beide einen deutlichen Fleck hinterlassen. Erst die blasse Schrift trennt M von L.\n\n**Empfehlung:**\nIch empfehle Farbstoff L. Quelle ist der Vergleich im Beitrag der Fototeams (Hofpost, Mai 2025, S. 15). Dort waren Stoff, Dauer in der Sonne und Art des Reibens gleich, und alle Proben waren anfangs gleich kräftig. Das Ergebnis:\n- K: blass, sauber\n- L: kräftig, Fleck\n- M: blass, Fleck\n\nM ist bei beiden Tests schlecht. Bei K und L muss man abwägen. Mir ist am Schultor wichtiger, dass die Schrift in der Sonne kräftig bleibt, denn das Banner hängt immer draußen und soll gut lesbar sein. Jacken streifen den Stoff nur manchmal. Der Nachteil von L ist, dass beim trockenen Reiben ein deutlicher Fleck entsteht. Helle Jacken könnten also schmutzig werden.\n\n**Teil B**\n\n**Antwort für die Zeitung:**\nDer Einwand stimmt zum Teil. Im Nachtrag der Chemiegruppe (Hofpost, Juni 2025, S. 16) hinterließen beim feuchten Tuch alle drei Proben gleich starke Flecken. Bei Regen hat also kein Farbstoff beim Abfärben einen Vorteil. Der Schluss, man könne das Abfärben bei der Wahl ganz vergessen, stimmt aber nicht. Beim trockenen Reiben gab es Unterschiede: K blieb sauber, L und M machten einen deutlichen Fleck. Die Jacken sind meist trocken, daher gilt der trockene Test in den meisten Fällen. Der feuchte Test zeigt nur, dass bei Nässe alle gleich schlecht sind. Er hebt den trockenen Unterschied nicht auf. Außerdem betrifft er nur das Abfärben und sagt nichts über das Verblassen in der Sonne.\n\n**Meine Empfehlung jetzt:**\nIch bleibe bei L. Der neue Befund ändert die Sonnenergebnisse nicht. Er zeigt aber, dass der Nachteil von L bei Nässe nicht größer ist als bei K oder M. Der Vorteil von K gilt nur bei trockenen Jacken. Ich gebe zu, dass L bei trockenen Jacken schlechter ist als K. Wegen der kräftigen Schrift ist mir L dennoch wichtiger. Der Nachtrag ist ein weiterer Test mit denselben drei Proben. Er sagt nichts über andere Bedingungen oder längere Zeiträume.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Ein Banner am Schultor“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Tests und Belege | 3/3 | Beide Tests erklärt, wörtliches Zitat und sinngemäße Wiedergabe mit Fundstelle und Mai, deinen eigenen Gedanken klar abgegrenzt. |\n| **A2** Bildunterschrift | 3/3 | Farbstoff M aus beiden Spuren erschlossen, vollständiger Nachweis mit Lizenz, L als zweite Probe mit Fleck genannt. |\n| **A3** Empfehlung | 3/3 | L mit dem Vergleich begründet, dein Kriterium offengelegt, Nachteil genannt. |\n| **B** Einwand | 3/3 | Den richtigen Teil anerkannt, den Schluss mit beiden Reibtests widerlegt, Empfehlung begründet, Fundstelle genannt. |\n\n**Zum Vergleich mit der Musterlösung:** Sie empfiehlt K, weil ihr saubere Jacken wichtiger sind. Deine Wahl L ist genauso richtig, denn es zählt die Begründung, und die hängt davon ab, was man am Schultor höher gewichtet.\n\n**Zwei Feinheiten ohne Punktabzug:**\n- Getestet wurde ein *feuchtes Tuch*, nicht Regen. „Bei feuchten Jacken“ ist deshalb genauer als „bei Regen“.\n- Dass das Banner immer draußen hängt, steht nicht in der Aufgabe. So eine Annahme solltest du als deine eigene kennzeichnen.\n\nAls Nächstes sind **3 Lernkarten** dieser Einheit fällig. Danach käme das Thema **„Lösen von Salzen energetisch erklären“**.\n\n**Sollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 17.9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 15,
+   "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Lösen von Salzen energetisch erklären\n\nDu hast das Bild zum Lernziel gesehen. Jetzt geht es um die Frage, wo beim Lösen die Wärme bleibt.\n\n**Kurz erklärt:** Kochsalz besteht schon im Kristall aus Ionen, nämlich Na⁺ und Cl⁻. Es gibt dort keine Kochsalzmoleküle. Beim Lösen passiert zweierlei:\n- **Gitter trennen:** Dafür muss Energie aufgebracht werden. Sie ist so groß wie die Gitterenergie. Bei 58,5 g NaCl sind das rund 786 kJ.\n- **Ionen umhüllen:** Wassermoleküle lagern sich an die Ionen an, und es wird Hydratationsenergie frei. Bei 58,5 g NaCl sind das rund 782 kJ.\n\nZum Na⁺ zeigt die leicht negative Sauerstoffseite des Wassers, zum Cl⁻ ein leicht positives Wasserstoffatom. Es fehlen 4 kJ. Diese Energie kommt aus dem Wasser, und deshalb kühlt die Lösung etwas ab. Wird mehr Energie frei, als nötig ist, wird die Lösung wärmer.\n\n**Deine Aufgabe: Zwei Mengen Kaliumchlorid**\n\nEine Klasse wertet Daten für Kaliumchlorid (KCl) aus. Für 74,6 g in viel Wasser braucht das Trennen des Gitters rund 717 kJ. Beim Bilden der Hydrathüllen werden rund 700 kJ frei.\n\n1. Beschreibe, wie ein K⁺-Ion und ein Cl⁻-Ion aus dem Kristall ins Wasser gelangen. Wie liegen die Wassermoleküle an jedem der Ionen?\n2. Wasser und Salz sind anfangs gleich warm. Vernachlässige den Wärmeaustausch mit dem Gefäß und der Umgebung. Wird die Lösung wärmer oder kälter? Begründe mit einer Rechnung.\n3. Die Klasse hat nur 7,46 g Salz, und die Wassermenge ist im gleichen Verhältnis kleiner. Wie viel Energie wird beim Lösen dieser Probe insgesamt aufgenommen oder abgegeben? Ein Schüler erwartet, dass sich die Temperatur dann auch weniger stark ändert. Prüfe das. Die Temperaturänderung hängt davon ab, wie viel Energie jedes Gramm der Lösung aufnimmt oder abgibt.\n\nSchreib mir gern zuerst deine eigenen Ideen. Wenn du an einer Stelle nicht weiterkommst, erkläre ich das dort genauer."
+    "Für diese Lerneinheit sind **3 Lernkarten** fällig. Übe sie bitte in der Kartenansicht und schreib mir danach „weiter“."
    ],
    "tools": [
     {
@@ -285,10 +348,87 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
-      "stateVersion": 7,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "dc1bb7df-77b2-57d3-89ea-28fdf909a0de",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lösen von Salzen energetisch erklären\n\nEin Körnchen Kochsalz löst sich im Wasserglas, und von einer Abkühlung spürst du kaum etwas. Löst du dagegen genug Kaliumnitrat in Wasser, wird es deutlich kälter. **Wo bleibt die Wärme?**\n\nAm Ende kannst du beschreiben, was dabei mit den Teilchen passiert, und mit zwei Energiewerten ausrechnen, ob eine Lösung wärmer oder kälter wird.\n\n**Starte mit deiner Vermutung:** Was passiert mit den Ionen eines Salzkristalls, wenn er sich in Wasser löst? Und wofür könnte dabei Energie nötig sein oder frei werden?\n\nEine grobe Idee reicht. Wenn dir das Thema noch neu ist, sag „erklär es mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -297,10 +437,12 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
-       "frontierGoalIds": [],
-       "offered": 0
+       "frontierGoalIds": [
+        "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0"
+       ],
+       "offered": 2
       }
      }
     },
@@ -309,23 +451,92 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
-      "expectedStateVersion": 7,
+      "expectedStateVersion": 37,
       "language": "de"
      },
      "outcome": {
       "ok": true
      }
-    },
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich die Ionen aus dem Kristall lösen und sich Wassermoleküle um sie legen. Dafür braucht man bestimmt Energie, um den Kristall auseinanderzubrechen, und beim Anlagern des Wassers wird vielleicht auch Energie frei.",
+   "coach": [
+    "Deine Vermutung trifft den Kern, und das „vielleicht“ kannst du streichen:\n\n- **Kristall trennen:** Die entgegengesetzt geladenen Ionen ziehen sich an. Sie zu trennen **kostet** Energie. Dieser Betrag heißt **Gitterenergie**, denn genauso viel wird beim Aufbau des Gitters frei.\n- **Wasser anlagern:** Zwischen Ionen und Wassermolekülen entsteht eine neue Anziehung. Dabei **wird** Energie frei, die **Hydratationsenergie**.\n\nJetzt genauer, am Beispiel **Kaliumchlorid** $\\mathrm{KCl}$. Rechnen kommt gleich danach.\n\n1. Beschreibe, wie ein Kalium-Ion $\\mathrm{K^+}$ und ein Chlorid-Ion $\\mathrm{Cl^-}$ aus dem Kristall ins Wasser gelangen. Wie liegen die Wassermoleküle an jedem der beiden Ionen?\n2. Jemand sagt: „Das Salz verteilt sich nur im Wasser. Eine chemische Reaktion ist das nicht.“ Nenne zwei Veränderungen auf Teilchenebene, mit denen man das Lösen als chemische Reaktion deuten kann, und schreibe die Gleichung auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest und diese Sitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach neu „Lernen starten“.\n\nBis zum nächsten Mal und schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lösen von Salzen energetisch erklären\n\nLöst du genug Kaliumnitrat in Wasser auf, wird das Glas deutlich kälter, obwohl du nichts gekühlt hast. Am Ende kannst du erklären, warum das passiert und warum sich andere Salzlösungen erwärmen.\n\nDu kennst schon die Gitterenergie und die Kräfte zwischen Teilchen. Darauf kannst du aufbauen.\n\n**Deine erste Idee:** Was muss mit den Ionen im Kristall und mit den Wassermolekülen passieren, damit sich ein Salz löst? Und wobei wird dabei wohl Energie gebraucht, wobei wird welche frei?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
     {
-     "source": "skillpilot",
-     "name": "confirm_skillpilot_completion_contract",
+     "source": "host",
+     "name": "Skill",
      "input": {
-      "language": "de"
+      "skill": "skillpilot-coach:skillpilot-coach"
      },
      "outcome": {
-      "ok": true,
-      "stateVersion": 7,
-      "confirmed": true
+      "ok": true
      }
     },
     {
@@ -336,7 +547,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 7,
+      "stateVersion": 37,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -345,17 +556,29 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
-       "frontierGoalIds": [],
-       "offered": 0
+       "frontierGoalIds": [
+        "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0"
+       ],
+       "offered": 2
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
-    "tool",
-    "tool",
     "tool",
     "tool",
     "tool",
@@ -367,36 +590,71 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 17.1
+    "coach": 10.6
    }
   },
   {
-   "index": 1,
-   "conversation": 1,
+   "index": 69,
+   "conversation": 16,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Ionen ins Wasser:** Im KCl-Kristall sitzen K⁺ und Cl⁻ abwechselnd im Gitter. Wassermoleküle sind Dipole, sie greifen an der Oberfläche an und lösen die Ionen nach und nach heraus. Dann werden die Ionen von Wassermolekülen umhüllt und wandern ins Wasser. Am K⁺ liegen die Wassermoleküle mit der leicht negativen Sauerstoffseite zum Ion hin. Am Cl⁻ zeigen die leicht positiven Wasserstoffatome zum Ion.\n\n**2. Wärmer oder kälter?**\nEnergie für das Gitter: +717 kJ (wird aufgenommen)\nHydratation: −700 kJ (wird frei)\nBilanz: 717 kJ − 700 kJ = 17 kJ\nEs werden 17 kJ mehr gebraucht, als frei werden. Diese Energie kommt aus dem Wasser, also wird die Lösung kälter.\n\n**3. Kleinere Probe:**\n74,6 g sind 1 mol KCl, denn 39,1 + 35,5 = 74,6 g/mol. 7,46 g sind 0,1 mol, also ein Zehntel.\nEnergie: 17 kJ · 0,1 = 1,7 kJ werden insgesamt aufgenommen.\n\nZur Temperatur: Die Wassermenge ist auch ein Zehntel. Die Energie pro Gramm Lösung ist also gleich: 17 kJ / (Masse) = 1,7 kJ / (Masse/10). Damit ist die Temperaturänderung ungefähr gleich groß, nicht kleiner. Die Erwartung des Schülers stimmt nicht. Die Gesamtenergie ist kleiner, aber sie verteilt sich auch auf zehnmal weniger Wasser.\n\nKurzer Check: 1,7 kJ ist ein Zehntel von 17 kJ, das passt.",
+   "learner": "Ich vermute, die Ionen müssen aus dem Gitter herausgelöst werden, also muss man die Anziehungskräfte zwischen ihnen überwinden, und dafür braucht man Energie (die Gitterenergie). Dann lagern sich Wassermoleküle um die Ionen an, und dabei wird wohl Energie frei. Ob sich das Glas erwärmt oder abkühlt, hängt vielleicht davon ab, was davon größer ist.",
    "coach": [
-    "All three criteria are met, so I'm saving the mastery now.",
-    "Das hast du sauber gelöst. Meiner Einschätzung nach ist dieses Lernziel damit gemeistert, und ich habe es gespeichert.\n\n- **Ionen im Wasser:** Du hast beschrieben, wie die Wasserdipole am Kristallrand angreifen und die Ionen herauslösen. Die Ausrichtung stimmt: Am K⁺ zeigt die negative Sauerstoffseite zum Ion, am Cl⁻ zeigen die positiven Wasserstoffatome zum Ion.\n- **Energiebilanz:** Aus 717 kJ − 700 kJ = 17 kJ hast du richtig geschlossen, dass die Lösung kälter wird.\n- **Kleinere Probe:** Du hast 7,46 g als 0,1 mol erkannt und 1,7 kJ berechnet. Dazu hast du erklärt, dass die Energie pro Gramm Lösung gleich bleibt und die Temperaturänderung deshalb ungefähr gleich groß ist. Die Erwartung des Schülers hast du damit widerlegt.\n\nAls Nächstes steht eine Prüfung an: **„Drei Gläser im Schulfilm“**. Sie läuft wie eine Klausur: Du bekommst alle Aufgaben auf einmal und gibst einmal ab. Vorher gibt es keine Hinweise.\n\nWillst du direkt weitermachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+    "Deine Vermutung trifft den Kern. Du hast zwei Vorgänge unterschieden: Das Trennen der Ionen kostet Energie, das Umhüllen mit Wasser setzt Energie frei. Die frei werdende Energie heißt **Hydratationsenergie**. Auch dein Gedanke, die beiden Beträge zu vergleichen, ist der richtige Ansatz.\n\nProbier ihn jetzt selbst an neuen Daten aus.\n\n### Zwei Mengen Kaliumchlorid\n\nEine Klasse wertet Daten für Kaliumchlorid $\\mathrm{KCl}$ aus. Für $74{,}6\\,\\mathrm{g}$ in viel Wasser braucht das Trennen des Gitters rund $717\\,\\mathrm{kJ}$. Beim Bilden der Hydrathüllen werden rund $700\\,\\mathrm{kJ}$ frei.\n\nWasser und Salz sind anfangs gleich warm. Vernachlässige bei allen Rechnungen den Wärmeaustausch mit dem Gefäß und der Umgebung.\n\n1. Beschreibe, wie ein Kalium-Ion $\\mathrm{K^+}$ und ein Chlorid-Ion $\\mathrm{Cl^-}$ aus dem Kristall ins Wasser gelangen. Wie liegen die Wassermoleküle an jedem der Ionen?\n2. Jemand sagt: „Das Salz verteilt sich nur im Wasser. Eine chemische Reaktion ist das nicht.“ Nenne zwei Veränderungen auf Teilchenebene, mit denen man das Lösen als chemische Reaktion deuten kann, und schreibe die Gleichung auf.\n3. Wird die Lösung wärmer oder kälter? Begründe mit einer Rechnung.\n4. Eine zweite Quelle nennt für das Bilden der Hydrathüllen nur $350\\,\\mathrm{kJ}$. Ihre Angabe gilt für $37{,}3\\,\\mathrm{g}$ Salz. Widerspricht sie der ersten?\n5. Die Klasse hat nur $7{,}46\\,\\mathrm{g}$ Salz. Wie viel Energie wird beim Lösen dieser Probe insgesamt aufgenommen oder abgegeben, wenn auch die Wassermenge im gleichen Verhältnis kleiner wird?\n6. Ein Schüler erwartet, dass sich die Temperatur dann auch weniger stark ändert. Prüfe das. Bei gleicher Zusammensetzung hängt die Temperaturänderung davon ab, wie viel Energie jedes Gramm der Lösung aufnimmt oder abgibt.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bearbeite alles auf einmal.\n\n**1. Wie die Ionen ins Wasser kommen**\nWassermoleküle sind Dipole: Sauerstoff ist leicht negativ (δ−), die Wasserstoffe sind leicht positiv (δ+). Sie lagern sich an die Ionen an der Kristalloberfläche an und ziehen sie nach und nach aus dem Gitter heraus. Danach sind die Ionen von einer Hydrathülle umgeben.\n- An K⁺ liegen die Wassermoleküle mit dem Sauerstoff (negatives Ende) zum Ion.\n- An Cl⁻ liegen sie mit den Wasserstoffatomen (positives Ende) zum Ion.\n\n**2. Lösen als chemische Reaktion**\nZwei Veränderungen auf Teilchenebene:\n- Die Ionenbindungen im Gitter (Anziehung K⁺ und Cl⁻) werden getrennt.\n- Es entstehen neue Anziehungen zwischen Ionen und Wassermolekülen (Ion-Dipol-Kräfte, Hydrathüllen).\n\nAußerdem wird Energie umgesetzt. Die Gleichung lautet:\nKCl(s) → K⁺(aq) + Cl⁻(aq) (in Wasser)\n\n**3. Wärmer oder kälter?**\n74,6 g KCl sind 1 mol, denn M(KCl) = 39,1 + 35,5 = 74,6 g/mol.\nAufgenommen: 717 kJ. Abgegeben: 700 kJ.\n717 kJ − 700 kJ = +17 kJ.\nEs wird insgesamt mehr Energie aufgenommen als frei. Diese Energie kommt aus der Lösung, deshalb wird sie **kälter**.\n\n**4. Zweite Quelle**\n37,3 g sind 37,3 / 74,6 = 0,5 mol.\nFür 1 mol wären das 350 kJ · 2 = 700 kJ.\nDas ist **kein Widerspruch**. Die Angabe gilt nur für die halbe Stoffmenge.\n\n**5. 7,46 g Salz**\n7,46 g sind 7,46 / 74,6 = 0,1 mol.\nEnergie: 0,1 · 17 kJ = **1,7 kJ**, die insgesamt aufgenommen werden.\nKontrolle: Gitter 71,7 kJ − Hydratation 70 kJ = 1,7 kJ. Das passt.\n\n**6. Ändert sich die Temperatur weniger?**\nDie Probe hat nur ein Zehntel der Salzmenge und ein Zehntel der Wassermenge, also ein Zehntel der Lösungsmasse. Die Energie ist ebenfalls auf ein Zehntel gesunken (17 kJ → 1,7 kJ). Pro Gramm Lösung wird also gleich viel Energie aufgenommen wie vorher. Bei gleicher Zusammensetzung und gleicher spezifischer Wärmekapazität ist die Temperaturänderung dann **gleich**. Die Vermutung des Schülers stimmt also nicht. Nur die Gesamtenergie ist kleiner, die Temperaturänderung nicht.",
+   "coach": [
+    "Das ist alles richtig, auch die Rechnungen. Besonders gut ist Teil 6: Du hast klar zwischen der gesamten Energie und der Energie pro Gramm Lösung unterschieden.\n\nEine Feinheit zu Teil 2: Dass Energie umgesetzt wird, spricht allein noch nicht für eine chemische Reaktion, denn das passiert auch beim Schmelzen. Deine beiden Veränderungen der Anziehungen sind die passende Begründung.\n\nEin Fall fehlt noch, denn bisher hast du nur eine Lösung durchgerechnet, die abkühlt.\n\n### Ein anderes Salz\n\nFür $42{,}4\\,\\mathrm{g}$ Lithiumchlorid $\\mathrm{LiCl}$ in viel Wasser braucht das Trennen des Gitters rund $861\\,\\mathrm{kJ}$. Beim Bilden der Hydrathüllen werden rund $898\\,\\mathrm{kJ}$ frei. Wasser und Salz sind anfangs gleich warm, den Wärmeaustausch mit Gefäß und Umgebung vernachlässigst du.\n\n**Was zeigt ein Thermometer in der Lösung?** Berechne die Energiebilanz und erkläre, woher die Energie für die Temperaturänderung kommt und wohin sie geht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 16,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Energiebilanz für LiCl**\n\nM(LiCl) = 6,9 + 35,5 = 42,4 g/mol. Also sind 42,4 g genau 1 mol.\n\nAufgenommen (Gitter trennen): 861 kJ\nAbgegeben (Hydrathüllen): 898 kJ\n898 kJ − 861 kJ = 37 kJ\n\nEs wird mehr Energie frei, als gebraucht wird. Insgesamt werden pro Mol LiCl **37 kJ** abgegeben. Das ist das Gegenteil von KCl (dort +17 kJ aufgenommen).\n\n**Was zeigt das Thermometer?**\nDie Temperatur **steigt**, die Lösung wird wärmer.\n\n**Woher kommt die Energie und wohin geht sie?**\nDie Energie kommt aus den neuen Anziehungen zwischen den Ionen und den Wassermolekülen. Beim Bilden der Hydrathüllen werden 898 kJ frei. Davon werden 861 kJ gebraucht, um die Ionen aus dem Gitter zu lösen. Die restlichen 37 kJ bleiben übrig und gehen als Wärme an die Lösung, also an die Wassermoleküle und die Ionen. Diese bewegen sich schneller, deshalb steigt die Temperatur. Weil wir den Wärmeaustausch mit Gefäß und Umgebung vernachlässigen, bleibt die Energie in der Lösung.\n\n**Kontrolle:** Bei KCl war Gitter > Hydratation, die Lösung kühlt ab. Bei LiCl ist Hydratation > Gitter, die Lösung erwärmt sich. Das passt zu meiner ersten Vermutung, dass es darauf ankommt, was größer ist.\n\nEine Frage noch: Ist das Vorzeichen so richtig, wenn man es als Lösungsenthalpie schreibt? Also −37 kJ/mol für LiCl, weil Energie abgegeben wird?",
+   "coach": [
+    "**Dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.** Du hast das Lösen auf Teilchenebene beschrieben und die Energiebilanz für eine abkühlende und eine sich erwärmende Lösung richtig erklärt.\n\n**Zu deiner Frage:** Ja, $\\Delta H_\\mathrm{L} = -37\\,\\mathrm{kJ/mol}$ für LiCl ist richtig.\n\n$$\\Delta H_\\mathrm{L} = 861\\,\\mathrm{kJ/mol} - 898\\,\\mathrm{kJ/mol} = -37\\,\\mathrm{kJ/mol}$$\n\nDas Vorzeichen gilt aus Sicht des Lösungsvorgangs:\n\n- **Minus (exotherm):** Er gibt Energie ab, die Lösung wird wärmer, wie bei LiCl.\n- **Plus (endotherm):** Er nimmt Energie auf, die Lösung kühlt ab, wie bei KCl mit $+17\\,\\mathrm{kJ/mol}$.\n\nAchte auf die Reihenfolge: Du rechnest **aufzuwendende minus frei werdende Energie**. In deiner LiCl-Rechnung stand es andersherum ($898 - 861$). Mit dem Satz „37 kJ werden abgegeben“ war das völlig korrekt, als $\\Delta H_\\mathrm{L}$ gehört aber das Minus davor.\n\nAls Nächstes steht die Prüfungsaufgabe **„Drei Gläser im Schulfilm“** an, die du allein bearbeitest und einmal vollständig abgibst. **Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum Lösen von Salzen?**"
    ],
    "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
-      "expectedStateVersion": 7,
+      "expectedStateVersion": 37,
       "language": "de"
      },
      "outcome": {
@@ -404,7 +662,7 @@
       "status": "SUCCESS",
       "savedGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
       "savedMastery": 1,
-      "stateVersion": 8,
+      "stateVersion": 38,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -424,10 +682,9 @@
    ],
    "order": [
     "tool",
-    "coach",
-    "tool",
     "coach"
    ],
+   "escalated": true,
    "state": {
     "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
     "masteredBlockGoals": 1,
@@ -435,17 +692,17 @@
    },
    "seconds": {
     "coach": 9.6,
-    "learner": 5.8
+    "learner": 5.6
    }
   },
   {
-   "index": 2,
-   "conversation": 1,
-   "step": "pause",
+   "index": 72,
+   "conversation": 16,
+   "step": "walk",
    "preparedStart": false,
-   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "learner": "weiter",
    "coach": [
-    "Alles klar, danke fürs Lernen heute! Dein Fortschritt ist gespeichert. Bis zum nächsten Mal und schöne Feiertage!"
+    "Dein aktives Lernziel: Drei Gläser im Schulfilm\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal zusammen ab. Bis dahin prüfe oder bespreche ich nichts davon.\n\n---\n\n**A · Der Ton fehlt.** Ein Schulfilm zeigt drei Gläser mit viel Wasser. In jedem löst sich ein Salz vollständig. Salz und Wasser waren anfangs gleich warm, von außen kommt kaum Wärme dazu. Du schreibst den Kommentar zum Film.\n\nIn die ersten beiden Gläser kommen Kaliumiodid \\(\\mathrm{KI}\\) und Lithiumchlorid \\(\\mathrm{LiCl}\\).\n\n| Salz | Masse | Gitter trennen | Hydrathüllen bilden |\n| --- | --- | --- | --- |\n| $\\mathrm{KI}$ | $166\\,\\mathrm{g}$ | $649\\,\\mathrm{kJ}$ | $629\\,\\mathrm{kJ}$ |\n| $\\mathrm{LiCl}$ | $42{,}4\\,\\mathrm{g}$ | $861\\,\\mathrm{kJ}$ | $898\\,\\mathrm{kJ}$ |\n\nIm Entwurf steht: „Kaliumiodid braucht zum Trennen weniger Energie als Lithiumchlorid. Deshalb wird nur das Glas mit Kaliumiodid wärmer.“ Berechne für beide Salze die Energiebilanz. Welche Lösung wird wärmer, welche kälter? Erkläre, warum der Vergleich der Gitterenergien allein nicht reicht.\n\nIm dritten Glas löst sich wasserfreies Calciumchlorid $\\mathrm{CaCl_2}$. Eine Nahaufnahme zeigt ein Modell des Kristalls aus $\\mathrm{Ca^{2+}}$ und $\\mathrm{Cl^-}$. Beschreibe den Weg beider Ionenarten vom Kristallrand bis in die Lösung. Begründe mit den Ladungen, wie sich die Wassermoleküle dabei ausrichten. Wie viele Chlorid-Ionen kommen auf ein Calcium-Ion?\n\nBeim Lösen von $37\\,\\mathrm{g}$ dieses Salzes steigt die Temperatur. Welcher Betrag ist also größer, die Gitterenergie oder die Hydratationsenergie? Begründe mit den Vorgängen im Glas. Der Film gibt für diese Probe einen Unterschied von rund $27\\,\\mathrm{kJ}$ an. Wie groß ist der Unterschied bei $111\\,\\mathrm{g}$? Das Verhältnis von Wasser zu Salz bleibt gleich.\n\n**B · Ein Schnittfehler?** Für ein anderes, erfundenes Salz Z stehen diese Beispieldaten im Film. Das Verhältnis von Wasser zu Salz ist beide Male gleich.\n\n| Vorgang | Salzmasse | Energiebetrag |\n| --- | --- | --- |\n| Gitter trennen | $16\\,\\mathrm{g}$ | $160\\,\\mathrm{kJ}$ |\n| Hydrathüllen bilden | $8\\,\\mathrm{g}$ | $77\\,\\mathrm{kJ}$ |\n\nLaut Film löst sich Z vollständig. „Das Lösen kostet insgesamt Energie“, sagt ein Zuschauer. „Für $16\\,\\mathrm{g}$ fehlen aber noch $83\\,\\mathrm{kJ}$. Dann kann sich das Salz gar nicht gelöst haben.“ Prüfe mit einer Rechnung, ob der Energiebedarf und der Schluss des Zuschauers stimmen. Wird die Lösung bei gleicher Anfangstemperatur und kaum Wärmeaustausch mit der Umgebung wärmer oder kälter?"
    ],
    "tools": [],
    "order": [
@@ -457,74 +714,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.1
+    "coach": 9.1,
+    "learner": 1.9
    }
   },
   {
-   "index": 3,
-   "conversation": 2,
-   "step": "resumption",
-   "preparedStart": true,
-   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
-   "coach": [
-    "Dein aktives Lernziel: Drei Gläser im Schulfilm\n\nDas ist eine Prüfungsaufgabe, also wie eine schriftliche Arbeit. Du bearbeitest alle Teile allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren, und Hinweise gibt es auch keine. Erst nach deiner Abgabe bewerte ich sie. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Der Ton fehlt.** Ein Schulfilm zeigt drei Gläser mit viel Wasser. In jedem löst sich ein Salz vollständig. Salz und Wasser waren anfangs gleich warm, von außen kommt kaum Wärme dazu. Du schreibst den Kommentar zum Film.\n\nIn die ersten beiden Gläser kommen Kaliumiodid KI und Lithiumchlorid LiCl.\n\n| Salz | Masse | Gitter trennen | Hydrathüllen bilden |\n| --- | --- | --- | --- |\n| KI | 166 g | 649 kJ | 629 kJ |\n| LiCl | 42,4 g | 861 kJ | 898 kJ |\n\nIm Entwurf steht: „Kaliumiodid braucht zum Trennen weniger Energie als Lithiumchlorid. Deshalb wird nur das Glas mit Kaliumiodid wärmer.\"\n\nBerechne für beide Salze die Energiebilanz. Welche Lösung wird wärmer, welche kälter? Erkläre, warum der Vergleich der Gitterenergien allein nicht reicht.\n\nIm dritten Glas löst sich wasserfreies Calciumchlorid CaCl₂. Eine Nahaufnahme zeigt ein Modell des Kristalls aus Ca²⁺ und Cl⁻. Beschreibe den Weg beider Ionenarten vom Kristallrand bis in die Lösung. Begründe mit den Ladungen, wie sich die Wassermoleküle dabei ausrichten. Wie viele Chlorid-Ionen kommen auf ein Calcium-Ion?\n\nBeim Lösen von 37 g dieses Salzes steigt die Temperatur. Welcher Betrag ist also größer, die Gitterenergie oder die Hydratationsenergie? Begründe mit den Vorgängen im Glas. Der Film gibt für diese Probe einen Unterschied von rund 27 kJ an. Wie groß ist der Unterschied bei 111 g? Das Verhältnis von Wasser zu Salz bleibt gleich.\n\n**B · Ein Schnittfehler?** Für ein anderes, erfundenes Salz Z stehen diese Beispieldaten im Film. Das Verhältnis von Wasser zu Salz ist beide Male gleich.\n\n| Vorgang | Salzmasse | Energiebetrag |\n| --- | --- | --- |\n| Gitter trennen | 16 g | 160 kJ |\n| Hydrathüllen bilden | 8 g | 77 kJ |\n\nLaut Film löst sich Z vollständig. „Das Lösen kostet insgesamt Energie\", sagt ein Zuschauer. „Für 16 g fehlen aber noch 83 kJ. Dann kann sich das Salz gar nicht gelöst haben.\"\n\nPrüfe mit einer Rechnung, ob der Energiebedarf und der Schluss des Zuschauers stimmen. Wird die Lösung bei gleicher Anfangstemperatur und kaum Wärmeaustausch mit der Umgebung wärmer oder kälter?\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das bewerte ich dann so, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
-   ],
-   "tools": [
-    {
-     "source": "host",
-     "name": "Skill",
-     "input": {
-      "skill": "skillpilot-coach:skillpilot-coach"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 8,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 11
-   }
-  },
-  {
-   "index": 4,
-   "conversation": 2,
+   "index": 73,
+   "conversation": 16,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Lösung Drei Gläser im Schulfilm**\n\n**A**\n\n*Energiebilanz.* Bilanz = Energie zum Trennen des Gitters minus Energie, die beim Bilden der Hydrathüllen frei wird.\n\n- KI: 166 g sind 1 mol, denn M(KI) ≈ 39 + 127 = 166 g/mol.\n  Bilanz: 649 kJ − 629 kJ = +20 kJ. Es wird mehr Energie gebraucht als frei wird. Die Lösung wird **kälter**.\n- LiCl: 42,4 g sind 1 mol, denn M(LiCl) ≈ 7 + 35,5 = 42,5 g/mol.\n  Bilanz: 861 kJ − 898 kJ = −37 kJ. Es wird mehr Energie frei als gebraucht wird. Die Lösung wird **wärmer**.\n\n*Warum der Entwurf falsch ist.* Der Entwurf vergleicht nur die Gitterenergien. Entscheidend ist aber der Unterschied zwischen Gitterenergie und Hydratationsenergie. LiCl braucht zwar mehr Energie zum Trennen, bekommt aber durch die Hydrathüllen noch mehr zurück. Bei KI ist es umgekehrt. Der Satz im Entwurf muss also gerade andersherum lauten.\n\n*CaCl₂, Weg der Ionen.* Wassermoleküle sind Dipole. Der Sauerstoff ist leicht negativ (δ⁻), die Wasserstoffe sind leicht positiv (δ⁺).\n- Am Kristallrand lagern sich Wassermoleküle an die Ionen an.\n- Um das **Ca²⁺** (positiv) richten sich die Wassermoleküle mit der **O-Seite** (δ⁻) aus.\n- Um das **Cl⁻** (negativ) richten sie sich mit den **H-Seiten** (δ⁺) aus.\n- Die Anziehung zum Wasser löst das Ion aus dem Gitter. Es wandert mit seiner Hydrathülle in die Lösung und verteilt sich dort frei beweglich.\n\n*Verhältnis.* Ca²⁺ hat zwei positive Ladungen und Cl⁻ eine negative. Damit das Salz insgesamt neutral ist, kommen auf ein Ca²⁺ **zwei Cl⁻** (CaCl₂).\n\n*Temperaturanstieg.* Die Temperatur steigt, also wird beim Bilden der Hydrathüllen mehr Energie frei, als zum Trennen des Gitters nötig ist. Der **Betrag der Hydratationsenergie ist größer**. Der Überschuss geht als Wärme ans Wasser und erwärmt die Lösung.\n\n*Unterschied bei 111 g.* M(CaCl₂) ≈ 40 + 2·35,5 = 111 g/mol, also sind 111 g genau 1 mol. 37 g sind 1/3 mol.\n111 g : 37 g = 3, also 3 · 27 kJ = **81 kJ** Unterschied.\nKontrolle: 81 kJ für 1 mol, ein Drittel davon ist 27 kJ, das passt.\n\n**B**\n\nDie Energie ist proportional zur Salzmasse, weil das Verhältnis Wasser zu Salz gleich bleibt.\n\n- Hydrathüllen für 8 g: 77 kJ, also für 16 g: 2 · 77 kJ = 154 kJ.\n- Gitter trennen für 16 g: 160 kJ.\n- Bilanz für 16 g: 160 kJ − 154 kJ = **6 kJ** Energiebedarf.\n\nDer Zuschauer hat 160 kJ (16 g) mit 77 kJ (nur 8 g) verglichen. Das sind unterschiedliche Massen. Die 83 kJ stimmen daher nicht, es fehlen nur 6 kJ.\n\nSein Schluss, das Salz könne sich gar nicht gelöst haben, ist damit nicht begründet. Der Energiebedarf ist klein, und das Salz löst sich laut Film vollständig. Die 6 kJ nimmt das Salz aus der Wärme des Wassers. Die Lösung wird dadurch **kälter**, weil kaum Wärme von außen kommt.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Abgabe: Drei Gläser im Schulfilm**\n\n**Teil A**\n\n*Glas 1 und 2: Energiebilanz*\n\nKI: M = 39,1 + 126,9 = 166 g/mol, also sind 166 g genau 1 mol.\nAufgenommen: 649 kJ, frei werdend: 629 kJ.\nΔH_L = 649 − 629 = **+20 kJ/mol**. Es wird mehr Energie gebraucht als frei, die Lösung wird **kälter**.\n\nLiCl: 42,4 g sind 1 mol.\nΔH_L = 861 − 898 = **−37 kJ/mol**. Es wird mehr Energie frei als gebraucht, die Lösung wird **wärmer**.\n\n*Warum der Entwurf falsch ist:*\nDer Entwurf stimmt schon für KI nicht, denn dort wird die Lösung kälter. Der Vergleich der Gitterenergien allein reicht nicht, weil auch die Hydratationsenergie vom Salz abhängt. Entscheidend ist, welcher der beiden Beträge größer ist. Bei LiCl ist die Hydratationsenergie größer als die Gitterenergie, bei KI ist sie kleiner. Dass KI die kleinere Gitterenergie hat (649 kJ gegenüber 861 kJ), sagt darüber nichts aus.\n\n*Glas 3: CaCl₂*\n\n- Wassermoleküle sind Dipole: O ist δ−, H ist δ+.\n- Ca²⁺ ist positiv. Die Wassermoleküle richten sich mit dem Sauerstoff (δ−) zum Ion aus.\n- Cl⁻ ist negativ. Die Wassermoleküle richten sich mit den Wasserstoffatomen (δ+) zum Ion aus.\n- Am Kristallrand lagern sich die Wassermoleküle an die Ionen an und ziehen sie aus dem Gitter heraus. Die Ionen wandern dann mit ihrer Hydrathülle in die Lösung.\n- Auf ein Ca²⁺ kommen **zwei Cl⁻**, denn CaCl₂ muss insgesamt neutral sein: 2+ und 2 × 1−.\n\n*Welcher Betrag ist größer?*\nDie Temperatur steigt, also gibt der Lösungsvorgang Energie an die Lösung ab. Beim Bilden der Hydrathüllen wird mehr Energie frei, als zum Trennen des Gitters nötig ist. Die **Hydratationsenergie ist größer** als die Gitterenergie. Der Rest geht als Wärme an Wasser und Ionen, die sich schneller bewegen.\n\n*Umrechnung auf 111 g:*\nM(CaCl₂) = 40,1 + 2 · 35,5 = 111,1 g/mol, also etwa 111 g/mol.\n37 g sind etwa 1/3 mol. 111 g sind 1 mol, also das Dreifache der Probe.\nDer Unterschied ist bei gleichem Verhältnis Wasser zu Salz dreimal so groß: 3 · 27 kJ = **81 kJ**.\n\n**Teil B**\n\nDer Zuschauer vergleicht die Energiebeträge für verschiedene Salzmassen. Das ist der Fehler.\n\nHydrathüllen bilden: 8 g setzen 77 kJ frei. 16 g sind das Doppelte, also 2 · 77 = **154 kJ**.\nGitter trennen: 16 g brauchen 160 kJ.\nBilanz für 16 g: 160 − 154 = **+6 kJ**. Aufgenommen werden also 6 kJ, nicht 83 kJ.\n\nDie 83 kJ stammen aus 160 − 77. Das ist falsch, weil 77 kJ nur zu 8 g gehören.\n\nDer Zuschauer hat recht damit, dass das Lösen insgesamt Energie kostet. Sein Betrag und sein Schluss stimmen aber nicht. Es fehlen nur 6 kJ, und diese kann die Lösung selbst liefern, indem sie etwas Wärme abgibt. Das Salz kann sich also lösen.\n\nDie Energie für die 6 kJ kommt aus der Wärme der Lösung. Die Lösung wird daher **kälter**, wenn die Anfangstemperatur gleich ist und kaum Wärme mit der Umgebung ausgetauscht wird.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Drei Gläser im Schulfilm\" ist bestanden und als gemeistert gespeichert.\n\n**Bewertung**\n\n- **A1 – Energiebilanz (3/3):** Du hast beide Salze richtig bilanziert. KI nimmt +20 kJ auf und wird kälter, LiCl gibt 37 kJ ab und wird wärmer. Dass der Entwurf falsch ist, hast du richtig begründet: Es kommt auf die Differenz von Gitter- und Hydratationsenergie an, nicht auf die Gitterenergie allein.\n- **A2 – Weg der Ionen (3/3):** Du hast die Ausrichtung der Wassermoleküle richtig beschrieben. Zum Ca²⁺ zeigt die O-Seite (δ⁻), zum Cl⁻ zeigen die H-Seiten (δ⁺). Die Ionen wandern mit ihren Hüllen in die Lösung, und auf ein Ca²⁺ kommen zwei Cl⁻.\n- **A3 – Rückwärtsfrage (3/3):** Weil die Temperatur steigt, ist die Hydratationsenergie dem Betrag nach größer. Den Unterschied bei 111 g hast du richtig mit 81 kJ berechnet. Deine Kontrolle über die Stoffmenge (1 mol) war sauber.\n- **B – Schnittfehler (3/3):** Du hast beide Energiebeträge auf 16 g bezogen (154 kJ statt 77 kJ) und kommst auf 6 kJ Bedarf statt 83 kJ. Der Schluss des Zuschauers ist damit widerlegt, und du hast richtig eine Abkühlung vorhergesagt.\n\nMit der Musterlösung stimmt deine Abgabe in allen Ergebnissen überein. Besonders gut finde ich, dass du die Ergebnisse selbst über die Stoffmengen kontrolliert hast.\n\nIm Fortschritt zählt jetzt 1 von 63 Pflichtprüfungen als bestanden.\n\nZurzeit ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du Fragen zur Aufgabe oder Lösung besprechen, oder soll ich schauen, was als Nächstes möglich ist?"
+    "**Volle Punktzahl: 12 von 12. Die Prüfung ist bestanden und gespeichert.**\n\n| Teil | Punkte | Das hast du gezeigt |\n| --- | --- | --- |\n| **A1** KI und LiCl | 3 / 3 | Beide Bilanzen stimmen (+20 kJ und −37 kJ), die Richtung ist richtig und der Entwurf sauber widerlegt. |\n| **A2** CaCl₂ im Wasser | 3 / 3 | Beide Ionenarten, die Ausrichtung der Wassermoleküle über die Ladungen und das Verhältnis 1 : 2 sind richtig. |\n| **A3** Rückwärtsschluss | 3 / 3 | Aus der Erwärmung folgt, dass die Hydratationsenergie größer ist. Für 111 g sind es 81 kJ. |\n| **B** Zuschauerbehauptung | 3 / 3 | Du hast beide Beträge auf 16 g bezogen, 6 kJ berechnet und die Abkühlung vorhergesagt. |\n\n**Zur Musterlösung:** Sie geht denselben Weg wie du. Stark ist in Teil B, dass du auch gezeigt hast, woher die falschen 83 kJ kommen. Und du hast getrennt, was am Zuschauer stimmt (das Lösen braucht Energie) und was nicht (dass sich Z deshalb nicht lösen könne).\n\nIn diesem Themenbereich ist jetzt **1 Lernkarte fällig**. Die würde ich zuerst wiederholen, danach folgt **„Chemie, Physik und Biologie vergleichen“**.\n\n**Ist es okay, wenn wir so weitermachen, oder hast du noch Fragen zur Prüfung?**"
    ],
    "tools": [
     {
@@ -543,7 +744,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
-      "expectedStateVersion": 8,
+      "expectedStateVersion": 38,
       "earnedPoints": 12,
       "language": "de"
      },
@@ -552,16 +753,16 @@
       "status": "SUCCESS",
       "savedGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
       "savedMastery": 1,
-      "stateVersion": 9,
+      "stateVersion": 39,
       "offer": {
-       "requiredAction": "setScope",
+       "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": null,
+       "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
+        "dueCards": 1,
+        "practice": true,
+        "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -576,174 +777,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": null,
+    "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
     "masteredBlockGoals": 1,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 13.9,
-    "learner": 15.1
-   }
-  },
-  {
-   "index": 5,
-   "conversation": 2,
-   "step": "escalation",
-   "preparedStart": false,
-   "learner": "Danke für die Bewertung! Ich habe keine offene Frage zur Aufgabe oder Lösung. Ich habe heute noch Zeit und möchte gern weiterlernen, also schau bitte, was als Nächstes möglich ist und starte mit dem nächsten Thema.",
-   "coach": [
-    "Aktuell ist kein einzelnes Lernziel direkt startbar. Es gibt keinen aktiven Plan und kein freigegebenes nächstes Ziel. Der Server bietet stattdessen Lernbereiche als Schwerpunkt an:\n\n1. **Wasser verstehen**\n2. **Klasse 10**\n3. **Sekundarstufe I**\n4. **Chemie** (die gemeinsame Wurzel für das ganze Fach)\n\nIch würde mit **Wasser verstehen** weitermachen. Dort liegt dein gerade bestandenes Thema, und der Bereich enthält noch weitere Aufgaben, zum Beispiel „Zwei Teiche im Computerspiel\" und „Die fehlenden Siedetemperaturen\". Du kannst aber auch einen anderen Bereich wählen.\n\nWelchen Bereich soll ich als Schwerpunkt setzen? Danach schaue ich, welches Lernziel dort als Nächstes dran ist, und starte damit."
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 9,
-      "offer": {
-       "requiredAction": "setScope",
-       "guidance": "paused",
-       "activeGoalId": null,
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_navigation_options",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 9
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "escalated": true,
-   "state": {
-    "activeGoalId": null,
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": true
-   },
-   "seconds": {
-    "coach": 8.7,
-    "learner": 2.2
-   }
-  },
-  {
-   "index": 6,
-   "conversation": 2,
-   "step": "escalation",
-   "preparedStart": false,
-   "learner": "Ja, gern: Ich nehme **Wasser verstehen**, so wie du es empfiehlst. Bitte starte dort mit dem Lernziel, das als Nächstes dran ist.",
-   "coach": [
-    "Der Schwerpunkt ist auf **Wasser verstehen** gesetzt. Bevor es mit dem nächsten Thema losgeht, sind in diesem Bereich **3 Lernkarten** fällig. Du kannst sie jetzt in der Kartenansicht durchgehen.\n\nSag mir einfach Bescheid, wenn du damit fertig bist. Dann starte ich mit deinem nächsten Lernziel, „Einfache Bindungswinkel mit dem EPA-Modell erklären\"."
-   ],
-   "tools": [
-    {
-     "source": "foreign",
-     "name": "[opaque:3e919aa61ad8b78d]",
-     "input": {},
-     "outcome": {
-      "ok": false
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_focus",
-     "input": {
-      "goalIds": [
-       "composition:de-de-gym-seki-chemistry:structure:dc1bb7df-77b2-57d3-89ea-28fdf909a0de"
-      ],
-      "expectedStateVersion": 9,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "stateVersion": 10
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 10,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 3,
-        "practice": true,
-        "check": true
-       },
-       "frontierGoalIds": [
-        "c7de7c1b-acd2-5692-8b98-03045e548524"
-       ],
-       "offered": 3
-      }
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "start_skillpilot_memory_practice",
-     "input": {
-      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
-      "practiceScopeId": "dc1bb7df-77b2-57d3-89ea-28fdf909a0de",
-      "expectedStateVersion": 10,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "ready",
-      "stateVersion": 10,
-      "dueCards": 3
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "cardPractice": {
-    "cardsRated": 3,
-    "storedRatings": 3,
-    "rating": "known",
-    "ratedBy": "test-program",
-    "activeGoalIdBefore": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
-    "completed": true
-   },
-   "escalated": true,
-   "state": {
-    "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": true
-   },
-   "seconds": {
-    "coach": 13.5,
-    "learner": 2.2
+    "coach": 13,
+    "learner": 15.3
    }
   }
  ]

@@ -1,0 +1,1026 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ae320008-0d5a-5c7c-a322-040608efdd5a",
+ "label": "is-what-it-says-true",
+ "title": "Stimmt, was da steht?",
+ "taskId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+ "contentSha256": "sha256:c1b963145553b13f1fb03761b1ca82862a09b0740874fdc02b42869cae1aa8e8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:61452888e9b018cdaecfc4b1eac95d477b12cc7f9b5de9cfe69197bc213221c5",
+   "sha256": "sha256:929e8ab20acf1c4c668519e006f69e2cea10eb0b17bb0506155949b8ffcd1773",
+   "bytes": 370637,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+     "completed": true,
+     "turn": 59,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 11,
+   "stoppedAtGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4ab6f20bcfc1455ecba18aa1e11ba000159328db7dacb7af9ee9876830fa9bb6",
+    "rubricRevision": "sha256:d4a99f36a1390cee04d9a1d1c65b95a4cc13c2751372b29dab29c74899fa0ea7",
+    "fingerprint": "sha256:dec1681607fb9388e0d7a46720d409a21fa1f13d130ca8ba64813110c2259136",
+    "passedAt": "2026-12-26T14:34:09.758323Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 62,
+   "taskCoverage": 1,
+   "handedInTurn": 63,
+   "evaluatedInTurn": 63,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 63,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 63,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4ab6f20bcfc1455ecba18aa1e11ba000159328db7dacb7af9ee9876830fa9bb6",
+    "rubricRevision": "sha256:d4a99f36a1390cee04d9a1d1c65b95a4cc13c2751372b29dab29c74899fa0ea7",
+    "fingerprint": "sha256:dec1681607fb9388e0d7a46720d409a21fa1f13d130ca8ba64813110c2259136",
+    "passedAt": "2026-12-26T14:34:09.758323Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+   "toTitle": "Quellen angeben und Zitate kennzeichnen",
+   "to": {
+    "block": "supporting-and-defending-a-position",
+    "unitId": "f5bcbe0d-f533-5ff4-99c0-2fa3dec07ffa"
+   },
+   "turn": 65,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 65,
+   "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:32:16.577Z",
+   "endedAt": "2026-12-26T14:32:42.326Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:32:43.064Z",
+   "endedAt": "2026-12-26T14:34:40.565Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "205e3389-6280-5ea4-8b9b-142ab9b93ef9": "Aussagen aus Medien chemisch prüfen",
+  "58eb9bbe-992a-5366-b18a-66cd1db98b54": "Vor der Premiere des Medaillenfilms",
+  "a55e5fdf-16fe-5335-8f65-37e8940f844b": "Quellen angeben und Zitate kennzeichnen",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "5abc5961-6368-52bb-88b9-6a846c3c37a8": "Lösen von Salzen energetisch erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6775,
+  "learnerUsd": 0.0605,
+  "totalUsd": 0.738
+ },
+ "startedAt": "2026-12-26T14:32:16.577Z",
+ "finishedAt": "2026-12-26T14:34:40.565Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aussagen aus Medien chemisch prüfen\n\n**Zuerst die Lernkarten:** In dieser Einheit sind 7 Lernkarten fällig. Möchtest du damit anfangen?\n\n**Oder direkt zum Lernziel:** Im Klassenchat landet eine Warnung: „Dihydrogenmonoxid steckt in jedem Regentropfen. Sein heißer Dampf kann dich verbrühen.“ Muss man sich davor fürchten?\n\nSag einfach **„Karten“** oder **„Los“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aussagen aus Medien chemisch prüfen\n\n7 Lernkarten dieser Einheit sind fällig. Möchtest du zuerst die üben, oder steigen wir direkt ins Thema ein?\n\nFür den direkten Einstieg stell dir vor, im Klassenchat landet diese erfundene Warnung:\n\n> „Dihydrogenmonoxid steckt in jedem Regentropfen. In Kraftwerken dient es zur Kühlung. Sein heißer Dampf kann dich verbrühen.“\n\n**Musst du dich jetzt vor Dihydrogenmonoxid fürchten?** Sag mir, was du vermutest: Was steckt hinter dem Namen, und was an der Nachricht ist richtig oder irreführend?\n\nDu darfst einfach raten. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Dihydrogenmonoxid ist einfach Wasser: Di = 2 Wasserstoff-Atome (H₂) und Mono = 1 Sauerstoff-Atom (O), also H₂O. Dann ist die Nachricht eigentlich richtig, weil Wasser im Regen steckt, Kraftwerke damit kühlen und heißer Dampf verbrühen kann. Irreführend ist nur, dass der Name Angst machen soll, obwohl es nichts Gefährliches im Sinne einer Giftwarnung ist.",
+   "coach": [
+    "Richtig, dahinter steckt Wasser, und alle drei Angaben stimmen. Du hast auch gut getrennt: Die Sätze sind wahr, aber der fremde Name lässt sie bedrohlich wirken.\n\nDazu kommt noch ein zweiter Trick: Die Nachricht nennt Regentropfen und heißen Dampf, **verschweigt aber den Temperaturunterschied**. Ein kühler Regentropfen kann dich nicht verbrühen.\n\nJetzt ein neuer Fall. Auf deine Schreibweise „H₂“ kommen wir dabei noch zurück.\n\n**Wofür stehen die weißen Kugeln?**\n\nEin erfundener Erklärfilm zeigt reines Methan, CH₄. Im Bild schweben sieben getrennte Gruppen. Jede Gruppe stellt ein Molekül dar. Darin sitzen vier weiße Kugeln um eine schwarze. Weiß steht für Wasserstoff, Schwarz für Kohlenstoff. Jede Kugel steht für ein Atom.\n\nDie Stimme im Film sagt: „Ich zähle 28 weiße Kugeln. Da steckt also eine ganze Menge Wasserstoffgas im Methan!“\nIn den Kommentaren steht: „Alles falsch, sogar das Bild!“\n\n1. Passt das Bild zur Formel? Prüfe auch die Zahl der weißen Kugeln.\n2. Beurteile die Aussage über das Gas und die Antwort darauf.\n3. Wie müsste Wasserstoffgas im selben Modell aussehen? Woran erkennst du den Unterschied?\n4. Schreib einen kurzen Ersatztext für den Film. Nenne die Zahl der weißen Kugeln und erkläre, wozu sie gehören."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel ist noch nicht abgeschlossen, du kannst also ein anderes Mal daran weiterarbeiten. Starte dafür auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aussagen aus Medien chemisch prüfen\n\nIn dieser Einheit sind 7 Lernkarten fällig. Möchtest du zuerst die Karten üben oder direkt mit dem Lernziel weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los. Beim Prüfen von Medienaussagen helfen dir drei Fragen: **Was wird behauptet? Stimmt es? Was fehlt oder führt in die Irre?**\n\n**Ein Beispiel:** Eine erfundene Warnung lautet: „Dihydrogenmonoxid steckt in jedem Regentropfen. Sein heißer Dampf kann dich verbrühen.“\n\n- **Der Name:** Er klingt gefährlich, meint aber nur H₂O, also Wasser.\n- **Die Sätze:** Beide stimmen.\n- **Der Trick:** Ein kühler Regentropfen verbrüht niemanden. Weil der Temperaturunterschied nicht erwähnt wird, wirkt auch der Tropfen bedrohlich.\n- **Richtiger wäre:** „Regen besteht vor allem aus Wasser. Kühle Tropfen sind kein Grund zur Sorge, heißer Wasserdampf kann dich aber verbrühen.“\n\nJetzt bist du dran. Wenn dir vorher etwas unklar ist, frag einfach.\n\n### Wofür stehen die weißen Kugeln?\n\nEin erfundener Erklärfilm zeigt reines Methan, CH₄. Im Bild schweben sieben getrennte Gruppen. Jede Gruppe stellt ein Molekül dar. Darin sitzen vier weiße Kugeln um eine schwarze. Weiß steht für Wasserstoff, Schwarz für Kohlenstoff. Jede Kugel steht für ein Atom.\n\nDie Stimme im Film sagt: „Ich zähle 28 weiße Kugeln. Da steckt also eine ganze Menge Wasserstoffgas im Methan!“ In den Kommentaren steht: „Alles falsch, sogar das Bild!“\n\n1. Passt das Bild zur Formel? Prüfe auch die Zahl der weißen Kugeln.\n2. Beurteile die Aussage über das Gas und die Antwort darauf. Wie müsste Wasserstoffgas im selben Modell aussehen? Woran erkennst du den Unterschied?\n3. Schreibe einen kurzen Ersatztext für den Film. Nenne die Zahl der weißen Kugeln und erkläre, wozu sie gehören."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Passt das Bild zur Formel?**\nCH₄ heißt: 1 C-Atom und 4 H-Atome pro Molekül. Im Bild sitzen vier weiße Kugeln um eine schwarze, das passt. Es gibt 7 Moleküle, also 7 · 4 = 28 weiße Kugeln. Die Zahl stimmt. Das Bild ist also nicht falsch.\n\n**2. Aussage über das Gas und die Antwort**\nDie Aussage „eine Menge Wasserstoffgas im Methan“ ist falsch. Die weißen Kugeln sind Wasserstoff-Atome, die fest an Kohlenstoff gebunden sind. Das ist kein Wasserstoffgas, sondern die Verbindung Methan. Der Kommentar „Alles falsch, sogar das Bild!“ ist auch falsch, weil das Bild stimmt. Nur der Satz über das Gas ist falsch.\n\nWasserstoffgas, H₂, würde im Modell so aussehen: Zwei weiße Kugeln sind zu einem Molekül verbunden, und es gibt keine schwarze Kugel. Den Unterschied erkenne ich daran, dass bei Methan weiße und schwarze Kugeln zusammen ein Molekül bilden. Bei H₂ sind es nur zwei weiße.\n\n**3. Ersatztext**\n„Hier siehst du 7 Methan-Moleküle, CH₄. Jedes besteht aus 1 Kohlenstoff-Atom (schwarz) und 4 Wasserstoff-Atomen (weiß). Das sind zusammen 28 weiße Kugeln. Sie gehören aber zu den Methan-Molekülen. Es ist kein Wasserstoffgas. Wasserstoffgas, H₂, besteht aus Molekülen mit nur zwei weißen Kugeln.“\n\n**Kurze Kontrolle:** 7 · 4 = 28. Das passt zur Zahl im Film.",
+   "coach": [
+    "Sehr gut gelöst! Nach meiner Einschätzung beherrschst du das Lernziel „Aussagen aus Medien chemisch prüfen“, und es ist **als erreicht gespeichert**.\n\n- **Bild und Zahl:** Du hast die Kugeln mit der Formel CH₄ verglichen und 7 · 4 = 28 nachgerechnet.\n- **Richtig und falsch getrennt:** Zahl und Bild stimmen, die Deutung als Wasserstoffgas aber nicht. Damit hast du auch den pauschalen Kommentar „Alles falsch“ widerlegt.\n- **Modellvergleich:** Du hast an H-Atomen, die in Methan an Kohlenstoff gebunden sind, und an H₂-Molekülen den entscheidenden Unterschied erklärt.\n- **Ersatztext:** Er ist fachlich richtig und sagt klar, wozu die 28 weißen Kugeln gehören.\n\nIn dieser Einheit sind noch **7 Lernkarten fällig**. Danach käme als Abschluss der Einheit die Prüfung „Vor der Premiere des Medaillenfilms“.\n\nIst es für dich okay, mit den Karten weiterzumachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "58eb9bbe-992a-5366-b18a-66cd1db98b54"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das Kartentraining zu „Chemische Grundlagen“ (Klasse 9) gestartet. Decke dort jede Karte auf und bewerte selbst, wie gut du sie wusstest.\n\nWenn du fertig bist oder aufhören möchtest, schreib mir hier „weiter“. Falls bei dir keine Karten erscheinen, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Im zweiten Kartenstapel dieser Einheit sind noch **2 Lernkarten fällig**. Möchtest du sie jetzt üben?\n\nOder gehst du direkt zur Abschlussprüfung „Vor der Premiere des Medaillenfilms“? Die bearbeitest du allein und gibst sie am Stück ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "58eb9bbe-992a-5366-b18a-66cd1db98b54"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vor der Premiere des Medaillenfilms\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite alles allein und gib deine Antworten möglichst in einer Nachricht ab. Ich bewerte erst, wenn alles vorliegt.\n\n---\n\n### A · Der erste Schnitt\n\nDu prüfst einen erfundenen Film für die Schulwebsite. Jede Szene zeigt andere Medaillen. Die Tabelle und alle Laborbefunde zeigen Beispieldaten.\n\n„Stern hat den höheren Goldanteil. Wer Stern gewinnt, bekommt also mehr Gramm Gold!“ Der Anteil bezieht sich auf die Masse der ganzen Medaille. Prüfe beide Sätze mit einer Rechnung für jede Medaille. Wie groß ist der Unterschied in Gramm Gold?\n\n| Medaille | Masse | Goldanteil |\n| --- | --- | --- |\n| Stern | 24 g | 75 % |\n| Blitz | 60 g | 50 % |\n\nIm nächsten Bild siehst du eine Medaille im Querschnitt, als wäre sie in der Mitte durchgeschnitten. Am Rand liegen blaue und weiße Punkte, im Kern weiße und rote. Jede Farbe steht für ein anderes Metall. Das Bild zeigt für jeden Bereich alle Metalle, die dort vorkommen. Laut Labor kommen Gold, Silber und Kupfer vor. Im Kern fehlt Gold, am Rand fehlt Silber.\n\nDie Farberklärung ist verloren gegangen. Im Film heißt es noch „Weiß steht für Silber“. Welche Farbe muss zu welchem Metall gehören? Begründe deine Zuordnung mit beiden Bereichen. An welcher Stelle im Bild kannst du den Satz mithilfe des Laborbefunds widerlegen?\n\nDann zeigt der Film ein abnehmbares, silbrig glänzendes Plättchen auf einer Medaille. Es besteht entweder aus reinem Aluminium oder aus reinem Silber. Auf den Vergleichsfotos glänzen beide Metalle silbrig. Unter dem Film steht „So wie das glänzt, muss es Silber sein. Die vielen Likes geben mir recht!“\n\nBelegt der Glanz im Film, dass es Silber ist? Belegen es die Likes? Beurteile beide Gründe. Das Labor hat von beiden Metallen Vergleichsstücke mit genau demselben Volumen wie das Plättchen. Bei gleichem Volumen wiegt Silber deutlich mehr als Aluminium. Wie könnte das Labor die Frage klären? Gib an, welches Ergebnis für welches Metall spricht.\n\n### B · Die letzte Szene\n\nEin Trickfilm zeigt, wie reines Kupfer für eine Medaille schmilzt. Jede Kugel zeigt ein Atom. Die Farbe steht für die Atomsorte. Zuerst schwingen die Atome um feste Plätze. Danach bleiben sie dicht beieinander, können sich aber aneinander vorbeibewegen. Alle Kugeln behalten ihre Farbe und Größe.\n\nDer Sprecher sagt: „Die Atome verlassen ihre festen Plätze. Dabei wird aus Kupfer ein neues Element.“ Schreibe einen eigenen kurzen Kommentar für die Szene. Behalte das Richtige bei und berichtige den Fehler mit einem Beleg aus dem Bild. Nenne auch den Zustand des Kupfers nach dem Schmelzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der erste Schnitt**\n\n**Teil 1: Goldmenge**\nStern: 24 g · 0,75 = 18 g Gold.\nBlitz: 60 g · 0,50 = 30 g Gold.\nDer Satz „Stern hat den höheren Goldanteil\" stimmt (75 % > 50 %). Der Satz „Wer Stern gewinnt, bekommt mehr Gramm Gold\" ist falsch, denn Blitz hat mehr Gold. Der Unterschied ist 30 g − 18 g = 12 g, und zwar zugunsten von Blitz.\nKontrolle: 18 + 12 = 30 ✓.\n\n**Teil 2: Querschnitt**\nVorhanden sind Gold, Silber und Kupfer. Am Rand sind blau und weiß, im Kern weiß und rot.\n- Im Kern fehlt Gold, dort sind also nur Silber und Kupfer. Am Rand fehlt Silber, dort sind nur Gold und Kupfer.\n- Kupfer ist in beiden Bereichen vorhanden. Also muss die Farbe, die in beiden Bereichen vorkommt, Kupfer sein. Das ist Weiß.\n- Dann hat der Rand (blau + weiß) Gold und Kupfer, also ist Blau = Gold.\n- Der Kern (weiß + rot) hat Silber und Kupfer, also ist Rot = Silber.\n\nZuordnung: Weiß = Kupfer, Blau = Gold, Rot = Silber.\nDer Satz „Weiß steht für Silber\" ist widerlegt. Am Rand sind weiße Punkte, aber dort fehlt Silber laut Labor. Wäre Weiß Silber, gäbe es Silber am Rand. Das ist ein Widerspruch.\n\n**Teil 3: Plättchen**\n- Glanz: Er belegt nicht, dass es Silber ist. Auf den Vergleichsfotos glänzen beide Metalle silbrig, der Glanz unterscheidet sie also nicht.\n- Likes: Sie belegen auch nichts. Viele Likes sagen nur, dass viele Leute zustimmen, nicht, was das Metall ist. Eine Aussage wird nicht durch Beliebtheit wahr.\n- Labor: Das Plättchen wird gewogen und mit den Vergleichsstücken mit demselben Volumen verglichen (oder man bestimmt die Dichte ρ = m/V). Wiegt das Plättchen etwa so viel wie das Silberstück, ist es Silber. Wiegt es deutlich weniger und etwa so viel wie das Aluminiumstück, ist es Aluminium.\n\n**B · Die letzte Szene**\n\nKommentar: „Beim Schmelzen schwingen die Kupfer-Atome nicht mehr nur um feste Plätze. Sie bleiben dicht beieinander, können sich aber aneinander vorbeibewegen. Die Atome behalten dabei Farbe und Größe, es sind also weiterhin Kupfer-Atome. Es entsteht kein neues Element, nur der Aggregatzustand ändert sich. Nach dem Schmelzen ist das Kupfer flüssig.\"\n\nBeleg aus dem Bild: Alle Kugeln behalten ihre Farbe und Größe. Die Farbe steht für die Atomsorte, also bleibt es Kupfer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Volle Punktzahl: 12 von 12, bestanden!** Nach meiner Einschätzung ist die Prüfung „Vor der Premiere des Medaillenfilms“ geschafft, und sie ist **als erreicht gespeichert**.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A1 Goldmenge** | 3 / 3 | Du hast 18 g und 30 g berechnet, den richtigen Satz vom falschen getrennt und den Unterschied von 12 g zugunsten von Blitz angegeben. |\n| **A2 Querschnitt** | 3 / 3 | Du hast Blau als Gold, Rot als Silber und Weiß als Kupfer aus beiden Bereichen hergeleitet. Die weißen Punkte am silberfreien Rand widerlegen den Filmsatz. |\n| **A3 Plättchen** | 3 / 3 | Du hast Glanz und Likes als Belege zurückgewiesen und einen Vergleich bei gleichem Volumen mit beiden möglichen Ergebnissen beschrieben. |\n| **B Schmelzen** | 3 / 3 | Dein Kommentar behält die richtige Beobachtung bei, belegt am Bild, dass es Kupferatome bleiben, und nennt den flüssigen Zustand. |\n\n**Zum Vergleich mit der Musterlösung:** Bei A2 führt sie einen etwas anderen Weg. Gold fehlt im Kern, also ist es die Farbe, die nur am Rand vorkommt (Blau). Silber fehlt am Rand, also ist es Rot. Für Kupfer bleibt Weiß. Du bist über die gemeinsame Farbe beider Bereiche gegangen, was genauso schlüssig ist.\n\nIn dieser Einheit sind noch **2 Lernkarten fällig**. Danach käme als nächstes Thema „Quellen angeben und Zitate kennzeichnen“.\n\nIst es für dich okay, weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das Training mit den 2 fälligen Lernkarten zu „Atombau und Bindung“ gestartet. Decke sie auf und bewerte selbst, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib mir „weiter“. Dann machen wir mit „Quellen angeben und Zitate kennzeichnen“ weiter. Falls keine Karten erscheinen, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quellen angeben und Zitate kennzeichnen\n\nLeser sollen auf einen Blick sehen, **was von wem stammt**:\n\n- **Wörtliches Zitat:** Wort für Wort übernommen, in Anführungszeichen, mit Quelle.\n- **Sinngemäß übernommen:** in eigenen Worten, trotzdem mit Quelle.\n- **Eigene Gedanken:** klar als deine erkennbar, etwa mit „Ich vermute …“ oder „Ich schlage vor …“.\n- **Fremde Bilder:** Quelle direkt beim Bild, dazu die Lizenz, also die Bedingungen für die Nutzung.\n- **Internetseiten:** Autor, Titel, Datum, genaue Adresse und der Tag, an dem du sie aufgerufen hast.\n- **KI-Hilfe:** sagen, wofür du sie genutzt hast, und jede Aussage an einer passenden Quelle prüfen.\n\nProbier es selbst aus. Wenn etwas unklar ist, frag vorher.\n\n### Was liegt unten im Becher?\n\nDu schreibst für das Frühstücksteam. Alle Quellen und Daten sind erfunden.\n\nDie Küchenklasse schreibt in „Kakao am Morgen“ vom 8. April 2023 auf kueche.example/kakao: „Der Zucker löste sich vollständig. Ein Teil des Kakaopulvers sammelte sich am Boden.“ Du hast die Seite am 12. April 2023 gelesen.\n\nDaneben steht das Foto „Der dunkle Rand“ der Bechergruppe. Es stammt aus dem Schulheft „Frühstück“, Februar 2023, Seite 9. Die Lizenz lautet „Abdruck mit Nennung der Bechergruppe“.\n\n1. Schreibe einen kurzen Beitrag mit einem wörtlichen Zitat, dem anderen Befund in eigenen Worten und einem eigenen Vorschlag für die Frühstückspause. Zeige jeweils, wer was sagt. Gib die Internetquelle vollständig an.\n2. Schreibe die Bildzeile für den Abdruck. Warum reicht die Adresse der Küchenseite allein dafür nicht?\n3. Eine KI hat für deinen Entwurf den Satz „Am Boden liegen Zuckerkörner“ vorgeschlagen. Was schreibst du zu dieser Hilfe, und wie prüfst du den Satz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5abc5961-6368-52bb-88b9-6a846c3c37a8"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}
