@@ -62,6 +62,10 @@ Mathematics stand with their goals in `scripts/config/canonical-course-mathemati
 has a question of its own and a last block whose closing task brings the answers of the others together. Such a task may
 require goals of other blocks without examining them (`alsoRequires` in `scripts/config/mathematics-course-tasks.json`).
 A new edition of a closing task has its own ID, and the former one goes into the archive of the catalog.
+The basic course of Mathematics is the first school course with M8 and M9 (26 December 2026): 92 blocks, 17 folders, a
+complete paper, a reading of the map and one of the whole course, and the walk in chat with every transition, the paper
+and the free route, each with and without AutoPilot. It stands under "Lernkarte erkunden", and CI stops a change by
+which it loses M8 (`courseFloors`).
 
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
@@ -159,8 +163,9 @@ criteria stand in the
 Built for Linear Algebra: the central award gives M8 by these rules
 (`learning-unit-quality-v2`; cut, blocks, folders and order computed,
 readability and the whole as recorded readings bound to the map, in
-`reviews/course-map/`), and the Champion page shows it. School courses get no
-M8 yet. M9 per block is computed by the central building-block report
+`reviews/course-map/`), and the Champion page shows it. A school
+course gets M8 and M9 as a whole by the same rules (`app/scripts/lib/schoolCourseQuality.ts`, guide "Den ganzen Kurs
+belegen" in the [working plan](docs/dev/m9-mathematik-physik.md)). M9 per block is computed by the central building-block report
 (`building-block-quality-v2`,
 `docs/qa-ci/status/building-block-quality-status.json`): criterion 2 from the
 indispensable performances the course names beside its catalog
