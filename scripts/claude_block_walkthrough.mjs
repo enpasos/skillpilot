@@ -481,6 +481,10 @@ function reportedScores(text, maxPoints) {
         line = line.slice(0, award.index)
       }
     }
+    // "So bleiben 3 Sterne, 2 Kreuze und 4 Punkte" counts the signs of a picture: the points close a list of other counted things.
+    line = line.replace(/(?<![\p{L}\d.,])(\d+\s+(?!(?:Punkt|Teil|Schritt|Aufgabe)\p{L}*)\p{Lu}\p{L}+(?:\s*,)?\s+(?:und\s+)?)\d+\s+Punkte?(?!\p{L})/gu, '$1')
+    // "Du hast das mit 1/32 und 5/32 ausgerechnet" lists fractions on another scale; what follows the last one decides for all of them.
+    line = line.replace(/(?<![\d.,/])\d+\s*\/\s*(\d+)\s*(?:,|und|and)\s+(?=\d+\s*\/\s*\1(?![\d/.,]))/giu, (list, base) => number(base) === maxPoints ? list : '')
     // Keep parentheses with their labels, as in "Teil a (4 Punkte)" and "a) 4 Punkte".
     return line.split(/[.,](?!\d)|[;!?\n]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
   })
