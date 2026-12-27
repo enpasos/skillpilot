@@ -3,12 +3,17 @@
 
 After new tasks or goals of the national course (new tasks are found, each new goal is named once):
     python3 -B scripts/physics_course_predecessor.py --write [--goal <goalId> ...]
+After replaced goal images (the commit still has the former ones):
+    python3 -B scripts/physics_course_predecessor.py --write --images-since <commit> [--goal <goalId> ...]
 """
 import argparse
 from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 
 from course_goal_additions import remove_course_goals
 from curriculum_learning_units import project_out_learning_units
@@ -78,9 +83,8 @@ def _before_assessments(catalog, additions, expected):
     return previous
 
 
-def catalog_before_physics_course(catalog, root):
-    """Preserve learning units and every assessment of the earlier edition."""
-    delta = _delta(root)
+def _restored(catalog, delta, root):
+    """The catalog without every recorded change of the course."""
     additions = json.loads((root / TASK_REPLAY).read_text())
     previous = _before_assessments(catalog, additions, delta['currentCatalogSha256WithoutLearningUnits'])
     goals = {goal['id']: goal for goal in previous['goals']}
@@ -115,6 +119,13 @@ def catalog_before_physics_course(catalog, root):
         goals[goal_id].update(fields)
     if 'courseGoals' in delta:
         remove_course_goals(previous, delta['courseGoals'], _sha256)
+    return previous
+
+
+def catalog_before_physics_course(catalog, root):
+    """Preserve learning units and every assessment of the earlier edition."""
+    delta = _delta(root)
+    previous = _restored(catalog, delta, root)
     if _sha256(project_out_learning_units(previous)) != delta['previousCatalogSha256WithoutLearningUnits']:
         raise ValueError('Physics course changes do not restore the previous catalog')
     return previous
@@ -147,13 +158,53 @@ def renew_replay(root, new_goals=()):
         (root / path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
 
 
+def _images(goal):
+    return [link for link in goal.get('resourceLinks', []) if link.get('type') == 'goal-visualization']
+
+
+def accept_images(root, commit, new_goals):
+    """A replaced goal image stands in the earlier catalog too, so the digest of that catalog changes.
+
+    This is allowed only when nothing else changed: with the former images the recorded digest must result.
+    """
+    catalog = json.loads((root / CATALOG).read_text())
+    committed = subprocess.run(['git', 'show', f'{commit}:{CATALOG}'], cwd=root, capture_output=True, check=True).stdout
+    former = {goal['id']: _images(goal) for goal in json.loads(committed)['goals']}
+    replaced = []
+    for goal in catalog['goals']:
+        images, earlier = _images(goal), former.get(goal['id'])
+        if not earlier or images == earlier:
+            continue
+        if len(images) != 1 or len(earlier) != 1:
+            raise ValueError('A goal has exactly one image: ' + goal['id'])
+        goal['resourceLinks'][goal['resourceLinks'].index(images[0])] = earlier[0]
+        replaced.append(goal['id'])
+    with TemporaryDirectory() as directory:
+        copy = Path(directory)
+        for path in (CATALOG, TASK_REPLAY, GOAL_REPLAY):
+            (copy / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(root / path, copy / path)
+        (copy / CATALOG).write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n')
+        renew_replay(copy, new_goals)
+        catalog_before_physics_course(catalog, copy)
+    renew_replay(root, new_goals)
+    delta = _delta(root)
+    delta['previousCatalogSha256WithoutLearningUnits'] = _sha256(project_out_learning_units(
+        _restored(json.loads((root / CATALOG).read_text()), delta, root)))
+    (root / GOAL_REPLAY).write_text(json.dumps(delta, ensure_ascii=False, indent=2) + '\n')
+    print(f'{len(replaced)} replaced goal images accepted: ' + ', '.join(goal_id[:8] for goal_id in replaced))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--write', action='store_true')
     parser.add_argument('--goal', nargs='*', default=[])
+    parser.add_argument('--images-since')
     arguments = parser.parse_args()
     repository = Path(__file__).resolve().parents[1]
-    if arguments.write:
+    if arguments.write and arguments.images_since:
+        accept_images(repository, arguments.images_since, arguments.goal)
+    elif arguments.write:
         renew_replay(repository, arguments.goal)
     earlier = catalog_before_physics_course(json.loads((repository / CATALOG).read_text()), repository)
     print(f"The earlier Physics catalog is restored: {len(earlier['goals'])} goals.")
