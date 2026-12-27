@@ -29,7 +29,6 @@ interface CurriculumStatus {
 }
 
 interface StatusDocument {
-  generatedAt: string
   curricula: CurriculumStatus[]
 }
 
@@ -495,7 +494,7 @@ function renderReport(args: Args, status: StatusDocument, curriculum: Curriculum
   lines.push(`# Memory-Card-Pilotdossier: ${args.subject}`)
   lines.push('')
   pushGeneratedMarkdownNotice(lines, args.statusPath)
-  lines.push(`Erzeugt aus \`${args.statusPath}\`; Status-Snapshot erzeugt am ${status.generatedAt}.`)
+  lines.push(`Erzeugt aus \`${args.statusPath}\`.`)
   lines.push('')
   lines.push('Dieses Dossier ist ein reproduzierbares semantisches Vorbereitungsartefakt. Es ist keine `CQR-302`-Konfiguration, kein Entscheidungsledger und kein `M6`-Anspruch.')
   lines.push('')

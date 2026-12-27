@@ -29,16 +29,8 @@ if (process.argv.length > 2 && !emitLayerAPatch) {
 // Only measured, live Layer-A fields are eligible for an intentional refresh.
 // Policies, provenance conclusions, other media hashes and review values stay bound.
 const layerAFields = new Set([
-  'goalVisualizations.canonicalLandscapeFiles',
-  'goalVisualizations.canonicalGoalCount',
-  'goalVisualizations.count',
-  'goalVisualizations.fileExtensions',
-  'goalVisualizations.providerCounts',
-  'goalVisualizations.c2paStructure.detected',
-  'goalVisualizations.c2paStructure.notDetectedUrls',
-  'canonicalLearningContent.memoryDeckFiles',
-  'canonicalLearningContent.cardRecords',
-  'canonicalLearningContent.uniqueCardIds',
+  'goalVisualizations.byLandscapeFile',
+  'canonicalLearningContent.cardRecordsByDeckFile',
 ])
 const layerAObservations = new Map()
 const layerADrift = new Set()
@@ -76,12 +68,28 @@ function stable(value) {
 }
 
 function expectEqual(label, actual, expected) {
-  if (layerAFields.has(label)) layerAObservations.set(label, actual)
   if (JSON.stringify(stable(actual)) !== JSON.stringify(stable(expected))) {
-    const message = `${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`
-    failures.push(message)
-    if (layerAFields.has(label)) layerADrift.add(message)
+    failures.push(`${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`)
   }
+}
+
+// A measured Layer-A table has one row per file and no totals: a line that every subject changes would be a merge
+// conflict between any two open pull requests. The check prints the totals.
+function expectRows(label, actual, expected = {}) {
+  if (!layerAFields.has(label)) throw new Error(`${label} is no measured Layer-A table`)
+  layerAObservations.set(label, actual)
+  const before = failures.length
+  for (const row of new Set([...Object.keys(expected), ...Object.keys(actual)])) {
+    const [measured, listed] = [actual[row], expected[row]]
+    if ([measured, listed].every((value) => value !== null && typeof value === 'object')) {
+      for (const field of new Set([...Object.keys(listed), ...Object.keys(measured)])) {
+        expectEqual(`${label}.${row}.${field}`, measured[field], listed[field])
+      }
+    } else {
+      expectEqual(`${label}.${row}`, measured, listed)
+    }
+  }
+  failures.slice(before).forEach((message) => layerADrift.add(message))
 }
 
 function expectFile(relativePath) {
@@ -147,9 +155,9 @@ function hasC2paStructure(filePath) {
 const inventoryText = fs.readFileSync(inventoryPath, 'utf8')
 const inventory = JSON.parse(inventoryText)
 
-if (inventory.schemaVersion !== 1) {
+if (inventory.schemaVersion !== 2) {
   failures.push(
-    `schemaVersion: expected 1, got ${JSON.stringify(inventory.schemaVersion)}`,
+    `schemaVersion: expected 2, got ${JSON.stringify(inventory.schemaVersion)}`,
   )
 }
 
@@ -157,121 +165,73 @@ const canonicalFiles = fs.readdirSync(canonicalDir)
   .filter((name) => name.endsWith('.json'))
   .sort((left, right) => left.localeCompare(right, 'en'))
 
-let goalCount = 0
-const visualizationLinks = []
+const visualizationRows = {}
 for (const fileName of canonicalFiles) {
   const landscape = JSON.parse(
     fs.readFileSync(path.join(canonicalDir, fileName), 'utf8'),
   )
   const goals = Array.isArray(landscape.goals) ? landscape.goals : []
-  goalCount += goals.length
+  const row = {
+    canonicalGoalCount: goals.length,
+    count: 0,
+    fileExtensions: {},
+    providerCounts: {},
+    c2paDetected: 0,
+    c2paNotDetectedUrls: [],
+  }
+  visualizationRows[fileName] = row
 
   for (const goal of goals) {
     for (const link of goal.resourceLinks ?? []) {
-      if (link?.type === 'goal-visualization') {
-        visualizationLinks.push({ goalId: goal.id, ...link })
+      if (link?.type !== 'goal-visualization') continue
+      row.count += 1
+      const provider = link.provider ?? '<missing>'
+      row.providerCounts[provider] = (row.providerCounts[provider] ?? 0) + 1
+
+      const extension = path.extname(link.url ?? '').toLowerCase().replace('.', '')
+      row.fileExtensions[extension] = (row.fileExtensions[extension] ?? 0) + 1
+
+      if (typeof link.url !== 'string' || !link.url.startsWith('/')) {
+        failures.push(
+          `goal ${goal.id}: invalid goal-visualization URL ${JSON.stringify(link.url)}`,
+        )
+        continue
       }
+
+      const publicPath = expectFile(`app/public${link.url}`)
+      const backendPath = expectFile(`backend/src/main/resources/static${link.url}`)
+      if (publicPath === null) continue
+
+      if (backendPath !== null && sha256(publicPath) !== sha256(backendPath)) {
+        failures.push(`${link.url}: frontend and backend copies differ`)
+      }
+
+      if (hasC2paStructure(publicPath)) row.c2paDetected += 1
+      else row.c2paNotDetectedUrls.push(link.url)
     }
   }
+  row.c2paNotDetectedUrls.sort((left, right) => left.localeCompare(right, 'en'))
 }
-
-const providerCounts = {}
-const extensionCounts = {}
-const withoutC2paStructure = []
-for (const link of visualizationLinks) {
-  const provider = link.provider ?? '<missing>'
-  providerCounts[provider] = (providerCounts[provider] ?? 0) + 1
-
-  const extension = path.extname(link.url ?? '').toLowerCase().replace('.', '')
-  extensionCounts[extension] = (extensionCounts[extension] ?? 0) + 1
-
-  if (typeof link.url !== 'string' || !link.url.startsWith('/')) {
-    failures.push(
-      `goal ${link.goalId}: invalid goal-visualization URL ${JSON.stringify(link.url)}`,
-    )
-    continue
-  }
-
-  const publicPath = expectFile(`app/public${link.url}`)
-  const backendPath = expectFile(`backend/src/main/resources/static${link.url}`)
-  if (publicPath === null) continue
-
-  if (backendPath !== null && sha256(publicPath) !== sha256(backendPath)) {
-    failures.push(`${link.url}: frontend and backend copies differ`)
-  }
-
-  if (!hasC2paStructure(publicPath)) {
-    withoutC2paStructure.push(link.url)
-  }
-}
-
-const visualizationInventory = inventory.artifactClasses.goalVisualizations
-expectEqual(
-  'goalVisualizations.canonicalLandscapeFiles',
-  canonicalFiles.length,
-  visualizationInventory.canonicalLandscapeFiles,
-)
-expectEqual(
-  'goalVisualizations.canonicalGoalCount',
-  goalCount,
-  visualizationInventory.canonicalGoalCount,
-)
-expectEqual(
-  'goalVisualizations.count',
-  visualizationLinks.length,
-  visualizationInventory.count,
-)
-expectEqual(
-  'goalVisualizations.fileExtensions',
-  extensionCounts,
-  visualizationInventory.fileExtensions,
-)
-expectEqual(
-  'goalVisualizations.providerCounts',
-  providerCounts,
-  visualizationInventory.providerCounts,
-)
-expectEqual(
-  'goalVisualizations.c2paStructure.detected',
-  visualizationLinks.length - withoutC2paStructure.length,
-  visualizationInventory.c2paStructure.detected,
-)
-expectEqual(
-  'goalVisualizations.c2paStructure.notDetectedUrls',
-  withoutC2paStructure.sort((left, right) => left.localeCompare(right, 'en')),
-  [...visualizationInventory.c2paStructure.notDetectedUrls]
-    .sort((left, right) => left.localeCompare(right, 'en')),
+expectRows(
+  'goalVisualizations.byLandscapeFile',
+  visualizationRows,
+  inventory.artifactClasses.goalVisualizations.byLandscapeFile,
 )
 
-const deckFiles = fs.readdirSync(memoryDeckDir)
-  .filter((name) => name.endsWith('.json'))
-  .sort((left, right) => left.localeCompare(right, 'en'))
-let cardRecords = 0
+const cardRecordRows = {}
 const uniqueCardIds = new Set()
-for (const fileName of deckFiles) {
+for (const fileName of fs.readdirSync(memoryDeckDir).filter((name) => name.endsWith('.json'))) {
   const deck = JSON.parse(
     fs.readFileSync(path.join(memoryDeckDir, fileName), 'utf8'),
   )
   const cards = Array.isArray(deck.cards) ? deck.cards : []
-  cardRecords += cards.length
+  cardRecordRows[fileName] = cards.length
   cards.forEach((card) => uniqueCardIds.add(card.id))
 }
-
-const learningContentInventory = inventory.artifactClasses.canonicalLearningContent
-expectEqual(
-  'canonicalLearningContent.memoryDeckFiles',
-  deckFiles.length,
-  learningContentInventory.memoryDeckFiles,
-)
-expectEqual(
-  'canonicalLearningContent.cardRecords',
-  cardRecords,
-  learningContentInventory.cardRecords,
-)
-expectEqual(
-  'canonicalLearningContent.uniqueCardIds',
-  uniqueCardIds.size,
-  learningContentInventory.uniqueCardIds,
+expectRows(
+  'canonicalLearningContent.cardRecordsByDeckFile',
+  cardRecordRows,
+  inventory.artifactClasses.canonicalLearningContent.cardRecordsByDeckFile,
 )
 
 for (const collection of inventory.artifactClasses.narrativeIllustrations.collections) {
@@ -421,9 +381,12 @@ if (emitLayerAPatch) {
   process.exit(0)
 }
 
+const total = (values) => values.reduce((sum, value) => sum + value, 0)
+const subjectRows = Object.values(visualizationRows)
 console.log(
-  `AI transparency inventory check passed: ${visualizationLinks.length} visualizations, `
-  + `${visualizationLinks.length - withoutC2paStructure.length} with C2PA container markers, `
+  `AI transparency inventory check passed: ${total(subjectRows.map((row) => row.canonicalGoalCount))} canonical goals, `
+  + `${total(subjectRows.map((row) => row.count))} visualizations, `
+  + `${total(subjectRows.map((row) => row.c2paDetected))} with C2PA container markers, `
   + `${new Set([
     ...inventory.artifactClasses.narrativeIllustrations.collections
       .flatMap((collection) => collection.runtimeFiles),
@@ -432,6 +395,6 @@ console.log(
         `${inventory.artifactClasses.whitepaperRasterFigures.runtimeDir}/${fileName}`
       )),
   ]).size} other bound runtime images, `
-  + `${cardRecords} localized card records, `
+  + `${total(Object.values(cardRecordRows))} localized card records with ${uniqueCardIds.size} card IDs, `
   + `${inventory.artifactClasses.podcastAudio.files.length} bound audio files.`,
 )

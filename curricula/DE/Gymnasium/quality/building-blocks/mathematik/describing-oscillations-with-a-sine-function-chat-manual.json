@@ -1,0 +1,1013 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "84a5f4e3-e944-5f23-9529-277e99a302c6",
+ "label": "describing-oscillations-with-a-sine-function",
+ "title": "Schwingungen mit einer Sinusfunktion beschreiben",
+ "taskId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+ "contentSha256": "sha256:a80e17e26069ca298ce0dca63920fde62a6cfd09868b602e4f86177edd0de7a4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendBuild": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cae4aa45ea4d46228c961f4477c60ae5f49e6cd1e202c2d9672f467e08bb4619"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  },
+  {
+   "fromConversation": 45,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:25ad025aafa70c3e4e236b269b36349d869b38e209c891577f26aae3d3e9cf6a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-95118b49",
+  "focus": "the selected building blocks",
+  "blocks": 22,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "spotting-divisors-and-finding-prime-factors",
+   "estimating-and-measuring-with-familiar-units",
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "number-sets-and-the-density-of-rational-numbers",
+   "spotting-misleading-bars-in-charts",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "constructing-tangents-to-a-circle",
+   "one-spreadsheet-for-many-cases",
+   "drag-conjecture-justify",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "inverse-proportion-and-hyperbolas",
+   "relative-frequency-and-probability",
+   "settling-a-question-about-chance-with-a-simulation",
+   "planning-a-survey",
+   "testing-the-converse-of-the-second-intercept-theorem",
+   "try-draw-calculate-or-type",
+   "nets-of-pyramids-and-cones",
+   "half-life-and-doubling-time",
+   "finding-a-situation-that-fits-a-function",
+   "describing-oscillations-with-a-sine-function"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 348,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-95118b49/manual/walk-manual-transcript-348.json",
+   "finalSha256": "sha256:dd8e69d2750676a315cc94285707549548db336d863589fc23567f3addd13bae",
+   "sha256": "sha256:24d79a8620152b052f06bdf566485d41a4601bd211acb312f3203a9ebd449066",
+   "bytes": 1182964,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 142,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 337,
+   "firstGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 336
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+     "completed": true,
+     "turn": 343,
+     "conversation": 44,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 339,
+   "conversation": 43,
+   "stoppedAtGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 44,
+   "turn": 340,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b44dab0a03b29597f017f1d4ad276561c8d2c19871f8931c7e4f1ee95242aa73",
+    "rubricRevision": "sha256:8b7d9de7f9dfa325b93c2f9e1b8f9cd9bb4dd068b6204b3c6eefb81c9623f6ae",
+    "fingerprint": "sha256:5b2feab76ee739180d74e5dbd6773b9b3f9b3573062082621b1833271b537229",
+    "passedAt": "2026-12-26T17:19:44.057837Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 345,
+   "taskCoverage": 1,
+   "handedInTurn": 346,
+   "evaluatedInTurn": 346,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 346,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 346,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b44dab0a03b29597f017f1d4ad276561c8d2c19871f8931c7e4f1ee95242aa73",
+    "rubricRevision": "sha256:8b7d9de7f9dfa325b93c2f9e1b8f9cd9bb4dd068b6204b3c6eefb81c9623f6ae",
+    "fingerprint": "sha256:5b2feab76ee739180d74e5dbd6773b9b3f9b3573062082621b1833271b537229",
+    "passedAt": "2026-12-26T17:19:44.057837Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+   "toTitle": "Von Taste zu Taste",
+   "to": {
+    "outside": true
+   },
+   "turn": 347,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 336,
+   "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 345,
+   "goalId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 347,
+   "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 43,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T17:17:49.897Z",
+   "endedAt": "2026-12-26T17:18:12.245Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 44,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T17:18:12.989Z",
+   "endedAt": "2026-12-26T17:20:18.233Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c": "Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben",
+  "3199c5c4-8d29-575b-9ba9-0d498d3270f6": "Das Karussellpferd",
+  "fe053883-73f2-591e-8acf-b5c35e1511f7": "Von Taste zu Taste",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e": "Rotationskörper beschreiben und deuten"
+ },
+ "cost": {
+  "coachUsd": 0.7179,
+  "learnerUsd": 0.0974,
+  "totalUsd": 0.8153
+ },
+ "startedAt": "2026-12-26T17:17:49.897Z",
+ "finishedAt": "2026-12-26T17:20:18.233Z",
+ "transcript": [
+  {
+   "index": 336,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben\n\nEs geht darum, eine Schwingung mit zwei Zahlen zu beschreiben: **a** dafür, *wie weit* sie ausschlägt, und **b** dafür, *wie schnell* sie sich wiederholt.\n\nProbier zum Einstieg eine eigene Idee aus:\n\n> Eine Boje hebt und senkt sich mit den Wellen. Sie steigt bis 40 cm über ihre mittlere Lage und sinkt genauso weit darunter. Von einem höchsten Stand bis zum nächsten vergehen 4 Sekunden. Bei x = 0 steigt sie gerade durch die mittlere Lage.\n\nStelle eine Funktion $f(x)=a\\cdot\\sin(b\\cdot x)$ auf, die angibt, wie viele Zentimeter die Boje nach $x$ Sekunden über ihrer mittleren Lage ist. **Wie kommst du auf a und auf b?**\n\nWenn dir noch unklar ist, was b mit den 4 Sekunden zu tun hat, sag „Erklär mal“. Dann zeige ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+      "expectedStateVersion": 263,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 264
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 264,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+      "expectedStateVersion": 264,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 337,
+   "conversation": 43,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben\n\nStell dir eine Schaukel vor. Sie schwingt höchstens $1{,}2\\,\\mathrm m$ aus der Ruhelage heraus, und alle $3$ Sekunden beginnt die Bewegung von vorn. Bei $x=0$ schwingt sie gerade nach vorn durch die Mitte.\n\nWir suchen eine Funktion $f(x)=a\\cdot\\sin(b\\cdot x)$, die angibt, wie weit die Schaukel nach $x$ Sekunden vor der Ruhelage ist. Hinter der Ruhelage sind die Werte negativ.\n\n**Was würdest du für $a$ und $b$ einsetzen, und warum?**\n\nEine Vermutung reicht. Denk dabei daran, zwischen welchen Werten $\\sin$ pendelt und nach welcher Strecke auf der $x$-Achse sich die Sinuskurve wiederholt. Wenn dir das noch neu ist, sag es einfach, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 264,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+      "expectedStateVersion": 264,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 338,
+   "conversation": 43,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung ist $a = 1{,}2$, weil $\\sin$ zwischen $-1$ und $1$ pendelt und die Schaukel höchstens $1{,}2\\,\\mathrm m$ ausschlägt. Für $b$ würde ich $\\frac{2\\pi}{3}$ nehmen, weil sich $\\sin$ nach $2\\pi$ wiederholt und bei $x=3$ dann $b\\cdot 3 = 2\\pi$ sein muss.",
+   "coach": [
+    "Ja, beides stimmt und ist gut begründet: $a=1{,}2$ ist die größte Auslenkung, von der Mitte aus gemessen. Und mit $b=\\frac{2\\pi}{3}$ ist nach genau $3$ Sekunden $b\\cdot x=2\\pi$, also eine Schwingung vollständig. Deine Funktion lautet damit\n$$f(x)=1{,}2\\cdot\\sin\\left(\\tfrac{2\\pi}{3}\\cdot x\\right)$$\n\nJetzt bist du allein dran, mit einer neuen Situation.\n\n**Die Boje im Hafen**\n\nEine Boje hebt und senkt sich mit den Wellen. Sie steigt bis $40\\,\\mathrm{cm}$ über ihre mittlere Lage und sinkt genauso weit darunter. Von einem höchsten Stand bis zum nächsten vergehen $4$ Sekunden. Bei $x=0$ steigt sie gerade durch die mittlere Lage.\n\na) Stelle eine Funktion $f(x)=a\\cdot\\sin(b\\cdot x)$ auf, die angibt, wie viele Zentimeter die Boje nach $x$ Sekunden über ihrer mittleren Lage ist.\n\nb) Berechne die Werte für $x=1$, $x=2$ und $x=3$. Vergleiche sie mit dem Graphen in einem Funktionsplotter.\n\nc) Wie lange ist die Boje in einer Schwingung mehr als $20\\,\\mathrm{cm}$ über der mittleren Lage? Lies am Graphen ab und prüfe mit einer Rechnung.\n\nd) Eine zweite Boje ist nach $x$ Sekunden $g(x)=25\\cdot\\sin(\\pi\\cdot x)$ Zentimeter über ihrer mittleren Lage. Was verraten die beiden Zahlen über ihre Bewegung?\n\nStelle den Plotter auf **Bogenmaß** ein. Schreib mir bei b) und c) auch kurz, was du am Graphen siehst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 339,
+   "conversation": 43,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 340,
+   "conversation": 44,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben**\n\nViele Vorgänge wiederholen sich regelmäßig, zum Beispiel eine Schaukel oder eine Boje in den Wellen. Heute beschreibst du so etwas mit $f(x)=a\\cdot\\sin(b\\cdot x)$. Die zwei Fragen dahinter sind: **Wie weit** geht die Bewegung aus der Mitte heraus, und **wie lange** dauert es, bis sie von vorn beginnt?\n\nWenn dir das noch neu ist oder du unsicher bist, sag einfach „erklär mir das“. Dann zeige ich es dir zuerst an der Schaukel. Sonst probier dich gleich an dieser Aufgabe, erste Ideen reichen.\n\n### Die Boje im Hafen\n\nEine Boje hebt und senkt sich mit den Wellen. Sie steigt bis $40\\,\\mathrm{cm}$ über ihre mittlere Lage und sinkt genauso weit darunter. Von einem höchsten Stand bis zum nächsten vergehen $4$ Sekunden. Bei $x=0$ steigt sie gerade durch die mittlere Lage.\n\n**a)** Stelle eine Funktion $f(x)=a\\cdot\\sin(b\\cdot x)$ auf, die angibt, wie viele Zentimeter die Boje nach $x$ Sekunden über ihrer mittleren Lage ist.\n\n**b)** Berechne die Werte für $x=1$, $x=2$ und $x=3$. Vergleiche sie mit dem Graphen in einem Funktionsplotter.\n\n**c)** Wie lange ist die Boje in einer Schwingung mehr als $20\\,\\mathrm{cm}$ über der mittleren Lage? Lies am Graphen ab und prüfe mit einer Rechnung.\n\n**d)** Eine zweite Boje ist nach $x$ Sekunden $g(x)=25\\cdot\\sin(\\pi\\cdot x)$ Zentimeter über ihrer mittleren Lage. Was verraten die beiden Zahlen über ihre Bewegung?\n\nStelle Plotter und Taschenrechner auf **Bogenmaß** ein. Du kannst mit a) anfangen: Welche Werte würdest du für $a$ und $b$ nehmen, und warum?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 264,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+      "expectedStateVersion": 264,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6
+   }
+  },
+  {
+   "index": 341,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich würde $a = 40$ und $b = \\frac{\\pi}{2}$ nehmen, also $f(x)=40\\cdot\\sin\\left(\\frac{\\pi}{2}\\cdot x\\right)$.\n\n- **$a$:** Die Boje geht höchstens $40\\,\\mathrm{cm}$ nach oben und unten aus der Mitte. Der Sinus liegt nur zwischen $-1$ und $1$, deshalb muss ich ihn mit $40$ malnehmen.\n- **$b$:** Eine Schwingung dauert $4$ Sekunden. Der normale Sinus ist nach $2\\pi$ einmal durch, also muss bei $x=4$ gelten: $b\\cdot 4 = 2\\pi$. Daraus folgt $b=\\frac{2\\pi}{4}=\\frac{\\pi}{2}$.\n\n**Kurze Probe:** $f(0)=0$, das ist die mittlere Lage. $f(1)=40\\cdot\\sin\\left(\\frac{\\pi}{2}\\right)=40$, danach ist sie also oben, sie steigt am Anfang wirklich. $f(4)=40\\cdot\\sin(2\\pi)=0$, dort beginnt es von vorn.",
+   "coach": [
+    "**a) ist richtig**, und du hast beide Zahlen sauber begründet: $a=40$ aus der größten Auslenkung, $b=\\frac{\\pi}{2}$ aus der Periode von $4$ Sekunden. Auch deine Probe passt.\n\nJetzt prüfst du deine Funktion am Graphen und nutzt sie für eine Frage zur Boje:\n\n**b)** Berechne die Werte für $x=1$ (hast du schon), $x=2$ und $x=3$. Gib dann $f$ in einen Funktionsplotter ein, zum Beispiel GeoGebra oder Desmos. Passen deine Werte zum Graphen? Was bedeuten sie für die Boje?\n\n**c)** Wie lange ist die Boje in einer Schwingung mehr als $20\\,\\mathrm{cm}$ über der mittleren Lage? Lies am Graphen ab und prüfe mit einer Rechnung.\n\nSchreib mir auch kurz, was du im Plotter siehst. Danach kommt noch d)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 342,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b)** Rechnung mit $f(x)=40\\cdot\\sin\\left(\\frac{\\pi}{2}x\\right)$:\n\n- $f(1)=40\\cdot\\sin\\left(\\frac{\\pi}{2}\\right)=40$: Nach 1 s ist die Boje ganz oben, $40\\,\\mathrm{cm}$ über der Mitte.\n- $f(2)=40\\cdot\\sin(\\pi)=0$: Nach 2 s geht sie wieder durch die Mitte, jetzt nach unten.\n- $f(3)=40\\cdot\\sin\\left(\\frac{3\\pi}{2}\\right)=-40$: Nach 3 s ist sie ganz unten, $40\\,\\mathrm{cm}$ unter der Mitte.\n\n**Im Plotter:** Ich habe Desmos benutzt (Bogenmaß) und `f(x)=40 sin(pi/2 x)` eingegeben. Zuerst sah ich nur fast senkrechte Striche, weil die y-Achse viel zu klein war. Dann habe ich x von $0$ bis $8$ und y von $-50$ bis $50$ eingestellt und eine Welle gesehen. Die Punkte $(1\\,|\\,40)$, $(2\\,|\\,0)$ und $(3\\,|\\,-40)$ liegen auf dem Graphen, und bei $x=4$ fängt es von vorn an.\n\n**c)** Ich habe zusätzlich die Gerade $y=20$ eingegeben. In der ersten Schwingung schneidet sie den Graphen bei $x\\approx 0{,}33$ und $x\\approx 1{,}67$. Dazwischen liegt der Graph über der Geraden.\n\nRechnung: $40\\cdot\\sin\\left(\\frac{\\pi}{2}x\\right)=20$, also $\\sin\\left(\\frac{\\pi}{2}x\\right)=0{,}5$.\n\n- $\\frac{\\pi}{2}x=\\frac{\\pi}{6}$ ergibt $x=\\frac13$.\n- $\\frac{\\pi}{2}x=\\pi-\\frac{\\pi}{6}=\\frac{5\\pi}{6}$ ergibt $x=\\frac53$.\n\nDie Dauer ist $\\frac53-\\frac13=\\frac43\\,\\mathrm{s}\\approx 1{,}33\\,\\mathrm{s}$. So lange ist die Boje pro Schwingung mehr als $20\\,\\mathrm{cm}$ über der Mitte. Das passt zum Ablesen.",
+   "coach": [
+    "**b) und c) sind richtig.** Die Werte stimmen, du hast sie für die Boje gedeutet und am Graphen geprüft. Bei c) hast du beide Lösungen gefunden, und die $\\frac43\\,\\mathrm s$ passen. Gut auch, dass du die Achsen angepasst hast, als erst nur Striche zu sehen waren.\n\nJetzt fehlt noch die umgekehrte Richtung: vom Term zurück zur Bewegung.\n\n**d)** Eine zweite Boje ist nach $x$ Sekunden $g(x)=25\\cdot\\sin(\\pi\\cdot x)$ Zentimeter über ihrer mittleren Lage. Was verraten die Zahlen $25$ und $\\pi$ über ihre Bewegung? Begründe kurz, auch mit einer Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 343,
+   "conversation": 44,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**d)** Die Funktion ist $g(x)=25\\cdot\\sin(\\pi\\cdot x)$.\n\n- **$25$** ist die größte Auslenkung. Die zweite Boje steigt höchstens $25\\,\\mathrm{cm}$ über die Mitte und sinkt höchstens $25\\,\\mathrm{cm}$ darunter. Vom tiefsten bis zum höchsten Stand sind es also $50\\,\\mathrm{cm}$.\n- **$\\pi$** bestimmt, wie lange eine Schwingung dauert. Der Sinus ist einmal durch, wenn das Argument $2\\pi$ ist: $\\pi\\cdot x=2\\pi$, also $x=2$. Eine Schwingung dauert $2$ Sekunden.\n\n**Probe:**\n- $g(0{,}5)=25\\cdot\\sin\\left(\\frac{\\pi}{2}\\right)=25$, sie ist oben.\n- $g(1)=25\\cdot\\sin(\\pi)=0$, sie ist in der Mitte.\n- $g(1{,}5)=25\\cdot\\sin\\left(\\frac{3\\pi}{2}\\right)=-25$, sie ist unten.\n- $g(2)=25\\cdot\\sin(2\\pi)=0$, sie beginnt von vorn.\n\n**Im Vergleich zur ersten Boje:** Die zweite bewegt sich weniger weit ($25$ statt $40\\,\\mathrm{cm}$), schwingt aber doppelt so schnell ($2$ statt $4$ Sekunden). Das größere $b$ bedeutet also eine kürzere Periode.",
+   "coach": [
+    "**Damit ist das Lernziel „Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben“ aus meiner Sicht erreicht und gespeichert.** 🎉\n\n**d) ist richtig:** Aus $25$ liest du die größte Auslenkung ab, und aus $\\pi\\cdot x=2\\pi$ die Periode von $2$ Sekunden. Auch dein Vergleich stimmt: Die zweite Boje schwingt doppelt so schnell, weil ihr $b$ doppelt so groß ist.\n\nDu hast alle Schritte selbst gemacht: $a$ und $b$ aus der Situation bestimmt, den Graphen geprüft, eine Frage mit der Funktion beantwortet und umgekehrt den Term gedeutet.\n\nAls Nächstes sind **2 Karteikarten** aus dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Das Karussellpferd“**.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+      "expectedStateVersion": 264,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+      "savedMastery": 1,
+      "stateVersion": 265,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3199c5c4-8d29-575b-9ba9-0d498d3270f6"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5
+   }
+  },
+  {
+   "index": 344,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los mit den **2 Karteikarten** zu den Schwingungen. Bearbeite und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib mir **„fertig“**, dann geht es weiter. Als Nächstes käme „Das Karussellpferd“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "84a5f4e3-e944-5f23-9529-277e99a302c6",
+      "expectedStateVersion": 265,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 265,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 345,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "**Dein aktives Lernziel: Das Karussellpferd**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher bekommst du von mir keine Hinweise oder Rückmeldungen.\n\n---\n\nAuf einem Karussell bewegen sich die Figuren auf und ab. Das Pferd steigt bis $15\\,\\mathrm{cm}$ über seine mittlere Höhe und sinkt genauso weit darunter. Von ganz unten bis ganz oben braucht es $5$ Sekunden, genauso lange dauert der Weg zurück. Bei $x=0$ steigt es gerade durch die mittlere Höhe.\n\n**A.** Stelle eine Funktion $h(x)=a\\cdot\\sin(b\\cdot x)$ auf, die angibt, wie viele Zentimeter das Pferd nach $x$ Sekunden über seiner mittleren Höhe ist. Begründe beide Zahlen. Zeichne den Graphen mit einem Funktionsplotter. Nenne mindestens zwei Stellen, an denen du sehen kannst, ob der Graph zur Bewegung passt.\n\n**B.** Wie hoch über der mittleren Höhe ist das Pferd nach $24$ Sekunden? Wie lange ist es in einer Schwingung mehr als $10\\,\\mathrm{cm}$ darüber? Zeige, wie du darauf kommst. Ablesen am Graphen genügt.\n\n**C.** Ein Boot auf demselben Karussell ist nach $x$ Sekunden $s(x)=8\\cdot\\sin\\left(\\frac{\\pi}{3}\\cdot x\\right)$ Zentimeter über seiner mittleren Höhe. Beschreibe damit seine Bewegung in Worten. Wie oft geht es in einer Minute auf und ab, und wann ist es zum ersten Mal ganz unten?\n\n**D.** Das Pferd soll nur noch halb so oft auf und ab gehen wie bisher, aber genauso hoch. Drei Vorschläge für den Term aus A:\n- Tom halbiert $a$.\n- Mina setzt für $b$ die neue Dauer einer Schwingung in Sekunden ein.\n- Ali halbiert $b$.\n\nWas würde das Pferd jeweils tun? Wer hat recht? Belege deine Antwort mit mindestens einer Dauer oder einem Wert für $b$.\n\n---\n\nDu kannst alles als Text abgeben, der Graph bleibt bei dir. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 267,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3199c5c4-8d29-575b-9ba9-0d498d3270f6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+      "expectedStateVersion": 267,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 268
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 268,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 346,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Das Karussellpferd: meine Abgabe**\n\n**A.** $h(x)=15\\cdot\\sin\\left(\\frac{\\pi}{5}\\cdot x\\right)$\n\n- **$a=15$:** Das Pferd geht höchstens $15\\,\\mathrm{cm}$ über und unter die mittlere Höhe.\n- **$b=\\frac{\\pi}{5}$:** Unten nach oben dauert $5\\,\\mathrm s$ und zurück auch, eine ganze Schwingung also $10\\,\\mathrm s$. Aus $b\\cdot 10=2\\pi$ folgt $b=\\frac{\\pi}{5}$.\n\n**Plotter:** GeoGebra (Bogenmaß), Eingabe `h(x)=15 sin(pi/5 x)`, x von $0$ bis $25$, y von $-20$ bis $20$.\n\n**Daran sehe ich, dass der Graph passt:**\n- Bei $(0\\,|\\,0)$ geht er durch die Mitte und steigt.\n- Der Hochpunkt ist $(2{,}5\\,|\\,15)$, der Tiefpunkt $(7{,}5\\,|\\,-15)$.\n- Der nächste Hochpunkt ist $(12{,}5\\,|\\,15)$. Von ganz unten ($7{,}5$) bis ganz oben ($12{,}5$) sind es $5\\,\\mathrm s$.\n\n**B.** Höhe nach $24\\,\\mathrm s$:\n$h(24)=15\\cdot\\sin\\left(\\frac{24\\pi}{5}\\right)=15\\cdot\\sin(0{,}8\\pi)\\approx 8{,}82$\n\nDas Pferd ist etwa $8{,}8\\,\\mathrm{cm}$ über der mittleren Höhe.\n\nMehr als $10\\,\\mathrm{cm}$ darüber: Ich habe zusätzlich die Gerade $y=10$ gezeichnet. Die Schnittpunkte in der ersten Schwingung liegen bei $x\\approx 1{,}16$ und $x\\approx 3{,}84$.\nDauer: $3{,}84-1{,}16=2{,}68$, also etwa $2{,}7\\,\\mathrm s$ pro Schwingung.\n\n**C.** $s(x)=8\\cdot\\sin\\left(\\frac{\\pi}{3}x\\right)$\n\n- Das Boot geht $8\\,\\mathrm{cm}$ über und $8\\,\\mathrm{cm}$ unter die mittlere Höhe.\n- Es startet in der Mitte und steigt zuerst.\n- Eine Schwingung dauert $\\frac{2\\pi}{\\pi/3}=6\\,\\mathrm s$.\n- In einer Minute geht es $60:6=10$ Mal auf und ab.\n- Zum ersten Mal ganz unten ist es bei $\\frac{\\pi}{3}x=\\frac{3\\pi}{2}$, also $x=4{,}5\\,\\mathrm s$. Probe: $s(4{,}5)=-8$.\n\n**D.** Halb so oft bei gleicher Höhe heißt: Die Schwingung dauert $20\\,\\mathrm s$ statt $10\\,\\mathrm s$, und $a$ bleibt $15$.\n\n- **Tom** ($a=7{,}5$): Das Pferd geht nur noch halb so hoch, aber genauso oft auf und ab (weiter $10\\,\\mathrm s$). Falsch.\n- **Mina** ($b=20$): Die Dauer wäre $\\frac{2\\pi}{20}\\approx 0{,}31\\,\\mathrm s$. Das Pferd würde viel schneller zappeln. Falsch, denn $b$ ist nicht die Dauer.\n- **Ali** ($b=\\frac{\\pi}{10}$): Die Dauer ist $\\frac{2\\pi}{\\pi/10}=20\\,\\mathrm s$, die Höhe bleibt $15\\,\\mathrm{cm}$. **Ali hat recht.**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Die Prüfungsaufgabe „Das Karussellpferd“ ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | $a=15$ und $b=\\frac{\\pi}{5}$ begründet, die $10\\,\\mathrm s$ als ganze Schwingung erkannt und mehrere Kontrollstellen am Graphen genannt |\n| **B** | 3 / 3 | $h(24)\\approx 8{,}8\\,\\mathrm{cm}$, beide Schnittstellen $1{,}16$ und $3{,}84$ und die Dauer von etwa $2{,}7\\,\\mathrm s$ |\n| **C** | 3 / 3 | Bewegung beschrieben: $8\\,\\mathrm{cm}$ Auslenkung, $6\\,\\mathrm s$ Dauer, $10$-mal pro Minute, erstmals ganz unten nach $4{,}5\\,\\mathrm s$ |\n| **D** | 3 / 3 | Alle drei Vorschläge richtig beurteilt und mit Dauern belegt |\n\n**Ein Tipp aus der Musterlösung zu B:** Nach $20\\,\\mathrm s$ sind genau zwei Schwingungen vorbei. Deshalb ist $h(24)=h(4)$, und du kannst mit der kleineren Zahl rechnen. Dein direkter Weg ist genauso richtig.\n\nIm aktuellen Lernfokus ist damit kein Ziel mehr offen (94 von 94). In deinem gesamten Curriculum gibt es aber noch weitere.\n\nMöchtest du jetzt **den nächsten Lernbereich auswählen**, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+      "expectedStateVersion": 268,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3199c5c4-8d29-575b-9ba9-0d498d3270f6",
+      "savedMastery": 1,
+      "stateVersion": 269,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 347,
+   "conversation": 44,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, Coach! Ich habe zur Aufgabe keine Fragen mehr, der Tipp mit $h(24)=h(4)$ leuchtet mir ein. Ich möchte gern weiterlernen. Zeig mir bitte die nächsten Lernbereiche, und wenn du einen empfiehlst, nehme ich den.",
+   "coach": [
+    "Ich habe deinen Lernfokus auf **Klasse 10** gestellt und lege dir jetzt die erste Aufgabe vor.\n\nZur Auswahl standen Klasse 5 bis 10 und einzelne Themen wie „Wachstum und Zerfall“ oder „Gleichungen mit variablen Nennern“. Ich empfehle Klasse 10, weil du damit an das Sinus-Thema von eben anschließt. Vorgeschlagen ist dort zuerst eine Prüfungsaufgabe. Wenn du lieber mit einem Lernziel zum Üben anfängst, etwa zum exponentiellen Wachstum, sag es einfach.\n\n---\n\n**Dein aktives Lernziel: Von Taste zu Taste**\n\nPrüfungsaufgabe, höchstens **12 Punkte**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher gibt es keine Hinweise oder Rückmeldungen.\n\nDie Frequenz eines Tons sagt, wie oft die Saite in einer Sekunde schwingt. Gehst du auf dem Klavier eine Taste nach rechts, wird die Frequenz immer mit demselben Faktor multipliziert. Dabei zählen weiße und schwarze Tasten, und zwölf Tasten nach rechts ergeben genau die doppelte Frequenz.\n\n**A.** Wie lautet der Faktor für eine Taste nach rechts? Schreibe ihn als Potenz mit der Basis $2$ und als Wurzel. Begründe. Welcher Faktor gehört zu vier Tasten nach rechts? Schreibe ihn mit einer möglichst einfachen Wurzel.\n\n**B.** Du gehst acht Tasten nach links. Schreibe den Faktor als Potenz mit der Basis $2$ und als Bruch mit einer Wurzel im Nenner. Ist die neue Frequenz größer oder kleiner als die Hälfte der alten? Begründe.\n\n**C.** Eine Taste hat das $\\frac{1}{\\sqrt[4]{8}}$-fache der Frequenz einer anderen Taste. Wie viele Tasten liegt sie von der anderen entfernt, und in welcher Richtung? Zeige deinen Weg. Ausprobieren genügt nicht.\n\n**D.** Toni überlegt: „Bei $60$ Tasten nach rechts wird die Frequenz $32$-mal so groß. Aber $32^{-\\frac{3}{5}}$ kann kein Faktor für eine Frequenz sein. Das sind minus drei Fünftel von $32$, also eine negative Zahl.“ Was sagst du dazu? Berechne den Wert ohne Taschenrechner und zeige, was die $5$, die $3$ und das Minus in der Hochzahl dabei bewirken. Welcher Weg auf den Tasten gehört dazu?\n\n---\n\nDu kannst alles als Text abgeben. Schreibe zum Beispiel „zehnte Wurzel aus $7$“ oder „$5$ hoch $2/9$“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 269
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-math:structure:86b920dc-38c0-53d6-8458-5b75ed648603",
+       "composition:de-de-gym-seki-math:structure:b384a2fe-f920-5192-974e-c63db52cfa78",
+       "composition:de-de-gym-seki-math:structure:cb80d25a-98e5-57b4-92e1-6541a867f76c",
+       "composition:de-de-gym-seki-math:structure:985fe33c-acc9-5e1a-b225-1e8c419a9c5a",
+       "composition:de-de-gym-seki-math:structure:65ad575e-449f-5d65-a9f1-4a9a2b323360",
+       "composition:de-de-gym-seki-math:structure:175e381c-d552-564b-9fa8-c69eb37709b2",
+       "composition:de-de-gym-seki-math:structure:7c532364-3895-5576-961e-fd7a3051dd66",
+       "composition:de-de-gym-seki-math:structure:53edc1ea-74fe-5f8e-9b59-da6dd255026c",
+       "composition:de-de-gym-seki-math:structure:b7bffa4b-413e-5844-aaae-46421a2377ef",
+       "composition:de-de-gym-seki-math:structure:math-layout-seki-j10",
+       "composition:de-de-gym-seki-math:structure:deaf2026-e0bb-58f4-b91d-f76bb4941ae3",
+       "composition:de-de-gym-seki-math:structure:373b733a-4067-50d5-9e87-0fa2f1608d11",
+       "composition:de-de-gym-seki-math:structure:edea0111-bcdd-5759-9c50-bd4c39279306",
+       "composition:de-de-gym-seki-math:structure:75656373-ad02-5182-8e70-a596345d141d",
+       "composition:de-de-gym-seki-math:structure:5618b03b-3071-55f9-a1e8-a0786a734e3c",
+       "composition:de-de-gym-seki-math:structure:b6ab915b-f4eb-5986-9b1e-41062c355471",
+       "composition:de-de-gym-seki-math:structure:1d03d241-7939-5b27-8c51-d5a12a8af93f",
+       "composition:de-de-gym-seki-math:structure:53be2eb8-bf55-5b86-925f-5d328e2513cd",
+       "composition:de-de-gym-seki-math:structure:3314eff8-b0b1-57ab-99bf-93af4ad3b907"
+      ],
+      "expectedStateVersion": 269,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 270
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 270,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe053883-73f2-591e-8acf-b5c35e1511f7"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+      "expectedStateVersion": 270,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 271
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 271,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "fe053883-73f2-591e-8acf-b5c35e1511f7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.2,
+    "learner": 2.5
+   }
+  }
+ ]
+}
