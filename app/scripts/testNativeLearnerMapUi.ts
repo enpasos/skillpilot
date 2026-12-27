@@ -651,6 +651,14 @@ try {
   await animated.page.keyboard.press('Escape')
   await mapDialog(animated.page).waitFor({ state: 'hidden' })
   await focusedTestId(animated.page, 'learner-learning-map-open')
+
+  stage = 'the link of a shared path opens the own map at its goal'
+  await animated.page.goto(`${origin}/learner/${id.application}?map=1`)
+  await mapDialog(animated.page).waitFor()
+  await mapSelection(animated.page, id.application)
+  await closeMap(animated.page)
+  await animated.page.waitForFunction(goal => location.pathname === `/learner/${goal}` && !location.search.includes('map='), id.application)
+  await selectedTitle(animated.page, 'Skalarprodukte anwenden')
   assert.deepEqual(animated.writes, [])
   assert.deepEqual(animated.errors, [])
   assert.deepEqual(animated.unexpected, [])
