@@ -105,8 +105,7 @@ def main() -> None:
         reasons |= dict.fromkeys(("visualizationDecisions", "visualizationScopeGoals"),
                                  "New goals of the school course, each with one picture: " + ", ".join(joined) + ".")
     cards_reason = "The packages of the school course added or revised these cards: " + ", ".join(changed) + "."
-    profile = contracts.apply_review_successions(
-        predecessor, SUCCESSIONS, contracts.PUBLICATION_PROFILE_ID, contracts.PUBLICATION_PROFILE_VERSION, advance_cards=True)
+    profile = contracts.school_course_profile(predecessor, SUCCESSIONS)
     profile["expectedCounts"]["quality"] = after
     predecessor_path = contracts.PUBLICATION_PROFILE_20261218_PATH_B
     COUNTS.write_bytes(contracts.raw({
