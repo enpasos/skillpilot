@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Recover the Physics catalog used to author the previous national and Land courses.
 
-After new tasks or goals of the national course (name each new goal once):
+After new tasks or goals of the national course (new tasks are found, each new goal is named once):
     python3 -B scripts/physics_course_predecessor.py --write [--goal <goalId> ...]
 """
 import argparse
@@ -127,6 +127,9 @@ def renew_replay(root, new_goals=()):
     """
     catalog, additions, delta = (json.loads((root / path).read_text()) for path in (CATALOG, TASK_REPLAY, GOAL_REPLAY))
     goals = {goal['id']: goal for goal in catalog['goals']}
+    tasks = goals[PHYSICS_ROOT]['contains']
+    # New tasks stand behind the last recorded one, at the end of the catalog and of its root.
+    additions['assessments'] += [{'goalId': goal_id} for goal_id in tasks[tasks.index(additions['assessments'][-1]['goalId']) + 1:]]
     for pin in additions['assessments']:
         pin['releasedSha256'] = _sha256(goals[pin['goalId']])
     additions['currentCatalogSha256WithoutLearningUnits'] = _sha256(project_out_learning_units(catalog))
