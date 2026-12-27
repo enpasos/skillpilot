@@ -173,6 +173,22 @@ criteria stand in the
   map, with Shift it changes the size. A phone shows one column from top to
   bottom, a wide screen reads from left to right and wraps long boards. A new
   control replaces an old one, because the surface must get simpler.
+- **The whole path to a goal** (issue #693). Every learning goal shows
+  everything it builds on: over the map through the button "Ganzer Weg
+  hierher", and for everyone under its own address without an account, in
+  German `/weg/<name>-<first eight characters of the goal ID>`, in English
+  `/path/…`. The name may change, the eight characters find the goal. The
+  longest path stands first, each step names how many further goals lead to
+  it, and the rest opens on request. The path is read from `requires` in the
+  course without a Land and never repeats a claim why a goal is needed.
+  Without signing in it reads and writes nothing about a learner; a learner
+  sees the own progress on it. The server computes the path
+  (`GoalPathService`, `/api/ui/goal-paths/{goal}`), so a link loads one path
+  and no catalog. The links named on the start page and in the map stand in
+  `goalPathExamples` (`app/src/utils/publicLearningMap.ts`); their preview
+  images come from `npm --prefix app run render:goal-path-previews`. A course
+  still in progress says so on its paths. The path view replaced the
+  technical requirement view of the Explorer; do not rebuild that view.
 - **Länder.** A Land selects from the canonical course. Reviews of unchanged
   blocks remain valid. Its completeness and order are checked.
 
@@ -6286,9 +6302,15 @@ Interpretation:
   the deck goal and the batch; the batch and grading capabilities carry the
   unit, so the answer and result calls need no new arguments, and the service
   still answers and grades an issued batch within its unit after a change of
-  context, an exam included. Each lane binds a batch to the revision it was
-  issued at, so after any state change the coach reloads. Results are written
-  per card. The deck goal's mastery stays derived and no other goal's mastery
+  context, an exam included. ChatGPT binds a batch to the revision it was
+  issued at, so after any state change the coach reloads. In Claude a batch
+  lasts as long as the learning session and survives a change that does not
+  concern its cards (27 December 2026: its capabilities had ended after five
+  minutes, so a learner who needed longer for ten cards was told that the
+  learner state had changed). It ends when its results are saved, when the
+  checked deck goal is no longer active, or when an exam or a deck goal becomes
+  active during a unit check. The write of the results keeps its own revision
+  check. Results are written per card. The deck goal's mastery stays derived and no other goal's mastery
   is written. The learner's active goal does not change, and the result
   returns to it. The coach proposes the check only when `proposeCheck` is true
   (every released, not yet verified card of the context has at least two

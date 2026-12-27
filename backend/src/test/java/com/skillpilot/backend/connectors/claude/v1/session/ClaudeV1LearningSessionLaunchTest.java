@@ -125,6 +125,25 @@ class ClaudeV1LearningSessionLaunchTest {
         assertTrue(!claim.expiresAt().isAfter(sessionExpiry));
     }
 
+    /** Cards are answered at the learner's pace: their capabilities end with the session, not after minutes. */
+    @Test
+    void cardCapabilitiesLastAsLongAsTheirLearningSession() {
+        String learnerId = ClaudeV1TestFixtures.createBoundLearner(learners, sessions, 3L).learnerId();
+        String session = service.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start"))
+                .learningSessionId();
+        Instant sessionExpiry = sessions.findByTokenHash(tokens.hash(session)).orElseThrow().expiresAt()
+                .truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+        var cards = java.util.List.of("card-1", "card-2");
+
+        assertEquals(sessionExpiry, capabilities.verifyRecallBatchCapability(capabilities.mintRecallBatchCapability(
+                session, "goal_memory", cards, 20, 3L, Instant.now()), session, "goal_memory").expiresAt());
+        assertEquals(sessionExpiry, capabilities.verifyRecallGradingCapability(capabilities.mintRecallGradingCapability(
+                session, "goal_memory", cards, 20, 3L, Instant.now()), session, "goal_memory").expiresAt());
+        assertEquals(sessionExpiry, capabilities.verifyMemoryPracticeReviewCapability(
+                capabilities.mintMemoryPracticeReviewCapability(session, "goal_memory", "card-1", 3L),
+                session, "goal_memory", "card-1", 4L).expiresAt());
+    }
+
     @Test
     void expiredSessionCleanupIsScheduledWithAClaudeOwnedDefault() throws Exception {
         Scheduled scheduled = ClaudeV1LearningSessionService.class

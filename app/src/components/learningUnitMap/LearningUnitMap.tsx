@@ -41,7 +41,7 @@ type MapProps = {
   headingMode?: 'standard' | 'context'
   rootLabel?: string
   /** A sentence above the top level that says what the visitor sees there. */
-  rootNote?: { text: string; others: readonly { title: string; path: string }[] }
+  rootNote?: { text: string; others: readonly { title: string; path: string }[]; paths?: { text: string; entries: readonly { title: string; path: string }[] } }
   learnerProgress?: Record<string, LearningEntryProgress>
   activeGoalId?: string | null
   /** The learner's focus region of an entry (goal-marks.md, section 5); absent, the map shows no region. */
@@ -54,6 +54,8 @@ type MapProps = {
   /** A second click on a learning goal, or its arrow, opens it, as it opens a unit. */
   onGoalOpen?: (goalId: string) => void
   onSelectionChange?: (entryId: string | null) => void
+  /** What the host offers for the chosen learning goal, over the board. */
+  renderGoalAction?: (goalId: string) => ReactNode
   materialScopes?: ReadonlySet<string>
   getGoalAction?: (scopeId: string, entryId: string) => LearningMapGoalAction | undefined
   onReturnToTree?: () => void
@@ -100,7 +102,7 @@ function useNarrowScreen() {
 function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = false,
   active = true, headingMode = 'standard', rootLabel, rootNote,
   learnerProgress, activeGoalId, getFocusRegion, initialScopeId, command, assessmentContext, onEntrySelect, onGoalOpen,
-  onSelectionChange, materialScopes, getGoalAction, onReturnToTree, onEscape, language = 'de',
+  onSelectionChange, renderGoalAction, materialScopes, getGoalAction, onReturnToTree, onEscape, language = 'de',
   toolbar, locationBarContainer }: MapProps) {
   const label = (de: string, en: string) => language === 'en' ? en : de
   const MapContainer = embedded ? 'section' : 'main'
@@ -577,7 +579,9 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           <span>{visibleIds.length} Bereiche · {activeLayout?.edges.length ?? '…'} Verbindungen</span>
         </div>}
         {nav.scopeId === fixture.rootId && rootNote && <p className="lum-question" data-testid="learning-map-root-note">{rootNote.text}
-          {rootNote.others.length > 0 && <span className="lum-other-maps">{rootNote.others.map(({ title, path }) => <a key={path} href={path}>{title}</a>)}</span>}</p>}
+          {rootNote.others.length > 0 && <span className="lum-other-maps">{rootNote.others.map(({ title, path }) => <a key={path} href={path}>{title}</a>)}</span>}
+          {!!rootNote.paths?.entries.length && <span className="lum-other-maps" data-testid="learning-map-example-paths">{rootNote.paths.text}
+            {rootNote.paths.entries.map(({ title, path }) => <a key={path} href={path}>{title}</a>)}</span>}</p>}
         {questionShown && scope.question && <p className={`lum-question${belowTop ? ' lum-question--below-top' : ''}`} data-testid="learning-map-question">
           <strong>{label('Die große Frage:', 'The big question:')}</strong> <MathText text={scope.question} /></p>}
         <div ref={mapSurface} tabIndex={-1} className={`lum-flow lum-flow--${nav.phase}`}
@@ -601,6 +605,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           </ReactFlow>
           {outside && railAnchor && <OutsideConnectionRails key={selectedId} connections={outside} anchor={narrowScreen ? null : { x: railAnchor.x, y: railAnchor.y + nodeSize.height / 2 }}
             learnerProgress={learnerProgress} activeGoalId={activeGoalId} getFocusRegion={getFocusRegion} language={language} onJump={jumpTo} />}
+          {selectedId && inspected && !inspected.children?.length && !nav.isTransitioning && renderGoalAction?.(selectedId)}
         </div>
         {layoutError && <div className="lum-layout-error" role="alert" data-testid="learner-map-layout-error"><p>{layoutError}</p>
           <button type="button" onClick={() => { restartLearningScopeLayoutWorker(); setLayoutError(null); setLayoutAttempt(value => value + 1) }}>{label('Erneut versuchen', 'Try again')}</button>
