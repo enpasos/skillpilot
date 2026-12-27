@@ -1949,12 +1949,12 @@ public class GeminiV1McpContractAdapter {
             case "waiting" -> sameDayBlocked
                     ? (german
                             ? "Derzeit ist keine Karte verfügbar. Es bleiben " + pendingCards
-                                    + " Karten offen; heute geprüfte Karten sind erst ab dem veröffentlichten nächsten "
-                                    + "Zeitpunkt wieder verfügbar. Erfinde keine Ersatzkarten. Das Lernkartenziel bleibt "
+                                    + " Karten offen; heute geprüfte Karten und Karten, deren Lernziel erst heute bestanden "
+                                    + "wurde, sind ab dem veröffentlichten nächsten Zeitpunkt verfügbar. Erfinde keine Ersatzkarten. Das Lernkartenziel bleibt "
                                     + "offen; melde es nicht als abgeschlossen."
                             : "No card is available now. " + pendingCards
-                                    + " cards remain pending; cards tested today become available again at the published "
-                                    + "next time. Do not invent replacement cards. The memory goal stays open; do not "
+                                    + " cards remain pending; cards tested today and cards whose learning goal was passed "
+                                    + "only today become available at the published next time. Do not invent replacement cards. The memory goal stays open; do not "
                                     + "report it as completed.")
                     : (german
                             ? "Alle derzeit freigegebenen Karten dieser Prüfung sind geprüft. Es bleiben " + pendingCards

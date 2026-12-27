@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -37,6 +38,7 @@ class MotionCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSupport
     private static final List<String> CARDS = List.of("physics_e1_ts_diagram_reading", "physics_e_cov_008",
             "physics_motion_signed_area", "physics_motion_velocity_triangle");
     @Autowired SrsCardStateStore cardStore;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
 
     @Override @BeforeEach
     void launchSupportedProfileSession() {
@@ -51,6 +53,7 @@ class MotionCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSupport
 
     private void learned(String goal) {
         masteryRepository.saveAndFlush(new Mastery(learnerRepository.findById(learnerId).orElseThrow(), goal, 1.));
+        letTheNextDayCome(jdbc, learnerId);
     }
 
     private void checkPractice(int count) {

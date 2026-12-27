@@ -97,6 +97,21 @@ function validatePatternList(value, label, errors) {
 /** A turn in the card component: nothing is typed into the chat; the cards are rated in the component. */
 export const CARD_PRACTICE = 'card-practice'
 const TURN_KINDS = ['prepared-start', 'text', 'simulated', CARD_PRACTICE]
+
+/**
+ * A card is checked at the earliest on the calendar day after its learning goal was passed. Before a turn with `nextDay`
+ * the headless run moves the learner's results in its own test database to the day before. A run against production
+ * cannot do that: it ends the scenario with the day and expects nothing of the check.
+ */
+export function untilNextDay(scenario) {
+  const night = scenario.turns.findIndex(turn => turn.nextDay)
+  if (night < 0) return scenario
+  const { recallPassedAtLeast: _, ...backend } = scenario.expect.backend ?? {}
+  return {
+    ...scenario, turns: scenario.turns.slice(0, night),
+    expect: { ...scenario.expect, requiredTools: scenario.expect.requiredTools.filter(tool => !tool.includes('verified_recall')), backend },
+  }
+}
 const CARD_RATINGS = ['known', 'not_known']
 const SESSION_KINDS = ['launch', 'fabricated', 'none']
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u
@@ -154,6 +169,7 @@ export function validateSuite(suite) {
       if (turn.kind === 'prepared-start' && scenario.session !== 'launch') errors.push(`${turnLabel}: a prepared start needs a launched session.`)
       if (turn.kind === 'text' && (typeof turn.text !== 'string' || !turn.text.trim())) errors.push(`${turnLabel}: text is required.`)
       if (turn.kind === 'text' && /\{\{learningSessionId\}\}/u.test(turn.text ?? '') && scenario.session === 'none') errors.push(`${turnLabel}: no session exists to insert.`)
+      if (turn.nextDay !== undefined && (turn.nextDay !== true || turn.kind !== 'text' || scenario.session !== 'launch' || scenario.turns.indexOf(turn) === 0)) errors.push(`${turnLabel}: nextDay may only be true, on a later text turn of a launched learner.`)
       if (turn.precondition !== undefined && (!isObject(turn.precondition) || !Object.keys(turn.precondition).length || Object.keys(turn.precondition).some(key => !PRECONDITION_KEYS.includes(key)))) errors.push(`${turnLabel}: precondition may only use ${PRECONDITION_KEYS.join(', ')}.`)
       for (const condition of [turn.precondition, turn.until]) if (isObject(condition) && 'toolSucceeded' in condition && !(typeof condition.toolSucceeded === 'string' && TOOL_NAME.test(condition.toolSucceeded))) errors.push(`${turnLabel}: toolSucceeded must name one connector tool.`)
       // A count that is no number would be skipped, not checked.

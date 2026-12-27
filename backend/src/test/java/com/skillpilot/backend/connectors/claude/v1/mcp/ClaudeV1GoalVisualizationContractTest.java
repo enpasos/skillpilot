@@ -148,8 +148,11 @@ class ClaudeV1GoalVisualizationContractTest {
                 .singleElement()
                 .isInstanceOfSatisfying(
                         McpSchema.TextContent.class,
+                        // The server does not know whether the host shows the image; voice mode does not.
                         content -> assertThat(content.text())
-                                .isEqualTo("Freigegebenes Lernzielbild bereitgestellt."));
+                                .startsWith("Freigegebenes Lernzielbild bereitgestellt.")
+                                .contains("Behaupte nicht, dass es im Chat steht", "Nur im Voice Mode",
+                                        "denselben Chat neu zu laden"));
         assertThat(first.structuredContent()).isEqualTo(explicitReShow.structuredContent());
         assertThat(map(first.structuredContent()))
                 .containsOnlyKeys("goalVisualization")

@@ -1,5 +1,6 @@
 package com.skillpilot.backend.ai;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -27,6 +28,7 @@ import java.util.TreeMap;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 
 /**
@@ -95,6 +97,7 @@ class CoachLaneParityIntegrationTest {
     @Autowired CoachStateProjection coachStateProjection;
     @Autowired CoachToolFacade coachToolFacade;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
 
     @Test
     void theChatGptAndGeminiContextsEqualTheContextsRecordedOnMain() throws Exception {
@@ -158,6 +161,7 @@ class CoachLaneParityIntegrationTest {
         if (fixture.focus() != null) learnerService.setPlannedGoals(fixture.id(), Set.of(fixture.focus()));
         Learner saved = learner;
         masteries.saveAllAndFlush(fixture.passed().stream().map(goal -> new Mastery(saved, goal, 1.0)).toList());
+        letTheNextDayCome(jdbc, fixture.id());
         if (fixture.storedActiveGoal() != null) {
             Learner stale = learners.findById(fixture.id()).orElseThrow();
             stale.setActiveGoalId(fixture.storedActiveGoal());

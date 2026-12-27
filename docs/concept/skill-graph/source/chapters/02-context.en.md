@@ -198,7 +198,7 @@ A memory goal bundles the required cards of a flashcard deck. Three distinct con
 - **Verified recall of a card.** Controlled recall records whether an individual card was answered accurately without card hints; flipping cards or self-rating during practice does not constitute verified recall.
 - **Goal completion.** The memory goal stays derived: it is mastered once every required card of its deck has passed verified recall -- *completion recall*.
 
-Practice and check are independent of each other. Practice follows the flashcard principle and only decides when a card is due again. The check, verified recall, can be taken without prior practice, and only a passed check ticks a card off for good.
+Practice and check are independent of each other. Practice follows the flashcard principle and only decides when a card is due again. The check, verified recall, can be taken without prior practice, and only a passed check ticks a card off for good. It needs one night of distance: a card can be checked at the earliest on the calendar day after its understanding goals were passed, also when the learner asks for it earlier. A check right after the lesson would show only what is still in short-term memory. Practice is possible at once.
 
 Card-level process lanes and goal completion must remain distinct; they introduce neither a second mastery tier nor an extra stored goal outcome.
 
@@ -224,7 +224,7 @@ The currently documented SRS contract tracks SM-2 (SuperMemo 2) state per card: 
 
 #### Verified recall workflow.
 
-From an active memory goal, the learner may start verified recall -- the *hard recall check* -- even while the SRS practice queue is non-empty. First only the card prompt is retrieved, and the learner answers without card hints; only afterwards is the expected answer loaded and the attempt recorded as passed or failed. A card passed in verified recall leaves the box for good and never becomes due again; a failed card returns to practice as due. In a learning unit, verified recall runs over the released, not yet verified cards of the unit, and every card gets its own result. The coach proposes this check only once the cards were known on at least two days.
+From an active memory goal, the learner may start verified recall -- the *hard recall check* -- even while the SRS practice queue is non-empty. First only the card prompt is retrieved, and the learner answers without card hints; only afterwards is the expected answer loaded and the attempt recorded as passed or failed. A card passed in verified recall leaves the box for good and never becomes due again; a failed card returns to practice as due. In a learning unit, verified recall runs over the released, not yet verified cards of the unit, and every card gets its own result. Cards whose understanding goals were passed only today, and cards checked today, wait until tomorrow; learning goes on with other goals meanwhile. If nothing else is left to start in the focus, the coach offers a broader one. The coach proposes this check only once the cards were known on at least two days.
 
 #### Implementation boundary.
 

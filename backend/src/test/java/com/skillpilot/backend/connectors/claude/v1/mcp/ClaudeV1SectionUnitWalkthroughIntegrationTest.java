@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -326,6 +327,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         assertThat(earned).doesNotContain(MECHANICS_DECK, resistanceDeck);
         var learner = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(earned.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        letTheNextDayCome(jdbc, learnerId);
         newChat();
         Set<String> reviewed = new LinkedHashSet<>();
         JsonNode before = context();
@@ -405,6 +407,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         prior.retainAll(visible.keySet());
         var learner = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        letTheNextDayCome(jdbc, learnerId);
 
         newChat();
         Set<String> reviewed = new LinkedHashSet<>();

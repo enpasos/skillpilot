@@ -1397,7 +1397,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         learnerRepository.saveAndFlush(recallLearner);
         // Issue #85: a card enters the box only once its understanding goals are passed.
         com.skillpilot.backend.service.srs.CardReleaseFixtures.passUnderstandingGoals(
-                masteryRepository, recallLearner, landscapeService, deckResourceService, FUNCTIONS_FLASHCARDS_ID);
+                masteryRepository, jdbcOperations, recallLearner, landscapeService, deckResourceService, FUNCTIONS_FLASHCARDS_ID);
 
         // The deck holds every card whose goal belongs to this course, and more cards than one batch
         // carries. Only the last batch completes it; every batch before keeps the deck active.
@@ -1873,7 +1873,11 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(afterPractice.at("/cardStep/proposeCheck").asBoolean()).isFalse();
         assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(previousMastery);
 
-        JsonNode checkAction = afterPractice.at("/cardStep/checkAction");
+        // The goal was passed today: its card can be practised now and checked from tomorrow.
+        assertThat(afterPractice.path("cardStep").has("checkAction")).isFalse();
+        com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome(jdbcOperations, sample.learnerId());
+        JsonNode nextDay = successfulTool(token, 4090, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
+        JsonNode checkAction = nextDay.at("/cardStep/checkAction");
         assertThat(checkAction.path("tool").asText()).isEqualTo(OpenAiDeV1McpContractAdapter.START_RECALL);
         // A session alone must not start the unit check, even with one card and one available unit.
         assertToolError(callTool(token, 4091, OpenAiDeV1McpContractAdapter.START_RECALL, "{}", session),
