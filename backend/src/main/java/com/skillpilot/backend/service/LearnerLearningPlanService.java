@@ -2759,30 +2759,6 @@ public class LearnerLearningPlanService {
         return result;
     }
 
-    /**
-     * The blocks with every root on a dissolved folder replaced by the sections the folder held
-     * ({@link DissolvedNationalFolders}). The first of them is the block's own section. A block of a unit assignment
-     * keeps its binding, and an old date that only carries a label still names no goals.
-     */
-    static List<LearnerLearningPlanApi.Block> withDissolvedFolders(List<LearnerLearningPlanApi.Block> blocks) {
-        if (blocks == null) return null;
-        List<LearnerLearningPlanApi.Block> result = new ArrayList<>(blocks.size());
-        for (LearnerLearningPlanApi.Block block : blocks) {
-            if (block == null || block.unitAssignment() != null || !DissolvedNationalFolders.names(block.goalId())
-                    && block.focusGoalIds().stream().noneMatch(DissolvedNationalFolders::names)) {
-                result.add(block);
-                continue;
-            }
-            String goalId = block.goalId() == null ? null : DissolvedNationalFolders.addresses(block.goalId()).getFirst();
-            List<String> goalIds = block.goalIds() == null && "milestone".equals(block.kind()) ? null
-                    : block.focusGoalIds().stream().filter(Objects::nonNull)
-                            .flatMap(root -> DissolvedNationalFolders.addresses(root).stream()).distinct().toList();
-            result.add(new LearnerLearningPlanApi.Block(block.id(), block.kind(), goalId, block.title(), block.startDate(),
-                    block.endDate(), block.date(), block.atomicGoalIds(), goalIds, block.active(), block.unitAssignment()));
-        }
-        return result;
-    }
-
     private static List<String> normalizeGoalRoots(List<String> rawRoots, int submittedRoots) {
         if (rawRoots == null) return null;
         if (submittedRoots > MAX_ATOMIC_IDS) throw badRequest("block goalIds exceeds the supported limit");
