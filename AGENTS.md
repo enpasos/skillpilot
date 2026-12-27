@@ -196,6 +196,14 @@ groups blocks. This rule holds for every subject and course.
   Built on 23 December 2026 for every Land and the courses without a Land
   (`sharedPeriodSections.ts`; Hesse keeps its earlier records). A demand of
   one subject against the calendar of the other shows as a backward arrow.
+- **Dissolving a folder.** After the Product Owner has approved it, its blocks
+  stand in the section above. Enter the folder, with the sections it held
+  last, in
+  `backend/src/main/resources/curriculum-compatibility/dissolved-national-folders.json`.
+  A stored plan, date, focus or backup that names the folder then reads it as
+  these sections. Enter its addresses in the register of withdrawn tasks as
+  well. They count only in a course that holds none of the sections. That
+  register alone would outdate each plan that names only the folder.
 
 Apply the rule to new cuts and whenever an existing cut is revised. It is
 built in the Linear Algebra course and decided for all others. Existing
