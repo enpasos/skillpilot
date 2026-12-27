@@ -498,7 +498,7 @@ class CourseProfileCompositionViewMergerTest {
                 boolean canonical = !entry.getKey().contains("jurisdiction=") || entry.getKey().contains("jurisdiction=DE,");
                 if (canonical) {
                     assertFlatCanonicalExaminations(entry.getValue().get("GK"), "physics-q4", GK_Q4);
-                    assertFlatCanonicalExaminations(entry.getValue().get("LK"), "physics-extensions", LK_EXTENSIONS);
+                    assertFlatCanonicalExaminations(entry.getValue().get("LK"), "physics-q4", LK_Q4);
                     canonicalPhysicsPairs++;
                 }
                 // The source schema and a single-profile projection cannot
@@ -515,9 +515,8 @@ class CourseProfileCompositionViewMergerTest {
                             assertNoEmptyContextUnits(physicsMerged);
                         }
                         if (canonical) {
-                            // One section, under the parent of the first profile in the merge.
-                            assertFlatCanonicalExaminations(physicsMerged,
-                                    order == sources ? "physics-extensions" : "physics-q4", CURRENT_EXAMS);
+                            // Both papers stand in Q4, so the merged course has one section with both.
+                            assertFlatCanonicalExaminations(physicsMerged, "physics-q4", CURRENT_EXAMS);
                         }
                     }
                 }
@@ -545,18 +544,21 @@ class CourseProfileCompositionViewMergerTest {
         }
     }
 
-    // The national Physics course places the four tasks of the GK paper in Q4. The eight LK
-    // options need extensions. The eight former GK options remain in the saved-plan views.
+    // The national Physics course places the four tasks of the GK paper and the four of the LK
+    // paper in Q4. The eight former options of each level remain in the saved-plan views.
     private static final List<String> GK_Q4 = List.of(
             "723ad232-79c6-5d28-918a-8bbc9fe6abaa", "b8b52b69-d3a2-538b-85dc-755e020fe383",
             "a956c62c-b519-5b69-902b-b54c49f26cd1", "087ac750-c88f-503c-b9b9-bd7201cbbbf0");
-    private static final List<String> LK_EXTENSIONS = List.of(
+    private static final List<String> LK_Q4 = List.of(
+            "2dce6fd3-9808-573e-a48c-51f3cdb4fb01", "2de8bda6-0704-5ea8-98c7-7c018cca3841",
+            "03a13d44-101f-5777-8270-fc6dfcbe3b1b", "ccaba718-d35b-5fdb-b33d-35f1e281cad3");
+    private static final List<String> FORMER_LK = List.of(
             "86015397-23c4-5ed7-b893-bc619ec961a8", "fa333c2f-3150-5831-a649-28615164b2f2",
             "e73de7c5-5f09-5e84-8a95-8d764b422ec3", "5733c2c5-be2d-5879-89db-4ed4e5f3eff3",
             "cf892388-6cb4-5981-adf2-7168aeb948b1", "99954602-819d-57f3-9c09-737e69f162df",
             "422dcfaa-b082-57f0-a987-eec83a63937e", "5c6d2ec8-d692-5ad2-a72a-8a9e5544a6c7");
     private static final List<String> CURRENT_EXAMS = java.util.stream.Stream.concat(
-            GK_Q4.stream(), LK_EXTENSIONS.stream()).toList();
+            GK_Q4.stream(), LK_Q4.stream()).toList();
 
     private void assertFormerPhysicsExaminations(ObjectMapper mapper, Map<String, List<String>> graph) throws Exception {
         var formerGk = new ArrayList<>(List.of(
@@ -565,7 +567,7 @@ class CourseProfileCompositionViewMergerTest {
                 "d82ac375-2aa8-578a-893a-025e0a27e60f", "7be8cb95-7174-5beb-94c5-c0e7bb9b1836",
                 "66100588-17bb-58c6-91dd-2349c880dd87", "c3c24489-4907-585f-8b56-2cb069aa6bf2"));
         var formerExams = new ArrayList<>(formerGk);
-        formerExams.addAll(LK_EXTENSIONS);
+        formerExams.addAll(FORMER_LK);
         assertThat(formerExams).as("All eight GK and eight LK examination atoms").hasSize(16).doesNotHaveDuplicates();
         for (String id : formerExams) assertThat(graph.get(id)).as("Atomic examination %s", id).isEmpty();
 
@@ -577,7 +579,7 @@ class CourseProfileCompositionViewMergerTest {
                 var gk = mapper.convertValue(mapper.readTree(files.get(stage + "gk.view.json")).get("rootNodes"), roots);
                 var lk = mapper.convertValue(mapper.readTree(files.get(stage + "lk.view.json")).get("rootNodes"), roots);
                 assertFlatCanonicalExaminations(gk, "physics-sekii-gk", formerGk);
-                assertFlatCanonicalExaminations(lk, "physics-sekii-lk", LK_EXTENSIONS);
+                assertFlatCanonicalExaminations(lk, "physics-sekii-lk", FORMER_LK);
                 for (var order : List.of(List.of(lk, gk), List.of(gk, lk))) {
                     for (boolean deduplicate : new boolean[] {false, true}) {
                         assertFlatCanonicalExaminations(CourseProfileCompositionViewMerger.mergeViews(order, graph, deduplicate),

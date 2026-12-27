@@ -924,6 +924,14 @@ or devalues stored state because a task is not offered in the current course.
   (`CourseTaskScopeFixtureTest`, `app/scripts/testCourseTaskScopeFixture.ts`),
   with one case each for the course membership by release level, for the
   stored course on a course-neutral view and for the fixpoint.
+- **Closing task of a national block.** `national-course-targets.json` (17
+  December 2026) admits eleven Physics goals to the course without a Land,
+  although their older tag names only the other course. The released closing
+  exam of such a block is offered with them. Since 28 December 2026 it may
+  also build on goals of other blocks, as long as each belongs to the course
+  by its own tag. The free course walk had found that „Ein ungleiches
+  Sternenpaar“ never appeared in the advanced course. Every other task keeps
+  the rule above.
 - **Coverage.** The coverage of the rule of 3 December 2026 is computed
   without such a task, so a regular target that only it covered becomes an
   obligation of its own. Measured with the probe prototype, whose exclusions

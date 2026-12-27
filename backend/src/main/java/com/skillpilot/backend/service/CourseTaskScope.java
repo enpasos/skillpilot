@@ -129,12 +129,15 @@ public final class CourseTaskScope {
         // Apply this after the fixpoint so no other task gains access through the closing exam.
         if (!blocks.isEmpty() && !excluded.isEmpty()) {
             Set<String> teaching = new HashSet<>();
+            Set<String> ownCourse = new HashSet<>();
             for (LearningGoal goal : goals) {
-                if (NationalCourseTargets.teachingTarget(goal)) teaching.add(goal.getId());
+                if (!NationalCourseTargets.teachingTarget(goal)) continue;
+                teaching.add(goal.getId());
+                if (inCourse.test(goal, course)) ownCourse.add(goal.getId());
             }
             for (LearningGoal task : tasks) {
                 var block = blocks.get(task.getId());
-                if (block != null && excluded.contains(task.getId()) && closingExam(task, block, teaching)) {
+                if (block != null && excluded.contains(task.getId()) && closingExam(task, block, teaching, ownCourse)) {
                     excluded.remove(task.getId());
                 }
             }
@@ -142,8 +145,12 @@ public final class CourseTaskScope {
         return excluded;
     }
 
-    /** Coverage identifies the closing exam. Its direct requirements must independently belong to the block. */
-    private static boolean closingExam(LearningGoal task, NationalCourseTargets.Block block, Set<String> teaching) {
+    /**
+     * Coverage identifies the closing exam. Each of its direct requirements is taught in the block itself or belongs to
+     * the course by its own tag, such as a goal of another block that the exam builds on ({@code ownCourse}).
+     */
+    private static boolean closingExam(LearningGoal task, NationalCourseTargets.Block block, Set<String> teaching,
+            Set<String> ownCourse) {
         var exam = task.getExamData();
         if (!"exam".equals(task.getNodeKind()) || exam == null || !"released".equals(exam.getReviewStatus())
                 || !teaching.containsAll(block.teaching())) return false;
@@ -152,7 +159,8 @@ public final class CourseTaskScope {
                 || !block.teaching().equals(new HashSet<>(covered))) return false;
         List<String> required = task.getRequires();
         return required != null && required.size() == new HashSet<>(required).size()
-                && block.teaching().containsAll(required) && required.stream().anyMatch(block.reviewed()::contains);
+                && required.stream().allMatch(id -> block.teaching().contains(id) || ownCourse.contains(id))
+                && required.stream().anyMatch(block.reviewed()::contains);
     }
 
     /** The direct requirements of a goal within its own subject, a required cluster read as its atomic goals (E1). */

@@ -157,7 +157,11 @@ for (const [subjectName, counts] of [
       assert.equal(task.nodeKind, 'exam')
       assert.equal(task.examData?.reviewStatus, 'released')
       assert.deepEqual(task.examData?.coveredGoalIds?.slice().sort(), [...block.goalIds].sort())
-      assert(task.requires.every(id => block.goalIds.includes(id)))
+      // Whatever else the exam builds on is taught in another block of the course and carries its tag.
+      for (const id of task.requires.filter(id => !block.goalIds.includes(id))) {
+        assert(goalInCourse(source.get(id)!, profile))
+        assert(blocks.some(other => other.goalIds.includes(id) && (profile === 'LK' || ['I', 'E', 'G'].includes(other.level))))
+      }
       return [{ block, task }]
     })
     if (subjectName === 'physik' && profile === 'GK') {

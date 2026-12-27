@@ -142,10 +142,15 @@ function admitNationalClosingTasks(canonical: SkillLandscape, view: SourceView, 
     if (!exam || !outside.has(exam.id) || exam.nodeKind !== 'exam' || exam.type === 'cluster' || exam.contains.length
       || exam.examData?.reviewStatus !== 'released' || !goalInCourse(exam, course)) return
     const taught = new Set(regular)
+    // The exam may also build on a goal of another block that belongs to the course by its own tag.
+    const ownCourse = (id: string) => {
+      const goal = catalog.get(id)
+      return !!goal && goal.type !== 'cluster' && !goal.contains.length && atomicGoalKind(goal) === 'ordinary' && goalInCourse(goal, course)
+    }
     const covered = exam.examData.coveredGoalIds
     if (!covered || covered.length !== taught.size || new Set(covered).size !== taught.size
       || !covered.every(id => taught.has(id)) || !exam.requires.length || new Set(exam.requires).size !== exam.requires.length
-      || !exam.requires.every(id => taught.has(id))) return
+      || !exam.requires.every(id => taught.has(id) || ownCourse(id))) return
     const admitted = new Set<string>()
     for (const id of taught) {
       const goal = catalog.get(id)
