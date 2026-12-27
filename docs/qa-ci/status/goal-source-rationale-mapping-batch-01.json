@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T19:07:55.213Z",
+  "generatedAt": "2026-12-27T00:58:09.819Z",
   "generator": "app/scripts/reportGoalSourceRationaleMappingBatch.ts",
   "request": {
     "gapIssueReportPath": "docs/qa-ci/status/goal-source-rationale-gap-issues.json",
@@ -8,40 +8,32 @@
     "maxItems": 20
   },
   "sourceReport": {
-    "generatedAt": "2026-12-26T19:07:54.418Z",
+    "generatedAt": "2026-12-27T00:58:09.222Z",
     "summary": {
-      "totalClassicSourceGapIssues": 56,
-      "coveredSiblingMappingGaps": 23,
+      "totalClassicSourceGapIssues": 66,
+      "coveredSiblingMappingGaps": 33,
       "isolatedSourceExpansionGaps": 33,
-      "phases": 5,
-      "areas": 4
+      "phases": 8,
+      "areas": 10
     }
   },
   "summary": {
     "batchId": "GSR-MAP-BATCH-01",
     "candidates": 20,
-    "totalSiblingMappingIssues": 23,
-    "remainingSiblingMappingIssuesOutsideBatch": 3,
+    "totalSiblingMappingIssues": 33,
+    "remainingSiblingMappingIssuesOutsideBatch": 13,
     "byJurisdiction": [
       {
         "jurisdiction": "DE-HE",
+        "candidates": 7
+      },
+      {
+        "jurisdiction": "DE-BW",
         "candidates": 6
       },
       {
         "jurisdiction": "DE-BY",
-        "candidates": 5
-      },
-      {
-        "jurisdiction": "DE-BW",
-        "candidates": 2
-      },
-      {
-        "jurisdiction": "DE-HH",
-        "candidates": 2
-      },
-      {
-        "jurisdiction": "DE-NW",
-        "candidates": 2
+        "candidates": 4
       },
       {
         "jurisdiction": "DE-BB",
@@ -52,26 +44,38 @@
         "candidates": 1
       },
       {
-        "jurisdiction": "DE-TH",
+        "jurisdiction": "DE-SL",
         "candidates": 1
       }
     ],
     "byPhase": [
       {
         "phase": "Q4",
-        "candidates": 13
+        "candidates": 8
       },
       {
-        "phase": "J9",
-        "candidates": 3
-      },
-      {
-        "phase": "Q2",
-        "candidates": 2
+        "phase": "GLOBAL",
+        "candidates": 6
       },
       {
         "phase": "Q3",
         "candidates": 2
+      },
+      {
+        "phase": "J10",
+        "candidates": 1
+      },
+      {
+        "phase": "J8",
+        "candidates": 1
+      },
+      {
+        "phase": "J9",
+        "candidates": 1
+      },
+      {
+        "phase": "Q2",
+        "candidates": 1
       }
     ]
   },
@@ -147,6 +151,37 @@
     },
     {
       "batchItemId": "GSR-MAP-BATCH-01-003",
+      "issueId": "GSR-GAP-A7B647F1",
+      "priorityScore": 85,
+      "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+      "shortKey": "canonical_math_sek1_j10_describe_periodic_processes_with_sine",
+      "title": "Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben",
+      "description": "Die lernende Person kann einen näherungsweise sinusförmigen Vorgang, der bei $x=0$ in positiver Richtung durch die Mittellage geht, mit einer Funktion $f(x)=a\\cdot\\sin(b\\cdot x)$ beschreiben. Sie bestimmt $a$ aus der größten Auslenkung und $b$ aus der Periode, prüft den Graphen mit einem digitalen Werkzeug und beantwortet mit der Funktion Fragen zum Vorgang.",
+      "phase": "J10",
+      "area": "Functions",
+      "topicCode": "CANONICAL.MATH.SEK1.J10.TRIGONOMETRIC.PERIODIC_PROCESSES",
+      "pathTitles": [
+        "Mathematik",
+        "Jahrgangsstufe 10",
+        "Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben"
+      ],
+      "proposedAnchor": {
+        "goalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+        "title": "Sinus- und Kosinusfunktionen als periodische Funktionen beschreiben",
+        "sourceRationaleStatus": "classic_source_reviewed",
+        "jurisdiction": "DE-HE",
+        "sourceExtractionPath": "curricula/DE/Gymnasium/input/HE/lower-secondary/source-extraction/DE_HE_MATHEMATIK_SEKI_KC_G8_G9.source-extraction.json",
+        "sourceGoalId": "he-math-seki-kc-7-3-funktionen-gleichungen-j9-10-05-2d3b9eb3",
+        "sourceRef": "Kerncurriculum Mathematik Sek I Gymnasium, Kap. 7.3, Funktionen und Gleichungen, Jahrgangsstufe 9/10",
+        "topicCode": null,
+        "matchType": "exact"
+      },
+      "coveredSiblingGoals": 20,
+      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/HE/lower-secondary/source-extraction/DE_HE_MATHEMATIK_SEKI_KC_G8_G9.source-extraction.json` den Source-Goal-Anker `he-math-seki-kc-7-3-funktionen-gleichungen-j9-10-05-2d3b9eb3`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c` oder splitte den Source-Beleg feiner.",
+      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
+    },
+    {
+      "batchItemId": "GSR-MAP-BATCH-01-004",
       "issueId": "GSR-GAP-DC12F281",
       "priorityScore": 78,
       "goalId": "dc12f281-f161-572b-a973-8405ae9b2498",
@@ -180,7 +215,38 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-004",
+      "batchItemId": "GSR-MAP-BATCH-01-005",
+      "issueId": "GSR-GAP-C7F25A62",
+      "priorityScore": 66,
+      "goalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+      "shortKey": "canonical_math_sek1_j10_find_situation_for_function",
+      "title": "Zu einer Funktion eine passende Situation angeben",
+      "description": "Die lernende Person kann zu einer gegebenen linearen, umgekehrt proportionalen, quadratischen oder exponentiellen Funktion eine passende Situation angeben. Sie erklärt, was die beiden Größen und die Zahlen im Term in dieser Situation bedeuten, und nennt den Bereich, in dem die Funktion dort sinnvoll ist.",
+      "phase": "GLOBAL",
+      "area": "Functions",
+      "topicCode": "CANONICAL.MATH.SEK1.J10.FUNCTIONS.FIND_SITUATION",
+      "pathTitles": [
+        "Mathematik",
+        "Jahrgangsstufe 10",
+        "Zu einer Funktion eine passende Situation angeben"
+      ],
+      "proposedAnchor": {
+        "goalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+        "title": "Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen",
+        "sourceRationaleStatus": "classic_source_reviewed",
+        "jurisdiction": "DE-BY",
+        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json",
+        "sourceGoalId": "02329f33-1106-5b6a-8999-e2cd6d52df42",
+        "sourceRef": "LehrplanPLUS Bayern Gymnasium Mathematik, M10.1",
+        "topicCode": "M10.1",
+        "matchType": "exact"
+      },
+      "coveredSiblingGoals": 20,
+      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json` den Source-Goal-Anker `02329f33-1106-5b6a-8999-e2cd6d52df42`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `c7f25a62-d617-543c-b392-99ca02c6e079` oder splitte den Source-Beleg feiner.",
+      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
+    },
+    {
+      "batchItemId": "GSR-MAP-BATCH-01-006",
       "issueId": "GSR-GAP-5B54F272",
       "priorityScore": 65,
       "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
@@ -214,7 +280,7 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-005",
+      "batchItemId": "GSR-MAP-BATCH-01-007",
       "issueId": "GSR-GAP-6CA8AD6B",
       "priorityScore": 65,
       "goalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
@@ -248,7 +314,7 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-006",
+      "batchItemId": "GSR-MAP-BATCH-01-008",
       "issueId": "GSR-GAP-1BDAC3D8",
       "priorityScore": 65,
       "goalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
@@ -282,7 +348,38 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-007",
+      "batchItemId": "GSR-MAP-BATCH-01-009",
+      "issueId": "GSR-GAP-568EEA29",
+      "priorityScore": 62,
+      "goalId": "568eea29-1ac7-58a3-a8b6-a6e5a15eda49",
+      "shortKey": "canonical_math_sek1_j8_dynamic_geometry_constructions_that_hold",
+      "title": "Figuren konstruieren, die beim Ziehen richtig bleiben",
+      "description": "Die lernende Person kann mit einem Geometrieprogramm Figuren und Schrägbilder so konstruieren, dass die verlangten Eigenschaften beim Ziehen an den Punkten erhalten bleiben, und an der Konstruktion erklären, warum das so ist.",
+      "phase": "GLOBAL",
+      "area": "Geometry",
+      "topicCode": "CANONICAL.MATH.SEK1.J8.TOOLS.DYNAMIC_CONSTRUCTION",
+      "pathTitles": [
+        "Mathematik",
+        "Jahrgangsstufe 8",
+        "Figuren konstruieren, die beim Ziehen richtig bleiben"
+      ],
+      "proposedAnchor": {
+        "goalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+        "title": "Geometrische Probleme mit Ortslinien konstruieren",
+        "sourceRationaleStatus": "classic_source_reviewed",
+        "jurisdiction": "DE-BW",
+        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BW/lower-secondary/source-extraction/DE_BW_MATHEMATIK_SEKI_BP2016.source-extraction.json",
+        "sourceGoalId": "bw-math-seki-bp2016-3-2-3-08-a0689070",
+        "sourceRef": "Bildungsplan BW Mathematik Gymnasium 2016, 3.2.3, Kompetenz 8, S. 26.",
+        "topicCode": null,
+        "matchType": "exact"
+      },
+      "coveredSiblingGoals": 9,
+      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BW/lower-secondary/source-extraction/DE_BW_MATHEMATIK_SEKI_BP2016.source-extraction.json` den Source-Goal-Anker `bw-math-seki-bp2016-3-2-3-08-a0689070`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `568eea29-1ac7-58a3-a8b6-a6e5a15eda49` oder splitte den Source-Beleg feiner.",
+      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
+    },
+    {
+      "batchItemId": "GSR-MAP-BATCH-01-010",
       "issueId": "GSR-GAP-CE2EB0A8",
       "priorityScore": 62,
       "goalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
@@ -317,7 +414,7 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-008",
+      "batchItemId": "GSR-MAP-BATCH-01-011",
       "issueId": "GSR-GAP-3AEA4D33",
       "priorityScore": 60,
       "goalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
@@ -351,7 +448,38 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-009",
+      "batchItemId": "GSR-MAP-BATCH-01-012",
+      "issueId": "GSR-GAP-6BF1F69B",
+      "priorityScore": 45,
+      "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+      "shortKey": "canonical_math_sek1_j8_settle_chance_questions_by_simulation",
+      "title": "Zufallsfragen mit einer Simulation entscheiden",
+      "description": "Die lernende Person kann zu einer Frage über einen Zufallsvorgang eine passende Simulation mit Münze, Würfel oder Zufallsziffern planen, die Ergebnisse vieler Durchgänge auswerten und die Frage mit der relativen Häufigkeit beantworten. Sie begründet, warum die Simulation zum Vorgang passt und wie sicher die Antwort ist.",
+      "phase": "GLOBAL",
+      "area": "Probability",
+      "topicCode": "CANONICAL.MATH.SEK1.J8.SIMULATION.SETTLE_QUESTION",
+      "pathTitles": [
+        "Mathematik",
+        "Jahrgangsstufe 8",
+        "Zufallsfragen mit einer Simulation entscheiden"
+      ],
+      "proposedAnchor": {
+        "goalId": "5ab17678-bba7-4e6b-9aff-5a909e24d40e",
+        "title": "Laplace-Experimente auswerten",
+        "sourceRationaleStatus": "classic_source_reviewed",
+        "jurisdiction": "DE-BY",
+        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json",
+        "sourceGoalId": "58ccfb70-4f5c-598c-af2f-57cbb2ae2310",
+        "sourceRef": "LehrplanPLUS Bayern Gymnasium Mathematik, M8.5",
+        "topicCode": "M8.5",
+        "matchType": "exact"
+      },
+      "coveredSiblingGoals": 9,
+      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json` den Source-Goal-Anker `58ccfb70-4f5c-598c-af2f-57cbb2ae2310`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `6bf1f69b-a98d-5bda-b7fa-e9258be3b69e` oder splitte den Source-Beleg feiner.",
+      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
+    },
+    {
+      "batchItemId": "GSR-MAP-BATCH-01-013",
       "issueId": "GSR-GAP-5E615E88",
       "priorityScore": 45,
       "goalId": "5e615e88-25b6-50d5-8f1a-c57e5f9466ed",
@@ -385,7 +513,38 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-010",
+      "batchItemId": "GSR-MAP-BATCH-01-014",
+      "issueId": "GSR-GAP-955C8FA3",
+      "priorityScore": 42,
+      "goalId": "955c8fa3-0ad5-5881-adde-3d7657515a5b",
+      "shortKey": "canonical_math_sek1_j8_dynamic_geometry_discover_and_justify",
+      "title": "Durch Ziehen und Messen einen Zusammenhang entdecken",
+      "description": "Die lernende Person kann mit einem Geometrieprogramm Längen, Winkel und Flächen messen, durch gezieltes Ziehen einen Zusammenhang vermuten, nach Gegenbeispielen suchen und die Vermutung mit bekannten Sätzen begründen, weil Messwerte allein nichts beweisen.",
+      "phase": "GLOBAL",
+      "area": "Geometry",
+      "topicCode": "CANONICAL.MATH.SEK1.J8.TOOLS.DYNAMIC_DISCOVERY",
+      "pathTitles": [
+        "Mathematik",
+        "Jahrgangsstufe 8",
+        "Durch Ziehen und Messen einen Zusammenhang entdecken"
+      ],
+      "proposedAnchor": {
+        "goalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+        "title": "Geometrische Probleme mit Ortslinien konstruieren",
+        "sourceRationaleStatus": "classic_source_reviewed",
+        "jurisdiction": "DE-BW",
+        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BW/lower-secondary/source-extraction/DE_BW_MATHEMATIK_SEKI_BP2016.source-extraction.json",
+        "sourceGoalId": "bw-math-seki-bp2016-3-2-3-08-a0689070",
+        "sourceRef": "Bildungsplan BW Mathematik Gymnasium 2016, 3.2.3, Kompetenz 8, S. 26.",
+        "topicCode": null,
+        "matchType": "exact"
+      },
+      "coveredSiblingGoals": 9,
+      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BW/lower-secondary/source-extraction/DE_BW_MATHEMATIK_SEKI_BP2016.source-extraction.json` den Source-Goal-Anker `bw-math-seki-bp2016-3-2-3-08-a0689070`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `955c8fa3-0ad5-5881-adde-3d7657515a5b` oder splitte den Source-Beleg feiner.",
+      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
+    },
+    {
+      "batchItemId": "GSR-MAP-BATCH-01-015",
       "issueId": "GSR-GAP-81527AAC",
       "priorityScore": 41,
       "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
@@ -419,7 +578,7 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-011",
+      "batchItemId": "GSR-MAP-BATCH-01-016",
       "issueId": "GSR-GAP-9EA981ED",
       "priorityScore": 41,
       "goalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
@@ -453,7 +612,38 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-012",
+      "batchItemId": "GSR-MAP-BATCH-01-017",
+      "issueId": "GSR-GAP-E4B354D0",
+      "priorityScore": 38,
+      "goalId": "e4b354d0-0479-5af0-8027-0801d2d858b4",
+      "shortKey": "canonical_math_sek1_j9_compare_and_choose_solution_methods",
+      "title": "Lösungswege für Gleichungen vergleichen und auswählen",
+      "description": "Die lernende Person kann bei Gleichungen und linearen Gleichungssystemen systematisches Probieren, eine Zeichnung, eine Rechnung von Hand und ein digitales Werkzeug nach Aufwand, Genauigkeit und Vollständigkeit vergleichen und begründet den Weg wählen, der zur Frage passt.",
+      "phase": "GLOBAL",
+      "area": "Algebra",
+      "topicCode": "CANONICAL.MATH.SEK1.J9.TOOLS.CHOOSE_METHOD",
+      "pathTitles": [
+        "Mathematik",
+        "Jahrgangsstufe 9",
+        "Lösungswege für Gleichungen vergleichen und auswählen"
+      ],
+      "proposedAnchor": {
+        "goalId": "9189339d-1788-406c-a1a4-e0e6b851c4ea",
+        "title": "Höhensatz im rechtwinkligen Dreieck formulieren, begründen und anwenden",
+        "sourceRationaleStatus": "classic_source_reviewed",
+        "jurisdiction": "DE-SL",
+        "sourceExtractionPath": "curricula/DE/Gymnasium/input/SL/lower-secondary/source-extraction/DE_SL_MATHEMATIK_SEKI_GYM9_2023_2026.source-extraction.json",
+        "sourceGoalId": "de-sl-mathematik-seki-gym9-2023-2026-sl-seki-9-t03-die-satzgruppe-des-pythagoras-b09-87a8108b5e",
+        "sourceRef": "Lehrplan Mathematik Klassenstufe 9 im neunjährigen Gymnasium, Saarland, Februar 2025",
+        "topicCode": "SL-SEKI-9-T03-DIE-SATZGRUPPE-DES-PYTHAGORAS-B09",
+        "matchType": "exact"
+      },
+      "coveredSiblingGoals": 5,
+      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/SL/lower-secondary/source-extraction/DE_SL_MATHEMATIK_SEKI_GYM9_2023_2026.source-extraction.json` den Source-Goal-Anker `de-sl-mathematik-seki-gym9-2023-2026-sl-seki-9-t03-die-satzgruppe-des-pythagoras-b09-87a8108b5e`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `e4b354d0-0479-5af0-8027-0801d2d858b4` oder splitte den Source-Beleg feiner.",
+      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
+    },
+    {
+      "batchItemId": "GSR-MAP-BATCH-01-018",
       "issueId": "GSR-GAP-83A6CCB1",
       "priorityScore": 37,
       "goalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
@@ -487,266 +677,65 @@
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
-      "batchItemId": "GSR-MAP-BATCH-01-013",
-      "issueId": "GSR-GAP-A111F535",
-      "priorityScore": 22,
-      "goalId": "a111f535-ff21-5953-90f6-bee81d61b186",
-      "shortKey": null,
-      "title": "Definitionen und Sätze präzise nutzen (LK)",
-      "description": "Die lernende Person kann Definitionen und Sätze präzise verwenden, Voraussetzungen prüfen und sauber zitieren bzw. anwenden.",
-      "phase": "Q4",
-      "area": "unknown",
-      "topicCode": null,
-      "pathTitles": [
-        "Mathematik",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II)",
-        "Problemlösen und Argumentieren",
-        "Fachsprache präzisieren (LK)",
-        "Definitionen und Sätze präzise nutzen (LK)"
-      ],
-      "proposedAnchor": {
-        "goalId": "b35f8254-dfcc-5d4d-b77f-7b182999617f",
-        "title": "Stil und Präzision verbessern (LK)",
-        "sourceRationaleStatus": "classic_source_partial",
-        "jurisdiction": "DE-BY",
-        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json",
-        "sourceGoalId": "by-math-m13-3-f5091eb7-s02-69fef47054",
-        "sourceRef": "LehrplanPLUS Bayern Gymnasium Mathematik, M13.3",
-        "topicCode": "M13.3",
-        "matchType": "partial"
-      },
-      "coveredSiblingGoals": 2,
-      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json` den Source-Goal-Anker `by-math-m13-3-f5091eb7-s02-69fef47054`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `a111f535-ff21-5953-90f6-bee81d61b186` oder splitte den Source-Beleg feiner.",
-      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
-    },
-    {
-      "batchItemId": "GSR-MAP-BATCH-01-014",
-      "issueId": "GSR-GAP-3B6FA042",
-      "priorityScore": 21,
-      "goalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
-      "shortKey": "planar_vector_magnitude",
-      "title": "Den Betrag eines ebenen Vektors bestimmen",
-      "description": "Die lernende Person kann den Betrag aus orthogonalen Komponenten mit dem Satz des Pythagoras bestimmen und an zwei Vektorsummen begründen, wann die Summe der Einzelbeträge den Betrag der Summe ergibt.",
-      "phase": "J9",
-      "area": "Mathematik",
-      "topicCode": "PLANAR_VECTOR_MAGNITUDE",
-      "pathTitles": [
-        "Mathematik",
-        "Den Betrag eines ebenen Vektors bestimmen"
-      ],
-      "proposedAnchor": {
-        "goalId": "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
-        "title": "Mit Vektoren in der Ebene rechnen",
-        "sourceRationaleStatus": "classic_source_partial",
-        "jurisdiction": "DE-HH",
-        "sourceExtractionPath": "curricula/DE/Gymnasium/input/HH/upper-secondary/source-extraction/DE_HH_MATHEMATIK_SEKII_BILDUNGSPLAN_2022.source-extraction.json",
-        "sourceGoalId": "hh-math-sekii-2022-hh-sekii-m3-09-1f04cce529",
-        "sourceRef": "Bildungsplan Studienstufe Mathematik, Hamburg 2022, S. 32",
-        "topicCode": "HH-SEKII-M3",
-        "matchType": "partial"
-      },
-      "coveredSiblingGoals": 2,
-      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/HH/upper-secondary/source-extraction/DE_HH_MATHEMATIK_SEKII_BILDUNGSPLAN_2022.source-extraction.json` den Source-Goal-Anker `hh-math-sekii-2022-hh-sekii-m3-09-1f04cce529`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `3b6fa042-af1e-5c48-a9d0-798a2ab876d0` oder splitte den Source-Beleg feiner.",
-      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
-    },
-    {
-      "batchItemId": "GSR-MAP-BATCH-01-015",
-      "issueId": "GSR-GAP-F4DF008D",
-      "priorityScore": 20,
-      "goalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
-      "shortKey": null,
-      "title": "Einheiten- und Dimensionscheck anwenden",
-      "description": "Die lernende Person kann grobe Fehler erkennen, indem sie die Umrechnung von Einheiten prüft oder die Größenart (Dimension) des Ergebnisses, etwa Länge oder Masse, mit der Größenart der gesuchten Größe vergleicht.",
-      "phase": "Q4",
-      "area": "unknown",
-      "topicCode": null,
-      "pathTitles": [
-        "Mathematik",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II)",
-        "Problemlösen und Argumentieren",
-        "Ergebnisse formal überprüfen",
-        "Einheiten- und Dimensionscheck anwenden"
-      ],
-      "proposedAnchor": {
-        "goalId": "fbcb4ad3-786d-5365-94ba-b105660694a5",
-        "title": "Fehlerquellen analysieren und beheben",
-        "sourceRationaleStatus": "classic_source_partial",
-        "jurisdiction": "DE-TH",
-        "sourceExtractionPath": "curricula/DE/Gymnasium/input/TH/upper-secondary/source-extraction/DE_TH_MATHEMATIK_SEKII_LEHRPLAN_GYMNASIUM_2018_2025.source-extraction.json",
-        "sourceGoalId": "de-th-mathematik-sekii-lehrplan-gymnasium-2018-2025-th-sekii-2018-3-1-arithmetik-algebra-032-a6a26c4fd3",
-        "sourceRef": "Lehrplan Mathematik Gymnasium, Thueringen 2018/2019, S. 34",
-        "topicCode": "TH-SEKII-2018-3-1-ARITHMETIK-ALGEBRA-032",
-        "matchType": "partial"
-      },
-      "coveredSiblingGoals": 1,
-      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/TH/upper-secondary/source-extraction/DE_TH_MATHEMATIK_SEKII_LEHRPLAN_GYMNASIUM_2018_2025.source-extraction.json` den Source-Goal-Anker `de-th-mathematik-sekii-lehrplan-gymnasium-2018-2025-th-sekii-2018-3-1-arithmetik-algebra-032-a6a26c4fd3`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `f4df008d-fcd4-5ba3-821b-2ee8bd8a1180` oder splitte den Source-Beleg feiner.",
-      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
-    },
-    {
-      "batchItemId": "GSR-MAP-BATCH-01-016",
-      "issueId": "GSR-GAP-D8F1FD06",
-      "priorityScore": 2,
-      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
-      "shortKey": "canonical_math_q2_use_composed_functions_for_quantifiable_models_lk",
-      "title": "Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen",
-      "description": "Die lernende Person kann einen quantifizierbaren Zusammenhang durch eine geeignete Funktionsverkettung modellieren und die Bedeutung von innerer und äußerer Funktion im Sachkontext erläutern.",
-      "phase": "Q2",
-      "area": "unknown",
-      "topicCode": null,
-      "pathTitles": [
-        "Mathematik",
-        "Analytische Geometrie, lineare Algebra und vertiefte Analysis",
-        "Vertiefung der Analysis",
-        "Produktregel, Kettenregel und zusammengesetzte Funktionen nutzen (LK)",
-        "Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen"
-      ],
-      "proposedAnchor": {
-        "goalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
-        "title": "Kettenregel beim Ableiten anwenden (LK)",
-        "sourceRationaleStatus": "classic_source_partial",
-        "jurisdiction": "DE-BY",
-        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json",
-        "sourceGoalId": "b2650cbe-490c-547e-a55a-d5916c3c0647",
-        "sourceRef": "LehrplanPLUS Bayern Gymnasium Mathematik, M12-EA.4.2",
-        "topicCode": "M12-EA.4.2",
-        "matchType": "partial"
-      },
-      "coveredSiblingGoals": 2,
-      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json` den Source-Goal-Anker `b2650cbe-490c-547e-a55a-d5916c3c0647`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `d8f1fd06-785e-5d15-a8e5-7d8b36f91287` oder splitte den Source-Beleg feiner.",
-      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
-    },
-    {
-      "batchItemId": "GSR-MAP-BATCH-01-017",
-      "issueId": "GSR-GAP-75DB9A04",
-      "priorityScore": 2,
-      "goalId": "75db9a04-d346-5968-953b-b20a8aea56c3",
-      "shortKey": null,
-      "title": "Medien passend auswählen",
-      "description": "Die lernende Person kann passende Medien auswählen (Tafel, Folie, digitales Tool) und deren Einsatz für Verständlichkeit begründen.",
-      "phase": "Q4",
-      "area": "unknown",
-      "topicCode": null,
-      "pathTitles": [
-        "Mathematik",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II)",
-        "Problemlösen und Argumentieren",
-        "Kommunikation reflektieren und präsentieren",
-        "Medien passend auswählen"
-      ],
-      "proposedAnchor": {
-        "goalId": "3019ed7f-8f74-5330-816c-17997156ed68",
-        "title": "Ergebnisse strukturiert präsentieren",
-        "sourceRationaleStatus": "classic_source_partial",
-        "jurisdiction": "DE-BY",
-        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json",
-        "sourceGoalId": "by-math-m13-3-f5091eb7-s02-69fef47054",
-        "sourceRef": "LehrplanPLUS Bayern Gymnasium Mathematik, M13.3",
-        "topicCode": "M13.3",
-        "matchType": "partial"
-      },
-      "coveredSiblingGoals": 2,
-      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BY/gymnasium/source-extraction/DE_BY_MATHEMATIK_GYMNASIUM_LEHRPLANPLUS.source-extraction.json` den Source-Goal-Anker `by-math-m13-3-f5091eb7-s02-69fef47054`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `75db9a04-d346-5968-953b-b20a8aea56c3` oder splitte den Source-Beleg feiner.",
-      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
-    },
-    {
-      "batchItemId": "GSR-MAP-BATCH-01-018",
-      "issueId": "GSR-GAP-B954088F",
-      "priorityScore": 1,
-      "goalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
-      "shortKey": "planar_vector_direction_angle",
-      "title": "Zwischen Komponenten und Richtungswinkel umrechnen",
-      "description": "Die lernende Person kann bei gegebenen Achsen und Winkelbezug aus Betrag und Richtung die vorzeichenbehafteten Komponenten bestimmen und umgekehrt den Betrag und den Richtungswinkel mit begründeter Quadrantenwahl ermitteln. Sie erklärt den Fall des Nullvektors.",
-      "phase": "J9",
-      "area": "Mathematik",
-      "topicCode": "PLANAR_VECTOR_DIRECTION_ANGLE",
-      "pathTitles": [
-        "Mathematik",
-        "Zwischen Komponenten und Richtungswinkel umrechnen"
-      ],
-      "proposedAnchor": {
-        "goalId": "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
-        "title": "Mit Vektoren in der Ebene rechnen",
-        "sourceRationaleStatus": "classic_source_partial",
-        "jurisdiction": "DE-HH",
-        "sourceExtractionPath": "curricula/DE/Gymnasium/input/HH/upper-secondary/source-extraction/DE_HH_MATHEMATIK_SEKII_BILDUNGSPLAN_2022.source-extraction.json",
-        "sourceGoalId": "hh-math-sekii-2022-hh-sekii-m3-09-1f04cce529",
-        "sourceRef": "Bildungsplan Studienstufe Mathematik, Hamburg 2022, S. 32",
-        "topicCode": "HH-SEKII-M3",
-        "matchType": "partial"
-      },
-      "coveredSiblingGoals": 2,
-      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/HH/upper-secondary/source-extraction/DE_HH_MATHEMATIK_SEKII_BILDUNGSPLAN_2022.source-extraction.json` den Source-Goal-Anker `hh-math-sekii-2022-hh-sekii-m3-09-1f04cce529`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `b954088f-edef-5009-b82e-02a2f05d3bc8` oder splitte den Source-Beleg feiner.",
-      "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
-    },
-    {
       "batchItemId": "GSR-MAP-BATCH-01-019",
-      "issueId": "GSR-GAP-619F29F5",
-      "priorityScore": 0,
-      "goalId": "619f29f5-7f44-5654-9692-01b250997d52",
-      "shortKey": null,
-      "title": "Entscheidung dokumentieren und bewerten (LK)",
-      "description": "Die lernende Person kann die gewählte Vorgehensweise dokumentieren, Grenzen benennen und die Entscheidung im Nachhinein bewerten.",
-      "phase": "Q4",
-      "area": "unknown",
-      "topicCode": null,
+      "issueId": "GSR-GAP-61220FEA",
+      "priorityScore": 22,
+      "goalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+      "shortKey": "canonical_math_sek1_j8_spreadsheet_chart_and_presentation",
+      "title": "Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen",
+      "description": "Die lernende Person kann zu einer Frage ein eigenes Tabellenblatt planen, eine passende Diagrammart und die Achsen begründet wählen, prüfen, ob das vom Programm gezeichnete Diagramm die Daten richtig und nicht irreführend zeigt, und ihr Blatt anderen verständlich vorstellen.",
+      "phase": "GLOBAL",
+      "area": "Data",
+      "topicCode": "CANONICAL.MATH.SEK1.J8.TOOLS.SPREADSHEET_CHART",
       "pathTitles": [
         "Mathematik",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II)",
-        "Problemlösen und Argumentieren",
-        "Effizienz von Verfahren beurteilen (LK)",
-        "Entscheidung dokumentieren und bewerten (LK)"
+        "Jahrgangsstufe 8",
+        "Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen"
       ],
       "proposedAnchor": {
-        "goalId": "6fcd6a1a-88d3-59d2-9bf7-ee32babb773e",
-        "title": "Aufwand und Genauigkeit vergleichen (LK)",
-        "sourceRationaleStatus": "classic_source_partial",
-        "jurisdiction": "DE-NW",
-        "sourceExtractionPath": "curricula/DE/Gymnasium/input/NW/upper-secondary/source-extraction/DE_NW_MATHEMATIK_SEKII_KLP_2023.source-extraction.json",
-        "sourceGoalId": "de-nw-mathematik-sekii-klp-2023-nw-sekii-process-problemlosen-012-8bc7ef346d",
-        "sourceRef": "Kernlehrplan Mathematik Gymnasiale Oberstufe, Nordrhein-Westfalen 2023, S. 19",
-        "topicCode": "NW-SEKII-PROCESS-PROBLEMLOSEN",
-        "matchType": "partial"
+        "goalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+        "title": "Geometrische Probleme mit Ortslinien konstruieren",
+        "sourceRationaleStatus": "classic_source_reviewed",
+        "jurisdiction": "DE-BW",
+        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BW/lower-secondary/source-extraction/DE_BW_MATHEMATIK_SEKI_BP2016.source-extraction.json",
+        "sourceGoalId": "bw-math-seki-bp2016-3-2-3-08-a0689070",
+        "sourceRef": "Bildungsplan BW Mathematik Gymnasium 2016, 3.2.3, Kompetenz 8, S. 26.",
+        "topicCode": null,
+        "matchType": "exact"
       },
-      "coveredSiblingGoals": 1,
-      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/NW/upper-secondary/source-extraction/DE_NW_MATHEMATIK_SEKII_KLP_2023.source-extraction.json` den Source-Goal-Anker `de-nw-mathematik-sekii-klp-2023-nw-sekii-process-problemlosen-012-8bc7ef346d`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `619f29f5-7f44-5654-9692-01b250997d52` oder splitte den Source-Beleg feiner.",
+      "coveredSiblingGoals": 9,
+      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BW/lower-secondary/source-extraction/DE_BW_MATHEMATIK_SEKI_BP2016.source-extraction.json` den Source-Goal-Anker `bw-math-seki-bp2016-3-2-3-08-a0689070`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `61220fea-42db-5ca7-93bb-24d465686d8a` oder splitte den Source-Beleg feiner.",
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     },
     {
       "batchItemId": "GSR-MAP-BATCH-01-020",
-      "issueId": "GSR-GAP-E0ED8BB3",
-      "priorityScore": 0,
-      "goalId": "e0ed8bb3-bf1c-5ac7-9022-2080e1b74dda",
-      "shortKey": null,
-      "title": "Verfahren begründet auswählen (LK)",
-      "description": "Die lernende Person kann für eine Aufgabe ein Verfahren begründet auswählen (z. B. symbolisch vs. numerisch, Tool vs. Hand) und die Entscheidung begründen.",
-      "phase": "Q4",
-      "area": "unknown",
-      "topicCode": null,
+      "issueId": "GSR-GAP-8965DBD2",
+      "priorityScore": 22,
+      "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+      "shortKey": "canonical_math_sek1_j8_plan_statistical_survey",
+      "title": "Eine statistische Erhebung planen",
+      "description": "Die lernende Person kann zu einer Fragestellung eine statistische Erhebung planen: Sie legt die Merkmale und eine passende Auswahl der Befragten fest, formuliert eindeutige und neutrale Fragen mit Antwortmöglichkeiten und begründet, für wen das Ergebnis gilt.",
+      "phase": "J8",
+      "area": "Statistics",
+      "topicCode": "CANONICAL.MATH.SEK1.J8.STATISTICS.PLAN_SURVEY",
       "pathTitles": [
         "Mathematik",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen",
-        "Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II)",
-        "Problemlösen und Argumentieren",
-        "Effizienz von Verfahren beurteilen (LK)",
-        "Verfahren begründet auswählen (LK)"
+        "Jahrgangsstufe 8",
+        "Eine statistische Erhebung planen"
       ],
       "proposedAnchor": {
-        "goalId": "6fcd6a1a-88d3-59d2-9bf7-ee32babb773e",
-        "title": "Aufwand und Genauigkeit vergleichen (LK)",
-        "sourceRationaleStatus": "classic_source_partial",
-        "jurisdiction": "DE-NW",
-        "sourceExtractionPath": "curricula/DE/Gymnasium/input/NW/upper-secondary/source-extraction/DE_NW_MATHEMATIK_SEKII_KLP_2023.source-extraction.json",
-        "sourceGoalId": "de-nw-mathematik-sekii-klp-2023-nw-sekii-process-problemlosen-012-8bc7ef346d",
-        "sourceRef": "Kernlehrplan Mathematik Gymnasiale Oberstufe, Nordrhein-Westfalen 2023, S. 19",
-        "topicCode": "NW-SEKII-PROCESS-PROBLEMLOSEN",
-        "matchType": "partial"
+        "goalId": "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+        "title": "Geometrische Probleme mit Ortslinien konstruieren",
+        "sourceRationaleStatus": "classic_source_reviewed",
+        "jurisdiction": "DE-BW",
+        "sourceExtractionPath": "curricula/DE/Gymnasium/input/BW/lower-secondary/source-extraction/DE_BW_MATHEMATIK_SEKI_BP2016.source-extraction.json",
+        "sourceGoalId": "bw-math-seki-bp2016-3-2-3-08-a0689070",
+        "sourceRef": "Bildungsplan BW Mathematik Gymnasium 2016, 3.2.3, Kompetenz 8, S. 26.",
+        "topicCode": null,
+        "matchType": "exact"
       },
-      "coveredSiblingGoals": 1,
-      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/NW/upper-secondary/source-extraction/DE_NW_MATHEMATIK_SEKII_KLP_2023.source-extraction.json` den Source-Goal-Anker `de-nw-mathematik-sekii-klp-2023-nw-sekii-process-problemlosen-012-8bc7ef346d`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `e0ed8bb3-bf1c-5ac7-9022-2080e1b74dda` oder splitte den Source-Beleg feiner.",
+      "coveredSiblingGoals": 9,
+      "reviewAction": "Pruefe in `curricula/DE/Gymnasium/input/BW/lower-secondary/source-extraction/DE_BW_MATHEMATIK_SEKI_BP2016.source-extraction.json` den Source-Goal-Anker `bw-math-seki-bp2016-3-2-3-08-a0689070`. Wenn der Quellenbeleg das Ziel fachlich direkt oder als sinnvoller Sammelbeleg traegt, ergaenze die passende Mapping-Review-Entscheidung um `8965dbd2-ec7f-5f29-b10b-373f973c2446` oder splitte den Source-Beleg feiner.",
       "nonAutomaticReason": "Der primaere Anker ist ein Kandidat aus einem belegten Geschwisterziel. Die fachliche Tragfaehigkeit fuer das Gap-Ziel muss vor einer Mapping-Aenderung explizit geprueft werden."
     }
   ]

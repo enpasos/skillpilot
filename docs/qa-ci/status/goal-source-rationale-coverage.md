@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
-Generated: 2026-12-26T19:25:19.059Z
+Generated: 2026-12-27T01:00:32.719Z
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 
@@ -16,22 +16,22 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Metric | Value |
 | --- | --- |
-| Alle Mathematik-Ziele | 1604 |
-| Atomare Blattleernziele | 1326 |
-| Davon relevant fuer Quellenbegruendung | 815 |
-| Memory-/Nicht-Content-Blattziele | 511 |
+| Alle Mathematik-Ziele | 1641 |
+| Atomare Blattleernziele | 1363 |
+| Davon relevant fuer Quellenbegruendung | 825 |
+| Memory-/Nicht-Content-Blattziele | 538 |
 | Clusterziele | 278 |
 | Runtime-Quellenbegruendungen | 759 |
 | Runtime-Ziele mit klassischem Quellenweg | 759 |
 | Runtime-Ziele mit MEM/FWU-konsistenter Route | 265 |
-| Relevante Blattziele mit klassischem Quellenweg | 759/815 (93.1%) |
-| Relevante Blattziele mit MEM/FWU-konsistenter Route | 265/815 (32.5%) |
-| Relevante Blattziele ohne Runtime-Quellenbegruendung | 56 |
+| Relevante Blattziele mit klassischem Quellenweg | 759/825 (92.0%) |
+| Relevante Blattziele mit MEM/FWU-konsistenter Route | 265/825 (32.1%) |
+| Relevante Blattziele ohne Runtime-Quellenbegruendung | 66 |
 | Relevante Blattziele mit Runtime-Classic-Gap | 0 |
 | Cluster mit direkter Runtime-Quellenbegruendung | 0/278 |
 | Cluster ohne direkte Runtime-Quellenbegruendung | 278 |
-| contains-Relationen mit Begruendungstext | 0/1738 |
-| requires-Relationen mit Begruendungstext | 0/2256 |
+| contains-Relationen mit Begruendungstext | 0/1775 |
+| requires-Relationen mit Begruendungstext | 0/2344 |
 
 ## Interpretation
 
@@ -45,16 +45,16 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | --- | --- | --- | --- | --- |
 | Q4 | 164 | 125 (76.2%) | 43 (26.2%) | 39 |
 | E | 97 | 89 (91.8%) | 27 (27.8%) | 8 |
+| GLOBAL | 15 | 8 (53.3%) | 3 (20.0%) | 7 |
 | Q3 | 77 | 73 (94.8%) | 19 (24.7%) | 4 |
 | J9 | 54 | 51 (94.4%) | 23 (42.6%) | 3 |
 | Q2 | 141 | 139 (98.6%) | 20 (14.2%) | 2 |
-| J10 | 61 | 61 (100.0%) | 30 (49.2%) | 0 |
+| J8 | 41 | 39 (95.1%) | 17 (41.5%) | 2 |
+| J10 | 62 | 61 (98.4%) | 30 (48.4%) | 1 |
 | Q1 | 48 | 48 (100.0%) | 11 (22.9%) | 0 |
 | J7 | 47 | 47 (100.0%) | 21 (44.7%) | 0 |
 | J6 | 43 | 43 (100.0%) | 23 (53.5%) | 0 |
-| J8 | 39 | 39 (100.0%) | 17 (43.6%) | 0 |
 | J5 | 36 | 36 (100.0%) | 28 (77.8%) | 0 |
-| GLOBAL | 8 | 8 (100.0%) | 3 (37.5%) | 0 |
 
 ## Gaps By Area
 
@@ -62,15 +62,17 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | --- | --- | --- | --- | --- |
 | unknown | 385 | 338 (87.8%) | 79 (20.5%) | 47 |
 | Analysis | 133 | 128 (96.2%) | 51 (38.3%) | 5 |
+| Geometry | 91 | 89 (97.8%) | 45 (49.5%) | 2 |
+| Algebra | 58 | 56 (96.6%) | 36 (62.1%) | 2 |
+| Data | 12 | 10 (83.3%) | 8 (66.7%) | 2 |
 | Mathematik | 4 | 2 (50.0%) | 0 (0.0%) | 2 |
 | Stochastics | 3 | 1 (33.3%) | 1 (33.3%) | 2 |
-| Geometry | 89 | 89 (100.0%) | 45 (50.6%) | 0 |
+| Functions | 2 | 0 (0.0%) | 0 (0.0%) | 2 |
+| Probability | 7 | 6 (85.7%) | 5 (71.4%) | 1 |
+| Statistics | 1 | 0 (0.0%) | 0 (0.0%) | 1 |
 | LinearAlgebra | 70 | 70 (100.0%) | 7 (10.0%) | 0 |
-| Algebra | 56 | 56 (100.0%) | 36 (64.3%) | 0 |
 | Arithmetic | 46 | 46 (100.0%) | 26 (56.5%) | 0 |
 | Measurement | 11 | 11 (100.0%) | 7 (63.6%) | 0 |
-| Data | 10 | 10 (100.0%) | 8 (80.0%) | 0 |
-| Probability | 6 | 6 (100.0%) | 5 (83.3%) | 0 |
 | Lineare Algebra | 2 | 2 (100.0%) | 0 (0.0%) | 0 |
 
 ## Next Work Queue
@@ -135,6 +137,16 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Übertragungen begründen und prüfen | E | unknown | - | Mathematik > Grundlagen der Analysis und mathematische Modelle > Funktionen und ihre Darstellung > Zwischen Darstellungen wechseln > Übertragungen begründen und prüfen |
 | Zwischen Tabelle, Graph und Term wechseln | E | unknown | - | Mathematik > Grundlagen der Analysis und mathematische Modelle > Funktionen und ihre Darstellung > Zwischen Darstellungen wechseln > Zwischen Tabelle, Graph und Term wechseln |
 | Differentialrechnung in Sachzusammenhängen auswählen und anwenden (canonical_math_sek2_q4_diff_integral_methods_context_validate_by_differential_context) | Q4 | Analysis | CANONICAL.MATH.SEK2.Q4.DIFF_INTEGRAL_CONTEXT_VALIDATE_BY.DIFFERENTIAL_CONTEXT | Mathematik > Integralrechnung und Differenzialgleichungen > Integralbegriffe, Rekonstruktion und Kontextdeutung (Sek II) > Anwendungen der Integralrechnung > Differential- und Integralrechnung in Sachzusammenhängen reflektiert anwenden > Differentialrechnung in Sachzusammenhängen auswählen und anwenden |
+| Periodische Vorgänge mit $a\cdot\sin(b\cdot x)$ beschreiben (canonical_math_sek1_j10_describe_periodic_processes_with_sine) | J10 | Functions | CANONICAL.MATH.SEK1.J10.TRIGONOMETRIC.PERIODIC_PROCESSES | Mathematik > Jahrgangsstufe 10 > Periodische Vorgänge mit $a\cdot\sin(b\cdot x)$ beschreiben |
+| Zu einer Funktion eine passende Situation angeben (canonical_math_sek1_j10_find_situation_for_function) | GLOBAL | Functions | CANONICAL.MATH.SEK1.J10.FUNCTIONS.FIND_SITUATION | Mathematik > Jahrgangsstufe 10 > Zu einer Funktion eine passende Situation angeben |
+| Durch Ziehen und Messen einen Zusammenhang entdecken (canonical_math_sek1_j8_dynamic_geometry_discover_and_justify) | GLOBAL | Geometry | CANONICAL.MATH.SEK1.J8.TOOLS.DYNAMIC_DISCOVERY | Mathematik > Jahrgangsstufe 8 > Durch Ziehen und Messen einen Zusammenhang entdecken |
+| Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen (canonical_math_sek1_j8_spreadsheet_chart_and_presentation) | GLOBAL | Data | CANONICAL.MATH.SEK1.J8.TOOLS.SPREADSHEET_CHART | Mathematik > Jahrgangsstufe 8 > Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen |
+| Eine statistische Erhebung planen (canonical_math_sek1_j8_plan_statistical_survey) | J8 | Statistics | CANONICAL.MATH.SEK1.J8.STATISTICS.PLAN_SURVEY | Mathematik > Jahrgangsstufe 8 > Eine statistische Erhebung planen |
+| Figuren konstruieren, die beim Ziehen richtig bleiben (canonical_math_sek1_j8_dynamic_geometry_constructions_that_hold) | GLOBAL | Geometry | CANONICAL.MATH.SEK1.J8.TOOLS.DYNAMIC_CONSTRUCTION | Mathematik > Jahrgangsstufe 8 > Figuren konstruieren, die beim Ziehen richtig bleiben |
+| Formeln mit Zellbezügen aufstellen (canonical_math_sek1_j8_spreadsheet_formulas_with_cell_references) | J8 | Data | CANONICAL.MATH.SEK1.J8.TOOLS.SPREADSHEET_FORMULAS | Mathematik > Jahrgangsstufe 8 > Formeln mit Zellbezügen aufstellen |
+| Zufallsfragen mit einer Simulation entscheiden (canonical_math_sek1_j8_settle_chance_questions_by_simulation) | GLOBAL | Probability | CANONICAL.MATH.SEK1.J8.SIMULATION.SETTLE_QUESTION | Mathematik > Jahrgangsstufe 8 > Zufallsfragen mit einer Simulation entscheiden |
+| Gleichungen mit digitalen Werkzeugen lösen und prüfen (canonical_math_sek1_j9_solve_equations_with_digital_tools) | GLOBAL | Algebra | CANONICAL.MATH.SEK1.J9.TOOLS.DIGITAL_EQUATIONS | Mathematik > Jahrgangsstufe 9 > Gleichungen mit digitalen Werkzeugen lösen und prüfen |
+| Lösungswege für Gleichungen vergleichen und auswählen (canonical_math_sek1_j9_compare_and_choose_solution_methods) | GLOBAL | Algebra | CANONICAL.MATH.SEK1.J9.TOOLS.CHOOSE_METHOD | Mathematik > Jahrgangsstufe 9 > Lösungswege für Gleichungen vergleichen und auswählen |
 | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten (canonical_math_sek1_j9_read_quadratic_axes_and_signs) | J9 | Analysis | CANONICAL.MATH.SEK1.J9.2A2A | Mathematik > Jahrgangsstufe 9 > Quadratische Funktionen beschreiben und anwenden > Quadratische Funktionen und Gleichungen grundlegend untersuchen > Quadratische Funktionen in Darstellungen deuten > Quadratische Funktionen in Graphen, Darstellungen und Parametern deuten > Eigenschaften quadratischer Funktionen aus Graphen ablesen > Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten |
 | Statistische Erhebungen exemplarisch planen und dokumentieren | Q3 | Stochastics | CANONICAL.MATH.SEK2.STATISTICS.SURVEYS.PLAN_AND_DOCUMENT | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Statistik und weitere Wahrscheinlichkeitsverteilungen > Q3.5 Statistik: Datenanalyse und Modellvergleich > Zufallsexperimente statistisch auswerten > Statistische Erhebungen planen, auswerten und kritisch beurteilen > Statistische Erhebungen planen und Daten aufbereiten > Statistische Erhebungen exemplarisch planen und dokumentieren |
 | Einen unbekannten Anteil aus einer Stichprobe schätzen (canonical_math_estimate_population_proportion) | Q3 | Stochastics | CANONICAL.MATH.SEK2.STATISTICS.ESTIMATE_PROPORTION | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Stichprobenkennwerte, Bernoulli-Modelle und Binomialverteilungen > Einen unbekannten Anteil aus einer Stichprobe schätzen |
@@ -300,5 +312,5 @@ Weitere 218 Eintraege stehen in der JSON-Begleitdatei.
 
 - Landscape: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 - Runtime index: `app/public/data/goal-source-rationales-math-public.json`
-- Runtime index generated: 2026-12-26T19:07:49.490Z
+- Runtime index generated: 2026-12-27T00:58:05.708Z
 
