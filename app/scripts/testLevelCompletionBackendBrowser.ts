@@ -20,13 +20,10 @@ const learner = process.env.SKILLPILOT_COMPLETION_BROWSER_LEARNER ?? ''
 assert.match(learner, /^completion-browser-[a-f0-9-]{36}$/u)
 const profileId = 'automatic:personal-curriculum'
 const rootId = 'a0e13c56-c25f-4742-9272-3a1a603ee52e'
-const examId = 'e98672c6-871a-5d0b-889c-5afc51040f0d'
-// The learner's focus: "Definition des Skalarprodukts mithilfe orthogonaler Projektionen veranschaulichen". Three exams
-// of the scope demand it: examId and, in result mode, the two exams the parent stores as earlier results.
-const focusPreparationId = '3016ec37-1c2e-47db-83f5-e767923bc97e'
-const earlierExamIds = ['be48054d-48f7-54c0-8248-d0a462ad6dc9', 'e3c70a12-7886-51f7-8bcd-ed54865415d6']
-// "Orthogonale Projektionen als erste lineare Abbildungsintuition deuten": only the second earlier exam demands it.
-const projectionIntuitionId = 'ed5d869b-af4e-4b80-b34d-a2338e16ce34'
+// "Abstand windschiefer Geraden bestimmen" is the only obligation of the scope that demands the learner's focus,
+// "Gerade-Gerade-Abstände im Raum bestimmen".
+const examId = '60dbe2ed-55fb-5352-8829-1ea23fbee024'
+const focusPreparationId = '509ae03b-96b1-4bb1-b015-b83d14569dae'
 const learnerPath = `/api/ui/learners/${learner}`
 const state = async () => {
   const response = await fetch(new URL(`${learnerPath}/state`, backend), { redirect: 'error' })
@@ -49,21 +46,12 @@ const exam = initial.levelCompletion.assessments.find((entry: { goalId: string }
 assert.ok(exam?.startAvailable, 'the intended authored assessment must be directly available')
 const examTitle: string = exam.title.de
 const resultMode = process.env.SKILLPILOT_COMPLETION_BROWSER_RESULT === 'true'
-if (resultMode) {
-  for (const earlierId of earlierExamIds) {
-    assert.equal(initial.levelCompletion.assessments.find((entry: { goalId: string }) => entry.goalId === earlierId)?.mastered, true,
-      'the parent stored the two earlier exam results')
-  }
-  assert.deepEqual(initial.levelCompletion.waivedTargetGoalIds, [projectionIntuitionId],
-    'the earlier results alone leave exactly the goal only they demanded without demand')
-} else {
-  // Product Owner, 3 December 2026: a regular target no exam and no deck covers must be passed itself, so before any
-  // result no target of the real scope is without demand (before, uncovered regular targets were waived from the start).
-  assert.equal(initial.levelCompletion.waivedTargetCount, 0, 'no target of the real scope is without demand before any result')
-  assert.deepEqual(initial.levelCompletion.waivedTargetGoalIds, [])
-  assert.deepEqual(initial.levelCompletion.waiverDetails, [])
-  assert.equal(initial.levelCompletion.pendingTargetCount, initial.levelCompletion.targetCount)
-}
+// Product Owner, 3 December 2026: a regular target no exam and no deck covers must be passed itself, so before any
+// result no target of the real scope is without demand (before, uncovered regular targets were waived from the start).
+assert.equal(initial.levelCompletion.waivedTargetCount, 0, 'no target of the real scope is without demand before any result')
+assert.deepEqual(initial.levelCompletion.waivedTargetGoalIds, [])
+assert.deepEqual(initial.levelCompletion.waiverDetails, [])
+assert.equal(initial.levelCompletion.pendingTargetCount, initial.levelCompletion.targetCount)
 const title: string = option.title.de
 const masteryText = (completion: { masteredTargetCount: number; targetCount: number }) =>
   `${completion.masteredTargetCount} von ${completion.targetCount} Lernzielen direkt geschafft.`
@@ -317,12 +305,11 @@ try {
     const passedExam = await findExamRow(reloadedCard)
     await passedExam.getByText('Geschafft', { exact: true }).waitFor()
     assert.equal(await passedExam.getByRole('link', { name: 'Prüfung direkt versuchen', exact: true }).count(), 0)
-    // Explain an actually implicit goal: the confirmed result removed the last demand on the focus preparation (the two
-    // earlier exams are passed); before it, the exam still demanded it.
-    assert.deepEqual(running.levelCompletion.waivedTargetGoalIds, [projectionIntuitionId],
+    // Explain an actually implicit goal: the confirmed result removed the only demand on the focus preparation.
+    assert.deepEqual(running.levelCompletion.waivedTargetGoalIds, [],
       'before the confirmed result the exam still demands the focus preparation')
-    assert.deepEqual([...beforeLeaving.levelCompletion.waivedTargetGoalIds].sort(), [focusPreparationId, projectionIntuitionId].sort(),
-      'the confirmed result leaves exactly the focus preparation without demand in addition')
+    assert.deepEqual(beforeLeaving.levelCompletion.waivedTargetGoalIds, [focusPreparationId],
+      'the confirmed result leaves exactly the focus preparation without demand')
     const waived = beforeLeaving.levelCompletion.waiverDetails.find((detail: { goalId: string }) => detail.goalId === focusPreparationId)
     assert.ok(waived, 'the real canonical scope must expose a generic explanation for an actual implicit goal')
     assert.equal(waived.ruleId, 'no_remaining_demand')
