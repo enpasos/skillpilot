@@ -35,7 +35,7 @@ and #671 (Physics). Read the issue of your subject completely, then its working 
 [Chemistry](docs/dev/m9-chemie.md), [Biology](docs/dev/m9-biologie.md),
 [Mathematics and Physics](docs/dev/m9-mathematik-physik.md).
 
-**Finished as whole courses:** Chemistry (26 December 2026). A change of a title, question, place, order or
+**Finished as whole courses:** Chemistry (27 December 2026). A change of a title, question, place, order or
 prerequisite there takes M8 and M9 back. Renew both readings and the run through the course before the merge, as
 the working plan of the subject says.
 

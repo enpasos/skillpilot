@@ -78,7 +78,7 @@ ten more followed for requirements of the KMK standards the course did not teach
 of the standards of 2020 and 2024 names its goals in
 `scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. Each of the three
 courses ends with a complete paper (`papers` in the course file), checked as a whole for every permitted selection, and the
-transitions between its grades or half-years are played in chat. Since 26 December 2026 all three courses have M8 and M9 as a whole: the older
+transitions between its grades or half-years are played in chat. Since 27 December 2026 all three courses have M8 and M9 as a whole: the older
 tasks and nine folders left the views without a Land, both readings of map and course are confirmed, and a free run completes
 each course with and without AutoPilot. `courseFloors` in `curriculum-maturity-floor-policy.json` holds the M8, so a change of a
 title, question, place, order or prerequisite needs both readings and the run again before the merge. A Land requires such a goal
