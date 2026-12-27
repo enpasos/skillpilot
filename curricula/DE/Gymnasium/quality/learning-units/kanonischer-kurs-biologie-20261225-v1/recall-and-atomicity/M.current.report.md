@@ -22,8 +22,8 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 
 | Metric | Value |
 | --- | --- |
-| ordinary atomic goals reviewed | 410 |
-| goals without memory need | 400 |
+| ordinary atomic goals reviewed | 450 |
+| goals without memory need | 440 |
 | goals with intentional memory support | 10 |
 | goals needing developer review | 0 |
 | primary cards in scope | 27 |
@@ -39,15 +39,15 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 
 | Scope | View | Visible goals | Visible memory goals | Checked memory-required goals | Missing visible memory goals |
 | --- | --- | --- | --- | --- | --- |
-| Biologie Gymnasium GK (DE) | `curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-biology-gk.view.json` | 423 | 3 | 9 | 0 |
-| Biologie Gymnasium SekI (DE) | `curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-seki-biology.view.json` | 223 | 3 | 7 | 0 |
+| Biologie Gymnasium GK (DE) | `curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-biology-gk.view.json` | 483 | 3 | 9 | 0 |
+| Biologie Gymnasium SekI (DE) | `curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-seki-biology.view.json` | 280 | 3 | 7 | 0 |
 | de-mv-gym-seki-biology.view.json | `curricula/DE/Gymnasium/composition-views/biologie/de-mv-gym-seki-biology.view.json` | 71 | 1 | 4 | 0 |
 | de-sn-gym-seki-biology.view.json | `curricula/DE/Gymnasium/composition-views/biologie/de-sn-gym-seki-biology.view.json` | 169 | 2 | 7 | 0 |
 | de-th-gym-seki-biology.view.json | `curricula/DE/Gymnasium/composition-views/biologie/de-th-gym-seki-biology.view.json` | 121 | 1 | 4 | 0 |
 | de-st-gym-seki-biology.view.json | `curricula/DE/Gymnasium/composition-views/biologie/de-st-gym-seki-biology.view.json` | 128 | 2 | 5 | 0 |
-| de-st-gym-sekii-biology-gk.view.json | `curricula/DE/Gymnasium/composition-views/biologie/de-st-gym-sekii-biology-gk.view.json` | 203 | 1 | 2 | 0 |
+| de-st-gym-sekii-biology-gk.view.json | `curricula/DE/Gymnasium/composition-views/biologie/de-st-gym-sekii-biology-gk.view.json` | 205 | 1 | 2 | 0 |
 | de-st-gym-sekii-biology-lk.view.json | `curricula/DE/Gymnasium/composition-views/biologie/de-st-gym-sekii-biology-lk.view.json` | 288 | 1 | 3 | 0 |
-| Biologie Gymnasium LK (DE) | `curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-biology-lk.view.json` | 602 | 3 | 10 | 0 |
+| Biologie Gymnasium LK (DE) | `curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-biology-lk.view.json` | 659 | 3 | 10 | 0 |
 
 ## Memory-Required Goals
 
