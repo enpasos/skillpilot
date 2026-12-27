@@ -1,0 +1,910 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "6-7",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "seki",
+ "contentSha256": "sha256:4c59b7bfe3d5754bac2c463aae85c09132a7dc9985b5a7447977982a9d753fd1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 10 the backend offered e0d04e58-1591-5230-bfa6-5c685b56d25b with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "from": "6",
+ "to": "7",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c741fb39fe07b623e167f95910731ede6fe826",
+  "backendBuild": "26918b2a7f32d3b954ac8f2a1d7971c67160fbd2",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4c59b7bfe3d5754bac2c463aae85c09132a7dc9985b5a7447977982a9d753fd1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 88,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+   "chosenBy": "backend",
+   "startedInTurn": 5
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+   "title": "Mikroskop sachgerecht nutzen",
+   "turn": 6,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+     "title": "Bau der Pflanzenzelle beschreiben",
+     "savedInTurn": 12
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+     "title": "Bau der Pflanzenzelle beschreiben",
+     "savedInTurn": 12
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+   "title": "Herz und Lunge beim Treppensteigen",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ecbec47af8e697e50559d910642b07af4a4df25028a2a92e36e43791d6a240d2",
+    "rubricRevision": "sha256:beafaeefabee45d6330f66f621bbe716217d48f64fc61fa782f3091b71708332",
+    "fingerprint": "sha256:7ad6aaa73c160f1bc0c332ec779f839faba4878cf20ebc50f3a02c2ba6494e29",
+    "passedAt": "2026-12-26T20:10:05.000576Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+    "toTitle": "Mikroskop sachgerecht nutzen",
+    "to": {
+     "block": "onion-skin-under-the-microscope",
+     "unitId": "e9e41ffd-8f30-52e3-9844-790b27a99289"
+    },
+    "turn": 6,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:08:10.195Z",
+   "endedAt": "2026-12-26T20:11:24.444Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "acf0a1ce-bb13-53af-873a-5429400f9ce6": "Im Drachenboot",
+  "1a7d8063-5b3b-55fd-b8ea-8701d876888e": "Heimische Laubbäume: Namen und Merkmale merken",
+  "b00dd3d9-8589-584c-a8cf-12efb4856dfe": "Wirbeltiergruppen: Merkmale merken",
+  "91df35c7-e384-50d6-bb3a-37e74a6086f1": "Mikroskop sachgerecht nutzen",
+  "e0d04e58-1591-5230-bfa6-5c685b56d25b": "Bau der Pflanzenzelle beschreiben",
+  "b1dff57f-329e-5264-b2b9-2db71a0b2172": "Pflanzen- und Tierzellen vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.566,
+  "learnerUsd": 0.0981,
+  "totalUsd": 0.6641
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/biologie-seki-6-7/autopilot/walk-autopilot-transcript-13.json",
+  "finalSha256": "sha256:6b2cd9f38a895b1e5af89a8fd49a0a52cd23973132f585ecfa4c447d38839ead",
+  "sha256": "sha256:e2be71a379ba4f41e0e831eed81e67ee2bab24d8cc81bd409524d1c3c4cde8a4",
+  "bytes": 47619,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T20:08:10.195Z",
+ "finishedAt": "2026-12-26T20:11:24.444Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Heimische Laubbäume: Namen und Merkmale merken\n\nEs gehört zum Abschnitt „Laubbäume an Blättern erkennen“ (Klasse 5). Hier geht es darum, die Namen und Merkmale sicher aus dem Gedächtnis abzurufen. Wie möchtest du weitermachen?\n\n1. **Mit Lerncoach prüfen:** Ich frage dich ohne Hilfestellung ab, und du antwortest aus dem Kopf. Das würde ich dir empfehlen, weil gerade keine Karteikarten fällig sind.\n2. **Karteikarten lernen:** Du übst Karte für Karte direkt hier im Chat.\n\nSchreib einfach **„prüfen“** oder **„Karteikarten“**."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b00dd3d9-8589-584c-a8cf-12efb4856dfe"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann prüfen wir. Beantworte alle vier Karten ohne Nachschlagen und schick mir die Antworten zusammen. „Weiß ich nicht“ ist auch erlaubt.\n\nWelche Baumart aus unserer Vierergruppe passt jeweils?\n\n1. Meist ovale Blätter mit leicht welligem Rand, glatte graue Rinde und lange spitze Knospen.\n2. Gelappte Blätter mit sehr kurzem Blattstiel und Eicheln.\n3. Dreieckige bis rautenförmige, doppelt gesägte Blätter. Weiße, sich ablösende Rinde, bei älteren Bäumen unten dunkel und rissig.\n4. Gegenständige, meist fünflappige Blätter mit grob gezähnten Lappen. Früchte mit zwei Flügeln."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/verified-recall.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_verified_recall",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 7
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Rotbuche\n2. Eiche (Stieleiche oder Traubeneiche, die Traubeneiche hat den kurzen Blattstiel)\n3. Birke (Hängebirke)\n4. Bergahorn (oder Spitzahorn, bei Früchten mit zwei Flügeln bin ich mir nicht ganz sicher, welcher von beiden es ist)",
+   "coach": [
+    "**Ergebnis: 2 von 4 Karten sicher**\n\n1. **Rotbuche: ✅ richtig.**\n\n2. **Eiche: ❌ noch nicht.** Gesucht war die **Stieleiche**. Du hast die beiden Eichen beim Blattstiel vertauscht:\n   - **Stieleiche:** Das Blatt hat einen sehr kurzen Stiel, die Eicheln hängen an langen Stielen.\n   - **Traubeneiche:** Das Blatt hat einen deutlich längeren Stiel, die Eicheln sitzen fast ungestielt in Büscheln.\n   - **Merkhilfe:** Bei der *Stiel*eiche haben die *Eicheln* den Stiel, nicht die Blätter.\n\n3. **Hängebirke: ✅ richtig.**\n\n4. **Bergahorn: ❌ noch nicht sicher.** Bergahorn stimmt, aber du hast den Spitzahorn als zweite Möglichkeit offengelassen, deshalb werte ich die Karte nicht. Zwei Flügelfrüchte haben beide, unterscheiden kannst du sie so:\n   - **Bergahorn:** Die Blattlappen sind grob gezähnt, die Einschnitte dazwischen spitz. Er ist auch der einzige Ahorn in unserer Vierergruppe.\n   - **Spitzahorn:** Die Lappen laufen in feine, lange Spitzen aus, die Buchten dazwischen sind rund.\n\nHast du noch Fragen dazu? Oder soll ich diese Runde so abschließen und speichern, und wir machen weiter?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_verified_recall_answers",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gespeichert: 2 von 4 Baumkarten sind geprüft. Eiche und Ahorn bleiben offen und können ab dem 27.12. um 0 Uhr (deutscher Zeit) wieder geprüft werden.\n\nDein aktives Lernziel: Wirbeltiergruppen: Merkmale merken\n\nWir machen wieder eine Abfrage ohne Hilfe. Schick mir alle sechs Antworten zusammen, Stichworte reichen:\n\n1. Welche Gemeinsamkeiten besitzen die typischen Vertreter der fünf Wirbeltiergruppen?\n2. Welche wichtigen Merkmale kennzeichnen Säugetiere?\n3. Welches Körpermerkmal kennzeichnet Vögel?\n4. Welche Merkmale kennzeichnen Reptilien in der klassischen Schulgruppierung ohne Vögel?\n5. Welches wichtige Hautmerkmal kennzeichnet Amphibien?\n6. Welche Merkmale kennzeichnen die typischen Fische der Schulbeispiele?\n\nWenn du lieber erst mit Karteikarten üben oder pausieren möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "language": "de",
+      "expectedStateVersion": 7,
+      "results": [
+       {
+        "cardId": "biology_native_tree_species_beech",
+        "passed": true
+       },
+       {
+        "cardId": "biology_native_tree_species_oak",
+        "passed": false
+       },
+       {
+        "cardId": "biology_native_tree_species_birch",
+        "passed": true
+       },
+       {
+        "cardId": "biology_native_tree_species_maple",
+        "passed": false
+       }
+      ]
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 8
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "acf0a1ce-bb13-53af-873a-5429400f9ce6"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_verified_recall",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Gemeinsamkeiten: Alle haben eine Wirbelsäule mit Innenskelett aus Knochen oder Knorpel, einen Schädel mit Gehirn, ein geschlossenes Blutkreislaufsystem mit Herz und sind zweiseitig symmetrisch gebaut (Kopf, Rumpf, meist zwei Paar Gliedmaßen).\n\n2. Säugetiere: Fell/Haare, gleichwarm, Jungtiere werden lebend geboren und mit Milch aus Milchdrüsen gesäugt, Lungenatmung.\n\n3. Vögel: Federn (außerdem Flügel, Schnabel, Eier mit Kalkschale).\n\n4. Reptilien: Trockene Haut mit Hornschuppen, wechselwarm, Lungenatmung, legen Eier mit lederartiger Schale an Land.\n\n5. Amphibien: Feuchte, nackte Haut ohne Schuppen, die Drüsen hat und bei der Atmung hilft (Hautatmung).\n\n6. Fische: Schuppen auf der Haut, Flossen, Kiemenatmung, wechselwarm, Stromlinienform, legen meist Eier (Laich) im Wasser.",
+   "coach": [
+    "**Stark, alle sechs Karten sitzen. ✅**\n\n1. **Gemeinsamkeiten: ✅** Wirbelsäule und Innenskelett aus Knochen oder Knorpel sind der Kern.\n2. **Säugetiere: ✅** Haare und Milch sind die entscheidenden Merkmale. Eine Korrektur: Nicht alle Säugetiere bringen lebende Junge zur Welt. Schnabeltier und Ameisenigel legen Eier, säugen ihre Jungen aber trotzdem mit Milch.\n3. **Vögel: ✅** Federn sind das Kennzeichen.\n4. **Reptilien: ✅** Trockene Haut mit Hornschuppen und Lungenatmung.\n5. **Amphibien: ✅** Feuchte, nackte Haut, über die sie auch atmen können.\n6. **Fische: ✅** Kiemen und Flossen sind die zentralen Merkmale. Schuppen sind typisch, aber nicht jeder Fisch hat welche.\n\nHast du noch Fragen dazu? Oder soll ich die Runde abschließen und speichern, und wir machen weiter?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_verified_recall_answers",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gespeichert: **„Wirbeltiergruppen: Merkmale merken“ ist gemeistert.** 🎉\n\nDein aktives Lernziel: Im Drachenboot\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Hinweise und Rückmeldung bekommst du erst danach.\n\n---\n\n### A · Auf dem See\n\nIn dieser erfundenen Geschichte trainieren Kim und Jo im Drachenboot. Beim Paddeln arbeiten Kims Armmuskeln kräftig.\n\nKim legt den Weg des Blutes mit Schnüren nach. Blau steht für Blut mit wenig Sauerstoff, Rot für Blut mit viel Sauerstoff. Beschreibe den Weg der Schnüre in Worten, vom Armmuskel bis zurück zum selben Muskel. Welche Herzhälfte pumpt das Blut jeweils weiter? Wo und warum wechselt die Farbe? Erkläre an der Lunge, wie beim Atmen Sauerstoff ins Blut und Kohlenstoffdioxid in die Ausatemluft gelangt.\n\nAn einem Paddelgerät macht Kim vor und nach einigen Monaten Training denselben Test. Das Gerät ist gleich eingestellt. Kim paddelt beide Male gleich schnell und gleich kräftig. Die Beispieldaten gelten jeweils für zwei Minuten.\n\n| Zeitpunkt | Herzschläge | Blutmenge, die das Herz in den Körper pumpt |\n| --- | --- | --- |\n| vor Beginn des Trainings | 260 | 15 600 ml |\n| danach | 240 | 15 600 ml |\n\nWie hat sich die Blutmenge pro Herzschlag im Durchschnitt verändert? Begründe mit der Tabelle, warum das zu regelmäßigem Ausdauertraining passt. Rechne beide Mengen pro Schlag aus.\n\nEin Kind klopft leicht auf eine Trommel und gibt so den Takt vor. Das strengt kaum an. Alle anderen paddeln kräftig. Jo bietet an, bei jeder Fahrt zu trommeln. Kim schlägt vor, dass Jo und Kim nach jeder Runde am Steg die Rollen tauschen.\n\nVersetz dich in Kims Lage. Ihr wollt beide eure Ausdauer verbessern. Würdest du mit Jo tauschen? Wäge bei deiner Entscheidung ab, was der Wechsel für euer Ausdauertraining bedeutet. Wann könntest du dich beim Wechsel etwas erholen?\n\n### B · Im selben Takt\n\nBei einer Fahrt trommelt ein anderes Kind. Kim und Jo paddeln im selben Takt. Kim kann dabei noch ganze Sätze sprechen. Jo muss schon nach wenigen Wörtern Luft holen.\n\n„Wir machen gleich viele Paddelschläge in der Minute“, sagt Kim. „Also ist es für uns beide gleich anstrengend. Wir können die ganze Fahrt so weiterpaddeln.“\n\nWas stimmt an Kims Aussage? Entscheide, welchen Takt du für die lange Fahrt vorschlägst. Begründe deine Entscheidung damit, was du an der Atmung der beiden erkennst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "language": "de",
+      "expectedStateVersion": 8,
+      "results": [
+       {
+        "cardId": "biology_vertebrate_groups_shared",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_mammals",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_birds",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_reptiles",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_amphibians",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_fishes",
+        "passed": true
+       }
+      ]
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "91df35c7-e384-50d6-bb3a-37e74a6086f1"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Weg des Blutes (Schnüre):**\n1. Im Armmuskel gibt das Blut in den Kapillaren Sauerstoff an die Muskelzellen ab und nimmt Kohlenstoffdioxid auf. Hier wechselt die Farbe von rot zu blau.\n2. Blaue Schnur: Das Blut fließt durch Venen zur oberen Hohlvene, dann zum rechten Vorhof und in die rechte Herzkammer.\n3. Die rechte Herzhälfte (rechte Kammer) pumpt das Blut durch die Lungenarterie zur Lunge.\n4. In den Lungenkapillaren nimmt das Blut Sauerstoff auf und gibt Kohlenstoffdioxid ab. Hier wechselt die Farbe von blau zu rot.\n5. Rote Schnur: Das Blut fließt durch die Lungenvenen zum linken Vorhof und in die linke Herzkammer.\n6. Die linke Herzhälfte (linke Kammer) pumpt das Blut durch die Aorta und die Arterien zurück zum Armmuskel. Damit ist der Kreis geschlossen.\n\nDer Farbwechsel passiert also an zwei Stellen: in der Lunge (blau zu rot, weil das Blut Sauerstoff aufnimmt) und im Muskel (rot zu blau, weil das Blut Sauerstoff abgibt).\n\n**Gasaustausch in der Lunge:**\nBeim Einatmen gelangt die Luft bis in die Lungenbläschen. Ihre Wand ist sehr dünn und von vielen Kapillaren umgeben. In der Einatemluft ist viel Sauerstoff, im ankommenden Blut wenig. Der Sauerstoff geht deshalb durch die dünne Wand ins Blut über (Diffusion) und wird dort an die roten Blutkörperchen gebunden. Im Blut ist viel Kohlenstoffdioxid, in der Luft der Lungenbläschen wenig. Das Kohlenstoffdioxid geht also vom Blut in die Lungenbläschen und wird mit der Ausatemluft abgegeben.\n\n**Tabelle (Rechenweg):**\n- Vor dem Training: 15 600 ml : 260 Schläge = 60 ml pro Schlag.\n- Danach: 15 600 ml : 240 Schläge = 65 ml pro Schlag.\n- Probe: 60 · 260 = 15 600 und 65 · 240 = 15 600. Das stimmt.\n\nDie Blutmenge pro Herzschlag ist im Durchschnitt um 5 ml gestiegen (etwa 8 %). Bei gleicher Leistung pumpt das Herz also die gleiche Blutmenge mit weniger Schlägen (240 statt 260). Das passt zu regelmäßigem Ausdauertraining: Der Herzmuskel wird kräftiger, und das Herz arbeitet sparsamer. Es muss in Ruhe und bei Belastung weniger oft schlagen.\n\n**Tauschen mit Jo?**\nJa, ich würde tauschen. Das Trommeln strengt kaum an. Wer immer trommelt, bekommt keinen Trainingsreiz, und Jo würde seine Ausdauer nicht verbessern. Beim Tausch paddelt jeder nur etwa die Hälfte der Zeit kräftig. Dafür trainieren beide, und der Trainingsreiz bleibt über die ganze Fahrt erhalten. Ausdauer entsteht durch regelmäßige, nicht zu extreme Belastung, und das ist auch bei kürzeren Paddelphasen möglich.\n\nErholen kann ich mich in der Trommelphase. Dann sinkt der Puls etwas, und die Atmung beruhigt sich. Es ist eine aktive Erholung, weil ich nicht völlig stillsitze.\n\n**Teil B**\n\n**Was stimmt an Kims Aussage?**\nRichtig ist, dass beide gleich viele Paddelschläge machen, die äußere Arbeit also ungefähr gleich ist. Falsch ist der Schluss, dass es deshalb für beide gleich anstrengend ist. Die Anstrengung hängt auch davon ab, wie trainiert jemand ist. Das erkenne ich an der Atmung. Kim kann noch ganze Sätze sprechen. Das Herz-Kreislauf-System kommt mit der Belastung also gut zurecht, und Kim kann sie lange durchhalten. Jo muss nach wenigen Wörtern Luft holen. Jo atmet schnell und tief, und Jos Herz schlägt vermutlich schon sehr schnell, um genug Sauerstoff zu den Muskeln zu bringen. Für Jo ist der Takt also zu hoch.\n\n**Mein Vorschlag:**\nFür die lange Fahrt wähle ich einen etwas langsameren Takt, bei dem auch Jo noch ganze Sätze sprechen kann (Sprechtest). Die Fahrt muss sich nach dem schwächeren Paddler richten. Sonst ist Jo bald erschöpft, das Boot wird langsamer, und das Training bringt weniger. Kim kann trotzdem profitieren, indem Kim etwas kräftiger zieht. Mit der Zeit kann Jo den Takt dann langsam steigern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** 🎉 „Im Drachenboot“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 · Blutkreislauf und Gasaustausch | 3 / 3 | Beide Herzhälften richtig, Farbwechsel in Lunge und Muskel begründet, Diffusion sauber erklärt. |\n| A2 · Tabelle | 3 / 3 | 60 ml und 65 ml pro Schlag berechnet und als mögliche Trainingswirkung gedeutet. |\n| A3 · Rollentausch | 3 / 3 | Für beide abgewogen und das Trommeln als Erholung genannt. |\n| B · Takt | 3 / 3 | Den richtigen Teil von Kims Aussage erkannt und den langsameren Takt mit Jos Atmung begründet. |\n\n**Zwei Feinheiten, ohne Punktabzug:**\n- Gleich viele Paddelschläge heißen nicht automatisch gleiche Arbeit. Es kommt auch darauf an, wie kräftig jemand durchzieht.\n- Die Tabelle zeigt nur den Test unter Belastung. Dass Kims Herz auch in Ruhe seltener schlägt, lässt sich daraus allein nicht ablesen.\n\n**Zur Musterlösung:** Sie argumentiert wie du. Beim Tausch benennt sie den Preis noch direkter: Kim gibt einen Teil der eigenen Paddelzeit ab, damit Jo auch trainieren kann.\n\nAls Nächstes käme **„Mikroskop sachgerecht nutzen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "language": "de",
+      "goalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "acf0a1ce-bb13-53af-873a-5429400f9ce6",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 21.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mikroskop sachgerecht nutzen\n\nDie Leitfrage dazu: **Zwischen zwei dicken Zwiebelschuppen löst sich ein durchsichtiges Häutchen. Wie bekommst du es unter dem Mikroskop scharf ins Bild?**\n\nGut zu wissen: Hier im Chat können wir die Schritte und das Warum dahinter erarbeiten. Ob du ein Präparat herstellen und das Mikroskop bedienen kannst, zeigt sich aber erst am Gerät. Hast du zu Hause oder in der Schule Zugang zu einem Mikroskop?\n\nUnd wie würdest du vorgehen, vom Häutchen bis zum scharfen Bild? Beschreib einfach deine erste Idee. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "language": "de",
+      "goalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Mikroskop habe ich nur in der Schule, zu Hause nicht. Meine erste Idee: Ich lege das Häutchen mit einer Pinzette auf einen Objektträger, gebe einen Tropfen Wasser darauf und lege vorsichtig ein Deckglas schräg darüber, damit keine Luftblasen entstehen. Dann stelle ich die kleinste Vergrößerung ein, schaue von der Seite, wie weit ich das Objektiv herunterfahre, und drehe beim Blick ins Okular am Grobtrieb, bis das Bild halbwegs scharf ist. Danach stelle ich mit dem Feintrieb scharf.",
+   "coach": [
+    "Das ist schon ein sehr guter Ablauf. Objektträger, Wasser, schräg aufgelegtes Deckglas, kleinste Vergrößerung, Blick von der Seite und am Ende der Feintrieb: alles richtig.\n\n**Ein Punkt ist wichtig:** Während du ins Okular schaust, drehst du den Grobtrieb nur so, dass der Abstand zwischen Objektiv und Präparat **größer** wird. Also erst mit Blick von der Seite nah heranfahren, ohne das Glas zu berühren, und dann beim Durchschauen wieder wegfahren. Andersherum siehst du nicht, wie nah das Objektiv schon ist, und es kann das Deckglas zerdrücken oder selbst beschädigt werden.\n\nBeim Häutchen hilft es außerdem, es glatt auszubreiten, denn in Falten liegen die Zellen übereinander.\n\n**Jetzt du:** Bei kleiner Vergrößerung siehst du am linken Bildrand eine Stelle mit besonders schön erkennbaren Zellen. Du willst sie stärker vergrößert anschauen. Was machst du Schritt für Schritt, und warum in dieser Reihenfolge?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Schritte, wenn ich die Stelle am linken Bildrand stärker vergrößern will:\n\n1. Zuerst schiebe ich das Präparat mit dem Objekttisch so, dass die schöne Stelle genau in der Bildmitte liegt. Bei stärkerer Vergrößerung wird das Sichtfeld kleiner, und die Stelle würde sonst aus dem Bild wandern.\n2. Ich stelle bei der kleinen Vergrößerung noch einmal mit dem Feintrieb so scharf wie möglich. Dann ist die Stelle auch beim Wechsel schon fast scharf.\n3. Dann drehe ich den Revolver vorsichtig auf das nächstgrößere Objektiv. Dabei schaue ich nicht ins Okular, sondern von der Seite, damit das längere Objektiv nicht auf das Deckglas stößt.\n4. Jetzt schaue ich wieder durchs Okular und stelle nur mit dem Feintrieb scharf. Den Grobtrieb benutze ich bei den großen Objektiven nicht mehr, weil der Abstand so klein ist, dass man das Deckglas leicht berührt.\n5. Wenn das Bild zu dunkel ist, passe ich mit der Blende oder dem Licht die Helligkeit an.\n\nDas Warum der Reihenfolge: erst zentrieren und scharfstellen, dann wechseln, weil bei größerer Vergrößerung das Sichtfeld kleiner und der Abstand zum Präparat geringer wird. Beim Feintrieb dort sind Fehler leichter zu korrigieren und gefährden das Präparat nicht.\n\nHabe ich dabei etwas übersehen?",
+   "coach": [
+    "Deine Reihenfolge stimmt, und du hast sie gut begründet: erst zentrieren und scharfstellen, dann das Objektiv wechseln und nur noch am Feintrieb nachstellen.\n\n**Eine Sache kommt beim Zentrieren dazu:** Das Mikroskop zeigt das Bild meist seitenverkehrt und auf dem Kopf. Die Stelle am **linken** Bildrand holst du deshalb in die Mitte, indem du das Präparat **nach links** schiebst. Im Bild wandert sie dann nach rechts. Am Gerät merkst du das sofort: Schieb ein kleines Stück und beobachte, wohin sich das Bild bewegt.\n\n**Wie es weitergeht:** Die Theorie sitzt gut. Gespeichert habe ich das Lernziel aber noch nicht, weil dazu auch die Arbeit am Gerät gehört. Probier in der Schule Folgendes:\n\n1. Stell selbst ein Zwiebelhautpräparat her.\n2. Stell es bei kleiner und dann bei stärkerer Vergrößerung scharf.\n3. Notiere, was du siehst und wann du nachstellen musstest. Ein Foto vom Präparat oder durchs Okular hilft auch.\n\nBerichte mir danach davon. Bis dahin können wir bei einem anderen Thema weitermachen, zum Beispiel mit **„Bau der Pflanzenzelle beschreiben“**. Das passt gut zur Zwiebelhaut. Möchtest du das, oder lieber hier aufhören?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Das Mikroskop-Thema bleibt offen. Du kannst nach der Praxis in der Schule darauf zurückkommen.\n\nDein aktives Lernziel: Bau der Pflanzenzelle beschreiben\n\nHier ist eine Frage zum Einstieg: **Ein Salatblatt hängt schlaff über den Schüsselrand. Nach einer Weile im Wasser fühlt es sich wieder knackig an. Was hat sich im Blatt verändert?**\n\nSchreib mir deine erste Vermutung. Nenn dabei auch die Teile der Pflanzenzelle, die du schon kennst, und wofür sie deiner Meinung nach da sind. Es muss noch nicht vollständig sein. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91df35c7-e384-50d6-bb3a-37e74a6086f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0d04e58-1591-5230-bfa6-5c685b56d25b"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "language": "de",
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "redirect": true,
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91df35c7-e384-50d6-bb3a-37e74a6086f1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "language": "de",
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Im Blatt sind die Zellen wieder prall mit Wasser gefüllt. Die Vakuole nimmt Wasser auf und drückt den Zellinhalt gegen die Zellwand, deshalb wird das Blatt steif. Die Zellwand gibt der Zelle Form und Halt, die Zellmembran lässt Wasser durch, und in den Chloroplasten findet die Fotosynthese statt. Den Zellkern kenne ich auch, er steuert die Zelle.",
+   "coach": [
+    "Das ist eine starke erste Antwort. Du erklärst die Sache mit dem Salatblatt richtig: Die Vakuolen füllen sich, der Druck gegen die Zellwände steigt, und das Blatt wird wieder fest. Auch deine Aufgaben für Zellwand, Chloroplasten und Zellkern passen. Zur Zellmembran: Sie lässt Wasser durch, aber nicht jeden Stoff.\n\nWende das jetzt auf einen neuen Fall an:\n\n**Wo sitzt das Rot?**\nIn einer roten Rosenblüte untersuchst du eine Zelle aus einem Blütenblatt. Der rote Farbstoff ist in der Flüssigkeit der Vakuole gelöst. Diese Flüssigkeit heißt Zellsaft. Zwischen dem großen roten Raum und der dünnen Haut am Rand des Zellinhalts liegt eine schmale Schicht aus Zellplasma, einer zähflüssigen Masse. Darin baut die Zelle viele Stoffe auf und ab.\n\n1. Ordne Zellwand, Zellmembran, Zellplasma und Vakuole von außen nach innen. Welche Aufgabe hat jeder dieser Teile?\n2. In einem Modell verliert die Zelle Wasser. Die Menge an rotem Farbstoff bleibt gleich. Was ändert sich an der Größe des roten Raums und an der Farbe des Zellsafts? Begründe, warum der äußere Umriss dabei fast gleich bleiben kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Von außen nach innen:**\nZellwand → Zellmembran → Zellplasma → Vakuole\n\n- **Zellwand:** Sie ist fest und gibt der Zelle Form und Halt. Sie schützt die Zelle und hält dem Druck von innen stand.\n- **Zellmembran:** Sie liegt der Zellwand innen an. Sie ist die dünne Haut am Rand des Zellinhalts und bestimmt, welche Stoffe in die Zelle hinein- und aus ihr herauskommen. Wasser lässt sie leicht durch.\n- **Zellplasma:** Das ist die schmale, zähflüssige Schicht. Hier laufen viele Stoffwechselvorgänge ab, die Zelle baut dort Stoffe auf und ab.\n- **Vakuole:** Sie ist der große Raum innen und mit Zellsaft gefüllt. Dort ist hier der rote Farbstoff gelöst. Sie speichert Stoffe und Wasser und sorgt mit ihrem Druck für die Festigkeit der Zelle.\n\n**2. Wasserverlust im Modell:**\n- Die Vakuole gibt Wasser ab, also wird der rote Raum **kleiner**.\n- Die Menge an Farbstoff bleibt gleich, aber sie ist nun in weniger Wasser gelöst. Der Zellsaft wird **konzentrierter**, also **dunkler und intensiver rot**.\n- Der äußere Umriss kann fast gleich bleiben, weil die Zellwand fest ist. Sie hält ihre Form auch dann noch, wenn der Druck von innen sinkt. Nur Zellmembran und Zellplasma lösen sich bei starkem Wasserverlust von der Wand und ziehen sich zusammen. Zwischen Zellwand und Zellinhalt entsteht dann ein Zwischenraum. Das Blatt wird trotzdem schlaff, weil der Druck der Vakuole auf die Wand fehlt.\n\nHabe ich dabei etwas übersehen?",
+   "coach": [
+    "**Du hast nichts Wesentliches übersehen.** Reihenfolge und Aufgaben stimmen, der Zellsaft wird bei weniger Wasser dunkler, und du hast richtig zwischen dem festen Umriss und dem schrumpfenden Zellinhalt unterschieden. „Bau der Pflanzenzelle beschreiben“ ist damit gemeistert und gespeichert. 🎉\n\nEine Ergänzung: Dass sich der Zellinhalt von der Wand ablöst, heißt **Plasmolyse**. Man beobachtet sie zum Beispiel, wenn Zellen in Salzwasser liegen. Gut sichtbar wird das an roten Zwiebelzellen unter dem Mikroskop, vielleicht eine Idee für deine nächste Stunde in der Schule.\n\nZu dieser Einheit sind jetzt **4 Karteikarten fällig**. Danach käme „Pflanzen- und Tierzellen vergleichen“. Sollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Pflanzenzelle?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "language": "de",
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6
+   }
+  }
+ ]
+}

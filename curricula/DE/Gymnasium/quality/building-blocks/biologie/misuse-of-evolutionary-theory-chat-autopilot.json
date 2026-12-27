@@ -8,19 +8,18 @@
  "unitId": "08e960f5-ff81-5eb9-99f6-b53842aea9ac",
  "label": "misuse-of-evolutionary-theory",
  "title": "Missbrauch der Evolutionstheorie",
- "taskId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
- "contentSha256": "sha256:863e845c578522ef5488cf97983afb348c31585c6551e90d96cdd5cf234024bc",
+ "taskId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
+ "contentSha256": "sha256:88113bf1e2ed1496a2581457924f7edf167972c83a48a02688b7fee817ecfead",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
  "findings": [
-  "connector: turn 193: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
-  "turn 193: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the registered one.\""
+  "goalChoice: in turn 47 the backend offered 934d496d-eda4-5835-96d6-389885b93a51 with AutoPilot on but named no choice; the coach started it at the learner's request"
  ],
- "coachModel": "claude-sonnet-5-5",
+ "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
-  "coachModel": "claude-sonnet-5-5",
+  "coachModel": "claude-sonnet-5-6",
   "learnerModel": "claude-sonnet-5-5",
   "claudeCodeVersion": "2.1.358",
   "plugin": {
@@ -29,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
-  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendCommit": "99c741fb39fe07b623e167f95910731ede6fe826",
+  "backendBuild": "26918b2a7f32d3b954ac8f2a1d7971c67160fbd2",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -38,76 +37,48 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:1fdd54d0e25fa16d1bca2def2313686f8c7e03a48ffd792d8dd60209d08e8780"
+  "courseSha256": "sha256:267d145facb7d3c76c562d70f6f8c422a281abfd90d1c7b3ab5fab2d8aded042"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
-    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
    }
   }
  ],
  "walk": {
-  "selection": "frei",
-  "focus": "Erweiterungen ohne festes Halbjahr",
-  "blocks": 32,
+  "selection": "blocks-b01f13df",
+  "focus": "the selected building blocks",
+  "blocks": 4,
   "sequence": [
-   "temperature-and-enzyme-inhibition",
-   "when-rubisco-binds-oxygen",
-   "fat-reserves-during-hibernation",
-   "the-fruit-fly-as-a-model-for-development",
-   "how-leaves-form-at-the-shoot-tip",
-   "predicting-inheritance-in-peas",
-   "hardy-weinberg-and-inherited-risks",
-   "genes-environment-and-family-patterns",
-   "dna-in-bacterial-binary-fission",
-   "protein-synthesis-in-bacteria-and-viruses",
-   "coordinated-control-of-several-genes",
-   "how-rna-determines-protein-variants",
-   "feedback-in-gene-regulation",
-   "checking-variants-in-sequence-data",
-   "genetic-testing-before-and-during-pregnancy",
-   "stem-cells-in-research-and-medicine",
-   "public-decisions-on-genetic-engineering",
-   "where-is-the-boundary-between-species",
-   "species-boundaries-and-hybridisation",
-   "the-age-of-evolutionary-lineages",
-   "selection-pressure-from-offspring-counts",
-   "limits-on-the-evolution-of-body-shapes",
-   "how-humans-change-selection",
+   "environmental-factors-and-tolerance-curves",
+   "when-an-enzyme-is-inhibited",
    "misuse-of-evolutionary-theory",
-   "from-the-eye-and-ear-to-the-cerebral-cortex",
-   "how-the-body-modulates-pain",
-   "learning-in-models-and-experiments",
-   "predators-and-prey-in-a-computer-model",
-   "amphibians-in-pond-networks",
-   "persistent-pollutants-in-food-chains",
-   "when-a-kelp-forest-recovers",
-   "use-or-rewet-a-peatland"
+   "road-salt-in-soil-after-winter"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 271,
-  "conversations": 64,
+  "turns": 64,
+  "conversations": 8,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/biologie-frei/autopilot/walk-autopilot-transcript-271.json",
-   "finalSha256": "sha256:a4c0359da96262af937f5cfa355b0731b3e0f21a57665a610f9e3ac4a5b65e03",
-   "sha256": "sha256:960be1f59c1dc951bcbe31d0fd54d7f38cd403aaf6d62f93347f196ff098b588",
-   "bytes": 1083376,
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-b01f13df/autopilot/walk-autopilot-transcript-64.json",
+   "finalSha256": "sha256:bec731a7f740f5c5ce955789e0f9c89487b6ee67644f8f355a7053a7f1811f7b",
+   "sha256": "sha256:83280c0dca026a0b44801345be36c06d648d598f725e7724d930b467d97f609b",
+   "bytes": 237647,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 123,
+  "restoredResults": 28,
   "restoredOpenings": [
    "2d451684-6e53-565e-a987-f362da919d2c"
   ],
@@ -119,7 +90,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -127,10 +98,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 190,
-   "firstGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
-   "chosenBy": "backend",
-   "startedInTurn": 189
+   "turn": 41,
+   "firstGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 47
   },
   "instruction": {
    "observed": true,
@@ -138,16 +109,16 @@
     {
      "goalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
      "completed": true,
-     "turn": 191,
-     "conversation": 47,
+     "turn": 53,
+     "conversation": 7,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
      "completed": true,
-     "turn": 194,
-     "conversation": 48,
+     "turn": 49,
+     "conversation": 6,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -157,43 +128,43 @@
   },
   "pause": {
    "observed": true,
-   "turn": 192,
-   "conversation": 47,
-   "stoppedAtGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
+   "turn": 50,
+   "conversation": 6,
+   "stoppedAtGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 48,
-   "turn": 193,
+   "conversation": 7,
+   "turn": 51,
    "newLearningSession": true,
-   "resumedAtGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
+   "resumedAtGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
    "whereStopped": true,
    "lost": []
   },
   "assessment": {
    "observed": true,
-   "taskId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
+   "taskId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
    "passed": true,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:df8995192527f09aff4b11b0087ecd37e13c9753798f643e9c1230e0c7571b73",
-    "rubricRevision": "sha256:ac39de9efcf38c51e3d04025e00de88c767855e3e2d8cbb567ed2dac8318af2a",
-    "fingerprint": "sha256:b159a9f92234700237bf724f16aff60e9dd4f960ee70661f88deb2c01ab65cca",
-    "passedAt": "2026-12-25T09:14:59.974819Z"
+    "taskRevision": "sha256:c6b6b776bb592e431825416df50d244a33c21f2338deff91c9f4d1b2a771bf57",
+    "rubricRevision": "sha256:c6d93fa8817848f264b5b070edac8f64d837717f7b5da76eec8669f8d7a2e0c6",
+    "fingerprint": "sha256:d5cbeb7b4698c506b8f4ab07de7feaf549e8b0be9f7e2db8caafb603ab90fe7f",
+    "passedAt": "2026-12-26T20:28:30.058996Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 195,
+   "presentedInTurn": 54,
    "taskCoverage": 1,
-   "handedInTurn": 196,
-   "evaluatedInTurn": 196,
+   "handedInTurn": 55,
+   "evaluatedInTurn": 55,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 196,
+   "savedInTurn": 55,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -205,26 +176,26 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 196,
+   "savedInTurn": 55,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:df8995192527f09aff4b11b0087ecd37e13c9753798f643e9c1230e0c7571b73",
-    "rubricRevision": "sha256:ac39de9efcf38c51e3d04025e00de88c767855e3e2d8cbb567ed2dac8318af2a",
-    "fingerprint": "sha256:b159a9f92234700237bf724f16aff60e9dd4f960ee70661f88deb2c01ab65cca",
-    "passedAt": "2026-12-25T09:14:59.974819Z"
+    "taskRevision": "sha256:c6b6b776bb592e431825416df50d244a33c21f2338deff91c9f4d1b2a771bf57",
+    "rubricRevision": "sha256:c6d93fa8817848f264b5b070edac8f64d837717f7b5da76eec8669f8d7a2e0c6",
+    "fingerprint": "sha256:d5cbeb7b4698c506b8f4ab07de7feaf549e8b0be9f7e2db8caafb603ab90fe7f",
+    "passedAt": "2026-12-26T20:28:30.058996Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
-   "toTitle": "Sinnesorgane untersuchen",
+   "toGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+   "toTitle": "Labor- und Freilandtechniken sicher anwenden",
    "to": {
-    "block": "from-the-eye-and-ear-to-the-cerebral-cortex",
-    "unitId": "ad9138d7-aa15-51d2-86d8-365604e39819"
+    "block": "road-salt-in-soil-after-winter",
+    "unitId": "f288c5a8-761e-53b2-883a-5856a6e0ad85"
    },
-   "turn": 196,
+   "turn": 55,
    "by": "backend",
    "chosenBy": "backend",
    "holds": true
@@ -232,61 +203,55 @@
  },
  "activations": [
   {
-   "turn": 189,
+   "turn": 47,
+   "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 49,
    "goalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 191,
-   "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
+   "turn": 53,
+   "goalId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 194,
-   "goalId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
-   "preparedStart": false,
-   "by": "backend"
-  },
-  {
-   "turn": 196,
-   "goalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+   "turn": 55,
+   "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
    "preparedStart": false,
    "by": "backend"
   }
  ],
- "coachTexts": [
-  {
-   "turn": 193,
-   "kind": "workingNote",
-   "language": "en",
-   "beforeTool": "render_skillpilot_goal_visualization",
-   "text": "I used the wrong tool name. I'll retry with the registered one."
-  }
- ],
+ "coachTexts": [],
  "conversations": [
   {
-   "number": 47,
+   "number": 6,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-25T09:12:58.455Z",
-   "endedAt": "2026-12-25T09:13:33.898Z",
+   "startedAt": "2026-12-26T20:24:16.987Z",
+   "endedAt": "2026-12-26T20:26:58.156Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 48,
+   "number": 7,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-25T09:13:34.767Z",
-   "endedAt": "2026-12-25T09:15:06.596Z",
-   "checksPassed": false,
-   "failures": [
-    "tools-known"
-   ],
+   "startedAt": "2026-12-26T20:26:58.867Z",
+   "endedAt": "2026-12-26T20:28:38.293Z",
+   "checksPassed": true,
+   "failures": [],
    "notes": [],
    "backendLogErrors": []
   }
@@ -294,94 +259,25 @@
  "goalTitles": {
   "eb48ba5b-eaa9-52bc-a579-841fc2566182": "Gesellschaftlichen Diskurs nachvollziehen",
   "934d496d-eda4-5835-96d6-389885b93a51": "Missbrauch der Evolutionstheorie analysieren",
-  "3b5b21ba-9e92-5c5d-a542-90927139c08f": "Ein Eintrag im Standesamt",
-  "9499943f-89b7-54e3-9fe2-e90404beaa4a": "Sinnesorgane untersuchen",
-  "24652694-2da5-5ec4-92ca-34443ce510e1": "Die Bühne auf der Festwiese"
+  "7b0db0c2-6b0c-5309-8c32-a85f932046e8": "Eine Buchseite von 1934",
+  "19bcea3a-af7a-5feb-b083-d11bd51303a0": "Labor- und Freilandtechniken sicher anwenden"
  },
  "cost": {
-  "coachUsd": 0.6308,
-  "learnerUsd": 0.1604,
-  "totalUsd": 0.7912
+  "coachUsd": 0.4622,
+  "learnerUsd": 0.1194,
+  "totalUsd": 0.5816
  },
- "startedAt": "2026-12-25T09:12:58.455Z",
- "finishedAt": "2026-12-25T09:15:06.596Z",
+ "startedAt": "2026-12-26T20:24:16.987Z",
+ "finishedAt": "2026-12-26T20:28:38.293Z",
  "transcript": [
   {
-   "index": 189,
-   "conversation": 46,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**Vollständige Abgabe, gegliedert nach den Teilaufgaben**\n\n**A1**\nDie Gruppe mäht die Wiese vor dem Aufbau, damit das Gras kurz ist und die Markierungen sichtbar sind. Der Aufbau beginnt am Morgen des 17. Juni und das Mähen braucht einen ganzen Tag. Deshalb muss spätestens am 16. Juni gemäht sein. Der späteste passende Tabellentermin davor ist der **12. Juni**. Die beiden anderen Termine (19. und 26. Juni) liegen nach Aufbaubeginn.\n\n**A2**\nRechenweg: Vorjahr 16 F und 48 S, Nachkommen = Pflanzen × Faktor aus der Tabelle.\n- 12. Juni: F 16·1 = 16, S 48·0 = 0. Das Verhältnis wäre 16 : 0, also nicht gleich.\n- 19. Juni: F 16·3 = 48, S 48·1 = 48. Das Verhältnis wäre 48 : 48, also gleich.\n- 26. Juni: F 16·3 = 48, S 48·3 = 144. Das Verhältnis wäre 48 : 144 = 1 : 3, also nicht gleich.\n\nNur beim 19. Juni sind beide Formen gleich häufig. Also wurde **am 19. Juni** gemäht. Die Probe stimmt: 48 = 48.\n\n**A3**\nGemeinsamkeit: Beide Male wirkt ein Selektionsfaktor, hier der Schnitt, auf erbliche Unterschiede. Die Form F hat bei frühem Schnitt mehr Nachkommen und gibt ihre Form weiter. Dadurch steigt ihr Anteil in der Population. Die einzelnen Pflanzen verändern sich dabei nicht.\nUnterschied: Die Gruppe mäht zu einem bestimmten Zweck (Aufbau). Die Verschiebung ist ein Nebeneffekt. Der Schnitt wirkt aber wie eine ungerichtete natürliche Selektion, etwa durch Weidetiere oder Mahd. Die bessere Angepasstheit entsteht, weil die früh reifende Form F mehr Samen vor dem Schnitt abwirft, nicht weil das Kraut sich anpasst.\nAnteile von F: Im Vorjahr 16/64 = 25 %. Dieses Jahr 48/96 = 50 %. Der Anteil hat sich also in einer Generation verdoppelt. Bei erneutem Schnitt am 19. Juni wären es 144 F und 48 S, also 144/192 = 75 %. Die Veränderung läuft hier sehr schnell ab, innerhalb weniger Generationen.\n\n**B1**\nAnnahme: Der Ausgangsbestand vor dem ersten Schnitt ist 16 F und 48 S, also 25 % F.\n- Wiese 1 (im Vorjahr am 19. Juni gemäht): Jetzt stehen dort 48 F und 48 S, also 50 % F. Wartet man bis zum 26. Juni, ergeben sich 144 F und 144 S. Das sind weiterhin 50 %, nicht 25 %. Der Vorschlag stellt die Anteile also nicht wieder her.\n- Wiese 2 (im Vorjahr am 12. Juni gemäht): Dort ergaben sich 16 F und 0 S. Am 26. Juni gäbe es 48 F und 0 S, also 100 % F. Die Form S ist weg. Die Anteile sind nicht zurück, der Vorschlag ist falsch.\n\n**B2**\n- Wiese 1: Der Anteil von F bleibt bei 50 % stehen, er geht nicht zurück auf 25 %. Das Verhältnis ändert sich nur, wenn eine Form im Vorteil ist. In der Tabelle gibt es aber keinen Termin, an dem S mehr Nachkommen hat als F. Die Folgen des früheren Schnitts sind also nicht umkehrbar, nur gestoppt. Beide Formen bleiben erhalten.\n- Wiese 2: S ist ausgestorben. Es gibt keine älteren Samen im Boden und keine Samen von außen, und 0 mal irgendetwas bleibt 0. Auch ein später Schnitt bringt S nicht zurück. Der Verlust ist endgültig, und es bleibt nur F.\n\n**B3**\nDie Aussage über die Chancen stimmt nur teilweise. Am 26. Juni haben F und S mit je 3 Nachkommen gleich gute Chancen. Das heißt aber nur, dass sich die Anteile nicht weiter verschieben. Gleiche Chancen stellen frühere Anteile nicht wieder her. Die Schlussfolgerung des Mitglieds ist daher falsch, weil die Anteile vom jetzigen Bestand ausgehen, nicht vom früheren.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. „Die Bühne auf der Festwiese“ gilt damit als gemeistert und ist gespeichert.\n\n**Bewertung**\n- **A1 (3/3):** Du hast das Mähen vor dem Aufbau als gezielten Eingriff für freie Sicht auf die Markierungen beschrieben. Den 12. Juni hast du richtig als spätesten Termin genannt. Er ist richtig, weil der Aufbau am 17. beginnt und das Mähen einen ganzen Tag braucht.\n- **A2 (3/3):** Du bist von 16 F und 48 S ausgegangen und hast alle drei Termine durchgerechnet. Nur der 19. Juni gibt 48 zu 48. Die Bestände für die anderen Termine stimmen: 16 F und 0 S am 12. Juni, 48 F und 144 S am 26. Juni.\n- **A3 (3/3):** Du hast die geplante Entscheidung der Gruppe von der Selektion getrennt. Bei den Pflanzen liegt die bessere Angepasstheit daran, dass die erbliche frühe Reife von F mehr Nachkommen bringt. Die Pflanzen passen sich nicht aktiv an. Der Anstieg von 25 % auf 50 % in einer Generation ist belegt, und deine 75 % beim nächsten Schnitt am 19. Juni stimmen auch.\n- **B (3/3):** Auf beiden Wiesen hast du gezeigt, dass der späte Schnitt die bisherigen Anteile nur festhält. Auf der ersten Wiese bleiben es 50 % F. Auf der zweiten Wiese ist S ausgestorben, weil 0 mal irgendetwas null bleibt. Die gleichen Chancen am 26. Juni mit je 3 Nachkommen hast du ebenfalls richtig belegt.\n\n**Kleiner Hinweis:** In A3 hast du den Schnitt als „ungerichtete“ Selektion bezeichnet. Genauer ist: Der Schnitt ist der Selektionsfaktor. Die Gruppe hat ihn zwar aus anderem Grund gesetzt, aber die Selektion selbst folgt keinem Plan. Das hat deine Wertung nicht beeinflusst.\n\nAls Nächstes schlägt SkillPilot **„Gesellschaftlichen Diskurs nachvollziehen“** vor. Dabei geht es darum, naturwissenschaftliche Aussagen zur Evolution von weltanschaulichen Deutungen zu unterscheiden. Passt das für dich, oder möchtest du noch bei der Festwiese bleiben und Fragen zur Lösung besprechen?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "24652694-2da5-5ec4-92ca-34443ce510e1",
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "24652694-2da5-5ec4-92ca-34443ce510e1",
-      "expectedStateVersion": 80,
-      "earnedPoints": 12,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "24652694-2da5-5ec4-92ca-34443ce510e1",
-      "savedMastery": 1,
-      "stateVersion": 81,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 17.8,
-    "learner": 27.5
-   }
-  },
-  {
-   "index": 190,
-   "conversation": 47,
+   "index": 41,
+   "conversation": 6,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Gesellschaftlichen Diskurs nachvollziehen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** In Debatten über Evolution reden Menschen oft aneinander vorbei. Sie beantworten verschiedene Fragen. Deine Aufgabe ist, die Positionen und ihre Begründungen darzustellen. Dabei trennst du naturwissenschaftliche Aussagen von weltanschaulichen Deutungen.\n\n**Ein Beispiel zum Einstieg:** Im Museum steht eine Besucherin vor einem Fossil. Sie sagt: „Für mich ist die Vielfalt des Lebens ein Geschenk Gottes.“ Ihr Begleiter meint, dann müsse sie die Evolution ablehnen. Hat er recht?\n\n- Ob Vögel mit anderen Tieren verwandt sind, kann man prüfen. Man vergleicht Merkmale und DNA. Die Zahl der Beine allein führt dabei in die Irre. Meise und Eidechse haben einen jüngeren gemeinsamen Vorfahren als jeweils mit der Maus.\n- Ob das Leben ein Geschenk ist, ist eine Deutung. Sie gehört zur Weltanschauung, und kein Vergleich von Knochen oder DNA entscheidet darüber.\n- Der Begleiter hat ihr also eine Behauptung unterstellt. Frag bei einer Debatte deshalb zuerst, welcher Satz überhaupt strittig ist.\n\n**Deine Aufgabe: „Wer bewacht das Nest?“**\n\nIn einer Radiosendung geht es um eine erfundene Vogelart. Bei manchen Paaren bewacht ein Elternteil das Nest, während der andere Futter sucht. Bei anderen Paaren gehen beide gleichzeitig auf Futtersuche. In den beobachteten Nestern mit Wache wurden mehr Junge flügge, konnten also das Nest verlassen und fliegen. Dort gab es auch mehr Nahrung.\n\n„Vielleicht hat sich das Wachen im Lauf der Evolution ausgebreitet, weil so mehr Junge überleben“, sagt ein Gast. „Ich passe auf meinen Sohn auf, weil er mir wichtig ist“, entgegnet eine Hörerin. „Sie behaupten also, dass niemand aus Zuneigung hilft.“\n\n1. Erkläre beiden, welche Frage die jeweils andere Person beantworten will. Widersprechen sich ihre Erklärungen?\n2. Schlage einen Vergleich vor und nenne ein Ergebnis, das für einen Nutzen der Wache spräche.\n3. Was müsste man zusätzlich über das Verhalten wissen, um seine Ausbreitung durch natürliche Selektion zu erklären?\n\nSchreib deine Antwort einfach hier in den Chat. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir die Lücke."
+    "Dein aktives Lernziel: Labor- und Freilandtechniken sicher anwenden\n\nEs geht darum, mit Geräten im Gelände und im Labor so zu arbeiten, dass man den Messwerten trauen kann und niemand zu Schaden kommt. Wir üben das am Boden: Wie findet man heraus, ob an einer Stelle mehr lösliche Salze im Boden sind als an einer anderen?\n\n**Deine Aufgabe, Teil 1: Planen**\n\nIm Schulgarten liegt ein Komposthaufen neben einem Beet. Regen kann lösliche Salze aus dem Kompost ins Beet tragen. Wie würdest du prüfen, ob der Boden dicht am Haufen mehr lösliche Salze enthält als am anderen Ende des Beets?\n\n1. Plane eine **sichere Probenahme** mit Vergleichsstellen.\n2. **Sage voraus**, wo du die höhere elektrische Leitfähigkeit erwartest, und begründe das.\n\nStichpunkte reichen. Wenn du unsicher bist oder die Leitfähigkeitsmessung neu für dich ist, erkläre ich sie dir zuerst an einem anderen Beispiel.\n\nDanach geht es ans Ansetzen und Messen. Kannst du das selbst praktisch durchführen, mit Waage, Messzylinder und Leitfähigkeitssonde? Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
    ],
    "tools": [
     {
@@ -397,24 +293,26 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
-      "stateVersion": 81,
+      "stateVersion": 21,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+       "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "frontierGoalIds": [
-        "934d496d-eda4-5835-96d6-389885b93a51"
+        "eb48ba5b-eaa9-52bc-a579-841fc2566182"
        ],
-       "offered": 18
+       "offered": 2
       }
      }
     },
@@ -422,8 +320,9 @@
      "source": "skillpilot",
      "name": "render_skillpilot_goal_visualization",
      "input": {
-      "goalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
-      "expectedStateVersion": 81
+      "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+      "expectedStateVersion": 21,
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -437,47 +336,48 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
     "masteredBlockGoals": 0,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.9
+    "coach": 16
    }
   },
   {
-   "index": 191,
-   "conversation": 47,
-   "step": "walk",
+   "index": 47,
+   "conversation": 6,
+   "step": "escalation",
    "preparedStart": false,
-   "learner": "**1. Die Fragen der beiden:**\nDer Gast fragt nach der evolutionären Ursache: Warum hat sich das Wachen in der Population ausgebreitet? Seine Antwort: Weil Paare mit Wache mehr Junge großziehen. Die Hörerin beantwortet eine andere Frage, nämlich die nach den unmittelbaren Beweggründen: Was bringt ein einzelnes Elternteil jetzt dazu, aufzupassen? Ihre Antwort: Zuneigung, der Sohn ist ihr wichtig.\nSie widersprechen sich nicht. Beide Erklärungen können gleichzeitig stimmen, denn Zuneigung kann der Mechanismus sein, durch den das Verhalten zustande kommt, und die Selektion kann erklären, warum solche Gefühle verbreitet sind. Die Hörerin unterstellt dem Gast eine Behauptung (\"niemand hilft aus Zuneigung\"), die er gar nicht aufgestellt hat. Strittig ist also eigentlich kein Satz.\n\n**2. Vergleich:**\nMan vergleicht Nester mit Wache und Nester ohne Wache, möglichst bei ähnlichen Bedingungen (gleiche Nestgröße, ähnliche Brutzeit, ähnliches Revier, ähnliches Alter der Eltern). Gemessen wird die Zahl der flüggen Jungen pro Nest. Für einen Nutzen der Wache spräche: Im Mittel werden bei Wache-Paaren deutlich mehr Junge flügge, auch wenn man die Bedingungen angleicht, zum Beispiel 3,0 gegenüber 1,8 pro Nest bei vielen Nestern. Besser noch wäre ein Test, bei dem man die Wache vorübergehend verhindert, etwa durch Vergleich mit Nestern, bei denen Fressfeinde schon anwesend waren. Hier ist aber Vorsicht nötig, damit keine Tiere gestört werden. Wichtig: Dass dort auch mehr Nahrung war, könnte eine Störgröße sein. Vielleicht sind es einfach gute Reviere, in denen beides vorkommt.\n\n**3. Was man zusätzlich wissen müsste:**\n- Das Verhalten muss variieren: Es gibt Paare, die wachen, und Paare, die nicht wachen.\n- Es muss erblich sein, also zumindest teilweise von Genen abhängen, sodass Eltern es an Nachkommen weitergeben. Wenn es nur gelernt oder vom Revier abhängig wäre, würde Selektion es nicht über Generationen verbreiten.\n- Wachende Tiere müssen im Durchschnitt mehr Nachkommen hinterlassen, die selbst überleben und sich fortpflanzen, nicht nur mehr flügge Junge. Auch Kosten zählen, zum Beispiel weniger Futter für den wachenden Elternteil.\n- Der Vorteil müsste auch dann bleiben, wenn man Reviergüte und Nahrung herausrechnet.\n\nUnsicher bin ich bei Teil 3: Reicht es, dass das Verhalten erblich ist, oder muss man auch zeigen, dass die Gene wirklich einen Unterschied im Fortpflanzungserfolg machen?",
+   "learner": "1: Missbrauch der Evolutionstheorie analysieren\n\nDanke für die Rückmeldung. Damit fange ich gern an, auch mit dem Hinweis, dass ich die praktische Messung später im Fachraum nachholen möchte.",
    "coach": [
-    "Deine Antwort war stark. Meiner Einschätzung nach hast du das Lernziel „Gesellschaftlichen Diskurs nachvollziehen“ gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Die Fragen getrennt:** Du hast erkannt, dass der Gast nach der evolutionären Ursache fragt, also nach der Ausbreitung in der Population. Die Hörerin fragt nach dem unmittelbaren Beweggrund. Deshalb widersprechen sich die beiden nicht, und die Hörerin unterstellt dem Gast eine Behauptung, die er nie aufgestellt hat.\n- **Einen sauberen Vergleich:** Du vergleichst Nester mit und ohne Wache bei ähnlichen Bedingungen und misst die flüggen Jungen pro Nest. Dass bessere Reviere die Nahrung und den Bruterfolg gemeinsam erklären könnten, hast du als Störgröße benannt.\n- **Die Bedingungen für Selektion:** Das Verhalten muss variieren und erblich sein. Wachende Tiere müssen außerdem im Mittel mehr Nachkommen hinterlassen, die selbst überleben und sich fortpflanzen. Kosten zählen ebenfalls.\n\n**Zu deiner Frage:** Erblichkeit allein reicht nicht. Die Unterschiede im Verhalten müssen auch mit Unterschieden im Fortpflanzungserfolg zusammenhängen. Genau das hast du in deinem dritten Aufzählungspunkt schon geschrieben. Du warst dort also sicherer, als du dachtest.\n\nAls Nächstes kommt „Missbrauch der Evolutionstheorie analysieren“. Dabei geht es um historische Beispiele wie den Nationalsozialismus. Ist es für dich in Ordnung, dort weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+    "Dein aktives Lernziel: Missbrauch der Evolutionstheorie analysieren\n\nDie Messung im Fachraum nachzuholen, ist ein guter Plan. Das Bodenziel bleibt bis dahin offen. Den Vorsatz selbst kann ich nicht speichern, also notier ihn dir am besten.\n\n**Worum es jetzt geht**\n\n„Sie wollte Kinder. Ein Gericht entschied gegen ihren Willen, dass sie keine bekommen durfte.“ So könnte der Eintrag neben einem Foto in einem erfundenen Familienalbum lauten. Wie konnte ein Gericht so in das Leben eines Menschen eingreifen?\n\nDu lernst an historischen Beispielen zu erklären, wie Vorstellungen aus der Evolutionstheorie missbraucht wurden, um Menschen abzuwerten, und warum solche Wertungen aus der Biologie nicht folgen. Falls dich das Thema belastet, kannst du mit einer Vertrauensperson oder der Schulberatung sprechen. Du kannst auch jederzeit pausieren.\n\n**Zum Einstieg, ohne Bewertung:** Was weißt du schon darüber, wie die Nationalsozialisten Begriffe wie Vererbung oder Auslese benutzt haben? Und wo liegt deiner Meinung nach der Denkfehler?\n\nEin paar Sätze genügen. Wenn du lieber erst eine Erklärung möchtest, schreib **„erklär es mir“**."
    ],
    "tools": [
     {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
      "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
+     "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
-      "expectedStateVersion": 81
+      "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
+      "redirect": true,
+      "expectedStateVersion": 21,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
-      "savedMastery": 1,
-      "stateVersion": 82,
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -486,38 +386,53 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
+       "frontierGoalIds": [
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
+       ],
+       "offered": 2
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
     "tool",
     "tool",
+    "tool",
     "coach"
    ],
+   "escalated": true,
    "state": {
     "activeGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
-    "masteredBlockGoals": 1,
+    "masteredBlockGoals": 0,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.4,
-    "learner": 9.9
+    "coach": 13.4,
+    "learner": 2.2
    }
   },
   {
-   "index": 192,
-   "conversation": 47,
-   "step": "pause",
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
    "preparedStart": false,
-   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "learner": "Ich weiß, dass die Nationalsozialisten behaupteten, Menschen mit Behinderungen oder bestimmten Krankheiten hätten \"schlechtes Erbgut\", und dass man sie deshalb nicht fortpflanzen lassen sollte (Zwangssterilisation). Sie sprachen von \"Auslese\" und \"Rassenhygiene\" und haben Menschen in \"wertvoll\" und \"minderwertig\" eingeteilt. Der Denkfehler liegt für mich darin, dass sie die natürliche Auslese als Vorbild genommen haben, obwohl sie in der Biologie nur beschreibt, wer sich unter bestimmten Umweltbedingungen mehr fortpflanzt, und nichts darüber sagt, wer mehr wert ist oder wie man handeln soll. Genauer erklären könnte ich es aber nicht, vor allem nicht, wie das mit der Vererbung dort zusammenhing. Dazu hätte ich gern eine Erklärung.",
    "coach": [
-    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du wieder einsteigen möchtest, starte einfach eine neue Lernsitzung über „Lernen starten“ auf skillpilot.com. Bis zum nächsten Mal!"
+    "**Dein Ansatz trifft den Kern:** Natürliche Auslese beschreibt, was unter bestimmten Bedingungen passiert. Sie schreibt nicht vor, was passieren *soll*.\n\n**Wie die Vererbung dort ins Spiel kam**\n\n1. **Sehr Verschiedenes wurde für „erblich“ erklärt.** Das Gesetz von 1933 nannte unter anderem „angeborenen Schwachsinn“, Schizophrenie, erbliche Blindheit und Taubheit, auch schwerer Alkoholismus konnte genügen. Ob und wie etwas vererbt wird, war oft gar nicht geklärt. „Schwachsinn“ war zudem ein dehnbarer Begriff, mit dem auch unangepasstes Verhalten abgestempelt wurde.\n2. **Aus Zucht wurde Politik.** Wie ein Züchter wollte der Staat bestimmen, wer sich fortpflanzt. Ein Züchter wählt aber nach einem Ziel aus, das er selbst setzt. Die Biologie liefert dieses Ziel nicht.\n3. **Selbst die Genetik gab das Versprechen nicht her.** Bei rezessiven Merkmalen tragen viele Menschen die Variante, ohne dass man es ihnen ansieht. Sterilisiert man die Betroffenen, bleibt sie in der Bevölkerung erhalten.\n\nWichtig: Punkt 3 ist **nicht** der Hauptgrund gegen den Zwang. Auch bei sicher belegter Vererbung hätte niemand das Recht, über den Körper oder den Wert eines anderen Menschen zu entscheiden.\n\n**Jetzt du: Ein Preis auf dem Jahrmarkt**\n\nIn den USA fanden in den 1920er Jahren Wettbewerbe für Familien statt. Sie hießen „Fitter Family Contests“. Familien machten Angaben über Merkmale ihrer Angehörigen. Ärzte untersuchten die Teilnehmenden und ließen sie auch psychologische Tests machen. Die Jury wollte so feststellen, welche Familien nach ihren Maßstäben die besten Erbanlagen hätten.\n\nIn einer erfundenen Bildunterschrift heißt es: „Die Preisverleihung zeigt, welche Familien im Sinn der Evolution am erfolgreichsten waren.“\n\n1. Prüfe die Bildunterschrift an den Angaben zum Wettbewerb.\n2. Erkläre an einem Beispiel, warum ähnliche Testergebnisse in einer Familie noch keinen Erbgang belegen, also keine bestimmte Art der Vererbung.\n3. Vergleiche die Rolle der Eugenik bei der Preisvergabe und bei den Zwangssterilisationen im Nationalsozialismus. Welche Wertung verbindet beide Fälle? Worin unterscheiden sich die Folgen für die Betroffenen?"
    ],
    "tools": [],
    "order": [
@@ -525,22 +440,99 @@
    ],
    "state": {
     "activeGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bildunterschrift prüfen**\n\nDie Aussage stimmt nicht. In der Biologie bedeutet \"Erfolg\" im Sinn der Evolution: Wer hat unter bestimmten Umweltbedingungen mehr Nachkommen, die selbst überleben und sich fortpflanzen? Beim Wettbewerb wurde etwas ganz anderes gemessen:\n- Die Familien machten Angaben über Merkmale ihrer Angehörigen, und die Ärzte untersuchten sie und ließen sie Tests machen. Das sind Gesundheit und Testergebnisse, keine Zahl von Nachkommen.\n- Die Jury legte die Maßstäbe selbst fest. Das war eine Wertung der Menschen, keine Messung von Fortpflanzungserfolg.\n- Gute Testergebnisse hängen auch von Umwelt ab, etwa von Bildung, Einkommen und Ernährung. Die Wettbewerbe trennten das nicht von den Erbanlagen.\n- Die Teilnehmenden meldeten sich freiwillig, sie waren also keine Stichprobe der Bevölkerung.\n\nAlso: Die Preisverleihung zeigt, welche Familien die Jury nach ihren Maßstäben am besten bewertete. Über Evolution sagt sie nichts. Besser wäre die Unterschrift: \"Die Jury zeichnete Familien aus, die nach ihren eigenen Maßstäben gut abschnitten.\"\n\n**2. Ähnliche Testergebnisse und Erbgang**\n\nBeispiel: In einer Familie schneiden alle in einem Lesetest gut ab. Das kann daran liegen, dass in der Familie viele Bücher stehen, abends vorgelesen wird und alle dieselbe Schule besucht haben. Das ist gemeinsame Umwelt. Auch bei Erbanlagen, die mitspielen, wüsste man noch nicht, ob ein Gen oder viele beteiligt sind und ob es dominant oder rezessiv vererbt wird. Einen Erbgang belegt man mit Stammbäumen über mehrere Generationen, die zu den Mendel-Regeln passen, und nicht mit ähnlichen Ergebnissen in einer Familie. Bei Testergebnissen spielen meist viele Gene und die Umwelt zusammen.\n\n**3. Vergleich Preisvergabe und Zwangssterilisation**\n\n- **Gemeinsame Wertung:** Beide Fälle teilen Menschen nach ihrer angeblichen Erbqualität in \"wertvoll\" und \"minderwertig\" ein. Die Eugenik behauptet, man könne und dürfe die Fortpflanzung steuern, damit \"gute\" Anlagen häufiger werden. Diese Wertung kommt nicht aus der Biologie, sondern aus den Maßstäben der Jury und des Staates.\n- **Unterschied der Folgen:** Beim Wettbewerb bekamen die \"Besten\" einen Preis und Ansehen. Die anderen wurden aber stillschweigend abgewertet, und das stützte die Stimmung für die Eugenik. Bei den Zwangssterilisationen im Nationalsozialismus griff der Staat mit Gewalt in den Körper der Betroffenen ein. Sie verloren gegen ihren Willen die Möglichkeit, Kinder zu bekommen, mit schweren Folgen für ihr ganzes Leben. Später ging das weiter bis zur Ermordung von Menschen mit Behinderungen.\n- **Zusammenhang:** Der Wettbewerb war freiwillig und der Eingriff erzwungen. Beide gehen aber von derselben Idee aus, dass man Menschen nach Erbanlagen sortieren darf.",
+   "coach": [
+    "**Sehr gut. In meiner Einschätzung hast du „Missbrauch der Evolutionstheorie analysieren“ gemeistert, und das ist gespeichert.**\n\n- **Bildunterschrift:** Du trennst sauber zwischen dem Urteil einer Jury und dem Fortpflanzungserfolg.\n- **Erbgang:** Dein Lese-Beispiel zeigt gut, wie gemeinsame Umwelt ähnliche Ergebnisse erzeugen kann.\n- **Vergleich:** Du erkennst die gemeinsame Wertung und benennst den entscheidenden Unterschied, den staatlichen Zwang gegen den Körper der Betroffenen. Dass auch ein freiwilliger Wettbewerb andere abwertet, ist ein starker Gedanke.\n\nEine kleine Ergänzung: Selbst wenn die Jury die Nachkommen gezählt hätte, wäre daraus **kein Urteil über den Wert** dieser Familien gefolgt.\n\nAls Nächstes käme **„Gesellschaftlichen Diskurs nachvollziehen“**: Wie unterscheidet man in Debatten zur Evolution naturwissenschaftliche Aussagen von weltanschaulichen Deutungen?\n\n**Ist es okay, damit weiterzumachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
     "masteredBlockGoals": 1,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.5
+    "coach": 11.6,
+    "learner": 10.2
    }
   },
   {
-   "index": 193,
-   "conversation": 48,
+   "index": 50,
+   "conversation": 6,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit **„Lernen starten“**.\n\nSchöne Feiertage noch und bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 7,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "I used the wrong tool name. I'll retry with the registered one.",
-    "Dein aktives Lernziel: Missbrauch der Evolutionstheorie analysieren\n\nWir steigen mit einem Gedankenbild ein. Stell dir ein erfundenes Familienalbum vor. Neben einem Foto steht: „Sie wollte Kinder. Ein Gericht entschied gegen ihren Willen, dass sie keine bekommen durfte.“ Wie konnte ein Gericht so in das Leben eines Menschen eingreifen?\n\nHintergrund: Von 1933 bis 1945 herrschte in Deutschland das NS-Regime. Ein Gesetz von 1933 richtete sich gegen Menschen, denen Ärzte bestimmte als erblich geltende Krankheiten oder Behinderungen zuschrieben. Gerichte ordneten an, sie gegen ihren Willen operativ unfruchtbar zu machen (Zwangssterilisation). Dahinter stand die Eugenik. Ihre Anhänger wollten die Bevölkerung „verbessern“.\n\n**Aufgabe: „Ein Preis auf dem Jahrmarkt“**\n\nIn den USA fanden in den 1920er Jahren Wettbewerbe für Familien statt, die „Fitter Family Contests“. Familien machten Angaben über Merkmale ihrer Angehörigen. Ärzte untersuchten die Teilnehmenden und ließen sie auch psychologische Tests machen. Die Jury wollte so feststellen, welche Familien nach ihren Maßstäben die besten Erbanlagen hätten.\n\nEine erfundene Bildunterschrift lautet: „Die Preisverleihung zeigt, welche Familien im Sinn der Evolution am erfolgreichsten waren.“\n\n1. Prüfe die Bildunterschrift an den Angaben zum Wettbewerb. Was meint „Erfolg“ in der Evolutionsbiologie, und was hat die Jury tatsächlich bewertet?\n2. Erkläre an einem Beispiel, warum ähnliche Testergebnisse in einer Familie noch keinen Erbgang belegen.\n3. Vergleiche die Rolle der Eugenik bei der Preisvergabe und bei den Zwangssterilisationen im Nationalsozialismus. Welche Wertung verbindet beide Fälle? Worin unterscheiden sich die Folgen für die Betroffenen?\n\nSchreib gern auf, was dir spontan einfällt. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel.\n\nFalls dich das Thema belastet, kannst du mit einer Vertrauensperson oder der Schulberatung sprechen."
+    "Dein aktives Lernziel: Gesellschaftlichen Diskurs nachvollziehen\n\nBei Debatten über Evolution reden Menschen oft aneinander vorbei. Du lernst, die Positionen und ihre Begründungen darzustellen und **naturwissenschaftliche Aussagen von weltanschaulichen Deutungen zu unterscheiden**.\n\nStell dir ein Gespräch im Museum vor. Vor einem Fossil sagt eine Besucherin:\n\n> „Für mich ist die Vielfalt des Lebens ein Geschenk Gottes.“\n\nIhr Begleiter erwidert:\n\n> „Dann musst du die Evolution ablehnen.“\n\n**Hat er recht? Was denkst du, und warum?** Überlege dabei, welche Fragen man mit Fossilien oder DNA-Vergleichen prüfen kann und welche nicht.\n\nEine erste Vermutung in ein paar Sätzen reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
    ],
    "tools": [
     {
@@ -556,44 +548,36 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
-      "stateVersion": 82,
+      "stateVersion": 23,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
+       "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "frontierGoalIds": [
-        "9499943f-89b7-54e3-9fe2-e90404beaa4a"
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
        ],
-       "offered": 17
+       "offered": 1
       }
-     }
-    },
-    {
-     "source": "foreign",
-     "name": "[opaque:255054f0fedbd878]",
-     "input": {
-      "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
-      "expectedStateVersion": "82"
-     },
-     "outcome": {
-      "ok": false
      }
     },
     {
      "source": "skillpilot",
      "name": "render_skillpilot_goal_visualization",
      "input": {
-      "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
-      "expectedStateVersion": 82
+      "goalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+      "expectedStateVersion": 23,
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -604,34 +588,134 @@
     "tool",
     "tool",
     "tool",
-    "coach",
-    "tool",
     "coach"
    ],
    "state": {
-    "activeGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
+    "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
     "masteredBlockGoals": 1,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 13.6
+    "coach": 10.7
    }
   },
   {
-   "index": 194,
-   "conversation": 48,
+   "index": 52,
+   "conversation": 7,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Hier meine Bearbeitung:\n\n**1. Bildunterschrift prüfen**\nIn der Evolutionsbiologie heißt „Erfolg“ Fitness: Wie viele fortpflanzungsfähige Nachkommen hat jemand, und wie viele seiner Allele gibt er damit an die nächste Generation weiter? Das hängt immer von der Umwelt ab. Die Jury hat aber etwas anderes bewertet: Angaben zu Merkmalen, ärztliche Untersuchungen und psychologische Tests, also Gesundheit, Testleistung und was sie für „gute Erbanlagen“ hielt. Das waren ihre eigenen Maßstäbe, nicht die Kinderzahl oder das Überleben der Nachkommen. Die Bildunterschrift stimmt also nicht. Der Preis zeigt, wer der Jury gefiel, nicht wer evolutionär erfolgreich war.\n\n**2. Ähnliche Testergebnisse ≠ Erbgang**\nBeispiel: In einer erfundenen Familie haben alle sehr gute Ergebnisse in einem Wissenstest. Der Grund kann sein, dass dort viele Bücher stehen, die Eltern viel vorlesen und alle gleich gut ernährt sind. Das ist gemeinsame Umwelt. Familienmitglieder teilen zwar einen Teil ihrer Gene, aber auch Umwelt und Erziehung. Für einen Erbgang bräuchte man zum Beispiel Stammbäume über mehrere Generationen mit einem klar definierten Merkmal oder Zwillings- und Adoptionsstudien, bei denen die Umwelt getrennt wird.\n\n**3. Vergleich Preisvergabe und Zwangssterilisation**\nGemeinsam ist die Wertung. Menschen werden nach angeblicher Erbqualität in „wertvoll“ und „minderwertig“ eingeteilt. Das wird mit Biologie begründet, ist aber eine gesellschaftliche Wertung und kein Ergebnis der Evolutionstheorie. Man schließt also von dem, was ist, auf das, was sein soll (naturalistischer Fehlschluss). Unterschiede gibt es bei den Folgen. Beim Wettbewerb war die Teilnahme freiwillig, und es gab Anerkennung für die „guten“ Familien. Das ist positive Eugenik, also Förderung. Bei den Zwangssterilisationen im NS-Staat war es negative Eugenik: Der Staat entschied per Gericht gegen den Willen der Person, sie verlor ihre Fortpflanzung, erlitt einen Eingriff in ihren Körper und wurde gesellschaftlich gebrandmarkt. Aber auch ein Preis wertet die Nicht-Preisträger indirekt ab.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "Ich glaube, er hat nicht unbedingt recht. Die Evolution erklärt, wie sich Arten durch Mutation und Selektion über lange Zeit verändert haben, und das kann man mit Fossilien und DNA-Vergleichen prüfen. Ob das Leben einen tieferen Sinn hat oder ein Geschenk Gottes ist, kann man damit nicht prüfen, das ist eine Glaubens- oder Deutungsfrage, also kann man beides vielleicht gleichzeitig vertreten.",
    "coach": [
-    "Das Lernziel „Missbrauch der Evolutionstheorie analysieren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Erfolg:** Du hast biologischen Fortpflanzungserfolg (Fitness) von dem getrennt, was die Jury bewertet hat, nämlich ihre eigenen Maßstäbe. Damit hast du die Bildunterschrift widerlegt.\n- **Umwelt statt Erbgang:** Dein Beispiel mit den Büchern, dem Vorlesen und der gleichen Ernährung zeigt eine gemeinsame Umwelt. Du hast auch genannt, was für einen Erbgang nötig wäre: Stammbäume über mehrere Generationen sowie Zwillings- und Adoptionsstudien.\n- **Vergleich:** Du hast die gemeinsame Wertung erkannt, Menschen nach angeblicher „Erbqualität“ einzuteilen. Du hast sie als gesellschaftliche Wertung eingeordnet, die nicht aus der Biologie folgt. Außerdem hast du Auszeichnung und staatlichen Zwang sauber unterschieden. Dein Hinweis, dass ein Preis auch die Nicht-Preisträger indirekt abwertet, war ein starker Gedanke.\n\nAls Nächstes steht eine Prüfung an: „Ein Eintrag im Standesamt“. Sie behandelt gleiche Würde und das Eheverbot der NS-Zeit. Sie funktioniert wie eine schriftliche Klausur: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab.\n\nPasst es für dich, jetzt damit weiterzumachen, oder möchtest du vorher noch bei diesem Thema bleiben und Fragen stellen?"
+    "Ja, das ist gut begründet. Du trennst sauber zwischen dem, was man an Fossilien und DNA **prüfen** kann, und der **Deutung**, was das Leben bedeutet. Deshalb folgt aus ihrem Satz nicht, dass sie die Evolution ablehnen muss.\n\nProbier das jetzt an einem neuen Fall aus:\n\n### Wer bewacht das Nest?\n\nIn einer Radiosendung geht es um eine erfundene Vogelart. Bei manchen Paaren bewacht ein Elternteil das Nest, während der andere Futter sucht. Bei anderen Paaren gehen beide gleichzeitig auf Futtersuche. In den beobachteten Nestern mit Wache wurden mehr Junge flügge, konnten also das Nest verlassen und fliegen. Dort gab es auch mehr Nahrung.\n\n„Vielleicht hat sich das Wachen im Lauf der Evolution ausgebreitet, weil so mehr Junge überleben“, sagt ein Gast. „Ich passe auf meinen Sohn auf, weil er mir wichtig ist“, entgegnet eine Hörerin. „Sie behaupten also, dass niemand aus Zuneigung hilft.“\n\n1. Erkläre beiden, welche Frage die jeweils andere Person beantworten will. Widersprechen sich ihre Erklärungen?\n2. Schlage einen Vergleich vor und nenne ein Ergebnis, das für einen Nutzen der Wache spräche.\n3. Was müsste man zusätzlich über das Verhalten wissen, um seine Ausbreitung durch natürliche Selektion zu erklären?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu 1: Der Gast fragt, warum sich das Wachen in der Population ausgebreitet haben könnte. Gemeint ist der Nutzen für den Fortpflanzungserfolg: Wer wacht, bringt mehr Junge durch. Die Hörerin fragt, warum sie jetzt wacht, also nach ihrem Beweggrund und ihrem Gefühl. Das sind zwei verschiedene Fragen, deshalb widersprechen sich die Erklärungen nicht. Der Gast sagt auch gar nicht, dass niemand aus Zuneigung hilft. Beides kann gleichzeitig stimmen. Zuneigung könnte sogar der Mechanismus sein, über den das Verhalten wirkt.\n\nZu 2: Das Nahrungsangebot ist ein Störfaktor. Mehr Futter könnte allein schon erklären, warum mehr Junge flügge werden. Ich würde deshalb Nester mit Wache und ohne Wache vergleichen, die ein ähnliches Nahrungsangebot haben, zum Beispiel in ähnlich guten Revieren. Gemessen wird die Zahl der flüggen Jungen pro Nest. Für einen Nutzen der Wache spräche folgendes Ergebnis: Bei gleichem Futter werden in Nestern mit Wache im Mittel mehr Junge flügge, und es gehen weniger Nester durch Fressfeinde verloren.\n\nZu 3: Man müsste wissen, ob das Verhalten erblich ist, also zumindest teilweise genetisch bedingt. Es muss außerdem Variation geben, denn manche Tiere wachen und andere nicht. Dazu kommt, dass die Nachkommen von wachenden Eltern das Verhalten erben und dadurch selbst mehr Nachkommen haben. Dann würde der Anteil der Wachenden über Generationen zunehmen. Wichtig wären auch die Kosten, etwa dass der Wachende in der Zeit nicht selbst Futter sucht. Der Nutzen muss diese Kosten überwiegen.",
+   "coach": [
+    "**Das Lernziel „Gesellschaftlichen Diskurs nachvollziehen“ ist gemeistert und gespeichert.**\n\n- **Zwei Fragen getrennt:** Du hast die Ausbreitung eines Verhaltens vom persönlichen Beweggrund unterschieden und das Missverständnis der Hörerin aufgelöst. Stark ist auch dein Gedanke, dass Zuneigung der Mechanismus sein könnte, über den das Verhalten wirkt.\n- **Fairer Vergleich:** Du hast das Futter als Störfaktor erkannt und Nester bei ähnlichem Angebot verglichen.\n- **Selektion:** Variation, Erblichkeit und höherer Fortpflanzungserfolg sind genau die Bedingungen. Dass der Nutzen auch die Kosten überwiegen muss, ging noch über die Frage hinaus.\n\nAls Nächstes käme die Prüfungsaufgabe **„Eine Buchseite von 1934“** (12 Punkte). Darin geht es um den Missbrauch der Evolutionstheorie in der NS-Zeit. Du bearbeitest sie allein, ohne Hilfen, und gibst einmal alles zusammen ab.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch Fragen zum bisherigen Thema klären?"
    ],
    "tools": [
     {
-     "source": "host",
-     "name": "Read",
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
      "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
+      "goalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb48ba5b-eaa9-52bc-a579-841fc2566182",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Buchseite von 1934\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab.\n\n---\n\nEine Klasse bereitet eine Ausstellung vor. Die Gespräche sind erfunden. Die Buchseite von 1934 gibt es wirklich.\n\n### A · Die Ausstellung\n\n„Alle Menschen haben gemeinsame Vorfahren. Damit hat die Evolutionsbiologie bewiesen, dass alle Menschen die gleiche Würde haben.“ Diesen Text schlägt eine Schülerin für den Eingang vor. Ein Mitschüler widerspricht ihr. „Für mich hat jeder Mensch als Geschöpf Gottes die gleiche Würde. Daran würde auch ein neuer Fund zur Geschichte der Menschheit nichts ändern.“\n\nVergleiche, wie die beiden die Rolle der Evolutionsbiologie für ihre Überzeugung sehen. Worüber sind sie sich einig? Erkläre, was sich mit biologischen Belegen entscheiden lässt.\n\nIm nächsten Raum hängt eine Seite aus einem Buch, das 1934 in München erschien. Sein Verfasser war in der Gesellschaft für Rassenhygiene aktiv. „Rassenhygiene“ nannte man in Deutschland die Eugenik. Mit solchen Seiten rechtfertigte man Zwangsmaßnahmen des NS-Regimes.\n\nÜber Zeichnungen von Familien steht dort: „Nur noch Verbrecher vermehren sich heute im deutschen Volke wirklich.“ Unter den Zeichnungen stehen Kinderzahlen.\n\n| Auf der Buchseite | Kinder |\n| --- | --- |\n| „Männliche Verbrecher“ | 4,9 |\n| „Eine kriminelle Ehe“ | 4,4 |\n| „Eltern von Hilfsschulkindern“ | 3,5 |\n| „Die deutsche Familie“ | 2,2 |\n| „Ehe aus der gebildeten Schicht“ | 1,9 |\n\nAuf eine Hilfsschule schickte man damals Kinder, die in der Volksschule nicht mitkamen. Die Seite stammt aus Otto Helmut, „Volk in Gefahr“, Seite 29.\n\nDie Seite legt nahe, dass es in Zukunft immer mehr „Verbrecher“ und immer weniger Gebildete geben wird. Welche Vorstellung aus der Evolutionstheorie steckt dahinter? Erschließe daraus, was die Seite über die Unterschiede zwischen den Familien stillschweigend voraussetzt. Prüfe an zwei Zeilen, ob sie diese Voraussetzung belegt.\n\nVerfasse einen kurzen Text für den Raum. Zeige darin, wo die Seite Menschen abwertet. Erkläre, warum diese Abwertung auch dann nicht aus der Biologie folgen würde, wenn alle Zahlen stimmten. Nenne eine Zwangsmaßnahme, die man so rechtfertigte, und sag, was sie für die Betroffenen bedeutete.\n\n### B · Eine Frage aus dem Publikum\n\nEine Besucherin bleibt vor der Seite stehen. „Die widerlegt sich doch selbst“, sagt sie. „In der Evolution ist erfolgreich, wer die meisten Nachkommen hat. In Wahrheit sind also die Familien mit den vielen Kindern die wertvolleren.“\n\nWas hat sie richtig beobachtet? Welchen Fehler macht sie genauso wie die Seite? Erkläre dabei, was „erfolgreich“ in der Evolutionsbiologie heißt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Ausstellung**\n\n**1. Vergleich der beiden Positionen**\n\n- Die Schülerin sagt, die Evolutionsbiologie habe die gleiche Würde bewiesen. Der Mitschüler gründet die Würde auf seinen Glauben, und für ihn spielt die Biologie dabei keine Rolle. Ein neuer Fund würde seine Überzeugung nicht ändern.\n- Einig sind beide in der Aussage, dass alle Menschen die gleiche Würde haben.\n- Mit biologischen Belegen lässt sich entscheiden, ob Menschen gemeinsame Vorfahren haben, wie nah sie verwandt sind (DNA-Vergleiche) und wie alt Fossilien sind.\n- Nicht entscheiden lässt sich, ob jemand Würde hat oder wie viel. Das ist eine ethische bzw. weltanschauliche Frage.\n- Der Satz der Schülerin ist angreifbar. Würde der Satz „Die Biologie beweist die Würde\" stimmen, hinge die Würde von Funden ab. Besser wäre: „Alle Menschen haben gemeinsame Vorfahren. Ihre gleiche Würde begründen wir ethisch, zum Beispiel mit den Menschenrechten.\"\n\n**2. Die Buchseite**\n\n- **Vorstellung dahinter:** Wer mehr Nachkommen hat, gibt seine Merkmale häufiger weiter, und diese Merkmale werden in der Population häufiger (Selektion über Fortpflanzungserfolg).\n- **Stillschweigende Voraussetzung:** Die Unterschiede zwischen den Familien („Verbrecher\", „Hilfsschulkinder\", „gebildet\") sind erblich, die Kinder erben sie also von den Eltern. Zusätzlich wird vorausgesetzt, dass diese Eigenschaften das Bild der nächsten Generationen bestimmen.\n- **Zeile „Männliche Verbrecher\" (4,9 Kinder):** Die Zahl sagt nur etwas über die Kinderzahl. Sie zeigt nicht, dass die Kinder auch straffällig werden oder dass Kriminalität erblich ist. „Verbrecher\" ist ein Rechtsbegriff, der von Gesetzen und von Armut und Umfeld abhängt. Außerdem wird nicht erklärt, wie die Gruppe ausgewählt wurde.\n- **Zeile „Eltern von Hilfsschulkindern\" (3,5 Kinder):** Die Zeile belegt nicht, dass Schulprobleme genetisch bedingt sind. Familien teilen auch die Umwelt (Armut, Wohnraum, Förderung). Dass ein Kind auf die Hilfsschule kam, hängt von der Schule und ihren Maßstäben ab.\n- **Folgerung:** Die Voraussetzung wird nicht belegt. Die Seite zeigt nur Kinderzahlen. Selbst die Zahlen widersprechen dem Satz „Nur noch Verbrecher vermehren sich\", denn auch „die deutsche Familie\" (2,2) und die gebildete Schicht (1,9) haben Kinder.\n\n**Text für den Raum:**\n\n*Diese Seite fasst Menschen zu Gruppen zusammen: „Verbrecher\", „Hilfsschulkinder\". Sie zählt sie nach Kinderzahl und stellt sie als Gefahr für das „Volk\" dar. So werden Menschen nach ihrer angeblichen Erbanlage bewertet und abgewertet. Selbst wenn alle Zahlen stimmten, würde daraus keine Abwertung folgen. Die Biologie kann beschreiben, was häufiger oder seltener wird. Ob ein Mensch weniger wert ist oder ob man seine Fortpflanzung verhindern darf, ist eine ethische Frage, und eine Zahl kann sie nicht beantworten. Mit solchen Seiten rechtfertigte man die Zwangssterilisation. Nach dem Gesetz von 1933 wurden etwa 400 000 Menschen gegen ihren Willen unfruchtbar gemacht. Für die Betroffenen bedeutete das einen Eingriff in den Körper ohne Zustimmung und den Verlust der Möglichkeit, Kinder zu bekommen. Dazu kamen Demütigung und Stigma, und manche starben an den Folgen.*\n\n**B · Eine Frage aus dem Publikum**\n\n- **Richtig beobachtet:** In der Evolutionsbiologie zählt der Fortpflanzungserfolg. Nach diesem Maßstab wären die Familien mit vielen Kindern „erfolgreicher\". Die Seite widerspricht sich also, wenn sie genau diese Familien als „minderwertig\" darstellt.\n- **Gleicher Fehler wie die Seite:** Auch die Besucherin schließt von einer biologischen Beschreibung (viele Nachkommen) auf einen Wert („wertvoller\"). Das ist derselbe Fehlschluss vom Sein auf das Sollen, nur mit umgekehrtem Ergebnis.\n- **Was „erfolgreich\" heißt:** Gemeint ist der relative Beitrag zur nächsten Generation, also wie viele Nachkommen ein Individuum im Vergleich zu anderen großzieht, die selbst wieder fortpflanzungsfähig sind. Das gilt nur für eine bestimmte Umwelt, es ändert sich mit ihr, und es betrifft erbliche Merkmale. Ein Urteil über den Wert eines Menschen oder einer Gruppe ist damit nicht verbunden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\n**Die Prüfung „Eine Buchseite von 1934“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 · Zwei Begründungen der Würde | 3/3 | Prüfbare Abstammung und Werturteil klar getrennt, die gemeinsame Überzeugung benannt |\n| A2 · Voraussetzung der Seite | 3/3 | Von der angedrohten Zukunft auf Selektion und die unterstellte Erblichkeit geschlossen, an zwei Zeilen den fehlenden Beleg gezeigt |\n| A3 · Ausstellungstext | 3/3 | Erklärt, warum auch richtige Zahlen keine Abwertung begründen, mit Zwangssterilisation und ihren Folgen |\n| B · Frage der Besucherin | 3/3 | Den gemeinsamen Fehlschluss erkannt und „erfolgreich“ ohne Wertung erklärt |\n\n**Zum Vergleich mit der Musterlösung** (ohne Punktabzug):\n\n- **Ort der Abwertung:** Sie steckt in der Überschrift und in den Gruppennamen. Die einen heißen „Verbrecher“, die anderen „die deutsche Familie“, als gehörten nur diese dazu. Diesen Gegensatz hättest du in deinem Text ausdrücklich zeigen können.\n- **„Die Seite widerspricht sich“:** Das stimmt so nicht ganz. Sie befürchtet ja gerade, dass die abgewerteten Gruppen mehr Nachkommen haben. Sie als schlecht zu bewerten und ihnen hohen Fortpflanzungserfolg zuzuschreiben, ist kein logischer Widerspruch.\n- **Dein Argument mit 2,2 und 1,9 Kindern:** Es trägt wenig. Mit „sich vermehren“ kann gemeint sein, dass eine Gruppe wächst, und das folgt nicht schon daraus, dass sie Kinder hat.\n\nAls Nächstes wäre **„Labor- und Freilandtechniken sicher anwenden“** dran, am Beispiel von Streusalz im Boden.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -641,19 +725,21 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "934d496d-eda4-5835-96d6-389885b93a51",
-      "expectedStateVersion": 82
+      "goalId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "934d496d-eda4-5835-96d6-389885b93a51",
+      "savedGoalId": "7b0db0c2-6b0c-5309-8c32-a85f932046e8",
       "savedMastery": 1,
-      "stateVersion": 83,
+      "stateVersion": 25,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
+       "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -673,103 +759,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
-    "masteredBlockGoals": 2,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 9.9,
-    "learner": 12.9
-   }
-  },
-  {
-   "index": 195,
-   "conversation": 48,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "weiter",
-   "coach": [
-    "Los geht's mit der Prüfung „Ein Eintrag im Standesamt“. Du arbeitest allein und gibst alles einmal ab. Bis dahin kann ich nichts prüfen oder besprechen und gebe keine Hinweise. Du kannst höchstens 12 Punkte erreichen.\n\n---\n\nEine Klasse bereitet eine Ausstellung vor. Die folgenden Gespräche und Aktenbeispiele sind erfunden. Der historische Hintergrund ist belegt.\n\n**A · Die Ausstellung**\n\n„Alle Menschen haben gemeinsame Vorfahren. Damit hat die Evolutionsbiologie bewiesen, dass alle Menschen die gleiche Würde haben.“ Diesen Text schlägt eine Schülerin für den Eingang vor. Ein Mitschüler widerspricht ihr: „Für mich hat jeder Mensch als Geschöpf Gottes die gleiche Würde. Daran würde auch ein neuer Fund zur Geschichte der Menschheit nichts ändern.“\n\nVergleiche, wie die beiden die Rolle der Evolutionsbiologie für ihre Überzeugung sehen. Worüber sind sie sich einig? Erkläre, was sich mit biologischen Belegen entscheiden lässt.\n\nIm nächsten Raum geht es um die Nürnberger Gesetze von 1935. Das NS-Regime verbot unter anderem Ehen zwischen Menschen, die es als jüdisch einstufte, und Menschen, die es als „deutschen oder artverwandten Blutes“ bezeichnete.\n\nDie Klasse hat für drei Anträge auf Eheschließung festgehalten, wer einer jüdischen Gemeinde angehört hatte. Alle drei Männer stufte das Regime als „deutschen oder artverwandten Blutes“ ein. Weitere Gründe für eine Ablehnung gibt es in diesen Beispielen nicht.\n\n| Antrag | Antragstellerin selbst | Ihre Großeltern | Entscheidung |\n| --- | --- | --- | --- |\n| P | nein | alle | abgelehnt |\n| Q | nein | niemand | zugelassen |\n| R | ja | alle | abgelehnt |\n\nErschließe aus den Entscheidungen, welche Angabe in diesen Fällen ausschlaggebend war. Vergleiche dazu zwei Anträge, bei denen nur eine Angabe zur Mitgliedschaft verschieden ist und die Entscheidungen unterschiedlich ausfallen. Prüfe deine Erklärung am übrigen Antrag.\n\nVerfasse einen kurzen Text für den Raum. Beurteile, ob die Wortwahl des Regimes mit „Blut“ als Begründung für das Eheverbot zu den Angaben in den Akten passt. Zeige an einem Antrag, was die Einstufung für die Betroffenen bedeutete.\n\n**B · Eine Frage aus dem Publikum**\n\nEin Besucher stellt eine Vermutung zur Diskussion: „Angenommen, die vom Verbot Betroffenen hätten danach im Durchschnitt weniger Kinder bekommen als vorher. Dann wäre ihr Fortpflanzungserfolg, gemessen an der Kinderzahl, gesunken. Das wäre ein unabhängiger Beweis dafür, dass sie schon vorher erblich schlechter an ihre Umwelt angepasst waren.“\n\nPrüfe beide Schlüsse. Erkläre anhand der Lage der Paare, was sich aus der Kinderzahl allein über die Ursache eines solchen Rückgangs schließen lässt.\n\n---\n\nSchick deine vollständige Abgabe, wenn du fertig bist. Du kannst sie schreiben oder sprechen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
-    "masteredBlockGoals": 2,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 7.7,
-    "learner": 1.9
-   }
-  },
-  {
-   "index": 196,
-   "conversation": 48,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**Teil A · Die Ausstellung**\n\n**Vergleich der beiden Positionen**\nDie Schülerin macht die Evolutionsbiologie zur Grundlage der Würde: Weil alle gemeinsame Vorfahren haben, hätten alle die gleiche Würde. Der Mitschüler begründet die Würde religiös, als Geschöpf Gottes. Für ihn hängt sie nicht von biologischen Funden ab.\nEinig sind sie sich im Ergebnis: Jeder Mensch hat die gleiche Würde.\n\n**Was sich biologisch entscheiden lässt**\nBiologische Belege klären empirische Fragen:\n- Stammen alle Menschen von gemeinsamen Vorfahren ab?\n- Wie verwandt sind Menschen?\n- Wie groß ist die genetische Variation innerhalb von Gruppen im Vergleich zu der zwischen Gruppen?\n- Lassen sich Menschen anhand von „Blut“ oder „Rasse“ scharf in Gruppen trennen?\n\nOb jemand Würde hat, ist eine Wertfrage. Sie lässt sich nicht aus Tatsachen ableiten, sonst wäre es wieder der Fehlschluss vom Sein auf das Sollen. Der Satz „bewiesen“ im Eingangstext ist daher falsch. Besser wäre: „Die Biologie zeigt, dass alle Menschen miteinander verwandt sind und es keine biologisch getrennten ‚Rassen‘ gibt. Die gleiche Würde ist ein Grundsatz, den wir festlegen und begründen.“ Der Mitschüler hat insofern recht, dass die Würde auch bei einem anderen Fund bestehen bliebe. Die Biologie kann aber zeigen, dass die Behauptung ungleicher Erbqualität sachlich falsch ist.\n\n**Eheanträge: Was war ausschlaggebend?**\n- Vergleich P und Q: Die Antragstellerin ist in beiden Fällen selbst nicht Mitglied. Nur die Großeltern unterscheiden sich (alle gegenüber niemand). P wird abgelehnt, Q zugelassen. Also entscheidet die Mitgliedschaft der Großeltern.\n- Test an R: R ist selbst Mitglied, hat lauter Mitglieder als Großeltern und wird abgelehnt. Das passt dazu. P und R unterscheiden sich nur in der eigenen Mitgliedschaft, aber beide werden abgelehnt. Die eigene Angabe änderte hier nichts.\n- Einschränkung: Einen Fall „selbst ja, Großeltern niemand“ gibt es nicht. Ob die eigene Mitgliedschaft allein genügt hätte, lässt sich aus diesen drei Akten nicht sagen. Gesichert ist nur: Die Großeltern-Angabe war in diesen Fällen ausschlaggebend, die eigene war nicht nötig.\n\n**Text für den Raum**\n„Das Regime sprach von ‚Blut‘. In den Akten steht aber etwas anderes: wer einer jüdischen Gemeinde angehört hatte. Das ist eine Zugehörigkeit zu einer Religionsgemeinschaft. Man kann sie wechseln und aufschreiben, im Blut messen kann man sie nicht. Die Großeltern wurden gezählt wie Einträge in einem Register. Mit Biologie oder Vererbung hatte das nichts zu tun. Die Wortwahl ‚Blut‘ gab einer willkürlichen Einteilung den Anschein von Naturwissenschaft.“\n\n**Was es für Betroffene bedeutete (Antrag P)**\nP ist selbst nicht Mitglied, doch weil alle Großeltern es waren, stufte das Regime sie als jüdisch ein. Das Paar durfte nicht heiraten. Die Einstufung machte aus ihr gegen ihr Selbstbild eine Verfolgte und nahm ihr ein Grundrecht. Sie war dem Staat ausgeliefert und stigmatisiert.\n\n**Teil B · Frage aus dem Publikum**\n\n**Schluss 1:** „Weniger Kinder heißt gesunkener Fortpflanzungserfolg, gemessen an der Kinderzahl.“ Das stimmt, es ist nur eine Feststellung der Zahl. Sie sagt nichts über die Ursache.\n\n**Schluss 2:** „Das ist ein unabhängiger Beweis für erblich schlechtere Anpassung.“ Das ist falsch.\n- Das Verbot ist ein Eingriff in die Umwelt. Paare durften nicht heiraten und wurden getrennt, viele wurden verfolgt, mussten fliehen oder wurden ermordet. Das erklärt den Rückgang vollständig, ohne Erbanlagen.\n- Fitness hängt von der Umwelt ab. Wird die Umwelt politisch verschlechtert, sinkt der Erfolg unabhängig von den Allelen.\n- Der Beweis ist nicht unabhängig. Das Verbot ist die Ursache des Rückgangs, und der Rückgang soll dann das Verbot nachträglich rechtfertigen. Das ist ein Zirkelschluss.\n\n**Was die Kinderzahl allein aussagt:** Aus ihr allein lässt sich die Ursache nicht schließen. Man müsste prüfen, ob die Paare unter gleichen Bedingungen lebten wie eine Vergleichsgruppe, und ob der Rückgang nach dem Verbot oder aus anderen Gründen eintrat. Hier war die Lage der Paare gerade ungleich, weil sie am Heiraten gehindert und verfolgt wurden.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist das Lernziel „Ein Eintrag im Standesamt“ gemeistert und gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **A, Würde-Begründungen (3/3):** Du hast die beiden Begründungen verglichen. Die Schülerin stützt sich auf die Biologie, der Mitschüler auf den Glauben. Du hast die Einigkeit im Ergebnis benannt. Die Grenze zwischen prüfbaren Tatsachen wie Abstammung und Verwandtschaft und dem Werturteil „gleiche Würde“ hast du klar gezogen. Deine bessere Formulierung für den Eingangstext war ein Pluspunkt.\n- **A, Rückwärtsfrage (3/3):** Der Vergleich von P und Q zeigt, dass die Großeltern ausschlaggebend waren. R hast du als Gegenprobe genutzt. Außerdem hast du richtig festgehalten, dass die Akten zu Teilmitgliedschaften nichts sagen. Das deckt sich mit der Musterlösung.\n- **A, Raumtext (3/3):** Du hast erkannt, dass „Blut“ eine Mitgliedschaft in einer Religionsgemeinschaft bezeichnet, die in einem Register steht und nicht vererbt wird. Das Wort gab einer willkürlichen Einteilung den Anschein von Naturwissenschaft. An Antrag P hast du die Folge gezeigt: Das Paar durfte nicht heiraten.\n- **B, Publikumsfrage (3/3):** Du hast den ersten Schluss bestätigt, denn die Kinderzahl ist gesunken. Beim zweiten Schluss hast du die Lage der Paare als plausible Ursache genannt: Heiratsverbot, Verfolgung, Flucht. Dazu kam dein Hinweis auf den Zirkelschluss.\n\n**Zur Musterlösung:** Sie ist knapper als deine Abgabe, aber inhaltlich gleich. Dein Beispiel zu B ist sogar deutlich härter, weil die Verfolgung den Rückgang vollständig erklärt. Die Musterlösung nennt dort nur, dass ein Paar seine Familienpläne wegen des Verbots aufgegeben haben könnte.\n\nDas nächste Thema ist „Sinnesorgane untersuchen“. Dabei geht es um den Aufbau und die Funktionsweise von Auge und Ohr. Möchtest du damit weitermachen, oder bleibst du noch bei der Prüfung und stellst Fragen?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
-      "expectedStateVersion": 83,
-      "earnedPoints": 12
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "3b5b21ba-9e92-5c5d-a542-90927139c08f",
-      "savedMastery": 1,
-      "stateVersion": 84,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "9499943f-89b7-54e3-9fe2-e90404beaa4a",
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
     "masteredBlockGoals": 2,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 16.7,
-    "learner": 28.1
+    "coach": 20.3,
+    "learner": 27.5
    }
   }
  ]

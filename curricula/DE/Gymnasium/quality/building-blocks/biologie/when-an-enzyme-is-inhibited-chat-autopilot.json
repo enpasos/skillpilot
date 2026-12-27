@@ -1,0 +1,735 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "ecf08525-cffd-5cf4-aea2-62123263937c",
+ "label": "when-an-enzyme-is-inhibited",
+ "title": "Wenn ein Enzym ausgebremst wird",
+ "taskId": "d350cda7-3984-577e-a72d-1f03730ef785",
+ "contentSha256": "sha256:27d415626ee22249dea54294fda93f9def95b872a6e09129cc69f0740a6efd4a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 33 the backend offered 1984fd66-c117-5c29-87b3-1c1626e4ba81 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c741fb39fe07b623e167f95910731ede6fe826",
+  "backendBuild": "26918b2a7f32d3b954ac8f2a1d7971c67160fbd2",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:267d145facb7d3c76c562d70f6f8c422a281abfd90d1c7b3ab5fab2d8aded042"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b01f13df",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "environmental-factors-and-tolerance-curves",
+   "when-an-enzyme-is-inhibited",
+   "misuse-of-evolutionary-theory",
+   "road-salt-in-soil-after-winter"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 64,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-b01f13df/autopilot/walk-autopilot-transcript-64.json",
+   "finalSha256": "sha256:bec731a7f740f5c5ce955789e0f9c89487b6ee67644f8f355a7053a7f1811f7b",
+   "sha256": "sha256:83280c0dca026a0b44801345be36c06d648d598f725e7724d930b467d97f609b",
+   "bytes": 237647,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+     "completed": true,
+     "turn": 34,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+     "completed": true,
+     "turn": 38,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 35,
+   "conversation": 4,
+   "stoppedAtGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 5,
+   "turn": 36,
+   "newLearningSession": true,
+   "resumedAtGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d350cda7-3984-577e-a72d-1f03730ef785",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fcc87078ce9dea29e41da52a3baa2bd394072f394bd5519e95a882180f9312aa",
+    "rubricRevision": "sha256:37026825292e870edd3e8b0d6b3bc571186d21e6a5d7cd2bc837fb10af558185",
+    "fingerprint": "sha256:5e7dd4234a1f2ff9a9c30c14ef291dc34031c423e4f5752bf8058735b5a70d4c",
+    "passedAt": "2026-12-26T20:24:10.433521Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 39,
+   "taskCoverage": 1,
+   "handedInTurn": 40,
+   "evaluatedInTurn": 40,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 40,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 40,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fcc87078ce9dea29e41da52a3baa2bd394072f394bd5519e95a882180f9312aa",
+    "rubricRevision": "sha256:37026825292e870edd3e8b0d6b3bc571186d21e6a5d7cd2bc837fb10af558185",
+    "fingerprint": "sha256:5e7dd4234a1f2ff9a9c30c14ef291dc34031c423e4f5752bf8058735b5a70d4c",
+    "passedAt": "2026-12-26T20:24:10.433521Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+   "toTitle": "Labor- und Freilandtechniken sicher anwenden",
+   "to": {
+    "block": "road-salt-in-soil-after-winter",
+    "unitId": "f288c5a8-761e-53b2-883a-5856a6e0ad85"
+   },
+   "turn": 40,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 34,
+   "goalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 4,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T20:20:12.248Z",
+   "endedAt": "2026-12-26T20:22:58.326Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T20:22:59.019Z",
+   "endedAt": "2026-12-26T20:24:16.275Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1984fd66-c117-5c29-87b3-1c1626e4ba81": "Substratabhängigkeit der Enzymaktivität deuten",
+  "01819a6c-f965-5b33-8c4e-07affb3c659f": "Enzymhemmung erklären",
+  "d350cda7-3984-577e-a72d-1f03730ef785": "Wie schnell entsteht der Farbstoff?",
+  "19bcea3a-af7a-5feb-b083-d11bd51303a0": "Labor- und Freilandtechniken sicher anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.433,
+  "learnerUsd": 0.0987,
+  "totalUsd": 0.5317
+ },
+ "startedAt": "2026-12-26T20:20:12.248Z",
+ "finishedAt": "2026-12-26T20:24:16.275Z",
+ "transcript": [
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Labor- und Freilandtechniken sicher anwenden**\n\nAm Ende des Winters liegt Streusalz im Boden neben den Wegen. Um zu prüfen, wie viel dort angekommen ist, reicht es nicht, etwas Erde in Wasser zu rühren. Die Proben müssen vergleichbar entnommen, angesetzt und gemessen werden. Das übst du an einem ähnlichen Fall.\n\n**Was steckt in der Erde am Kompost?**\n\nIm Schulgarten liegt ein Komposthaufen neben einem Beet. Regen kann lösliche Salze aus dem Kompost ins Beet tragen. Du willst prüfen, ob der Boden dicht am Haufen mehr lösliche Salze enthält als am anderen Ende des Beets.\n\n**Dein erster Schritt:**\n1. Wie planst du eine **sichere Probenahme mit Vergleichsstellen**?\n2. Welche **Leitfähigkeit** erwartest du an beiden Enden, und warum? Die Leitfähigkeit zeigt, wie gut eine Lösung Strom leitet.\n\nStichpunkte reichen. Wenn dir etwas davon neu ist, erkläre ich es dir erst an einem Beispiel.\n\nZum Abschluss des Lernziels gehört auch, dass du selbst Proben nimmst, ansetzt und misst und das protokollierst. Hast du Zugang zu Waage, Messzylinder und Leitfähigkeitsmessgerät, etwa in der Schule? Ohne Geräte können wir Planung und Auswertung trotzdem üben. Falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gemacht hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1984fd66-c117-5c29-87b3-1c1626e4ba81"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Du hast recht, die Werte ab Tag 1 sind nicht gemessen. Ich habe sie mir so ausgedacht, wie ein Trocknungsverlauf ungefähr aussehen könnte, und das Protokoll so geschrieben, als wäre alles schon passiert. Das war falsch. Auch das Wetter, den Tarierfehler und das Zerdrücken der Klumpen habe ich nicht erlebt, sondern erfunden. Ich habe also keine eigenen Werte abgelesen und die Proben bisher nicht genommen.\n\nHeute, am 26.12., würde ich so vorgehen:\n- Ich frage um Erlaubnis und nehme heute, wenn der Boden nicht gefroren ist, die beiden Proben. Nur dieses Datum und die Tiefe kommen dann ins Protokoll.\n- Ich wiege am Tag 0 und trage nur diesen Wert ein. Die weiteren Wägungen lasse ich leer und fülle sie erst aus, wenn ich wirklich gewogen habe.\n- Die Planung, die Umrechnung auf die Trockenmasse und die Grenzen (Gras nur an A, eine Probe pro Stelle, ganze Gramm) behalte ich bei, denn die habe ich selbst überlegt.\n\nDazu habe ich noch eine Frage: Zählt der Wert vom Tag 0 schon als Rohdaten, auch wenn ich die Erde erst feucht gewogen habe, oder brauche ich dafür etwas anderes?\n\nMöchtest du, dass ich in der Zwischenzeit mit einem anderen Thema weitermache, zum Beispiel „Substratabhängigkeit der Enzymaktivität deuten“? Ich lerne gern weiter.",
+   "coach": [
+    "Danke, dass du das so offen sagst.\n\n**Zu deiner Frage:** Ja, das Nassgewicht am Tag 0 zählt schon zu den Rohdaten, sobald du es wirklich abgelesen hast. Du brauchst es später für den Wassergehalt. Wiege gleich nach der Entnahme, damit vorher kein Wasser verdunstet, und notiere Datum, Uhrzeit, Ort und Tiefe dazu. Auch was du sonst beobachtest, gehört hinein. Das gilt auch für „Gras nur an A“: Schreib das nur auf, wenn du es vor Ort wirklich siehst. Und von der Umrechnung übernimmst du nur den Rechenweg, die Zahlen kommen aus deinen Wägungen. Das Labor-Lernziel bleibt offen, du kannst später dorthin zurück.\n\n**Dein aktives Lernziel: Substratabhängigkeit der Enzymaktivität deuten**\n\n**Mehr Zucker in der Füllung**\n\nFür eine Pralinenfüllung spaltet das Enzym Invertase Haushaltszucker. Ein Labor vergleicht gleich große Proben mit gleich viel Enzym bei gleicher Temperatur und gleichem Säuregrad. Die gerundeten Beispieldaten stehen in relativen Einheiten.\n\n| Zuckerkonzentration | 5 | 10 | 40 | 80 | 160 |\n|---|---|---|---|---|---|\n| Anfangsaktivität | 24 | 36 | 58 | 64 | 68 |\n\n1. Vergleiche den Gewinn an Aktivität bei der ersten und der letzten Verdopplung. Wie kommt der Unterschied zustande?\n2. Für eine weitere Probe bei 160 steht die **doppelte Menge Invertase** bereit. Was erwartest du im einfachen Modell für die Anfangsaktivität, wenn alles andere gleich bleibt? Erkläre, warum das dem Plateau der ersten Reihe nicht widerspricht.\n\nVersuch es mit deinen eigenen Worten. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+      "redirect": true,
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gewinn bei der ersten und letzten Verdopplung**\n\n- Erste Verdopplung (5 → 10): 24 → 36, also +12.\n- Letzte Verdopplung (80 → 160): 64 → 68, also +4.\n- Der Gewinn ist bei der letzten Verdopplung also dreimal kleiner, obwohl die Konzentration um 80 steigt statt um 5.\n\nErklärung: Bei niedriger Zuckerkonzentration sind viele aktive Zentren der Invertase frei. Mehr Substrat bedeutet dann mehr Zusammentreffen von Zucker und Enzym, und die Aktivität steigt stark. Bei hoher Konzentration sind fast alle aktiven Zentren schon besetzt. Zusätzlicher Zucker findet kaum noch ein freies Zentrum, deshalb steigt die Aktivität nur noch wenig. Die Kurve nähert sich einem Plateau, das ist die Sättigung. Die Enzymmenge begrenzt dann die Aktivität, nicht mehr der Zucker.\n\n**2. Doppelte Menge Invertase bei 160**\n\n- Im einfachen Modell erwarte ich etwa die doppelte Anfangsaktivität, also ungefähr 2 · 68 = 136 (relative Einheiten).\n- Begründung: Doppelt so viele Enzymmoleküle bedeuten doppelt so viele aktive Zentren. Bei 160 ist der Zucker weiterhin im Überschuss, also sind auch die neuen Zentren fast alle besetzt. Jedes Zentrum setzt pro Zeit etwa gleich viel um, deshalb verdoppelt sich die Gesamtumsatzrate.\n- Warum das dem Plateau nicht widerspricht: Das Plateau der ersten Reihe gilt nur für diese eine Enzymmenge. Es zeigt die Maximalgeschwindigkeit bei dieser Menge, nicht ein allgemeines Limit. Bei doppelter Enzymmenge liegt das Plateau höher, bei etwa 136 statt 68. Begrenzt wird die Aktivität also durch die Zahl der aktiven Zentren, nicht durch den Zucker.\n\nUnsicher bin ich, ob ein Plateau von 68 schon ganz erreicht ist, denn bei 160 steigt der Wert noch leicht. Dann wäre der Wert bei doppelter Enzymmenge ein klein wenig unter oder um 136, je nachdem, wie weit die Sättigung geht.",
+   "coach": [
+    "**Sehr gut, das Lernziel „Substratabhängigkeit der Enzymaktivität deuten“ ist damit gemeistert und gespeichert.**\n\n- Du hast die Zuwächse richtig bestimmt (+12 und +4).\n- Du hast das Plateau mit den fast durchgehend besetzten aktiven Zentren erklärt, von denen jedes pro Zeit nur begrenzt viel umsetzt.\n- Du hast auf die doppelte Enzymmenge übertragen und erkannt, dass das Plateau nur für eine bestimmte Enzymmenge gilt.\n\n**Zu deiner Unsicherheit:** Du hast recht, dass 68 wahrscheinlich noch nicht ganz der Höchstwert ist. An der 136 ändert das aber nichts. Du vergleichst bei **derselben** Konzentration 160, und im einfachen Modell verdoppelt doppelt so viel Enzym dort die Aktivität genau, auch wenn die Sättigung noch nicht vollständig ist. Nur der Höchstwert selbst läge etwas über 136.\n\nAls Nächstes käme **„Enzymhemmung erklären“**: Wie lässt sich ein Enzym ausbremsen? Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Sättigung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1984fd66-c117-5c29-87b3-1c1626e4ba81",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Die Substratabhängigkeit ist gespeichert, das Labor-Lernziel bleibt offen. Wenn du weitermachen möchtest, wähle auf skillpilot.com wieder „Lernen starten“.\n\nBis zum nächsten Mal und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Enzymhemmung erklären\n\n**Worum es geht:** Nach einem Sprint brauchen deine Muskeln in Ruhe weniger Energie. Wie kann eine Muskelzelle den Zuckerabbau drosseln, wenn ihr genug Energie zur Verfügung steht?\n\nDie Antwort liegt bei Stoffen, die ein Enzym bremsen, den **Hemmstoffen**. Am Ende sollst du zwei Arten an je einem Beispiel erklären können: die **kompetitive** und die **allosterische** Hemmung.\n\nDu weißt schon, wie die Enzymaktivität von der Substratkonzentration abhängt. Daran knüpfen wir an.\n\n**Deine erste Idee:** Ein Enzym setzt sein Substrat im aktiven Zentrum um. Auf welche Weise könnte ein anderer Stoff diese Arbeit bremsen? Überleg dir gern mehr als eine Möglichkeit. Raten ist völlig in Ordnung.\n\nWenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann starten wir mit einem Beispiel. Falls du schon früher daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vielleicht setzt sich ein anderer Stoff ins aktive Zentrum und blockiert es, sodass das Substrat nicht mehr hinpasst. Oder ein Stoff bindet irgendwo anders am Enzym und verändert dessen Form, sodass das Substrat nicht mehr gut passt.",
+   "coach": [
+    "Stark, du hast beide Prinzipien selbst gefunden. Dazu die Fachbegriffe:\n\n- **Kompetitive Hemmung:** dein erster Weg. Hemmstoff und Substrat konkurrieren um das aktive Zentrum.\n- **Allosterische Hemmung:** dein zweiter Weg. Der Hemmstoff bindet an einer anderen Stelle und verändert so die Arbeit des aktiven Zentrums. Dabei muss nicht immer die Substratbindung schlechter werden. Manchmal bindet das Substrat noch gut, wird aber langsamer umgesetzt.\n\nJetzt wendest du das an einem Beispiel an.\n\n**Zwei Stoffe in einer Frucht**\n\nIn einem erfundenen Modell der Fruchtreifung spaltet ein Enzym lange Ketten im Fruchtfleisch. Zwei Stoffe bremsen es. Ohne die Stoffe arbeitet es schneller.\n\n**J** ähnelt einem Kettenstück und sitzt zeitweise genau in der Rinne, in die sich die Kette legt. **K** bindet an der Rückseite. Daraufhin wird die Rinne enger und die Kette passt schlechter hinein.\n\n1. Wie hemmen J und K das Enzym jeweils? Erkläre mit den Fachbegriffen, was an der Rinne geschieht.\n2. Bei einer zweiten Form des Enzyms fehlt die Bindungsstelle für K. Die Rinne selbst ist unverändert. Wie müssten sich die Wirkungen von J und K an dieser Form unterscheiden?\n3. Welche Probe brauchst du als Vergleich, wenn du jeden Stoff einzeln prüfst?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** J ähnelt dem Substrat (Kettenstück) und sitzt in der Rinne, also im aktiven Zentrum. Das ist **kompetitive Hemmung**: J und die Kette konkurrieren um dasselbe aktive Zentrum. Ist J gerade dort gebunden, kann die Kette nicht binden.\n\nK bindet an der Rückseite, also nicht im aktiven Zentrum. Dadurch verändert sich die Form des Enzyms und die Rinne wird enger. Das ist **allosterische Hemmung**: K bindet an einer anderen Stelle und beeinflusst so das aktive Zentrum, sodass die Kette schlechter passt.\n\n**2.** J wirkt an dieser Form weiter wie vorher, denn die Rinne ist unverändert und J kann dort weiter mit der Kette konkurrieren. K hat keine Bindungsstelle mehr und kann das Enzym nicht mehr hemmen. Die Rinne bleibt dann weit, das Enzym arbeitet bei K so schnell wie ohne K.\n\n**3.** Ich brauche eine Kontrollprobe ohne Hemmstoff, mit Enzym, Substrat (Kette) und sonst gleichen Bedingungen (gleiche Temperatur, gleicher pH-Wert, gleiche Mengen). Nur so sehe ich, wie stark J oder K die Reaktion bremsen. Beide Stoffe prüfe ich in getrennten Ansätzen, jeweils mit dieser Kontrolle als Vergleich.",
+   "coach": [
+    "Alle drei Antworten sitzen. **„Enzymhemmung erklären“ ist damit geschafft und gespeichert.**\n\n- **J und K:** Du hast beide richtig zugeordnet und jeweils über den Bindungsort und die Folge für die Rinne begründet.\n- **Zweite Enzymform:** Deine Vorhersage folgt sauber aus dem Mechanismus. Ohne Bindungsstelle kann K nicht mehr hemmen, J wirkt dagegen weiter.\n- **Kontrolle:** Die Probe ohne Hemmstoff bei sonst gleichen Bedingungen ist genau der passende Vergleich.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wie schnell entsteht der Farbstoff?“** (maximal 12 Punkte). Du bearbeitest sie wie in einer Klausur allein, ohne Hinweise, und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zur Enzymhemmung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "01819a6c-f965-5b33-8c4e-07affb3c659f",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie schnell entsteht der Farbstoff?\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab.\n\n---\n\nIn einem Modellversuch spaltet ein Enzym einen farblosen Stoff. Dabei entsteht ein blauer Farbstoff. Ein Gerät misst, wie viel Farbstoff gleich zu Beginn pro Minute entsteht. Die Tabelle zeigt gerundete Beispieldaten. Konzentration und Aktivität stehen jeweils in eigenen relativen Einheiten.\n\n| Substratkonzentration | 11 | 33 | 165 | 495 |\n| --- | --- | --- | --- | --- |\n| Aktivität ohne Zusatz | 84 | 126 | 158 | 164 |\n| Aktivität mit P | 28 | 63 | 126 | 151 |\n| Aktivität mit Q | 28 | 42 | 53 | 55 |\n\nEnzymmenge, Volumen, Temperatur und Säuregrad sind überall gleich. Innerhalb jeder Reihe bleibt auch die Konzentration des Zusatzes gleich. Keiner der untersuchten Zusätze stört die Farbmessung.\n\n**A · Die Spur der beiden Zusätze.** Bei voller Auslastung aller aktiven Zentren ergibt sich im Modell die Aktivität 168. Ein Labor möchte ohne Zusatz die Aktivität von 158 auf 187 steigern. Reicht dafür mehr Substrat? Erkläre deine Entscheidung am Enzym. Vergleiche dazu die Zuwächse bei der ersten und der letzten Verdreifachung der Konzentration in der Tabelle.\n\nEin Labor hat die Bindungsstellen untersucht. Einer der beiden Stoffe besetzt vorübergehend genau die Stelle für das Substrat. Der andere verändert von einer seitlichen Stelle aus die Form des Enzyms. Bei ihm bleibt selbst bei Sättigung die Aktivität deutlich niedriger als ohne Zusatz. Die Namen auf den Befunden fehlen. Welcher Stoff besetzt die Stelle für das Substrat? Erkläre seine Hemmung mit dem passenden Fachbegriff. Belege die Zuordnung, indem du für P und Q den Abstand zur Kontrolle bei der kleinsten und der größten Konzentration vergleichst.\n\nIn einer weiteren Probe mit Substratkonzentration 495 bindet ein neuer Zusatz S seitlich am Enzym. Die aktiven Zentren sind weiterhin fast ständig mit Substrat besetzt. Die Aktivität beträgt aber nur 57. Wie erklärst du die geringere Aktivität trotz der fast ständig besetzten Zentren? Nenne die Hemmungsart und gib ungefähr an, welchen Bruchteil der Aktivität ohne Zusatz die Probe erreicht.\n\n**B · Eine weitere Probe.** Im selben Modellversuch ergibt ein neuer Zusatz R bei der Substratkonzentration 33 die Aktivität 84. So steht es in Tonis erfundenem Laborbericht. „Genau 84 hatten wir ohne Zusatz auch. Also bremst R das Enzym bei dieser Konzentration gar nicht.“ Prüfe beide Sätze. Wie groß ist der Unterschied beim passenden Vergleich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Wie schnell entsteht der Farbstoff?**\n\n**A · Die Spur der beiden Zusätze**\n\n*Reicht mehr Substrat für 158 → 187?*\nRechenweg, Zuwächse ohne Zusatz bei jeweils dreifacher Konzentration:\n- Erste Verdreifachung (11 → 33): 126 − 84 = **+42**\n- Letzte Verdreifachung (165 → 495): 164 − 158 = **+6**\n\nDie Zuwächse werden stark kleiner. Die Kurve nähert sich dem Höchstwert 168, bei dem alle aktiven Zentren besetzt sind. Das Enzym kann nicht schneller arbeiten als bei voller Auslastung. 187 liegt über 168, also **reicht mehr Substrat nicht**. Dafür bräuchte man mehr Enzym, also mehr aktive Zentren.\n\n*Welcher Stoff besetzt die Substratstelle?*\nAbstand zur Kontrolle (Kontrolle: 84 bei 11 und 164 bei 495):\n- P: bei 11: 84 − 28 = **56**, bei 495: 164 − 151 = **13**\n- Q: bei 11: 84 − 28 = **56**, bei 495: 164 − 55 = **109**\n\nBei P schrumpft der Abstand mit steigender Substratmenge von 56 auf 13. Bei Q bleibt er groß und wächst sogar. **P** besetzt die Stelle für das Substrat. Das ist **kompetitive Hemmung**: P und Substrat konkurrieren um dasselbe aktive Zentrum. Viel Substrat verdrängt P immer häufiger, sodass die Aktivität fast die Kontrolle erreicht (151 von 164, etwa 92 %). **Q** ist der allosterische Hemmstoff. Er bindet seitlich und verändert die Form, und das lässt sich nicht durch mehr Substrat ausgleichen. Selbst bei Sättigung erreicht Q nur 55 von 164, etwa ein Drittel.\n\n*Zusatz S bei 495:*\nDie aktiven Zentren sind fast immer besetzt, das Substrat bindet also noch. Der Zusatz bindet seitlich und verändert die Enzymform so, dass das gebundene Substrat langsamer umgesetzt wird. Es entsteht weniger Farbstoff pro Minute. Das ist **allosterische Hemmung**. Rechnung: 57 / 164 ≈ 0,35, die Probe erreicht also ungefähr **ein Drittel (etwa 1/3)** der Aktivität ohne Zusatz.\n\n**B · Eine weitere Probe**\n\n*Erster Satz:* „Genau 84 hatten wir ohne Zusatz auch.“ Das stimmt nur bei der Konzentration **11**. Bei Konzentration **33** hatte die Kontrolle **126**. Der Satz ist für diese Konzentration falsch.\n\n*Zweiter Satz:* „Also bremst R das Enzym gar nicht.“ Das folgt nicht, denn Toni hat mit dem falschen Wert verglichen. Der passende Vergleich ist die Kontrolle bei gleicher Konzentration 33:\n- Unterschied: 126 − 84 = **42**\n- Anteil: 84 / 126 = 2/3, also etwa **33 % weniger** Aktivität als ohne Zusatz.\n\nR **hemmt** das Enzym bei Konzentration 33 also deutlich. Toni hat den Wert der Kontrolle von einer anderen Konzentration genommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** „Wie schnell entsteht der Farbstoff?“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1: Ziel 187 | 3 / 3 | Zuwächse 42 und 6 berechnet, Plateau bei 168 mit besetzten aktiven Zentren erklärt und richtig entschieden, dass mehr Substrat nicht reicht |\n| A2: Zuordnung von P | 3 / 3 | Abstände 56 → 13 und 56 → 109 verglichen, P als kompetitiven Hemmstoff erkannt und begründet |\n| A3: Zusatz S | 3 / 3 | Allosterisch verlangsamte Umsetzung trotz gebundenem Substrat, etwa ein Drittel |\n| B: Tonis Schluss | 3 / 3 | Mit der Kontrolle bei Konzentration 33 verglichen, die 84 der Konzentration 11 zugeordnet, Unterschied 42 |\n\n**Zwei Feinheiten, ohne Punktabzug:**\n- **Warum es ein Plateau gibt:** Jede Spaltung braucht Zeit. Erst wenn der Farbstoff frei wird, kann das nächste Substratmolekül an dieses Zentrum. Sind die Zentren fast ständig beschäftigt, bringt mehr Substrat deshalb kaum noch etwas. Die Reaktion läuft dabei weiter, nur eben nicht schneller.\n- **„Substrat verdrängt P“:** Genauer ist es so: P löst sich von selbst wieder. Bei viel Substrat besetzt dann häufiger ein Substratmolekül den frei gewordenen Platz. Das Substrat stößt P nicht aktiv heraus.\n\nAls Nächstes käme **„Labor- und Freilandtechniken sicher anwenden“**. Dabei geht es um die Frage, ob Streusalz den Boden am Wegrand belastet.\n\nPasst es, wenn wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19bcea3a-af7a-5feb-b083-d11bd51303a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 14.6
+   }
+  }
+ ]
+}
