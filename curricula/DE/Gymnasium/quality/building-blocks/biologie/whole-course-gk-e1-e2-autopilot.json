@@ -1,0 +1,517 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "E1-E2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "gk",
+ "contentSha256": "sha256:5a17377ac4485fbb4359402296f95b86ce6a75362b8c172909a234c8f22a0604",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "E1",
+ "to": "E2",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c741fb39fe07b623e167f95910731ede6fe826",
+  "backendBuild": "26918b2a7f32d3b954ac8f2a1d7971c67160fbd2",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5a17377ac4485fbb4359402296f95b86ce6a75362b8c172909a234c8f22a0604"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 96,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+   "title": "Zellzyklusabschnitte erläutern",
+   "turn": 1,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+     "title": "Zellzyklusabschnitte erläutern",
+     "savedInTurn": 5
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+     "title": "Zellzyklusabschnitte erläutern",
+     "savedInTurn": 5
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+   "title": "Messreihen zum Stärkeabbau prüfen",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f9a8cca410eea2306896bd002bed860c7e3011a6ab478177a5a17e9e272a584",
+    "rubricRevision": "sha256:57e1b63901170dc0589583494ed16c7094607b45e4c9bbbb49e8f8466102b578",
+    "fingerprint": "sha256:b94fa34d23d22640799087d6f20b107987fef74e10b55d9f9921e7369423ded9",
+    "passedAt": "2026-12-26T20:12:38.131268Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "toTitle": "Zellzyklusabschnitte erläutern",
+    "to": {
+     "block": "chromosomes-during-cell-division",
+     "unitId": "9e3b87c5-c417-597e-a147-602d419391f8"
+    },
+    "turn": 1,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:11:52.276Z",
+   "endedAt": "2026-12-26T20:13:36.696Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d": "Öltropfen im Wasser",
+  "e1484671-208b-5ad1-a71d-7d994fb2174b": "Zellzyklusabschnitte erläutern",
+  "ec88fc1d-ee0f-5a01-9464-dc358241050e": "Mitose und Meiose vergleichen",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.2803,
+  "learnerUsd": 0.0578,
+  "totalUsd": 0.3381
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/biologie-gk-e1-e2/autopilot/walk-autopilot-transcript-6.json",
+  "finalSha256": "sha256:a12251c0f60b1d864ef7d164208ceae1db669805fc315b9b83aecd37a6165876",
+  "sha256": "sha256:84fd137b4f84323e821e85e681f6d63bd7f91a78d632a93bf54ca348b3a8940d",
+  "bytes": 28307,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T20:11:52.276Z",
+ "finishedAt": "2026-12-26T20:13:36.696Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Öltropfen im Wasser\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Antwort ab. Bis dahin gibt es keine Hinweise oder Zwischenkontrollen. Wenn du nicht weiterkommst, kannst du auch nur das abgeben, was du hast, oder ohne Bewertung aussteigen.\n\n---\n\n## Öltropfen im Wasser\n\nEin Mixer verteilt Öl in Wasser. Das Verdauungsenzym Lipase spaltet Fett und setzt dabei Fettsäuren frei. Es greift dort an, wo Öl und Wasser aneinandergrenzen. Bei gleicher Ölmenge haben viele kleine Tropfen zusammen mehr Oberfläche als wenige große.\n\n### A · Frisch gemixt und nach dem Stehen\n\nIm Modell braucht jedes Lipaseteilchen zum Arbeiten einen Platz auf der Tropfenoberfläche. Je mehr Teilchen gleichzeitig einen Platz finden, desto schneller wird Fett gespalten. Die Tropfen behalten im Modell ihre Größe. Sage vor der Auswertung voraus, wann kleinere Tropfen nach dem Modell den Abbau beschleunigen. Erkläre anhand der Messbereiche für beide Lipasemengen, wie die Daten zu deiner Vorhersage passen. Welche Mischung zeigt im Messzeitraum im Mittel den schnellsten Abbau? Stelle die Messbereiche als Diagramm oder als Tabelle mit Tiefst- und Höchstwerten dar.\n\nDie Beispieldaten aus dem Fachraum zeigen, wie viel Fettsäure in den ersten 25 s frei wird. Die Fettsäuremenge dient als Maß für den Fettabbau. Jeder Wert stammt aus einer frisch angesetzten Mischung. Die Lipaseportionen sind gleich groß. Die Gruppe verwendet dasselbe Öl in gleicher Menge. Gesamtvolumen, Temperatur und Säuregrad hält sie gleich. In den Kontrollen ohne Lipase wird bei beiden Tropfengrößen keine Fettsäure frei.\n\n| Tropfen | eine Portion, in mg | zwei Portionen, in mg |\n| --- | --- | --- |\n| groß | 41, 43, 42 | 58, 56, 57 |\n| klein | 43, 42, 41 | 77, 79, 78 |\n\nDie Gruppe vermutet, dass die zweite Portion Lipase bei großen und kleinen Tropfen gleich viel zusätzliche Fettsäure freisetzt. Prüfe diese Hypothese anhand der mittleren Zunahmen und der Streuung. Zeige, wie du die mittleren Zunahmen berechnest.\n\nEine fein verteilte Mischung steht vor der Enzymzugabe längere Zeit. Nimm an, dass sich nur die Tropfengröße ändern kann. Die Tropfen sind klein geblieben oder zu großen Tropfen zusammengeflossen. Die Gruppe testet zwei Teile dieser Mischung unter denselben Messbedingungen wie zuvor. Der Teil mit einer Portion setzt 42 mg Fettsäure frei, der Teil mit zwei Portionen 56 mg. Was ist beim Stehen vermutlich passiert? Vergleiche beide Ergebnisse mit deinen Messbereichen. Zeige dabei, wie weit dich das Modell mit fester Tropfengröße bringt und wo es an seine Grenze stößt. Wie könntest du deinen Schluss unabhängig von der Fettspaltung prüfen?\n\n### B · Zwei neue Rezepte\n\nBeide Mischungen enthalten gleich viel Lipase und dasselbe Öl. Ein Farbstoff schlägt in beiden Rezepten beim selben Säuregrad um. Bei Rezept M schlägt die Farbe nach 33 s um, bei N nach 55 s. Diese Zeiten wiederholen sich. In den Kontrollen fehlt nur die Lipase. Dort bleibt die Farbe gleich. Gibt man diesen Kontrollen Fettsäuren zu, schlägt die Farbe bei M nach Zugabe von 132 mg um, bei N nach 330 mg. Die Lipase selbst beeinflusst den Farbstoff nicht. Gleiche Mengen zugesetzter und freigesetzter Fettsäuren wirken sich im selben Rezept gleich auf den Farbumschlag aus. Bis zum jeweiligen Umschlag entstehen die Fettsäuren in jedem Ansatz gleichmäßig.\n\n> „Bei M erreichen wir den gleichen Säuregrad früher. Also arbeitet die Lipase dort schneller.“\n\nPrüfe beide Sätze aus diesem erfundenen Protokoll. Berechne die je Sekunde freigesetzte Menge für jedes Rezept. Erkläre damit, was beim Vergleich der Zeiten schiefgeht.\n\n---\n\nDeine Antwort kannst du tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1484671-208b-5ad1-a71d-7d994fb2174b"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A**\n\n*Vorhersage nach dem Modell:* Kleinere Tropfen beschleunigen den Abbau nur, wenn genug Lipaseteilchen da sind, um die zusätzliche Oberfläche zu besetzen. Bei wenig Lipase ist das Enzym der begrenzende Faktor, also müsste die Tropfengröße kaum etwas ändern. Bei viel Lipase ist die Oberfläche der begrenzende Faktor, also müssten kleine Tropfen schneller sein.\n\n*Messbereiche (mg Fettsäure in 25 s):*\n\n| Tropfen | eine Portion (min–max, Mittel) | zwei Portionen (min–max, Mittel) |\n| --- | --- | --- |\n| groß | 41–43, Mittel 42 | 56–58, Mittel 57 |\n| klein | 41–43, Mittel 42 | 77–79, Mittel 78 |\n\n*Passung zur Vorhersage:* Bei einer Portion überlappen die Bereiche vollständig (beide 41–43), die Tropfengröße bringt nichts. Bei zwei Portionen überlappen sie nicht (56–58 gegen 77–79), kleine Tropfen sind deutlich besser. Das passt zur Vorhersage.\n\n*Schnellster Abbau:* Kleine Tropfen mit zwei Portionen. Im Mittel sind das 78 mg in 25 s, also 78 / 25 = 3,12 mg/s.\n\n*Hypothese zur zweiten Portion:*\n- Große Tropfen: Mittel 57 − 42 = 15 mg Zunahme. Die Streuung der Zunahme reicht von 56 − 43 = 13 bis 58 − 41 = 17 mg.\n- Kleine Tropfen: Mittel 78 − 42 = 36 mg Zunahme. Die Streuung reicht von 77 − 43 = 34 bis 79 − 41 = 38 mg.\n\nDie Bereiche der Zunahmen (13–17 gegen 34–38 mg) überlappen nicht. Die Hypothese ist widerlegt. Die zweite Portion setzt bei kleinen Tropfen mehr als doppelt so viel zusätzliche Fettsäure frei wie bei großen. Das ist plausibel, weil bei kleinen Tropfen genug Oberfläche für die zusätzlichen Teilchen da ist.\n\n*Stehende Mischung:*\n- Eine Portion, 42 mg: Das liegt in beiden Bereichen (41–43) und sagt nichts über die Tropfengröße.\n- Zwei Portionen, 56 mg: Das liegt im Bereich der großen Tropfen (56–58) und weit unter dem der kleinen (77–79).\n\nVermutlich sind die Tropfen beim Stehen zu großen zusammengeflossen. Dass die Oberfläche kleiner wurde, kann das Modell mit fester Tropfengröße nur als Annahme übernehmen. Es erklärt, warum große Tropfen bei zwei Portionen weniger bringen. Dass sich die Größe überhaupt ändert, kann es nicht zeigen, weil es die Größe als fest voraussetzt. Außerdem ist es nur ein Messwert, der am unteren Rand des Bereichs der großen Tropfen liegt. Das ist ein Hinweis, kein Beweis.\n\n*Unabhängige Prüfung:* Ich würde die Tropfen vor der Enzymzugabe unter dem Mikroskop ansehen und die Größe vergleichen. Alternativ messe ich die Trübung, zum Beispiel mit dem Handy-Lichtmesser durch die Probe: Eine Mischung mit großen Tropfen ist klarer. Oder ich beobachte, ob sich oben eine Ölschicht bildet.\n\n**B**\n\n*Freigesetzte Menge je Sekunde bis zum Umschlag:*\n- M: 132 mg / 33 s = 4 mg/s\n- N: 330 mg / 55 s = 6 mg/s\n\nDie Lipase arbeitet also bei N schneller, nicht bei M.\n\n*Prüfung der Sätze:*\n- Satz 1: Dass M früher umschlägt (33 s gegen 55 s), stimmt. Der Farbstoff schlägt in beiden Rezepten beim gleichen Säuregrad um, das ist richtig.\n- Satz 2 („also arbeitet die Lipase dort schneller“) ist falsch. Der Fehler liegt darin, dass gleicher Säuregrad nicht gleiche Menge Fettsäure bedeutet. M braucht nur 132 mg bis zum Umschlag, N braucht 330 mg, zum Beispiel weil N die Säure stärker abpuffert. Die Zeit allein sagt deshalb nichts über die Geschwindigkeit. N muss mehr Fettsäure freisetzen und braucht dafür länger, obwohl es pro Sekunde mehr freisetzt. Man muss Mengen pro Zeit vergleichen, nicht nur die Zeiten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung „Öltropfen im Wasser“ ist als gemeistert gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A1:** Vorhersage und Messdaten | 3/3 | Du hast das Platzangebot auf der Oberfläche mit beiden Lipasemengen verknüpft, alle vier Messbereiche angegeben und den schnellsten Ansatz benannt. |\n| **A2:** Hypothese zur zweiten Portion | 3/3 | Die Zunahmen (15 mg und 36 mg) sind richtig berechnet. Weil sich 13–17 mg und 34–38 mg nicht überlappen, ist die Ablehnung gut begründet. |\n| **A3:** Stehende Mischung | 3/3 | Du hast beide Messwerte genutzt, die Grenze des Modells erkannt und eine unabhängige Prüfung genannt. |\n| **B:** Zwei Rezepte | 3/3 | Mit 4 mg/s gegen 6 mg/s und den verschiedenen Mengen bis zum Umschlag hast du den Fehlschluss klar aufgedeckt. |\n\n**Besonders gut:** Du hast erkannt, dass 42 mg bei einer Portion nichts über die Tropfengröße verrät und dass ein einzelner Messwert nur ein Hinweis ist.\n\n**Vergleich mit der Musterlösung:** Inhaltlich kommt sie zu denselben Ergebnissen. Für die unabhängige Prüfung schlägt sie vor, Proben direkt nach dem Mixen und nach dem Stehen bei gleicher Vergrößerung unter dem Mikroskop zu vergleichen. Das ist der direkteste Weg, weil du so die Tropfengröße selbst siehst. Trübung oder eine Ölschicht sind dagegen nur indirekte Anzeichen.\n\nAls Nächstes sind **4 Lernkarten** dieser Einheit fällig. Danach folgt das Thema „Zellzyklusabschnitte erläutern“.\n\nIst es für dich okay, mit den Karten weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+      "expectedStateVersion": 8,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7ce61fb-77f6-55ab-bcb3-e1f9e53b9c7d",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 18.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **4 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "9e3b87c5-c417-597e-a147-602d419391f8",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zellzyklusabschnitte erläutern\n\nAn der Spitze einer jungen Wurzel teilen sich viele Zellen, aus einer werden zwei. **Müsste dann nicht jede Tochterzelle mit der halben Erbinformation auskommen?**\n\nWas denkst du? Beschreib kurz, was eine Zelle zwischen ihrer Entstehung und ihrer nächsten Teilung mit ihrer DNA macht. Wenn du die Phasen G1, S, G2 und M schon kennst, ordne sie gleich mit ein.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ec88fc1d-ee0f-5a01-9464-dc358241050e"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich denke, die Tochterzellen bekommen jeweils die volle Erbinformation. Vor der Teilung muss die Zelle ihre DNA verdoppeln, das ist vermutlich die S-Phase. Danach wird die DNA in der M-Phase auf die zwei Tochterzellen verteilt. G1 und G2 sind wohl Wachstumsphasen davor und danach.",
+   "coach": [
+    "Dein Grundgedanke stimmt: Jede Tochterzelle bekommt die volle Erbinformation, weil die DNA vorher in der **S-Phase** verdoppelt wird.\n\nEins zum Schärfen: „Davor und danach“ bezieht sich bei G1 und G2 auf die **S-Phase**, nicht auf die Teilung. Die Reihenfolge ist G1 → S → G2 → M. G1 ist vor allem Wachstum, in G2 bereitet die Zelle die Teilung vor. Beide liegen also vor der M-Phase.\n\nJetzt wende das an:\n\n### Ein hoher Wert im Blatt\n\nIn einem jungen Blatt verfolgt eine Kamera die DNA einer Zelle. Der Messwert gibt die DNA-Menge im Kern an. Das sind Beispieldaten.\n\n| Abschnitt | Messwert und Beobachtung |\n| --- | --- |\n| K | konstant 10, die neue Zelle wächst |\n| L | Anstieg von 10 auf 20 |\n| V | konstant 20, die Zelle bereitet die Teilung vor |\n| W | Die Kopien trennen sich. Am Ende hat jeder Kern den Wert 10. |\n\n1. Ordne den Abschnitten die Phasen des Zellzyklus zu.\n2. Erkläre an **einem einzelnen Chromosom**, warum am Ende in jedem Kern der Wert 10 genügt.\n3. Bei einer Nachbarzelle ist nur der Wert 20 aus einer einzigen Aufnahme bekannt. Kannst du die Phase eindeutig angeben? Begründe und nenne eine hilfreiche weitere Beobachtung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung der Phasen**\n- K: konstant 10, die neue Zelle wächst → G1-Phase\n- L: Anstieg von 10 auf 20 → S-Phase (DNA wird verdoppelt)\n- V: konstant 20, Vorbereitung der Teilung → G2-Phase\n- W: Die Kopien trennen sich, am Ende hat jeder Kern 10 → M-Phase (Mitose mit anschließender Teilung der Zelle)\n\n**2. Ein einzelnes Chromosom**\nIn G1 besteht das Chromosom aus einer DNA-Doppelhelix (Wert 10 steht für alle Chromosomen so). In der S-Phase wird diese DNA kopiert, danach besteht das Chromosom aus zwei identischen Kopien (Chromatiden), die zusammenhängen. Das ist der Wert 20. In der M-Phase werden die beiden Chromatiden getrennt, und jede Tochterzelle bekommt eine davon. Jede Chromatide ist dann wieder ein Chromosom mit einer vollständigen DNA-Doppelhelix. Also hat jeder Kern wieder 10, und trotzdem fehlt keine Information, weil die beiden Kopien identisch sind.\n\n**3. Nachbarzelle mit Wert 20**\nNein, die Phase lässt sich aus dem Wert 20 allein nicht eindeutig angeben. Der Wert 20 kommt am Ende der S-Phase vor, in der gesamten G2-Phase und in der M-Phase bis zur Trennung der Kopien. Eine Aufnahme sagt nicht, ob die DNA-Menge gerade steigt oder schon konstant ist. Hilfreich wäre eine zweite Aufnahme später: Wenn der Wert noch weiter steigt, war es S-Phase. Bleibt er gleich, ist es G2 oder frühe M-Phase. Fällt er auf 10, war es M-Phase. Zusätzlich könnte man im Mikroskop ansehen, ob die Chromosomen sichtbar kondensiert sind. Dann ist es M-Phase (Mitose), sonst G2.",
+   "coach": [
+    "**Sehr gut, dieses Lernziel ist aus meiner Sicht gemeistert und gespeichert: „Zellzyklusabschnitte erläutern“.**\n\n- **Phasen:** K = G1, L = S, V = G2, W = M. Alles richtig.\n- **Ein Chromosom:** Du hast klar erklärt, warum 10 genügt. Die DNA wird kopiert, die beiden identischen Chromatiden werden getrennt, und jeder Kern bekommt eines davon.\n- **Wert 20:** Du hast richtig erkannt, dass er nicht eindeutig ist, und mit der Kondensation im Mikroskop eine gute Zusatzbeobachtung genannt.\n\n**Zwei Feinheiten zu Aufgabe 3:**\n- Vom Wert 20 aus steigt die DNA-Menge nicht weiter, denn mit 20 ist die Verdopplung abgeschlossen. Ein weiterer Anstieg kann also nicht als Hinweis auf die S-Phase dienen.\n- Ein späterer Abfall auf 10 beweist nicht, dass die Zelle bei der ersten Aufnahme schon in der M-Phase war. Sie kann damals auch in G2 gewesen sein und sich erst danach geteilt haben.\n\nAls nächstes Thema folgt „Mitose und Meiose vergleichen“. Ist es für dich okay weiterzumachen, oder möchtest du noch bei Fragen zum Zellzyklus bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 6.3
+   }
+  }
+ ]
+}

@@ -1,0 +1,979 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "5-6",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "seki",
+ "contentSha256": "sha256:dd5602ded8201cce9959163de50799e7476cd5a8fee7a0bc522bb93aa28fe79f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "5",
+ "to": "6",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c741fb39fe07b623e167f95910731ede6fe826",
+  "backendBuild": "26918b2a7f32d3b954ac8f2a1d7971c67160fbd2",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:dd5602ded8201cce9959163de50799e7476cd5a8fee7a0bc522bb93aa28fe79f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+   "chosenBy": "backend",
+   "startedInTurn": 9
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+   "title": "Leichtbau und Feder",
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+     "title": "Leichtbau und Feder",
+     "savedInTurn": 14
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+     "title": "Leichtbau und Feder",
+     "savedInTurn": 14
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+   "title": "Wie Muskeln den Arm bewegen",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:723179bf1ec5cd0b1b4fb68999d77c2814384be46aafb62fc6e5ba3e22aa9436",
+    "rubricRevision": "sha256:b38bb6769775bcaae74295e5abd4a737b65011779495af174944f017ab4796b8",
+    "fingerprint": "sha256:b5ce6c9d79cfe14d73e6511c906c42ae062840c3b7446ef78b6a9e8b63e81a7d",
+    "passedAt": "2026-12-26T20:10:14.892882Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "toTitle": "Leichtbau und Feder",
+    "to": {
+     "block": "lift-in-birds-and-buoyancy-in-fish",
+     "unitId": "42b8a077-8609-527d-96d7-7829e6badd08"
+    },
+    "turn": 10,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 5,
+   "goalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:08:10.211Z",
+   "endedAt": "2026-12-26T20:11:06.782Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3e91423e-ea4d-5373-9195-e76391f0331e": "Der Trommler im Schattentheater",
+  "1a7d8063-5b3b-55fd-b8ea-8701d876888e": "Heimische Laubbäume: Namen und Merkmale merken",
+  "b00dd3d9-8589-584c-a8cf-12efb4856dfe": "Wirbeltiergruppen: Merkmale merken",
+  "8e1300bb-14a1-5155-884a-144c88f1c04b": "Leichtbau und Feder",
+  "8a56672b-b662-5bcd-9f43-8ffc4abc4f01": "Stromlinienform, Kiemen und Schwimmblase",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.5123,
+  "learnerUsd": 0.0884,
+  "totalUsd": 0.6007
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/biologie-seki-5-6/autopilot/walk-autopilot-transcript-15.json",
+  "finalSha256": "sha256:100946f59db028d799ee796e4bb4a4a82f3b45c2fa68e9c342e867f50a47a467",
+  "sha256": "sha256:a3b5c9bed49f335247186f624171d375691123bf0c4f56ab1aff1782597f3583",
+  "bytes": 44204,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T20:08:10.211Z",
+ "finishedAt": "2026-12-26T20:11:06.782Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Heimische Laubbäume: Namen und Merkmale merken\n\nHier geht es darum, Namen und Merkmale der Laubbäume sicher aus dem Gedächtnis abzurufen. Wie möchtest du weitermachen?\n\n- **Karteikarten lernen:** Du übst die fälligen Karten direkt hier im Chat, Karte für Karte.\n- **Mit Lerncoach prüfen:** Ich frage dich ohne Hilfestellung ab."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b00dd3d9-8589-584c-a8cf-12efb4856dfe"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Such dir noch aus, wie:\n\n1. **Üben** mit Karteikarten. Das empfehle ich, wenn du die Bäume erst auffrischen möchtest.\n2. **Prüfen:** Ich frage dich ohne Hilfe ab. Das passt, wenn du Namen und Merkmale schon sicher kannst.\n\nAntworte einfach mit „üben“ oder „prüfen“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 2.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe mit dem Üben begonnen, weil dabei nichts bewertet wird. Es sind **4 Karten** fällig.\n\nGeh sie im Kartenfenster durch: Überlege dir zuerst selbst die Antwort, dreh dann die Karte um und bewerte, wie gut du es wusstest. Wenn du fertig bist oder kein Kartenfenster siehst, schreib mir. Dass du die heutigen Karten geschafft hast, heißt noch nicht, dass das Lernziel abgeschlossen ist. Dafür kannst du dich später von mir prüfen lassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 7,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die 4 Karten durchgearbeitet. Bei der Stieleiche und der Rotbuche war ich ziemlich sicher, bei den anderen beiden musste ich länger überlegen. Ich würde jetzt gern weitermachen.",
+   "coach": [
+    "Dein Üben ist geschafft. Damit das Lernziel abgeschlossen werden kann, kommt als Nächstes die Prüfung ohne Hilfen. Wenn du lieber erst Pause machen oder etwas anderes lernen möchtest, sag es einfach.\n\n**Welche Baumart aus unserer ausgewählten Vierergruppe passt jeweils?**\n\n1. Meist ovale Blätter mit leicht welligem Rand; glatte graue Rinde und lange spitze Knospen.\n2. Gelappte Blätter mit sehr kurzem Blattstiel und Eicheln.\n3. Dreieckige bis rautenförmige, doppelt gesägte Blätter; weiße, sich ablösende Rinde, bei älteren Bäumen unten dunkel und rissig.\n4. Gegenständige, meist fünflappige Blätter mit grob gezähnten Lappen; Früchte mit zwei Flügeln.\n\nSchick mir alle vier Antworten zusammen, zum Beispiel „1: …, 2: …“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b00dd3d9-8589-584c-a8cf-12efb4856dfe"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/verified-recall.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_verified_recall",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1: Rotbuche, 2: Stieleiche, 3: Birke (Hängebirke), 4: Bergahorn\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Antworten sind richtig:\n\n1. **Rotbuche** ✓: erkennbar an glatter grauer Rinde, langen spitzen Knospen und leicht welligem Blattrand.\n2. **Stieleiche** ✓: gelappte Blätter mit sehr kurzem Blattstiel und Eicheln.\n3. **Hängebirke** ✓: weiße, sich ablösende Rinde und doppelt gesägte Blätter.\n4. **Bergahorn** ✓: gegenständige, meist fünflappige Blätter und Früchte mit zwei Flügeln.\n\nAuch die beiden, bei denen du vorhin länger überlegen musstest, haben jetzt gesessen.\n\nHast du noch eine Frage zu den Bäumen? Oder soll ich die Abfrage abschließen und das Ergebnis speichern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_verified_recall_answers",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gespeichert: **„Heimische Laubbäume“ ist gemeistert.** Damit hast du Nachweise für 39 von 283 Lernzielen.\n\nDein aktives Lernziel: Wirbeltiergruppen: Merkmale merken\n\nAuch hier kannst du wählen:\n\n- **Üben** mit Karteikarten\n- **Prüfen:** Ich frage dich ohne Hilfe ab.\n\nWas möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "biology_native_tree_species_beech",
+        "passed": true
+       },
+       {
+        "cardId": "biology_native_tree_species_oak",
+        "passed": true
+       },
+       {
+        "cardId": "biology_native_tree_species_birch",
+        "passed": true
+       },
+       {
+        "cardId": "biology_native_tree_species_maple",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3e91423e-ea4d-5373-9195-e76391f0331e"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich starte wieder mit dem unbewerteten Üben. Zu **Wirbeltiergruppen** sind **6 Karten** fällig.\n\nGeh sie im Kartenfenster durch: Überlege dir erst die Antwort, dreh dann die Karte um und bewerte dich ehrlich. Wenn du fertig bist, schreib mir. Dann kannst du dich prüfen lassen, damit das Lernziel abgeschlossen werden kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die 6 Karten durchgearbeitet. Bei ein paar Gruppen war ich ziemlich sicher, bei anderen musste ich länger überlegen. Ich würde jetzt gern weitermachen.",
+   "coach": [
+    "Jetzt kommt die Prüfung ohne Hilfen. Wenn du lieber erst Pause machen möchtest, sag es einfach.\n\n1. Welche Gemeinsamkeiten besitzen die typischen Vertreter der fünf Wirbeltiergruppen?\n2. Welche wichtigen Merkmale kennzeichnen Säugetiere?\n3. Welches Körpermerkmal kennzeichnet Vögel?\n4. Welche Merkmale kennzeichnen Reptilien in der klassischen Schulgruppierung ohne Vögel?\n5. Welches wichtige Hautmerkmal kennzeichnet Amphibien?\n6. Welche Merkmale kennzeichnen die typischen Fische der Schulbeispiele?\n\nSchick mir alle sechs Antworten zusammen. Stichworte reichen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_verified_recall",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Gemeinsamkeiten: Wirbelsäule und Innenskelett, Schädel, Gehirn in Schädelkapsel, Rückenmark, bilateralsymmetrischer Körperbau, geschlossener Blutkreislauf mit Herz, getrennte Geschlechter, meist vier Gliedmaßen (bei Fischen Flossen).\n\n2. Säugetiere: Haare/Fell, gleichwarm, Lebendgeburt (meist), Jungen werden mit Milch aus Milchdrüsen gesäugt, Lungenatmung, Haut mit Haaren, Schweiß- und Talgdrüsen, Zwerchfell, verschiedene Zahntypen.\n\n3. Vögel: Federn (Gefieder), außerdem Schnabel, Flügel, hohle Knochen, gleichwarm, legen hartschalige Eier.\n\n4. Reptilien: Trockene Haut mit Hornschuppen, wechselwarm, Lungenatmung, Eier mit Pergamentschale oder Kalkschale, an Land gelegt, Entwicklung ohne Larvenstadium.\n\n5. Amphibien: Feuchte, nackte, drüsenreiche Haut ohne Schuppen, die als Atmungsorgan mitwirkt (Hautatmung), wechselwarm, Larven (Kaulquappe) mit Kiemen, Laich ohne feste Schale im Wasser.\n\n6. Fische: Wasserlebend, Kiemenatmung, Flossen, Schuppen mit Schleimschicht, Seitenlinienorgan, Stromlinienform, wechselwarm, meist Eier (Laich) im Wasser, Schwimmblase bei Knochenfischen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle sechs Antworten sind richtig. Du hast überall die wichtigen Merkmale genannt und oft noch mehr.\n\n1. **Gemeinsamkeiten** ✓: Wirbelsäule und Innenskelett sind der Kern.\n2. **Säugetiere** ✓: Haare und Milch sind entscheidend. Gut, dass du bei der Lebendgeburt „meist“ geschrieben hast.\n3. **Vögel** ✓: Federn. Flugfähigkeit gehört nicht zwingend dazu.\n4. **Reptilien** ✓: trockene Haut mit Hornschuppen und Lungenatmung.\n5. **Amphibien** ✓: feuchte, durchlässige Haut mit Hautatmung.\n6. **Fische** ✓: Kiemen und Flossen. Deine Zusatzmerkmale sind typisch, gelten aber nicht alle für jeden Fisch. Manche haben zum Beispiel keine Schuppen.\n\nHast du noch eine Frage dazu? Oder soll ich die Abfrage abschließen und das Ergebnis speichern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_verified_recall_answers",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gespeichert: **„Wirbeltiergruppen“ ist gemeistert.** Damit stehst du bei 40 von 283 Lernzielen.\n\nDein aktives Lernziel: Der Trommler im Schattentheater\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen **einmal** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Du musst nicht zeichnen, Worte reichen. Wenn du die Prüfung jetzt nicht machen möchtest, sag es einfach.\n\n---\n\n### A · Die Probe\n\nStell dir ein Schattentheater vor. Eine Holzfigur spielt den Trommler. Hinter der Leinwand trommelt Mira. Beim Schlag auf die Trommel streckt sie den gebeugten Arm kräftig im Ellenbogen.\n\nMira zeichnet ihren Arm beim Trommelschlag. In ihrer Zeichnung endet die Sehne des Muskels hinten am Oberarm schon oberhalb des Ellenbogens. Berichtige die Zeichnung in Worten. Erkläre dabei, wie der Muskel den Unterarm im Gelenk streckt. Was geschieht mit dem Muskel vorn am Oberarm?\n\nDer Holzarm soll Miras Bewegung nachmachen. Der Oberarm sitzt fest. Unterarm und Hand bestehen aus einem geraden Stück Holz. Nur am Ellenbogen kann der Arm sich beugen und strecken. Aus festen Schlaufen am Ärmel hängen drei Bänder. Der Zug an einem Band bewegt den Arm jeweils nur in eine der beiden Richtungen. Die Gruppe zieht an jedem Band einzeln aus derselben Ausgangsstellung. Die Hand ist zu Beginn jedes Mal 24 cm von der Schulter entfernt.\n\n| Band | Abstand von der Hand zur Schulter nach dem Ziehen (Beispieldaten) |\n| --- | --- |\n| K | 16 cm |\n| L | 31 cm |\n| M | 19 cm |\n\nBand K bleibt. Welches Band passt dazu, damit die Figur ausholen und zuschlagen kann? Erkläre mit den Abständen, welche Aufgabe eines Armmuskels jedes der beiden Bänder übernimmt. Um wie viel ändert sich der Abstand beim übrigen Band und warum scheidet es aus?\n\nDie Enden der Bänder hängen so hoch, dass Jona beim Spielen ständig die Schultern hochzieht. Die Figur muss an ihrem Platz bleiben. Was kann die Gruppe an den Bändern ändern? Begründe, wie das Jonas Muskeln entlastet. Erkläre auch, warum die Figur dabei an ihrem Platz bleiben kann.\n\n### B · Die Laterne\n\nZum Schluss hält die Figur eine Laterne. Der Oberarm hängt nach unten, der Unterarm zeigt waagerecht nach vorn. Eine Klammer hält den Ellenbogen fest.\n\n„Wenn Mira die Laterne genauso hält, bleibt ihr Unterarm auch ganz still“, meint Jona. „Also können ihre Armmuskeln dabei Pause machen.“\n\nMira stützt den Arm nirgends ab. Was stimmt an Jonas Vergleich? Wo endet der Vergleich? Begründe deine Antwort damit, was den Unterarm jeweils oben hält."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "biology_vertebrate_groups_shared",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_mammals",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_birds",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_reptiles",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_amphibians",
+        "passed": true
+       },
+       {
+        "cardId": "biology_vertebrate_groups_fishes",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8e1300bb-14a1-5155-884a-144c88f1c04b"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Probe**\n\n**Berichtigung der Zeichnung:** Die Sehne des Armstreckers (Trizeps) darf nicht oberhalb des Ellenbogens enden. Sie muss über das Ellenbogengelenk hinwegziehen und unterhalb davon an der Elle (Unterarmknochen) ansetzen. Sonst könnte der Muskel den Unterarm gar nicht bewegen.\n\n**Wie der Muskel streckt:** Der Trizeps zieht sich zusammen und wird dabei kürzer und dicker. Er zieht über die Sehne an der Elle, und der Unterarm dreht sich im Gelenk nach hinten. Der Arm wird gestreckt. Der Muskel vorn am Oberarm (Bizeps, Beuger) ist der Gegenspieler. Er erschlafft und wird dabei gedehnt. Muskeln können nur ziehen, nicht schieben. Deshalb braucht man für jede Richtung einen eigenen Muskel.\n\n**Holzarm:** Die Ausgangsstellung ist 24 cm.\n- K: 24 − 16 = 8 cm näher an der Schulter. Das Band beugt den Arm und übernimmt die Aufgabe des Beugers (Bizeps), also das Ausholen.\n- L: 31 − 24 = 7 cm weiter weg. Das Band streckt den Arm und übernimmt die Aufgabe des Streckers (Trizeps), also das Zuschlagen.\n- M: 24 − 19 = 5 cm näher an der Schulter. Das Band beugt ebenfalls, nur etwas weniger als K.\n\nK bleibt, also ist **L** das passende Band. Die Bänder K und L ziehen in entgegengesetzte Richtungen, so wie Beuger und Strecker. M scheidet aus, weil es dieselbe Richtung wie K hat. Dann gäbe es zwei Beuger und keinen Strecker, und die Figur könnte nicht zuschlagen.\n\n**Jonas Schultern:** Die Gruppe kann die Bänder oberhalb der festen Schlaufen verlängern, zum Beispiel mit einer Schnur oder einem Griff. Dann kann Jona die Enden tiefer halten und muss die Schultern nicht mehr hochziehen. Seine Schulter- und Nackenmuskeln müssen dann nicht mehr dauernd Haltearbeit leisten und entspannen sich. Die Figur bleibt an ihrem Platz, weil sich nichts an den festen Schlaufen am Ärmel und am Oberarm ändert. Die Verlängerung ändert nur, wo Jona zieht, nicht wo und in welche Richtung das Band an der Figur zieht. Die Bänder müssen nach der Verlängerung so eingestellt sein, dass die Ausgangsstellung (24 cm) gleich bleibt.\n\n**B · Die Laterne**\n\n**Was stimmt:** Der Unterarm bleibt bei der Figur und bei Mira still. Es gibt keine Bewegung, weil sich die Kräfte ausgleichen: Die Last (Unterarm und Laterne) zieht nach unten, und etwas hält dagegen.\n\n**Wo der Vergleich endet:** Bei der Figur hält die Klammer den Unterarm oben. Sie ist ein starres Teil und braucht dafür keine Energie. Bei Mira hält niemand den Arm, also müssen ihre Muskeln ihn halten. Der Beuger (Bizeps) spannt sich an und hält den Unterarm gegen das Gewicht oben. Dabei ändert sich seine Länge kaum, es ist Haltearbeit. Dafür braucht der Muskel Energie, und er ermüdet nach einiger Zeit. Die Armmuskeln machen also keine Pause. Jonas Schluss ist falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** „Der Trommler im Schattentheater“ ist gemeistert und gespeichert. Damit hast du 41 von 283 Lernzielen und 10 von 80 Pflichtprüfungen.\n\n| Teil | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| **Strecken des Arms** | 3/3 | Die Sehne setzt unterhalb des Ellenbogens an der Elle an, der Strecker zieht, und der Beuger erschlafft und wird gedehnt. |\n| **Passendes Band** | 3/3 | Du hast aus den Abständen K als Beuger und L als Strecker abgeleitet und M richtig ausgeschlossen (5 cm in Beugerichtung). |\n| **Jonas Schultern** | 3/3 | Bänder verlängern und tiefer anfassen: Die Schultern müssen nicht mehr dauernd oben gehalten werden. Die Schlaufen bleiben gleich, also bleibt auch die Figur an ihrem Platz. |\n| **Laterne** | 3/3 | Gemeinsam ist der Stillstand. Bei der Figur hält die Klammer, bei Mira müssen die Muskeln ziehen. |\n\nDie Musterlösung geht denselben Weg. Für die Bänder schlägt sie vor, an jedes freie Ende ein Stück Schnur zu knoten, was zu deiner Idee passt.\n\nAls Nächstes sind **4 Karteikarten** aus dieser Einheit fällig, danach folgt das Thema **„Leichtbau und Feder“**. Ist es okay, wenn wir so weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "earnedPoints": 12,
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zuerst sind **4 Karteikarten** aus dieser Einheit fällig. Geh sie im Kartenfenster durch und schreib mir, wenn du fertig bist. Danach geht es mit „Leichtbau und Feder“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die 4 Karten durchgearbeitet. Bei manchen war ich ziemlich sicher, bei anderen musste ich länger überlegen. Ich würde jetzt gern mit „Leichtbau und Feder“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Leichtbau und Feder\n\nEs geht darum, wie der leichte Körperbau und die Federn der Vögel beim Fliegen zusammenwirken.\n\n**Stell dir vor:** Ein Bussard kreist über einem Feld. Minutenlang schlägt er kaum mit den Flügeln.\n\n**Was meinst du, was hält ihn in der Luft? Und welche Rolle könnten dabei seine Federn und seine Knochen spielen?**\n\nEine erste Vermutung reicht, sie wird nicht bewertet. Wenn dir das Thema neu ist, sag „erklär es mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8a56672b-b662-5bcd-9f43-8ffc4abc4f01"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der Bussard von warmer aufsteigender Luft (Thermik) getragen wird. Er breitet die Flügel weit aus und gleitet darin, und seine Knochen sind wohl hohl und leicht, damit er nicht so schwer ist. Die Federn bilden vermutlich die große Fläche der Flügel, auf der die Luft ihn trägt.",
+   "coach": [
+    "Das ist ein guter Ansatz. Mit Thermik, ausgebreiteten Flügeln, leichten Knochen und der Federfläche hast du die wichtigen Bausteine genannt.\n\nEins möchte ich ergänzen: **Die Luft trägt den Bussard, weil sie an den Flügeln vorbeiströmt.** Die Flügel lenken dabei Luft nach unten, und die Luft drückt die Flügel nach oben. Diese Kraft heißt **Auftrieb**. Gegenüber der Luft sinkt der Bussard beim Gleiten trotzdem langsam. Er steigt nur, wenn die Luft schneller nach oben strömt, als er sinkt.\n\nOffen ist noch, *wie* Federn und Knochen so gebaut sind, dass sie wenig wiegen und trotzdem halten. Probier das an diesem Fall:\n\n> **Die Lücke in der Taubenfeder**\n>\n> Eine Taube zieht eine lange Flügelfeder durch den Schnabel. Vorher klaffte mitten in der Feder ein Spalt. Jetzt ist er zu. Kein Teil der Feder ist abgebrochen.\n>\n> Wie kann der Spalt verschwinden? Was bringt das beim Fliegen? Erkläre an der Feder und an einem Knochen mit dünnen Stäben, den Streben, wie mit wenig Material eine stabile Fläche oder eine feste Wand entsteht. Wie helfen die geschlossene Federfläche und das geringe Gewicht gemeinsam beim Fliegen?\n\nAntworte in eigenen Worten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Der Spalt in der Feder:** Eine Feder hat einen Schaft. Von ihm gehen links und rechts viele Äste ab. An den Ästen sitzen winzige Strahlen mit kleinen Häkchen, die sich ineinander verhaken, ähnlich wie bei einem Klettverschluss. Wenn Äste auseinanderrutschen, entsteht ein Spalt. Zieht die Taube die Feder durch den Schnabel (Putzen), schiebt sie die Äste wieder zusammen und die Häkchen greifen erneut. Dann ist der Spalt zu. Es ist nichts abgebrochen, nur die Verhakung war gelöst.\n\n**Was das beim Fliegen bringt:** Eine geschlossene Fläche lässt keine Luft durch. Die Flügel können Luft nach unten lenken und bekommen so Auftrieb. Bei einem Spalt würde Luft hindurchströmen und die Kraft ginge verloren.\n\n**Leicht und trotzdem stabil:**\n- Feder: Der hohle Schaft und die dünnen Äste wiegen fast nichts. Durch die Verhakung wird daraus trotzdem eine elastische, tragfähige Fläche.\n- Knochen: Vogelknochen sind innen hohl. Im Hohlraum verlaufen dünne Stäbe (Streben), die sich kreuzen. Sie stützen die dünne Wand von innen, ähnlich wie bei einer Brücke oder einem Fachwerk. So hält die Wand Druck und Zug aus, obwohl wenig Material verbaut ist.\n\n**Zusammenspiel:** Weil Knochen und Federn leicht sind, muss der Vogel wenig Gewicht tragen, und der Auftrieb muss nur wenig ausgleichen. Die geschlossene Federfläche liefert diesen Auftrieb. Beim Gleiten, zum Beispiel in der Thermik, spart der Vogel Muskelkraft und Energie.\n\nIst das so richtig, dass die Strahlen mit den Häkchen die Äste verbinden? Ich bin mir bei den Namen der Strahlen nicht sicher.",
+   "coach": [
+    "**„Leichtbau und Feder“ ist gemeistert und gespeichert.** Damit stehst du bei 42 von 283 Lernzielen.\n\nDu hast gezeigt:\n- **Spalt:** Beim Putzen greifen die Häkchen wieder ineinander.\n- **Auftrieb:** Die geschlossene Fläche lenkt Luft nach unten, und ein leichter Vogel braucht weniger Auftrieb.\n- **Leichtbau:** Bei Feder und Knochen stützen dünne Teile einander und sparen Gewicht.\n\n**Zu deiner Frage:** Ja, das stimmt. Die Äste heißen **Federäste**, ihre feinen Seitenäste **Federstrahlen**. Davon gibt es zwei Sorten:\n- **Hakenstrahlen** tragen die Häkchen.\n- **Bogenstrahlen** haben eine gebogene Kante, in die sich die Häkchen einhängen.\n\nSo verbindet sich ein Federast mit dem Nachbarast. Dein Klettverschluss-Vergleich passt gut.\n\nAls Nächstes käme **„Stromlinienform, Kiemen und Schwimmblase“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Federn und Fliegen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a56672b-b662-5bcd-9f43-8ffc4abc4f01",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 10
+   }
+  }
+ ]
+}
