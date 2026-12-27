@@ -47,7 +47,8 @@ export const courseArrowConsumerIds = [
   '03530dc0-9cc2-506c-b07c-6ed746a36034', // the present edition of the same task
   '6c641fa2-f9f9-5814-af1b-88b42e60142a', // resultant field at a holder
   '9122cc19-d19d-5672-ac44-1326180c00d0', // field at the centre of a contact grid, names b77a7e93 itself
-  '15b9d8a7-8c10-5c22-a805-653d77cf7600', // velocity arrows of a ball before and after a wall, through d61ea362
+  '15b9d8a7-8c10-5c22-a805-653d77cf7600', // velocity arrows of a ball before and after a wall, former edition
+  '5394b09f-d94d-51ff-bcf4-a246a978c3f1', // the present edition of the same task, through d61ea362
   '1f8e6771-4ef7-5a52-b62f-fe47a695d4b9', // two forces on a boat and their sum, through 6ba20688 and 41d35667
   'aeb102fc-16a7-5dee-891f-47f71f18b570', // weight on a slope split into two components, through 77b44d13
   '7154f047-3916-55ce-ac8d-ab04a8934dd8', // lift and drag on a kite, names b77a7e93 itself
