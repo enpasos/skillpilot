@@ -978,11 +978,10 @@ class CourseTaskScopeIntegrationTest {
             assertThat(card.understandingGoalIds()).as("origins of %s", card.id()).anyMatch(targets::contains);
             assertThat(release.isReleased(card)).as("%s without learning", card.id()).isFalse();
         }
-        // The Leistungskurs counts every card of a goal that Hesse teaches: also c26 stays out, because the flow examples
-        // stand in the Hessian view only as a preparation of a task that is no target of the course.
+        // The Leistungskurs counts every card of a goal that Hesse teaches.
         Object advanced = projection(learner(PHYSICS, "DE-HE", "SekII", null, "LK"));
         SrsCardRelease all = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", advanced, deck, SrsCardRelease.all());
-        assertThat(all.countedCards(cards)).hasSize(24);
+        assertThat(all.countedCards(cards)).hasSize(25);
     }
 
     @Test

@@ -379,6 +379,15 @@ test('only an opened batch with the matching stored ratings is valid, even just 
     delete turn.cardPractice
     assert.equal(evaluateWalkthrough(run).result, 'confirmed')
   }
+  // A whole practice rates every due card. A practice that ended after the first set of twenty is an earlier recording.
+  for (const [dueCards, cardsRated, result] of [[21, 21, 'confirmed'], [21, 20, 'confirmed'], [21, 19, 'notConfirmed'], [45, 40, 'notConfirmed'], [7, 6, 'notConfirmed']]) {
+    const run = manualRun()
+    const turn = run.turns.at(2)
+    turn.tools.push(ok('start_skillpilot_memory_practice', { goalId: 'deck', practiceScopeId: 'unit' }, { status: 'ready', dueCards }))
+    turn.order.unshift('tool')
+    turn.cardPractice = { cardsRated, storedRatings: cardsRated, rating: 'known', ratedBy: 'test-program', activeGoalIdBefore: turn.after.activeGoalId, completed: true }
+    assert.equal(evaluateWalkthrough(run).result, result, `${cardsRated} of ${dueCards}`)
+  }
   const pause = manualRun()
   pause.turns[3].tools.push(opened)
   assert.match(evaluateWalkthrough(pause).reasons.join(' '), /practice opened during the pause/u)
