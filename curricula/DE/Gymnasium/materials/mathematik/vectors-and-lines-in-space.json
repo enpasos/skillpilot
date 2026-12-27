@@ -259,22 +259,24 @@
       "goalId": "ba343971-10e5-4b05-b005-405b9c1ce447",
       "de": {
         "title": "Dieselbe Spur im Sand",
-        "prompt": "Zwei Stifte bewegen sich gleichförmig und geradlinig auf einer ebenen Sandfläche. Die Koordinaten sind in Zentimetern, die Zeit $t$ in Sekunden seit Beginn. Stift eins ist bei $t=3$ in $P(13\\mid14)$ und bei $t=7$ in $Q(25\\mid6)$. Stift zwei beginnt bei $Q$ und fährt mit demselben Geschwindigkeitsvektor. Stelle beide Bewegungsmodelle auf. Wann passiert jeder Stift $H(31\\mid2)$?",
-        "hint": "Vergleiche die Ortsänderung mit der verstrichenen Zeit. Rechne von einer Messung aus bis zum Beginn zurück.",
-        "solution": "In vier Sekunden ist die Verschiebung $\\begin{pmatrix}12\\\\-8\\end{pmatrix}$, je Sekunde $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. Stift eins beginnt bei $S(4\\mid20)$. Die Ortsvektoren sind $\\vec x_1(t)=\\begin{pmatrix}4\\\\20\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ und $\\vec x_2(t)=\\begin{pmatrix}25\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ für $t\\ge0$. Beide Koordinaten von $H$ stimmen beim ersten Stift für $t=9$, beim zweiten für $t=2$. Die Spur verrät die Zeit nicht.",
+        "prompt": "Zwei Stifte bewegen sich gleichförmig und geradlinig auf einer ebenen Sandfläche. Die Koordinaten sind in Zentimetern, die Zeit $t$ in Sekunden seit Beginn. Stift eins ist bei $t=3$ in $P(13\\mid14)$ und bei $t=7$ in $Q(25\\mid6)$. Stift zwei beginnt bei $Q$ und fährt mit demselben Geschwindigkeitsvektor. Stelle beide Bewegungsmodelle auf. Wann passiert jeder Stift $H(31\\mid2)$? Wie groß ist das Tempo der Stifte, und wie lange braucht Stift zwei von $H$ bis $R(49\\mid-10)$? Bestimme diese Zeit aus Abstand und Tempo.",
+        "hint": "Vergleiche die Ortsänderung mit der verstrichenen Zeit. Rechne von einer Messung aus bis zum Beginn zurück. Überlege für die letzte Frage, wie oft der Weg einer Sekunde in den Abstand von $H$ bis $R$ passt.",
+        "solution": "In vier Sekunden ist die Verschiebung $\\begin{pmatrix}12\\\\-8\\end{pmatrix}$, je Sekunde $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. Stift eins beginnt bei $S(4\\mid20)$. Die Ortsvektoren sind $\\vec x_1(t)=\\begin{pmatrix}4\\\\20\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ und $\\vec x_2(t)=\\begin{pmatrix}25\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ für $t\\ge0$. Beide Koordinaten von $H$ stimmen beim ersten Stift für $t=9$, beim zweiten für $t=2$. Die Spur verrät die Zeit nicht. Das Tempo ist $\\sqrt{3^2+(-2)^2}=\\sqrt{13}\\approx3{,}6$ Zentimeter je Sekunde. Von $H$ bis $R$ führt $\\begin{pmatrix}18\\\\-12\\end{pmatrix}$. Der Abstand ist $\\sqrt{324+144}=\\sqrt{468}=6\\sqrt{13}$ Zentimeter, denn $(6\\sqrt{13})^2=36\\cdot13=468$. Dafür braucht der Stift sechs Sekunden.",
         "evidenceCriteria": [
           "Bestimme die Änderung je Sekunde und den Anfangsort jedes Stifts.",
-          "Belege die Durchgangszeiten durch die Ortsmodelle."
+          "Belege die Durchgangszeiten durch die Ortsmodelle.",
+          "Bestimme die Zeit von $H$ bis $R$ aus Abstand und Tempo."
         ]
       },
       "en": {
         "title": "The same trace in sand",
-        "prompt": "Two styluses move uniformly in straight lines across a flat bed of sand. Coordinates are in centimetres and $t$ is the time in seconds since the start. Stylus one is at $P(13\\mid14)$ at $t=3$ and at $Q(25\\mid6)$ at $t=7$. Stylus two starts at $Q$ with the same velocity vector. Give both motion models. When does each stylus pass $H(31\\mid2)$?",
-        "hint": "Compare the displacement with the elapsed time. Work back from a reading to the start.",
-        "solution": "The displacement in four seconds is $\\begin{pmatrix}12\\\\-8\\end{pmatrix}$, so each second contributes $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. Stylus one starts at $S(4\\mid20)$. The position vectors are $\\vec x_1(t)=\\begin{pmatrix}4\\\\20\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ and $\\vec x_2(t)=\\begin{pmatrix}25\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ for $t\\ge0$. Both coordinates of $H$ match at $t=9$ for the first stylus and $t=2$ for the second. The trace alone does not give the time.",
+        "prompt": "Two styluses move uniformly in straight lines across a flat bed of sand. Coordinates are in centimetres and $t$ is the time in seconds since the start. Stylus one is at $P(13\\mid14)$ at $t=3$ and at $Q(25\\mid6)$ at $t=7$. Stylus two starts at $Q$ with the same velocity vector. Give both motion models. When does each stylus pass $H(31\\mid2)$? What is the speed of the styluses, and how long does stylus two take from $H$ to $R(49\\mid-10)$? Find this time from distance and speed.",
+        "hint": "Compare the displacement with the elapsed time. Work back from a reading to the start. For the last question, think about how many times the distance covered in one second fits into the distance from $H$ to $R$.",
+        "solution": "The displacement in four seconds is $\\begin{pmatrix}12\\\\-8\\end{pmatrix}$, so each second contributes $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. Stylus one starts at $S(4\\mid20)$. The position vectors are $\\vec x_1(t)=\\begin{pmatrix}4\\\\20\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ and $\\vec x_2(t)=\\begin{pmatrix}25\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ for $t\\ge0$. Both coordinates of $H$ match at $t=9$ for the first stylus and $t=2$ for the second. The trace alone does not give the time. The speed is $\\sqrt{3^2+(-2)^2}=\\sqrt{13}\\approx3.6$ centimetres per second. The displacement from $H$ to $R$ is $\\begin{pmatrix}18\\\\-12\\end{pmatrix}$. The distance is $\\sqrt{324+144}=\\sqrt{468}=6\\sqrt{13}$ centimetres, since $(6\\sqrt{13})^2=36\\cdot13=468$. The stylus needs six seconds for this.",
         "evidenceCriteria": [
           "Find the change per second and the starting point for each stylus.",
-          "Use the position models to establish the passage times."
+          "Use the position models to establish the passage times.",
+          "Find the time from $H$ to $R$ from distance and speed."
         ]
       }
     },

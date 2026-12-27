@@ -109,12 +109,16 @@ class CircuitSourceGraphTest(unittest.TestCase):
         path_b = [editions.get(row["goalId"], row["goalId"]) for row in math_replay["pathB"]["assessments"]]
         self.assertTrue(path_b)
         course_tasks = [row["goalId"] for row in math_replay["courseTasks"]["tasks"]]
+        # The course tasks keep their former editions in the register, in the order in which they left.
+        register = json.loads((generator.ROOT / "scripts/config/mathematics-course-tasks.json").read_text())["tasks"]
+        course_editions = {row["goalId"]: row["replacedBy"] for row in register if row.get("replacedBy")}
+        self.assertTrue(set(course_editions.values()) <= set(course_tasks))
         additions = {"bf980fff-b62b-4ea4-a20d-31681a7ad785": physics,
-                     "c01b1ce9-a667-4a46-b251-ec33ae602b15": [harmonic, *path_b, *course_tasks]}
+                     "c01b1ce9-a667-4a46-b251-ec33ae602b15": [harmonic, *path_b, *(task for task in course_tasks if task not in course_editions)]}
         q3 = "f24096c6-6ca0-5c15-a2f5-7bdaec789a8d"
         archive = "72c22362-17b9-5b6a-804e-286819e380ef"
         replacements = list(Q3_ASSESSMENT_EDITIONS.values())
-        archived = [*Q3_ASSESSMENT_EDITIONS, *editions]
+        archived = [*Q3_ASSESSMENT_EDITIONS, *editions, *course_editions]
         physics_delta = json.loads((generator.ROOT / "app/scripts/config/physics-course-prerequisite-replay-20261217.json").read_text())
         course_goals = [row["goalId"] for row in [*physics_delta["courseGoals"], *math_replay["courseGoals"]["goals"]]]
         appended = [*physics, harmonic, *path_b, *course_tasks, *replacements, *editions, *course_goals]
@@ -122,6 +126,7 @@ class CircuitSourceGraphTest(unittest.TestCase):
         # These two appended atoms replace Q3 entries in place. Neither belongs at the subject root.
         self.assertEqual(len(replacements), 2)
         self.assertEqual(live[archive]["contains"][-len(archived):], archived)
+        self.assertFalse(set(course_editions) & set(live["c01b1ce9-a667-4a46-b251-ec33ae602b15"]["contains"]))
         for old, new in Q3_ASSESSMENT_EDITIONS.items():
             self.assertNotIn(old, live[q3]["contains"])
             self.assertIn(new, live[q3]["contains"])

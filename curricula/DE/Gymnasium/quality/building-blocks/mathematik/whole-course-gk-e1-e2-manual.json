@@ -1,0 +1,630 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "E1-E2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "gk",
+ "contentSha256": "sha256:622c1faf6e6a82ad510b7db8ceb9ac082e4f3e09818e68158a8cd8b0a150eb45",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "E1",
+ "to": "E2",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d7c1b3badf009ee57094b5d2395b879d69f3d9",
+  "backendBuild": "c3d7c1b3badf009ee57094b5d2395b879d69f3d9",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:622c1faf6e6a82ad510b7db8ceb9ac082e4f3e09818e68158a8cd8b0a150eb45"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 286,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+   "title": "Funktions- und Ableitungsgraphen in Beziehung setzen",
+   "turn": 4,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+     "title": "Funktions- und Ableitungsgraphen in Beziehung setzen",
+     "savedInTurn": 6
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+     "title": "Funktions- und Ableitungsgraphen in Beziehung setzen",
+     "savedInTurn": 6
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+   "title": "Nullstellen und Vielfachheiten durch Zerlegen finden",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:189709f4ef33c683ef1b39a98a1d90bb3b149a1caa75694ac6d30fc5f6ac857f",
+    "rubricRevision": "sha256:eaec4eab3446d07499bb5dcc41d9e81d697a42ef867f25d98717abf34a719640",
+    "fingerprint": "sha256:ec5e43e9445355878162cdf6479a1bb485bd20a4c7ab2ade54be217f97921288",
+    "passedAt": "2026-12-26T20:37:48.248387Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 0.988,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+    "toTitle": "Funktions- und Ableitungsgraphen in Beziehung setzen",
+    "to": {
+     "block": "reading-gradients-from-the-graph-of-the-derivative",
+     "unitId": "fd83b3b9-77eb-565e-9fe7-bb88995e72a4"
+    },
+    "turn": 4,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:37:01.919Z",
+   "endedAt": "2026-12-26T20:39:06.212Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9c7f95c5-9760-52ed-b3ff-931a90aed94a": "Die fehlende Marke im Kontaktprotokoll",
+  "5518ceb3-f668-5b52-a9b1-57653b16ca98": "Funktions- und Ableitungsgraphen in Beziehung setzen",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen",
+  "845440ce-f63f-5835-903f-739145ca27bd": "Zusammenhang von f und f′ am Graphen beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.3714,
+  "learnerUsd": 0.0834,
+  "totalUsd": 0.4548
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/mathematik-gk-e1-e2/manual/walk-manual-transcript-7.json",
+  "finalSha256": "sha256:121e4361527b6c4500a275d0949bc4e69c732ee59d3a7ff7634248bdf4c8aec1",
+  "sha256": "sha256:f8a0aebdadd4adc5035836ae8e260444f684ec8637702c8e7997bcbd9a8b120c",
+  "bytes": 42578,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T20:37:01.919Z",
+ "finishedAt": "2026-12-26T20:39:06.212Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlende Marke im Kontaktprotokoll\n\nDas ist eine Prüfungsaufgabe, sie läuft wie eine Klausur. Bearbeite alle Teile selbstständig und gib sie **zusammen in einem Mal** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teillösungen. Maximal sind **12 Punkte** erreichbar.\n\n---\n\n**A.** Bei einem Kalibrierlauf soll eine Schreibspur die Bezugslinie der Höhe $40$ treffen. Die Stifthöhe ist\n$$H(x)=4x^3+8x^2-115x+215.$$\nDas Protokoll nennt einen exakten Kontakt bei $-7$. Leite aus dem bestätigten Kontakt sämtliche Kontaktstellen her. Zeige deinen Rechenweg und prüfe, ob deine Darstellung der Höhenabweichung für jede Eingabe stimmt. Erkläre, was das bloße Einsetzen der gefundenen Stellen offenließe.\n\n**B.** Die Gerätesuche untersucht in diesem Lauf nur gerade ganzzahlige Eingaben von $-10$ bis $10$. Sie markiert ein Intervall genau dann, wenn die Abweichungen an seinen Enden verschiedene Vorzeichen haben. Ihre einzige Meldung lautet „zwischen $-8$ und $-6$“.\n- Entscheide mit einer Handrechnung, ob die Meldung zur Suchregel passt und ob sie alle Kontakte erfasst.\n- Beschreibe an jeder Kontaktstelle die Vielfachheit.\n- Erkläre für wachsendes $x$, ob die Spur unmittelbar vor und nach der Stelle über oder unter der Bezugslinie liegt.\n- Begründe auch, ob sie an der Stelle flach verläuft.\n- Gib einen exakten Einzeltest außerhalb des Rasters an, mit dem sich dein Urteil überprüfen lässt.\n\n**C.** Der Stift wird neu eingestellt. Von seiner bisherigen Höhe wird jetzt $hx+7h$ abgezogen, wobei $h$ eine feste Zahl ist. Die Bezugslinie bleibt auf Höhe $40$. Ein neuer Kontakt liegt bei $9/2$. Rekonstruiere die Einstellung und finde alle Kontakte des neuen Laufs. Erkläre am ursprünglichen und am neuen Term, was aus der früheren Berührstelle geworden ist. Welche Kontaktstelle bleibt bei jeder Einstellung erhalten?\n\n**D.** Ein Ersatzgerät zeichnet nur für Eingaben von $0$ bis $10$ auf. Bei einem anderen Lauf ist die Höhenabweichung $W(x)=x^4-13x^2+36$, und das Gerät meldet die exakten Kontakte $2$ und $3$. Im Bericht steht: „Diese Spur hat genau zwei Kontakte.“ Welche Kontakte fehlen in der Meldung? Begründe am Term, dass es außer diesen und den gemeldeten keine weiteren Kontakte gibt.\n\nBeim nächsten Lauf ist die Abweichung $Z(x)=x^3-7x+6$. Das Gerät meldet $1$ und $2$, und eine Kollegin ergänzt nach demselben Muster $-1$ und $-2$. Beurteile ihre Ergänzung und bestimme alle Kontakte dieses Laufs.\n\n---\n\nJeder Teil zählt $3$ Punkte. Zum Bestehen brauchst du $10$ von $12$ Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9c7f95c5-9760-52ed-b3ff-931a90aed94a"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5518ceb3-f668-5b52-a9b1-57653b16ca98"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 18.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nAbweichung von der Bezugslinie: D(x) = H(x) − 40 = 4x³ + 8x² − 115x + 175\n\nKontrolle: D(−7) = −1372 + 392 + 805 + 175 = 0, also ist (x + 7) ein Faktor.\n\nPolynomdivision (Koeffizienten 4, 8, −115, 175 mit −7) ergibt 4, −20, 25, Rest 0:\n\nD(x) = (x + 7)(4x² − 20x + 25) = (x + 7)(2x − 5)²\n\nProbe durch Ausmultiplizieren: 4x³ − 20x² + 25x + 28x² − 140x + 175 = 4x³ + 8x² − 115x + 175. Die Darstellung stimmt also für jedes x.\n\nNach dem Satz vom Nullprodukt gibt es genau die Kontaktstellen **x = −7 und x = 5/2**.\n\nBloßes Einsetzen würde nur zeigen, dass diese Stellen Kontakte sind. Offen bliebe, ob es noch weitere gibt und welche Vielfachheit sie haben.\n\n**Teil B**\n\n- **Suchregel:** D(−8) = (−1)·441 = −441 und D(−6) = 1·289 = 289. Die Vorzeichen sind verschieden, die Meldung passt. Ein weiteres Intervall wird nicht markiert, weil D nur bei −7 das Vorzeichen wechselt.\n- **Nicht alle Kontakte:** 5/2 fehlt. Dort liegen die Nachbarwerte D(2) = 9 und D(4) = 99, beide positiv.\n- **Vielfachheit:** −7 ist einfach, 5/2 ist doppelt.\n- **Bei −7:** (2x − 5)² ist dort positiv, also bestimmt x + 7 das Vorzeichen. Die Spur liegt vorher unter und nachher über der Bezugslinie. Sie ist nicht flach, denn D′(x) = 12x² + 16x − 115 und D′(−7) = 361 ≠ 0.\n- **Bei 5/2:** x + 7 ist positiv und das Quadrat wird nicht negativ. Die Spur liegt vorher und nachher über der Linie, berührt sie also nur. Sie ist dort flach: D′(5/2) = 75 + 40 − 115 = 0.\n- **Einzeltest außerhalb des Rasters:** x = 5/2: D = 62,5 + 50 − 287,5 + 175 = 0, also H = 40. Damit ist der übersehene Kontakt bestätigt.\n\n**Teil C**\n\nNeue Abweichung: Dₙ(x) = D(x) − h(x + 7) = (x + 7)·[(2x − 5)² − h]\n\nKontakt bei 9/2: Dort ist x + 7 ≠ 0, also (9 − 5)² − h = 0, und damit **h = 16**.\n\nDₙ(x) = (x + 7)[(2x − 5)² − 16] = (x + 7)(2x − 9)(2x − 1)\n\nKontakte: **−7, 1/2, 9/2**\n\nProbe: Ausmultipliziert ergibt das 4x³ + 8x² − 131x + 63, und das ist D(x) − 16x − 112.\n\nFrühere Berührstelle: Im alten Term stand (2x − 5)², also eine doppelte Stelle bei 5/2. Im neuen Term steht (2x − 5)² − 16 = (2x − 9)(2x − 1). Die Berührung ist in zwei einfache Kontakte 1/2 und 9/2 aufgespalten, symmetrisch um 5/2. Bei 5/2 selbst liegt die Spur jetzt unter der Linie (Dₙ(5/2) = 9,5·(−16) = −152).\n\nBei jeder Einstellung bleibt **x = −7** erhalten, weil der Faktor (x + 7) für jedes h ausgeklammert werden kann.\n\n**Teil D**\n\nW(x) = x⁴ − 13x² + 36 = (x² − 4)(x² − 9) = (x − 2)(x + 2)(x − 3)(x + 3)\n\nEs fehlen **−2 und −3**. Sie liegen außerhalb des Aufzeichnungsbereichs von 0 bis 10. Weitere Kontakte gibt es nicht, weil das Produkt nur null wird, wenn einer der vier Faktoren null ist. Der Satz „genau zwei Kontakte“ gilt also nur für den aufgezeichneten Bereich, nicht für die ganze Spur.\n\nZ(x) = x³ − 7x + 6: Z(1) = 0 und Z(2) = 0.\n\nDie Ergänzung der Kollegin ist falsch: Z(−1) = 12 und Z(−2) = 12. Ihr Muster klappt bei W, weil dort nur gerade Potenzen vorkommen und deshalb W(−x) = W(x) ist. Bei Z ist das nicht so.\n\n(x − 1)(x − 2) = x² − 3x + 2, und der restliche Faktor ist (x + 3):\n\nZ(x) = (x − 1)(x − 2)(x + 3)\n\nProbe: (x² − 3x + 2)(x + 3) = x³ − 7x + 6. Die Kontakte sind **−3, 1 und 2**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfungsaufgabe ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast den Faktor (x + 7) abgetrennt, vollständig zu (x + 7)(2x − 5)² zerlegt und per Ausmultiplizieren für jedes x abgesichert. Du hast auch erklärt, dass Einsetzen weder Vollständigkeit noch Vielfachheit zeigt. |\n| **B** | 3 / 3 | Suchmeldung, Vorzeichenverlauf und beide Vielfachheiten stimmen. Du hast den übersehenen Berührkontakt bei 5/2 gefunden, den flachen Verlauf begründet und exakt getestet. |\n| **C** | 3 / 3 | h = 16 ist richtig hergeleitet. Du hast erklärt, wie sich die Berührung in zwei einfache Kontakte aufspaltet, und −7 über den gemeinsamen Faktor begründet. |\n| **D** | 3 / 3 | Du hast −2 und −3 ergänzt, die Vollständigkeit über die Zerlegung begründet, das übertragene Muster widerlegt und −3 bei Z gefunden. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Flacher Verlauf (B):** Du hast mit der Ableitung argumentiert. Die Musterlösung nutzt die Faktoren: Bei 5/2 bleibt nach dem Abspalten von (2x − 5) noch ein zweiter solcher Faktor übrig. Beide Wege sind gleichwertig.\n- **Vollständigkeit (D):** Neben der Zerlegung reicht auch der Grad: Ein Polynom vierten Grades hat höchstens vier Nullstellen.\n\nFür diese Einheit sind jetzt **8 Lernkarten fällig**. Ich schlage vor, sie zuerst zu machen. Danach ginge es mit „Funktions- und Ableitungsgraphen in Beziehung setzen“ weiter.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9c7f95c5-9760-52ed-b3ff-931a90aed94a",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5518ceb3-f668-5b52-a9b1-57653b16ca98"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten zu **E1 · Einführungsphase** sind gestartet. In diesem Durchgang sind **6 Karten** fällig.\n\nBearbeite und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib wieder „weiter“, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-e1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit sind noch **2 Lernkarten fällig**.\n\nMöchtest du sie zuerst machen, oder direkt mit **„Funktions- und Ableitungsgraphen in Beziehung setzen“** weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5518ceb3-f668-5b52-a9b1-57653b16ca98"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktions- und Ableitungsgraphen in Beziehung setzen\n\nDie Grundidee: **Die Höhe des Ableitungsgraphen ist an jeder Stelle die Steigung des Funktionsgraphen.** Das lässt sich in beide Richtungen lesen, vom Graphen zur Ableitung und zurück.\n\n**Wo dreht die Seilwinde um?**\n\nAuf der waagerechten Achse stehen Sekunden, auf der senkrechten die Höhe eines Korbs in Metern. Die Kurve ist ein glatter U-förmiger Parabelbogen. Sie fällt anfangs steil, flacht bis zur Sekunde 3 ab und steigt danach bis Sekunde 6 immer steiler an.\n\n1. Skizziere die Geschwindigkeit mit Vorzeichen (aufwärts zählt positiv). Begründe Vorzeichen und Verlauf mit der Steigung.\n2. Zeige, wann der Korb umkehrt.\n3. Ein zweiter Geschwindigkeitsgraph ist eine waagerechte Linie bei +2 m/s. Skizziere dazu zwei mögliche Höhenverläufe und erkläre, was dabei frei wählbar ist.\n\nDu kannst deine Skizzen als Foto schicken. Wenn du erst ein erklärtes Beispiel möchtest oder unsicher bist, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "845440ce-f63f-5835-903f-739145ca27bd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Geschwindigkeit**\n\nDie Geschwindigkeit ist die Steigung des Höhengraphen.\n\n- Von 0 bis 3 s fällt die Kurve, die Geschwindigkeit ist also negativ (Korb fährt abwärts). Weil die Kurve immer flacher wird, nähert sie sich der 0.\n- Bei 3 s ist die Tangente waagerecht, also v = 0.\n- Von 3 bis 6 s steigt die Kurve immer steiler, v ist positiv und wächst.\n\n**Skizze (in Worten):** eine steigende Linie, die unterhalb der t-Achse beginnt, bei t = 3 die Achse schneidet und bis t = 6 darüber weiter steigt. Sie ist eine Gerade, weil die Ableitung einer Parabel linear ist. Zahlenwerte kann ich nicht angeben, weil keine Höhen genannt sind.\n\n**2. Umkehr**\n\nDer Korb kehrt bei **t = 3 s** um. Dort ist v = 0, und das Vorzeichen wechselt von minus nach plus, also erst abwärts und dann aufwärts. v = 0 allein würde nicht reichen, weil der Korb auch nur kurz anhalten und in dieselbe Richtung weiterfahren könnte.\n\n**3. Waagerechte Linie bei +2 m/s**\n\nDie Steigung der Höhe ist überall 2, die Höhe ist also eine steigende Gerade: h(t) = 2t + c.\n\nZwei Beispiele sind h₁(t) = 2t und h₂(t) = 2t + 3. In der Skizze sind das zwei parallele Geraden, die eine startet bei 0 m, die andere bei 3 m, mit einem senkrechten Abstand von immer 3 m.\n\nFrei wählbar ist die Starthöhe c, denn die Geschwindigkeit sagt nur, wie sich die Höhe ändert, und nicht, wo der Korb anfängt. Kurze Kontrolle: Beide Geraden steigen pro Sekunde um 2 m.",
+   "coach": [
+    "Das ist alles richtig.\n\n- Du liest Vorzeichen und Verlauf der Geschwindigkeit sauber an der Steigung ab.\n- Du hast gut erkannt, dass v = 0 allein noch keine Umkehr bedeutet und erst der Vorzeichenwechsel entscheidet.\n- Bei h(t) = 2t + c hast du die freie Konstante richtig gedeutet.\n\nOffen ist noch der Rückweg bei einer Ableitung, die **Nullstellen hat und nicht konstant ist**.\n\n**Neue Aufgabe**\n\nGegeben ist der Graph einer **Ableitung f′**, nicht von f. Waagerecht steht x von −2 bis 3, senkrecht f′(x). Die Kurve ist glatt:\n\n- Sie beginnt bei (−2 | −8) und steigt.\n- Sie schneidet die x-Achse bei x = −1.\n- Sie geht durch (0 | 2), dort liegt ihr Hochpunkt.\n- Sie fällt über (1 | 2 ) bis (2 | 0) und berührt dort nur die x-Achse.\n- Danach steigt sie wieder bis (3 | 2).\n\nSkizziere einen möglichen Graphen von f oder beschreibe ihn genau. Erkläre dabei:\n\n1. Wo fällt f, und wo steigt f?\n2. Was passiert mit f bei x = −1 und bei x = 2?\n3. Wo steigt f zwischen −1 und 2 am steilsten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Eine Sache ist mir aufgefallen: Wenn (0 | 2) der Hochpunkt ist, kann die Kurve beim Fallen nicht durch (1 | 2) gehen, denn dort müsste sie schon tiefer als 2 sein. Ich vermute, gemeint ist (1 | 1). Für die Antworten unten ändert das nichts, solange (0 | 2) der Hochpunkt ist.\n\n**1. Fallen und Steigen**\n- Für −2 ≤ x < −1 ist f′ < 0, also **fällt** f.\n- Für −1 < x < 2 und 2 < x ≤ 3 ist f′ > 0, also **steigt** f.\n\n**2. Die besonderen Stellen**\n- **x = −1:** f′ wechselt von minus nach plus, also hat f dort einen **Tiefpunkt**.\n- **x = 2:** f′ = 0, aber ohne Vorzeichenwechsel. f hat dort eine waagerechte Tangente und steigt danach weiter, also ein **Sattelpunkt**. Weil f′ dort von fallend zu steigend wechselt, ist es auch ein Wendepunkt.\n\n**3. Steilster Anstieg**\nZwischen −1 und 2 ist f′ bei **x = 0** am größten. f steigt dort mit der Steigung 2 am steilsten und hat eine Wendestelle.\n\n**Graph von f in Worten**\n- Er beginnt links oben und fällt sehr steil (Steigung −8), dann immer flacher bis zum Tiefpunkt bei x = −1.\n- Danach steigt er immer steiler bis x = 0 (linksgekrümmt).\n- Von 0 bis 2 steigt er immer flacher (rechtsgekrümmt) und ist bei x = 2 kurz waagerecht.\n- Von 2 bis 3 steigt er wieder steiler (linksgekrümmt), am Ende mit Steigung 2.\n\nDie Höhe des Graphen ist frei wählbar, weil f′ nur die Steigung festlegt. Man kann den ganzen Graphen also nach oben oder unten verschieben.",
+   "coach": [
+    "Du hast recht: Es muss **(1 | 1)** heißen, die (2) war mein Fehler. Gut, dass du das geprüft hast.\n\nDeine Antworten stimmen alle:\n\n- **Monotonie:** Du hast Fallen und Steigen korrekt am Vorzeichen von f′ abgelesen.\n- **Besondere Stellen:** Bei x = −1 liegt ein Tiefpunkt. Bei x = 2 liegt ein Sattelpunkt, weil f′ dort null wird, ohne das Vorzeichen zu wechseln.\n- **Steilster Anstieg:** Er liegt bei x = 0, dem Maximum von f′ zwischen −1 und 2.\n- **Graph von f:** Krümmung und freie Höhenlage hast du richtig beschrieben.\n\nDamit hast du „Funktions- und Ableitungsgraphen in Beziehung setzen“ aus meiner Sicht **gemeistert**, und das ist gespeichert.\n\nSollen wir mit **„Zusammenhang von f und f′ am Graphen beschreiben“** weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "845440ce-f63f-5835-903f-739145ca27bd"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 9.1
+   }
+  }
+ ]
+}

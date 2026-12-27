@@ -88,7 +88,8 @@ try {
     assert.equal(await dialog.locator('.lum-node').count(), 1, 'the map starts above the course')
     assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the start')
     const rootNote = page.getByTestId('learning-map-root-note')
-    assert.equal(await rootNote.innerText(), 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.',
+    // The other finished courses follow below. `testPublicSchoolMapUi.ts` compares them with the published levels.
+    assert.equal((await rootNote.innerText()).split('\n')[0], 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.',
       'the top level says why it shows few courses')
     await openCourse()
     assert.equal(await rootNote.count(), 0, 'inside a course the sentence gives way')

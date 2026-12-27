@@ -1,0 +1,104 @@
+{
+  "$schema": "https://skillpilot.com/schemas/goal-description-review/v1/goal-description-rollout-synthesis-decision-manifest.schema.json",
+  "schemaVersion": 1,
+  "synthesisContract": "goal-description-rollout-synthesis-decision-v1",
+  "manifestId": "math-m9-sek2-20261226-v71-synthesis",
+  "authority": "ai_synthesis",
+  "synthesizedBy": "Claude Opus 5.6 (Claude Code)",
+  "synthesizedAt": "2026-12-26T13:17:44.891Z",
+  "batch": {
+    "batchId": "math-m9-sek2-20261226-v71",
+    "batchManifestDigest": "sha256:c2c157454bc6908b4cdb29e4529e31cb45430caf4d37e081a7b8e1433a56cda5",
+    "configDigest": "sha256:00bf7d3db0746614ca8c0b10f5f549ad8081a0d09569d7dd079c326f9b69d474",
+    "bundleFingerprint": "sha256:056723aa5b01c4adda0bea6263ff2d1a08726070f42b16f73627996d8d5c1c52",
+    "bookDigest": "sha256:f6d58609e9f89f42ddcd6e1d5031ff882b4ed7566f43d7dd21b939ddcecf05f1",
+    "reviewInputFingerprint": "sha256:6e3b5eb36217f65eea0f7ebf7449d3790d15e93bb32597b900d54ff845bf37c1",
+    "dualSummaryDigest": "sha256:3e2060ac06ce5cbacfb43d4b40c0e0e1e0f46f1bcccfdad9c4ddb0750504530a",
+    "canonicalLandscapeDigest": "sha256:758dd24660d89652a3e4f71358985a5702e10accc863172acb07877496feba6d"
+  },
+  "rounds": {
+    "first": {
+      "campaignId": "math-m9-sek2-20261226-v71-a",
+      "campaignDigest": "sha256:ccc45519e4c107a9f25a41d685721298a37c0e7637e38cb79bc2d4c8af5aa246",
+      "roundId": "math-m9-sek2-20261226-v71-first-pass-a",
+      "independenceGroupId": "math-m9-sek2-20261226-v71-independent-a",
+      "reviewInputFingerprint": "sha256:6e3b5eb36217f65eea0f7ebf7449d3790d15e93bb32597b900d54ff845bf37c1",
+      "batchId": "math-m9-sek2-20261226-v71-first-pass-a.batch-001",
+      "batchInputFingerprint": "sha256:7cb99225a4d1fdbe2938e3c2bc031d3c2b07e490a77acf77b9f01879da699dc7",
+      "runId": "math-m9-sek2-20261226-v71-first-pass-a.batch-001-claude",
+      "runManifestDigest": "sha256:a6d95f0fb015f31f64406c9fd1597d9102126d5130e1617fb2adffc2e15b5e1c",
+      "resultsDigest": "sha256:12bb55fd208bdb85d732c26b67a1fc0d5ca0641df0ada39b4524036578bfbc93"
+    },
+    "second": {
+      "campaignId": "math-m9-sek2-20261226-v71-b",
+      "campaignDigest": "sha256:4624fc1ba7ddad34fb32ca38350a2485b01f830d3c26804bfcbf7c4f6251deca",
+      "roundId": "math-m9-sek2-20261226-v71-first-pass-b",
+      "independenceGroupId": "math-m9-sek2-20261226-v71-independent-b",
+      "reviewInputFingerprint": "sha256:6e3b5eb36217f65eea0f7ebf7449d3790d15e93bb32597b900d54ff845bf37c1",
+      "batchId": "math-m9-sek2-20261226-v71-first-pass-b.batch-001",
+      "batchInputFingerprint": "sha256:cc2ac1aabb1dd673980d0ea5e1566941eed26b0ebcc147e70ae5c2d2d55a21e2",
+      "runId": "math-m9-sek2-20261226-v71-first-pass-b.batch-001-claude",
+      "runManifestDigest": "sha256:58f3711e94f7c8f7ec2af2f1a1848a4ec7d2faf0ebbc57a93b9e29ef43b12080",
+      "resultsDigest": "sha256:9adb86a1eec38a4860ef1b389b77a7565365f6b80bc0fb2b9b13586ef9c33beb"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "math-m9-sek2-20261226-v71-synthesis-decision-001",
+      "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:110ce274d000f7f9f00fc0b436faff7e91d7e2ea123243a1bf38d39fe5747147",
+      "pageFingerprint": "sha256:60df0ed0447c312f14e93bb2db386a47942167de137f28f6ff77089ce381d9a0",
+      "goalReviewContextFingerprint": "sha256:6558958301f795e2c39120024e02c87d3a405720af80a95d5cc5c76828d3477f",
+      "finalText": {
+        "titleDe": "Konfidenzintervalle für Wahrscheinlichkeiten berechnen",
+        "titleEn": "Compute confidence intervals for probabilities",
+        "descriptionDe": "Die lernende Person kann aus einer hinreichend großen Stichprobe unabhängiger Bernoulli-Versuche mit dem Umfang $n$ und dem Trefferanteil $h_n$ ein näherungsweises Konfidenzintervall für die unbekannte Trefferwahrscheinlichkeit $p$ berechnen. Sie wählt den Faktor $c$ passend zum Konfidenzniveau und löst $\\left|h_n-p\\right|\\leq c\\sqrt{p(1-p)/n}$ nach $p$ auf oder nutzt als weitere Näherung $h_n\\pm c\\sqrt{h_n(1-h_n)/n}$.",
+        "descriptionEn": "The learner can calculate an approximate confidence interval for the unknown success probability $p$ from a sufficiently large sample of $n$ independent Bernoulli trials with the proportion of successes $h_n$. The learner chooses the factor $c$ to match the confidence level and solves $\\left|h_n-p\\right|\\leq c\\sqrt{p(1-p)/n}$ for $p$ or, as a further approximation, uses $h_n\\pm c\\sqrt{h_n(1-h_n)/n}$."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "first",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek2-20261226-v71-first-pass-a.batch-001-claude-5f328147-619c-568d-9a0d-e1787ca0c01b",
+          "recordDigest": "sha256:9376761c2b08a42b74d7d4f8b370ebe2d0cae614d60eb356bcaa74ffe87c83bc"
+        },
+        "second": {
+          "recordId": "math-m9-sek2-20261226-v71-first-pass-b.batch-001-claude-5f328147-619c-568d-9a0d-e1787ca0c01b",
+          "recordDigest": "sha256:26d2bba2001e8a25992277e6374b13a0198d72e1f26f5d16b65c0746d7361ff5"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den neuen Text, der die Unabhängigkeit der Versuche nennt und die zweite Formel ausdrücklich als weitere Näherung bezeichnet. Die Belege der ersten Lesung halten den tragenden Gedanken fest: Das Konfidenzintervall kehrt die Blickrichtung des Prognoseintervalls um. Es enthält näherungsweise alle Werte $p$, zu deren Prognoseintervall der beobachtete Anteil $h_n$ gehört. Beide Lesungen halten beide direkten Voraussetzungen für nötig.",
+      "rationaleEn": "Both readings keep the new text, which names the independence of the trials and explicitly calls the second formula a further approximation. The evidence of the first reading states the central idea: The confidence interval reverses the direction of the prediction interval. It contains approximately all values of $p$ whose prediction interval includes the observed proportion $h_n$. Both readings consider both direct prerequisites necessary."
+    },
+    {
+      "decisionId": "math-m9-sek2-20261226-v71-synthesis-decision-002",
+      "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+      "effectiveSemanticKind": "curricularAtomic",
+      "goalFingerprint": "sha256:9740d6ba1d921b50f3f93c16f4ec674b23e9a57b19adc1d1f0a9a5f9058321e9",
+      "pageFingerprint": "sha256:67501610f994f82d43cc3f908acaa90b9946e47b2c4fe07d16387c1a59433735",
+      "goalReviewContextFingerprint": "sha256:0ff1bcba60e045d6e702a15c55ebad886bad442e6a1ce609fd4aee7ea4a7ba15",
+      "finalText": {
+        "titleDe": "Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen",
+        "titleEn": "Analyze function families with exponential and polynomial parts",
+        "descriptionDe": "Die lernende Person kann Funktionenscharen untersuchen, in denen Exponentialfunktionen mit ganzrationalen Funktionen durch Addition, Multiplikation oder Verkettung verknüpft sind. Sie begründet aus Term und Ableitungen, wie der Parameter Eigenschaften der Graphen beeinflusst, und deutet diesen Einfluss.",
+        "descriptionEn": "The learner can analyze function families in which exponential functions are combined with polynomial functions by addition, multiplication, or composition. The learner uses the term and the derivatives to justify how the parameter affects properties of the graphs, and interprets this influence."
+      },
+      "resolutionDecision": "keep_current",
+      "evidenceRound": "first",
+      "records": {
+        "first": {
+          "recordId": "math-m9-sek2-20261226-v71-first-pass-a.batch-001-claude-ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+          "recordDigest": "sha256:e6a25196c42686f3f6ec11333f968f0b2c066bf8feb84ff45673c3b6e6deedaf"
+        },
+        "second": {
+          "recordId": "math-m9-sek2-20261226-v71-first-pass-b.batch-001-claude-ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+          "recordDigest": "sha256:63ec91e0f749ea3106d85adc42c57572192d8e03257ff8d96f5db7af6647882f"
+        }
+      },
+      "rationaleDe": "Beide Lesungen behalten den neuen Text, der die Begründung aus Term und Ableitungen nennt. Die Belege der ersten Lesung halten den tragenden Gedanken fest: Jeder Parameterwert legt eine Funktion der Schar fest, und beim Ableiten ist der Parameter eine Konstante. Welche Eigenschaft er beeinflusst, hängt davon ab, ob er in einer Summe, einem Faktor oder einer Verkettung steht. Einzelne gezeichnete Graphen dienen nur zur Kontrolle.",
+      "rationaleEn": "Both readings keep the new text, which names the justification from the term and the derivatives. The evidence of the first reading states the central idea: Each parameter value determines one function of the family, and in differentiation the parameter is a constant. Which property it affects depends on whether it stands in a sum, a factor or a composition. Individual plotted graphs serve only as a check."
+    }
+  ],
+  "manifestFingerprint": "sha256:b37fb3bba34da8b83bbe10084f1689f8cd466a53f60555c60252d04962315749"
+}

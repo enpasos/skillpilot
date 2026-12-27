@@ -230,14 +230,16 @@ test('Path B closes five mathematics blocks through their own assessed Sek II ro
   assert.deepEqual(validateHardDirectAtomicRoutes(goals, semanticKindByGoalId, profile), [])
   // The packet task uses a union of events. It does not award that preparation.
   const union = '71d1fd4d-8471-5f25-94a0-4c531a74783c'
-  const packets = 'da541e89-01bf-5d65-895d-c1bb86793e1f'
+  const packets = '6d1f4293-2973-5b1c-94bd-f3f61af2470d'
   const task = goals.find(goal => goal.id === packets)!
   assert(terminals.has(packets) && task.requires?.includes(union))
   assert(!task.examData!.coveredGoalIds!.includes(union))
   // Q1 examines the union in a task of its own. The mutations below leave that second route out.
   const withoutEdge = (graph: typeof goals, taskIds: Set<string>) => graph.map(goal => taskIds.has(goal.id)
     ? { ...goal, requires: goal.requires!.filter(id => id !== union) } : goal)
-  const otherTasks = new Set(goals.filter(goal => goal.id !== packets && goal.requires?.includes(union)).map(goal => goal.id))
+  // The former edition of the packet task stays in the archive and closes nothing.
+  const otherTasks = new Set(goals.filter(goal => goal.id !== packets && goal.requires?.includes(union)
+    && goal.extendedData?.applicabilityProjection !== 'excluded').map(goal => goal.id))
   assert(goals.filter(goal => otherTasks.has(goal.id)).every(goal => goal.examData?.coveredGoalIds?.includes(union)))
   const packetsOnly = withoutEdge(goals, otherTasks)
   const findings = (graph: typeof goals) =>

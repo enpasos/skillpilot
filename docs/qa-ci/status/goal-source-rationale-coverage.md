@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
-Generated: 2026-12-26T00:32:50.753Z
+Generated: 2026-12-26T19:25:19.059Z
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 
@@ -16,10 +16,10 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Metric | Value |
 | --- | --- |
-| Alle Mathematik-Ziele | 1577 |
-| Atomare Blattleernziele | 1299 |
+| Alle Mathematik-Ziele | 1604 |
+| Atomare Blattleernziele | 1326 |
 | Davon relevant fuer Quellenbegruendung | 815 |
-| Memory-/Nicht-Content-Blattziele | 484 |
+| Memory-/Nicht-Content-Blattziele | 511 |
 | Clusterziele | 278 |
 | Runtime-Quellenbegruendungen | 759 |
 | Runtime-Ziele mit klassischem Quellenweg | 759 |
@@ -30,8 +30,8 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Relevante Blattziele mit Runtime-Classic-Gap | 0 |
 | Cluster mit direkter Runtime-Quellenbegruendung | 0/278 |
 | Cluster ohne direkte Runtime-Quellenbegruendung | 278 |
-| contains-Relationen mit Begruendungstext | 0/1711 |
-| requires-Relationen mit Begruendungstext | 0/2186 |
+| contains-Relationen mit Begruendungstext | 0/1738 |
+| requires-Relationen mit Begruendungstext | 0/2256 |
 
 ## Interpretation
 
@@ -300,5 +300,5 @@ Weitere 218 Eintraege stehen in der JSON-Begleitdatei.
 
 - Landscape: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 - Runtime index: `app/public/data/goal-source-rationales-math-public.json`
-- Runtime index generated: 2026-12-25T12:23:55.734Z
+- Runtime index generated: 2026-12-26T19:07:49.490Z
 
