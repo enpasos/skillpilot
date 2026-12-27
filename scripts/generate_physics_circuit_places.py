@@ -285,7 +285,9 @@ class CircuitProjection:
         view = deepcopy(view)
         for row in walk(view["rootNodes"]):
             if "children" in row and (titles := self.titles.get(row["id"][-36:])):
-                row["label"] = row["label"].replace(titles[former], titles[not former])
+                # One title can contain the other, for example without a former suffix. The longer match says which it is.
+                if titles[former] == max((t for t in titles if t in row["label"]), key=len, default=None):
+                    row["label"] = row["label"].replace(titles[former], titles[not former])
         return view
 
     @contextmanager
