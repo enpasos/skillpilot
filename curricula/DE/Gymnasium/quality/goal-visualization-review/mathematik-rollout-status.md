@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-27T01:00:32.730Z
+Generated: 2026-12-27T03:50:33.850Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -16,7 +16,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1641 |
+| Alle Ziele in der Landschaft | 1689 |
 | Atomare Ziele im Visualisierungs-Scope | 825 |
 | Ziele mit primaerem Visualisierungslink | 825 |
 | Coverage | 100.0% |
@@ -38,10 +38,10 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 22 |
-| `ai-reviewed` | 7 |
-| `approved` | 7 |
-| `pilot` | 789 |
+| `accepted` | 19 |
+| `ai-reviewed` | 4 |
+| `approved` | 6 |
+| `pilot` | 796 |
 
 ## Ledger Decisions
 
@@ -174,7 +174,7 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | Goal ID | Title | Latest ledger decision | Current QA asset SHA-256 |
 | --- | --- | --- | --- |
 | `6c26a00a-ad1e-59cc-93e2-a38e1683665c` | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten | - | `sha256:7f23f1dfb7903ecce6738b2ad42e259b8c13d7b83d616e877e7ffc5b10901606` |
-| `f198e1c7-2c58-4c41-a444-7b3b4040b07e` | Addition und Subtraktion komplexer Zahlen als Verschiebungen deuten | - | `sha256:1fed23dcd25e967ea7ced02214c81c2f7e247e925d1120fc889b269a045c508c` |
+| `f198e1c7-2c58-4c41-a444-7b3b4040b07e` | Addition und Subtraktion komplexer Zahlen als Verschiebungen deuten | - | `sha256:618742dcc018ede0923b0f9242a90280a1f498e6d9b3132d547b4e1c6f590f70` |
 | `74dc4b0d-a167-564c-bdc1-5cf510aee280` | Algebraische Terme ausmultiplizieren | `deferred_provider_limitation` | `sha256:a03a52c3259669e99836770640c2e19ad1e77a7b15a119f5a167ba10c5c539fd` |
 | `96c55cb6-d2c7-5145-8567-b5f570f55a8a` | Algebraische Terme faktorisieren | `deferred_provider_limitation` | `sha256:ad705c2b94b1e59d06d82d6834e4fcef28fb58bcd0750afb75c4a1109e2f920b` |
 | `e2bf726a-126c-5c66-9fbb-6e04c129bb0f` | Äquivalenz durch Begründung oder Gegenbeispiel prüfen | `deferred_provider_limitation` | `sha256:8a49fe5712e844c33ec5f3fdb15cf426c43be60d7008b725650f97d748dba8b5` |
@@ -188,7 +188,7 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `9b6f4d7d-a804-5666-b7ea-85bb3c73da4a` | Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen | `deferred_provider_limitation` | `sha256:cfc3330cbdeee3ec592a19662174cb7f4f80af70cb3c857c185baf2a5015ada0` |
 | `f257b71b-0250-5b4b-86bb-f317f79c355a` | Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten (LK) | - | `sha256:cc43dcc4f8982da0adde70aac1b1d0f1c182cb3ffc199a24b2a190489513a569` |
 | `a7778885-17aa-5eeb-a6a7-fbf4c8d55a16` | Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK) | `deferred_provider_limitation` | `sha256:e6e17f71e56d6a3991b567451945c43e1d5e3b2d77e2f34ed0cc3a9d124ae558` |
-| `a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0` | Die Zahlbereichserweiterung zu komplexen Zahlen mathematisch begründen (LK) | `deferred_provider_limitation` | `sha256:ac42af07cb94d6131e20ee4d3de6a7011661b4a19f21c536615692372486f70b` |
+| `a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0` | Die Zahlbereichserweiterung zu komplexen Zahlen mathematisch begründen (LK) | `deferred_provider_limitation` | `sha256:94ffffed0d3983fde1a33424b1f7e585acc291983e11d23d125a6e420f111cf9` |
 | `3017e774-8d9f-5129-828f-7684db5afc1e` | Dreiecke aus Kongruenzangaben konstruieren | `deferred_provider_limitation` | `sha256:90cc10eb382f715b7cfc217685d2ee8c86eef357d7d651b7d71ef31877799a71` |
 | `955c8fa3-0ad5-5881-adde-3d7657515a5b` | Durch Ziehen und Messen einen Zusammenhang entdecken | - | `sha256:ed74467bc0f7ae6386e065cefd51dc2c50600d6bc428acd3f03dcd3f3acefdc7` |
 | `61220fea-42db-5ca7-93bb-24d465686d8a` | Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen | - | `sha256:d566b70f72841726d2c02c81cbcdc7db2d68b4bc79e6ea424738167e75d00ef6` |
@@ -199,7 +199,7 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:08580d32fe8336a28369b1e555010d7c3bedcc15e36b330e96c505778b34e0cd` |
 | `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | - | `sha256:b47ac1ee383f4d801093bc7f5864e5bdfed23afdd0ac96561fca05e19ccc29f1` |
 | `568eea29-1ac7-58a3-a8b6-a6e5a15eda49` | Figuren konstruieren, die beim Ziehen richtig bleiben | - | `sha256:93539356b967fe87638461c967fa5bb2af7ea9b9374c3ae1d287d721805aa50a` |
-| `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | - | `sha256:cf5253f1819d27b671c6d780fc3e22b46ff24b127508603bb069771aa890863c` |
+| `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | - | `sha256:5541737bf3c1125cb3fb49aaf587b054afcc98ac6c491742659ec06df61dd1e8` |
 | `1a63bf83-1dd5-4eb2-bd8e-f9cfa02f4c42` | Fixpunktmengen affiner Abbildungen bestimmen (LK, A1) | - | `sha256:e8432615942c82fd684f6e33994eeaa20e7e278d40a8483c4e41cd4979cae88e` |
 | `2f073195-52ef-5219-926c-f3f58ebdc556` | Flächeninhalte von Kreisen und Kreisausschnitten bestimmen | - | `sha256:75f10fcf70cc0e3b7c2c34a1cabd50eab3d6f10657256e207210b948c53968f5` |
 | `f63e01b5-2719-5f4b-8755-9faaee9e1743` | Formeln mit Zellbezügen aufstellen | - | `sha256:08d05e4ab78ee127996f24bfd097898479765fef282022a56e9ffc93908b33be` |
