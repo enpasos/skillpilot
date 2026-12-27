@@ -1,0 +1,12 @@
+Verdict: confirmed
+Edition: sha256:91cef01a5da1924cb3d9bf7abaa55d6cae20353066a0ffff0b543c0601f038e2
+Closing task: Power supplies at the repair club (99a12dab-bb88-52f7-944b-71841541b28e)
+Path:
+- Gleich- und Wechselspannungsversorgungen einordnen: nutzt die Spannung zwischen zwei Punkten, das rote Kabel und das Minuszeichen beim Vertauschen der Kabel aus „Spannung in einfachen Stromkreisen messen“, die zwei Pole aus „Offene und geschlossene Stromkreise aufbauen und deuten“ sowie Vorzeichen und Dezimalzahlen aus „Ganze Zahlen ordnen und an der Zahlengeraden darstellen“ und „Rationale Zahlen an der Zahlengeraden darstellen und ordnen“; Polarität, Wechselspannung, Welle und Strich, die Dauer eines Verlaufs mit 1000:20=50 und die Ampere-Angabe als Höchstwert erklärt die Lektion selbst.
+Closing task:
+- A: uses the constant or changing sign as the criterion, the fact that fluctuating values can still be Gleichspannung, a minus reading as Pluspol at Kontakt 2, and the signs Strich and Welle; all are taught in the lesson, and the sign criterion is practised in the exercise.
+- B: uses the link between the duration of one Verlauf and the number of repetitions per second (lesson 1000:20=50, exercise 1000:50=20), here 1000:25=40 ms, the lesson's inference from readings to a minimum elapsed time, the opposite sign half a Verlauf later (+325 V at 5 ms, -325 V at 15 ms), and the statement that a single reading does not reveal the type.
+- C: uses the lesson's rules for a replacement supply: same voltage and same sign at the output, matching plug and polarity, and the ampere figure as the maximum current, of which the device takes only what it needs.
+- D: uses the lesson's classification of batteries as Gleichspannung and sockets as Wechselspannung, the meaning of Strich and Welle, and the input and output labels of a supply; the reversed direction is a transfer of these taught ideas and needs no new method.
+Changed prior knowledge: Only the order of the eight prior goals has changed, so all of them are still secured before this block and nothing it needs is missing. The lesson builds mainly on measuring voltage between two points, including the minus sign when the leads are swapped, and on the two poles of a battery and the ordering of signed numbers. The prior texts agree with the block on the meaning of the minus sign and on never measuring at a socket. The block does not depend on the sequence in which these prior goals were learned, so the new order has no effect on its lesson, exercise or closing task.
+Must fix: none.
