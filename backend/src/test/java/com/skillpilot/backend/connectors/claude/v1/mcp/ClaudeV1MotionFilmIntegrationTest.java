@@ -46,7 +46,7 @@ class ClaudeV1MotionFilmIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(learnerService.getClientState(learnerId, DECK).lockedCardIds()).containsExactly(CARD);
         JsonNode lift = next(start, autoPilot, MEAN);
         var practice = lift.at("/activeGoalContext/practiceExercise");
-        assertThat(practice.required("prompt").asText()).contains("Aufzug", "−5 m/s", "−2 m/s");
+        assertThat(practice.required("prompt").asText()).contains("Aufzug", "$-5\\,\\mathrm{m/s}$", "$-2\\,\\mathrm{m/s}$");
         assertThat(practice.required("evidenceCriteria").toString()).contains("Zwischenwerte", "Anfangswert");
         complete(lift);
 
