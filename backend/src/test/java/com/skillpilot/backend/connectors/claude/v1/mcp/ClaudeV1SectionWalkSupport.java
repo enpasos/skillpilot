@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -34,6 +35,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.params.provider.Arguments;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -85,6 +87,7 @@ abstract class ClaudeV1SectionWalkSupport {
     @Autowired LearnerService learnerService;
     @Autowired com.skillpilot.backend.service.CompositionViewService compositionViews;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     String learnerId;
     private String session;
 
@@ -616,6 +619,7 @@ abstract class ClaudeV1SectionWalkSupport {
         prior.removeAll(learnedInChat);
         prior.removeAll(learnerService.getMastery(learnerId).keySet());
         masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        letTheNextDayCome(jdbc, learnerId);
         return prior;
     }
 
@@ -981,8 +985,11 @@ abstract class ClaudeV1SectionWalkSupport {
         return context;
     }
 
+    /** Every goal of these walks is learned on a day of its own, so its cards can be checked right afterwards. */
     JsonNode complete(JsonNode context) throws Exception {
-        return write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
+        JsonNode saved = write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
+        letTheNextDayCome(jdbc, learnerId);
+        return saved;
     }
 
     JsonNode context() throws Exception {

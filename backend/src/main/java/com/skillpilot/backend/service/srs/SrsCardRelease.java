@@ -1,6 +1,10 @@
 package com.skillpilot.backend.service.srs;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
@@ -19,10 +23,16 @@ import java.util.Set;
  * understanding goals all left, also when another one was outside the scope
  * before. Cards without understanding goals stay in the deck unless a reviewed scope
  * requires an origin. Excluding a card leaves its stored state unchanged.</p>
+ *
+ * <p>A released card can be practised at once, but checked at the earliest on the
+ * calendar day after its understanding goals were passed (27 December 2026): a check
+ * right after the lesson shows only what is still in short-term memory, and a passed
+ * card never returns. {@code recentlyPassedAt} holds when the goals passed lately were
+ * passed; a goal without an entry, a credited one included, makes no card wait.</p>
  */
 public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds,
         Set<String> removedOriginGoalIds, Set<String> courseLeftGoalIds, Set<String> courseCountedGoalIds,
-        SrsCardScope scope) {
+        SrsCardScope scope, Map<String, Instant> recentlyPassedAt) {
 
     private static final SrsCardRelease ALL = new SrsCardRelease(Set.of(), Set.of());
 
@@ -33,6 +43,7 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
         removedOriginGoalIds = removedOriginGoalIds == null ? Set.of() : removedOriginGoalIds;
         courseLeftGoalIds = courseLeftGoalIds == null ? Set.of() : courseLeftGoalIds;
         courseCountedGoalIds = courseCountedGoalIds == null ? Set.of() : courseCountedGoalIds;
+        recentlyPassedAt = recentlyPassedAt == null ? Map.of() : recentlyPassedAt;
     }
 
     public SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds) {
@@ -45,12 +56,19 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
 
     public SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds,
             Set<String> removedOriginGoalIds, Set<String> courseLeftGoalIds, Set<String> courseCountedGoalIds) {
-        this(countedGoalIds, passedGoalIds, removedOriginGoalIds, courseLeftGoalIds, courseCountedGoalIds, SrsCardScope.UNCHANGED);
+        this(countedGoalIds, passedGoalIds, removedOriginGoalIds, courseLeftGoalIds, courseCountedGoalIds,
+                SrsCardScope.UNCHANGED, Map.of());
+    }
+
+    /** The same release with the times at which the goals passed lately were passed. */
+    public SrsCardRelease passedAt(Map<String, Instant> times) {
+        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedOriginGoalIds, courseLeftGoalIds,
+                courseCountedGoalIds, scope, times);
     }
 
     public SrsCardRelease within(SrsCardScope offer) {
         return offer == SrsCardScope.UNCHANGED ? this : new SrsCardRelease(countedGoalIds, passedGoalIds,
-                removedOriginGoalIds, courseLeftGoalIds, courseCountedGoalIds, offer);
+                removedOriginGoalIds, courseLeftGoalIds, courseCountedGoalIds, offer, recentlyPassedAt);
     }
 
     /** Releases every card; used where the learner has no curriculum projection. */
@@ -59,7 +77,8 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
     }
 
     public SrsCardRelease excludingRemovedOrigins(Set<String> removedGoalIds) {
-        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedGoalIds, courseLeftGoalIds, courseCountedGoalIds, scope);
+        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedGoalIds, courseLeftGoalIds, courseCountedGoalIds,
+                scope, recentlyPassedAt);
     }
 
     /**
@@ -67,7 +86,8 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
      * {@code leftGoalIds} are the goals the rule took out, {@code countedWithRule} the goals that count with it.
      */
     public SrsCardRelease excludingCourseLeftOrigins(Set<String> leftGoalIds, Set<String> countedWithRule) {
-        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedOriginGoalIds, leftGoalIds, countedWithRule, scope);
+        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedOriginGoalIds, leftGoalIds, countedWithRule,
+                scope, recentlyPassedAt);
     }
 
     public boolean countsCard(SrsCard card) {
@@ -99,5 +119,19 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
             }
         }
         return true;
+    }
+
+    /**
+     * Whether a released card still waits for the calendar day after its understanding goals were passed.
+     * Asked for the instant a batch was issued, a goal passed after it makes its cards wait as well.
+     */
+    public boolean waitsForNextDay(SrsCard card, Instant now, ZoneId zone) {
+        if (card == null || recentlyPassedAt.isEmpty()) return false;
+        LocalDate today = now.atZone(zone).toLocalDate();
+        for (String goalId : scope.project(card).understandingGoalIds()) {
+            Instant passedAt = countedGoalIds.contains(goalId) ? recentlyPassedAt.get(goalId) : null;
+            if (passedAt != null && !passedAt.atZone(zone).toLocalDate().isBefore(today)) return true;
+        }
+        return false;
     }
 }

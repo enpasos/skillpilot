@@ -121,7 +121,8 @@ public final class CoachUnitProjection {
             projected.put("checkAction", Map.of("tool", "start_skillpilot_verified_recall",
                     "arguments", arguments));
         }
-        projected.put("instruction", cardStepInstruction(practice, check, propose, step.backendChooses()));
+        projected.put("instruction", cardStepInstruction(practice, check, propose, step.backendChooses(),
+                step.checkFromTomorrow()));
         return projected;
     }
 
@@ -149,11 +150,16 @@ public final class CoachUnitProjection {
     static final String AFTER_PRACTICE = "Card ratings change stateVersion: when the learner returns from the cards, "
             + "reload the context before any other tool call, then continue with its active goal or next step.";
 
-    private static String cardStepInstruction(boolean practice, boolean check, boolean propose, boolean backendChooses) {
+    private static String cardStepInstruction(boolean practice, boolean check, boolean propose, boolean backendChooses,
+            boolean checkFromTomorrow) {
         String onRequest = check && !propose
                 ? " If the learner explicitly asks to check this unit's flashcards, call checkAction, " + CHECK_COPY
                         + ", and follow the Verified Recall workflow; do not propose the check yourself yet."
-                : "";
+                : checkFromTomorrow
+                        ? " If the learner asks to check this unit's flashcards today, or when no other goal is left to "
+                                + "start, say that the check opens tomorrow, because these cards were learned or checked "
+                                + "only today. Otherwise go on with practice or the next goal."
+                        : "";
         String proposal = " The learner knew every card of this unit on at least two days: also propose the unit "
                 + "card check and call checkAction only after the learner agrees, " + CHECK_COPY + ", then follow "
                 + "the Verified Recall workflow.";

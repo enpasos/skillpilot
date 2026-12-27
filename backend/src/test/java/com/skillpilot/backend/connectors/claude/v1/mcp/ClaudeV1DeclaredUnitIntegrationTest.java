@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -40,6 +41,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -76,6 +78,7 @@ class ClaudeV1DeclaredUnitIntegrationTest {
     @Autowired LearnerGoalCompletionRepository completions;
     @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     private String learnerId;
     private String session;
 
@@ -438,8 +441,10 @@ class ClaudeV1DeclaredUnitIntegrationTest {
         return context;
     }
 
+    /** Every goal of these walks is learned on a day of its own, so its card can be checked right afterwards. */
     private void complete(JsonNode context) throws Exception {
         write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
+        letTheNextDayCome(jdbc, learnerId);
     }
 
     private void assertBox(JsonNode context, int due, int total) {

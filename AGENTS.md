@@ -1943,7 +1943,7 @@ The principle, as the Product Owner restated it on 24 November 2026: learning
 follows the flashcard principle; the check is independent of it; a card is
 ticked off for good when its check is passed. Practice therefore only decides
 when a card is due again and never ticks a card off, and the learner can ask
-for the check without prior practice.
+for the check without prior practice, from the day after the lesson.
 
 - **Release.** A card enters the box only when its understanding goal is
   passed. With several understanding goals, all that lie in the learner's
@@ -1954,6 +1954,13 @@ for the check without prior practice.
   practised.
 - **Unit check.** Verified Recall runs over the released, not yet verified
   cards of the unit. Every card gets its own result.
+- **Distance.** A card is checked at the earliest on the calendar day
+  (Europe/Berlin) after its understanding goals were passed. The Product Owner
+  decided this on **27 December 2026** after he had been offered the check of
+  a unit right after its lesson. Such a check shows only what is still in
+  short-term memory, and a passed card never comes back. The rule holds per
+  card, also on the learner's explicit request. Practice stays possible at
+  once, and learning is never held up.
 - **Removal.** A card passed in Verified Recall leaves the box for good and
   never becomes due again. The coach proposes the check only once the cards
   were known on at least two days.
@@ -3376,6 +3383,12 @@ was submitted, deployed or published.
   Formulas in Claude's voice mode can stay unrendered until voice mode is
   switched off and on again; the display is Claude's, he reported it to
   Anthropic from the app, and the FAQ says what helps.
+  Goal images can stay invisible in Claude's voice mode as well, although the
+  server delivered them (his observation of 27 December 2026: the coach said
+  the image was in the chat). The server cannot know what the host shows, so
+  the result of `render_skillpilot_goal_visualization` tells the coach not to
+  claim that the image is visible, and in voice mode to say once what helps:
+  voice mode off for a moment, then reload the same chat.
 - **Both submissions are made (8 December 2026).** The Product Owner
   submitted the connector and the plugin bundle in Anthropic's developer
   portal with his own account, each step shown in the working session. Both
@@ -6323,6 +6336,19 @@ Interpretation:
   successful practice reviews); the learner's explicit request is not blocked
   by that rule. With an active deck goal, Verified Recall covers all released,
   not yet verified cards of the deck.
+* Distance between lesson and check (Product Owner, 27 December 2026). A
+  released card is not eligible for Verified Recall while the result of one of
+  its counted understanding goals dates from the current calendar day in
+  Europe/Berlin (`SrsCardRelease.waitsForNextDay`, read from the stored time of
+  the goal result). This holds for every entrance: unit check, active deck
+  goal, single card, explicit request. A credited goal has no result of its own
+  and makes no card wait. A batch issued before midnight is judged by its issue
+  instant. Practice is not affected. A deck goal whose open cards all wait is
+  not on offer and does not stay active, `cardStep.instruction` tells the coach
+  that the check opens tomorrow, and the Cockpit reads the waiting cards from
+  `learnedTodayCardIds`. When such cards are all that is left to start in the
+  focus, the backend requires `setScope` with the broader-focus choices, so the
+  learner goes on the same day; the focus itself stays incomplete.
 * Verified Recall status `waiting` also means that every released card of the
   scope is verified while other cards are still locked or outside the unit.
   The Claude, Gemini and OpenAI texts distinguish this from the same-day block
