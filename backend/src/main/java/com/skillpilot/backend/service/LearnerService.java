@@ -5347,6 +5347,10 @@ public class LearnerService {
     boolean learningPlanFocusResolves(Learner learner, String landscapeId, String focusGoalId) {
         if (learner == null || landscapeId == null || focusGoalId == null || focusGoalId.isBlank()
                 || learner.getSelectedCurriculum() == null || learner.getSelectedCurriculum().isBlank()) return true;
+        if (DissolvedNationalFolders.names(focusGoalId)) {
+            return DissolvedNationalFolders.addresses(focusGoalId).stream()
+                    .anyMatch(section -> learningPlanFocusResolves(learner, landscapeId, section));
+        }
         String requestedLandscapeId = landscapeId.trim();
         GoalProjection projection;
         try {
@@ -7407,6 +7411,7 @@ public class LearnerService {
         // A focus on a goal the course rule of tasks hides stays too, and reads as the section above it.
         List<PlannedGoal> invalidGoals = storedGoals.stream()
                 .filter(Objects::nonNull)
+                .filter(goal -> !DissolvedNationalFolders.names(goal.getGoalId()))
                 .filter(goal -> !isProjectedTargetFocus(goal.getGoalId(), projection))
                 .filter(goal -> storedFocusReading(goal.getGoalId(), learner.getSelectedCurriculum(), projection) == null)
                 .toList();
@@ -7479,8 +7484,9 @@ public class LearnerService {
      * 17 November 2026, a stored section belongs to a view the learner no longer has. The plan then could not be
      * evaluated although its section still exists. Such a root reads as the section with the same node ID in the
      * learner's current view of the plan's subject, provided exactly one current view of that subject holds it.
-     * Every other root stays as it is, and the ordinary checks of the plan apply to the result. Nothing is
-     * written here; the next save of the plan writes the current IDs.
+     * A root on a dissolved folder of the course without a Land reads as the sections the folder held
+     * ({@link DissolvedNationalFolders}). Every other root stays as it is, and the ordinary checks of the plan apply to
+     * the result. Nothing is written here; the next save of the plan writes the current IDs.
      */
     @Transactional(readOnly = true)
     public List<LearnerLearningPlanApi.Block> withCurrentSectionFoci(Learner learner, String landscapeId,
@@ -7489,6 +7495,7 @@ public class LearnerService {
                 || compositionViewService == null) {
             return blocks;
         }
+        blocks = LearnerLearningPlanService.withDissolvedFolders(blocks);
         boolean namesSection = blocks.stream().filter(Objects::nonNull).anyMatch(block ->
                 isCompositionStructureGoalId(block.goalId())
                         || (block.goalIds() != null && block.goalIds().stream().anyMatch(this::isCompositionStructureGoalId)));
@@ -7533,16 +7540,19 @@ public class LearnerService {
 
     private boolean normalizeStoredDeclaredFocuses(
             Learner learner, List<PlannedGoal> existing, GoalProjection projection) {
-        if (projection.declaredUnits().units().isEmpty() || existing == null || existing.isEmpty()) return false;
+        if (existing == null || existing.isEmpty()) return false;
         List<PlannedGoal> aliases = existing.stream().filter(Objects::nonNull)
-                .filter(goal -> !Objects.equals(goal.getGoalId(), declaredFocusId(goal.getGoalId(), projection)))
+                .filter(goal -> DissolvedNationalFolders.names(goal.getGoalId())
+                        || !Objects.equals(goal.getGoalId(), declaredFocusId(goal.getGoalId(), projection)))
                 .toList();
         if (aliases.isEmpty()) return false;
         Set<String> storedIds = existing.stream().filter(Objects::nonNull).map(PlannedGoal::getGoalId)
                 .collect(Collectors.toSet());
         plannedGoalRepository.deleteAll(aliases);
         plannedGoalRepository.saveAll(aliases.stream()
-                .map(goal -> declaredFocusId(goal.getGoalId(), projection))
+                .flatMap(goal -> DissolvedNationalFolders.names(goal.getGoalId())
+                        ? DissolvedNationalFolders.addresses(goal.getGoalId()).stream().filter(id -> isProjectedTargetFocus(id, projection))
+                        : java.util.stream.Stream.of(declaredFocusId(goal.getGoalId(), projection)))
                 .distinct().filter(id -> !storedIds.contains(id))
                 .map(id -> new PlannedGoal(learner, id)).toList());
         return true;
@@ -7550,9 +7560,11 @@ public class LearnerService {
 
     private List<String> getStoredPlannedGoals(String skillpilotId) {
         ensureLearnerExists(skillpilotId);
+        // A folder that was dissolved reads as the sections it held (DissolvedNationalFolders).
         return plannedGoalRepository.findByLearner_SkillpilotId(skillpilotId)
                 .stream()
-                .map(PlannedGoal::getGoalId)
+                .flatMap(goal -> DissolvedNationalFolders.addresses(goal.getGoalId()).stream())
+                .distinct()
                 .toList();
     }
 
@@ -7585,6 +7597,12 @@ public class LearnerService {
             GoalProjection projection = getGoalProjection(learner);
             LinkedHashSet<String> mappedTargetIds = new LinkedHashSet<>();
             for (String id : saneTargetIds) {
+                if (DissolvedNationalFolders.names(id)) {
+                    // An open Cockpit can still send a folder that was dissolved since it was loaded.
+                    DissolvedNationalFolders.addresses(id).stream()
+                            .filter(section -> isProjectedTargetFocus(section, projection)).forEach(mappedTargetIds::add);
+                    continue;
+                }
                 var declared = projection.declaredUnits().focus(id);
                 String mapped = declared != null ? declared.focusId() : mapGoalIdForVisibleGoals(id, structuralGoals, true);
                 if (mapped != null && !mapped.isBlank()) mappedTargetIds.add(declaredFocusId(mapped, projection));
@@ -8994,13 +9012,16 @@ public class LearnerService {
         List<String> projectedFocusIds = resolveProjectedTargetFocusIds(
                 plannedGoals == null
                         ? Collections.emptyList()
-                        : plannedGoals.stream().map(PlannedGoal::getGoalId).map(id -> Objects.requireNonNullElse(
-                                storedFocusReading(id, learner.getSelectedCurriculum(), projection), id)).toList(),
+                        : plannedGoals.stream().map(PlannedGoal::getGoalId)
+                                .flatMap(id -> DissolvedNationalFolders.addresses(id).stream())
+                                .map(id -> Objects.requireNonNullElse(
+                                        storedFocusReading(id, learner.getSelectedCurriculum(), projection), id)).toList(),
                 projection);
         List<PlannedGoal> invalidGoals = plannedGoals == null
                 ? Collections.emptyList()
                 : plannedGoals.stream()
                         .filter(Objects::nonNull)
+                        .filter(plannedGoal -> !DissolvedNationalFolders.names(plannedGoal.getGoalId()))
                         .filter(plannedGoal -> !isProjectedTargetFocus(
                                 plannedGoal.getGoalId(),
                                 projection))
@@ -15301,7 +15322,7 @@ public class LearnerService {
             Set<String> kept) {
         if (landscapeId == null || blocks == null || (history != null && history.isEmpty())) return;
         var earlier = NationalPlanHistory.earlierBlocks(blocks, history);
-        var mapped = LearnerLearningPlanService.withUnitFoci(earlier,
+        var mapped = LearnerLearningPlanService.withUnitFoci(LearnerLearningPlanService.withDissolvedFolders(earlier),
                 id -> currentSectionFocusId(id, landscapeId, current));
         var regular = current.regularTargetGoalIds();
         Set<String> formerCourse = null;
@@ -18529,6 +18550,7 @@ public class LearnerService {
                     .filter(Objects::nonNull)
                     .filter(goalId -> !goalId.isBlank())
                     .map(StoredUnitIds::translate)
+                    .flatMap(goalId -> DissolvedNationalFolders.addresses(goalId).stream())
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             Set<String> existingGoalIds = existingGoals.stream()
                     .map(PlannedGoal::getGoalId)

@@ -9,6 +9,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.skillpilot.backend.api.LearnerDataDTO;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.SignedLearnerDataDTO;
 import com.skillpilot.backend.curriculumpackage.PackageCompositionViewState;
@@ -43,6 +44,8 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.util.AopTestUtils;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
@@ -661,6 +664,104 @@ class LearningPlanNationalCourseIntegrationTest {
         assertThat(state.activeGoal()).isNull();
         assertThat(state.frontier()).isNotEmpty();
         assertThat(learners.getPlannedGoals(id)).isNotEmpty().doesNotContain(example.section(example.collection()));
+    }
+
+    /** Every row of the table: the subject, the dissolved folder and the sections it held. */
+    static Stream<Arguments> dissolvedFolders() throws Exception {
+        try (var stream = DissolvedNationalFolders.class.getResourceAsStream(DissolvedNationalFolders.RESOURCE)) {
+            var table = new ObjectMapper().readValue(stream, new TypeReference<Map<String, Map<String, List<String>>>>() { });
+            return table.entrySet().stream().flatMap(subject -> subject.getValue().entrySet().stream()
+                    .map(folder -> Arguments.of(subject.getKey(), folder.getKey(), folder.getValue())));
+        }
+    }
+
+    private static String advancedCourse(String subject) {
+        return switch (subject) {
+            case CHEMISTRY -> "de-de-gym-chemistry-lk";
+            case BIOLOGY -> "de-de-gym-biology-lk";
+            case "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a" -> "de-de-gym-physics-lk";
+            default -> "de-de-gym-math-lk";
+        };
+    }
+
+    /**
+     * On 27 December 2026 folders of the advanced course were dissolved while everything they held stayed in the course.
+     * A plan captured before that reads as the sections of the folder, also when its backup is restored or when a
+     * Cockpit loaded before still sends the folder.
+     */
+    @ParameterizedTest
+    @MethodSource("dissolvedFolders")
+    void aPlanOnADissolvedFolderReadsAsTheSectionsItHeld(String subject, String folder, List<String> held) throws Exception {
+        String address = "composition:" + advancedCourse(subject) + ":structure:";
+        List<String> sections = held.stream().map(section -> address + section).toList();
+        assertThat(json.writeValueAsString(views.findViewById(advancedCourse(subject)))).doesNotContain(folder).contains(held);
+        String id = createLearner(subject, false);
+        selectCourse(id, config(subject, "CrossStage", "LK"));
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        List<String> goals = sections.stream()
+                .map(section -> learners.getLearningPlanFocusAtomicGoalIds(id, subject, List.of(section)).iterator().next())
+                .toList();
+        var topic = new LearnerLearningPlanApi.Block("stoff", "learning", sections.getFirst(), "Erweiterung", day,
+                day.plusDays(13), null, goals, sections, true);
+        var target = new LearnerLearningPlanApi.Block("fokus", "milestone", null, "Prüfung", null, null,
+                day.plusDays(20), null, sections, true);
+        var former = List.of(new LearnerLearningPlanApi.Block("stoff", "learning", address + folder, "Erweiterung", day,
+                        day.plusDays(13), null, goals, List.of(address + folder), true),
+                new LearnerLearningPlanApi.Block("fokus", "milestone", null, "Prüfung", null, null,
+                        day.plusDays(20), null, List.of(address + folder), true));
+        plans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(topic, target)), day);
+        var row = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, subject).orElseThrow();
+        row.setBlocksJson(json.writeValueAsString(former));
+        storedPlans.saveAndFlush(row);
+        String captured = row.getBlocksJson();
+
+        var read = plans.getPlan(id, subject, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).containsExactly(topic, target);
+        // Reading writes nothing.
+        assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, subject).orElseThrow().getBlocksJson())
+                .isEqualTo(captured);
+
+        String other = createLearner(subject, false);
+        learners.importLearner(other, learners.exportLearner(id));
+        assertThat(plans.getPlan(other, subject, day).stale()).isFalse();
+        assertThat(plans.getPlan(other, subject, day).blocks()).containsExactly(topic, target);
+
+        var saved = plans.upsert(id, subject,
+                new LearnerLearningPlanApi.UpsertRequest(read.revision(), "Umbenannt", former), day);
+        assertThat(saved.stale()).isFalse();
+        assertThat(saved.blocks()).containsExactly(topic, target);
+        assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, subject).orElseThrow().getBlocksJson())
+                .contains(sections).doesNotContain(folder);
+    }
+
+    /** The same for the learning focus. The next step of the learner writes the sections in place of the folder. */
+    @ParameterizedTest
+    @MethodSource("dissolvedFolders")
+    void aFocusOnADissolvedFolderReadsAsTheSectionsItHeld(String subject, String folder, List<String> held) throws Exception {
+        String address = "composition:" + advancedCourse(subject) + ":structure:";
+        String[] sections = held.stream().map(section -> address + section).toArray(String[]::new);
+        String id = createLearner(subject, false);
+        selectCourse(id, config(subject, "CrossStage", "LK"));
+        var learner = owners.findById(id).orElseThrow();
+        learner.setFollowLearningPlans(false);
+        // A new learner lacks what these sections build on, so the way there may leave the focus.
+        learner.setStrictMode(false);
+        owners.saveAndFlush(learner);
+        focus.saveAndFlush(new PlannedGoal(learner, address + folder));
+
+        assertThat(learners.getPlannedGoals(id)).containsExactlyInAnyOrder(sections);
+        assertThat(learners.getLearnerState(id).frontier()).isNotEmpty();
+        assertThat(focus.findByLearner_SkillpilotId(id)).extracting(PlannedGoal::getGoalId).containsExactlyInAnyOrder(sections);
+        assertThat(learners.setPlannedGoals(id, Set.of(address + folder))).containsExactlyInAnyOrder(sections);
+
+        // A backup made before still names the folder.
+        var data = new LearnerDataDTO(learner, Map.of(), List.of(address + folder), Set.of(), List.of());
+        String signature = ReflectionTestUtils.invokeMethod(
+                AopTestUtils.<Object>getUltimateTargetObject(learners), "calculateSignature", data);
+        String other = createLearner(subject, false);
+        learners.importLearner(other, new SignedLearnerDataDTO(data, signature));
+        assertThat(learners.getPlannedGoals(other)).containsExactlyInAnyOrder(sections);
     }
 
     record Topic(String stage, String section, int size, String cluster, int clusterSize) { }

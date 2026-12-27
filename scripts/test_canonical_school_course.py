@@ -250,10 +250,16 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
         rows = [row for row in read(CONFIG / 'mathematics-course-tasks.json')['tasks']
                 if row.get('alsoRequires') and not row.get('replacedBy')]
         self.assertTrue(rows)
+        # Three extensions use a rule that some Länder teach after the goals themselves. The goals cannot require it there,
+        # so the task of the course without a Land does: substitution and bell curves the chain rule, improper integrals
+        # the integration by substitution.
+        chain_rule, substitution = 'b82ce573-cdd7-5cca-bc64-02bf6f5200fe', '0620c886-3b2a-5121-a484-1f50a7eb89d7'
+        rule = {substitution: {chain_rule}, '5bbe31a1-2343-5eb5-9515-a40f1b3733ed': {substitution},
+                'a74d41ba-8229-5e09-8c73-ed76fdc497ab': {chain_rule}}
         for row in rows:
             block = closes[row['goalId']]
             others = {b for folders in source.data['folders'].values() for folder in folders
-                      if folder['closingBlockId'] == block for b in blocks(folder)} - {block}
+                      if folder['closingBlockId'] == block for b in blocks(folder)} - {block} | rule.get(block, set())
             with self.subTest(source.blocks[block]['title']):
                 self.assertLessEqual({owner[goal] for goal in row['alsoRequires']}, others)
 

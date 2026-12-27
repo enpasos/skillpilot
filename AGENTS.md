@@ -39,9 +39,9 @@ digest of its block.
 `app/` writes the packets for an independent reader.
 
 Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 401 blocks with
-lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics all 244 blocks
-have M9 since 27 December 2026. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
-grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 107 extensions of both subjects follow. The new closing tasks of grades 5 to 10 and eight new goals
+lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics these 244 blocks and the
+48 extensions have M9 since 27 December 2026. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
+grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 61 extensions of Physics follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
 task its complete route once it places it.
@@ -53,7 +53,8 @@ from Q1 to Q3 another 45 and 36, and since 26 December 2026 another 85 and 73: 1
 Q1 and Q3 whose last goals the closing tasks of those grades cover (`withdrawn-national-tasks-20261225.json`).
 In Mathematics 27 single Abitur tasks of Q4 and the extensions followed the same day, because a complete paper for the
 basic and one for the advanced course now stand in Q4 (`papers` in `canonical-course-mathematik.json`, 80 and 100 points).
-A complete paper requires the subject's opening only and credits no goal.
+A complete paper requires the subject's opening only and credits no goal. On 27 December 2026 another 31 tasks of the
+Mathematics extensions left, 26 practice tasks and five former closing tasks, because every extension closes with its own task now.
 One older task of Q3 remains (`d0eb16e9`), because it also examines Bohr's postulates, which no closing task covers
 yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without
 them.
@@ -68,8 +69,14 @@ and the free route, each with and without AutoPilot. Grades 5 to 10 of Mathemati
 blocks, nine folders and a final paper after grade 10 on the scale of the Mittlerer Schulabschluss (60 points). The
 comparison with the standards brought ten goals and seven blocks, among them spreadsheets, dynamic geometry, simulation
 and planning a survey. These goals stand in no Land view yet and name the Länder in which all their prerequisites apply.
-A practice row with `closesTerm` comes after every block of its grade. Both courses stand under "Lernkarte erkunden",
-and CI stops a change by which one loses M8 (`courseFloors`).
+A practice row with `closesTerm` comes after every block of its grade. The advanced course followed the same day as the
+third and last course of Mathematics: 174 blocks with 48 extensions, 37 folders and a paper of 100 points that needs no
+extension. All three courses stand under "Lernkarte erkunden", and CI stops a change by which one loses M8 (`courseFloors`).
+**A dissolved folder (27 December 2026).** Three folders of the Mathematics extensions held parts that need nothing from
+each other. They are dissolved, and what they held stays in the course. A stored focus, a stored plan or a backup that
+names such a folder reads as the sections it held (`dissolved-national-folders.json`, `DissolvedNationalFolders` in the
+backend), and the next save writes them. A folder that leaves together with all it held stays in
+`withdrawn-national-tasks-20261225.json`.
 
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
