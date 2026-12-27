@@ -40,7 +40,7 @@
 .lum-demo-badge { font-size: 10px; color: #929aa2; white-space: nowrap; }
 .lum-location-bar { min-height: 44px; flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 5px 17px; border-bottom: 1px solid var(--lum-line); z-index: 10; background: var(--lum-bg); }
 /* Out of a level with the sign that leads into it, turned around, in the corner of the board. */
-.lum-up { position: absolute; z-index: 6; top: 12px; left: 16px; display: flex; align-items: center; gap: 7px; max-width: 212px; min-height: 34px; padding: 3px 12px 3px 8px; border: 1px solid var(--lum-control-line); border-radius: 6px; background: var(--lum-surface); color: var(--lum-heading) !important; font-size: 12px !important; box-shadow: 0 1px 4px var(--lum-shadow); }
+.lum-up { position: absolute; z-index: 6; top: 12px; left: 16px; display: flex; align-items: center; gap: 5px; max-width: 220px; min-height: 34px; padding: 3px 8px; border: 1px solid var(--lum-control-line); border-radius: 6px; background: var(--lum-surface); color: var(--lum-heading) !important; font-size: 12px !important; box-shadow: 0 1px 4px var(--lum-shadow); }
 .lum-up--below-summary { top: 61px; }
 .lum-up:hover { background: var(--lum-hover); color: var(--lum-edge-highlight) !important; }
 .lum-up > svg { flex-shrink: 0; }
@@ -68,7 +68,8 @@
 .lum-breadcrumb { display: flex; align-items: center; gap: 3px; min-width: 0; flex: 1; overflow: hidden; }
 .lum-breadcrumb > span { display: inline-flex; align-items: center; gap: 3px; color: var(--lum-faint); min-width: 28px; flex: 0 1000 auto; }
 .lum-breadcrumb > span > svg { flex-shrink: 0; }
-.lum-breadcrumb > span.lum-crumb-current { min-width: 60px; flex-shrink: 1; }
+.lum-breadcrumb > span.lum-crumb-current { min-width: 60px; max-width: 65%; flex-shrink: 0; }
+.lum-breadcrumb > span.lum-crumb-current:first-child { max-width: 100%; }
 .lum-breadcrumb button { min-width: 0; border: 0; background: none; padding: 5px 3px; color: var(--lum-meta); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 225px; }
 .lum-breadcrumb button[aria-current] { color: var(--lum-ink); font-weight: 600; }
 .lum-breadcrumb h1 { min-width: 0; margin: 0; padding: 4px 3px; color: var(--lum-ink); font-size: 14px; line-height: 1.4; font-weight: 600; letter-spacing: -.1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -180,9 +181,9 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-control-divider { height: 15px; width: 1px; background: var(--lum-line); margin: 0 3px; }
 /* Keep both the controls and the interactive overview outside the pannable drawing. */
 /* The big question of a course unit stands in a row of its own, so that it never covers a box. Below the top level
-   the button to the level above stands in the same row (212 px wide and 16 px from the edge). */
+   the button to the level above stands in the same row (220 px wide and 16 px from the edge). */
 .lum-question { flex-shrink: 0; margin: 0; padding: 12px 48px 6px; text-align: center; text-wrap: balance; font-size: 19px; line-height: 1.35; }
-.lum-question--below-top { min-height: 52px; padding-inline: 244px; }
+.lum-question--below-top { min-height: 52px; padding-inline: 252px; }
 /* A formula of the question stays on one line. */
 .lum-question .katex { white-space: nowrap; }
 .lum-other-maps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 6px; font-size: 14px; }
@@ -215,6 +216,7 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   .lum-breadcrumb { flex-wrap: wrap; gap: 0; }
   .lum-breadcrumb > span { flex: 1 1 28px; max-width: max-content; gap: 0; }
   .lum-breadcrumb > span.lum-crumb-current { flex: 1 0 100%; max-width: none; }
+  .lum-breadcrumb > .lum-crumb-current:not(:first-child) > svg { display: none; }
   .lum-breadcrumb button { max-width: 130px; font-size: 10px; padding: 4px 2px; }
   .lum-breadcrumb h1 { font-size: 12px; padding: 4px 2px; white-space: normal; }
   .lum-map-summary { padding: 0 15px; height: 53px; }

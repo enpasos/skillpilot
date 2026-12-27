@@ -74,6 +74,7 @@ V2_ASSESSMENT_SOURCES = (
     "data/assessment-sources/late-packets-20261218-v7/author-assessment.json",
     "data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json",
     "data/assessment-sources/harbour-raffle-20261222-v6/author-assessment.json",
+    "data/assessment-sources/late-packets-20261226-v8/author-assessment.json",
     *(f"data/assessment-sources/{task['source']}/author-assessment.json" for task in json.loads(
         (ROOT / "scripts/config/mathematics-course-tasks.json").read_text(encoding="utf8"))["tasks"]),
 )

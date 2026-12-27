@@ -59,7 +59,7 @@ The dashboard assigns one conservative maturity level `M0`–`M7` per curriculum
 | `CQR-103` | `M3` | Zero remaining route-scope cluster-level `requires` for ordinary sequencing. |
 | `CQR-201` | `M4` | Configured atomic terminal autonomy goals carry `examData`. |
 | `CQR-202` | `M4` | Task, solution, and scoring structure are formally populated; no detected placeholder or explicitly blocking review status. |
-| `CQR-203` | `M5` | Review status is `released`; covered-goal, content-area, and demand-level lists are nonempty. |
+| `CQR-203` | `M5` | Review status is `released`; covered-goal, content-area, and demand-level lists are nonempty. A complete paper that requires only the opening of its stage covers no single goal completely and names content areas and demand levels only. |
 | `CQR-301` | `M5` | Semantic-atomicity review ledgers for content leaf goals are complete, current, and resolved. |
 | `CQR-302` | `M6` | Memory-card ledgers explicitly decide memorization need, trace every kept primary card, and ensure visibility in learner views. |
 | `CQR-303` | `M7` | Central report from `reportDeepUnderstandingRollout.ts` proves the exact D/P/A/M/V gate intersection across all current `curricularAtomic` goals (technical image deferrals never count; `humanApproved`/`humanIssueIdentified` neither satisfy nor veto Gate V/`M7`). |

@@ -184,15 +184,13 @@ class TaskUnitPlacementCatalogTest {
     })
     void nationalQ4TasksStayInQ4AndOnlyResumeFromTheirFormerUnits(String stage, String course) throws Exception {
         String trials = "3b2c7b6c-e463-5ef2-9c33-a2b8f991146f";
-        String basic = "c2f6b981-f832-52ab-aa20-5e816eb33e64";
-        String advanced = "6eb917e6-a204-5150-833f-a4455c8a05b0";
         var math = nationalPlacement(stage, course, "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "math");
-        // The Q2 unit ends with its own assessment. Neither version of D1 is a third target.
+        // The Q2 unit ends with its own assessment. No Abitur problem is a third target.
         assertThat(chain(trials, parents(math.view()))).contains("math-q2");
         assertThat(childIds(math.view()).get(trials)).containsExactly(
                 "9de07e13-6a5f-5b49-a6d4-0decefb95784", "eabc6f4d-f079-54f8-a278-0abda01247f8");
-        if (course.contains("GK")) assertQ4Task(math, basic, "math-q4", "math-abitur", trials);
-        if (course.contains("LK")) assertQ4Task(math, advanced, "math-q4", "math-abitur", trials);
+        if (course.contains("GK")) assertQ4Paper(math, "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a", trials);
+        if (course.contains("LK")) assertQ4Paper(math, "87df34cc-8991-58e3-881b-b9a8816e08fd", trials);
 
         var physics = nationalPlacement(stage, course, PHYSICS, "physics");
         assertQ4Task(physics, "93cdaa49-88e8-5e26-8506-656366d9ce3c",
@@ -232,6 +230,15 @@ class TaskUnitPlacementCatalogTest {
                 : prefix + ("GK".equals(course) ? "-gk" : "-lk");
         assertThat(placements).containsKey(viewId);
         return placements.get(viewId);
+    }
+
+    /** A full paper names no single goal it examines, so it closes no unit and stays where the course puts it. */
+    private static void assertQ4Paper(TaskUnitPlacement.Result result, String paper, String earlierUnit) {
+        assertThat(parents(result.view())).containsEntry("math-abitur", "math-q4");
+        assertThat(childIds(result.view()).get("math-abitur")).containsOnlyOnce(paper);
+        assertThat(in(result, "math-abitur")).filteredOn(p -> p.taskId().equals(paper)).singleElement()
+                .extracting(TaskUnitPlacement.Placement::outcome).isEqualTo(TaskUnitPlacement.Outcome.STAYS_NO_EXAMINED_GOAL);
+        assertThat(result.unitMovedOutOf(paper, earlierUnit)).isNull();
     }
 
     private static void assertQ4Task(TaskUnitPlacement.Result result, String task, String term, String group, String formerUnit) {

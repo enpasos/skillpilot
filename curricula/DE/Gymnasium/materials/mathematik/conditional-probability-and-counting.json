@@ -6,21 +6,23 @@
       "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
       "de": {
         "title": "Welche Wege bleiben im Wanderheft?",
-        "prompt": "Ein Heft enthält die Wege $K,L,M,N,O,P$. Über eine Brücke führen die Wege $A=\\{K,L,N\\}$, an einer Quelle vorbei führen $B=\\{L,M,N\\}$. Gib „Brücke oder Quelle“, „nur Brücke“, „genau eines von beidem“ und „weder Brücke noch Quelle“ jeweils als Ausdruck mit Ereignissen und als Menge von Wegnamen an. Jemand hält „höchstens eines“ für das Gegenereignis zu „mindestens eines“. Prüfe das an einem Weg.",
+        "prompt": "Ein Heft enthält die Wege $K,L,M,N,O,P$. Über eine Brücke führen die Wege $A=\\{K,L,N\\}$, an einer Quelle vorbei führen $B=\\{L,M,N\\}$. Gib „Brücke oder Quelle“, „nur Brücke“, „genau eines von beidem“ und „weder Brücke noch Quelle“ jeweils als Ausdruck mit Ereignissen und als Menge von Wegnamen an. Übersetze dann in die andere Richtung: Welche Wege beschreiben $\\overline A\\cap B$ und $A\\cup\\overline B$? Antworte jeweils in Worten und mit der Menge der Wegnamen. Jemand hält „höchstens eines“ für das Gegenereignis zu „mindestens eines“. Prüfe das an einem Weg.",
         "hint": "Gehe die Wege einzeln durch. Was passiert mit einem Weg, der beide Merkmale hat?",
-        "solution": "Es gilt $A\\cup B=\\{K,L,M,N\\}$, $A\\setminus B=A\\cap\\overline B=\\{K\\}$, $(A\\setminus B)\\cup(B\\setminus A)=\\{K,M\\}$ und $\\overline{A\\cup B}=\\overline A\\cap\\overline B=\\{O,P\\}$. Weg $K$ hat genau ein Merkmal. Er erfüllt „mindestens eines“ und „höchstens eines“ zugleich. Ein Ereignis und sein Gegenereignis können das nicht.",
+        "solution": "Es gilt $A\\cup B=\\{K,L,M,N\\}$, $A\\setminus B=A\\cap\\overline B=\\{K\\}$, $(A\\setminus B)\\cup(B\\setminus A)=\\{K,M\\}$ und $\\overline{A\\cup B}=\\overline A\\cap\\overline B=\\{O,P\\}$. Der Ausdruck $\\overline A\\cap B$ bedeutet „nicht über die Brücke und an der Quelle vorbei“, kurz „nur Quelle“. Das trifft auf $\\{M\\}$ zu. Der Ausdruck $A\\cup\\overline B$ bedeutet „über die Brücke oder nicht an der Quelle vorbei“. Aus $A=\\{K,L,N\\}$ und $\\overline B=\\{K,O,P\\}$ wird $A\\cup\\overline B=\\{K,L,N,O,P\\}$. Nur $M$ fehlt, denn dieser Weg erfüllt keine der beiden Bedingungen. Weg $K$ hat genau ein Merkmal. Er erfüllt „mindestens eines“ und „höchstens eines“ zugleich. Ein Ereignis und sein Gegenereignis können das nicht.",
         "evidenceCriteria": [
           "Die vier Ausdrücke passen zu den aufgezählten Wegen, auch bei beiden Merkmalen.",
+          "Die beiden gegebenen Ausdrücke sind in Worten richtig gedeutet und mit den passenden Wegen angegeben.",
           "Ein Weg mit genau einem Merkmal widerlegt die Behauptung."
         ]
       },
       "en": {
         "title": "Which walks stay in the guide?",
-        "prompt": "A guide lists the walks $K,L,M,N,O,P$. Walks $A=\\{K,L,N\\}$ cross a bridge, and walks $B=\\{L,M,N\\}$ pass a spring. For “bridge or spring”, “bridge only”, “exactly one of the two” and “neither bridge nor spring”, give both an event expression and the set of walk names. Someone says “at most one” is the complement of “at least one”. Test that claim on a walk.",
+        "prompt": "A guide lists the walks $K,L,M,N,O,P$. Walks $A=\\{K,L,N\\}$ cross a bridge, and walks $B=\\{L,M,N\\}$ pass a spring. For “bridge or spring”, “bridge only”, “exactly one of the two” and “neither bridge nor spring”, give both an event expression and the set of walk names. Then translate in the other direction: which walks do $\\overline A\\cap B$ and $A\\cup\\overline B$ describe? For each, answer in words and with the set of walk names. Someone says “at most one” is the complement of “at least one”. Test that claim on a walk.",
         "hint": "Check one walk at a time. What happens to a walk that has both features?",
-        "solution": "The four sets are $A\\cup B=\\{K,L,M,N\\}$, $A\\setminus B=A\\cap\\overline B=\\{K\\}$, $(A\\setminus B)\\cup(B\\setminus A)=\\{K,M\\}$ and $\\overline{A\\cup B}=\\overline A\\cap\\overline B=\\{O,P\\}$. Walk $K$ has exactly one feature. It satisfies both “at least one” and “at most one”, which an event and its complement cannot do.",
+        "solution": "The four sets are $A\\cup B=\\{K,L,M,N\\}$, $A\\setminus B=A\\cap\\overline B=\\{K\\}$, $(A\\setminus B)\\cup(B\\setminus A)=\\{K,M\\}$ and $\\overline{A\\cup B}=\\overline A\\cap\\overline B=\\{O,P\\}$. The expression $\\overline A\\cap B$ means “does not cross the bridge and passes the spring”, or “spring only” for short. This is true of $\\{M\\}$. The expression $A\\cup\\overline B$ means “crosses the bridge or does not pass the spring”. Combining $A=\\{K,L,N\\}$ and $\\overline B=\\{K,O,P\\}$ gives $A\\cup\\overline B=\\{K,L,N,O,P\\}$. Only $M$ is missing, because this walk meets neither condition. Walk $K$ has exactly one feature. It satisfies both “at least one” and “at most one”, which an event and its complement cannot do.",
         "evidenceCriteria": [
           "The four expressions match the walks listed, including walks with both features.",
+          "The two given expressions are interpreted correctly in words and matched with the right walks.",
           "A walk with exactly one feature disproves the claim."
         ]
       }
@@ -144,22 +146,24 @@
       "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
       "de": {
         "title": "Zwei Signale",
-        "prompt": "Eine Vogelstimme-App spielt erst einen Anfangsruf und dann einen Schlussruf. Für beide stehen dieselben acht verschiedenen Rufe bereit. Wie viele Folgen sind möglich, wenn Wiederholung erlaubt ist? Wie viele bleiben, wenn der Schlussruf anders sein muss? Erkläre auch, ob zwei verschiedene Rufe beim Vertauschen dieselbe Folge ergeben.",
+        "prompt": "Eine Vogelstimme-App spielt erst einen Anfangsruf und dann einen Schlussruf. Für beide stehen dieselben acht verschiedenen Rufe bereit. Wie viele Folgen sind möglich, wenn Wiederholung erlaubt ist? Wie viele bleiben, wenn der Schlussruf anders sein muss? Erkläre auch, ob zwei verschiedene Rufe beim Vertauschen dieselbe Folge ergeben.\n\nNun spielt die App drei Rufe nacheinander. Sie wählt jeden Ruf unabhängig von den anderen und gleich wahrscheinlich aus allen acht. Wie viele Dreierfolgen sind insgesamt möglich, und in wie vielen sind alle drei Rufe verschieden? Bestimme aus diesen beiden Anzahlen die genaue Wahrscheinlichkeit für drei verschiedene Rufe. In einer Simulation waren bei $134$ von $200$ Folgen alle drei Rufe verschieden. Erkläre, warum das Ergebnis der Simulation von deinem Wert abweichen darf.",
         "hint": "Zähle die erlaubten Fortsetzungen für einen fest gewählten Anfang.",
-        "solution": "Mit Wiederholung hat jeder Anfang acht Fortsetzungen, also $8\\cdot8=64$ Folgen. Ohne Wiederholung bleiben je sieben, also $8\\cdot7=56$. Ein Tausch verschiedener Rufe ändert, was zuerst zu hören ist, und ergibt eine andere Folge.",
+        "solution": "Mit Wiederholung hat jeder Anfang acht Fortsetzungen, also $8\\cdot8=64$ Folgen. Ohne Wiederholung bleiben je sieben, also $8\\cdot7=56$. Ein Tausch verschiedener Rufe ändert, was zuerst zu hören ist, und ergibt eine andere Folge.\n\nFür drei Rufe gibt es $8\\cdot8\\cdot8=512$ gleich wahrscheinliche Folgen. In $8\\cdot7\\cdot6=336$ davon sind alle Rufe verschieden. Die Wahrscheinlichkeit ist also genau $336/512=21/32\\approx0{,}656$. Die Simulation liefert $134/200=0{,}67$. Dieser Anteil ist eine Schätzung aus nur $200$ zufälligen Folgen und kann bei einem neuen Durchlauf anders ausfallen. Die Zählung erfasst alle möglichen Folgen und gibt den Modellwert genau an.",
         "evidenceCriteria": [
           "Die Produkte begründen beide Anzahlen aus den verfügbaren Fortsetzungen.",
-          "Die Erklärung unterscheidet die beiden Plätze."
+          "Die Erklärung unterscheidet die beiden Plätze.",
+          "Die Wahrscheinlichkeit für drei verschiedene Rufe folgt aus zwei Anzahlen geordneter Folgen, und die Simulation wird als Schätzung davon unterschieden."
         ]
       },
       "en": {
         "title": "Two calls",
-        "prompt": "A birdsong app plays an opening call followed by a closing call. Both are chosen from the same eight distinct calls. How many sequences are possible if repeats are allowed? How many remain if the closing call must differ from the opening call? Explain whether swapping two different calls gives the same sequence.",
+        "prompt": "A birdsong app plays an opening call followed by a closing call. Both are chosen from the same eight distinct calls. How many sequences are possible if repeats are allowed? How many remain if the closing call must differ from the opening call? Explain whether swapping two different calls gives the same sequence.\n\nNow the app plays three calls in a row. It chooses each call independently of the others, with all eight equally likely. How many three-call sequences are possible altogether, and how many of them have three different calls? Use these two counts to find the exact probability of three different calls. In a simulation, all three calls were different in $134$ of $200$ sequences. Explain why the result of the simulation may differ from your value.",
         "hint": "Count the possible endings for one fixed opening.",
-        "solution": "With repetition each opening has eight endings, giving $8\\cdot8=64$ sequences. Without repetition each has seven, giving $8\\cdot7=56$. Swapping different calls changes which is heard first and gives a different sequence.",
+        "solution": "With repetition each opening has eight endings, giving $8\\cdot8=64$ sequences. Without repetition each has seven, giving $8\\cdot7=56$. Swapping different calls changes which is heard first and gives a different sequence.\n\nFor three calls there are $8\\cdot8\\cdot8=512$ equally likely sequences. In $8\\cdot7\\cdot6=336$ of them all the calls are different. So the probability is exactly $336/512=21/32\\approx0.656$. The simulation gives $134/200=0.67$. This proportion is an estimate from just $200$ random sequences and may come out differently in a new run. Counting covers every possible sequence and gives the model value exactly.",
         "evidenceCriteria": [
           "The products justify both counts from the available endings.",
-          "The explanation distinguishes the two positions."
+          "The explanation distinguishes the two positions.",
+          "The probability of three different calls follows from two counts of ordered sequences, and the simulation is recognised as an estimate of it."
         ]
       }
     },

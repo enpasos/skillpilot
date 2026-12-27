@@ -970,12 +970,15 @@ const CANONICAL_GYM_MATH_SEK2_PRACTICE_CLUSTER_IDS = [
   'd2560dc7-f29a-5e51-ba8c-ec2ca0fb8cc1',
   '6b0d2a97-cf9c-4778-9c68-16bb82b7afde',
 ]
-// Pin the complete archived editions of the mixed Q4.3 exam and the two Q3 statistics exams.
+// Pin the complete archived editions: the mixed Q4.3 exam, the two Q3 statistics exams and every closing task of the course
+// that a later edition replaced. The register of these tasks carries the digests of its own.
 const ARCHIVED_MATH_EXAM_SHA256: ReadonlyMap<string, string> = new Map([
   ['a8525adc-fad3-53f5-953f-213bd37b09e8', '3446fc891a82e6a5e0d0d47c00d29bf234947a30528ccd99949b4e3df0d0cf8f'],
   ['99e45593-8509-5f51-832e-39ed2a9c10d9', '5d0a32bcc5ebb047cf63a4cf5781e4ce7c6eeae9efaf1f323e7de4057390bca7'],
   ['c83dc2d1-f44f-5fae-86ce-280c68c3c55e', 'b69e4d15a19869556a3ac19a91d59b859943960a5fbc66f747caf1ef2f4b986b'],
   ['4d6094ba-128d-52c8-933a-198557bd9652', '67d93e55ca522cbc7b53928cf7b0d116a115533cc7af98c066fa17ae11c86176'],
+  ['da541e89-01bf-5d65-895d-c1bb86793e1f', 'c607707085ee59ceceed8de4cba5c25af4accba6b490d85790d36721c7962b36'],
+  ...mathCourseTasks.flatMap(task => task.archivedSha256 ? [[task.goalId, task.archivedSha256] as const] : []),
 ])
 const CANONICAL_GYM_PHYSICS_LANDSCAPE_ID = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const CANONICAL_GYM_PHYSICS_MOTIVATION_GOAL_ID = '5c44b9ba-9b05-4774-95d5-073230d3fc4f'
@@ -1167,7 +1170,7 @@ const ruleCatalog: QualityRuleDefinition[] = [
     label: 'Exam release and coverage metadata',
     category: 'assessment',
     maturityTarget: 'M5',
-    description: 'Terminal autonomy examData has release status, covered goals, covered strands, and demand-level metadata.',
+    description: 'Terminal autonomy examData has release status, covered goals, covered strands, and demand-level metadata. A complete paper that requires only the opening of its stage names strands and demand levels.',
   },
   {
     id: 'CQR-301',
@@ -1261,9 +1264,9 @@ export const routeProfileDefinitions: RouteProfile[] = [
       'a1bafddc-2969-5211-8e2a-58f497b47f14',
       'bb6ff941-f449-560d-a15e-a5e11d0d67ee',
       '0bec15f2-3120-57c7-bc57-b92127998c35',
-      'da541e89-01bf-5d65-895d-c1bb86793e1f',
+      '6d1f4293-2973-5b1c-94bd-f3f61af2470d',
       'eabc6f4d-f079-54f8-a278-0abda01247f8',
-      ...mathCourseTasks.map(task => task.goalId),
+      ...mathCourseTasks.filter(task => !task.replacedBy).map(task => task.goalId),
     ],
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.
@@ -2975,13 +2978,15 @@ function stringArray(value: unknown): string[] {
     : []
 }
 
-function examReleaseCoverageIssues(goal: LearningGoal): string[] {
+/** A complete paper requires only the opening of its stage: it draws on the whole course and covers no single goal completely. */
+export function examReleaseCoverageIssues(goal: LearningGoal, openingIds: readonly string[] = []): string[] {
   if (!goal.examData) return ['missing examData']
+  const completePaper = goal.requires?.length === 1 && openingIds.includes(goal.requires[0])
   const issues: string[] = []
   if (String(goal.examData.reviewStatus ?? '').trim().toLowerCase() !== 'released') {
     issues.push('reviewStatus is not released')
   }
-  if (stringArray(goal.examData.coveredGoalIds).length === 0) {
+  if (!completePaper && stringArray(goal.examData.coveredGoalIds).length === 0) {
     issues.push('missing coveredGoalIds')
   }
   if (stringArray(goal.examData.coveredStrands).length === 0) {
@@ -3049,7 +3054,7 @@ export function evaluateRouteProfile(
     .map((goal) => ({ goal, issues: concreteExamReadinessIssues(goal).filter((issue) => issue !== 'missing examData') }))
     .filter((entry) => entry.issues.length > 0)
   const terminalAutonomyGoalsWithMissingReleaseCoverage = terminalAutonomyGoals
-    .map((goal) => ({ goal, issues: examReleaseCoverageIssues(goal).filter((issue) => issue !== 'missing examData') }))
+    .map((goal) => ({ goal, issues: examReleaseCoverageIssues(goal, profile.motivationAnchorGoalIds).filter((issue) => issue !== 'missing examData') }))
     .filter((entry) => entry.issues.length > 0)
   const routeEndpointCompositionVisibility = evaluateRouteEndpointCompositionVisibility(
     landscape,
@@ -6634,7 +6639,7 @@ const ruleDescriptionsDe: Record<string, string> = {
   'CQR-104': 'Konfigurierte Routen-Scopes machen Motivationsanker und Abschluss-Autonomieziele in den relevanten lernendenseitigen Composition-Views sichtbar.',
   'CQR-201': 'Abschluss-Autonomieziele in konfigurierten Scopes verfügen über `examData`.',
   'CQR-202': '`examData` an Abschluss-Autonomiezielen ist für den Prüfungsmodus hinreichend konkret ausgearbeitet und kein Platzhaltertext.',
-  'CQR-203': '`examData` an Abschluss-Autonomiezielen enthält Freigabestatus, abgedeckte Ziele, abgedeckte Stränge und Anforderungsniveau-Metadaten.',
+  'CQR-203': '`examData` an Abschluss-Autonomiezielen enthält Freigabestatus, abgedeckte Ziele, abgedeckte Stränge und Anforderungsniveau-Metadaten. Eine vollständige Arbeit, die nur den Einstieg ihrer Stufe voraussetzt, nennt Stränge und Anforderungsniveau.',
   'CQR-301': 'Konfigurierte Ledger zur semantischen Atomizität sind vollständig, aktuell und frei von offenen Prüfeinträgen.',
   'CQR-302': 'Konfigurierte Lernkarten-Ledger entscheiden für reguläre atomare Ziele explizit, ob Auswendiglernen fachlich begründet ist; jede beibehaltene Primärkarte und jedes bestehende Memory-Deck ist rückverfolgbar belegt, und konfigurierte Composition-Views zeigen referenzierte Memory-Knoten dort an, wo zugehörige Ziele sichtbar sind.',
   'CQR-303': 'Der zentrale Fünf-Gate-Bericht belegt einen nichtleeren aktuellen `curricularAtomic`-Umfang, den vollständigen D/P/A/M/V-Durchschnitt, bestandene Pflichtprüfungen und keine blockierenden Befunde. Technische Visualisierungs-Rückstellungen gelten weiterhin als unvollständig; KI-Evidenz ersetzt niemals menschliche Freigabe.',

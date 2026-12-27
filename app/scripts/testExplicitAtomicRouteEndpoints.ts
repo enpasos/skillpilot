@@ -9,7 +9,7 @@ import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCovera
 import { validateHardDirectAtomicRoutes, type HardRouteSemanticKind } from './lib/hardLearningRouteValidation'
 import { physicsBeforeCourse } from './lib/physicsCoursePredecessor'
 import { PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
-import { createRouteProfiles, evaluateRouteProfile, routeProfileDefinitions } from './generateCurriculumQualityStatus'
+import { createRouteProfiles, evaluateRouteProfile, examReleaseCoverageIssues, routeProfileDefinitions } from './generateCurriculumQualityStatus'
 import type { ApplicabilityCompilationResult } from './applicabilityCompiler'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -126,6 +126,7 @@ assert.deepEqual(flash.examData!.coveredGoalIds, [])
 assert(!upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(flash.id))
 assert(!explicitAtomicEndpointApplies(flash, new Set(flash.requires), new Set(flash.requires)),
   'The combined problem does not certify any of its prerequisites individually')
+assert(explicitAtomicEndpointApplies(flash, new Set([flash.id]), new Set()), 'Where the scope holds it, it closes only itself')
 for (const [examId, skill, other] of [[filmExam, meanAcceleration, motionLaws], [handoverExam, motionLaws, meanAcceleration]]) {
   const task = byId.get(examId)!
   assert.deepEqual(task.requires, [skill])
@@ -212,6 +213,13 @@ const hardProfile = { scopeLabel: 'direct-endpoint-fixture', motivationAnchorGoa
 assert.deepEqual(validateHardDirectAtomicRoutes(directSource.goals, semantic, hardProfile), [])
 assert(validateHardDirectAtomicRoutes(directSource.goals, semantic, { ...hardProfile, terminalGoalIds: ['missing'] }).length > 0)
 assert(validateHardDirectAtomicRoutes(directSource.goals, semantic, { ...hardProfile, terminalGoalIds: ['folder'] }).length > 0)
+
+// A complete paper draws on the whole course: it requires only the opening and covers no single goal completely.
+const paper = { ...task('paper', 'a'), examData: { reviewStatus: 'released', coveredGoalIds: [], coveredStrands: ['Analysis'], demandLevels: ['AB2'] } } as unknown as LearningGoal
+assert.deepEqual(examReleaseCoverageIssues(paper, ['a']), [])
+assert.deepEqual(examReleaseCoverageIssues(paper), ['missing coveredGoalIds'])
+assert.deepEqual(examReleaseCoverageIssues({ ...paper, requires: ['g'] }, ['a']), ['missing coveredGoalIds'])
+assert.deepEqual(examReleaseCoverageIssues({ ...paper, requires: ['a', 'g'] }, ['a']), ['missing coveredGoalIds'])
 
 const fixtureParent = resolve(root, 'app/node_modules/.tmp')
 mkdirSync(fixtureParent, { recursive: true })

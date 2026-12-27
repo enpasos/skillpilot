@@ -3,7 +3,7 @@
  * „Lernkarte erkunden“ of a school course on the real application, without a backend: the catalogs and the course's view
  * come from this working copy. Used by the measurement of the map (measureSchoolCourseMap.ts) and by its test.
  */
-import { readFileSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -36,7 +36,8 @@ export async function openSchoolCourseMaps() {
       load(source) { if (source === '\0school-map-pwa') return 'export const registerSW = () => () => {}' },
     }],
     optimizeDeps: { entries: ['index.html'], include: ['react/jsx-dev-runtime'] },
-    server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false },
+    // A slim working copy links node_modules to another checkout. Without its real path the fonts of the formulas are refused.
+    server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, fs: { allow: [repository, realpathSync(join(repository, 'app/node_modules'))] } },
   })
   await server.listen()
   const address = server.httpServer?.address()

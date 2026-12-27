@@ -75,22 +75,24 @@
       "goalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
       "de": {
         "title": "Eine fehlende Koordinate",
-        "prompt": "Die Gerade $R(t)=(18-3t\\mid b+t\\mid0)$ soll durch den Ursprung gehen. Bestimme $b$. Beschreibe und begründe ihre Lage zur Bodenebene und zu den Koordinatenachsen: Ist sie zu einer Achse parallel?",
-        "hint": "Welche Koordinaten müssen beim selben Parameter verschwinden?",
-        "solution": "Für $x=0$ braucht man $t=6$. Dann verlangt $b+6=0$ den Wert $b=-6$. Die Probe ist $R(6)=(0\\mid0\\mid0)$. Wegen $z=0$ für jeden Parameter liegt die ganze Gerade in der Bodenebene. Bei jedem Schritt ändern sich zwei Koordinaten, also ist sie zu keiner Achse parallel. Alle drei Achsen trifft sie im Ursprung.",
+        "prompt": "Die Gerade $R(t)=(18-3t\\mid b+t\\mid0)$ soll durch den Ursprung gehen. Bestimme $b$. Beschreibe und begründe ihre Lage zur Bodenebene und zu den Koordinatenachsen: Ist sie zu einer Achse parallel?\n\nEine zweite Gerade ist $S(u)=(1+4u\\mid1-2u\\mid6-3u)$. Schneidet sie die Gerade $R$ mit deinem Wert für $b$? Schneidet sie $R$ auch dann, wenn du $R$ um $3$ Einheiten nach oben verschiebst? Gehe beide Male von der festen Höhe der Geraden $R$ aus und begründe deine Antworten.",
+        "hint": "Welche Koordinaten müssen beim selben Parameter verschwinden? Und welche Höhe hätte ein gemeinsamer Punkt der beiden Geraden?",
+        "solution": "Für $x=0$ braucht man $t=6$. Dann verlangt $b+6=0$ den Wert $b=-6$. Die Probe ist $R(6)=(0\\mid0\\mid0)$. Wegen $z=0$ für jeden Parameter liegt die ganze Gerade in der Bodenebene. Bei jedem Schritt ändern sich zwei Koordinaten, also ist sie zu keiner Achse parallel. Alle drei Achsen trifft sie im Ursprung.\n\nDie Gerade $R$ hat überall die Höhe null. Ein gemeinsamer Punkt mit $S$ kann also nur der Bodenpunkt von $S$ sein. Aus $6-3u=0$ folgt $u=2$ und $S(2)=(9\\mid-3\\mid0)$. Auf $R$ verlangt $18-3t=9$ den Wert $t=3$. Die zweite Koordinate passt dann auch: $-6+3=-3$. Die Geraden schneiden sich in $(9\\mid-3\\mid0)$.\n\nNach dem Verschieben hat $R$ überall die Höhe $3$. Aus $6-3u=3$ folgt $u=1$ und $S(1)=(5\\mid-1\\mid3)$. Auf der verschobenen Geraden verlangt $-6+t=-1$ den Wert $t=5$. Dann ist die erste Koordinate aber $18-3\\cdot5=3$ und nicht $5$. Es gibt keinen gemeinsamen Punkt. Parallel sind die Geraden auch nicht, weil sich nur bei $S$ die Höhe ändert. Sie sind windschief.",
         "evidenceCriteria": [
           "Gewinne die fehlende Koordinate aus einem gemeinsamen Parameter für den Ursprung.",
-          "Begründe die Lage zur Ebene und zu den Achsen mit festen und veränderlichen Koordinaten."
+          "Begründe die Lage zur Ebene und zu den Achsen mit festen und veränderlichen Koordinaten.",
+          "Gewinne aus der festen Höhe den einzigen möglichen Parameter der zweiten Geraden und prüfe, ob der Punkt auch auf der waagerechten Geraden liegt."
         ]
       },
       "en": {
         "title": "A missing coordinate",
-        "prompt": "The line $R(t)=(18-3t\\mid b+t\\mid0)$ must pass through the origin. Determine $b$. Describe and justify its position relative to the floor plane and the coordinate axes: is it parallel to any axis?",
-        "hint": "Which coordinates must vanish for the same parameter?",
-        "solution": "For $x=0$ we need $t=6$. Then $b+6=0$ requires $b=-6$. The check gives $R(6)=(0\\mid0\\mid0)$. Since $z=0$ at every parameter value, the whole line lies in the floor plane. Two coordinates change at every step, so the line is parallel to no axis. It meets all three axes at the origin.",
+        "prompt": "The line $R(t)=(18-3t\\mid b+t\\mid0)$ must pass through the origin. Determine $b$. Describe and justify its position relative to the floor plane and the coordinate axes: is it parallel to any axis?\n\nA second line is $S(u)=(1+4u\\mid1-2u\\mid6-3u)$. Does it intersect the line $R$ with your value of $b$? Does it still intersect $R$ if you move $R$ upwards by $3$ units? Both times, start from the fixed height of the line $R$ and justify your answers.",
+        "hint": "Which coordinates must vanish for the same parameter? And what height would a common point of the two lines have?",
+        "solution": "For $x=0$ we need $t=6$. Then $b+6=0$ requires $b=-6$. The check gives $R(6)=(0\\mid0\\mid0)$. Since $z=0$ at every parameter value, the whole line lies in the floor plane. Two coordinates change at every step, so the line is parallel to no axis. It meets all three axes at the origin.\n\nThe line $R$ has height zero everywhere. The only point it could share with $S$ is therefore the floor point of $S$. From $6-3u=0$ we get $u=2$ and $S(2)=(9\\mid-3\\mid0)$. On $R$, $18-3t=9$ requires $t=3$. The second coordinate then fits as well: $-6+3=-3$. The lines intersect at $(9\\mid-3\\mid0)$.\n\nAfter the move, $R$ has height $3$ everywhere. From $6-3u=3$ we get $u=1$ and $S(1)=(5\\mid-1\\mid3)$. On the raised line, $-6+t=-1$ requires $t=5$. But then the first coordinate is $18-3\\cdot5=3$ and not $5$. There is no common point. The lines are not parallel either, because only $S$ changes its height. They are skew.",
         "evidenceCriteria": [
           "Recover the missing coordinate using one common parameter for the origin.",
-          "Use the fixed and changing coordinates to justify the relationships to the plane and the axes."
+          "Use the fixed and changing coordinates to justify the relationships to the plane and the axes.",
+          "Use the fixed height to find the only possible parameter of the second line and check whether that point also lies on the horizontal line."
         ]
       }
     },
