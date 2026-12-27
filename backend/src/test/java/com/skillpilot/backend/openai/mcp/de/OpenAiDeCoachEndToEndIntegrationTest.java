@@ -1399,48 +1399,61 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         com.skillpilot.backend.service.srs.CardReleaseFixtures.passUnderstandingGoals(
                 masteryRepository, recallLearner, landscapeService, deckResourceService, FUNCTIONS_FLASHCARDS_ID);
 
-        HttpResponse<String> startRecall = callTool(
-                accessToken,
-                24,
-                OpenAiDeV1McpContractAdapter.START_RECALL,
-                "{}",
-                resumedLearningSessionId);
-        assertMcpPayloadDoesNotExposeIdentity(startRecall, applicationSubject);
-        JsonNode recallPrompt = result(startRecall).path("structuredContent");
-        assertThat(recallPrompt.path("cards")).hasSize(8);
-        assertThat(recallPrompt.path("totalCards").asInt()).isEqualTo(8);
-        assertThat(recallPrompt.path("pendingCards").asInt()).isEqualTo(8);
-        String batchCapability = recallPrompt.path("batchCapability").asText();
-        assertThat(batchCapability).isNotBlank();
+        // The deck holds every card whose goal belongs to this course, and more cards than one batch
+        // carries. Only the last batch completes it; every batch before keeps the deck active.
+        JsonNode recallReceipt;
+        int checkedCards = 0;
+        int totalCards = -1;
+        do {
+            HttpResponse<String> startRecall = callTool(
+                    accessToken,
+                    24,
+                    OpenAiDeV1McpContractAdapter.START_RECALL,
+                    "{}",
+                    resumedLearningSessionId);
+            assertMcpPayloadDoesNotExposeIdentity(startRecall, applicationSubject);
+            JsonNode recallPrompt = result(startRecall).path("structuredContent");
+            if (totalCards < 0) {
+                totalCards = recallPrompt.path("totalCards").asInt();
+                assertThat(totalCards).isGreaterThan(8);
+            }
+            int batchCards = Math.min(10, totalCards - checkedCards);
+            assertThat(recallPrompt.path("cards")).hasSize(batchCards);
+            assertThat(recallPrompt.path("totalCards").asInt()).isEqualTo(totalCards);
+            assertThat(recallPrompt.path("pendingCards").asInt()).isEqualTo(totalCards - checkedCards);
+            String batchCapability = recallPrompt.path("batchCapability").asText();
+            assertThat(batchCapability).isNotBlank();
 
-        HttpResponse<String> getRecallAnswers = callTool(
-                accessToken,
-                25,
-                OpenAiDeV1McpContractAdapter.GET_RECALL_ANSWERS,
-                objectMapper.writeValueAsString(Map.of("batchCapability", batchCapability)),
-                resumedLearningSessionId);
-        assertMcpPayloadDoesNotExposeIdentity(getRecallAnswers, applicationSubject);
-        JsonNode recallAnswers = result(getRecallAnswers).path("structuredContent");
-        assertThat(recallAnswers.path("answers")).hasSize(8);
-        String gradingCapability = recallAnswers.path("gradingCapability").asText();
-        assertThat(gradingCapability).isNotBlank().isNotEqualTo(batchCapability);
-        List<Map<String, Object>> passingAssessments = recallAnswers.path("answers").valueStream()
-                .map(ignored -> Map.<String, Object>of("passed", true))
-                .toList();
+            HttpResponse<String> getRecallAnswers = callTool(
+                    accessToken,
+                    25,
+                    OpenAiDeV1McpContractAdapter.GET_RECALL_ANSWERS,
+                    objectMapper.writeValueAsString(Map.of("batchCapability", batchCapability)),
+                    resumedLearningSessionId);
+            assertMcpPayloadDoesNotExposeIdentity(getRecallAnswers, applicationSubject);
+            JsonNode recallAnswers = result(getRecallAnswers).path("structuredContent");
+            assertThat(recallAnswers.path("answers")).hasSize(batchCards);
+            String gradingCapability = recallAnswers.path("gradingCapability").asText();
+            assertThat(gradingCapability).isNotBlank().isNotEqualTo(batchCapability);
+            List<Map<String, Object>> passingAssessments = recallAnswers.path("answers").valueStream()
+                    .map(ignored -> Map.<String, Object>of("passed", true))
+                    .toList();
 
-        HttpResponse<String> completeRecall = callTool(
-                accessToken,
-                26,
-                OpenAiDeV1McpContractAdapter.RECORD_RECALL_RESULTS,
-                objectMapper.writeValueAsString(Map.of(
-                        "gradingCapability", gradingCapability,
-                        "assessments", passingAssessments)),
-                resumedLearningSessionId);
-        assertMcpPayloadDoesNotExposeIdentity(completeRecall, applicationSubject);
-        JsonNode recallReceipt = result(completeRecall).path("structuredContent");
-        assertThat(recallReceipt.path("savedAssessments").asInt()).isEqualTo(8);
-        assertThat(recallReceipt.path("passedAssessments").asInt()).isEqualTo(8);
-        assertThat(recallReceipt.path("masterySaved").asBoolean()).isTrue();
+            HttpResponse<String> completeRecall = callTool(
+                    accessToken,
+                    26,
+                    OpenAiDeV1McpContractAdapter.RECORD_RECALL_RESULTS,
+                    objectMapper.writeValueAsString(Map.of(
+                            "gradingCapability", gradingCapability,
+                            "assessments", passingAssessments)),
+                    resumedLearningSessionId);
+            assertMcpPayloadDoesNotExposeIdentity(completeRecall, applicationSubject);
+            recallReceipt = result(completeRecall).path("structuredContent");
+            assertThat(recallReceipt.path("savedAssessments").asInt()).isEqualTo(batchCards);
+            assertThat(recallReceipt.path("passedAssessments").asInt()).isEqualTo(batchCards);
+            checkedCards += batchCards;
+            assertThat(recallReceipt.path("masterySaved").asBoolean()).isEqualTo(checkedCards == totalCards);
+        } while (checkedCards < totalCards);
         JsonNode recallSuccessor = recallReceipt.path("context");
         String recallSuccessorGoalId = recallSuccessor.path("activeGoal").path("goalId").asText();
         assertThat(recallSuccessorGoalId).isNotBlank().isNotEqualTo(FUNCTIONS_FLASHCARDS_ID);
