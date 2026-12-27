@@ -67,7 +67,7 @@
           "Prüfe beide Vorschläge mit der Messunsicherheit und begründe mit den gleichen Segmenten, warum der Faktor je Schritt weit vor dem Ende der Kette nahezu gleich bleibt.",
           "Begründe mit den Strömen, warum gemeinsames Verdoppeln beider Widerstände die Spannungen nicht ändert.",
           "Schließe aus der verlangten Spannung auf den Faktor und auf einen größeren Membranwiderstand.",
-          "Nenne die sehr lange Kette als Voraussetzung der Regel."
+          "Berechne die Spannung am Ende der gekürzten Kette mit den beiden Widerständen in Reihe. Erkläre, warum die Regel der langen Kette dort nicht gilt."
         ]
       },
       "en": {
@@ -79,34 +79,7 @@
           "Test both suggestions against the measurement uncertainty and use the identical segments to explain why the factor per step stays almost the same far from the end of the chain.",
           "Use the currents to explain why doubling both resistances together leaves the voltages unchanged.",
           "Work back from the required voltage to the factor and to a larger membrane resistance.",
-          "State that the rule assumes a very long chain."
-        ]
-      }
-    },
-    {
-      "goalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
-      "de": {
-        "title": "Nach dem Ausschalten",
-        "prompt": "An einem einzelnen passiven Modellsegment wird ein Strom abgeschaltet. $U$ ist die Abweichung vom Ruhewert. Alle Werte sind erfunden.\n\n**a)** Beim Abschalten ist $U=12\\,\\mathrm{mV}$. Die Zeitkonstante beträgt $4{,}0\\,\\mathrm{ms}$. Wie groß ist $U$ nach $8{,}0\\,\\mathrm{ms}$?\n\n**b)** Erkläre mit dem Strom durch den Membranwiderstand, warum die Kurve immer flacher wird.\n\n**c)** Ein anderes einzelnes Segment zeigt beim Abschalten $15\\,\\mathrm{mV}$ und $3{,}0\\,\\mathrm{ms}$ später $6{,}0\\,\\mathrm{mV}$. Gib eine Gleichung für $U(t)$ an und berechne den Wert nach $6{,}0\\,\\mathrm{ms}$.\n\n**d)** In einer Kette fließt lange ein konstanter Strom in das Segment P. Dann zeigt P $12\\,\\mathrm{mV}$ und das entferntere Segment Q $8{,}0\\,\\mathrm{mV}$. Nun wird abgeschaltet. $4{,}0\\,\\mathrm{ms}$ später zeigt Q noch $2{,}0\\,\\mathrm{mV}$. Jemand sagt: „Von P nach Q bleibt nur ein Sechstel des Signals.“ Finde den Fehler. Gib den Bruchteil für die räumliche Abschwächung im Endzustand und den Bruchteil für das zeitliche Abklingen an Q an.",
-        "hint": "Frage dich zuerst, wie viele Zeitkonstanten vergangen sind. Achte in d) darauf, was sich zwischen zwei Messwerten ändert: der Ort, die Zeit oder beides.",
-        "solution": "**a)** Es sind zwei Zeitkonstanten vergangen. Damit ist $U=12\\,\\mathrm{mV}\\cdot e^{-8{,}0/4{,}0}\\approx1{,}6\\,\\mathrm{mV}$.\n\n**b)** Der Kondensator entlädt sich über den Membranwiderstand. Der Strom ist $I=U/R_\\mathrm m$. Sinkt $U$, sinkt auch dieser Strom. Der Kondensator verliert dann je Millisekunde weniger Ladung. Deshalb nimmt die Spannung immer langsamer ab.\n\n**c)** Nach $3{,}0\\,\\mathrm{ms}$ ist der Bruchteil $6{,}0/15=0{,}40$ übrig. Also gilt $U(t)=15\\,\\mathrm{mV}\\cdot0{,}40^{t/(3{,}0\\,\\mathrm{ms})}$. Nach $6{,}0\\,\\mathrm{ms}$ sind es $15\\,\\mathrm{mV}\\cdot0{,}40^2=2{,}4\\,\\mathrm{mV}$.\n\n**d)** Der Vergleich von $12\\,\\mathrm{mV}$ mit $2{,}0\\,\\mathrm{mV}$ ändert Ort und Zeit zugleich. Für die räumliche Abschwächung vergleichst du beide Orte im Endzustand vor dem Abschalten: $8{,}0/12=2/3$. Für das zeitliche Abklingen vergleichst du denselben Ort Q zu zwei Zeiten: $2{,}0/8{,}0=1/4$. Das Sechstel ist das Produkt $2/3\\cdot1/4=1/6$ und vermischt beide Wirkungen.",
-        "evidenceCriteria": [
-          "Setze die vergangene Zeit ins Verhältnis zur Zeitkonstante und berechne die übrige Spannung.",
-          "Erkläre das Abflachen mit dem sinkenden Entladestrom.",
-          "Stelle aus zwei Messwerten eine Exponentialgleichung auf.",
-          "Trenne den Vergleich zweier Orte vom Vergleich zweier Zeiten."
-        ]
-      },
-      "en": {
-        "title": "After switching off",
-        "prompt": "A current into a single passive model segment is switched off. $U$ is the deviation from the resting value. All values are invented.\n\n**a)** At switch-off $U=12\\,\\mathrm{mV}$. The time constant is $4.0\\,\\mathrm{ms}$. What is $U$ after $8.0\\,\\mathrm{ms}$?\n\n**b)** Use the current through the membrane resistance to explain why the curve becomes flatter and flatter.\n\n**c)** A different single segment reads $15\\,\\mathrm{mV}$ at switch-off and, $3.0\\,\\mathrm{ms}$ later, $6.0\\,\\mathrm{mV}$. Give an equation for $U(t)$ and calculate the value after $6.0\\,\\mathrm{ms}$.\n\n**d)** In a chain, a constant current flows into segment P for a long time. P then reads $12\\,\\mathrm{mV}$ and the more distant segment Q reads $8.0\\,\\mathrm{mV}$. Now the current is switched off. After $4.0\\,\\mathrm{ms}$ the reading at Q is down to $2.0\\,\\mathrm{mV}$. Someone says: “Only one sixth of the signal is left on the way from P to Q.” Find the mistake. Give the fraction that describes the spatial attenuation in the final state and the fraction that describes the decay over time at Q.",
-        "hint": "First ask yourself how many time constants have passed. In d), look at what changes between two readings: the place, the time or both.",
-        "solution": "**a)** Two time constants have passed. Hence $U=12\\,\\mathrm{mV}\\cdot e^{-8.0/4.0}\\approx1.6\\,\\mathrm{mV}$.\n\n**b)** The capacitor discharges through the membrane resistance. The current is $I=U/R_\\mathrm m$. As $U$ falls, so does this current. The capacitor then loses less charge per millisecond. The voltage therefore falls more and more slowly.\n\n**c)** After $3.0\\,\\mathrm{ms}$ the fraction $6.0/15=0.40$ is left. So $U(t)=15\\,\\mathrm{mV}\\cdot0.40^{t/(3.0\\,\\mathrm{ms})}$. After $6.0\\,\\mathrm{ms}$ the value is $15\\,\\mathrm{mV}\\cdot0.40^2=2.4\\,\\mathrm{mV}$.\n\n**d)** Comparing $12\\,\\mathrm{mV}$ with $2.0\\,\\mathrm{mV}$ changes place and time at once. For the spatial attenuation you compare the two places in the final state before switch-off: $8.0/12=2/3$. For the decay over time you compare the same place Q at two times: $2.0/8.0=1/4$. The one sixth is the product $2/3\\cdot1/4=1/6$ and mixes the two effects.",
-        "evidenceCriteria": [
-          "Relate the elapsed time to the time constant and calculate the remaining voltage.",
-          "Explain the flattening by the falling discharge current.",
-          "Set up an exponential equation from two readings.",
-          "Separate the comparison of two places from the comparison of two times."
+          "Calculate the voltage at the end of the shortened chain using the two resistors in series. Explain why the rule for the long chain no longer applies there."
         ]
       }
     },
@@ -161,33 +134,6 @@
           "Give the voltage at all four times with its sign and unit, explain how it changes by the rotation of the dipole, and name the time-varying potential difference between two fixed electrodes as the feature shared with an ECG.",
           "Determine the direction of the arrow from the voltages of both electrode pairs.",
           "Explain the small voltage by the sum of two opposite arrows and conclude that a small ECG voltage does not prove that the heart is inactive."
-        ]
-      }
-    },
-    {
-      "goalId": "2825b528-00ee-52d0-870e-686890cb1195",
-      "de": {
-        "title": "Ein Ausschlag ohne Impuls",
-        "prompt": "Ein Programm simuliert eine Messung an einer künstlichen Nervenfaser. Die Leitung zur zweiten Messstelle bildet eine ruhende Schleife mit einer Windung und der Fläche $6{,}0\\,\\mathrm{cm^2}$. Sie liegt im Inneren einer langen Luftspule, senkrecht zu deren Achse. Zuerst läuft das Programm ohne Impuls. Der magnetische Fluss durch die Schleife bleibt erst bei $80\\,\\mathrm{nWb}$, sinkt dann in $2{,}0\\,\\mathrm{ms}$ gleichmäßig auf $20\\,\\mathrm{nWb}$ und bleibt dort. Andere Störungen gibt es nicht.\n\na) In welcher Phase zeigt das Gerät einen Ausschlag? Berechne seinen Betrag und begründe, warum die anderen Phasen ruhig sind.\n\nb) Die Spule hat $500$ Windungen je Meter. Um welchen Betrag hat sich ihr Strom geändert? Verwende $\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}$.\n\nAb jetzt werden andere Schleifen eingesetzt. Der Strom in der Spule hat in jedem Lauf denselben zeitlichen Verlauf wie bisher.\n\nc) Das Gerät meldet einen Impuls, sobald der Betrag der Spannung mindestens $25\\,\\mathrm{\\mu V}$ erreicht. Welche Schleifenflächen verhindern eine falsche Meldung?\n\nd) Nun hat die Schleife $4{,}0\\,\\mathrm{cm^2}$, und ein Impuls läuft durch die Faser. Die erste Messstelle meldet ihn bei $t=0$. Die zweite liegt $12\\,\\mathrm{cm}$ weiter und meldet bei $t=4{,}0\\,\\mathrm{ms}$. Der Fluss sinkt zwischen $t=1{,}0\\,\\mathrm{ms}$ und $t=3{,}0\\,\\mathrm{ms}$. Jemand sagt: „Auch danach geht noch Fluss durch die Schleife. Deshalb ist die zweite Zeit verfälscht.“ Beurteile die Aussage und berechne die Geschwindigkeit. Mit welchem Kontrolllauf kannst du dein Urteil prüfen?",
-        "hint": "Vergleiche zuerst, wie sich der Fluss in den drei Zeitabschnitten verhält. Frage nicht, wie groß er ist, sondern was mit ihm geschieht.",
-        "solution": "a) Nur beim Absinken ändert sich der Fluss. In dieser Zeit ist $|U_\\mathrm{ind}|=60\\,\\mathrm{nWb}/(2{,}0\\,\\mathrm{ms})=30\\,\\mathrm{\\mu V}$. Vorher und nachher ist der Fluss zwar vorhanden, aber konstant. Dann wird keine Spannung induziert.\n\nb) Der Fluss sinkt. Gefragt ist nur der Betrag, deshalb rechnen wir mit Beträgen. Für die Flussdichte gilt $|\\Delta B|=|\\Delta\\Phi|/A=60\\cdot10^{-9}\\,\\mathrm{Wb}/(6{,}0\\cdot10^{-4}\\,\\mathrm{m^2})=1{,}0\\cdot10^{-4}\\,\\mathrm T$. In der langen Luftspule gilt $|\\Delta B|\\approx\\mu_0(N/\\ell)|\\Delta I|$. Also ist $|\\Delta I|\\approx1{,}0\\cdot10^{-4}\\,\\mathrm T/(4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}\\cdot500\\,\\mathrm{m^{-1}})\\approx0{,}16\\,\\mathrm A$.\n\nc) Der Spulenstrom verläuft wie bisher, also ändert sich auch das Feld wie bisher. Dann ist die Induktionsspannung proportional zur Fläche. Zu $25\\,\\mathrm{\\mu V}$ gehört $6{,}0\\,\\mathrm{cm^2}\\cdot25/30=5{,}0\\,\\mathrm{cm^2}$. Bei genau dieser Fläche meldet das Gerät schon. Geeignet sind also alle Flächen unter $5{,}0\\,\\mathrm{cm^2}$.\n\nd) Die Aussage ist falsch. Nach $t=3{,}0\\,\\mathrm{ms}$ ist der Fluss konstant und induziert nichts. Während des Absinkens beträgt die Störung $30\\,\\mathrm{\\mu V}\\cdot4{,}0/6{,}0=20\\,\\mathrm{\\mu V}$. Das reicht nicht für eine Meldung. Die Zeit $4{,}0\\,\\mathrm{ms}$ stammt also vom Impuls. Es gilt $v=0{,}12\\,\\mathrm m/(0{,}0040\\,\\mathrm s)=30\\,\\mathrm{m/s}$. Zur Kontrolle lässt du das Programm mit derselben Schleife und demselben Flussverlauf laufen, aber ohne Impuls. Dann darf die zweite Messstelle nichts melden.",
-        "evidenceCriteria": [
-          "Berechne den Betrag des Ausschlags mit Einheit, verbinde ihn mit der Flussänderung und grenze die beiden ruhigen Abschnitte davon ab.",
-          "Schließe von der Flussänderung über die Flussdichte auf die Stromänderung in der Spule.",
-          "Bestimme die Grenze für die Fläche und behandle den Fall der Gleichheit.",
-          "Widerlege die Aussage mit dem konstanten Fluss, berechne die Geschwindigkeit des Impulses und nenne einen passenden Kontrolllauf."
-        ]
-      },
-      "en": {
-        "title": "A deflection without an impulse",
-        "prompt": "A program simulates a measurement on an artificial nerve fibre. The lead to the second measuring point forms a single-turn loop at rest with an area of $6.0\\,\\mathrm{cm^2}$. It lies inside a long air-filled coil, perpendicular to the coil’s axis. The program first runs without an impulse. The magnetic flux through the loop initially stays at $80\\,\\mathrm{nWb}$, then falls steadily within $2.0\\,\\mathrm{ms}$ to $20\\,\\mathrm{nWb}$ and stays there. There are no other disturbances.\n\na) During which phase does the device show a deflection? Calculate its magnitude and explain why the other phases are quiet.\n\nb) The coil has $500$ turns per metre. What was the magnitude of the change in the coil’s current? Use $\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}$.\n\nFrom now on, other loops are used. In every run the current in the coil varies with time exactly as before.\n\nc) The device reports an impulse as soon as the magnitude of the voltage reaches at least $25\\,\\mathrm{\\mu V}$. Which loop areas prevent a false report?\n\nd) The loop now has an area of $4.0\\,\\mathrm{cm^2}$, and an impulse travels along the fibre. The first measuring point reports it at $t=0$. The second is $12\\,\\mathrm{cm}$ further on and reports at $t=4.0\\,\\mathrm{ms}$. The flux falls between $t=1.0\\,\\mathrm{ms}$ and $t=3.0\\,\\mathrm{ms}$. Someone says: “There is still flux through the loop afterwards, so the second time is wrong.” Assess the statement and calculate the speed. Which control run could you use to check your verdict?",
-        "hint": "First compare how the flux behaves over the three intervals. Do not ask how large it is, but what is happening to it.",
-        "solution": "a) The flux changes only while it is falling. During that time $|U_\\mathrm{ind}|=60\\,\\mathrm{nWb}/(2.0\\,\\mathrm{ms})=30\\,\\mathrm{\\mu V}$. Before and after, there is flux through the loop, but it is constant. No voltage is induced then.\n\nb) The flux falls. Only the size of the change is asked for, so we work with magnitudes. For the flux density we have $|\\Delta B|=|\\Delta\\Phi|/A=60\\cdot10^{-9}\\,\\mathrm{Wb}/(6.0\\cdot10^{-4}\\,\\mathrm{m^2})=1.0\\cdot10^{-4}\\,\\mathrm T$. In the long air-filled coil $|\\Delta B|\\approx\\mu_0(N/\\ell)|\\Delta I|$. So $|\\Delta I|\\approx1.0\\cdot10^{-4}\\,\\mathrm T/(4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}\\cdot500\\,\\mathrm{m^{-1}})\\approx0.16\\,\\mathrm A$.\n\nc) The coil current varies as before, so the field also changes as before. The induced voltage is then proportional to the area. A voltage of $25\\,\\mathrm{\\mu V}$ corresponds to $6.0\\,\\mathrm{cm^2}\\cdot25/30=5.0\\,\\mathrm{cm^2}$. At exactly this area the device already reports. So all areas below $5.0\\,\\mathrm{cm^2}$ are suitable.\n\nd) The statement is wrong. After $t=3.0\\,\\mathrm{ms}$ the flux is constant and induces nothing. While the flux is falling, the disturbance is $30\\,\\mathrm{\\mu V}\\cdot4.0/6.0=20\\,\\mathrm{\\mu V}$. That is not enough to trigger a report. So the time $4.0\\,\\mathrm{ms}$ does come from the impulse. We get $v=0.12\\,\\mathrm m/(0.0040\\,\\mathrm s)=30\\,\\mathrm{m/s}$. As a control, run the program with the same loop and the same variation in flux, but without an impulse. The second measuring point should then report nothing.",
-        "evidenceCriteria": [
-          "Calculate the magnitude of the deflection with its unit, link it to the change in flux and distinguish the two quiet intervals from it.",
-          "Work back from the change in flux via the flux density to the change in the coil’s current.",
-          "Determine the limit for the area and deal with the case of equality.",
-          "Refute the statement using the constant flux, calculate the speed of the impulse and name a suitable control run."
         ]
       }
     }

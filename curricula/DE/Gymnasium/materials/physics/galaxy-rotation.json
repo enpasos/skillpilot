@@ -5,23 +5,27 @@
     {
       "goalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
       "de": {
-        "title": "Ein Sternhaufen, zwei Bahnmodelle",
-        "prompt": "In einem kugelsymmetrischen Modell umkreist ein Stern die Mitte eines Sternhaufens auf einer Kreisbahn. Eine neue Messung erhöht die geschätzte Bahngeschwindigkeit um $20\\,\\%$. Der Radius bleibt gleich. Um wie viel Prozent ändert sich die Schätzung der eingeschlossenen Masse? Erkläre auch, ob eine zum Haufen konzentrische, gleichmäßig belegte Kugelschale außerhalb der Bahn die neue Geschwindigkeit erklären könnte.",
-        "hint": "Welche Beschleunigung braucht der Stern bei festem Radius, wenn sein Tempo steigt?",
-        "solution": "Die Gravitation liefert die Zentripetalbeschleunigung. Daher gilt $GM/r^2=v^2/r$. Bei festem Radius wächst die erforderliche Masse mit dem Quadrat des Tempos. Der Faktor beträgt $1{,}2^2=1{,}44$. Die Schätzung steigt um $44\\,\\%$. Eine gleichmäßig belegte, zum Haufen konzentrische Kugelschale außerhalb der Bahn liefert im Inneren keine Nettokraft. Sie erklärt die höhere Geschwindigkeit nicht.",
+        "title": "Ein Sternhaufen, zwei Bahnen",
+        "prompt": "In einem kugelsymmetrischen Modell umkreisen zwei Sterne die Mitte eines Sternhaufens auf Kreisbahnen. Die Werte sind erfunden. Benutze $G=4{,}30\\cdot10^{-6}\\,\\mathrm{kpc\\,(km/s)^2}/M_\\odot$.\n\n| Stern | Radius | Tempo |\n|---|---|---|\n| innen | $0{,}0050\\,\\mathrm{kpc}$ | $12\\,\\mathrm{km/s}$ |\n| außen | $0{,}010\\,\\mathrm{kpc}$ | $11\\,\\mathrm{km/s}$ |\n\na) Welche Masse liegt innerhalb der Bahn des inneren Sterns? Begründe deinen Ansatz: Welche Kraft liefert die Beschleunigung, die der Stern für seine Kreisbahn braucht?\n\nb) Wie viel Masse liegt zwischen den beiden Bahnen?\n\nc) Eine neue Messung ergibt für den inneren Stern ein um $20\\,\\%$ größeres Tempo. Der Radius bleibt gleich. Jemand schreibt: „$20\\,\\%$ schneller, also $20\\,\\%$ mehr Masse.“ Finde den Fehler und berichtige den Satz.\n\nd) Jemand anderes erklärt das größere Tempo aus c) so: „Um den Haufen liegt eine gleichmäßige Kugelschale mit derselben Mitte. Sie liegt außerhalb der inneren Bahn und macht den inneren Stern schneller.“ Beurteile das.",
+        "hint": "Welche Beschleunigung braucht ein Stern bei festem Radius, wenn sein Tempo steigt?",
+        "solution": "a) Der Haufen zieht den Stern zur Mitte. Diese Gravitationskraft liefert die Beschleunigung $v^2/r$. Aus $GM/r^2=v^2/r$ folgt $M=0{,}0050\\cdot12^2/(4{,}30\\cdot10^{-6})\\,M_\\odot\\approx1{,}7\\cdot10^5\\,M_\\odot$.\n\nb) Innerhalb der äußeren Bahn liegen $0{,}010\\cdot11^2/(4{,}30\\cdot10^{-6})\\,M_\\odot\\approx2{,}8\\cdot10^5\\,M_\\odot$. Die Differenz ist $\\approx1{,}1\\cdot10^5\\,M_\\odot$. So viel Masse liegt zwischen den Bahnen.\n\nc) Bei festem Radius wächst die nötige Beschleunigung mit $v^2$. Deshalb ist auch die berechnete Masse proportional zu $v^2$. Der Faktor ist $1{,}2^2=1{,}44$. Der Haufen selbst hat sich nicht geändert, nur unsere Schätzung. Richtig ist: „Das gemessene Tempo ist um $20\\,\\%$ größer. Also ist die Schätzung der Masse innerhalb der Bahn um $44\\,\\%$ größer.“\n\nd) Die Erklärung ist falsch. In einer gleichmäßigen Kugelschale heben sich die Anziehungen aller Stücke auf. Die Schale übt auf den inneren Stern keine Gesamtkraft aus. Das größere Tempo verlangt mehr Masse innerhalb der Bahn.",
         "evidenceCriteria": [
-          "Das Quadrat der Geschwindigkeit wird aus der Kreisbewegung begründet und die prozentuale Änderung richtig gedeutet.",
-          "Die Erklärung unterscheidet die eingeschlossene Masse von der Masse einer symmetrischen äußeren Schale."
+          "Begründe die Formel für die Masse mit Gravitation und Kreisbewegung und rechne mit Einheiten.",
+          "Bestimme die Masse zwischen den Bahnen als Differenz der eingeschlossenen Massen.",
+          "Erkläre mit dem Quadrat des Tempos, warum die Schätzung der Masse um $44\\,\\%$ steigt.",
+          "Unterscheide die eingeschlossene Masse von der Masse einer äußeren Schale."
         ]
       },
       "en": {
-        "title": "One star cluster, two orbital models",
-        "prompt": "In a spherically symmetric model a star follows a circular orbit around the centre of a star cluster. A new measurement raises the estimated orbital speed by $20\\,\\%$. The radius stays the same. By what percentage does the estimate of the enclosed mass change? Also explain whether adding a uniform spherical shell centred on the cluster outside the orbit could explain the new speed.",
-        "hint": "What acceleration does the star need as its speed increases at a fixed radius?",
-        "solution": "Gravity supplies the centripetal acceleration. Hence $GM/r^2=v^2/r$. At fixed radius the required mass increases with the square of the speed. The factor is $1{,}2^2=1{,}44$. The estimate rises by $44\\,\\%$. A uniform spherical shell centred on the cluster outside the orbit exerts no net force on an object inside it. It cannot explain the higher speed.",
+        "title": "One star cluster, two orbits",
+        "prompt": "In a spherically symmetric model, two stars follow circular orbits around the centre of a star cluster. The values are fictional. Use $G=4.30\\cdot10^{-6}\\,\\mathrm{kpc\\,(km/s)^2}/M_\\odot$.\n\n| Star | Radius | Speed |\n|---|---|---|\n| inner | $0.0050\\,\\mathrm{kpc}$ | $12\\,\\mathrm{km/s}$ |\n| outer | $0.010\\,\\mathrm{kpc}$ | $11\\,\\mathrm{km/s}$ |\n\na) How much mass lies within the orbit of the inner star? Justify your approach: which force provides the acceleration the star needs for its circular orbit?\n\nb) How much mass lies between the two orbits?\n\nc) A new measurement gives a speed for the inner star that is $20\\,\\%$ higher. The radius stays the same. Someone writes: “$20\\,\\%$ faster, so $20\\,\\%$ more mass.” Find the mistake and correct the sentence.\n\nd) Someone else explains the higher speed in c) like this: “A uniform spherical shell with the same centre surrounds the cluster. It lies outside the inner orbit and makes the inner star faster.” Assess this claim.",
+        "hint": "What acceleration does a star need at a fixed radius as its speed increases?",
+        "solution": "a) The cluster pulls the star towards the centre. This gravitational force supplies the acceleration $v^2/r$. From $GM/r^2=v^2/r$ we get $M=0.0050\\cdot12^2/(4.30\\cdot10^{-6})\\,M_\\odot\\approx1.7\\cdot10^5\\,M_\\odot$.\n\nb) The mass within the outer orbit is $0.010\\cdot11^2/(4.30\\cdot10^{-6})\\,M_\\odot\\approx2.8\\cdot10^5\\,M_\\odot$. The difference is $\\approx1.1\\cdot10^5\\,M_\\odot$. That is the mass between the orbits.\n\nc) At a fixed radius the required acceleration grows with $v^2$. So the calculated mass is proportional to $v^2$ too. The factor is $1.2^2=1.44$. The cluster itself has not changed, only our estimate. A correct version is: “The measured speed is $20\\,\\%$ higher. So the estimate of the mass within the orbit is $44\\,\\%$ higher.”\n\nd) The explanation is wrong. Inside a uniform spherical shell the pulls of all its pieces cancel. The shell exerts no net force on the inner star. The higher speed calls for more mass within the orbit.",
         "evidenceCriteria": [
-          "The square dependence on speed is justified from circular motion and the percentage change is interpreted correctly.",
-          "The explanation distinguishes enclosed mass from the mass in a symmetric outer shell."
+          "Justify the formula for the mass using gravity and circular motion, and calculate with units.",
+          "Determine the mass between the orbits as the difference between the enclosed masses.",
+          "Use the square of the speed to explain why the estimate of the mass rises by $44\\,\\%$.",
+          "Distinguish the enclosed mass from the mass of an outer shell."
         ]
       }
     }

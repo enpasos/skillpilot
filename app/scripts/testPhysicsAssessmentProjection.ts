@@ -833,8 +833,8 @@ function checkNationalAssessmentProjection(view: CompositionView) {
       assert.equal(places(id).includes('physics-extensions'), levelsNeeded.has('X'), id)
       assert.equal(places(id).includes('physics-q4'), !levelsNeeded.has('X'), id)
     }
-    assert.equal(eligible.size, course === 'GK' ? 0 : 8, view.viewId)
-    assert.equal(papers.length, course === 'GK' ? 4 : 0, view.viewId)
+    assert.equal(eligible.size, 0, view.viewId)
+    assert.equal(papers.length, 4, view.viewId)
     for (const id of papers) assert(places(id).includes('physics-q4'), id)
     assert.deepEqual(new Set([...offered].filter(id => places(id).includes('physics-abitur'))), new Set([...eligible, ...papers]), view.viewId)
   }
