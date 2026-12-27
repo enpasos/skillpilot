@@ -27,7 +27,7 @@ Review-Bindung: frozen-goal-scoped-prerequisite-reduction-v9; current-or-certifi
 ## Didaktisch geprüfte Einheiten
 
 - Mathematik · 0/89 Einheiten · Abiturlernwege · Umfang offen
-- Physik · 0/85 Einheiten · Abiturlernwege · Umfang offen
+- Physik · 1/85 Einheiten · Abiturlernwege · Umfang offen
 
 Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 
@@ -64,7 +64,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Biologie | M7 | M7 | M7 |
 | Chemie | M7 | M7 | M7 |
 | Mathematik | M9 | M9 | M9 |
-| Physik | M7 | M8 | M7 |
+| Physik | M7 | M9 | M7 |
 
 ## Mapping-Pipeline
 
