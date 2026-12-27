@@ -1,0 +1,780 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "8f2f2da3-8f2d-5685-8be1-eab43f0fd25e",
+ "label": "water-and-minerals-on-their-way-to-the-leaf",
+ "title": "Wasser und Mineralstoffe auf dem Weg ins Blatt",
+ "taskId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+ "contentSha256": "sha256:2b7a7021ea369b2af0e3a987b3d2ac319a953aaa9849c49cf6ef5de37ffc37af",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:df84dd093f3f559e39364fbcbda70f30d7c2da7eb4ff8ee978d941d4062b3b4a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-405ac3fe",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "species-on-our-doorstep",
+   "messages-between-animals",
+   "body-gender-and-falling-in-love",
+   "safe-in-the-lab-and-outdoors",
+   "water-and-minerals-on-their-way-to-the-leaf",
+   "the-hidden-life-of-fungi"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 95,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-405ac3fe/autopilot/walk-autopilot-transcript-95.json",
+   "finalSha256": "sha256:66fa467339e52f692321b0b808d8246dab22681e48143d15cb058a32a8dc922b",
+   "sha256": "sha256:4622b520dacb011072d3c051445f474d204791795489648546d516eb2020d9fb",
+   "bytes": 295666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 50,
+   "firstGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+   "chosenBy": "backend",
+   "startedInTurn": 49
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+     "completed": true,
+     "turn": 52,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+     "completed": true,
+     "turn": 57,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 53,
+   "conversation": 9,
+   "stoppedAtGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 54,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:289ba4c54cd2aee6cad63b40c297f1878880b0c17398e4e089a60272db362e58",
+    "rubricRevision": "sha256:70ddac86e838e81b0550306703df3facf3fd9ead3ebeda184d7c3e38f927a8da",
+    "fingerprint": "sha256:c86c8c5943ddfc23e0ea27b4e0d1215b7e53c6ecc4a6b4daab78ecbaead04241",
+    "passedAt": "2026-12-26T14:31:50.772749Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 58,
+   "taskCoverage": 1,
+   "handedInTurn": 59,
+   "evaluatedInTurn": 59,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 59,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 59,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:289ba4c54cd2aee6cad63b40c297f1878880b0c17398e4e089a60272db362e58",
+    "rubricRevision": "sha256:70ddac86e838e81b0550306703df3facf3fd9ead3ebeda184d7c3e38f927a8da",
+    "fingerprint": "sha256:c86c8c5943ddfc23e0ea27b4e0d1215b7e53c6ecc4a6b4daab78ecbaead04241",
+    "passedAt": "2026-12-26T14:31:50.772749Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+   "toTitle": "Bau und Vermehrung von Pilzen beschreiben",
+   "to": {
+    "block": "the-hidden-life-of-fungi",
+    "unitId": "daf6d902-6d50-5796-9f24-18967112515d"
+   },
+   "turn": 59,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 49,
+   "goalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 57,
+   "goalId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:29:40.390Z",
+   "endedAt": "2026-12-26T14:30:15.960Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:30:16.689Z",
+   "endedAt": "2026-12-26T14:31:57.613Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f8032db6-ca44-5db5-9ea6-49590fe5209d": "Den Weg des Wassers durch die Pflanze erklären",
+  "9781eccf-9d46-5bc8-8036-81bebbd840ce": "Die Bedeutung von Mineralstoffen für Pflanzen erklären",
+  "2200aeac-961a-5d18-8334-9b1aa9c1b5d7": "Die losen Schilder im Gewächshaus",
+  "d729c2cf-9413-525a-b0cc-218e5c609c88": "Bau und Vermehrung von Pilzen beschreiben",
+  "2483861f-f3bf-5f86-bccb-a6c137171cc7": "Ein Projekttag rund um den Apfel",
+  "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2": "Zu einer biologischen Frage recherchieren"
+ },
+ "cost": {
+  "coachUsd": 0.4423,
+  "learnerUsd": 0.1014,
+  "totalUsd": 0.5437
+ },
+ "startedAt": "2026-12-26T14:29:40.390Z",
+ "finishedAt": "2026-12-26T14:31:57.613Z",
+ "transcript": [
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Garten in den Fachraum**\n\n**Platz für die Zählung:**\nRegel: Wir zählen vom Zaun aus und nicht am Schuppen. Der Platz muss weit weg vom Wespennest sein, und auch der Weg dorthin darf nicht am Nest vorbeiführen.\nMöglicher Unfall: Am Schuppen stehen wir direkt vor dem Eingang. Wir stören die Wespen, sie fühlen sich bedroht und verteidigen das Nest. Jemand wird gestochen. Wer allergisch ist, kann sogar einen gefährlichen Schock bekommen. Mit Abstand stören wir die Wespen nicht, deshalb greifen sie nicht an.\nWoran ich erkenne, dass die Zählung klappt: Vom Zaun aus sieht man den ganzen Boden unter dem Baum und erkennt auch kleine Äpfel im Gras. Also kann man alle Äpfel zählen, und wir brauchen den gefährlichen Platz nicht.\n\n**Mikroskop und Kabel:**\nWie das Gerät verrutscht sein könnte: Das Kabel ist fest am Gerät und hing in einer Schlaufe in den Gang. Beim Platzwechsel ist vermutlich jemand mit dem Fuß oder dem Bein im Kabel hängen geblieben. Das hat das Kabel gezogen, und das schwere Gerät ist mitgerutscht bis zur Tischkante, ohne dass es jemand mit der Hand berührt hat.\nMöglicher Unfall: Ohne die Regel zieht jemand im Gang am Kabel, das Mikroskop fällt vom Tisch und trifft Füße oder Beine. Die Person kann auch stolpern und stürzen. Wenn der Gang frei ist, kann man nirgends hängen bleiben, und das Gerät wird nicht gezogen.\nWarum Stecker ziehen nicht reicht: Der Stecker ändert nichts daran, dass das Kabel fest am Gerät hängt. Auch ohne Strom zieht man das schwere Gerät an dem Kabel mit, und es kann herunterfallen oder jemanden zum Stolpern bringen. Die Gefahr ist hier nicht der Strom, sondern das Ziehen und Stolpern.\n\n**Apfelstücke und Prüfflüssigkeit:**\nDarf man das zweite Stück essen? Nein, nicht nach dem Unterricht und nicht aus dem Fachraum. Regel: Im Fachraum wird nichts gegessen, was mit Prüfflüssigkeit in Berührung gekommen sein könnte.\nWeg der Flüssigkeit: Die Zange war am feuchten, gefärbten Stück und wurde nicht gereinigt. Die Flüssigkeit blieb an der Zange. Beim Greifen des zweiten Stücks ist sie auf das Stück übergegangen. Wer es isst, bringt sie über Hand oder Stück in den Mund.\nWarum es trotzdem unverändert aussehen kann: Nur wenig Flüssigkeit kann übertragen worden sein, und die Prüfflüssigkeit färbt nur bestimmte Stellen im Apfel, vielleicht gar nicht an der Greifstelle. Eine kleine Menge sieht man nicht, ist aber trotzdem da.\n\n**B · Wer schreibt mit?**\nWas stimmt: Die Lehrerin trägt beim Test eine Schutzbrille. Das ist richtig, denn die Flüssigkeit reizt die Augen, und die Brille schirmt sie gegen Spritzer ab.\nVerbesserung: Auch wer direkt daneben das Protokoll schreibt, trägt eine Schutzbrille. Die Regel gilt für alle, die in der Nähe des Tests sind.\nBegründung mit dem Schild: Das Schild hing direkt hinter dem Schreibplatz auf Augenhöhe, und dort waren Spritzer. Die Spritzer sind also bis zum Schreibplatz geflogen. Ohne Brille hätten sie die Augen der schreibenden Person treffen können, die dann brennen und tränen.\nWas die Klasse im letzten Satz übersieht: Dass beim Probetag niemand etwas abbekommen hat, beweist nicht, dass der Platz sicher ist. Es war Glück. Die Spritzer auf dem Schild zeigen, dass sie dort ankommen. Vielleicht stand die Person zufällig anders, oder die Spritzer flogen gerade nicht ins Gesicht. Beim nächsten Mal kann es anders sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** Damit ist „Ein Projekttag rund um den Apfel“ aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1 Zählplatz** | 3/3 | Abstand zum Nest, Stichgefahr beim Stören und gute Sicht vom Zaun aus |\n| **A2 Kabel** | 3/3 | Hängenbleiben an der Schlaufe, Sturz des Mikroskops und das fest verbundene Kabel trotz gezogenem Stecker |\n| **A3 Apfelstück** | 3/3 | Essverbot, der Weg über die Zange in den Mund und mögliche unsichtbare Reste |\n| **B Schutzbrille** | 3/3 | Brille auch am Schreibplatz, begründet mit den Spritzern auf Augenhöhe; die Lehrerin behält ihre |\n\n**Vergleich mit der Musterlösung:** Inhaltlich stimmst du mit ihr überein. Besonders treffend ist dein Gedanke zum Probetag: Dass nichts passiert ist, beweist noch nicht, dass der Platz sicher ist. Bei B wäre es auch möglich gewesen, den Schreibplatz aus dem Spritzbereich zu verlegen.\n\nAls Nächstes geht es um ein neues Thema zu Pflanzen. Ist es okay, wenn wir weitermachen, oder möchtest du noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Weg des Wassers durch die Pflanze erklären\n\nEine Linde ist höher als das Schulhaus und hat keine Pumpe. Trotzdem kommt Wasser bis in die obersten Blätter. Wie schafft sie das?\n\nDen Bau von Wurzel, Spross und Blatt kennst du schon, darauf bauen wir auf.\n\n**Was vermutest du?**\n1. Welchen Weg nimmt ein Wassertropfen vom Boden bis in die Luft über dem Blatt?\n2. Was könnte ihn nach oben bewegen?\n\nStichworte reichen, und raten ist erlaubt. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir den Weg gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das Wasser geht über die Wurzelhaare in die Wurzel, dann durch den Stängel nach oben in die Blätter und verdunstet dort als Wasserdampf durch kleine Löcher. Nach oben bewegt es vielleicht, dass oben Wasser verdunstet und dadurch etwas nachgezogen wird, so ähnlich wie beim Strohhalm.",
+   "coach": [
+    "Das ist eine sehr gute Vermutung. Der Weg stimmt in den Grundzügen, und du hast die entscheidende Idee: **Oben verdunstet Wasser, dadurch wird von unten nachgezogen.**\n\nDrei Dinge ergänzen dein Bild:\n\n- **Leitbahnen:** Im Stängel und in den Blattadern fließt das Wasser durch feine Röhren. Es nimmt dabei gelöste Mineralstoffe mit.\n- **Spaltöffnungen:** So heißen die kleinen Löcher, vor allem in der Blatthaut. Sie können weiter und enger werden. Das Wasser verdunstet schon im Blattinneren an feuchten Flächen, und der Dampf entweicht durch diese Öffnungen.\n- **Warum das Ziehen klappt:** Die Wasserteilchen halten zusammen und bilden eine durchgehende Wassersäule bis in die Wurzel. Wird oben Wasser entnommen, rückt die ganze Säule nach. Dein Strohhalm-Vergleich passt also gut. Nur saugt bei der Pflanze kein Mund, sondern die Verdunstung zieht.\n\n**Jetzt wende es an** (die Beobachtungen sind erfunden):\n\n> Eine Bohne im Topf bekommt zu wenig Wasser. Am Nachmittag sind ihre Spaltöffnungen fast zu. Bei einer gut gegossenen Bohne daneben stehen sie weit offen. Sonst sind die Bedingungen gleich.\n>\n> 1. Verfolge bei der gut gegossenen Bohne den Weg des Wassers von den Wurzelhaaren bis in die Luft.\n> 2. Ziehen die Blätter der anderen Bohne durch die engeren Spaltöffnungen mehr oder weniger Wasser aus den Leitbahnen nach? Begründe.\n> 3. Beide Pflanzen stehen noch im Licht. Welches Gas für die Fotosynthese gelangt jetzt schlechter in die Blätter der wenig gegossenen Bohne? Was kann das für die Zuckerbildung bedeuten?\n\nAntworte in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Bei der gut gegossenen Bohne nehmen die Wurzelhaare Wasser mit den gelösten Mineralstoffen aus dem Boden auf. Von dort geht es durch die Wurzel in die Leitbahnen im Stängel und weiter in die Blattadern. Im Blattinneren verdunstet das Wasser an feuchten Flächen. Der Wasserdampf entweicht durch die weit offenen Spaltöffnungen in die Luft. Weil die Wasserteilchen zusammenhalten, wird die Wassersäule von unten nachgezogen.\n\n2. Die Blätter der wenig gegossenen Bohne ziehen weniger Wasser nach. Wenn die Spaltöffnungen fast zu sind, kann weniger Wasserdampf entweichen. Es verdunstet also weniger, und der Zug auf die Wassersäule in den Leitbahnen wird schwächer. Die Pflanze spart so Wasser.\n\n3. Schlechter hinein kommt das Kohlenstoffdioxid (CO₂), weil es ebenfalls durch die Spaltöffnungen ins Blatt gelangt. Wenn weniger CO₂ im Blatt ist, kann die Fotosynthese langsamer laufen, obwohl Licht da ist. Dann wird vermutlich weniger Zucker gebildet und die Pflanze wächst schlechter.",
+   "coach": [
+    "**Stark gelöst.** Nach meiner Einschätzung beherrschst du das Lernziel „Den Weg des Wassers durch die Pflanze erklären“, und es ist als beherrscht gespeichert.\n\n- **Weg des Wassers:** Du hast alle Stationen in der richtigen Reihenfolge genannt, von den Wurzelhaaren bis in die Luft, samt den Mineralstoffen.\n- **Antrieb:** Du hast richtig begründet, dass weniger Verdunstung einen schwächeren Zug auf die Wassersäule bedeutet.\n- **Fotosynthese:** Du hast erkannt, dass durch die fast geschlossenen Spaltöffnungen auch weniger CO₂ hineinkommt und deshalb trotz Licht vermutlich weniger Zucker entsteht.\n\nEine kleine Feinheit: Der Zug kommt **von oben**, durch die Verdunstung. Von unten rückt das Wasser nur nach.\n\nAls Nächstes käme „Die Bedeutung von Mineralstoffen für Pflanzen erklären“. Wollen wir damit weitermachen, oder hast du noch Fragen zum Wasserweg?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zum Wasserweg ist gespeichert.\n\nWenn du ein anderes Mal weitermachst, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, denn die jetzige Lernsitzung gilt nur 24 Stunden.\n\nBis bald und schöne Feiertage! 🌱"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung von Mineralstoffen für Pflanzen erklären\n\nDu hast schon gezeigt, wie Wasser durch die Pflanze wandert und wie die Fotosynthese als Wortgleichung aussieht. Jetzt geht es darum, was die Pflanze außerdem aus dem Boden braucht.\n\n**Unsere Frage:** Hafer wächst auf einem hellen Feld. Trotzdem werden seine älteren Blätter gelb. Er stellt seinen Traubenzucker doch selbst her. Was könnte ihm fehlen?\n\nSchreib einfach deine erste Vermutung und warum du darauf kommst. Sie muss noch nicht stimmen. Wenn dir das Thema neu ist, sag „erklär mal“, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass dem Hafer ein Mineralstoff fehlt, vielleicht Stickstoff. Die Blätter werden gelb, also fehlt wohl etwas für das Grün, das Chlorophyll, und das kann die Pflanze nicht selbst aus Wasser und Kohlenstoffdioxid herstellen. Warum gerade die älteren Blätter gelb werden, weiß ich noch nicht.",
+   "coach": [
+    "Deine Vermutung passt gut, und deine Begründung auch. Wasser und Kohlenstoffdioxid enthalten **keinen Stickstoff**. Chlorophyll braucht ihn aber als Baustein. Die Pflanze holt ihn mit den Wurzeln aus dem Bodenwasser, vor allem als **Nitrat**, das dort gelöst ist.\n\n**Warum zuerst die alten Blätter?** Wird der Stickstoff knapp, kann die Pflanze ihn aus älteren Blättern abbauen und in die jungen, wachsenden Teile verlagern. Die alten Blätter verlieren dabei ihr Grün.\n\nGelbe Blätter allein beweisen den Mangel aber noch nicht, auch Wassermangel kann dahinterstecken. Deshalb macht man Düngeversuche, bei denen sich die Gruppen nur im Dünger unterscheiden.\n\nEin zweiter wichtiger Mineralstoff ist **Phosphat**. Es liefert einen Baustein für den Stoff, in dem die Bauanleitungen der Pflanze stehen.\n\n**Jetzt du: Was hilft den Radieschen?**\n\nGleich alte Radieschen wachsen in gewaschenem Sand. Neue Mineralstoffe können sie hier nur aus dem Gießwasser aufnehmen. Es enthält zunächst alle nötigen Mineralstoffe außer Nitrat und Phosphat. Eine Gruppe bleibt ohne Zusatz, die übrigen bekommen verschiedene Zusätze. Sonst bleibt alles gleich. Die Beispieldaten zeigen, wie viel länger die Wurzeln im gleichen Zeitraum geworden sind (Mittelwert je Pflanze):\n\n| Zusatz | Zuwachs |\n| --- | --- |\n| keiner | 4 mm |\n| nur Nitrat | 6 mm |\n| nur Phosphat | 7 mm |\n| Nitrat und Phosphat | 18 mm |\n\n1. Wie viel bringt zusätzliches Phosphat, wenn Nitrat schon vorhanden ist? Wie viel bringt zusätzliches Nitrat, wenn Phosphat schon vorhanden ist? Was zeigen beide Vergleiche über das Wachstum?\n2. Stell dir vor, der Stickstoff aus dem Nitrat der letzten Gruppe trägt eine Markierung. Sie taucht später in Eiweißen (Baustoffen der Pflanze) in der Wurzel auf. Bei Pflanzen mit demselben Dünger ohne Markierung tragen die Eiweiße keine. Was erfährst du so, das die Längen allein nicht zeigen?\n3. Wie kommen Zucker und Mineralstoffe in die Wurzel? Erkläre, woher beide stammen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Phosphat bei vorhandenem Nitrat: 18 mm − 6 mm = 12 mm mehr.\nNitrat bei vorhandenem Phosphat: 18 mm − 7 mm = 11 mm mehr.\nZum Vergleich ohne den anderen Stoff: Nitrat allein bringt 6 − 4 = 2 mm, Phosphat allein 7 − 4 = 3 mm.\nDas ergibt: Jeder Stoff allein hilft nur wenig, zusammen aber sehr viel. Die Pflanze braucht beide Mineralstoffe gleichzeitig. Fehlt einer, bremst er das Wachstum, auch wenn der andere da ist. Zusammen bringen sie 14 mm Zuwachs (18 − 4), einzeln zusammengerechnet wären es nur 2 + 3 = 5 mm.\n\n**2.** Die Markierung zeigt, dass der Stickstoff aus dem Nitrat wirklich in die Eiweiße der Wurzel eingebaut wurde. Die Längen zeigen nur, dass die Wurzel wächst, aber nicht, woher die Baustoffe kommen. Die Pflanze ohne Markierung dient als Vergleich: Dort taucht keine Markierung auf, also stammt sie wirklich vom Zusatz und nicht von woanders.\n\n**3.** Mineralstoffe: Sie kommen aus dem Gießwasser im Sand. Die Wurzel nimmt sie als gelöste Stoffe (z. B. Nitrat, Phosphat) auf.\nZucker: Die Wurzel macht ihn nicht selbst, denn im Dunkeln im Boden gibt es keine Fotosynthese. Er wird in den grünen Blättern bei der Fotosynthese aus Wasser und Kohlenstoffdioxid hergestellt und von dort über die Leitungsbahnen in die Wurzel transportiert. Die Wurzel braucht ihn als Energie- und Baustoff.",
+   "coach": [
+    "Das ist sehr stark gelöst, alle drei Teile stimmen.\n\n- **Zu 1:** Beide Differenzen sind richtig, und dein Vergleich geht noch weiter: zusammen 14 mm statt nur 2 + 3 = 5 mm. Jeder fehlende Stoff bremst also das Wachstum.\n- **Zu 2:** Genau, erst die Markierung zeigt, dass Stickstoff aus dem Nitrat in die Eiweiße *eingebaut* wird.\n- **Zu 3:** Du trennst sauber: Mineralstoffe kommen gelöst von außen, den Zucker stellt das Blatt selbst her und schickt ihn in die Wurzel.\n\nEine Sache fehlt noch: Beim Nitrat hast du gezeigt, wozu die Pflanze es nutzt. Beim Phosphat wissen wir von dir bisher, *dass* sie es zum Wachsen braucht, aber noch nicht, *wofür*.\n\n**Deshalb noch eine Frage:** An der Wurzelspitze teilen sich ständig Zellen, so wird die Wurzel länger. Warum kann bei Phosphatmangel genau das ins Stocken geraten? Erkläre es in zwei bis drei Sätzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vor jeder Zellteilung muss die Zelle ihre Bauanleitung (das Erbmaterial) verdoppeln, damit beide neue Zellen eine vollständige Kopie bekommen. Phosphat liefert einen Baustein für diesen Stoff. Fehlt Phosphat, kann die Pflanze nicht genug davon herstellen, die Zellen können sich nicht mehr richtig teilen, und die Wurzelspitze wächst kaum noch in die Länge.",
+   "coach": [
+    "Genau richtig: Vor jeder Teilung wird die Erbsubstanz verdoppelt, und dafür braucht die Zelle Phosphat. Fehlt es, stockt die Teilung und damit das Längenwachstum der Wurzel.\n\n**„Die Bedeutung von Mineralstoffen für Pflanzen erklären“ ist damit aus meiner Sicht gemeistert und gespeichert.** Du hast die Düngedaten selbst ausgewertet, Mineralstoffe und Zucker sauber getrennt und erklärt, wozu die Pflanze Nitrat und Phosphat nutzt.\n\nAls Nächstes steht die Prüfungsaufgabe **„Die losen Schilder im Gewächshaus“** an. Sie verbindet den Wassertransport mit den Mineralstoffen und der Zuckerbildung. Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9781eccf-9d46-5bc8-8036-81bebbd840ce",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die losen Schilder im Gewächshaus\n\nDas ist eine Prüfungsaufgabe mit **höchstens 20 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n### A. Zwei Räume\n\nIn einem erfundenen Gewächshaus stehen gleich große Paprikapflanzen auf Waagen. Die Erde in jedem Topf ist dicht abgedeckt. In jedem Raum steht auch ein ebenso abgedeckter Topf mit feuchter Erde, aber ohne Pflanze. Sein Gewicht bleibt gleich.\n\n**Beschreibe den Weg des Wassers aus der Erde durch die Pflanze bis in die Raumluft. Wo auf diesem Weg wird es zu Dampf? Wozu steht der Topf ohne Pflanze auf einer Waage?**\n\nVor den Räumen liegen die Schilder „trockene Luft“ und „feuchte Luft“. Nur die Luftfeuchte unterscheidet sich. Die Blattflächen sind gleich groß, die Spaltöffnungen gleich weit offen. Die Erde ist überall feucht genug. Jede Pflanze enthält mittags so viel Wasser wie morgens. Die Tabelle zeigt Beispielwerte für das Gewicht samt Topf und Erde, gemittelt über viele Pflanzen je Raum. Der Verlust geht hier fast ganz auf Wasser zurück.\n\n| Raum | morgens | mittags |\n| --- | --- | --- |\n| West | 865 g | 842 g |\n| Ost | 890 g | 849 g |\n\n**Berechne den mittleren Gewichtsverlust in jedem Raum. Welches Schild gehört an welche Tür? Begründe die Zuordnung. Erkläre dabei, wo die Blätter mehr Wasser aus den Wurzeln nachziehen und wie dieser Zug entsteht.**\n\nIn einem Düngeversuch wachsen junge Paprikapflanzen in gewaschenem Sand. Alle stehen gleich hell und warm und bekommen gleich viel Wasser. Ihr Gießwasser enthält verschiedene Mineralstoffe. Die Tabelle zeigt Beispieldaten nach vier Wochen.\n\n| Gießwasser | neue Blätter je Pflanze, im Mittel |\n| --- | --- |\n| mit allen nötigen Mineralstoffen | 14 |\n| ebenso, aber ohne Nitrat | 4 |\n| ebenso, aber ohne Phosphat | 5 |\n\n„Im Licht bildet die Pflanze ihren Zucker selbst. Mehr braucht sie zum Wachsen nicht“, steht in einem Ratgeber.\n\n**Prüfe den Satz mit dem Versuch. Wie groß sind die Unterschiede zur ersten Zeile, und was folgt daraus für die Pflanze?**\n\nIn einem Modell für einen weiteren Düngeversuch kannst du zwei Bausteine wie an Farbpunkten verfolgen. Rot steht für Stickstoff aus Nitrat, Blau für Phosphor aus Phosphat. Zuerst sieht man beide Farben im Wasser der Wurzeln. Später findet man beide auch in der neu gebildeten Erbsubstanz der Wurzeln. Darin stehen die Bauanleitungen der Pflanze. Bei gleichem Dünger ohne Markierung fehlen die Punkte.\n\n**Wozu nutzt die Paprikapflanze Nitrat und Phosphat? Erkläre, was die späteren Funde über die Punkte im Wasser hinaus zeigen. Erkläre auch, wozu die Pflanzen ohne Markierung dienen.**\n\n### B. Die Panne\n\nIn einem hellen Raum fällt die Lüftung aus. Bald ist nur noch wenig Kohlenstoffdioxid in der Luft. Die Wurzeln haben genug Wasser mit gelösten Salzen. „Die Pflanzen können weiter Mineralstoffe aufnehmen“, meint ein Gärtner im erfundenen Bericht. „Fehlt den Blättern Kohlenstoff für neuen Zucker, können wir ihn mit Nitrat und Phosphat ersetzen.“\n\n**Prüfe beide Sätze. Was gelangt auf welchem Weg aus dem Boden ins Blatt? Woher stammen die Stoffe und die Energie für die Zuckerbildung?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Weg des Wassers:**\nDas Wasser im Boden wird von den Wurzelhaaren aufgenommen. Es geht durch die Wurzelrinde in die Leitungsbahnen der Wurzel, dann durch den Stängel und die Blattadern bis zu den Blattzellen. Dort verdunstet es von den feuchten Zellwänden ins Blattinnere, in die Hohlräume zwischen den Zellen. Hier wird es zu Wasserdampf. Der Dampf verlässt das Blatt durch die Spaltöffnungen und gelangt in die Raumluft.\n\n**Topf ohne Pflanze:**\nSeine Erde ist ebenfalls abgedeckt, und sein Gewicht bleibt gleich. Er ist die Vergleichsprobe. Er zeigt, dass kein Wasser einfach aus der Erde oder dem Topf verdunstet. Der Gewichtsverlust der anderen Töpfe kommt also von den Pflanzen.\n\n**Gewichtsverlust:**\n- West: 865 g − 842 g = **23 g**\n- Ost: 890 g − 849 g = **41 g**\n- Probe: 41 − 23 = 18 g Unterschied, Ost hat also deutlich mehr verloren.\n\n**Schilder:**\nOst bekommt „trockene Luft“, West bekommt „feuchte Luft“. Alles andere ist gleich: Blattfläche, Spaltöffnungen, Erdfeuchte. Nur die Luftfeuchte unterscheidet sich. Trockene Luft nimmt mehr Wasserdampf auf, weil der Unterschied zwischen feuchtem Blattinneren und Luft größer ist. Deshalb verdunstet in Ost mehr Wasser.\n\n**Wo und wie wird nachgezogen:**\nDie Blätter ziehen vor allem in den Leitungsbahnen der Blattadern, des Stängels und der Wurzel nach. Der Zug entsteht durch die Verdunstung in den Blättern. Das verdunstete Wasser fehlt, und Wasser aus den Leitungsbahnen strömt nach. Die Wasserteilchen halten zusammen, deshalb reißt der Wasserfaden in den Leitungsbahnen nicht ab. Es wird Wasser aus der Wurzel nachgezogen, und die Wurzel nimmt neues Wasser aus dem Boden auf. Weil jede Pflanze mittags so viel Wasser enthält wie morgens, entspricht der Gewichtsverlust dem Wasser, das sie aus der Erde aufgenommen und abgegeben hat. In Ost ist der Sog stärker.\n\n**Düngeversuch:**\n- ohne Nitrat: 14 − 4 = **10 Blätter weniger** (10 von 14, also etwa 71 % weniger)\n- ohne Phosphat: 14 − 5 = **9 Blätter weniger** (9 von 14, also etwa 64 % weniger)\n\nLicht, Wärme und Wasser sind bei allen gleich. Der Unterschied kommt also nur von den fehlenden Mineralstoffen. Der Satz im Ratgeber ist **falsch**: Zucker allein reicht nicht zum Wachsen. Die Pflanze braucht zusätzlich Mineralstoffe als Baustoffe. Fehlt einer, wächst sie viel schlechter, auch wenn sie im Licht genug Zucker herstellt.\n\n**Modell mit den Farbpunkten:**\n- Nitrat liefert Stickstoff (rot). Die Pflanze baut ihn in Eiweiße und in Chlorophyll ein, auch in die Erbsubstanz.\n- Phosphat liefert Phosphor (blau). Er ist ein Baustein der Erbsubstanz, die vor jeder Zellteilung verdoppelt wird.\n- Dass die Punkte später in der neuen Erbsubstanz auftauchen, zeigt, dass die Stoffe wirklich **eingebaut** wurden. Die Punkte im Wasser zeigen nur, dass sie aufgenommen wurden.\n- Die Pflanzen ohne Markierung sind die Vergleichsgruppe. Dort tauchen keine Punkte auf, also stammen die Punkte in der anderen Gruppe wirklich aus dem markierten Dünger und nicht von woanders.\n\n**Teil B**\n\n**Satz 1 („Die Pflanzen können weiter Mineralstoffe aufnehmen“):**\nDas stimmt zum Teil. Die Wurzeln haben Wasser mit gelösten Salzen, und die Mineralstoffe gelangen gelöst mit dem Wasserstrom in den Leitungsbahnen von der Wurzel ins Blatt. Der Wasserstrom hängt an der Verdunstung, die weiterläuft. Aber auf Dauer ist das nicht gesichert: Ohne Zucker aus der Fotosynthese fehlt der Wurzel ein Energie- und Baustoff, und sie kann weniger leisten.\n\n**Satz 2 („Nitrat und Phosphat ersetzen Kohlenstoff“):**\nDas ist **falsch**. Nitrat enthält Stickstoff und Sauerstoff, Phosphat Phosphor und Sauerstoff, beide enthalten keinen Kohlenstoff. Den Kohlenstoff für den Zucker liefert nur das Kohlenstoffdioxid aus der Luft, das durch die Spaltöffnungen ins Blatt kommt. Mineralstoffe liefern auch keine Energie.\n\n**Woher stammen Stoffe und Energie für die Zuckerbildung:**\n- Wasser: aus dem Boden, über Wurzel und Leitungsbahnen ins Blatt\n- Kohlenstoffdioxid: aus der Luft, über die Spaltöffnungen\n- Energie: aus dem Licht, das das Chlorophyll aufnimmt\n\nWortgleichung: Kohlenstoffdioxid + Wasser → (Licht, Chlorophyll) Traubenzucker + Sauerstoff.\n\nBei wenig Kohlenstoffdioxid bleibt die Zuckerbildung also gebremst, auch wenn viel Nitrat und Phosphat da sind. Der Gärtner liegt damit falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten.** „Die losen Schilder im Gewächshaus“ ist aus meiner Sicht gemeistert und gespeichert. Glückwunsch!\n\n| Teil | Was du gezeigt hast | Punkte |\n| --- | --- | --- |\n| Wasserweg und Vergleichstopf | Weg von den Wurzelhaaren bis zu den Spaltöffnungen, Verdunstung im Blatt, Topf ohne Pflanze als Kontrolle | 4/4 |\n| Zwei Räume | 23 g und 41 g, Schilder richtig zugeordnet, Zug durch Verdunstung an der zusammenhängenden Wassersäule | 4/4 |\n| Ratgeber prüfen | Unterschiede von 10 und 9 Blättern, Mineralstoffe zusätzlich zum Zucker nötig | 4/4 |\n| Farbpunkte | Einbau in die Erbsubstanz, Vergleich ohne Markierung | 4/4 |\n| Die Panne | Aufnahme von Mineralstoffen und Zuckerbildung sauber getrennt, Nitrat und Phosphat ersetzen keinen Kohlenstoff | 4/4 |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Ratgeber:** Dort heißt es, der Satz stimme „nur zur Hälfte“, denn die Zuckerbildung im Licht ist richtig. Falsch ist „mehr braucht sie nicht“. Du hast genau diesen Fehler getroffen.\n- **Zwei Räume:** Die Töpfe im Osten sind mittags noch schwerer als die im Westen (849 g gegen 842 g). Trotzdem ging dort mehr Wasser verloren. Entscheidend ist also die Differenz, und die hast du berechnet.\n- **Die Panne:** Die Musterlösung lässt den ersten Satz des Gärtners einfach gelten. Deine Einschränkung, dass die Wurzel auf Dauer Zucker braucht, ist eine sinnvolle Ergänzung.\n\nAls Nächstes wäre **„Bau und Vermehrung von Pilzen beschreiben“** dran. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+      "expectedStateVersion": 34,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2200aeac-961a-5d18-8334-9b1aa9c1b5d7",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 24.6
+   }
+  }
+ ]
+}

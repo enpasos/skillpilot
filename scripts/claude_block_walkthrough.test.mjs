@@ -782,6 +782,10 @@ test('a host init alone cannot attest the authors of the coach texts and tool ca
     assert.deepEqual([turn.coachModel, turn.learnerModel], ['coach', null])
     await assert.rejects(driver.say(conversation, 'walk', 'weiter'), /unexpected model/u)
     assert.throws(() => collector.replyModel('missing', 'coach'), /Missing/u)
+    // A turn the safeguards of the model declined names them, so that nobody repeats it with the same model.
+    collector.push({ type: 'assistant', message: { model: 'fallback', content: [{ type: 'text', text: 'Hallo' }] } }, 'declined')
+    collector.push({ type: 'system', subtype: 'model_refusal_fallback', original_model: 'coach', fallback_model: 'fallback', api_refusal_category: 'bio' }, 'declined')
+    assert.throws(() => collector.replyModel('declined', 'coach'), /safeguards of coach declined the turn \(bio\), and the host went on with fallback/u)
   } finally { driver.cleanup() }
 })
 
@@ -1174,6 +1178,23 @@ test('a count of goals or exams beside the grading is no second score', () => {
     for (const wrong of [5, 7, 13]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
     assert.ok(!scoreStated(line, 12, 12) && statesScore(line, 12), `${line} is no grading of its own and still counts before the evaluation`)
   }
+  // Two gradings of 26 December 2026 name the trials of the task, 49 of 196 and 49 of 260. No exam has that many points.
+  for (const line of ['| **A3** Faltblatt | 3 / 3 | Die Schritte stehen in der richtigen Reihenfolge, und das Ergebnis 49 von 260 ist hervorgehoben. |',
+    '| **A · Abgerissener Zettel** | 3 / 3 | Du hast 49 von 196 = 25 % nachgerechnet und eindeutig beschriftet. |', 'Du hast 76 von 380 erhalten.']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+    assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
+  }
+  // After the last task of a paper the coach adds up all of them. Its own mark still has to be there and to agree.
+  for (const line of ['**Damit hast du alle vier Aufgaben der Abschlussarbeit mit 60 von 60 Punkten geschafft.**', 'In der ganzen Arbeit sind das 58 von 60 Punkten.', 'That makes 118 of 120 points in the whole paper.',
+    'In der Abschlussarbeit hast du alle Aufgaben bearbeitet und 60 von 60 Punkten erreicht.']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+    assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
+  }
+  // On a scale an exam can have, with the word points, named as a total or for one task of the paper it stays a contradiction.
+  for (const second of ['Ergebnis: 110 von 120', 'Du hast 49 von 60 = 82 %.', 'Du hast 160 von 200 Punkten.', 'Gesamtergebnis: 49 von 260.', 'Abschlussarbeit, dritte Aufgabe, Gesamtergebnis: 11 von 16 Punkten.',
+    'Die Abschlussarbeit ist fertig. Du hast 11 von 24 Punkten.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   // A total named in other words, on a line of its own or behind a label stays a contradiction, and without another total it is the mark.
   for (const second of ['Du kommst auf 11/12.', 'Prüfung: 11/12', '**11/12**', '- 11/12 (bestanden)', '11/12 bestanden', 'Ergebnis: 13/12']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   assert.ok(scoreStated('# Gutes Gehör auf der Baustelle (12/12)\n\nAlles richtig gelöst.', 12, 12))

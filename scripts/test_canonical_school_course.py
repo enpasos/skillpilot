@@ -161,10 +161,13 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
             blocks = source.blocks
 
             def latest(block):
-                """The last half-year of the course among everything the goals of a block need, counted from the goals."""
+                """The last half-year of the course among everything a block builds on, counted from the goals:
+                what they need, and the goals of the blocks that their own block names as earlier."""
                 seen, todo = set(), list(blocks[block]['goalIds'])
                 while todo:
-                    fresh = source.requires[todo.pop()] - seen
+                    goal = todo.pop()
+                    earlier = blocks[source.owner[goal]].get('after', []) if goal in source.owner else []
+                    fresh = (source.requires[goal] | {g for b in earlier for g in blocks[b]['goalIds']}) - seen
                     seen |= fresh
                     todo.extend(fresh)
                 core = [blocks[source.owner[g]] for g in seen if g in source.owner and blocks[source.owner[g]]['term'] in UPPER[:-1]]
