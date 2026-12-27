@@ -17,6 +17,8 @@ from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR
 HARMONIC_TASK = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
 ARCHIVE = '72c22362-17b9-5b6a-804e-286819e380ef'
 PREVIOUS_Q3 = {current: former for former, current in Q3_ASSESSMENT_EDITIONS.items()}
+# The deck on proofs and number theory joined the catalog on 27 December 2026. No earlier catalog state knows it.
+PROOF_DECK = '5f002398-7091-5bdd-a6cf-dd5deed64d9c'
 
 
 def understands(goal):
@@ -2269,7 +2271,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         self.assertTrue(understanding, key)
                         self.assertLessEqual(len(understanding), 8, key)
                     # Source and destination sets: each Themenfeld holds the configured goals of its leaves and nothing
-                    # else besides its preparations. The coordinate pair is learned in the unit that uses it.
+                    # else besides its preparations. The coordinate pair is learned in the unit that uses it. Q4.2 ends
+                    # with the deck on proofs and number theory, whose card goals all stand in it.
+                    self.assertEqual(by_id[q42]['children'][-1], dict(kind='canonicalSubtree', goalId=PROOF_DECK))
                     q4_targets = set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id['q4'])
                                                if entry.get('projectionRole') != 'prerequisiteOnly'))
                     for field in fields:
@@ -2278,7 +2282,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                                       for goal in children[key]['goalIds']}
                         targets = set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id[field])
                                                 if entry.get('projectionRole') != 'prerequisiteOnly'))
-                        self.assertEqual(targets, configured & q4_targets, field)
+                        self.assertEqual(targets, (configured & q4_targets) | ({PROOF_DECK} if field == q42 else set()), field)
                         self.assertTrue(all(entry in by_id[field]['children'] or (field == q43 and entry == coordinates)
                                             for entry in entries(by_id[field])
                                             if entry.get('projectionRole') == 'prerequisiteOnly'), field)
@@ -2311,8 +2315,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
                                      {(q41, q42), (q42, exercises)} | ({(q43, exercises)} if course == 'lk' else set()))
                     def replay_edges(model):
                         previous = copy.deepcopy(view)
-                        copy.copy(model).declare_orders(previous)
                         former, = (s for s in sections(previous['rootNodes']) if s['id'] == q42)
+                        former['children'] = [child for child in former['children'] if child.get('goalId') != PROOF_DECK]
+                        copy.copy(model).declare_orders(previous)
                         return {(edge['after'], edge['unit']) for edge in former['childOrder']['after']}
 
                     shared = {(a, b), (b, c)} | ({(a, g)} if course == 'lk' else set())
@@ -3255,6 +3260,40 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual([c['goalId'] for c in rates['children']], [average, instant, slope])
         self.assertEqual(phase['childOrder']['after'], [dict(unit=fields[1]['id'], after=fields[0]['id'])])
 
+    def test_proof_deck_stands_once_behind_all_its_card_goals(self):
+        n = self.normalizer
+        cards = read(ROOT / 'curricula/DE/Gymnasium/memory-decks/'
+                     'de_gymnasium_math_flashcards_proof_number_theory.de.json')['cards']
+        origins = {goal for card in cards for goal in card['originGoalIds']}
+        self.assertEqual((len(cards), len(origins)), (28, 13))
+        self.assertNotIn(PROOF_DECK, n.course_replay().goals)
+
+        def ordered(goal):
+            children = n.goals[goal].get('contains') or []
+            return [atom for child in children for atom in ordered(child.split(':')[-1])] if children else [goal]
+
+        def regular(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from regular(node['children'])
+                elif node.get('projectionRole', 'target') == 'target':
+                    yield from ordered(node['goalId']) if node['kind'] == 'canonicalSubtree' else [node['goalId']]
+
+        with_deck = set()
+        for path in VIEW_DIR.glob('*.view.json'):
+            view = read(path)
+            sequence = [goal for goal in regular(view['rootNodes']) if n.goal_applies(goal, view['scope'])]
+            held = origins & set(sequence)
+            with self.subTest(view=path.name):
+                # Lower-secondary excerpts and a course without any of these goals show no empty deck.
+                if view['scope']['stage'] == 'SekI' or not held:
+                    self.assertNotIn(PROOF_DECK, sequence)
+                    continue
+                with_deck.add(path.name)
+                self.assertEqual(sequence.count(PROOF_DECK), 1)
+                self.assertGreater(sequence.index(PROOF_DECK), max(sequence.index(goal) for goal in held))
+        self.assertEqual(len(with_deck), 76)
+
     def before_path_b(self):
         # Keep the pre-course → first course comparison separate from Path B.
         # Neither the replay cache nor the active catalog may absorb the other.
@@ -3295,8 +3334,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
                 def support(model):
                     editions = {} if model is n else PREVIOUS_Q3
-                    selected = {editions.get(g, g) for g in seeds}
-                    regular = {editions.get(g, g) for g in targets}
+                    later = set() if model is n else {PROOF_DECK}
+                    selected = {editions.get(g, g) for g in seeds - later}
+                    regular = {editions.get(g, g) for g in targets - later}
                     return ((selected | {p for g in selected for p in model.prerequisite_closure(g)})
                             & model.math_atoms) - regular
 

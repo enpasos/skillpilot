@@ -2369,6 +2369,7 @@ public class LearnerControllerIntegrationTest {
                 && Set.of("DE-HE", "DE-RP", "DE-SH").contains(jurisdiction)) {
             return Set.of(
                     "9cad015d-6dad-5658-bf0e-84529d49dab4", // cistern in GK and LK
+                    "5f002398-7091-5bdd-a6cf-dd5deed64d9c", // cards on proofs and number theory
                     // Path A adds the same ten tasks in all twelve cross-stage samples.
                     "44bfe7b6-53a1-5664-93ab-92fead52648e",
                     "27c5c260-152c-5252-be39-0a7bbef9c76b",
@@ -2684,13 +2685,14 @@ public class LearnerControllerIntegrationTest {
         // The basic level of the KMK standards adds the product rule, simple compositions and parameters to the
         // Grundkurse of RP and SH (24 December 2026).
         // Combining integration techniques leaves every Grundkurs with the two techniques it needs (27 December 2026).
+        // The cards on proofs and number theory have a deck of their own in every scope here (27 December 2026).
         String[][] scopes = {
-                { "DE-HE", "GK", "778", "792" },
-                { "DE-HE", "LK", "937", "951" },
-                { "DE-RP", "GK", "716", "726" },
-                { "DE-RP", "LK", "843", "853" },
-                { "DE-SH", "GK", "721", "725" },
-                { "DE-SH", "LK", "822", "826" }
+                { "DE-HE", "GK", "779", "793" },
+                { "DE-HE", "LK", "938", "952" },
+                { "DE-RP", "GK", "717", "727" },
+                { "DE-RP", "LK", "844", "854" },
+                { "DE-SH", "GK", "722", "726" },
+                { "DE-SH", "LK", "823", "827" }
         };
         SoftAssertions softly = new SoftAssertions();
         JsonNode reviewedFixtures = reviewedSeedFixtureScopes();
