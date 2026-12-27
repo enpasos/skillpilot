@@ -1,0 +1,15 @@
+Verdict: confirmed
+Edition: sha256:87afdf5ea1aa179484748455ee587f3ea9558fb1cfa95513f166562dc4a503d9
+Closing task: Two moving dots (24df6f5f-30fc-54d0-b89d-43dfafd293ee)
+Read with its idea comics: q1-geo-06-lage-zweier-geraden
+The texts of the block are unchanged since the former reading (intersections-and-relative-positions-of-lines-in-3d-acceptance-2026-12-26.md); the comics are new or changed.
+
+Idea comics: Setting $g$ and $h$ equal gives $r=2s$ and $4-2s=1+s$, so $s=1$, $r=2$, map crossing $(2|2)$, $G(2|2|3)$ and $H(2|2|4)$; the lines are skew with a gap of 1, as pictures and sheet texts state in both languages. The collinearity test is right: factor 2 fits row 1 and fails in row 2 because $-2 \ne 1$. The pilot's question gives $k-1=3$, so $k=4$ and $S(2|2|3)$, reached at $s=1$ s and $r=2$ s, so there is no collision at a simultaneous start. In the enlarged German diagram one unit is about $(-53.5|21)$ pixels on $x$, $(36|21)$ on $y$ and 52 upwards on $z$; the points $(2|2|0)$, $G$ and $H$ and the ends of both lines lie within about 3 pixels of the calculated places. The shadow of $g$ runs from $(4|0|0)$ to $(0|4|0)$ and that of $h$ from $(0|1|0)$ to $(4|3|0)$, both correct. The points and axes of the English diagram show the same scale, and the vectors on the boards and the four-case card match the sheet texts.
+
+Acceptance: Part A: $H(s)=(66-3s|-8+5s|13+4s)$, $4t+3s=43$ and $2t+5s=39$ give $s=5$, $t=7$, map crossing $(51|17)$, heights 38 and 33, so the lines are skew. Part B: $13+5w=38$ gives $w=5$ drawing units per second and the intersection $(51|17|38)$ on both paths. Part C: $H$ starts $7-5=2$ s after the signal and the collision is 7 s after the signal; simultaneous starts fail. Part D: the direction of $J$ is $-2$ times that of $G$ and $G(-4)=(7|39|5)$, so $n=5$ gives the same line, $n \ne 5$ a distinct parallel one, with $t=-4-2r$. The comic hands over no performance: it seeks a start height instead of a rate, only explains why a simultaneous start fails without asking for a delay, and its card names the point test without a parameter $n$ or a parameter relation. A learner who omits one performance entirely reaches at most $12-3=9$ points and stays below the pass mark of 10. A learner who shows only the four cores reaches $4 \cdot 2.5=10$ points and passes exactly.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic q1-geo-06-lage-zweier-geraden, panel 3, red label in the diagram, de and en; also the sheet text of panel 3: The label reads 'Höhenlücke 3 ≠ 4' / 'Height gap 3 ≠ 4', but 3 and 4 are the two heights; the gap itself is $4-3=1$.
+- Comic q1-geo-06-lage-zweier-geraden, panel 4 and pilot's question, de and en: The comic stands at goal 1, but the unknown start height $k$ and the reading of $r$ and $s$ as seconds are only taught in the lesson of goal 2. The question can be solved from the comic and has its answer on the page, so the path is not broken.
+- Comic q1-geo-06-lage-zweier-geraden, English card in panel 3 and English summary: The comic says 'strictly parallel', while the English lessons and the closing task say 'parallel but distinct' or 'distinct parallel'.

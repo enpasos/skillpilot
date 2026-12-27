@@ -9,11 +9,13 @@
  "label": "the-product-rule-for-exponential-damping",
  "title": "Die Produktregel bei exponentieller Dämpfung",
  "taskId": "386de529-5acb-58fb-9c71-b2e501b2a3e6",
- "contentSha256": "sha256:fc6636f07b7461981021b6207280d4127402d73eb393c50a57e75c9a64da6b54",
+ "contentSha256": "sha256:c1157945a8d00bbda180376bcced03b119a85ee8cf0e8394557bea06cc9a475a",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
- "findings": [],
+ "findings": [
+  "order the-product-rule-for-exponential-damping: goals outside the block became active before its closing task: d5feba00-4336-4f26-8dba-0537a797eddb, 499b8a0d-a5da-5cf7-8557-89e16152b752, 3b64b90b-ed89-5aeb-9838-bf05ccef9d77, 1b6d3aaf-2a78-5527-b5bc-361e77c23688, d1352ce0-9502-5039-9af6-318fe385b6fd, 54cfe5ce-693e-5d4a-ac1b-009570fbbc11, effe43eb-cabe-56cb-a228-35887d7915c1, 235ae698-369f-4dbe-b46f-87e8b65bb03d, 525b1da9-7fdd-4a70-9f30-ff01d7511b04, 7aa1abee-d6ec-528a-b110-f2260b0cda51, ba343971-10e5-4b05-b005-405b9c1ce447, f4f4507c-4839-59e4-b9de-526167eb6bdc, 7ba19509-8ee6-50e0-a411-a371f05b1801, dd6c5e08-0cc6-53c0-b317-ebaba277c776, 772b11c9-1348-5ab9-bc3f-458c46b312b6, 4c6369b0-4b58-5ac0-915c-82c348ae1c14, eb28b403-f9fc-57ea-a793-b4555596fdd7, a12bef54-7595-5f48-a7a8-9cfe1d8e9729, e4fe051f-db74-5381-bef1-e61cf93c394d, fc2cf102-dcde-5565-884f-7c9e3e3b54b6, e402f330-8ac6-525f-b3ff-bc4be229d131, aeb947a2-2dd4-5017-a429-0d777e22db6a, 8b635349-abc3-59e7-af93-ec28940bf690, 5a3fcb19-74e7-5687-bc55-722e6d6869a8"
+ ],
  "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-6",
  "bindings": {
@@ -26,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
-  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendCommit": "ddbe1afc3b83c15fb1efe83ba0d1f1c0f0ba5b2a",
+  "backendBuild": "ddbe1afc3b83c15fb1efe83ba0d1f1c0f0ba5b2a",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,82 +37,64 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+  "courseSha256": "sha256:1c96f017656ff3237fc5ec75e3b78fd79252a9354f10aaf881be198eae2e3f72"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
-    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
-   }
-  },
-  {
-   "fromConversation": 47,
-   "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
-    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
-    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
-    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
    }
   }
  ],
  "walk": {
-  "selection": "q1-gk",
-  "focus": "Halbjahr Q1",
-  "blocks": 23,
+  "selection": "blocks-a6314c1f",
+  "focus": "the selected building blocks",
+  "blocks": 20,
   "sequence": [
-   "exponential-growth-and-its-instantaneous-rate",
-   "finding-an-inverse-function-on-part-of-a-graph",
-   "the-inner-derivative-when-differentiating-exponentials",
-   "modelling-tides-and-time-windows-with-a-sine-curve",
-   "the-velocity-of-an-oscillating-object",
-   "choosing-between-a-sine-curve-and-a-polynomial-model",
-   "finding-a-limiting-temperature-from-measurements",
+   "the-natural-logarithm-and-the-boundary-of-its-domain",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "lines-line-segments-and-travel-time-in-3d",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-spread-of-measurements",
    "the-product-rule-for-exponential-damping",
-   "solving-systems-of-linear-equations-by-gaussian-elimination",
-   "fitting-a-curve-to-a-given-peak-and-steepest-point",
-   "joining-curves-without-jumps-or-sharp-corners",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
    "where-lines-meet-the-coordinate-planes",
-   "intersections-and-relative-positions-of-lines-in-3d",
-   "comparing-and-modifying-matrices-of-the-same-dimensions",
-   "from-transition-proportions-to-a-new-distribution",
-   "the-order-of-two-transitions-in-a-matrix-product",
-   "reconstructing-the-initial-distribution",
    "events-as-sets-and-paths",
-   "conditional-probability-and-independence",
    "teams-roles-and-the-binomial-coefficient",
-   "estimating-a-probability-by-simulation",
-   "symmetry-of-a-translated-curve-and-its-derivative",
-   "composing-two-functions-to-build-a-model"
+   "lengths-and-angles-using-the-scalar-product",
+   "finding-a-plane-from-measured-points",
+   "how-likely-is-a-given-range-of-successes",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "net-change-with-exponentially-damped-rates",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "reflecting-points-lines-and-planes-in-3d",
+   "probabilities-under-the-bell-curve",
+   "confidence-intervals-for-an-unknown-proportion"
   ],
-  "leftOpen": [
-   "Exponentialfunktionen und Ableitungsregeln anwenden"
-  ],
+  "leftOpen": [],
   "status": "complete",
-  "turns": 275,
-  "conversations": 46,
+  "turns": 288,
+  "conversations": 40,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
-   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
-   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
-   "bytes": 848280,
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-a6314c1f/autopilot/walk-autopilot-transcript-288.json",
+   "finalSha256": "sha256:7fd342a10f72b2bcf87f9cbf1ff52baa18738f2648b3f573ff4f7132e45d986c",
+   "sha256": "sha256:97d72ce825a45ccec339876ed2edfe4882c98bca21fea18441eb466de0e76b5b",
+   "bytes": 928124,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 165,
+  "restoredResults": 224,
   "restoredOpenings": [
    "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
   ],
@@ -122,7 +106,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -130,10 +114,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 87,
+   "turn": 17,
    "firstGoalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
    "chosenBy": "backend",
-   "startedInTurn": 86
+   "startedInTurn": 16
   },
   "instruction": {
    "observed": true,
@@ -141,32 +125,32 @@
     {
      "goalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
      "completed": true,
-     "turn": 89,
-     "conversation": 15,
+     "turn": 18,
+     "conversation": 3,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "1341c20b-87ab-51e7-bd4a-50166c27806e",
      "completed": true,
-     "turn": 92,
-     "conversation": 15,
+     "turn": 20,
+     "conversation": 3,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
      "completed": true,
-     "turn": 95,
-     "conversation": 16,
+     "turn": 24,
+     "conversation": 4,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
      "completed": true,
-     "turn": 99,
-     "conversation": 16,
+     "turn": 28,
+     "conversation": 4,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
@@ -174,26 +158,51 @@
      "goalId": "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c",
      "completed": true,
      "turn": 103,
-     "conversation": 16,
+     "conversation": 12,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
    ],
    "held": 5,
-   "interleavedWith": []
+   "interleavedWith": [
+    "d5feba00-4336-4f26-8dba-0537a797eddb",
+    "499b8a0d-a5da-5cf7-8557-89e16152b752",
+    "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+    "1b6d3aaf-2a78-5527-b5bc-361e77c23688",
+    "d1352ce0-9502-5039-9af6-318fe385b6fd",
+    "54cfe5ce-693e-5d4a-ac1b-009570fbbc11",
+    "effe43eb-cabe-56cb-a228-35887d7915c1",
+    "235ae698-369f-4dbe-b46f-87e8b65bb03d",
+    "525b1da9-7fdd-4a70-9f30-ff01d7511b04",
+    "7aa1abee-d6ec-528a-b110-f2260b0cda51",
+    "ba343971-10e5-4b05-b005-405b9c1ce447",
+    "f4f4507c-4839-59e4-b9de-526167eb6bdc",
+    "7ba19509-8ee6-50e0-a411-a371f05b1801",
+    "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+    "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+    "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+    "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+    "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+    "e4fe051f-db74-5381-bef1-e61cf93c394d",
+    "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+    "e402f330-8ac6-525f-b3ff-bc4be229d131",
+    "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+    "8b635349-abc3-59e7-af93-ec28940bf690",
+    "5a3fcb19-74e7-5687-bc55-722e6d6869a8"
+   ]
   },
   "pause": {
    "observed": true,
-   "turn": 93,
-   "conversation": 15,
+   "turn": 21,
+   "conversation": 3,
    "stoppedAtGoalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
    "masteredBlockGoals": 2,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 16,
-   "turn": 94,
+   "conversation": 4,
+   "turn": 22,
    "newLearningSession": true,
    "resumedAtGoalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
    "whereStopped": true,
@@ -207,10 +216,10 @@
     "earnedPoints": 15,
     "maxPoints": 15,
     "passingPoints": 12.5,
-    "taskRevision": "sha256:aa64e7a8a2b4eee78b1ceb46bc4fc5d189c7c577ae185e3a904951e7bbf58fc7",
+    "taskRevision": "sha256:91dbe01073392daf170fc2b6bc612cd63f02e3f58fb3e5c7def23f70ded75086",
     "rubricRevision": "sha256:ae47bd3b8440bb8c5343722efe46bf2e7c91c6c94c83c6329c2b637b61a85503",
-    "fingerprint": "sha256:6eb44bea2a246af426f7d588ab45aa32035fcf5f6f77a3d3409d01b3d6aad751",
-    "passedAt": "2026-12-25T17:17:03.491572Z"
+    "fingerprint": "sha256:906e2ad685e1061f16166722c70f8da145b4a33748583b979ae4b7ad6075a261",
+    "passedAt": "2026-12-26T14:12:58.854408Z"
    },
    "earnedPoints": 15,
    "maxPoints": 15,
@@ -237,19 +246,19 @@
     "earnedPoints": 15,
     "maxPoints": 15,
     "passingPoints": 12.5,
-    "taskRevision": "sha256:aa64e7a8a2b4eee78b1ceb46bc4fc5d189c7c577ae185e3a904951e7bbf58fc7",
+    "taskRevision": "sha256:91dbe01073392daf170fc2b6bc612cd63f02e3f58fb3e5c7def23f70ded75086",
     "rubricRevision": "sha256:ae47bd3b8440bb8c5343722efe46bf2e7c91c6c94c83c6329c2b637b61a85503",
-    "fingerprint": "sha256:6eb44bea2a246af426f7d588ab45aa32035fcf5f6f77a3d3409d01b3d6aad751",
-    "passedAt": "2026-12-25T17:17:03.491572Z"
+    "fingerprint": "sha256:906e2ad685e1061f16166722c70f8da145b4a33748583b979ae4b7ad6075a261",
+    "passedAt": "2026-12-26T14:12:58.854408Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
-   "toTitle": "Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen",
+   "toGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+   "toTitle": "Trigonometrische und ganzrationale Funktionen vergleichen",
    "to": {
-    "block": "solving-systems-of-linear-equations-by-gaussian-elimination",
-    "unitId": "6eb48b13-1995-58c5-814d-51cc821da771"
+    "block": "choosing-between-a-sine-curve-and-a-polynomial-model",
+    "unitId": "b0caf04f-0593-5895-aef3-476f27f048aa"
    },
    "turn": 105,
    "by": "backend",
@@ -259,26 +268,32 @@
  },
  "activations": [
   {
-   "turn": 86,
+   "turn": 16,
    "goalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 89,
+   "turn": 18,
    "goalId": "1341c20b-87ab-51e7-bd4a-50166c27806e",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 92,
+   "turn": 20,
    "goalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 95,
+   "turn": 24,
    "goalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
    "preparedStart": false,
    "by": "backend"
   },
@@ -296,7 +311,7 @@
   },
   {
    "turn": 105,
-   "goalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+   "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
    "preparedStart": false,
    "by": "backend"
   }
@@ -304,22 +319,33 @@
  "coachTexts": [],
  "conversations": [
   {
-   "number": 15,
+   "number": 3,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-25T17:13:00.029Z",
-   "endedAt": "2026-12-25T17:14:10.114Z",
+   "startedAt": "2026-12-26T13:53:37.213Z",
+   "endedAt": "2026-12-26T13:54:31.231Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 16,
+   "number": 4,
    "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T13:54:31.950Z",
+   "endedAt": "2026-12-26T13:56:55.872Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "continue",
    "endReason": "block",
-   "startedAt": "2026-12-25T17:14:10.713Z",
-   "endedAt": "2026-12-25T17:17:08.639Z",
+   "startedAt": "2026-12-26T14:11:20.080Z",
+   "endedAt": "2026-12-26T14:13:04.605Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -333,33 +359,57 @@
   "d0a9e407-e654-5940-958f-6f608bf3d654": "Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden",
   "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c": "Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen",
   "386de529-5acb-58fb-9c71-b2e501b2a3e6": "Wann hält der Klebestreifen am stärksten?",
-  "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6": "Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen",
-  "b0c3a3d5-eca0-5bf4-9294-d902e948752d": "Ein kalter Stein auf dem Labortisch",
+  "d5feba00-4336-4f26-8dba-0537a797eddb": "Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden",
+  "2919b3f3-aca2-5add-beeb-de1b9e0eafd8": "Trigonometrische und ganzrationale Funktionen vergleichen",
+  "499b8a0d-a5da-5cf7-8557-89e16152b752": "Argumente und Aussagen beurteilen",
+  "3b64b90b-ed89-5aeb-9838-bf05ccef9d77": "Logische Schlussfolgerungen entwickeln",
+  "1b6d3aaf-2a78-5527-b5bc-361e77c23688": "Welche Entwürfe passen zur Karte?",
+  "d1352ce0-9502-5039-9af6-318fe385b6fd": "Kollinearität von Vektoren prüfen",
+  "54cfe5ce-693e-5d4a-ac1b-009570fbbc11": "Kollinearität von Vektoren im Raum prüfen",
+  "effe43eb-cabe-56cb-a228-35887d7915c1": "Geraden im Raum parametrisch darstellen",
+  "235ae698-369f-4dbe-b46f-87e8b65bb03d": "Geraden und Strecken im Raum parametrisch beschreiben",
+  "525b1da9-7fdd-4a70-9f30-ff01d7511b04": "Geraden und Strecken im Raum in Parameterform darstellen und Parameter deuten",
+  "7aa1abee-d6ec-528a-b110-f2260b0cda51": "Punktprobe bei Geraden und Strecken in Parameterform durchführen",
+  "ba343971-10e5-4b05-b005-405b9c1ce447": "Geradlinige Bewegungen mit Vektoren modellieren",
+  "f4f4507c-4839-59e4-b9de-526167eb6bdc": "Zwei Perlen auf einer geraden Führung",
+  "7ba19509-8ee6-50e0-a411-a371f05b1801": "Verschiebungen und Streckungen von Funktionsgraphen erkennen",
+  "dd6c5e08-0cc6-53c0-b317-ebaba277c776": "Verschiebungen von Funktionsgraphen beschreiben",
+  "772b11c9-1348-5ab9-bc3f-458c46b312b6": "Streckungen und Stauchungen von Funktionsgraphen beschreiben",
+  "4c6369b0-4b58-5ac0-915c-82c348ae1c14": "Spiegelungen von Funktionsgraphen beschreiben",
+  "eb28b403-f9fc-57ea-a793-b4555596fdd7": "Transformationen von Potenz- und Wurzelfunktionsgraphen beschreiben",
+  "a12bef54-7595-5f48-a7a8-9cfe1d8e9729": "Allgemeinen Transformationsterm interpretieren",
+  "e4fe051f-db74-5381-bef1-e61cf93c394d": "Die rückwärts laufende Aufzeichnung",
+  "fc2cf102-dcde-5565-884f-7c9e3e3b54b6": "Kooperativ Ergebnisse erarbeiten",
+  "e402f330-8ac6-525f-b3ff-bc4be229d131": "Streuungsmaße von Daten bestimmen und deuten",
+  "aeb947a2-2dd4-5017-a429-0d777e22db6a": "Experimentdaten mit Kenngrößen auswerten",
+  "8b635349-abc3-59e7-af93-ec28940bf690": "Kommunikation reflektieren und verbessern",
+  "5a3fcb19-74e7-5687-bc55-722e6d6869a8": "Zwei Dosierköpfe im Prüfstand",
+  "3b75fd41-7c2d-5485-b882-892706e654c9": "Teilstriche einer Logarithmusskala",
   "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln"
  },
  "cost": {
-  "coachUsd": 0.8098,
-  "learnerUsd": 0.2183,
-  "totalUsd": 1.0281
+  "coachUsd": 1.1246,
+  "learnerUsd": 0.2547,
+  "totalUsd": 1.3793
  },
- "startedAt": "2026-12-25T17:13:00.029Z",
- "finishedAt": "2026-12-25T17:17:08.639Z",
+ "startedAt": "2026-12-26T13:53:37.213Z",
+ "finishedAt": "2026-12-26T14:13:04.605Z",
  "transcript": [
   {
-   "index": 86,
-   "conversation": 14,
+   "index": 16,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Modell für die Temperatur** (t in Minuten ab dem Hinlegen, T in °C)\n\n*Annahme:* Die Raumtemperatur S ist konstant, und der Abstand S − T schrumpft in gleichen Zeitspannen um denselben Faktor (begrenztes Wachstum).\n\nDie Zuwächse je 6 Minuten sind 23 − 14 = 9 und 26 − 23 = 3. Der Faktor je 6 Minuten ist also q = 3/9 = 1/3.\n\nFür S gilt: (S − 23) = 1/3 · (S − 14), also 3S − 69 = S − 14 und damit **S = 27,5**.\n\nBei t = 6 ist der Abstand 13,5, bei t = 0 also 13,5 · 3 = 40,5.\n\n**T(t) = 27,5 − 40,5 · (1/3)^(t/6)**\n\nDer Stein hatte beim Hinlegen **−13 °C** (er kam also wohl aus einem Gefrierfach) und steuert auf **27,5 °C** zu.\n\nProbe: T(6) = 27,5 − 13,5 = 14, T(12) = 27,5 − 4,5 = 23, T(18) = 27,5 − 1,5 = 26. Alles passt.\n\n**B. Vergleich der Modelle**\n\n- Gleicher Zuwachs (9 Grad je 6 min): L(t) = 14 + 1,5 · (t − 6) = 5 + 1,5t\n- Gleicher Faktor (23/14 je 6 min): E(t) = 14 · (23/14)^((t − 6)/6)\n\nL und E wachsen unbegrenzt. Bis zum nächsten Morgen würden sie den Stein weit über die Raumtemperatur erwärmen, was ohne weitere Wärmequelle nicht geht. Sie passen auch nicht zur dritten Anzeige: L(18) = 32 und E(18) = 529/14 ≈ 37,8 statt 26.\n\nIch würde deshalb **T** verwenden, weil es gegen die Raumtemperatur geht.\n\n*Zwischen zwei Messungen* weiß ich nichts Gemessenes. T liefert nur Modellwerte, z. B. T(9) ≈ 19,7 °C. Wenn man annimmt, dass sich der Stein nur erwärmt, liegt die Temperatur zwischen den beiden Anzeigen, mit einem halben Grad Spielraum. Zwischen Minute 12 und 18 ist das also etwa 22,5 bis 26,5 °C.\n\n**C. Prüfung des Protokollsatzes**\n\nAbstand: D(t) = 27,5 − T(t) = 40,5 · (1/3)^(t/6)\n\nEr ist für jedes t positiv und geht gegen 0.\n\nÄnderungsrate mit der Kettenregel:\nT'(t) = 40,5 · (ln 3 / 6) · (1/3)^(t/6) = 6,75 · ln 3 · (1/3)^(t/6)\n\nSie ist immer positiv und geht ebenfalls gegen 0.\n\nNach 6 Minuten: T'(6) = 2,25 · ln 3 ≈ **2,47 °C pro Minute**\n\n**Der Satz im Protokoll ist falsch.** Im Modell erwärmt sich der Stein immer weiter, nur immer langsamer. Dass das Thermometer keinen Unterschied mehr auflöst, liegt an der Messung und beendet im Modell nichts.\n\n**D. Zeitbereich und Eintrag**\n\n40,5 · (1/3)^(t/6) < 0,5\n(1/3)^(t/6) < 1/81 = (1/3)⁴\n\nWeil die Basis kleiner als 1 ist, dreht sich beim Exponentenvergleich das Zeichen um: t/6 > 4, also **t > 24 Minuten**.\n\nGrenze: Bei t = 24 ist der Abstand genau 0,5 Grad, also noch nicht kleiner. Weil D streng fällt, liegt er danach immer darunter.\n\nVolle Minuten: D(25) ≈ 0,42 und D(26) ≈ 0,35. Die ersten beiden aufeinanderfolgenden vollen Minuten unter der Schwelle sind 25 und 26. Der Eintrag ist also **frühestens in Minute 26** möglich.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**A. Punktpaar auf der Umkehrfunktion**\n\nDer linke Punkt ist (−7 | e^(−7)). Die Höhe des rechten Punktes ist e^11 · e^(−7) = e^4. Wegen e^x = e^4 und weil e^x streng wächst, ist seine waagerechte Koordinate x = 4. Er ist also (4 | e^4).\n\nDie Umkehrfunktion ist ln. Es gilt v = e^u genau dann, wenn u = ln(v). Aus jedem Punkt (u | v) wird also (v | u), das ist eine **Spiegelung an der Geraden y = x**.\n\nDas Punktpaar auf y = ln(x) ist **(e^(−7) | −7)** und **(e^4 | 4)**.\n\n**B. Skalenbeschriftung**\n\n- ln((x−41)(x−47)) ist definiert, wenn das Produkt positiv ist, also für **x < 41 oder x > 47**.\n- ln(x−41) + ln(x−47) braucht beide Argumente positiv, also **x > 47**.\n\nDie Behauptung ist damit falsch. Für x < 41 sind beide Faktoren negativ: Das Produkt ist positiv, die einzelnen Logarithmen sind aber nicht definiert. Bei x = 40 steht links ln(7), rechts stünde ln(−1) + ln(−7).\n\nAn den Stellen 41 und 47 ist das Produkt 0, dort sind beide Fassungen nicht definiert.\n\nGültige Fassung: **ln|x−41| + ln|x−47|, nur für x < 41 oder x > 47.**\n\nBegründung: Dort ist (x−41)(x−47) = |x−41| · |x−47|, und beide Beträge sind positiv, also gilt das Logarithmusgesetz. Die Einschränkung muss dabeistehen, denn die Betragsfassung wäre auch für 41 < x < 47 definiert, der ursprüngliche Term aber nicht.\n\n**C. Profil von h(w) = −ln(w)**\n\nEs gilt y = −ln(w) genau dann, wenn w = e^(−y).\n\n- **Definitionsmenge:** w > 0, weil e^(−y) immer positiv ist und jede positive Zahl annimmt.\n- **Wertemenge:** ℝ, weil man für y jede reelle Zahl einsetzen kann.\n- **Nullstelle:** y = 0 gibt w = e^0 = 1.\n- **Monotonie:** Für 0 < w₁ < w₂ ist ln(w₁) < ln(w₂), also −ln(w₁) > −ln(w₂). h ist streng fallend.\n- **Rechter Rand:** Zu jeder Schranke S gilt für alle w > e^(−S), dass h(w) < S ist. Also h(w) → −∞.\n- **Linker Rand:** Zu jeder Schranke S gilt für alle 0 < w < e^(−S), dass h(w) > S ist. Also h(w) → +∞ für w → 0 von rechts.\n\nDie Vermutung ist **falsch**. Die Kurve wird zwar flacher, hat aber keine unterste Höhe.\n\n**D. Verschobene Skala**\n\nDie Asymptote gibt c = 23. Für x → 23 von rechts geht ln(x−23) → −∞. Damit die Höhe über jede Grenze steigt, muss a < 0 sein. Die Kurve ist also streng fallend. Deshalb gehört zur linken Stelle die größere Höhe:\n\n- x = 23 + e^(−2): Höhe **25**\n- x = 23 + e^4: Höhe **−17**\n\nDaraus folgt:\n−2a + d = 25\n4a + d = −17\n\nSubtrahieren gibt 6a = −42, also a = −7 und d = 11.\n\n**f(x) = −7·ln(x−23) + 11**\n\nProbe: f(23+e^(−2)) = 14 + 11 = 25 und f(23+e^4) = −28 + 11 = −17.\n\nSpiegelung an x = 0 heißt x durch −x ersetzen:\n\n**g(x) = −7·ln(−x−23) + 11**\n\n| | f | g |\n|---|---|---|\n| Definitionsmenge | x > 23 | x < −23 |\n| Nullstelle | x = 23 + e^(11/7) | x = −23 − e^(11/7) |\n| Monotonie | streng fallend | streng wachsend |\n| Asymptote | x = 23 | **x = −23** |\n\nNullstelle von f: ln(x−23) = 11/7. Für g steht −x an der Stelle von x.\n\nBegründung der Änderungen: Aus jedem Punkt (x | y) wird (−x | y). Die Höhen bleiben, die Stellen wechseln das Vorzeichen. Deshalb werden Definitionsbereich, Nullstelle und Asymptote an die andere Seite gespiegelt. Für x₁ < x₂ < −23 ist −x₁ > −x₂ > 23. Weil f fällt, ist f(−x₁) < f(−x₂), also g(x₁) < g(x₂). g wächst.\n\n**E. Breiteres Papier**\n\nDreifacher Abstand zur Asymptote heißt: Aus (c+t | y) wird (c+3t | y). Man ersetzt also x−c durch (x−c)/3.\n\n- V_neu(x) = 5·ln((x−59)/3) = V(x) − 5·ln(3).\n  V muss man **um 5·ln(3) ≈ 5,49 nach unten** verschieben.\n- W_neu(x) = −8·ln((x−67)/3) = W(x) + 8·ln(3).\n  W muss man **um 8·ln(3) ≈ 8,79 nach oben** verschieben.\n\nEine gemeinsame Verschiebung s müsste gleichzeitig s = −5·ln(3) und s = 8·ln(3) erfüllen. Das geht nicht. Richtung und Länge sind verschieden, weil die Vorfaktoren 5 und −8 verschieden sind. **Eine gemeinsame Verschiebung kann also nicht beide Kurven erzeugen.** Die später gesetzten Marken ändern daran nichts, denn sie verändern die Kurven nicht.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Ein kalter Stein auf dem Labortisch“** ist damit aus meiner Sicht geschafft und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Annahme klar genannt, q = 1/3, Raumtemperatur 27,5 °C und Start bei −13 °C richtig hergeleitet, Modellterm mit Probe |\n| **B** | 3 / 3 | Beide Regeln an die ersten zwei Anzeigen angepasst, unbegrenztes Wachstum als unmöglich verworfen und die Grenzen dessen benannt, was man zwischen den Messungen weiß |\n| **C** | 3 / 3 | Satz widerlegt: Abstand und Rate bleiben positiv und gehen gegen 0. Rate nach 6 Minuten mit ca. 2,47 °C pro Minute und Einheit |\n| **D** | 3 / 3 | t > 24 Minuten mit Begründung der Grenze, Eintrag frühestens in Minute 26 |\n\n**Vergleich mit der Musterlösung:** Du bist im Wesentlichen denselben Weg gegangen und kommst auf dieselben Ergebnisse. Zwei Punkte zum Mitnehmen:\n\n- **Raumtemperatur:** Die Musterlösung nutzt, dass die ersten 9 Grad genau ⅔ des damaligen Abstands schließen. Damit fehlten bei Minute 6 noch 9 : ⅔ = 13,5 Grad. Deine Gleichung für S ist ein gleichwertiger Weg.\n- **Änderungsrate:** Sie schreibt kurz T'(t) = (ln 3 / 6) · R(t). Daran sieht man sofort, dass die Rate immer derselbe Anteil des Restabstands ist und deshalb mit ihm gegen 0 geht.\n\nAls Nächstes käme **„Produktregel beim Ableiten anwenden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+    "**Prüfung bestanden: 15 von 15 Punkten.** Aus meiner Sicht ist „Teilstriche einer Logarithmusskala“ damit geschafft und gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Punktpaar | 3 / 3 | Beide Punkte aus dem Höhenverhältnis hergeleitet und die Spiegelung an $y=x$ benannt |\n| **B** Aufspaltung | 3 / 3 | Geltungsbereich $x>47$ erkannt, Gegenbeispiel bei $40$, Grenzstellen ausgeschlossen, gültige Betragsfassung |\n| **C** Profil | 3 / 3 | Alle Eigenschaften hergeleitet und die Vermutung mit beliebigen Schranken widerlegt |\n| **D** Verschobene Skala | 3 / 3 | Zuordnung der Höhen über $a<0$ begründet, Term, beide Verläufe und Asymptote $x=-23$ korrekt |\n| **E** Gemeinsame Verschiebung | 3 / 3 | $-5\\ln 3$ gegenüber $+8\\ln 3$ berechnet und daraus richtig entschieden |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse und Wege stimmen mit ihr im Wesentlichen überein.\n\n- **B:** Du hast zusätzlich betont, dass die Betragsfassung ihre Einschränkung braucht, weil sie sonst auch zwischen $41$ und $47$ definiert wäre.\n- **E:** Allgemein ist der Unterschied $-a\\ln 3$. Eine einzelne Kurve lässt sich also immer durch eine senkrechte Verschiebung ersetzen. Zwei Kurven bräuchten für dieselbe Verschiebung aber denselben Vorfaktor $a$.\n\nAls Nächstes käme **„Produktregel beim Ableiten anwenden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "get_skillpilot_exam_evaluation",
      "input": {
-      "goalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+      "goalId": "3b75fd41-7c2d-5485-b882-892706e654c9",
       "language": "de"
      },
      "outcome": {
@@ -370,17 +420,17 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
-      "expectedStateVersion": 38,
-      "earnedPoints": 12,
-      "language": "de"
+      "goalId": "3b75fd41-7c2d-5485-b882-892706e654c9",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 15
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+      "savedGoalId": "3b75fd41-7c2d-5485-b882-892706e654c9",
       "savedMastery": 1,
-      "stateVersion": 39,
+      "stateVersion": 17,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -389,7 +439,7 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -409,18 +459,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.3,
-    "learner": 15.1
+    "coach": 14.6,
+    "learner": 18.7
    }
   },
   {
-   "index": 87,
-   "conversation": 15,
+   "index": 17,
+   "conversation": 3,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Produktregel beim Ableiten anwenden\n\nDie Frage dahinter: Wie schnell ändert sich ein Produkt, wenn sich **beide Faktoren gleichzeitig** ändern, zum Beispiel bei $x^2\\cdot e^{-x}$, wo etwas wächst und zugleich gedämpft wird?\n\nStell dir ein Rechteck mit den Seiten $u$ und $v$ vor. Seine Fläche ist $A = u\\cdot v$. Nun wird die eine Seite um $\\Delta u$ länger und die andere um $\\Delta v$.\n\n**Welche neuen Flächenstücke kommen hinzu, und wie groß ist jedes?** Eine Skizze oder eine Vermutung reicht völlig, es muss noch nicht perfekt sein.\n\nWenn dir die Produktregel noch ganz neu ist, sag einfach „erklär's mir“, dann zeige ich sie dir an einem Beispiel."
+    "Dein aktives Lernziel: Produktregel beim Ableiten anwenden\n\n**Worum geht es?** Bei einem Produkt $f(x) = u(x)\\cdot v(x)$ reicht es *nicht*, beide Faktoren einzeln abzuleiten und zu multiplizieren. Stattdessen gilt:\n\n$$f'(x) = u'(x)\\cdot v(x) + u(x)\\cdot v'(x)$$\n\nEs sind zwei Summanden, weil sich beide Faktoren ändern und jede Änderung mit dem jeweils anderen Faktor zusammenwirkt.\n\n**Probier es aus: Wie schnell wächst das Rechteck?**\n\nEin Rechteck hat zur Zeit $t$ (in Sekunden, $t>1$) die Seitenlängen $t+1$ und $t^2-1$ (in Zentimetern).\n\n1. Bestimme mit der Produktregel, wie schnell sich die Fläche nach 2 Sekunden ändert. Gib die Einheit an.\n2. Erkläre, wofür die beiden Summanden am Rechteck stehen.\n3. Prüfe dein Ergebnis durch Ausmultiplizieren.\n\nSchreib einfach deinen Rechenweg oder deine erste Idee. Wenn du lieber zuerst ein vorgerechnetes Beispiel sehen oder nachfragen möchtest, sag Bescheid."
    ],
    "tools": [
     {
@@ -441,7 +491,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 39,
+      "stateVersion": 17,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -450,12 +500,12 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "frontierGoalIds": [
-        "1341c20b-87ab-51e7-bd4a-50166c27806e"
+        "499b8a0d-a5da-5cf7-8557-89e16152b752"
        ],
-       "offered": 13
+       "offered": 19
       }
      }
     },
@@ -464,7 +514,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
-      "expectedStateVersion": 39,
+      "expectedStateVersion": 17,
       "language": "de"
      },
      "outcome": {
@@ -484,40 +534,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.9
+    "coach": 11.4
    }
   },
   {
-   "index": 88,
-   "conversation": 15,
+   "index": 18,
+   "conversation": 3,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Meine Vermutung: Es kommen drei Stücke dazu, ein Streifen $\\Delta u\\cdot v$, ein Streifen $u\\cdot\\Delta v$ und eine kleine Ecke $\\Delta u\\cdot\\Delta v$. Die Ecke wird bei sehr kleinen Änderungen wohl vernachlässigbar, aber wie daraus die Ableitung wird, ist mir noch nicht ganz klar.",
+   "learner": "**1. Rechnung**\n\nu(t) = t+1, also u'(t) = 1\nv(t) = t²−1, also v'(t) = 2t\n\nA'(t) = u'·v + u·v' = 1·(t²−1) + (t+1)·2t\n\nA'(2) = 1·3 + 3·4 = 3 + 12 = **15 cm²/s**\n\nNach 2 Sekunden wächst die Fläche also mit 15 Quadratzentimetern pro Sekunde.\n\n**2. Bedeutung der Summanden**\n\nBei t = 2 ist das Rechteck 3 cm mal 3 cm groß.\n\n- u'·v = 1 cm/s · 3 cm = 3 cm²/s: Die erste Seite wird länger, dadurch kommt an der Seite v ein schmaler Streifen dazu.\n- u·v' = 3 cm · 4 cm/s = 12 cm²/s: Die zweite Seite wird länger, dadurch kommt an der Seite u ein Streifen dazu. Der ist größer, weil diese Seite viermal so schnell wächst.\n\nDas kleine Eckstück, wo beide Zuwächse zusammentreffen, ist Δu·Δv. Geteilt durch Δt geht es für Δt → 0 gegen null, deshalb kommt es in der Formel nicht vor.\n\n**3. Probe durch Ausmultiplizieren**\n\nA(t) = (t+1)(t²−1) = t³ + t² − t − 1\nA'(t) = 3t² + 2t − 1\nA'(2) = 12 + 4 − 1 = 15 ✓",
    "coach": [
-    "Deine Vermutung stimmt genau: zwei Streifen und eine kleine Ecke.\n\n$$\\Delta A = \\Delta u\\cdot v + u\\cdot\\Delta v + \\Delta u\\cdot\\Delta v$$\n\n**Zur Ableitung fehlt nur noch ein Schritt.** Bei der Ableitung zählt nicht der Zuwachs selbst, sondern der Zuwachs *pro Schritt*. Die Faktoren hängen also z. B. von der Zeit $t$ ab, und du teilst alles durch die Schrittweite $h$:\n\n$$\\frac{\\Delta A}{h} = \\frac{\\Delta u}{h}\\cdot v + u\\cdot\\frac{\\Delta v}{h} + \\frac{\\Delta u}{h}\\cdot\\Delta v$$\n\nJetzt lässt du $h$ gegen $0$ gehen:\n\n- $\\frac{\\Delta u}{h}$ wird zu $u'$ und $\\frac{\\Delta v}{h}$ wird zu $v'$.\n- Im Eckterm bleibt ein **einzelnes** $\\Delta v$ übrig, und das geht gegen $0$. Der Term geht also gegen $u'\\cdot 0 = 0$.\n\nÜbrig bleibt die Produktregel:\n\n$$(u\\cdot v)' = u'\\cdot v + u\\cdot v'$$\n\nDie Ecke ist also nicht nur klein, sie bleibt auch *nach dem Teilen durch $h$* verschwindend klein. Die beiden Streifen dagegen nicht.\n\n**Jetzt bist du dran: Wie schnell wächst das Rechteck?**\n\nEin Rechteck hat zur Zeit $t$ in Sekunden die Seitenlängen $t+1$ und $t^2-1$ in Zentimetern, mit $t>1$.\n\n1. Bestimme die momentane Flächenänderung nach zwei Sekunden, mit Einheit.\n2. Erkläre, wofür die beiden Summanden stehen.\n3. Prüfe dein Ergebnis durch Ausmultiplizieren."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 7.5,
-    "learner": 2.3
-   }
-  },
-  {
-   "index": 89,
-   "conversation": 15,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**1. Flächenänderung bei t = 2**\n\nu = t+1, also u' = 1\nv = t²−1, also v' = 2t\n\nA'(t) = u'·v + u·v' = 1·(t²−1) + (t+1)·2t\n\nA'(2) = 1·3 + 3·4 = 3 + 12 = **15 cm²/s**\n\n**2. Bedeutung der Summanden**\n\n- u'·v = 1 cm/s · 3 cm = 3 cm²/s: Das ist der Streifen, der dazukommt, weil die Seite t+1 länger wird. Sie wächst mit 1 cm/s, und der Streifen ist so lang wie die andere Seite (3 cm).\n- u·v' = 3 cm · 4 cm/s = 12 cm²/s: Das ist der Streifen, der dazukommt, weil die Seite t²−1 länger wird. Sie wächst bei t = 2 mit 4 cm/s, und der Streifen ist 3 cm lang.\n\nDie Ecke taucht nicht auf, weil sie im Grenzwert wegfällt.\n\n**3. Probe durch Ausmultiplizieren**\n\nA(t) = (t+1)(t²−1) = t³ + t² − t − 1\n\nA'(t) = 3t² + 2t − 1\n\nA'(2) = 12 + 4 − 1 = 15 ✓\n\nBeide Wege ergeben 15 cm²/s.",
-   "coach": [
-    "**Alles richtig: 15 cm²/s, auf beiden Wegen.** ✓\n\n- Du hast $u$ und $v$ sauber getrennt und die Produktregel richtig angewendet.\n- Du hast jeden Summanden seinem Streifen zugeordnet, mit stimmigen Einheiten (cm/s · cm = cm²/s).\n- Deine Probe durch Ausmultiplizieren ist ein wirklich unabhängiger Kontrollweg.\n\nDamit ist **„Produktregel beim Ableiten anwenden“** nach meiner Einschätzung gemeistert, und das ist auch gespeichert. 🎉\n\nAls Nächstes käme **„Verknüpfungen von ganzrationalen und Exponentialfunktionen strukturieren“**: Dabei geht es darum, Summe, Produkt und Verkettung zu erkennen und die passende Regel zuzuordnen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Produktregel?"
+    "**Alles richtig, sehr sauber gelöst.** Damit ist „Produktregel beim Ableiten anwenden“ gemeistert und gespeichert.\n\n- **Rechnung:** Du hast beide Faktoren korrekt abgeleitet und bist auf $A'(2) = 15\\ \\text{cm}^2/\\text{s}$ gekommen.\n- **Deutung:** Du hast jedem Summanden den passenden Streifen samt Einheit zugeordnet. Auch deine Begründung, warum das Eckstück wegfällt, stimmt: $\\frac{\\Delta u\\,\\Delta v}{\\Delta t} \\to 0$.\n- **Probe:** Das Ausmultiplizieren bestätigt das Ergebnis auf einem unabhängigen Weg.\n\nAls Nächstes käme **„Verknüpfungen von ganzrationalen und Exponentialfunktionen strukturieren“**: Summen, Produkte und Verkettungen erkennen und die passende Ableitungsregel zuordnen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Produktregel?"
    ],
    "tools": [
     {
@@ -525,7 +552,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
-      "expectedStateVersion": 39,
+      "expectedStateVersion": 17,
       "language": "de"
      },
      "outcome": {
@@ -533,7 +560,7 @@
       "status": "SUCCESS",
       "savedGoalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
       "savedMastery": 1,
-      "stateVersion": 40,
+      "stateVersion": 18,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -542,7 +569,7 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -561,18 +588,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.3,
-    "learner": 5.1
+    "coach": 8.6,
+    "learner": 5.4
    }
   },
   {
-   "index": 90,
-   "conversation": 15,
+   "index": 19,
+   "conversation": 3,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Verknüpfungen von ganzrationalen und Exponentialfunktionen strukturieren\n\nBevor man ableitet, muss man erkennen, **wie ein Term gebaut ist**, denn davon hängt die Regel ab. Ein guter Trick: Frag dich, was du beim Einsetzen einer Zahl **als Letztes** rechnen würdest.\n\n- Ist es ein Plus oder Minus, ist es eine **Summe**.\n- Ist es ein Mal zwischen zwei Teilen mit $x$, ist es ein **Produkt**.\n- Wird das Ergebnis einer Rechnung in eine andere Funktion eingesetzt, etwa in den Exponenten, ist es eine **Verkettung**.\n\n**Probier es selbst:** Wie sind diese drei Terme gebaut?\n\n$$f(x)=x^3+e^x \\qquad g(x)=x^3\\cdot e^x \\qquad k(x)=e^{x^3}$$\n\nNenne jeweils die Art der Verknüpfung, die Teilfunktionen (bei der Verkettung die innere und die äußere) und die Regel, mit der du ableiten würdest. Ausrechnen musst du noch nichts."
+    "Dein aktives Lernziel: Verknüpfungen von ganzrationalen und Exponentialfunktionen strukturieren\n\nBevor man ableitet, muss man den Bauplan eines Terms erkennen. Dafür hilft die Frage: **Was wird als Letztes gerechnet?** Von dort arbeitest du dich nach innen.\n\n| Verknüpfung | Form | Ableitungsregel |\n|---|---|---|\n| Summe | $u(x)+v(x)$ | Summenregel: jeden Summanden einzeln ableiten |\n| Produkt | $u(x)\\cdot v(x)$ | Produktregel |\n| Verkettung | $F(u(x))$ | Kettenregel: äußere mal innere Ableitung |\n\n**Deine Aufgabe: Wo wirkt die Klammer?**\n\nEin Gerät verwendet die Terme\n\n$$H(x)=3+(2-x)\\,e^{4x+1} \\qquad J(x)=(3+2-x)\\,e^{4x+1}$$\n\n1. Zerlege beide Terme von außen nach innen in ihre Teilfunktionen. Wo steckt eine Summe, ein Produkt oder eine Verkettung?\n2. Ordne jeder Verknüpfung die passende Ableitungsregel zu. Bei der Verkettung nenne auch die innere und die äußere Funktion.\n3. Wie kannst du schon bei $x=0$ erkennen, ob eine Klammer falsch gesetzt wurde?\n\nDu musst noch nicht vollständig ableiten, es geht zuerst um die Struktur. Wenn du etwas unsicher findest, frag einfach."
    ],
    "tools": [
     {
@@ -580,7 +607,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "1341c20b-87ab-51e7-bd4a-50166c27806e",
-      "expectedStateVersion": 40,
+      "expectedStateVersion": 18,
       "language": "de"
      },
      "outcome": {
@@ -598,41 +625,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 5.9,
+    "coach": 7.6,
     "learner": 1.5
    }
   },
   {
-   "index": 91,
-   "conversation": 15,
+   "index": 20,
+   "conversation": 3,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**f(x) = x³ + eˣ**\nAls Letztes rechne ich ein Plus, also ist es eine **Summe**.\nTeilfunktionen: u(x) = x³ und v(x) = eˣ\nRegel: Summenregel, also jeden Summanden einzeln ableiten.\n\n**g(x) = x³ · eˣ**\nAls Letztes rechne ich ein Mal, und in beiden Teilen steht x, also ist es ein **Produkt**.\nTeilfunktionen: u(x) = x³ und v(x) = eˣ\nRegel: Produktregel, u'·v + u·v'.\n\n**k(x) = e^(x³)**\nZuerst rechne ich x³ und setze das Ergebnis dann in die e-Funktion ein, also ist es eine **Verkettung**.\nInnere Funktion: v(x) = x³, äußere Funktion: u(z) = e^z\nRegel: Kettenregel, äußere Ableitung mal innere Ableitung.\n\nKurze Probe mit x = 2: f(2) = 8 + e², g(2) = 8·e², k(2) = e⁸. Es kommen drei verschiedene Werte heraus, die Terme sind also wirklich unterschiedlich gebaut, obwohl überall x³ bzw. eˣ vorkommt.",
+   "learner": "**1. und 2. Struktur und Regeln**\n\n**H(x) = 3 + (2−x)·e^(4x+1)**\n- Ganz außen (zuletzt gerechnet) steht eine **Summe** aus 3 und (2−x)·e^(4x+1). Dafür gilt die Summenregel, und die 3 fällt beim Ableiten weg.\n- Der zweite Summand ist ein **Produkt** mit u(x) = 2−x und v(x) = e^(4x+1). Dafür gilt die Produktregel.\n- v ist eine **Verkettung** mit der inneren Funktion z = 4x+1 und der äußeren Funktion e^z. Dafür gilt die Kettenregel: v'(x) = 4·e^(4x+1).\n\n**J(x) = (3+2−x)·e^(4x+1)**\n- Ganz außen steht ein **Produkt** mit u(x) = 3+2−x = 5−x und v(x) = e^(4x+1). Dafür gilt die Produktregel.\n- u ist eine Summe (Summenregel).\n- v ist dieselbe Verkettung wie oben (Kettenregel).\n\nDer Unterschied ist, dass die 3 bei H nur addiert wird, bei J aber mit der e-Funktion multipliziert wird.\n\n**3. Test bei x = 0**\n\nH(0) = 3 + 2·e ≈ 8,44\nJ(0) = 5·e ≈ 13,59\n\nWenn man weiß, was das Gerät bei x = 0 anzeigen soll (z. B. Grundwert 3 plus 2e), sieht man sofort, ob die Klammer falsch sitzt. Ohne diesen Sollwert zeigt der Test nur, dass die beiden Terme nicht dasselbe sind.\n\nKurze Probe: J(x) − H(x) = 3·e^(4x+1) − 3 = 3·(e^(4x+1) − 1). Bei x = 0 ist das 3·(e−1) ≈ 5,15, und das passt zu 13,59 − 8,44. Bei x = −1/4 wäre die Differenz aber null, dort würde man den Fehler also nicht bemerken.",
    "coach": [
-    "**Alle drei sind richtig eingeordnet**, mit passenden Teilfunktionen und Regeln. Bei $k$ hast du auch innen und außen richtig herum. Deine Probe mit $x=2$ zeigt, dass es drei verschiedene Funktionen sind.\n\nBisher steckte in jedem Term nur **eine** Verknüpfung. Spannend wird es, wenn mehrere ineinander liegen.\n\n**Wo wirkt die Klammer?**\n\nEin Gerät verwendet die Terme\n\n$$H(x)=3+(2-x)\\,e^{4x+1} \\qquad J(x)=(3+2-x)\\,e^{4x+1}$$\n\n1. Erkläre, was außerhalb und was innerhalb der Multiplikation steht.\n2. Wo steckt in jedem Term eine Summe, ein Produkt oder eine Verkettung? Zerlege in die Teilfunktionen und ordne jedem Teil die passende Ableitungsregel zu.\n3. Welche Teile ändern sich mit $x$?\n4. Wie erkennst du schon bei $x=0$, ob eine Klammer falsch gesetzt wurde?"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "1341c20b-87ab-51e7-bd4a-50166c27806e",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 5.8,
-    "learner": 3.8
-   }
-  },
-  {
-   "index": 92,
-   "conversation": 15,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**1. Außerhalb und innerhalb der Multiplikation**\n\n- Bei H steht die 3 **außerhalb**. Multipliziert wird nur (2−x) mit e^(4x+1), die 3 kommt erst danach dazu.\n- Bei J steht die 3 **innerhalb** des ersten Faktors. Der ganze Ausdruck (3+2−x) = (5−x) wird mit e^(4x+1) multipliziert, also auch die 3.\n\n**2. Zerlegung**\n\n**H(x) = 3 + (2−x)·e^(4x+1)**\n- Als Letztes rechne ich plus, also ist H eine **Summe** aus 3 und p(x) = (2−x)·e^(4x+1). Regel: Summenregel, die 3 fällt beim Ableiten weg.\n- p ist ein **Produkt** mit u(x) = 2−x und v(x) = e^(4x+1). Regel: Produktregel.\n- u ist eine Differenz, sie wird gliedweise abgeleitet.\n- v ist eine **Verkettung** mit der inneren Funktion z = 4x+1 und der äußeren Funktion e^z. Regel: Kettenregel.\n\n**J(x) = (3+2−x)·e^(4x+1)**\n- Als Letztes rechne ich mal, also ist J ein **Produkt** mit u(x) = 3+2−x = 5−x und v(x) = e^(4x+1). Regel: Produktregel.\n- u ist eine Summe bzw. Differenz, sie wird gliedweise abgeleitet.\n- v ist dieselbe **Verkettung** wie oben. Regel: Kettenregel.\n\n**3. Was ändert sich mit x?**\n\nMit x ändern sich 2−x (bzw. 5−x), der Exponent 4x+1 und damit e^(4x+1), also auch das Produkt. Die Zahlen 3, 2, 4 und 1 sind fest. In H ist die 3 ein konstanter Summand, der den Graphen nur nach oben schiebt. In J wird sie mit e^(4x+1) multipliziert und wirkt sich deshalb je nach x verschieden stark aus.\n\n**4. Test bei x = 0**\n\nH(0) = 3 + 2·e ≈ 8,44\nJ(0) = 5·e ≈ 13,59\n\nDie Werte sind verschieden, also sind es nicht dieselben Funktionen. Wenn ich weiß, was das Gerät rechnen soll, z. B. „erst multiplizieren, dann 3 addieren“, muss bei x = 0 ungefähr 8,44 herauskommen. Kommt 13,59 heraus, steht die Klammer falsch.",
-   "coach": [
-    "**Alles richtig.** ✓\n\n- **Klammer:** Du hast sauber erklärt, dass die 3 bei $H$ erst nach dem Multiplizieren dazukommt, bei $J$ aber mitmultipliziert wird.\n- **Verschachtelung:** Bei $H$ hast du von außen nach innen zerlegt: erst Summe, dann Produkt, darin eine Differenz und eine Verkettung. Jeder Teil hat die passende Regel bekommen.\n- **Test bei $x=0$:** $H(0)=3+2e\\approx 8{,}44$ und $J(0)=5e\\approx 13{,}59$ stimmen beide.\n\nEine kleine Ergänzung: Ein abweichender Wert entlarvt eine falsche Klammer sicher. Ein passender Wert an nur einer Stelle würde aber noch nicht beweisen, dass der ganze Term stimmt.\n\nDamit ist **„Verknüpfungen von ganzrationalen und Exponentialfunktionen strukturieren“** nach meiner Einschätzung gemeistert und gespeichert. 🎉\n\nAls Nächstes käme **„Produkt- und Kettenregel an Beispielen überprüfen“**. Wollen wir weitermachen, oder hast du vorher noch eine Frage?"
+    "**Stark, das sitzt.** „Verknüpfungen von ganzrationalen und Exponentialfunktionen strukturieren“ ist gemeistert und gespeichert.\n\n- **Struktur:** Du hast richtig erkannt, dass $H$ außen eine Summe und $J$ außen ein Produkt ist. Die Klammer ändert also, was die letzte Rechenoperation ist.\n- **Regeln:** Summen-, Produkt- und Kettenregel sind passend zugeordnet, mit innerer Funktion $4x+1$, äußerer Funktion $e^z$ und $v'(x)=4e^{4x+1}$.\n- **Test bei null:** Deine Einschränkung ist genau richtig. Ein Wert allein entlarvt keinen Fehler, man braucht einen Sollwert. Sehr gut ist auch der Hinweis, dass beide Terme bei $x=-\\tfrac14$ zufällig übereinstimmen.\n\nAls Nächstes käme **„Produkt- und Kettenregel an Beispielen überprüfen“**: Ableitungen durch Ausmultiplizieren, alternative Wege oder numerische Näherungen kontrollieren.\n\nMachen wir damit weiter, oder hast du noch Fragen?"
    ],
    "tools": [
     {
@@ -640,7 +644,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "1341c20b-87ab-51e7-bd4a-50166c27806e",
-      "expectedStateVersion": 40,
+      "expectedStateVersion": 18,
       "language": "de"
      },
      "outcome": {
@@ -648,7 +652,7 @@
       "status": "SUCCESS",
       "savedGoalId": "1341c20b-87ab-51e7-bd4a-50166c27806e",
       "savedMastery": 1,
-      "stateVersion": 41,
+      "stateVersion": 19,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -657,7 +661,7 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -676,18 +680,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.7,
-    "learner": 8.6
+    "coach": 8.4,
+    "learner": 7.5
    }
   },
   {
-   "index": 93,
-   "conversation": 15,
+   "index": 21,
+   "conversation": 3,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald und schöne Feiertage! 🎄"
+    "Alles klar, dann machen wir hier Schluss. Du hast heute zwei Lernziele gemeistert, beide sind gespeichert: die **Produktregel** und das **Strukturieren von Verknüpfungen mit ganzrationalen und Exponentialfunktionen**.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis zum nächsten Mal!"
    ],
    "tools": [],
    "order": [
@@ -699,17 +703,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.5
+    "coach": 2.8
    }
   },
   {
-   "index": 94,
-   "conversation": 16,
+   "index": 22,
+   "conversation": 4,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Produkt- und Kettenregel an Beispielen überprüfen\n\nEs geht darum, einer Ableitungsregel nicht einfach zu glauben, sondern sie **auf einem zweiten Weg zu kontrollieren** und zu erklären, warum sie so aufgebaut ist.\n\n**Zwei Regeln auf dem Prüfstand**\n\n**1. Produktregel**\n\nÄndern sich zwei Faktoren $u$ und $v$, stammen die beiden Beiträge zur Steigung aus $(uv)' = u'v + uv'$.\n\n- Überprüfe das an $(t+2)(t-1)$ durch Ausmultiplizieren.\n- Erkläre, warum $u' \\cdot v'$ nicht passt.\n\n**2. Kettenregel**\n\nWird die Zeit in $e^t$ dreifach so schnell durchlaufen, ergibt sich $g(t) = e^{3t}$. Bei einem linearen Exponenten $kt+c$ vervielfacht die innere Steigung $k$ die äußere Ableitung.\n\n- Sage damit $g'(0)$ voraus und erkläre, woher der Faktor kommt.\n- Prüfe die Vorhersage mit einer kurzen Sekante bei $t=0$ (Taschenrechner ist sinnvoll).\n- Erkläre, was du mit dieser Kontrolle zeigen kannst und was nicht.\n\nFang gern mit Teil 1 an und schick mir deinen Rechenweg, auch wenn er noch unfertig ist. Falls du zu diesem Lernziel früher schon etwas gelöst hast, schreib kurz dazu, was. Und wenn dir eine der Regeln noch nicht klar ist, erkläre ich sie dir zuerst an einem Beispiel."
+    "**Dein aktives Lernziel: Produkt- und Kettenregel an Beispielen überprüfen**\n\nEs geht darum, einer Ableitungsregel nicht einfach zu glauben, sondern sie mit einem zweiten, unabhängigen Weg zu kontrollieren. Das hilft dir besonders bei Funktionen mit exponentieller Dämpfung, wo Faktoren und Verkettungen zusammenkommen.\n\n**Erste Aufgabe: die Produktregel auf dem Prüfstand**\n\nGegeben ist $p(t) = (t+2)(t-1)$.\n\n1. Leite $p$ mit der Produktregel ab.\n2. Kontrolliere dein Ergebnis auf einem zweiten Weg, indem du zuerst ausmultiplizierst.\n3. Jemand behauptet: „Die Ableitung eines Produkts ist einfach $u' \\cdot v'$.“ Prüfe das an diesem Beispiel. Erkläre auch in eigenen Worten, warum beim Ableiten eines Produkts **zwei** Beiträge entstehen.\n\nDanach nehmen wir uns die Kettenregel vor.\n\nSchreib einfach deine Rechnung und deine Gedanken auf, auch wenn sie noch unfertig sind. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid. Falls du zu diesem Ziel früher schon etwas gelöst hast, nenn mir kurz was, denn das sehe ich hier nicht."
    ],
    "tools": [
     {
@@ -730,7 +734,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 41,
+      "stateVersion": 19,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -739,12 +743,12 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "frontierGoalIds": [
-        "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c"
+        "499b8a0d-a5da-5cf7-8557-89e16152b752"
        ],
-       "offered": 12
+       "offered": 19
       }
      }
     },
@@ -753,7 +757,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
-      "expectedStateVersion": 41,
+      "expectedStateVersion": 19,
       "language": "de"
      },
      "outcome": {
@@ -773,17 +777,40 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 14.7
+    "coach": 14.2
    }
   },
   {
-   "index": 95,
-   "conversation": 16,
+   "index": 23,
+   "conversation": 4,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Teil 1: Produktregel** an $(t+2)(t-1)$\n\nMit $u=t+2$, $v=t-1$ und $u'=1$, $v'=1$:\n$u'v+uv' = (t-1)+(t+2) = 2t+1$\n\nZweiter Weg, ausmultiplizieren: $(t+2)(t-1)=t^2+t-2$, abgeleitet $2t+1$. Das passt.\n\n$u'\\cdot v' = 1$ passt nicht, denn die richtige Ableitung $2t+1$ ist nur bei $t=0$ gleich 1. Erklären würde ich das so: Wenn sich beide Faktoren ein bisschen ändern, ist\n$(u+\\Delta u)(v+\\Delta v)-uv = \\Delta u\\cdot v + u\\cdot\\Delta v + \\Delta u\\cdot\\Delta v$.\nTeilt man durch $h$ und lässt $h\\to 0$ gehen, werden die ersten beiden Teile zu $u'v$ und $uv'$. Der letzte Teil verschwindet, weil $\\frac{\\Delta u}{h}\\to u'$ geht, aber $\\Delta v\\to 0$. Bei $u'v'$ würde also gerade das fehlen, was die Faktoren selbst beitragen.\n\n**Teil 2: Kettenregel** für $g(t)=e^{3t}$\n\nVorhersage: $g'(t)=3e^{3t}$, also $g'(0)=3$. Die 3 kommt daher, dass der Exponent $3t$ dreimal so schnell wächst wie $t$. In einem kleinen Zeitschritt $h$ läuft $e^x$ also um $3h$ weiter.\n\nSekante mit dem Taschenrechner:\n- $h=0{,}001$: $\\frac{e^{0{,}003}-1}{0{,}001}\\approx 3{,}0045$\n- $h=0{,}0001$: $\\frac{e^{0{,}0003}-1}{0{,}0001}\\approx 3{,}00045$\n\nDie Werte nähern sich 3.\n\nDamit sehe ich, dass die Vorhersage bei $t=0$ und $k=3$ plausibel ist und z. B. $g'(0)=1$ (ohne inneren Faktor) nicht stimmen kann. Ein Beweis ist es aber nicht: Ich habe nur endlich kleine $h$ an einer Stelle und für eine Funktion ausprobiert.",
+   "learner": "**1. Produktregel:**\nu = t+2, v = t−1, also u' = 1 und v' = 1.\np'(t) = u'·v + u·v' = 1·(t−1) + (t+2)·1 = 2t+1\n\n**2. Kontrolle durch Ausmultiplizieren:**\np(t) = t² − t + 2t − 2 = t² + t − 2\np'(t) = 2t+1. Das stimmt mit Weg 1 überein.\n\n**3. Die Behauptung u'·v':**\nDas wäre hier 1·1 = 1, richtig ist aber 2t+1. Schon bei t = 1 kommt 1 statt 3 raus, die Behauptung ist also falsch.\n\n**Warum zwei Beiträge:** Ich stelle mir p als Fläche eines Rechtecks mit den Seiten u und v vor (für t > 1, damit beide Seiten positiv sind). Wenn t ein kleines Stück h wächst, werden beide Seiten länger. Dann kommt ein Streifen Δu·v dazu, weil sich u ändert, und ein Streifen u·Δv, weil sich v ändert. Die kleine Ecke Δu·Δv ist hier h². Teilt man durch h, bleibt davon nur h übrig, und das geht gegen 0. u'·v' würde also gerade die Ecke beschreiben und die beiden großen Streifen vergessen.",
    "coach": [
-    "Beides stimmt und ist gut begründet. **Nach meiner Einschätzung beherrschst du „Produkt- und Kettenregel an Beispielen überprüfen“, und das ist jetzt gespeichert.**\n\n- **Produktregel:** Dein Ausmultiplizieren ist eine echte zweite Rechnung und bestätigt $2t+1$. Besonders stark ist die Erklärung mit $\\Delta u \\cdot \\Delta v$: Sie zeigt, woher die beiden Beiträge kommen und warum der gemischte Rest im Grenzwert wegfällt.\n- **Gegenbeispiel:** $u'v'=1$ stimmt nur bei $t=0$ mit $2t+1$ überein. Als allgemeine Regel ist es damit widerlegt.\n- **Kettenregel:** Den Faktor 3 hast du richtig aus dem schnelleren Exponenten erklärt, und deine Sekantenwerte passen. Auch die Grenze der Kontrolle hast du richtig gezogen: Sie stützt die Vorhersage an einer Stelle, beweist aber die Regel nicht.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach folgt „Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden“.\n\nIst es okay, wenn wir mit den Karten weitermachen, oder möchtest du vorher noch Fragen stellen?"
+    "Das sitzt, alle drei Teile sind richtig. Zwei unabhängige Wege liefern $2t+1$, und $t=1$ genügt als Gegenbeispiel gegen $u'\\cdot v'$.\n\nDein Rechteckbild erklärt die Regelstruktur sehr gut: Die beiden Streifen sind die beiden Beiträge, und die Ecke verschwindet im Grenzwert. Genauer gesagt steckt $u'\\cdot v'$ in der Ecke, denn hier ist $\\Delta u\\cdot\\Delta v = u'v'\\cdot h^2$. Nach dem Teilen durch $h$ bleibt also noch ein Faktor $h$ übrig.\n\n**Zweite Aufgabe: die Kettenregel**\n\nBei $e^t$ wird die Zeit nun dreimal so schnell durchlaufen: $g(t)=e^{3t}$.\n\n1. **Vorhersage:** Bestimme $g'(t)$ und $g'(0)$ mit der Kettenregel. Erkläre, woher der zusätzliche Faktor kommt und was er mit dem „dreimal so schnell“ zu tun hat.\n2. **Kontrolle:** Prüfe $g'(0)$ mit einer Sekante über ein kurzes Intervall um $0$. Rechne dafür die Funktionswerte mit dem Taschenrechner aus, ohne die Ableitungsregel zu benutzen.\n3. **Reichweite:** Was zeigt dir diese Kontrolle, und was zeigt sie nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorhersage:**\nÄußere Funktion e^x, innere Funktion x = 3t.\ng'(t) = e^(3t) · 3 = 3e^(3t), also g'(0) = 3.\n\nDie 3 ist die innere Ableitung. Wenn t um h wächst, wächst der Exponent um 3h. g macht also in der Zeit h das durch, wofür e^t die Zeit 3h braucht. Es gilt g(t) = f(3t) mit f(t) = e^t, deshalb ist der Graph in t-Richtung auf ein Drittel gestaucht und an entsprechenden Stellen dreimal so steil.\n\n**2. Kontrolle mit der Sekante über [−0,001; 0,001]:**\ng(0,001) = e^(0,003) ≈ 1,0030045\ng(−0,001) = e^(−0,003) ≈ 0,9970045\nSteigung: (1,0030045 − 0,9970045) / 0,002 = 0,0060000 / 0,002 ≈ 3,000\n\nDas passt zu g'(0) = 3.\n\n**3. Reichweite:**\nDie Kontrolle zeigt, dass der Wert 3 an der Stelle t = 0 plausibel ist. Ohne den Faktor 3 hätte ich g'(0) = 1 bekommen, und das passt klar nicht.\n\nSie ist aber kein Beweis: Die Sekantensteigung ist nur eine Näherung für ein festes, kleines Intervall und kein Grenzwert. Außerdem habe ich nur eine Stelle geprüft. Über g'(t) an anderen Stellen oder über die Kettenregel bei anderen Funktionen sagt das nichts Sicheres. Auch eine falsche Formel wie 3e^t hätte bei t = 0 den Wert 3. Um die auszuschließen, müsste ich noch eine zweite Stelle prüfen, z. B. t = 1.",
+   "coach": [
+    "Stark, auch die Kettenregel stimmt: $g'(t)=3e^{3t}$, und deine Sekante (≈ 3,000) bestätigt $g'(0)=3$ unabhängig von der Regel.\n\nBesonders gut ist dein Hinweis zur Reichweite: $3e^t$ hätte bei $t=0$ denselben Wert, erst eine zweite Stelle wie $t=1$ kann die beiden Formeln unterscheiden. Damit hast du gesehen, was eine Punktkontrolle übersehen kann.\n\n**„Produkt- und Kettenregel an Beispielen überprüfen“ beherrschst du nach meiner Einschätzung, und das ist gespeichert.** ✅\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig (Analysis-Kernregeln). Danach folgt das Thema **„Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden“**.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
    ],
    "tools": [
     {
@@ -791,7 +818,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
-      "expectedStateVersion": 41,
+      "expectedStateVersion": 19,
       "language": "de"
      },
      "outcome": {
@@ -799,14 +826,14 @@
       "status": "SUCCESS",
       "savedGoalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
       "savedMastery": 1,
-      "stateVersion": 42,
+      "stateVersion": 20,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 2,
+        "dueCards": 1,
         "practice": true,
         "check": true
        },
@@ -827,18 +854,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.1,
-    "learner": 8.3
+    "coach": 8.5,
+    "learner": 6.1
    }
   },
   {
-   "index": 96,
-   "conversation": 16,
+   "index": 25,
+   "conversation": 4,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "**2 Lernkarten** aus dieser Einheit sind fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit dem nächsten Thema los."
    ],
    "tools": [
     {
@@ -846,15 +873,15 @@
      "name": "start_skillpilot_memory_practice",
      "input": {
       "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
-      "practiceScopeId": "math-q1",
-      "expectedStateVersion": 42,
+      "practiceScopeId": "ac2f1319-e92b-5643-8797-257bd38b1c78",
+      "expectedStateVersion": 20,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "ready",
-      "stateVersion": 42,
-      "dueCards": 2
+      "stateVersion": 20,
+      "dueCards": 1
      }
     }
    ],
@@ -863,8 +890,8 @@
     "coach"
    ],
    "cardPractice": {
-    "cardsRated": 2,
-    "storedRatings": 2,
+    "cardsRated": 1,
+    "storedRatings": 1,
     "rating": "known",
     "ratedBy": "test-program",
     "activeGoalIdBefore": "d0a9e407-e654-5940-958f-6f608bf3d654",
@@ -876,18 +903,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 3.4,
-    "learner": 1.8
+    "coach": 4,
+    "learner": 1.9
    }
   },
   {
-   "index": 97,
-   "conversation": 16,
+   "index": 26,
+   "conversation": 4,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden\n\nJetzt geht es nicht mehr darum, die Regeln zu prüfen. Du benutzt sie, um zu untersuchen, **wie sich eine Größe verändert** und wann sie am größten ist.\n\n**Die abfließende Menge zählen**\n\n**1. Der Tank**\n\nEin Tank enthält nach $t$ Minuten noch $R(t) = 8e^{-t/4}$ Liter. Ein angeschlossener Zähler soll die pro Minute abfließende Menge als **positive** Rate anzeigen.\n\n- Bestimme, was der Zähler anzeigt.\n- Bestimme den gesamten Verlust in den ersten vier Minuten.\n\n**2. Der zweite Sensor**\n\nEr sendet das Signal $S(t) = 3 + (t+4)\\,e^{-t/5}$ für $0 \\le t \\le 4$.\n\n- Wann erreicht das Signal seinen höchsten Wert?\n- Begründe, warum der größte Messwert des Zählers aus Teil 1 zu einer anderen Zeit auftritt.\n\nSchick mir deine Rechnung mit kurzen Begründungen und Einheiten, wo sie bekannt sind. Du kannst auch mit Teil 1 anfangen. Wenn du vorher ein durchgerechnetes Beispiel möchtest, sag einfach Bescheid."
+    "**Dein aktives Lernziel: Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden**\n\nJetzt benutzt du die Regeln, die du gerade überprüft hast, um Funktionen zu untersuchen. Typische Fragen sind: Wie schnell ändert sich etwas, und wann ist ein Wert am größten?\n\n**Aufgabe: Die abfließende Menge zählen**\n\n**Teil A: der Tank**\nEin Tank enthält nach $t$ Minuten noch $R(t)=8e^{-t/4}$ Liter. Ein angeschlossener Zähler zeigt die pro Minute abfließende Menge als **positive** Rate an.\n\n1. Was zeigt der Zähler zum Zeitpunkt $t$ an?\n2. Wie viel Wasser fließt in den ersten vier Minuten insgesamt ab?\n\n**Teil B: ein zweiter Sensor**\nEr sendet für $0\\le t\\le 4$ das Signal $S(t)=3+(t+4)\\,e^{-t/5}$.\n\n3. Wann erreicht das Signal seinen höchsten Wert? Begründe, warum es dort wirklich ein Maximum ist.\n4. Wann ist die Anzeige des Zählers aus Teil A am größten? Erkläre, warum das zu einer anderen Zeit passiert als beim Signal $S$.\n\nDu kannst auch zuerst nur Teil A schicken. Wenn du vorher ein durchgerechnetes Beispiel möchtest, sag Bescheid."
    ],
    "tools": [
     {
@@ -898,7 +925,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 44,
+      "stateVersion": 21,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -910,9 +937,9 @@
         "check": true
        },
        "frontierGoalIds": [
-        "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c"
+        "499b8a0d-a5da-5cf7-8557-89e16152b752"
        ],
-       "offered": 12
+       "offered": 19
       }
      }
     },
@@ -921,7 +948,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
-      "expectedStateVersion": 44,
+      "expectedStateVersion": 21,
       "language": "de"
      },
      "outcome": {
@@ -940,18 +967,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.3,
+    "coach": 9.9,
     "learner": 1.7
    }
   },
   {
-   "index": 98,
-   "conversation": 16,
+   "index": 27,
+   "conversation": 4,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Teil 1: Tank**, $R(t)=8e^{-t/4}$\n\nMit der Kettenregel ist die innere Ableitung $-\\frac14$, also $R'(t)=-2e^{-t/4}$. $R'$ ist negativ, weil die Menge im Tank abnimmt. Der Zähler soll eine positive Rate zeigen:\n$$Z(t)=-R'(t)=2e^{-t/4}\\ \\text{L/min}$$\n\nVerlust in den ersten vier Minuten:\n$R(0)-R(4)=8-8e^{-1}\\approx 5{,}06$ L\n\nKurze Kontrolle: Die Rate fällt von 2 L/min auf etwa 0,74 L/min. In 4 Minuten muss der Verlust also zwischen ca. 2,9 L und 8 L liegen, das passt.\n\n**Teil 2: Sensor**, $S(t)=3+(t+4)e^{-t/5}$ auf $[0;4]$\n\nMit Produkt- und Kettenregel:\n$S'(t)=1\\cdot e^{-t/5}+(t+4)\\cdot\\left(-\\frac15\\right)e^{-t/5}=\\frac{1-t}{5}\\,e^{-t/5}$\n\nDer e-Term ist immer positiv, also ist $S'(t)=0$ nur bei $t=1$. Davor ist $S'>0$, danach $S'<0$, also liegt dort ein Maximum.\n$S(1)=3+5e^{-0{,}2}\\approx 7{,}09$\nRandwerte: $S(0)=7$ und $S(4)=3+8e^{-0{,}8}\\approx 6{,}59$.\n\nDas Signal ist also bei $t=1$ Minute am höchsten (ca. 7,09, Einheit nicht angegeben).\n\n**Vergleich mit dem Zähler:** $Z'(t)=-\\frac12 e^{-t/4}<0$, die Rate fällt also die ganze Zeit. Ihr größter Wert liegt deshalb am Rand bei $t=0$ mit 2 L/min und nicht bei $t=1$. Beim Sensor wächst anfangs der Faktor $t+4$ relativ schneller, als der e-Faktor abnimmt: $\\frac{1}{t+4}>\\frac15$ für $t<1$. Beim Zähler gibt es keinen wachsenden Faktor.",
+   "learner": "**Teil A: der Tank**\n\n**1. Anzeige des Zählers:**\nÄußere Ableitung e^x, innere Ableitung von −t/4 ist −1/4.\nR'(t) = 8 · e^(−t/4) · (−1/4) = −2e^(−t/4)\nR' ist negativ, weil die Menge im Tank abnimmt. Der Zähler zeigt die positive Rate\n**z(t) = −R'(t) = 2e^(−t/4)** (in Liter pro Minute).\n\n**2. Abgeflossen in den ersten vier Minuten:**\nDas ist einfach der Unterschied im Tankinhalt:\nR(0) − R(4) = 8 − 8e^(−1) ≈ 8 − 2,943 = **5,057 Liter**\nKurze Probe: Die Rate fällt von 2 auf etwa 0,74 L/min, also muss die Menge zwischen 4 · 0,74 ≈ 2,9 und 4 · 2 = 8 Litern liegen. Das passt.\n\n**Teil B: der Sensor**\n\n**3. Maximum von S:**\nProduktregel mit u = t+4 und v = e^(−t/5), also u' = 1 und v' = −1/5 · e^(−t/5) (Kettenregel). Die 3 fällt weg.\nS'(t) = e^(−t/5) − (t+4)/5 · e^(−t/5) = e^(−t/5) · (1−t)/5\n\ne^(−t/5) ist immer positiv, also ist S'(t) = 0 nur bei t = 1.\nFür t < 1 ist S' > 0 und für t > 1 ist S' < 0. S steigt also erst und fällt dann, deshalb liegt bei **t = 1** ein Maximum. Weil es der einzige Vorzeichenwechsel ist, ist es das höchste auf ganz [0; 4].\nWerte zur Kontrolle: S(0) = 7, S(1) = 3 + 5e^(−0,2) ≈ 7,094, S(4) = 3 + 8e^(−0,8) ≈ 6,595.\n\n**4. Größte Anzeige des Zählers:**\nz'(t) = 2 · (−1/4) · e^(−t/4) = −1/2 · e^(−t/4) < 0\nDie Rate fällt also die ganze Zeit, und am größten ist sie am Anfang, bei **t = 0** mit 2 L/min. Das ist ein Randmaximum, dort ist z' nicht null.\n\n**Warum eine andere Zeit:** Beim Zähler gibt es nur den abklingenden Faktor, also geht es von Anfang an nur bergab. Bei S wird ein wachsender Faktor (t+4) mit einem fallenden e^(−t/5) multipliziert. In der Produktregel sind das die zwei Beiträge: +e^(−t/5) durch das Wachsen von t+4 und −(t+4)/5 · e^(−t/5) durch die Dämpfung. Bis t = 1 überwiegt das Wachsen, danach die Dämpfung.",
    "coach": [
-    "Alles richtig, auch die Rechnungen.\n\n- **Tank:** Du hast die Rate (in L/min) sauber vom Gesamtverlust (in L) getrennt, und deine Abschätzung ist eine gute Kontrolle.\n- **Sensor:** Beide Produktbeiträge, der innere Faktor $-\\frac15$, der Vorzeichenwechsel und die Randwerte stimmen. Die Konstante 3 fällt beim Ableiten weg, verschiebt aber die Funktionswerte.\n- **Vergleich:** Dein Argument mit den relativen Änderungen erklärt gut, warum der Sensor erst noch steigt, während die Zählerrate von Anfang an fällt.\n\nFür das Lernziel fehlen noch zwei Dinge: der **Rückweg** von einem bekannten Hochpunkt zum Parameter und eine Exponentialfunktion, bei der auch **im Exponenten und außen eine Konstante** steht.\n\n**a) Parameter gesucht**\n\nEin Signal wird durch $Q(t) = (2t+1)\\,e^{kt}$ mit $t \\ge 0$ beschrieben. Es soll seinen Hochpunkt genau bei $t = 2$ haben. Bestimme $k$ und zeige, dass dort wirklich ein Maximum liegt.\n\n**b) Abkühlung**\n\nDie Temperatur eines Getränks (in °C, $t$ in Minuten, $t \\ge 0$) ist $T(t) = 20 + 60\\,e^{-0{,}1t+0{,}5}$.\n\n- Berechne $T'(5)$ und deute den Wert.\n- Kann $T$ irgendwo im Inneren des Zeitbereichs einen Hoch- oder Tiefpunkt haben? Begründe.\n- Was bedeutet die 20 für die Temperatur, und warum taucht sie in $T'$ nicht auf?"
+    "Alles richtig, und sauber begründet. 👏\n\n- **Tank:** Du hast das Vorzeichen richtig umgedreht und die Rate (L/min) klar von der Gesamtmenge (L) getrennt.\n- **Sensor:** Produkt- und Kettenregel stimmen, und der Vorzeichenwechsel bei $t=1$ belegt das Maximum.\n- **Vergleich:** Du hast erkannt, dass der Zähler sein Maximum am **Rand** hat, wo die Ableitung nicht null ist, und erklärt, wie die zwei Beiträge bei $S$ gegeneinander arbeiten.\n\nZwei Dinge fehlen noch: die allgemeinere Form $a\\cdot e^{kx+c}+b$ und der umgekehrte Weg, bei dem du einen Parameter suchst.\n\n**Aufgabe 1**\nUntersuche $f(x)=-5\\,e^{0{,}5x-1}+12$.\n- Bilde $f'(x)$.\n- Wo steigt oder fällt der Graph?\n- Kann $f$ einen Hochpunkt haben? Ließe sich das ändern, indem man statt $12$ eine andere Zahl wählt? Begründe.\n\n**Aufgabe 2**\nGegeben ist $g(x)=(2x-3)\\,e^{kx}$ mit $k\\neq 0$. Bestimme $k$ so, dass $g$ bei $x=4$ einen Hochpunkt hat, und weise nach, dass es wirklich einer ist."
    ],
    "tools": [],
    "order": [
@@ -963,18 +990,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.7,
-    "learner": 7
+    "coach": 9.4,
+    "learner": 9.4
    }
   },
   {
-   "index": 99,
-   "conversation": 16,
+   "index": 28,
+   "conversation": 4,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a) Parameter gesucht**, $Q(t)=(2t+1)e^{kt}$\n\nMit Produkt- und Kettenregel:\n$Q'(t)=2e^{kt}+(2t+1)\\cdot k\\,e^{kt}=e^{kt}\\,(2+k(2t+1))$\n\nBei $t=2$ muss $Q'(2)=0$ sein. Da $e^{2k}>0$ ist, folgt $2+5k=0$, also $k=-\\frac25$.\n\nNachweis des Maximums: $Q'(t)=e^{-0{,}4t}\\,(1{,}6-0{,}8t)$. Für $t<2$ ist das positiv, für $t>2$ negativ. Das Vorzeichen wechselt von $+$ nach $-$, also liegt bei $t=2$ ein Hochpunkt, mit $Q(2)=5e^{-0{,}8}\\approx 2{,}25$.\n\n**b) Abkühlung**, $T(t)=20+60e^{-0{,}1t+0{,}5}$\n\nDie innere Ableitung ist $-0{,}1$ (die $0{,}5$ fällt dabei weg):\n$T'(t)=-6e^{-0{,}1t+0{,}5}$\n$T'(5)=-6e^{0}=-6$ °C pro Minute\n\nNach 5 Minuten sinkt die Temperatur also momentan mit 6 °C pro Minute. Zu diesem Zeitpunkt ist $T(5)=80$ °C.\n\nExtrempunkte im Inneren: Nein. Die e-Funktion ist immer positiv, also ist $T'(t)<0$ für alle $t$. $T'$ wird nie null, und $T$ fällt durchgehend. Der größte Wert liegt am Rand bei $t=0$.\n\nDie 20 ist der Wert, dem sich die Temperatur für große $t$ nähert, ohne ihn zu erreichen, vermutlich die Raumtemperatur. In $T'$ taucht sie nicht auf, weil eine Konstante sich nicht ändert: Sie verschiebt nur den Graphen nach oben, die Steigung bleibt gleich.\n\nMir ist noch aufgefallen: $T(0)=20+60e^{0{,}5}\\approx 118{,}9$ °C. Für ein Getränk ist das unrealistisch, da passt das Modell am Anfang wohl nicht.",
+   "learner": "**Aufgabe 1:** f(x) = −5·e^(0,5x−1) + 12\n\n**Ableitung:** Die innere Ableitung von 0,5x−1 ist 0,5, und die 12 fällt weg.\nf'(x) = −5 · 0,5 · e^(0,5x−1) = **−2,5·e^(0,5x−1)**\n\n**Steigen oder Fallen:** e^(…) ist immer positiv, mit −2,5 davor ist f'(x) also für alle x negativ. Der Graph **fällt überall**.\n\n**Hochpunkt:** Es gibt keinen, denn dafür müsste f' = 0 sein und von + nach − wechseln. Eine andere Zahl statt 12 ändert daran nichts. Sie verschiebt den Graphen nur nach oben oder unten, und f' bleibt genau gleich.\n\n**Aufgabe 2:** g(x) = (2x−3)·e^(kx)\n\nProduktregel mit u = 2x−3, u' = 2, v = e^(kx), v' = k·e^(kx):\ng'(x) = 2·e^(kx) + (2x−3)·k·e^(kx) = e^(kx)·(2 + k(2x−3))\n\nBei x = 4 muss g'(4) = 0 sein. Da e^(4k) nie null ist:\n2 + 5k = 0, also **k = −0,4**\n\n**Nachweis:** Mit k = −0,4 ist\ng'(x) = e^(−0,4x)·(2 − 0,8x + 1,2) = e^(−0,4x)·(3,2 − 0,8x) = 0,8·(4−x)·e^(−0,4x)\n\nFür x < 4 ist g' > 0, für x > 4 ist g' < 0. Der Vorzeichenwechsel geht von + nach −, also liegt bei x = 4 wirklich ein **Hochpunkt**: H(4 | 5·e^(−1,6)) ≈ H(4 | 1,01).\n\nKurze Probe: g(3) = 3·e^(−1,2) ≈ 0,90 und g(5) = 7·e^(−2) ≈ 0,95, beide liegen unter 1,01.",
    "coach": [
-    "Alles stimmt. **Nach meiner Einschätzung beherrschst du „Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden“, und das ist jetzt gespeichert.**\n\n- **Parameter:** Du hast $Q'(2)=0$ richtig nach $k$ aufgelöst und das Maximum über den Vorzeichenwechsel nachgewiesen. Die Bedingung $Q'(2)=0$ allein hätte dafür nicht gereicht.\n- **Abkühlung:** Ableitung, Deutung mit Einheit und die Begründung, warum es keinen inneren Extrempunkt gibt, sind korrekt. Auch die Rolle der 20 hast du richtig erklärt.\n- **Modellkritik:** Gut gesehen. Knapp 119 °C läge für ein wässriges Getränk unter normalem Druck über dem Siedepunkt. Das Modell taugt für den Anfang also nicht.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen“.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du vorher noch Fragen stellen?"
+    "Beide Aufgaben sind vollständig richtig. 🎉\n\n- **Aufgabe 1:** Du hast aus dem immer positiven $e$-Term geschlossen, dass $f$ überall fällt, und erkannt, dass eine Verschiebung an $f'$ nichts ändert.\n- **Aufgabe 2:** Mit $k=-0{,}4$ hast du nicht nur die notwendige Bedingung $g'(4)=0$ gelöst, sondern auch den Vorzeichenwechsel nachgewiesen. Das ist der entscheidende Schritt.\n\n**„Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden“ beherrschst du nach meiner Einschätzung, und das ist gespeichert.** ✅\n\nAls Nächstes folgt **„Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden“**. Das knüpft direkt daran an: Wann reicht $f'(x_0)=0$ wirklich aus, und wann nicht?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
    ],
    "tools": [
     {
@@ -982,7 +1009,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
-      "expectedStateVersion": 44,
+      "expectedStateVersion": 21,
       "language": "de"
      },
      "outcome": {
@@ -990,7 +1017,74 @@
       "status": "SUCCESS",
       "savedGoalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
       "savedMastery": 1,
-      "stateVersion": 45,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Teil A: Charge zusammenführen\n\n**Prüfung der Zettel**\n- West: 61 + 63 + 68 = 192, und 192 : 3 = 64 ml. Stimmt.\n- Ost: 68 + 74 + 77 + 73 + 76 + 76 = 444, und 444 : 6 = 74 ml. Stimmt.\n- Füllung 3 steht auf beiden Zetteln, beide Male mit 68 ml. Die Werte widersprechen sich also nicht, sie darf aber nur einmal zählen.\n\n**Urteil zum Vorschlag 69 ml:** Er ist falsch. (64 + 74) : 2 behandelt beide Zettel als gleich groß, obwohl West 3 und Ost 6 Werte hat. Außerdem steckt Füllung 3 doppelt drin.\n\n**Protokollzeile:** Füllungen 1 bis 8 (61, 63, 68, 74, 77, 73, 76, 76 ml): Anzahl 8, Summe 192 + 444 − 68 = **568 ml**, Mittelwert 568 : 8 = **71 ml**.\n\n**Neuer Auftrag:** „Team West misst die Füllungen 1 bis 4, Team Ost die Füllungen 5 bis 8. Auf jedem Zettel stehen Charge, Team, jede Füllungsnummer mit Messwert in ml, Anzahl, Summe und Mittelwert. Danach tauscht ihr die Zettel, rechnet Summe und Mittelwert des anderen Teams nach und messt eine seiner Füllungen zur Kontrolle nach. Der Kontrollwert wird als solcher markiert und nicht mitgezählt. Gemeinsam prüft ihr, dass jede Nummer von 1 bis 8 genau einmal vorkommt, und bildet den Mittelwert aus der Gesamtsumme geteilt durch 8.“\n\n## Teil B: Vergleichslauf\n\n- Links (67, 70, 70, 73): Mittelwert 280 : 4 = 70 ml. Varianz (9 + 0 + 0 + 9) : 4 = **4,5 ml²**, Standardabweichung **≈ 2,12 ml**.\n- Rechts (67, 67, 73, 73): Mittelwert 280 : 4 = 70 ml. Varianz (9 + 9 + 9 + 9) : 4 = **9 ml²**, Standardabweichung **3 ml**.\n\nDas Urteil stimmt nicht. Mittelwert und Randwerte sind gleich, aber bei Links liegen zwei von vier Werten genau bei 70 ml, bei Rechts liegen alle 3 ml daneben. Links dosiert also gleichmäßiger.\n\nDie Standardabweichung ist leichter lesbar, weil sie dieselbe Einheit (ml) wie die Füllmengen hat.\n\n## Teil C: Zusätzlicher Lauf\n\n- Links (67, 70, 70, 73, 85): Mittelwert 365 : 5 = 73 ml. Varianz (36 + 9 + 9 + 0 + 144) : 5 = **39,6 ml²**, s ≈ 6,29 ml.\n- Rechts (67, 67, 73, 73, 70): Mittelwert 350 : 5 = 70 ml. Varianz (9 + 9 + 9 + 9 + 0) : 5 = **7,2 ml²**, s ≈ 2,68 ml.\n\nDie Rangfolge gilt **nicht** mehr: Jetzt dosiert Rechts gleichmäßiger.\n\n**Abweichungen von 70 aus:** Für Links ergäbe das (9 + 0 + 0 + 9 + 225) : 5 = 48,6 ml². Das ist nicht die Varianz, denn der Mittelwert von Links ist jetzt 73 ml. Der Wert 48,6 = 39,6 + 3² vermischt die Streuung mit der Verschiebung der Lage.\n\n**Auffälliger Wert:** Die 85 ml bleiben in der Auswertung, denn der Lauf ist gültig und unter denselben Bedingungen entstanden.\n\n**Fürs Protokoll:** „Der gültige Wert 85 ml erhöht die Varianz von Links stark und kehrt die Rangfolge um. Vorher war Links gleichmäßiger (4,5 gegen 9 ml²), mit den vollständigen Reihen ist es Rechts (7,2 gegen 39,6 ml²).“\n\n## Teil D: Freigabezettel\n\n**Mangel:** „Besser“ nennt kein Kriterium. Es bleibt offen, ob die Lage zum Sollwert oder die Gleichmäßigkeit gemeint ist, und Zahlen mit Einheiten fehlen.\n\n**Entwurf:**\n> Sollwert 74 ml, je 5 Füllungen pro Kopf.\n> Kriterium 1, Nähe zum Sollwert: Links liegt näher am Sollwert (Mittelwert 73 ml, 1 ml darunter) als Rechts (70 ml, 4 ml darunter).\n> Kriterium 2, Gleichmäßigkeit: Rechts streut weniger (s ≈ 2,68 ml) als Links (s ≈ 6,29 ml).\n> Die Leitung muss festlegen, welches Kriterium Vorrang hat. Für die Prüfung jeder einzelnen Füllung fehlt die zulässige Abweichung (Toleranz) vom Sollwert. Ohne sie wird keine Freigabe erteilt.\n\n**Gegenlesen:** „Links liegt näher am Sollwert“ könnte man so verstehen, dass jede Füllung von Links nahe an 74 ml liegt. Tatsächlich reichen die Werte von 67 bis 85 ml, also von 7 ml darunter bis 11 ml darüber.\n\n**Geänderte Stelle:**\n> Kriterium 1: **Im Mittel** liegt Links näher am Sollwert (1 ml gegen 4 ml darunter). Das gilt nicht für jede einzelne Füllung: Links weicht bis zu 11 ml vom Sollwert ab, Rechts bis zu 7 ml.\n\n## Teil E: Tabelle\n\n**Fassung Eins:** A2 und B2 werden unabhängig gezogen und addiert. Es gibt 9 gleich wahrscheinliche Fälle:\n\n| Summe in ml | 70 | 71 | 72 | 73 | 74 |\n|---|---|---|---|---|---|\n| Wahrscheinlichkeit | 1/9 | 2/9 | 3/9 | 2/9 | 1/9 |\n\nMittelwert 72 ml, Varianz (4 + 2 + 0 + 2 + 4) : 9 = 4/3 ≈ **1,33 ml²**.\n\n**Fassung Zwei:** B2 kopiert A2, es wird also nur einmal gezogen und verdoppelt. Möglich sind 70, 72 und 74 ml mit je 1/3. Mittelwert 72 ml, Varianz (4 + 0 + 4) : 3 = 8/3 ≈ **2,67 ml²**.\n\n**Zuordnung:** Die Auswertung (2,65 ml²) spricht klar für **Fassung Zwei**.\n\n**Aussage aus dem Team:** Sie ist falsch. Beide Fassungen haben den Mittelwert 72 ml, er kann sie also nicht unterscheiden. Der Kopf hat zwei unabhängige Portionen, richtig wäre Fassung Eins. Gelaufen ist demnach vermutlich die falsche Fassung.\n\n**Nur fünf Füllungen:** Bei so wenigen Werten schwankt die Varianz zufällig sehr stark. Auch Fassung Eins könnte dann eine große und Fassung Zwei eine kleine Varianz liefern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** „Zwei Dosierköpfe im Prüfstand“ ist damit gemeistert und gespeichert. Starke Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Charge | 3/3 | Die doppelte Füllung 3 erkannt, beide Mittelwerte nachgerechnet, 568 ml und 71 ml richtig, Auftrag mit ausführbarer Gegenprüfung |\n| **B** Vergleichslauf | 3/3 | Varianzen und Standardabweichungen mit Einheiten, Urteil der Schichtleitung widerlegt |\n| **C** Zusätzlicher Lauf | 3/3 | Neue Mittelwerte verwendet, Umkehr der Rangfolge belegt, Fehler der Rechnung um 70 ml erklärt |\n| **D** Freigabezettel | 3/3 | Beide Kriterien getrennt, fehlende Toleranz genannt, eigene Stelle sinnvoll geschärft |\n| **E** Tabelle | 3/3 | Beide Fassungen erklärt und berechnet, richtig zugeordnet, Trugschluss mit dem Mittelwert erkannt |\n\n**Zwei Ergänzungen aus der Lösung, ohne Punktabzug:**\n\n- **Zu D:** „Nähe zum Sollwert“ lässt sich auch je Füllung mitteln. Dann liegt **Rechts** vorn, mit durchschnittlich 4 ml Abstand gegenüber 5,4 ml bei Links. Dein „im Mittel“ meint den Abstand des Mittelwerts. Auf einem Freigabezettel wäre „Der Mittelwert von Links liegt näher am Sollwert“ deshalb eindeutiger.\n- **Zu E:** Ein konkretes Beispiel stützt dein Argument zu den fünf Füllungen. Auch Fassung Eins kann 70, 71, 72, 74, 74 ml liefern, mit der Varianz 2,56 ml². Das sähe dann nach Fassung Zwei aus.\n\nAls Nächstes ist in diesem Abschnitt **1 Lernkarte** zur Wiederholung fällig. Danach käme das Thema **„Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen“**.\n\nWollen wir so weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5a3fcb19-74e7-5687-bc55-722e6d6869a8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a3fcb19-74e7-5687-bc55-722e6d6869a8",
+      "expectedStateVersion": 56,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a3fcb19-74e7-5687-bc55-722e6d6869a8",
+      "savedMastery": 1,
+      "stateVersion": 57,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -1010,6 +1104,7 @@
    ],
    "order": [
     "tool",
+    "tool",
     "coach"
    ],
    "state": {
@@ -1018,38 +1113,76 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.5,
-    "learner": 7.7
+    "coach": 17.8,
+    "learner": 24.5
    }
   },
   {
    "index": 100,
-   "conversation": 16,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "weiter",
+   "conversation": 12,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+    "Bei dieser Lerneinheit ist gerade **1 Lernkarte fällig**. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist. Dann geht es mit deinem aktiven Lernziel weiter."
    ],
    "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2919b3f3-aca2-5add-beeb-de1b9e0eafd8"
+       ],
+       "offered": 13
+      }
+     }
+    },
     {
      "source": "skillpilot",
      "name": "start_skillpilot_memory_practice",
      "input": {
       "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
-      "practiceScopeId": "math-q1",
-      "expectedStateVersion": 45,
+      "practiceScopeId": "ac2f1319-e92b-5643-8797-257bd38b1c78",
+      "expectedStateVersion": 57,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "ready",
-      "stateVersion": 45,
+      "stateVersion": 57,
       "dueCards": 1
      }
     }
    ],
    "order": [
+    "tool",
+    "tool",
     "tool",
     "coach"
    ],
@@ -1067,18 +1200,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 3.1,
-    "learner": 1.5
+    "coach": 8.2
    }
   },
   {
    "index": 101,
-   "conversation": 16,
+   "conversation": 12,
    "step": "walk",
    "preparedStart": false,
-   "learner": "weiter",
+   "learner": "Ich bin fertig, die eine Lernkarte habe ich geübt und bewertet. Weiter geht's mit dem aktiven Lernziel.",
    "coach": [
-    "Dein aktives Lernziel: Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen\n\nJetzt untersuchst du den **ganzen Verlauf** einer Funktion. Wir beginnen mit einer **Verkettung**, bei der eine quadratische Funktion im Exponenten steht.\n\n**Wo ändert sich die Ladeleistung am schnellsten?**\n\nBeim kabellosen Laden bezeichnet $x$ auf der waagerechten Achse den seitlichen Versatz zweier Spulen in Millimetern, positiv nach rechts. Liegen die Spulen genau übereinander, ist der Versatz null. Im idealisierten Modell beträgt die übertragene Leistung in Watt\n\n$$E(x) = 45\\,e^{-x^2/18}$$\n\n1. Bestimme die Achsenschnittpunkte und Extrempunkte.\n2. Bestimme die Wendepunkte.\n3. Begründe das Verhalten an beiden Enden.\n4. Beschreibe den Graphen von links nach rechts.\n5. Bei welchen Versätzen nimmt die Leistung am schnellsten zu bzw. ab? Wie weit liegen diese Stellen auseinander?\n6. Bedeutet eine negative Steigung dort eine negative Leistung? Begründe.\n\nDu kannst alles auf einmal schicken oder mit den Punkten 1 und 2 anfangen. Wenn du beim Ableiten oder bei den Wendepunkten hängst, frag einfach."
+    "**Dein aktives Lernziel: Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen**\n\nHier geht es darum, aus Term und Ableitungen zu begründen, wie sich eine solche Funktion verhält, und das im Sachzusammenhang zu deuten. Zum Einstieg eine Aufgabe zum kabellosen Laden:\n\n**Wo ändert sich die Ladeleistung am schnellsten?**\n\n$x$ ist der seitliche Versatz zweier Spulen in Millimetern, positiv nach rechts. Bei $x = 0$ liegen die Spulen genau übereinander. Die übertragene Leistung in Watt ist im idealisierten Modell\n\n$$E(x) = 45\\,e^{-x^2/18}$$\n\n1. Beschreibe den Graphen von links nach rechts.\n2. Bestimme Achsenschnittpunkte, Extrempunkte und Wendepunkte.\n3. Begründe das Verhalten an beiden Enden.\n4. Bei welchen beiden Versätzen nimmt die Leistung am schnellsten zu bzw. ab? Wie weit liegen diese Stellen auseinander?\n5. Bedeutet eine negative Steigung dort eine negative Leistung? Begründe.\n\nDu kannst auch schrittweise vorgehen und zuerst nur deine Idee zum Verlauf oder die erste Ableitung schicken. Wenn du lieber erst eine Erklärung an einem Beispiel möchtest, sag einfach Bescheid."
    ],
    "tools": [
     {
@@ -1089,7 +1221,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 46,
+      "stateVersion": 58,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -1101,9 +1233,9 @@
         "check": true
        },
        "frontierGoalIds": [
-        "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6"
+        "2919b3f3-aca2-5add-beeb-de1b9e0eafd8"
        ],
-       "offered": 12
+       "offered": 13
       }
      }
     },
@@ -1112,7 +1244,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c",
-      "expectedStateVersion": 46,
+      "expectedStateVersion": 58,
       "language": "de"
      },
      "outcome": {
@@ -1131,18 +1263,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.6,
-    "learner": 1.9
+    "coach": 10.5,
+    "learner": 1.7
    }
   },
   {
    "index": 102,
-   "conversation": 16,
+   "conversation": 12,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Achsenschnittpunkte und Extrempunkte**, $E(x)=45e^{-x^2/18}$\n\ny-Achse: $E(0)=45$, also $(0\\,|\\,45)$. Nullstellen gibt es keine, weil die e-Funktion immer positiv ist.\n\nKettenregel mit der inneren Ableitung $-\\frac{2x}{18}=-\\frac x9$:\n$E'(x)=45\\cdot\\left(-\\frac x9\\right)e^{-x^2/18}=-5x\\,e^{-x^2/18}$\n\n$E'(x)=0$ nur bei $x=0$. Für $x<0$ ist $E'>0$, für $x>0$ ist $E'<0$. Also ist $(0\\,|\\,45)$ ein Hochpunkt, und Tiefpunkte gibt es nicht.\n\n**2. Wendepunkte**\n\nMit Produkt- und Kettenregel:\n$E''(x)=-5e^{-x^2/18}+(-5x)\\left(-\\frac x9\\right)e^{-x^2/18}=\\frac59\\,(x^2-9)\\,e^{-x^2/18}$\n\n$E''=0$ bei $x=\\pm3$. Bei $-3$ wechselt das Vorzeichen von $+$ nach $-$, bei $3$ von $-$ nach $+$. Mit $E(\\pm3)=45e^{-0{,}5}\\approx27{,}29$ sind die Wendepunkte $(-3\\,|\\,27{,}29)$ und $(3\\,|\\,27{,}29)$.\n\n**3. Verhalten an den Enden**\n\nFür $x\\to\\pm\\infty$ geht $-\\frac{x^2}{18}\\to-\\infty$, also $E(x)\\to0$, und zwar von oben. Die x-Achse ist waagerechte Asymptote.\n\n**4. Verlauf von links nach rechts**\n\nDer Graph kommt knapp über der x-Achse an und steigt zuerst linksgekrümmt. Ab $x=-3$ steigt er rechtsgekrümmt bis zum Hochpunkt bei $x=0$. Danach fällt er rechtsgekrümmt bis $x=3$, dann linksgekrümmt und nähert sich wieder der x-Achse. Er ist achsensymmetrisch zur y-Achse, weil $E(-x)=E(x)$ ist.\n\n**5. Schnellste Änderung**\n\n$E'$ steigt bis $x=-3$, fällt bis $x=3$ und steigt danach wieder. An den Enden geht $E'$ gegen 0. Deshalb sind die Wendestellen wirklich die Stellen mit der größten bzw. kleinsten Steigung:\n- schnellste Zunahme bei $x=-3$ mm: $E'(-3)=15e^{-0{,}5}\\approx 9{,}10$ W/mm\n- schnellste Abnahme bei $x=3$ mm: $E'(3)\\approx-9{,}10$ W/mm\n\nDie beiden Stellen liegen 6 mm auseinander.\n\n**6. Negative Steigung**\n\nNein, die Leistung ist überall positiv. Die negative Steigung heißt nur, dass die Leistung abnimmt, wenn $x$ größer wird, also wenn man die Spule rechts von der Mitte weiter nach rechts schiebt.",
+   "learner": "**1. Verlauf:** Weit links liegt der Graph knapp über 0. Er steigt an, erreicht bei x = 0 seinen höchsten Punkt und fällt dann wieder gegen 0. Er ist achsensymmetrisch zur y-Achse (Glockenform), weil E(−x) = E(x) ist.\n\n**Ableitungen** (Kettenregel, dann Produktregel):\n- E′(x) = 45·e^(−x²/18)·(−x/9) = −5x·e^(−x²/18)\n- E″(x) = −5·e^(−x²/18) + (−5x)·(−x/9)·e^(−x²/18) = (5/9)(x² − 9)·e^(−x²/18)\n- E‴(x) = −(5x/81)(x² − 27)·e^(−x²/18)\n\n**2. Punkte:**\n- y-Achse: E(0) = 45, also (0 | 45).\n- x-Achse: keine Schnittpunkte, weil 45 > 0 und e^(…) immer > 0 ist.\n- Extrempunkt: E′(x) = 0 gilt nur für x = 0, weil die e-Funktion nie 0 wird. E′ wechselt dort von + nach −, also Hochpunkt (0 | 45).\n- Wendepunkte: E″(x) = 0 gilt für x = ±3. E‴(−3) < 0 und E‴(3) > 0, also ≠ 0. E(±3) = 45·e^(−0,5) ≈ 27,29. Die Wendepunkte sind (−3 | 27,29) und (3 | 27,29).\n\n**3. Enden:** Für x → ±∞ geht der Exponent −x²/18 → −∞, also e^(…) → 0 und damit E(x) → 0 von oben. Die x-Achse ist waagerechte Asymptote.\n\n**4. Schnellste Änderung:** Gesucht sind die Extrema von E′, das sind die Wendestellen.\n- E′(−3) = 15·e^(−0,5) ≈ 9,10 W/mm: stärkste Zunahme bei x = −3 mm\n- E′(3) ≈ −9,10 W/mm: stärkste Abnahme bei x = 3 mm\n\nDas sind wirklich die größten und kleinsten Werte, weil E′ für x → ±∞ gegen 0 geht und es sonst keine kritischen Stellen von E′ gibt. Die beiden Stellen liegen **6 mm** auseinander.\n\n**5.** Nein. Die negative Steigung heißt nur, dass die Leistung abnimmt, wenn x größer wird (bei x = 3 um etwa 9,1 W je mm). Die Leistung selbst ist dort noch rund 27 W, also positiv.",
    "coach": [
-    "Alles richtig. Die Ableitungen, beide Wendepunkte, die größte Zu- und Abnahme mit Einheit W/mm, der Abstand von 6 mm und die Deutung der negativen Steigung passen. Gut ist vor allem, dass du begründet hast, **warum** die Wendestellen hier wirklich die stärkste Änderung liefern: über das Monotonieverhalten von $E'$ und die Enden.\n\nDamit hast du eine Verkettung vollständig untersucht. Zum Lernziel gehören auch **Produkte** und **Summen**, deshalb je eine Aufgabe dazu.\n\n**a) Produkt: Temperaturregler**\n\nNach dem Einschalten weicht die Temperatur eines Ofens um $A(x) = (2x-2)\\,e^{-x/2}$ °C vom Sollwert ab ($x \\ge 0$ in Minuten, positiv heißt zu warm).\n\n- Untersuche Achsenschnittpunkte, Extrempunkte, Wendepunkte und das Verhalten für $x \\to +\\infty$ und $x \\to -\\infty$ (mathematische Fortsetzung).\n- Deute die Nullstelle, den Extrempunkt und den Wendepunkt für den Ofen.\n\n**b) Summe: Betriebskosten**\n\nDie Kosten einer Anlage in Euro pro Stunde sind $K(x) = 2x + 8e^{-x/2}$, wobei $x \\ge 0$ die eingestellte Leistungsstufe ist.\n\n- Bei welcher Stufe sind die Kosten am kleinsten, und wie hoch sind sie dann?\n- Gibt es Nullstellen oder Wendepunkte? Begründe.\n- Wie verhält sich der Term an beiden Enden, und welcher Summand bestimmt dort jeweils den Verlauf?"
+    "Alles richtig und sauber begründet. Besonders gut ist, dass du bei Teil 4 auch zeigst, warum $\\pm 9{,}10$ wirklich die größte Zu- und Abnahme ist, und bei Teil 5 klar zwischen Wert und Änderungsrate trennst.\n\nDamit hast du eine **verkettete** Exponentialfunktion untersucht. Zum Lernziel gehören auch **Produkt** und **Summe** mit ganzrationalen Funktionen. Dazu zwei kurze Aufgaben:\n\n**A) Wirkstoff im Blut**\n$t$ Stunden nach der Einnahme ($t \\ge 0$) beträgt die Konzentration in mg/l\n\n$$c(t) = 6t\\,e^{-t/2}$$\n\nUntersuche Nullstellen, Extrempunkte, Wendepunkte und das Verhalten für große $t$. Was bedeuten der Extrempunkt und der Wendepunkt für den Wirkstoff?\n\n**B) Wie dick soll man dämmen?**\nFür eine Dämmschicht der Dicke $x$ Dezimeter ($x \\ge 0$) betragen die jährlichen Gesamtkosten in Hundert Euro\n\n$$K(x) = x + 4\\,e^{-x/2}$$\n\nDer erste Summand steht für die Materialkosten, der zweite für die Heizkosten. Untersuche, wo die Kosten fallen oder steigen, wo sie am kleinsten sind, ob es Wendepunkte gibt und was für große $x$ passiert. Was bedeutet das für die Wahl der Dicke?"
    ],
    "tools": [],
    "order": [
@@ -1154,18 +1286,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.3,
-    "learner": 9.9
+    "coach": 12.7,
+    "learner": 10
    }
   },
   {
    "index": 103,
-   "conversation": 16,
+   "conversation": 12,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a) Temperaturregler**, $A(x)=(2x-2)e^{-x/2}$\n\n**Achsenschnittpunkte:** $A(0)=-2$, also $(0\\,|\\,-2)$. Weil $e^{-x/2}>0$ ist, wird $A(x)=0$ nur bei $2x-2=0$, also $(1\\,|\\,0)$.\n\n**Extrempunkte:**\n$A'(x)=2e^{-x/2}+(2x-2)\\left(-\\frac12\\right)e^{-x/2}=(3-x)e^{-x/2}$\n$A'=0$ bei $x=3$, Vorzeichenwechsel von $+$ nach $-$. Also Hochpunkt $(3\\,|\\,4e^{-1{,}5})\\approx(3\\,|\\,0{,}89)$.\nAm Rand $x=0$ liegt der kleinste Wert $-2$, weil $A$ von dort bis 3 steigt und danach positiv bleibt.\n\n**Wendepunkte:**\n$A''(x)=-e^{-x/2}+(3-x)\\left(-\\frac12\\right)e^{-x/2}=\\frac{x-5}{2}e^{-x/2}$\n$A''=0$ bei $x=5$, Vorzeichenwechsel von $-$ nach $+$. Wendepunkt $(5\\,|\\,8e^{-2{,}5})\\approx(5\\,|\\,0{,}66)$.\n\n**Enden:** Für $x\\to+\\infty$ geht $A(x)\\to0$ von oben, weil die e-Funktion schneller fällt, als $2x-2$ wächst. Für $x\\to-\\infty$ geht $2x-2\\to-\\infty$ und $e^{-x/2}\\to+\\infty$, also $A(x)\\to-\\infty$.\n\n**Deutung:**\n- Beim Einschalten ist der Ofen 2 °C zu kalt. Nach 1 Minute erreicht er den Sollwert.\n- Nach 3 Minuten ist er am weitesten darüber, etwa 0,89 °C zu warm.\n- Nach 5 Minuten sinkt die Temperatur am schnellsten: $A'(5)=-2e^{-2{,}5}\\approx-0{,}16$ °C/min. Danach wird die Abkühlung langsamer und die Abweichung geht gegen null.\n\n**b) Betriebskosten**, $K(x)=2x+8e^{-x/2}$\n\n$K'(x)=2-4e^{-x/2}=0 \\Rightarrow e^{-x/2}=\\frac12 \\Rightarrow x=2\\ln 2\\approx1{,}39$\n$K''(x)=2e^{-x/2}>0$, also ist das ein Minimum, und zwar das absolute, weil der Graph überall linksgekrümmt ist.\n$K(2\\ln2)=4\\ln2+4\\approx6{,}77$ Euro pro Stunde.\n\n**Nullstellen:** keine. Für $x\\ge0$ ist $2x\\ge0$ und $8e^{-x/2}>0$, die Summe also positiv.\n**Wendepunkte:** keine, weil $K''$ nie null wird.\n\n**Enden:**\n- $x\\to+\\infty$: $K\\to+\\infty$. Der Summand $2x$ bestimmt den Verlauf, der e-Term geht gegen 0. Der Graph nähert sich von oben der Geraden $y=2x$.\n- Am linken Rand des Sachbereichs ist $K(0)=8$, das kommt ganz vom e-Term.\n- Mathematisch fortgesetzt für $x\\to-\\infty$: $K\\to+\\infty$, denn $8e^{-x/2}$ wächst viel schneller, als $2x$ fällt.",
+   "learner": "**A) Wirkstoff: c(t) = 6t·e^(−t/2), t ≥ 0**\n\nAbleitungen (Produkt- und Kettenregel):\n- c′(t) = (6 − 3t)·e^(−t/2)\n- c″(t) = (1,5t − 6)·e^(−t/2)\n- c‴(t) = (4,5 − 0,75t)·e^(−t/2)\n\nUntersuchung:\n- **Nullstelle:** nur t = 0, weil e^(…) > 0 ist.\n- **Extrempunkte:** c′(t) = 0 ergibt t = 2. c′ wechselt von + nach −, also Hochpunkt (2 | 12/e ≈ 4,41). Am Rand ist (0 | 0) das Minimum, denn für t > 0 ist c(t) > 0.\n- **Wendepunkt:** c″(t) = 0 ergibt t = 4, und c‴(4) = 1,5·e^(−2) ≠ 0. Also W(4 | 24·e^(−2) ≈ 3,25).\n- **Große t:** c(t) → 0, weil die e-Funktion schneller fällt, als 6t wächst.\n\nDeutung: Nach 2 Stunden ist die Konzentration mit etwa 4,41 mg/l am höchsten. Nach 4 Stunden nimmt sie am schnellsten ab (c′(4) = −6·e^(−2) ≈ −0,81 mg/l pro Stunde), danach wird der Abbau langsamer. Langfristig verschwindet der Wirkstoff fast vollständig.\n\n**B) Dämmung: K(x) = x + 4·e^(−x/2), x ≥ 0**\n\n- K′(x) = 1 − 2·e^(−x/2)\n- K″(x) = e^(−x/2)\n\nUntersuchung:\n- K′(x) = 0 ⇔ e^(−x/2) = 0,5 ⇔ x = 2·ln 2 ≈ 1,39\n- Für 0 ≤ x < 2 ln 2 ist K′ < 0, die Kosten fallen. Für x > 2 ln 2 ist K′ > 0, sie steigen.\n- Wegen K″ > 0 ist dort ein Tiefpunkt: K(2 ln 2) = 2 ln 2 + 2 ≈ 3,39. Da K vorher nur fällt und danach nur steigt, ist es das globale Minimum.\n- Am Rand: K(0) = 4.\n- **Keine Wendepunkte**, weil K″ überall positiv ist (durchgehend linksgekrümmt).\n- **Große x:** 4·e^(−x/2) → 0, also K(x) → ∞. Der Graph nähert sich von oben der Geraden y = x.\n\nDeutung: Am günstigsten sind etwa 1,39 dm, also rund 14 cm Dämmung, mit ca. 339 € pro Jahr (ohne Dämmung 400 €). Dickere Dämmung spart zwar noch Heizkosten, aber weniger, als das zusätzliche Material kostet. Bei sehr dicker Dämmung bestimmen fast nur noch die Materialkosten den Betrag.",
    "coach": [
-    "Alles richtig. **Nach meiner Einschätzung beherrschst du „Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen“, und das ist jetzt gespeichert.**\n\n- **Temperaturregler:** Ableitungen, Hoch- und Wendepunkt und beide Enden stimmen, und deine Deutungen mit Einheiten passen zum Ofen.\n- **Betriebskosten:** Das Minimum ist mit $K''>0$ sauber als absolutes Minimum begründet. Du hast auch richtig getrennt, welcher Summand an welchem Ende den Verlauf bestimmt.\n- **Kleine Ergänzung:** Dass $K$ keine Nullstellen hat, gilt sogar für alle reellen $x$. Das folgt aus deinem Minimum, weil selbst der kleinste Wert, rund 6,77, positiv ist.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Wann hält der Klebestreifen am stärksten?“** mit maximal 15 Punkten. Sie läuft wie eine kurze Klausur: Du bearbeitest alle Teile selbstständig und gibst einmal gesammelt ab. Die Rückmeldung gibt es erst danach.\n\nMöchtest du jetzt mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+    "Beide Aufgaben sind richtig, mit vollständigen Begründungen und Deutungen. Stark sind vor allem die Randbetrachtung bei A, das Argument fürs globale Minimum und die Näherung an $y = x$ bei B. Zusammen mit der Ladeaufgabe hast du Verkettung, Produkt und Summe selbstständig untersucht.\n\n**Das Lernziel „Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen“ ist damit aus meiner Sicht gemeistert und gespeichert.** ✅\n\nAls Nächstes folgt die Prüfungsaufgabe **„Wann hält der Klebestreifen am stärksten?“** (15 Punkte). Die bearbeitest du allein und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
    ],
    "tools": [
     {
@@ -1173,7 +1305,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c",
-      "expectedStateVersion": 46,
+      "expectedStateVersion": 58,
       "language": "de"
      },
      "outcome": {
@@ -1181,7 +1313,7 @@
       "status": "SUCCESS",
       "savedGoalId": "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c",
       "savedMastery": 1,
-      "stateVersion": 47,
+      "stateVersion": 59,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -1209,18 +1341,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.8,
-    "learner": 12
+    "coach": 8.4,
+    "learner": 10.3
    }
   },
   {
    "index": 104,
-   "conversation": 16,
+   "conversation": 12,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Wann hält der Klebestreifen am stärksten?\n\n**Prüfungsaufgabe, maximal 15 Punkte**\n\nFür die Zeit $t\\ge0$ in Minuten nach dem Andrücken beschreibt $F(t)=(7t+14)e^{-t/9}$ die Haftkraft eines Klebestreifens in Newton. Exakte Terme genügen.\n\n**A.** Nur für eine Variante mit einer zweiten Klebeschicht wird zur Haftkraft ein Beitrag $Z(t)=11e^{1-t/7}+13$ addiert. Wie ist der gesamte Term für diese Variante aufgebaut, und welche Ableitungsregel gehört zu jedem seiner Teile? Berechne den Term, um den die zweite Schicht die momentane Steigung gegenüber dem ursprünglichen Streifen ändert. Wird die Steigung dadurch größer oder kleiner?\n\n**B.** Untersuche ab hier den ursprünglichen Streifen ohne Zusatzschicht. Bestimme seine Anfangskraft und den Hochpunkt exakt. Begründe aus dem Kraftterm, warum der Hochpunkt die größte Haftkraft im gesamten Versuch angibt.\n\n**C.** Bei $13{,}9$ und $14{,}1$ Minuten liefert das Modell die auf Tausendstel gerundeten Kräfte $23{,}755$ und $23{,}525$ Newton. Berechne die Steigung bei $14$ Minuten mit der Ableitung und prüfe sie mit diesen Angaben. Jemand meint, eine passende negative Steigung beweise die Ableitungsformel für jede Zeit und bedeute negative Haftkraft. Was lässt sich aus dieser Kontrolle wirklich schließen? Zum Zahlenvergleich kannst du $e^{-14/9}\\approx0{,}2111$ verwenden.\n\n**D.** Für einen neuen Streifen bleibt der lineare Faktor gleich. Der zweite Faktor wird durch $e^{-pt}$ mit unbekanntem $p>0$ ersetzt. Die größte Kraft soll nach genau elf Minuten auftreten. Bestimme den Parameter und weise nach, dass er diesen Zeitpunkt tatsächlich zum Maximum macht. Gib seine Einheit an.\n\n**E.** Wann lässt die Haftkraft des ursprünglichen Streifens am schnellsten nach? Berechne den Wendepunkt exakt und begründe seine Bedeutung für die Haftkraft. Erkläre am Term, was bei langen Zeiten mit der Kraft geschieht und was ein Gerät mit einer festen positiven Messschwelle dann noch feststellen kann.\n\n---\n\nSchick mir deine Lösung zu allen Teilen **gesammelt in einer Abgabe**."
+    "**Dein aktives Lernziel: Wann hält der Klebestreifen am stärksten?**\n\nDas ist eine Prüfungsaufgabe mit **maximal 15 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe auch keine Teilergebnisse.\n\n---\n\nFür die Zeit $t\\ge0$ in Minuten nach dem Andrücken beschreibt $F(t)=(7t+14)e^{-t/9}$ die Haftkraft eines Klebestreifens in Newton. Exakte Terme genügen.\n\n**A.** Nur für eine Variante mit einer zweiten Klebeschicht wird zur Haftkraft ein Beitrag $Z(t)=11e^{1-t/7}+13$ addiert. Wie ist der gesamte Term für diese Variante aufgebaut, und welche Ableitungsregel gehört zu jedem seiner Teile? Berechne den Term, um den die zweite Schicht die momentane Steigung gegenüber dem ursprünglichen Streifen ändert. Wird die Steigung dadurch größer oder kleiner?\n\n**B.** Untersuche ab hier den ursprünglichen Streifen ohne Zusatzschicht. Bestimme seine Anfangskraft und den Hochpunkt exakt. Begründe aus dem Kraftterm, warum der Hochpunkt die größte Haftkraft im gesamten Versuch angibt.\n\n**C.** Bei $13{,}9$ und $14{,}1$ Minuten liefert das Modell die auf Tausendstel gerundeten Kräfte $23{,}755$ und $23{,}525$ Newton. Berechne die Steigung bei $14$ Minuten mit der Ableitung und prüfe sie mit diesen Angaben. Gib beide Steigungen mit ihrer Einheit an. Jemand meint, eine passende negative Steigung beweise die Ableitungsformel für jede Zeit und bedeute negative Haftkraft. Was lässt sich aus dieser Kontrolle wirklich schließen? Zum Zahlenvergleich kannst du $e^{-14/9}\\approx0{,}2111$ verwenden.\n\n**D.** Für einen neuen Streifen bleibt der lineare Faktor gleich. Der zweite Faktor wird durch $e^{-pt}$ mit unbekanntem $p>0$ ersetzt. Die größte Kraft soll nach genau elf Minuten auftreten. Bestimme den Parameter und weise nach, dass er diesen Zeitpunkt tatsächlich zum Maximum macht. Gib seine Einheit an.\n\n**E.** Wann lässt die Haftkraft des ursprünglichen Streifens am schnellsten nach? Berechne den Wendepunkt exakt und begründe seine Bedeutung für die Haftkraft. Erkläre am Term, was bei langen Zeiten mit der Kraft geschieht und was ein Gerät mit einer festen positiven Messschwelle dann noch feststellen kann."
    ],
    "tools": [],
    "order": [
@@ -1232,18 +1364,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.2,
-    "learner": 2
+    "coach": 6.9,
+    "learner": 1.6
    }
   },
   {
    "index": 105,
-   "conversation": 16,
+   "conversation": 12,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Vorab:** $F(t)=(7t+14)e^{-t/9}$ in N, $t$ in min.\n\n**A. Variante mit zweiter Schicht**\n\n$F(t)+Z(t)=(7t+14)\\cdot e^{-t/9}+11e^{1-t/7}+13$\n\nInsgesamt ist das eine Summe, also gilt die **Summenregel**.\n- $(7t+14)\\cdot e^{-t/9}$: **Produktregel**, für den e-Faktor zusätzlich die **Kettenregel** (innere Ableitung $-\\frac19$)\n- $11e^{1-t/7}$: **Faktorregel** (die 11 bleibt) und **Kettenregel** (innere Ableitung $-\\frac17$)\n- $13$: **Konstantenregel**, Ableitung 0\n\nDie Steigung ändert sich um $Z'(t)=-\\frac{11}{7}e^{1-t/7}$ (in N/min). Das ist immer negativ, die Steigung wird also **kleiner**: Ein Anstieg wird schwächer oder kehrt sich um, ein Abfall wird steiler.\n\n**B. Anfangskraft und Hochpunkt**\n\n$F(0)=14$ N\n\n$F'(t)=7e^{-t/9}-\\frac{7t+14}{9}e^{-t/9}=\\frac{7(7-t)}{9}e^{-t/9}$\n\n$F'(t)=0$ nur bei $t=7$, weil der e-Term immer positiv ist. $F(7)=63e^{-7/9}$, also Hochpunkt $(7\\,|\\,63e^{-7/9})$, etwa 28,9 N.\n\nFür $0\\le t<7$ ist $F'>0$, für alle $t>7$ ist $F'<0$. $F$ steigt also bis 7 und fällt danach für immer. Deshalb ist $F(7)$ die größte Kraft im ganzen Versuch.\n\n**C. Kontrolle bei 14 Minuten**\n\n$F'(14)=-\\frac{49}{9}e^{-14/9}\\approx -5{,}444\\cdot 0{,}2111\\approx -1{,}149$ N/min\n\nSekante: $\\frac{23{,}525-23{,}755}{14{,}1-13{,}9}=\\frac{-0{,}230}{0{,}2}=-1{,}15$ N/min\n\nDas passt. Durch das Runden kann der Sekantenwert nur um etwa 0,005 abweichen.\n\nSchließen kann man daraus nur, dass die Ableitung **bei $t=14$** plausibel ist. Es ist kein Beweis der Formel für jede Zeit, denn geprüft wurde nur eine Stelle, und das näherungsweise. Die negative Steigung bedeutet auch keine negative Kraft, sondern dass die Kraft gerade um etwa 1,15 N pro Minute abnimmt. Die Kraft selbst ist mit rund 23,6 N positiv.\n\n**D. Parameter**\n\n$G(t)=(7t+14)e^{-pt}$\n$G'(t)=7e^{-pt}-p(7t+14)e^{-pt}=7\\,(1-p(t+2))\\,e^{-pt}$\n\n$G'(11)=0 \\Rightarrow 1-13p=0 \\Rightarrow p=\\frac1{13}$, Einheit $\\frac{1}{\\text{min}}$ (damit $pt$ keine Einheit hat).\n\nNachweis: $G'(t)=\\frac{7(11-t)}{13}e^{-t/13}$ ist für $t<11$ positiv und für $t>11$ negativ. Also liegt bei 11 Minuten das Maximum, und zwar für den ganzen Bereich $t\\ge0$.\n\n**E. Stärkstes Nachlassen und lange Zeiten**\n\n$F''(t)=\\frac79e^{-t/9}\\left(-1-\\frac{7-t}{9}\\right)=\\frac{7}{81}(t-16)\\,e^{-t/9}$\n\n$F''=0$ bei $t=16$, Vorzeichenwechsel von $-$ nach $+$. Wendepunkt: $(16\\,|\\,126e^{-16/9})$, etwa $(16\\,|\\,21{,}3)$.\n\n$F'$ fällt bis 16 und steigt danach, also ist die Steigung dort am kleinsten: $F'(16)=-7e^{-16/9}\\approx -1{,}18$ N/min. **Nach 16 Minuten lässt die Haftkraft am schnellsten nach.** Danach nimmt sie weiter ab, aber immer langsamer.\n\nLange Zeiten: $7t+14$ wächst nur linear, $e^{-t/9}$ fällt exponentiell und setzt sich durch. Also geht $F(t)\\to0$. Beide Faktoren sind für $t\\ge0$ positiv, deshalb bleibt $F(t)>0$.\n\nEin Gerät mit fester Schwelle $c>0$ wird ab irgendeinem Zeitpunkt dauerhaft Werte unter $c$ haben. Es kann dann nur feststellen, dass die Kraft unter der Schwelle liegt, aber nicht, dass sie null ist.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Aufgabe A: Variante mit zweiter Klebeschicht**\n\n$G(t)=F(t)+Z(t)=(7t+14)\\,e^{-t/9}+11\\,e^{1-t/7}+13$\n\nDer Term ist eine Summe aus drei Teilen (Summenregel):\n- $(7t+14)\\,e^{-t/9}$ ist ein Produkt aus linearer Funktion und verketteter e-Funktion: Produktregel, für $e^{-t/9}$ die Kettenregel.\n- $11\\,e^{1-t/7}$ ist ein konstanter Faktor mal verketteter e-Funktion: Faktorregel und Kettenregel.\n- $13$ ist eine Konstante, ihre Ableitung ist 0.\n\nDie Steigung ändert sich um $Z'(t)=-\\frac{11}{7}e^{1-t/7}$ (in N/min). Dieser Term ist immer negativ, also wird die Steigung durch die zweite Schicht **kleiner**. Wo $F$ steigt, steigt die Kraft schwächer oder fällt sogar. Wo $F$ fällt, fällt sie steiler.\n\n**Aufgabe B: Anfangskraft und Hochpunkt**\n\n- Anfangskraft: $F(0)=14$ N\n- $F'(t)=7e^{-t/9}-\\frac{7t+14}{9}e^{-t/9}=\\frac79(7-t)\\,e^{-t/9}$\n- $F'(t)=0 \\Leftrightarrow t=7$, weil die e-Funktion nie 0 ist.\n- $F(7)=63\\,e^{-7/9}$, also $H(7\\,|\\,63e^{-7/9})$, etwa 28,9 N.\n\nFür $0\\le t<7$ ist $F'>0$ und für $t>7$ ist $F'<0$. $F$ steigt also bis $t=7$ und fällt danach nur noch. Deshalb ist $H$ das globale Maximum für alle $t\\ge0$.\n\n**Aufgabe C: Kontrolle bei 14 Minuten**\n\n- Ableitung: $F'(14)=-\\frac{49}{9}e^{-14/9}\\approx-5{,}444\\cdot0{,}2111\\approx-1{,}149$ N/min\n- Differenzenquotient: $\\frac{23{,}525-23{,}755}{14{,}1-13{,}9}=\\frac{-0{,}230}{0{,}2}=-1{,}15$ N/min\n\nBeide Werte passen zusammen. Durch die Rundung kann der Quotient um höchstens 0,005 N/min abweichen.\n\nDas zeigt nur, dass die Ableitung an der Stelle $t=14$ plausibel ist. Es ist kein Beweis der Formel für alle $t$, denn dafür braucht man die Ableitungsregeln. Die negative Steigung bedeutet auch keine negative Haftkraft: Die Kraft nimmt dort um etwa 1,15 N je Minute ab, ist mit rund 23,6 N aber positiv.\n\n**Aufgabe D: Neuer Streifen**\n\n$G_p(t)=(7t+14)\\,e^{-pt}$\n\n$G_p'(t)=\\big(7-p(7t+14)\\big)e^{-pt}$\n\n$G_p'(11)=0 \\Rightarrow 7-91p=0 \\Rightarrow p=\\frac1{13}$, Einheit $\\text{min}^{-1}$ (denn $pt$ muss einheitenlos sein).\n\nNachweis: Mit $p=\\frac1{13}$ ist $G'(t)=\\frac{7}{13}(11-t)\\,e^{-t/13}$. Das ist positiv für $t<11$ und negativ für $t>11$. Also liegt bei $t=11$ das globale Maximum.\n\n**Aufgabe E: Schnellste Abnahme und lange Zeiten**\n\n- $F''(t)=\\frac79e^{-t/9}\\left(-1-\\frac{7-t}{9}\\right)=\\frac{7}{81}(t-16)\\,e^{-t/9}$\n- $F''(t)=0\\Leftrightarrow t=16$, mit Vorzeichenwechsel von − nach +.\n- $F(16)=126\\,e^{-16/9}$, also $W(16\\,|\\,126e^{-16/9})$, etwa 21,3 N.\n\n$F'$ fällt bis $t=16$ und steigt danach. Also ist $F'$ dort am kleinsten, mit $F'(16)=-7e^{-16/9}\\approx-1{,}18$ N/min. Nach **16 Minuten** lässt die Haftkraft am schnellsten nach. Danach nimmt sie weiter ab, aber immer langsamer.\n\nLange Zeiten: Für $t\\to\\infty$ fällt $e^{-t/9}$ schneller, als $7t+14$ wächst, also $F(t)\\to0$. Dabei bleibt $F(t)>0$, weil beide Faktoren positiv sind.\n\nEin Gerät mit einer festen Messschwelle $s>0$ misst irgendwann dauerhaft Werte unter $s$, weil $F$ nach $t=7$ nur noch fällt und gegen 0 geht. Es kann die Kraft dann nicht mehr nachweisen. Das heißt aber nicht, dass sie null ist. (Läge $s$ über dem Maximum, würde das Gerät nie etwas anzeigen.)\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**15 von 15 Punkten, bestanden.** Nach meiner Einschätzung hast du die Prüfung „Wann hält der Klebestreifen am stärksten?“ sicher gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Aufbau und Regeln | 3/3 | Jeder Teilterm hat seine Regel. $Z'(t)=-\\frac{11}{7}e^{1-t/7}$ enthält die innere Steigung, und du hast die Richtung benannt: Die Steigung wird kleiner. |\n| **B** Hochpunkt | 3/3 | Exakter Hochpunkt $(7\\mid 63e^{-7/9})$, globales Maximum über die Vorzeichen für alle $t$ begründet, Anfangskraft 14 N. |\n| **C** Kontrolle | 3/3 | Ableitung $\\approx-1{,}149$ und Sekante $-1{,}15$ N/min, Aussagekraft richtig eingeordnet. Die Abschätzung des Rundungsfehlers ging über das Verlangte hinaus. |\n| **D** Parameter | 3/3 | $p=\\frac1{13}\\,\\text{min}^{-1}$ hergeleitet und das Maximum per Vorzeichenwechsel abgesichert. |\n| **E** Wendepunkt und lange Zeiten | 3/3 | $(16\\mid126e^{-16/9})$ als Stelle der kleinsten Steigung belegt, nicht nur als Nullstelle von $F''$. Grenzverhalten und Messschwelle richtig gedeutet. |\n\nDein Lösungsweg stimmt in allen Teilen mit der Musterlösung überein, einen Abzug gibt es nirgends.\n\nAls Nächstes folgt **„Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen“**.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch über die Prüfung sprechen?"
+    "**Bestanden mit 15 von 15 Punkten.** Aus meiner Sicht ist „Wann hält der Klebestreifen am stärksten?“ damit gemeistert und gespeichert. ✅\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Aufbau und Regeln | 3 / 3 | Du hast jedem Teilterm die passende Regel zugeordnet, $Z'(t)$ mit der inneren Ableitung berechnet und die Richtung „kleiner“ genannt. |\n| **B** Anfangskraft und Hochpunkt | 3 / 3 | $14$ N und $(7\\mid63e^{-7/9})$ stimmen. Der Vorzeichenwechsel von $F'$ belegt das globale Maximum. |\n| **C** Kontrolle bei 14 min | 3 / 3 | $-1{,}149$ und $-1{,}15$ N/min passen. Du hast klar gesagt, dass das kein Beweis ist und keine negative Kraft bedeutet. |\n| **D** Parameter $p$ | 3 / 3 | $p=\\tfrac1{13}\\,\\text{min}^{-1}$, mit sauberem Nachweis des Maximums. |\n| **E** Wendepunkt und lange Zeiten | 3 / 3 | Du hast nicht nur $F''=0$ gezeigt, sondern auch, dass $F'$ bei $t=16$ minimal ist, und die Messschwelle richtig gedeutet. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. Deine Abschätzung des Rundungsfehlers in C (höchstens $0{,}005$ N/min) geht sogar darüber hinaus. Eine Feinheit aus der Musterlösung zu C: Der Differenzenquotient ist die *mittlere* Änderung über das kurze Intervall, die Ableitung dagegen die *momentane*. Deshalb ist der Vergleich eine Näherungskontrolle, selbst bei ungerundeten Werten.\n\nAls Nächstes käme **„Trigonometrische und ganzrationale Funktionen vergleichen“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
    ],
    "tools": [
     {
@@ -1262,20 +1394,20 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "386de529-5acb-58fb-9c71-b2e501b2a3e6",
-      "expectedStateVersion": 47,
-      "earnedPoints": 15,
-      "language": "de"
+      "expectedStateVersion": 59,
+      "language": "de",
+      "earnedPoints": 15
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "386de529-5acb-58fb-9c71-b2e501b2a3e6",
       "savedMastery": 1,
-      "stateVersion": 48,
+      "stateVersion": 60,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+       "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -1295,13 +1427,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+    "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
     "masteredBlockGoals": 5,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 12.8,
-    "learner": 18.3
+    "coach": 14.5,
+    "learner": 17.3
    }
   }
  ]

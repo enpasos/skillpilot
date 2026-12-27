@@ -86,6 +86,9 @@ ledger = json.loads(texts[ledger_path])
 rows = ledger["pathClassificationOverrides"]
 listed = {row["pathPrefix"] for row in rows}
 rows += [{**rows[-1], "pathPrefix": path} for _, path in review.STRUCTURED_ASSESSMENT_SOURCES if path not in listed]
+# The ledger lists the sources in the order of the generator.
+order = [row["pathPrefix"] for row in review.PATH_CLASSIFICATION_OVERRIDES]
+rows.sort(key=lambda row: order.index(row["pathPrefix"]))
 
 # Task drawings name the profile that declared them (the generator decides which edition) and their task sources. A decision already taken needs a new review instead.
 declared = review.assessment_declaration_digests(json.loads(Path(review.ASSESSMENT_MATERIAL_PROFILE_PATH).read_bytes()))

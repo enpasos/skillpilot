@@ -130,12 +130,25 @@ def _restore_assessment_editions(catalog, layer):
         raise ValueError('Mathematics assessment editions do not restore the previous catalog')
 
 
-def _examines_what_it_requires(task, goals):
-    """A task names only its nearest prerequisites. It examines these and goals they build on, nothing else."""
-    requires, covered = task.get('requires'), task['examData'].get('coveredGoalIds')
-    if not _identifiers(requires) or not requires or not _identifiers(covered) or not set(requires) <= set(covered):
+# The openings of the lower and the upper secondary Mathematics course.
+COURSE_OPENINGS = {'65365dce-f33f-49d8-9516-42f75883aa86', '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'}
+
+
+def _examines_what_it_requires(task, goals, also=()):
+    """A task names only its nearest prerequisites. It examines these and goals they build on, nothing else.
+
+    A complete paper samples the whole course, so it proves no single goal and requires only the opening of its stage.
+    A task that closes a folder may also use answers of the folder's other blocks: `also` names those goals.
+    """
+    requires, covered, also = task.get('requires'), task['examData'].get('coveredGoalIds'), list(also)
+    if not _identifiers(requires) or not _identifiers(covered) or not _identifiers(also):
         return False
-    reached, pending = set(), list(requires)
+    if not covered:
+        return not also and len(requires) == 1 and requires[0] in COURSE_OPENINGS
+    examined = [key for key in requires if key not in also]
+    if not examined or not set(also) <= set(requires) or set(also) & set(covered) or not set(examined) <= set(covered):
+        return False
+    reached, pending = set(), examined
     while pending:
         key = pending.pop()
         if key not in reached:
@@ -147,7 +160,8 @@ def _examines_what_it_requires(task, goals):
 def _remove_course_tasks(catalog, layer):
     """Leave out the closing tasks the calendar never knew. A further task of a block only adds a row here."""
     if (not isinstance(layer, dict) or set(layer) != {'tasks', 'previousCatalogSha256WithoutLearningUnits'}
-            or not layer['tasks'] or any(set(row) != {'goalId', 'parentId', 'currentSha256'} for row in layer['tasks'])):
+            or not layer['tasks']
+            or any(set(row) - {'alsoRequires'} != {'goalId', 'parentId', 'currentSha256'} for row in layer['tasks'])):
         raise ValueError('Invalid Mathematics course tasks')
     ids = [row['goalId'] for row in layer['tasks']]
     rows, count = catalog['goals'], len(ids)
@@ -160,7 +174,7 @@ def _remove_course_tasks(catalog, layer):
         exam, parent = task.get('examData'), parents.get(row['parentId'], {})
         if (task.get('type') != 'atomic' or task.get('nodeKind') != 'exam' or task.get('contains') != []
                 or not isinstance(exam, dict) or exam.get('reviewStatus') != 'released'
-                or not _examines_what_it_requires(task, parents) or _sha256(task) != row['currentSha256']
+                or not _examines_what_it_requires(task, parents, row.get('alsoRequires', ())) or _sha256(task) != row['currentSha256']
                 or parent.get('type') != 'cluster' or parent.get('contains', [])[-1:] != [row['goalId']]):
             raise ValueError('Invalid Mathematics course task: ' + row['goalId'])
         parent['contains'].pop()

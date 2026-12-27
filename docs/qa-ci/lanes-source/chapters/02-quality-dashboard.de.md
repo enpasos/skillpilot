@@ -44,7 +44,7 @@ Das Dashboard weist jedem Curriculum konservativ einen Reifegrad `M0`–`M7` zu 
 | `CQR-103` | `M3` | Keine verbleibenden Cluster-`requires` für die reguläre Sequenzierung im Routenscope. |
 | `CQR-201` | `M4` | Konfigurierte atomare terminale Autonomieziele besitzen `examData`. |
 | `CQR-202` | `M4` | Aufgabe, Lösung und Punkteschema sind formal befüllt; erkannte Platzhalter und explizit sperrender Freigabestatus fehlen. |
-| `CQR-203` | `M5` | Freigabestatus ist `released`; Ziel-, Inhaltsbereichs- und Anforderungsniveau-Listen sind nicht leer. |
+| `CQR-203` | `M5` | Freigabestatus ist `released`; Ziel-, Inhaltsbereichs- und Anforderungsniveau-Listen sind nicht leer. Eine vollständige Arbeit, die nur den Einstieg ihrer Stufe voraussetzt, deckt kein Einzelziel ganz ab und nennt nur Inhaltsbereiche und Anforderungsniveaus. |
 | `CQR-301` | `M5` | Ledger der semantischen Atomizität für fachliche Blattziele sind vollständig, aktuell und aufgelöst. |
 | `CQR-302` | `M6` | Merkkarten-Ledger entscheiden explizit über Memorierungsbedarf, binden jede aktive Primärkarte und sichern Sichtbarkeit in Lernansichten. |
 | `CQR-303` | `M7` | Zentraler Bericht aus `reportDeepUnderstandingRollout.ts` beweist die exakte Schnittmenge der Gates D/P/A/M/V auf allen aktuellen `curricularAtomic`-Zielen (technische Bild-Deferrals zählen nie als erfüllt; `humanApproved`/`humanIssueIdentified` erfüllen oder blockieren Gate V/`M7` nicht). |

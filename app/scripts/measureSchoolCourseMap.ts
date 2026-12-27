@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * Opens every level of the learning map of a school course in both languages, on a laptop and on a phone, and reports what
- * a reader could not see: a cut title, an arrow behind a box or under a button, two arrows on one line, overlapping boxes and
- * titles below 9 px. It is the first half of the reading "readable" (M8, condition 5); the second half is a reader who
+ * a reader could not see: a cut title or heading, an arrow behind a box or under a button, two arrows on one line, overlapping
+ * boxes and titles below 9 px. It is the first half of the reading "readable" (M8, condition 5); the second half is a reader who
  * looks at the pictures. The report names the digest of the map it measured (lib/schoolCourseQuality.ts).
  *
  * Usage, in app/: npx tsx scripts/measureSchoolCourseMap.ts --subject <mathematik|physik|chemie|biologie>

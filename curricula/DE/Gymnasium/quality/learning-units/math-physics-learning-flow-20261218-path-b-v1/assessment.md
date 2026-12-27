@@ -36,6 +36,8 @@ Entscheidend für die nächste Aufgabe ist die Trennung von Rechnung und Urteil.
 
 **Nachlesung vom 22. Dezember.** Unabhängige KI-Leser lösten alle fünf Aufgaben allein mit den neuen Lerntexten auf Deutsch und Englisch und prüften die Bewertung. Danach wurden Raster präzisiert, in denen eine Leistung zu umgehen oder ungefragt verlangt war. Eine zweite Lesung bestätigte die Korrekturen. Im [Vergleich mit Aufgaben des gemeinsamen Pools](../../building-blocks/mathematik/) auf grundlegendem Niveau trugen vier Aufgaben. Bei der Gewinnverteilung fehlte eine Verteilung über zwei Stufen. Die Losaufgabe erhielt deshalb eine neue Fassung mit eigener ID. Die [frühere Fassung](../../../assessments/mathematik/harbour-raffle-20261218-v5/author-assessment.json) und ihre Ergebnisse bleiben erhalten.
 
+**Neue Fassung vom 26. Dezember.** Die Bildungsstandards verlangen, Summen mit dem Summenzeichen zu schreiben. Die Paketaufgabe ließ es nur lesen. Die neue Fassung mit eigener ID verlangt beides. Statt einer einzelnen fehlenden Grenze sucht sie alle passenden Regeln. Unabhängige KI-Leser lösten sie auf Deutsch und Englisch und prüften die Bewertung. Die [frühere Fassung](../../../assessments/mathematik/late-packets-20261218-v7/author-assessment.json) und ihre Ergebnisse bleiben erhalten.
+
 ## 4c5ee925 · [Vom Zufallsergebnis zur Gewinnverteilung](../../../assessments/mathematik/harbour-raffle-20261222-v6/author-assessment.json)
 
 Bestanden ab 17 von 20 Punkten.
@@ -72,17 +74,17 @@ Bestanden ab 17 von 20 Punkten.
 
 **Fehlende Leistung** · Die gleichen Einzelchancen begründen keine Unabhängigkeit. Wer für beide Lampen 9/25 behauptet und den gemeinsamen Fall nicht prüft, verfehlt C.
 
-## 5061ee84 · [Trefferbereiche und ihre Wahrscheinlichkeiten](../../../assessments/mathematik/late-packets-20261218-v7/author-assessment.json)
+## 5061ee84 · [Trefferbereiche und ihre Wahrscheinlichkeiten](../../../assessments/mathematik/late-packets-20261226-v8/author-assessment.json)
 
 Bestanden ab 17 von 20 Punkten.
 
-**Rückwärtsfrage und Deutung** · Die fehlende Grenze aus der angegebenen Wahrscheinlichkeit rekonstruieren. Für den Summenausdruck in C ein eigenes Experiment angeben und erklären, warum der Faktor zwei zulässig ist.
+**Rückwärtsfrage und Deutung** · Aus der Wahrscheinlichkeit einer Prüfung alle Regeln mit drei aufeinanderfolgenden Anzahlen zurückgewinnen. Für den Summenausdruck in C ein eigenes Experiment angeben und erklären, warum der Faktor zwei zulässig ist.
 
-**Unabhängige Rechnung** · Für genau vier Verspätungen ergeben sich rund 0,132876 und für mindestens vier rund 0,205431. Beim Wechsel vom Bereich 2 bis 4 auf 3 bis 5 sinkt die Chance von rund 0,652567 auf 0,422249. Drei bis sechs ergeben 210/256. Jede mögliche Anzahl hat positive Wahrscheinlichkeit. Deshalb ist die Untergrenze eindeutig. Bei zehn fairen Münzwürfen sind höchstens zwei und mindestens acht Köpfe gleich wahrscheinlich und disjunkt. Zusammen ergeben sie 7/64.
+**Unabhängige Rechnung** · Für genau vier Verspätungen ergeben sich rund 0,132876, für mindestens vier rund 0,205431 und für zwei bis vier rund 0,652567. Eine weitere Anzahl genügt nur, wenn sie wahrscheinlicher ist als der Unterschied zwischen 0,283468 und 0,053150, also als rund 0,230318. Das gilt allein für zwei und führt zu rund 0,705717. Drei aufeinanderfolgende Anzahlen von acht Paketen erfassen der Reihe nach 37, 92, 154, 182, 154, 92 und 37 der 256 Folgen. Zu 92 passen also genau zwei Regeln. In C ergeben sich 7/64.
 
-**Kleiner Fehler** · Ein Additionsfehler bei vollständig gezählten Fällen kostet einmal 0,5 Punkte.
+**Kleiner Fehler** · Ein Rechenfehler bei richtigem Verfahren kostet einmal 0,5 Punkte.
 
-**Fehlende Leistung** · Wer nur die Grenze drei einsetzt, belegt ihre Eindeutigkeit noch nicht. B fehlt. Wer in C dieselben Ergebnisse zweimal zählt, verfehlt die Deutung. Jeder der beiden Fehler allein verhindert das Bestehen.
+**Fehlende Leistung** · Wer nur zählt, wie viele Anzahlen eine Regel erfasst, verfehlt A3. Wer nach der ersten passenden Regel aufhört, verfehlt B. Wer in C dieselben Ergebnisse zweimal zählt, verfehlt die Deutung. Jeder der drei Fehler allein verhindert das Bestehen.
 
 ## 3b2c7b6c · [Die nötige Zahl von Versuchen bestimmen](../../../assessments/mathematik/seedling-trays-20261218-v7/author-assessment.json)
 

@@ -1,0 +1,12 @@
+Verdict: confirmed
+Edition: sha256:44f063bd194a32541b13ef4a01190bad5465a0ee21dd156ec14683473ec52f8d
+Closing task: Pulse response to a short sprint (90993d15-1f8c-5398-93ac-1357ff8095c1)
+Path:
+- Sachsituationen mit einer erweiterten Funktionsklasse modellieren: The lesson and its exercise use product and chain rule on exponential combinations, the behaviour of e-functions at infinity and parameter determination from context conditions, all secured by prior goals (including "Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden", "Eigenschaften der natürlichen Exponentialfunktion begründen" and "Parameter einer Funktion aus Kontextbedingungen bestimmen"), while the lesson itself grants that e^{kt} outgrows every power of t and teaches the time shift and the baseline subtraction.
+Closing task:
+- A: uses the end behaviour of a downward parabola, taught in the lesson and secured by "Ganzrationale Funktionen mit Differentialrechnung analysieren" (leading term), and the judgement that a few rounded readings do not fix the course in between, supported by the lesson's warning about matching data points and by the prior goals on mean and instantaneous rate of change.
+- B: uses the comparison of start value and start slope for the factors 1, t and t^2, the sign change of t(2-kt)e^{-kt} and the decay towards the baseline, all taught in the lesson, with the product rule secured by the prior goals on exponential combinations.
+- C: uses the peak time 2/k and the subtraction of the baseline before finding the prefactor, both taught in the lesson's worked case, plus substitution, powers of e and rounding to whole numbers from the prior goals.
+- D: uses the same relations for peak time and height as C (taught in the lesson, which also shows how a later peak at equal height changes the parameters in the linear-factor case), and exact fraction arithmetic from the prior goals.
+Changed prior knowledge: The newly secured goals on exponential functions, their e-notation and derivatives, and product and chain rule now explicitly cover tools that the lesson and the closing task rely on. None of the removed goals (mainly geometry, trigonometry and measurement) is needed: the block has no trigonometric or geometric step and no unit conversion, and its one time shift is taught in its own lesson. The added and revised prior texts do not contradict the block; the difference between e^{kx} with a signed k in one prior lesson and e^{-kt} with k>0 here is only a matter of notation, and the block states its condition k>0.
+Must fix: none.

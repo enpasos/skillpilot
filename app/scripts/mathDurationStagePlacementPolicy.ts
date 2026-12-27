@@ -42,9 +42,12 @@ interface AssessmentEditionLayer {
   previousCatalogSha256WithoutLearningUnits: string
 }
 
-/** Closing tasks a block of the course received after the calendar was recorded, in catalog order. */
+/**
+ * Closing tasks a block of the course received after the calendar was recorded, in catalog order. A task that closes a
+ * folder can also use answers of the folder's other blocks: `alsoRequires` names the goals it needs and does not examine.
+ */
 interface CourseTaskLayer {
-  tasks: { goalId: string; parentId: string; currentSha256: string }[]
+  tasks: { goalId: string; parentId: string; currentSha256: string; alsoRequires?: string[] }[]
   previousCatalogSha256WithoutLearningUnits: string
 }
 
@@ -234,11 +237,21 @@ function restoreAssessmentEditions(catalog: MathCatalog, layer: AssessmentEditio
   }
 }
 
-/** A task names only its nearest prerequisites. It examines these and goals they build on, nothing else. */
-function examinesWhatItRequires(requires: unknown, covered: unknown, rows: NonNullable<MathCatalog['goals']>) {
-  if (!identifiers(requires) || !requires.length || !identifiers(covered) || !requires.every(id => covered.includes(id))) return false
+/** The openings of the lower and the upper secondary Mathematics course. */
+const courseOpenings = ['65365dce-f33f-49d8-9516-42f75883aa86', '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2']
+
+/**
+ * A task names only its nearest prerequisites. It examines these and goals they build on, nothing else. A complete paper
+ * samples the whole course, so it proves no single goal and requires only the opening of its stage.
+ */
+function examinesWhatItRequires(requires: unknown, covered: unknown, rows: NonNullable<MathCatalog['goals']>, also: string[] = []) {
+  if (!identifiers(requires) || !identifiers(covered) || !identifiers(also)) return false
+  if (!covered.length) return !also.length && requires.length === 1 && courseOpenings.includes(requires[0])
+  const examined = requires.filter(id => !also.includes(id))
+  if (!examined.length || examined.length + also.length !== requires.length || also.some(id => covered.includes(id))
+    || !examined.every(id => covered.includes(id))) return false
   const reached = new Set<string>()
-  const pending = [...requires]
+  const pending = [...examined]
   while (pending.length) {
     const id = pending.pop()!
     if (reached.has(id)) continue
@@ -262,7 +275,7 @@ function removeCourseTasks(catalog: MathCatalog, layer: CourseTaskLayer) {
     const exam = task.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
     const parent = rows.find(goal => goal.id === row.parentId)
     if (task.type !== 'atomic' || task.nodeKind !== 'exam' || !Array.isArray(task.contains) || task.contains.length
-      || exam?.reviewStatus !== 'released' || !examinesWhatItRequires(task.requires, exam.coveredGoalIds, rows)
+      || exam?.reviewStatus !== 'released' || !examinesWhatItRequires(task.requires, exam.coveredGoalIds, rows, row.alsoRequires)
       || differs(task, row, 'currentSha256') || parent?.type !== 'cluster' || !Array.isArray(parent.contains)
       || parent.contains.at(-1) !== row.goalId) {
       throw new Error('Invalid Mathematics course task: ' + row.goalId)
