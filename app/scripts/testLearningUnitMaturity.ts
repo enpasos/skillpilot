@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -59,7 +59,14 @@ assert.deepEqual(status.courses.map(c => c.landscapeId), [course.landscapeId])
 // A single source view can serve multiple course-profile selections. Each remains its own offering/context.
 const shared = school.offerings.find(row => school.offerings.some(other => other.viewId === row.viewId && other.offeringId !== row.offeringId))!
 const reused = school.offerings.find(row => row.viewId === shared.viewId && row.offeringId !== shared.offeringId)!
-assert.notEqual(shared.projectionSha256, reused.projectionSha256)
+// The report binds only the audited offering to its projection; every other one is computed here.
+assert.deepEqual(school.offerings.filter(s => s.projectionSha256).map(s => s.offeringId), [hesse.offeringId])
+const physicsViews = 'curricula/DE/Gymnasium/composition-views/physik'
+const sharedView = readdirSync(join(root, physicsViews)).filter(name => name.endsWith('.view.json'))
+  .map((name): CompositionView => read(`${physicsViews}/${name}`)).find(view => view.viewId === shared.viewId)!
+const [oneProfile, otherProfile] = [shared, reused].map(row => projectSchoolOffering(
+  physics, sharedView, national.find(offering => offering.key === row.offeringId)!, graph, goals))
+assert.notEqual(oneProfile.projectionSha256, otherProfile.projectionSha256)
 
 function entries(nodes: CompositionViewNode[]): CompositionViewNode[] {
   return nodes.flatMap(node => node.kind === 'structure' ? entries(node.children) : [node])
@@ -72,7 +79,7 @@ for (const state of ['he', 'be']) {
   const original = projectSchoolOffering(physics, view, offering, graph, goals)
   schoolDeclarations.push(original.expected)
   const reported = school.offerings.find(s => s.offeringId === offering.key)!
-  assert.equal(reported.projectionSha256, original.projectionSha256)
+  if (reported.audited) assert.equal(reported.projectionSha256, original.projectionSha256)
   assert.equal(reported.viewId, view.viewId)
 
   const projection = projectSourceViewUnits(physics, view, { graph, courseProfile: 'GK' })
@@ -139,8 +146,8 @@ for (const state of ['he', 'be']) {
   const view: CompositionView = read(`curricula/DE/Gymnasium/composition-views/physik/de-${state}-sekii-gk.view.json`)
   const offering = national.find(s => s.key.endsWith(`DE-${state.toUpperCase()}|SekII|-|GK`))!
   const after = projectSchoolOffering(physics, view, offering, graph, goals, modifiedMaterials)
-  const before = school.offerings.find(s => s.offeringId === offering.key)!
-  assert.equal(after.expected.units.length, before.expectedUnits)
+  const before = projectSchoolOffering(physics, view, offering, graph, goals)
+  assert.equal(after.expected.units.length, before.expected.units.length)
   if (state === 'he') {
     assert.equal(hesse.projectionSha256, before.projectionSha256)
     assert.notEqual(after.projectionSha256, before.projectionSha256)

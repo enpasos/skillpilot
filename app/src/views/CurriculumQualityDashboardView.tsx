@@ -198,7 +198,6 @@ interface CurriculumStatus {
 interface QualityStatusDocument {
   schemaVersion: 1
   rulesVersion: string
-  generatedAt: string
   generatedBy: string
   ruleCatalog: RuleCatalogEntry[]
   summary: {
@@ -230,7 +229,6 @@ const COPY = {
     maturityLegendTitle: 'Reifegrade',
     maturityLegend: maturityCopy.de.legend,
     all: 'Alle',
-    generated: 'Generiert',
     source: 'Statusdatei',
     curricula: 'Curricula',
     warnings: 'Warnungen',
@@ -355,7 +353,6 @@ const COPY = {
     maturityLegendTitle: 'Maturity levels',
     maturityLegend: maturityCopy.en.legend,
     all: 'All',
-    generated: 'Generated',
     source: 'Status file',
     curricula: 'Curricula',
     warnings: 'Warnings',
@@ -631,15 +628,6 @@ function getMaturityGate(curriculum: CurriculumStatus, ruleCatalog: RuleCatalogE
   return null
 }
 
-function formatDate(value: string, language: 'de' | 'en'): string {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return value
-  return new Intl.DateTimeFormat(language === 'de' ? 'de-DE' : 'en-US', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(date)
-}
-
 const StatusBadge: React.FC<{ status: RuleStatus; label: string }> = ({ status, label }) => {
   const Icon = statusIcon[status]
   return (
@@ -770,7 +758,6 @@ export const CurriculumQualityDashboardView: React.FC = () => {
               <p className="mt-2 text-sm text-text-secondary md:text-base">{copy.subtitle}</p>
               {payload ? (
                 <div className="mt-3 flex flex-wrap gap-2 text-xs text-text-secondary">
-                  <span>{copy.generated}: {formatDate(payload.status.generatedAt, language)}</span>
                   <span>{copy.source}: {payload.path}</span>
                 </div>
               ) : null}

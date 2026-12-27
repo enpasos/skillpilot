@@ -102,7 +102,7 @@ Lektionen, Übungen, Aufgaben, unverzichtbare Leistungen und die große Frage in
 | `scripts/generate_curriculum_package_v13_contracts.py` und `…_v15_contracts.py` | bei geänderten Karten das gültige Kartenprotokoll (`voraussetzungen/physik/recall-and-atomicity/M.current.config.json`) |
 | `scripts/renew_math_package_digest.sh` | `app/scripts/testMotionLearningFlow.ts --write` |
 
-Danach folgen für beide Fächer `reportGoalSourceRationaleCoverage.ts`, `reportGoalVisualizationRolloutStatus.ts` (Physik mit `--subject=physik`), die Zielzahl in `docs/legal/ai-transparency-inventory.json`, `generateLearningUnitQualityStatus.ts --write`, danach `generateBuildingBlockQualityStatus.ts --write` und `generateSchoolBuildingBlockStatus.ts --write`, zuletzt `generateCurriculumQualityStatus.ts`.
+Danach folgen für beide Fächer `reportGoalSourceRationaleCoverage.ts`, `reportGoalVisualizationRolloutStatus.ts` (Physik mit `--subject=physik`), die Zeilen des Fachs in `docs/legal/ai-transparency-inventory.json`, `generateLearningUnitQualityStatus.ts --write`, danach `generateBuildingBlockQualityStatus.ts --write` und `generateSchoolBuildingBlockStatus.ts --write`, zuletzt `generateCurriculumQualityStatus.ts`.
 
 **Ersetzt ein Paket Bilder der Mathematik**, kommen zwei Nachweise dazu: das Weitergabeprotokoll mit `scripts/generate_curriculum_package_redistribution_review.py --generate` und, falls sich das Publikationsprofil v1.3 ändert, die Quellenprüfung mit `scripts/generate_curriculum_source_verification_review.py --publication-candidate-v13 --update`. Der komplette Paketlauf `scripts/run_curriculum_release_model_conformance.sh` zeigt, ob beide stimmen.
 
