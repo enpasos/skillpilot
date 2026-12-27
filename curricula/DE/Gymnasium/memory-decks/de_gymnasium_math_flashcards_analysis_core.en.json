@@ -292,37 +292,11 @@
       ]
     },
     {
-      "id": "math_analysis_c26",
-      "front": "What is the Taylor polynomial of degree $n$ of $e^x$ about the expansion point $0$?",
-      "back": "$T_n(x)=1+x+\\frac{x^2}{2!}+\\dots+\\frac{x^n}{n!}$",
-      "originGoalIds": [
-        "1b664036-3c29-5d94-9f42-97069aaa2c53"
-      ],
-      "category": "Approximation methods",
-      "tags": [
-        "GK",
-        "LK"
-      ]
-    },
-    {
       "id": "math_analysis_c27",
       "front": "Which series with factorials has the value $e$?",
       "back": "$e=\\sum_{k=0}^{\\infty}\\frac{1}{k!}$",
       "originGoalIds": [
         "315093d4-515a-542c-b776-d72a12763d1a"
-      ],
-      "category": "Approximation methods",
-      "tags": [
-        "GK",
-        "LK"
-      ]
-    },
-    {
-      "id": "math_analysis_c28",
-      "front": "What do you fix before you compare the effort of different approximation methods?",
-      "back": "The required accuracy. Only then do you take, from the methods that are certain to reach it, the one with the least effort.",
-      "originGoalIds": [
-        "e0ed8bb3-bf1c-5ac7-9022-2080e1b74dda"
       ],
       "category": "Approximation methods",
       "tags": [
@@ -344,22 +318,9 @@
       ]
     },
     {
-      "id": "math_analysis_c30",
-      "front": "For which $r>0$ is $\\int_1^\\infty x^{-r}\\,dx$ convergent?",
-      "back": "Exactly for $r>1$. The value is then $\\frac{1}{r-1}$.",
-      "originGoalIds": [
-        "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d"
-      ],
-      "category": "Integral",
-      "tags": [
-        "GK",
-        "LK"
-      ]
-    },
-    {
       "id": "math_analysis_c31",
-      "front": "In a differential equation such as $y'=6-0.2\\cdot y$, $t$ does not appear on the right-hand side. How do you find its equilibrium?",
-      "back": "Set the right-hand side equal to zero. Here $6-0.2\\cdot y=0$ gives the equilibrium $y=30$.",
+      "front": "How do you find the equilibria of a differential equation $y'=g(y)$?",
+      "back": "Solve $g(y)=0$.",
       "originGoalIds": [
         "963907f9-8d4c-5e1c-945d-10b7be07e1b9"
       ],
@@ -384,8 +345,8 @@
     },
     {
       "id": "math_analysis_c33",
-      "front": "Which function solves $y''=-\\omega^2y$ with $\\omega>0$, $y(0)=y_0$ and $y'(0)=v_0$?",
-      "back": "$y(t)=y_0\\cos(\\omega t)+\\frac{v_0}{\\omega}\\sin(\\omega t)$",
+      "front": "Which functions solve $y''=-\\omega^2y$ with $\\omega>0$?",
+      "back": "$y(t)=A\\cos(\\omega t)+B\\sin(\\omega t)$ with any real numbers $A$ and $B$",
       "originGoalIds": [
         "58fda9b4-4336-5594-99ce-722c4a453372"
       ],
@@ -401,19 +362,6 @@
       "back": "$x(t)=ut$ and $y(t)=h+wt-\\frac{g}{2}t^2$",
       "originGoalIds": [
         "eb112b6f-4cc4-58af-975a-f1ea61b727f0"
-      ],
-      "category": "Curve Analysis",
-      "tags": [
-        "GK",
-        "LK"
-      ]
-    },
-    {
-      "id": "math_analysis_c35",
-      "front": "Both coordinates of the maximum points of a family depend on the parameter. The first coordinate $x$ determines the parameter uniquely. Which three steps give you the locus?",
-      "back": "Express the parameter in terms of $x$. Substitute this into $y$. State which $x$ belong to allowed values of the parameter.",
-      "originGoalIds": [
-        "fdce0ced-46a0-594a-9b5d-d2dc18e5e473"
       ],
       "category": "Curve Analysis",
       "tags": [
@@ -475,8 +423,8 @@
     },
     {
       "id": "math_analysis_c40",
-      "front": "What is the rate proportional to in exponential, in bounded and in logistic growth?",
-      "back": "Exponential: to the stock. Bounded: to the distance to the limit. Logistic: to the product of the two.",
+      "front": "What is the rate proportional to in exponential growth?",
+      "back": "To the stock.",
       "originGoalIds": [
         "848af536-c7e5-4df0-a4e9-d5d0ff15244c"
       ],
@@ -527,10 +475,192 @@
     },
     {
       "id": "math_analysis_c44",
-      "front": "At which values of $x$ does $f(x)=A\\cdot e^{-k(x-\\mu)^2}$ with $A>0$ and $k>0$ have its points of inflection?",
-      "back": "$x=\\mu\\pm\\frac{1}{\\sqrt{2k}}$",
+      "front": "What is the rate proportional to in bounded growth?",
+      "back": "To the distance to the limit.",
       "originGoalIds": [
-        "b71c332f-ef9d-5c27-983b-7103269ff419"
+        "848af536-c7e5-4df0-a4e9-d5d0ff15244c"
+      ],
+      "category": "Growth",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c45",
+      "front": "What is the rate proportional to in logistic growth?",
+      "back": "To the product of the stock and its distance to the limit.",
+      "originGoalIds": [
+        "848af536-c7e5-4df0-a4e9-d5d0ff15244c"
+      ],
+      "category": "Growth",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c46",
+      "front": "Which function describes bounded growth with the limit $S$?",
+      "back": "$B(t)=S-c\\cdot e^{-kt}$ with $k>0$ and $c=S-B(0)$",
+      "originGoalIds": [
+        "848af536-c7e5-4df0-a4e9-d5d0ff15244c"
+      ],
+      "category": "Growth",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c47",
+      "front": "Which function describes logistic growth with the limit $S$?",
+      "back": "$N(t)=\\frac{S}{1+a\\cdot e^{-kt}}$ with $a>0$ and $k>0$",
+      "originGoalIds": [
+        "df7338ef-65ba-5ece-8aec-7f520dfe5710"
+      ],
+      "category": "Growth",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c48",
+      "front": "What do you call the number of animals that a habitat can feed in the long run?",
+      "back": "Carrying capacity",
+      "originGoalIds": [
+        "df7338ef-65ba-5ece-8aec-7f520dfe5710"
+      ],
+      "category": "Growth",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c49",
+      "front": "In what does the Taylor polynomial $T_n$ agree with $f$ at the expansion point?",
+      "back": "In the function value and in the first $n$ derivatives.",
+      "originGoalIds": [
+        "3773bd34-3631-5fd2-b9b7-dfa01adf5abd"
+      ],
+      "category": "Approximation methods",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c50",
+      "front": "Name an antiderivative of $\\frac1x$ for $x\\neq0$.",
+      "back": "$\\ln|x|$",
+      "originGoalIds": [
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf"
+      ],
+      "category": "Integral",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c51",
+      "front": "When is an equilibrium called stable?",
+      "back": "When the solutions that start near it approach it.",
+      "originGoalIds": [
+        "963907f9-8d4c-5e1c-945d-10b7be07e1b9"
+      ],
+      "category": "Differential equations",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c52",
+      "front": "When is an equilibrium called unstable?",
+      "back": "When the solutions that start near it move away from it.",
+      "originGoalIds": [
+        "963907f9-8d4c-5e1c-945d-10b7be07e1b9"
+      ],
+      "category": "Differential equations",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c53",
+      "front": "An integral goes from $-\\infty$ to $\\infty$ and has no other problem point. When does it have a value?",
+      "back": "When you split it at a fixed point and both limits exist separately and are finite.",
+      "originGoalIds": [
+        "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+      ],
+      "category": "Integral",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c54",
+      "front": "When is an improper integral called convergent?",
+      "back": "When every limit needed for it exists and is finite. Otherwise it is called divergent.",
+      "originGoalIds": [
+        "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d"
+      ],
+      "category": "Integral",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c55",
+      "front": "What is a singularity of a function?",
+      "back": "A point such that the absolute values of the function grow beyond every number as you approach it.",
+      "originGoalIds": [
+        "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d"
+      ],
+      "category": "Integral",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c56",
+      "front": "What does $e^x$ approach as $x\\to-\\infty$?",
+      "back": "It approaches $0$.",
+      "originGoalIds": [
+        "c72a8032-71f6-56ed-a896-06ae435ff2ec"
+      ],
+      "category": "Curve Analysis",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c57",
+      "front": "How does $\\ln x$ behave as $x$ approaches $0$ from the right?",
+      "back": "$\\ln x$ tends to $-\\infty$.",
+      "originGoalIds": [
+        "c72a8032-71f6-56ed-a896-06ae435ff2ec"
+      ],
+      "category": "Curve Analysis",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_analysis_c58",
+      "front": "What do you call the curve on which the maximum points of all functions of a family lie?",
+      "back": "The locus of the maximum points",
+      "originGoalIds": [
+        "fdce0ced-46a0-594a-9b5d-d2dc18e5e473"
       ],
       "category": "Curve Analysis",
       "tags": [

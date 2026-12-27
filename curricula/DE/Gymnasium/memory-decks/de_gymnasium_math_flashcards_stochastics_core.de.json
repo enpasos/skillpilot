@@ -226,8 +226,8 @@
     },
     {
       "id": "math_stoch_c18",
-      "front": "Treffer folgen dem Poisson-Modell mit der konstanten Rate $\\lambda>0$ pro Minute. Du wartest schon $s$ Minuten ohne Treffer. Mit welcher Wahrscheinlichkeit wartest du noch mehr als $t$ weitere Minuten?",
-      "back": "$P(T>s+t\\mid T>s)=e^{-\\lambda\\cdot t}$. Dabei ist $T$ die gesamte Wartezeit in Minuten. Das Ergebnis hängt nicht von $s$ ab.",
+      "front": "Was bedeutet es, dass die Exponentialverteilung kein Gedächtnis hat?",
+      "back": "Die Wahrscheinlichkeit, noch länger als die Zeit $t$ warten zu müssen, hängt nicht davon ab, wie lange du schon gewartet hast.",
       "originGoalIds": [
         "455ef29a-7194-5c5a-b832-1c27fcbf2516"
       ],
@@ -251,22 +251,9 @@
       ]
     },
     {
-      "id": "math_stoch_c20",
-      "front": "Im Mittel gibt es $r$ Treffer pro Stunde. Welches $\\lambda$ gehört zu einem Zeitfenster von $t$ Stunden?",
-      "back": "$\\lambda=r\\cdot t$",
-      "originGoalIds": [
-        "c9a897ca-a0a2-5895-bbc4-23b20840c548"
-      ],
-      "category": "Verteilungen",
-      "tags": [
-        "GK",
-        "LK"
-      ]
-    },
-    {
       "id": "math_stoch_c21",
-      "front": "Welche Wahrscheinlichkeit gibt die Gütefunktion $G(p)$ an, welche die Operationscharakteristik $L(p)$?",
-      "back": "$G(p)$ ist die Wahrscheinlichkeit, $H_0$ zu verwerfen. $L(p)$ ist die Wahrscheinlichkeit, $H_0$ nicht zu verwerfen. Es gilt $L(p)+G(p)=1$.",
+      "front": "Welche Wahrscheinlichkeit gibt die Gütefunktion $G(p)$ an?",
+      "back": "Die Wahrscheinlichkeit, $H_0$ zu verwerfen, wenn $p$ der wahre Wert ist.",
       "originGoalIds": [
         "82bce6e8-7dc7-501a-a4f6-df8a3b905e3c"
       ],
@@ -278,10 +265,114 @@
     },
     {
       "id": "math_stoch_c22",
-      "front": "Bei $p_0$ darf der Fehlalarm höchstens $0{,}05$ sein, bei $p_1$ das Risiko des Übersehens höchstens $0{,}10$. Was muss für die Gütefunktion $G$ gelten?",
-      "back": "$G(p_0)\\le0{,}05$ und $G(p_1)\\ge0{,}90$",
+      "front": "Wogegen geht $\\left(1-\\frac{\\lambda_n}{n}\\right)^n$ für $n\\to\\infty$, wenn $\\lambda_n\\to\\lambda$ gilt?",
+      "back": "Gegen $e^{-\\lambda}$.",
       "originGoalIds": [
-        "ae3483e3-4712-56a1-a881-2e1f8a1a8df9"
+        "1cefd1ad-a250-5a03-8de7-04bdaf465ad8"
+      ],
+      "category": "Verteilungen",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c23",
+      "front": "Welche Varianz hat die Poisson-Verteilung mit dem Mittelwert $\\lambda$?",
+      "back": "Ebenfalls $\\lambda$.",
+      "originGoalIds": [
+        "c9a897ca-a0a2-5895-bbc4-23b20840c548"
+      ],
+      "category": "Verteilungen",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c24",
+      "front": "Welche Dichte hat die Exponentialverteilung mit der Rate $\\lambda>0$?",
+      "back": "$f(t)=\\lambda\\cdot e^{-\\lambda\\cdot t}$ für $t\\ge0$, sonst $0$",
+      "originGoalIds": [
+        "455ef29a-7194-5c5a-b832-1c27fcbf2516"
+      ],
+      "category": "Verteilungen",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c25",
+      "front": "Welchen Mittelwert hat die Exponentialverteilung mit der Rate $\\lambda>0$?",
+      "back": "$\\frac{1}{\\lambda}$",
+      "originGoalIds": [
+        "455ef29a-7194-5c5a-b832-1c27fcbf2516"
+      ],
+      "category": "Verteilungen",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c26",
+      "front": "Wie heißt die Wahrscheinlichkeit $G(p)$, $H_0$ zu verwerfen, wenn $p$ zur Alternative gehört?",
+      "back": "Teststärke",
+      "originGoalIds": [
+        "82bce6e8-7dc7-501a-a4f6-df8a3b905e3c"
+      ],
+      "category": "Tests",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c27",
+      "front": "Was ist beim Hypothesentest ein Fehler 1. Art?",
+      "back": "$H_0$ wird verworfen, obwohl $H_0$ wahr ist.",
+      "originGoalIds": [
+        "03357e70-2280-532f-b629-5dfa31dc44eb"
+      ],
+      "category": "Tests",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c28",
+      "front": "Was ist beim Hypothesentest ein Fehler 2. Art?",
+      "back": "$H_0$ wird nicht verworfen, obwohl $H_0$ falsch ist.",
+      "originGoalIds": [
+        "03357e70-2280-532f-b629-5dfa31dc44eb"
+      ],
+      "category": "Tests",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c29",
+      "front": "Signifikanzniveau und wahres $p$ aus der Alternative bleiben gleich. Wie ändert sich in der Regel das Risiko eines Fehlers 2. Art, wenn der Stichprobenumfang deutlich wächst?",
+      "back": "Es sinkt.",
+      "originGoalIds": [
+        "ae483d98-54e0-5985-96d2-fc1351d22e4f"
+      ],
+      "category": "Tests",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c30",
+      "front": "Welche Wahrscheinlichkeit gibt die Operationscharakteristik $L(p)$ an?",
+      "back": "Die Wahrscheinlichkeit, $H_0$ nicht zu verwerfen, wenn $p$ der wahre Wert ist.",
+      "originGoalIds": [
+        "82bce6e8-7dc7-501a-a4f6-df8a3b905e3c"
       ],
       "category": "Tests",
       "tags": [
