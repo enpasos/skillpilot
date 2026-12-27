@@ -35,6 +35,7 @@ import {
 } from './utils/learnerProfile'
 
 type Role = 'learner' | 'trainer' | 'explorer'
+import { GOAL_PATHS_AVAILABLE, goalPathRoute } from './utils/goalPathSource'
 import { hasPublicLearningMap, publicMapCurriculum } from './utils/publicLearningMap'
 
 const IS_PACKAGE_CONSUMER_BUILD = import.meta.env.MODE === 'package-consumer'
@@ -72,6 +73,7 @@ const GOAL_VIEWS = new Set(['learner', 'trainer', 'explorer'])
 const MAX_DESCRIPTION_LENGTH = 160
 const SENSITIVE_SKILLPILOT_URL_PARAMS = ['skillpilotId', 'learnerId', 'id'] as const
 
+const GoalPathView = lazy(() => import('./views/GoalPathView').then((module) => ({ default: module.GoalPathView })))
 const ExplorerView = lazy(() => import('./views/ExplorerView').then((module) => ({ default: module.ExplorerView })))
 const LearnerView = lazy(() => import('./views/LearnerView').then((module) => ({ default: module.LearnerView })))
 const TrainerView = lazy(() => import('./views/TrainerView').then((module) => ({ default: module.TrainerView })))
@@ -273,6 +275,8 @@ const App: React.FC = () => {
   const isStartRoute = normalizedPath === '/start' || normalizedPath.startsWith('/start/') ||
     normalizedActualPath === '/start' || normalizedActualPath.startsWith('/start/')
 
+  const isGoalPathRoute = goalPathRoute(normalizedPath) !== null || goalPathRoute(normalizedActualPath) !== null
+
   // Allow public routes to render without session
   // Check both React Router location AND actual window.location for reliability after OAuth redirects
   const isPublicRoute =
@@ -280,7 +284,8 @@ const App: React.FC = () => {
     PUBLIC_PATHS.has(normalizedActualPath) ||
     isWhitepaperRoute ||
     isQuickstartRoute ||
-    isStartRoute
+    isStartRoute ||
+    isGoalPathRoute
   const isSetupOnlyRoleRoute =
     normalizedPath === '/trainer' ||
     normalizedPath.startsWith('/trainer/')
@@ -481,6 +486,8 @@ const App: React.FC = () => {
   useEffect(() => {
     const rawPath = location.pathname || '/'
     const path = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '')
+    // The server describes the page of a path; its view names the goal in the title.
+    if (goalPathRoute(path)) return
     const view = path.split('/')[1] || ''
     const isPublicPath = PUBLIC_PATHS.has(path) ||
       path === '/whitepaper' || path.startsWith('/whitepaper/') ||
@@ -754,7 +761,8 @@ const App: React.FC = () => {
             <Route path="/faq" element={<FaqView />} />
             <Route path="/faq/coach-setup" element={<CoachProviderMatrixView />} />
             <Route path="/plugins" element={<PluginCatalogView />} />
-            <Route path="/legal" element={<LegalView />} />
+            {GOAL_PATHS_AVAILABLE && ['/weg/:name', '/path/:name'].map(path => <Route key={path} path={path} element={<GoalPathView />} />)}
+        <Route path="/legal" element={<LegalView />} />
             <Route path="/privacy" element={<PrivacyView />} />
             <Route path="/imprint" element={<ImprintView />} />
             <Route path="/curricula" element={<CurriculaView />} />
@@ -1024,7 +1032,6 @@ const App: React.FC = () => {
               onMasteryChange={core.handleMasteryChange}
               showLearnerTools={core.showLearnerTools}
               onLogout={handleLogout}
-              goalIndexAll={core.goalIndexAll}
             />
           )}
         />

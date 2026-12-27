@@ -31,6 +31,7 @@ export interface PublicLandingCopy {
     description: string
     mapVideoAction: string
     explorerAction: string
+    goalPathAction: string
     goalBookAction: string
     comicsAction: string
     championsAction: string
@@ -79,6 +80,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       description: 'Erkunde Lernkarten und Lernzielbücher oder hilf mit, Curricula praxistauglich zu machen.',
       mapVideoAction: 'Physik-Lernkarte ansehen · 1 Min.',
       explorerAction: 'Lernkarte erkunden',
+      goalPathAction: 'Ganzer Weg zum',
       goalBookAction: 'Lernzielbuch',
       comicsAction: 'Ideen-Comics',
       championsAction: 'Curriculum-Champion werden',
@@ -125,6 +127,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       description: 'Explore learning maps and learning goal books, or help make curricula work in practice.',
       mapVideoAction: 'Watch the physics map tour · 1 min',
       explorerAction: 'Explore the learning map',
+      goalPathAction: 'Whole path to the',
       goalBookAction: 'Learning goal book',
       comicsAction: 'Idea comics',
       championsAction: 'Become a Curriculum Champion',

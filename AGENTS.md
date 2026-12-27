@@ -173,6 +173,22 @@ criteria stand in the
   map, with Shift it changes the size. A phone shows one column from top to
   bottom, a wide screen reads from left to right and wraps long boards. A new
   control replaces an old one, because the surface must get simpler.
+- **The whole path to a goal** (issue #693). Every learning goal shows
+  everything it builds on: over the map through the button "Ganzer Weg
+  hierher", and for everyone under its own address without an account, in
+  German `/weg/<name>-<first eight characters of the goal ID>`, in English
+  `/path/…`. The name may change, the eight characters find the goal. The
+  longest path stands first, each step names how many further goals lead to
+  it, and the rest opens on request. The path is read from `requires` in the
+  course without a Land and never repeats a claim why a goal is needed.
+  Without signing in it reads and writes nothing about a learner; a learner
+  sees the own progress on it. The server computes the path
+  (`GoalPathService`, `/api/ui/goal-paths/{goal}`), so a link loads one path
+  and no catalog. The links named on the start page and in the map stand in
+  `goalPathExamples` (`app/src/utils/publicLearningMap.ts`); their preview
+  images come from `npm --prefix app run render:goal-path-previews`. A course
+  still in progress says so on its paths. The path view replaced the
+  technical requirement view of the Explorer; do not rebuild that view.
 - **Länder.** A Land selects from the canonical course. Reviews of unchanged
   blocks remain valid. Its completeness and order are checked.
 
