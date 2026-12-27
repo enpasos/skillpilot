@@ -30,8 +30,8 @@ type Light = { before: ReadonlySet<string>; after: ReadonlySet<string> } | null
 const ROW_CAPACITY = 6
 const WIDE = 900
 
-/** Every subject keeps its colour on every path. */
-const SUBJECT_COLOURS: Readonly<Record<string, number>> = {
+/** Every subject keeps its colour on every path. The package-consumer edition has no paths and carries no repository curriculum IDs. */
+const SUBJECT_COLOURS: Readonly<Record<string, number>> = import.meta.env?.MODE === 'package-consumer' ? {} : {
   '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a': 1, // Physics
   'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0': 2, // Chemistry
   '08a43a1b-d97e-522c-9dfa-c950a493364e': 3, // Biology
