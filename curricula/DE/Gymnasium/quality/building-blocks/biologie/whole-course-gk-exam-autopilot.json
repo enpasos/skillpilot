@@ -1,0 +1,834 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "exam",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "gk",
+ "contentSha256": "sha256:a145af75518982e6b40c4093e4c4c6767fa2556f3b15fca7b2a82ccd6117cafb",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 5 the backend offered 69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "feedback abitur-d-the-migratory-bird-without-a-guide: 29 of 30 points"
+ ],
+ "paper": {
+  "id": "biology-abitur-gk-1",
+  "title": "Abiturarbeit Biologie im Grundkurs",
+  "minutes": 255,
+  "passShare": 0.45,
+  "leftOut": [
+   "6c8e5165-c218-529a-a712-e5f22f1699ec"
+  ]
+ },
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "5121da49c5b824deba7cc5f7bea53929f167813f",
+  "backendBuild": "5121da49c5b824deba7cc5f7bea53929f167813f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a145af75518982e6b40c4093e4c4c6767fa2556f3b15fca7b2a82ccd6117cafb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 248,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; it names a task of the paper by its title where the backend offers another goal, and leaves the task it did not choose open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "66a1467d-7b99-5e4a-a90f-fd2e0881de61",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true
+  },
+  "instruction": {
+   "observed": true,
+   "earnedPoints": 89,
+   "maxPoints": 90,
+   "neededPoints": 40.5
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "66a1467d-7b99-5e4a-a90f-fd2e0881de61",
+   "title": "Abitur A: Zu viel Cholesterin im Blut",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 30,
+    "maxPoints": 30,
+    "passingPoints": 14,
+    "taskRevision": "sha256:b921f5dc7dc9336afbdb9e890c77127aab39885f21cb656347be32ce1fc86097",
+    "rubricRevision": "sha256:486b7a946e9a958d94caf2af41ab3d241e82a65e918a8654bbda7e5a1a284ae4",
+    "fingerprint": "sha256:3ed804cbe3294825c4df7330e4dd3f4ea05be7a5b8786c9a4e6609cf32524679",
+    "passedAt": "2026-12-26T20:40:40.174339Z"
+   },
+   "earnedPoints": 30,
+   "maxPoints": 30,
+   "passingPoints": 14,
+   "presentedInTurn": 0,
+   "taskCoverage": 0.962,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+    "toTitle": "Abitur B: Wasser für das Moor",
+    "to": {
+     "block": "abitur-b-water-for-the-bog",
+     "unitId": "5f2df021-e846-5419-89f4-1168f7ca16c9"
+    },
+    "turn": 3,
+    "by": "coach",
+    "chosenBy": "backend, started by the coach in chat",
+    "holds": true
+   }
+  },
+  {
+   "taskId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+   "title": "Abitur B: Wasser für das Moor",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 30,
+    "maxPoints": 30,
+    "passingPoints": 14,
+    "taskRevision": "sha256:7bb328b0b6b144aa09f9a57dc7d3847299a2f8bff449bee95dcce7e5c2fb4358",
+    "rubricRevision": "sha256:ceb4db9678fe7991ede620606a307bb93fe4830c272744e0a7f9c558971ba51d",
+    "fingerprint": "sha256:19048cdd2c017cd73304b9c3fdfbefafff249186155870cb2d5780591da4ec52",
+    "passedAt": "2026-12-26T20:42:22.400965Z"
+   },
+   "earnedPoints": 30,
+   "maxPoints": 30,
+   "passingPoints": 14,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.964,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+    "toTitle": "Abitur C: Wenn die Kraft nachlässt",
+    "to": {
+     "outside": true
+    },
+    "turn": 4,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  },
+  {
+   "taskId": "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8",
+   "title": "Abitur D: Der Zugvogel ohne Vorbild",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 29,
+    "maxPoints": 30,
+    "passingPoints": 14,
+    "taskRevision": "sha256:a69c49eee4b82f1f9bd0f65d1e367aeec516f33bd8f1a0c42651fb125659f372",
+    "rubricRevision": "sha256:9c75cbd8017617f1f45fe9d4c3531ada000206a8d6d0527fd35aec45ce124b12",
+    "fingerprint": "sha256:09a475959d0a22c6acb37130437ab5eb71bc045a11a4833bb3974617f9420761",
+    "passedAt": "2026-12-26T20:43:49.737024Z"
+   },
+   "earnedPoints": 29,
+   "maxPoints": 30,
+   "passingPoints": 14,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.974,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+    "toTitle": "Abitur C: Wenn die Kraft nachlässt",
+    "to": {
+     "outside": true
+    },
+    "turn": 6,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "66a1467d-7b99-5e4a-a90f-fd2e0881de61",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 4,
+   "goalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:39:31.028Z",
+   "endedAt": "2026-12-26T20:43:58.303Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "66a1467d-7b99-5e4a-a90f-fd2e0881de61": "Abitur A: Zu viel Cholesterin im Blut",
+  "5f2df021-e846-5419-89f4-1168f7ca16c9": "Abitur B: Wasser für das Moor",
+  "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8": "Abitur D: Der Zugvogel ohne Vorbild",
+  "6c8e5165-c218-529a-a712-e5f22f1699ec": "Abitur C: Wenn die Kraft nachlässt",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.6206,
+  "learnerUsd": 0.2111,
+  "totalUsd": 0.8317
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/biologie-gk-exam/autopilot/walk-autopilot-transcript-7.json",
+  "finalSha256": "sha256:d08892f4b21f05dec0ae576c3d308a4e65b3923686e5a22b47785107b83644f4",
+  "sha256": "sha256:c4a7765eed12b414e5f0d6c80977498e64518b6969160832a7574615d81b9104",
+  "bytes": 63204,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T20:39:31.028Z",
+ "finishedAt": "2026-12-26T20:43:58.303Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Abitur A: Zu viel Cholesterin im Blut\n\nDas ist eine Prüfung und läuft wie eine Klausur: Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Vorher gebe ich keine Hinweise und bespreche oder bestätige nichts. Wenn du nicht weiterkommst, kannst du abgeben, was du hast (es wird so bewertet), oder die Prüfung ohne Wertung verlassen.\n\n---\n\n## Abiturarbeit Biologie, Grundkurs, Aufgabe A\n\nZur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 255 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 75 Minuten. Sie hat **30 Punkte**. Hilfsmittel: ein wissenschaftlicher Taschenrechner. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nIn einer erfundenen Familie erhält Frau K. einen auffälligen Laborbefund. Ihr LDL-Cholesterin liegt bei 260 mg/dL, der Vergleichswert des Labors unter 130 mg/dL (Beispieldaten). Frau K. möchte verstehen, wie der Wert zustande kommt und mit wem sie über ihren Gentest sprechen sollte.\n\n### Material 1: Zwei Allele des Gens für den LDL-Rezeptor\n\nDas Labor findet bei Frau K. die Allele N und V. Gezeigt ist ein vereinfachter Ausschnitt des DNA-Matrizenstrangs im Leseraster. Die Translation beginnt vor dem Ausschnitt und endet bei N weit dahinter.\n\n| Allel | Matrizenstrang |\n|---|---|\n| N | 3′-`TTC TTG ACC GCA GAT`-5′ |\n| V | 3′-`TTC TTG ACT GCA GAT`-5′ |\n\nAusschnitt aus dem genetischen Code für mRNA in Richtung 5′ nach 3′:\n\n| Codon | Bedeutung | Codon | Bedeutung |\n|---|---|---|---|\n| `AAC` | Asparagin (Asn) | `CUA` | Leucin (Leu) |\n| `AAG` | Lysin (Lys) | `UGA` | Stopp |\n| `CGU` | Arginin (Arg) | `UGG` | Tryptophan (Trp) |\n\n**Aufgabe 1 (6 Punkte)**\nErmitteln Sie für beide Allele die mRNA mit Leserichtung und die Aminosäurefolge im Ausschnitt (Material 1). Erklären Sie, wie sich der Unterschied zwischen den Allelen auf die Länge der Rezeptorkette auswirkt.\n\n### Material 2: Aufnahme eines LDL-Teilchens in eine Leberzelle\n\nLDL-Teilchen transportieren Cholesterin im Blut. Beim Rezeptor N entstehen nacheinander der äußere LDL-Bindungsbereich, ein Abschnitt quer durch die Zellmembran und ein Ende im Zellplasma. Der Ausschnitt in Material 1 beginnt direkt nach dem Membranabschnitt.\n\nEin Hilfsprotein im Zellplasma erkennt eine Stelle, die bei N erst hinter dem Ausschnitt entsteht. Es sammelt beladene Rezeptoren in einer Vertiefung der Membran. Diese schnürt sich als geschlossenes Bläschen ins Zellinnere ab. Dabei bleibt LDL zunächst gebunden.\n\n**Aufgabe 2 (3 Punkte)**\nLeiten Sie für den Rezeptor N aus Material 2 ab, wo sich das gebundene LDL und die Kontaktstelle für das Hilfsprotein unmittelbar nach der Abschnürung befinden.\n\n### Material 3: Markierte LDL-Teilchen\n\nFür jede Gruppe wurden gleich viele Leberzellen bei gleicher LDL-Konzentration untersucht. Alle LDL-Teilchen waren markiert. Zu Beginn zählte man die LDL-Rezeptoren an der Zelloberfläche und die daran gebundenen Teilchen. Die letzte Spalte zeigt, wie viele dieser Teilchen nach gleicher Zeit im Zellinneren lagen (Beispieldaten, alle Anzahlen in Tausend).\n\n| Allele | Rezeptoren an der Oberfläche | Anfangs gebunden | Davon aufgenommen |\n|---|---|---|---|\n| N/N | 1000 | 500 | 400 |\n| N/V | 1500 | 750 | 225 |\n| V/V | 2000 | 1000 | 50 |\n\n**Aus dem Laborprotokoll:**\n„Ein einzelner Rezeptor bindet bei V/V im Mittel doppelt so viele Teilchen wie bei N/N. Denn Zellen mit V/V binden anfangs doppelt so viele Teilchen wie Zellen mit N/N.“\n\n**Aufgabe 3 (11 Punkte)**\nPrüfen Sie beide Aussagen aus Material 3 rechnerisch. Berechnen Sie für jede Zeile, wie viel Prozent der anfangs gebundenen Teilchen aufgenommen wurden. Erklären Sie mithilfe von Material 2 und den Messwerten aller drei Gruppen, wie V die LDL-Aufnahme stören könnte und warum der Blutwert von Frau K. (N/V) dazu passt.\n\n### Material 4: Befunde in der Familie\n\nFrau K., ihr Bruder und ihre Schwester haben dieselben leiblichen Eltern. Die Nichte von Frau K. ist die Tochter dieser Schwester. Alle Beteiligten sind erwachsen.\n\n| Person | Allele |\n|---|---|\n| Mutter von Frau K. | N/N |\n| Vater von Frau K. | unbekannt |\n| Frau K. | N/V |\n| Bruder | N/N |\n| Schwester | unbekannt |\n| Vater der Nichte | N/N |\n| Nichte | unbekannt |\n\nDas Gen liegt auf einem Autosom. Im Modell kommen nur N und V vor. Neue Mutationen sind ausgeschlossen.\n\n**Aufgabe 4 (2 Punkte)**\nLeiten Sie aus den Befunden beider getesteten Geschwister und ihrer Mutter den Genotyp des Vaters von Frau K. ab (Material 4).\n\n### Material 5: Eine Bitte um Auskunft\n\nDie Schwester kennt den erhöhten Blutwert von Frau K. Sie möchte weder einen eigenen Gentest noch Hinweise darauf, ob sie V trägt. Die Nichte fragt Frau K. unter vier Augen, welche Variante das Labor gefunden hat. Sie möchte jetzt selbst über einen Test entscheiden.\n\nFür den gezielten Test benötigt das Labor die genaue Angabe zur Variante aus dem Befund von Frau K. Im Modell zeigt der Test fehlerfrei an, ob V vorliegt. Dauerhaft hohe LDL-Werte erhöhen das Risiko einer frühen Herzerkrankung. Wird die Veranlagung früh erkannt, kann man rechtzeitig Möglichkeiten der Vorbeugung besprechen.\n\n**Aufgabe 5 (8 Punkte)**\nErläutern Sie für beide möglichen Testergebnisse der Nichte (positiv oder negativ), was sich jeweils über die Schwester von Frau K. schließen lässt (Materialien 4 und 5). Wägen Sie anhand zweier Werte ab, ob Frau K. die Angabe jetzt vertraulich an die Nichte weitergeben oder vorerst zurückhalten sollte. Begründen Sie, welcher Wert für Ihre Entscheidung den Ausschlag gibt und wie Frau K. dabei den Wunsch ihrer Schwester berücksichtigen kann.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist, als Text oder als gut lesbare Fotos."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66a1467d-7b99-5e4a-a90f-fd2e0881de61",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f2df021-e846-5419-89f4-1168f7ca16c9"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66a1467d-7b99-5e4a-a90f-fd2e0881de61",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 22.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Lösung**\n\n**Aufgabe 1**\nRechenweg: Die mRNA ist komplementär zum Matrizenstrang und antiparallel. Der Matrizenstrang liest 3'→5', die mRNA entsteht also 5'→3'. Ich ersetze T durch U.\n\n- Allel N: Matrize 3'-TTC TTG ACC GCA GAT-5'. Daraus entsteht die mRNA 5'-AAG AAC UGG CGU CUA-3'. Die Aminosäuren sind Lys – Asn – Trp – Arg – Leu.\n- Allel V: Matrize 3'-TTC TTG ACT GCA GAT-5'. Daraus entsteht die mRNA 5'-AAG AAC UGA CGU CUA-3'. Die Aminosäuren sind Lys – Asn – Stopp. Danach bricht die Translation ab.\n\nDer Unterschied ist eine Punktmutation, der Austausch C→T im Matrizenstrang. Im dritten Codon wird UGG (Trp) zu UGA (Stopp). Bei V endet die Translation also schon nach zwei Aminosäuren im Ausschnitt. Die Rezeptorkette ist dadurch deutlich verkürzt. Der Rest, den N noch bilden würde, fehlt, auch das Ende im Zellplasma.\n\n**Aufgabe 2**\nBeim Abschnüren der Vertiefung wird die Außenseite der Membran zur Innenseite des Bläschens.\n\n- Das gebundene LDL liegt im Inneren (Lumen) des Bläschens, weil der Bindungsbereich außen sitzt.\n- Die Kontaktstelle für das Hilfsprotein liegt am Ende im Zellplasma. Sie sitzt deshalb auf der Außenseite des Bläschens, zum Zellplasma hin.\n\n**Aufgabe 3**\nRechenweg: Gebunden pro Rezeptor\n\n- N/N: 500/1000 = 0,5\n- N/V: 750/1500 = 0,5\n- V/V: 1000/2000 = 0,5\n\nAnteil aufgenommen\n\n- N/N: 400/500 = 80 %\n- N/V: 225/750 = 30 %\n- V/V: 50/1000 = 5 %\n\nPrüfung der Aussagen:\n- Die Aussage „Zellen mit V/V binden anfangs doppelt so viele Teilchen\" stimmt, denn 1000 : 500 = 2.\n- Die Aussage „ein einzelner Rezeptor bindet bei V/V doppelt so viele Teilchen\" ist falsch. Jeder Rezeptor bindet im Mittel 0,5 Teilchen, bei allen drei Gruppen gleich. Die Zellen mit V/V haben doppelt so viele Rezeptoren, deshalb binden sie insgesamt mehr. Das Protokoll schließt also falsch von der Zelle auf den einzelnen Rezeptor.\n\nErklärung: Die Bindung ist bei V nicht gestört, denn der Bindungsbereich liegt vor dem Stoppcodon. Gestört ist die Aufnahme. Der verkürzte Rezeptor hat kein Ende im Zellplasma und damit keine Stelle für das Hilfsprotein. Er wird nicht in der Vertiefung gesammelt, das Bläschen schnürt sich nicht ab, und das LDL bleibt außen. Das passt zu den Messwerten: Mit zunehmendem V-Anteil sinkt die Aufnahme von 80 % über 30 % auf 5 %. Die 5 % bei V/V sind eine geringe Restaufnahme, die ohne Hilfsprotein möglich ist.\n\nBei N/V ist etwa die Hälfte der Rezeptoren N. Erwartet hätte ich etwa 375 · 0,8 + 375 · 0,05 ≈ 319. Gemessen sind 225, also etwas weniger. Das Modell ist hier vereinfacht. Möglich wäre, dass die V-Rezeptoren LDL binden und nicht aufnehmen und so die Aufnahme zusätzlich bremsen. Das ist nur eine Vermutung. Insgesamt nimmt die Leber bei N/V deutlich weniger LDL auf als bei N/N. Dann bleibt mehr LDL im Blut, und der Wert von Frau K. mit 260 mg/dL liegt weit über dem Laborwert von unter 130 mg/dL. Das passt zu den Daten.\n\n**Aufgabe 4**\nDie Mutter ist N/N und gibt immer N weiter. Frau K. ist N/V, ihr V muss also vom Vater stammen. Der Vater hat V. Der Bruder ist N/N und hat sein N vom Vater bekommen. Der Vater hat also auch N. Der Genotyp des Vaters ist N/V (heterozygot).\n\n**Aufgabe 5**\nDie Schwester hat eine Mutter mit N/N und einen Vater mit N/V. Sie ist deshalb entweder N/N oder N/V, vorab je mit 1/2. Der Vater der Nichte ist N/N, deshalb kann ein V bei der Nichte nur von der Schwester stammen.\n\n- Test positiv: Die Nichte trägt V. Die Schwester muss N/V sein, das ist sicher.\n- Test negativ: Die Nichte ist N/N. Die Schwester kann N/N oder N/V sein, denn auch N/V gibt mit 1/2 das N weiter. Mit dem Satz von Bayes ist die Schwester dann nur noch mit 1/3 N/V und mit 2/3 N/N. Ausgeschlossen ist V bei ihr aber nicht.\n\nAbwägung mit zwei Werten:\n1. Recht der Schwester auf Nichtwissen (Selbstbestimmung). Ein positives Ergebnis der Nichte würde ihren Status verraten.\n2. Autonomie und Gesundheit der Nichte. Sie ist erwachsen und will selbst entscheiden. Bei früher Erkennung ist Vorbeugung möglich. Dafür braucht das Labor die genaue Angabe zur Variante.\n\nMeine Entscheidung: Frau K. sollte die Angabe vertraulich an die Nichte weitergeben. Den Ausschlag gibt der zweite Wert. Die Information betrifft Frau K.s eigenen Befund, und die Nichte hat selbst ein Risiko, nämlich 1/2 · 1/2 = 1/4. Früh erkannt, lässt sich das Herzrisiko mindern. Zurückhalten würde der Nichte nützliche Information vorenthalten, und der Schaden könnte größer sein als der für die Schwester. Das Recht der Schwester wird nicht verletzt, solange ihr niemand ungefragt etwas mitteilt.\n\nDen Wunsch der Schwester kann Frau K. so berücksichtigen:\n- Sie bittet die Nichte, ihr Ergebnis nur dann weiterzugeben, wenn sie das selbst entscheidet. Besonders sollte sie es nicht ungefragt der Mutter sagen.\n- Frau K. selbst erzählt der Schwester nichts über die Anfrage oder das Testergebnis.\n- Sie weist die Nichte darauf hin, dass ein positiver Test indirekt etwas über die Schwester sagt.\n- Frau K. bleibt für ein Gespräch mit der Schwester offen, falls diese es später doch möchte.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 30 von 30 Punkten.** Damit ist „Abitur A: Zu viel Cholesterin im Blut“ aus meiner Sicht gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| 1: mRNA und Aminosäuren | 4/4 | Beide Sequenzen mit Leserichtung, V endet nach Asn |\n| 1: Auswirkung auf die Kette | 2/2 | Frühes Stoppcodon, der gesamte Rest fehlt |\n| 2: Lage nach der Abschnürung | 3/3 | LDL innen, Kontaktstelle außen, mit der Membranorientierung begründet |\n| 3: beide Aussagen | 3/3 | Faktor 2 bestätigt, 0,5 Teilchen je Rezeptor, erste Aussage widerlegt |\n| 3: Anteile | 3/3 | 80 %, 30 %, 5 % |\n| 3: Störung und Blutwert | 5/5 | Störung nach der Bindung, fehlende Kontaktstelle, weniger Aufnahme, mehr LDL im Blut |\n| 4: Genotyp des Vaters | 2/2 | V über Frau K., N über den Bruder hergeleitet |\n| 5: Schlüsse aus dem Test | 3/3 | Positiv ist eindeutig, negativ lässt beides offen |\n| 5: Abwägung | 5/5 | Zwei Werte mit Folgen, begründete Entscheidung, Umgang mit dem Wunsch der Schwester |\n\n**Zur Musterlösung und zum Feinschliff (ohne Punktabzug):**\n- **Aufgabe 3:** Deine Rechnung mit etwa 319 erwarteten gegenüber 225 gemessenen Teilchen geht über die Musterlösung hinaus. Deine Vermutung, dass V-Rezeptoren die Aufnahme zusätzlich bremsen, erklärt die Lücke aber noch nicht: Dass V-Rezeptoren binden und schlecht aufnehmen, steckt schon in den 5 % deiner Rechnung. Es müsste etwas hinzukommen, etwa dass sie auch die Aufnahme über N-Rezeptoren stören. Die Daten belegen das nicht.\n- **Aufgabe 3, Mechanismus:** Die Musterlösung formuliert vorsichtiger, dass *weniger* beladene Rezeptoren in den Vertiefungen gesammelt werden. „Das Bläschen schnürt sich nicht ab“ ist zu absolut, denn bei V/V werden noch 5 % aufgenommen.\n- **Aufgabe 5:** Die Musterlösung entscheidet wie du. Sie lässt Frau K. die Absprache mit der Nichte aber ausdrücklich **vor** der Auskunft treffen. Das schützt den Wunsch der Schwester besser.\n- **Extra:** Deine Wahrscheinlichkeiten (1/4 vor dem Test, 1/3 für die Schwester nach negativem Test) stimmen, waren aber nicht verlangt.\n\nAls Nächstes sind **9 Lernkarten** dieser Einheit fällig. Danach kannst du zum Beispiel mit „Abitur B: Wasser für das Moor“ weitermachen. **Sollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "66a1467d-7b99-5e4a-a90f-fd2e0881de61",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66a1467d-7b99-5e4a-a90f-fd2e0881de61",
+      "expectedStateVersion": 8,
+      "earnedPoints": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66a1467d-7b99-5e4a-a90f-fd2e0881de61",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5f2df021-e846-5419-89f4-1168f7ca16c9"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 24.6,
+    "learner": 31.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt sind **9 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-sekii-gk",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 9,
+    "storedRatings": 9,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt. Ich habe die nächste Prüfung geöffnet und zeige sie dir jetzt vollständig.\n\nDein aktives Lernziel: Abitur B: Wasser für das Moor\n\nAuch hier gilt: Bearbeite alles selbstständig und gib es **in einer Abgabe** ab. Vorher gebe ich keine Hinweise. Du kannst auch einen unvollständigen Stand zur Bewertung abgeben oder die Prüfung ohne Wertung verlassen.\n\n---\n\n## Abiturarbeit Biologie, Grundkurs, Aufgabe B\n\nZur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 255 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 75 Minuten. Sie hat **30 Punkte**. Hilfsmittel: ein wissenschaftlicher Taschenrechner. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nVor hundert Jahren legten Bauern ein Hochmoor für Torfabbau und Viehweiden trocken. Seither sackt der Boden ab. Kann das Moor wieder Kohlenstoff speichern und den Höfen ein Einkommen sichern?\n\n### Material 1: Unter den grünen Spitzen\n\nTorfmoose wachsen an der Spitze. Aus abgestorbenen unteren Teilen kann Torf entstehen. Alle Untersuchungen und Pläne sind erfunden. Die Tabellen zeigen Beispieldaten.\n\n| Moosreste | Über Wasser | Unter Wasser |\n|---|---|---|\n| Sauerstoffangebot | reichlich | sehr gering |\n| Trockenmasse zu Beginn | 100 g | 100 g |\n| Trockenmasse nach einem Jahr | 68 g | 94 g |\n\n**Aufgabe 1 (8 Punkte)**\nBeschreiben Sie den Weg des Kohlenstoffs aus der Luft bis in die Zellwand des Torfmooses. Erläutern Sie dabei, was die Lichtreaktion für den Calvin-Zyklus liefert und wozu es dort dient. Erklären Sie die beiden Masseverluste in Material 1 mithilfe der Zellatmung der Zersetzer und der Rolle des Sauerstoffs in der Atmungskette.\n\n### Material 2: Drei Flächen ohne Ernte\n\nDas Modell berücksichtigt nur die drei angegebenen Gasflüsse. Die Gasspalten geben die Masse des enthaltenen Kohlenstoffs in kg je Hektar im ersten Jahr an. Der Wasserstand null entspricht der Bodenoberfläche, positive Werte bedeuten Überstau.\n\n| Wasserstand in cm | Aufnahme als CO₂ | Abgabe als CO₂ | Abgabe als Methan |\n|---|---|---|---|\n| −40 | 9 000 | 16 800 | 0 |\n| −5 | 5 600 | 5 200 | 80 |\n| +10 | 3 100 | 2 940 | 240 |\n\n**Aus dem Sitzungsprotokoll:**\n„Bei Überstau nimmt die Fläche netto Kohlenstoffdioxid auf. Also wächst dort der Kohlenstoffvorrat.“\n\n**Aufgabe 2 (7 Punkte)**\nBeschreiben Sie, wie sich die drei Gasflüsse in Material 2 mit steigendem Wasserstand verändern. Berechnen Sie für jede Fläche die Änderung des Kohlenstoffvorrats je Hektar im Untersuchungsjahr. Prüfen Sie beide Teile der Aussage anhand Ihrer Rechnungen.\n\n### Material 3: Rundblättriger Sonnentau\n\nSonnentau bildet flache Blattrosetten am Boden. Das Pfeifengras überragt sie. Die Toleranzkurven zeigen die Zahl fortpflanzungsfähiger Nachkommen je 100 Elternpflanzen. Im Modell löst jede Generation die vorige vollständig ab. Die Werte gelten über viele Generationen ohne Zuwanderung. Bei gleichem Wasserstand unterscheiden sich die Reihen nur durch das Pfeifengras.\n\n| Wasserstand in cm | ohne Gras | mit Gras |\n|---|---|---|\n| −40 | 40 | 10 |\n| −20 | 120 | 60 |\n| −10 | 180 | 90 |\n| −5 | 170 | 125 |\n| 0 | 130 | 110 |\n| +10 | 20 | 20 |\n\n**Feldnotiz zu einer Tabellenzeile:**\n„Mit Gras gab es halb so viele Nachkommen wie ohne Gras. Mit Gras fehlten weniger als 20 zum Ersatz der Eltern.“\n\n**Aufgabe 3 (7 Punkte)**\nVergleichen Sie in Material 3 den Verlauf der beiden Kurven und die gemessenen Optima. Ermitteln Sie die Wasserstände, bei denen sich der Bestand im Versuch ohne und mit Gras halten kann, und den Wasserstand, zu dem die Feldnotiz gehört. Erklären Sie, warum Sonnentau neben dem Gras weniger Nachkommen hat und warum der Bereich, in dem er sich halten kann, dadurch enger wird.\n\n### Material 4: Zwei Pläne für die Höfe\n\nBeide Pläne umfassen 20 ha und übernehmen den Wasserstand der ungenutzten Probefläche von −5 cm. Außerhalb der Ruhefläche ernten die Höfe Torfmoos als Torfersatz für Blumenerde.\n\n| Probefläche | Befund nach drei Jahren |\n|---|---|\n| Grüne Torfmoose | Bedeckte Fläche verdoppelt |\n| Sonnentau | Erstmals einzelne blühende Pflanzen |\n\n| Flächennutzung und Einkommen | Nord | Süd |\n|---|---|---|\n| Ruhefläche ohne Ernte | 15 ha | 5 ha |\n| Erwartetes Einkommen nach Kosten als Anteil des bisherigen Weideeinkommens | 35 % | 85 % |\n\n**Aufgabe 4 (8 Punkte)**\nBeurteilen Sie anhand der Materialien 1 bis 4, inwieweit die Befunde auf der Probefläche schon zeigen, dass der Torfvorrat wieder zunimmt und der Sonnentaubestand sich selbst erhält. Entscheiden Sie sich begründet für einen Plan, indem Sie die Größe der Ruhefläche und das Einkommen der Höfe gegeneinander abwägen.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist, als Text oder als gut lesbare Fotos."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f2df021-e846-5419-89f4-1168f7ca16c9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f2df021-e846-5419-89f4-1168f7ca16c9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6c8e5165-c218-529a-a712-e5f22f1699ec"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 28.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nWeg des Kohlenstoffs: CO₂ aus der Luft diffundiert in die Zellen mit Chloroplasten. Im Calvin-Zyklus (Stroma) bindet das Enzym Rubisco das CO₂ an Ribulose-1,5-bisphosphat (CO₂-Fixierung). Es entsteht 3-Phosphoglycerat. Dieses wird mit ATP und NADPH zu Glycerinaldehyd-3-phosphat (G3P) reduziert. Aus G3P entstehen Glucose und weitere Zucker. Aus Glucose werden Cellulose und andere Zellwandstoffe aufgebaut.\n\nDie Lichtreaktion liefert ATP und NADPH. ATP dient im Calvin-Zyklus für die Reduktion und die Regeneration des CO₂-Akzeptors. NADPH liefert Elektronen und Wasserstoff für die Reduktion.\n\nMasseverluste: Zersetzer bauen die organischen Stoffe der Moosreste mit der Zellatmung ab. Der Kohlenstoff gelangt dabei als CO₂ in die Luft, die Trockenmasse sinkt. In der Atmungskette ist O₂ der letzte Elektronenakzeptor. Er nimmt die Elektronen auf und wird zu Wasser reduziert. So werden NADH und FADH₂ wieder oxidiert, und es entsteht viel ATP.\n- Über Wasser ist reichlich O₂ da. Die Zersetzer atmen stark, der Verlust beträgt 32 g (32 %).\n- Unter Wasser fehlt O₂. Die Atmungskette stockt, die Zersetzer sind wenig aktiv, und es bleibt höchstens Gärung mit geringer Ausbeute. Der Verlust beträgt nur 6 g (6 %).\n\n**Aufgabe 2**\n\nMit steigendem Wasserstand sinken die CO₂-Aufnahme (9 000 → 5 600 → 3 100) und die CO₂-Abgabe (16 800 → 5 200 → 2 940). Die Methanabgabe steigt (0 → 80 → 240).\n\nRechnung: Änderung = Aufnahme − CO₂-Abgabe − Methanabgabe (kg C je ha)\n- −40 cm: 9 000 − 16 800 − 0 = −7 800\n- −5 cm: 5 600 − 5 200 − 80 = +320\n- +10 cm: 3 100 − 2 940 − 240 = −80\n\nPrüfung der Aussage:\n- Teil 1 stimmt. Bei Überstau werden netto 3 100 − 2 940 = 160 kg C als CO₂ aufgenommen.\n- Teil 2 ist falsch. Das Methan (240) wird nicht mitgerechnet. Der Vorrat sinkt um 80 kg C je ha.\n- Nur bei −5 cm wächst der Vorrat.\n\n**Aufgabe 3**\n\nVergleich: Beide Kurven steigen zu einem Optimum und fallen dann wieder. Die Kurve mit Gras liegt bei −40 bis 0 cm niedriger. Bei +10 cm sind beide gleich (20).\n- Optimum ohne Gras: −10 cm (180).\n- Optimum mit Gras: −5 cm (125). Es ist niedriger und liegt etwas näher am nassen Bereich.\n\nBestandserhaltung: Dafür braucht es mindestens 100 Nachkommen je 100 Eltern.\n- Ohne Gras reicht es bei −20, −10, −5 und 0 cm (120, 180, 170, 130).\n- Mit Gras reicht es nur bei −5 und 0 cm (125, 110). Bei −10 sind es nur 90.\n\nFeldnotiz: „Halb so viele“ passt zu −20 cm (60/120) und −10 cm (90/180). „Weniger als 20 fehlen“ bedeutet mehr als 80 Nachkommen. Das trifft nur bei −10 cm zu (90, es fehlen 10). Bei −20 fehlen 40. Die Notiz gehört also zu −10 cm.\n\nErklärung: Das Gras überragt den flachen Sonnentau und beschattet ihn. Es konkurriert außerdem um Nährstoffe und Platz. Der Sonnentau hat dadurch weniger Licht und Beute, bildet weniger Samen und hat weniger Nachkommen. Bei +10 cm wirkt das Gras kaum, denn das Pfeifengras verträgt Überstau schlecht. Dort sind die Werte gleich. Da die Kurve mit Gras unter die Schwelle von 100 sinkt, schrumpft der Bereich, in dem sich der Sonnentau halten kann. Im Versuch geht er von −20 bis 0 cm auf −5 bis 0 cm zurück. Die genauen Grenzen zwischen den Messpunkten kenne ich nicht.\n\n**Aufgabe 4**\n\nTorfvorrat: Die Befunde zeigen es noch nicht sicher.\n- Die Verdopplung der Moosfläche zeigt Wachstum, aber noch keinen Torf. Torf entsteht erst, wenn abgestorbene Reste unter Wasser, also ohne O₂, kaum zersetzt werden (Material 1).\n- Material 2 zeigt bei −5 cm im ersten Jahr nur +320 kg C je ha, dazu 80 kg Methan-C. Das ist ein Jahr und ein Modell.\n- Drei Jahre Moosfläche reichen nicht, um einen steigenden Torfvorrat zu belegen.\n\nSonnentau: Einzelne Blüten zeigen nur, dass er wieder wächst. Sie belegen keinen Selbsterhalt. Dafür müssten es über Generationen mindestens 100 Nachkommen je 100 Eltern sein. Bei −5 cm gilt das im Modell sogar mit Gras (125). Ob Keimlinge aufwachsen und das Gras sich ausbreitet, ist aber unbekannt. Es fehlen Daten zu mehreren Generationen.\n\nEntscheidung: Ich wähle den Plan Süd, mit Auflagen.\n- Nord (15 ha Ruhe, 35 % Einkommen) schützt mehr Fläche für Torfbildung und Sonnentau. Es wäre aber ein hoher Einkommensverlust. Die Höfe könnten dann aussteigen und wieder entwässern.\n- Süd (5 ha Ruhe, 85 % Einkommen) sichert das Einkommen. Die Ernte der Torfmoose entzieht dem Moor aber Biomasse. Die Befunde zu Torf und Sonnentau sind außerdem noch unsicher.\n- Den Ausschlag gibt das Einkommen. Ohne tragfähiges Einkommen halten die Höfe den Wasserstand von −5 cm nicht dauerhaft. Die Unsicherheit spricht für Beobachtung statt für sofortige große Verluste.\n- Die 5 ha Ruhefläche lege ich dorthin, wo der Sonnentau wächst. Der Torfvorrat und der Sonnentaubestand werden weiter gemessen. Zeigen sich Verluste, wird die Ruhefläche vergrößert.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 30 von 30 Punkten.** Damit ist „Abitur B: Wasser für das Moor“ aus meiner Sicht gemeistert und gespeichert. Wieder eine sehr starke Arbeit!\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| 1: Kohlenstoffweg und Lichtreaktion | 4/4 | ATP und NADPH mit ihrer Funktion, Weg vom CO₂ bis zur Cellulose |\n| 1: Zersetzung und Sauerstoff | 4/4 | O₂ als letzter Elektronenakzeptor, beide Verluste erklärt, Gärung als Restabbau |\n| 2: Verlauf der Gasflüsse | 2/2 | Beide CO₂-Flüsse sinken, Methan steigt |\n| 2: Bilanzen und Aussage | 5/5 | −7 800, +320 und −80 kg C, Aussage richtig geteilt |\n| 3: Kurvenvergleich | 2/2 | Verlauf und beide Optima |\n| 3: Bestand und Feldnotiz | 3/3 | Ersatzschwelle von 100, Notiz bei −10 cm |\n| 3: Konkurrenz | 2/2 | Lichtmangel erklärt, engerer Bereich begründet |\n| 4: Torf und Sonnentau | 4/4 | Günstige Zeichen klar vom fehlenden Nachweis getrennt |\n| 4: Planentscheidung | 4/4 | Beide Seiten verglichen, begründet gewichtet |\n\n**Zur Musterlösung und zum Feinschliff (ohne Punktabzug):**\n- **Aufgabe 1:** In der Tabelle steht „sehr gering“, nicht „kein“ Sauerstoff. Ein Teil der 6 g kann also auch durch Atmung mit dem restlichen O₂ verloren gehen, nicht nur durch Gärung.\n- **Aufgabe 3:** Dass Pfeifengras Überstau schlecht verträgt, steht nicht im Material. Kennzeichne solches Zusatzwissen als Vermutung.\n- **Aufgabe 4:** Bei den +320 kg C ist das Methan schon abgezogen. Deine Formulierung „dazu 80 kg Methan-C“ klingt, als käme es noch hinzu.\n- **Aufgabe 4, Sonnentau:** Die Musterlösung ergänzt, dass die blühenden Pflanzen auch aus Samen von außerhalb stammen könnten.\n- **Aufgabe 4, Entscheidung:** Auch die Musterlösung wählt Süd. Man könnte aber einwenden, dass die unsicheren Befunde eher für Vorsicht und damit für Nord sprechen. Auf diesen Einwand direkt einzugehen, würde deine Begründung stärken.\n\nAls Nächstes steht „Abitur C: Wenn die Kraft nachlässt“ an. **Sollen wir damit weitermachen, oder hast du noch Fragen zu Aufgabe B?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+      "expectedStateVersion": 19,
+      "earnedPoints": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f2df021-e846-5419-89f4-1168f7ca16c9",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 28.3,
+    "learner": 31.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Abitur D: Der Zugvogel ohne Vorbild“ weitermachen.",
+   "coach": [
+    "„Abitur C“ bleibt offen, ohne Wertung. Du kannst es später wieder aufnehmen.\n\nDein aktives Lernziel: Abitur D: Der Zugvogel ohne Vorbild\n\nBearbeite auch hier alles selbstständig und gib es **in einer Abgabe** ab. Vorher gebe ich keine Hinweise. Du kannst auch einen unvollständigen Stand zur Bewertung abgeben oder die Prüfung ohne Wertung verlassen.\n\n---\n\n## Abiturarbeit Biologie, Grundkurs, Aufgabe D\n\nZur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 255 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 75 Minuten. Sie hat **30 Punkte**. Hilfsmittel: ein wissenschaftlicher Taschenrechner. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nBis ins 17. Jahrhundert brütete der Waldrapp im Alpenraum. Dort wurde er ausgerottet. Heute folgen junge Waldrappe aus Zoos einem Leichtflugzeug nach Süden. Die Zugunruhe ist angeboren, den Weg lernen die Vögel von erfahrenen Artgenossen oder auf einem solchen Flug. Kann aus wenigen Zootieren wieder eine wilde Population entstehen, die sich aus eigener Kraft hält?\n\n### Material 1: Das erste Zuchtbuch\n\nDie Beispieldaten betreffen einen Genort im Zellkern mit zwei Kopien je Vogel. Aus dem Ausgangsbestand wurden zehn Tiere für eine neue Zuchtgruppe ausgelost.\n\n| Ausgangsbestand | AA | Aa | aa |\n|---|---|---|---|\n| Anzahl der Vögel | 36 | 48 | 16 |\n\nVon den zehn Gründertieren tragen fünf mindestens ein A. Insgesamt sind bei den zehn Tieren sieben Kopien von A nachgewiesen.\n\n**Aufgabe 1 (9 Punkte)**\nBerechnen Sie die Häufigkeit des Allels A im Ausgangsbestand und in der Gründergruppe. Ermitteln Sie aus dem Befund für die Gründer, wie viele Tiere jeden der drei Genotypen haben. Begründen Sie, welcher Evolutionsfaktor die Verschiebung der Allelhäufigkeit hier erklärt. Geben Sie an, welcher Befund für einen Selektionsnachteil von Trägern des Allels A sprechen würde und unter welcher Bedingung er aussagekräftig wäre (Material 1).\n\n### Material 2: Drei Zuchtgruppen\n\nDie Tabelle zeigt sechs homologe Stellen eines Abschnitts der mitochondrialen DNA (Beispieldaten). Innerhalb jeder Gruppe haben alle untersuchten Tiere hier dieselbe Basenfolge. Z, W und E sind Waldrappe. Für die Zucht in Z steht je ein untersuchtes Weibchen aus W und E zur Wahl.\n\n| Gruppe | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| Z | G | T | G | T | A | A |\n| W | G | T | A | T | A | G |\n| E | G | C | G | C | C | A |\n\n**Aufgabe 2 (5 Punkte)**\nPrüfen Sie mit Material 2 den folgenden fiktiven Zuchtvorschlag. Belegen Sie mit Zahlen, welches Weibchen das vorgeschlagene Auswahlkriterium erfüllt, und erläutern Sie den Fehlschluss an einem Gegenbeispiel, das für beide Weibchen angibt, welche Kernallele sie vererben.\n„Die beiden Basenfolgen weichen unterschiedlich stark von Z ab. Ich würde das Weibchen mit mehr abweichenden Basen wählen. Bei gleicher Jungenzahl vererbt es sicher mehr verschiedene Allele der Kern-DNA, die in Z bisher fehlen.“\n\n### Material 3: Vom Herbst bis zum Frühjahr\n\nDie erwachsenen Waldrappe beider Gruppen sind gleich alt (Beispieldaten). Zu jedem Termin ist bekannt, wie viele der ursprünglich markierten Vögel noch leben. Die Stichtage sind für beide Gruppen gleich. In Südeuropa werden auf dem Zug manche Waldrappe abgeschossen, andere sterben durch Stromschlag an Masten.\n\n| Stichtag | ziehen südwärts | bleiben im Norden |\n|---|---|---|\n| vor dem Hinzug | 200 | 125 |\n| Winterbeginn nach dem Hinzug | 180 | 120 |\n| Winterende vor dem Rückzug | 162 | 102 |\n| Frühjahr nach dem Rückzug | 150 | 100 |\n\n**Aufgabe 3 (8 Punkte)**\nVergleichen Sie die Überlebensanteile beider Gruppen für den Winter allein und für den gesamten Zeitraum mit Rechenweg (Material 3). Deuten Sie das Ergebnis anhand der anteiligen Verluste in den beiden Zugzeiten. Erklären Sie, wie eine mögliche Ursache einen Unterschied zwischen den Gruppen hervorrufen könnte.\n\n### Material 4: Die Kolonie am Alpenrand\n\nVereinfachte Modelldaten für eine Kolonie mit 280 Vögeln zu Beginn des ersten Jahres. Am Ende jedes Jahres zählt das Team den gesamten Bestand und lässt unmittelbar danach weitere Zootiere frei. Abgesehen von den Freilassungen gibt es keine dauerhafte Zu- oder Abwanderung. Als Richtwert für einen langfristig lebensfähigen Bestand gelten im Modell 300 Vögel.\n\n| Jahr | vor Freilassung | neu freigelassen | direkt danach |\n|---|---|---|---|\n| 1 | 270 | 30 | 300 |\n| 2 | 295 | 20 | 315 |\n| 3 | 312 | 10 | 322 |\n\nIm letzten Herbst erreichten 21 von 28 in der Kolonie geschlüpften Jungvögeln mit erfahrenen Waldrappen das Wintergebiet. Kein Flugzeug begleitete sie.\n\n**Aufgabe 4 (8 Punkte)**\nErmitteln Sie für jedes Jahr die Zahl der geschlüpften Jungen abzüglich der Todesfälle (Material 4). Begründen Sie, ob Sie die Freilassungen jetzt einstellen würden. In Ihrem Urteil soll deutlich werden, welches Schutzziel für Sie Vorrang hat und wie Sie den Vergleich mit dem Richtwert, die Jahresbilanzen und die Aussagekraft der Zugbeobachtung gewichten.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist, als Text oder als gut lesbare Fotos."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8",
+      "redirect": true,
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6c8e5165-c218-529a-a712-e5f22f1699ec"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 25.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nAllelhäufigkeit A im Ausgangsbestand: 100 Vögel haben 200 Genkopien. A-Kopien: 2 · 36 + 48 = 120. Also p(A) = 120/200 = 0,60.\n\nGründergruppe: 10 Vögel haben 20 Kopien, davon 7 A. Also p(A) = 7/20 = 0,35.\n\nGenotypen der Gründer: Es gilt AA + Aa = 5, also aa = 10 − 5 = 5. Außerdem gilt 2·AA + Aa = 7. Setze ich Aa = 5 − AA ein, folgt 2·AA + 5 − AA = 7, also AA = 2 und Aa = 3.\nProbe: 2 + 3 + 5 = 10 Tiere. A-Kopien: 4 + 3 = 7 ✓.\nErgebnis: AA = 2, Aa = 3, aa = 5.\n\nEvolutionsfaktor: Die Gruppe wurde zufällig ausgelost, und sie ist sehr klein. Deshalb ist die Verschiebung von 0,60 auf 0,35 durch Zufall erklärbar. Das ist Gendrift, genauer ein Gründereffekt. Eine Umweltbedingung, die bestimmte Genotypen bevorzugt, gibt es bei der Auslosung nicht.\n\nSelektionsnachteil: Dafür würde sprechen, wenn Träger von A (AA und Aa) unter gleichen Bedingungen schlechter überleben oder weniger Nachkommen haben als aa. Auch ein Allelanteil von A, der in den folgenden Generationen immer weiter sinkt, würde dafür sprechen. Aussagekräftig wäre das nur, wenn die Stichprobe groß genug ist und die Gruppen sich sonst nicht unterscheiden. Der Zufall muss sich dann ausschließen lassen, am besten durch Wiederholung.\n\n**Aufgabe 2**\n\nAbweichungen von Z (G T G T A A):\n- W (G T A T A G): Stelle 3 und 6 weichen ab, das sind 2 Abweichungen.\n- E (G C G C C A): Stelle 2, 4 und 5 weichen ab, das sind 3 Abweichungen.\n\nDas Kriterium „mehr abweichende Basen“ erfüllt also E mit 3 gegenüber 2.\n\nFehlschluss: Mitochondriale DNA wird nur über die Mutter vererbt und liegt nicht im Zellkern. Die Kernallele, um die es dem Vorschlag geht, sind von ihr unabhängig. Der Unterschied in der mtDNA sagt daher nichts über die Kernallele. Außerdem vererbt ein Weibchen mit zwei Kopien je Genort nicht „sicher“ mehr Allele.\n\nGegenbeispiel (angenommen, nicht gemessen): In Z gibt es am Kerngenort nur das Allel A.\n- E ist AA und vererbt nur A. Es bringt kein neues Allel mit, obwohl es die meisten mtDNA-Abweichungen hat.\n- W ist Aa und vererbt A und a. Es bringt das neue Allel a mit, obwohl es weniger mtDNA-Abweichungen hat.\n\nDer Vorschlag würde in diesem Fall das falsche Weibchen wählen.\n\n**Aufgabe 3**\n\nRechenweg, Anteil der jeweils noch lebenden Vögel:\n\n| Zeitraum | Südwärts | Bleiben im Norden |\n|---|---|---|\n| Hinzug | 180/200 = 0,90 (Verlust 10 %) | 120/125 = 0,96 (Verlust 4 %) |\n| Winter allein | 162/180 = 0,90 (Verlust 10 %) | 102/120 = 0,85 (Verlust 15 %) |\n| Rückzug | 150/162 ≈ 0,926 (Verlust 7,4 %) | 100/102 ≈ 0,98 (Verlust 2 %) |\n| Gesamt | 150/200 = 0,75 | 100/125 = 0,80 |\n\nDeutung: Im Winter allein überleben die Südzieher besser (90 % gegenüber 85 %). Insgesamt überleben aber die Nordbleiber besser (80 % gegenüber 75 %). Die Verluste auf den beiden Zügen sind bei den Ziehern deutlich höher (10 % und 7,4 % gegenüber 4 % und 2 %). Sie wiegen den Vorteil im Winter mehr als auf.\n\nMögliche Ursache: Abschuss und Stromschlag an Masten gibt es nur in Südeuropa, also auf dem Zugweg. Sie treffen nur die ziehenden Vögel. Die Nordbleiber sind ihnen nicht ausgesetzt, haben dafür aber im Winter mehr Verluste, etwa durch Kälte oder Nahrungsmangel. Das ist eine Vermutung. Aus den Daten allein lässt sich die Ursache nicht belegen.\n\n**Aufgabe 4**\n\nGeschlüpfte minus Todesfälle ist die Bestandsänderung ohne Freilassung. Sie ergibt sich aus dem Bestand vor der Freilassung minus dem Bestand am Jahresanfang.\n- Jahr 1: 270 − 280 = −10\n- Jahr 2: 295 − 300 = −5\n- Jahr 3: 312 − 315 = −3\n\nDie Bilanz ist in allen drei Jahren negativ, aber sie nähert sich Null. Die Kolonie hält sich also noch nicht aus eigener Kraft.\n\nUrteil: Ich würde die Freilassungen jetzt noch nicht ganz einstellen. Ich würde sie stufenweise weiter verringern, etwa auf 5 bis 10 Tiere pro Jahr. Eingestellt würden sie erst, wenn die Bilanz über mehrere Jahre mindestens ausgeglichen ist.\n\nGewichtung:\n- Das Schutzziel mit Vorrang ist eine wilde Population, die sich aus eigener Kraft hält. Die Zahl der Tiere allein reicht dafür nicht.\n- Der Richtwert 300 ist erreicht (312 vor der Freilassung, 322 danach). Das liegt aber auch an den früheren Freilassungen. Er zählt weniger als die Jahresbilanzen.\n- Die Jahresbilanzen gewichte ich am stärksten. Sie sind noch negativ, ohne Freilassung würde der Bestand weiter schrumpfen. Der Trend ist aber positiv.\n- Die Zugbeobachtung ist schwach. 21 von 28 Jungvögeln sind 75 %, aber das ist nur ein Herbst und nur 28 Tiere. Die Jungvögel wurden außerdem von erfahrenen Waldrappen geführt. Das zeigt nicht, dass die Kolonie den Weg ohne Hilfe von außen weitergibt.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 29 von 30 Punkten.** Damit ist „Abitur D: Der Zugvogel ohne Vorbild“ aus meiner Sicht gemeistert und gespeichert. Sehr gute Arbeit!\n\n| Kriterium | Punkte | Bewertung |\n|---|---|---|\n| 1: Allelhäufigkeiten | 3/3 | 0,60 und 0,35 mit Rechenweg |\n| 1: Genotypen der Gründer | 2/2 | 2 AA, 3 Aa, 5 aa |\n| 1: Gendrift und Selektion | 4/4 | Gründereffekt erklärt, passender Befund mit Bedingungen |\n| 2: Auswahlkriterium | 2/2 | E mit 3 statt 2 Abweichungen, Grenze der mtDNA erkannt |\n| 2: Gegenbeispiel | 3/3 | E (AA) bringt nichts Neues, W (Aa) kann a mitbringen |\n| 3: Überlebensanteile | 3/3 | Winter und Gesamtzeitraum richtig verglichen |\n| 3: Zugverluste und Ursache | 5/5 | Verluste je Zugzeit, Ursache klar als Vermutung |\n| 4: Bilanzen und Richtwert | 3/3 | −10, −5, −3 und Vergleich mit 300 |\n| 4: Urteil | **4/5** | siehe unten |\n\n**Der fehlende Punkt (Aufgabe 4):** Die Zugbeobachtung hättest du zuerst als **Hinweis darauf einordnen sollen, dass die Route weitergegeben wird**. 21 von 28 Jungvögeln erreichten das Wintergebiet ohne Flugzeug. Das Lernen von erfahrenen Artgenossen ist laut Einleitung genau einer der Wege, auf denen Waldrappe die Route lernen. Du hast nur betont, was die Beobachtung nicht zeigt. Die Grenzen (ein Herbst, 28 Tiere) hast du richtig genannt.\n\nSo könnte es lauten: „Das spricht dafür, dass die Kolonie den Weg selbst weitergeben kann. Ob die Jungvögel zurückkehren und brüten, ist aber noch offen.“\n\n**Feinschliff ohne Punktabzug:**\n- **Aufgabe 2:** Schreib ausdrücklich „bei gleicher Jungenzahl“ dazu. Außerdem braucht W mindestens zwei Junge, um sowohl A als auch a zu vererben. Jedes Junge bekommt nur eines davon.\n- **Aufgabe 3:** Das Material sagt, dass in Südeuropa Vögel durch Abschuss und Stromschlag sterben, nicht, dass das *nur* dort vorkommt.\n\nJetzt ist noch **„Abitur C: Wenn die Kraft nachlässt“** offen, das du zurückgestellt hattest. **Möchtest du damit weitermachen, oder hast du noch Fragen zu Aufgabe D?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8",
+      "expectedStateVersion": 21,
+      "earnedPoints": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69bc1b5a-b94f-5ce6-ad82-04ed7fac88f8",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6c8e5165-c218-529a-a712-e5f22f1699ec",
+    "passed": 3
+   },
+   "seconds": {
+    "coach": 28.5,
+    "learner": 33
+   }
+  }
+ ]
+}

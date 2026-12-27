@@ -104,7 +104,9 @@ blocks are built since 25 December 2026: lessons, exercises, closing tasks and t
 of every goal read and completed and new goal images where the old ones were wrong. On 26 December 2026 sixteen more
 followed in grades 6 to 10 for requirements of the KMK standards and topics of several Länder the course did not teach
 yet. The walk in chat has confirmed every block with and without AutoPilot, so all 183 have M9. Every requirement of the standards of 2020
-and 2024 names its goals in `scripts/config/canonical-course-biologie.requirements.json`, compared with the documents by an uninvolved model. Adaptations are explained by variation, inheritance and selection, never by an
+and 2024 names its goals in `scripts/config/canonical-course-biologie.requirements.json`, compared with the documents by an uninvolved model. Each of the three
+courses ends with a complete paper (`papers` in the course file), checked as a whole for every permitted selection, and the
+transitions between its grades or half-years are played in chat. Adaptations are explained by variation, inheritance and selection, never by an
 intention of the organism, and tasks never ask about the learner's own body, health or family. After a change of Biology
 goals or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --subject biologie --goal <id> --write` in `app/`.
 
