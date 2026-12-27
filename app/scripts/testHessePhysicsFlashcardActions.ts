@@ -256,9 +256,9 @@ for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'l
     for (const language of ['de', 'en'] as const) {
       const deck = await read<{ deckId: string; cards: { id: string; tags?: string[]; originGoalIds?: string[] }[] }>(`memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`)
       assert.equal(deck.deckId, 'de_gymnasium_physics_mechanics_ephase')
-      // 94 original cards, nine pilot cards, two for signed displacement, four of the basic course (sources, argument)
-      // and 24 of the extensions of the advanced course.
-      assert.equal(deck.cards.length, 133)
+      // 94 original cards (the mean energy of a gas particle left, Kepler's second law has its own card), nine pilot cards,
+      // two for signed displacement, four of the basic course (sources, argument) and 14 of the extensions of the advanced course.
+      assert.equal(deck.cards.length, 123)
       assert.deepEqual(deck.cards.slice(94, 109).map(card => card.originGoalIds), [
         ['ce431132-dfc4-42c2-aff6-bd72035190f8'], ['bf8517a9-142b-5789-826a-767f3b277998'], ['e0004439-ed34-5caf-858a-6107918224eb'],
         ['f6b1d812-ce8b-5852-b417-e6c29b533c7a'], ['d9a6ea85-f7e8-5cbd-afe9-62596e22040d'], ['5f289cdc-fda1-4058-b44f-041ba1398e79'],
