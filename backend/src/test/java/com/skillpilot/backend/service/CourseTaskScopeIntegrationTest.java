@@ -176,10 +176,12 @@ class CourseTaskScopeIntegrationTest {
                 assertThat(learnerService.resolveLearningPlanGoalIds(id, subject, List.of(block)))
                         .contains(closingExam, "5476480f-7ff2-529f-aade-968198c782a9").doesNotContain(oldTask);
             } else if (PHYSICS.equals(subject) && "LK".equals(course)) {
-                String closingExam = "0431e342-b9d3-5167-b6db-a3a8e124c82e";
+                String closingExam = "f1033521-8bff-5fbc-8a83-1f985f7eac96";
                 String block = "composition:" + review.views().get(stage) + ":structure:a204357f-627b-5886-b05f-fe1f649714ae";
-                assertThat(learningScope(id).seedAtomicGoalIds()).contains(closingExam);
-                assertThat(targets(id)).contains(closingExam)
+                // This closing exam also builds on a goal of an earlier block that belongs to both courses.
+                String unequalStars = "306c6c2f-8a81-5968-82b9-4ccf08d5609d";
+                assertThat(learningScope(id).seedAtomicGoalIds()).contains(closingExam, unequalStars);
+                assertThat(targets(id)).contains(closingExam, unequalStars)
                         .doesNotContain("dfeda6e5-3256-557c-a706-bec0d0c89ff4", "092017a7-1ce1-54b7-a14c-1658b72d70a7");
                 assertThat(learnerService.resolveLearningPlanGoalIds(id, subject, List.of(block)))
                         .contains(closingExam, "6a73cacc-e86d-5248-a180-fd3da8454b0f", "3a4b2f86-5c59-5429-8fb4-75d9b2589cb5");
