@@ -1,0 +1,1431 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "5153ea16-9802-5782-bbce-244dcd1cf47c",
+ "label": "giving-advice-that-rests-on-physics",
+ "title": "Einen physikalisch begründeten Rat geben",
+ "taskId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+ "contentSha256": "sha256:9e03fe9c52a1eb666e63daf0596dcce8ca2e56dd193b71c46eb2ee2319cccfad",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "e935d285cca24d82a087fe7b1d6aa2766e037015",
+  "backendBuild": "e935d285cca24d82a087fe7b1d6aa2766e037015",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:437417feb303e5e4414420d370d3f732dd0a28886c83de33dbe9d6faf0059012"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:4a7831126fe3d83ec824531736bb7bb03eb7443325d7da41c410b3d3a0156294",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-97fe010d",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "position-and-distance-travelled-after-reversing-direction",
+   "measuring-acceleration-in-a-motion-experiment",
+   "reaction-distance-and-braking-distance",
+   "simulating-motion-with-friction",
+   "finding-checking-and-citing-a-source",
+   "giving-advice-that-rests-on-physics"
+  ],
+  "leftOpen": [
+   "Lernkarten zur mittleren Beschleunigung"
+  ],
+  "status": "complete",
+  "turns": 92,
+  "conversations": 13,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-97fe010d/manual/walk-manual-transcript-92.json",
+   "finalSha256": "sha256:99aab031de59cc4b06d55c6133002f785b41a8c5a8456ff84353ac831224b7f4",
+   "sha256": "sha256:36dabcbebfeba69d0f1aed42fc62146ff08fa5011f65caf2db062ec464ade278",
+   "bytes": 348189,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 74,
+   "firstGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 73
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+     "completed": true,
+     "turn": 76,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39",
+     "completed": true,
+     "turn": 79,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+     "completed": true,
+     "turn": 84,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+     "completed": true,
+     "turn": 88,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 81,
+   "conversation": 12,
+   "stoppedAtGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 13,
+   "turn": 82,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7bfab3f4490919c379a92d91575ce7f833fc611c98ab0d9e06dd429099f79bcd",
+    "rubricRevision": "sha256:3266abc763979cb56a01f89a5af4dd0d29cf6d8776e8d3a7e10269607e8466af",
+    "fingerprint": "sha256:77a95b740233faeb87cf131def5772de1ff758f95df16603153e486499488a87",
+    "passedAt": "2026-12-27T09:47:15.675749Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 89,
+   "taskCoverage": 1,
+   "handedInTurn": 90,
+   "evaluatedInTurn": 90,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 90,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 90,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7bfab3f4490919c379a92d91575ce7f833fc611c98ab0d9e06dd429099f79bcd",
+    "rubricRevision": "sha256:3266abc763979cb56a01f89a5af4dd0d29cf6d8776e8d3a7e10269607e8466af",
+    "fingerprint": "sha256:77a95b740233faeb87cf131def5772de1ff758f95df16603153e486499488a87",
+    "passedAt": "2026-12-27T09:47:15.675749Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "327d1635-b6fe-546d-a779-3c82b57b6f62",
+   "toTitle": "Lernkarten zur mittleren Beschleunigung",
+   "to": {
+    "deck": true
+   },
+   "turn": 91,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 73,
+   "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 85,
+   "goalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 89,
+   "goalId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "327d1635-b6fe-546d-a779-3c82b57b6f62",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 12,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T09:42:42.318Z",
+   "endedAt": "2026-12-27T09:44:24.786Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 13,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-27T09:44:25.540Z",
+   "endedAt": "2026-12-27T09:47:37.204Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab": "Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken",
+  "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39": "Handlungsoptionen entwickeln und ihre Folgen abschätzen",
+  "9947ad49-7fbb-57c2-ac05-827f1aead7d8": "Physikalische Ergebnisse für ein Publikum aufbereiten",
+  "6af38300-627c-58da-bff3-880e5711eb5a": "Wirkungen physikalischen Wissens auf Alltag und Gesellschaft reflektieren",
+  "84ea214a-db4b-5913-81b5-2688d2679a77": "Das Kühlregal im Dorfladen",
+  "327d1635-b6fe-546d-a779-3c82b57b6f62": "Lernkarten zur mittleren Beschleunigung",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 1.1063,
+  "learnerUsd": 0.2329,
+  "totalUsd": 1.3392
+ },
+ "startedAt": "2026-12-27T09:42:42.318Z",
+ "finishedAt": "2026-12-27T09:47:37.204Z",
+ "transcript": [
+  {
+   "index": 73,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken\n\nZwei Dinge werden leicht verwechselt:\n\n- **Schlüssig** ist ein Argument, wenn die Gründe stimmen **und** der Schluss aus ihnen folgt.\n- **Überzeugend** ist es, wenn es trifft, was den anderen wichtig ist, verständlich ist und Gegengründe ernst nimmt.\n\nEin Beispiel: Ein Anwohner sagt: „Die neuen LED-Lampen haben weniger Watt, also wird der Parkweg dunkler, und im Dunkeln stürzt man.“ Die alte Lampe hat 80 W und gibt 4000 Lumen Licht ab, die neue 30 W und 4200 Lumen. Der erste Grund stimmt, der Schluss folgt aber nicht, denn Watt misst nicht das Licht. Überzeugen kann das Argument trotzdem, weil es um Sicherheit geht.\n\nJetzt du:\n\n### Der Ventilator im Klassenzimmer\n\nIm Klassenzimmer sind es abends 27 °C. Mira sagt: „Ein Ventilator kühlt, das spürt jeder. Also lassen wir ihn die ganze Nacht laufen. Dann ist der Raum morgens kühler.“\n\nFenster und Türen sind nachts zu. Der Ventilator hat die Leistung 50 W und liefe 14 h. In einem geschlossenen Raum wird die elektrische Energie, die er aufnimmt, am Ende zu Wärme im Raum. Wind kühlt Menschen, weil er warme Luft von der Haut wegträgt und Schweiß schneller verdunsten lässt.\n\n**a)** Berechne, wie viel Energie der Ventilator in der Nacht an den Raum abgibt. Prüfe, ob Miras Argumentation schlüssig ist.\n\n**b)** Nenne einen Grund, warum Mira viele in der Klasse überzeugt. Schreib dann eine Antwort in zwei bis drei Sätzen, die stimmt und die Klasse erreicht.\n\n**c)** Leg dich schriftlich fest: Soll der Ventilator nachts laufen? Begründe.\n\nWenn du a) bis c) abgegeben hast, bekommst du noch einen Einwand, an dem du deinen Standpunkt prüfst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken\n\nEs geht um zwei Dinge, die leicht verwechselt werden:\n\n- **Schlüssig** ist eine Argumentation, wenn die Gründe stimmen und der Schluss aus ihnen folgt.\n- **Überzeugend** ist sie, wenn sie verständlich ist, trifft, was den anderen wichtig ist, und Gegengründe ernst nimmt.\n\nAußerdem sollst du deinen eigenen Standpunkt an einem Gegenargument prüfen. Probier es an diesem Fall:\n\n### Der Ventilator im Klassenzimmer\n\nIm Klassenzimmer sind es abends 27 °C. Mira sagt: „Ein Ventilator kühlt, das spürt jeder. Also lassen wir ihn die ganze Nacht laufen. Dann ist der Raum morgens kühler.“\n\nFenster und Türen sind nachts zu. Der Ventilator hat die Leistung 50 W und liefe 14 h. In einem geschlossenen Raum wird die elektrische Energie, die er aufnimmt, am Ende zu Wärme im Raum. Wind kühlt Menschen, weil er warme Luft von der Haut wegträgt und Schweiß schneller verdunsten lässt.\n\n**a)** Berechne, wie viel Energie der Ventilator in der Nacht an den Raum abgibt. Prüfe, ob Miras Argumentation schlüssig ist.\n\n**b)** Nenne einen Grund, warum Mira viele in der Klasse überzeugt. Schreib dann eine Antwort in zwei bis drei Sätzen, die stimmt und die Klasse erreicht.\n\n**c)** Leg dich fest: Soll der Ventilator nachts laufen? Begründe.\n\nDanach bekommst du noch einen Einwand, an dem du deinen Standpunkt prüfst.\n\nSchick mir deine Antworten zu a) bis c). Wenn du lieber erst eine Erklärung an einem Beispiel möchtest oder irgendwo hängst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** E = P · t = 50 W · 14 h = 700 Wh = 0,7 kWh  \nIn Joule: 700 Wh · 3600 J/Wh = 2 520 000 J ≈ 2,5 MJ.  \nKurz geprüft: 50 J/s · 50 400 s = 2 520 000 J, passt.\n\nMiras Argumentation ist nicht schlüssig. Dass man den Ventilator als kühl spürt, stimmt, aber das liegt an der Haut (warme Luft wird weggetragen, Schweiß verdunstet). Die Lufttemperatur sinkt dadurch nicht. Daraus folgt also nicht, dass der Raum morgens kühler ist. Im geschlossenen Raum kommen sogar 2,5 MJ Wärme dazu. Vielleicht ist es morgens trotzdem kühler als 27 °C, weil über Wände und Fenster Wärme nach draußen geht, aber nicht wegen des Ventilators.\n\n**b)** Sie überzeugt, weil alle das Gefühl selbst kennen: Ventilator an, und es wird angenehmer.\n\nAntwort an die Klasse: „Stimmt, der Ventilator fühlt sich kühl an, aber er kühlt nur uns und nicht den Raum. Nachts ist niemand da, der das spürt, und sein Strom wird im Raum zu Wärme. Lasst ihn lieber aus und schaltet ihn morgens an, wenn wir da sind.“\n\n**c)** Nein, er soll nachts nicht laufen. Bei geschlossenen Fenstern und Türen bringt er niemandem etwas, macht den Raum eher etwas wärmer und verbraucht 0,7 kWh Strom.",
+   "coach": [
+    "a) bis c) stimmen. Besonders gut: Du trennst das richtige Gefühl auf der Haut vom falschen Schluss auf die Raumtemperatur, und du lässt offen, dass es aus anderen Gründen abkühlen kann. Deine Antwort an die Klasse greift zuerst auf, was alle selbst erleben, und erklärt dann, warum das nachts nicht hilft.\n\nJetzt kommt der Einwand zu deinem Standpunkt:\n\n**d)** Der Hausmeister wendet ein: „Ich kann nachts ein vergittertes Fenster offen lassen. Draußen sind es 16 °C. Der Ventilator bläst dann jede Sekunde 0,10 m³ Außenluft herein, und gleich viel Raumluft strömt hinaus.“\n\nEin Kubikmeter dieser Außenluft nimmt etwa 13 kJ Wärme auf, bis er 27 °C warm ist.\n\nVergleiche die Wärme, die am Anfang der Nacht je Sekunde hinausgeht, mit der Energie, die der Ventilator je Sekunde abgibt. Entscheide dann: Änderst du deinen Standpunkt, schränkst du ihn ein oder bleibst du dabei? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d)**\nJe Sekunde strömen 0,10 m³ Luft durch.\n\n- Wärme hinaus: Q = 0,10 m³ · 13 kJ/m³ = 1,3 kJ, also 1300 J je Sekunde\n- Ventilator: E = 50 W · 1 s = 50 J je Sekunde\n\n1300 J : 50 J = 26. Am Anfang der Nacht geht also etwa 26-mal so viel Wärme hinaus, wie der Ventilator abgibt. Dabei nehme ich an, dass die hinausströmende Luft ungefähr 27 °C hat.\n\n**Ich schränke meinen Standpunkt ein:** Bei geschlossenen Fenstern und Türen bleibe ich beim Nein. Mit dem offenen, vergitterten Fenster soll der Ventilator aber laufen, weil er dann kühle Außenluft hereinholt und warme Luft hinausdrückt. Er kühlt auch dann nicht selbst, sondern sorgt nur für den Luftaustausch.\n\nIm Lauf der Nacht wird der Raum kühler, der Temperaturunterschied zu draußen sinkt und damit auch die Wärme, die je Sekunde hinausgeht. Die 1300 W gelten also nur am Anfang. Kälter als die Außenluft wird der Raum so auch nicht. Solange es draußen deutlich kühler ist als drinnen, lohnt sich das Laufen aber.",
+   "coach": [
+    "d) ist richtig: 1,3 kJ gegen 0,050 kJ je Sekunde, also 26-mal so viel Wärme hinaus. Du schränkst deinen Standpunkt genau an der Stelle ein, die der neue Fakt ändert: Fenster zu heißt weiterhin Nein, Fenster offen heißt Ja. Auch deine Grenzen stimmen: Die 1300 W gelten nur am Anfang, und kälter als die Außenluft wird der Raum so nicht.\n\n**Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\nIn dieser Einheit ist noch **1 Lernkarte** fällig. Ich schlage vor, sie zuerst zu machen. Danach ginge es mit „Handlungsoptionen entwickeln und ihre Folgen abschätzen“ weiter.\n\nIst das Weitergehen mit der Lernkarte für dich okay, oder hast du noch Fragen zum Ventilator?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Beantworte und bewerte sie direkt im Kartenfenster und schreib danach wieder „weiter“. Dann machen wir mit „Handlungsoptionen entwickeln und ihre Folgen abschätzen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "5153ea16-9802-5782-bbce-244dcd1cf47c",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 55,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Handlungsoptionen entwickeln und ihre Folgen abschätzen\n\nBeim Ventilator hast du einen vorgegebenen Vorschlag geprüft. Jetzt entwickelst du selbst Möglichkeiten. Die Reihenfolge dabei ist:\n\n1. **Kriterien** festlegen, also worauf es ankommt, bevor du eine Lieblingslösung wählst.\n2. **Optionen** entwickeln, auch „nichts ändern“ als Vergleich.\n3. **Folgen** abschätzen: kurz- und langfristig, hier und anderswo.\n\n### Die heiße Rutsche\n\nAuf einem Spielplatz steht eine Rutsche aus Stahl. An einem sonnigen Nachmittag misst eine Gruppe auf ihr 62 °C. Im Schatten sind es auf dem gleichen Stahl 31 °C. Die Gemeinde fragt euch um Rat. Diese Angaben sind für die Übung geschätzt:\n\n- Ein **Sonnensegel** steht nach einem Monat und hält zehn Jahre. Es kostet 2500 Euro. Für seine Pfosten braucht man 150 kg Stahl. Je Kilogramm Stahl entstehen bei der Herstellung 2 kg CO₂.\n- Ein **junger Baum** kostet 400 Euro und ist 2,0 m hoch. Er wächst 0,50 m im Jahr. Ab 5,0 m Höhe beschattet er die Rutsche.\n\n**a)** Leg drei Kriterien fest, bevor du Optionen vergleichst. Mindestens eines soll man messen können.\n\n**b)** Entwickle mindestens drei Optionen. „Nichts ändern“ gehört dazu, und eine Option soll oben nicht vorkommen. Berechne, wann der Baum die Rutsche beschattet und wie viel CO₂ der Stahl für das Segel verursacht. Ordne die Folgen in einer Tabelle nach kurz und lang, hier und anderswo.\n\n**c)** Jemand sagt: „Der Baum verursacht am wenigsten CO₂. Also ist er die beste Lösung.“ Prüfe beide Sätze: Ist der erste mit den Angaben belegt, und folgt der zweite daraus? Gib dann einen besseren Rat.\n\n**d)** Frag rückwärts: Wie hoch müsste ein Baum beim Pflanzen sein, damit er schon nach zwei Jahren die Rutsche beschattet?\n\n**e)** Zum Schluss entscheidest du für dich. Stell dir vor, dein Zimmer wird im Sommer zu warm. Ein Ventilator hat eine Leistung von 30 W, ein Klimagerät 900 W. Beide würden an 50 Tagen je 4 h laufen. Je Kilowattstunde Strom entstehen geschätzt 0,4 kg CO₂. Wofür entscheidest du dich, oder fällt dir etwas Besseres ein? Schätze für beide Geräte das CO₂ eines Sommers. Nenne eine Folge deiner Entscheidung, die du sofort spürst, und eine, die andere Menschen oder spätere Jahre trifft.\n\nDu kannst die Teile nacheinander schicken. Wenn du erst eine Erklärung an einem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kriterien**\n1. Temperatur der Rutschfläche an einem sonnigen Nachmittag (messbar in °C)\n2. Wie schnell die Lösung wirkt (in Monaten oder Jahren)\n3. Kosten und CO₂ (in Euro und kg)\n\n**b) Optionen**\n- nichts ändern\n- Sonnensegel\n- Baum\n- neu: die Rutsche umsetzen oder drehen, sodass die Rutschfläche nach Norden zeigt oder schon im Schatten eines Gebäudes liegt\n\nBaum: Es fehlen 5,0 m − 2,0 m = 3,0 m, und 3,0 m : 0,50 m pro Jahr = **6 Jahre**.\nSegel: 150 kg Stahl · 2 kg CO₂ je kg = **300 kg CO₂**.\n\n| Option | kurz, hier | lang, hier | anderswo oder später |\n|---|---|---|---|\n| nichts | Rutsche bis 62 °C, Verbrennungsgefahr, kostet nichts | Gefahr bleibt | kein neues Material |\n| Segel | nach 1 Monat Schatten, 2500 € | nach 10 Jahren Ersatz nötig | 300 kg CO₂ bei der Stahlherstellung |\n| Baum | 400 €, noch kein Schatten | ab 6 Jahren Schatten, braucht Pflege und Wasser | bindet beim Wachsen CO₂ |\n| Umsetzen/Drehen | Umbau nötig, Kosten unbekannt, vermutlich weniger heiß | wirkt dauerhaft, falls Platz da ist | wenig neues Material |\n\n**c)** Der erste Satz ist nicht belegt. Für den Baum gibt es keine CO₂-Angabe (Transport, Pflanzen, Gießen), auch wenn er wahrscheinlich weniger verursacht als das Segel. Und „nichts ändern“ verursacht gar kein neues CO₂.\nDer zweite Satz folgt nicht daraus, weil CO₂ nur ein Kriterium ist. Der Baum hilft 6 Jahre lang nicht gegen die heiße Rutsche.\n\nMein Rat: Zuerst prüfen, ob man die Rutsche drehen oder in den Schatten setzen kann. Wenn nicht, jetzt den Baum pflanzen und gleichzeitig das Segel aufstellen, das die 6 Jahre überbrückt. Zusammen kostet das 2900 €.\n\n**d)** In 2 Jahren wächst er 2 · 0,50 m = 1,0 m. Er muss also beim Pflanzen 5,0 m − 1,0 m = **4,0 m** hoch sein. (Dabei nehme ich an, dass so ein großer Baum genauso schnell wächst.)\n\n**e)** Betriebszeit: 50 · 4 h = 200 h\n- Ventilator: 0,030 kW · 200 h = 6 kWh, mal 0,4 = **2,4 kg CO₂**\n- Klimagerät: 0,90 kW · 200 h = 180 kWh, mal 0,4 = **72 kg CO₂**\n\nDas Klimagerät verursacht also 30-mal so viel. Ich nehme den Ventilator, lasse tagsüber die Rollläden unten und lüfte nachts.\nSofort spüre ich: Es ist angenehmer als ohne alles, aber an heißen Tagen wärmer als mit Klimagerät, und tagsüber ist es dunkler.\nFür andere und später: Es entstehen etwa 70 kg CO₂ weniger pro Sommer als mit dem Klimagerät, und die Nachbarn bekommen keine Abwärme und keinen Lärm von einem Klimagerät ab.",
+   "coach": [
+    "Alle Teile stimmen: 6 Jahre Wartezeit, 300 kg CO₂ für den Stahl, 4,0 m Pflanzhöhe und 2,4 kg gegen 72 kg CO₂. Besonders stark ist c): Du erkennst, dass für den Baum keine CO₂-Angabe vorliegt, und dein Rat überbrückt die Wartezeit mit dem Segel.\n\nZwei Verfeinerungen:\n- **Tabelle:** „anderswo oder später“ vermischt Ort und Zeit. Eine eigene Spalte für „anderswo, kurz“ und „anderswo, lang“ ist klarer.\n- **Rutsche drehen:** Auch nach Norden gerichtet kann sie bei hoch stehender Sommersonne noch viel Strahlung abbekommen. Sicherer ist ein Platz mit echtem Schatten, den man vorher mit einer Messung prüft.\n\n**Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\nAls Nächstes käme „Physikalische Ergebnisse für ein Publikum aufbereiten“. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Rutsche?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Ergebnisse für ein Publikum aufbereiten\n\nDie Leitfrage ist: Was will dieses Publikum mit deinen Ergebnissen entscheiden oder verstehen? Daraus folgt, was du zeigst, in welcher Darstellung (etwa Tabelle oder Diagramm) und in welchem Medium (etwa Plakat oder Bildschirm).\n\n### Wie weit rollt das Rad?\n\nEine Klasse lässt ein Fahrrad immer von derselben Rampe auf ebenen Asphalt rollen. Fahrerin, Rad und Startpunkt bleiben gleich. Nur der Druck in den Reifen ändert sich. Jeder Wert ist der Mittelwert aus fünf Fahrten. Die einzelnen Fahrten weichen höchstens 2 m davon ab. Der Hersteller erlaubt für diese Reifen höchstens 5,0 bar. Das Bar ist eine Einheit für den Druck. Die Daten sind für die Übung erfunden.\n\n| Druck | 2,0 bar | 3,0 bar | 4,0 bar | 5,0 bar |\n|---|---|---|---|---|\n| Rollstrecke | 31 m | 40 m | 46 m | 49 m |\n\n- **Gruppe P** sind Leute, die täglich mit dem Rad zur Arbeit fahren. Sie kommen auf einem Straßenfest kurz an eurem Stand vorbei.\n- **Gruppe T** ist die Technik-AG einer anderen Schule. Sie will den Versuch wiederholen und verbessern.\n\n**a)** Nenne für jede Gruppe, was sie entscheiden oder verstehen will. Wähle dann aus, was sie braucht, und nenne je eine Angabe, die du weglässt oder zusätzlich brauchst.\n\n**b)** Gestalte für jede Gruppe eine Darstellung in einem passenden Medium. Eine Gruppe bekommt etwas Digitales, die andere etwas auf Papier oder Pappe. Entscheide selbst, welche was bekommt. Für die digitale Fassung erstellst du mit einer Tabellenkalkulation oder einem Funktionsplotter ein Diagramm. Im Chat sieht niemand dein Diagramm. Beschreibe es deshalb so genau, dass jemand es nachbauen kann: Achsen, Einheiten, Punkte oder Balken mit ihren Werten, Überschrift.\n\n**c)** Begründe für beide Gruppen Auswahl, Darstellung und Medium mit dem Zweck. Sag dabei, warum die eine Gruppe die digitale Fassung bekommt und die andere nicht.\n\n**d)** Auf einem Plakat stehen zwei Balken für 31 m und 49 m. Die Achse beginnt bei 30 m. Berechne, wievielmal so hoch der zweite Balken aussieht und wievielmal so lang die Strecke wirklich ist. Was ist an dem Plakat falsch, und wie verbesserst du es?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 12,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 13,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Ergebnisse für ein Publikum aufbereiten\n\nHier geht es darum, wie aus Messwerten ein brauchbarer Rat wird. Der Kerngedanke: **Zuerst fragst du, was dein Publikum entscheiden oder verstehen will.** Danach richten sich die Auswahl der Inhalte, die Darstellung (z. B. Tabelle oder Diagramm) und das Medium (z. B. Plakat oder Datei). Weglassen darfst du nur, was für diesen Zweck nichts ändert.\n\n**Übung: Wie weit rollt das Rad?**\n\nEine Klasse lässt ein Fahrrad immer von derselben Rampe auf ebenen Asphalt rollen. Fahrerin, Rad und Startpunkt bleiben gleich, nur der Reifendruck ändert sich. Jeder Wert ist der Mittelwert aus fünf Fahrten. Die einzelnen Fahrten weichen höchstens 2 m davon ab. Der Hersteller erlaubt für diese Reifen höchstens 5,0 bar (bar ist eine Einheit für den Druck). Die Daten sind für die Übung erfunden.\n\n| Druck | 2,0 bar | 3,0 bar | 4,0 bar | 5,0 bar |\n|---|---|---|---|---|\n| Rollstrecke | 31 m | 40 m | 46 m | 49 m |\n\n- **Gruppe P:** Leute, die täglich mit dem Rad zur Arbeit fahren. Sie kommen auf einem Straßenfest kurz an eurem Stand vorbei.\n- **Gruppe T:** die Technik-AG einer anderen Schule. Sie will den Versuch wiederholen und verbessern.\n\n**Teil a):** Nenne für jede Gruppe, was sie entscheiden oder verstehen will. Wähle dann aus, was sie braucht. Nenne außerdem je eine Angabe, die du weglässt oder zusätzlich brauchst.\n\nSchreib einfach deine erste Idee auf. Danach gestaltest und begründest du die Darstellungen. Wenn du lieber erst ein erklärtes Beispiel möchtest oder Teile dieses Lernziels schon bearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gruppe P** will wissen, ob sich mehr Reifendruck im Alltag lohnt. Sie braucht nur die Kernaussage „mehr Druck, man rollt weiter“ mit zwei Werten (2,0 bar: 31 m, 5,0 bar: 49 m, also 18 m bzw. knapp 60 % weiter) und zusätzlich den Hinweis „höchstens so viel, wie auf dem Reifen erlaubt ist, hier 5,0 bar“. Die einzelnen Zwischenwerte lasse ich weg.\n\n**Gruppe T** will den Versuch verstehen, nachmachen und verbessern. Sie braucht alle vier Wertepaare, die Angaben „Mittelwert aus fünf Fahrten, Abweichung höchstens 2 m“ und was gleich blieb (Rampe, Startpunkt, Fahrerin, Rad, Asphalt). Zusätzlich braucht sie die Rampenhöhe und -länge, die in den Daten fehlen; Wetter bzw. Wind und die Gesamtmasse wären auch gut.",
+   "coach": [
+    "Das passt gut. Du leitest die Auswahl aus dem Zweck ab, und deine Rechnung stimmt. Dass Gruppe T Rampenhöhe und Rampenlänge braucht, ist genau richtig: Ohne sie lässt sich der Versuch nicht nachmachen.\n\nEinen Punkt solltest du für Gruppe P noch mitnehmen: die **Bedingung** des Tests. Du hast ein Rad auf ebenem Asphalt getestet. Ohne diesen kurzen Hinweis klingt „18 m weiter“ so, als gälte es für jedes Rad und jeden Weg.\n\n**Teil b): Gestalte für jede Gruppe eine Darstellung in einem passenden Medium.**\n- Eine Gruppe bekommt etwas **Digitales**, die andere etwas auf **Papier oder Pappe**. Entscheide selbst, welche was bekommt.\n- Für die digitale Fassung erstellst du mit einer Tabellenkalkulation oder einem Funktionsplotter ein Diagramm. Ich sehe es hier nicht. Beschreibe es deshalb so genau, dass jemand es nachbauen kann: Achsen, Einheiten, Punkte oder Balken mit ihren Werten, Überschrift. (Ein Foto oder Screenshot geht auch.)\n\n**Teil c): Begründe für beide Gruppen Darstellung und Medium mit dem Zweck.** Sag dabei auch, warum die eine Gruppe die digitale Fassung bekommt und die andere nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b) Gruppe T bekommt die digitale Fassung, Gruppe P ein Plakat aus Pappe.**\n\n**Gruppe P: Plakat (etwa A2)**\n- Überschrift groß: **„Mehr Druck, weiter rollen“**\n- Zwei dicke Balken, y-Achse „Rollstrecke in m“, beginnend bei 0: „2 bar: 31 m“ und „5 bar: 49 m“\n- Daneben: „18 m weiter (fast 60 %)“\n- Darunter: „Getestet mit einem Rad, von einer Rampe auf ebenem Asphalt (Übungsdaten).“\n- Unten auffällig: „Nie mehr als den Höchstdruck, der auf *deinem* Reifen steht! Bei unserem waren es 5,0 bar.“\n\n**Gruppe T: Datei (Tabellendokument, als Link geteilt)**\nIch habe Google Tabellen benutzt und die vier Wertepaare in zwei Spalten eingetippt. Zuerst hatte ich „Liniendiagramm“ gewählt, da wurden die Druckwerte aber wie Beschriftungen behandelt. Deshalb habe ich auf „Streudiagramm“ umgestellt.\n- Überschrift: „Rollstrecke in Abhängigkeit vom Reifendruck“\n- x-Achse: „Reifendruck in bar“, von 1,5 bis 5,5\n- y-Achse: „Rollstrecke in m“, von 0 bis 55\n- Punkte: (2,0 | 31), (3,0 | 40), (4,0 | 46), (5,0 | 49)\n- Fehlerbalken: konstant ±2 m\n- Keine Verbindung über 5,0 bar hinaus und keine Verlängerung der Werte\n\nUnter dem Diagramm stehen die Tabelle und der Text: „Jeder Wert ist der Mittelwert aus 5 Fahrten, Einzelwerte weichen höchstens 2 m ab. Gleich blieben Fahrerin, Rad, Rampe, Startpunkt und Asphalt. Noch zu ergänzen: Rampenhöhe und -länge, Gesamtmasse, Wind.“\n\n**c) Begründung**\n\n**P:** Die Leute kommen nur kurz vorbei und wollen wissen, ob sich Aufpumpen lohnt. Zwei Balken erfasst man in ein paar Sekunden. Ein Plakat hängt einfach am Stand, mehrere können gleichzeitig draufschauen, und niemand muss etwas öffnen oder scrollen. Die digitale Fassung würde ihnen wenig bringen, weil sie nicht weiterrechnen wollen.\n\n**T:** Die AG will nachmachen und verbessern. Dafür braucht sie alle Werte, und im Diagramm sieht man, dass der Zuwachs immer kleiner wird (+9 m, +6 m, +3 m). Die Fehlerbalken zeigen, wie genau gemessen wurde. Die Datei kann man an die andere Schule schicken, und die AG kann ihre eigenen Messwerte direkt danebenschreiben und vergleichen. Das geht mit einem Plakat nicht.",
+   "coach": [
+    "**Dieses Lernziel ist nach meiner Einschätzung geschafft und gespeichert.** 🎉\n\nDas ist dir gelungen:\n- **Auswahl:** Du hast für beide Gruppen vom Zweck her entschieden, was sie brauchen und was nicht.\n- **Darstellung:** Deine Balken beginnen bei null. Das Streudiagramm mit Fehlerbalken ist so beschrieben, dass man es nachbauen kann. Gut, dass du gemerkt hast, dass das Liniendiagramm die Druckwerte nur als Beschriftungen behandelt.\n- **Begründung:** Du erklärst klar, warum Gruppe P das Plakat und Gruppe T die Datei bekommt. Dass der Zuwachs immer kleiner wird (+9, +6, +3 m), ist für die Technik-AG eine wertvolle Beobachtung.\n\nAls Nächstes käme **„Wirkungen physikalischen Wissens auf Alltag und Gesellschaft reflektieren“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9947ad49-7fbb-57c2-ac05-827f1aead7d8",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungen physikalischen Wissens auf Alltag und Gesellschaft reflektieren\n\nPhysikalisches Wissen kann verändern, was Menschen tun und wie sie die Welt sehen. Ob eine Behauptung dazu stimmt, prüft man zum Beispiel mit passenden Größen, Größenordnungen und echten Messungen oder Vergleichen.\n\n**Übung: Der Blitz und der Kirchturm**\n\nDieser Text ist für die Übung geschrieben:\n\n> „Noch im achtzehnten Jahrhundert läutete man bei Gewitter an vielen Orten die Kirchenglocken. Das sollte den Blitz vertreiben. Für die Menschen am Glockenseil war es gefährlich, denn Blitze schlagen oft in hohe Türme ein. 1752 zeigten Versuche, dass Gewitterwolken elektrisch geladen sind. Benjamin Franklin schlug vor, eine Metallstange auf dem Dach mit dem Boden zu verbinden. Sie verhindert den Blitz nicht. Sie gibt dem Strom aber einen Weg am Gebäude vorbei. 1769 bekam die Jacobikirche in Hamburg einen Blitzableiter. Manche Menschen fürchteten, die Stange ziehe das Unglück erst an. Andere sahen im Blitz eine Strafe Gottes, in die man nicht eingreifen dürfe.“\n\n**Teil a):** Erkläre mit dem Text,\n1. was man vorher glaubte oder tat,\n2. was das physikalische Wissen änderte und\n3. warum nicht alle den Blitzableiter sofort wollten.\n\nSchreib einfach los. Danach geht es darum, Behauptungen zum Blitzableiter und zur Energie eines Blitzes zu prüfen. Wenn du lieber erst ein erklärtes Beispiel möchtest oder dieses Lernziel schon einmal bearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorher:** Viele glaubten, das Glockenläuten vertreibe den Blitz, und läuteten deshalb bei Gewitter. Das war gefährlich, weil man am Seil in einem hohen Turm stand, wo der Blitz oft einschlägt.\n\n**2. Was sich änderte:** Versuche zeigten 1752, dass Gewitterwolken elektrisch geladen sind. Damit konnte man den Blitz als elektrischen Vorgang verstehen und musste ihn nicht mehr \"vertreiben\", sondern konnte den Strom lenken. Franklins Metallstange verhindert den Blitz nicht, führt den Strom aber am Gebäude vorbei in den Boden. Die Jacobikirche in Hamburg bekam 1769 so einen Blitzableiter.\n\n**3. Warum nicht alle das wollten:** Manche hatten Angst, die Stange ziehe den Blitz erst an. Andere hatten religiöse Gründe: Sie sahen den Blitz als Strafe Gottes, in die man nicht eingreifen darf. Das neue Wissen allein hat also nicht gleich alle überzeugt, weil auch Ängste und Überzeugungen eine Rolle spielten.",
+   "coach": [
+    "Sehr gut, alle drei Punkte sitzen. Stark ist dein Gedanke, dass man den Blitz nun als elektrischen Vorgang verstehen und den Strom **lenken** konnte, statt ihn „vertreiben“ zu wollen. Auch dass Wissen allein nicht sofort alle überzeugt, hast du klar herausgearbeitet.\n\nJetzt kommt das Prüfen von Behauptungen.\n\n**Teil b):** Jemand sagt:\n\n> „Unser Turm hat seit zehn Jahren einen Blitzableiter und ist heil. Also schützt der Blitzableiter.“\n\nErkläre, warum diese Beobachtung allein nicht genügt. Beschreibe außerdem einen Vergleich, der mehr zeigt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zehn Jahre heil reicht nicht, weil man nicht weiß, was **ohne** Blitzableiter passiert wäre. Ein bestimmter Turm wird vielleicht nur selten getroffen. Dann wäre er wahrscheinlich auch ohne Stange heil geblieben. Man weiß auch nicht, ob in den zehn Jahren überhaupt ein Blitz eingeschlagen hat.\n\n**Besserer Vergleich:** Man nimmt viele Türme, die ähnlich sind (Höhe, Lage, Baumaterial, Gewitterhäufigkeit in der Gegend), einen Teil mit und einen Teil ohne Blitzableiter. Über viele Jahre zählt man bei beiden Gruppen, wie oft ein Blitz **eingeschlagen** hat und wie oft es dabei **Schäden oder Brände** gab. Dann vergleicht man den Anteil der Einschläge mit Schaden. Wenn der Blitzableiter schützt, sollten die Türme mit Stange bei ähnlich vielen Einschlägen deutlich seltener beschädigt werden.",
+   "coach": [
+    "Das ist genau der richtige Gedanke. Du hast erkannt, dass der Vergleichsfall fehlt. Stark ist auch, dass du ähnliche Türme vergleichst und **Einschläge** getrennt von **Schäden** zählst. So verwechselst du „nicht getroffen“ nicht mit „geschützt“.\n\n**Teil c):** Heute heißt es manchmal: „Ein einziger Blitz könnte ein Dorf ein Jahr lang mit Strom versorgen.“ Rechne mit diesen geschätzten Werten nach:\n\n- Ein Blitz hat 1,0 · 10⁹ J Energie.\n- 1 kWh = 3,6 · 10⁶ J\n- Das Dorf hat 100 Haushalte, und jeder braucht 3000 kWh im Jahr.\n- Ein Jahr hat 8760 h.\n- Nimm an, dass das Dorf in jeder Stunde gleich viel Energie braucht.\n\nWie lange würde die Energie des Blitzes reichen, wenn man sie ganz nutzen könnte?\n\n**Teil d):** Frag rückwärts: Wie viele solche Blitze bräuchte das Dorf für ein Jahr? Erläutere danach, welches physikalische Können du gebraucht hast, um die Behauptung zu prüfen, und warum man es für ein Urteil braucht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 4
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Wie lange reicht ein Blitz?**\n\n1. Energie in kWh: 1,0 · 10⁹ J : 3,6 · 10⁶ J/kWh ≈ 278 kWh\n2. Jahresbedarf des Dorfs: 100 · 3000 kWh = 300 000 kWh\n3. Bedarf pro Stunde: 300 000 kWh : 8760 h ≈ 34,2 kWh\n4. Dauer: 278 kWh : 34,2 kWh/h ≈ **8,1 h**\n\nDer Blitz reicht also nur für ungefähr 8 Stunden und nicht für ein Jahr, selbst wenn man ihn ganz nutzen könnte.\n\n**d) Wie viele Blitze pro Jahr?**\n\n300 000 kWh : 278 kWh ≈ **1080 Blitze**, also etwa drei pro Tag.\n\nProbe: 1080 · 8,1 h ≈ 8750 h, das ist rund ein Jahr.\n\n**Welches Können ich gebraucht habe:** Ich musste Energieeinheiten umrechnen (J in kWh), den Bedarf aus Haushalten und Zeit berechnen und beides in derselben Größe vergleichen. Außerdem muss man Energie (kWh) und Energie pro Zeit (kWh je Stunde) auseinanderhalten.\n\n**Warum man das für ein Urteil braucht:** „10⁹ J“ klingt riesig, aber ohne Vergleich mit dem Bedarf weiß man nicht, ob das viel ist. Erst die Rechnung zeigt, dass die Behauptung mit diesen Schätzwerten um mehr als das Tausendfache danebenliegt. Weil die Werte nur geschätzt sind, ist 8 h auch nur eine Größenordnung. Damit ein Blitz ein Jahr reicht, müsste er aber über tausendmal mehr Energie haben.",
+   "coach": [
+    "**Auch dieses Lernziel ist nach meiner Einschätzung geschafft und gespeichert.** 🎉\n\nDeine Rechnung stimmt: Ein Blitz reicht rund 8 Stunden, und für ein Jahr bräuchte das Dorf etwa 1080 Blitze. Gelungen ist auch:\n- Du hast erklärt, wie das Wissen das Handeln verändert hat, vom Vertreiben des Blitzes zum Ableiten des Stroms.\n- Du hast einen fairen Vergleich für die Schutzwirkung entworfen.\n- Du hast begründet, warum eine große Zahl wie 10⁹ J erst im Vergleich mit dem Bedarf etwas aussagt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Das Kühlregal im Dorfladen“**, mit der die Einheit abschließt. Du berätst dabei ein Dorf zum offenen Kühlregal in seinem Laden und prüfst fremde Aussagen und deinen eigenen Rat. Sie läuft wie eine Klassenarbeit: Du arbeitest allein, ohne Hinweise, und gibst einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Blitz-Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6af38300-627c-58da-bff3-880e5711eb5a",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Kühlregal im Dorfladen\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in **einer** Abgabe ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\nEin Dorfladen gehört den Menschen im Dorf. Sein Kühlregal hat vorn keine Türen. In einer Versammlung wollen sie entscheiden, was damit geschieht. Vorher gab es einen Versuch: Zwei Wochen lang lief das Regal offen, zwei Wochen lang mit geliehenen Glastüren. In beiden Zeiten waren im Regal 4 °C. Die Luft im Laden war gleich warm. Es gab gleich viel Ware und etwa gleich viele Kunden. Der Stromverbrauch wurde danach auf ein Jahr hochgerechnet.\n\n| | Strom im Jahr | Preis | CO₂ aus Herstellung und Lieferung |\n|---|---|---|---|\n| altes Regal, offen | 11 000 kWh | schon bezahlt | schon entstanden |\n| altes Regal mit neuen Glastüren | 6600 kWh | 1500 Euro für die Türen | 200 kg für die Türen |\n| neues Regal mit Türen | 5000 kWh | 6000 Euro | 900 kg |\n\nDer Verbrauch des neuen Regals ist eine Angabe des Herstellers. Eine Kilowattstunde Strom kostet 0,30 Euro und verursacht 0,40 kg CO₂. Beide Werte sollen fünf Jahre lang gleich bleiben. Das alte Regal hält mit und ohne Türen geschätzt noch fünf Jahre, ein neues fünfzehn Jahre. Alle Angaben zum Laden sind für diese Aufgabe erfunden.\n\n### A.\nEin Mann aus dem Dorf sagt in der Versammlung: „Ohne Türen haben wir im Regal 4 °C, mit Türen auch. Gleiche Temperatur braucht gleich viel Strom. Also bringen uns die Türen nichts. Das Geld geben wir besser unseren Verkäuferinnen.“ Viele klatschen.\n\nPrüfe, ob seine Argumentation gegen die Türen schlüssig ist. Sag dazu bei jedem seiner beiden Gründe, ob er stimmt, und begründe dein Urteil mit dem Versuch oder mit dem Weg der Wärme. Erkläre außerdem, was die Rede für viele im Saal überzeugend macht. Zeig damit, worin sich „schlüssig“ und „überzeugend“ unterscheiden.\n\n### B.\nEntwickle einen Rat für das Dorf und prüfe ihn. Geh in vier Schritten vor.\n\n**Erster Schritt: Optionen vergleichen**\nLeg zuerst zwei Kriterien fest und sag, welches dir wichtiger ist. Berechne dann für die drei Optionen aus der Tabelle die Kosten und das CO₂ in den nächsten fünf Jahren, jeweils mit Anschaffung und Strom. Entwickle dazu zwei eigene Optionen. Sie sollen sich schon in diesen fünf Jahren voneinander und von den Optionen der Tabelle unterscheiden. Erkläre bei jeder, bei welchem deiner Kriterien sie helfen soll und warum. Zahlen brauchst du nur für eine eigene Option, die du empfiehlst. Schätze dann ihre Kosten und ihr CO₂ für die fünf Jahre. Kennzeichne beide Werte als Schätzungen.\n\n**Zweiter Schritt: Einen ersten Rat geben**\nGib deinen Rat und leite ihn aus deinen Kriterien ab. Nenne für die empfohlene Option eine kurzfristige Folge im Dorf und eine langfristige Folge, die weltweit wirkt.\n\n**Dritter Schritt: Den Rat an einem Einwand prüfen**\nEine Technikerin sagt:\n- Erster Einwand: „Ich habe das alte Regal untersucht. Es hält nur noch ein Jahr, mit und ohne Türen. Danach müsst ihr das neue Regal aus der Tabelle kaufen.“\n- Zweiter Einwand: „Der Hersteller hat in einem kühleren Raum gemessen. In eurem Laden braucht das neue Regal 6500 kWh im Jahr.“\n\nEmpfiehlst du das neue Regal aus der Tabelle, dann nimm den zweiten Einwand. Bei jedem anderen Rat nimm den ersten. Geh davon aus, dass dein Einwand stimmt, und lass den anderen weg.\n\nRechne nun die fünf Jahre neu. Nimm dafür die Größe, die zu deinem wichtigeren Kriterium gehört, also die Kosten oder das CO₂. Gehört keine von beiden dazu, dann wähle eine aus. Sag in diesem Fall auch, was die Angaben der Aufgabe über dein wichtigeres Kriterium zeigen oder welche Angabe dafür noch fehlt.\n\nBerechne jede Option der Tabelle neu, die sich durch den Einwand ändert. Vergleiche sie mit den Optionen der Tabelle, die gleich bleiben. Empfiehlst du eine eigene Option, dann rechne auch deine Schätzung neu oder erkläre, warum der Einwand sie nicht berührt.\n\nEntscheide dann: Änderst du deinen Rat, schränkst du ihn ein oder bleibst du dabei? Begründe mit den neuen Zahlen. Bleibst du trotz eines Nachteils dabei, dann nenne ihn. Sag auch, welches deiner Kriterien ihn aufwiegt und welche Angabe das stützt. Fehlt dir so eine Angabe, dann knüpfe deinen Rat an eine Bedingung.\n\n**Vierter Schritt: Rückwärts fragen**\nJetzt gelten die Einwände nicht mehr. Wie viel Strom dürfte das neue Regal im Jahr höchstens brauchen, damit es in fünf Jahren nicht mehr CO₂ verursacht als das alte Regal mit neuen Türen?\n\n### C.\nDu sollst deinen ersten Rat aus B in der Versammlung vorstellen. Der Einwand hat sich nicht bestätigt, es gelten also wieder die Angaben der Tabelle. Etwa vierzig Menschen sitzen im Saal, viele haben mit Physik wenig zu tun. Du hast drei Minuten, danach wird abgestimmt. Du hast deine Ergebnisse aus B, die Angaben von oben, je 336 Stundenwerte des Stromverbrauchs aus beiden Teilen des Versuchs und die Bauteilliste der Türen.\n\nWähle höchstens vier Angaben aus, die du in deinem ganzen Beitrag zeigst oder sagst. Eine davon soll der wichtigste Nachteil deines Rats sein. Als eine Angabe zählt ein Zahlenwert oder eine Tatsache, egal an welcher Stelle sie steht. Dein Rat selbst, die Namen der Optionen, Achsentitel, Einheiten und der Zeitraum zählen nicht mit. Ein kurzer Hinweis, woher ein Wert kommt oder unter welcher Bedingung er gilt, zählt auch nicht mit. Auch was du wiederholst oder was man direkt an deinen Angaben abliest, zählt nicht noch einmal.\n\nNenne zwei Angaben, die du weglässt. Beschreibe deine Darstellung und dein Medium so genau, dass jemand sie danach herstellen kann. Begründe Auswahl, Darstellung und Medium mit dem, was die Versammlung entscheiden muss. Nenne außerdem eine Angabe, die eine Technikerin für den Einbau der Türen braucht, die Versammlung aber nicht.\n\n### D.\nDieser Text ist für die Aufgabe geschrieben:\n\n> „Früher schnitt man im Winter Eis aus Seen und kühlte damit bis in den Sommer Lebensmittel. Dann nutzte man physikalisches Wissen: Eine Flüssigkeit nimmt beim Verdampfen Wärme auf. Darauf beruhen die meisten Kühlschränke. In ihnen verdampft ein Kältemittel und wird wieder flüssig. Manche frühen Kältemittel waren giftig. Ab etwa 1930 gab es neue, die weder giftig noch brennbar waren, die FCKW. Viele Haushalte konnten nun sicher kühlen. 1974 warnten zwei Forscher, dass FCKW hoch oben in der Luft das Ozon zerstören können. Ozon hält einen Teil der schädlichen UV-Strahlung der Sonne ab. 1985 wurden Messungen veröffentlicht, die über der Antarktis einen starken Verlust an Ozon zeigten. 1987 vereinbarten viele Staaten, weniger FCKW herzustellen. Einige Ersatzstoffe schonen das Ozon, wirken aber stark auf das Klima.“\n\nErläutere mit dem Text, wie dieses Wissen den Alltag verändert hat und warum die Geschichte trotzdem kein einfacher Weg zum Besseren ist.\n\nIn einer Anzeige für ein gebrauchtes Kühlregal steht: „Enthält nur 0,50 kg Kältemittel. So wenig ist für das Klima egal.“ Ein Kilogramm dieses Kältemittels wirkt in der Luft so stark auf das Klima wie etwa 1400 kg CO₂, gerechnet über hundert Jahre. Berechne, welcher Masse CO₂ das Kältemittel entspricht, wenn alles entweicht. Beurteile damit die Begründung in der Anzeige und nenne das physikalische Können, das man für dieses Urteil braucht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A. Die Rede gegen die Türen\n\n**Grund 1: „Ohne und mit Türen haben wir 4 °C.“** Das stimmt, so war es im Versuch.\n\n**Grund 2: „Gleiche Temperatur braucht gleich viel Strom.“** Das stimmt nicht. Bei gleichen 4 °C, gleich warmem Laden, gleich viel Ware und etwa gleich vielen Kunden waren es offen 11 000 kWh und mit Türen 6600 kWh im Jahr.\nDer Weg der Wärme erklärt das: Wärme fließt vom warmen Laden ins kalte Regal. Die Kühlmaschine muss sie wieder hinausschaffen, damit es bei 4 °C bleibt. Beim offenen Regal fällt vorn kalte Luft heraus und warme Luft strömt nach. Türen bremsen das. Die Temperatur sagt also nicht, wie viel Wärme pro Zeit hineinkommt.\n\n**Urteil:** Die Argumentation ist nicht schlüssig. Ein Grund ist falsch, deshalb folgt „Türen bringen nichts“ nicht.\n\n**Warum sie trotzdem überzeugt:** Der erste Satz ist wahr und kann nachgeprüft werden. „Gleiche Temperatur, gleicher Strom“ klingt einleuchtend. Und wer möchte nicht lieber den Verkäuferinnen Geld geben?\n\n*Schlüssig* heißt, dass die Gründe stimmen und die Folgerung aus ihnen folgt. *Überzeugend* heißt, dass Leute zustimmen. Das kann auch ohne richtige Gründe passieren, wie hier beim Klatschen.\n\n## B. Rat entwickeln und prüfen\n\n### Schritt 1: Optionen vergleichen\nKriterien: **CO₂ (wichtiger)** und Kosten. CO₂ ist mir wichtiger, weil seine Folgen auch Menschen treffen, die hier gar nicht mitentscheiden.\n\n| 5 Jahre | Strom | Kosten | CO₂ |\n|---|---|---|---|\n| offen | 55 000 kWh | 55 000 · 0,30 = **16 500 €** | 55 000 · 0,40 = **22 000 kg** |\n| neue Türen | 33 000 kWh | 1500 + 9900 = **11 400 €** | 200 + 13 200 = **13 400 kg** |\n| neues Regal | 25 000 kWh | 6000 + 7500 = **13 500 €** | 900 + 10 000 = **10 900 kg** |\n\nEigene Optionen:\n- **E1: Offenes Regal mit Nachtrollo**, das nach Ladenschluss heruntergezogen wird. Hilft vor allem bei den Kosten: Es ist vermutlich billig und bremst nachts den Luftaustausch.\n- **E2: Neue Türen und zusätzlich sparsame LED-Lampen im Regal, die nachts aus sind.** (Ich nehme an, dass dort noch keine sind.) Hilft beim CO₂: Die Lampen brauchen weniger Strom und geben weniger Wärme ins Regal ab, die wieder hinausgeschafft werden müsste.\n\n### Schritt 2: Erster Rat\n**Neues Regal mit Türen.** Es hat beim wichtigeren Kriterium den kleinsten Wert (10 900 kg). Es kostet 2100 € mehr als die neuen Türen, ist aber 3100 € günstiger als offen weiterzumachen.\n\n- Kurzfristig im Dorf: Die Genossen müssen jetzt 6000 € aufbringen.\n- Langfristig weltweit: Gegenüber offen gelangen in fünf Jahren 11 100 kg weniger CO₂ in die Luft, das bremst den Klimawandel ein kleines Stück.\n\n### Schritt 3: Prüfung am zweiten Einwand (6500 kWh)\nNur das neue Regal ändert sich:\n- Strom: 5 · 6500 = 32 500 kWh\n- CO₂: 32 500 · 0,40 + 900 = **13 900 kg**\n- (Kosten: 32 500 · 0,30 + 6000 = 15 750 €)\n\nUnverändert bleiben neue Türen mit 13 400 kg und offen mit 22 000 kg.\n\n**Ich ändere meinen Rat: neue Türen ans alte Regal.** Sie verursachen dann 500 kg weniger CO₂ und kosten 4350 € weniger als das neue Regal.\n\nEin Nachteil bleibt: Das alte Regal hält nur noch geschätzt fünf Jahre, dann muss doch Ersatz her. Ein neues hielte fünfzehn Jahre. Über diese längere Zeit sagt meine Rechnung nichts.\n\n### Schritt 4: Rückwärts\nGrenze: 13 400 kg\n- Für Strom bleiben 13 400 − 900 = 12 500 kg\n- 12 500 : 0,40 = 31 250 kWh in fünf Jahren\n- 31 250 : 5 = **höchstens 6250 kWh im Jahr**\n\nProbe: 5 · 6250 · 0,40 + 900 = 13 400 kg. Das passt auch dazu, dass 6500 kWh zu viel sind.\n\n## C. Vorstellung in der Versammlung (erster Rat)\n\n**Vier Angaben:**\n1. CO₂ offen: 22 000 kg\n2. CO₂ alte Kühlung mit neuen Türen: 13 400 kg\n3. CO₂ neues Regal: 10 900 kg\n4. Wichtigster Nachteil: Das neue Regal kostet 2100 € mehr als die Türen.\n\n**Ich lasse weg:** die 336 Stundenwerte je Versuchsteil und die Bauteilliste der Türen.\n\n**Medium:** ein Plakat (A1, Hochformat) auf einer Staffelei vorn im Saal, dazu mein mündlicher Vortrag.\n\n**Darstellung:**\n- Überschrift: „Unser Rat: Neues Kühlregal mit Türen“\n- Darunter „CO₂ in fünf Jahren (in kg)“\n- Drei senkrechte Balken, alle ab null und im gleichen Maßstab (1 cm = 1000 kg, also 22 cm, 13,4 cm und 10,9 cm hoch)\n- Von links: „offen wie bisher: 22 000“ (grau), „neue Türen: 13 400“ (grau), „neues Regal: 10 900“ (grün)\n- Darunter groß: „Nachteil: 2100 € mehr als nur neue Türen“\n- Klein: „Verbrauch des neuen Regals: Angabe des Herstellers“\n\n**Vortrag:** „Wir müssen heute entscheiden, was mit dem Kühlregal passiert. Wir raten zum neuen Regal mit Türen. Die Balken zeigen, wie viel CO₂ jede Möglichkeit in fünf Jahren verursacht, Herstellung und Strom zusammen. Offen weitermachen ist am schlechtesten. Am wenigsten verursacht das neue Regal. Der Haken: Es kostet uns 2100 Euro mehr als nur neue Türen. Beim neuen Regal verlassen wir uns auf die Angabe des Herstellers. Ist uns das geringere CO₂ den Aufpreis wert?“\n\n**Begründung:** Die Versammlung muss zwischen drei Möglichkeiten wählen. Dafür braucht sie den Vergleich beim wichtigsten Kriterium und den Preis dafür. Drei Balken versteht man auch ohne Physikkenntnisse schnell. Das Plakat ist im ganzen Saal gleichzeitig zu sehen und bleibt bis zur Abstimmung stehen. Stundenwerte würden in drei Minuten nur verwirren.\n\n**Nur für die Technikerin:** die genauen Maße der Regalöffnung (Breite und Höhe), damit die Türen passen.\n\n## D. Kältemittel\n\n**Wie sich der Alltag änderte:** Früher musste man Eis aus Seen schneiden. Das Wissen, dass eine Flüssigkeit beim Verdampfen Wärme aufnimmt, führte zum Kühlschrank. Mit den FCKW konnten viele Haushalte sicher kühlen.\n\n**Warum kein einfacher Weg zum Besseren:** Frühe Kältemittel waren teils giftig. Die FCKW lösten dieses Problem, schadeten aber der Ozonschicht, was erst später erkannt wurde (Warnung 1974, Messungen 1985, Abkommen 1987). Einige Ersatzstoffe schonen das Ozon, wirken aber stark auf das Klima. Eine Lösung kann also neue Probleme bringen.\n\n**Anzeige:** 0,50 kg · 1400 = **700 kg CO₂**, wenn alles entweicht.\n\nDie Begründung ist falsch: Eine kleine Masse heißt nicht kleine Wirkung. 700 kg sind so viel wie bei 700 : 0,40 = 1750 kWh Strom, und mehr als das Dreifache der 200 kg für die Glastüren. Entweicht weniger, etwa bei fachgerechter Entsorgung, ist die Wirkung entsprechend kleiner. „Egal“ ist sie deshalb nicht von selbst.\n\n**Nötiges Können:** die Masse des Kältemittels in die gleich wirkende Masse CO₂ umrechnen (proportional) und das Ergebnis mit bekannten Größen vergleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\nNach meiner Einschätzung ist diese Prüfung geschafft, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Rede gegen die Türen | 3/3 | Du hast beide Gründe einzeln geprüft, den falschen mit Versuch und Wärmeweg widerlegt und „schlüssig“ klar von „überzeugend“ getrennt. |\n| **B** Rat entwickeln und prüfen | 3/3 | Alle Fünfjahreswerte stimmen. Du hast deinen Rat nach dem Einwand mit neuen Zahlen geändert, und die Grenze von 6250 kWh ist richtig. |\n| **C** Vorstellung im Saal | 3/3 | Du hast genau vier Angaben gewählt, den Nachteil genannt und Plakat und Vortrag nachbaubar beschrieben und begründet. |\n| **D** Kältemittel | 3/3 | Du hast Alltagswandel und Folgeprobleme erklärt, 700 kg CO₂ berechnet und die Anzeige richtig beurteilt. |\n\n**Ein Tipp zu C, ohne Punktabzug:** „Es kostet uns 2100 Euro mehr als nur neue Türen“ gilt für fünf Jahre **einschließlich Strom**. Beim Kauf sind es 4500 € mehr (6000 € statt 1500 €). Im Saal könnte man das leicht falsch verstehen. Sag deshalb besser: „Über fünf Jahre, mit Strom gerechnet, 2100 € mehr.“\n\n**Zum Vergleich mit der Musterlösung:** Sie gewichtet im Hauptbeispiel die Kosten höher und rät zuerst zu den Türen. Dann führt der erste Einwand zum neuen Regal. Du bist mit CO₂ als wichtigerem Kriterium den umgekehrten Weg gegangen, vom neuen Regal zu den Türen. Beides ist gleich gültig, weil der Rat zu den eigenen Kriterien und Zahlen passen muss. Für C nennt sie außerdem nur den CO₂-**Unterschied** (2500 kg) statt zweier Summen. So bleibt Platz für eine weitere Angabe.\n\nAls Nächstes kämen die **Lernkarten zur mittleren Beschleunigung**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+      "expectedStateVersion": 63,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "84ea214a-db4b-5913-81b5-2688d2679a77",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.1,
+    "learner": 31.4
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 13,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und den Tipp. Im Saal würde ich jetzt sagen: „Über fünf Jahre, mit Strom gerechnet, 2100 € mehr, beim Kauf 4500 € mehr.“ Ich möchte gern weiterlernen, also weiter mit den Lernkarten zur mittleren Beschleunigung.",
+   "coach": [
+    "Dein Satz ist jetzt eindeutig: 2100 € mehr über fünf Jahre mit Strom, 4500 € mehr beim Kauf. In einer Aufgabe mit höchstens vier Angaben wären die 4500 € allerdings eine fünfte Angabe. Im echten Vortrag sind sie hilfreich.\n\nZu **„Lernkarten zur mittleren Beschleunigung“**: Hier ist heute **keine Karte fällig**. Die eine Karte ist für später eingeplant, deshalb gibt es im Moment nichts zu üben.\n\nDas Lernziel ist damit aber noch nicht abgeschlossen. Du kannst es jetzt **mit mir prüfen**: eine Abfrage ohne Hilfestellung, bei der du erklärst, was du weißt, und ich es danach bewerte. Sollen wir die Prüfung starten? Sonst kannst du auch hier Pause machen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "327d1635-b6fe-546d-a779-3c82b57b6f62",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "327d1635-b6fe-546d-a779-3c82b57b6f62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "327d1635-b6fe-546d-a779-3c82b57b6f62",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "complete",
+      "stateVersion": 65,
+      "dueCards": 0
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "327d1635-b6fe-546d-a779-3c82b57b6f62",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.2
+   }
+  }
+ ]
+}
