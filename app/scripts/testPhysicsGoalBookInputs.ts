@@ -7,6 +7,7 @@ import {
 } from './lib/w1GoalScopedIndex'
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
 import { physicsContainmentBeforeCircuits, physicsViewAtPathA, physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
+import type { CoursePaper } from './lib/courseBlockTasks'
 import { physicsBeforeCourse, withEarlierImageTexts, type ImageTextsByGoalId } from './lib/physicsCoursePredecessor'
 import './testPhysicsCoursePredecessor'
 import './testHePhysicsQuantumTemplate'
@@ -16,7 +17,7 @@ import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringRevie
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
 import { assertFinalPhysicsAtlasPublishedTargets, assertFinalPhysicsAtlasDraftTargets } from './lib/physicsFinalGoalBookAtlasTargets'
 import { assessmentReviewRevisions } from './lib/learningUnitContracts'
-import { acceptedExerciseSha256, accelerationCorrections } from './lib/correctedExercise'
+import { acceptedExerciseSha256, accelerationCorrections, correctedFromSha256 } from './lib/correctedExercise'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -1631,7 +1632,8 @@ for (const [i, row] of accelerationReview.additions.entries()) {
     assert(receipt.includes(`${prior.sourceArtifact.sha256}  handover.md`), goalId)
     // The handover review also covers both existing versions of the preceding exercise.
     for (const file of ['motion-acceleration.json', 'he-e1-accelerated-and-free-fall.json']) {
-      const digest = w1Digest(readFileSync(resolve(repoRoot, 'curricula/DE/Gymnasium/materials/physics', file)))
+      const digest = correctedFromSha256('curricula/DE/Gymnasium/materials/physics/' + file,
+        path => readFileSync(resolve(repoRoot, path), 'utf8'), accelerationCorrections)
       assert(receipt.includes(`${digest}  ../${file}`), file)
     }
   }
@@ -2755,7 +2757,7 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   const exerciseSpecs = [
     ['mean-acceleration', film.skillGoalId, 4], ['laws', handover.skillGoalId, 5],
     ['windows', '677a192d-8bbe-57fc-bb7a-1c1ed5fba32b', 4],
-    ['stopping', '4a2bf015-052b-4af0-aed7-324259fa1a8a', 3],
+    ['stopping', '4a2bf015-052b-4af0-aed7-324259fa1a8a', 4],
     ['throw', 'fbecbd60-5db3-51e8-94be-d66b066ffa06', 3],
   ] as const
   const accelerationExercises = registry.goalExercises.splice(-exerciseSpecs.length)
@@ -4409,12 +4411,18 @@ const physicsCourse = readJson<{
   folders: Record<string, Array<{ id: string; openingId?: string; closingTaskId?: string }>>
   openingIds: Record<string, string>; decks: Record<string, string[]>
   practice: Array<{ profiles: string[]; taskIds: string[] }>
+  papers: CoursePaper[]
 }>('scripts/config/canonical-course-physik.json')
 const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
 // A task that a new edition has replaced stays with its block as an exercise or leaves the course.
-const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, withdrawnPracticeIds, level }) =>
-  [...(taskId ? [taskId] : []), ...(practiceIds ?? []), ...(withdrawnPracticeIds ?? [])]
-    .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level })))
+// The task of a complete paper belongs to the course of its paper alone.
+const addedCourseTasks = [
+  ...physicsCourse.blocks.flatMap(({ taskId, practiceIds, withdrawnPracticeIds, level }) =>
+    [...(taskId ? [taskId] : []), ...(practiceIds ?? []), ...(withdrawnPracticeIds ?? [])].map(id => ({ taskId: id, level,
+      withdrawn: Boolean(withdrawnPracticeIds?.includes(id)), courses: ['seki', 'gk', 'lk'].filter(course => courseLevels[course].includes(level)) }))),
+  ...physicsCourse.papers.flatMap(({ course, parts }) => parts.flatMap(({ taskIds }) =>
+    taskIds.map(id => ({ taskId: id, level: course === 'seki' ? 'I' : 'G', withdrawn: false, courses: [course] as string[] })))),
+].filter(row => COURSE_ASSESSMENT_IDS.has(row.taskId))
 assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
 assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
 const livePhysicsProfiles = new Set<string>()
@@ -7087,12 +7095,11 @@ function withMotionAndCircuits(rule: BellMvRouteRule): BellMvRouteRule {
 }
 // For each Land duration the lower-stage comparison starts with three national
 // views. Count the new tasks exposed there and absent from the Land view.
-const additionalExclusions = addedCourseTasks.reduce((count, { taskId, level }) => {
-  const lands = physicsApplicabilityReport.goals.find(row => row.goalId === taskId)!.compiledApplicability.jurisdiction
-  assert(lands?.length, taskId)
+const additionalExclusions = addedCourseTasks.reduce((count, { taskId, withdrawn, courses }) => {
+  const lands = physicsApplicabilityReport.goals.find(row => row.goalId === taskId)!.compiledApplicability.jurisdiction ?? []
+  assert(lands.length || withdrawn, taskId)
   const scopes = activeDurationPolicy.decisions.filter(row => row.jurisdiction && lands.includes(row.jurisdiction))
-  const exposures = ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level))
-  return count + scopes.length * exposures.length
+  return count + scopes.length * courses.length
 }, 0)
 // "Fortschreitende ebene Transversalwellen und Momentanbilder beschreiben" is an
 // LK goal by its tag. Its block moved to the LK, so the national GK no longer
@@ -7171,7 +7178,10 @@ for (const path of lowerAuthorities) {
     if (lands?.includes(view.scope.jurisdiction!)) withdrawnOccurrences[targetGoalIds.has(id) ? 'held' : 'leftOut'] += 1
   }
 }
-assert.deepEqual(withdrawnOccurrences, { held: 2391, leftOut: 2310 })
+// Since 27 December 2026 three more older tasks have left the national courses and stay in the Länder: the joint outcomes
+// for four pairs of settings in both courses (2 times 17 lower stages) and the two exam proposals A "Felder und Induktion"
+// in the GK of every Land except Bavaria (2 times 16). No lower stage holds one of them.
+assert.deepEqual(withdrawnOccurrences, { held: 2391, leftOut: 2310 + 2 * 17 + 2 * 16 })
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.

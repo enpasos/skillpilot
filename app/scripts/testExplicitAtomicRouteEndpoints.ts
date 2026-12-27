@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
-import { blockHoldsTask, type BlockTasks } from './lib/courseBlockTasks'
+import { blockHoldsTask, COURSE_LEVELS, paperWithTask, type BlockTasks, type CoursePaper } from './lib/courseBlockTasks'
 import { explicitAtomicEndpointApplies, resolveExplicitAtomicRouteEndpoints } from './lib/explicitAtomicRouteEndpoints'
 import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCoverage'
 import { validateHardDirectAtomicRoutes, type HardRouteSemanticKind } from './lib/hardLearningRouteValidation'
@@ -42,12 +42,19 @@ for (const heldGoalId of ['43b2c500-bbd9-5c92-9f3e-618d310e5690', '3a2accd7-639f
 }
 const chargeBalance = '9fe94c34-8100-5f4c-b646-69c1983f8adc'
 const { assessments } = physicsBeforeCourse(root, physics)
-const blocks = JSON.parse(readFileSync(resolve(root, PHYSICS_COURSE_PATH), 'utf8')).blocks as
-  (BlockTasks & { level: string; goalIds: string[] })[]
+const { blocks, papers } = JSON.parse(readFileSync(resolve(root, PHYSICS_COURSE_PATH), 'utf8')) as
+  { blocks: (BlockTasks & { level: string; goalIds: string[] })[]; papers: CoursePaper[] }
 const additions = { lower: [] as string[], upper: [] as string[] }
 for (const { goalId } of assessments) {
-  const block = blocks.find(block => blockHoldsTask(block, goalId))!
   const task = byId.get(goalId)!
+  const paper = paperWithTask(papers, goalId)
+  if (paper) {
+    const taught = new Set(blocks.filter(block => COURSE_LEVELS[paper.course].includes(block.level)).flatMap(block => block.goalIds))
+    assert(task.examData!.coveredGoalIds!.every(id => taught.has(id)), goalId)
+    additions[paper.course === 'seki' ? 'lower' : 'upper'].push(goalId)
+    continue
+  }
+  const block = blocks.find(block => blockHoldsTask(block, goalId))!
   assert.deepEqual(new Set(task.examData!.coveredGoalIds), new Set(block.goalIds))
   additions[block.level === 'I' ? 'lower' : 'upper'].push(goalId)
 }

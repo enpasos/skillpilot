@@ -106,9 +106,9 @@ def catalog_before_physics_course(catalog, root):
     jurisdictions.append('DE-BY')
     jurisdictions.sort()
 
-    changed = delta['previousRequiresByGoalId'].keys() | {bohr}
+    # Any goal can have an earlier wording. The digest below proves that these texts restore the earlier catalog.
     for goal_id, fields in delta['previousTextByGoalId'].items():
-        if (goal_id not in changed and fields.keys() != {'title'} or not fields
+        if (not fields
                 or not fields.keys() <= {'title', 'titleEn', 'description', 'descriptionEn'}
                 or any(not isinstance(text, str) or goals[goal_id][k] == text for k, text in fields.items())):
             raise ValueError('Invalid earlier Physics wording: ' + goal_id)
