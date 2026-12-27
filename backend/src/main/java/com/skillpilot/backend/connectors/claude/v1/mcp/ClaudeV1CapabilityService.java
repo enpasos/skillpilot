@@ -5,6 +5,7 @@ import com.skillpilot.backend.connectors.claude.v1.ClaudeV1RuntimeValidation;
 import com.skillpilot.backend.connectors.claude.v1.ConditionalOnClaudeV1Enabled;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1SessionTokenCodec;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionRepository;
+import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
@@ -20,8 +21,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
- * Mints and cryptographically validates short-lived capabilities for normal memory practice,
- * Verified Recall and Exam Evaluation.
+ * Mints and cryptographically validates capabilities for normal memory practice, Verified Recall
+ * and Exam Evaluation.
  *
  * <p>Every capability binds provider, learning-session HMAC, learning goal, the exact card or ordered card
  * list relevant to its purpose, the learner state revision it was issued against, and an expiry.
@@ -29,6 +30,10 @@ import org.springframework.stereotype.Service;
  * encrypted: Claude can copy it unchanged but cannot read the session binding embedded in it.
  * Verification is fail-closed: an unparsable, unauthenticated, expired or mismatched capability
  * throws rather than degrading to a weaker check.</p>
+ *
+ * <p>Cards are answered at the learner's pace, so the capabilities of a card batch last as long as
+ * the learning session. Whether the batch still applies is decided by the learner state, not by
+ * the clock. The other capabilities pass between two tool calls of the coach and stay short-lived.</p>
  */
 @Service
 @ConditionalOnClaudeV1Enabled
@@ -288,7 +293,7 @@ public class ClaudeV1CapabilityService {
         requireBindingValue(goalId, "goalId");
         requireBindingValue(cardId, "cardId");
         requireStateVersion(issuedStateVersion);
-        Instant expiresAt = capabilityExpiresAt(learningSessionId);
+        Instant expiresAt = learningSessionExpiresAt(learningSessionId);
         String payload = String.join(
                 FIELD_SEPARATOR,
                 KIND_MEMORY_PRACTICE_REVIEW,
@@ -395,7 +400,7 @@ public class ClaudeV1CapabilityService {
         validateRecallCardIds(cardIds);
         validateConfiguredBatchSize(configuredBatchSize, cardIds.size());
 
-        Instant expiresAt = capabilityExpiresAt(learningSessionId);
+        Instant expiresAt = learningSessionExpiresAt(learningSessionId);
         String payload = String.join(
                 FIELD_SEPARATOR,
                 kind,
@@ -475,17 +480,21 @@ public class ClaudeV1CapabilityService {
 
     private Instant capabilityExpiresAt(String learningSessionId) {
         Instant configuredExpiry = Instant.now().plus(properties.getCapabilityTtl());
+        Instant sessionExpiry = learningSessionExpiresAt(learningSessionId);
+        return configuredExpiry.isBefore(sessionExpiry) ? configuredExpiry : sessionExpiry;
+    }
+
+    private Instant learningSessionExpiresAt(String learningSessionId) {
         if (sessions == null) {
-            return configuredExpiry;
+            return Instant.now().plus(ClaudeV1LearningSessionService.SESSION_TTL);
         }
-        String tokenHash = sessionBinding(learningSessionId);
-        Instant sessionExpiry = sessions.findByTokenHash(tokenHash)
+        Instant sessionExpiry = sessions.findByTokenHash(sessionBinding(learningSessionId))
                 .orElseThrow(() -> new CapabilityException("Learning session is not active."))
                 .expiresAt();
         if (!Instant.now().isBefore(sessionExpiry)) {
             throw new CapabilityException("Learning session has expired.");
         }
-        return configuredExpiry.isBefore(sessionExpiry) ? configuredExpiry : sessionExpiry;
+        return sessionExpiry;
     }
 
     private void requireBindingValue(String value, String name) {

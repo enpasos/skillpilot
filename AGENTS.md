@@ -6272,9 +6272,15 @@ Interpretation:
   the deck goal and the batch; the batch and grading capabilities carry the
   unit, so the answer and result calls need no new arguments, and the service
   still answers and grades an issued batch within its unit after a change of
-  context, an exam included. Each lane binds a batch to the revision it was
-  issued at, so after any state change the coach reloads. Results are written
-  per card. The deck goal's mastery stays derived and no other goal's mastery
+  context, an exam included. ChatGPT binds a batch to the revision it was
+  issued at, so after any state change the coach reloads. In Claude a batch
+  lasts as long as the learning session and survives a change that does not
+  concern its cards (27 December 2026: its capabilities had ended after five
+  minutes, so a learner who needed longer for ten cards was told that the
+  learner state had changed). It ends when its results are saved, when the
+  checked deck goal is no longer active, or when an exam or a deck goal becomes
+  active during a unit check. The write of the results keeps its own revision
+  check. Results are written per card. The deck goal's mastery stays derived and no other goal's mastery
   is written. The learner's active goal does not change, and the result
   returns to it. The coach proposes the check only when `proposeCheck` is true
   (every released, not yet verified card of the context has at least two
