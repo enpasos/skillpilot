@@ -33,7 +33,8 @@ Mathematics, Physics, Chemistry and Biology go to **M9 as whole courses**: grade
 and LK, each without a Land. The orders are the GitHub issues #668 (Chemistry), #669 (Biology), #670 (Mathematics)
 and #671 (Physics). Read the issue of your subject completely, then its working plan:
 [Chemistry](docs/dev/m9-chemie.md), [Biology](docs/dev/m9-biologie.md),
-[Mathematics and Physics](docs/dev/m9-mathematik-physik.md).
+[Mathematics and Physics](docs/dev/m9-mathematik-physik.md). The GK of Mathematics is the first course with M8 and M9
+(26 December 2026).
 
 **Finished as whole courses:** Chemistry (27 December 2026). A change of a title, question, place, order or
 prerequisite there takes M8 and M9 back. Renew both readings and the run through the course before the merge, as
@@ -43,7 +44,8 @@ the working plan of the subject says.
 - The Product Owner merges. He looks at samples and approves no single path or draft, so every delivery ends with
   links he can open. Write to him in German, short, in whole sentences.
 - **What leaves is approved by him first**: tasks that leave a course, dissolved folders, deleted files. Give him
-  the complete list with reasons and go on with other work meanwhile.
+  the complete list with reasons and go on with other work meanwhile. In Mathematics and Physics he approved
+  everything sensible and necessary up to M9 in advance (26 December 2026), so there the pull request lists what leaves.
 - One pull request per package and at most one open per subject. The reader or approver of a piece took no part in
   building it.
 - The state of every block and course is computed: `npm --prefix app run report:building-block-quality`, shown by

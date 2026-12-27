@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:4b80f8c65869301088d2799143890db57f49e4a5d65aed835cb2744e9a777458",
+  "reviewInputFingerprint": "sha256:80795257221f48d5cff4ce33072061feb5d9b0925c32c574bdb0d0a3b64b87b2",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "math-m9-sek2-20261226-v74-a",
+      "roundId": "math-m9-sek2-20261226-v74-first-pass-a",
+      "independenceGroupId": "math-m9-sek2-20261226-v74-independent-a",
+      "runIds": [
+        "math-m9-sek2-20261226-v74-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic"
+      ],
+      "modelIdentities": [
+        "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-m9-sek2-20261226-v74-b",
+      "roundId": "math-m9-sek2-20261226-v74-first-pass-b",
+      "independenceGroupId": "math-m9-sek2-20261226-v74-independent-b",
+      "runIds": [
+        "math-m9-sek2-20261226-v74-first-pass-b.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic"
+      ],
+      "modelIdentities": [
+        "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "Anthropic"
+    ],
+    "sharedModelIdentities": [
+      "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "firstRecordId": "math-m9-sek2-20261226-v74-first-pass-a.batch-001-claude-7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "secondRecordId": "math-m9-sek2-20261226-v74-first-pass-b.batch-001-claude-7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "firstRunId": "math-m9-sek2-20261226-v74-first-pass-a.batch-001-claude",
+      "secondRunId": "math-m9-sek2-20261226-v74-first-pass-b.batch-001-claude",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

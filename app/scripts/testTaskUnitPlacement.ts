@@ -943,10 +943,10 @@ for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 
   }
 }
 
-// 4d. In the national courses D1 and the spectrum problem revisit earlier work in Q4.
+// 4d. In the national courses the full Mathematics paper and the spectrum problem of Physics revisit earlier work in Q4.
 // Check the learner's tree and the merged units in both profile orders, for both stage selections.
 for (const stage of ['', 'sekii-']) {
-  const d1 = ['c2f6b981-f832-52ab-aa20-5e816eb33e64', '6eb917e6-a204-5150-833f-a4455c8a05b0']
+  const papers = ['8e6c1f21-4e5f-5b80-824c-8db4469f0f9a', '87df34cc-8991-58e3-881b-b9a8816e08fd']
   const trialCount = '9de07e13-6a5f-5b49-a6d4-0decefb95784'
   const spectrum = '93cdaa49-88e8-5e26-8506-656366d9ce3c'
   for (const subject of ['math', 'physics']) {
@@ -963,8 +963,10 @@ for (const stage of ['', 'sekii-']) {
         const label = projection.viewId + '/' + task
         const place = projection.taskPlacement!.tasks.get(task)
         assert(place, label)
-        assert.deepEqual([place.rule, place.sectionId, place.unitId], ['stays', section, section], label)
-        if (subject === 'math') assert.deepEqual(place.examinedGoalIds, [trialCount], label)
+        // A full paper names no single goal it examines, so it closes no unit and stays where the course puts it.
+        assert.deepEqual([place.rule, place.sectionId, place.unitId],
+          subject === 'math' ? ['staysNoExaminedGoal', section, null] : ['stays', section, section], label)
+        if (subject === 'math') assert.deepEqual(place.examinedGoalIds, [], label)
         assert.deepEqual(projection.units.filter(unit => unit.ownGoalIds.includes(task))
           .map(unit => [unit.id, unit.parentUnitId]), [[section, subject + '-q4']], label)
       }
@@ -974,12 +976,12 @@ for (const stage of ['', 'sekii-']) {
       assert.deepEqual(trials.childUnitIds, [], projection.viewId)
       assert.deepEqual(trials.ownGoalIds, [trialCount, 'eabc6f4d-f079-54f8-a278-0abda01247f8'], projection.viewId)
     }
-    checkQ4(gk.learner, [subject === 'math' ? d1[0] : spectrum])
-    checkQ4(lk.learner, [subject === 'math' ? d1[1] : spectrum])
+    checkQ4(gk.learner, [subject === 'math' ? papers[0] : spectrum])
+    checkQ4(lk.learner, [subject === 'math' ? papers[1] : spectrum])
     for (const pair of [[lk.authored, gk.authored], [gk.authored, lk.authored]]) {
       const merged = mergeViewUnitProjections(pair)
       checkQ4(placeTasksInViewUnits(merged, { ...taskUnitGraphFacts(catalog, merged.landscapeId),
-        boundUnit: unitId => materialBindsUnit(materials, merged.landscapeId, merged.viewId, unitId) }), subject === 'math' ? d1 : [spectrum])
+        boundUnit: unitId => materialBindsUnit(materials, merged.landscapeId, merged.viewId, unitId) }), subject === 'math' ? papers : [spectrum])
     }
   }
 }

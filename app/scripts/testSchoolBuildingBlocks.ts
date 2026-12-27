@@ -2,6 +2,8 @@
 /** M9 of a school block: where its parts come from, and that a changed part takes the evidence away. */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { evaluateSchoolCourses, schoolCourses, schoolStatus } from './generateSchoolBuildingBlockStatus'
 import type { EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
@@ -121,5 +123,15 @@ for (const course of real) {
 for (const row of schoolStatus(real).courses) {
   assert.equal(row.buildingBlocks.filter(block => block.taskId === null).length, row.missing.closingTask)
   assert.equal(row.buildingBlocks.filter(block => block.awardedM9).length, row.awardedBlocks)
+}
+// A new edition starts as a copy of the former one. Its closing task names the file it was written in, not the copied one.
+const root = fileURLToPath(new URL('../../', import.meta.url))
+const file = <T>(path: string) => JSON.parse(readFileSync(root + path, 'utf8')) as T
+for (const { subject, catalog } of schoolCourses) {
+  const tasks = new Set(file<SchoolCourse>(`scripts/config/canonical-course-${subject}.json`).blocks.map(block => block.taskId))
+  for (const task of file<SkillLandscape>(`curricula/DE/Gymnasium/canonical/${catalog}`).goals.filter(entry => tasks.has(entry.id))) {
+    const source = (task.examData as { sourceArtifactPath?: string } | undefined)?.sourceArtifactPath
+    if (source?.endsWith('/author-assessment.json')) assert.equal(file<{ id: string }>(source).id, task.id, source)
+  }
 }
 console.log('School building blocks: parts, evidence and report agree.')
