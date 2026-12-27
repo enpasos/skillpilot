@@ -1,0 +1,608 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "E1-E2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "lk",
+ "contentSha256": "sha256:838eff0b0c41800f9a4eed77aaa6c8396804dc433628938070678f2c01cbc6a5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "E1",
+ "to": "E2",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendBuild": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:838eff0b0c41800f9a4eed77aaa6c8396804dc433628938070678f2c01cbc6a5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 118,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+   "title": "Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten",
+   "turn": 3,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+     "title": "Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten",
+     "savedInTurn": 5
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+     "title": "Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten",
+     "savedInTurn": 5
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+   "title": "Feiner als Schalen",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d27311d9baf41fe31e8c537d88ce5f778b44fbdd6473b11ce9cd0f3d8037cca8",
+    "rubricRevision": "sha256:d30cecbcd41cd15ec5ebc6c9fc439180f10f4a3edb5c34b16124700b4c60c46c",
+    "fingerprint": "sha256:9871757b03eda4e2ab33ffbc41e3a32c4429312535c41c27914b2dd40bfef9bb",
+    "passedAt": "2026-12-26T19:44:59.085510Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 0.986,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+    "toTitle": "Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten",
+    "to": {
+     "block": "what-candle-wax-is-made-of",
+     "unitId": "105596f4-e19d-5e6c-9c4d-487446c0ade3"
+    },
+    "turn": 3,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T19:44:03.436Z",
+   "endedAt": "2026-12-26T19:46:22.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6b9f8bc7-51a6-5217-a9d5-55f081b75e43": "Farben aus dem Inneren einer Schale",
+  "ddb76915-4d63-5375-901d-4e659f5e9b09": "Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "dd58c029-176f-5d99-923e-1c1fda6cf58e": "Alkane, Alkene und Alkine beschreiben",
+  "cca1d319-38c1-54dd-b76e-6121d281b39a": "Proben im heißen Rohr"
+ },
+ "cost": {
+  "coachUsd": 0.3731,
+  "learnerUsd": 0.0732,
+  "totalUsd": 0.4463
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/chemie-lk-e1-e2/manual/walk-manual-transcript-6.json",
+  "finalSha256": "sha256:0b225fe89d486421c12f340457b0df915d8e90d00a8132c9d710c9cf0bedb93c",
+  "sha256": "sha256:c8decc346ccb9ade9ba3a18106298c0c1fffd3b7e9433f0197b6901024641e17",
+  "bytes": 33407,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T19:44:03.436Z",
+ "finishedAt": "2026-12-26T19:46:22.702Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Farben aus dem Inneren einer Schale\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab, schriftlich oder als gut lesbares Foto. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n**A · Spuren im Atom.** Man kann einem Atom auch mehrere Elektronen nacheinander wegnehmen. Jedes weitere kostet mehr Energie, weil das Teilchen dann schon positiv geladen ist. Ein Aluminiumatom hat 13 Elektronen. Für die ersten vier misst man 6,0 eV, 18,8 eV, 28,4 eV und 120 eV. Aus welcher Unterstufe stammt jedes der vier? Gib jeweils *n* und *l* an und begründe deine Zuordnung mit den Sprüngen in den Messwerten.\n\nRubidium verdankt seinen Namen tiefroten Linien. Eine davon hat 780 nm. Sie entsteht, wenn das äußerste Elektron nach 5s zurückfällt. Eine andere Linie hat 1370 nm und ist für das Auge unsichtbar. Bei ihr fällt das Elektron von 6s genau auf die Stufe, von der die rote Linie ausgeht. Wie weit liegt 6s über 5s? Rechne mit\n\n**E = (1240 eV·nm) / λ**\n\nBegründe damit, ob das rote Licht aus der sechsten Schale kommen kann, und nenne die Stufe, von der es ausgeht.\n\nZu den Hauptgruppen der fünften Periode gehören Rb, Sr, In, Sn, Sb, Te, I und Xe. Von einem dieser Atome weißt du nur: Sein äußerstes Elektron hat *n* = 5 und *l* = 1, und in dieser Unterstufe teilen sich noch keine zwei Elektronen einen Platz. Welche Elemente kommen infrage? Welche Messung entscheidet zwischen ihnen?\n\n**B · Verrutschte Werte.** In der zweiten Periode hat man für jedes Element gemessen, wie viel Energie das erste und wie viel das zweite Elektron braucht, beides in eV:\n\n| Element | Be | B | C | N | O | F | Ne |\n|---|---|---|---|---|---|---|---|\n| erstes Elektron | 9,3 | 8,3 | 11,3 | 14,5 | 13,6 | 17,4 | 21,6 |\n| zweites Elektron | 18,2 | 25,2 | 24,4 | 29,6 | 35,1 | 35,0 | 41,0 |\n\nJan sagt: „Beim zweiten Elektron liegen die Rückgänge bei anderen Elementen als beim ersten. Mit Unterstufen kann das nichts zu tun haben, denn die gehören fest zum Element.“ Was hat Jan richtig beobachtet, und was übersieht er? Erkläre beide Rückgänge beim zweiten Elektron."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b9f8bc7-51a6-5217-a9d5-55f081b75e43"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ddb76915-4d63-5375-901d-4e659f5e9b09"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 18.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: vollständige Lösung zur Prüfungsaufgabe**\n\n**A · Spuren im Atom**\n\nAl hat die Konfiguration 1s² 2s² 2p⁶ 3s² 3p¹.\n\n| Messwert | Unterstufe | n | l |\n|---|---|---|---|\n| 6,0 eV | 3p | 3 | 1 |\n| 18,8 eV | 3s | 3 | 0 |\n| 28,4 eV | 3s | 3 | 0 |\n| 120 eV | 2p | 2 | 1 |\n\nBegründung mit den Sprüngen:\n- Von 6,0 auf 18,8 eV springt der Wert stark. Das erste Elektron stammt aus 3p, das energetisch höher liegt und zusätzlich durch 3s abgeschirmt wird. Danach kommt eine andere Unterstufe, 3s.\n- Von 18,8 auf 28,4 eV steigt der Wert nur mäßig. Beide Elektronen stammen aus derselben Unterstufe 3s. Dass der zweite mehr kostet, liegt nur an der höheren positiven Ladung des Teilchens.\n- Von 28,4 auf 120 eV springt der Wert wieder stark. Die drei Valenzelektronen (3s² 3p¹) sind weg, und das vierte Elektron muss aus der inneren Schale n = 2, nämlich aus 2p. Dort ist die Kernladung kaum abgeschirmt.\n\n**Rubidium**\n\n- Rote Linie: E = 1240 eV·nm / 780 nm = 1,59 eV\n- Linie bei 1370 nm: E = 1240 / 1370 = 0,905 eV\n- Die 1370-nm-Linie führt von 6s auf die Stufe X. Von X aus geht die rote Linie nach 5s.\n- 6s liegt also 1,59 eV + 0,905 eV = **2,50 eV** über 5s.\n\nPrüfung: Ein direkter Übergang 6s → 5s hätte λ = 1240 / 2,50 = 496 nm, das wäre blaugrün. Das rote Licht (1,59 eV) kann also nicht aus 6s kommen, denn 6s liegt viel höher. Es geht von der Stufe X aus, die 1,59 eV über 5s liegt. Das ist **5p**, denn 6s fällt auf 5p, und 5p fällt auf 5s.\n\n**Welches Atom?**\n\nDas äußerste Elektron ist 5p, und keine zwei Elektronen teilen sich einen Platz. Das heißt, in 5p sind höchstens 3 Elektronen, alle einzeln auf den drei Plätzen. Infrage kommen daher **In (5p¹), Sn (5p²) und Sb (5p³)**. Rb und Sr haben nur 5s-Elektronen. Te, I und Xe haben 5p⁴ bis 5p⁶ und damit gepaarte Elektronen.\n\nEntscheidend ist die Messung der aufeinanderfolgenden Ionisierungsenergien. Der große Sprung zeigt die Zahl der Valenzelektronen:\n- In: Sprung nach dem 3. Elektron\n- Sn: Sprung nach dem 4. Elektron\n- Sb: Sprung nach dem 5. Elektron\n\n**B · Verrutschte Werte**\n\n**Was Jan richtig beobachtet:** Die Rückgänge liegen tatsächlich an anderen Elementen.\n- Erstes Elektron: Rückgänge bei B (9,3 → 8,3) und bei O (14,5 → 13,6).\n- Zweites Elektron: Rückgänge bei C (25,2 → 24,4) und bei F (35,1 → 35,0).\n\n**Was er übersieht:** Das zweite Elektron wird nicht dem Atom, sondern dem **einfach positiven Ion** entnommen. Dieses hat ein Elektron weniger, also die Konfiguration des Elements davor. Die Unterstufen gehören nicht fest zum Element, sondern zur jeweiligen Elektronenzahl. Die Rückgänge sind deshalb um ein Element nach rechts verschoben:\n\n- **Rückgang bei C:** B⁺ ist 2s², das zweite Elektron kommt aus 2s. C⁺ ist 2s² 2p¹, das Elektron kommt aus 2p, das höher liegt und leichter abzugeben ist. Das ist derselbe Effekt wie beim ersten Elektron von Be zu B, nur um ein Element verschoben.\n- **Rückgang bei F:** O⁺ ist 2p³, jede der drei Positionen ist einfach besetzt. Das ist eine stabile, halb gefüllte Unterstufe und der Wert ist hoch (35,1). F⁺ ist 2p⁴ und enthält ein Elektronenpaar. Die Abstoßung im Paar erleichtert die Abgabe, deshalb ist der Wert nicht höher (35,0). Das entspricht dem Rückgang von N zu O beim ersten Elektron, ebenfalls um ein Element verschoben.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (Bestehensgrenze: 10). Die Aufgabe „Farben aus dem Inneren einer Schale“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A · Aluminium | 3 / 3 | Alle vier Elektronen mit *n* und *l* richtig zugeordnet. Die Sprünge hast du mit Unterstufen- und Schalenwechsel erklärt. |\n| A · Rubidium | 3 / 3 | 6s liegt 2,50 eV über 5s, das rote Licht kommt nicht von dort, sondern aus 5p. |\n| A · Welches Atom? | 3 / 3 | In, Sn und Sb, mit den aufeinanderfolgenden Ionisierungsenergien als entscheidender Messung. |\n| B · Jans Einwand | 3 / 3 | Jans Beobachtung bestätigt und beide Rückgänge über die Elektronenzahl des Ions erklärt. |\n\n**Zum Schärfen (ohne Punktabzug)**\n\n- **Sechste Schale:** Du hast nur 6s ausgeschlossen. Der fehlende Satz lautet: 6s ist die *unterste* Stufe der sechsten Schale. Licht aus dieser Schale nach 5s bräuchte also mindestens 2,5 eV.\n- **5p:** „6s fällt auf 5p“ setzt das Ergebnis schon voraus. Besser begründest du so: Die Stufe liegt 1,59 eV über 5s, innerhalb der fünften Schale, und dort folgt auf 5s als Nächstes 5p.\n- **Aluminium:** Mit Zahlen wird das Argument stärker. Der erste Zuwachs beträgt 12,8 eV, der zweite nur 9,6 eV.\n- **Alternative Messung:** Zur Unterscheidung von In, Sn und Sb reicht schon die erste Ionisierungsenergie, die von In nach Sb steigt. Auch das Linienspektrum würde entscheiden.\n\n**Wie geht es weiter?** In dieser Einheit sind **25 Lernkarten fällig**. Danach wäre „Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten“ an der Reihe.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 25,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ddb76915-4d63-5375-901d-4e659f5e9b09"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 22.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten zur **E1 · Einführungsphase** sind gestartet, **22 Karten sind fällig**. Du deckst sie im Kartenfenster auf und bewertest sie dort selbst. Falls kein Fenster erscheint, sag mir Bescheid.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-e1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 22
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 20,
+    "storedRatings": 20,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": false
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten\n\nIn dieser neuen Einheit sind **3 Lernkarten fällig**. Du kannst sie zuerst machen (sag dann „Karten“) oder direkt mit dem Thema beginnen.\n\n**Zum Einstieg:** Ein Teelicht brennt, bis die Schale leer ist. Wohin verschwindet das Wachs, und aus welchen Elementen besteht es? Ansehen kann man ihm das nicht. Man kann aber auffangen, was beim Verbrennen daraus wird.\n\nWas würdest du mit den Abgasen untersuchen, und was könntest du daraus über das Wachs schließen? Eine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ddb76915-4d63-5375-901d-4e659f5e9b09"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd58c029-176f-5d99-923e-1c1fda6cf58e"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Abgase in ein kaltes Glas oder über einen kalten Gegenstand leiten, weil sich dort Wasser als Tröpfchen niederschlägt. Außerdem würde ich sie in Kalkwasser leiten, denn wenn es trüb wird, ist Kohlenstoffdioxid entstanden. Daraus würde ich schließen, dass das Wachs Wasserstoff und Kohlenstoff enthält.",
+   "coach": [
+    "Das passt: Kalkwasser weist Kohlenstoffdioxid nach, und deine Schlüsse auf **Kohlenstoff** und **Wasserstoff** im Wachs stimmen. Eine Sache zum Schärfen: Tröpfchen am kalten Glas zeigen zunächst nur, dass sich eine Flüssigkeit niederschlägt. Dass es Wasser ist, belegt zum Beispiel weißes Kupfersulfat, das damit blau wird.\n\nJetzt ein neuer Fall:\n\n**Tropfen am kalten Topf.** Auf dem Gasherd steht ein Topf mit kaltem Wasser. Kurz nach dem Anzünden hängen außen am Topf Tropfen. In einer Lehrküche hat man das genauer untersucht:\n\n| Versuch | Beobachtung |\n|---|---|\n| Tropfen von außen auf weißes Kupfersulfat getupft | Pulver wird blau |\n| gleicher Topf mit kaltem Wasser, Gas nicht angezündet | Topf bleibt außen trocken |\n| Abgase der Flamme eine Minute durch Kalkwasser gesaugt | Kalkwasser wird milchig |\n| Küchenluft ohne Flamme eine Minute durch Kalkwasser gesaugt | Kalkwasser bleibt klar |\n\n1. Welche Elemente stecken im Erdgas, das hier verbrennt? Begründe für jedes Element, warum seine Atome nicht aus der Küchenluft stammen.\n2. Tim sagt: „Die Flamme ist blau und rußt nicht. Also enthält das Gas keinen Kohlenstoff.“ Was antwortest du ihm?\n3. Stell dir vor, die zweite Zeile der Tabelle fehlt. Welcher deiner Schlüsse wäre dann unsicher und welcher nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der Versuch zeigt Kohlenstoff und Wasserstoff im Erdgas.\n\n- **Wasserstoff:** Die Tropfen färben Kupfersulfat blau, es ist also Wasser. Bei kaltem Topf ohne Flamme bleibt er trocken. Das Wasser stammt deshalb nicht aus der Luftfeuchtigkeit, sondern entsteht erst bei der Verbrennung. Die Wasserstoffatome müssen aus dem Gas kommen.\n- **Kohlenstoff:** Die Abgase machen Kalkwasser milchig, also ist Kohlenstoffdioxid entstanden. Küchenluft ohne Flamme lässt es klar, ihr CO₂-Gehalt reicht dafür nicht. Die Kohlenstoffatome müssen also aus dem Gas kommen.\n- **Sauerstoff:** Dazu kann ich nichts sagen. Der Sauerstoff in H₂O und CO₂ kann aus der Luft stammen, denn zum Verbrennen wird Luft-Sauerstoff gebraucht. Ob auch das Gas Sauerstoff enthält, zeigt der Versuch nicht.\n\n**2.** Tims Schluss stimmt nicht. Ruß entsteht bei unvollständiger Verbrennung, wenn zu wenig Sauerstoff da ist. Eine blaue, nicht rußende Flamme zeigt nur, dass der Kohlenstoff vollständig zu CO₂ verbrennt. CO₂ ist farblos und unsichtbar. Dass es entsteht, hat das Kalkwasser gezeigt. Tims Beobachtung stützt also eher Kohlenstoff im Gas, statt ihn auszuschließen.\n\n**3.** Ohne die zweite Zeile wäre der Schluss auf Wasserstoff unsicher. Die Tropfen könnten dann auch Wasserdampf aus der Küchenluft sein, der sich am kalten Topf niederschlägt. Dann würde das Wasser nicht aus der Verbrennung stammen. Der Schluss auf Kohlenstoff bliebe sicher, denn die vierte Zeile zeigt, dass die Küchenluft das Kalkwasser nicht trübt.",
+   "coach": [
+    "**Sehr gut, alle drei Fragen sitzen.** Das Lernziel „Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n- **Elemente:** Du hast Wasserstoff und Kohlenstoff aus den Nachweisen abgeleitet und die Küchenluft jeweils mit dem passenden Gegenversuch ausgeschlossen. Stark ist auch, dass du offengelassen hast, ob das Gas Sauerstoff enthält.\n- **Tims Einwand:** Richtig entkräftet. Fehlender Ruß spricht nicht gegen Kohlenstoff, weil er als farbloses CO₂ entweichen kann.\n- **Fehlende Zeile:** Du hast genau getrennt, welcher Schluss dadurch unsicher wird und welcher nicht.\n\nEin Detail zur Formulierung: „Bei kaltem Topf ohne Flamme bleibt *er* trocken“ meint den Topf. Schreib das in einer Prüfung ausdrücklich hin, damit es nicht so klingt, als bliebe das Kupfersulfat trocken.\n\nIn dieser Einheit sind **3 Lernkarten fällig**. Danach käme die Prüfungsaufgabe „Proben im heißen Rohr“.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cca1d319-38c1-54dd-b76e-6121d281b39a"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 11.1
+   }
+  }
+ ]
+}

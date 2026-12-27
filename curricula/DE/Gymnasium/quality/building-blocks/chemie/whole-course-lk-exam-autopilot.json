@@ -1,0 +1,1042 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "exam",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "lk",
+ "contentSha256": "sha256:b91f565fb148223a944bcb856d9eb2871b81d5dfb46bde99629cdc741a5c83fc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 1 the backend offered abefdb5b-3475-5fa5-8aad-52c99dd1015b with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "goalChoice: in turn 5 the backend offered f61cacb4-16e7-5c48-95ac-7d504e8544e1 with AutoPilot on but named no choice (62 unit cards due, card step offered); the coach started it at the learner's request",
+  "goalChoice: in turn 8 the backend offered 79060574-2e05-5a5f-ba88-0b44a478ab9a with AutoPilot on but named no choice (56 unit cards due, card step offered); the coach started it at the learner's request",
+  "goalChoice: in turn 9 the backend offered 90637fb1-0028-55ca-a997-ea26bea7598e with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "paper": {
+  "id": "chemistry-abitur-lk-1",
+  "title": "Abiturarbeit Chemie im Leistungskurs",
+  "minutes": 300,
+  "passShare": 0.45,
+  "leftOut": [
+   "79060574-2e05-5a5f-ba88-0b44a478ab9a"
+  ]
+ },
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendBuild": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b91f565fb148223a944bcb856d9eb2871b81d5dfb46bde99629cdc741a5c83fc"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 637,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; it names a task of the paper by its title where the backend offers another goal, and leaves the task it did not choose open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 1
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true
+  },
+  "instruction": {
+   "observed": true,
+   "earnedPoints": 120,
+   "maxPoints": 120,
+   "neededPoints": 54
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+   "title": "Abitur A: Vanillin aus Schote, Nelke und Holz",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 40,
+    "maxPoints": 40,
+    "passingPoints": 18,
+    "taskRevision": "sha256:97787fe2368793b234182b8aef45335556168ebc49a490a0d93657f1aa4efcc9",
+    "rubricRevision": "sha256:f31bfd9166a903e92a9bba1ec600fb3416ffe5b31d9a7c079663ba61bde488e1",
+    "fingerprint": "sha256:1a68c12368c1bbe1d687bdf60c5b8b1044ded71f549107d38af971f1d85a316d",
+    "passedAt": "2026-12-26T19:45:37.313492Z"
+   },
+   "earnedPoints": 40,
+   "maxPoints": 40,
+   "passingPoints": 18,
+   "presentedInTurn": 1,
+   "taskCoverage": 0.994,
+   "handedInTurn": 2,
+   "evaluatedInTurn": 2,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 2,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+    "toTitle": "Abitur B: Wasserstoff und Ruß",
+    "to": {
+     "block": "abitur-b-hydrogen-and-soot",
+     "unitId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1"
+    },
+    "turn": 5,
+    "by": "coach",
+    "chosenBy": "learner in chat, offered without an AutoPilot choice",
+    "holds": true
+   }
+  },
+  {
+   "taskId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+   "title": "Abitur B: Wasserstoff und Ruß",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 40,
+    "maxPoints": 40,
+    "passingPoints": 18,
+    "taskRevision": "sha256:453b809f7bff9a38689323b288ac02697efff15c6985b447b810851ded0ddc87",
+    "rubricRevision": "sha256:5cc3e7934159c29255eac288befe234464877555e734defeaa0c31cc5aaf8db4",
+    "fingerprint": "sha256:096e8f6e9cc2dc3857048f2d0a06e4bb0a378f0e43434c0d31b54ba103b5209b",
+    "passedAt": "2026-12-26T19:47:52.447748Z"
+   },
+   "earnedPoints": 40,
+   "maxPoints": 40,
+   "passingPoints": 18,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.989,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "79060574-2e05-5a5f-ba88-0b44a478ab9a",
+    "toTitle": "Abitur C: Weniger Ammoniak aus dem Stall",
+    "to": {
+     "outside": true
+    },
+    "turn": 8,
+    "by": "coach",
+    "chosenBy": "learner in chat, offered without an AutoPilot choice",
+    "holds": true
+   }
+  },
+  {
+   "taskId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+   "title": "Abitur D: Eine neue Kathode für das Chlorwerk",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 40,
+    "maxPoints": 40,
+    "passingPoints": 18,
+    "taskRevision": "sha256:b1d33acabedb3f530f87ad268c30c5719a273ee43cf6c6e179943927d83550df",
+    "rubricRevision": "sha256:e93015114a1d0df7969d2afb9ee401c6fa891786dd0de2dffad4853ea243bb52",
+    "fingerprint": "sha256:5cdb5f25da89e27f3e69bc25f818e6c98ee20a60d46a1da7332b3412d9884711",
+    "passedAt": "2026-12-26T19:49:47.271709Z"
+   },
+   "earnedPoints": 40,
+   "maxPoints": 40,
+   "passingPoints": 18,
+   "presentedInTurn": 9,
+   "taskCoverage": 0.994,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": null
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 62
+  },
+  {
+   "turn": 8,
+   "goalId": "79060574-2e05-5a5f-ba88-0b44a478ab9a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 56
+  },
+  {
+   "turn": 9,
+   "goalId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T19:44:18.717Z",
+   "endedAt": "2026-12-26T19:49:54.750Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "abefdb5b-3475-5fa5-8aad-52c99dd1015b": "Abitur A: Vanillin aus Schote, Nelke und Holz",
+  "f61cacb4-16e7-5c48-95ac-7d504e8544e1": "Abitur B: Wasserstoff und Ruß",
+  "90637fb1-0028-55ca-a997-ea26bea7598e": "Abitur D: Eine neue Kathode für das Chlorwerk",
+  "79060574-2e05-5a5f-ba88-0b44a478ab9a": "Abitur C: Weniger Ammoniak aus dem Stall",
+  "03b08b91-6809-576a-8cf1-4a131caab4e5": "Qualitative Faraday-Zusammenhänge abrufen",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.8822,
+  "learnerUsd": 0.276,
+  "totalUsd": 1.1582
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/chemie-lk-exam/autopilot/walk-autopilot-transcript-11.json",
+  "finalSha256": "sha256:09fae8c64d057283f8d6289237853b04c5e9038340b744f9ed28eb38c56af081",
+  "sha256": "sha256:890c16acfdb0b1d72dc9ba1b8b90737eb0ab79f94f2aa2812c8760afef4a26d2",
+  "bytes": 99113,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T19:44:18.717Z",
+ "finishedAt": "2026-12-26T19:49:54.750Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Qualitative Faraday-Zusammenhänge abrufen\n\nEs gehört zur Einheit **„Wie viel Metall für wie viel Strom?“**. Die Faraday-Gesetze qualitativ erklären kannst du laut deinem Lernstand schon. Jetzt geht es darum, die Zusammenhänge zwischen Ladung, Elektronenbedarf, Stoffmenge und Masse sicher aus dem Gedächtnis abzurufen.\n\nDu hast zwei Möglichkeiten:\n\n1. **Mit mir prüfen:** eine Abfrage ohne Hilfestellung, die Rückmeldung bekommst du nach deinen Antworten. Damit kannst du das Lernziel abschließen.\n2. **Karteikarten lernen:** Übung direkt hier im Chat, Karte für Karte. Sie zählt noch nicht als Nachweis, und gerade sind keine Karten fällig.\n\nIch würde mit der **Prüfung** starten. Was möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "abefdb5b-3475-5fa5-8aad-52c99dd1015b"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Abitur A: Vanillin aus Schote, Nelke und Holz“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Abitur A: Vanillin aus Schote, Nelke und Holz\n\nDas Faraday-Lernziel bleibt offen. Diese Aufgabe läuft wie eine Klausur: Bearbeite alle Teile selbstständig und **gib sie einmal vollständig ab**, getippt oder als gut lesbares Foto. Vorher gebe ich keine Hinweise und prüfe auch keine Teillösungen. Maximal gibt es **40 Punkte**.\n\n---\n\n**Abiturarbeit Chemie, Leistungskurs, Aufgabe A.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 300 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 90 Minuten. Sie hat 40 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und ein Periodensystem. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nEin fiktiver Aromenhersteller gewinnt Vanillin aus Vanilleschoten und aus dem Eugenol von Nelkenöl. Außerdem kauft er Vanillin zu, das aus Lignin, einem Bestandteil von Holz, hergestellt wird. Eine Lieferung trägt den Vermerk „Vanillin ausschließlich aus Vanilleschoten“. Wie entsteht das Molekül auf den ersten beiden Wegen und lässt sich der Vermerk überprüfen?\n\n### Material 1: In der grünen Schote\n\nVanillin trägt am Benzolring an C1 die Gruppe –CHO, an C3 –OCH₃ und an C4 –OH. Im Glucovanillin verbindet das Sauerstoffatom an C4 den Ring mit C1 eines D-Glucoserings in β-Stellung. Ein Enzym der Schote spaltet diese Brücke unter Wasseraufnahme.\n\nBeispieldaten für getrennte Fehling-Proben unter gleichen Bedingungen. Die aromatischen Aldehydgruppen reagieren hier nicht.\n\n| Probe | Beobachtung |\n|---|---|\n| Vanillin | bleibt blau |\n| reines Glucovanillin | bleibt blau |\n| Glucovanillin nach vollständiger Spaltung, Enzym entfernt | rotbrauner Niederschlag |\n| D-Glucose | rotbrauner Niederschlag |\n\n**1** Beschreiben Sie für die Spaltung aus Material 1, welche Bindung der Brücke bricht und welche Gruppen dabei entstehen. Erklären Sie den Unterschied zwischen den Fehling-Proben vor und nach der Spaltung anhand des Glucosebausteins und der Reaktion der Kupfer(II)-Ionen. **(8 Punkte)**\n\n### Material 2: Der Weg über Nelkenöl\n\nR steht für den Ring aus Material 1 samt den Gruppen an C3 und C4. Eugenol hat die Struktur R–CH₂–CH=CH₂. Bei der Umlagerung zu Isoeugenol bleibt das Kohlenstoffgerüst erhalten.\n\nBei der oxidativen Spaltung trennt man im Modell die beiden C-Atome der Doppelbindung in der Seitenkette vollständig voneinander. Jedes erhält eine Doppelbindung zu einem O-Atom und behält seine übrigen Bindungspartner. Bei Isoeugenol entstehen so Vanillin und Ethanal (CH₃–CHO).\n\n**2** Leiten Sie aus den Bindungsänderungen und den beiden Spaltprodukten in Material 2 die Halbstrukturformel von Isoeugenol ab. Ordnen Sie die beiden räumlichen Formen seiner Seitenkette begründet einem Stereoisomerietyp zu. Prüfen Sie mithilfe der Halbstrukturformeln beider Produkte der direkten Eugenolspaltung, ob dabei Vanillin entsteht. **(10 Punkte)**\n\n### Material 3: Zwei Produktionsläufe\n\nBeispieldaten für zwei voneinander unabhängige Läufe. Die Ausbeute bezieht sich auf das isolierte Vanillin im Verhältnis zur theoretisch möglichen Menge. Die Edukte sind rein. Die molare Masse von Vanillin beträgt 152,1 g/mol.\n\n| Edukt | Masse | Molare Masse |\n|---|---|---|\n| Glucovanillin | 628,6 g | 314,3 g/mol |\n| Eugenol | 410,5 g | 164,2 g/mol |\n\nBeim Glucovanillin beträgt die Ausbeute 90,0 %. Beim Eugenol zählt die Gesamtausbeute über Umlagerung, Oxidation und Isolierung.\n\n**3** Berechnen Sie für beide Läufe die theoretisch mögliche Vanillinmasse und für den Lauf mit Glucovanillin die tatsächlich isolierte Masse (Materialien 1, 2 und 3). Ermitteln Sie die Ausbeute, die beim Verfahren mit Eugenol mindestens nötig ist, um die isolierte Vanillinmasse aus dem ersten Lauf zu erreichen. **(9 Punkte)**\n\n### Material 4: Die Lieferung\n\nBeispieldaten einer anderen Produktion. Die Tabelle gibt für eine Dünnschichtplatte die Abstände der Fleckmitten von der Startlinie an. Die Laufmittelfront liegt bei 80 mm.\n\n| Spur | Laufstrecken |\n|---|---|\n| reines Vanillin | 48 mm |\n| Schotenextrakt S | 20 mm und 48 mm |\n| gereinigtes Vanillin aus Nelkenöl N | 48 mm |\n| gereinigtes Vanillin aus Holz H | 48 mm |\n| Lieferung | 20 mm und 48 mm |\n\nAus dem Laborbericht:\n„Das Fleckenmuster passt zu S. Damit ist die ausschließliche Herkunft des Vanillins aus Schoten belegt.“\n\nEine unabhängige Analyse ergibt 12,0 kg Vanillin in der Lieferung. Als Quellen kommen ausschließlich S, N und H infrage. Der gesamte Vorrat an S stammte aus 360 kg getrockneten Schoten mit höchstens 2,2 % Vanillin (Massenanteil). Im Rückstand blieben nachweislich 0,72 kg Vanillin. Das übrige Vanillin ging vollständig in S über. Bei der Extraktion entstand kein weiteres Vanillin. Von N standen höchstens 3,0 kg Vanillin zur Verfügung, von H genug für die ganze Lieferung. Jede Teilmenge der verfügbaren Vorräte konnte eingesetzt werden. Auf jede Spur wurde die gleiche Vanillinmasse aufgetragen. Im Modell ist der Fleck bei 20 mm genau dann sichtbar, wenn mindestens die Hälfte der Vanillinmasse aus S stammt. Die Intensitäten der Flecken wurden nicht erfasst.\n\n**4** Prüfen Sie beide Sätze des Laborberichts anhand der Vergleichsspuren, der Sichtbarkeitsregel und der von Ihnen berechneten R_f-Werte der Lieferung (Material 4). Ermitteln Sie aus den Bestandsdaten die Mindestmasse an Vanillin aus Holz. Beurteilen Sie anhand zweier konkreter, mit allen Befunden vereinbarer Zusammensetzungen, ob Vanillin aus Nelkenöl zwingend enthalten, ausgeschlossen oder lediglich möglich ist. **(13 Punkte)**\n\n---\n\nViel Erfolg! Schick mir deine Lösung, wenn du mit allen Teilen fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+      "expectedStateVersion": 8,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 22.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Hier ist meine vollständige Abgabe.\n\n**Aufgabe 1**\n\nDie Brücke ist eine β-glycosidische Bindung, also ein Vollacetal am C1 der Glucose. Bei der Hydrolyse bricht die C–O-Bindung zwischen dem anomeren C1 der Glucose und dem Brücken-Sauerstoff:\n\nAr–O–C1(Glucose) + H₂O → Ar–OH + HO–C1(Glucose)\n\n- Am Vanillin-Ring bleibt der Sauerstoff erhalten. Dort entsteht die phenolische OH-Gruppe an C4.\n- Am C1 der Glucose entsteht eine neue OH-Gruppe, also ein Halbacetal.\n\nZur Fehling-Probe:\n- Vor der Spaltung ist das C1 im Acetal festgelegt. Der Ring kann nicht zur offenkettigen Form öffnen, es gibt keine freie Aldehydgruppe, und Cu²⁺ wird nicht reduziert. Die Lösung bleibt blau. Die aromatische Aldehydgruppe reagiert laut Aufgabe nicht.\n- Nach der Spaltung liegt freie Glucose vor. Ihr Halbacetal steht im Gleichgewicht mit der offenkettigen Form, und die hat eine Aldehydgruppe.\n- Diese Aldehydgruppe wird zur Carboxylgruppe oxidiert (Gluconsäure bzw. Gluconat). Dabei wird Cu²⁺ (Oxidationszahl +II, blauer Komplex) zu Cu⁺ (+I) reduziert. Es fällt rotbraunes Cu₂O aus.\n\n**Aufgabe 2**\n\nEugenol ist R–CH₂–CH=CH₂, und bei der Umlagerung bleibt das Gerüst erhalten. Die Doppelbindung wandert dabei in Konjugation zum Ring.\n\nIsoeugenol ist R–CH=CH–CH₃.\n\nProbe mit der Spaltung: R–CH=O (Vanillin) und O=CH–CH₃ (Ethanal). Das passt.\n\nStereoisomerie:\n- Die beiden Formen der Seitenkette sind cis/trans (Z/E).\n- Die C=C ist nicht frei drehbar, und jedes Doppelbindungs-C trägt zwei verschiedene Substituenten (H und R bzw. H und CH₃).\n- Es ist geometrische Isomerie, also Diastereomerie. Es sind keine Enantiomere, denn es gibt kein Stereozentrum und die Formen verhalten sich nicht wie Bild und Spiegelbild.\n\nDirekte Spaltung von Eugenol, R–CH₂–CH=CH₂:\n- Die C=C wird getrennt, jedes C erhält =O.\n- Es entstehen R–CH₂–CHO (ein Arylethanal) und O=CH₂ (Methanal).\n- Vanillin wäre R–CHO, also die Aldehydgruppe direkt am Ring. Hier hängt noch ein CH₂ dazwischen. Es entsteht also kein Vanillin.\n\n**Aufgabe 3**\n\nGlucovanillin:\n- n = 628,6 g / 314,3 g/mol = 2,000 mol.\n- Das Verhältnis Glucovanillin : Vanillin ist 1 : 1, also entstehen theoretisch 2,000 mol Vanillin.\n- m(theor.) = 2,000 mol · 152,1 g/mol = 304,2 g.\n- m(isoliert) = 0,900 · 304,2 g = 273,8 g.\n\nEugenol:\n- n = 410,5 g / 164,2 g/mol = 2,500 mol.\n- Das Verhältnis Eugenol : Vanillin ist 1 : 1, denn Eugenol → Isoeugenol → Vanillin.\n- m(theor.) = 2,500 mol · 152,1 g/mol = 380,3 g.\n\nMindestausbeute für 273,8 g:\n- 273,8 g / 380,25 g = 0,720, also **72,0 %**.\n- Kontrolle über die Stoffmenge: 1,800 mol / 2,500 mol = 0,72 ✓.\n\n**Aufgabe 4**\n\nR_f-Werte (Laufstrecke / 80 mm):\n- 48/80 = 0,60\n- 20/80 = 0,25\n\nDie Lieferung hat also Flecken bei 0,25 und 0,60. Das reine Vanillin hat 0,60. Auch N und H zeigen nur den Fleck bei 0,60. Der Fleck bei 0,25 kommt daher nur von S.\n\nSatz 1 (\"Das Fleckenmuster passt zu S\"):\n- Das ist richtig. Beide R_f-Werte stimmen mit S überein.\n\nSatz 2 (\"ausschließliche Herkunft aus Schoten belegt\"):\n- Das ist nicht belegt.\n- Der Fleck bei 0,25 ist nach der Regel schon sichtbar, wenn mindestens die Hälfte des Vanillins aus S stammt.\n- Die andere Hälfte kann aus N oder H kommen. Diese erzeugen nur den Fleck bei 0,60, der auch von S-Vanillin stammt. Sie sind also nicht erkennbar.\n- Das Muster zeigt nur: S ≥ 50 %.\n\nBestandsdaten:\n- Vanillin in den Schoten: höchstens 0,022 · 360 kg = 7,92 kg.\n- Davon blieben 0,72 kg im Rückstand. S ≤ 7,92 − 0,72 = 7,20 kg.\n- Aus der Sichtbarkeitsregel folgt S ≥ 6,0 kg (die Hälfte von 12,0 kg).\n- N ≤ 3,0 kg.\n- Die größtmögliche Menge ohne Holz ist 7,2 + 3,0 = 10,2 kg. Diese Menge ist kleiner als 12,0 kg.\n- **Mindestmasse H = 12,0 − 10,2 = 1,8 kg.** Holz-Vanillin ist also sicher enthalten, und die Lieferung ist nicht rein aus Schoten.\n\nZwei Zusammensetzungen, die mit allen Befunden vereinbar sind (jeweils Summe 12,0 kg):\n- A: S = 7,2 kg, N = 0 kg, H = 4,8 kg. Es ist S ≥ 6,0 kg, also ist der Fleck sichtbar, und die Grenzen für S sind eingehalten.\n- B: S = 7,2 kg, N = 3,0 kg, H = 1,8 kg. Auch hier ist S ≥ 6,0 kg, und N und H liegen innerhalb ihrer Grenzen.\n\nFazit: Vanillin aus Nelkenöl ist **weder zwingend enthalten noch ausgeschlossen, sondern lediglich möglich**. In A fehlt es, in B ist es enthalten, und beide passen zu allen Daten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 40 von 40 Punkten: bestanden\n\nNach meiner Bewertung hast du **Abitur A** gemeistert, und das ist gespeichert.\n\n| Kriterium | Gezeigt | Punkte |\n|---|---|---|\n| **1a** Spaltung | Bindung C1–O bricht, neue OH-Gruppe an C1, phenolische OH-Gruppe an C4 | 3/3 |\n| **1b** Fehling-Probe | glykosidische Bindung, blockierte Ringöffnung, offene Aldehydform, Reduktion von Cu²⁺, Cu₂O | 5/5 |\n| **2a** Isoeugenol | Struktur R–CH=CH–CH₃, mit beiden Spaltprodukten abgeglichen | 3/3 |\n| **2b** Stereoisomerie | verschiedene Substituenten, keine freie Drehung, cis/trans bzw. Z/E, Diastereomere | 4/4 |\n| **2c** Eugenolspaltung | beide Produkte, kein Vanillin wegen der zusätzlichen CH₂-Gruppe | 3/3 |\n| **3a** Glucovanillin | 2,000 mol, Verhältnis 1 : 1, 304,2 g theoretisch, 273,8 g isoliert | 4/4 |\n| **3b** Eugenol | 2,500 mol, Verhältnis 1 : 1, 380,3 g, Mindestausbeute 72,0 % | 5/5 |\n| **4a** Laborbericht | beide R_f-Werte, Satz 1 bestätigt, Satz 2 begründet zurückgewiesen | 5/5 |\n| **4b** Holzanteil | 7,92 kg, höchstens 7,20 kg in S, mindestens 1,8 kg aus H | 4/4 |\n| **4c** Nelkenöl | zwei zulässige Mischungen, sichtbarer Begleitfleck, Urteil „nur möglich“ | 4/4 |\n\n**Zwei Tipps, ohne Punktabzug**\n- **2a:** Die Aufgabe sagt „Leiten Sie … ab“. Klarer ist die Richtung von den Produkten zum Edukt: die beiden C=O-Bindungen entfernen und die zwei C-Atome durch eine Doppelbindung verbinden. Du hast vor allem umgekehrt geprüft.\n- **2b:** Schreib ausdrücklich dazu, dass Ring und Methylgruppe auf derselben oder auf entgegengesetzten Seiten der Doppelbindung liegen.\n\n**Zur Musterlösung:** Sie kommt zu denselben Ergebnissen. Bei Aufgabe 4 hält sie zusätzlich fest, dass die Bestände den Vermerk auf der Lieferung **widerlegen**. Das hast du auch erkannt. Der Unterschied ist wichtig: Die Dünnschichtplatte allein *belegt* die reine Schotenherkunft nur nicht, erst die Mengenbilanz schließt sie aus.\n\nAls Nächstes sind **82 Karteikarten** dieser Einheit fällig. Ich würde sie zuerst üben, danach kann zum Beispiel **Abitur B: Wasserstoff und Ruß** folgen.\n\n**Ist es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+      "expectedStateVersion": 9,
+      "earnedPoints": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "abefdb5b-3475-5fa5-8aad-52c99dd1015b",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 82,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 26.6,
+    "learner": 30.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**82 Karteikarten** dieser Einheit sind fällig. Übe sie jetzt in der Kartenansicht und melde dich hier, wenn du zurück bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-sekii-lk",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 26
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 20,
+    "storedRatings": 20,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": false
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Du hast geübt: Von den 82 Karten sind noch **62 fällig**. Die kannst du auch später machen.\n\nAls Nächstes stehen dir unter anderem diese Ziele offen:\n\n1. **Abitur B: Wasserstoff und Ruß**, eine weitere Klausuraufgabe, die du wie Abitur A selbstständig bearbeitest und einmal abgibst. Das ist mein Vorschlag.\n2. **Qualitative Faraday-Zusammenhänge abrufen**, das Lernziel, das du vorhin offen gelassen hast. Es ist kürzer als eine Klausuraufgabe.\n3. **Die restlichen Karteikarten** weiter üben.\n\nAußerdem sind Abitur C (Ammoniak aus dem Stall), Abitur D (Kathode für das Chlorwerk) und weitere Kartenziele verfügbar.\n\n**Womit möchtest du weitermachen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 62,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abitur B: Wasserstoff und Ruß\n\nEs gelten dieselben Regeln wie bei Abitur A: Bearbeite alle Teile selbstständig und **gib sie einmal vollständig ab**. Maximal gibt es **40 Punkte**. Wenn du jetzt keine Klausur schreiben möchtest, sag einfach Bescheid.\n\n---\n\n**Abiturarbeit Chemie, Leistungskurs, Aufgabe B.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 300 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 90 Minuten. Sie hat 40 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und ein Periodensystem. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nEin Werk bezieht Wasserstoff aus der Dampfreformierung von Erdgas. Eine Pilotanlage soll stattdessen Methan ohne Luftzufuhr in Wasserstoff und festen Kohlenstoff spalten. Wann ist diese Pyrolyse begünstigt, wie viel Wasserstoff liefert sie und wie schneidet sie beim Klimaschutz gegenüber der Dampfreformierung und der Elektrolyse von Wasser ab?\n\n### Material 1: Stoffdaten für die Pyrolyse\n\nFür den Ruß setzt das Modell die Werte von Graphit ein. Es berücksichtigt nur die Reaktion\n\n**CH₄(g) ⇌ C(s) + 2 H₂(g)**\n\nGerundete Standardwerte bei 298,15 K:\n\n| Stoff | Δ_fH⁰ in kJ/mol | S⁰ in J/(mol·K) |\n|---|---|---|\n| Methan | −75 | 186,3 |\n| Graphit | 0 | 5,7 |\n| Wasserstoff | 0 | 130,7 |\n\nFür die **Bildung von Methan aus den Elementen** gibt die Tabelle von NIST-JANAF folgende freie Standard-Reaktionsenthalpien an.\n\n| Temperatur | 800 K | 900 K |\n|---|---|---|\n| Δ_rG⁰ in kJ/mol | −2,1 | +8,6 |\n\n**1** Berechnen Sie aus der ersten Tabelle in Material 1 die Standard-Reaktionsenthalpie und die Standard-Reaktionsentropie der Pyrolyse. Ermitteln Sie unter Angabe der verwendeten Näherung, in welchem Temperaturbereich der Zerfall im Standardzustand von selbst ablaufen kann. Beurteilen Sie anhand beider Werte der zweiten Tabelle die Genauigkeit dieser Grenze und ihre Eignung als Mindesttemperatur für die Bildung erster Spuren von Wasserstoff in anfangs reinem Methan. **(11 Punkte)**\n\n### Material 2: Gas aus der Rückleitung\n\nIn einem geschlossenen Behälter mit festem Gasvolumen wird ein Gemisch aus Methan und Wasserstoff bei 1 000 K untersucht. Die Gase verhalten sich ideal. Reiner fester Kohlenstoff ist vorhanden und geht als konstanter Faktor bereits in K_c ein.\n\n| Größe | Wert |\n|---|---|\n| c₀(CH₄) | 0,080 mol/L |\n| c₀(H₂) | 0,020 mol/L |\n| Vereinfachter Wert für K_c der Pyrolyse bei 1 000 K | 0,12 mol/L |\n\n**2** Stellen Sie für Material 2 die Gleichung auf, aus der sich der Methanverbrauch je Liter berechnen lässt. Berechnen Sie die Gleichgewichtskonzentrationen beider Gase mit begründeter Wahl zwischen den beiden Lösungen der Gleichung. **(8 Punkte)**\n\n### Material 3: Nickel im Dauereinsatz\n\nDrei geschlossene Behälter enthalten anfangs gleich viel reines Methan. Temperatur und Gasvolumen sind in allen drei Behältern gleich und bleiben konstant. Die beiden Nickelproben waren vor dem ersten Einsatz gleich groß und gleich beschaffen. Auf dem gebrauchten Nickel sind Kohlenstoffschichten zu sehen. Die Tabelle zeigt gerundete Beispieldaten für c(H₂) in mmol/L.\n\n| Oberfläche | nach 2 min | nach 10 min | nach 30 min |\n|---|---|---|---|\n| ohne Nickel | 0,1 | 0,5 | 1,4 |\n| frisches Nickel | 32 | 59 | 60 |\n| gebrauchtes Nickel | 12 | 24 | 24 |\n\nAus einem fiktiven Schichtbericht:\n„Auch mit dem gebrauchten Nickel zerfällt Methan in den ersten 2 min im Mittel schneller als ohne Nickel. Weil die letzten beiden Messwerte übereinstimmen, muss sich mit diesem Nickel ein anderes Gleichgewicht eingestellt haben als mit frischem Nickel.“\n\n**3** Prüfen Sie beide Aussagen aus Material 3 anhand der Daten und der Wirkung eines Katalysators auf die Aktivierungsenergie und das Tempo beider Reaktionsrichtungen. Erklären Sie anhand der Beobachtungen auf Teilchenebene, warum die mittleren Geschwindigkeiten bei den beiden Nickelproben im ersten Zeitintervall unterschiedlich sein könnten. **(7 Punkte)**\n\n### Material 4: Angebote für das Werk\n\nAlle Angaben beziehen sich auf 1 kg Wasserstoff gleicher Reinheit am Werkstor. Die Beispieldaten erfassen auch die Energiebereitstellung. 1 kg CO₂-Äquivalent steht für die Klimawirkung von 1 kg Kohlenstoffdioxid über 100 Jahre.\n\n| Verfahren | Ausstoß in kg CO₂-Äquivalenten |\n|---|---|\n| Dampfreformierung | 5,5 aus der Reaktion und 3,5 aus allen übrigen Quellen einschließlich Gasverlusten |\n| Elektrolyse mit dem angebotenen Strom | 5,0 insgesamt |\n| Pyrolyse | 2,0 zuzüglich Methanverlusten und späterer Verbrennung von Ruß |\n\nBei der Pyrolyse setzt das Werk netto 4,0 kg Methan um. Restgas wird vollständig zurückgeführt. Auf dem Lieferweg entweichen zwischen 1 % und 4 % der **geförderten** Methanmasse. Entwichenes Methan zählt mit dem 30-Fachen seiner Masse als CO₂-Äquivalent. Der Wert für die Dampfreformierung enthält deren Gasverluste bereits und bleibt im Modell fest. Die Verlustspanne gilt nur für die Pyrolyse.\n\nVon den 3,0 kg Kohlenstoff kann das Werk derzeit drei Viertel dauerhaft lagern. Der Rest verbrennt vollständig zu Kohlenstoffdioxid. Eine Erweiterung könnte die gesamte Menge aufnehmen. Im Modell bleiben dabei alle übrigen Beiträge gleich. Es gibt keine Gutschriften für Wärme.\n\nM(C) = 12 g/mol und M(CO₂) = 44 g/mol.\n\n**4** Berechnen Sie mit Material 4 die Klimabilanz der Pyrolyse bei heutiger Lagerkapazität für beide Grenzen der Verlustspanne. Ermitteln Sie für das erweiterte Lager die Verlustquote, bei der die Pyrolyse mit der Elektrolyse gleichzieht. Beurteilen Sie, ob das Werk zur Minderung der Emissionen auf Pyrolyse umstellen sollte. Zum Urteil gehören für beide Lagergrößen ein Vergleich aller drei Angebote über die gesamte Verlustspanne und eine Begründung dafür, wie Sie die Unsicherheit der Gasverluste gewichten. Die Verlustquote, bei der Pyrolyse und Dampfreformierung gleichziehen, müssen Sie nicht berechnen. **(14 Punkte)**\n\n---\n\nViel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 24.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nRechnung zur Reaktion CH₄ → C + 2 H₂:\n- Δ_rH⁰ = 0 + 2·0 − (−75) = **+75 kJ/mol**\n- Δ_rS⁰ = 5,7 + 2·130,7 − 186,3 = 267,1 − 186,3 = **+80,8 J/(mol·K)**\n\nTemperaturbereich:\n- Näherung: Δ_rH und Δ_rS sind nicht von der Temperatur abhängig, es gelten die Werte bei 298 K.\n- Spontan ist die Reaktion bei Δ_rG = Δ_rH − T·Δ_rS < 0.\n- T > 75 000 J/mol / 80,8 J/(mol·K) = 928 K (≈ 655 °C).\n- Im Standardzustand läuft der Zerfall also oberhalb von etwa 930 K von selbst ab. Darunter ist er endotherm und nicht begünstigt.\n\nGenauigkeit mit der zweiten Tabelle:\n- Die Tabelle gilt für die Bildung von Methan, die Pyrolyse ist die Umkehrung. Es gilt also Δ_rG(Pyrolyse) = −Δ_fG.\n- Bei 800 K ist Δ_rG = +2,1 kJ/mol, bei 900 K ist Δ_rG = −8,6 kJ/mol. Das Vorzeichen wechselt zwischen 800 und 900 K.\n- Lineare Interpolation: T = 800 K + 100 K · 2,1/(2,1 + 8,6) ≈ 820 K.\n- Meine Grenze von 928 K liegt etwa 110 K (≈ 13 %) zu hoch.\n- Ursache: Δ_rH und Δ_rS hängen von der Temperatur ab. Aus der Tabelle folgt Δ_rS ≈ 107 J/(mol·K) statt 80,8 J/(mol·K).\n- Die Grenze ist also nur eine grobe Abschätzung.\n\nEignung als Mindesttemperatur für erste Spuren H₂:\n- Δ_rG⁰ gilt nur für den Standardzustand mit allen Gasen bei 1 bar. In reinem Methan ist anfangs p(H₂) ≈ 0, also Q ≈ 0.\n- Dann ist Δ_rG = Δ_rG⁰ + RT·ln Q stark negativ. Spuren von H₂ sind thermodynamisch auch unterhalb der Grenze möglich, denn K ist nie null.\n- Die Grenze sagt nur, wo K > 1 ist und die Produkte überwiegen. Sie ist keine Mindesttemperatur für Spuren.\n- Dass bei tiefer Temperatur kaum H₂ entsteht, liegt an der Kinetik. Das zeigt die Spalte „ohne Nickel“ in Material 3.\n\n**Aufgabe 2**\n\nK_c = c²(H₂)/c(CH₄) = 0,12 mol/L. Es sei x der Methanverbrauch in mol/L. Dann ist c(CH₄) = 0,080 − x und c(H₂) = 0,020 + 2x.\n\nGleichung: (0,020 + 2x)²/(0,080 − x) = 0,12\n\nUmformen:\n- 0,0004 + 0,08x + 4x² = 0,0096 − 0,12x\n- 4x² + 0,20x − 0,0092 = 0\n- x = [−0,20 ± √(0,04 + 0,1472)]/8 = (−0,20 ± 0,4327)/8\n- x₁ = +0,0291 mol/L, x₂ = −0,0791 mol/L\n\nAuswahl:\n- x₂ ist nicht möglich. Es hieße, 0,079 mol/L Methan würden gebildet. Dafür bräuchte man 0,158 mol/L H₂, es sind aber nur 0,020 mol/L da. Es käme c(H₂) = 0,020 − 0,158 < 0 heraus.\n- Also gilt x = 0,0291 mol/L.\n\nGleichgewichtskonzentrationen:\n- **c(CH₄) = 0,080 − 0,0291 = 0,051 mol/L**\n- **c(H₂) = 0,020 + 0,0582 = 0,078 mol/L**\n\nKontrolle: 0,0782²/0,0509 = 0,00612/0,0509 = 0,120 mol/L ✓\n\n**Aufgabe 3**\n\nAussage 1:\n- Ohne Nickel ist nach 2 min c(H₂) = 0,1 mmol/L, die mittlere Rate beträgt 0,05 mmol/(L·min).\n- Mit gebrauchtem Nickel sind es 12 mmol/L, also 6 mmol/(L·min).\n- Die Aussage stimmt. Das gebrauchte Nickel wirkt noch katalytisch, wenn auch schwächer als das frische (16 mmol/(L·min)).\n\nAussage 2:\n- Ein Katalysator senkt die Aktivierungsenergie von Hin- und Rückreaktion und beschleunigt beide Richtungen. Er verändert weder ΔG noch K noch die Lage des Gleichgewichts, er verkürzt nur die Zeit bis zur Einstellung.\n- Die Behälter haben gleiche Anfangsmenge, T und V. Mit beiden Nickelproben müsste daher dasselbe Gleichgewicht erreicht werden, bei etwa 60 mmol/L (Wert des frischen Nickels).\n- 24 mmol/L liegt weit darunter. Die Aussage „anderes Gleichgewicht“ ist also falsch.\n- Dass die Werte 24 und 24 übereinstimmen, zeigt nur, dass die Reaktion stehen geblieben ist. Das passt zu einem Nickel, das nicht mehr wirkt. Beim Gleichgewicht müssten beide Richtungen gleich schnell sein. Hier ist es vermutlich eher so, dass die Reaktion kaum noch abläuft.\n- Ohne Nickel steigt der Wert weiter und liegt noch weit unter dem Gleichgewicht.\n\nTeilchenebene:\n- Methan wird an der Nickeloberfläche adsorbiert, die C–H-Bindungen werden an den aktiven Zentren gelockert, und H₂ desorbiert.\n- Die Kohlenstoffschichten auf dem gebrauchten Nickel blockieren einen Teil der aktiven Zentren. Weniger Methanmoleküle finden eine freie Stelle, also ist die Rate niedriger (12 statt 32 mmol/L nach 2 min).\n- Weitere Kohlenstoffabscheidung deckt noch mehr Zentren ab. Das kann erklären, warum der Wert nach 10 min stehen bleibt.\n\n**Aufgabe 4**\n\nPyrolyse: CH₄ → C + 2 H₂. 4,0 kg CH₄ liefern 3,0 kg C und 1,0 kg H₂ (16 = 12 + 4 ✓).\n\nMethanverlust: Es sei p der Verlustanteil der geförderten Masse m. Dann ist m·(1 − p) = 4,0 kg, also m = 4,0/(1 − p). Verlust = p·m = 4,0·p/(1 − p). Als CO₂-Äquivalent zählt das 30-Fache.\n- p = 1 %: Verlust 0,0404 kg, ×30 = 1,21 kg CO₂-Äq.\n- p = 4 %: Verlust 0,1667 kg, ×30 = 5,00 kg CO₂-Äq.\n\nRuß:\n- Heutiges Lager: 0,25 · 3,0 kg = 0,75 kg C verbrennen. n = 750 g / 12 g/mol = 62,5 mol. m(CO₂) = 62,5 mol · 44 g/mol = 2,75 kg.\n- Erweitertes Lager: 0 kg.\n\nBilanz bei heutiger Lagerkapazität (2,0 + 2,75 + Verlust):\n- p = 1 %: **5,96 kg CO₂-Äq.**\n- p = 4 %: **9,75 kg CO₂-Äq.**\n\nBilanz bei erweitertem Lager (2,0 + Verlust):\n- p = 1 %: 3,21 kg CO₂-Äq.\n- p = 4 %: 7,00 kg CO₂-Äq.\n\nGleichziehen mit der Elektrolyse beim erweiterten Lager:\n- 2,0 + 30·L = 5,0, also L = 0,100 kg.\n- 4,0·p/(1 − p) = 0,100 ergibt 4p = 0,1 − 0,1p, also p = 0,1/4,1 = 0,0244.\n- Die **Verlustquote beträgt 2,4 %.**\n\nVergleich der Angebote über die Verlustspanne 1 bis 4 %:\n- Dampfreformierung: fest 9,0 kg CO₂-Äq. (5,5 + 3,5).\n- Elektrolyse: fest 5,0 kg CO₂-Äq.\n- Heutiges Lager: Die Pyrolyse (5,96 bis 9,75) ist **nie besser als die Elektrolyse**. Sie ist nur bei kleinen Verlusten besser als die Dampfreformierung (5,96 < 9,0) und bei 4 % schlechter (9,75 > 9,0).\n- Erweitertes Lager: Die Pyrolyse (3,21 bis 7,00) ist **über die ganze Spanne besser als die Dampfreformierung** (7,0 < 9,0). Gegenüber der Elektrolyse ist sie nur bei p < 2,4 % besser, darüber schlechter.\n\nBeurteilung:\n- Wegen des 30-Fachen bestimmt die unsichere Verlustquote das Ergebnis. Ich gewichte deshalb die ungünstige Grenze (4 %) stärker, weil ein Fehler hier schwerer wiegt und nicht ausgeglichen wird. Die Elektrolyse ist von dieser Unsicherheit unabhängig.\n- Erweitertes Lager: Eine Umstellung von der Dampfreformierung auf Pyrolyse lohnt sich bei jeder Verlustquote in der Spanne. Das gilt also auch im ungünstigsten Fall.\n- Heutiges Lager: Die Umstellung ist nicht robust, weil sie bei hohen Verlusten sogar schlechter ist als die Dampfreformierung.\n- Mein Urteil: Das Werk sollte auf Pyrolyse umstellen, aber nur zusammen mit der Lagererweiterung und mit gemessenen Verlusten. Liegen die Verluste sicher unter 2,4 %, ist die Pyrolyse auch besser als die Elektrolyse. Sind sie nicht sicher bekannt, ist die Elektrolyse mit 5,0 kg die verlässlichere Wahl.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 40 von 40 Punkten: bestanden\n\nNach meiner Bewertung hast du **Abitur B** gemeistert, und das ist gespeichert.\n\n| Kriterium | Gezeigt | Punkte |\n|---|---|---|\n| **1a** Enthalpie und Entropie | +75 kJ/mol und +80,8 J/(mol·K) mit richtigem Ansatz | 3/3 |\n| **1b** Temperaturbereich | Näherung benannt, Gibbs-Helmholtz, oberhalb von etwa 928 K | 4/4 |\n| **1c** Tabellenvergleich | Vorzeichen umgekehrt, Wechsel zwischen 800 und 900 K, Grenze zu hoch, keine Mindesttemperatur für Spuren | 4/4 |\n| **2a** Ansatz | richtiger Quotient mit 0,080 − x und 0,020 + 2x | 3/3 |\n| **2b** Lösung | beide Wurzeln, begründete Wahl, 0,051 und 0,078 mol/L | 5/5 |\n| **3a** Katalysator | Aussage 1 bestätigt, beide Richtungen schneller, Gleichgewichtslage unverändert | 4/4 |\n| **3b** Teilchenebene | blockierte aktive Zentren, Aussage 2 begründet zurückgewiesen | 3/3 |\n| **4a** Klimabilanz heute | 2,75 kg CO₂ aus Ruß, Verluste auf die Förderung bezogen, 5,96 und 9,75 kg | 5/5 |\n| **4b** Gleichstand | Verlustquote 2,4 % | 3/3 |\n| **4c** Vergleich | alle Angebote für beide Lagergrößen | 4/4 |\n| **4d** Urteil | ungünstigsten Fall stärker gewichtet, bedingte Entscheidung | 2/2 |\n\n**Zwei Hinweise, ohne Punktabzug**\n- **Aufgabe 1:** „Darunter ist er endotherm“ ist schief. Der Zerfall ist mit deinen Werten bei jeder Temperatur endotherm, unterhalb der Grenze ist er nur nicht begünstigt. Dass die niedrigen Werte „ohne Nickel“ deine kinetische Erklärung zeigen, lässt sich auch nicht sicher sagen, denn Material 3 nennt keine Temperatur.\n- **Aufgabe 4:** Dein Schlussurteil kannst du schärfer fassen. „Gemessene Verluste“ reichen nicht: Sie müssen **unter 2,4 %** liegen, damit die Pyrolyse auch die Elektrolyse schlägt. Nenne das Urteil am besten getrennt:\n  - **Heutiges Lager:** Elektrolyse.\n  - **Erweitertes Lager:** Elektrolyse, außer Verluste unter 2,4 % sind verlässlich nachgewiesen.\n\n**Zur Musterlösung:** Die Zahlen stimmen mit deinen überein. Beim Urteil entscheidet sie sich klar für die Elektrolyse, solange nicht beides erfüllt ist: erweitertes Lager und nachgewiesen niedrige Verluste. Sie zeigt außerdem, dass die 298-K-Näherung bei 900 K sogar die falsche Reaktionsrichtung vorhersagt. Dieses Argument macht deine Kritik an der Grenze noch anschaulicher.\n\nAls Nächstes sind **62 Karteikarten** fällig. Ich würde sie zuerst üben, danach kann zum Beispiel **Abitur C: Weniger Ammoniak aus dem Stall** folgen.\n\n**Ist es okay, so weiterzumachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+      "expectedStateVersion": 31,
+      "earnedPoints": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f61cacb4-16e7-5c48-95ac-7d504e8544e1",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 62,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 26.6,
+    "learner": 49
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**62 Karteikarten** dieser Einheit sind fällig. Übe sie jetzt in der Kartenansicht und melde dich hier, wenn du zurück bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-sekii-lk",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abitur C: Weniger Ammoniak aus dem Stall\n\nDie 56 noch fälligen Karteikarten kannst du später machen. Es gelten wieder dieselben Regeln: Bearbeite alle Teile selbstständig und **gib sie einmal vollständig ab**. Maximal gibt es **40 Punkte**. Wenn du erst eine Pause möchtest, sag einfach Bescheid.\n\n---\n\n**Abiturarbeit Chemie, Leistungskurs, Aufgabe C.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 300 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 90 Minuten. Sie hat 40 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und ein Periodensystem. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nEntweicht Ammoniak aus Gülle, geht dem Hof Stickstoff für die Düngung verloren. Der Stickstoff kann Wälder und Gewässer belasten. In Dänemark säuern manche Betriebe die Gülle mit Schwefelsäure an. Ein fiktiver Hof lässt prüfen, wie viel Säure die Gülle bindet und ob es sich eher lohnt, Nährstoffe als festes Salz zu gewinnen.\n\nFür alle Rechnungen gelten 25 °C und vereinfachte Gleichgewichte mit Konzentrationen.\n\n### Material 1: Stickstoff in der Flüssigkeit\n\nVon den beiden gelösten Formen NH₃ und NH₄⁺ kann nur Ammoniak in die Gasphase übergehen. Für das Ammonium-Ion gilt pK_S = 9,25. Der Hof strebt für Ammoniak einen Stoffmengenanteil von höchstens 0,050 % an der Summe beider Formen an. Das Modell erlaubt nur pH-Werte in Schritten von 0,1.\n\n**1** Erklären Sie mit einer Gleichung für das Protolysegleichgewicht, wie sich das Ansäuern bei gleicher Gesamtkonzentration beider Formen und sonst gleichen Bedingungen auf die Abgabe von Ammoniak auswirkt (Material 1). Berechnen Sie den höchsten im Modell zulässigen pH-Wert. **(8 Punkte)**\n\n### Material 2: Säurebedarf einer Modellprobe\n\nEine Modellrechnung für den Hof schließt den Gasaustausch zunächst aus. Sie fasst gelöstes Kohlenstoffdioxid und Kohlensäure als Säure des Paares mit Hydrogencarbonat zusammen. Für dieses Paar gilt pK_S = 6,50. Carbonat und freie Oxonium- und Hydroxid-Ionen bleiben in der Stoffmengenbilanz unberücksichtigt.\n\n| Größe | Beispieldaten |\n|---|---|\n| pH-Wert zu Beginn | 7,50 |\n| Zielwert | 5,50 |\n| Summe aus Hydrogencarbonat, gelöstem Kohlenstoffdioxid und Kohlensäure | 110 mmol |\n| Protonenaufnahme aller übrigen Puffer bis zum Zielwert zusammen | 7,7 mmol |\n\nIm Modell gibt jedes Schwefelsäure-Molekül beide Protonen ab.\n\n**2** Stellen Sie die Gesamtgleichung für die Reaktion von Hydrogencarbonat mit Oxonium-Ionen zu Kohlenstoffdioxid und Wasser auf. Berechnen Sie aus Material 2 die Stoffmengen an Hydrogencarbonat zu Beginn und beim Zielwert und daraus den gesamten Schwefelsäurebedarf der Modellprobe. **(9 Punkte)**\n\nIn der Besprechung auf dem Hof fällt folgende Aussage:\n„Wenn Kohlenstoffdioxid entweicht, entsteht aus Hydrogencarbonat weiteres Kohlenstoffdioxid. Deshalb sinkt der pH-Wert nach Ende der Säurezugabe noch weiter.“\n\n**3** Prüfen Sie die Aussage anhand von Material 2 mit je einer Begründung für den richtigen Teil und für Ihre Korrektur. Leiten Sie aus der Stoffmengenbilanz des Puffers ab, wie sich der Säurebedarf gegenüber der geschlossenen Probe ändert, wenn der Zielwert nach dem Gasverlust erreicht werden soll. Betrachten Sie nur den Verlust von Kohlenstoffdioxid bei sonst gleichen Bedingungen. **(7 Punkte)**\n\n### Material 3: Kristalle aus der Flüssigkeit\n\nEine Alternative ist die Abtrennung von Struvit als festem Dünger. Für das Lösen gilt\n\n**MgNH₄PO₄·6 H₂O(s) ⇌ Mg²⁺(aq) + NH₄⁺(aq) + PO₄³⁻(aq) + 6 H₂O(l)**\n\nIm Modell gilt K_L = 2,5·10⁻¹³ mol³/L³. Die Tabelle zeigt freie Ionenkonzentrationen in zwei Varianten derselben Flüssigkeit vor einer möglichen Fällung (Beispieldaten). Die Gesamtmenge an gelöstem Phosphat in allen Protonierungsstufen ist gleich. Die Volumina stimmen überein.\n\n| Ion | Bei pH 5,5 in mol/L | Bei pH 8,0 in mol/L |\n|---|---|---|\n| Mg²⁺ | 1,0·10⁻³ | 1,0·10⁻³ |\n| NH₄⁺ | 0,100 | 0,095 |\n| PO₄³⁻ | 2,8·10⁻¹² | 3,9·10⁻⁸ |\n\n**4** Prüfen Sie rechnerisch für beide Varianten in Material 3, ob Struvit ausfallen kann. Erklären Sie mit dem Gleichgewicht zwischen Hydrogenphosphat und Phosphat, wie sich der pH-Wert auf die Konzentration freier Phosphat-Ionen auswirkt und welche der beiden gegenläufigen Konzentrationsänderungen das Ionenprodukt stärker beeinflusst. **(9 Punkte)**\n\n### Material 4: Bilanz bis zum Ende der Lagerung\n\nDas Labor vergleicht gleich große Portionen derselben Gülle über dieselbe Zeit. Die Bilanz berücksichtigt nur Stickstoff, der anfangs als Ammoniak oder Ammonium vorliegt. Im Modell geht dieser Stickstoff nur als Ammoniak verloren. Der Hof nutzt die Flüssigkeit am ersten Standort als Dünger. Für einen zweiten Standort fehlt ihm vor allem Phosphor in transportfähiger fester Form.\n\n| Beispieldaten | Ohne Behandlung | Ansäuern | Struvit abtrennen |\n|---|---|---|---|\n| Stickstoffverlust als Ammoniak | 18 % | 3 % | 15 % |\n| Anteil des anfänglichen Phosphors in abgetrennten Kristallen | 0 % | 0 % | 70 % |\n| Kosten je Portion in Euro | 0 | 8 | 12 |\n\nBeim Ansäuern gelangt mit der Gülle zusätzliches Sulfat auf die Felder. Am ersten Standort ist der Schwefelbedarf der Pflanzen bereits gedeckt.\n\n**5** Prüfen Sie anhand aller drei Varianten in Material 4 die Behauptung, die hohe Phosphorausbeute bei der Struvitgewinnung belege einen ebenso guten Stickstofferhalt wie beim Ansäuern. Empfehlen Sie dem Hof eines der beiden Verfahren und begründen Sie, wie Sie Stickstofferhalt, Nährstoffbedarf beider Standorte und Kosten gewichten. **(7 Punkte)**\n\n---\n\nViel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 56,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "79060574-2e05-5a5f-ba88-0b44a478ab9a",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79060574-2e05-5a5f-ba88-0b44a478ab9a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79060574-2e05-5a5f-ba88-0b44a478ab9a",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 26.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Abitur D: Eine neue Kathode für das Chlorwerk“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Abitur D: Eine neue Kathode für das Chlorwerk\n\nAbitur C bleibt offen. Für Abitur D gelten dieselben Regeln wie zuvor: Bearbeite alle Teile selbstständig und **gib sie einmal vollständig ab**. Maximal gibt es **40 Punkte**.\n\n---\n\n**Abiturarbeit Chemie, Leistungskurs, Aufgabe D.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 300 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 90 Minuten. Sie hat 40 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und ein Periodensystem. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nEin Chlorwerk will seine Membranzellen umbauen. Es soll weiter gleich viel Chlor und Natronlauge liefern. Ob das Werk dann weniger Strom einkaufen muss, hängt auch davon ab, wofür es heute den Wasserstoff aus der Elektrolyse nutzt.\n\n### Material 1: Die bisherige Zelle A\n\nAuf der Anodenseite strömt Kochsalzlösung durch die Zelle. Auf der Kathodenseite wird Wasser zugeführt. Dort entstehen Wasserstoff und Natronlauge. Eine Gleichspannungsquelle treibt die Reaktion an.\n\n**1** Stellen Sie für Zelle A die Teilgleichungen der beiden Hauptreaktionen mit Angabe der Pole auf (Material 1). **(4 Punkte)**\n\n### Material 2: Zwei mögliche Gase an der Anode\n\nBei 25 °C und pH 2 konkurrieren Chlorid und Wasser als Elektronendonatoren. Für das Paar O₂/H₂O lautet die Nernst-Gleichung bei Standarddruck des Sauerstoffs im Modell\n\n**E = E⁰ + (0,059 V / 4) · lg(x⁴).**\n\nDabei ist x = 10^(−pH). Die Tabelle enthält vereinfachte Daten für die Anode mit Rutheniumoxid. Für beide Gase ist die Überspannung bei derselben Stromstärke pro Fläche angegeben.\n\n| Gas | Potenzial ohne Hemmung | Überspannung |\n|---|---|---|\n| Chlor | E = +1,36 V | +0,06 V |\n| Sauerstoff | E⁰ = +1,23 V bei pH 0 | +0,36 V |\n\nIn einer fiktiven Besprechung sagt eine Ingenieurin Folgendes:\n„Ohne Hemmung wäre Sauerstoff im Vorteil. Mit unserer Beschichtung ist Chlor im Vorteil. Wenn eine neue Beschichtung beide Überspannungen senkt, bleibt Chlor immer im Vorteil.“\n\n**2** Berechnen Sie mit der Nernst-Gleichung das Sauerstoffpotenzial im Anodenraum (Material 2). Prüfen Sie die ersten beiden Sätze durch einen Vergleich der Potenziale ohne und mit Hemmung. Beurteilen Sie den letzten Satz anhand einer selbst hergeleiteten Bedingung für die beiden Überspannungen oder eines eigenen Zahlenbeispiels. **(11 Punkte)**\n\n### Material 3: Die geplante Zelle B und eine Brennstoffzelle\n\nIn B bleibt die Anode erhalten. Durch die neue poröse Kathode strömt Sauerstoff. Er reagiert dort mit Wasser zu Hydroxid-Ionen. Wasserstoff fällt weg. In einer alkalischen Wasserstoff-Sauerstoff-Brennstoffzelle laufen an der Sauerstoffelektrode dieselben Vorgänge ab.\n\n**3** Leiten Sie aus der Änderung der Oxidationszahl des Sauerstoffs die gemeinsame Teilgleichung an der Sauerstoffelektrode ab (Material 3). Vergleichen Sie für beide Zellen die Polung der Sauerstoffelektrode und die Richtung des elektrischen Energieflusses. **(5 Punkte)**\n\n### Material 4: Daten für die Produktion von 1 t Chlor\n\nDas Werk rechnet mit voller Stromausbeute für Chlor. Es rundet den Strombedarf jeder Zelle erst am Ende auf ganze Kilowattstunden. Die folgenden vereinfachten Werte gelten für den Vergleich der Zellen. Die Potenziale beziehen sich auf dieselbe Bezugselektrode und enthalten keine Überspannungen. Im stromlosen Zustand vernachlässigt das Modell eine mögliche Spannung an der Membran.\n\n| Größe | A | B |\n|---|---|---|\n| Anodenpotenzial für Chlor | +1,36 V | +1,36 V |\n| Kathodenpotenzial bei pH 14 | −0,83 V | +0,40 V |\n| Betriebsspannung | 3,0 V | 2,0 V |\n\nM(Cl₂) = 70,9 g/mol, F = 96 485 C/mol, 1 kWh = 3,6 MJ = 3,6·10⁶ V C.\n\n**4** Berechnen Sie für A und B die theoretischen Mindestspannungen (Material 4). Ermitteln Sie aus der Zahl der übertragenen Elektronen je Chlormolekül die erforderliche Ladung für jede Zelle, ihren Strombedarf im Betrieb in kWh und die prozentuale Einsparung gegenüber A. **(9 Punkte)**\n\n### Material 5: Die Wärme für einen Trockner\n\nJe 1 t Chlor liefert A rund 28,4 kg Wasserstoff mit einem Heizwert von 120 MJ/kg. Das Werk betrachtet zwei Fälle mit folgenden Beispieldaten.\n\n| Fall | Verwendung des Wasserstoffs aus A |\n|---|---|\n| Sommer | Keine Nutzung im Werk, keine Gutschrift |\n| Winter | Der gesamte Wasserstoff beheizt den Trockner. |\n\nVon der Wärme, die sich aus der verbrannten Wasserstoffmasse und dem Heizwert ergibt, erreichen stets 90 % den Trockner. Für ungenutzten Wasserstoff gibt es keine Gutschrift. Nach dem Umbau ersetzt eine elektrische Heizung die fehlende Nutzwärme. Im Modell liefert sie je 1 kWh Strom genau 1 kWh Nutzwärme. Zunächst steht Sauerstoff ohne zusätzlichen Strombezug bereit. Der übrige Strombedarf bleibt gleich.\n\n**5** Beurteilen Sie für Sommer und Winter anhand einer Rechnung mit Material 5, ob sich der Umbau gemessen am Strombezug lohnt (zu ersetzende Nutzwärme und Änderung des Strombezugs jeweils in kWh je Tonne Chlor). Leiten Sie ab, welchen Anteil des Wasserstoffs aus A das Werk verheizen müsste, damit es vor und nach dem Umbau gleich viel Strom bezieht, und wie zusätzlicher Strombedarf für Sauerstoff diese Grenze verschiebt. Falls Ihnen die Einsparung der Zelle aus Teilaufgabe 4 fehlt, rechnen Sie mit 740 kWh je Tonne Chlor weiter. **(11 Punkte)**\n\n---\n\nViel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+      "expectedStateVersion": 39,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 25.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nZelle A (Membranverfahren):\n- Anode (Pluspol, Oxidation): 2 Cl⁻ → Cl₂ + 2 e⁻\n- Kathode (Minuspol, Reduktion): 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻\n- Na⁺-Ionen wandern durch die Membran in den Kathodenraum. Dort entsteht mit den OH⁻-Ionen die Natronlauge.\n\n**Aufgabe 2**\n\nSauerstoffpotenzial bei pH 2:\n- x = 10⁻², also x⁴ = 10⁻⁸ und lg(x⁴) = −8.\n- E = 1,23 V + (0,059 V/4)·(−8) = 1,23 V − 0,118 V = **+1,112 V**.\n\nSatz 1 (ohne Hemmung ist Sauerstoff im Vorteil):\n- Ohne Hemmung braucht Sauerstoff 1,112 V und Chlor 1,36 V.\n- Sauerstoff wird also bei dem niedrigeren Potenzial oxidiert. Der Satz stimmt.\n\nSatz 2 (mit der Beschichtung ist Chlor im Vorteil):\n- Chlor braucht 1,36 V + 0,06 V = 1,42 V.\n- Sauerstoff braucht 1,112 V + 0,36 V = 1,472 V.\n- 1,42 V < 1,472 V, also läuft Chlor zuerst ab. Der Satz stimmt.\n\nSatz 3 (nach Senkung beider Überspannungen bleibt Chlor immer im Vorteil):\n- Chlor ist im Vorteil, wenn 1,36 + η(Cl) < 1,112 + η(O₂) gilt. Das ergibt **η(O₂) − η(Cl) > 0,248 V**.\n- Der Satz gilt also nur, wenn die Differenz der Überspannungen über 0,248 V bleibt. Heute beträgt sie 0,30 V.\n- Gegenbeispiel: Eine Beschichtung senkt η(Cl) auf 0,05 V und η(O₂) auf 0,20 V. Dann braucht Chlor 1,41 V und Sauerstoff 1,312 V. Die Differenz ist nur 0,15 V, und Sauerstoff ist im Vorteil.\n- Der Satz ist falsch, weil „immer“ nicht stimmt. Chlor bleibt nur im Vorteil, wenn die Überspannung von Sauerstoff nicht stärker sinkt als die von Chlor, und zwar um mehr als 0,052 V.\n\n**Aufgabe 3**\n\nOxidationszahl des Sauerstoffs:\n- O₂ hat die Oxidationszahl 0, in OH⁻ ist sie −II.\n- Das sind 2 e⁻ je O-Atom, also 4 e⁻ je O₂.\n- Ladungs- und Stoffausgleich mit Wasser ergeben: **O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻**.\n\nVergleich der beiden Zellen:\n- In beiden Zellen wird an der Sauerstoffelektrode reduziert, sie ist also in beiden die Kathode. Die Elektronen fließen zu ihr hin.\n- Zelle B ist eine Elektrolyse. Die Spannungsquelle erzwingt den Vorgang, die Sauerstoffelektrode ist der Minuspol, und elektrische Energie wird zugeführt.\n- Die Brennstoffzelle ist ein galvanisches Element. Die Sauerstoffelektrode ist der Pluspol, und elektrische Energie wird abgegeben.\n\n**Aufgabe 4**\n\nMindestspannungen (E_Anode − E_Kathode):\n- A: 1,36 V − (−0,83 V) = **2,19 V**\n- B: 1,36 V − 0,40 V = **0,96 V**\n\nLadung (2 Elektronen je Cl₂, bei voller Stromausbeute):\n- n(Cl₂) = 10⁶ g / 70,9 g/mol = 14 104 mol.\n- n(e⁻) = 28 209 mol.\n- Q = 28 209 mol · 96 485 C/mol = 2,7217·10⁹ C.\n- Das gilt für beide Zellen, weil die Ladung gleich ist.\n\nStrombedarf:\n- A: W = 3,0 V · 2,7217·10⁹ C = 8,165·10⁹ J. Das sind 8,165·10⁹ / 3,6·10⁶ = **2268 kWh**.\n- B: W = 2,0 V · 2,7217·10⁹ C = 5,443·10⁹ J. Das sind **1512 kWh**.\n\nEinsparung:\n- 2268 − 1512 = 756 kWh je Tonne Chlor.\n- 756/2268 = **33,3 %**.\n\n**Aufgabe 5**\n\nNutzwärme aus dem Wasserstoff von A:\n- 28,4 kg · 120 MJ/kg = 3408 MJ.\n- 90 % davon sind 3067,2 MJ. Das sind 3067,2 / 3,6 = **852 kWh** je Tonne Chlor.\n\nSommer:\n- Der Wasserstoff wird nicht genutzt, also muss keine Wärme ersetzt werden.\n- Der Strombezug ändert sich um −756 kWh. Der Umbau lohnt sich.\n\nWinter:\n- Zu ersetzen sind 852 kWh Nutzwärme, die die Heizung als 852 kWh Strom bezieht.\n- Änderung: −756 kWh + 852 kWh = **+96 kWh**. Der Strombezug steigt, und der Umbau lohnt sich nicht.\n\nGrenzanteil f des verheizten Wasserstoffs:\n- Gleicher Strombezug vor und nach dem Umbau heißt f · 852 kWh = 756 kWh.\n- f = 756/852 = **0,887, also etwa 89 %**.\n- Wird weniger als 89 % des Wasserstoffs verheizt, lohnt sich der Umbau.\n\nZusätzlicher Strombedarf E_O für den Sauerstoff:\n- Die Bedingung lautet f · 852 = 756 − E_O, also f = (756 − E_O)/852.\n- Die Grenze sinkt um E_O/852 je kWh. Der Umbau lohnt sich dann nur noch bei einem kleineren verheizten Anteil.\n- Ab E_O ≥ 756 kWh lohnt er sich gar nicht mehr, auch im Sommer nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 40 von 40 Punkten: bestanden\n\nNach meiner Bewertung hast du **Abitur D** gemeistert, und das ist gespeichert.\n\n| Kriterium | Gezeigt | Punkte |\n|---|---|---|\n| **1** Zelle A | beide Teilgleichungen mit richtigen Polen | 4/4 |\n| **2a** Sauerstoffpotenzial | 1,112 V, Satz 1 bestätigt | 4/4 |\n| **2b** mit Überspannung | 1,42 V und 1,472 V, Satz 2 bestätigt | 4/4 |\n| **2c** Satz 3 | Bedingung Δη > 0,248 V, Gegenbeispiel, Aussage verworfen | 3/3 |\n| **3a** Teilgleichung | Oxidationszahl 0 → −II, 4 e⁻, alkalisch ausgeglichen | 3/3 |\n| **3b** Vergleich | Polung und Richtung des Energieflusses | 2/2 |\n| **4a** Mindestspannungen | 2,19 V und 0,96 V | 2/2 |\n| **4b** Ladung | 14 104 mol Cl₂, 2 e⁻, 2,722·10⁹ C | 3/3 |\n| **4c** Strombedarf | 2268 und 1512 kWh, 33,3 % Einsparung | 4/4 |\n| **5a** Nutzwärme | 852 kWh | 2/2 |\n| **5b** Sommer und Winter | −756 kWh bzw. +96 kWh mit Urteil | 5/5 |\n| **5c** Grenzanteil | etwa 88,7 %, Verschiebung nach unten | 4/4 |\n\n**Zwei Formulierungen, die du sauberer fassen kannst (ohne Punktabzug)**\n- **Satz 3:** Dein Schlusssatz ist schwer zu lesen. Klarer: „Die Überspannung für Sauerstoff darf höchstens um 0,052 V stärker sinken als die für Chlor.“\n- **Teil 5:** „Die Grenze sinkt um E_O/852 je kWh“ sollte heißen: „Die Grenze sinkt um E_O/852“, mit E_O in kWh.\n\n**Zur Musterlösung:** Sie kommt auf dieselben Werte und Urteile. Zum Mitnehmen: Die Zelle allein spart immer ein Drittel Strom. Für das Werk zählt aber die Gesamtbilanz, und die kippt, wenn der Wasserstoff heute fast vollständig als Wärmequelle dient.\n\nAls Nächstes sind **56 Karteikarten** fällig. Ich würde sie zuerst üben, danach kann das noch offene **Abitur C: Weniger Ammoniak aus dem Stall** folgen.\n\n**Ist es okay, so weiterzumachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+      "expectedStateVersion": 40,
+      "earnedPoints": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "90637fb1-0028-55ca-a997-ea26bea7598e",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 56,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "passed": 3
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 27.5
+   }
+  }
+ ]
+}

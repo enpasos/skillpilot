@@ -78,7 +78,9 @@ goal left to start, the Claude context tells the coach to offer the next area in
 further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions). On 26 December 2026
 ten more followed for requirements of the KMK standards the course did not teach yet. All 273 have M9. Every requirement
 of the standards of 2020 and 2024 names its goals in
-`scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. A Land requires such a goal
+`scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. Each of the three
+courses ends with a complete paper (`papers` in the course file), checked as a whole for every permitted selection, and the
+transitions between its grades or half-years are played in chat. A Land requires such a goal
 only where its official row names it. All 6186 official rows of the Länder have been read
 again since then (`*.row-reading-20261225.review.json`). A mapping file with `replacesEarlierMappings: true` replaces the
 earlier entries of exactly the rows it decides. This settles what is compulsory. The Länder a goal applies in still

@@ -1,0 +1,1028 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "167a3ded-c49a-5607-a310-225722bf7f80",
+ "label": "limestone-gypsum-and-fertiliser",
+ "title": "Kalk, Gips und Dünger",
+ "taskId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+ "contentSha256": "sha256:4db86c723664341ebcab02815b36922901d2d72113a385c153ee7cf6d671ed35",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4c13c4555ccd9c43a5bed3a80cd2dcf98c4e1ec0",
+  "backendBuild": "4c13c4555ccd9c43a5bed3a80cd2dcf98c4e1ec0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bd3f82bd74040cfa08150b0a8efb317da9229e1ba824afcf3ebcbe7da7eb0560"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4677cc6c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "limestone-gypsum-and-fertiliser"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4677cc6c/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:ae257771ec55d3b85a833ad4041d625bb70ba643e1be9ae2e1af22d1cc803ef1",
+   "sha256": "sha256:31cf4a31869f92310b7a9bc7d6b6164bf0212a9f863f03a96281ebf3d774d667",
+   "bytes": 37298,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:99c57099d103a7cb181e0403dc2719ab490a9213e144eb019d3dd6ba1b68aad3",
+    "rubricRevision": "sha256:9c51f62129ab1b420b411581bc4c9359ac772d3646148efe62615e02d38887bf",
+    "fingerprint": "sha256:b1e27e2a23eb611f87d890f0a53062ed2e16652dce34ca316b66fcc7bce73670",
+    "passedAt": "2026-12-26T20:57:36.721719Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:99c57099d103a7cb181e0403dc2719ab490a9213e144eb019d3dd6ba1b68aad3",
+    "rubricRevision": "sha256:9c51f62129ab1b420b411581bc4c9359ac772d3646148efe62615e02d38887bf",
+    "fingerprint": "sha256:b1e27e2a23eb611f87d890f0a53062ed2e16652dce34ca316b66fcc7bce73670",
+    "passedAt": "2026-12-26T20:57:36.721719Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+   "toTitle": "Kalkkreislauf chemisch beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T20:51:00.080Z",
+   "endedAt": "2026-12-26T20:51:55.341Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:56:26.126Z",
+   "endedAt": "2026-12-26T20:58:12.627Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b5086548-169e-5d63-a14a-dabf631fa013": "Halogenide, Sulfate, Nitrate und Carbonate einordnen",
+  "1f5ee84f-245a-5a1e-a260-f960f26523e9": "Düngemittel chemisch einordnen",
+  "f65edb4c-8270-5424-8af1-259b0a39654f": "Die Beete am Bach",
+  "d726e00e-1f87-5ba5-8c79-76ad4022365e": "Kalkkreislauf chemisch beschreiben",
+  "414489cb-453e-5de4-ab0f-0fc01175e522": "Gipsbildung bei Rauchgaswäsche deuten"
+ },
+ "cost": {
+  "coachUsd": 0.527,
+  "learnerUsd": 0.0796,
+  "totalUsd": 0.6066
+ },
+ "startedAt": "2026-12-26T20:51:00.080Z",
+ "finishedAt": "2026-12-26T20:58:12.627Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogenide, Sulfate, Nitrate und Carbonate einordnen\n\nWas haben Tafelkreide, ein Gipsverband und Blumendünger gemeinsam? Alle drei können Salze enthalten. Heute lernst du, solche Salze in **Salzklassen** zu sortieren. Dass du Salzformeln aus Ionenladungen ableiten kannst, hilft dir dabei.\n\nProbier erst einmal deine eigene Idee aus:\n\n- Kalk: $\\mathrm{CaCO_3}$\n- Gips: $\\mathrm{CaSO_4}$\n- ein Düngersalz: $\\mathrm{KNO_3}$\n\nKalk und Gips enthalten beide Calcium. **Gehören sie deshalb in dieselbe Salzklasse? Woran würdest du das festmachen?**\n\nDu darfst gern raten. Wenn dir das Thema neu ist, sag „Erklär es mir“, dann gehen wir es zuerst gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b5086548-169e-5d63-a14a-dabf631fa013"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass sie in dieselbe Klasse gehören. Calcium ist zwar in beiden, aber ich würde es am negativen Ion festmachen: bei Kalk ist das Carbonat (CO₃²⁻), bei Gips das Sulfat (SO₄²⁻).",
+   "coach": [
+    "Genau richtig. Die Salzklasse richtet sich nach dem **Anion**, also dem negativen Ion. Kalk ist deshalb ein Carbonat und Gips ein Sulfat, auch wenn beide Calcium-Ionen enthalten.\n\nJetzt bist du mit allen vier Klassen dran:\n\n**Fünf Karten für vier Fächer**\n\nDu sortierst Karten mit den Formeln $\\mathrm{NaBr}$, $\\mathrm{K_2SO_4}$, $\\mathrm{Na_2CO_3}$, $\\mathrm{NaNO_3}$ und $\\mathrm{KF}$. Es gibt je ein Fach für Halogenide, Sulfate, Carbonate und Nitrate.\n\n1. Wie verteilst du die Karten? Schreib das Anion mit seiner Ladung dazu.\n2. Warum gehören zwei Karten zusammen, obwohl sie kein einziges Elementsymbol gemeinsam haben?\n3. Eine weitere Karte zeigt Natriumsulfid $\\mathrm{Na_2S}$. Darf sie zu $\\mathrm{NaBr}$? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Verteilung:**\n- NaBr → Halogenide, Anion Br⁻\n- KF → Halogenide, Anion F⁻\n- K₂SO₄ → Sulfate, Anion SO₄²⁻\n- Na₂CO₃ → Carbonate, Anion CO₃²⁻\n- NaNO₃ → Nitrate, Anion NO₃⁻\n\nDas Fach der Halogenide bekommt also zwei Karten, die anderen drei je eine.\n\n2. **Zwei Karten zusammen:** NaBr und KF gehören zusammen, weil beide ein Halogenid-Ion als Anion haben (Br⁻ und F⁻). Brom und Fluor stehen in der 7. Hauptgruppe und bilden einfach negativ geladene Ionen. Das Kation (Na⁺ bzw. K⁺) spielt für die Klasse keine Rolle, deshalb haben die Formeln kein gemeinsames Symbol.\n\n3. **Na₂S:** Nein, das gehört nicht zu NaBr. Das Anion ist S²⁻ (Sulfid), kein Halogenid, denn Schwefel steht in der 6. Hauptgruppe und nicht in der 7. Es passt auch in keins der vier Fächer. Sulfid ist nicht dasselbe wie Sulfat (SO₄²⁻), weil dort Sauerstoff mit im Anion steckt.",
+   "coach": [
+    "Stark gelöst, alle drei Teile stimmen:\n\n- **Zuordnung:** Du hast alle fünf Karten anhand des Anions richtig einsortiert, mit korrekten Ladungen.\n- **NaBr und KF:** Brom und Fluor sind beide Halogene (7. Hauptgruppe) und bilden einfach negativ geladene Ionen. Das Kation entscheidet nicht über die Klasse.\n- **Na₂S:** Sulfid (S²⁻) ist kein Halogenid, weil Schwefel nicht zu den Halogenen gehört. Gut auch, dass du es von Sulfat (SO₄²⁻) unterschieden hast. Die Endung „-id“ allein macht also noch kein Halogenid.\n\nDamit ist **„Halogenide, Sulfate, Nitrate und Carbonate einordnen“** gemeistert und gespeichert. ✅\n\nAls Nächstes käme **„Düngemittel chemisch einordnen“**: Welche Nährstoffe liefern Düngersalze wie dein Kaliumnitrat, und wann schadet zu viel davon?\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu den Salzklassen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1f5ee84f-245a-5a1e-a260-f960f26523e9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Düngemittel chemisch einordnen\n\nDeine Sonnenblumen wachsen schlecht. Auf der Düngerpackung steht, dass Stickstoff beim Wachsen hilft. Hier kannst du direkt an die Salzklassen anknüpfen, denn Mineraldünger enthält oft Salze.\n\nSag erst einmal, was du schon vermutest:\n\n1. Du gibst Kaliumnitrat $\\mathrm{KNO_3}$ ins Beet, und es löst sich im Bodenwasser. **Welche Ionen können die Wurzeln dann aufnehmen, und welcher Nährstoff steckt jeweils darin?**\n2. **Was könnte passieren, wenn du mehr düngst, als die Pflanzen brauchen?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weiterlernen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu. Bis bald und noch schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Düngemittel chemisch einordnen\n\nDeine Sonnenblumen wachsen schlecht. Auf der Düngerpackung steht, dass Stickstoff beim Wachsen hilft. Hilft dann mehr Dünger auch immer mehr?\n\nMineraldünger enthält oft **Salze**. Löst sich zum Beispiel Kaliumnitrat im Bodenwasser, entstehen zwei Ionen, die die Wurzeln aufnehmen können:\n\n$$\\mathrm{KNO_3 \\rightarrow K^+ + NO_3^-}$$\n\nDas Kalium-Ion liefert Kalium, das Nitrat-Ion liefert Stickstoff. Eine Pflanze braucht davon aber nur eine begrenzte Menge. Was übrig bleibt, verschwindet nicht einfach.\n\n**Was meinst du: Was könnte mit dem überschüssigen Nitrat passieren, wenn es danach kräftig regnet?** Eine Vermutung reicht.\n\nWenn dir das neu ist, erkläre ich es dir erst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der Regen das Nitrat aus dem Boden auswäscht, weil es sich gut in Wasser löst. Dann könnte es ins Grundwasser oder in Bäche und Seen gelangen.",
+   "coach": [
+    "**Ja, deine Vermutung stimmt, und du hast sie gut begründet.** Dazu kommt: Nitrat bleibt kaum an den Bodenteilchen haften. Deshalb nimmt sickerndes Wasser es leicht mit.\n\nNicht jeder Nährstoff verhält sich so. Probier das an einem neuen Fall aus:\n\n**Ein Hang über dem Teich**\n\nAm Hang wachsen Erdbeeren. Ihnen fehlt Phosphor. Ein Dünger enthält das Salz $\\mathrm{KH_2PO_4}$.\n\n1. Welche beiden Ionen liefert es beim Lösen, und welches davon liefert Phosphor?\n2. Rechne mit diesen Beispieldaten: Den Pflanzen fehlen $12\\,\\mathrm{g}$ Phosphor. Eine Portion Dünger liefert $6\\,\\mathrm{g}$ Phosphor. Wie viele Portionen passen zum Bedarf? Wie viel Phosphor bliebe bei vier Portionen übrig, wenn die Pflanzen so viel aufnehmen, wie sie brauchen?\n3. Beim nächsten Gewitter hält ein Grasstreifen am Fuß des Hangs viel Erde zurück. Erkläre, warum das dem Teich hilft und warum es trotzdem sinnvoll ist, nur nach Bedarf zu düngen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. KH₂PO₄ → K⁺ + H₂PO₄⁻. Das Kalium-Ion K⁺ liefert Kalium, das Dihydrogenphosphat-Ion H₂PO₄⁻ liefert den Phosphor.\n\n2. Bedarf: 12 g Phosphor, eine Portion liefert 6 g.\n12 g : 6 g pro Portion = 2 Portionen.\nBei vier Portionen: 4 · 6 g = 24 g Phosphor. Die Pflanzen nehmen 12 g auf, also bleiben 24 g − 12 g = 12 g übrig.\nKontrolle: 12 g aufgenommen + 12 g übrig = 24 g. Das passt.\n\n3. Bei Gewitter spült Regenwasser Erde und Dünger den Hang hinunter. Phosphat haftet gut an den Bodenteilchen, anders als Nitrat. Wenn der Grasstreifen die Erde zurückhält, bleibt auch das daran gebundene Phosphat dort und gelangt nicht in den Teich. Im Teich würde zu viel Phosphor Algen stark wachsen lassen, und das Wasser könnte kippen.\nTrotzdem sollte man nur nach Bedarf düngen: Überschüssiger Dünger (wie die 12 g im Beispiel) wird von den Pflanzen nicht gebraucht und kann trotzdem ausgewaschen oder abgeschwemmt werden. Der Grasstreifen hält wohl nicht alles zurück, und gelöste Stoffe können durchrutschen. Außerdem spart man Geld und schont die Umwelt.",
+   "coach": [
+    "**Das ist vollständig und richtig.**\n\n- **Ionen:** Du hast $\\mathrm{K^+}$ und $\\mathrm{H_2PO_4^-}$ genannt und erkannt, dass das zweite den Phosphor liefert.\n- **Rechnung:** 2 Portionen decken den Bedarf, bei 4 Portionen bleiben 12 g Phosphor übrig.\n- **Transport und Risiko:** Du hast erklärt, warum der Grasstreifen mit der Erde auch das Phosphat zurückhält und warum er das Düngen nach Bedarf trotzdem nicht ersetzt.\n\nDamit ist **„Düngemittel chemisch einordnen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes wäre die Abschlussaufgabe **„Die Beete am Bach“** dran. Darin geht es um Salze, Stickstoffquellen und darum, wie der Düngezeitpunkt das Risiko für einen Bach verändert. Du bearbeitest sie allein und ohne Hilfen, wie eine kurze Klassenarbeit.\n\n**Sollen wir damit weitermachen, oder hast du erst noch Fragen zum Düngen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f5ee84f-245a-5a1e-a260-f960f26523e9",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f65edb4c-8270-5424-8af1-259b0a39654f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Beete am Bach\n\nDas ist eine Abschlussaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib am Ende alles **in einer Nachricht** ab.\n\n---\n\nEine Gärtnerei prüft vier Salze für ihre Beete. In der Kartei stehen $\\mathrm{MgCl_2}$, $\\mathrm{MgCO_3}$, $\\mathrm{(NH_4)_2SO_4}$ und X. Bei X kommen auf ein Magnesium-Ion zwei gleiche Anionen. Jedes besteht aus einem Stickstoffatom und drei Sauerstoffatomen.\n\n**A · Die Kartei.** Zu welchen vier Salzklassen gehören die Einträge? Begründe jeweils mit dem Anion samt Ladung und leite die Formel von X aus den Ladungen ab.\n\nIn einem Beet fehlt Stickstoff. Welche beiden Salze liefern ihn? Welches stickstoffhaltige Ion liefert jedes dieser Salze beim Lösen direkt für die Wurzel? Gib jeweils das Vorzeichen der Ladung an.\n\nDie Tabelle zeigt Beispieldaten für das ganze Beet. „Bedarf“ gibt an, wie viel Stickstoff die Pflanzen in jedem Zeitraum aus dem Dünger brauchen. Die Pläne zeigen, wie viel Stickstoff die Gärtnerei jeweils als Nitrat gibt.\n\n| Zeitraum | Bedarf | Plan Rot | Plan Blau |\n| --- | --- | --- | --- |\n| bis zur Regenwoche | $36\\,\\mathrm{g}$ | $90\\,\\mathrm{g}$ | $36\\,\\mathrm{g}$ |\n| nach der Regenwoche | $54\\,\\mathrm{g}$ | nichts | $54\\,\\mathrm{g}$ |\n\nVor dem Regen nehmen die Pflanzen genau so viel auf, wie sie brauchen. In der Regenwoche fließt die Hälfte des übrigen Nitrats mit dem Wasser durch ein Rohr im Boden in den Bach. Sonst geht nichts verloren.\n\nWelcher Plan deckt den Bedarf in beiden Zeiträumen und schont den Bach? Belege dein Urteil für beide Pläne mit der Masse an Stickstoff, die in den Bach gelangt, und der Masse, die den Pflanzen danach fehlt.\n\n**B · Ein anderer Vorschlag.** Nach der Ernte bleibt das Beet bis zum Frühjahr unbepflanzt. Die Gärtnerei könnte jetzt Grasschnitt darauf verteilen. In einer erfundenen Nachricht steht: „Bis beim Abbau von Gras Nitrat entsteht, dauert es eine Weile. Wenn wir im Herbst viel davon verteilen, kann vor dem Pflanzen im Frühjahr kein Nitrat aus dem Gras ins Rohr gelangen.“\n\nWas stimmt daran? Widerlege den falschen Teil mit einem möglichen Ablauf bei mildem, regnerischem Wetter im Herbst. Spielt die Herkunft des Nitrats für die Wurzel eine Rolle?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Beete am Bach**\n\n**A · Die Kartei**\n\nSalzklassen, jeweils mit dem Anion:\n- MgCl₂: Chlorid. Das Anion ist Cl⁻.\n- MgCO₃: Carbonat. Das Anion ist CO₃²⁻.\n- (NH₄)₂SO₄: Sulfat. Das Anion ist SO₄²⁻. Das Kation ist NH₄⁺.\n- X: Nitrat. Das Anion ist NO₃⁻, denn es besteht aus 1 N und 3 O.\n\nFormel von X: Mg-Ionen sind 2+ geladen (Mg²⁺), Nitrat ist 1−. Damit die Ladungen ausgleichen, brauche ich 2 NO₃⁻ auf 1 Mg²⁺: 2 · (1−) + 2+ = 0. Die Formel ist **Mg(NO₃)₂**. Das passt zu den „zwei gleichen Anionen“ in der Aufgabe.\n\nStickstoff liefern zwei Salze:\n- (NH₄)₂SO₄ liefert das **Ammonium-Ion NH₄⁺**. Die Ladung ist positiv.\n- Mg(NO₃)₂ liefert das **Nitrat-Ion NO₃⁻**. Die Ladung ist negativ.\n\nRechnung zu den Plänen:\n\n*Plan Rot:*\n- Vor dem Regen: 90 g gegeben, 36 g aufgenommen, also 90 − 36 = 54 g übrig.\n- Regenwoche: Die Hälfte davon geht in den Bach, 54 : 2 = **27 g in den Bach**. Im Boden bleiben 27 g.\n- Danach: Bedarf 54 g, nichts gegeben, nur 27 g vorhanden. Es fehlen 54 − 27 = **27 g**.\n- Kontrolle: 27 g im Bach + 27 g im Boden = 54 g übrig. Das passt.\n\n*Plan Blau:*\n- Vor dem Regen: 36 g gegeben, 36 g aufgenommen, also 36 − 36 = 0 g übrig.\n- Regenwoche: Es gibt nichts Übriges, also gelangen **0 g in den Bach**.\n- Danach: 54 g gegeben, 54 g gebraucht. Es fehlen **0 g**.\n\n**Urteil:** **Plan Blau** deckt den Bedarf in beiden Zeiträumen und schont den Bach. Plan Rot belastet den Bach mit 27 g Stickstoff und lässt den Pflanzen danach 27 g fehlen. Er düngt zu früh und zu viel, und das Nitrat wird ausgewaschen, bevor die Pflanzen es brauchen.\n\n**B · Ein anderer Vorschlag**\n\n**Was stimmt:** Aus Gras entsteht Nitrat erst beim Abbau, und das dauert eine Weile. Mikroorganismen im Boden bauen den organisch gebundenen Stickstoff ab. Dabei entsteht zuerst Ammonium (NH₄⁺) und daraus Nitrat (NO₃⁻).\n\n**Was falsch ist:** Dass im Herbst kein Nitrat ins Rohr gelangen kann. Ein möglicher Ablauf bei mildem, regnerischem Wetter:\n1. Das Beet ist unbepflanzt, also nimmt keine Pflanze Nitrat auf.\n2. Bei mildem Wetter sind die Mikroorganismen aktiv und bauen den Grasschnitt schon im Herbst oder Winter ab. Es entsteht Nitrat.\n3. Nitrat löst sich gut in Wasser und haftet kaum an den Bodenteilchen.\n4. Der Regen sickert durch den Boden, nimmt das Nitrat mit und spült es ins Rohr und weiter in den Bach.\n5. Bis zum Frühjahr ist viel Stickstoff weg, und dem Bach schadet er trotzdem. „Eine Weile“ heißt also nicht, dass es bis zum Frühjahr dauert.\n\n**Herkunft des Nitrats:** Für die Wurzel spielt sie keine Rolle. Das Nitrat-Ion NO₃⁻ ist immer dasselbe, egal ob es aus Mg(NO₃)₂ oder aus abgebautem Gras stammt. Die Wurzel nimmt es auf. Wird es nicht aufgenommen, kann es genauso ausgewaschen werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Starke Arbeit!** „Die Beete am Bach“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Kriterium | Was du gezeigt hast | Punkte |\n| --- | --- | --- |\n| **A1 · Salzklassen** | Alle vier über die Anionen samt Ladung eingeordnet und $\\mathrm{Mg(NO_3)_2}$ aus dem Ladungsausgleich hergeleitet | 3/3 |\n| **A2 · Stickstoffquellen** | $\\mathrm{NH_4^+}$ (positiv) und $\\mathrm{NO_3^-}$ (negativ) den richtigen Salzen zugeordnet | 3/3 |\n| **A3 · Düngepläne** | Plan Blau begründet, mit 27 g im Bach und 27 g Fehlbetrag bei Rot sowie 0 g und 0 g bei Blau | 3/3 |\n| **B · Grasschnitt** | Den richtigen Teil bestätigt, den falschen mit einem schlüssigen Ablauf widerlegt und erkannt, dass es für die Wurzel dasselbe Ion ist | 3/3 |\n\n**Ein Gedanke aus der Musterlösung zu A:** Rot und Blau geben insgesamt gleich viel Stickstoff, nämlich je 90 g. Der Unterschied liegt allein im **Zeitpunkt**: Nur bei Rot liegt während der Regenwoche ein Überschuss im Boden. In deiner Begründung „zu früh und zu viel“ bezieht sich das „zu viel“ also auf die erste Gabe, nicht auf die Gesamtmenge.\n\nDamit sind in deinem aktuellen Lernbereich alle drei Ziele geschafft. Als Nächstes kannst du einen neuen Lernbereich wählen.\n\n**Soll ich dir die möglichen Bereiche zeigen, oder hast du erst noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f65edb4c-8270-5424-8af1-259b0a39654f",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 15.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und den Hinweis zum „zu viel“. Das habe ich jetzt verstanden: Es ging um die erste Gabe, nicht um die Gesamtmenge. Ich habe keine offene Frage zur Aufgabe und möchte heute gern weiterlernen. Bitte zeig mir die möglichen Bereiche.",
+   "coach": [
+    "Das sind die Bereiche, die du wählen kannst:\n\n1. **Salze für Bau und Garten**: der nächstgrößere Bereich rund um das, was du gerade bearbeitet hast\n2. **Klasse 10**: alle Themen der 10. Klasse\n3. **Sekundarstufe I**: die gesamte Mittelstufe\n4. **Chemie**: das ganze Fach\n\nIch empfehle dir **„Salze für Bau und Garten“**. Damit bleibst du beim Thema und kannst an das anknüpfen, was du heute gezeigt hast.\n\n**Welchen Bereich möchtest du?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Salze für Bau und Garten“, so wie du es empfiehlst.",
+   "coach": [
+    "Ich habe „Salze für Bau und Garten“ eingestellt und das erste Ziel dort gestartet. Los geht's.\n\nDein aktives Lernziel: Kalkkreislauf chemisch beschreiben\n\n**Vom Kalkstein zum Mörtel:** An einer alten Mauer werden die Fugen ausgebessert. Der frische Kalkmörtel ist weich und besteht aus Sand, Wasser und gelöschtem Kalk. **Was hält die Sandkörner später so fest zusammen?**\n\nDer Kalk macht dabei eine Reise in drei Schritten:\n\n1. **Brennen:** Kalkstein, also Calciumcarbonat $\\mathrm{CaCO_3}$, wird im Ofen auf etwa 900 bis 1000 °C erhitzt. Er gibt ein Gas ab, und **Branntkalk** $\\mathrm{CaO}$ bleibt zurück.\n2. **Löschen:** Branntkalk reagiert mit Wasser zu **Löschkalk** $\\mathrm{Ca(OH)_2}$. Dabei wird es sehr heiß und das Gemisch kann ätzend spritzen. Das gehört nur in den Fachraum, mit Lehrkraft und Schutzbrille.\n3. **Abbinden:** Der Löschkalk in der Fuge wird wieder hart.\n\n**Deine erste Idee:** Welches Gas entweicht beim Brennen? Und was könnte der Löschkalk beim Abbinden aus der Luft aufnehmen? Versuch auch gern schon die Reaktionsgleichung für das Brennen.\n\nWenn dir Reaktionsgleichungen noch unsicher sind, sag es. Dann bauen wir die erste gemeinsam auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:d29b1e0b-8293-5269-a53a-92a8152879d2"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d726e00e-1f87-5ba5-8c79-76ad4022365e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "414489cb-453e-5de4-ab0f-0fc01175e522"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 2
+   }
+  }
+ ]
+}
