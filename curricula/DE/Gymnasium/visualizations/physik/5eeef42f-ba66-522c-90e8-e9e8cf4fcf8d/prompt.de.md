@@ -4,7 +4,7 @@
 
 - SkillPilot-ID: `5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d`
 - Titel: Vertrauenswürdigkeit und Relevanz einer Quelle beurteilen
-- Beschreibung: Die lernende Person kann bei verschiedenartigen Quellen zu einem physikalischen Sachverhalt prüfen, wer sie mit welcher Absicht verfasst hat und ob Aussagen und Darstellung fachlich stimmen, und daraus beurteilen, wie weit sie ihnen für ihre Frage trauen kann.
+- Beschreibung: Die lernende Person kann bei verschiedenartigen Quellen zu einem physikalischen Sachverhalt prüfen, wer sie mit welcher Absicht verfasst hat und ob Aussagen und Darstellung fachlich stimmen, und daraus beurteilen, was jede Quelle zur eigenen Frage beiträgt und wie weit ihr dabei zu trauen ist.
 
 ## Generator
 

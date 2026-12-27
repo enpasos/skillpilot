@@ -4,7 +4,7 @@
 
 - SkillPilot-ID: `db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39`
 - Titel: Handlungsoptionen entwickeln und ihre Folgen abschätzen
-- Beschreibung: Die lernende Person kann zu einer Entscheidung mit physikalischem Bezug Kriterien festlegen, daraus mehrere Handlungsoptionen entwickeln und deren kurz- und langfristige, örtliche und weltweite Folgen abschätzen.
+- Beschreibung: Die lernende Person kann zu einer Entscheidung mit physikalischem Bezug Kriterien festlegen, anhand dieser Kriterien mehrere Handlungsoptionen entwickeln und deren kurz- und langfristige, örtliche und weltweite Folgen fachlich begründet abschätzen.
 
 ## Generator
 
@@ -23,4 +23,4 @@ Ergebnis: Eine Tabelle mit Balken vergleicht drei Optionen für ein Handy mit sc
 ## Herkunft
 
 - Werkzeug: Python mit matplotlib und Pillow (dreifache Überabtastung)
-- Bild: `sha256:93d53155ff7b87f57804536a914329c716b986aed7bd6f614e91320ee560bc97`
+- Bild: `sha256:23b16f0a632437a2eac9d42f5fc1055f3dd20236e2fb9deb9e625b359978dc0b`

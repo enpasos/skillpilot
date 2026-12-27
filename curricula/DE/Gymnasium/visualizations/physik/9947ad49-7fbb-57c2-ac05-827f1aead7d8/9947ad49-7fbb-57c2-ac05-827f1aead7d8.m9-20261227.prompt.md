@@ -4,7 +4,7 @@
 
 - SkillPilot-ID: `9947ad49-7fbb-57c2-ac05-827f1aead7d8`
 - Titel: Physikalische Ergebnisse für ein Publikum aufbereiten
-- Beschreibung: Die lernende Person kann aus physikalischen Ergebnissen die Inhalte auswählen, die ein bestimmtes Publikum für seinen Zweck braucht, dafür eine passende Darstellung und ein passendes Medium gestalten und beides begründen.
+- Beschreibung: Die lernende Person kann aus physikalischen Ergebnissen die Inhalte auswählen, die ein bestimmtes Publikum für seinen Zweck braucht, ein passendes Medium wählen, darin eine passende Darstellung gestalten und diese Entscheidungen mit Publikum und Zweck begründen.
 
 ## Generator
 
