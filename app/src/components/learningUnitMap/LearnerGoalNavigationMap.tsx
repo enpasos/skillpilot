@@ -16,6 +16,9 @@ import type { LearningEntryProgress, LearningMapFixture } from './types'
 import { courseClassification } from '../../utils/curriculumCategory'
 import { publicMapNote } from '../../utils/publicLearningMap'
 import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
+import { GoalPathChip } from '../goalPath/GoalPathChip'
+import { MapGoalPath } from '../goalPath/MapGoalPath'
+import { GOAL_PATHS_AVAILABLE } from '../../utils/goalPathSource'
 import { buildUnitAssessmentActions, buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
   placeUnitLearningResources, unitResourcePlacements, unitStudyScopeGoalId } from './unitLearningMaterialActions'
 
@@ -49,6 +52,19 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
   const english = props.language === 'en'
   const baseFixture = useLearnerUnitFixture(props)
   const [hiddenSubjects, setHiddenSubjects] = useState<readonly string[]>([])
+  // The whole path to a goal lies over the map until the learner goes back or chooses another goal outside of it.
+  const [openedPath, setOpenedPath] = useState<{ goalId: string; selectedGoalId: string } | null>(null)
+  const pathGoalId = openedPath?.selectedGoalId === props.selectedGoalId ? openedPath.goalId : null
+  const openPath = useCallback((goalId: string) => setOpenedPath({ goalId, selectedGoalId: props.selectedGoalId }), [props.selectedGoalId])
+  // The way back ends at the button it began with, as soon as the map shows it again.
+  const leavesPath = useRef(false)
+  const closePath = useCallback(() => { leavesPath.current = true; setOpenedPath(null) }, [])
+  // A path leads through whole catalogs, also through goals the shown course leaves out.
+  const catalogGoals = useMemo(() => new Map((props.canonicalGoalSources ?? []).flatMap(({ goals }) => goals.map(goal => [goal.id, goal] as const))),
+    [props.canonicalGoalSources])
+  const activeGoalId = props.activeGoalId
+  const getPathState = useCallback((goalId: string) => getMastery(goalId) >= 1 ? 'own' as const : completionWaivers.has(goalId) ? 'credited' as const
+    : goalId === activeGoalId ? 'active' as const : undefined, [getMastery, completionWaivers, activeGoalId])
   // The map covers Mathematics, Physics, courses that declare all their learning units and subjects whose view places
   // every delivered goal in exactly one unit (derived coverage complete); subjects are filters, not nodes.
   // Route selection can recreate the goal index; the covered subjects are kept as a key so
@@ -229,17 +245,20 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     })}
   </div> : undefined
 
+  const mapNote = props.guest ? publicMapNote(location.search, language) : undefined
   return <div className="learner-native-goal-map" data-testid="native-cockpit-map" data-map-view="units"
     data-selected-goal-id={props.selectedGoalId} data-map-active={props.active}>
-    <LearningUnitMap fixture={fixture} embedded active={props.active} headingMode="context"
+    <div className="learner-goal-map-below" inert={!!pathGoalId}>
+    <LearningUnitMap fixture={fixture} embedded active={props.active && !pathGoalId} headingMode="context"
       rootLabel={props.guest ? english ? 'Learning goals' : 'Lernziele' : english ? 'My learning goals' : 'Meine Lernziele'}
       // Looking around without signing in shows only courses whose map is finished; the visitor learns why there are few.
-      rootNote={props.guest ? publicMapNote(location.search, english ? 'en' : 'de') : undefined}
+      rootNote={mapNote}
       language={props.language} learnerProgress={props.guest ? undefined : progress} activeGoalId={props.activeGoalId}
       getFocusRegion={getFocusRegion}
       initialScopeId={props.guest ? fixture.rootId : undefined}
       command={command} assessmentContext={props.assessmentContext}
-      toolbar={toolbar} locationBarContainer={props.locationBarContainer}
+      toolbar={toolbar} locationBarContainer={pathGoalId && props.locationBarContainer ? null : props.locationBarContainer}
+      renderGoalAction={GOAL_PATHS_AVAILABLE ? goalId => <GoalPathChip goalId={goalId} goals={catalogGoals} language={language} onOpen={openPath} focusRef={leavesPath} /> : undefined}
       getGoalAction={getGoalAction} materialScopes={materialScopes}
       onEntrySelect={(goalId) => {
         const goal = goalIndexAll.get(goalId)
@@ -247,5 +266,10 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
       }}
       onGoalOpen={props.onOpenGoal}
       onReturnToTree={props.onReturnToTree} onEscape={props.onEscape} />
+    </div>
+    {pathGoalId && <MapGoalPath goalId={pathGoalId} language={language} active={props.active} barContainer={props.locationBarContainer}
+      note={mapNote?.unfinished ? mapNote.text : undefined} getState={props.guest ? undefined : getPathState}
+      canOpenGoal={goalId => visibleGoalIds.has(goalId)} onShowPath={openPath} onClose={closePath}
+      onOpenGoal={onOpenGoal && (goalId => { setOpenedPath(null); onOpenGoal(goalId) })} />}
   </div>
 }

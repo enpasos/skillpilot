@@ -488,9 +488,9 @@ for (const { path, data } of nationalMotionViews) {
   const speed = '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be'
   assert.deepEqual(cart.children.map(child => child.kind === 'structure' ? child.id : child), [
     { kind: 'goalEntry', goalId: 'd848a3f7-b4a8-51f4-8488-709ed645a82e' },
-    uniform, reversal, speed, { kind: 'goalEntry', goalId: motionClosingId },
+    uniform, speed, reversal, { kind: 'goalEntry', goalId: motionClosingId },
   ], path)
-  assert.deepEqual(cart.childOrder, { after: [{ unit: reversal, after: uniform }, { unit: speed, after: reversal }] }, path)
+  assert.deepEqual(cart.childOrder, { after: [{ unit: speed, after: uniform }, { unit: reversal, after: speed }] }, path)
 }
 const earlyMotionViews = partialOrderViews.filter(({ path }) => /\/de-(sl|sn|st)-(seki|gk|lk)\.view\.json$/u.test(path))
 assert.equal(earlyMotionViews.length, 9, 'all early measurement views use the 1.2 export route')

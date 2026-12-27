@@ -7,12 +7,12 @@ import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
 const LINEAR_ALGEBRA_LANDSCAPE_ID = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
 
 /** The package-consumer edition carries no repository curriculum, so its start page leads to the choice instead. */
-const PUBLIC_MAP_LANDSCAPE_IDS: readonly string[] = import.meta.env.MODE === 'package-consumer' ? [] : [LINEAR_ALGEBRA_LANDSCAPE_ID]
+const PUBLIC_MAP_LANDSCAPE_IDS: readonly string[] = import.meta.env?.MODE === 'package-consumer' ? [] : [LINEAR_ALGEBRA_LANDSCAPE_ID]
 
 type Language = 'de' | 'en'
 type Titles = Readonly<Record<Language, string>>
 
-const SCHOOL_SUBJECTS: Readonly<Record<string, Titles>> = import.meta.env.MODE === 'package-consumer' ? {} : {
+const SCHOOL_SUBJECTS: Readonly<Record<string, Titles>> = import.meta.env?.MODE === 'package-consumer' ? {} : {
   '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced': { de: 'Mathematik', en: 'Mathematics' },
   '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a': { de: 'Physik', en: 'Physics' },
   'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0': { de: 'Chemie', en: 'Chemistry' },
@@ -27,11 +27,26 @@ const SCHOOL_COURSES = {
 type SchoolCourse = { landscapeId: string; course: keyof typeof SCHOOL_COURSES }
 
 /** The school courses whose map has M8. `testPublicSchoolMapUi.ts` compares the list with the published levels. */
-export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = import.meta.env.MODE === 'package-consumer' ? [] : [
+export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'seki' },
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'gk' },
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'lk' },
+  { landscapeId: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', course: 'gk' },
 ]
+
+/**
+ * Three goals whose whole path shows what a skill graph is good for: one of physics that needs a lot of mathematics, one
+ * further on, one of the course in linear algebra. The server names these addresses (`GoalPathServiceTest`).
+ */
+const GOAL_PATH_EXAMPLES: readonly { title: Titles; path: Titles }[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
+  { title: { de: 'Induktionsgesetz', en: 'Law of induction' },
+    path: { de: '/weg/induktionsgesetz-und-lenzsche-regel-eb1ea150', en: '/path/law-of-induction-and-lenzs-law-eb1ea150' } },
+  { title: { de: 'Thomson’sche Schwingungsgleichung', en: 'Thomson’s formula for oscillations' },
+    path: { de: '/weg/thomsonsche-schwingungsgleichung-nutzen-f36a5946', en: '/path/use-thomsons-oscillation-equation-f36a5946' } },
+  { title: { de: 'Singulärwertzerlegung', en: 'Singular value decomposition' },
+    path: { de: '/weg/singulaerwerte-und-singulaervektoren-einer-matrix-bestimmen-dc750adf', en: '/path/find-the-singular-values-and-singular-vectors-of-dc750adf' } },
+]
+export const goalPathExamples = (language: Language) => GOAL_PATH_EXAMPLES.map(({ title, path }) => ({ title: title[language], path: path[language] }))
 
 /** Opens the learning map at once instead of the goal behind it. */
 const OPEN_MAP_PARAMETER = 'map'
@@ -70,6 +85,7 @@ export function publicMapNote(search: string, language: Language) {
   const isHere = ({ landscapeId, course }: SchoolCourse) => landscapeId === here?.landscapeId && course === here.course
   const unfinished = here && !FINISHED_SCHOOL_COURSES.some(isHere)
   return {
+    unfinished: !!unfinished,
     text: unfinished ? { de: 'An dieser Lernkarte wird noch gearbeitet.', en: 'This learning map is still being worked on.' }[language]
       : { de: 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.',
         en: 'These are the courses whose learning map is finished. More will follow.' }[language],
@@ -79,6 +95,7 @@ export function publicMapNote(search: string, language: Language) {
         title: `${SCHOOL_SUBJECTS[landscapeId][language]} · ${SCHOOL_COURSES[course].title[language]}`,
         path: `/explorer?l=${landscapeId}&course=${course}&${OPEN_MAP_PARAMETER}=1` })),
     ],
+    paths: { text: { de: 'Oder sieh dir einen ganzen Weg an:', en: 'Or look at a whole path:' }[language], entries: goalPathExamples(language) },
   }
 }
 

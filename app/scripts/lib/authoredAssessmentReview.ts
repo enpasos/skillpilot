@@ -4,25 +4,32 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { convertLearningGoal } from '../../src/goalTypes'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
+import { goalInCourse } from '../../src/utils/courseTaskScope'
 import { findUnitPracticeExercise } from '../../src/utils/unitLearningMaterial'
 import { concreteExamReadinessIssues } from './concreteExamReadiness'
 import { assessmentReviewRevisions, UnitGraph } from './learningUnitContracts'
-import { blockHoldsTask, type BlockTasks } from './courseBlockTasks'
+import { blockHoldsTask, COURSE_LEVELS, paperWithTask, type BlockTasks, type CoursePaper } from './courseBlockTasks'
 import { checkTwoLanguages } from './twoLanguageCheck'
 import { readGoalExercises } from './unitLearningMaterialCatalog'
 import { w1Digest as sha } from './w1GoalScopedIndex'
 
-type ReviewBlock = BlockTasks & { id: string; title: string; titleEn: string; goalIds: string[] }
+type ReviewBlock = BlockTasks & { id: string; title: string; titleEn: string; goalIds: string[]; level?: string }
 type Marking = { steps: [string, number][]; passingPoints: number }
 type Edition = { goalId: string; parentId: string; source: string }
-  & ({ block: ReviewBlock } | ({ skillId: string } & Marking))
+  & ({ block: ReviewBlock } | ({ skillId: string } & Marking) | PaperTask)
+/** A task of a complete paper covers goals of several blocks. Goals outside its course are covered and never required. */
+type PaperTask = { paper: CoursePaper; coveredGoalIds: string[]; outsideCourse: string[] }
 type ReviewedEdition = Edition & { review: string; material: string }
 
 const base = 'curricula/DE/Gymnasium/'
 const reader = (root: string) => (file: string) => readFileSync(resolve(root, base, file), 'utf8')
 const digest = (g: LearningGoal) => sha(JSON.stringify(g, null, 2) + '\n')
 
-/** The released task equals its source, examines the goals of its block and passes only with every part. */
+/** What withdrawing a task changes: no Land offers it any more. Its texts and its marking stay those of its source. */
+const withdrawnOffer = { applicability: { jurisdiction: [] },
+  extendedData: { applicabilityProjection: 'excluded', applicabilityMappingInheritance: 'boundary' } }
+
+/** The released task equals its source, examines the goals of its block or paper and has its pass mark: in a block only with every part. */
 function checkEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: SkillLandscape, graph: UnitGraph,
   expected: Edition, preparations: string[] = []) {
   const { goalId: id, parentId, source } = expected
@@ -40,10 +47,12 @@ function checkEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: S
   assert.deepEqual(concreteExamReadinessIssues(goal), [])
   assert.deepEqual(checkTwoLanguages({ goals: [goal] }, () => null).findings, [])
 
-  // Undo precisely the two review fields. The complete goal, including English, must match.
+  // Undo precisely the two review fields. The complete goal, including English, must match, for a withdrawn task except its offer.
   const { reviewStatus: draftStatus, reviewNote: draftNote } = draft.examData
   const restored = { ...goal, examData: { ...exam, reviewStatus: draftStatus, reviewNote: draftNote } }
-  assert.deepEqual(restored, draft, source)
+  const closed = 'block' in expected && expected.block.withdrawnPracticeIds?.includes(id)
+    && goal.extendedData?.applicabilityProjection === 'excluded'
+  assert.deepEqual(restored, closed ? { ...draft, ...withdrawnOffer } : draft, source)
   const receipt = {
     goalId: id, draftStatus, draftNote, draftSha256: digest(restored),
     sourceSha256: sha(body), releasedSha256: digest(goal),
@@ -53,12 +62,13 @@ function checkEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: S
   assert.deepEqual(graph.kinds(key), ['assessment'])
   assert.deepEqual(graph.parentKeys(key), [graph.resolve(parentId, landscapeId)])
   assert(graph.isAtomic(key) && !graph.reach(key).has(key))
-  const coverage = 'block' in expected ? expected.block.goalIds : [expected.skillId]
+  const coverage = 'block' in expected ? expected.block.goalIds : 'paper' in expected ? expected.coveredGoalIds : [expected.skillId]
+  const notRequired = 'paper' in expected ? expected.outsideCourse : []
   assert(coverage.length && new Set(coverage).size === coverage.length, id)
   assert.deepEqual(exam.coveredGoalIds?.slice().sort(), [...coverage].sort(), id)
   // Extra prerequisites are independently specified. They never add a coverage claim.
   assert(preparations.every(p => !coverage.includes(p)), id)
-  const required = [...coverage, ...preparations].map(t => graph.resolve(t, landscapeId))
+  const required = [...coverage.filter(t => !notRequired.includes(t)), ...preparations].map(t => graph.resolve(t, landscapeId))
   for (const target of required) {
     assert(graph.isAtomic(target) && graph.kind(target) === 'ordinary' && graph.reach(key).has(target), target)
   }
@@ -77,9 +87,15 @@ function checkEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: S
   assert.equal(maxPoints, steps.reduce((sum, s) => sum + s.points, 0))
   // Half points are part of the marking: a detail counts 0.5, so 12.5 of 15 separates five small slips from one missing part.
   assert(Number.isSafeInteger(passingPoints * 2) && passingPoints > 0 && passingPoints <= maxPoints * 0.85, id)
-  assert(steps.every(s => s.descriptionEn?.trim() && maxPoints - s.points < passingPoints),
-    id + ' / missing a required part must prevent passing')
-  assert(maxPoints - steps.length * 0.5 >= passingPoints, id + ' / one small slip per part')
+  assert(steps.every(s => s.descriptionEn?.trim()), id)
+  if ('paper' in expected) {
+    // As in the Abitur, a task of a paper is passed from the first whole point at the share of the paper on. No single part decides it.
+    const share = maxPoints * expected.paper.passShare
+    assert(passingPoints >= share && passingPoints < share + 1, id + ' / the pass mark is not the share of its paper')
+  } else {
+    assert(steps.every(s => maxPoints - s.points < passingPoints), id + ' / missing a required part must prevent passing')
+    assert(maxPoints - steps.length * 0.5 >= passingPoints, id + ' / one small slip per part')
+  }
   return { goal, exam, key, receipt, coverage, passingPoints, maxPoints, titleEn: goal.titleEn }
 }
 
@@ -197,7 +213,7 @@ export function authoredBlockBindings(root: string, landscape: SkillLandscape, b
   }
 }
 
-type BlockRecord = { unitId: string; criterion: string; result: string; file: string }
+type BlockRecord = { unitId: string; criterion: string; result: string; file: string; part?: string }
 const blockEvidence = 'quality/building-blocks/physik/'
 /** "Pfeile für gerichtete Größen lesen und zeichnen": a task that asks for such arrows may name it beside its block's goals. */
 const arrowGoalId = 'b77a7e93-22f9-5722-a4cc-f18a149ab030'
@@ -216,28 +232,49 @@ export function reviewCoversEdition(read: ReturnType<typeof reader>, review: str
  * The replay pins the complete raw edition, including the exact parts and passing mark. A task has its review in a
  * folder of its own or, since 22 December 2026, in the readings of its building block. A review folder proves only the
  * edition it was written for: once such a task or its exercise is corrected, the readings of its block have to prove
- * it. A task that a new edition has replaced stays with its block as an exercise.
+ * it. A task that a new edition has replaced stays with its block as an exercise. A task of a complete paper belongs to
+ * no block; the independent reading of the whole paper proves it.
  */
 export function checkPhysicsAssessmentReleases(root: string, physics: SkillLandscape, graph: UnitGraph,
-  blocks: ReviewBlock[], releases: { goalId: string; releasedSha256: string }[], records = physicsBlockRecords(root)) {
+  { blocks, papers = [] }: { blocks: ReviewBlock[]; papers?: CoursePaper[] }, releases: { goalId: string; releasedSha256: string }[],
+  records = physicsBlockRecords(root)) {
   assert(releases.length && new Set(releases.map(row => row.goalId)).size === releases.length)
   const tasks = physics.goals.slice(-releases.length)
   assert.deepEqual(tasks.map(g => ({ goalId: g.id, releasedSha256: digest(g) })), releases)
   assert.deepEqual(physics.goals.filter(g => g.sourceRef?.endsWith('/author-assessment.json')).map(g => g.id),
     releases.map(row => row.goalId), 'Missing or unregistered Physics assessment')
   const exercises = readGoalExercises(resolve(root, 'curricula'))
+  const confirmed = (task: LearningGoal, rows: BlockRecord[], message: string) => {
+    assert(rows.length, task.id + ' / ' + message)
+    for (const row of rows) assert(existsSync(resolve(root, base, blockEvidence, row.file)), row.file)
+  }
   for (const task of tasks) {
     const matches = blocks.filter(b => blockHoldsTask(b, task.id))
-    assert.equal(matches.length, 1, task.id)
-    const block = matches[0]
+    const paper = paperWithTask(papers, task.id)
+    assert.equal(matches.length, paper ? 0 : 1, task.id)
     const source = /^curricula\/DE\/Gymnasium\/assessments\/physik\/(([a-z0-9-]+)-\d{8}-v\d+)\/author-assessment\.json$/u
       .exec(task.sourceRef ?? '')
     assert(source, task.id)
     const [, folder, name] = source
-    const edition = {
-      goalId: task.id, block, parentId: 'bf980fff-b62b-4ea4-a20d-31681a7ad785',
+    const place = {
+      goalId: task.id, parentId: 'bf980fff-b62b-4ea4-a20d-31681a7ad785',
       source: 'assessments/physik/' + folder + '/author-assessment.json',
     }
+    if (paper) {
+      const taught = new Set(blocks.filter(b => b.level && COURSE_LEVELS[paper.course].includes(b.level)).flatMap(b => b.goalIds))
+      const coveredGoalIds = task.examData?.coveredGoalIds ?? []
+      assert(coveredGoalIds.every(id => taught.has(id)), task.id + ' / its course does not teach every covered goal')
+      const track = paper.course === 'seki' ? null : paper.course === 'gk' ? 'GK' as const : 'LK' as const
+      const outsideCourse = coveredGoalIds.filter(id => track && !goalInCourse(convertLearningGoal(physics.goals.find(g => g.id === id)!,
+        { landscapeId: physics.landscapeId }), track))
+      const { exam } = checkEdition(reader(root), physics, graph, { ...place, paper, coveredGoalIds, outsideCourse })
+      assert(exam.reviewNote?.includes(base + blockEvidence + 'paper.' + paper.id + '.md'), task.id + ' / review reference')
+      confirmed(task, records.filter(row => row.unitId === paper.course && row.criterion === 'paper' && row.part === paper.id
+        && row.result === 'confirmed'), 'its paper was not read by an independent reader')
+      continue
+    }
+    const [block] = matches
+    const edition = { ...place, block }
     const review = 'quality/learning-units/physics-' + folder + '/'
     const material = 'materials/physics/' + name + '.json'
     const ownReview = existsSync(resolve(root, base, review, 'assessment.md'))
@@ -245,13 +282,13 @@ export function checkPhysicsAssessmentReleases(root: string, physics: SkillLands
       checkAuthoredAssessment(root, physics, { ...edition, review, material }, graph, exercises)
       continue
     }
-    const preparations = task.requires.includes(arrowGoalId) && !block.goalIds.includes(arrowGoalId) ? [arrowGoalId] : []
+    const preparations = [...(task.requires.includes(arrowGoalId) && !block.goalIds.includes(arrowGoalId) ? [arrowGoalId] : []),
+      ...(task.id === block.taskId ? block.taskPreparationIds ?? [] : [])]
     const { exam } = checkEdition(reader(root), physics, graph, edition, preparations)
     // The note of a corrected task still names the review of its first edition; the block below proves the current one.
     assert(exam.reviewNote?.includes(ownReview ? base + review + 'assessment.md' : base + blockEvidence + 'review.json'),
       task.id + ' / review reference')
-    const accepted = records.filter(row => row.unitId === block.id && row.criterion === 'acceptance' && row.result === 'confirmed')
-    assert(accepted.length, task.id + ' / its building block was not accepted by an independent reader')
-    for (const row of accepted) assert(existsSync(resolve(root, base, blockEvidence, row.file)), row.file)
+    confirmed(task, records.filter(row => row.unitId === block.id && row.criterion === 'acceptance' && row.result === 'confirmed'),
+      'its building block was not accepted by an independent reader')
   }
 }

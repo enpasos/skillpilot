@@ -46,7 +46,7 @@ class ClaudeV1MotionFilmIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(learnerService.getClientState(learnerId, DECK).lockedCardIds()).containsExactly(CARD);
         JsonNode lift = next(start, autoPilot, MEAN);
         var practice = lift.at("/activeGoalContext/practiceExercise");
-        assertThat(practice.required("prompt").asText()).contains("Aufzug", "−5 m/s", "−2 m/s");
+        assertThat(practice.required("prompt").asText()).contains("Aufzug", "$-5\\,\\mathrm{m/s}$", "$-2\\,\\mathrm{m/s}$");
         assertThat(practice.required("evidenceCriteria").toString()).contains("Zwischenwerte", "Anfangswert");
         complete(lift);
 
@@ -81,7 +81,7 @@ class ClaudeV1MotionFilmIntegrationTest extends ClaudeV1SectionWalkSupport {
         newChat();
         JsonNode measurement = next(context(), autoPilot, WINDOWS);
         var experiment = measurement.at("/activeGoalContext/practiceExercise");
-        assertThat(experiment.required("prompt").asText()).contains("20 Bildabstände", "eigene Messung");
+        assertThat(experiment.required("prompt").asText()).contains("$20$ Bildabstände", "eigene Messung");
         assertThat(experiment.required("evidenceCriteria").toString()).contains("Abstand der Fenstermitten", "eigenen Aufbau");
         // The film supplies no evidence that the learner has carried out a real experiment.
         var after = learnerService.getMastery(learnerId);

@@ -56,6 +56,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Supplier;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -1771,24 +1772,43 @@ public class ClaudeV1McpContractAdapter {
     }
 
     /**
-     * Verifies a recall capability. The check of the active memory goal needs that goal to stay
-     * active; a unit check (issue #85) is bound to its deck goal and unit by the capability alone,
-     * so it neither needs nor changes the learner's active goal.
+     * Verifies a recall capability. A batch survives a change of the learner state that does not
+     * concern it: the check of the active memory goal needs that goal to stay active, a unit check
+     * (issue #85) ends once an exam or a deck goal becomes active, and neither changes the
+     * learner's active goal. {@link #issuedBatch} then checks the cards themselves.
      */
     private ClaudeV1CapabilityService.RecallBatchClaim verifyRecallClaim(String capability, String connectionId,
             String skillpilotId, long stateVersion, boolean grading) {
         ClaudeV1CapabilityService.RecallBatchClaim claim = grading
-                ? capabilityService.verifyRecallGradingCapability(capability, connectionId, null, stateVersion)
-                : capabilityService.verifyRecallBatchCapability(capability, connectionId, null, stateVersion);
-        if (claim.practiceScopeId() != null) return claim;
-        UnifiedLearnerStateResponse state = coachToolFacade.getLearnerState(skillpilotId);
-        FrontierGoal active = state == null ? null : state.activeGoal();
-        if (!isMemoryGoal(active)) {
-            throw new ToolConflictException("The active goal is no longer the recall goal.");
+                ? capabilityService.verifyRecallGradingCapability(capability, connectionId, null)
+                : capabilityService.verifyRecallBatchCapability(capability, connectionId, null);
+        if (stateVersion < claim.stateVersion()) {
+            throw new ClaudeV1CapabilityService.CapabilityException("Capability was issued for a newer learner state.");
         }
-        return grading
-                ? capabilityService.verifyRecallGradingCapability(capability, connectionId, active.id(), stateVersion)
-                : capabilityService.verifyRecallBatchCapability(capability, connectionId, active.id(), stateVersion);
+        boolean unitCheck = claim.practiceScopeId() != null;
+        if (unitCheck && stateVersion == claim.stateVersion()) return claim;
+        FrontierGoal active = activeGoal(coachToolFacade.getLearnerState(skillpilotId));
+        if (unitCheck) {
+            if (isExamGoal(active) || isMemoryGoal(active)) {
+                throw new ClaudeV1CapabilityService.CapabilityException("The unit card check has ended.");
+            }
+            return claim;
+        }
+        if (!isMemoryGoal(active) || !claim.goalId().equals(active.id())) {
+            throw new ToolConflictException(
+                    "The active goal is no longer the recall goal. Reload the context and continue from it.");
+        }
+        return claim;
+    }
+
+    /** The service refuses a batch whose cards were tested or changed since it was issued: that batch has ended. */
+    private static <T> T issuedBatch(Supplier<T> operation) {
+        try {
+            return operation.get();
+        } catch (ResponseStatusException e) {
+            if (e.getStatusCode().value() != 409) throw e;
+            throw new ClaudeV1CapabilityService.CapabilityException("The recall batch is no longer current.");
+        }
     }
 
     private Map<String, Object> getVerifiedRecallAnswers(String connectionId, Map<String, Object> arguments) {
@@ -1804,13 +1824,15 @@ public class ClaudeV1McpContractAdapter {
                     claim.configuredBatchSize(),
                     claim.cardIds(),
                     claim.issuedAt());
-            VerifiedRecallBatchAnswerResponse answers = claim.practiceScopeId() == null
+            VerifiedRecallBatchAnswerResponse answers = issuedBatch(() -> claim.practiceScopeId() == null
                     ? coachToolFacade.getVerifiedRecallAnswersBatch(ctx.skillpilotId(), language, answerRequest)
                     : coachToolFacade.getVerifiedRecallAnswersBatch(
-                            ctx.skillpilotId(), language, answerRequest, claim.practiceScopeId());
+                            ctx.skillpilotId(), language, answerRequest, claim.practiceScopeId()));
             validateRecallAnswers(answers, claim);
 
             Map<String, Object> response = projectRecallAnswers(language, answers);
+            // The state may have moved on since the start; the results are saved against this revision.
+            response.put("stateVersion", ctx.stateVersion());
             // A separate capability for the grading step, so releasing answers and writing results
             // are two distinct, individually bound authorizations. A batch issued before 1 December 2026 names its
             // unit by the computed card scope; the new capability carries the unit's cluster.
@@ -2417,11 +2439,11 @@ public class ClaudeV1McpContractAdapter {
                             claim.issuedAt(),
                             results);
                     boolean unitCheck = claim.practiceScopeId() != null;
-                    VerifiedRecallBatchResultResponse batch = unitCheck
+                    VerifiedRecallBatchResultResponse batch = issuedBatch(() -> unitCheck
                             ? coachToolFacade.recordVerifiedRecallResultsBatch(
                                     ctx.skillpilotId(), language, resultRequest, claim.practiceScopeId())
                             : coachToolFacade.recordVerifiedRecallResultsBatch(
-                                    ctx.skillpilotId(), language, resultRequest);
+                                    ctx.skillpilotId(), language, resultRequest));
                     if (batch == null) {
                         throw new IllegalStateException("The canonical recall operation returned no result.");
                     }

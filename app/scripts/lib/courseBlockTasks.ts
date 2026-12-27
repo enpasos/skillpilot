@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
-export type BlockTasks = { taskId?: string; practiceIds?: string[]; withdrawnPracticeIds?: string[] }
+export type BlockTasks = {
+  taskId?: string
+  practiceIds?: string[]
+  withdrawnPracticeIds?: string[]
+  /** Goals of earlier blocks the closing task needs besides the goals of its own block. They are prepared, not examined. */
+  taskPreparationIds?: string[]
+}
 
 /**
  * Whether a task belongs to a building block. A task that a new edition has replaced stays with its block as an exercise,

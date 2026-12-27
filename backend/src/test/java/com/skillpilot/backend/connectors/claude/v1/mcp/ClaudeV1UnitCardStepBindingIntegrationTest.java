@@ -9,6 +9,7 @@ import com.skillpilot.backend.api.VerifiedRecallBatchAnswerRequest;
 import com.skillpilot.backend.api.VerifiedRecallBatchCardResult;
 import com.skillpilot.backend.api.VerifiedRecallBatchResultRequest;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Properties;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
 import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
@@ -17,6 +18,7 @@ import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.service.LearnerService;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -61,6 +63,7 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
 
     @Autowired ClaudeV1McpContractAdapter adapter;
     @Autowired ClaudeV1CapabilityService capabilities;
+    @Autowired ClaudeV1Properties properties;
     @Autowired ClaudeV1LearningSessionService sessions;
     @Autowired LearnerRepository learners;
     @Autowired LearnerService learnerService;
@@ -160,8 +163,59 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
     }
 
     /**
-     * A batch issued before the exam: through MCP it ends with the exam's activation, because every
-     * recall batch is bound to the revision it was issued at, and the error tells the coach to reload.
+     * The learner sets the pace: answering the cards and talking about them takes longer than the
+     * technical lifetime of a capability, and the batch is still answered and saved.
+     */
+    @Test
+    void aLearnerMayTakeLongerThanTheTechnicalLifetimeForTheWholeCheck() throws Exception {
+        startPartBoundary();
+        JsonNode offer = context();
+        Duration configured = properties.getCapabilityTtl();
+        properties.setCapabilityTtl(Duration.ofMillis(1));
+        try {
+            JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, checkArguments(offer));
+            Thread.sleep(20);
+            JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                    Map.of("batchCapability", batch.path("batchCapability").asText()));
+            Thread.sleep(20);
+            JsonNode recorded = read(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                    results(batch, answers, version(answers)));
+            assertThat(recorded.path("verifiedCards").asInt()).isEqualTo(2);
+        } finally {
+            properties.setCapabilityTtl(configured);
+        }
+    }
+
+    /** A change outside the check, here a new focus from the Cockpit, neither ends the batch nor loses the answers. */
+    @Test
+    void aStateChangeOutsideTheCheckKeepsTheIssuedBatch() throws Exception {
+        List<String> part = startPartBoundary();
+        focus("Child A");
+        JsonNode offer = context();
+        JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, checkArguments(offer));
+
+        learnerService.setPlannedGoals(learnerId, Set.copyOf(part));
+        JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.path("batchCapability").asText()));
+        assertThat(version(answers)).isGreaterThan(version(offer));
+
+        // The write keeps its own revision check; the batch survives it and is saved after the reload.
+        assertThat(errorCode(call(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                results(batch, answers, version(offer))))).isEqualTo("STALE_STATE");
+        JsonNode recorded = read(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                results(batch, answers, version(context())));
+        assertThat(recorded.path("status").asText()).isEqualTo("SUCCESS");
+
+        // Its results are saved, so the same batch releases no answers and saves nothing again.
+        assertThat(errorCode(call(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.path("batchCapability").asText())))).isEqualTo("CAPABILITY_MISMATCH");
+        assertThat(errorCode(call(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                results(batch, answers, version(recorded))))).isEqualTo("CAPABILITY_MISMATCH");
+    }
+
+    /**
+     * A batch issued before the exam: through MCP it ends with the exam's activation, because no unit
+     * card work runs beside an exam, and the error tells the coach to reload.
      * The service still answers and grades it within its unit.
      */
     @Test
@@ -313,6 +367,17 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
         Map<String, Object> current = new LinkedHashMap<>(arguments);
         current.put("expectedStateVersion", version(context));
         return current;
+    }
+
+    /** Every card of the batch passed, with the grading capability of its answers. */
+    private Map<String, Object> results(JsonNode batch, JsonNode answers, long expectedStateVersion) {
+        return Map.of(
+                "gradingCapability", answers.path("gradingCapability").asText(),
+                "results", StreamSupport.stream(batch.path("cards").spliterator(), false)
+                        .map(card -> Map.<String, Object>of("cardId", card.path("cardId").asText(), "passed", true))
+                        .toList(),
+                "expectedStateVersion", expectedStateVersion,
+                "clientRequestId", UUID.randomUUID().toString());
     }
 
     private JsonNode write(String name, JsonNode context, Map<String, ?> extra) throws Exception {

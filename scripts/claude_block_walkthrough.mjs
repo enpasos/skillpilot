@@ -446,7 +446,7 @@ function withoutRowFormulas(text) {
 /** "10 Punkte sind nötig" names the pass mark. In "12 von 12 Punkten (zum Bestehen waren 10 nötig)" the pass mark has a number
  * of its own, so the number before it is the score. */
 const PASS_MARK = /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu
-const OWN_PASS_MARK = /^\s*(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)(?:\s*:|\s+(?:sind|waren|ist|war|liegt|lag|brauchst|brauchtest|reichen|reichten|genügen|genügten|hätten|you\s+need(?:ed)?)(?:\s+(?:du|man|bei|nur|schon|mindestens))*)\s+\d/iu
+const OWN_PASS_MARK = /^\s*(?:nötig|erforderlich|zum Bestehen(?:\s+(?:nötig|erforderlich))?|die Bestehensgrenze|required(?:\s+to\s+pass)?|to pass)(?:\s*:|\s+(?:sind|waren|ist|war|liegt|lag|brauchst|brauchtest|reichen|reichten|genügen|genügten|hätten|you\s+need(?:ed)?)(?:\s+(?:du|man|bei|nur|schon|mindestens))*)\s+\d/iu
 
 /** The names of a complete paper, whose points add up those of its tasks. */
 const PAPER = /(?:(?:Abschluss|Abitur)(?:arbeit|klausur|prüfung)|(?:ganze[nr]?|gesamte[nr]?)\s+(?:Arbeit|Klausur)|(?:complete|whole|entire|final)\s+paper)(?!\p{L})/iu

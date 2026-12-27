@@ -302,10 +302,10 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(pending.lockedCardIds()).contains(card);
         var exercise = active.at("/activeGoalContext/practiceExercise");
         if (bavaria) {
-            assertThat(exercise.required("prompt").asText()).contains("Aufzug", "−5 m/s", "−2 m/s");
+            assertThat(exercise.required("prompt").asText()).contains("Aufzug", "$-5\\,\\mathrm{m/s}$", "$-2\\,\\mathrm{m/s}$");
             assertThat(exercise.required("evidenceCriteria").toString()).contains("Zwischenwerte", "Anfangswert");
         } else {
-            assertThat(exercise.required("prompt").asText()).contains("0,40 s", "Bremsweg", "3,90 m", "Reaktionszeit");
+            assertThat(exercise.required("prompt").asText()).contains("$0{,}40\\,\\mathrm s$", "Bremsweg", "$3{,}90\\,\\mathrm m$", "Reaktionszeit");
             assertThat(exercise.required("evidenceCriteria").toString()).contains("Anhaltewegs", "Messwerte", "Reserve");
         }
         complete(active);

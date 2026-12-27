@@ -9,11 +9,13 @@
  "label": "the-electromagnetic-spectrum",
  "title": "Das elektromagnetische Spektrum",
  "taskId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
- "contentSha256": "sha256:4e8a3effda33a7d24034e9cad7e06271fb7ed17673fa8b5d2c28b0e4466ddc78",
+ "contentSha256": "sha256:48e5a1a00852887d3fc37b66c0bd170c3fa42ba79bb9b6c9d070da84b06639a5",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
- "findings": [],
+ "findings": [
+  "pause Das elektromagnetische Spektrum: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
  "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-6",
  "bindings": {
@@ -26,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
-  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendCommit": "a780c63eca396e3b272ed9f6be0906de5403d809",
+  "backendBuild": "a780c63eca396e3b272ed9f6be0906de5403d809",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,67 +37,48 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:362d873780a5a68bd90a8e464ade1288ffab63b82535e5de0a2e9123bd5f0d20"
+  "courseSha256": "sha256:50cd14b54566f5beed996ea974790090361282d2e20935f364675e317f96a4fb"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
-    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-block-walkthrough.json": "sha256:4a7831126fe3d83ec824531736bb7bb03eb7443325d7da41c410b3d3a0156294",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
-   }
-  },
-  {
-   "fromConversation": 21,
-   "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
-    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
-    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
-    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
    }
   }
  ],
  "walk": {
-  "selection": "q2-gk",
-  "focus": "Halbjahr Q2",
-  "blocks": 10,
+  "selection": "blocks-59a1b291",
+  "focus": "the selected building blocks",
+  "blocks": 4,
   "sequence": [
-   "induction-in-a-moving-loop-of-wire",
-   "induced-emf-and-lenz-s-law",
-   "the-period-of-a-mass-on-a-spring",
    "elastic-potential-energy-and-the-motion-of-a-trolley-on-a-spring",
    "energy-transfers-in-an-oscillating-circuit",
-   "how-a-wave-travels",
-   "wavefronts-at-boundaries-and-openings",
-   "destructive-interference-and-standing-waves",
    "the-electromagnetic-spectrum",
    "linear-polarisation-of-light"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 107,
-  "conversations": 20,
+  "turns": 34,
+  "conversations": 8,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/physik-q2-gk/autopilot/walk-autopilot-transcript-107.json",
-   "finalSha256": "sha256:64cc6fa41e17328d1ea65891a8adab5623e199c1f31cdaa50600969fffc8a93e",
-   "sha256": "sha256:2e0d74e7fb623d0123f1eca3e26dad86dce1ab20b5d859946a0d2c68cc569d0c",
-   "bytes": 332163,
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-59a1b291/autopilot/walk-autopilot-transcript-34.json",
+   "finalSha256": "sha256:1d915aea6a5cebd149dd6992b105ade702e676efa73e98d29071523758b7f0f5",
+   "sha256": "sha256:b639dc663570363b989a7c8af85ea10e3ace77212430de05d08cb51eb8b2e0cd",
+   "bytes": 114784,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 113,
+  "restoredResults": 112,
   "restoredOpenings": [
    "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
   ],
@@ -107,7 +90,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -115,10 +98,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 88,
+   "turn": 16,
    "firstGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
    "chosenBy": "backend",
-   "startedInTurn": 87
+   "startedInTurn": 15
   },
   "instruction": {
    "observed": true,
@@ -126,8 +109,8 @@
     {
      "goalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
      "completed": true,
-     "turn": 94,
-     "conversation": 18,
+     "turn": 19,
+     "conversation": 5,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -137,18 +120,18 @@
   },
   "pause": {
    "observed": true,
-   "turn": 90,
-   "conversation": 17,
-   "stoppedAtGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-   "masteredBlockGoals": 0,
+   "turn": 20,
+   "conversation": 5,
+   "stoppedAtGoalId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
+   "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 18,
-   "turn": 91,
+   "conversation": 6,
+   "turn": 21,
    "newLearningSession": true,
-   "resumedAtGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
+   "resumedAtGoalId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
    "whereStopped": true,
    "lost": []
   },
@@ -163,17 +146,17 @@
     "taskRevision": "sha256:74ad43d21e0b93ecf65159c00ddd47997685481fcff12300731c70b2e310b8de",
     "rubricRevision": "sha256:32507ad2ef77c3a668c26ced0d37d4d09c94f76533c1bc08af3925f2a4e319fe",
     "fingerprint": "sha256:bb039505832635516a75d8124623ebd2f7a7cb570d001bd0ca5f1033ae4f2379",
-    "passedAt": "2026-12-25T18:05:15.732273Z"
+    "passedAt": "2026-12-27T12:54:47.488300Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 95,
-   "taskCoverage": 0.923,
-   "handedInTurn": 96,
-   "evaluatedInTurn": 96,
+   "presentedInTurn": 21,
+   "taskCoverage": 0.938,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 96,
+   "savedInTurn": 22,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -185,7 +168,7 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 96,
+   "savedInTurn": 22,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
@@ -193,7 +176,7 @@
     "taskRevision": "sha256:74ad43d21e0b93ecf65159c00ddd47997685481fcff12300731c70b2e310b8de",
     "rubricRevision": "sha256:32507ad2ef77c3a668c26ced0d37d4d09c94f76533c1bc08af3925f2a4e319fe",
     "fingerprint": "sha256:bb039505832635516a75d8124623ebd2f7a7cb570d001bd0ca5f1033ae4f2379",
-    "passedAt": "2026-12-25T18:05:15.732273Z"
+    "passedAt": "2026-12-27T12:54:47.488300Z"
    }
   },
   "nextStep": {
@@ -204,7 +187,7 @@
     "block": "linear-polarisation-of-light",
     "unitId": "0d16c149-1e6c-58ab-a7eb-10cadf44e0c2"
    },
-   "turn": 96,
+   "turn": 22,
    "by": "backend",
    "chosenBy": "backend",
    "holds": true
@@ -212,19 +195,19 @@
  },
  "activations": [
   {
-   "turn": 87,
+   "turn": 15,
    "goalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 94,
+   "turn": 19,
    "goalId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 96,
+   "turn": 22,
    "goalId": "549269d3-1aef-5c55-9640-ee2a8e2ee9a1",
    "preparedStart": false,
    "by": "backend"
@@ -233,22 +216,22 @@
  "coachTexts": [],
  "conversations": [
   {
-   "number": 17,
+   "number": 5,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-25T18:03:33.319Z",
-   "endedAt": "2026-12-25T18:03:55.652Z",
+   "startedAt": "2026-12-27T12:53:13.524Z",
+   "endedAt": "2026-12-27T12:54:11.754Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 18,
+   "number": 6,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-25T18:03:56.719Z",
-   "endedAt": "2026-12-25T18:05:21.223Z",
+   "startedAt": "2026-12-27T12:54:12.559Z",
+   "endedAt": "2026-12-27T12:54:53.588Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -259,31 +242,32 @@
   "4a7cbe83-b694-57d3-85ce-1eeca418daaf": "Spektrum elektromagnetischer Wellen",
   "03c751aa-05d0-5a15-adbc-bdadce4d8a94": "Welche Angaben gehören ins Gerätehandbuch?",
   "549269d3-1aef-5c55-9640-ee2a8e2ee9a1": "Polarisation und Schwingungsebene",
-  "0ed417e7-1c14-5fa7-924c-d35937cfa8a5": "Welche Ruhe ist im Aufnahmeraum messbar?"
+  "8507c436-0557-52b9-824f-a1ef1365cc8d": "Was passiert zwischen den Messspitzen?",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2"
  },
  "cost": {
-  "coachUsd": 0.394,
-  "learnerUsd": 0.1037,
-  "totalUsd": 0.4977
+  "coachUsd": 0.4111,
+  "learnerUsd": 0.0799,
+  "totalUsd": 0.491
  },
- "startedAt": "2026-12-25T18:03:33.319Z",
- "finishedAt": "2026-12-25T18:05:21.223Z",
+ "startedAt": "2026-12-27T12:53:13.524Z",
+ "finishedAt": "2026-12-27T12:54:53.588Z",
  "transcript": [
   {
-   "index": 87,
-   "conversation": 16,
+   "index": 15,
+   "conversation": 4,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Gegenschall am Sprechplatz**\n\nDer gemessene Gesamtdruck ist Störung plus Lautsprecher. Der jetzige Lautsprecherbeitrag ist also „gesamt minus Störung“:\n\n| Zeitpunkt | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Störung (mPa) | 0 | +27 | 0 | −27 |\n| gesamt (mPa) | +9 | 0 | −9 | 0 |\n| Lautsprecher jetzt (mPa) | +9 | −27 | −9 | +27 |\n| **zusätzlich nötig (mPa)** | **−9** | **0** | **+9** | **0** |\n\nDamit der Restton verschwindet, muss zu jedem Zeitpunkt gesamt = 0 sein. Der Zusatz ist also das Negative des Resttons: **−9, 0, +9, 0 mPa**.\nProbe: Der Lautsprecher liefert dann insgesamt 0, −27, 0, +27, also genau das Gegenteil der Störung.\n\n**Nur die Amplitude zu erhöhen genügt nicht.** Mit einem Faktor k wäre der Gesamtdruck 9k, 27 − 27k, −9k, −27 + 27k. Für die Zeitpunkte 2 und 4 bräuchte man k = 1, für 1 und 3 aber k = 0. Beides zugleich geht nicht. Der Lautsprecher ist zeitlich nicht genau gegenphasig: Er hat schon dann einen Druck (±9), wenn die Störung null ist. Deshalb muss der Zeitversatz korrigiert werden. Seine Amplitude ist mit √(9² + 27²) ≈ 28,5 mPa sogar etwas größer als nötig (27 mPa).\n\n**B. Zweiter Platz**\n\nAm Ohr gilt: Gegenschall = −Pumpenton (Amplitude jeweils A).\nAm zweiten Platz kommt der Pumpenton eine halbe Periode später an, ist also dort gegenüber vorher umgekehrt. Der Gegenschall kommt unverändert an. Beide sind dort also **gleichphasig**, und die Gesamtamplitude ist A + A = **2A**, doppelt so groß wie beim Pumpenton allein.\n\n- „Vernichtet die Energie“: Falsch. Die Auslöschung gilt nur an bestimmten Orten, anderswo verstärken sich die Wellen. Die Energie wird räumlich anders verteilt, und der Lautsprecher gibt selbst Energie ab. Aus der Stille an einem Ort folgt nicht, dass Energie verschwunden ist.\n- „Schützt alle im Raum“: Falsch. Am zweiten Platz ist es lauter als ohne Anlage.\n\n**C. Echte Knoten auf dem Band**\n\n*Beobachtung:* Ich filme das Band (z. B. in Zeitlupe) oder mache mehrere Fotos über eine volle Periode. Ein Knoten bleibt die ganze Zeit auf der Ruhelinie. Alle anderen Stellen sind zu irgendeinem Zeitpunkt ausgelenkt.\n\n*Warum nur bestimmte Stellen ruhen:* Wie weit die beiden laufenden Wellen gegeneinander verschoben sind, hängt nur vom Ort ab. Wo sie gegenphasig sind, gilt y₁ = −y₂ zu jeder Zeit, also ist die Summe immer null. Das sind die Knoten, im Abstand λ/2. An anderen Stellen sind sie nicht genau gegenphasig, die Summe schwingt dort mit einer Amplitude größer als null. Am größten ist sie an den Bäuchen.\n\n*Wie das Foto entsteht:* Es gibt Augenblicke, in denen sich die beiden Wellenzüge gerade an jeder Stelle zu null addieren. An einem Bauch sind dann beide Beiträge selbst null. An den Stellen zwischen Bauch und Knoten sind sie entgegengesetzt gleich, aber nicht null. Das passiert nur momentan (zweimal pro Periode). Eine Viertelperiode später ist das Band maximal ausgelenkt. Die Teile des Bandes bewegen sich beim Foto also, das sieht man nur nicht.\n\n**D. Zählung prüfen**\n\n1. Messung: λ₁/2 = 21 cm, also λ₁ = 0,42 m\nv = λ₁ · f₁ = 0,42 m · 26 Hz = **10,92 m/s**\n\n2. Messung (gleiches Band, gleiche Spannung, also gleiches v):\nλ₂ = v / f₂ = 10,92 m/s / 39 Hz = 0,28 m = **28 cm**\nKnotenabstand: 14 cm\n98 cm / 14 cm = 7 Abschnitte, also **8 Knoten** mit beiden Enden\n\nDas Protokoll ist **falsch**: Sieben ist die Zahl der Abschnitte, nicht der Knoten.\nProbe: Die Knoten liegen bei 0, 14, 28, 42, 56, 70, 84 und 98 cm, das sind acht.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Teil A**\n\nIch verbinde die obere Kondensatorbuchse mit der oberen Spulenbuchse und die untere mit der unteren. So liegt die Spule direkt zwischen den beiden Platten, und es entsteht ein geschlossener Kreis ohne Batterie.\n\nIst die obere Platte anfangs positiv, fließt der technische Strom beim Einsetzen der Entladung von der oberen Platte durch den oberen Draht, dann durch die Spule nach unten und zur unteren Platte.\n\nDurch den Plattenspalt muss keine Ladung. Sie wandert nur außen herum durch Drähte und Spule (tatsächlich Elektronen in Gegenrichtung, von unten nach oben). Im Spalt ändert sich nur das elektrische Feld.\n\n**Teil B**\n\nVom kleinsten Wert zum unmittelbar nächsten größten Wert vergeht nur eine halbe Periode, weil die Spannung dabei von einem Extrem zum anderen läuft. Eine ganze Periode ginge erst bis zum nächsten Minimum.\n\n- T/2 = 23,2 ms − 16,8 ms = 6,4 ms, also **T = 12,8 ms**\n- **f** = 1/T = 1/0,0128 s ≈ **78,1 Hz**\n- **Û** = 9,6 V / 2 = **4,8 V**\n- **Î** = 74 mA / 2 = **37 mA**\n\nDie Amplitude ist jeweils die Hälfte, weil die Signale symmetrisch um null schwingen.\n\n**Teil C**\n\n- u = +2,88 V: Die obere Platte ist positiv.\n- i = −29,6 mA: Der Strom fließt von unten durch die Spule nach oben, also kommt positive Ladung auf die obere Platte.\n\nDie obere Platte ist schon positiv und wird weiter aufgeladen. Der Spannungsbetrag wächst, der Strombetrag nimmt ab.\n\nDie Zeile liegt daher zwischen diesen Zuständen:\n1. Strombetrag maximal (i = −37 mA), **Spannung null**\n2. Spannung maximal (u = +4,8 V), **Strom null**\n\nKontrolle: (2,88/4,8)² + (29,6/37)² = 0,6² + 0,8² = 1. Das passt zur verlustfreien Energieerhaltung.\n\n**Teil D**\n\nAm Anfang ist u = −4,8 V (untere Platte positiv) und i = 0. Ich nehme an, dass es derselbe Kreis mit denselben Amplituden ist; für die Begründung braucht man die Werte aber nicht.\n\nDer Kondensator entlädt sich, und der Strom fließt von unten durch die Spule nach oben. Beim Nulldurchgang der Spannung ist die elektrische Energie null, der Strombetrag aber maximal. Die Energie ist also nicht verbraucht, sondern steckt im Magnetfeld der Spule (½·L·Î²).\n\nDanach nimmt der Strom ab, und damit auch das Magnetfeld. Durch Selbstinduktion entsteht in der Spule eine Spannung, die dieser Abnahme entgegenwirkt. Sie treibt den Strom in derselben Richtung weiter und schiebt so positive Ladung auf die obere Platte. Wenn der Strom wieder null ist, ist die obere Platte maximal positiv (u = +Û), und die ganze Energie ist wieder im elektrischen Feld. Die Behauptung ist also **falsch**.\n\nVom größten Spannungsbetrag bis zum folgenden größten Strombetrag vergeht **T/4** (beim Kreis aus B: 3,2 ms).\n\n**Teil E**\n\nDie Behauptung ist **falsch**. Die Elektronenmasse spielt hier zwar praktisch keine Rolle, aber die Spule wirkt wie eine Trägheit: Ihre Induktivität L wehrt sich gegen jede Änderung des Stroms (U_ind = −L·di/dt).\n\n- **Anwachsen:** Nach dem Verbinden treibt die Kondensatorspannung den Strom an. Die Selbstinduktionsspannung wirkt dagegen, deshalb springt der Strom nicht, sondern wächst von null allmählich an.\n- **Abnehmen:** Die Selbstinduktionsspannung wirkt jetzt in Stromrichtung. Der Strom läuft weiter und lädt den Kondensator umgekehrt auf.\n\nEine Batterie braucht man nicht, weil die Anfangsenergie schon im geladenen Kondensator steckt. Beim Wagen steckt sie anfangs in der gespannten Feder.\n\n- Wagen in der Mitte: Die Feder ist entspannt, die Energie ist ganz **kinetische Energie** (½·m·v²).\n- Kondensator ungeladen: Die Energie ist ganz **magnetische Energie in der Spule** (½·L·i²).\n\nEs entsprechen sich Auslenkung und Ladung, Geschwindigkeit und Stromstärke, Masse und Induktivität, Federhärte und 1/C.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Bestanden mit 12 von 12 Punkten.** „Welche Ruhe ist im Aufnahmeraum messbar?“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was dich hier überzeugt |\n|---|---|---|\n| **A. Gegenschall** | 3/3 | Du hast den Zusatz −9, 0, +9, 0 mPa aus dem Restton bestimmt und gezeigt, dass eine größere Amplitude allein nicht genügt. |\n| **B. Zweiter Platz** | 3/3 | Du hast die doppelte Amplitude über den geänderten Zeitversatz begründet und beide Aussagen des Betreibers widerlegt. |\n| **C. Knoten** | 3/3 | Du hast ein Kriterium über die volle Periode genannt, die dauerhafte Auslöschung erklärt und das gerade Band als momentanen Durchgang gedeutet. |\n| **D. Zählung** | 3/3 | 10,92 m/s, 28 cm und 8 statt 7 Knoten sind richtig. Du hast auch den Zählfehler benannt. |\n\n**Ergänzungen aus der Musterlösung** (ohne Einfluss auf die Punkte):\n- **A:** Der Zusatz ist ein Sinuston mit gleicher Amplitude wie der Restton und um eine halbe Periode versetzt. Deshalb löscht er ihn auch zwischen den vier Messzeiten aus.\n- **B:** Zur Energiebilanz gehört auch, dass ein Teil der Schallenergie an den Wänden aufgenommen wird.\n- **C:** Wenn das Band gerade ist, bewegen sich alle Stellen außer den Knoten, nicht wirklich das ganze Band.\n\nAls Nächstes kommt das Thema **„Spektrum elektromagnetischer Wellen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+    "**Bestanden mit 15 von 15 Punkten.** Damit ist „Was passiert zwischen den Messspitzen?“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Aufbau | 3/3 | Geschlossener Kreis von Platte zu Platte über die Spule, Stromrichtung richtig verfolgt, keine Ladung durch den Spalt. |\n| **B** Kenngrößen | 3/3 | T = 12,8 ms, f ≈ 78,1 Hz, Û = 4,8 V, Î = 37 mA. Die halbe Periode hast du sauber begründet. |\n| **C** Messzeile | 3/3 | Beide Vorzeichen richtig gedeutet, das Viertel mit zunehmender Spannung bestimmt und beide Grenzzustände mit ihrem Nullwert genannt. |\n| **D** Umladen | 3/3 | Energie im Magnetfeld statt verbraucht, die Selbstinduktion treibt den Strom weiter, Abstand T/4. |\n| **E** Trägheit | 3/3 | Die induzierte Spannung beim Anwachsen und beim Abnehmen erklärt und beide Energieorte richtig angegeben. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt inhaltlich mit ihr überein.\n- **A:** Die Spulenenden dürftest du auch vertauschen, der Kreis schwingt dann ebenso.\n- **C:** Deine Energiekontrolle mit 0,6² + 0,8² = 1 war nicht verlangt, sichert die Werte aber schön ab.\n- **E:** Ein kleiner Feinschliff ohne Abzug: Die Behauptung ist nicht in allem falsch. Dass der Wagen wegen seiner Trägheit über die Mitte hinausläuft, stimmt. Falsch sind die Aussage über den Strom und der Schluss daraus.\n\nAls Nächstes ist **1 Lernkarte** fällig. Danach käme das Thema **„Spektrum elektromagnetischer Wellen“**.\n\nIst es okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "get_skillpilot_exam_evaluation",
      "input": {
-      "goalId": "0ed417e7-1c14-5fa7-924c-d35937cfa8a5",
+      "goalId": "8507c436-0557-52b9-824f-a1ef1365cc8d",
       "language": "de"
      },
      "outcome": {
@@ -294,25 +278,25 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "0ed417e7-1c14-5fa7-924c-d35937cfa8a5",
-      "expectedStateVersion": 44,
-      "language": "de",
-      "earnedPoints": 12
+      "goalId": "8507c436-0557-52b9-824f-a1ef1365cc8d",
+      "expectedStateVersion": 16,
+      "earnedPoints": 15,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "0ed417e7-1c14-5fa7-924c-d35937cfa8a5",
+      "savedGoalId": "8507c436-0557-52b9-824f-a1ef1365cc8d",
       "savedMastery": 1,
-      "stateVersion": 45,
+      "stateVersion": 17,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "returnedByWrite": true,
@@ -333,18 +317,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 14.1,
-    "learner": 17.8
+    "coach": 16.9,
+    "learner": 16.1
    }
   },
   {
-   "index": 88,
-   "conversation": 17,
+   "index": 16,
+   "conversation": 5,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Spektrum elektromagnetischer Wellen\n\nEine Funkantenne, deine Augen und ein Röntgengerät haben mehr gemeinsam, als man denkt: Alle drei arbeiten mit elektromagnetischen Wellen. Diese unterscheiden sich in ihrer Wellenlänge λ und Frequenz f, und davon hängt ab, wofür man sie nutzen kann.\n\nStarte mit dem, was du schon weißt:\n\n1. Ordne **sichtbares Licht, Röntgenstrahlung und Radiowellen** nach zunehmender Wellenlänge.\n2. Wie verhält sich dabei die Frequenz, und **warum**?\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist oder du unsicher bist, sag einfach „erklär es mir“, dann gehen wir es zuerst an einem Beispiel durch."
+    "Zuerst ist 1 Lernkarte aus diesem Halbjahr (Q2) fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
    ],
    "tools": [
     {
@@ -365,7 +349,83 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 45,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "549269d3-1aef-5c55-9640-ee2a8e2ee9a1"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "physics-q2",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spektrum elektromagnetischer Wellen\n\nFunksignale, die Wärmestrahlung deiner Hand, sichtbares Licht und Röntgenstrahlung sind dieselbe Art von Welle: schwingende elektrische und magnetische Felder. Sie unterscheiden sich in **Wellenlänge** λ (Abstand benachbarter Wellenberge) und **Frequenz** f (Schwingungen pro Sekunde). Am Ende kannst du sie ordnen und begründen, welche Strahlung für welche Technik taugt.\n\n**Was vermutest du zum Einstieg?** Im Vakuum sind alle diese Wellen gleich schnell. Wenn nun eine Welle eine viel größere Wellenlänge hat als eine andere, ist ihre Frequenz dann größer oder kleiner, und warum?\n\nEine erste Idee genügt. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -388,7 +448,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-      "expectedStateVersion": 45,
+      "expectedStateVersion": 18,
       "language": "de"
      },
      "outcome": {
@@ -399,7 +459,6 @@
    "order": [
     "tool",
     "tool",
-    "tool",
     "coach"
    ],
    "state": {
@@ -408,17 +467,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.5
+    "coach": 8.7,
+    "learner": 1.7
    }
   },
   {
-   "index": 89,
-   "conversation": 17,
+   "index": 18,
+   "conversation": 5,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Meine Vermutung nach zunehmender Wellenlänge: Röntgenstrahlung, dann sichtbares Licht, dann Radiowellen. Die Frequenz nimmt dabei ab, weil sich alle im Vakuum gleich schnell mit c ausbreiten und wegen c = λ·f bei größerem λ das f kleiner sein muss.",
+   "learner": "Meine Vermutung: Die Frequenz ist dann kleiner, weil alle gleich schnell sind (c = λ · f). Wenn die Wellenberge weiter auseinander liegen, kommen pro Sekunde weniger davon an einem Punkt vorbei.",
    "coach": [
-    "Das stimmt, und auch die Begründung ist vollständig: Weil c im Vakuum für alle gleich ist, gehört zur größeren Wellenlänge die kleinere Frequenz.\n\nJetzt geht es an eine Anwendung: **Die Quelle für den Farbstoff**\n\nEine Tinte reagiert nur in einem schmalen Bereich um **312,5 nm**, auf den das Auge im Modell nicht anspricht. Gesucht ist ein Sender für diese Reaktion.\n\n1. Bestimme den Spektralbereich und die Frequenz im Vakuum (c = 3·10⁸ m/s). Begründe, warum eine rote Lampe die Aufgabe nicht erfüllt.\n2. Ordne diesen Sender, eine rote Lampe und einen Langwellensender nach zunehmender Wellenlänge. Gib die zugehörige Frequenzfolge an.\n3. Nenne alle Bereiche des elektromagnetischen Spektrums, die du kennst, in der Reihenfolge zunehmender Wellenlänge."
+    "**Richtig, und gut begründet.** Weil c = λ · f für alle gleich ist, gehört zur größeren Wellenlänge die kleinere Frequenz. Bei doppelter Wellenlänge ist die Frequenz also halb so groß. Das gilt so im Vakuum.\n\nJetzt wendest du das an. Versuch es selbst, ohne nachzuschlagen:\n\n**1. Überblick:** Nenne die Bereiche des elektromagnetischen Spektrums, die du kennst, geordnet nach zunehmender Wellenlänge.\n\n**2. Die Quelle für den Farbstoff:** Eine Tinte reagiert nur in einem schmalen Bereich um 312,5 nm, auf den das Auge im Modell nicht anspricht. Gesucht ist ein Sender für diese Reaktion.\n\n- **a)** Bestimme Bereich und Frequenz im Vakuum mit c = 3 · 10⁸ m/s. Begründe, warum dein Sender in diesem Bereich strahlen muss.\n- **b)** Ordne diesen Sender, eine rote Lampe und einen Langwellensender nach zunehmender Wellenlänge. Begründe die zugehörige Frequenzfolge.\n\nZur Erinnerung: 1 nm = 10⁻⁹ m. Wenn du irgendwo hängst, sag Bescheid, dann helfe ich dir."
    ],
    "tools": [],
    "order": [
@@ -430,160 +490,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 5.6,
-    "learner": 2.2
-   }
-  },
-  {
-   "index": 90,
-   "conversation": 17,
-   "step": "pause",
-   "preparedStart": false,
-   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
-   "coach": [
-    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schöne Weihnachtstage und bis bald!"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 1.8
-   }
-  },
-  {
-   "index": 91,
-   "conversation": 18,
-   "step": "resumption",
-   "preparedStart": true,
-   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
-   "coach": [
-    "Dein aktives Lernziel: Spektrum elektromagnetischer Wellen\n\nEine Funkantenne empfängt Signale sogar durch den leeren Raum. Radiowellen sind nämlich Schwingungen elektrischer und magnetischer Felder, **genau wie sichtbares Licht**. Sie unterscheiden sich aber in ihrer Wellenlänge λ, dem Abstand benachbarter Wellenberge, und in ihrer Frequenz f, der Zahl der Schwingungen pro Sekunde.\n\nAm Ende kannst du die Spektralbereiche ordnen, Wellenlänge und Frequenz verknüpfen und begründen, welche Strahlung zu welcher technischen Anwendung passt.\n\n**Was vermutest du zum Einstieg?** Alle elektromagnetischen Wellen sind im Vakuum gleich schnell. Wenn eine Welle eine größere Wellenlänge hat als eine andere, ist ihre Frequenz dann größer oder kleiner, und warum?\n\nEine erste Idee in eigenen Worten reicht. Wenn das Thema neu für dich ist, sag einfach „Erklär es mir“, dann gehen wir es an einem Beispiel durch."
-   ],
-   "tools": [
-    {
-     "source": "host",
-     "name": "Skill",
-     "input": {
-      "skill": "skillpilot-coach:skillpilot-coach"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 45,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "frontierGoalIds": [
-        "549269d3-1aef-5c55-9640-ee2a8e2ee9a1"
-       ],
-       "offered": 1
-      }
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "render_skillpilot_goal_visualization",
-     "input": {
-      "goalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-      "expectedStateVersion": 45,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 11.5
-   }
-  },
-  {
-   "index": 92,
-   "conversation": 18,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "Meine Vermutung: Die Frequenz ist dann kleiner. Alle Wellen sind gleich schnell, und wenn die Wellenberge weiter auseinanderliegen, kommen pro Sekunde weniger davon an einer Stelle vorbei, also gilt c = λ · f.",
-   "coach": [
-    "**Richtig, und gut begründet.** Bei gleicher Geschwindigkeit c gilt c = λ · f. Eine größere Wellenlänge bedeutet deshalb eine kleinere Frequenz, weil pro Sekunde weniger Wellenberge an einer festen Stelle vorbeikommen.\n\nJetzt wende das auf einen neuen Fall an:\n\n**Die Quelle für den Farbstoff**\n\nEine Tinte reagiert nur in einem schmalen Bereich um 312,5 nm. Auf diesen Bereich spricht das Auge im Modell nicht an. Gesucht ist ein Sender für diese Reaktion.\n\n1. Bestimme den Spektralbereich und die Frequenz im Vakuum (c = 3 · 10⁸ m/s). Begründe auch, warum der Sender in diesem Bereich strahlen muss.\n2. Ordne diesen Sender, eine rote Lampe und einen Langwellensender nach **zunehmender Wellenlänge**.\n3. Begründe, welche Frequenzfolge sich daraus ergibt.\n\nVersuch es zuerst selbst. Falls dir die Grenzen der Spektralbereiche noch nicht geläufig sind, sag es, dann gebe ich dir vorher einen Überblick."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 5.7,
+    "coach": 8,
     "learner": 2.1
    }
   },
   {
-   "index": 93,
-   "conversation": 18,
+   "index": 19,
+   "conversation": 5,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Bereich und Frequenz**\n\n312,5 nm ist kürzer als das sichtbare Licht (etwa 380 bis 780 nm), liegt also im **Ultravioletten**.\n\nf = c / λ = 3 · 10⁸ m/s / (312,5 · 10⁻⁹ m) = **9,6 · 10¹⁴ Hz**\n\nProbe: 9,6 · 10¹⁴ Hz · 3,125 · 10⁻⁷ m = 3 · 10⁸ m/s, passt.\n\nDer Sender muss dort strahlen, weil die Tinte nur um 312,5 nm reagiert. Licht mit anderer Wellenlänge löst die Reaktion nicht aus, auch wenn es sehr hell ist. Dass das Auge nichts sieht, passt zum UV.\n\n**2. Zunehmende Wellenlänge**\n\nUV-Sender (312,5 nm) < rote Lampe (etwa 700 nm) < Langwellensender (etwa 1 bis 2 km)\n\n**3. Frequenzfolge**\n\nWegen f = c / λ und gleichem c ist die Reihenfolge genau umgekehrt:\n\nf(UV) > f(rot) > f(Langwelle)\n\nZur Kontrolle: rot etwa 3 · 10⁸ / 7 · 10⁻⁷ ≈ 4,3 · 10¹⁴ Hz, Langwelle bei 1,5 km etwa 2 · 10⁵ Hz.",
+   "learner": "**1. Überblick** (nach zunehmender Wellenlänge):\nGammastrahlung, Röntgenstrahlung, UV, sichtbares Licht (etwa 380 bis 780 nm, von Violett bis Rot), Infrarot, Mikrowellen, Radiowellen (UKW, Kurz-, Mittel-, Langwelle).\n\n**2a) Bereich und Frequenz**\n312,5 nm ist kleiner als 380 nm, also liegt das unter dem sichtbaren Violett im **UV**. Das passt auch dazu, dass das Auge nicht darauf anspricht.\n\nf = c / λ = (3 · 10⁸ m/s) / (312,5 · 10⁻⁹ m) = **9,6 · 10¹⁴ Hz**\n\nProbe: 9,6 · 10¹⁴ Hz · 3,125 · 10⁻⁷ m = 3 · 10⁸ m/s ✓\n\nDer Sender muss dort strahlen, weil die Tinte nach der Angabe nur in einem schmalen Bereich um 312,5 nm reagiert. Ein Sender mit anderer Wellenlänge würde die Reaktion nicht auslösen, auch wenn er sehr hell oder stark wäre. Ich brauche also eine UV-Quelle, die wirklich um 312,5 nm abstrahlt. Irgendeine UV-Lampe reicht nicht unbedingt: Eine Schwarzlichtlampe mit etwa 365 nm läge zum Beispiel daneben.\n\n**2b) Reihenfolge**\nNach zunehmender Wellenlänge: UV-Sender (312,5 nm) < rote Lampe (etwa 650 nm) < Langwellensender (etwa 1,5 km).\n\nDie Frequenzen laufen genau umgekehrt, weil im Vakuum f = c / λ gilt und c für alle gleich ist:\n\n- UV-Sender: 9,6 · 10¹⁴ Hz\n- rote Lampe: 3 · 10⁸ / 6,5 · 10⁻⁷ ≈ 4,6 · 10¹⁴ Hz\n- Langwelle: 3 · 10⁸ / 1500 = 2 · 10⁵ Hz = 200 kHz\n\nAlso f(UV) > f(rot) > f(Langwelle). Die 650 nm und 1,5 km sind typische Werte, die ich selbst angenommen habe.",
    "coach": [
-    "**Alles richtig.** Bereich und Frequenz stimmen, deine Probe passt, und die beiden Reihenfolgen sind sauber begründet. Stark ist auch der Hinweis, dass große Helligkeit die falsche Wellenlänge nicht ersetzt.\n\nOffen sind noch das gesamte Spektrum und Anwendungen, bei denen keine Wellenlänge vorgegeben ist. Dazu eine letzte Aufgabe:\n\n**a)** Nenne alle Bereiche des elektromagnetischen Spektrums, geordnet **von der größten zur kleinsten Wellenlänge**.\n\n**b)** Ordne jeder dieser drei Aufgaben einen Bereich zu und begründe deine Wahl damit, was die Strahlung am Ziel bewirkt oder wie sie sich dort verhält:\n\n1. In einem geschlossenen Koffer soll ein Metallwerkzeug sichtbar gemacht werden, ohne den Koffer zu öffnen.\n2. Eine wasserhaltige Suppe soll im Inneren eines Geräts erwärmt werden, während der trockene Keramikteller selbst kaum Energie aufnimmt.\n3. In einem völlig dunklen Raum soll eine Kamera warme Personen erkennen, ohne sie zu beleuchten."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 5.7,
-    "learner": 5.3
-   }
-  },
-  {
-   "index": 94,
-   "conversation": 18,
-   "step": "escalation",
-   "preparedStart": false,
-   "learner": "**a) Von der größten zur kleinsten Wellenlänge**\n\nRadiowellen > Mikrowellen > Infrarot > sichtbares Licht > Ultraviolett > Röntgenstrahlung > Gammastrahlung\n\nKontrolle: In dieser Reihenfolge nimmt die Frequenz wegen f = c / λ zu.\n\n**b) Zuordnung**\n\n1. **Werkzeug im Koffer: Röntgenstrahlung.** Sie durchdringt Stoff und Kunststoff des Koffers größtenteils, wird aber vom dichten Metall viel stärker absorbiert. Auf einem Detektor hinter dem Koffer erscheint das Werkzeug deshalb als Schatten.\n\n2. **Suppe erwärmen: Mikrowellen.** Das Wasser in der Suppe nimmt ihre Energie gut auf, weil die Wassermoleküle im wechselnden elektrischen Feld ständig mitgedreht werden, und dadurch wird die Suppe warm. Der trockene Keramikteller absorbiert kaum. Die Mikrowellen dringen auch ein Stück (wenige Zentimeter) in die Suppe ein, der Rest wird durch Wärmeleitung und Umrühren warm.\n\n3. **Personen im Dunkeln: Infrarot.** Warme Körper senden selbst Infrarotstrahlung aus, bei etwa 30 °C Hauttemperatur vor allem um 10 µm. Die Wärmebildkamera muss diese Strahlung nur empfangen, eine Beleuchtung ist also nicht nötig. Personen heben sich ab, weil sie wärmer sind als die Umgebung und deshalb stärker strahlen.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "**Sehr gut, das Lernziel „Spektrum elektromagnetischer Wellen“ ist damit gemeistert und gespeichert.**\n\n- **Spektrum:** Alle sieben Bereiche stehen in der richtigen Reihenfolge, und du hast sie richtig mit der Frequenz verknüpft.\n- **Koffer:** Du hast mit der unterschiedlich starken Absorption begründet, wie das Bild entsteht.\n- **Suppe:** Die Begründung trifft sowohl die Suppe als auch den Teller.\n- **Wärmebild:** Du hast erkannt, dass die Personen selbst strahlen und deshalb keine Beleuchtung nötig ist.\n\nAls Nächstes käme die Prüfungsaufgabe **„Welche Angaben gehören ins Gerätehandbuch?“** (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, Hinweise gibt es erst nach der Bewertung.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zum Spektrum klären?"
+    "**Sehr gute Arbeit, alles stimmt.**\n\n- **Überblick:** Du hast alle sieben Bereiche in der richtigen Reihenfolge genannt.\n- **Farbstoff-Quelle:** Du hast UV und 9,6 · 10¹⁴ Hz richtig bestimmt und mit der Probe abgesichert. Deine Begründung trifft den Kern: Entscheidend ist die passende Wellenlänge, nicht die Leistung. Der Hinweis auf die 365-nm-Lampe zeigt das gut.\n- **Reihenfolge:** Wellenlängen und Frequenzen sind korrekt und gegenläufig begründet. Dass du deine Beispielwerte als Annahmen gekennzeichnet hast, ist sauber.\n\nDas Lernziel **„Spektrum elektromagnetischer Wellen“** ist damit nach meiner Einschätzung erreicht und gespeichert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Welche Angaben gehören ins Gerätehandbuch?“** (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zum Spektrum klären?"
    ],
    "tools": [
     {
@@ -591,7 +509,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
-      "expectedStateVersion": 45,
+      "expectedStateVersion": 18,
       "language": "de"
      },
      "outcome": {
@@ -599,7 +517,7 @@
       "status": "SUCCESS",
       "savedGoalId": "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
       "savedMastery": 1,
-      "stateVersion": 46,
+      "stateVersion": 19,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -621,25 +539,24 @@
     "tool",
     "coach"
    ],
-   "escalated": true,
    "state": {
     "activeGoalId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
     "masteredBlockGoals": 1,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.4,
-    "learner": 5.9
+    "coach": 14.3,
+    "learner": 7.6
    }
   },
   {
-   "index": 95,
-   "conversation": 18,
-   "step": "walk",
+   "index": 20,
+   "conversation": 5,
+   "step": "pause",
    "preparedStart": false,
-   "learner": "weiter",
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Dein aktives Lernziel: Welche Angaben gehören ins Gerätehandbuch?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab.\n\n---\n\nEine Werkstatt für Funk und Optik überarbeitet ihr Gerätehandbuch. Für alle Modellangaben im Vakuum gilt eine Lichtgeschwindigkeit von 3 · 10⁸ m/s.\n\n**A.** Während ein Funksender eine Schwingung ausführt, erzeugt eine grüne Lichtquelle 8,4 · 10⁶ volle Schwingungen. Beide senden durch leeren Raum. Ein Redakteur hält die Funkwelle für langsamen Schall. Vergleiche, wie weit der erste Berg jeder der beiden Wellen in diesem Zeitfenster kommt, und bestimme das Verhältnis ihrer Wellenlängen. Widerlege die Deutung anhand des Wellentyps und begründe das Wellenlängenverhältnis.\n\n**B.** Ein Register soll die sieben Spektralbereiche nach steigender Frequenz aufführen. Grobe Grenzen zwischen ihnen liegen bei den Wellenlängen 0,01 nm, 10 nm, 380 nm, 780 nm, 1 mm und 1 m. Gerät 1 strahlt mit der Frequenz 6 · 10¹⁷ Hz, Gerät 2 mit der Wellenlänge 2 cm. Stelle das Register auf und trage beide Geräte bei ihrem Bereich ein. Begründe beide Einträge.\n\n**C.** In einer Tabelle sind die Frequenzen geprüft. Genau ein Exponent in der Spalte der Vakuumwellenlängen ist falsch. Die Zeilen lauten:\n\n| Zeile | Frequenz | Vakuumwellenlänge |\n|---|---|---|\n| P | 6,25 · 10⁹ Hz | 4,8 · 10⁻² m |\n| Q | 6,4 · 10¹⁴ Hz | 4,6875 · 10⁻⁸ m |\n| R | 7,5 · 10¹³ Hz | 4,0 · 10⁻⁶ m |\n\nErmittle die betroffene Zeile und den richtigen Exponenten. Belege die Diagnose unabhängig von den Bereichsnamen und gib an, um welchen Faktor die eingetragene Wellenlänge zu groß oder zu klein ist.\n\n**D.** Für die Untersuchung eines übermalten Schriftzugs soll ein Gerät die darunterliegende Schrift sichtbar machen. Im Modell lässt die Deckschicht nur zwischen 1,52 und 1,68 µm genügend Strahlung in beiden Richtungen durch. In diesem Fenster reflektiert der helle Grund stark, die Schrift kaum. Welchen Spektralbereich müssen Quelle und Empfänger abdecken? Erkläre, wie die Schrift als Bild erkennbar wird und ob das Auge allein als Empfänger genügt."
+    "Alles klar. Dein Fortschritt ist gespeichert, und die Prüfungsaufgabe wartet auf dich. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann!"
    ],
    "tools": [],
    "order": [
@@ -651,18 +568,78 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.2,
-    "learner": 2.5
+    "coach": 1.6
    }
   },
   {
-   "index": 96,
-   "conversation": 18,
+   "index": 21,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Welche Angaben gehören ins Gerätehandbuch?\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile A bis D selbstständig und gib sie zusammen in einer Abgabe ab. Rückmeldung bekommst du erst danach. Du kannst auch abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen.\n\n---\n\nEine Werkstatt für Funk und Optik überarbeitet ihr Gerätehandbuch. Für alle Modellangaben im Vakuum gilt eine Lichtgeschwindigkeit von $3\\cdot10^8\\,\\mathrm{m/s}$.\n\n**A.** Während ein Funksender eine Schwingung ausführt, erzeugt eine grüne Lichtquelle $8{,}4\\cdot10^6$ volle Schwingungen. Beide senden durch leeren Raum. Ein Redakteur hält die Funkwelle für langsamen Schall. Vergleiche, wie weit der erste Berg jeder der beiden Wellen in diesem Zeitfenster kommt, und bestimme das Verhältnis ihrer Wellenlängen. Widerlege die Deutung anhand des Wellentyps und begründe das Wellenlängenverhältnis.\n\n**B.** Ein Register soll die sieben Spektralbereiche nach steigender Frequenz aufführen. Grobe Grenzen zwischen ihnen liegen bei den Wellenlängen $0{,}01\\,\\mathrm{nm}$, $10\\,\\mathrm{nm}$, $380\\,\\mathrm{nm}$, $780\\,\\mathrm{nm}$, $1\\,\\mathrm{mm}$ und $1\\,\\mathrm{m}$. Gerät 1 strahlt mit der Frequenz $6\\cdot10^{17}\\,\\mathrm{Hz}$, Gerät 2 mit der Wellenlänge $2\\,\\mathrm{cm}$. Stelle das Register auf und trage beide Geräte bei ihrem Bereich ein. Begründe beide Einträge.\n\n**C.** In einer Tabelle sind die Frequenzen geprüft. Genau ein Exponent in der Spalte der Vakuumwellenlängen ist falsch. Die Zeilen lauten:\n\n| Zeile | Frequenz | Vakuumwellenlänge |\n|---|---|---|\n| P | $6{,}25\\cdot10^{9}\\,\\mathrm{Hz}$ | $4{,}8\\cdot10^{-2}\\,\\mathrm{m}$ |\n| Q | $6{,}4\\cdot10^{14}\\,\\mathrm{Hz}$ | $4{,}6875\\cdot10^{-8}\\,\\mathrm{m}$ |\n| R | $7{,}5\\cdot10^{13}\\,\\mathrm{Hz}$ | $4{,}0\\cdot10^{-6}\\,\\mathrm{m}$ |\n\nErmittle die betroffene Zeile und den richtigen Exponenten. Belege die Diagnose unabhängig von den Bereichsnamen und gib an, um welchen Faktor die eingetragene Wellenlänge zu groß oder zu klein ist.\n\n**D.** Für die Untersuchung eines übermalten Schriftzugs soll ein Gerät die darunterliegende Schrift sichtbar machen. Im Modell lässt die Deckschicht nur zwischen $1{,}52$ und $1{,}68\\,\\mathrm{\\mu m}$ genügend Strahlung in beiden Richtungen durch. In diesem Fenster reflektiert der helle Grund stark, die Schrift kaum. Welchen Spektralbereich müssen Quelle und Empfänger abdecken? Erkläre, wie die Schrift als Bild erkennbar wird und ob das Auge allein als Empfänger genügt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "549269d3-1aef-5c55-9640-ee2a8e2ee9a1"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 6,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Funksender und grüne Lichtquelle**\n\nDas Zeitfenster ist eine Periode T der Funkwelle. In dieser Zeit macht das grüne Licht 8,4 · 10⁶ Schwingungen, also ist f_grün = 8,4 · 10⁶ · f_Funk.\n\n- **Weg der ersten Berge:** Beide Wellen sind im Vakuum mit c unterwegs, beide Berge kommen also gleich weit: s = c · T (Verhältnis 1 : 1).\n- **Wellenlängen:** Auf dieser Strecke liegt genau **eine** Funkwellenlänge, aber es liegen 8,4 · 10⁶ grüne Wellenlängen darauf. Also ist s = λ_Funk = 8,4 · 10⁶ · λ_grün und damit **λ_Funk : λ_grün = 8,4 · 10⁶ : 1**.\n- **Probe:** Mit λ_grün ≈ 530 nm wäre λ_Funk ≈ 4,5 m, das passt zu Radiowellen.\n- **Widerlegung:** Die Funkwelle ist kein langsamer Schall, sondern eine elektromagnetische Welle aus schwingenden elektrischen und magnetischen Feldern. Schall ist eine mechanische Druckwelle, braucht ein Medium und käme durch den leeren Raum gar nicht. Außerdem ist er in Luft nur etwa 340 m/s schnell.\n- **Begründung des Verhältnisses:** Wegen λ = c / f und gleichem c gehört zur 8,4 · 10⁶-mal kleineren Frequenz eine 8,4 · 10⁶-mal größere Wellenlänge. Es liegt also an der Frequenz und nicht an einer anderen Geschwindigkeit.\n\n**B. Register nach steigender Frequenz**\n\nDie Grenzen rechne ich mit f = c / λ um.\n\n| Bereich | Wellenlänge | Frequenz | Gerät |\n|---|---|---|---|\n| Radiowellen | über 1 m | unter 3 · 10⁸ Hz | |\n| Mikrowellen | 1 m bis 1 mm | 3 · 10⁸ bis 3 · 10¹¹ Hz | **Gerät 2** |\n| Infrarot | 1 mm bis 780 nm | 3 · 10¹¹ bis 3,85 · 10¹⁴ Hz | |\n| Sichtbares Licht | 780 bis 380 nm | 3,85 · 10¹⁴ bis 7,9 · 10¹⁴ Hz | |\n| Ultraviolett | 380 bis 10 nm | 7,9 · 10¹⁴ bis 3 · 10¹⁶ Hz | |\n| Röntgenstrahlung | 10 bis 0,01 nm | 3 · 10¹⁶ bis 3 · 10¹⁹ Hz | **Gerät 1** |\n| Gammastrahlung | unter 0,01 nm | über 3 · 10¹⁹ Hz | |\n\n- **Gerät 1:** λ = 3 · 10⁸ / 6 · 10¹⁷ m = 5 · 10⁻¹⁰ m = 0,5 nm. Das liegt zwischen 0,01 und 10 nm, also Röntgenstrahlung.\n- **Gerät 2:** 2 cm liegt zwischen 1 mm und 1 m, also Mikrowellen (f = 3 · 10⁸ / 0,02 m = 1,5 · 10¹⁰ Hz).\n\n**C. Fehlerhafter Exponent**\n\nUnabhängig von den Bereichsnamen muss in jeder Zeile f · λ = 3 · 10⁸ m/s gelten.\n\n- P: 6,25 · 10⁹ · 4,8 · 10⁻² = 3 · 10⁸, stimmt.\n- Q: 6,4 · 10¹⁴ · 4,6875 · 10⁻⁸ = 3 · 10⁷, **falsch**.\n- R: 7,5 · 10¹³ · 4,0 · 10⁻⁶ = 3 · 10⁸, stimmt.\n\nIn **Zeile Q** muss es **4,6875 · 10⁻⁷ m** heißen (Exponent −7 statt −8). Die eingetragene Wellenlänge ist um den **Faktor 10 zu klein**.\n\n**D. Übermalter Schriftzug**\n\n- **Bereich:** 1,52 bis 1,68 µm sind 1520 bis 1680 nm, also mehr als 780 nm. Quelle und Empfänger müssen im **Infrarot** arbeiten (etwa 1,8 · 10¹⁴ bis 2,0 · 10¹⁴ Hz), und zwar genau in diesem Fenster.\n- **Bild:** Die Quelle bestrahlt die Stelle. Die Strahlung geht durch die Deckschicht, wird vom hellen Grund stark und von der Schrift kaum zurückgeworfen und geht wieder durch die Deckschicht zum Empfänger. Der Empfänger misst Punkt für Punkt, wie viel ankommt (Kamera mit vielen Pixeln oder Abtasten), und stellt das als Helligkeit auf einem Bildschirm dar. Die Schrift erscheint dunkel auf hellem Grund.\n- **Auge:** Es genügt nicht, weil es Infrarot nicht wahrnimmt. Sichtbares Licht hilft auch nicht, weil die Deckschicht es im Modell nicht ausreichend durchlässt. Man braucht also einen IR-empfindlichen Empfänger, der das Signal in ein sichtbares Bild umwandelt.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Meine Abgabe zu A bis D**\n\n**A. Funkwelle und grünes Licht**\n\nDas Zeitfenster ist eine Periodendauer T des Funksenders. Beide Wellen sind elektromagnetische Wellen und laufen im Vakuum mit c = 3·10⁸ m/s.\n\n- Erster Berg der Funkwelle: s = c·T\n- Erster Berg des Lichts: s = c·T\n\nBeide kommen also gleich weit, das Verhältnis der Strecken ist 1.\n\nIn dieser Strecke liegt bei der Funkwelle genau eine Wellenlänge, beim Licht liegen dort 8,4·10⁶ Wellenlängen:\n\nλ_Funk = 8,4·10⁶ · λ_Licht, also **λ_Funk : λ_Licht = 8,4·10⁶**\n\nBegründung: Bei gleicher Geschwindigkeit gilt λ = c/f. Das Licht schwingt 8,4·10⁶-mal so oft, deshalb ist seine Wellenlänge um diesen Faktor kleiner.\n\nZur Deutung des Redakteurs: Schall ist eine mechanische Welle und braucht ein Medium, durch leeren Raum kommt er nicht. Die Funkwelle breitet sich aber durch leeren Raum aus und ist eine elektromagnetische Welle. Sie ist auch nicht langsamer als das Licht. Sie schwingt nur seltener und hat eine größere Wellenlänge.\n\n**B. Register (nach steigender Frequenz)**\n\n| Nr. | Bereich | Wellenlänge | Gerät |\n|---|---|---|---|\n| 1 | Radiowellen | über 1 m | |\n| 2 | Mikrowellen | 1 mm bis 1 m | Gerät 2 |\n| 3 | Infrarot | 780 nm bis 1 mm | |\n| 4 | sichtbares Licht | 380 nm bis 780 nm | |\n| 5 | Ultraviolett | 10 nm bis 380 nm | |\n| 6 | Röntgenstrahlung | 0,01 nm bis 10 nm | Gerät 1 |\n| 7 | Gammastrahlung | unter 0,01 nm | |\n\n- Gerät 1: λ = c/f = 3·10⁸ / 6·10¹⁷ m = 5·10⁻¹⁰ m = 0,5 nm. Das liegt zwischen 0,01 nm und 10 nm, also Röntgenstrahlung.\n- Gerät 2: λ = 2 cm = 0,02 m. Das liegt zwischen 1 mm und 1 m, also Mikrowellen (f = c/λ = 1,5·10¹⁰ Hz).\n\n**C. Fehler in der Tabelle**\n\nIch rechne jede Zeile mit λ = c/f nach:\n\n- P: 3·10⁸ / 6,25·10⁹ = 4,8·10⁻² m, stimmt.\n- Q: 3·10⁸ / 6,4·10¹⁴ = 4,6875·10⁻⁷ m, eingetragen ist 10⁻⁸.\n- R: 3·10⁸ / 7,5·10¹³ = 4,0·10⁻⁶ m, stimmt.\n\n**Zeile Q ist falsch, der richtige Exponent ist −7.** Die eingetragene Wellenlänge ist um den Faktor 10 zu klein.\nProbe: 6,4·10¹⁴ · 4,6875·10⁻⁸ = 3·10⁷ m/s statt 3·10⁸ m/s.\n\n**D. Übermalter Schriftzug**\n\n1,52 bis 1,68 µm sind 1520 bis 1680 nm. Das liegt zwischen 780 nm und 1 mm, also müssen Quelle und Empfänger **Infrarot** abdecken, und zwar genau dieses Fenster.\n\nSo wird die Schrift sichtbar:\n1. Die Quelle bestrahlt die Stelle mit Infrarot aus diesem Fenster.\n2. Die Strahlung geht durch die Deckschicht.\n3. Der helle Grund reflektiert stark, die Schrift kaum.\n4. Das Reflektierte geht wieder durch die Deckschicht zum Empfänger.\n5. Der Empfänger muss ortsaufgelöst messen, z. B. eine Infrarotkamera mit vielen Pixeln. Die gemessene Intensität wird auf einem Bildschirm als Helligkeit dargestellt. Die Schrift erscheint dann dunkel auf hellem Grund.\n\nDas Auge allein genügt nicht, weil es nur etwa 380 bis 780 nm wahrnimmt. Das Infrarot bei rund 1600 nm sieht es nicht.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist damit nach meiner Bewertung gemeistert und gespeichert. Stark!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Funk und Licht | 3 / 3 | Gleiche Strecke für beide ersten Berge und darauf eine Funkwellenlänge gegenüber 8,4 · 10⁶ grünen. Die Schall-Deutung hast du über Wellentyp und fehlendes Medium widerlegt. |\n| **B** Register | 3 / 3 | Alle sieben Bereiche nach steigender Frequenz geordnet und beide Geräte mit den Grenzen begründet eingetragen. |\n| **C** Exponentenfehler | 3 / 3 | Zeile Q über das Produkt f · λ gefunden, auf 10⁻⁷ m korrigiert und den Fehler richtig angegeben: Faktor 10 zu klein. |\n| **D** Schriftzug | 3 / 3 | Infrarot aus dem Durchlassfenster erschlossen, den Bildkontrast über die Rückstrahlung erklärt und das Auge als Empfänger ausgeschlossen. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt in allen Teilen mit ihr überein. Deine Proben in A und C und die umgerechneten Frequenzgrenzen in B waren nicht verlangt, sichern deine Ergebnisse aber gut ab. In D betont die Musterlösung, dass Beleuchtung und Detektor in einem **gemeinsamen** Teil des Fensters arbeiten müssen. Das hast du mit „genau in diesem Fenster“ abgedeckt.\n\nAls Nächstes käme **„Polarisation und Schwingungsebene“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+    "**Bestanden mit 12 von 12 Punkten.** Das Lernziel „Welche Angaben gehören ins Gerätehandbuch?“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was deine Abgabe zeigt |\n|---|---|---|\n| **A** | 3 / 3 | Du begründest das Verhältnis $8{,}4\\cdot10^6$ damit, dass auf derselben Strecke unterschiedlich viele Wellenlängen liegen. Den Redakteur widerlegst du mit dem Wellentyp und dem fehlenden Medium. |\n| **B** | 3 / 3 | Alle sieben Bereiche stehen in der richtigen Reihenfolge nach steigender Frequenz. Beide Geräte sind richtig eingeordnet und mit den Grenzen begründet. |\n| **C** | 3 / 3 | Du findest Zeile Q mit dem richtigen Exponenten $-7$. Du gibst den Faktor 10 samt Richtung an (zu klein). Deine Probe über $f\\cdot\\lambda$ belegt den Fehler ohne die Bereichsnamen. |\n| **D** | 3 / 3 | Du erschließt Infrarot aus dem Durchlassfenster, erklärst das Bild über den Reflexionskontrast und begründest, warum das Auge nicht genügt. |\n\n**Vergleich mit der Musterlösung:** Deine Lösungswege stimmen inhaltlich mit ihr überein. In D gehst du mit dem ortsaufgelösten Empfänger, etwa einer Infrarotkamera, sogar etwas genauer darauf ein, wie ein Bild entsteht.\n\nAls Nächstes käme **„Polarisation und Schwingungsebene“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
    ],
    "tools": [
     {
@@ -681,7 +658,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
-      "expectedStateVersion": 46,
+      "expectedStateVersion": 19,
       "earnedPoints": 12,
       "language": "de"
      },
@@ -690,7 +667,7 @@
       "status": "SUCCESS",
       "savedGoalId": "03c751aa-05d0-5a15-adbc-bdadce4d8a94",
       "savedMastery": 1,
-      "stateVersion": 47,
+      "stateVersion": 20,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -699,7 +676,7 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -719,8 +696,8 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 12.2,
-    "learner": 17
+    "coach": 13.4,
+    "learner": 14.6
    }
   }
  ]

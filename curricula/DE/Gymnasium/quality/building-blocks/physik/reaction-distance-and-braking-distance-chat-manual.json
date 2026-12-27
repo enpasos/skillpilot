@@ -9,7 +9,7 @@
  "label": "reaction-distance-and-braking-distance",
  "title": "Reaktionsweg und Bremsweg",
  "taskId": "e512d6eb-d120-570f-bed0-c7dbb3a42605",
- "contentSha256": "sha256:61468a36a3b9e55d86a3b816524c062b773a635ac3e38d3cf481a72ca64751d4",
+ "contentSha256": "sha256:6fa6c1ffea6aa75077699a3c3a5748e5b4f2ca9a0cb3f08046f08493d0572dd9",
  "autoPilot": false,
  "result": "confirmed",
  "reasons": [],
@@ -26,8 +26,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "31ef5bd4497a3ece0107632dacd0c1f6677f4ebb",
-  "backendBuild": "31ef5bd4497a3ece0107632dacd0c1f6677f4ebb",
+  "backendCommit": "a780c63eca396e3b272ed9f6be0906de5403d809",
+  "backendBuild": "a780c63eca396e3b272ed9f6be0906de5403d809",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,7 +35,7 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:2e76e5a6226bd6146a7a9a485017f65f30b0df63f8138990974ae2b3c30109c3"
+  "courseSha256": "sha256:c5a35e61c0470789852ae486e65d714ad84ca87fbb88046edd3151e5da1442ad"
  },
  "harness": [
   {
@@ -50,31 +50,46 @@
     "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
     "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
    }
+  },
+  {
+   "fromConversation": 9,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:4a7831126fe3d83ec824531736bb7bb03eb7443325d7da41c410b3d3a0156294",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
   }
  ],
  "walk": {
-  "selection": "blocks-c679f33e",
+  "selection": "blocks-19698bed",
   "focus": "the selected building blocks",
-  "blocks": 2,
+  "blocks": 4,
   "sequence": [
    "reaction-distance-and-braking-distance",
-   "damping-and-resonance"
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "conservation-of-momentum-in-recoil"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 33,
-  "conversations": 4,
+  "turns": 62,
+  "conversations": 8,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-c679f33e/manual/walk-manual-transcript-33.json",
-   "finalSha256": "sha256:ae8aceea6ab9ec07bec93d3eadd6cef126e4eb325d4ee3cb7473bb2dcb771873",
-   "sha256": "sha256:7fe7ed80d322ad6dff5c13b2c2f41c0b1a888afd0a547736bae7e6047e789f58",
-   "bytes": 113235,
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-19698bed/manual/walk-manual-transcript-62.json",
+   "finalSha256": "sha256:479354f0360482e0de30b12169918aa154424751278561cb3e8e3c31406969a4",
+   "sha256": "sha256:f4b02178796f0bdbc8f7886e736bf06cc16b162455f37e78a612a614a8464b42",
+   "bytes": 189870,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 113,
+  "restoredResults": 91,
   "restoredOpenings": [
    "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
   ],
@@ -150,7 +165,7 @@
     "taskRevision": "sha256:43bf34690635b7320cb87d1a7b60f6099725d960369098c7f3086c57daf71084",
     "rubricRevision": "sha256:ab9c3bd936cb61b35c905acc369ef5398da1634c8865ee3ef22aaa6016a454ed",
     "fingerprint": "sha256:d72818f458c60403791744d93305648885ec5a6cf1e0208974c5742d76f9e3b7",
-    "passedAt": "2026-12-27T10:04:33.532428Z"
+    "passedAt": "2026-12-27T12:52:34.138627Z"
    },
    "earnedPoints": 15,
    "maxPoints": 15,
@@ -180,16 +195,16 @@
     "taskRevision": "sha256:43bf34690635b7320cb87d1a7b60f6099725d960369098c7f3086c57daf71084",
     "rubricRevision": "sha256:ab9c3bd936cb61b35c905acc369ef5398da1634c8865ee3ef22aaa6016a454ed",
     "fingerprint": "sha256:d72818f458c60403791744d93305648885ec5a6cf1e0208974c5742d76f9e3b7",
-    "passedAt": "2026-12-27T10:04:33.532428Z"
+    "passedAt": "2026-12-27T12:52:34.138627Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "e6895bc3-fcbd-59ad-baef-a78c97a13e11",
-   "toTitle": "Gedämpfte Schwingungen beschreiben",
+   "toGoalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
+   "toTitle": "Mechanische Arbeit als Energieänderung",
    "to": {
-    "block": "damping-and-resonance",
-    "unitId": "539fc21b-08fe-5214-a45d-744f89d54b4b"
+    "block": "work-and-kinetic-energy",
+    "unitId": "4b47ab0f-f4cc-5f54-9175-aa8165e12982"
    },
    "turn": 15,
    "by": "coach",
@@ -204,7 +219,7 @@
    "preparedStart": true,
    "by": "coach",
    "backendChoice": false,
-   "offered": 3,
+   "offered": 6,
    "offeredWithoutBackendChoice": true
   },
   {
@@ -213,7 +228,7 @@
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 2,
+   "offered": 5,
    "offeredWithoutBackendChoice": true
   },
   {
@@ -222,16 +237,16 @@
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 2,
+   "offered": 5,
    "offeredWithoutBackendChoice": true
   },
   {
    "turn": 15,
-   "goalId": "e6895bc3-fcbd-59ad-baef-a78c97a13e11",
+   "goalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 1,
+   "offered": 4,
    "offeredWithoutBackendChoice": true
   }
  ],
@@ -241,8 +256,8 @@
    "number": 1,
    "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-27T10:01:04.236Z",
-   "endedAt": "2026-12-27T10:02:04.935Z",
+   "startedAt": "2026-12-27T12:49:05.807Z",
+   "endedAt": "2026-12-27T12:50:13.986Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -252,8 +267,8 @@
    "number": 2,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-27T10:02:05.686Z",
-   "endedAt": "2026-12-27T10:04:51.707Z",
+   "startedAt": "2026-12-27T12:50:14.753Z",
+   "endedAt": "2026-12-27T12:52:52.165Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -264,16 +279,17 @@
   "30ddb2d7-b991-55fe-9e74-37ffe1048f9f": "Geradlinige Bewegung mit Reibung modellieren",
   "4a2bf015-052b-4af0-aed7-324259fa1a8a": "Physik im Straßenverkehr: Sicherheitsabstände bewerten",
   "e512d6eb-d120-570f-bed0-c7dbb3a42605": "Wo muss der Hallenwagen halten?",
-  "e6895bc3-fcbd-59ad-baef-a78c97a13e11": "Gedämpfte Schwingungen beschreiben",
-  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+  "c1c71daa-042b-4f4c-8c31-0ac366f5149e": "Mechanische Arbeit als Energieänderung",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "7eeff2de-6015-49a6-a96e-a488d886dc9f": "Kinetische Energie"
  },
  "cost": {
-  "coachUsd": 0.7204,
-  "learnerUsd": 0.1775,
-  "totalUsd": 0.8979
+  "coachUsd": 0.7289,
+  "learnerUsd": 0.1678,
+  "totalUsd": 0.8967
  },
- "startedAt": "2026-12-27T10:01:04.236Z",
- "finishedAt": "2026-12-27T10:04:51.707Z",
+ "startedAt": "2026-12-27T12:49:05.807Z",
+ "finishedAt": "2026-12-27T12:52:52.165Z",
  "transcript": [
   {
    "index": 0,
@@ -282,7 +298,7 @@
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Ich habe deinen Lernstand geladen und dein nächstes Ziel aktiviert, jetzt kann es losgehen.\n\nDein aktives Lernziel: Geradlinige Bewegung mit Reibung modellieren\n\n**Zuerst zur Wahl:** In dieser Einheit ist 1 Lernkarte fällig. Wenn du sie zuerst machen möchtest, sag „Karten“.\n\n**Oder wir starten direkt mit dem Thema.** Stell dir vor, eine Kiste rutscht nach einem Stoß über einen waagerechten Boden nach rechts und wird dabei nicht mehr angeschoben.\n\n- Welche Kräfte wirken auf die Kiste, und in welche Richtung zeigen sie?\n- Was passiert dadurch mit ihrer Geschwindigkeit?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag das."
+    "Dein aktives Lernziel: Geradlinige Bewegung mit Reibung modellieren\n\n**1 Lernkarte dieser Einheit ist fällig.** Du kannst sie zuerst machen oder direkt mit dem Thema weitermachen.\n\n**Zum Einstieg ins Thema:** Ein Filzklotz bekommt einen Schubs und gleitet auf einem waagerechten Tisch nach rechts. Danach schiebt ihn niemand mehr, und er wird langsamer, bis er liegen bleibt.\n\n- Welche Kräfte wirken während des Gleitens auf den Klotz, und in welche Richtung?\n- Was denkst du: Wenn er doppelt so schnell startet, rutscht er dann doppelt so weit, weiter als doppelt so weit oder weniger? Warum?\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch zuerst an einem Beispiel."
    ],
    "tools": [
     {
@@ -317,7 +333,7 @@
        "frontierGoalIds": [
         "30ddb2d7-b991-55fe-9e74-37ffe1048f9f"
        ],
-       "offered": 3
+       "offered": 6
       }
      }
     },
@@ -357,7 +373,7 @@
        "frontierGoalIds": [
         "4a2bf015-052b-4af0-aed7-324259fa1a8a"
        ],
-       "offered": 2
+       "offered": 5
       }
      }
     },
@@ -388,7 +404,7 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 16.2
+    "coach": 16.3
    }
   },
   {
@@ -396,9 +412,9 @@
    "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Die Kiste wird durch die Gewichtskraft nach unten und die Normalkraft nach oben beeinflusst, die sich ausgleichen, und durch die Reibungskraft nach links, also entgegen der Bewegung. Deshalb wird sie immer langsamer, bis sie stehen bleibt; eine Kraft nach rechts gibt es nach dem Stoß nicht mehr.",
+   "learner": "Nach unten wirkt die Gewichtskraft, nach oben die Normalkraft vom Tisch und nach links, gegen die Bewegung, die Gleitreibungskraft; eine Kraft nach rechts gibt es nach dem Schubs nicht mehr. Ich vermute, er rutscht mehr als doppelt so weit, wahrscheinlich viermal so weit, weil die Reibung gleich stark bremst und er bei doppeltem Tempo länger braucht und dabei auch im Schnitt schneller ist.",
    "coach": [
-    "Genau richtig. Du hast alle Kräfte mit ihrer Richtung benannt und erkannt, dass nach dem Stoß nichts mehr nach rechts wirkt. Die Kiste braucht keine Kraft, um sich weiterzubewegen. Die Reibung sorgt dafür, dass sie langsamer wird.\n\nJetzt machen wir daraus ein Rechenmodell, mit einer zusätzlichen Kraft:\n\n**Zwei Kräfte auf dem Gleitschuh**\n\nEin Gleitschuh mit $2{,}4\\,\\mathrm{kg}$ gleitet mit $2{,}8\\,\\mathrm{m/s}$ nach Osten. Eine Schnur zieht weiter mit $1{,}8\\,\\mathrm N$ nach Osten, während die ebene Bahn mit $4{,}2\\,\\mathrm N$ nach Westen bremst. Beide Beträge bleiben beim Gleiten gleich. Beim Stillstand wird die Schnur locker. Osten zählt positiv.\n\nBestimme, wann und wie weit vom Start der Schuh hält. Was geschieht danach?\n\nSchreib deinen Rechenweg mit Vorzeichen auf und begründe kurz, warum das Tempo gleichmäßig abnimmt."
+    "Das stimmt alles, auch dass nach dem Schubs keine Kraft mehr nach rechts wirkt. Gewichtskraft und Normalkraft gleichen sich aus, übrig bleibt nur die Reibung nach links.\n\nAuch deine Vermutung **„viermal so weit“** ist richtig, solange die Reibung gleich bleibt: doppelte Bremszeit mal doppeltes Durchschnittstempo ergibt den vierfachen Weg.\n\nJetzt rechnest du selbst, in einer etwas veränderten Situation:\n\n**Zwei Kräfte auf dem Gleitschuh**\n\nEin Gleitschuh mit 2,4 kg gleitet mit 2,8 m/s nach Osten. Eine Schnur zieht weiter mit 1,8 N nach Osten, während die ebene Bahn mit 4,2 N nach Westen bremst. Beide Beträge bleiben beim Gleiten gleich. Beim Stillstand wird die Schnur locker. Osten zählt positiv.\n\n**Bestimme, wann und wie weit vom Start der Schuh hält. Was geschieht danach?**\n\nSchreib deinen Rechenweg mit Vorzeichen auf und begründe kurz, warum das Tempo gleichmäßig abnimmt."
    ],
    "tools": [],
    "order": [
@@ -410,8 +426,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.6,
-    "learner": 2.2
+    "coach": 6,
+    "learner": 3.9
    }
   },
   {
@@ -419,9 +435,9 @@
    "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Kräfte beim Gleiten** (Osten positiv; Gewichtskraft und Normalkraft heben sich auf):\n\nF_res = +1,8 N − 4,2 N = −2,4 N\n\na = F_res / m = −2,4 N / 2,4 kg = −1,0 m/s²\n\n**Haltezeit:** v(t) = 2,8 m/s − 1,0 m/s² · t = 0, also t = 2,8 s\n\n**Weg:** s = v₀·t + ½·a·t² = 2,8 · 2,8 m − 0,5 · 1,0 · 2,8² m = 7,84 m − 3,92 m = 3,92 m nach Osten\n\nProbe mit der mittleren Geschwindigkeit: 1,4 m/s · 2,8 s = 3,92 m, passt.\n\n**Gleichmäßige Abnahme:** Beide Kräfte bleiben beim Gleiten konstant und die Masse auch. Also ist die resultierende Kraft und damit a konstant, das Tempo nimmt in jeder Sekunde um 1,0 m/s ab.\n\n**Danach:** Der Schuh bleibt liegen. Die Schnur ist locker, es zieht also nichts mehr, und die Reibung schiebt ihn nicht von selbst nach Westen zurück. In Ruhe ist die Reibungskraft dann null, und die Formel für v(t) gilt nach 2,8 s nicht mehr (sonst käme fälschlich eine negative Geschwindigkeit heraus).",
+   "learner": "Osten ist positiv, also:\n\n- **Resultierende Kraft:** F = +1,8 N − 4,2 N = −2,4 N (nach Westen). Gewichtskraft und Normalkraft gleichen sich aus.\n- **Beschleunigung:** a = F/m = −2,4 N / 2,4 kg = −1,0 m/s²\n- **Haltezeit:** 0 = v₀ + a·t, also 0 = 2,8 m/s − 1,0 m/s² · t, damit t = 2,8 s\n- **Haltestelle:** s = v₀·t + ½·a·t² = 2,8 · 2,8 m − 0,5 · 1,0 · 2,8² m = 7,84 m − 3,92 m = 3,92 m östlich vom Start\n\n**Warum gleichmäßig:** Beide Kräfte und die Masse bleiben beim Gleiten gleich, also ist auch a konstant. Das Tempo nimmt deshalb in jeder Sekunde um 1,0 m/s ab.\n\n**Danach:** Der Schuh bleibt liegen. Die Schnur ist locker und zieht nicht mehr. Die Gleitreibung gibt es nur, solange er gleitet, sie schiebt ihn also nicht nach Westen zurück. In Ruhe wirkt waagerecht keine Kraft, auch keine Haftreibung, weil nichts an ihm zieht.\n\n**Probe:** Mittleres Tempo 1,4 m/s · 2,8 s = 3,92 m, das passt.",
    "coach": [
-    "**Alles richtig, stark gelöst.** Du hast die Kräfte mit Vorzeichen bilanziert, daraus die Beschleunigung bestimmt und Haltezeit und Weg sauber berechnet. Die Probe über die mittlere Geschwindigkeit sichert das Ergebnis ab.\n\nBesonders gut ist deine Begründung zum Ende: Die Bewegungsgleichung gilt nur bis zum Halt, und ohne Zug am ruhenden Schuh ist auch die Reibungskraft null.\n\nDamit ist **„Geradlinige Bewegung mit Reibung modellieren“** gemeistert und gespeichert.\n\nIn dieser Einheit sind jetzt **2 Lernkarten fällig**. Danach käme als nächstes Thema **„Physik im Straßenverkehr: Sicherheitsabstände bewerten“**.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen?"
+    "**Sehr gut gelöst, alles stimmt:** Kräfte mit Vorzeichen, Beschleunigung, Haltezeit (2,8 s), Haltestelle (3,92 m östlich) und deine Probe. Besonders sauber ist die Begründung für das Ende: Die Schnur ist locker, und die Gleitreibung verschwindet mit dem Gleiten.\n\nDamit ist **„Geradlinige Bewegung mit Reibung modellieren“** aus meiner Sicht geschafft und gespeichert.\n\n**2 Lernkarten dieser Einheit sind fällig.** Die kannst du zuerst machen. Danach wäre als nächstes Thema **„Physik im Straßenverkehr: Sicherheitsabstände bewerten“** dran.\n\nMöchtest du so weitermachen, oder hast du noch Fragen zum Gleitschuh?"
    ],
    "tools": [
     {
@@ -452,7 +468,7 @@
        "frontierGoalIds": [
         "4a2bf015-052b-4af0-aed7-324259fa1a8a"
        ],
-       "offered": 2
+       "offered": 5
       }
      }
     }
@@ -467,8 +483,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.7,
-    "learner": 5.5
+    "coach": 6.3,
+    "learner": 5.4
    }
   },
   {
@@ -478,7 +494,7 @@
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Die Lernkarten sind gestartet: 2 fällige Karten zu „Reaktionsweg und Bremsweg“. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit **„Physik im Straßenverkehr: Sicherheitsabstände bewerten“** los."
+    "Ich habe die Übung mit den **2 fälligen Lernkarten** gestartet. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit **„Physik im Straßenverkehr: Sicherheitsabstände bewerten“** los. Falls du die Karten jetzt lieber überspringen möchtest oder kein Kartenfenster siehst, sag einfach Bescheid."
    ],
    "tools": [
     {
@@ -516,8 +532,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.7,
-    "learner": 1.8
+    "coach": 9.1,
+    "learner": 1.9
    }
   },
   {
@@ -527,7 +543,7 @@
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Physik im Straßenverkehr: Sicherheitsabstände bewerten\n\nHier geht es um die Frage, ob der Platz zum Anhalten wirklich reicht. Den Bremsweg hast du eben schon berechnet. Im Verkehr kommt davor noch die Reaktionszeit dazu.\n\n**Erst einmal deine Einschätzung, ohne lange Rechnung:**\nDu fährst mit dem Fahrrad und musst plötzlich anhalten. Jetzt stell dir dieselbe Situation mit **doppeltem Tempo** vor, bei gleicher Reaktionszeit und gleich starker Bremsung.\n\n- Wie ändert sich der Reaktionsweg?\n- Wie ändert sich der Bremsweg?\n- Braucht man dann insgesamt genau doppelt so viel Platz, weniger oder mehr?\n\nBegründe kurz. Wenn du lieber zuerst ein Beispiel erklärt bekommen möchtest, sag das."
+    "Dein aktives Lernziel: Physik im Straßenverkehr: Sicherheitsabstände bewerten\n\nDen quadratischen Bremsweg hast du gerade selbst begründet. Jetzt kommt die **Reaktionszeit** dazu, in der noch ungebremst gefahren wird. Die Aufgabe hat drei Teile, hier ist der erste.\n\n**Hält der Wagen noch vor der Linie?**\n\nEin Modellwagen fährt auf gerader Bahn. Als seine Spitze die Startmarke passiert, bekommt er ein Stoppsignal. Bis die Bremse greift, fährt er 0,40 s mit gleichbleibender Geschwindigkeit weiter. Erst dann beginnt der Bremsweg. Das Team hat ihn auf demselben Belag gemessen.\n\n| Geschwindigkeit | Bremsweg |\n|---|---|\n| 1,5 m/s | 0,60 m |\n| 3,0 m/s | 2,40 m |\n\nMia sagt, bei doppelter Geschwindigkeit brauche der Wagen vom Signal bis zum Stillstand genau den doppelten Platz.\n\n1. Wie weit fährt er in den beiden Versuchen?\n2. Prüfe Mias Aussage.\n3. Vergleiche die Änderung des Bremswegs mit der Änderung des Quadrats der Geschwindigkeit. Was kannst du aus zwei Messungen schließen?\n\nWenn du lieber erst ein erklärtes Beispiel möchtest, sag einfach Bescheid."
    ],
    "tools": [
     {
@@ -552,7 +568,7 @@
        "frontierGoalIds": [
         "4a2bf015-052b-4af0-aed7-324259fa1a8a"
        ],
-       "offered": 2
+       "offered": 5
       }
      }
     },
@@ -590,9 +606,9 @@
         "check": true
        },
        "frontierGoalIds": [
-        "e6895bc3-fcbd-59ad-baef-a78c97a13e11"
+        "c1c71daa-042b-4f4c-8c31-0ac366f5149e"
        ],
-       "offered": 1
+       "offered": 4
       }
      }
     },
@@ -622,8 +638,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.3,
-    "learner": 1.5
+    "coach": 13.2,
+    "learner": 1.6
    }
   },
   {
@@ -633,7 +649,7 @@
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, wir machen hier Pause. „Geradlinige Bewegung mit Reibung modellieren“ ist als gemeistert gespeichert.\n\nWenn du weitermachen möchtest und diese Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**. Bis dann!"
    ],
    "tools": [],
    "order": [
@@ -645,7 +661,7 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 2.1
+    "coach": 1.5
    }
   },
   {
@@ -655,7 +671,7 @@
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "**Dein aktives Lernziel: Physik im Straßenverkehr: Sicherheitsabstände bewerten**\n\nEs geht um eine Frage, die du bei jeder Fahrt mit Rad oder Auto hast: **Reicht mein Abstand, wenn vor mir plötzlich etwas passiert?**\n\nDer Weg vom Erkennen der Gefahr bis zum Stillstand besteht aus zwei Teilen:\n\n- **Reaktionsweg:** Du hast die Gefahr gesehen, bremst aber noch nicht.\n- **Bremsweg:** Die Bremse wirkt, bis du stehst.\n\n**Zum Einstieg deine Vermutung:** Du fährst mit dem Rad einmal mit 4 m/s und einmal mit 8 m/s. Reaktionszeit und Bremsen sind beide Male gleich.\n\nBrauchst du beim doppelten Tempo auch den doppelten Platz zum Anhalten, weniger oder mehr? Begründe kurz, was dabei mit jedem der beiden Teilwege passiert.\n\nEine erste Idee reicht, sie muss nicht stimmen. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+    "Dein aktives Lernziel: Physik im Straßenverkehr: Sicherheitsabstände bewerten\n\nAm Ende sollst du begründet entscheiden können, ob ein Abstand in einer Alltagssituation reicht.\n\nZum Einstieg eine Situation: Du fährst mit dem Fahrrad, und plötzlich tritt ein Stück vor dir jemand auf den Weg.\n\n**Was passiert zwischen dem Moment, in dem du die Person siehst, und deinem Stillstand? Und was ändert sich an der Strecke, die du dafür brauchst, wenn du doppelt so schnell fährst?**\n\nSchreib einfach deine erste Idee auf, auch wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung mit Beispiel oder direkt eine Übungsaufgabe möchtest, sag Bescheid."
    ],
    "tools": [
     {
@@ -688,9 +704,9 @@
         "check": true
        },
        "frontierGoalIds": [
-        "e6895bc3-fcbd-59ad-baef-a78c97a13e11"
+        "c1c71daa-042b-4f4c-8c31-0ac366f5149e"
        ],
-       "offered": 1
+       "offered": 4
       }
      }
     },
@@ -719,7 +735,7 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.8
+    "coach": 11.1
    }
   },
   {
@@ -727,9 +743,9 @@
    "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich vermute, man braucht mehr als doppelt so viel Platz. Der Reaktionsweg verdoppelt sich, weil man in derselben Zeit doppelt so weit rollt. Der Bremsweg wird sogar mehr als doppelt so lang, weil man doppelt so lange bremst und dabei auch noch im Schnitt schneller ist, also wahrscheinlich viermal so lang.",
+   "learner": "Meine erste Idee: Erst muss ich die Person sehen und reagieren (ungefähr 1 s), in der Zeit fahre ich noch ungebremst weiter, und dann bremse ich, bis ich stehe. Bei doppelter Geschwindigkeit wird der Reaktionsweg doppelt so lang und der Bremsweg, glaube ich, sogar viermal so lang, sodass der ganze Anhalteweg mehr als doppelt so lang wird.",
    "coach": [
-    "Deine Vermutung stimmt, und gut begründet ist sie auch. In der gleichen Reaktionszeit rollst du doppelt so weit. Beim Bremsen mit gleicher Verzögerung dauert es doppelt so lange **und** dein mittleres Tempo ist doppelt so groß. Zusammen ergibt das den **vierfachen Bremsweg**. Aus deinem „wahrscheinlich“ kannst du also ein „ja“ machen, solange das Modell mit gleichmäßigem Bremsen gilt.\n\nJetzt prüfst du das an Messwerten.\n\n### Hält der Wagen noch vor der Linie?\n\nEin Modellwagen fährt auf gerader Bahn. Als seine Spitze die Startmarke passiert, bekommt er ein Stoppsignal. Bis die Bremse greift, fährt er 0,40 s mit gleichbleibender Geschwindigkeit weiter. Erst dann beginnt der Bremsweg. Das Team hat ihn auf demselben Belag gemessen:\n\n| Geschwindigkeit | Bremsweg |\n| --- | --- |\n| 1,5 m/s | 0,60 m |\n| 3,0 m/s | 2,40 m |\n\nMia sagt, bei doppelter Geschwindigkeit brauche der Wagen vom Signal bis zum Stillstand genau den doppelten Platz.\n\n1. Wie weit fährt der Wagen in den beiden Versuchen vom Signal bis zum Stillstand?\n2. Hat Mia recht?\n3. Vergleiche, wie sich der Bremsweg ändert und wie sich das Quadrat der Geschwindigkeit ändert.\n4. Was kannst du aus zwei Messungen schließen, und was nicht?\n\nSchreib deine Rechnung mit kurzer Begründung auf."
+    "Das ist ein sehr guter Start. Du trennst die beiden Abschnitte richtig: **Reaktionsweg** (noch ungebremst) und **Bremsweg**. Zusammen ergeben sie den **Anhalteweg**. Dass er sich beim doppelten Tempo mehr als verdoppelt, folgt aus deiner Überlegung.\n\nBeim „viermal, glaube ich“ kannst du jetzt an Messwerten prüfen, ob das passt.\n\n**Hält der Wagen noch vor der Linie? (Teil 1)**\n\nEin Modellwagen fährt auf gerader Bahn. Als seine Spitze die Startmarke passiert, bekommt er ein Stoppsignal. Bis die Bremse greift, fährt er $0{,}40\\,\\mathrm s$ mit gleichbleibender Geschwindigkeit weiter. Erst dann beginnt der Bremsweg. Das Team hat ihn auf demselben Belag gemessen.\n\n| Geschwindigkeit | Bremsweg |\n| --- | --- |\n| $1{,}5\\,\\mathrm{m/s}$ | $0{,}60\\,\\mathrm m$ |\n| $3{,}0\\,\\mathrm{m/s}$ | $2{,}40\\,\\mathrm m$ |\n\nMia sagt, bei doppelter Geschwindigkeit brauche der Wagen vom Signal bis zum Stillstand genau den doppelten Platz.\n\n1. Wie weit fährt er in den beiden Versuchen?\n2. Prüfe Mias Aussage.\n3. Vergleiche die Änderung des Bremswegs mit der Änderung des Quadrats der Geschwindigkeit.\n4. Was kannst du aus zwei Messungen schließen, und was nicht?\n\nSchreib deine Rechnung und deine Begründung dazu."
    ],
    "tools": [],
    "order": [
@@ -741,8 +757,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.7,
-    "learner": 2.6
+    "coach": 6.3,
+    "learner": 2.4
    }
   },
   {
@@ -750,9 +766,9 @@
    "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Weg vom Signal bis zum Stillstand** (Reaktionsweg s_R = v · 0,40 s, dann Bremsweg dazu)\n\n- 1,5 m/s: s_R = 1,5 · 0,40 = 0,60 m, gesamt 0,60 + 0,60 = **1,20 m**\n- 3,0 m/s: s_R = 3,0 · 0,40 = 1,20 m, gesamt 1,20 + 2,40 = **3,60 m**\n\n**2. Mia hat nicht recht.** 3,60 m / 1,20 m = 3, der Wagen braucht also dreimal so viel Platz. Nur der Reaktionsweg verdoppelt sich, der Bremsweg vervierfacht sich. Zusammen liegt der Faktor deshalb zwischen 2 und 4.\n\n**3. Bremsweg und v²**\n\n- Bremsweg: 2,40 / 0,60 = 4\n- v²: 9,0 / 2,25 = 4\n\nBeide ändern sich um denselben Faktor. Auch der Quotient s_B / v² ist gleich: 0,60 / 2,25 ≈ 0,267 s²/m und 2,40 / 9,0 ≈ 0,267 s²/m.\n\nKurze Kontrolle über die Verzögerung mit a = v² / (2 · s_B): 2,25 / 1,2 = 1,875 m/s² und 9,0 / 4,8 = 1,875 m/s². Das passt zu gleichmäßigem Bremsen mit derselben Verzögerung.\n\n**4. Was folgt aus zwei Messungen?**\n\nDie Werte passen zu s_B ∼ v², sie beweisen es aber nicht. Durch zwei Punkte könnte man auch andere Kurven legen, z. B. eine Gerade, die allerdings nicht durch den Ursprung geht. Dafür bräuchte man mehr Geschwindigkeiten und am besten Wiederholungen wegen der Messfehler. Außerdem gilt das Ergebnis nur für diesen Wagen auf diesem Belag. Bei nassem oder glattem Boden wäre der Bremsweg vermutlich länger.",
+   "learner": "**1. Gesamter Weg vom Signal bis zum Stillstand**\n\nReaktionsweg ist s_R = v · t mit t = 0,40 s, dazu kommt der Bremsweg.\n\n- Bei 1,5 m/s: s_R = 1,5 · 0,40 = 0,60 m, also s = 0,60 m + 0,60 m = **1,20 m**\n- Bei 3,0 m/s: s_R = 3,0 · 0,40 = 1,20 m, also s = 1,20 m + 2,40 m = **3,60 m**\n\n**2. Mias Aussage**\n\nSie stimmt nicht. 3,60 m / 1,20 m = 3, der Wagen braucht also dreimal so viel Platz und nicht doppelt so viel. Nur der Reaktionsweg verdoppelt sich. Der Bremsweg vervierfacht sich.\n\n**3. Bremsweg und v²**\n\n- Bremswege: 2,40 / 0,60 = 4\n- Quadrate: 1,5² = 2,25 und 3,0² = 9, also 9 / 2,25 = 4\n\nBeide ändern sich um den gleichen Faktor. Als Probe: s_B / v² = 0,60 / 2,25 ≈ 0,267 und 2,40 / 9 ≈ 0,267 (in s²/m). Das passt zu s_B ∼ v².\n\n**4. Was kann man schließen?**\n\nDie zwei Messungen passen zu meiner Vermutung mit „viermal“, beweisen sie aber nicht für alle Geschwindigkeiten. Durch zwei Punkte kann man auch andere Kurven legen. Dafür bräuchte man mehr Geschwindigkeiten und am besten wiederholte Messungen. Außerdem gilt das erst mal nur für diesen Wagen auf diesem Belag. Auf nassem oder glattem Boden wäre der Bremsweg vermutlich länger.",
    "coach": [
-    "Alles richtig. Du hast sauber begründet, warum Mia falsch liegt, und mit der Verzögerung sogar eine eigene Gegenprobe gemacht. Auch die Grenze hast du gut gezogen: Zwei Messungen passen zum Modell, beweisen es aber nicht.\n\n### Ein anderer Belag\n\nDie Werte von eben gelten weiter: Der Wagen fährt **3,0 m/s**, die ursprüngliche Reaktionszeit ist **0,40 s**, und auf dem ersten Belag war der Bremsweg **2,40 m**.\n\nDie Ziellinie liegt **3,90 m** hinter der Startmarke. Direkt auf der Linie steht ein Hindernis. Auf einem anderen Belag ist der **Bremsweg** bei 3,0 m/s um **25 %** länger.\n\n1. Kommt die Spitze noch vor der Linie zum Stehen?\n2. Welche Reaktionszeit würde den Wagen auf diesem Belag genau auf der Linie zum Stehen bringen?\n3. Wie viel Abstand zum Hindernis braucht der Wagen auf diesem Belag beim Signal, wenn er bei 0,40 s Reaktionszeit mindestens **0,20 m** davor halten soll?\n\nSchreib auch dazu, was deine Ergebnisse für die Sicherheit bedeuten, vor allem den Unterschied zwischen „genau auf der Linie“ und „mit Reserve davor“."
+    "Das ist alles richtig, und du hast es selbstständig begründet. Besonders gut ist Punkt 4: Zwei Messungen **stützen** das quadratische Modell, **beweisen** es aber nicht für alle Geschwindigkeiten.\n\nWarum es zum Modell „viermal“ passt: Bei gleich starkem Bremsen dauert das Anhalten aus doppeltem Tempo doppelt so lange, und auch das Durchschnittstempo ist dabei doppelt so groß. Zusammen ergibt das den vierfachen Weg.\n\n**Teil 2: Anderer Belag**\n\nDie Ziellinie liegt $3{,}90\\,\\mathrm m$ hinter der Startmarke. Direkt auf der Linie steht ein Hindernis. Auf einem anderen Belag ist der Bremsweg bei $3{,}0\\,\\mathrm{m/s}$ um $25\\,\\%$ länger.\n\n1. Kommt die Spitze noch vor der Linie zum Stehen?\n2. Welche Reaktionszeit würde sie auf diesem Belag genau auf der Linie zum Stehen bringen?\n3. Wie viel Abstand zum Hindernis braucht der Wagen auf diesem Belag beim Signal, wenn er bei der ursprünglichen Reaktionszeit mindestens $0{,}20\\,\\mathrm m$ davor halten soll?"
    ],
    "tools": [],
    "order": [
@@ -764,8 +780,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.4,
-    "learner": 6.6
+    "coach": 4.2,
+    "learner": 6.2
    }
   },
   {
@@ -773,9 +789,9 @@
    "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Kommt die Spitze vor der Linie zum Stehen?**\n\n- Bremsweg auf dem neuen Belag: 2,40 m · 1,25 = 3,00 m\n- Reaktionsweg: 3,0 m/s · 0,40 s = 1,20 m\n- Anhalteweg: 1,20 + 3,00 = **4,20 m**\n\n**Nein.** 4,20 m > 3,90 m, der Wagen käme erst 0,30 m hinter der Linie zum Stehen und stößt also gegen das Hindernis.\n\nEr hat dabei noch ordentlich Tempo. Die Verzögerung ist a = v² / (2 · s_B) = 9,0 / 6,0 = 1,5 m/s². An der Linie fehlen noch 0,30 m Bremsweg, also v = √(2 · 1,5 · 0,30) ≈ 0,95 m/s.\n\n**2. Reaktionszeit für „genau auf der Linie“**\n\n- Für die Reaktion bleiben 3,90 − 3,00 = 0,90 m.\n- t = 0,90 m / 3,0 m/s = **0,30 s**\n\nProbe: 3,0 · 0,30 + 3,00 = 3,90 m, passt.\n\n**3. Nötiger Abstand beim Signal mit 0,40 s und 0,20 m Reserve**\n\n4,20 m + 0,20 m = **4,40 m**. Das sind 0,50 m mehr als die vorhandenen 3,90 m.\n\n**Bedeutung für die Sicherheit**\n\n„Genau auf der Linie“ ist nur ein Grenzfall ohne jeden Spielraum. Schon eine etwas längere Reaktion führt zum Aufprall: 0,05 s mehr sind bei 3,0 m/s bereits 0,15 m. Dasselbe gilt für etwas mehr Tempo oder einen glatteren Belag.\n\nMit 0,20 m Reserve lassen sich solche Abweichungen teilweise auffangen, aber nicht beliebige. 0,20 m entsprechen bei diesem Tempo nur etwa 0,07 s zusätzlicher Reaktionszeit. Für den Straßenverkehr heißt das: Den Abstand sollte man nicht nach dem Bestfall wählen, sondern bei Nässe oder Ablenkung deutlich größer.",
+   "learner": "**1. Hält die Spitze vor der Linie?**\n\nIch rechne mit 3,0 m/s.\n- Neuer Bremsweg: 2,40 m · 1,25 = 3,00 m\n- Reaktionsweg wie vorher, weil der Belag die Reaktionszeit nicht ändert: 3,0 m/s · 0,40 s = 1,20 m\n- Anhalteweg: 1,20 m + 3,00 m = 4,20 m\n\n4,20 m > 3,90 m, also **nein**. Der Wagen ist 0,30 m zu weit und stößt gegen das Hindernis.\n\n**2. Reaktionszeit, um genau auf der Linie zu halten**\n\nFür den Reaktionsweg bleiben 3,90 m − 3,00 m = 0,90 m.\nt = 0,90 m / 3,0 m/s = **0,30 s**\n\nProbe: 3,0 · 0,30 + 3,00 = 3,90 m. Das passt. Allerdings ist das ohne jede Reserve, die Spitze würde das Hindernis gerade berühren.\n\n**3. Nötiger Abstand bei 0,40 s und 0,20 m Reserve**\n\n4,20 m + 0,20 m = **4,40 m**\n\nBeim Signal muss das Hindernis also mindestens 4,40 m vor der Spitze sein. Die vorhandenen 3,90 m reichen nicht, es fehlen 0,50 m.",
    "coach": [
-    "Alles stimmt, auch die Restgeschwindigkeit an der Linie, nach der gar nicht gefragt war. Du hast die 25 % auf den richtigen Weg angewendet, nämlich nur auf den Bremsweg. Und du hast die 0,20 m Reserve in Zeit umgerechnet, das zeigt gut, wie klein sie ist.\n\n### Ein Risiko im Alltag einschätzen\n\nEin Auto fährt mit **30 km/h** durch eine ebene Wohnstraße. Da rollt **15 m** vor ihm ein Ball auf die Fahrbahn, und ein Kind könnte ihm folgen. Rechne mit diesen angenommenen Werten:\n\n| Bedingung | Wert |\n| --- | --- |\n| Reaktionszeit aufmerksam | 1,0 s |\n| Reaktionszeit abgelenkt | 2,0 s |\n| Bremsbeschleunigung (Betrag), trocken | 7,0 m/s² |\n| Bremsbeschleunigung (Betrag), nass | 5,0 m/s² |\n\n1. Wie hoch schätzt du das Risiko in den vier möglichen Fällen ein? Denk auch daran, wie schnell das Auto an der Stelle des Balls noch wäre.\n2. Von welchen Annahmen hängt dein Urteil ab?\n3. Vergleiche dann im ungünstigsten Fall drei **einzelne** Maßnahmen. Welche senkt das Risiko am stärksten?\n   - aufmerksam fahren\n   - griffigere Reifen mit 5,5 m/s² bei Nässe\n   - Tempo 20 km/h"
+    "Alle drei stimmen. Du hast die 25 % nur auf den Bremsweg angewendet und „genau auf der Linie“ sauber von „mit Reserve“ unterschieden.\n\n**Teil 3: Ein Risiko im Alltag einschätzen**\n\nEin Auto fährt mit $30\\,\\mathrm{km/h}$ durch eine ebene Wohnstraße. Da rollt $15\\,\\mathrm m$ vor ihm ein Ball auf die Fahrbahn, und ein Kind könnte ihm folgen. Rechne mit diesen angenommenen Werten:\n\n| Annahme | Wert |\n| --- | --- |\n| Reaktionszeit aufmerksam | $1{,}0\\,\\mathrm s$ |\n| Reaktionszeit abgelenkt | $2{,}0\\,\\mathrm s$ |\n| Betrag der Bremsbeschleunigung, trocken | $7{,}0\\,\\mathrm{m/s^2}$ |\n| Betrag der Bremsbeschleunigung, nass | $5{,}0\\,\\mathrm{m/s^2}$ |\n\n1. Wie hoch schätzt du das Risiko in den vier möglichen Fällen ein? Denk auch daran, wie schnell das Auto an der Stelle des Balls noch wäre.\n2. Von welchen Annahmen hängt dein Urteil ab?\n3. Vergleiche im ungünstigsten Fall drei **einzelne** Maßnahmen: aufmerksam fahren, griffigere Reifen mit $5{,}5\\,\\mathrm{m/s^2}$ bei Nässe oder Tempo $20\\,\\mathrm{km/h}$. Welche senkt das Risiko am stärksten?\n\nFür den Bremsweg bei konstantem Bremsen kannst du $s_B = \\dfrac{v^2}{2\\,|a|}$ verwenden."
    ],
    "tools": [],
    "order": [
@@ -787,8 +803,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 5.5,
-    "learner": 7.2
+    "coach": 4.7,
+    "learner": 5.2
    }
   },
   {
@@ -796,9 +812,9 @@
    "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Die vier Fälle**\n\n30 km/h = 30 / 3,6 ≈ 8,33 m/s, also v² ≈ 69,4 m²/s². Reaktionsweg s_R = v · t, Bremsweg s_B = v² / (2a), Anhalteweg = s_R + s_B.\n\n| Fall | s_R | s_B | Anhalteweg | Tempo nach 15 m | Risiko |\n|---|---|---|---|---|---|\n| aufmerksam, trocken | 8,33 m | 4,96 m | 13,29 m | 0 (1,71 m Reserve) | gering |\n| aufmerksam, nass | 8,33 m | 6,94 m | 15,28 m | ca. 6 km/h | mittel |\n| abgelenkt, trocken | 16,67 m | 4,96 m | 21,63 m | 30 km/h | sehr hoch |\n| abgelenkt, nass | 16,67 m | 6,94 m | 23,61 m | 30 km/h | sehr hoch |\n\n- Aufmerksam und nass: Zum Bremsen bleiben 15 − 8,33 = 6,67 m. v² = 69,4 − 2 · 5,0 · 6,67 ≈ 2,78, also v ≈ 1,67 m/s = 6 km/h.\n- Abgelenkt: Der Reaktionsweg ist schon länger als 15 m. Das Auto ist am Ball noch ungebremst, egal ob es trocken oder nass ist.\n\n**2. Annahmen**\n\n- Die Verzögerung ist konstant und setzt nach der Reaktionszeit sofort voll ein.\n- Die Straße ist eben, und das Auto weicht nicht aus.\n- Die 15 m gelten für die Stelle, an der das Kind auf die Fahrbahn käme. Läuft es näher am Auto heraus, reicht auch der beste Fall vielleicht nicht.\n- Das Risiko beurteile ich danach, ob das Auto vor der Stelle steht und wie schnell es dort sonst noch ist. Ob wirklich ein Kind kommt, weiß man nicht.\n- Die Reserve von 1,71 m ist klein: Sie entspricht nur etwa 0,2 s längerer Reaktion.\n\n**3. Einzelne Maßnahmen im Fall abgelenkt und nass** (ohne Maßnahme: 23,61 m, 30 km/h am Ball)\n\n- **Aufmerksam (1,0 s):** 8,33 + 6,94 = 15,28 m, am Ball noch ca. 6 km/h.\n- **Reifen (5,5 m/s²):** 16,67 + 69,4 / 11 = 16,67 + 6,31 = 22,98 m, am Ball weiterhin 30 km/h.\n- **20 km/h (5,56 m/s):** s_R = 5,56 · 2,0 = 11,11 m, s_B = 30,9 / 10 = 3,09 m, zusammen 14,20 m. Das Auto steht 0,80 m davor.\n\n**Tempo 20 senkt das Risiko am stärksten**, denn nur damit kommt das Auto vor der Stelle zum Stehen. Es verkürzt beide Teilwege: den Reaktionsweg auf 2/3 und den Bremsweg auf 4/9. Aufmerksamkeit hilft fast ebenso viel. Die besseren Reifen bringen hier praktisch nichts, weil das Auto die 15 m schon während der Reaktionszeit durchfährt.\n\nDie 0,80 m Reserve sind aber auch knapp. Am besten wäre, langsamer und gleichzeitig aufmerksam zu fahren.",
+   "learner": "**Umrechnung:** 30 km/h = 30 / 3,6 ≈ 8,33 m/s\n\nIch rechne mit s = v · t_R + v² / (2·|a|).\n\n**1. Die vier Fälle (Ball bei 15 m)**\n\n| Fall | Reaktionsweg | Bremsweg | Anhalteweg | Tempo beim Ball | Risiko |\n|---|---|---|---|---|---|\n| aufmerksam, trocken | 8,33 m | 4,96 m | 13,29 m | 0 (1,71 m davor) | eher gering |\n| aufmerksam, nass | 8,33 m | 6,94 m | 15,28 m | ca. 6 km/h | mittel |\n| abgelenkt, trocken | 16,67 m | 4,96 m | 21,63 m | 30 km/h | sehr hoch |\n| abgelenkt, nass | 16,67 m | 6,94 m | 23,61 m | 30 km/h | sehr hoch |\n\nZum Tempo bei \"aufmerksam, nass\": Nach dem Reaktionsweg bleiben 15 − 8,33 = 6,67 m zum Bremsen.\nv² = 8,33² − 2 · 5,0 · 6,67 ≈ 69,44 − 66,67 = 2,78, also v ≈ 1,67 m/s ≈ 6 km/h.\n\nBei den abgelenkten Fällen ist der Reaktionsweg schon länger als 15 m. Das Auto hat also noch gar nicht gebremst, wenn es beim Ball ist.\n\n**2. Annahmen**\n\nMein Urteil hängt von der Reaktionszeit, der Bremsverzögerung (Straße, Reifen, Bremsen), dem Tempo und den 15 m ab. Außerdem nehme ich an, dass die Verzögerung konstant ist und voll gebremst wird. Entscheidend ist auch, wo und wann das Kind wirklich auf die Straße läuft. Wenn es erst später und näher am Auto kommt, ist auch der erste Fall nicht sicher, denn 1,71 m Reserve sind wenig.\n\n**3. Einzelne Maßnahmen im ungünstigsten Fall (abgelenkt, nass: 23,61 m, 30 km/h beim Ball)**\n\n- **Aufmerksam (1,0 s):** 15,28 m, noch ca. 6 km/h beim Ball\n- **Bessere Reifen (5,5 m/s²):** 16,67 m + 69,44 / 11 ≈ 6,31 m, zusammen 22,98 m, immer noch 30 km/h beim Ball\n- **Tempo 20 (5,56 m/s):** 5,56 · 2,0 = 11,11 m und 5,56² / 10 = 3,09 m, zusammen 14,20 m. Das Auto steht 0,80 m davor.\n\n**Tempo 20 senkt das Risiko am stärksten**, weil nur damit das Auto noch vor dem Ball steht, sogar obwohl man abgelenkt ist. Danach kommt die Aufmerksamkeit. Die Reifen allein helfen hier beim Ball gar nichts, weil bis dahin noch nicht gebremst wird.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Das ist vollständig und richtig gerechnet. Stark ist vor allem die Begründung, warum die Reifen hier kaum helfen: Das Auto ist schon während der Reaktionszeit am Ball vorbei, da können sie noch gar nicht wirken. Auch dein Vorbehalt zu den 0,80 m ist berechtigt.\n\nZwei Dinge aus diesem Lernziel hast du noch nicht gezeigt: den **Abstand zu einem vorausfahrenden Fahrzeug** und die Suche nach einem **Grenztempo**. Dazu eine letzte, kurze Aufgabe.\n\n### Mit dem Rad unterwegs\n\nFür dein Rad gilt: Reaktionszeit **1,0 s**, Bremsverzögerung **2,0 m/s²**.\n\n**a) Hinterherfahren:** Du und das Rad vor dir fahrt beide mit **5,0 m/s**. Zwischen euch sind **6,0 m** frei. Plötzlich bremst die Person vorn mit **4,0 m/s²**. Du beginnst erst 1,0 s später zu bremsen.\n\n- Reicht der Abstand?\n- Würde er reichen, wenn ihr beide gleich stark bremsen könntet, also beide mit 2,0 m/s²? Erkläre, warum sich das Ergebnis ändert oder nicht.\n\n**b) Grenztempo:** Jetzt fährst du allein, und **12 m** vor dir ist ein geschlossenes Tor. Wie schnell darfst du höchstens fahren, damit du noch davor zum Stehen kommst? Gib das Tempo auf eine Nachkommastelle an, und zwar so, dass es sicher reicht. Welches Tempo würdest du im Alltag wirklich wählen, und warum?"
+    "Auch Teil 3 ist vollständig richtig. Du hast erkannt, dass die besseren Reifen hier nichts nützen, weil am Ball noch gar nicht gebremst wird. Ebenso wichtig ist dein Hinweis, dass auch der günstigste Fall nicht sicher ist, wenn das Kind näher am Auto auftaucht.\n\nEin Aspekt des Lernziels fehlt noch: der Abstand zu jemandem, der **selbst fährt**.\n\n**Hinterherfahren**\n\nDu fährst mit dem Rad hinter Jonas her, beide mit $5{,}0\\,\\mathrm{m/s}$. Jonas bremst plötzlich bis zum Stillstand. Du beginnst erst $1{,}0\\,\\mathrm s$ später zu bremsen.\n\n1. Beide verzögern mit $2{,}5\\,\\mathrm{m/s^2}$. Zwischen deinem Vorderrad und seinem Hinterrad sind $4{,}0\\,\\mathrm m$. Reicht das? Begründe auch, welche Rolle die Bremswege dabei spielen.\n2. Jonas hat bessere Bremsen und verzögert mit $4{,}0\\,\\mathrm{m/s^2}$, du weiter mit $2{,}5\\,\\mathrm{m/s^2}$. Welchen Abstand brauchst du jetzt mindestens?\n3. Welchen Abstand würdest du in dieser zweiten Situation im Alltag wirklich halten, und warum?"
    ],
    "tools": [],
    "order": [
@@ -810,8 +826,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.1,
-    "learner": 11.3
+    "coach": 8.4,
+    "learner": 10.6
    }
   },
   {
@@ -819,11 +835,21 @@
    "conversation": 2,
    "step": "escalation",
    "preparedStart": false,
-   "learner": "**a) Hinterherfahren**\n\n*Die Person vorn bremst mit 4,0 m/s²:*\n\n- Ihr Bremsweg: 5,0² / (2 · 4,0) = 3,125 m\n- Platz für mich: 6,0 + 3,125 = 9,125 m\n- Mein Anhalteweg: 5,0 · 1,0 + 5,0² / (2 · 2,0) = 5,0 + 6,25 = 11,25 m\n\n**Der Abstand reicht nicht**, es fehlen etwa 2,1 m, also fahre ich auf.\n\nZum Tempo beim Aufprall: Die Person vorn steht schon nach 1,25 s. Für mich gilt nach der Reaktionszeit 9,125 = 5 + 5τ − τ², also τ ≈ 1,04 s. Dann habe ich noch v = 5 − 2 · 1,04 ≈ **2,9 m/s** (gut 10 km/h).\n\n*Beide bremsen mit 2,0 m/s²:*\n\n- Platz für mich: 6,0 + 6,25 = 12,25 m\n- Mein Anhalteweg: 11,25 m\n\n**Jetzt reicht es**, mit 1,0 m Rest. Bei gleicher Verzögerung bin ich nie langsamer als die Person vorn, der Abstand wird also nur kleiner und ist am Ende am kleinsten. Die beiden Bremswege heben sich auf, und vom Abstand geht nur mein Reaktionsweg von 5,0 m ab.\n\nBremst die Person vorn stärker, ist ihr Bremsweg kürzer als meiner (3,125 m statt 6,25 m). Diese Differenz muss der Abstand zusätzlich abdecken: 5,0 + 3,125 = 8,125 m wären mindestens nötig.\n\n**b) Grenztempo**\n\nv · 1,0 + v² / 4,0 ≤ 12\nv² + 4v − 48 ≤ 0\nv ≤ −2 + √52 ≈ 5,21 m/s (die negative Lösung entfällt)\n\n**Höchstens 5,2 m/s** (ca. 18,7 km/h). Ich runde ab, damit es sicher reicht. Probe: 5,2 + 6,76 = 11,96 m < 12 m. Mit 5,3 m/s wären es 12,32 m, also zu viel.\n\nIm Alltag würde ich eher **4 m/s** (ca. 14 km/h) wählen. Dann brauche ich 4,0 + 4,0 = 8,0 m und habe 4 m Reserve. Bei 5,2 m/s bleiben nur 4 cm, da reicht schon eine kleine Ablenkung oder Nässe für den Aufprall. Selbst mit 1,5 s Reaktionszeit käme ich bei 4 m/s nach 10 m zum Stehen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Gegeben:** v = 5,0 m/s, meine Reaktionszeit ist 1,0 s.\n\n**1. Beide mit 2,5 m/s²**\n\n- Jonas' Bremsweg: 5² / (2 · 2,5) = 5,0 m\n- Mein Anhalteweg: 5,0 m/s · 1,0 s + 5,0 m = 10,0 m\n- Endlage: 4,0 m + 5,0 m − 10,0 m = **−1,0 m**\n\n**4 m reichen nicht**, ich fahre auf, denn ich bräuchte mindestens 5,0 m. Die Bremswege sind beide gleich lang (5 m) und heben sich deshalb auf. Übrig bleibt genau mein Reaktionsweg von 5 m.\n\n**2. Jonas mit 4,0 m/s², ich mit 2,5 m/s²**\n\n- Jonas' Bremsweg: 25 / 8 ≈ 3,13 m\n- Mein Anhalteweg bleibt 10,0 m\n- Mindestabstand: 10,0 m − 3,13 m ≈ **6,9 m**\n\nJetzt heben sich die Bremswege nicht mehr auf. Zum Reaktionsweg (5 m) kommen noch 5 m − 3,13 m ≈ 1,9 m dazu. Kurz geprüft: Ich bin die ganze Zeit mindestens so schnell wie Jonas, der Abstand wird also bis zu meinem Stillstand immer kleiner. Deshalb reicht es, die Endlage zu betrachten.\n\n**3. Im Alltag**\n\nIch würde etwa **12 m** halten. 6,9 m wäre ohne jede Reserve und gilt nur, wenn ich wirklich nach 1,0 s bremse. Bin ich abgelenkt und brauche 2,0 s, dann sind es 10 m + 5 m − 3,13 m ≈ 11,9 m. Auch Nässe oder schlechtere Bremsen bei mir würden mehr Abstand nötig machen. Die 12 m decken aber nicht alles gleichzeitig ab, zum Beispiel abgelenkt und dazu nass.",
    "coach": [
-    "Beide Teile stimmen. Beim Hinterherfahren hast du richtig erklärt, warum sich bei gleicher Verzögerung die Bremswege aufheben und bei stärkerem Bremsen vorn nicht. Das Grenztempo hast du sinnvoll **abgerundet**. Deine Wahl von 4 m/s ist gut begründet, weil 4 cm Reserve praktisch keine sind.\n\n**„Physik im Straßenverkehr: Sicherheitsabstände bewerten“ hast du damit gemeistert, und das ist gespeichert.** Du hast Reaktions- und Bremswege berechnet und erklärt, das quadratische Modell samt seinen Grenzen beurteilt und Risiken und Maßnahmen verglichen.\n\n**1 Lernkarte** dieser Einheit ist gerade fällig. Danach wäre die Prüfungsaufgabe **„Wo muss der Hallenwagen halten?“** dran, die du allein und ohne Hilfen bearbeitest.\n\nMöchtest du jetzt mit der Lernkarte weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+    "**Nach meiner Einschätzung beherrschst du dieses Lernziel, und das ist jetzt gespeichert.**\n\nDeine letzte Lösung stimmt: 4 m reichen nicht, und bei besseren Bremsen von Jonas brauchst du rund 6,9 m. Du hast auch geprüft, warum hier der Blick auf die Endlage genügt.\n\nDas hast du selbstständig gezeigt:\n- Du zerlegst den Anhalteweg in Reaktions- und Bremsweg und rechnest beide sicher.\n- Du prüfst das quadratische Modell an Messwerten und kennst seine Grenzen.\n- Du unterscheidest einen Stopp ohne Reserve von einem sicheren Abstand.\n- Du vergleichst Risiken und Maßnahmen im selben Fall.\n\nAus dieser Einheit ist **1 Lernkarte fällig**. Die würde ich dir als Erstes anbieten. Danach käme die Prüfungsaufgabe „Wo muss der Hallenwagen halten?“.\n\n**Sollen wir mit der Lernkarte weitermachen, oder hast du erst noch Fragen zum Sicherheitsabstand?**"
    ],
    "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
@@ -852,12 +878,13 @@
        "frontierGoalIds": [
         "e512d6eb-d120-570f-bed0-c7dbb3a42605"
        ],
-       "offered": 2
+       "offered": 5
       }
      }
     }
    ],
    "order": [
+    "tool",
     "tool",
     "coach"
    ],
@@ -868,8 +895,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.2,
-    "learner": 10.3
+    "coach": 8.8,
+    "learner": 9.8
    }
   },
   {
@@ -879,7 +906,7 @@
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Die Lernkartenübung ist gestartet: **1 Karte** ist fällig. Beantworte und bewerte sie direkt im Kartenfenster, nicht hier im Chat.\n\nSag danach einfach wieder **„weiter“**, dann geht es mit dem nächsten Schritt weiter. Falls kein Kartenfenster erscheint, gib mir kurz Bescheid."
+    "Die Lernkarte ist bereit. Beantworte sie im Kartenfenster von SkillPilot und bewerte dich dort.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit der Prüfungsaufgabe „Wo muss der Hallenwagen halten?“ weiter."
    ],
    "tools": [
     {
@@ -917,7 +944,7 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.9,
+    "coach": 4.5,
     "learner": 2
    }
   },
@@ -928,7 +955,7 @@
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "**Dein aktives Lernziel: Wo muss der Hallenwagen halten?**\n\nDas ist eine Prüfung mit **maximal 15 Punkten**. Du bearbeitest alle Teile allein und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\nEin Hallenwagen fährt auf ebener gerader Spur auf ein geschlossenes Rolltor zu. Zum Tor hin zählt positiv. Die Wagenmasse beträgt 360 kg. Vom Signal bis zum Bremsbeginn bleibt das Tempo gleich. Danach wirkt bis zum Stillstand eine konstante resultierende Bremskraft, anschließend bleibt der Wagen stehen. Alle Angaben sind Modellwerte. Begründe deine Entscheidungen.\n\n**A.** Beim Bremsen wirken längs der Spur nur zwei Kräfte auf den Wagen, und beide sind konstant. Der Antrieb schiebt ihn noch mit 120 N zum Tor hin. Die Reibung des Bodens an den gebremsten Rädern wirkt vom Tor weg. Beim Stillstand schaltet der Antrieb ab. Vom Bremsbeginn an sinkt die Geschwindigkeit in 0,90 s von 5,4 m/s auf 2,7 m/s. Bestimme die resultierende Bremskraft und die Reibungskraft, jeweils mit Betrag und Richtung. Ein Display verlängert die Geschwindigkeitsgerade bis 2,70 s nach Bremsbeginn. Wann endet die Bremsphase, und welchen Eintrag muss das Display bei 2,70 s zeigen?\n\n**B.** Beim Signal sind vom vorderen Wagenrand bis zum Tor 12,25 m frei. Vor dem Tor muss ein Streifen von 0,70 m frei bleiben. Die Reaktionszeit beträgt 0,65 s, danach bremst der Wagen mit der resultierenden Bremskraft aus A. Bei welchem größten Starttempo bleibt der Streifen gerade noch frei? Bestimme dieses rechnerische Grenztempo auf 0,1 m/s und zeige, dass es die Bedingung erfüllt. An der Steuerung lassen sich nur ganzzahlige Werte in km/h einstellen. Der Wagen fährt dann genau mit dem eingestellten Tempo. Welche höchste Einstellung ist erlaubt? Begründe, warum die nächsthöhere Einstellung nicht mehr erlaubt ist.\n\n**C.** Für eine längere Spur will man den nutzbaren Weg ab Signal, also ohne den Streifen, und das Starttempo verdoppeln. „Wenn der alte Weg genau gereicht hat, reicht der neue auch.“ Prüfe das für dieselbe Reaktionszeit und dieselbe resultierende Bremskraft. Drücke den fehlenden oder übrigen Platz durch einen Weganteil der alten Fahrt aus.\n\n**D.** Der Wagen fährt jetzt mit dem rechnerischen Grenztempo aus B, nicht mit der Einstellung in km/h. Ein Umbau verkürzt den Bremsweg um 0,80 m, verlängert aber die Reaktion um 0,15 s. Bleibt der ganze Streifen frei? Bestimme seine tatsächlich freie Breite.\n\n**E.** An einer anderen Stelle der Halle fährt derselbe Wagen ohne den Umbau aus D mit 3,0 m/s. Dort könnte unerwartet ein Mensch hinter einem Regal hervortreten und auf der Spur stehen bleiben. Sein Auftauchen ist das Signal. Der vordere Wagenrand ist dann noch 5,2 m von ihm entfernt. Wer beim Fahren auf die Spur schaut, reagiert in 0,65 s. Wer auf das Display schaut, reagiert erst in 1,6 s. Auf trockenem Boden wirkt die resultierende Bremskraft aus A, auf nassem Boden ist die resultierende Bremskraft nur halb so groß. Die Hallenleitung sagt: „Bei diesem Tempo hält der Wagen dort immer rechtzeitig.“\n\n- Schätze das Risiko für günstige und ungünstige Annahmen ein und beurteile damit die Aussage.\n- Was entscheidet hier darüber, ob der Wagen rechtzeitig hält: der Boden oder die Blickrichtung?\n- Wie weit vor dem Menschen beginnt das Bremsen im ungünstigsten Fall, und was bedeutet das für die Folgen?\n\nDie Halle kann eine von drei Maßnahmen umsetzen:\n\n- Tempo 2,4 m/s,\n- ein Display, das beim Fahren aus ist, sodass der Blick auf der Spur bleibt, oder\n- einen Boden, auf dem die resultierende Bremskraft bei Nässe so groß ist wie bei Trockenheit.\n\nNimm an, dass jede Maßnahme wie geplant wirkt. Welche senkt das Risiko im ungünstigsten Fall am stärksten? Begründe mit einem Vergleich aller drei.\n\n---\n\nSchreib deine vollständige Lösung in den Chat. Ein gut lesbares Foto deiner Rechnung geht auch."
+    "Dein aktives Lernziel: Wo muss der Hallenwagen halten?\n\nDas ist eine Prüfungsaufgabe mit **maximal 15 Punkten**. Du bearbeitest alle Teile A bis E selbstständig und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe keine Zwischenergebnisse. Du kannst auch abgeben, was du hast, oder ohne Bewertung aussteigen.\n\n---\n\n### Wo muss der Hallenwagen halten?\n\nEin Hallenwagen fährt auf ebener gerader Spur auf ein geschlossenes Rolltor zu. Zum Tor hin zählt positiv. Die Wagenmasse beträgt $360\\,\\mathrm{kg}$. Vom Signal bis zum Bremsbeginn bleibt das Tempo gleich. Danach wirkt bis zum Stillstand eine konstante resultierende Bremskraft, anschließend bleibt der Wagen stehen. Alle Angaben sind Modellwerte. Begründe deine Entscheidungen.\n\n**A.** Beim Bremsen wirken längs der Spur nur zwei Kräfte auf den Wagen, und beide sind konstant. Der Antrieb schiebt ihn noch mit $120\\,\\mathrm N$ zum Tor hin. Die Reibung des Bodens an den gebremsten Rädern wirkt vom Tor weg. Beim Stillstand schaltet der Antrieb ab. Vom Bremsbeginn an sinkt die Geschwindigkeit in $0{,}90\\,\\mathrm s$ von $5{,}4\\,\\mathrm{m/s}$ auf $2{,}7\\,\\mathrm{m/s}$. Bestimme die resultierende Bremskraft und die Reibungskraft, jeweils mit Betrag und Richtung. Ein Display verlängert die Geschwindigkeitsgerade bis $2{,}70\\,\\mathrm s$ nach Bremsbeginn. Wann endet die Bremsphase, und welchen Eintrag muss das Display bei $2{,}70\\,\\mathrm s$ zeigen?\n\n**B.** Beim Signal sind vom vorderen Wagenrand bis zum Tor $12{,}25\\,\\mathrm m$ frei. Vor dem Tor muss ein Streifen von $0{,}70\\,\\mathrm m$ frei bleiben. Die Reaktionszeit beträgt $0{,}65\\,\\mathrm s$, danach bremst der Wagen mit der resultierenden Bremskraft aus A. Bei welchem größten Starttempo bleibt der Streifen gerade noch frei? Bestimme dieses rechnerische Grenztempo auf $0{,}1\\,\\mathrm{m/s}$ und zeige, dass es die Bedingung erfüllt. An der Steuerung lassen sich nur ganzzahlige Werte in $\\mathrm{km/h}$ einstellen. Der Wagen fährt dann genau mit dem eingestellten Tempo. Welche höchste Einstellung ist erlaubt? Begründe, warum die nächsthöhere Einstellung nicht mehr erlaubt ist.\n\n**C.** Für eine längere Spur will man den nutzbaren Weg ab Signal, also ohne den Streifen, und das Starttempo verdoppeln. „Wenn der alte Weg genau gereicht hat, reicht der neue auch.“ Prüfe das für dieselbe Reaktionszeit und dieselbe resultierende Bremskraft. Drücke den fehlenden oder übrigen Platz durch einen Weganteil der alten Fahrt aus.\n\n**D.** Der Wagen fährt jetzt mit dem rechnerischen Grenztempo aus B, nicht mit der Einstellung in $\\mathrm{km/h}$. Ein Umbau verkürzt den Bremsweg um $0{,}80\\,\\mathrm m$, verlängert aber die Reaktion um $0{,}15\\,\\mathrm s$. Bleibt der ganze Streifen frei? Bestimme seine tatsächlich freie Breite.\n\n**E.** An einer anderen Stelle der Halle fährt derselbe Wagen ohne den Umbau aus D mit $3{,}0\\,\\mathrm{m/s}$. Dort könnte unerwartet ein Mensch hinter einem Regal hervortreten und auf der Spur stehen bleiben. Sein Auftauchen ist das Signal. Der vordere Wagenrand ist dann noch $5{,}2\\,\\mathrm m$ von ihm entfernt. Wer beim Fahren auf die Spur schaut, reagiert in $0{,}65\\,\\mathrm s$. Wer auf das Display schaut, reagiert erst in $1{,}6\\,\\mathrm s$. Auf trockenem Boden wirkt die resultierende Bremskraft aus A, auf nassem Boden ist die resultierende Bremskraft nur halb so groß. Die Hallenleitung sagt: „Bei diesem Tempo hält der Wagen dort immer rechtzeitig.“\n\nSchätze das Risiko für günstige und ungünstige Annahmen ein und beurteile damit die Aussage. Was entscheidet hier darüber, ob der Wagen rechtzeitig hält: der Boden oder die Blickrichtung? Wie weit vor dem Menschen beginnt das Bremsen im ungünstigsten Fall, und was bedeutet das für die Folgen?\n\nDie Halle kann eine von drei Maßnahmen umsetzen: Tempo $2{,}4\\,\\mathrm{m/s}$, ein Display, das beim Fahren aus ist, sodass der Blick auf der Spur bleibt, oder einen Boden, auf dem die resultierende Bremskraft bei Nässe so groß ist wie bei Trockenheit. Nimm an, dass jede Maßnahme wie geplant wirkt. Welche senkt das Risiko im ungünstigsten Fall am stärksten? Begründe mit einem Vergleich aller drei."
    ],
    "tools": [
     {
@@ -953,7 +980,7 @@
        "frontierGoalIds": [
         "e512d6eb-d120-570f-bed0-c7dbb3a42605"
        ],
-       "offered": 2
+       "offered": 5
       }
      }
     },
@@ -991,9 +1018,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "e6895bc3-fcbd-59ad-baef-a78c97a13e11"
+        "c1c71daa-042b-4f4c-8c31-0ac366f5149e"
        ],
-       "offered": 1
+       "offered": 4
       }
      }
     }
@@ -1010,8 +1037,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 17.6,
-    "learner": 1.9
+    "coach": 18,
+    "learner": 1.7
    }
   },
   {
@@ -1019,9 +1046,9 @@
    "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Bremskraft, Reibung, Display**\n\n- a = Δv / Δt = (2,7 − 5,4) / 0,90 = −3,0 m/s²\n- F_res = m · a = 360 · (−3,0) = −1080 N, also **1080 N vom Tor weg**\n- Kräftebilanz: +120 N − F_R = −1080 N, also **F_R = 1200 N, vom Tor weg**\n- Ende der Bremsphase: 0 = 5,4 − 3,0 · t, also **t = 1,8 s** nach Bremsbeginn\n- Die verlängerte Gerade ergäbe bei 2,70 s den Wert 5,4 − 3,0 · 2,7 = −2,7 m/s. Das hieße, der Wagen fährt rückwärts. Das ist falsch: Er steht seit 1,8 s, der Antrieb ist aus und es gibt keine resultierende Kraft. Das Display muss **0 m/s** zeigen.\n\n**B. Grenztempo**\n\nNutzbar sind 12,25 − 0,70 = 11,55 m.\n\nv · 0,65 + v² / (2 · 3,0) = 11,55\nv² + 3,9v − 69,3 = 0\nv = −1,95 + √(1,95² + 69,3) = −1,95 + 8,55 = **6,6 m/s** (die negative Lösung entfällt)\n\nProbe: 6,6 · 0,65 + 6,6² / 6 = 4,29 + 7,26 = 11,55 m. Der Streifen bleibt gerade frei.\n\n6,6 m/s = 23,76 km/h, also ist **23 km/h** die höchste Einstellung. Hier darf man nicht aufrunden:\n\n- 23 km/h = 6,39 m/s: 4,15 + 6,80 = 10,96 m, frei bleiben 1,29 m. Erlaubt.\n- 24 km/h = 6,67 m/s: 4,33 + 7,41 = 11,74 m, frei bleiben nur 0,51 m, also weniger als 0,70 m. Nicht erlaubt.\n\n**C. Doppelter Weg, doppeltes Tempo**\n\nAlt: D = s_R + s_B (reicht genau).\nNeu verfügbar: 2D = 2 s_R + 2 s_B\nNeu nötig: 2 s_R + 4 s_B, weil t und a gleich bleiben und s_B mit v² wächst.\n\n**Die Aussage ist falsch.** Es fehlen 2 s_B, also **der doppelte alte Bremsweg**. Mit den Werten aus B wären das 2 · 7,26 = 14,52 m.\n\n**D. Umbau bei 6,6 m/s**\n\n- Reaktionsweg: 6,6 · 0,80 = 5,28 m\n- Bremsweg: 7,26 − 0,80 = 6,46 m\n- Anhalteweg: 11,74 m\n- Frei: 12,25 − 11,74 = **0,51 m**\n\n**Der Streifen bleibt nicht ganz frei**, es fehlen 0,19 m. Der Wagen berührt das Tor aber nicht. Die längere Reaktion kostet 0,99 m, der Umbau spart nur 0,80 m.\n\n**E. Mensch auf der Spur (3,0 m/s, 5,2 m)**\n\nTrocken ist a = 3,0 m/s² (s_B = 1,50 m), nass a = 1,5 m/s² (s_B = 3,00 m).\n\n| Fall | s_R | Anhalteweg | Ergebnis | Risiko |\n|---|---|---|---|---|\n| Spur, trocken | 1,95 m | 3,45 m | hält, 1,75 m Reserve | gering |\n| Spur, nass | 1,95 m | 4,95 m | hält, 0,25 m Reserve | erhöht, sehr knapp |\n| Display, trocken | 4,80 m | 6,30 m | Aufprall mit ca. 2,6 m/s | hoch |\n| Display, nass | 4,80 m | 7,80 m | Aufprall mit ca. 2,8 m/s | sehr hoch |\n\nAufpralltempo: Nach der Reaktion bleiben 5,2 − 4,8 = 0,4 m.\nTrocken: v = √(9 − 2 · 3,0 · 0,4) = √6,6 ≈ 2,57 m/s\nNass: v = √(9 − 2 · 1,5 · 0,4) = √7,8 ≈ 2,79 m/s\n\n- **Die Aussage „immer rechtzeitig“ ist falsch.** Sie gilt nur, wenn auf die Spur geschaut wird.\n- **Entscheidend ist die Blickrichtung.** Mit Blick auf die Spur hält der Wagen auf beiden Böden, mit Blick aufs Display auf keinem.\n- Im ungünstigsten Fall beginnt das Bremsen erst **0,4 m vor dem Menschen**. Der Wagen wird kaum langsamer und trifft ihn mit fast vollem Tempo. Bei 360 kg drohen ernste Verletzungen.\n\n**Maßnahmen im ungünstigsten Fall (Display, nass)**\n\n- **Tempo 2,4 m/s:** s_R = 3,84 m, s_B = 5,76 / 3 = 1,92 m, zusammen 5,76 m. Aufprall mit v = √(5,76 − 3 · 1,36) ≈ 1,3 m/s.\n- **Display aus:** 1,95 + 3,00 = 4,95 m. Der Wagen hält 0,25 m davor.\n- **Besserer Boden:** 4,80 + 1,50 = 6,30 m. Aufprall mit ca. 2,6 m/s.\n\n**Das Display auszuschalten senkt das Risiko am stärksten**, denn nur so wird ein Aufprall vermieden. Tempo 2,4 m/s mildert ihn deutlich, der Boden hilft kaum.\n\nDie 0,25 m sind aber wenig: Schon etwa 0,08 s längere Reaktion verbraucht sie, und wenn der Mensch näher hervortritt, reicht es auch nicht. Zusätzlich langsamer zu fahren wäre deshalb sinnvoll. Das Urteil setzt voraus, dass die Modellwerte stimmen, die Kraft sofort voll wirkt und der Mensch stehen bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "# Abgabe „Wo muss der Hallenwagen halten?“\n\nZum Tor hin ist positiv.\n\n## A. Kräfte und Display\n\n**Beschleunigung:** a = (2,7 − 5,4) m/s / 0,90 s = −3,0 m/s²\n\n**Resultierende Bremskraft:** F_res = m · a = 360 kg · (−3,0 m/s²) = −1080 N, also **1080 N vom Tor weg**.\n\n**Reibungskraft:** F_res = F_Antrieb + F_R, also −1080 N = +120 N + F_R. Daraus folgt F_R = −1200 N, also **1200 N vom Tor weg**. Die Reibung muss zusätzlich den Antrieb ausgleichen.\n\n**Ende der Bremsphase:** t = 5,4 / 3,0 = **1,80 s** nach Bremsbeginn.\n\n**Display bei 2,70 s:** Es muss **0 m/s** zeigen. Die verlängerte Gerade ergäbe 5,4 − 3,0 · 2,70 = −2,7 m/s, also eine Rückwärtsfahrt. Die Gerade gilt aber nur bis zum Stillstand. Danach ist der Antrieb aus, und der Wagen bleibt stehen.\n\n## B. Grenztempo\n\nNutzbarer Weg: 12,25 m − 0,70 m = 11,55 m\n\nv · 0,65 s + v² / (2 · 3,0 m/s²) = 11,55 m\n\nIn SI-Einheiten: v² + 3,9 v − 69,3 = 0\n\nv = −1,95 + √(1,95² + 69,3) = −1,95 + 8,55, also **v = 6,6 m/s**. Die negative Lösung passt nicht.\n\n**Probe:** 6,6 · 0,65 = 4,29 m und 6,6² / 6 = 7,26 m, zusammen 11,55 m. Frei bleiben genau 0,70 m.\n\n**Einstellung:** 6,6 m/s · 3,6 = 23,76 km/h, also höchstens **23 km/h**.\n\n| Einstellung | v | Anhalteweg | frei vor dem Tor |\n|---|---|---|---|\n| 23 km/h | 6,39 m/s | 4,15 m + 6,80 m = 10,96 m | 1,29 m (erlaubt) |\n| 24 km/h | 6,67 m/s | 4,33 m + 7,41 m = 11,74 m | 0,51 m (nicht erlaubt) |\n\nBei 24 km/h ist der Streifen verletzt. Man darf also nicht auf 24 aufrunden.\n\n## C. Doppelter Weg, doppeltes Tempo\n\nAlter Weg, genau ausgereizt: d = v · t_R + s_B\n\nNeu benötigt: 2v · t_R + 4 s_B (doppeltes Tempo bedeutet vierfachen Bremsweg)\n\nNeu vorhanden: 2d = 2v · t_R + 2 s_B\n\nEs fehlen **2 s_B, also zwei alte Bremswege**. Die Aussage ist **falsch**. Nur der Reaktionsweg verdoppelt sich.\n\nKontrolle mit 6,6 m/s: nötig sind 8,58 + 29,04 = 37,62 m, vorhanden 23,10 m. Es fehlen 14,52 m = 2 · 7,26 m.\n\n## D. Umbau\n\n- Reaktionsweg: 6,6 m/s · 0,80 s = 5,28 m\n- Bremsweg: 7,26 m − 0,80 m = 6,46 m\n- Anhalteweg: 11,74 m\n- Frei: 12,25 m − 11,74 m = **0,51 m**\n\n**Nein**, der ganze Streifen bleibt nicht frei, es fehlen 0,19 m. Der Wagen stößt aber nicht ans Tor. Der Reaktionsweg wächst um 6,6 · 0,15 = 0,99 m, das ist mehr als die gesparten 0,80 m.\n\n## E. Mensch hinter dem Regal (5,2 m, 3,0 m/s)\n\nBremsweg trocken (3,0 m/s²): 1,50 m. Bremsweg nass (1,5 m/s²): 3,00 m.\n\n| Fall | Anhalteweg | Ergebnis | Risiko |\n|---|---|---|---|\n| Spur, trocken | 1,95 + 1,50 = 3,45 m | 1,75 m Reserve | gering |\n| Spur, nass | 1,95 + 3,00 = 4,95 m | 0,25 m Reserve | mittel, sehr knapp |\n| Display, trocken | 4,80 + 1,50 = 6,30 m | Aufprall mit ca. 2,6 m/s | hoch |\n| Display, nass | 4,80 + 3,00 = 7,80 m | Aufprall mit ca. 2,8 m/s | sehr hoch |\n\nTempo beim Menschen: Nach der Reaktion bleiben 0,4 m zum Bremsen.\n- trocken: v² = 9 − 2 · 3,0 · 0,4 = 6,6, also v ≈ 2,57 m/s\n- nass: v² = 9 − 2 · 1,5 · 0,4 = 7,8, also v ≈ 2,79 m/s\n\n**Aussage der Hallenleitung:** Sie ist **falsch**. Sie stimmt nur, wenn die Person am Steuer auf die Spur schaut.\n\n**Boden oder Blick:** Entscheidend ist die **Blickrichtung**. Mit Blick auf die Spur hält der Wagen sogar bei Nässe. Mit Blick aufs Display hält er selbst auf trockenem Boden nicht.\n\n**Ungünstigster Fall:** Das Bremsen beginnt erst **0,40 m vor dem Menschen** (5,2 − 4,8). Der Wagen ist dann kaum langsamer geworden und trifft den Menschen mit ca. 2,8 m/s (etwa 10 km/h). Bei 360 kg kann das zu Verletzungen führen.\n\n**Maßnahmen im ungünstigsten Fall (Display und nass):**\n\n| Maßnahme | Anhalteweg | Folge |\n|---|---|---|\n| Tempo 2,4 m/s | 3,84 + 1,92 = 5,76 m | Aufprall mit v² = 5,76 − 2 · 1,5 · 1,36 = 1,68, also ca. 1,3 m/s |\n| Display beim Fahren aus | 1,95 + 3,00 = 4,95 m | hält 0,25 m davor |\n| besserer Boden | 4,80 + 1,50 = 6,30 m | Aufprall mit ca. 2,6 m/s |\n\n**Das abgeschaltete Display senkt das Risiko am stärksten**, weil nur damit der Wagen noch vor dem Menschen steht. Danach folgt das kleinere Tempo, das den Aufprall deutlich abschwächt. Der bessere Boden bringt am wenigsten.\n\nAuch mit ausgeschaltetem Display sind 0,25 m sehr wenig Reserve. Taucht der Mensch näher auf oder ist die Reaktion etwas langsamer, reicht es nicht mehr. „Immer rechtzeitig“ ist also auch dann nicht garantiert.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Bestanden mit 15 von 15 Punkten.** Die Prüfung „Wo muss der Hallenwagen halten?“ ist damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was deine Lösung zeigt |\n|---|---|---|\n| **A** Kräfte und Display | 3 / 3 | Resultierende 1080 N und Reibung 1200 N, beide vom Tor weg. Stillstand nach 1,8 s, und das Display muss 0 zeigen, weil der Wagen nicht rückwärts fährt. |\n| **B** Grenztempo | 3 / 3 | Gemeinsame Platzbedingung für Reaktion und Bremsen, 6,6 m/s mit Probe, 23 statt 24 km/h begründet. |\n| **C** Doppelter Weg | 3 / 3 | Reaktionsweg mal 2, Bremsweg mal 4, es fehlt der doppelte alte Bremsweg. |\n| **D** Umbau | 3 / 3 | Beide gegenläufigen Änderungen berücksichtigt, 0,51 m bleiben frei. |\n| **E** Risiko und Maßnahmen | 3 / 3 | Vier Fälle, Blickrichtung als entscheidend erkannt, Bremsbeginn 0,4 m vor dem Menschen, alle drei Maßnahmen im selben Fall verglichen. |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Die Musterlösung schachtelt das Grenztempo durch Probewerte ein. Du hast die quadratische Gleichung gelöst, das ist gleichwertig und direkter.\n- **E:** Deine Aufpralltempi gehen über die Musterlösung hinaus. Sie zeigen deutlich, dass Tempo 2,4 m/s den Aufprall zwar nicht verhindert, aber stark mildert (etwa 1,3 statt 2,8 m/s).\n\nAls Nächstes käme **„Gedämpfte Schwingungen beschreiben“**. Passt es, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Einschätzung ist „Wo muss der Hallenwagen halten?“ damit sicher beherrscht, und das ist gespeichert. Es ist auch deine erste bestandene Pflichtprüfung.\n\n| Teil | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| **A** Kräfte und Display | 3 / 3 | 1080 N resultierend und 1200 N Reibung, beide vom Tor weg. Das Modell endet bei 1,80 s, danach zeigt das Display null. |\n| **B** Grenztempo | 3 / 3 | 6,6 m/s mit Probe, höchstens 23 km/h, und 24 km/h begründet ausgeschlossen. |\n| **C** Verdoppeln | 3 / 3 | Aussage widerlegt, es fehlen zwei alte Bremswege. |\n| **D** Umbau | 3 / 3 | Beide Änderungen gegeneinander gerechnet, 0,51 m bleiben frei. |\n| **E** Risiko | 3 / 3 | Alle vier Fälle, die Blickrichtung als entscheidend, Bremsbeginn 0,40 m vor dem Menschen und alle drei Maßnahmen verglichen. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein.\n- In B grenzt sie das Tempo durch Probewerte ein. Deine quadratische Gleichung ist genauso gültig.\n- In E betont sie, dass das Modell nichts darüber sagt, **wie oft** jemand auf die Spur tritt. Deine Risikoeinschätzung bewertet also vor allem, was passiert, wenn es dazu kommt.\n\nBesonders stark war dein Schlusssatz, dass 0,25 m Reserve selbst ohne Display kein „immer rechtzeitig“ garantieren.\n\nAls Nächstes käme **„Mechanische Arbeit als Energieänderung“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
    ],
    "tools": [
     {
@@ -1041,8 +1068,8 @@
      "input": {
       "goalId": "e512d6eb-d120-570f-bed0-c7dbb3a42605",
       "expectedStateVersion": 17,
-      "earnedPoints": 15,
-      "language": "de"
+      "language": "de",
+      "earnedPoints": 15
      },
      "outcome": {
       "ok": true,
@@ -1062,9 +1089,9 @@
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "e6895bc3-fcbd-59ad-baef-a78c97a13e11"
+        "c1c71daa-042b-4f4c-8c31-0ac366f5149e"
        ],
-       "offered": 1
+       "offered": 4
       }
      }
     }
@@ -1080,8 +1107,8 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 15.4,
-    "learner": 21.3
+    "coach": 13.6,
+    "learner": 23.6
    }
   },
   {
@@ -1091,14 +1118,14 @@
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "**Dein aktives Lernziel: Gedämpfte Schwingungen beschreiben**\n\nBisher hast du Bewegungen betrachtet, die mit dem Stillstand enden. Jetzt geht es um etwas, das hin und her schwingt und dabei allmählich zur Ruhe kommt.\n\n**Stell dir vor:** In einer Waschmaschine hängt der Behälter mit der Trommel an Federn. Du stößt ihn einmal an, und er schwingt von selbst weiter. An ihm ist eine Markierung, deren höchste Punkte du beobachtest. Ein schwacher Dämpfer bremst die Bewegung.\n\n**Deine erste Idee:**\n\n1. Was passiert nach und nach mit den höchsten Punkten der Markierung, und warum? Denk an die Energie.\n2. Was wäre anders, wenn es gar keine Reibung und keinen Dämpfer gäbe?\n3. Vermutung: Dauert eine Hin-und-her-Bewegung kürzer, länger oder etwa gleich lang, wenn die Ausschläge kleiner werden?\n\nVermuten ist ausdrücklich erlaubt. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+    "Dein aktives Lernziel: Mechanische Arbeit als Energieänderung\n\nZum Einstieg eine Frage, die kniffliger ist, als sie aussieht:\n\n**Du ziehst eine Kiste an einem Seil mit gleichbleibendem Tempo senkrecht nach oben. Die Zugkraft des Seils und die Gewichtskraft betragen je $45\\,\\mathrm N$, die Höhe nimmt um $0{,}6\\,\\mathrm m$ zu. Du führst also Energie zu, aber die Kiste wird nicht schneller. Wohin geht die Energie?**\n\nSchreib einfach deine erste Idee auf. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid."
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "e6895bc3-fcbd-59ad-baef-a78c97a13e11",
+      "goalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
       "expectedStateVersion": 18,
       "language": "de"
      },
@@ -1120,15 +1147,17 @@
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "e6895bc3-fcbd-59ad-baef-a78c97a13e11",
+       "activeGoalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [],
-       "offered": 0
+       "frontierGoalIds": [
+        "7eeff2de-6015-49a6-a96e-a488d886dc9f"
+       ],
+       "offered": 3
       }
      }
     },
@@ -1136,7 +1165,7 @@
      "source": "skillpilot",
      "name": "render_skillpilot_goal_visualization",
      "input": {
-      "goalId": "e6895bc3-fcbd-59ad-baef-a78c97a13e11",
+      "goalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
       "expectedStateVersion": 19,
       "language": "de"
      },
@@ -1152,12 +1181,12 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "e6895bc3-fcbd-59ad-baef-a78c97a13e11",
+    "activeGoalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
     "masteredBlockGoals": 2,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 9.6,
+    "coach": 9.8,
     "learner": 1.8
    }
   }
