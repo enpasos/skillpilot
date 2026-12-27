@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:71ea456d2f99f410d50e8287428e380566ac50fef2a6d526f31f41eefc6163c9
+Closing task: Holes in the metal disc (ef0dabea-8cbf-5ded-a418-b710bcaffe01)
+Two readings by independent models: the first read the complete former edition sha256:ed6ee15718c5bd487f4bff20994bb87a3dce03ef289a7d4e83e2c1a7b55c8da3, the second the corrections made after it and the complete present edition.
+Corrections: The lesson no longer names a binomial formula but multiplies $w\cdot w$ out bracket by bracket; I expanded it and the two equal middle terms give the printed $2\cdot\frac12\cdot\frac{\sqrt3}{2}i$. Model solution B now states the converse, which I confirmed with $n=24m$: the numbers of turns are $20m$ and $15m$. The scoring of A now says that $w=1$ is already excluded by $0^\circ<\alpha<360^\circ$ and need not be mentioned separately, which fits the task and the model solution. The English scoring now says points instead of marks, matching its heading and the German text. All three remarks of the first reader are settled in both languages, and I found no new error, contradiction or gap.
+Path:
+- Einheitswurzeln komplexer Zahlen am Einheitskreis deuten (LK): the lesson derives all solutions of $z^6=1$ from the modulus condition $r=1$ and the angle condition $6\varphi=k\cdot360^\circ$, generalises to $z^n=1$ and contrasts $z^6=64$ and $z^6=-1$; the example ($w^2$ now multiplied out bracket by bracket as in the prior goal on products, table of six solutions, $i^6=-1$, rotation by $30^\circ$) and the exercise ($0.31+0.95i$, $2\sin36^\circ\approx1.18$ m, multiples of $12$, 3 and 12 lamps visited) are correct, and the picture of $z^4=1$ agrees with its text.
+Closing task:
+- A: uses the modulus and angle conditions for $z^n=1$ from the lesson and the first-return idea and divisibility argument from exercise parts c and d; new is that the angles are not given but all of them have to be found, with a completeness argument and the exclusion of early returns.
+- B: uses the angle-to-$n$ argument of exercise part c and the chord length of exercise part b; new is that two conditions must hold together, which leads to common multiples of $6$ and $8$, and that a minimum distance on a scale of $20$ cm per unit selects one $n$.
+- C: uses the lesson's warning that modulus $1$ is not enough and its remark on $z^6=-1$; new is the reverse direction from a given figure to its equation $z^{10}=c$, the proof for all ten vertices and the smallest rotation angle.
+- D: uses the angles of the solutions of $z^n=1$ and the even spacing of a regular polygon; new is the comparison of two solution sets, with common elements, the number of different elements and the regularity test for the combined set.
+Must fix: none.
