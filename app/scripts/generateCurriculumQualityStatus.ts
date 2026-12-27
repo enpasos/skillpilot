@@ -658,7 +658,6 @@ interface StatusDocument {
   historicalReviewReuseIssue?: string
   schemaVersion: 1
   rulesVersion: 'curriculum-quality-v6'
-  generatedAt: string
   generatedBy: string
   sources: {
     canonicalRoot: string
@@ -3188,29 +3187,14 @@ function stableJson(value: unknown): string {
   return JSON.stringify(value)
 }
 
-function statusWithoutGeneratedAt(status: StatusDocument): Omit<StatusDocument, 'generatedAt'> {
-  const rest: Partial<StatusDocument> = { ...status }
-  delete rest.generatedAt
-  return rest as Omit<StatusDocument, 'generatedAt'>
-}
-
-function comparableStatusPayload(status: StatusDocument): unknown {
-  return JSON.parse(JSON.stringify(statusWithoutGeneratedAt(status)))
-}
-
-function reusableGeneratedAt(nextStatus: StatusDocument): string | null {
-  if (!existsSync(statusJsonPath)) return null
-  try {
-    const existingStatus = loadJson<StatusDocument>(statusJsonPath)
-    if (stableJson(comparableStatusPayload(existingStatus)) !== stableJson(comparableStatusPayload(nextStatus))) {
-      return null
-    }
-    return typeof existingStatus.generatedAt === 'string' && existingStatus.generatedAt.trim()
-      ? existingStatus.generatedAt
-      : null
-  } catch {
-    return null
-  }
+/**
+ * The overview of all Gymnasium subjects has no atomic goal of its own. Its graph counts are sums over the subjects,
+ * which every pull request with a new goal would change in the same line of the report.
+ */
+function withoutSumsOverSubjects(landscape: SkillLandscape, rule: RuleResult): RuleResult {
+  if (landscape.goals.some(goal => !goal.contains?.length)) return rule
+  const sums = ['goals', 'authoredRequires', 'effectiveRequires', 'crossLandscapeReferences']
+  return { ...rule, metrics: Object.fromEntries(Object.entries(rule.metrics ?? {}).filter(([name]) => !sums.includes(name))) }
 }
 
 export function fingerprintGoal(goal: LearningGoal, ruleVersion: string): string {
@@ -6551,7 +6535,6 @@ function renderMarkdown(status: StatusDocument): string {
   lines.push('# Curriculum Quality Status')
   lines.push('')
   pushGeneratedMarkdownNotice(lines)
-  lines.push(`Generated: ${status.generatedAt}`)
   lines.push(`Rules version: ${status.rulesVersion}`)
   const proof = status.prerequisiteReductionProof
   if (proof) lines.push(`Review binding: ${proof.proofContract}; ${proof.mode}; ${proof.auditScope}; registry=${proof.registryDigest}; goals=${proof.affectedGoalIds.join(',')}`)
@@ -6677,7 +6660,6 @@ function renderMarkdownDe(status: StatusDocument): string {
   lines.push('# Curriculum-Qualitätsstatus')
   lines.push('')
   pushGeneratedMarkdownNotice(lines)
-  lines.push(`Erstellt: ${status.generatedAt}`)
   lines.push(`Regelwerk-Version: ${status.rulesVersion}`)
   const proof = status.prerequisiteReductionProof
   if (proof) lines.push(`Review-Bindung: ${proof.proofContract}; ${proof.mode}; ${proof.auditScope}; registry=${proof.registryDigest}; goals=${proof.affectedGoalIds.join(',')}`)
@@ -6799,7 +6781,7 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
       const mappingPipeline = mappingPipelineByLandscapeId.get(landscape.landscapeId)
       const memoryCardReviewConfigs = memoryCardReviewConfigsByLandscapeId.get(landscape.landscapeId) ?? []
       const curriculumRules: RuleResult[] = [
-        graphRules.get(landscape.landscapeId)!,
+        withoutSumsOverSubjects(landscape, graphRules.get(landscape.landscapeId)!),
         evaluateTypeConsistency(landscape),
         evaluateSourceSnapshotIngestion(jurisdictionCoverage, mappingPipeline),
         evaluateJurisdictionCoverage(jurisdictionCoverage),
@@ -6869,14 +6851,14 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
     ruleStatus[rule.status] += 1
   })
 
-  const statusDraft: StatusDocument = {
+  // No time stamp: every pull request writes this file, and a line that all of them change is a merge conflict each time.
+  const status: StatusDocument = {
     ...(deepUnderstandingReport.prerequisiteReductionProof ? {
       prerequisiteReductionProof: deepUnderstandingReport.prerequisiteReductionProof,
     } : {}),
     ...(historicalReviewReuseIssue ? { historicalReviewReuseIssue } : {}),
     schemaVersion: 1,
     rulesVersion: 'curriculum-quality-v6',
-    generatedAt: new Date().toISOString(),
     generatedBy: 'app/scripts/generateCurriculumQualityStatus.ts',
     sources: {
       canonicalRoot: toRepoPath(canonicalRoot),
@@ -6899,10 +6881,6 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
     },
     ruleCatalog,
     curricula,
-  }
-  const status: StatusDocument = {
-    ...statusDraft,
-    generatedAt: reusableGeneratedAt(statusDraft) ?? statusDraft.generatedAt,
   }
 
   const jsonOutput = `${JSON.stringify(status, null, 2)}\n`

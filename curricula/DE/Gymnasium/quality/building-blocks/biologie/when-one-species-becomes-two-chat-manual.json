@@ -1,0 +1,832 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "45c3ad99-1bfd-5ed8-adfb-e6005d966ee6",
+ "label": "when-one-species-becomes-two",
+ "title": "Wenn aus einer Art zwei werden",
+ "taskId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+ "contentSha256": "sha256:2fb86ff9b73c8c408efa21237ab18180899b17dc7cbf70814c80bd9a66ade368",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cbbdbb35918145a61389f72c9a688b7393791abbcb872fd81f3217637c5fb00c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-15b3fc9b",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "when-spring-comes-earlier",
+   "different-judgements-on-the-same-intervention",
+   "stress-and-recovery",
+   "hiv-and-preventing-transmission",
+   "when-one-species-becomes-two",
+   "life-in-the-history-of-the-earth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 83,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-15b3fc9b/manual/walk-manual-transcript-83.json",
+   "finalSha256": "sha256:80ab4519059372cddb44112abac8fb17931e240d404067a2a1127cd1781e5fab",
+   "sha256": "sha256:963ed1264fe1000600efdea5f0f0205f95807fef6687b06da40b3b3e98263a29",
+   "bytes": 295876,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 60,
+   "firstGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 59
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+     "completed": true,
+     "turn": 65,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 62,
+   "conversation": 9,
+   "stoppedAtGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 63,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b0d6cfa32650fc078016f4c1273306db49ec8bf76a779551488d4cf3e1dcc4fe",
+    "rubricRevision": "sha256:62c1c29ccf227b39de387b8ef073d9a729fb7c6a5667eb11ad51715a1dfee608",
+    "fingerprint": "sha256:f9fadb452fd7a6e799ede43f3422d8ed078904f71d5bf18755d510153cd505e6",
+    "passedAt": "2026-12-26T14:35:51.895331Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 66,
+   "taskCoverage": 1,
+   "handedInTurn": 67,
+   "evaluatedInTurn": 67,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 67,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 67,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b0d6cfa32650fc078016f4c1273306db49ec8bf76a779551488d4cf3e1dcc4fe",
+    "rubricRevision": "sha256:62c1c29ccf227b39de387b8ef073d9a729fb7c6a5667eb11ad51715a1dfee608",
+    "fingerprint": "sha256:f9fadb452fd7a6e799ede43f3422d8ed078904f71d5bf18755d510153cd505e6",
+    "passedAt": "2026-12-26T14:35:51.895331Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+   "toTitle": "Fossilien zeitlich einordnen",
+   "to": {
+    "block": "life-in-the-history-of-the-earth",
+    "unitId": "e4c26a13-dc25-55e5-bdc7-9a1daf9c2295"
+   },
+   "turn": 68,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 59,
+   "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 68,
+   "goalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:33:44.590Z",
+   "endedAt": "2026-12-26T14:34:11.801Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:34:12.489Z",
+   "endedAt": "2026-12-26T14:36:11.310Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b": "Die Entstehung neuer Arten erklären",
+  "ad24991a-e43f-569d-adcf-db8d359cfa04": "Die Fischkartei vom Felssee",
+  "e3dba699-eca0-514a-8f06-79b4a5db8274": "Fossilien zeitlich einordnen",
+  "e21a05ef-affb-580d-aa04-ae8670e9fbff": "Verwandtschaft in einem Stammbaum ablesen"
+ },
+ "cost": {
+  "coachUsd": 0.4872,
+  "learnerUsd": 0.0952,
+  "totalUsd": 0.5824
+ },
+ "startedAt": "2026-12-26T14:33:44.590Z",
+ "finishedAt": "2026-12-26T14:36:11.310Z",
+ "transcript": [
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Entstehung neuer Arten erklären**\n\nDu bist jetzt in der Einheit „Wenn aus einer Art zwei werden“. Du kennst schon Variabilität, Selektion und die Art als Fortpflanzungsgemeinschaft. Daraus setzen wir zusammen, wie neue Arten entstehen können.\n\nEin erfundenes Beispiel zum Einstieg:\n\n> Das Meer trennt eine Population flugunfähiger Grillen auf zwei Inseln. Auf der kleinen Insel bleiben nur wenige Tiere zurück. Nach sehr vielen Generationen verbindet eine Landbrücke die Inseln wieder. Die Grillen sehen noch fast gleich aus und begegnen sich zur Paarungszeit oft, paaren sich aber nur innerhalb ihrer eigenen Gruppe.\n\n**Wie konnte es so weit kommen?** Überlege, was sich in den getrennten Gruppen verändert haben könnte und wodurch.\n\nSchreib einfach deine erste Idee. Wenn du lieber zuerst eine Erklärung willst, sag „Erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e3dba699-eca0-514a-8f06-79b4a5db8274"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Entstehung neuer Arten erklären\n\nEs gehört zum Abschnitt „Wenn aus einer Art zwei werden“. Du baust dabei auf zwei Dingen auf, die du schon nachgewiesen hast: Evolution durch Variabilität und Selektion, und die Art als Fortpflanzungsgemeinschaft.\n\nDie Ausgangsfrage: **Auf zwei Inseln leben fast gleich aussehende Grillen. Eine Landbrücke verbindet die Inseln wieder, doch die Grillen paaren sich nur innerhalb ihrer eigenen Gruppe. Wie kann so aus einer Art eine zweite entstehen?**\n\nStell dir vor, früher war das eine einzige Grillenpopulation, die dann durch das Meer getrennt wurde. Was könnte sich in den beiden Gruppen über viele Generationen verändert haben, und wodurch?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht vollständig sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e3dba699-eca0-514a-8f06-79b4a5db8274"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich die beiden Gruppen getrennt voneinander verändert haben. Durch Zufall gab es in jeder Gruppe andere Varianten, und weil die Umweltbedingungen auf den Inseln etwas verschieden waren, wurden andere Merkmale begünstigt. Dazu könnten auch andere Balzgesänge gehören, sodass sich die Grillen später nur noch innerhalb der eigenen Gruppe paaren.",
+   "coach": [
+    "Das ist ein guter erster Gedankengang. Du trennst **Zufall** und **Begünstigung durch die Umwelt**, und du erklärst, wie andere Balzgesänge dazu führen können, dass sich die Gruppen nicht mehr untereinander paaren.\n\nEin Glied möchte ich ergänzen: Die Unterschiede können sich nur deshalb aufbauen, weil während der Trennung **kein Austausch von Erbinformation** durch Fortpflanzung stattfindet. Sonst würden sich die Varianten immer wieder mischen.\n\nJetzt prüf deine Idee an einem neuen, erfundenen Fall:\n\n**Nach dem Rückzug des Eises**\n\nEin Gletscher trennte eine Käferart über viele Generationen. Westlich des Eises blieben anfangs nur wenige Käfer zurück. Zufällig hatten fast alle gestreifte Flügeldecken. Im Osten waren Streifen selten. Ein Vorteil der erblichen Streifen ist nicht bekannt.\n\nAuch die Länge der Beine ist erblich. Im Westen hatten 11 langbeinige Käferweibchen zusammen 88 erwachsene Nachkommen. Von 22 kurzbeinigen Weibchen stammten ebenfalls 88 erwachsene Nachkommen ab. Dieses Muster wiederholte sich dort. Im Osten wurden über viele Generationen in beiden Gruppen im Schnitt gleich viele Nachkommen je Weibchen erwachsen.\n\nNach dem Rückzug des Eises treffen sich die Käfer aus Ost und West zur Paarungszeit. Gemischte Paare sind selten. Aus ihren Eiern schlüpfen Junge. Später haben viele dieser Jungen selbst fruchtbare Nachkommen mit Käfern aus beiden Gruppen.\n\n1. Wie könnte der Unterschied bei den **Streifen** ohne einen Vorteil entstanden sein?\n2. Wo findest du Hinweise auf **Auslese bei der Beinlänge**? Vergleiche die erwachsenen Nachkommen je Weibchen und erkläre die mögliche Folge über Generationen.\n3. Sind hier **zwei neue Arten** entstanden? Begründe mit dem späteren Befund und erkläre, was du aus dem Schlüpfen allein noch nicht schließen könntest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch offen.\n\nWenn du weitermachen möchtest, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/), da die aktuelle Lernsitzung nur 24 Stunden gilt. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Entstehung neuer Arten erklären\n\nStell dir ein erfundenes Beispiel vor: Auf zwei Inseln leben flugunfähige Grillen, die fast gleich aussehen. Früher waren sie **eine** Population, dann hat das Meer sie getrennt. Nach vielen Generationen verbindet eine Landbrücke die Inseln wieder. Die Grillen begegnen sich nun, paaren sich aber nur mit Tieren aus der eigenen Gruppe.\n\nAm Ende sollst du erklären können, wie sich getrennte Gruppen auseinanderentwickeln, und an Befunden begründen, ob dabei neue Arten entstanden sind.\n\n**Was denkst du: Was könnte während der Trennung passiert sein, sodass die beiden Gruppen jetzt nicht mehr zusammenpassen?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst. Falls du an diesem Lernziel schon einmal gearbeitet hast, schreib kurz dazu, was du dabei bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e3dba699-eca0-514a-8f06-79b4a5db8274"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich die beiden Gruppen getrennt voneinander verändert haben. Vielleicht gab es auf jeder Insel andere Bedingungen, zum Beispiel anderes Futter oder andere Feinde, und dadurch haben sich mit der Zeit andere Merkmale durchgesetzt, vielleicht auch beim Paarungsverhalten oder beim Gesang, sodass sie sich jetzt nicht mehr erkennen oder nicht mehr paaren.",
+   "coach": [
+    "Deine Vermutung trifft einen wichtigen Teil. Die Gruppen verändern sich **getrennt voneinander**, und bei anderen Bedingungen können sich durch **Auslese** andere Merkmale durchsetzen: Wer damit mehr Nachkommen hat, gibt die erblichen Anlagen häufiger weiter. Das kann auch Gesang und Partnerwahl betreffen.\n\nZwei Dinge kommen noch dazu:\n\n- **Neue Mutationen** entstehen auf jeder Insel unabhängig. Weil sich die Gruppen nicht mehr miteinander fortpflanzen, gelangen sie nicht zur anderen Gruppe.\n- **Zufall** kann auch ohne jeden Vorteil verändern, wie häufig eine Genvariante ist. Das heißt **Gendrift** und wirkt in kleinen Gruppen besonders stark.\n\nProbier das jetzt an einem neuen, erfundenen Fall aus.\n\n### Nach dem Rückzug des Eises\n\nEin Gletscher trennte eine Käferart über viele Generationen. Westlich des Eises blieben anfangs nur wenige Käfer zurück. Zufällig hatten fast alle gestreifte Flügeldecken. Im Osten waren Streifen selten. Ein Vorteil der erblichen Streifen ist nicht bekannt.\n\nAuch die Länge der Beine ist erblich. Im Westen hatten 11 langbeinige Käferweibchen zusammen 88 erwachsene Nachkommen. Von 22 kurzbeinigen Weibchen stammten ebenfalls 88 erwachsene Nachkommen ab. Im Osten wurden über viele Generationen in beiden Gruppen im Schnitt gleich viele Nachkommen je Weibchen erwachsen. Im Westen wiederholte sich das Muster aus den Beispieldaten.\n\nNach dem Rückzug des Eises treffen sich die Käfer zur Paarungszeit. Gemischte Paare (Ost mit West) sind selten. Aus ihren Eiern schlüpfen Junge. Später haben viele dieser Jungen selbst fruchtbare Nachkommen mit Käfern aus beiden Gruppen.\n\n1. Wie könnte der Unterschied bei den Streifen ohne einen Vorteil entstanden sein?\n2. Wo findest du Hinweise auf Auslese bei der Beinlänge? Vergleiche die erwachsenen Nachkommen je Weibchen und erkläre die mögliche Folge über Generationen.\n3. Was sagt der spätere Befund über die Artgrenze aus? Und was hätte man allein aus dem Schlüpfen noch nicht schließen können?\n\nAntworte in deinen eigenen Worten. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Streifen:** Ich vermute Gendrift. Im Westen blieben anfangs nur wenige Käfer zurück, und zufällig hatten fast alle Streifen. Weil die Gruppe klein war, wurde diese Variante bei den Nachkommen sehr häufig. Im Osten blieb sie selten. Ein Vorteil ist nicht bekannt, also war es Zufall und keine Auslese.\n\n**2. Beinlänge:** Ich rechne die erwachsenen Nachkommen je Weibchen aus.\n- Im Westen, langbeinig: 88 : 11 = 8 Nachkommen je Weibchen.\n- Im Westen, kurzbeinig: 88 : 22 = 4 Nachkommen je Weibchen.\n- Kontrolle: 11 · 8 = 88 und 22 · 4 = 88. Das stimmt.\n\nLangbeinige Weibchen haben doppelt so viele erwachsene Nachkommen wie kurzbeinige. Das ist der Hinweis auf Auslese. Die Beinlänge ist erblich, deshalb geben die Langbeinigen ihre Anlagen häufiger weiter. Über viele Generationen wird die langbeinige Variante im Westen immer häufiger, und die kurzbeinige wird seltener. Im Osten haben beide Gruppen gleich viele Nachkommen, dort gibt es keine Auslese bei den Beinen. Dadurch entwickeln sich die Gruppen auch bei diesem Merkmal auseinander.\n\n**3. Artgrenze:** Gemischte Paare sind zwar selten, aber es gibt sie. Viele ihrer Jungen haben später selbst fruchtbare Nachkommen mit Käfern aus beiden Gruppen. Dadurch können Gene zwischen Ost und West weiter fließen. Die Gruppen sind also noch nicht vollständig fortpflanzungsmäßig getrennt, und das spricht dafür, dass es noch eine Art ist, vielleicht mit beginnender Auseinanderentwicklung.\n\nAllein aus dem Schlüpfen hätte man das nicht schließen können. Die Jungen könnten später unfruchtbar sein, wie ein Maultier. Dann wären die Gruppen trotz Schlüpfen getrennte Arten. Erst dass die Jungen selbst fruchtbare Nachkommen haben, zeigt, dass die Gene weitergegeben werden. Dass nur \"viele\" und nicht alle fruchtbar sind, zeigt vielleicht schon eine Schwächung. Das müsste man genauer untersuchen.",
+   "coach": [
+    "Sehr gut gelöst. **„Die Entstehung neuer Arten erklären“ ist gemeistert und gespeichert.**\n\n- **Streifen:** Du hast Gendrift richtig mit der kleinen Ausgangsgruppe begründet. Ein kleiner Zusatz: „Kein Vorteil bekannt“ beweist nicht, dass es keinen gibt. Gendrift ist hier eine gut begründete Erklärung.\n- **Beinlänge:** Der Vergleich 8 zu 4 erwachsene Nachkommen stimmt, ebenso die Folge über Generationen bei erblicher Beinlänge. Für den Osten heißt das genauer: Die Zahlen zeigen dort keinen Hinweis auf Auslese über den Nachwuchs.\n- **Artgrenze:** Stark ist, dass du Schlüpfen und Fruchtbarkeit unterschieden hast. Weil Gene weiterhin zwischen Ost und West fließen können, sind die Gruppen nicht vollständig getrennt.\n\nAls Nächstes wäre die Abschlussaufgabe zu dieser Einheit dran: **„Die Fischkartei vom Felssee“**. Das ist eine Prüfung, die du ohne Hilfen bearbeitest und einmal vollständig abgibst.\n\n**Ist es für dich okay, damit weiterzumachen, oder hast du erst noch Fragen zur Artbildung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ad24991a-e43f-569d-adcf-db8d359cfa04"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Fischkartei vom Felssee\n\nDas ist eine **Prüfung mit maximal 20 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teilantworten.\n\n---\n\n## A · Die getrennten Becken\n\nDer See, die Fische und alle Daten sind erfunden. Im Felssee lebte eine Fischart. Bei einer Dürre zerfiel der See in ein großes Nordbecken und ein kleines Südbecken. Über viele Generationen gelangten keine Fische oder Eier von einem Becken ins andere.\n\nAnfangs kam in beiden Becken eine Genvariante für einen hellen Fleck vor. Im Süden blieben nach einem Erdrutsch nur wenige Fische übrig. Welche Fische die Steine verschonten, war Zufall. Auch die Eier im Süden wurden zerstört. Kein überlebender Fisch im Süden trug die Variante. Im Norden blieb sie häufig.\n\nWie konnte die Variante im Süden verschwinden und während der Trennung fehlen, auch wenn sie ihren Trägern keinen Nachteil brachte? Erkläre dabei, warum die Größe der Restgruppe eine Rolle spielt. Nenne einen Weg, wie trotz der Trennung eine neue Genvariante im Süden entstehen könnte.\n\nDie Breite der Schwanzflosse ist in diesem Modell erblich. Die Tabelle erfasst alle erwachsenen Weibchen einer Generation. Auch Weibchen ohne Nachwuchs zählen mit. Die letzte Spalte zeigt, wie viele ihrer Jungen erwachsen wurden. Das gleiche Muster trat über viele Generationen auf. Die Fische im Norden lebten in starker Strömung, die im Süden in ruhigem Wasser.\n\n| Becken | Flossenbreite | Weibchen | erwachsene Nachkommen |\n| --- | --- | --- | --- |\n| Nord | breit | 40 | 128 |\n| Nord | schmal | 90 | 144 |\n| Süd | breit | 60 | 96 |\n| Süd | schmal | 30 | 93 |\n\nWelche Veränderung der Flossenbreite erwartest du durch Auslese in jedem Becken? Begründe mit dem Vergleich je Weibchen und der Vererbung. Beurteile mit Begründung, ob die Tabelle die Strömung als Ursache des Unterschieds belegt.\n\nViel später vereinigten sich die Becken wieder. Nun kamen auch gemischte Paare vor. Das Team verfolgte erwachsene Fische aus allen drei Gruppen bis an ihr Lebensende. Alle hatten Gelegenheit zur Fortpflanzung. Die Kartei erfasst jeden Fisch genau einmal.\n\n| Herkunft der Eltern | erfasste Fische | davon mit eigenem Nachwuchs |\n| --- | --- | --- |\n| beide Nord | 110 | 94 |\n| beide Süd | 105 | 91 |\n| Nord und Süd | 86 | unleserlich |\n| insgesamt | 301 | 185 |\n\nDieses Muster wiederholte sich über viele Jahrgänge. Was muss im beschädigten Feld stehen? Schließe daraus im Vergleich mit den anderen Zeilen auf die Fortpflanzung der Gruppen. Wie stark stützt der Befund nach dem einfachen Artbegriff die Vermutung, dass zwei Arten entstanden sind? Nenne eine Grenze dessen, was die Kartei erklärt.\n\n## B · Die Notiz zum Seitenbach\n\nIm Seitenbach lebt eine andere Fischart. Ein Wehr, eine Sperre quer im Bach, trennte sie für viele Generationen in eine obere und eine untere Gruppe. Proben von damals zeigen, dass bei der Trennung in jeder Gruppe 10 von 100 Fischen eine erbliche Variante trugen, mit der sie wärmeres Wasser vertragen. Erst danach wurde das Wasser oben wärmer. Unten blieb es kühl. Oben hatten Träger der Variante im Mittel mehr erwachsene Nachkommen als andere Fische, unten etwa gleich viele. Heute tragen oben 70 von 100 und unten 11 von 100 Fischen die Variante. Das Wehr ist inzwischen entfernt. Fische aus beiden Gruppen paaren sich, und ihre Nachkommen sind in der Regel fruchtbar.\n\nEin Kind schreibt: „Die Hitze hat die Variante oben erst hervorgebracht, weil die Fische sie brauchten. Deshalb sind jetzt zwei Arten entstanden.“ Prüfe beide Sätze. Erkläre mit der zeitlichen Abfolge, wie sich die Gruppen bei der Variante unterschiedlich entwickelt haben. Erkläre beim zweiten Satz auch, was der heutige Unterschied bei der Variante über die Artfrage aussagt.\n\n---\n\nSchick mir deine vollständige Lösung zu A und B, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e3dba699-eca0-514a-8f06-79b4a5db8274"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Die Fischkartei vom Felssee\n\n## A · Die getrennten Becken\n\n**Variante im Süden (Gendrift)**\nNach dem Erdrutsch blieben im Süden nur wenige Fische übrig. Wer überlebte, entschied der Zufall und nicht die Genvariante. Es kann also sein, dass kein überlebender Fisch die Variante trug, obwohl sie keinen Nachteil brachte. Auch die Eier wurden zerstört, daher gab es keinen \"Vorrat\" an Trägern mehr. Das ist Gendrift. Aus dem Norden konnte die Variante nicht wieder kommen, weil keine Fische oder Eier hinüberkamen.\n\nDie Größe der Restgruppe spielt eine Rolle, weil der Zufall in kleinen Gruppen stark wirkt. Bei wenigen Tieren kann eine Variante leicht ganz fehlen, so wie bei wenigen Münzwürfen leicht nur Kopf fällt. In einer großen Gruppe gleicht sich der Zufall eher aus, und die Variante bleibt meist erhalten.\n\nEine neue Genvariante im Süden könnte durch eine neue Mutation entstehen. Sie tritt zufällig auf und braucht keinen Austausch mit dem Norden.\n\n**Flossenbreite (Auslese)**\nIch rechne die erwachsenen Nachkommen je Weibchen aus:\n- Nord, breit: 128 : 40 = 3,2. Kontrolle: 40 · 3,2 = 128.\n- Nord, schmal: 144 : 90 = 1,6. Kontrolle: 90 · 1,6 = 144.\n- Süd, breit: 96 : 60 = 1,6. Kontrolle: 60 · 1,6 = 96.\n- Süd, schmal: 93 : 30 = 3,1. Kontrolle: 30 · 3,1 = 93.\n\nIm Norden haben breitflossige Weibchen doppelt so viele erwachsene Nachkommen wie schmalflossige. Die Flossenbreite ist erblich, deshalb geben sie ihre Anlagen häufiger weiter. Ich erwarte, dass im Norden die Flossen über die Generationen im Mittel breiter werden.\n\nIm Süden haben schmalflossige Weibchen etwa doppelt so viele Nachkommen (3,1 gegenüber 1,6). Ich erwarte, dass dort die Flossen im Mittel schmaler werden.\n\n**Belegt die Tabelle die Strömung als Ursache?** Nein. Die Tabelle belegt nur, dass die Nachkommenzahl je Weibchen von der Flossenbreite abhängt, also Auslese. Die Strömung passt als Erklärung, ist aber nicht belegt. Die Becken unterscheiden sich vermutlich auch in Größe, Futter und Feinden. Es gibt keinen Versuch, der die Strömung allein verändert hat. Die Strömung bleibt eine gut passende Vermutung.\n\n**Kartei nach der Wiedervereinigung**\nDie Summe der Fische mit Nachwuchs ist 185. Die beiden reinen Gruppen haben 94 + 91 = 185. Im beschädigten Feld muss also **0** stehen: 185 − 185 = 0. Kontrolle: 110 + 105 + 86 = 301, das stimmt mit der Gesamtzahl überein.\n\nVergleich der Anteile:\n- beide Nord: 94 : 110 ≈ 85 %\n- beide Süd: 91 : 105 ≈ 87 %\n- Nord und Süd: 0 : 86 = 0 %\n\nDie reinen Gruppen pflanzen sich meist fort. Von den gemischten Fischen hat keiner eigenen Nachwuchs, obwohl alle Gelegenheit dazu hatten. Zwischen Nord und Süd fließen also keine Gene mehr.\n\nNach dem einfachen Artbegriff gehören zu einer Art Tiere, die sich untereinander fortpflanzen und fruchtbare Nachkommen haben. Der Befund stützt die Vermutung \"zwei Arten\" deshalb **stark**. Er wiederholte sich über viele Jahrgänge und ist kein Zufall eines einzelnen Jahres.\n\nEine Grenze: Die Kartei sagt nicht, **warum** die gemischten Fische keinen Nachwuchs haben. Sie zeigt nicht, ob sie unfruchtbar sind, sich nicht paaren oder ob etwas anderes dahintersteckt. Sie zeigt auch nicht, ob Auslese oder Gendrift die Trennung verursacht hat.\n\n## B · Die Notiz zum Seitenbach\n\n**Satz 1: \"Die Hitze hat die Variante oben erst hervorgebracht, weil die Fische sie brauchten.\"**\nDas ist falsch. Die Variante war schon vor der Erwärmung da, denn bei der Trennung trugen sie in beiden Gruppen 10 von 100 Fischen. Mutationen entstehen zufällig und nicht, weil ein Tier etwas braucht. Die Hitze hat die Variante nicht gemacht, sie hat nur ausgelesen.\n\n**Zeitliche Abfolge**\n1. Das Wehr trennte die Gruppen. Beide hatten 10 % Träger.\n2. Danach wurde das Wasser oben wärmer. Träger hatten dort im Mittel mehr erwachsene Nachkommen und gaben die erbliche Variante häufiger weiter. Über viele Generationen stieg der Anteil oben durch Auslese von 10 auf 70 von 100.\n3. Unten blieb es kühl, und beide Gruppen hatten etwa gleich viele Nachkommen. Es gab keine Auslese, und der Anteil blieb bei etwa 10 (heute 11 von 100). Die kleine Abweichung kann Zufall sein.\n\n**Satz 2: \"Deshalb sind jetzt zwei Arten entstanden.\"**\nDas ist nicht begründet. Ein Unterschied in der Häufigkeit einer Variante (70 % gegenüber 11 %) zeigt nur, dass sich die Gruppen entwickelt haben. Für zwei Arten müsste die Fortpflanzung zwischen den Gruppen getrennt sein. Hier paaren sich die Fische aber, und ihre Nachkommen sind in der Regel fruchtbar. Die Gene fließen also weiter. Nach dem einfachen Artbegriff ist es daher noch **eine** Art mit zwei unterschiedlichen Gruppen. Oben bleibt die Variante vermutlich häufiger, solange es dort warm ist. Das ist aber kein Beweis für eine Artgrenze.\n\nDas ist meine vollständige Abgabe für A und B.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** Die Grenze lag bei 17. „Die Fischkartei vom Felssee“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A1** Verlust der Variante | 4 / 4 | Zufallsverlust in der kleinen Restgruppe, keine Rückkehr aus dem Norden, Mutation als neue Quelle |\n| **A2** Flossenbreite | 4 / 4 | Vergleich je Weibchen, gegenläufige Auslese wegen Vererbung, Strömung nicht belegt |\n| **A3** Kartei | 4 / 4 | 0 im beschädigten Feld, starke Stütze für zwei Arten, Grenze genannt |\n| **B1** Erster Satz | 4 / 4 | Variante schon vor der Erwärmung vorhanden, Auslese oben, kaum Änderung unten |\n| **B2** Zweiter Satz | 4 / 4 | Fruchtbare Nachkommen sprechen gegen zwei Arten, ein Häufigkeitsunterschied reicht nicht |\n\n**Vergleich mit der Musterlösung:** Sie argumentiert im Kern wie du. Zwei Punkte sind einen zweiten Blick wert:\n\n- **Summe oder Mittelwert:** Im Norden hatten die schmalflossigen Weibchen *zusammen* mehr Nachkommen (144 gegenüber 128), aber nur, weil es viel mehr von ihnen gab. Du hast richtig je Weibchen verglichen.\n- **Genfluss:** Die gemischten Paare bekamen durchaus Junge, die erwachsen wurden. Weil aber keiner dieser 86 Fische selbst Nachwuchs hatte, gelangte über sie keine Erbinformation weiter. Genau das trennt die Gruppen.\n\nDamit ist die Einheit zur Artbildung abgeschlossen. Als Nächstes schlägt SkillPilot **„Fossilien zeitlich einordnen“** vor.\n\n**Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+      "expectedStateVersion": 52,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e3dba699-eca0-514a-8f06-79b4a5db8274"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 27.9
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fossilien zeitlich einordnen\n\nIn einem Kalkstein steckt das spiralige Gehäuse eines Ammoniten, eines ausgestorbenen Meerestiers. Weit entfernt findest du ein ganz ähnliches in einer Felswand. Sind die beiden Schichten gleich alt?\n\nAm Ende sollst du Wirbeltierfunde mit **Leitfossilien** datieren und auf einer Zeitachse von alt nach jung ordnen können.\n\n**Was meinst du: Welche Eigenschaften müsste eine Art haben, damit man an ihr gut ablesen kann, wie alt eine Gesteinsschicht ist?**\n\nEine erste Idee reicht. Wenn dir das neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e21a05ef-affb-580d-aa04-ae8670e9fbff"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

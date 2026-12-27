@@ -1,0 +1,986 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "c41fbc5b-0a9b-5b38-9089-ae188926d4e8",
+ "label": "messages-between-animals",
+ "title": "Botschaften unter Tieren",
+ "taskId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+ "contentSha256": "sha256:1ec1da2083e63c0fbb0d87957e126b9d78210e352a562543a527981d351a1db9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:df84dd093f3f559e39364fbcbda70f30d7c2da7eb4ff8ee978d941d4062b3b4a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-405ac3fe",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "species-on-our-doorstep",
+   "messages-between-animals",
+   "body-gender-and-falling-in-love",
+   "safe-in-the-lab-and-outdoors",
+   "water-and-minerals-on-their-way-to-the-leaf",
+   "the-hidden-life-of-fungi"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 108,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-405ac3fe/manual/walk-manual-transcript-108.json",
+   "finalSha256": "sha256:f289c8905bf7d2429ce9e736bafa59129ec2505f43a2ab49722eeb9c16b5ee5e",
+   "sha256": "sha256:833e5c722699684dac9f9e140363c6eb04e4d3b8f56a56ed386d656ab3202978",
+   "bytes": 362470,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 18,
+   "firstGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 17
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+     "completed": true,
+     "turn": 20,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+     "completed": true,
+     "turn": 25,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 22,
+   "conversation": 3,
+   "stoppedAtGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 23,
+   "newLearningSession": true,
+   "resumedAtGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:62c80676ed551e346ab32fb74d71f45026402420d3954e6ac0efb2b4314f1d80",
+    "rubricRevision": "sha256:ee6789b5136505010a4985baa4ba7acec9d3d9c46b2a1f5df5a7e1bb32fa9a5d",
+    "fingerprint": "sha256:6964b5a0a3283f0378b4416d876e828b9a6804ebf69c24a672b12dafcc6e91ef",
+    "passedAt": "2026-12-26T14:25:25.681959Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 26,
+   "taskCoverage": 1,
+   "handedInTurn": 27,
+   "evaluatedInTurn": 27,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 27,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 27,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:62c80676ed551e346ab32fb74d71f45026402420d3954e6ac0efb2b4314f1d80",
+    "rubricRevision": "sha256:ee6789b5136505010a4985baa4ba7acec9d3d9c46b2a1f5df5a7e1bb32fa9a5d",
+    "fingerprint": "sha256:6964b5a0a3283f0378b4416d876e828b9a6804ebf69c24a672b12dafcc6e91ef",
+    "passedAt": "2026-12-26T14:25:25.681959Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+   "toTitle": "Geschlechtsorgane und ihre Aufgaben beschreiben",
+   "to": {
+    "block": "body-gender-and-falling-in-love",
+    "unitId": "42285d3e-eab8-59d2-a104-0faef1e4c634"
+   },
+   "turn": 28,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 17,
+   "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 26,
+   "goalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:23:07.679Z",
+   "endedAt": "2026-12-26T14:23:59.488Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:24:00.193Z",
+   "endedAt": "2026-12-26T14:25:47.293Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3a8504d9-4a5d-583c-904c-046cf859867c": "Tiere schonend beobachten und versorgen",
+  "284f9064-f606-502b-9389-c7972b6adfcd": "Signale zwischen Tieren deuten",
+  "2c943409-28c1-5040-a049-e4a25297b6f9": "Auf der Alm",
+  "41f271a1-c9f1-5ccb-aff0-0ee74e874f19": "Geschlechtsorgane und ihre Aufgaben beschreiben",
+  "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2": "Zu einer biologischen Frage recherchieren"
+ },
+ "cost": {
+  "coachUsd": 0.5975,
+  "learnerUsd": 0.0972,
+  "totalUsd": 0.6947
+ },
+ "startedAt": "2026-12-26T14:23:07.679Z",
+ "finishedAt": "2026-12-26T14:25:47.293Z",
+ "transcript": [
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tiere schonend beobachten und versorgen\n\n**Kurz erklärt:** Frag immer zuerst, **was das Tier braucht**. Eine Kohlmeise mit einer Raupe im Schnabel muss zum Beispiel ungestört zu ihren Jungen im Nistkasten kommen.\n\n- **Regeln beachten:** Steht da „Bleib hinter dem Zaun“, beobachtest du von dort, etwa mit dem Fernglas.\n- **Auf dich achten:** Nicht klettern und auf sicherem Boden bleiben.\n- **Abbrechen:** Wenn das Tier warnt, erstarrt, flieht oder nicht mehr zu seinen Jungen fliegt, gehst du ruhig weg. Nichts anzufassen reicht also nicht.\n\nBeim **Versorgen** gilt dasselbe. Kellerasseln trocknen leicht aus und meiden Licht. Für einen Nachmittag brauchen sie deshalb feuchte Erde, Laub, ein Versteck und Schatten. Danach kommen sie an ihren Fundort zurück.\n\n**Jetzt du: Ein Jungtier am Strand** (erfundenes Beispiel)\n\nIn einer Bucht liegt ein junger Seehund allein am Strand. Auch gesunde Seehunde ruhen an Land, und die Mutter kann gerade unterwegs sein. Seehunde können beißen.\n\nAuf einem Schild steht: „Bleibt auf dem Holzsteg. Fasst keine Seehunde an und treibt sie nicht ins Wasser.“ Vom Steg aus sieht eine Gruppe den Seehund aus großer Entfernung.\n\n1. Ein Kind möchte das Tier zum Wasser tragen. **Was spricht dagegen?**\n2. **Wie kann die Gruppe das Tier und sich selbst** beim Beobachten schützen?\n3. Als die Gruppe stehen bleibt, hebt der Seehund den Kopf und schaut zu ihr. **Wie sollte sie jetzt handeln, und warum?** Du musst dafür nicht sicher wissen, weshalb er aufschaut.\n4. **Was tut die Gruppe, falls das Tier verletzt wirkt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "284f9064-f606-502b-9389-c7972b6adfcd"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Tiere schonend beobachten und versorgen**\n\nDie Frage dahinter: Wie nah darfst du einem Tier kommen, und wann gehst du besser wieder?\n\nStell dir eine Kohlmeise vor, die mit einer Raupe im Schnabel vor einem Nistkasten sitzt. Drinnen piepsen die Jungen. Du willst zuschauen. Dafür helfen dir vier Fragen:\n\n1. **Was braucht das Tier gerade?** Die Meise muss ungestört zum Kasten kommen, damit die Jungen Futter bekommen.\n2. **Welche Regeln gelten?** Zum Beispiel: hinter dem Zaun bleiben und den Kasten geschlossen lassen.\n3. **Bist du selbst sicher?** Schau mit dem Fernglas vom Boden aus und klettere nicht auf den Zaun.\n4. **Wann brichst du ab?** Wenn das Tier warnt, erstarrt oder flieht, oder wenn die Meise nicht mehr zum Kasten fliegt. Dann gehst du ruhig weg.\n\n„Ich fasse doch nichts an“ reicht also nicht. Auch bloßes Danebenstehen kann stören.\n\n**Beim Versorgen** fragst du genauso zuerst nach den Bedürfnissen. Kellerasseln zum Beispiel trocknen leicht aus und meiden Licht.\n\n**Was meinst du:** Du willst ein paar Kellerasseln einen Nachmittag lang in einem Glas beobachten. Wie richtest du das Glas ein, wo stellst du es hin, und was machst du danach? Sag zu jedem Punkt kurz, warum.\n\nWenn du erst noch etwas fragen möchtest, ist das genauso gut."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "284f9064-f606-502b-9389-c7972b6adfcd"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme ein Glas mit lockerer Erde, feuchtem Laub und einem Stück Rinde zum Verstecken. Kellerasseln trocknen leicht aus und mögen es dunkel und feucht. Statt eines festen Deckels nehme ich Gaze oder ein Tuch mit Gummiband, damit Luft reinkommt und keine Assel rausklettert.\n\nDas Glas stelle ich an einen schattigen, kühlen Ort, nicht in die Sonne, weil es sonst im Glas zu heiß und trocken wird. Zum Beobachten hole ich sie nur kurz raus und decke das Glas sonst mit einem Tuch ab, weil sie Licht meiden.\n\nNach dem Nachmittag bringe ich die Asseln dorthin zurück, wo ich sie gefunden habe, also unter Laub oder Holz. Dort finden sie das, was sie brauchen. Ich fasse sie nur vorsichtig an oder schiebe sie mit einem Löffel.\n\nHabe ich etwas Wichtiges vergessen, zum Beispiel Futter?",
+   "coach": [
+    "Dein Glas ist gut eingerichtet, und du hast jeden Schritt aus den Bedürfnissen der Asseln begründet. Beim Futter hast du schon vorgesorgt: Kellerasseln fressen abgestorbenes Laub, dein feuchtes Laub ist also Nahrung und Versteck zugleich.\n\nZwei kleine Ergänzungen:\n- Beobachte sie möglichst im Glas, denn jedes Herausholen stört sie.\n- Wasch dir danach die Hände, das schützt dich nach dem Hantieren mit Erde und Laub.\n\nJetzt ein anderer Fall, bei dem du nur beobachtest:\n\n**Ein Jungtier am Strand**\n\nIn einer erfundenen Bucht liegt ein junger Seehund allein am Strand. Auch gesunde Seehunde ruhen an Land. Die Mutter kann gerade unterwegs sein. Seehunde können beißen.\n\nAm Strand gilt laut Schild: „Bleibt auf dem Holzsteg. Fasst keine Seehunde an und treibt sie nicht ins Wasser.“ Vom Steg aus sieht die Gruppe den Seehund aus großer Entfernung.\n\n1. Ein Kind möchte das Tier zum Wasser tragen. Was spricht dagegen?\n2. Wie kann die Gruppe beim Beobachten das Tier und sich selbst schützen?\n3. Als die Gruppe stehen bleibt, hebt der Seehund den Kopf und schaut zu ihr. Wie sollte sie jetzt handeln? Begründe, auch wenn unklar bleibt, warum er aufschaut.\n4. Was tut die Gruppe, falls das Tier verletzt wirkt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Man darf das Tier nicht tragen. Die Mutter ist vielleicht nur kurz weg und kommt nicht mehr zurück, wenn Menschen dabei sind. Das Jungtier ruht auch einfach, es braucht keine Hilfe. Außerdem kann der Seehund beißen, und das Schild verbietet es, ihn anzufassen oder ins Wasser zu treiben.\n\n2. Die Gruppe bleibt auf dem Holzsteg und hält großen Abstand. Sie ist leise, rennt nicht und ruft nicht. Sie schaut mit Fernglas oder Zoom, macht kein Blitzlicht und füttert nichts. Hunde bleiben an der Leine oder gar nicht dabei. So wird das Tier nicht gestört, und niemand wird gebissen.\n\n3. Der Kopf hebt sich, das ist ein Zeichen, dass das Tier uns bemerkt hat und vielleicht gestört ist. Auch wenn unklar bleibt, warum er aufschaut, geht die Gruppe lieber auf Nummer sicher. Sie bewegt sich nicht näher heran, wird ruhig und geht dann langsam und leise vom Steg weg, jedenfalls so weit, dass der Seehund wieder entspannt liegen kann. Wenn er weiter ruhig schaut, schauen sie nur kurz und gehen dann auch.\n\n4. Die Gruppe geht nicht näher heran und fasst das Tier nicht an. Sie merkt sich, wo das Tier liegt und was auffällt, zum Beispiel eine Wunde oder dass es sich nicht bewegt. Dann meldet sie es einer erwachsenen Person oder der Strandaufsicht, der Seehundstation oder dem Tierschutz. Die Fachleute entscheiden, was zu tun ist.",
+   "coach": [
+    "Sehr gut gelöst. **„Tiere schonend beobachten und versorgen“ hast du aus meiner Sicht drauf, und das ist jetzt gespeichert.**\n\n- **Nicht tragen:** Du hast das Ruhen, die mögliche Rückkehr der Mutter, die Bissgefahr und die Regel auf dem Schild genannt.\n- **Schonend beobachten:** Holzsteg, Abstand, Ruhe und Fernglas schützen Tier und Gruppe.\n- **Abbrechen:** Du hast das Aufschauen als mögliche Störung erkannt und gehst vorsichtshalber leise zurück, auch ohne den Grund sicher zu kennen. Genau darauf kommt es an.\n- **Verletztes Tier:** Nicht anfassen, Auffälligkeiten merken und Fachleute informieren ist richtig.\n\nAls Nächstes käme **„Signale zwischen Tieren deuten“**: Wie erkennt man, was Tiere einander bei Balz, Revierverteidigung oder im Zusammenleben mitteilen?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Beobachten und Versorgen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "284f9064-f606-502b-9389-c7972b6adfcd"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Signale zwischen Tieren deuten**\n\nEin Amselmännchen singt vom Dach, und von der anderen Seite der Hecke singt eine zweite Amsel zurück. Was teilen die beiden einander mit?\n\nDafür brauchst du drei Begriffe:\n- **Sender:** das Tier, von dem das Signal ausgeht (die Amsel auf dem Dach)\n- **Signal:** etwas, das ein anderes Tier wahrnehmen kann, etwa Gesang, Farbe, Bewegung oder Duft\n- **Empfänger:** das Tier, das das Signal wahrnimmt und vielleicht darauf reagiert (die zweite Amsel)\n\nAntwortet der Empfänger selbst mit Gesang, wird er nun zum Sender.\n\nWas ein Signal bedeutet, verrät eine einzelne Beobachtung kaum. Man vergleicht mehrere. Hier sind erfundene Notizen aus dem Frühling. Die Amsel singt jeweils vom Dach, sobald das Männchen von nebenan zur Hecke fliegt.\n\n| Tag | Was tut der Nachbar danach? |\n|---|---|\n| Montag | Er singt von seiner Seite aus. |\n| Dienstag | Er singt und bleibt jenseits der Hecke. |\n| Freitag | Er fliegt über die Hecke. |\n\n**Was meinst du:** Was könnte der Gesang dem Nachbarn „sagen“? Begründe mit den Notizen und erkläre auch, was der Freitag für deine Deutung heißt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "41f271a1-c9f1-5ccb-aff0-0ee74e874f19"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die offene Frage musst du jetzt nicht beantworten.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit **„Lernen starten“**, vor allem wenn mehr als 24 Stunden vergangen sind. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Signale zwischen Tieren deuten**\n\nEin Amselmännchen singt vom Dach, und von der anderen Seite der Hecke singt eine Amsel zurück. Sind die beiden einfach fröhlich, oder sagen sie sich etwas?\n\nUm das zu untersuchen, helfen drei Begriffe:\n\n- **Sender:** das Tier, von dem die Mitteilung ausgeht\n- **Signal:** das, was ein anderes Tier wahrnehmen kann, zum Beispiel ein Gesang, eine Farbe, eine Bewegung oder ein Duft\n- **Empfänger:** das Tier, das das Signal wahrnimmt und vielleicht darauf reagiert\n\nHier sind erfundene Beobachtungen aus dem Frühling. Jedes Mal singt das Männchen vom Dach, sobald das Nachbarmännchen zur Hecke fliegt.\n\n| Tag | Was tut der Nachbar danach? |\n| --- | --- |\n| Montag | Er singt von seiner Seite aus. |\n| Dienstag | Er singt und bleibt jenseits der Hecke. |\n| Freitag | Er fliegt über die Hecke. |\n\n**Was meinst du:** Wer ist hier Sender, was ist das Signal, und was könnte der Gesang bedeuten? Begründe deine Vermutung mit den Beobachtungen.\n\nDu darfst ruhig raten. Wenn du lieber erst ein Beispiel erklärt haben möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "41f271a1-c9f1-5ccb-aff0-0ee74e874f19"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Sender ist das singende Amselmännchen auf dem Dach, das Signal ist sein Gesang. Der Nachbar ist der Empfänger, weil er jedes Mal reagiert: Er singt zurück oder fliegt sogar über die Hecke. Ich vermute, der Gesang bedeutet so etwas wie \"Das hier ist mein Revier, bleib weg!\", denn der Nachbar bleibt meistens auf seiner Seite der Hecke.",
+   "coach": [
+    "**Gut erschlossen!** Sender, Signal und Empfänger stimmen. Deine Deutung als Reviersignal passt dazu, dass der Nachbar am Montag und Dienstag auf seiner Seite antwortet. Du hast auch passend „meistens“ geschrieben: Am Freitag fliegt er trotzdem herüber. Das Signal wirkt also nicht wie ein Zaun, das Tier kann unterschiedlich reagieren.\n\nProbier das jetzt in einer neuen Situation aus. Beim Großen Leuchtkäfer (Glühwürmchen) können die Weibchen im Dunkeln leuchten, und die Männchen können fliegen. Diese erfundenen Notizen stammen aus der Zeit der Partnersuche:\n\n| Ort | Was geschieht? |\n| --- | --- |\n| Zaun | Ein Weibchen leuchtet. Ein Männchen ändert die Flugrichtung und landet neben dem Weibchen. |\n| Mauer | Ein Männchen sitzt neben einem Weibchen. Erst dann beginnt das Weibchen zu leuchten. |\n| Wiese | Ein Weibchen leuchtet. Ein Männchen fliegt daran vorbei. |\n| Graben | Ein Männchen ändert beim Aufleuchten eines Weibchens die Richtung und fliegt zu ihm. |\n\n1. Beschreibe für den **Zaun** den Sender, das Signal und die Reaktion des Empfängers. Welchen Sinn nutzt er dabei vermutlich?\n2. Welche Rolle könnte das Licht bei der **Partnersuche** spielen? Vergleiche dafür die Beobachtungen.\n3. Warum ist gerade der Eintrag an der **Mauer** kein Beleg dafür, dass dieses Leuchten das Männchen herbeigelockt hat?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Am Zaun ist das leuchtende Weibchen der Sender, das Leuchten ist das Signal. Das Männchen ist der Empfänger. Es ändert seine Flugrichtung und landet neben dem Weibchen. Dabei nutzt es vermutlich den Sehsinn, also die Augen, denn Licht nimmt man sehen wahr.\n\n2. Ich vergleiche: Am Zaun und im Graben leuchtet ein Weibchen, und das Männchen fliegt zu ihm. Auf der Wiese leuchtet ein Weibchen, aber das Männchen fliegt vorbei. Das Licht könnte also ein Signal sein, das Männchen zur Partnerin führt. Es wirkt aber nicht immer, denn auf der Wiese reagiert das Männchen nicht. Vielleicht hat es das Licht nicht gesehen oder ist gerade nicht auf Partnersuche. Vermutlich zeigt das Leuchten: \"Hier ist ein Weibchen, das bereit ist.\"\n\n3. An der Mauer saß das Männchen schon neben dem Weibchen, bevor es zu leuchten begann. Das Männchen war also schon da und ist nicht wegen des Lichts gekommen. Das Licht kam erst danach, deshalb kann es das Männchen nicht herbeigelockt haben. Vielleicht leuchtet das Weibchen dann aus einem anderen Grund, zum Beispiel als Antwort auf das Männchen in der Nähe.",
+   "coach": [
+    "**Sehr gut, alle drei Antworten tragen.** Dieses Lernziel („Signale zwischen Tieren deuten“) sehe ich als erreicht an, es ist jetzt gespeichert.\n\n- **Zaun:** Du hast Sender, Signal, Empfänger, Reaktion und Sehsinn richtig zugeordnet.\n- **Partnersuche:** Du hast Zaun und Graben als Belege genutzt und den Vorbeiflug auf der Wiese nicht unter den Tisch fallen lassen. Deine Gründe dafür (nicht gesehen oder nicht auf Partnersuche) sind mögliche Erklärungen, die Notizen allein können sie aber nicht prüfen.\n- **Mauer:** Genau, das Männchen war schon da, bevor das Licht anging. Eine Ursache kann nicht nach ihrer Wirkung kommen. Ob das Leuchten dort eine Antwort auf das Männchen ist, bleibt eine Vermutung, wie du mit „vielleicht“ richtig angedeutet hast.\n\nAls Nächstes käme **„Auf der Alm“**, die Abschlussaufgabe dieser Einheit. Sie ist eine Prüfung, die du ohne Hilfen allein bearbeitest und am Stück abgibst.\n\n**Ist es okay, damit weiterzumachen, oder hast du vorher noch Fragen zu den Signalen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "284f9064-f606-502b-9389-c7972b6adfcd",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2c943409-28c1-5040-a049-e4a25297b6f9"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Auf der Alm**\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Bearbeite alle Teile allein und gib sie möglichst in einer Nachricht ab. Bis dahin gebe ich keine Hinweise und kommentiere keine Teilantworten.\n\n---\n\n## A · Die verlorene Markierung\n\nDer Ausflug und die Protokolle sind erfunden. Auf einer Bergwiese fressen Alpenmurmeltiere. Bei Gefahr suchen sie Schutz in ihrem Bau unter der Erde. Ein Schild verlangt: „Bleibt auf dem markierten Weg. Haltet die Zugänge zum Bau frei.“\n\nIm Heft fehlt die Markierung für den Platz der Gruppe. Sie stand an einem der folgenden Plätze, beachtete das Schild und war vor einem Absturz geschützt. Die Tiere waren von überall aus zu sehen.\n\n| Platz | Lage |\n| --- | --- |\n| Bank | auf dem markierten Weg so dicht vor dem Eingang, dass kein Tier vorbeikommt |\n| Kuppe | auf festem, ebenem Boden weit vom Bau entfernt, abseits des markierten Weges |\n| Kurve | auf dem markierten Weg weit vom Bau entfernt, hinter einem festen Geländer |\n| Kante | auf dem markierten Weg weit vom Bau entfernt, auf brüchigem Boden über einem steilen Abhang |\n\nWo war die Gruppe? Begründe deine Wahl mit den Regeln auf dem Schild, dem Schutz der Tiere und der eigenen Sicherheit. Prüfe auch die anderen Plätze. Was spricht jeweils dafür, was dagegen?\n\nZuerst fressen alle Murmeltiere weiter. Dann unterbricht ein Tier das Fressen und schaut reglos zur Gruppe. Ein Kind möchte bleiben, weil die anderen noch fressen. Wann sollte die Gruppe die Beobachtung beenden? Erkläre dem Kind deine Entscheidung mit dem Verhalten und den Bedürfnissen der Tiere. Wie zieht sich die Gruppe sicher zurück, ohne das Tier weiter zu stören?\n\nSpäter sieht die Gruppe einen Film. Murmeltier F reibt seine Wange an einem Stein. Die Sprecherin erklärt, dass dabei ein Duft am Stein zurückbleibt. Murmeltier G ist noch tief unter der Erde. Erst als F weg ist, kommt G aus dem Bau. Es schnuppert an der Stelle, dreht um und läuft den Hang hinauf. Beschreibe den möglichen Austausch zwischen F und G. Wer sendet was? Mit welchem Sinn kann der Empfänger das Signal aufnehmen und wie reagiert er? Welche Bewegung am Stein konnte G gar nicht sehen und warum?\n\n## B · Die Kamera an der Wiese\n\nFüchse und Steinadler können Murmeltiere erbeuten. Ein Ruf der Murmeltiere klingt wie ein schriller Pfiff. Die Tabelle zeigt für verschiedene Tage, was die Kamera der Reihe nach aufnimmt.\n\n| Aufnahme | Was ist zu sehen und zu hören? |\n| --- | --- |\n| Rot | Ein Steinadler kreist tief. Ein Murmeltier ruft. Ein anderes verschwindet im Bau. |\n| Blau | Ein Fuchs nähert sich. Ein Murmeltier ruft mehrmals. Ein anderes läuft in ein Erdloch. |\n| Grün | Ein Steinadler fliegt tief über die Wiese. Alle Murmeltiere im Bild verschwinden in Erdlöchern. Auf der Aufnahme hört man keinen Ruf. |\n| Gelb | Ein Fuchs ist am Hang. Ein Murmeltier ruft. Sein Nachbar hebt den Kopf und bleibt draußen. |\n\n„In Rot ruft ein Murmeltier, als ein Feind in der Nähe ist“, sagt ein Kind. „Wo ich keinen Ruf höre, ist also auch kein Feind in der Nähe.“\n\nWas stimmt an der Aussage? Welche Bedeutung der Rufe passt zu den Aufnahmen insgesamt? Vergleiche dazu die Reaktionen in Rot und Blau. Erkläre auch, was Grün über die Behauptung verrät und wie Gelb zu deiner Deutung passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "41f271a1-c9f1-5ccb-aff0-0ee74e874f19"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die verlorene Markierung**\n\n**Platz der Gruppe:** Die Gruppe stand an der **Kurve**.\n- **Kurve:** Sie liegt auf dem markierten Weg, also hält die Gruppe die Regel „Bleibt auf dem Weg“ ein. Sie ist weit vom Bau entfernt, also blockiert sie keinen Zugang und die Tiere können jederzeit in den Bau fliehen. Das feste Geländer schützt vor dem Absturz. Von dort sieht man die Tiere trotzdem. Alle Punkte passen.\n- **Bank:** Sie liegt auf dem Weg und ist sicher. Aber sie ist so dicht vor dem Eingang, dass kein Tier vorbeikommt. Das verstößt gegen „Haltet die Zugänge frei“, und die Tiere kämen bei Gefahr nicht in den Schutz des Baus.\n- **Kuppe:** Der Boden ist fest und ebenerdig, und sie ist weit vom Bau entfernt. Sie liegt aber abseits des markierten Weges. Das verstößt gegen das Schild, und die Gruppe könnte Pflanzen zertreten oder Tiere stören.\n- **Kante:** Sie liegt auf dem Weg und weit vom Bau entfernt. Der brüchige Boden über dem steilen Abhang ist aber gefährlich, denn es droht ein Absturz.\n\n**Wann beenden?** Die Gruppe sollte die Beobachtung beenden, sobald das eine Tier das Fressen unterbricht und reglos zu uns schaut. Das ist ein Zeichen, dass es uns bemerkt hat und wachsam ist oder sich bedroht fühlt. Dass die anderen noch fressen, heißt nicht, dass alles in Ordnung ist. Vielleicht haben sie uns nur noch nicht bemerkt, und das eine Tier ist schon gestört. Murmeltiere müssen viel fressen, um sich Fett für den Winterschlaf anzufressen. Jede Störung kostet sie Fresszeit und Energie, und sie müssten vielleicht in den Bau flüchten. Wir wollen sie nicht stressen, nur weil wir weiter zuschauen wollen.\n\n**Rückzug:** Die Gruppe zieht sich langsam und leise zurück, ohne hektische Bewegungen, ohne Rufen und ohne zu rennen. Sie bleibt auf dem markierten Weg und geht nicht auf das Tier zu. Der Abstand wird größer, und das Tier wird nicht angestarrt oder fotografiert. Die Gruppe geht hinter der Kurve weg, damit sie aus dem Blick ist.\n\n**F und G:**\n- **Sender:** F. Es reibt seine Wange am Stein und lässt dort einen Duft zurück.\n- **Signal:** Der Duft am Stein. Er bleibt, auch wenn F weg ist.\n- **Empfänger:** G. Es kommt aus dem Bau, schnuppert und nimmt den Duft mit dem **Geruchssinn** (Nase) wahr.\n- **Reaktion:** G dreht um und läuft den Hang hinauf. Der Duft könnte bedeuten „Hier ist das Gebiet von F“, sodass G die Stelle meidet. Das ist aber nur eine Vermutung.\n- **Nicht sichtbar:** G konnte das Wangenreiben von F nicht sehen. Es war da noch tief unter der Erde und kam erst heraus, als F schon weg war. Der Duft war da, aber die Bewegung nicht mehr zu sehen.\n\n**B · Die Kamera an der Wiese**\n\n**Was stimmt?** Es stimmt, dass in Rot ein Murmeltier ruft, als ein Feind (der Steinadler) in der Nähe ist. Der Schluss „kein Ruf, also kein Feind“ ist aber nicht erlaubt. Daraus, dass der Ruf bei Feinden vorkommt, folgt nicht, dass er bei jedem Feind vorkommt.\n\n**Bedeutung der Rufe:** Insgesamt passt, dass der Ruf eine **Warnung vor einem Feind** ist. Er kommt in Rot, Blau und Gelb vor, und jedes Mal ist ein Adler oder Fuchs da.\n\n**Rot und Blau:**\n- In Rot ruft ein Tier, und ein anderes verschwindet im Bau.\n- In Blau ruft ein Tier mehrmals, und ein anderes läuft in ein Erdloch.\n- In beiden Fällen suchen die anderen Tiere Schutz. Die Empfänger reagieren also so, als hätten sie die Warnung verstanden.\n- Einschränkung: Die Tiere könnten den Feind auch selbst gesehen haben. Die Aufnahmen zeigen nur die Reihenfolge, sie beweisen nicht, dass der Ruf die Ursache ist.\n\n**Grün:** Hier ist ein Feind da (der Steinadler), alle Tiere verschwinden, aber man hört keinen Ruf. Das widerlegt die Behauptung des Kindes: Es kann ein Feind in der Nähe sein, obwohl man keinen Ruf hört. Vielleicht haben die Tiere den Adler selbst gesehen, oder der Ruf wurde nicht aufgenommen oder war nicht nötig.\n\n**Gelb:** Ein Fuchs ist am Hang, ein Murmeltier ruft, und der Nachbar hebt den Kopf und bleibt draußen. Das passt zur Warnung vor einem Feind. Der Nachbar hat den Ruf wahrgenommen und ist aufmerksam geworden. Er flieht aber nicht sofort, vielleicht weil der Fuchs noch weit weg am Hang ist. Der Empfänger reagiert also je nach Lage unterschiedlich, so wie die Amsel am Freitag anders reagiert hat als am Montag.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung „Auf der Alm“: 20 von 20 Punkten, bestanden 🎉\n\nZum Bestehen waren 17 Punkte nötig. Ich habe die Prüfung als bestanden gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1: Platz der Gruppe | 4/4 | Du hast die Kurve mit Weg, freiem Zugang zum Bau und Geländer begründet. Die Kuppe hast du trotz festem Boden ausgeschlossen, weil sie abseits des Weges liegt. Bank und Kante hast du auch richtig geprüft. |\n| A2: Abbruch und Rückzug | 4/4 | Du brichst schon ab, wenn ein einziges Tier erstarrt, und begründest das mit seinem Bedürfnis, ungestört zu fressen. Der Rückzug ist ruhig und bleibt auf dem Weg. |\n| A3: F und G | 4/4 | Sender, Duft, Geruchssinn und Reaktion stimmen. Du hast auch erklärt, warum G das Reiben nicht sehen konnte: Es war noch unter der Erde. |\n| B1: Bedeutung der Rufe | 4/4 | Du deutest die Rufe als Warnung, stützt das auf Rot und Blau und ordnest auch Gelb passend ein. |\n| B2: „Kein Ruf, kein Feind“ | 4/4 | Du bestätigst den richtigen Teil und widerlegst den Schluss mit Grün. |\n\n**Besonders stark** war, dass du Beobachtung und Vermutung getrennt hast: Die Aufnahmen zeigen nur eine Reihenfolge und beweisen nicht, dass der Ruf die Flucht ausgelöst hat. Die Musterlösung sieht das genauso. Auch beim Duft lässt sie offen, ob G wirklich seinetwegen umkehrt.\n\n**Ein kleiner Tipp ohne Punktabzug:** Beim Rückzug reicht „leise auf dem sicheren Teil des markierten Weges zurückgehen und Abstand halten“. Dein Satz „hinter der Kurve weg“ ist etwas unklar.\n\nDamit ist die Einheit mit den Tiersignalen abgeschlossen. Als Nächstes schlage ich **„Geschlechtsorgane und ihre Aufgaben beschreiben“** vor.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+      "expectedStateVersion": 32,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "41f271a1-c9f1-5ccb-aff0-0ee74e874f19"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 24.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Geschlechtsorgane und ihre Aufgaben beschreiben**\n\nEin Kind wächst in der Gebärmutter heran. Entsteht dort auch die Eizelle?\n\nEs geht darum, welche Aufgaben die Geschlechtsorgane haben, wo Eizellen und Spermienzellen (Samenzellen) entstehen und welche Wege sie nehmen.\n\n**Was weißt oder vermutest du dazu schon?**\n\n- Wo entsteht eine Eizelle, und wohin wandert sie?\n- Wo entsteht eine Spermienzelle, und durch welche Stationen kommt sie nach draußen?\n\nSchreib einfach, was dir einfällt. Lücken und falsche Vermutungen sind völlig in Ordnung. Wenn du das Thema lieber erst erklärt bekommen möchtest, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2
+   }
+  }
+ ]
+}

@@ -10,7 +10,7 @@
  * `--out` receives measurement.json and with --pictures one picture per level. The exit code is 1 when anything was found.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import type { Page } from 'playwright'
 import { evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
 import { wholeCourseKeys, type WholeCourseKey } from './lib/schoolCourseQuality'
@@ -23,7 +23,7 @@ export const smallestTitle = 9
 /** What one level shows. Every list names boxes by their titles. */
 export interface LevelMeasure {
   boxes: number; arrows: number; titlePx: number; outside: number
-  cutHeading: string[]; cutTitles: string[]; hiddenArrows: string[]; joinedArrows: string[]; overlappingBoxes: string[]; smallTitles: boolean
+  cutTitles: string[]; hiddenArrows: string[]; joinedArrows: string[]; overlappingBoxes: string[]; smallTitles: boolean
 }
 
 /** Runs in the page: reads the drawn boxes and arrows of the level on screen, in the units of the board, so that the zoom does not count. */
@@ -55,8 +55,6 @@ export function measureLevel(smallest: number): LevelMeasure {
     }
     return false
   }
-  const heading = document.querySelector<HTMLElement>('.lum-breadcrumb h1')
-  const cutHeading = heading && heading.scrollWidth > heading.clientWidth + 1 ? [heading.title] : []
   const up = document.querySelector('.lum-up')?.getBoundingClientRect(), button = up && onBoard(up)
   const arrows = [...document.querySelectorAll<SVGGElement>('.react-flow__edge')].flatMap(edge => {
     const path = edge.querySelector<SVGPathElement>('.react-flow__edge-path')
@@ -83,12 +81,15 @@ export function measureLevel(smallest: number): LevelMeasure {
   const overlappingBoxes = boxes.flatMap((a, index) => boxes.slice(index + 1).filter(b => Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left) > 1
     && Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top) > 1).map(b => `${titleOf(a.id)} = ${titleOf(b.id)}`))
   const titlePx = Math.round(120 * zoom) / 10
-  return { boxes: boxes.length, arrows: arrows.length, titlePx, cutHeading, cutTitles: boxes.filter(cut).map(box => titleOf(box.id)), hiddenArrows, joinedArrows, overlappingBoxes,
+  // The name of the level and the name on the button that leads out of it are titles as well.
+  const cutNames = [...document.querySelectorAll<HTMLElement>('.lum-breadcrumb h1, .lum-up > span')]
+    .filter(name => name.scrollWidth > name.clientWidth + 1 || name.scrollHeight > name.clientHeight + 1).map(name => name.textContent ?? '')
+  return { boxes: boxes.length, arrows: arrows.length, titlePx, cutTitles: [...boxes.filter(cut).map(box => titleOf(box.id)), ...cutNames], hiddenArrows, joinedArrows, overlappingBoxes,
     outside: boxes.filter(({ screen }) => screen.left < flow.left - 1 || screen.right > flow.right + 1 || screen.top < flow.top - 1 || screen.bottom > flow.bottom + 1).length,
     smallTitles: titlePx < smallest }
 }
 
-export const findingsOf = (level: LevelMeasure) => [...level.cutHeading.map(title => `Überschrift abgeschnitten: ${title}`), ...level.cutTitles.map(title => `Titel abgeschnitten: ${title}`), ...level.hiddenArrows.map(arrow => `Pfeil verdeckt: ${arrow}`),
+export const findingsOf = (level: LevelMeasure) => [...level.cutTitles.map(title => `Titel abgeschnitten: ${title}`), ...level.hiddenArrows.map(arrow => `Pfeil verdeckt: ${arrow}`),
   ...level.joinedArrows.map(arrows => `Pfeile auf einer Linie: ${arrows}`), ...level.overlappingBoxes.map(pair => `Kästen übereinander: ${pair}`),
   ...(level.smallTitles ? [`Titel nur ${level.titlePx} px groß`] : [])]
 
@@ -129,7 +130,7 @@ async function main() {
   if (out) mkdirSync(out, { recursive: true })
   const mapSha256 = evaluateSchoolCourses().find(row => row.subject === subject)!.wholeCourses.find(row => row.course === course)!.digests.map
   const maps = await openSchoolCourseMaps(), started = Date.now(), errors: string[] = []
-  type Level = LevelMeasure & { language: MapLanguage; screen: string; path: string[]; findings: string[] }
+  type Level = LevelMeasure & { language: MapLanguage; screen: string; path: string[]; picture?: string; findings: string[] }
   const levels: Level[] = []
   try {
     await Promise.all(mapVariants.map(async ({ language, screen, size }) => {
@@ -175,7 +176,7 @@ async function main() {
             measure = { ...whole, titlePx: sight.titlePx, smallTitles: sight.smallTitles, outside: measure.outside, hiddenArrows: [...new Set([...sight.hiddenArrows, ...whole.hiddenArrows])] }
             if (pictures) await page.screenshot({ path: `${picture}-whole.png` })
           }
-          levels.push({ language, screen, path: level.titles, ...measure, findings: findingsOf(measure) })
+          levels.push({ language, screen, path: level.titles, ...(pictures && { picture: `${basename(picture)}.png` }), ...measure, findings: findingsOf(measure) })
           const below = await page.locator('.lum-node').evaluateAll(nodes => nodes.flatMap(node => ['unit', 'cluster'].includes((node as HTMLElement).dataset.entryKind!)
             && node.querySelector('.lum-node-open') ? [{ id: (node as HTMLElement).dataset.entryId!, title: node.querySelector('button')!.title }] : []))
           queue.push(...below.reverse().map(({ id, title }) => ({ ids: [...level.ids, id], titles: [...level.titles, title] })))

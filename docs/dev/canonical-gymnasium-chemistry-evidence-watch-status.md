@@ -41,7 +41,7 @@ This file is generated from:
 
 | File | Exists | SHA256-12 | Last modified (UTC) |
 | --- | --- | --- | --- |
-| `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json` | `yes` | `66ff2de21ef9` | `2026-12-26T17:36:29Z` |
+| `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json` | `yes` | `e377c42ced32` | `2026-12-26T19:13:22Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-gk.view.json` | `yes` | `89c1eb709d22` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-lk.view.json` | `yes` | `920508f7e821` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-seki.view.json` | `yes` | `1e5c0f408376` | `2026-12-25T16:49:56Z` |
@@ -63,11 +63,11 @@ This file is generated from:
 | `curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json` | `yes` | `56b061e032de` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-by-sekii-gk.view.json` | `yes` | `fdcf60d08303` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-by-sekii-lk.view.json` | `yes` | `260eb1ee246a` | `2026-12-25T16:49:56Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-gk.view.json` | `yes` | `5f472baf90b7` | `2026-12-26T17:21:28Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-lk.view.json` | `yes` | `eef02134e995` | `2026-12-26T17:21:28Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-seki-chemistry.view.json` | `yes` | `ad566fc5ee50` | `2026-12-26T17:21:28Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-gk.view.json` | `yes` | `8d1dd9ad04f7` | `2026-12-26T17:21:28Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-lk.view.json` | `yes` | `733e4837afdf` | `2026-12-26T17:21:28Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-gk.view.json` | `yes` | `c12f21f6a06d` | `2026-12-26T21:22:30Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-lk.view.json` | `yes` | `9b5648296bbd` | `2026-12-26T21:22:30Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-seki-chemistry.view.json` | `yes` | `cf8b0e274ff1` | `2026-12-26T21:22:30Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-gk.view.json` | `yes` | `6a19a556d453` | `2026-12-26T21:22:30Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-lk.view.json` | `yes` | `b7d9456a4dbc` | `2026-12-26T21:22:30Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-gk.view.json` | `yes` | `bb787b170824` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-lk.view.json` | `yes` | `c362c52e9e1e` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-seki.view.json` | `yes` | `370501f31d59` | `2026-12-25T16:49:56Z` |
@@ -354,7 +354,7 @@ This file is generated from:
 
 | File | Exists | SHA256-12 | Last modified (UTC) |
 | --- | --- | --- | --- |
-| `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json` | `yes` | `66ff2de21ef9` | `2026-12-26T17:36:29Z` |
+| `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json` | `yes` | `e377c42ced32` | `2026-12-26T19:13:22Z` |
 | `curricula/DE/Gymnasium/provenance/chemistry-bundesland-rollout-tracker.json` | `yes` | `372302fbc4b2` | `2026-12-25T05:34:59Z` |
 
 ## `chemistry_source_evidence_watch`
@@ -633,11 +633,11 @@ This file is generated from:
 | `curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json` | `yes` | `56b061e032de` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-by-sekii-gk.view.json` | `yes` | `fdcf60d08303` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-by-sekii-lk.view.json` | `yes` | `260eb1ee246a` | `2026-12-25T16:49:56Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-gk.view.json` | `yes` | `5f472baf90b7` | `2026-12-26T17:21:28Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-lk.view.json` | `yes` | `eef02134e995` | `2026-12-26T17:21:28Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-seki-chemistry.view.json` | `yes` | `ad566fc5ee50` | `2026-12-26T17:21:28Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-gk.view.json` | `yes` | `8d1dd9ad04f7` | `2026-12-26T17:21:28Z` |
-| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-lk.view.json` | `yes` | `733e4837afdf` | `2026-12-26T17:21:28Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-gk.view.json` | `yes` | `c12f21f6a06d` | `2026-12-26T21:22:30Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-lk.view.json` | `yes` | `9b5648296bbd` | `2026-12-26T21:22:30Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-seki-chemistry.view.json` | `yes` | `cf8b0e274ff1` | `2026-12-26T21:22:30Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-gk.view.json` | `yes` | `6a19a556d453` | `2026-12-26T21:22:30Z` |
+| `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-lk.view.json` | `yes` | `b7d9456a4dbc` | `2026-12-26T21:22:30Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-gk.view.json` | `yes` | `bb787b170824` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-lk.view.json` | `yes` | `c362c52e9e1e` | `2026-12-25T16:49:56Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-seki.view.json` | `yes` | `370501f31d59` | `2026-12-25T16:49:56Z` |

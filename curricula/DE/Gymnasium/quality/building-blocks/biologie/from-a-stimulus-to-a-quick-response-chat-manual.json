@@ -1,0 +1,947 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6601f805-6326-5e45-9b5f-9dbe0eaff5fe",
+ "label": "from-a-stimulus-to-a-quick-response",
+ "title": "Vom Reiz zur schnellen Reaktion",
+ "taskId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+ "contentSha256": "sha256:1af9d72f6620455865d10d9eabd4593ad467b7f57d18f80805e6ba82e66484bf",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6d6af3fa18fa8d7b52fb99b5f3617b2fa57d5df5c01a4aab1d7a207320df5153"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-881ff006",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-a-stimulus-to-a-quick-response",
+   "what-do-the-counts-in-the-forest-tell-us",
+   "from-data-sheet-to-short-talk",
+   "several-paths-through-the-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 53,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-881ff006/manual/walk-manual-transcript-53.json",
+   "finalSha256": "sha256:16c1ab44ec3394076a2afd7fe239a60252433b82f7126bd487c767a5b9cf4655",
+   "sha256": "sha256:9913196ef43a709e492fc4b7cf62691a0caf43af1857ec39b6ba2f2aa78c7c66",
+   "bytes": 193570,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0d545aac-08aa-5786-acee-e03537958629",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0d545aac-08aa-5786-acee-e03537958629",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5a0c8270f3d9f74d8fdb6530bbde4dba4600e79cdd1cb78ae00bcce63cba1563",
+    "rubricRevision": "sha256:b58f45ee66bbfc9e1a094182ddd085eb3f98747ed36feab8605ca547b691f3d6",
+    "fingerprint": "sha256:9731143b99394122d8d98591f313c665bbe7fdbb60b018b4b4eebd9140ed00f0",
+    "passedAt": "2026-12-26T14:21:00.058827Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5a0c8270f3d9f74d8fdb6530bbde4dba4600e79cdd1cb78ae00bcce63cba1563",
+    "rubricRevision": "sha256:b58f45ee66bbfc9e1a094182ddd085eb3f98747ed36feab8605ca547b691f3d6",
+    "fingerprint": "sha256:9731143b99394122d8d98591f313c665bbe7fdbb60b018b4b4eebd9140ed00f0",
+    "passedAt": "2026-12-26T14:21:00.058827Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+   "toTitle": "Eine Hypothese über einen Zusammenhang formulieren",
+   "to": {
+    "block": "what-do-the-counts-in-the-forest-tell-us",
+    "unitId": "c56d176f-5407-56b5-815d-1f5792700525"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0d545aac-08aa-5786-acee-e03537958629",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:18:40.623Z",
+   "endedAt": "2026-12-26T14:19:34.995Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:19:35.737Z",
+   "endedAt": "2026-12-26T14:21:16.620Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0d545aac-08aa-5786-acee-e03537958629": "Reize, Sinne und Wahrnehmungsschwellen untersuchen",
+  "656232c1-11ad-5191-817e-512b4f515cd9": "Einen Reflexbogen erklären",
+  "c3517c6d-3c60-5ff0-aa1b-723b84f53c39": "Eine Fahrt durch den Hafen",
+  "c4181e87-58d1-5192-a94d-d9400ca5f456": "Eine Hypothese über einen Zusammenhang formulieren",
+  "9bce055b-6c99-54d2-9432-18e6d65d9874": "Eine Messreihe digital erfassen"
+ },
+ "cost": {
+  "coachUsd": 0.4837,
+  "learnerUsd": 0.0934,
+  "totalUsd": 0.5771
+ },
+ "startedAt": "2026-12-26T14:18:40.623Z",
+ "finishedAt": "2026-12-26T14:21:16.620Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geladen, jetzt geht es direkt los.\n\n**Dein aktives Lernziel: Reize, Sinne und Wahrnehmungsschwellen untersuchen**\n\nStell dir vor: Eine Schülerin sitzt im Tonstudio und hört über Kopfhörer einen leisen Pfeifton. Beim nächsten Versuch hört sie ihn nicht, obwohl das Messgerät beide Male dieselbe Stärke anzeigt.\n\n**Was meinst du: Kann das stimmen, und woran könnte es liegen? Und welches Sinnesorgan spricht hier auf den Ton an?**\n\nEine Vermutung reicht völlig. Wenn das Thema neu für dich ist, sag einfach „Erklär mir das“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0d545aac-08aa-5786-acee-e03537958629"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0d545aac-08aa-5786-acee-e03537958629",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d545aac-08aa-5786-acee-e03537958629",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "656232c1-11ad-5191-817e-512b4f515cd9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0d545aac-08aa-5786-acee-e03537958629",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d545aac-08aa-5786-acee-e03537958629",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das kann stimmen. Vielleicht liegt es daran, dass der Ton genau an der Grenze ist, die man gerade noch hören kann, und mal wird er wahrgenommen, mal nicht. Der Ton wird vom Ohr aufgenommen, in der Hörschnecke, glaube ich.",
+   "coach": [
+    "Ja, das stimmt. **Nahe an der Grenze** kann derselbe Ton einmal auffallen und einmal unbemerkt bleiben, etwa weil die Aufmerksamkeit schwankt oder kleine Nebengeräusche stören. Auch die **Hörschnecke** ist richtig: Sie liegt im Innenohr und spricht auf Schall an.\n\nDiese Grenze heißt **Wahrnehmungsschwelle**. Weil sie nicht scharf ist, nimmt man als Schwelle ungefähr die Stärke, bei der ein Reiz **in der Hälfte der Versuche** bemerkt wird.\n\nProbier das jetzt an einem neuen Fall aus:\n\n**Was verrät der Becher?**\n\nIn einer erfundenen Ausstellung hält Elif einen geschlossenen Becher in der Hand. Er fühlt sich kühl an. Nach dem Öffnen riecht sie Vanille. Auf der Zunge schmeckt die Flüssigkeit süß. Der Zucker ist gelöst.\n\n**a)** Ordne jedem der drei Eindrücke ein Sinnesorgan und den passenden Reiz zu.\n\nAn der Duftstation bekommt Elif in zufälliger Folge Luftproben mit unterschiedlich viel Vanilleduft. Temperatur, Luftstrom und Dauer sind für alle Proben gleich. Die Beispieldaten zeigen, wie oft Elif **keinen** Duft bemerkt hat.\n\n| Duft | keiner | sehr schwach | schwach | kräftig |\n| --- | --- | --- | --- | --- |\n| Proben insgesamt | 8 | 8 | 8 | 8 |\n| nichts gerochen | 8 | 7 | 4 | 1 |\n\n**b)** Wie oft hat Elif bei jeder Stufe etwas gerochen? Bei welcher Stufe liegt ungefähr ihre Wahrnehmungsschwelle, und warum?\n\n**c)** In einer neuen Runde wären nur die duftenden Proben kühl. Warum könnte Elif dann richtig raten, auch wenn sie nichts riecht? Wie lässt sich das verhindern?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d545aac-08aa-5786-acee-e03537958629",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Kühl: Sinnesorgan Haut (Temperatursinneszellen), Reiz ist die Temperatur bzw. Wärmeentzug.\n- Vanille riechen: Nase (Riechschleimhaut), Reiz sind Duftstoffe in der Luft.\n- Süß schmecken: Zunge (Geschmacksknospen), Reiz ist der gelöste Zucker.\n\n**b)** Etwas gerochen = 8 minus „nichts gerochen\":\n- keiner: 8 − 8 = 0 von 8\n- sehr schwach: 8 − 7 = 1 von 8\n- schwach: 8 − 4 = 4 von 8\n- kräftig: 8 − 1 = 7 von 8\n\nProbe: 0+1+4+7 = 12 und 8+7+4+1 = 20, 12 + 20 = 32 = 4·8. Das passt.\n\nDie Schwelle liegt ungefähr bei „schwach\". Dort hat Elif in 4 von 8 Proben, also in der Hälfte der Versuche, etwas bemerkt. Bei „keiner\" hat sie nichts gerochen, wie zu erwarten.\n\n**c)** Wenn nur die duftenden Proben kühl sind, kann Elif an der Kühle erkennen, welche Probe Duft hat, auch wenn sie nichts riecht. Dann misst man nicht mehr nur den Geruchssinn, weil ein zweiter Reiz (Temperatur) mitspielt. Verhindern kann man das, indem alle Proben die gleiche Temperatur haben, so wie in der ersten Runde. Nur der Duft darf sich zwischen den Proben unterscheiden, alles andere bleibt gleich.",
+   "coach": [
+    "Sehr gut gelöst, alle drei Teile stimmen. **Das Lernziel „Reize, Sinne und Wahrnehmungsschwellen untersuchen“ hast du damit erreicht, und es ist gespeichert.**\n\n- **a)** Du hast jedem Eindruck das richtige Sinnesorgan und den richtigen Reiz zugeordnet. Kleine Ergänzung: Bei „kühl“ reagieren die Kältefühler der Haut darauf, dass ihr Wärme entzogen wird.\n- **b)** Die Trefferzahlen 0, 1, 4 und 7 von 8 sind richtig, und du hast die Schwelle bei „schwach“ sauber mit der Hälfte der Versuche begründet.\n- **c)** Du hast erkannt, dass die Kühle ein zweiter Hinweis ist, und ihn richtig ausgeschlossen: Zwischen den Proben darf sich nur der Duft unterscheiden.\n\nAls Nächstes käme **„Einen Reflexbogen erklären“**: wie dein Körper reagieren kann, noch bevor du den Reiz bewusst wahrnimmst.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen zu den Sinnen und Schwellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d545aac-08aa-5786-acee-e03537958629",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d545aac-08aa-5786-acee-e03537958629",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "656232c1-11ad-5191-817e-512b4f515cd9"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Reflexbogen erklären**\n\nStell dir vor: Beim Beerenpflücken stößt du mit dem Finger gegen einen Dorn. Deine Hand zuckt zurück, und erst danach merkst du den Schmerz.\n\n**Was meinst du: Welchen Weg nimmt das Signal vom Finger bis zum Muskel? Und warum kann die Bewegung schon beginnen, bevor du den Schmerz spürst?**\n\nBeschreib einfach, was du schon weißt oder vermutest. Wenn das neu für dich ist, sag „Erklär mir das“, dann gehen wir den Weg Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c4181e87-58d1-5192-a94d-d9400ca5f456"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Beim nächsten Mal kannst du beim Reflexbogen wieder einsteigen. Falls die Sitzung dann abgelaufen ist (sie gilt 24 Stunden), starte einfach auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Reflexbogen erklären\n\nBeim Beerenpflücken stößt du mit dem Finger gegen einen Dorn. Deine Hand zuckt zurück, und erst danach spürst du den Schmerz.\n\n**Wie kann die Bewegung schon beginnen, bevor du den Schmerz spürst?** Verfolge in Gedanken das Signal: Wo startet es, welche Stationen durchläuft es, und wo endet es?\n\nSchreib einfach deine erste Idee auf, auch wenn sie unvollständig ist. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c4181e87-58d1-5192-a94d-d9400ca5f456"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Rezeptoren in der Haut merken den Reiz und schicken das Signal über einen Nerv zum Rückenmark. Dort wird es direkt auf einen Nerv umgeschaltet, der zum Muskel geht, ohne erst im Gehirn anzukommen, deshalb zuckt die Hand zurück, und der Schmerz wird erst später im Gehirn bewusst.",
+   "coach": [
+    "Das ist richtig: Du hast den Weg vom Reiz über das Rückenmark bis zum Muskel schlüssig beschrieben. Du hast auch den entscheidenden Grund genannt: Der Reflex macht nicht erst den Umweg über das Gehirn. Für die Fachsprache: Die Nervenfaser zum Rückenmark heißt **sensibel**, die zum Muskel **motorisch**.\n\nJetzt wende das auf einen neuen Fall an:\n\n**Der Ruck am Rucksack**\n\nIn einem erfundenen Trickfilm hält Ivo einen Rucksack am Griff. Sein Arm ist am Ellenbogen gebeugt. Ein Buch rutscht im Rucksack nach unten und schlägt auf dem Boden der Tasche auf. Der Ruck streckt den Arm ein Stück. Im Muskel, der den Arm beugt, sitzen Rezeptoren für Dehnung. Bei rascher Dehnung löst das Rückenmark einen Reflex aus. Derselbe Muskel zieht sich zusammen.\n\n1. Beschreibe den Reflexbogen. Warum kann der Muskel schon ziehen, bevor Ivo den Ruck bewusst spürt?\n2. Im Film fällt nur die motorische Leitung zu diesem Muskel aus. Was geschieht jetzt mit der Muskelantwort und mit der Wahrnehmung des Rucks? Begründe.\n3. Ivo entscheidet nach einem Blick in die Tasche, den Rucksack rasch abzustellen. Woran erkennst du, dass das Abstellen eine andere Art von Reaktion ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reflexbogen:**\n- Reiz: Der Ruck dehnt den Beugemuskel.\n- Rezeptor: Die Dehnungsrezeptoren im Muskel melden die Dehnung.\n- Sensible Nervenfaser: Sie leitet das Signal zum Rückenmark.\n- Rückenmark: Dort wird das Signal direkt auf eine motorische Nervenzelle umgeschaltet.\n- Motorische Nervenfaser: Sie leitet das Signal zurück zum Muskel.\n- Erfolgsorgan: Derselbe Muskel zieht sich zusammen.\n\nDer Muskel kann schon ziehen, bevor Ivo den Ruck spürt, weil die Umschaltung im Rückenmark passiert und der Weg kurz ist. Das Signal muss nicht erst im Gehirn ankommen und verarbeitet werden. Eine Meldung läuft zwar auch zum Gehirn, aber der Weg ist länger. Deshalb wird der Ruck erst etwas später bewusst.\n\n**2. Ausfall der motorischen Leitung:**\n- Muskelantwort: Der Muskel bekommt kein Signal mehr. Der Reflex bleibt aus, und der Muskel zieht sich nicht zusammen. Der Arm bleibt gestreckt oder wird weiter gedehnt.\n- Wahrnehmung: Die sensible Leitung und die Leitung zum Gehirn funktionieren noch. Ivo spürt den Ruck also weiterhin, aber ohne die automatische Gegenbewegung.\n- Begründung: Die motorische Nervenfaser ist der Weg vom Rückenmark zum Muskel. Fällt sie aus, kommt kein Befehl an. Die sensiblen Bahnen sind unabhängig davon.\n\n**3. Abstellen des Rucksacks:**\nDas ist eine willkürliche Handlung. Ivo schaut in die Tasche, das Gehirn verarbeitet das Gesehene, und Ivo entscheidet bewusst. Der Reflex läuft dagegen unwillkürlich, schnell und immer gleich über das Rückenmark ab. Das Abstellen ist langsamer, kann sich ändern (anders, später oder gar nicht) und braucht das Gehirn, vor allem das Großhirn.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst! „Einen Reflexbogen erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Reflexbogen:** Alle Stationen stimmen und stehen in der richtigen Reihenfolge. Du hast sie auch auf einen neuen Fall übertragen, mit Rezeptoren im Muskel statt in der Haut.\n- **Vorsprung vor der Wahrnehmung:** Du hast richtig begründet, dass der Weg über das Rückenmark kürzer ist und die Meldung zum Gehirn parallel dazu länger braucht.\n- **Unterbrechung:** Deine Vorhersage stimmt. Die Muskelantwort bleibt aus, die Wahrnehmung bleibt erhalten.\n- **Willkürliche Handlung:** Du hast sie klar an Entscheidung, Beteiligung des Gehirns und Veränderbarkeit vom Reflex unterschieden.\n\nEine kleine Ergänzung zu Frage 2: Ohne die motorische Leitung kann Ivo diesen Muskel auch **nicht mehr absichtlich** anspannen. Reflex und willkürliche Bewegung nutzen dieses letzte Wegstück zum Muskel gemeinsam.\n\nAls Nächstes ist die Prüfungsaufgabe **„Eine Fahrt durch den Hafen“** vorgeschlagen. Sie schließt diese Einheit ab, und du bearbeitest sie selbstständig ohne Hilfen.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Reflex?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "656232c1-11ad-5191-817e-512b4f515cd9",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c3517c6d-3c60-5ff0-aa1b-723b84f53c39"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Fahrt durch den Hafen\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab.\n\n---\n\n### A. Am Steuer\n\nIn einem erfundenen Museum erlebt Jona eine Bootsfahrt. Auf einer Leinwand zieht der Hafen vorbei. Genau zu Beginn einer Kurve ertönt ein Schiffshorn. In der Kurve dreht sich entweder nur das Bild oder zusätzlich die ganze Kabine samt Jona. Das Horn klingt in beiden Fällen gleich. Jona hält den Kopf relativ zur Kabine still.\n\nEin Modell zeigt, was sich zu Beginn der Kurve in Jonas Innenohr ändert. Aus der Hörschnecke kommen jetzt andere Signale. Auch das Gleichgewichtsorgan meldet eine Veränderung. Welche Variante läuft? Begründe mit dem passenden Reiz für jeden der beiden Teile des Innenohrs. Welcher der beiden Teile würde auch bei der anderen Variante veränderte Signale senden?\n\nAm Steuerrad drückt ein verdecktes Polster lautlos gegen dieselbe Stelle der Hand. Nur die Druckstärke variiert. Manchmal bleibt der Druck aus. Jona meldet jeden bemerkten Druck. Die Stufen kommen in zufälliger Folge. Hier sind Beispieldaten.\n\n| Druckstufe | Meldungen | Versuche ohne Meldung |\n| --- | --- | --- |\n| kein Druck | keine | 12 |\n| schwach | 6 | 18 |\n| mittel | 6 | 6 |\n| stark | 15 | 3 |\n\nWo liegt Jonas geschätzte Wahrnehmungsschwelle? Vergleiche dazu die Anteile der Versuche mit einer Meldung bei schwachem und mittlerem Druck. Was prüft die Zeile ohne Druck?\n\nPlötzlich kippt die Fußplatte vorn etwas nach oben. Die Ferse bleibt unten. Das dehnt einen Wadenmuskel ruckartig. Er ist hinten mit der Ferse verbunden und enthält Rezeptoren für Dehnung. Jona soll die Wade außerdem absichtlich anspannen, sobald der Ruck zu spüren ist. In einem Modell dazu spannt sich der Muskel zweimal nacheinander an. Die Tabelle zeigt erfundene Werte. Sie geben an, wie viele Millisekunden (ms, Tausendstelsekunden) nach Beginn des Rucks jede Anspannung beginnt.\n\n| Durchlauf im Modell | erste Anspannung | zweite Anspannung |\n| --- | --- | --- |\n| unverändert | 40 ms | 200 ms |\n| Verarbeitung im Gehirn verlangsamt | 40 ms | 300 ms |\n\nWelche der beiden Anspannungen ist ein Reflex? Begründe mit den Werten. Verfolge dazu den ganzen Reflexbogen vom Reiz bis zum Muskel und erkläre, warum diese Anspannung der bewussten Wahrnehmung zuvorkommen kann. Wie wirkt sie der Dehnung entgegen?\n\n### B. Im Modell des Auges\n\nDie Pupille ist die Öffnung, durch die Licht ins Auge fällt. Fällt Licht in ein Auge, sendet der Hirnstamm Signale an beide Augen. Der Hirnstamm ist der untere Teil des Gehirns. In jedem Auge verengt ein eigener Ringmuskel die Pupille. Jeder Durchgang beginnt mit zwei weiten Pupillen.\n\nNur die Leitung vom Hirnstamm zum linken Ringmuskel ist unterbrochen. Nur das linke Auge bekommt Licht. „Links bleibt die Pupille weit“, meint Jona. „Rechts bleibt sie auch weit, denn dort fällt kein Licht ein.“\n\nPrüfe beide Vorhersagen. Verfolge das Signal vom beleuchteten Auge aus. Was geschieht mit beiden Pupillen, wenn im nächsten Durchgang nur das rechte Auge Licht bekommt und der Fehler bleibt? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c4181e87-58d1-5192-a94d-d9400ca5f456"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Am Steuer**\n\n*Welche Variante läuft?*\n- Das Gleichgewichtsorgan meldet eine Veränderung. Der passende Reiz ist eine Drehbeschleunigung des Kopfes. Dabei bewegt sich die Flüssigkeit in den Bogengängen, und die Sinneshärchen werden gebogen. Das passiert nur, wenn sich die ganze Kabine mit Jona dreht. Er hält den Kopf relativ zur Kabine still, also dreht sich sein Kopf mit. Wenn sich nur das Bild dreht, bleibt das Gleichgewichtsorgan ruhig. Es läuft also die Variante mit der drehenden Kabine.\n- Die Hörschnecke meldet sich wegen des Schallreizes. Das Horn erzeugt Schallwellen, die über Gehörknöchelchen und Flüssigkeit in der Schnecke die Sinneshaarzellen reizen.\n- Auch bei der anderen Variante würde die Hörschnecke veränderte Signale senden, weil das Horn in beiden Fällen gleich klingt. Das Gleichgewichtsorgan würde dort nichts melden.\n\n*Wahrnehmungsschwelle:*\nAnteil der Versuche mit Meldung = Meldungen : (Meldungen + Versuche ohne Meldung)\n- kein Druck: 0 : 12 = 0 %\n- schwach: 6 : (6 + 18) = 6 : 24 = 25 %\n- mittel: 6 : (6 + 6) = 6 : 12 = 50 %\n- stark: 15 : (15 + 3) = 15 : 18 ≈ 83 %\n\nBei schwachem Druck wird nur jeder vierte Reiz gemeldet. Bei mittlerem Druck wird die Hälfte gemeldet. Üblicherweise legt man die Schwelle dort fest, wo der Reiz in 50 % der Fälle bemerkt wird. Jonas geschätzte Schwelle liegt also bei der mittleren Druckstufe.\n\nDie Zeile ohne Druck ist die Kontrolle. Sie prüft, ob Jona etwas meldet, obwohl kein Reiz da ist (Raten oder Einbildung). Es gab 0 Meldungen, also keine Fehlalarme. Die Meldungen bei den anderen Stufen sind damit glaubwürdiger.\n\n*Wadenmuskel:*\n- Die erste Anspannung ist der Reflex. Sie beginnt bei 40 ms und bleibt gleich, auch wenn die Verarbeitung im Gehirn verlangsamt wird. Sie hängt also nicht vom Gehirn ab. Die zweite Anspannung ändert sich von 200 auf 300 ms. Sie braucht das Gehirn und ist die willkürliche Anspannung.\n- Reflexbogen: Der Ruck dehnt den Wadenmuskel (Reiz). Die Dehnungsrezeptoren im Muskel melden das. Eine sensible Nervenfaser leitet das Signal zum Rückenmark. Dort wird es direkt auf eine motorische Nervenzelle umgeschaltet. Die motorische Faser leitet das Signal zurück zum Muskel, und derselbe Wadenmuskel zieht sich zusammen.\n- Der Reflex kann der bewussten Wahrnehmung zuvorkommen. Der Weg ist kurz, es gibt nur eine Umschaltung im Rückenmark, und das Signal muss nicht erst im Gehirn verarbeitet werden. Die Meldung ans Gehirn läuft parallel, braucht aber länger.\n- Die Anspannung wirkt der Dehnung entgegen. Der Muskel verkürzt sich und zieht an der Ferse. Dadurch wird die Dehnung kleiner, und der Fuß wird gegen das Kippen gehalten.\n\n**B. Im Modell des Auges**\n\n*Prüfung beider Vorhersagen:*\n- Das Signal läuft vom beleuchteten linken Auge über den Sehnerv zum Hirnstamm. Der Hirnstamm sendet Signale an beide Augen.\n- Links ist die Leitung zum Ringmuskel unterbrochen. Dort kommt kein Signal an, also bleibt die Pupille weit. Jonas Vorhersage für links stimmt.\n- Rechts ist die Leitung intakt. Der rechte Ringmuskel bekommt das Signal vom Hirnstamm und verengt die Pupille. Dass rechts kein Licht einfällt, spielt keine Rolle, denn der Befehl kommt vom Hirnstamm. Jonas Vorhersage für rechts ist falsch. Rechts wird die Pupille eng.\n\n*Nächster Durchgang (nur das rechte Auge bekommt Licht, Fehler bleibt):*\n- Das Signal läuft vom rechten Auge zum Hirnstamm. Der Hirnstamm sendet wieder an beide Augen.\n- Rechts verengt der Ringmuskel die Pupille. Links kommt wegen der unterbrochenen Leitung nichts am Ringmuskel an, die Pupille bleibt weit.\n- Ergebnis: rechts eng, links weit. Es ist dasselbe Ergebnis wie vorher. Entscheidend ist nur, ob die Leitung zum jeweiligen Ringmuskel intakt ist, nicht, welches Auge beleuchtet wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten 🎉\n\n**„Eine Fahrt durch den Hafen“ ist nach meiner Einschätzung gemeistert und gespeichert.** Zum Bestehen waren 10 Punkte nötig. Es ist deine erste bestandene Pflichtprüfung.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1: Innenohr | 3 / 3 | Du hast Schall der Hörschnecke und Drehbeschleunigung dem Gleichgewichtsorgan zugeordnet, daraus auf die drehende Kabine geschlossen und erkannt, dass die Hörschnecke in beiden Varianten reagiert. |\n| A2: Wahrnehmungsschwelle | 3 / 3 | Du hast Anteile statt bloßer Meldungen verglichen (25 % gegenüber 50 %) und die Zeile ohne Druck als Kontrolle erklärt. |\n| A3: Reflex am Wadenmuskel | 3 / 3 | Du hast den Reflex mit den gleichbleibenden 40 ms belegt, den ganzen Reflexbogen beschrieben und den Zug gegen die Dehnung erklärt. |\n| B: Pupillen | 3 / 3 | Du hast die unterbrochene Leitung *zum Muskel* richtig von einem Ausfall am Eingang unterschieden. In beiden Durchgängen wird nur die rechte Pupille eng. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Antworten stimmen inhaltlich mit ihr überein. An einigen Stellen gehst du sogar weiter, etwa mit den Bogengängen und der Prozentrechnung für alle Druckstufen.\n\nAls Nächstes ist **„Eine Hypothese über einen Zusammenhang formulieren“** vorgeschlagen. Ist es in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3517c6d-3c60-5ff0-aa1b-723b84f53c39",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c4181e87-58d1-5192-a94d-d9400ca5f456"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Hypothese über einen Zusammenhang formulieren\n\nUnter feuchtem Laub siehst du viele Asseln, auf einem trockenen Weg kaum eine. Daraus kannst du zwei Vermutungen machen:\n\n- „Unter Laub finde ich mehr Asseln als auf dem Weg.“\n- „Je feuchter der Boden, desto mehr Asseln finde ich pro Fläche.“\n\n**Was ist deiner Meinung nach der Unterschied zwischen diesen beiden Hypothesen? Und warum reicht es nicht, nur die erste zu prüfen, wenn du wissen willst, ob die Feuchtigkeit etwas mit der Zahl der Asseln zu tun hat?**\n\nSchreib deine erste Idee auf. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9bce055b-6c99-54d2-9432-18e6d65d9874"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

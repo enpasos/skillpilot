@@ -169,6 +169,9 @@ export async function computeLearningScopeLayout(
   // Boxes that nothing connects would all stand in the first column. Groups without an opening before them or a deck
   // behind them fill the width of the screen instead, in learning order.
   const spread = direction === 'RIGHT' && modelledOrder && opening === undefined && !trailing.size && groupCount(ids, edges) > MAX_GROUPS_PER_COLUMN
+  // Without any arrow the identifiers would decide what stands on top. The boxes keep the learning order instead,
+  // so the numbered tasks of a paper read from the first to the last.
+  const unconnected = !scope.declaredChildOrder && edges.length === 0
   const sourceSide: LayoutPortSide = direction === 'RIGHT' ? 'EAST' : 'SOUTH'
   const targetSide: LayoutPortSide = direction === 'RIGHT' ? 'WEST' : 'NORTH'
   const portSides = new Map<string, LayoutPortSide>()
@@ -194,13 +197,14 @@ export async function computeLearningScopeLayout(
       // A unit entry needs one leading layer across the board, including its
       // disconnected resources and assessments that can be attempted directly.
       'elk.separateConnectedComponents': (scope.orientationGoalId || scope.declaredChildOrder) && !spread ? 'false' : 'true',
-      ...(spread && { 'elk.aspectRatio': '1.8', 'elk.spacing.componentComponent': '34', 'elk.layered.considerModelOrder.components': 'MODEL_ORDER' }),
+      ...(spread && { 'elk.aspectRatio': '1.8', 'elk.spacing.componentComponent': '34' }),
+      ...((spread || unconnected) && { 'elk.layered.considerModelOrder.components': 'MODEL_ORDER' }),
       ...(scope.declaredChildOrder && { 'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
         ...(modelledOrder ? { 'elk.layered.layering.strategy': 'LONGEST_PATH_SOURCE' }
           : { 'elk.layered.crossingMinimization.forceNodeModelOrder': 'true' }) }),
       ...(layers && { 'elk.partitioning.activate': 'true' }),
     },
-    children: ids.map(id => ({
+    children: (unconnected ? scope.children! : ids).map(id => ({
       id, width: nodeWidth, height: nodeHeight,
       layoutOptions: { 'elk.portConstraints': 'FIXED_SIDE', 'elk.nodeSize.constraints': '[]',
         ...(layers ? { 'elk.partitioning.partition': String(layers.get(id)) } : {

@@ -103,7 +103,9 @@ goal left to start, the Claude context tells the coach to offer the next area in
 further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions). On 26 December 2026
 ten more followed for requirements of the KMK standards the course did not teach yet. All 273 have M9. Every requirement
 of the standards of 2020 and 2024 names its goals in
-`scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. A Land requires such a goal
+`scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. Each of the three
+courses ends with a complete paper (`papers` in the course file), checked as a whole for every permitted selection, and the
+transitions between its grades or half-years are played in chat. A Land requires such a goal
 only where its official row names it. All 6186 official rows of the Länder have been read
 again since then (`*.row-reading-20261225.review.json`). A mapping file with `replacesEarlierMappings: true` replaces the
 earlier entries of exactly the rows it decides. This settles what is compulsory. The Länder a goal applies in still
@@ -114,7 +116,7 @@ goals of a block. About 400 rows still lack a fitting goal, and their entry says
 ## Work order of 25 December 2026 · Biology up to M9
 
 Biology takes the same way as Chemistry and is led by its own [working plan](docs/dev/m9-biologie.md). The canonical
-course is cut in `scripts/config/canonical-course-biologie.json` (167 blocks, 410 goals). The KMK standards decide the
+course is cut in `scripts/config/canonical-course-biologie.json` (183 blocks, 450 goals). The KMK standards decide the
 GK and the LK core as in Chemistry; PCR, gel electrophoresis and genetic engineering belong to the elevated level only.
 Everything else is an extension. The five views without a Land follow this cut since 25 December 2026, and stored plans
 stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. Since the same day
@@ -122,10 +124,12 @@ every binding official row of the Länder has been read again (6611 rows, `*.row
 Land follow this reading, and 40 new Land views cover the LK and the upper stage alone in every Land but Saarland. No goal leaves a
 Land. For 950 rows no goal fits yet, and their entry says what is missing. Saarland from grade 7 on keeps its earlier mapping. The closing
 tasks stand in the Land views wherever a view requires every goal the task examines; after a change of a view's targets run
-`python3 scripts/place_course_tasks_in_land_views.py biologie --write`. All 167
-blocks are built: lessons, exercises, closing tasks and the readings of path, level and approval, with the prerequisites
-of every goal read and completed and new goal images where the old ones were wrong. The walk in chat has confirmed
-every block with and without AutoPilot, so all 167 have M9 since 25 December 2026. Adaptations are explained by variation, inheritance and selection, never by an
+`python3 scripts/place_course_tasks_in_land_views.py biologie --write`. The first 167
+blocks are built since 25 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with the prerequisites
+of every goal read and completed and new goal images where the old ones were wrong. On 26 December 2026 sixteen more
+followed in grades 6 to 10 for requirements of the KMK standards and topics of several Länder the course did not teach
+yet. The walk in chat has confirmed every block with and without AutoPilot, so all 183 have M9. Every requirement of the standards of 2020
+and 2024 names its goals in `scripts/config/canonical-course-biologie.requirements.json`, compared with the documents by an uninvolved model. Adaptations are explained by variation, inheritance and selection, never by an
 intention of the organism, and tasks never ask about the learner's own body, health or family. After a change of Biology
 goals or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --subject biologie --goal <id> --write` in `app/`.
 
@@ -6762,6 +6766,11 @@ When an LLM/agent works on this repo, it should:
 * **Never edit generated artifacts by hand**:
   * Generated Markdown starts with a "Generated artifact" notice naming its script; change the source and regenerate (`docs/dev/documentation-guidelines.md`).
   * The bilingual Graph Definition compendium is single-sourced in `docs/concept/skill-graph/source/` and compiled by `docs/concept/skill-graph/build_spec.py`. Its Markdown pages, PDFs and generated diagrams are build outputs.
+
+* **No line of a committed report that every pull request changes** (rule of the agents since 27 December 2026):
+  * Several subjects have an open pull request at the same time. On 26 and 27 December every merge stopped the others with a conflict, although each had changed only its own subject: the reports carried a time stamp, sums over all subjects and a hash that several subjects changed. After each merge the reports were computed again and the complete check started anew.
+  * A committed report has one row per subject, view or file. It carries no time stamp, no total over several subjects and no hash that nothing compares. The command prints the totals; a reader that needs one adds the rows up.
+  * This holds for the reports in `docs/qa-ci/status/` and for `docs/legal/ai-transparency-inventory.json`. A combined state is still computed and checked before the second of two pull requests is merged: no conflict does not mean that both fit together.
 
 * **Write documentation by its guidelines** (`docs/dev/documentation-guidelines.md`):
   * Write in English by default. Use German only for German-specific audiences, including curriculum law, Bundesland rollout and German learner-facing texts. Keep each document in one language. Bilingual pairs use `.de.md` and `.en.md` and stay aligned.

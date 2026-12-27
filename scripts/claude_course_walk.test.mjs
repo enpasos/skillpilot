@@ -1077,6 +1077,10 @@ test('a part of the way names the seam of two terms of the course or its complet
   assert.deepEqual(choosePart(WAY_FILE, { part: 'E2-Q1', level: 'LK' }).next, ['basic', 'elevated'])
   const exam = choosePart(WAY_FILE, { part: 'exam', level: 'GK' })
   assert.deepEqual([exam.before, exam.closing, exam.next, exam.practiceIds], [['gas', 'yield', 'later', 'basic'], null, [], ['extra', 'practice', 'elsewhere', 'tm']])
+  // The papers of Q4 stand before the extensions: only the learner on the way into the extensions has passed them.
+  const extensions = choosePart(WAY_FILE, { part: 'Q1-frei', level: 'LK' })
+  assert.deepEqual([extensions.closing, extensions.next, extensions.practiceIds], ['elevated', ['land'], ['extra', 'practice', 'elsewhere', 'tm', 'p1', 'p2', 'p3']])
+  assert.deepEqual(choosePart(WAY_FILE, { part: 'exam', level: 'LK' }).practiceIds, ['extra', 'practice', 'elsewhere', 'tm'])
   for (const wrong of [{ part: 'E1-Q1', level: 'GK' }, { part: '8-9', level: 'SekI' }, { part: 'exam', level: 'Q1' }, { part: 'exam' }]) assert.throws(() => choosePart(WAY_FILE, wrong))
   assert.deepEqual([walkArguments(['--course', 'chemie', '--part', 'E1-E2', '--level', 'GK', '--mode', 'both']).part, walkArguments(['--course', 'chemie', '--part', 'exam', '--level', 'SekI']).level], ['E1-E2', 'SekI'])
   for (const wrong of [['--part', 'exam', '--level', 'GK'], ['--course', 'chemie', '--part', 'exam'], ['--course', 'chemie', '--part', 'exam', '--level', 'GK', '--term', 'Q3'], ['--course', 'chemie', '--term', 'E1', '--level', 'SekI']]) assert.throws(() => walkArguments(wrong))

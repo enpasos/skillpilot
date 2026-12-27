@@ -207,11 +207,12 @@ export function createEventCollector(candidateName, onRateLimit) {
   const prefix = `mcp__plugin_${candidateName}_${CONNECTOR_SERVER}__`
   const pending = new Map()
   const replyModels = new Map()
+  const refusals = new Map()
   const collector = { events: [], host: null, permissionDenials: [], costUsd: 0, tokens: null, results: [] }
   // The host's init names its configuration. Bind the actual text and tool calls of each turn as well.
   collector.replyModel = (turnId, expected) => {
     const models = replyModels.get(turnId)
-    assert.ok(expected && models?.size === 1 && models.has(expected), 'Missing or unexpected model in the assistant stream')
+    assert.ok(expected && models?.size === 1 && models.has(expected), `Missing or unexpected model in the assistant stream${refusals.get(turnId) ?? ''}`)
     return [...models][0]
   }
   collector.push = (raw, turnId) => {
@@ -226,6 +227,11 @@ export function createEventCollector(candidateName, onRateLimit) {
         model: raw.model, cliVersion: raw.claude_code_version, plugins: (raw.plugins ?? []).map(plugin => ({ name: plugin.name, version: plugin.version ?? null, builtin: plugin.path === 'builtin' || /@builtin$/u.test(plugin.source ?? '') })),
         mcpServers: raw.mcp_servers ?? [], skills: raw.skills ?? [], tools: raw.tools ?? [], memoryPaths: raw.memory_paths ?? null,
       }
+      return null
+    }
+    // The safeguards of a model can decline a turn. The host then answers with another model, and a repeat ends the same way.
+    if (raw.type === 'system' && raw.subtype === 'model_refusal_fallback') {
+      refusals.set(turnId, `: the safeguards of ${raw.original_model} declined the turn (${raw.api_refusal_category ?? 'no category'}), and the host went on with ${raw.fallback_model}`)
       return null
     }
     if (raw.type === 'assistant') {
