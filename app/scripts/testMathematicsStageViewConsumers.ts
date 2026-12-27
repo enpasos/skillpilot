@@ -98,16 +98,19 @@ for (const { filename, text, newCourse } of cases) {
   if (national.includes(filename)) {
     // Both formerly published GK views included the complex exercises.
     // Their saved sections remain available independently of today's selection.
+    // Since 27 December 2026 the blocks of today's course close with their own tasks, so both exercises left it.
     const offered = newCourse ? nationalLk : view.scope.stage !== 'SekI'
-    assert.equal(roles.targetGoalIds.has(core.id), offered, filename)
-    assert.equal(roles.targetGoalIds.has(extension.id), offered, filename)
+    assert.equal(roles.targetGoalIds.has(core.id), !newCourse && offered, filename)
+    assert.equal(roles.targetGoalIds.has(extension.id), !newCourse && offered, filename)
     assert.equal(roles.targetGoalIds.has('1eb0b286-2dac-5164-8d39-cd36c5704bc4'), offered, filename)
   }
   if (newCourse) {
     assert.equal(roles.targetGoalIds.has(addition), nationalLk, filename)
-    assert.equal(roles.targetGoalIds.has('0908a10d-9b8c-4c09-8e8f-04e236bd2af8'), nationalLk, filename)
     assert.equal(roles.targetGoalIds.has('8e18154d-41d6-592e-ba98-537edad338e8'), nationalLk, filename)
-    assert.equal(roles.targetGoalIds.has('d4c44697-d842-4346-be8f-38c3b9a305a4'), nationalLk, filename)
+    // The older practice task and the former closing task on roots of unity left the course together.
+    for (const id of ['0908a10d-9b8c-4c09-8e8f-04e236bd2af8', 'd4c44697-d842-4346-be8f-38c3b9a305a4']) {
+      assert(!roles.targetGoalIds.has(id), filename)
+    }
   }
   const needed = !newCourse && roles.targetGoalIds.has(addition)
   assert.equal(roles.targetGoalIds.has(coordinates), nationalLk, filename)
