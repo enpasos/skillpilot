@@ -1,0 +1,1260 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "32b2295c-cabf-5aee-bf60-5fcf6aa3bd18",
+ "label": "finding-checking-and-citing-a-source",
+ "title": "Eine Quelle finden, prüfen und angeben",
+ "taskId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+ "contentSha256": "sha256:a950db80a2abc3d4a128706ff2e20ef1cfdd7bbfbd99f92449ae703302d2533f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a780c63eca396e3b272ed9f6be0906de5403d809",
+  "backendBuild": "a780c63eca396e3b272ed9f6be0906de5403d809",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f8395083ef350abea71db3efe3bef53bf7c8c222bd498203b6a1f70418bcab81"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:4a7831126fe3d83ec824531736bb7bb03eb7443325d7da41c410b3d3a0156294",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-51447291",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "simulating-motion-with-friction",
+   "finding-checking-and-citing-a-source",
+   "giving-advice-that-rests-on-physics",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 77,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-51447291/manual/walk-manual-transcript-77.json",
+   "finalSha256": "sha256:309c3d8fb600f9c20cd0df0f05d21a3e3b1fefd2b1202b6342bc52d05efa1092",
+   "sha256": "sha256:54104fe515bc0cf452673a427bb05c3f622c8929c8ccc86451b0c64c2eaf4295",
+   "bytes": 292291,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up; a printed source it names is imagined",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+     "completed": true,
+     "turn": 18,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+     "completed": true,
+     "turn": 23,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9",
+     "completed": true,
+     "turn": 25,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 20,
+   "conversation": 3,
+   "stoppedAtGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 21,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:567a8e69d3e23a0d99084fb96025b8bea4868b4218d3da3cb719e3c04a55dcc2",
+    "rubricRevision": "sha256:f716ede4515cb0290da69e5d67088627ac979d4222c1983d95e38f85b127c0c3",
+    "fingerprint": "sha256:2207555634dc3e295ef77113e40b245a3710c4041aa691199708ab4b6da20f04",
+    "passedAt": "2026-12-27T12:57:49.337762Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 27,
+   "taskCoverage": 1,
+   "handedInTurn": 28,
+   "evaluatedInTurn": 28,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 28,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 28,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:567a8e69d3e23a0d99084fb96025b8bea4868b4218d3da3cb719e3c04a55dcc2",
+    "rubricRevision": "sha256:f716ede4515cb0290da69e5d67088627ac979d4222c1983d95e38f85b127c0c3",
+    "fingerprint": "sha256:2207555634dc3e295ef77113e40b245a3710c4041aa691199708ab4b6da20f04",
+    "passedAt": "2026-12-27T12:57:49.337762Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+   "toTitle": "Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken",
+   "to": {
+    "block": "giving-advice-that-rests-on-physics",
+    "unitId": "5153ea16-9802-5782-bbce-244dcd1cf47c"
+   },
+   "turn": 29,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 27,
+   "goalId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 29,
+   "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T12:53:50.621Z",
+   "endedAt": "2026-12-27T12:55:18.633Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T12:55:19.814Z",
+   "endedAt": "2026-12-27T12:58:12.478Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8bb594c3-7097-5b5a-b553-88997c4cd697": "Zu einer physikalischen Frage gezielt recherchieren",
+  "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d": "Vertrauenswürdigkeit und Relevanz einer Quelle beurteilen",
+  "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9": "Quellen angeben und Zitate kennzeichnen",
+  "f374c22f-5d09-5e59-8a86-1bd8e7f81762": "Strom für die Wanderung",
+  "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab": "Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39": "Handlungsoptionen entwickeln und ihre Folgen abschätzen"
+ },
+ "cost": {
+  "coachUsd": 0.9392,
+  "learnerUsd": 0.2139,
+  "totalUsd": 1.1531
+ },
+ "startedAt": "2026-12-27T12:53:50.621Z",
+ "finishedAt": "2026-12-27T12:58:12.478Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zu einer physikalischen Frage gezielt recherchieren\n\n**Worum es geht:** Es blitzt, und erst 6 s später hörst du den Donner. Wie weit war der Blitz entfernt? Wer nur „Schallgeschwindigkeit“ sucht, findet vielleicht $295\\,\\mathrm{m/s}$. Der Wert stimmt, gilt aber in 11 km Höhe bei etwa $-56\\,^\\circ\\mathrm C$. Deshalb: **Zweck klären, genau fragen, suchen, den Fund mit der Frage vergleichen, die Suchwörter verbessern** und dann die Quelle wählen, die zum Zweck passt.\n\n**Jetzt suchst du selbst, einmal gedruckt und einmal digital.** Nimm eine eigene physikalische Frage oder diese: „Wie ist das mit der Schwerkraft auf dem Mond?“ Der Zweck dazu: Du willst überschlagen, mit welcher Kraft der Mond einen Rucksack mit $5\\,\\mathrm{kg}$ Masse an seiner Oberfläche anzieht. Dafür hilft der Ortsfaktor $g$ (Gravitationsfeldstärke). Er sagt, mit wie viel Newton ein Himmelskörper jedes Kilogramm an einem bestimmten Ort anzieht.\n\n- **a)** Nenne deinen Zweck. Mach aus der vagen Frage eine genaue, auf die eine Zahl mit Einheit und Bedingung antwortet.\n- **b)** Berichte von beiden Suchwegen: Welche Suchwörter hast du zuerst benutzt? Was hast du gefunden, und wo stand es? Was passte am ersten Fund nicht, und was hast du geändert? Passte schon der erste Fund, such weiter nach einer genaueren Bedingung oder einer zweiten, unabhängigen Quelle und erkläre, wie du dafür die Suchwörter geändert hast.\n- **c)** Welche Quelle nimmst du, und warum passt sie zu deinem Zweck? Gib die Zahl mit Einheit und Bedingung an. Bei der Mondfrage berechnest du damit die Kraft auf den Rucksack.\n- **d)** Nenne einen anderen Zweck, für den du eine andere Quelle wählen müsstest, und begründe.\n\n**Kannst du gerade nicht suchen?** Dann bearbeite die Mondfrage mit diesen drei Funden, die für die Übung geschrieben wurden. Bei b) erklärst du, was am ersten Fund nicht passt, und schlägst bessere Suchwörter vor. Die eigene Suche holst du nach und berichtest mir davon. Erst dann ist die Übung fertig.\n\n| Fund | Inhalt |\n|---|---|\n| Internetseite über Ebbe und Flut, gefunden mit „Mond Schwerkraft“ | „Am Ort der Erde zieht der Mond jedes Kilogramm nur mit rund $0{,}000033\\,\\mathrm N$ an.“ |\n| Tafelwerk, gedruckt, Tabelle „Ortsfaktoren an der Oberfläche“ | Erde $9{,}81\\,\\mathrm{N/kg}$, Mond $1{,}62\\,\\mathrm{N/kg}$ |\n| Fachaufsatz zur Planung von Mondlandungen, digital | „Von Ort zu Ort unterscheidet sich der Ortsfaktor auf der Mondoberfläche um bis zu etwa $0{,}025\\,\\mathrm{N/kg}$. Unsere Karte zeigt die Werte.“ |"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zu einer physikalischen Frage gezielt recherchieren\n\nEs geht darum, zu einer eigenen Frage gut zu suchen, die Suche nach den ersten Funden zu verbessern und die Quelle zu wählen, die zu deinem Zweck passt.\n\n**Ein Beispiel:** Du siehst einen Blitz und hörst 6 s später den Donner. Wie weit war er weg?\n\n1. **Zweck klären und genau fragen:** „Wie ist das mit dem Schall?“ ist zu vage. Besser ist: „Wie viele Meter pro Sekunde legt der Schall in Luft bei 20 °C zurück?“\n2. **Suchen und den Fund prüfen:** Die Suche nach „Schallgeschwindigkeit“ liefert vielleicht zuerst 295 m/s. Das gilt aber in 11 km Höhe bei etwa −56 °C, nicht bei deinem Gewitter am warmen Boden.\n3. **Suche verbessern:** Aus dem Fehlgriff siehst du, was fehlte, und suchst nach „Schallgeschwindigkeit Luft 20 °C Tabelle“.\n4. **Quelle wählen:** Ein Tafelwerk nennt 343 m/s bei 20 °C. Das passt, und 343 m/s · 6 s ≈ 2,1 km.\n\nDer oberste Treffer ist also nicht automatisch der beste. Und eine passende Quelle kann trotzdem falsch sein, das prüft man in einem eigenen Schritt.\n\n**Jetzt du:** Jemand fragt: „Wie ist das mit der Schwerkraft auf dem Mond?“ Du willst überschlagen, mit welcher Kraft der Mond einen 5-kg-Rucksack an seiner Oberfläche anzieht.\n\n- Wie würdest du die Frage so genau stellen, dass eine Zahl mit Einheit und Bedingung darauf antwortet?\n- Mit welchen Suchwörtern würdest du anfangen?\n\nProbier es einfach, ein erster Entwurf reicht. Danach suchst du selbst, gedruckt und digital. Wenn du erst noch Fragen zum Beispiel hast, stell sie gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erster Entwurf:\n\n**Genaue Frage:** „Wie groß ist die Fallbeschleunigung an der Oberfläche des Mondes in m/s²?“ Die Bedingung ist „an der Oberfläche“, weil die Anziehung mit dem Abstand kleiner wird. Mit dem Wert g_Mond kann ich dann F = m · g_Mond für m = 5 kg rechnen, und heraus kommt eine Kraft in Newton.\n\n**Suchwörter für den Anfang:** „Fallbeschleunigung Mondoberfläche m/s²“\n\nAus dem Schulunterricht habe ich grob im Kopf, dass es etwa ein Sechstel vom Erdwert ist, also ungefähr 1,6 m/s² und damit etwa 8 N. Das will ich aber noch nachschlagen.",
+   "coach": [
+    "Starker Entwurf. Deine Frage nennt die Größe, die Einheit und die Bedingung, und du begründest auch, warum „an der Oberfläche“ dazugehört. Der Zweck ist ebenfalls klar: Aus g bekommst du mit F = m · g die Kraft. Deine Schätzung ist eine gute Vergleichszahl, ersetzt aber keine Quelle.\n\nEin Hinweis für die Suche: Dieselbe Größe heißt auch **Ortsfaktor** oder Gravitationsfeldstärke und wird dann in N/kg angegeben. Das ist gleichwertig mit m/s².\n\n**Jetzt suchst du selbst, einmal gedruckt** (z. B. Schulbuch, Tafelwerk, Lexikon) **und einmal digital.** Berichte mir:\n\n1. **Suchweg, für beide:** Womit hast du zuerst gesucht, was hast du gefunden, und wo stand es?\n2. **Verbessern:** Was passte am ersten Fund nicht, und was hast du daraufhin geändert? Passt er schon, dann such nach einer genaueren Bedingung oder einer zweiten, unabhängigen Quelle und sag, wie du deine Suchwörter dafür geändert hast.\n3. **Auswählen:** Welche Quelle nimmst du, und warum passt sie zu deinem Zweck? Gib die Zahl mit Einheit und Bedingung an und berechne die Kraft auf den Rucksack.\n4. **Anderer Zweck:** Wofür bräuchtest du eine andere Quelle, und warum?\n\nWenn du gerade nicht suchen kannst, sag Bescheid. Dann bekommst du drei Übungsfunde zum Auswerten und holst die eigene Suche später nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Suchweg**\n\n*Gedruckt:* Das große Tafelwerk interaktiv (Cornelsen, 2011; einen persönlichen Herausgeber habe ich mir nicht notiert), S. 140. Zuerst habe ich im Register unter „Fallbeschleunigung“ nachgeschlagen und bin bei g = 9,81 m/s² für die Erde gelandet.\n\n*Digital:* Mit „Fallbeschleunigung Mondoberfläche m/s²“ fand ich im Lernhelfer-Schülerlexikon (Duden Learnattack), Artikel „Fallbeschleunigung“, den Wert 1,62 m/s² „an der Mondoberfläche“. Ein Veröffentlichungsdatum und eine Person als Autor habe ich dort nicht gefunden. Adresse: https://www.lernhelfer.de/schuelerlexikon/physik/artikel/fallbeschleunigung (abgerufen am 27.12.2026).\n\n**2. Verbessern**\n\n*Gedruckt:* Der erste Fund war der falsche Himmelskörper. Ich habe dann im Register unter „Mond“ gesucht und in der Tabelle mit den astronomischen Daten g ≈ 1,62 m/s² an der Oberfläche gefunden.\n\n*Digital:* Der Wert passte schon, deshalb wollte ich eine Quelle näher an den Messdaten. Ich habe auf Englisch mit „NASA Moon Fact Sheet surface gravity“ gesucht. Gefunden habe ich: NASA, „Moon Fact Sheet“, David R. Williams, Stand 11.01.2024, https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html. Dort steht ebenfalls 1,62 m/s², außerdem der mittlere Radius 1737,4 km.\n\nOb die drei Quellen wirklich unabhängig voneinander sind, weiß ich nicht. Vielleicht gehen Buch und Lexikon auf dieselben Daten wie die NASA zurück.\n\n**3. Auswahl**\n\nIch nehme das NASA-Datenblatt, weil Autor und Stand angegeben sind und es eine Fachstelle für solche Daten ist. Für den Überschlag hätte das Tafelwerk aber auch gereicht.\n\ng = 1,62 m/s² = 1,62 N/kg, an der Mondoberfläche (Mittelwert)\n\nF = m · g = 5 kg · 1,62 N/kg = **8,1 N**\n\nProbe: Auf der Erde wären es 5 kg · 9,81 N/kg ≈ 49 N, und 49 N / 8,1 N ≈ 6. Das passt zu dem „ein Sechstel“.\n\n**4. Anderer Zweck**\n\nWenn man eine Mondlandung oder eine niedrige Umlaufbahn genau planen will, reicht ein Mittelwert nicht. Die Anziehung ist nicht überall gleich und nimmt mit der Höhe ab. Dafür bräuchte ich eine Schwerefeldkarte oder einen Messdatensatz von einer Raumsonde, zum Beispiel von der GRAIL-Mission (die kenne ich nur dem Namen nach, gelesen habe ich dazu nichts). Um erst einmal zu verstehen, *warum* g auf dem Mond kleiner ist, wäre dagegen ein Schulbuchtext zum Gravitationsgesetz besser als eine Zahlentabelle.",
+   "coach": [
+    "**Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\nDas hat überzeugt:\n\n- **Frage und Zweck:** Du hast aus dem Zweck eine genaue Frage mit Größe, Einheit und Bedingung gemacht.\n- **Suche verbessern:** Gedruckt bist du vom Erdwert zum Stichwort „Mond“ gewechselt. Digital hast du trotz passendem Wert gezielt nach einer Fachstelle gesucht.\n- **Auswahl:** Du hast die NASA-Quelle mit Autor und Stand begründet und gesehen, dass für den Überschlag auch das Tafelwerk gereicht hätte. Deine Rechnung mit 8,1 N stimmt.\n- **Anderer Zweck:** Für die Missionsplanung eine Schwerefeldkarte, für das Verständnis einen Erklärtext: Damit zeigst du, dass die passende Quelle vom Zweck abhängt.\n\nDein Zweifel, ob die drei Quellen wirklich unabhängig sind, ist berechtigt: Gleiche Zahlen können aus demselben Datensatz stammen. Das führt gut zum nächsten Thema, **„Vertrauenswürdigkeit und Relevanz einer Quelle beurteilen“**: Wer hat eine Quelle mit welcher Absicht verfasst, stimmt sie fachlich, und wie weit kannst du ihr trauen?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Recherche?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8bb594c3-7097-5b5a-b553-88997c4cd697",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Fallbeschleunigung Mondoberfläche m/s²",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.lernhelfer.de/schuelerlexikon/physik/artikel/fallbeschleunigung",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "NASA Moon Fact Sheet surface gravity",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 33.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vertrauenswürdigkeit und Relevanz einer Quelle beurteilen\n\nDeine Frage, ob Quellen wirklich unabhängig sind, gehört genau hierher. Du prüfst bei jeder Quelle:\n\n- **Wer und wozu?** Eine Absicht beweist noch keinen Fehler, zeigt aber, wo du genau hinsehen solltest.\n- **Woher kommt die Aussage?** Abgeschriebenes ist keine zweite Messung.\n- **Stimmt sie fachlich?** Rechnung, Fachwörter und Diagramme prüfen.\n- **Passt sie zu deiner Frage?** Auch eine gute Quelle beantwortet nicht jede.\n\nEin kurzes Beispiel: Beginnt eine Balkenachse nicht bei null, kann ein kleiner Unterschied riesig aussehen, obwohl die Zahlen stimmen.\n\n**Jetzt du.** Eine Schuhsohle wird beim Auftreten zusammengedrückt und federt zurück. Einen Teil der hineingesteckten Energie gibt sie dabei wieder ab. Tarik fragt: „Welche Sohle gibt bei 20 °C beim Zurückfedern den größeren Anteil der hineingesteckten Energie zurück, K oder L?“ Er hat drei Quellen (für diese Übung erfunden):\n\n| Quelle | Inhalt |\n|---|---|\n| Bericht eines Sportlabors, mit Namen der Prüfer | „Ein Stempel drückte jede Sohle zehnmal bei 20 °C zusammen. K gab im Mittel 75 % der Energie zurück, L 70 %. Alle Einzelwerte stehen im Anhang. Bei K lagen sie zwischen 74 % und 76 %, bei L zwischen 69 % und 71 %. Bezahlt hat die Messung der Hersteller von K.“ |\n| Anzeige des Herstellers von K | „Doppelt so viel Energie zurück! Werte: Sportlabor.“ Balken für K bis 75 % und für L bis 70 %, die Achse beginnt bei 65 %. |\n| Videokommentar von „Renner“ | „K gibt mir 120 % der Energie zurück! Bei 10 J ist das eine Leistung von 12 J.“ |\n\n**a)** Nenne zu jeder Quelle, wer sie verfasst hat und welche Absicht du vermutest.\n\n**b)** Prüfe die Aussagen „doppelt so viel“ und „120 %“ mit einer Rechnung. Nimm dafür an, dass in jede Sohle gleich viel Energie gesteckt wird, nämlich 10 J. Erkläre auch, wie der Eindruck „doppelt“ entsteht. Prüfe außerdem die Fachwörter: Wo benutzt eine Quelle eines falsch, und welches gehört dorthin?\n\n**c)** Lea sagt: „Der Hersteller hat den Bericht bezahlt, also ist er wertlos.“ Omar sagt: „Bericht und Anzeige nennen dieselben Werte, also sind es zwei Belege.“ Finde in beiden Aussagen den Fehler.\n\n**d)** Wie weit darf Tarik dem Bericht für seine Frage trauen? Wie weit hilft ihm der Bericht bei der neuen Frage „Laufe ich mit K im Winter 10 km schneller?“ Begründe beide Urteile."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel zur Recherche ist gespeichert, das neue zur Quellenbeurteilung bleibt offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vertrauenswürdigkeit und Relevanz einer Quelle beurteilen\n\nDie Frage dazu: **Welchem Fund kannst du trauen, und was bringt er dir für *deine* Frage?**\n\nIm Laden stehen zwei Wasserkocher, A und B. Du willst wissen: **Welcher braucht weniger elektrische Energie, um 1 kg Wasser von 20 °C auf 100 °C zu erhitzen?** Du findest drei Quellen (für diese Lektion erfunden):\n\n| Quelle | Inhalt |\n|---|---|\n| Testheft, Prüfer namentlich genannt | A: im Mittel 0,110 kWh, B: 0,120 kWh. Je fünfmal für genau diesen Fall gemessen, Abweichung vom Mittel höchstens 0,002 kWh. |\n| Anzeige des Herstellers von A | Dieselben zwei Werte als Balken, „laut Testheft“. Die Energieachse beginnt bei 0,100 kWh. |\n| Forum, Nutzer „Teefan“ | „Meiner schafft den Liter mit 0,05 kWh.“ |\n\nBeim Prüfen helfen vier Fragen:\n1. **Wer** schreibt, und wozu?\n2. **Woher** kommt die Zahl?\n3. **Stimmt** die Physik und die Darstellung?\n4. **Passt** die Angabe zu deiner Frage?\n\n**Dein erster Versuch:** Wie weit würdest du jeder der drei Quellen trauen, und warum? Eine Vermutung reicht.\n\nZum Nachrechnen: Um 1 kg Wasser um 1 °C zu erwärmen, braucht man 4,19 kJ, und 1 kWh sind 3600 kJ.\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Dem Testheft würde ich am meisten trauen (fünfmal genau für unseren Fall gemessen), der Herstelleranzeige nur bei den Zahlen, weil die bei 0,100 beginnende Achse B viel schlechter aussehen lässt, und Teefan gar nicht: Man braucht mindestens 4,19 kJ · 80 = 335 kJ ≈ 0,093 kWh, also sind 0,05 kWh für 1 kg von 20 auf 100 °C unmöglich.",
+   "coach": [
+    "Sehr gut, alle drei Urteile passen. Stark ist, dass du Teefan nicht nach Bauchgefühl ablehnst, sondern mit der Mindestenergie von 0,093 kWh widerlegst.\n\nZwei Ergänzungen:\n- **Anzeige:** Die Achse lässt B doppelt so hoch erscheinen wie A, tatsächlich braucht B nur rund 9 % mehr. Der Hersteller will verkaufen. Das allein beweist keinen Fehler, sagt dir aber, wo du genau hinsehen musst.\n- **Testheft:** Es passt zu deiner Frage, weil genau dieser Fall gemessen wurde. Für eine andere Frage, etwa eine einzelne Tasse, gilt das nicht automatisch.\n\nJetzt ein neuer Fall, den du allein löst.\n\n### Die Sohle, die Energie zurückgibt\n\nEine Schuhsohle wird beim Auftreten zusammengedrückt und federt zurück. Einen Teil der hineingesteckten Energie gibt sie dabei wieder ab. Tarik fragt: „Welche Sohle gibt bei 20 °C beim Zurückfedern den größeren Anteil der hineingesteckten Energie zurück, K oder L?“ Er hat drei Quellen (für diese Übung erfunden):\n\n| Quelle | Inhalt |\n|---|---|\n| Bericht eines Sportlabors, mit Namen der Prüfer | „Ein Stempel drückte jede Sohle zehnmal bei 20 °C zusammen. K gab im Mittel 75 % der Energie zurück, L 70 %. Alle Einzelwerte stehen im Anhang. Bei K lagen sie zwischen 74 % und 76 %, bei L zwischen 69 % und 71 %. Bezahlt hat die Messung der Hersteller von K.“ |\n| Anzeige des Herstellers von K | „Doppelt so viel Energie zurück! Werte: Sportlabor.“ Balken für K bis 75 % und für L bis 70 %, die Achse beginnt bei 65 %. |\n| Videokommentar von „Renner“ | „K gibt mir 120 % der Energie zurück! Bei 10 J ist das eine Leistung von 12 J.“ |\n\n**a)** Nenne zu jeder Quelle, wer sie verfasst hat und welche Absicht du vermutest.\n\n**b)** Prüfe die Aussagen „doppelt so viel“ und „120 %“ mit einer Rechnung. Nimm dafür an, dass in jede Sohle gleich viel Energie gesteckt wird, nämlich 10 J. Erkläre auch, wie der Eindruck „doppelt“ entsteht. Prüfe außerdem die Fachwörter: Wo benutzt eine Quelle eines falsch, und welches gehört dorthin?\n\n**c)** Lea sagt: „Der Hersteller hat den Bericht bezahlt, also ist er wertlos.“ Omar sagt: „Bericht und Anzeige nennen dieselben Werte, also sind es zwei Belege.“ Finde in beiden Aussagen den Fehler.\n\n**d)** Wie weit darf Tarik dem Bericht für seine Frage trauen? Wie weit hilft ihm der Bericht bei der neuen Frage „Laufe ich mit K im Winter 10 km schneller?“ Begründe beide Urteile."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wer und wozu?**\n- **Bericht:** Prüfer eines Sportlabors, namentlich genannt. Absicht: Messergebnisse dokumentieren. Bezahlt hat aber der Hersteller von K, der vermutlich ein gutes Ergebnis für K möchte.\n- **Anzeige:** Hersteller von K. Absicht: K verkaufen.\n- **Kommentar:** „Renner“, ein anonymer Nutzer. Absicht vermutlich: seine Begeisterung mitteilen oder für K werben.\n\n**b) Rechnung mit 10 J**\n- K: 0,75 · 10 J = 7,5 J\n- L: 0,70 · 10 J = 7,0 J\n- Verhältnis: 7,5 / 7,0 ≈ 1,07\n\nK gibt also nur etwa 7 % mehr zurück (0,5 J), nicht doppelt so viel.\n\nDer Eindruck „doppelt“ entsteht durch die Achse, die bei 65 % beginnt. Sichtbar sind bei K 75 − 65 = 10 Prozentpunkte und bei L 70 − 65 = 5 Prozentpunkte, der Balken von K ist also doppelt so hoch.\n\n„120 %“ hieße, dass aus 10 J hineingesteckter Energie 12 J herauskommen. Das geht nicht, weil die Sohle keine eigene Energiequelle hat und wegen der Energieerhaltung nicht 2 J dazuerzeugen kann. Laut Bericht sind es 7,5 J.\n\nFalsches Fachwort: Renner schreibt „Leistung von 12 J“. Joule ist die Einheit der **Energie**. Leistung ist Energie pro Zeit und wird in Watt angegeben.\n\n**c) Fehler von Lea und Omar**\n- **Lea:** Die Bezahlung ist ein Grund, genau hinzusehen, macht die Messung aber nicht automatisch falsch. Der Bericht legt offen, wer bezahlt hat, wie gemessen wurde, und nennt alle Einzelwerte, das kann man prüfen.\n- **Omar:** Die Anzeige hat die Werte aus dem Bericht übernommen („Werte: Sportlabor“). Es ist dieselbe Messung zweimal erzählt, also nur ein Beleg.\n\n**d) Wie weit trauen?**\n- **Frage bei 20 °C:** Dem Bericht kann Tarik ziemlich weit trauen. Es wurde genau diese Größe bei 20 °C gemessen, zehnmal, und die Bereiche (74–76 % und 69–71 %) überschneiden sich nicht. K ist in dieser Messung also wirklich besser. Einschränkung: Es ist nur ein Labor, vom Hersteller von K bezahlt, und ob mehrere Exemplare jeder Sohle geprüft wurden, steht nicht da. Eine unabhängige Wiederholung wäre gut.\n- **10 km im Winter:** Dafür hilft der Bericht kaum. Im Winter ist es viel kälter als 20 °C, und das Sohlenmaterial kann sich dann anders verhalten, vielleicht wird es steifer. Außerdem wurde mit einem Stempel gedrückt und nicht gelaufen. Aus 5 Prozentpunkten mehr Rückgabe folgt keine bestimmte Laufzeit, die auch von Gewicht, Passform, Untergrund und Training abhängt. Dafür bräuchte man Laufversuche in der Kälte mit beiden Sohlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine vollständige, starke Lösung. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **Quellen:** Du hast Verfasser und Absicht sauber unterschieden und die Bezahlung als Anlass zum Prüfen gewertet, nicht als Gegenbeweis.\n- **Physik und Darstellung:** Du hast „doppelt so viel“ mit rund 7 % widerlegt, den Achsentrick erklärt, „120 %“ mit der Energieerhaltung entkräftet und Energie und Leistung richtig getrennt.\n- **Belege:** Du hast erkannt, dass eine übernommene Zahl kein zweiter Beleg ist.\n- **Reichweite:** Du hast beide Fragen getrennt beurteilt. Gut ist auch dein Hinweis, dass offen bleibt, ob mehrere Exemplare jeder Sohle geprüft wurden.\n\nAls Nächstes käme **„Quellen angeben und Zitate kennzeichnen“**. Damit geht es in derselben Einheit weiter. Ist es für dich okay, dorthin weiterzugehen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quellen angeben und Zitate kennzeichnen\n\nGerade hast du Quellen anderer geprüft. Jetzt schreibst du selbst, und andere sollen erkennen können, was von wem stammt.\n\n**Drei Stimmen im Text**\n\n| Was | Woran man es erkennt | Beispiel |\n|---|---|---|\n| wörtlich übernommen | Anführungszeichen und Quelle | „Die Raumstation umrundet die Erde in rund 93 Minuten.“ [1] |\n| sinngemäß übernommen | eigene Worte und Quelle | Die Station fliegt ungefähr 400 km hoch [1]. |\n| eigener Gedanke | z. B. „ich rechne“, ohne Quelle | Ich rechne: 1440 min / 93 min ≈ 15,5 Umläufe pro Tag. |\n\n- Lässt du im Zitat etwas weg, markierst du das mit […]. Der Sinn darf sich nicht ändern.\n- Eine Quellenangabe nennt **Verfasser, Titel, Fundort und Zeit**. Beim Buch gehören Verlag, Ort, Jahr und Seite dazu, bei einer Internetseite Adresse, Stand und Abrufdatum.\n\n### Übung: Bens Text über die Sonne\n\nBeide Quellen sind für diese Übung erfunden.\n\n**Buch:** Verfasser ist Amir Solak, der Titel heißt „Unterwegs im Sonnensystem“. Es erschien 2020 im Himmelsverlag in Beispielstadt. Auf Seite 57 steht: „Die Sonne ist im Mittel rund 150 Millionen Kilometer von der Erde entfernt. Das Licht legt in jeder Sekunde rund 300 000 Kilometer zurück. Wir sehen die Sonne also so, wie sie vor einigen Minuten war.“\n\n**Internetseite:** Die Volkssternwarte Birkental hat die Seite „Sonne in Zahlen“ am 3. Juni 2023 zuletzt geändert. Ben hat sie am 8. Oktober 2024 gelesen. Dort steht: „Der Durchmesser der Sonne beträgt rund 1,39 Millionen Kilometer.“ Für die Adresse schreibst du „[Adresse]“.\n\n**Bens Text:**\n\n> Erster Satz: „Die Sonne ist rund 150 Millionen Kilometer von der Erde entfernt.“ [1]\n>\n> Zweiter Satz: Quer durch die Sonne sind es ungefähr 1,39 Millionen Kilometer.\n>\n> Dritter Satz: Im Buch wird berechnet, dass das Licht 500 s zu uns braucht [1].\n\n**a)** Schreib für beide Quellen eine vollständige Angabe, das Buch als [1], die Internetseite als [2].\n\n**b)** In jedem der drei Sätze steckt ein Fehler beim Belegen. Finde ihn, erkläre ihn und verbessere den Satz.\n\n**c)** Ben sagt zum zweiten Satz: „Den habe ich doch ganz neu formuliert.“ Was antwortest du ihm?\n\n**d)** Schreib selbst einen kurzen Text über die Sonne mit drei Teilen: ein Zitat mit einer erlaubten Auslassung, eine sinngemäße Wiedergabe und einen eigenen Gedanken mit einer kleinen Rechnung. Man muss erkennen, welcher Teil was ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Quellenangaben**\n\n[1] Amir Solak: *Unterwegs im Sonnensystem*. Beispielstadt: Himmelsverlag, 2020, S. 57.\n\n[2] Volkssternwarte Birkental: „Sonne in Zahlen“. [Adresse], Stand: 3. Juni 2023, abgerufen am 8. Oktober 2024.\n\n**b) Fehler in Bens Sätzen**\n\n1. **Zitat verändert:** „im Mittel“ fehlt, ohne […]. Das ändert den Sinn, weil es so klingt, als wäre der Abstand immer gleich.\n   Besser: „Die Sonne ist im Mittel rund 150 Millionen Kilometer von der Erde entfernt.“ [1]\n2. **Quelle fehlt:** Die Zahl stammt von der Sternwarte.\n   Besser: Quer durch die Sonne sind es ungefähr 1,39 Millionen Kilometer [2].\n3. **Dem Buch etwas zugeschrieben, das nicht drinsteht:** Das Buch nennt keine 500 s, sondern nur „einige Minuten“. Die Rechnung ist Bens eigene.\n   Besser: Aus den Werten im Buch [1] berechne ich, dass das Licht rund 500 s zu uns braucht: 150 000 000 km / (300 000 km/s) = 500 s ≈ 8,3 min.\n\n**c)** Neu formuliert ist nur der Wortlaut, die Information mit der Zahl stammt trotzdem nicht von dir. Du brauchst keine Anführungszeichen, aber die Quelle [2].\n\n**d) Mein Text**\n\nIm Buch heißt es: „Wir sehen die Sonne […] so, wie sie vor einigen Minuten war.“ [1] Von einer Seite zur anderen misst die Sonne etwa 1,39 Millionen Kilometer [2]. Ich rechne mit dieser Zahl und dem mittleren Abstand aus [1]: 150 Millionen km / 1,39 Millionen km ≈ 108. Zwischen Erde und Sonne würden also ungefähr 108 Sonnen nebeneinander passen.\n\n(Zitat mit Auslassung: Satz 1, weggelassen ist nur „also“. Sinngemäß: Satz 2. Eigener Gedanke: ab „Ich rechne“.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **Angaben:** Beide Quellen sind vollständig, die Internetseite mit Stand und Abrufdatum.\n- **Fehlersuche:** Du hast alle drei Fehler gefunden und verbessert. Besonders gut hast du beim dritten Satz getrennt, was im Buch steht und was Bens eigene Rechnung ist.\n- **Umformulieren:** Neue Worte machen eine fremde Zahl nicht zu deiner.\n- **Eigener Text:** Zitat, Wiedergabe und eigener Gedanke sind klar erkennbar, und deine Auslassung ändert den Sinn nicht. Die rund 108 Sonnen stimmen.\n\nIn dieser Einheit sind jetzt **3 Lernkarten fällig**. Danach käme die Prüfungsaufgabe **„Strom für die Wanderung“**, die die Einheit abschließt.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du vorher noch Fragen zum Zitieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f374c22f-5d09-5e59-8a86-1bd8e7f81762"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 3 Lernkarten zur Einheit „Eine Quelle finden, prüfen und angeben“ sind gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib „weiter“. Danach geht es mit der Prüfungsaufgabe **„Strom für die Wanderung“** weiter. Falls du keine Kartenansicht siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "32b2295c-cabf-5aee-bf60-5fcf6aa3bd18",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 23,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strom für die Wanderung\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\nNuri, Kim und Emir wandern im Oktober. Angesagt ist bedeckter Himmel. Sie überlegen, ob sie das faltbare Solarpanel „Faltstrom“ kaufen. Es soll unterwegs außen am Rucksack hängen und ein leeres Handy einmal laden. Dafür muss das Panel 18 Wh liefern, Verluste sind eingerechnet. Unterwegs sind sie 6 h im Tageslicht.\n\nEnergie ist Leistung mal Zeit. Ein Panel mit der Leistung 10 W liefert in 2 h also die Energie 20 Wh.\n\nDie Personen und Firmen sind erfunden. Die Quellen wurden für diese Aufgabe geschrieben. Diese drei Quellen liegen vor:\n\n**Prüfbericht.** Prüflabor Nordhang: Faltpanels im Vergleich. Nordhang, 14. Mai 2024, S. 3. Prüferin ist Ines Falk. Den Auftrag gab eine Wanderzeitschrift, die alle Panels selbst gekauft hat. Wortlaut: „Eine Lampe beleuchtete jedes Panel senkrecht. Das Panel Faltstrom lieferte im Mittel 20 W, wenn das Licht so hell wie klare Mittagssonne war, und 10 W, wenn es halb so hell war. Das Panel Wanderlicht lieferte im Mittel 16 W bei dem hellen Licht und 8 W bei dem halb so hellen Licht. Jedes Panel wurde bei jeder Helligkeit fünfmal gemessen. Kein Messwert wich um mehr als 0,5 W vom Mittel ab.“\n\n**Anzeige.** Faltstrom GmbH: Strom für unterwegs. Internetseite des Herstellers, [Adresse], Stand 3. Juni 2024. Nuri hat sie am 9. September 2024 aufgerufen. Wortlaut: „Zweieinhalbmal so stark wie Wanderlicht! Faltstrom lädt dein Handy überall. Messwerte: Prüflabor Nordhang.“ Dazu gehört ein Balkendiagramm der Leistung. Seine senkrechte Achse beginnt bei 0 W. Der Balken für Faltstrom endet bei 20 W, der für Wanderlicht bei 8 W. Mehr steht nicht am Diagramm.\n\n**Forumsbeitrag.** Geschrieben von „Gipfelfuchs“, ohne Angaben zur Person, am 21. August 2024. Wortlaut: „War mit dem Faltstrom unterwegs, alles grau in grau. In 20 min hat das Panel 15 Wh geliefert. Kauft es!“\n\n### A\n\nBevor die drei diese Quellen hatten, fragte Nuri nur: „Was bringt Solar?“ Er suchte mit den Wörtern „Solar Leistung“. Der erste Treffer lautete: „Der Solarpark am Südhang leistet bei klarer Mittagssonne 5 000 000 W.“ Die drei wollten vor dem Kauf nur grob überschlagen, ob sich ein Faltpanel für ihre Wanderung lohnen kann.\n\nErkläre, warum der Treffer dafür nicht hilft. Formuliere eine genaue Frage, auf die eine Zahl mit Einheit antwortet. Nenne zusätzlich die Einheit, in der du die Antwort erwartest. Gib verbesserte Suchwörter an.\n\nEine spätere Suche liefert zwei weitere Funde:\n- **Buchseite, gedruckt:** „Eine Fläche von einem Quadratmeter ist zur Sonne ausgerichtet. Klare Mittagssonne bringt auf diese Fläche rund 1000 W Lichtleistung, ein bedeckter Himmel rund 100 W, je nach Wolken auch deutlich weniger oder mehr. Die elektrische Leistung eines Solarpanels sinkt ungefähr im selben Verhältnis.“\n- **Datenblatt eines Solarmoduls für Hausdächer, digital:** „Elektrische Leistung 400 W bei klarer Mittagssonne, auf 1 % genau. Masse 21 kg.“\n\nWelcher der beiden Funde passt besser zum Zweck der drei? Begründe deine Wahl.\n\n### B\n\nBeurteile die Anzeige und den Forumsbeitrag: Wie weit dürfen die drei ihnen jeweils für ihre Wanderung trauen? Sag bei beiden, wer schreibt und welche Absicht du vermutest. Prüfe den Spruch „Zweieinhalbmal so stark“ samt Diagramm und die Angabe aus dem Forum jeweils mit einer Rechnung. Erkläre, wie der Hersteller auf seinen Spruch kommt. Gib auch an, um wie viel Prozent Faltstrom nach dem Prüfbericht wirklich stärker ist als Wanderlicht.\n\nEmir meint: „Prüfbericht und Anzeige nennen beide 20 W. Das sind zwei unabhängige Belege.“ Hat er recht? Begründe.\n\n### C\n\nNuri will in der Schülerzeitung über Faltstrom schreiben. Sein Entwurf beginnt so:\n\n> Erster Satz: Kein Messwert wich um mehr als 0,5 W vom Mittel ab [1].\n>\n> Zweiter Satz: Im Prüfbericht steht: „Das Panel Faltstrom lieferte im Mittel 20 W […].“ [1]\n\nNuri meint: „Hinter jedem Satz steht die Quelle, und die Auslassung ist angezeigt. Also ist alles richtig zitiert.“ Beurteile das für jeden der beiden Sätze und begründe.\n\nSchreib dann selbst einen neuen Text aus drei bis sechs Sätzen. Er soll klären, ob der Prüfbericht den Werbesatz „Faltstrom lädt dein Handy überall.“ stützt. Dein Text enthält:\n- den Werbesatz als wörtliches Zitat,\n- mindestens einen Mittelwert aus dem Prüfbericht für Faltstrom, in eigenen Worten und so vollständig, dass sein Sinn erhalten bleibt,\n- dein eigenes Urteil mit einer Begründung.\n\nMan muss erkennen, was wörtlich übernommen, was sinngemäß übernommen und was dein eigenes Urteil ist. Gib im Text überall dort die Quelle an, wo es nötig ist. Setz unter den Text eine Liste mit vollständigen Angaben zu beiden Quellen. Für die Internetadresse schreibst du „[Adresse]“.\n\n### D\n\nKim rechnet 18 Wh / (20 W) = 0,9 h und sagt: „Der Prüfbericht ist vertrauenswürdig. Also ist das Handy auf unserer Wanderung nach 54 min geladen.“\n\nNenne einen Grund, dem Prüfbericht zu trauen. Beurteile dann, ob Kims Schluss für die Wanderung gilt, und begründe. Welche Messung müsste der Prüfbericht zusätzlich enthalten, damit er die Frage der drei beantwortet? Beschreibe auch, unter welchen Bedingungen gemessen werden müsste und wie das Panel dabei angebracht sein müsste. Welche Leistung müsste diese Messung mindestens ergeben, damit die 6 h reichen? Rechne mit gleichbleibender Leistung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f374c22f-5d09-5e59-8a86-1bd8e7f81762"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n**Warum der Treffer nicht hilft:** Er beschreibt einen ganzen Solarpark mit 5 000 000 W bei klarer Mittagssonne. Die drei wollen aber ein kleines Faltpanel unter bedecktem Himmel einschätzen. Größe und Wetter passen nicht.\n\n**Genaue Frage:** „Welche elektrische Leistung liefert ein faltbares Solarpanel, das außen am Rucksack hängt, bei bedecktem Himmel im Oktober?“ Erwartete Einheit: Watt (W).\n\n**Suchwörter:** „faltbares Solarpanel Rucksack Leistung Watt bedeckter Himmel Messung“\n\n**Welcher Fund:** Die Buchseite passt besser. Sie sagt, dass bedeckter Himmel nur rund 100 W statt 1000 W bringt, also etwa ein Zehntel, und dass die Panelleistung ungefähr im selben Verhältnis sinkt. Das reicht zum groben Überschlagen. Das Datenblatt ist zwar auf 1 % genau, gilt aber für ein 21 kg schweres Dachmodul bei klarer Mittagssonne.\n\n**B**\n\n**Anzeige:** Es schreibt die Faltstrom GmbH, also der Hersteller. Ihre Absicht ist, das Panel zu verkaufen.\n- Der Spruch: 20 W / 8 W = 2,5. So kommt der Hersteller darauf. Die 8 W von Wanderlicht sind aber der Wert bei halb so hellem Licht, die 20 W von Faltstrom der Wert bei hellem Licht.\n- Richtig verglichen: 20 W / 16 W = 1,25 und 10 W / 8 W = 1,25. Faltstrom ist also nur **25 % stärker**.\n- Die Achse beginnt bei 0 W, der Fehler liegt nicht dort. Er liegt darin, dass verschiedene Helligkeiten verglichen werden und am Diagramm keine Helligkeit steht.\n- Vertrauen: Dem Vergleich und dem „überall“ können die drei nicht trauen. Die Einzelwerte müssen sie im Prüfbericht nachsehen.\n\n**Forum:** „Gipfelfuchs“ ist anonym. Er will das Panel vermutlich empfehlen oder dafür werben.\n- 20 min = 1/3 h, also P = 15 Wh / (1/3 h) = 45 W.\n- Selbst bei klarer Mittagssonne schafft das Panel nur 20 W, das wären in 20 min etwa 6,7 Wh. Bei grauem Himmel wäre es noch viel weniger.\n- Die Angabe ist also nicht glaubwürdig, ihr sollten die drei nicht trauen.\n\n**Emir:** Er hat nicht recht. Die Anzeige hat die Werte vom Prüflabor Nordhang übernommen. Es ist dieselbe Messung zweimal genannt, also nur ein Beleg.\n\n**C**\n\n**Erster Satz:** Nicht richtig. Der Satz ist wörtlich übernommen, hat aber keine Anführungszeichen. Die [1] allein sieht nach sinngemäßer Wiedergabe aus.\nRichtig: „Kein Messwert wich um mehr als 0,5 W vom Mittel ab.“ [1]\n\n**Zweiter Satz:** Nicht richtig. Die Auslassung ist zwar angezeigt, verändert aber den Sinn. Weggefallen ist die Bedingung „wenn das Licht so hell wie klare Mittagssonne war“, sodass es klingt, als liefere das Panel immer 20 W.\nRichtig: „Das Panel Faltstrom lieferte im Mittel 20 W, wenn das Licht so hell wie klare Mittagssonne war […].“ [1]\n\n**Mein Text:**\n\n> Der Hersteller wirbt: „Faltstrom lädt dein Handy überall.“ [2] Laut Prüfbericht lieferte das Panel unter einer Lampe, die es senkrecht beleuchtete, im Mittel 20 W bei Licht so hell wie klare Mittagssonne und 10 W bei halb so hellem Licht [1]. Nach meinem Urteil stützt der Bericht den Werbesatz nicht. Meine Begründung: „Überall“ schließt auch trübes Wetter und ein schräg am Rucksack hängendes Panel ein, und beides wurde nicht gemessen.\n\n[1] Prüflabor Nordhang (Prüferin: Ines Falk): *Faltpanels im Vergleich*. Nordhang, 14. Mai 2024, S. 3.\n\n[2] Faltstrom GmbH: „Strom für unterwegs“. [Adresse], Stand: 3. Juni 2024, abgerufen am 9. September 2024.\n\n**D**\n\n**Grund für Vertrauen:** Den Auftrag gab eine Wanderzeitschrift, die die Panels selbst gekauft hat, nicht der Hersteller. Außerdem wurde fünfmal mit kleiner Abweichung (höchstens 0,5 W) gemessen.\n\n**Kims Schluss:** Er gilt für die Wanderung nicht. Die 20 W gelten nur bei Licht wie klare Mittagssonne und senkrechtem Einfall. Angesagt ist bedeckter Himmel. Nach der Buchseite bleibt davon grob ein Zehntel, also etwa 2 W. Dann bräuchte man 18 Wh / 2 W = 9 h, in 6 h kämen nur etwa 12 Wh zusammen. Das ist nur ein Überschlag, weil es je nach Wolken mehr oder weniger sein kann. Am Rucksack trifft das Licht außerdem meist schräg auf, und es gibt Schatten.\n\n**Fehlende Messung:** Die mittlere elektrische Leistung von Faltstrom\n- im Freien bei bedecktem Himmel im Oktober, über die Tageszeit verteilt und an mehreren Tagen wiederholt,\n- außen am Rucksack hängend wie auf der Wanderung, beim Gehen mit wechselnder Richtung.\n\n**Mindestleistung:** P = 18 Wh / 6 h = **3 W**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung hast du „Strom für die Wanderung“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Suche und Funde | 3 / 3 | Du hast begründet, warum der Solarpark nicht passt, eine genaue Frage mit Einheit und passenden Suchwörtern formuliert und die Buchseite nach dem Zweck gewählt, nicht nach der Genauigkeit. |\n| **B** Anzeige und Forum | 3 / 3 | Du hast den Trick hinter „zweieinhalbmal“ aufgedeckt (20 W und 8 W bei verschiedenem Licht), richtig 25 % berechnet, die Forumsangabe mit 45 W widerlegt und die übernommene Zahl nur als einen Beleg gezählt. |\n| **C** Zitieren | 3 / 3 | Du hast beide Fehler in Nuris Entwurf erkannt. In deinem Text sind Zitat, Wiedergabe und Urteil klar getrennt, und beide Quellenangaben sind vollständig. |\n| **D** Reichweite des Berichts | 3 / 3 | Du hast „vertrauenswürdig“ von „beantwortet unsere Frage“ getrennt und die fehlende Messung samt Anbringung und Mindestleistung von 3 W beschrieben. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Überschlag in D (etwa 2 W, also rund 12 Wh in 6 h) stimmt mit ihr überein, obwohl er nicht verlangt war. Sicher ist er nicht, weil Wolken verschieden dicht sind und das Licht am Rucksack wechselnd einfällt.\n\nEin Gedanke zum Weiterdenken, ohne Einfluss auf die Punkte: „Halb so hell“ ist noch lange nicht „bedeckt“. Laut Buchseite bringt bedeckter Himmel nur rund ein Zehntel des Sonnenlichts. Auch die 10 W aus dem Bericht wären für eure Wanderung also viel zu optimistisch.\n\nDamit hast du auch die Abschlussaufgabe der Einheit „Eine Quelle finden, prüfen und angeben“ geschafft. Als Nächstes käme **„Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken“**. Möchtest du dorthin weitergehen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+      "expectedStateVersion": 27,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f374c22f-5d09-5e59-8a86-1bd8e7f81762",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 22.3
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken\n\nGerade hast du Quellen geprüft, jetzt prüfst du Argumente, auch dein eigenes.\n\n**Zwei verschiedene Fragen**\n- **Schlüssig:** Stimmen die Gründe, und folgt der Schluss aus ihnen?\n- **Überzeugend:** Trifft das Argument, was anderen wichtig ist, ist es verständlich und nimmt es Einwände ernst?\n\n**Beispiel:** Eine Gemeinde will alte 80-W-Lampen am Parkweg durch 30-W-LEDs ersetzen. Ein Anwohner sagt: „Weniger Watt, also wird es dunkler, und im Dunkeln stürzt man.“ Die Sorge um Stürze erreicht viele. Der Schluss folgt aber nicht, denn Watt gibt die aufgenommene Leistung an, nicht das abgegebene Licht. Die alte Lampe gibt 4000 Lumen ab, die neue 4200 Lumen.\n\n**Eigenen Standpunkt prüfen:** Frag bei einem Einwand: Stimmt er? Gehört er zur Sache? Wie viel ändert er? Danach kannst du deinen Standpunkt ändern, einschränken oder begründet beibehalten.\n\n### Übung: Der Ventilator im Klassenzimmer\n\nIm Klassenzimmer sind es abends 27 °C. Mira sagt: „Ein Ventilator kühlt, das spürt jeder. Also lassen wir ihn die ganze Nacht laufen. Dann ist der Raum morgens kühler.“ Fenster und Türen sind nachts zu. Der Ventilator hat die Leistung 50 W und liefe 14 h. Die elektrische Energie, die er aufnimmt, erhöht am Ende die innere Energie von Luft, Wänden und Möbeln. So heißt die Energie, die in den Stoffen selbst steckt und beim Erwärmen zunimmt. Dadurch wird der geschlossene Raum etwas wärmer als ohne Ventilator. Wind kühlt Menschen, weil er warme Luft von der Haut wegträgt und Schweiß schneller verdunsten lässt.\n\n**a)** Zur Erinnerung: 1 kWh ist die Energie, die ein Gerät mit 1 kW Leistung in einer Stunde aufnimmt. Berechne, wie viel Energie der Ventilator in der Nacht an den Raum abgibt. Prüfe, ob Miras Argumentation schlüssig ist.\n\n**b)** Nenne einen Grund, warum Mira viele in der Klasse überzeugt. Schreib dann eine Antwort in zwei bis drei Sätzen, die stimmt und die Klasse erreicht.\n\n**c)** Leg dich schriftlich fest: Soll der Ventilator nachts laufen? Begründe.\n\nSchick mir a) bis c). Danach bekommst du Teil d) mit einem Einwand, an dem du deinen Standpunkt prüfst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "055136c8-3e9b-53d1-96c6-dcc6f2f1eeab",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

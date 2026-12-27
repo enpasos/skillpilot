@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 
 type Correction = { path: string; gradedSha256: string; currentSha256: string; confirmedBy: string }
 
@@ -18,4 +19,13 @@ export function acceptedExerciseSha256(exercise: { path: string; sha256: string 
   if (!matches[0]) return exercise.sha256
   assert(read(matches[0].confirmedBy).startsWith('Verdict: confirmed\n'), matches[0].confirmedBy)
   return matches[0].currentSha256
+}
+
+/** The edition the grading review was written with: the present file, or the one from which it was corrected. */
+export function correctedFromSha256(path: string, read: (path: string) => string, corrections = measurementUncertainty): string {
+  const current = createHash('sha256').update(read(path)).digest('hex')
+  const graded = (JSON.parse(read(corrections)) as { corrections: Correction[] }).corrections
+    .find(row => row.path === path && row.currentSha256 === current)?.gradedSha256 ?? current
+  assert.equal(acceptedExerciseSha256({ path, sha256: graded }, read, corrections), current, path)
+  return graded
 }

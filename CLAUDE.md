@@ -103,8 +103,10 @@ npm --prefix app run check:docs-links                    # and check:docs-indexe
 
 - After a change of goals, tasks, views, lessons or cards the derived files are written in a fixed order; it stands in
   the working plan of the subject and in [the QA lanes](docs/qa-ci/index.md). The status of the levels comes last.
-- After a changed goal or task of a school course run
-  `npx tsx scripts/renewChemistryCourseBindings.ts --subject <fach> --goal <id> --write` in `app/`.
+- After a changed goal or task of a school course renew its bindings in `app/`: Chemistry and Biology with
+  `npx tsx scripts/renewChemistryCourseBindings.ts --subject <fach> --goal <id> --write`, Mathematics with
+  `npx tsx scripts/renewMathCourseBindings.ts --goal <id> --write`. The steps of Physics stand in
+  [its working plan](docs/dev/m9-mathematik-physik.md) under "Ein Paket einbauen".
 - Chat walks against a local test backend: [docs/qa-ci/claude-plugin-e2e.md](docs/qa-ci/claude-plugin-e2e.md). Each
   working copy takes its own port (`SKILLPILOT_E2E_PORT`) and database, and stops only its own backend.
 - The coach through Claude's web interface: [docs/qa-ci/claude-coach-web-e2e.md](docs/qa-ci/claude-coach-web-e2e.md).

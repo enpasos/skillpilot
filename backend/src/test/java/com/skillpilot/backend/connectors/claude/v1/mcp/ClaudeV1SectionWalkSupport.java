@@ -111,7 +111,7 @@ abstract class ClaudeV1SectionWalkSupport {
     // The course without a Land ends three blocks of this section with a task of their own, in learning order.
     // The individual checks of the Länder are no part of it.
     static final List<String> NATIONAL_CLOSINGS = List.of("4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
-            "5601b8ca-4ca1-5ea2-884f-0db166b349d2", "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea");
+            "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea", "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d");
     static final String MOTION_CLOSING = "eb19a416-1df6-5016-b7ef-1f0b99d42c46";
     static final String TANGENT_CARD = "physics_e1_secant_tangent";
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
@@ -305,10 +305,10 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(pending.lockedCardIds()).contains(card);
         var exercise = active.at("/activeGoalContext/practiceExercise");
         if (bavaria) {
-            assertThat(exercise.required("prompt").asText()).contains("Aufzug", "−5 m/s", "−2 m/s");
+            assertThat(exercise.required("prompt").asText()).contains("Aufzug", "$-5\\,\\mathrm{m/s}$", "$-2\\,\\mathrm{m/s}$");
             assertThat(exercise.required("evidenceCriteria").toString()).contains("Zwischenwerte", "Anfangswert");
         } else {
-            assertThat(exercise.required("prompt").asText()).contains("0,40 s", "Bremsweg", "3,90 m", "Reaktionszeit");
+            assertThat(exercise.required("prompt").asText()).contains("$0{,}40\\,\\mathrm s$", "Bremsweg", "$3{,}90\\,\\mathrm m$", "Reaktionszeit");
             assertThat(exercise.required("evidenceCriteria").toString()).contains("Anhaltewegs", "Messwerte", "Reserve");
         }
         complete(active);

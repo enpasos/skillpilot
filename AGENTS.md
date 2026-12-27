@@ -38,9 +38,9 @@ digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
 
-Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 401 blocks with
+Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 403 blocks with
 lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics these 244 blocks and the
-48 extensions have M9 since 27 December 2026. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
+48 extensions have M9 since 27 December 2026. In Physics the 86 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
 grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 61 extensions of Physics follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
@@ -55,6 +55,7 @@ In Mathematics 27 single Abitur tasks of Q4 and the extensions followed the same
 basic and one for the advanced course now stand in Q4 (`papers` in `canonical-course-mathematik.json`, 80 and 100 points).
 A complete paper requires the subject's opening only and credits no goal. On 27 December 2026 another 31 tasks of the
 Mathematics extensions left, 26 practice tasks and five former closing tasks, because every extension closes with its own task now.
+In Physics the complete paper of the basic course replaced its two single proposals the same day.
 One older task of Q3 remains (`d0eb16e9`), because it also examines Bohr's postulates, which no closing task covers
 yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without
 them.
@@ -72,6 +73,11 @@ and planning a survey. These goals stand in no Land view yet and name the Lände
 A practice row with `closesTerm` comes after every block of its grade. The advanced course followed the same day as the
 third and last course of Mathematics: 174 blocks with 48 extensions, 37 folders and a paper of 100 points that needs no
 extension. All three courses stand under "Lernkarte erkunden", and CI stops a change by which one loses M8 (`courseFloors`).
+The basic course of Physics is the first course of Physics with M8 and M9 (27 December 2026): 57 blocks, four folders and a
+paper of four tasks with 30 points each, of which the learner works three. The comparison with the KMK standards of 2020
+brought seven goals on research, argument and judgement in two blocks of E2. As in Chemistry each task of a paper is an exam
+goal of its own, and it may require only goals that belong to its course. A Physics closing task names under
+`taskPreparationIds` what it needs from earlier blocks, and a replaced edition stays with its block under `withdrawnPracticeIds`.
 **Dissolved folders (27 December 2026).** Three folders of the Mathematics extensions held parts that need nothing from
 each other: "Flächen und Mittelwerte", "Messprofile und Näherungen" and "Räumliche Körper und ihre Projektionen". They
 are dissolved, and what they held stays in the course. How a stored plan reads such a folder stands under "Dissolving a

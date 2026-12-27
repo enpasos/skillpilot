@@ -7,6 +7,7 @@ import {
 } from './lib/w1GoalScopedIndex'
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
 import { physicsContainmentBeforeCircuits, physicsViewAtPathA, physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
+import type { CoursePaper } from './lib/courseBlockTasks'
 import { physicsBeforeCourse, withEarlierImageTexts, type ImageTextsByGoalId } from './lib/physicsCoursePredecessor'
 import './testPhysicsCoursePredecessor'
 import './testHePhysicsQuantumTemplate'
@@ -16,7 +17,7 @@ import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringRevie
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
 import { assertFinalPhysicsAtlasPublishedTargets, assertFinalPhysicsAtlasDraftTargets } from './lib/physicsFinalGoalBookAtlasTargets'
 import { assessmentReviewRevisions } from './lib/learningUnitContracts'
-import { acceptedExerciseSha256, accelerationCorrections } from './lib/correctedExercise'
+import { acceptedExerciseSha256, accelerationCorrections, correctedFromSha256 } from './lib/correctedExercise'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -236,6 +237,16 @@ const MOTION_PREDICTION_TARGET = 'ec183d9d-9d14-534c-a106-b788f3c8844a'
 const MOTION_LIMITS_TARGET = 'fb45c7a0-61e2-553b-aeac-5c815b1870b7'
 const MOTION_ATLAS_TARGETS = [MOTION_PREDICTION_TARGET, MOTION_LIMITS_TARGET]
 const MEAN_ACCELERATION_TARGET = '19872eeb-cfb0-5251-9a54-faaccb780fe1'
+// The seven goals on sources, reasons and advice of 27 Dec 2026, reviewed twice independently.
+const SOURCES_AND_ADVICE_GOAL_IDS = [
+  '8bb594c3-7097-5b5a-b553-88997c4cd697',
+  '5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d',
+  'd0903df8-8ab2-5ca5-9943-1e3f3e4a6da9',
+  '055136c8-3e9b-53d1-96c6-dcc6f2f1eeab',
+  'db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39',
+  '9947ad49-7fbb-57c2-ac05-827f1aead7d8',
+  '6af38300-627c-58da-bff3-880e5711eb5a',
+]
 const SEMANTIC_RECHECK_ATOMIC_GOAL_IDS = new Set([
   // National course goals of the eight blocks of 24 Dec 2026, reviewed twice independently.
   '185bba34-05b8-5159-b26a-0f7fefe36c1e',
@@ -245,6 +256,7 @@ const SEMANTIC_RECHECK_ATOMIC_GOAL_IDS = new Set([
   'e8a2f235-3702-573a-a305-d13231acc501',
   '73d52175-f28e-5046-8193-9212da8d0ce9',
   'de332859-9dbb-5f0f-87ec-f9e1dc174332',
+  ...SOURCES_AND_ADVICE_GOAL_IDS,
   MEAN_ACCELERATION_TARGET,
   ...MOTION_ATLAS_TARGETS, // E.1: reviewed prediction and limiting-line skills.
   '6ba20688-8cbf-5db1-bda8-346893798d2f', // W1: individually reviewed force balance.
@@ -714,15 +726,16 @@ const COURSE_ASSESSMENT_IDS = new Set(physicsHistory.assessments.map(row => row.
 // Each verified course addition is one new assessment. Every prior count stays fixed.
 // The eight blocks of 24 Dec 2026 add six goals of the national course (prior curricularAtomic 503, total 921).
 // The lower secondary course of 25 Dec 2026 adds one goal on air resistance and one deck.
+// The basic course of 27 Dec 2026 adds seven goals on sources, reasons and advice.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
-  curricularAtomic: 510,
+  curricularAtomic: 517,
   curricularArea: 117,
   practiceAssessment: 269 + COURSE_ASSESSMENT_IDS.size,
   programStructure: 1,
   memory: 12,
   runtimeSupport: 4,
   orientation: 16,
-  total: 929 + COURSE_ASSESSMENT_IDS.size,
+  total: 936 + COURSE_ASSESSMENT_IDS.size,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
@@ -739,6 +752,7 @@ const NATIONAL_COURSE_ONLY_GOAL_IDS = [
   'e8a2f235-3702-573a-a305-d13231acc501',
   '73d52175-f28e-5046-8193-9212da8d0ce9',
   AIR_RESISTANCE_GOAL_ID,
+  ...SOURCES_AND_ADVICE_GOAL_IDS,
 ]
 const RESISTANCE_ATLAS_TARGET = '14fc5a25-0c9b-510f-8bdc-b3ec14704d07'
 const DISCHARGE_ATLAS_TARGET = '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e'
@@ -1618,7 +1632,8 @@ for (const [i, row] of accelerationReview.additions.entries()) {
     assert(receipt.includes(`${prior.sourceArtifact.sha256}  handover.md`), goalId)
     // The handover review also covers both existing versions of the preceding exercise.
     for (const file of ['motion-acceleration.json', 'he-e1-accelerated-and-free-fall.json']) {
-      const digest = w1Digest(readFileSync(resolve(repoRoot, 'curricula/DE/Gymnasium/materials/physics', file)))
+      const digest = correctedFromSha256('curricula/DE/Gymnasium/materials/physics/' + file,
+        path => readFileSync(resolve(repoRoot, path), 'utf8'), accelerationCorrections)
       assert(receipt.includes(`${digest}  ../${file}`), file)
     }
   }
@@ -2742,7 +2757,7 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   const exerciseSpecs = [
     ['mean-acceleration', film.skillGoalId, 4], ['laws', handover.skillGoalId, 5],
     ['windows', '677a192d-8bbe-57fc-bb7a-1c1ed5fba32b', 4],
-    ['stopping', '4a2bf015-052b-4af0-aed7-324259fa1a8a', 3],
+    ['stopping', '4a2bf015-052b-4af0-aed7-324259fa1a8a', 4],
     ['throw', 'fbecbd60-5db3-51e8-94be-d66b066ffa06', 3],
   ] as const
   const accelerationExercises = registry.goalExercises.splice(-exerciseSpecs.length)
@@ -4396,12 +4411,18 @@ const physicsCourse = readJson<{
   folders: Record<string, Array<{ id: string; openingId?: string; closingTaskId?: string }>>
   openingIds: Record<string, string>; decks: Record<string, string[]>
   practice: Array<{ profiles: string[]; taskIds: string[] }>
+  papers: CoursePaper[]
 }>('scripts/config/canonical-course-physik.json')
 const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
 // A task that a new edition has replaced stays with its block as an exercise or leaves the course.
-const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, withdrawnPracticeIds, level }) =>
-  [...(taskId ? [taskId] : []), ...(practiceIds ?? []), ...(withdrawnPracticeIds ?? [])]
-    .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level })))
+// The task of a complete paper belongs to the course of its paper alone.
+const addedCourseTasks = [
+  ...physicsCourse.blocks.flatMap(({ taskId, practiceIds, withdrawnPracticeIds, level }) =>
+    [...(taskId ? [taskId] : []), ...(practiceIds ?? []), ...(withdrawnPracticeIds ?? [])].map(id => ({ taskId: id, level,
+      withdrawn: Boolean(withdrawnPracticeIds?.includes(id)), courses: ['seki', 'gk', 'lk'].filter(course => courseLevels[course].includes(level)) }))),
+  ...physicsCourse.papers.flatMap(({ course, parts }) => parts.flatMap(({ taskIds }) =>
+    taskIds.map(id => ({ taskId: id, level: course === 'seki' ? 'I' : 'G', withdrawn: false, courses: [course] as string[] })))),
+].filter(row => COURSE_ASSESSMENT_IDS.has(row.taskId))
 assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
 assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
 const livePhysicsProfiles = new Set<string>()
@@ -7074,12 +7095,11 @@ function withMotionAndCircuits(rule: BellMvRouteRule): BellMvRouteRule {
 }
 // For each Land duration the lower-stage comparison starts with three national
 // views. Count the new tasks exposed there and absent from the Land view.
-const additionalExclusions = addedCourseTasks.reduce((count, { taskId, level }) => {
-  const lands = physicsApplicabilityReport.goals.find(row => row.goalId === taskId)!.compiledApplicability.jurisdiction
-  assert(lands?.length, taskId)
+const additionalExclusions = addedCourseTasks.reduce((count, { taskId, withdrawn, courses }) => {
+  const lands = physicsApplicabilityReport.goals.find(row => row.goalId === taskId)!.compiledApplicability.jurisdiction ?? []
+  assert(lands.length || withdrawn, taskId)
   const scopes = activeDurationPolicy.decisions.filter(row => row.jurisdiction && lands.includes(row.jurisdiction))
-  const exposures = ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level))
-  return count + scopes.length * exposures.length
+  return count + scopes.length * courses.length
 }, 0)
 // "Fortschreitende ebene Transversalwellen und Momentanbilder beschreiben" is an
 // LK goal by its tag. Its block moved to the LK, so the national GK no longer
@@ -7104,11 +7124,12 @@ assert.equal(extensionExclusions, 1)
 const nationalGoalExclusions = NATIONAL_COURSE_ONLY_GOAL_IDS.reduce((count, goalId) => {
   const level = physicsCourse.blocks.find(({ goalIds }) => goalIds.includes(goalId))?.level
   assert(level, goalId)
-  // Bavaria does not apply the goal on air resistance, so its projections never contain it.
-  const authorities = lowerAuthorities.length - (goalId === AIR_RESISTANCE_GOAL_ID ? 1 : 0)
+  // Bavaria does not apply the goals on air resistance, sources and advice, so its projections never contain them.
+  const bavaria = rawGoalById.get(goalId)?.applicability?.jurisdiction?.includes('DE-BY')
+  const authorities = lowerAuthorities.length - (bavaria ? 0 : 1)
   return count + authorities * ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level)).length
 }, 0)
-assert.equal(nationalGoalExclusions, 201)
+assert.equal(nationalGoalExclusions, 425)
 assert(!rawGoalById.get(AIR_RESISTANCE_GOAL_ID)?.applicability?.jurisdiction?.includes('DE-BY'))
 // Bavaria now holds measuring mass and the magnetic poles as preparations of its lower stage.
 // Its authority therefore leaves them out of the three national views. The older task on
@@ -7157,11 +7178,15 @@ for (const path of lowerAuthorities) {
     if (lands?.includes(view.scope.jurisdiction!)) withdrawnOccurrences[targetGoalIds.has(id) ? 'held' : 'leftOut'] += 1
   }
 }
-assert.deepEqual(withdrawnOccurrences, { held: 2391, leftOut: 2310 })
+// Since 27 December 2026 three more older tasks have left the national courses and stay in the Länder: the joint outcomes
+// for four pairs of settings in both courses (2 times 17 lower stages) and the two exam proposals A "Felder und Induktion"
+// in the GK of every Land except Bavaria (2 times 16). No lower stage holds one of them.
+const withdrawnBell = 2 * 17
+assert.deepEqual(withdrawnOccurrences, { held: 2391, leftOut: 2310 + withdrawnBell + 2 * 16 })
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
-function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interference' | 'both'): BellMvRouteRule {
+function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noBell' | 'noMv' | 'interference' | 'both'): BellMvRouteRule {
   const { metrics } = withMotionAndCircuits(rule)
   const excluded = 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority'
   const selected = 'nationalSelectedGoalOccurrencesExcludedByJurisdictionStageAuthority'
@@ -7172,11 +7197,13 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   // add 16 GK exposures back to the explicit, independently authored schedule.
   const tagControl = control === 'interference' || control === 'both'
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
+  // The task on joint outcomes is itself one of the withdrawn tasks: a control that leaves it out has nothing left to withdraw there.
+  const leftOut = withdrawnOccurrences.leftOut - (control && control !== 'noMv' ? withdrawnBell : 0)
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
     [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions + nationalGoalExclusions + widenedExclusions
       + lowerCourseExclusions - 3
       - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions)
-      - withdrawnOccurrences.leftOut,
+      - leftOut,
     [selected]: metrics[selected] + 945 + widenedExclusions + 3 * (lowerAuthorities.length - 1) + lowerCourseExclusions,
     [imported]: metrics[imported] + 53 + withdrawnOccurrences.held,
     // In five Länder the lower stage swaps mathematical preparations: proportional and linear functions
@@ -7368,7 +7395,7 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   const withoutBell = excludeFromJurisdictions([ids.bell])
   const withoutMv = excludeFromJurisdictions([ids.mvUnderstanding, ids.mv])
   assert.deepEqual(measure(currentPhysics, 'CQR-104'), withPhysicsCourse(bellMvSamples.bellAndMv.cqr104))
-  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), withPhysicsCourse(bellMvSamples.baseline.cqr104))
+  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), withPhysicsCourse(bellMvSamples.baseline.cqr104, 'noBell'))
   assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutMv), withPhysicsCourse(bellMvSamples.bell.cqr104, 'noMv'))
 
   // The historical counterfactuals passed under inherited placement. With

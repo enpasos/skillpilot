@@ -39,7 +39,7 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
 
     private static final List<Stage> PATH = List.of(
             new Stage("S1.06 Camera", "d848a3f7 ce431132 971beafa 1e459a1b bf8517a9", "eb19a416", 60, 51, 6),
-            new Stage("S1.07 Ramp", "19872eeb e4b38061 677a192d", "bc2d44e7", 12, 10, 4),
+            new Stage("S1.07 Ramp", "19872eeb e4b38061 677a192d", "8613e5e5", 15, 12.5, 5),
             new Stage("S1.07 Handover", "262f807a", "627f0953", 20, 17, 5),
             new Stage("MA2.13 Rate", "ae20183e 2143e9e8", "a91ccbba", 12, 10, 4),
             new Stage("MA2.13 Derivative", "7156558c b1dcc191 b42bdfcc 7e613c02 01acfcc8", "47a31060", 12, 10, 4),
@@ -62,7 +62,7 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
             new Stage("S3.02 Resistance", "14fc5a25 66256e22", "f20874c8", 12, 10, 4),
             new Stage("S3.09 Capacitor",
                     "31a2ef52 a94cfe1c 5f289cdc c1c71daa bbee4c52 1730c01d 9f59a088 0b4f2020 6d9cfc4f",
-                    "a0f09cc1", 15, 12.5, 5),
+                    "47bd8cd3", 15, 12.5, 5),
             new Stage("Weg A Solar cell", "", FLASH, 20, 17, 5));
 
     // A named card cannot be practised or verified before its lesson. Other cards reachable

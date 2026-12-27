@@ -154,7 +154,7 @@ assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; refer
 const motionExtensions = [
   { name: 'mean_acceleration', cardId: 'physics_motion_mean_acceleration_sign', deckGoal: '327d1635-b6fe-546d-a779-3c82b57b6f62',
     origin: '19872eeb-cfb0-5251-9a54-faaccb780fe1', task: '3c5bfda6-7bce-5857-ba47-51e2f367a034',
-    nationalTask: 'bc2d44e7-f3e1-57ae-9f00-52fc50150e6a', lands: ['DE-BY'] },
+    nationalTask: '8613e5e5-a58a-50e3-be97-59e932c9ca15', lands: ['DE-BY'] },
   { name: 'prediction', cardId: 'physics_motion_prediction_check', deckGoal: 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a',
     origin: 'ec183d9d-9d14-534c-a106-b788f3c8844a', task: '13f07a51-71a4-5d5e-aa41-f50efa800590',
     nationalTask: 'c4b23663-92e2-5c2c-b33d-60a087f9a291', lands: ['DE-HB', 'DE-NI', 'DE-NW'] },

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Physik: sieben Ziele zu Quellen, Begründung und Rat</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1.5mm; }
+    /* The same stacks reach a little past the text edge when a formula ends a line. */
+    .goal-description > p:has(.katex .vlist) { padding-right: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Physik: sieben Ziele zu Quellen, Begründung und Rat</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>7 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:ee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Physik: sieben Ziele zu Quellen, Begründung und Rat, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:physics-m9-context-20261224-v1-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-bf2b45ba169bcb09769350a6" aria-label="Physik"><a href="#goal-8bb594c3-7097-5b5a-b553-88997c4cd697"><span class="toc-entry-label">Physik</span></a></h2>
+          <span class="toc-entry-meta"><span>7 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-8bb594c3-7097-5b5a-b553-88997c4cd697" data-goal-id="8bb594c3-7097-5b5a-b553-88997c4cd697" data-page-number="1" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-title"><a class="goal-self-link" href="#goal-8bb594c3-7097-5b5a-b553-88997c4cd697">Zu einer physikalischen Frage gezielt recherchieren</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>8bb594c3-7097-5b5a-b553-88997c4cd697</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:50a9ad85f389ab842e5211fdada291eff9f585c4287c1ae9430079b330e4f980" data-rendered-digest="sha256:290ac847fc815852172d7d8d4ffb84e1395b2bb24bf576578e3a0039c7693740" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/8bb594c3-7097-5b5a-b553-88997c4cd697/8bb594c3-7097-5b5a-b553-88997c4cd697.m9-20261227.png" alt="Links oben stehen der Zweck „Wie weit ist der Blitz entfernt?“ und die gesuchte Größe „Schalltempo in Luft bei 20 °C in m/s“. Darunter folgt die erste Suche mit dem Wort „Schallgeschwindigkeit“: Der Fund ist 295 m/s bei −56 °C in 11 km Höhe, er passt nicht, denn am Boden ist es wärmer. Ein Pfeil mit der Aufschrift „ergänzen: Stoff, Temperatur, Art der Quelle“ führt zur zweiten Suche „Schallgeschwindigkeit Luft 20 °C Tabelle“: Der Fund ist 343 m/s bei 20 °C in Luft, er passt, denn Stoff und Temperatur stimmen. Rechts zeigt ein Graph die Schallgeschwindigkeit in Luft über der Temperatur von etwa −70 °C bis 30 °C; die senkrechte Achse beginnt bei 280 m/s, und die Kurve steigt fast geradlinig. Auf ihr liegen beide Funde als Punkte: links unten 295 m/s bei −56 °C in 11 km Höhe, rechts oben 343 m/s bei 20 °C mit dem Hinweis „Gewitter am warmen Boden“. Neben der Kurve steht „Beide Zahlen stimmen, jede bei ihrer Temperatur.“ und „In kalter Luft ist der Schall langsamer.“, im Band unten „Prüfe jeden Fund am Zweck: Passt er nicht, suche genauer.“">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-description-heading">
+        <p class="section-heading" id="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann zu einer eigenen physikalischen Frage in gedruckten und digitalen Medien suchen, ihre Suche an den ersten Funden verbessern und begründet die Quelle auswählen, die zu ihrem Zweck passt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-requires-heading">
+          <p class="section-heading" id="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-reverse-heading">
+          <p class="section-heading" id="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d"><span>Vertrauenswürdigkeit und Relevanz einer Quelle beurteilen</span><code>5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-8bb594c3-7097-5b5a-b553-88997c4cd697-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-d2e6f87d-795b-5631-a7cc-0bfb5dc5142e" rel="noreferrer noopener"><span>Physikalische Informationen aus Quellen auswerten</span> <code>d2e6f87d-795b-5631-a7cc-0bfb5dc5142e</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 7</span>
+      <span>Buch-Digest <code>sha256:ee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679</code></span>
+      <span>Ziel-Fingerprint <code>sha256:456dac26ce33a4ad63c5bce8f0959a0a0048c41410c6509516d2c679e65bb593</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v96-book&amp;edition=curricular-atomic-v1&amp;goalId=8bb594c3-7097-5b5a-b553-88997c4cd697&amp;goalFingerprint=sha256%3A456dac26ce33a4ad63c5bce8f0959a0a0048c41410c6509516d2c679e65bb593&amp;pageFingerprint=sha256%3Aefb624d4bdcfe57468150ef16a06bdfb25e7150a811061ec95eb6183e21797ec&amp;bookDigest=sha256%3Aee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d" data-goal-id="5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d" data-page-number="2" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-title"><a class="goal-self-link" href="#goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d">Vertrauenswürdigkeit und Relevanz einer Quelle beurteilen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:7f41dd50075b371c2a3e7a214f3cf16c3a52e9137e839f41fd32f08b0f5d11fe" data-rendered-digest="sha256:33cc8c751a08f6a505c665113c585019e95d5f7daa283a552cd48c6a3729bad7" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d/5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d.m9-20261227.png" alt="Links zeigt ein Balkendiagramm die Energie in Kilowattstunden für 1 kg Wasser von 20 °C auf 100 °C, die Achse beginnt bei 0. Eine waagerechte Linie bei 0,093 kWh trägt die Aufschrift „Weniger geht nicht: 80 · 4,19 kJ ≈ 0,093 kWh“. Der Balken „Teefan im Forum“ endet bei 0,05 kWh weit unter der Linie, daneben steht „Energie fehlt: unmöglich“. Die Balken für Modell A mit 0,110 kWh und Modell B mit 0,120 kWh ragen über die Linie, ein Pfeil zeigt, dass B „rund 9 % mehr“ braucht als A. Rechts stehen dieselben zwei Werte wie in der Anzeige auf einer Achse ab 0,100 kWh: Der Balken B ist doppelt so hoch wie der Balken A, daneben steht „scheint doppelt so viel“. Unter den Diagrammen stehen drei Urteile: „Forum: unbrauchbar“, Autor und Messung unbekannt; „Testheft: gut belegt“, will beraten, maß diesen Fall; „Anzeige: Bild täuscht“, will verkaufen, Zahlen sind richtig.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-description-heading">
+        <p class="section-heading" id="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann bei verschiedenartigen Quellen zu einem physikalischen Sachverhalt prüfen, wer sie mit welcher Absicht verfasst hat und ob Aussagen und Darstellung fachlich stimmen, und daraus beurteilen, wie weit sie ihnen für ihre Frage trauen kann.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-requires-heading">
+          <p class="section-heading" id="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-8bb594c3-7097-5b5a-b553-88997c4cd697"><span>Zu einer physikalischen Frage gezielt recherchieren</span><code>8bb594c3-7097-5b5a-b553-88997c4cd697</code><span class="reference-page">S. 1</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-reverse-heading">
+          <p class="section-heading" id="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-f374c22f-5d09-5e59-8a86-1bd8e7f81762" rel="noreferrer noopener"><span>Strom für die Wanderung</span> <code>f374c22f-5d09-5e59-8a86-1bd8e7f81762</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 7</span>
+      <span>Buch-Digest <code>sha256:ee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679</code></span>
+      <span>Ziel-Fingerprint <code>sha256:b4c1fb4a81e1ebf1ec1ee0a81d6fb7ec9f768834ea1c34a57a677fd4c9d9d507</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v96-book&amp;edition=curricular-atomic-v1&amp;goalId=5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d&amp;goalFingerprint=sha256%3Ab4c1fb4a81e1ebf1ec1ee0a81d6fb7ec9f768834ea1c34a57a677fd4c9d9d507&amp;pageFingerprint=sha256%3A3b9be6cb8d52271b1e97eda07dae5ff6e1f8eb7ab7b1529a2739ffe1086703aa&amp;bookDigest=sha256%3Aee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9" data-goal-id="d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9" data-page-number="3" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-title"><a class="goal-self-link" href="#goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9">Quellen angeben und Zitate kennzeichnen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:318f993d3f8c09e8230916957ca5173cb2242eb617259de46e4f1f685df9b694" data-rendered-digest="sha256:eb9f72fc2909ef3cfae2a223415cf93ffed9bc178f656cecf08cc402f0dedd59" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9/d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9.m9-20261227.png" alt="Links ist eine Buchseite mit der Seitenzahl 34 gezeichnet. Ein blauer Pfeil führt vom Satz über die 93 Minuten zum eigenen Text in der Mitte: „Die Raumstation umrundet die Erde in rund 93 Minuten.“ [1]. Rechts steht dazu „wörtlich übernommen“, erkennbar an Anführungszeichen und [1]. Ein oranger Pfeil führt vom Satz über die 400 Kilometer zu „Die Flughöhe der Station beträgt ungefähr 400 km [1].“, rechts steht „sinngemäß übernommen“, erkennbar an eigenen Worten und [1]. Zum grünen dritten Teil führt kein Pfeil: „Ich rechne: Ein Tag hat 1440 min. Das sind 1440 : 93 ≈ 15,5 Umläufe.“ Er heißt „eigener Gedanke“ und hat keine Quelle; die blau markierte 93 ist oben belegt. Unten ist die Quellenangabe [1] zerlegt: Vorname Name (Wer?), Raumstationen einfach erklärt (Was?), Verlag, Musterstadt (Wo?), 2021 (Wann?) und S. 34 (Wo genau?).">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-description-heading">
+        <p class="section-heading" id="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in einem eigenen Text zu einem physikalischen Thema wörtlich Übernommenes, sinngemäß Übernommenes und eigene Gedanken erkennbar trennen und jede Quelle so angeben, dass andere sie wiederfinden.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-requires-heading">
+          <p class="section-heading" id="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-reverse-heading">
+          <p class="section-heading" id="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-d2e6f87d-795b-5631-a7cc-0bfb5dc5142e" rel="noreferrer noopener"><span>Physikalische Informationen aus Quellen auswerten</span> <code>d2e6f87d-795b-5631-a7cc-0bfb5dc5142e</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-f374c22f-5d09-5e59-8a86-1bd8e7f81762" rel="noreferrer noopener"><span>Strom für die Wanderung</span> <code>f374c22f-5d09-5e59-8a86-1bd8e7f81762</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 7</span>
+      <span>Buch-Digest <code>sha256:ee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679</code></span>
+      <span>Ziel-Fingerprint <code>sha256:9c8c22d9781794e5711b6fbc4b8198c319cbe0ad8a033f8a129be2a374bfe78c</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v96-book&amp;edition=curricular-atomic-v1&amp;goalId=d0903df8-8ab2-5ca5-9943-1e3f3e4a6da9&amp;goalFingerprint=sha256%3A9c8c22d9781794e5711b6fbc4b8198c319cbe0ad8a033f8a129be2a374bfe78c&amp;pageFingerprint=sha256%3A925585e40f049cbdbec2c99f4bf01853b62ea20b884836a820ed735b930ac96e&amp;bookDigest=sha256%3Aee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab" data-goal-id="055136c8-3e9b-53d1-96c6-dcc6f2f1eeab" data-page-number="4" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-title"><a class="goal-self-link" href="#goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab">Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>055136c8-3e9b-53d1-96c6-dcc6f2f1eeab</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:da2941dd8d1c7273a1d41362f23408f8b90ec554dfee0e654e2f951a7d2204e6" data-rendered-digest="sha256:7ce2373968d7370e42745d8f3c8721a0df829aae316134a86bdb265dffa69f77" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/055136c8-3e9b-53d1-96c6-dcc6f2f1eeab/055136c8-3e9b-53d1-96c6-dcc6f2f1eeab.m9-20261227.png" alt="Links steht das Argument des Anwohners: Vom Kasten „Grund: stimmt“ mit dem Satz „Weniger Watt.“ führt ein roter, durch ein Kreuz unterbrochener Pfeil mit der Aufschrift „folgt nicht“ zum Kasten „Schluss“ mit dem Satz „Also wird es dunkler.“ Darunter zeigen zwei Säulendiagramme ab null die aufgenommene Leistung (alte Lampe 80 W, neue Lampe 30 W, also 50 W weniger) und das abgegebene Licht (alte Lampe 4000 lm, neue Lampe 4200 lm, also 200 lm mehr); darunter steht „Die Wattzahl der Lampe misst nicht ihr Licht.“ Rechts beurteilt eine Tabelle drei Aussagen mit den Fragen „schlüssig?“ (Gründe stimmen, Schluss folgt daraus) und „überzeugend?“ (trifft, was anderen wichtig ist). Der Anwohner („Weniger Watt, also dunkler. Da stürzt man.“) ist nicht schlüssig, spricht aber das Thema Sicherheit an; die Physikerin („Wir sparen 200 kWh je Lampe und Jahr.“) rechnet mit 50 W · 4000 h = 200 kWh richtig, bei ihr fehlt aber die Sicherheit. Der bessere Rat erfüllt beides, mit der Rechnung 200 · 0,30 Euro = 60 Euro und den Themen Sicherheit und Geld: „Die neue Lampe gibt nicht weniger Licht ab und spart 60 Euro im Jahr. Also testen wir sie: Kommt das Licht gut auf dem Weg an?“ Unter der Tabelle steht bei „Den eigenen Rat prüfen“ die Frage „Welche Tatsache würde meinen Rat kippen?“ Unten steht: „Ein wahrer Grund reicht nicht: Der Schluss muss daraus folgen.“">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-description-heading">
+        <p class="section-heading" id="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem physikalischen Streitfall erläutern, was eine Argumentation schlüssig und was sie für andere überzeugend macht, und kann den eigenen Standpunkt an einem Gegenargument prüfen und wenn nötig ändern.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-requires-heading">
+          <p class="section-heading" id="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-reverse-heading">
+          <p class="section-heading" id="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-b378c8b3-5e83-5abf-8243-b0f345037bfc" rel="noreferrer noopener"><span>Physikalische Bewertungen begründet formulieren</span> <code>b378c8b3-5e83-5abf-8243-b0f345037bfc</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-055136c8-3e9b-53d1-96c6-dcc6f2f1eeab-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-84ea214a-db4b-5913-81b5-2688d2679a77" rel="noreferrer noopener"><span>Das Kühlregal im Dorfladen</span> <code>84ea214a-db4b-5913-81b5-2688d2679a77</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 7</span>
+      <span>Buch-Digest <code>sha256:ee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679</code></span>
+      <span>Ziel-Fingerprint <code>sha256:4a5ecd7898977ea32f3e061941640d8b58fc48d4137e5b45fffc7bd03210c547</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v96-book&amp;edition=curricular-atomic-v1&amp;goalId=055136c8-3e9b-53d1-96c6-dcc6f2f1eeab&amp;goalFingerprint=sha256%3A4a5ecd7898977ea32f3e061941640d8b58fc48d4137e5b45fffc7bd03210c547&amp;pageFingerprint=sha256%3Ae438471bbd3787efd70d8e42bbd2128776bb0f49ab8136b5230024ce0482eb99&amp;bookDigest=sha256%3Aee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39" data-goal-id="db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39" data-page-number="5" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-title"><a class="goal-self-link" href="#goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39">Handlungsoptionen entwickeln und ihre Folgen abschätzen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:93d53155ff7b87f57804536a914329c716b986aed7bd6f614e91320ee560bc97" data-rendered-digest="sha256:80a600ff3458bae7aacd90248cf47e07c913844cd2f4085907a90ca42b1dc1dd" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39/db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39.m9-20261227.png" alt="Eine Tabelle mit drei Zeilen für die Optionen „nichts ändern“, „Akku tauschen“ und „neues Handy“. Links stehen unter „Folgen hier“ zwei Kriterien: Den Schultag hält das Handy ohne Änderung nicht durch, mit neuem Akku und als neues Gerät schon; die Anschaffung kostet 0, 70 und 400 Euro. Rechts zeigen unter „Folgen weltweit“ waagerechte Balken das CO₂ in drei Jahren auf einer Achse von 0 bis 70 kg, für dieses Beispiel geschätzt und nach Farben getrennt in „Herstellung: einmalig“ und „Strom zum Laden: jährlich“. Nichts ändern: 6 kg, nur Strom, mit dem Hinweis „nichts Neues hergestellt“; Akku tauschen: 4 kg Herstellung und 6 kg Strom, zusammen 10 kg, mit dem Hinweis „gleich viel Strom wie bisher“. Neues Handy: 60 kg Herstellung und 6 kg Strom, zusammen 66 kg; ein Pfeil zeigt auf den Stromanteil mit dem Hinweis „Ganz ohne Strom wären es nur 6 kg weniger.“ Unten links steht: „Welche Option passt, hängt davon ab, welches Kriterium dir am wichtigsten ist.“">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-description-heading">
+        <p class="section-heading" id="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann zu einer Entscheidung mit physikalischem Bezug Kriterien festlegen, daraus mehrere Handlungsoptionen entwickeln und deren kurz- und langfristige, örtliche und weltweite Folgen abschätzen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-requires-heading">
+          <p class="section-heading" id="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-reverse-heading">
+          <p class="section-heading" id="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-b378c8b3-5e83-5abf-8243-b0f345037bfc" rel="noreferrer noopener"><span>Physikalische Bewertungen begründet formulieren</span> <code>b378c8b3-5e83-5abf-8243-b0f345037bfc</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-84ea214a-db4b-5913-81b5-2688d2679a77" rel="noreferrer noopener"><span>Das Kühlregal im Dorfladen</span> <code>84ea214a-db4b-5913-81b5-2688d2679a77</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 7</span>
+      <span>Buch-Digest <code>sha256:ee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679</code></span>
+      <span>Ziel-Fingerprint <code>sha256:1528deeab7b330a15d3130d614bc1ec439f82539c45b7df5e96e4082d07546c9</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v96-book&amp;edition=curricular-atomic-v1&amp;goalId=db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39&amp;goalFingerprint=sha256%3A1528deeab7b330a15d3130d614bc1ec439f82539c45b7df5e96e4082d07546c9&amp;pageFingerprint=sha256%3A8223699eefa4fa122deffb29abd62968c92121f7c6d6eb06d4c9667f4c9e496e&amp;bookDigest=sha256%3Aee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8" data-goal-id="9947ad49-7fbb-57c2-ac05-827f1aead7d8" data-page-number="6" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-title"><a class="goal-self-link" href="#goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8">Physikalische Ergebnisse für ein Publikum aufbereiten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>9947ad49-7fbb-57c2-ac05-827f1aead7d8</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:129c1ff6a8e621d8c48ff50b2e4bf76ad70a57d2d0e149c9408f98424e4fd5aa" data-rendered-digest="sha256:6fb991867e0509d3675e4876cccb0722af6aabacfcc49e8f62e0a22d49fc348e" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/9947ad49-7fbb-57c2-ac05-827f1aead7d8/9947ad49-7fbb-57c2-ac05-827f1aead7d8.m9-20261227.png" alt="Unter der Überschrift „Der Zweck bestimmt, was du zeigst“ zeigen drei Felder dieselben Messwerte für zwei Zielgruppen. Links steht die Tabelle „Alle Ergebnisse des Tests“: Stahl 400 g, nach 1, 2 und 4 Stunden 77, 73 und 67 °C; Kunststoff 100 g, 43, 24 und 10 °C; Luft draußen 5 °C, Tee am Anfang 80 °C. Gelb markiert sind für die Wandergruppe nur die beiden Massen, die beiden Temperaturen nach 4 Stunden und die Lufttemperatur; ein grüner Rahmen um die ganze Tabelle steht für die Klasse, und darunter steht die Rechnung 400 g − 100 g = 300 g. In der Mitte ist das Plakat am Treffpunkt für die Wandergruppe mit der Frage „Welche Flasche nehmen wir mit?“: oben „Nach vier Stunden ist nur der Tee in der Stahlflasche noch heiß.“, darunter eine senkrechte Temperaturskala mit den Punkten Stahl bei 67 °C und Kunststoff bei 10 °C. Unten auf dem Plakat steht „Dafür trägst du 300 g mehr. Unser Test mit zwei Flaschen, draußen bei 5 °C.“ Rechts ist für die prüfende Klasse mit der Frage „Messen wir dasselbe?“ ein Punktdiagramm „Tee kühlt ab, draußen 5 °C“ mit allen sechs Temperaturen über der Zeit, als Datei am Bildschirm mit Tabelle, Aufbau und Füllmenge. Im Band unten steht: „Erst der Zweck, dann die Auswahl, dann Darstellung und Medium.“">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-description-heading">
+        <p class="section-heading" id="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann aus physikalischen Ergebnissen die Inhalte auswählen, die ein bestimmtes Publikum für seinen Zweck braucht, dafür eine passende Darstellung und ein passendes Medium gestalten und beides begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-requires-heading">
+          <p class="section-heading" id="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-reverse-heading">
+          <p class="section-heading" id="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-6d323d54-0aee-55d0-a9e1-ef2efdea0346" rel="noreferrer noopener"><span>Physikalische Arbeitsergebnisse fachsprachlich präsentieren</span> <code>6d323d54-0aee-55d0-a9e1-ef2efdea0346</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-9947ad49-7fbb-57c2-ac05-827f1aead7d8-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-84ea214a-db4b-5913-81b5-2688d2679a77" rel="noreferrer noopener"><span>Das Kühlregal im Dorfladen</span> <code>84ea214a-db4b-5913-81b5-2688d2679a77</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 7</span>
+      <span>Buch-Digest <code>sha256:ee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ef9f9aac441506b505693a60d1489d7fe122765bf6f8e85070373b2866c65c6a</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v96-book&amp;edition=curricular-atomic-v1&amp;goalId=9947ad49-7fbb-57c2-ac05-827f1aead7d8&amp;goalFingerprint=sha256%3Aef9f9aac441506b505693a60d1489d7fe122765bf6f8e85070373b2866c65c6a&amp;pageFingerprint=sha256%3Aa9a8b4732b790ff55a440f4221e976077acfbd65d20897e7f9577fb33ac6a57a&amp;bookDigest=sha256%3Aee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-6af38300-627c-58da-bff3-880e5711eb5a" data-goal-id="6af38300-627c-58da-bff3-880e5711eb5a" data-page-number="7" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-6af38300-627c-58da-bff3-880e5711eb5a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-6af38300-627c-58da-bff3-880e5711eb5a-title"><a class="goal-self-link" href="#goal-6af38300-627c-58da-bff3-880e5711eb5a">Wirkungen physikalischen Wissens auf Alltag und Gesellschaft reflektieren</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>6af38300-627c-58da-bff3-880e5711eb5a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:f541c6670f08e14917238146dd197a5c3785dc01205b9efc29b440af2868a7d3" data-rendered-digest="sha256:93d7e4a5713d503da70a25afb2f4d2024b87ea8a54f0d002c2892935db562004" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/6af38300-627c-58da-bff3-880e5711eb5a/6af38300-627c-58da-bff3-880e5711eb5a.m9-20261227.png" alt="Das Bild heißt „Röntgenstrahlung: Dasselbe Wissen, zwei Wege“. Oben steht ein maßstäblicher Zeitstrahl von 1890 bis 1960: Vom blauen Punkt „1895: Entdeckung einer Strahlung, die durch den Körper dringt“ führen Linien zu zwei Balken. Der grüne Balken „Krankenhaus: Knochenbrüche sehen ohne Schnitt“ reicht von 1896 „bis heute“; der orange Balken „Kasten im Schuhgeschäft“ beginnt 1920 blass („erste Kästen“), wird bis 1930 allmählich kräftig und verblasst nach 1950 wieder („Rückgang“). Ein roter Pfeil führt von „1896: Berichte über verletzte Haut“ bis 1950, beschriftet mit „1950 − 1896 = 54 Jahre“; daneben steht „Kästen um 1950 noch da“. Die Tabelle darunter sagt zum Krankenhaus heute: medizinischer Grund ja, zum Beispiel Knochenbruch; Energiedosis (Einheit Gray: 1 Gy = 1 J/kg) bekannt, sie wird kontrolliert; „Nutzen kann überwiegen“. Zum Schuhgeschäft um 1950 sagt sie: kein medizinischer Grund, nur Schuhe anprobieren; Energiedosis oft nicht bekannt, denn „nur 20 s“ ist eine Zeit und „nichts gemerkt“ ist keine Messung; „Risiko ohne Not“. Im dunklen Band unten steht die Kernaussage: „Wissen allein schützt nicht: Menschen müssen danach handeln.“">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-6af38300-627c-58da-bff3-880e5711eb5a-description-heading">
+        <p class="section-heading" id="goal-6af38300-627c-58da-bff3-880e5711eb5a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem historischen oder heutigen Beispiel erläutern, wie physikalisches Wissen Alltag, Gesellschaft oder Weltbild verändert hat und welches physikalische Können man braucht, um solche Veränderungen zu beurteilen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-6af38300-627c-58da-bff3-880e5711eb5a-requires-heading">
+          <p class="section-heading" id="goal-6af38300-627c-58da-bff3-880e5711eb5a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-6af38300-627c-58da-bff3-880e5711eb5a-reverse-heading">
+          <p class="section-heading" id="goal-6af38300-627c-58da-bff3-880e5711eb5a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-6af38300-627c-58da-bff3-880e5711eb5a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6af38300-627c-58da-bff3-880e5711eb5a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-b378c8b3-5e83-5abf-8243-b0f345037bfc" rel="noreferrer noopener"><span>Physikalische Bewertungen begründet formulieren</span> <code>b378c8b3-5e83-5abf-8243-b0f345037bfc</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-6af38300-627c-58da-bff3-880e5711eb5a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6af38300-627c-58da-bff3-880e5711eb5a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-84ea214a-db4b-5913-81b5-2688d2679a77" rel="noreferrer noopener"><span>Das Kühlregal im Dorfladen</span> <code>84ea214a-db4b-5913-81b5-2688d2679a77</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 7 von 7</span>
+      <span>Buch-Digest <code>sha256:ee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679</code></span>
+      <span>Ziel-Fingerprint <code>sha256:23fac57d4941c3cbf317efdf235f674e91001a5fc2201ec4554ea77025b1a6d4</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v96-book&amp;edition=curricular-atomic-v1&amp;goalId=6af38300-627c-58da-bff3-880e5711eb5a&amp;goalFingerprint=sha256%3A23fac57d4941c3cbf317efdf235f674e91001a5fc2201ec4554ea77025b1a6d4&amp;pageFingerprint=sha256%3Ad2e268f01ac2359ec5fa28e38ef0d7da58560015abe7c23d638b1c586bd451d9&amp;bookDigest=sha256%3Aee46f0a78b5fd3da5e46b77ac3de3999db282a796056761702d1c250073e1679&amp;page=7" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

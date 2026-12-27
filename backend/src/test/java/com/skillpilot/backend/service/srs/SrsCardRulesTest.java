@@ -427,7 +427,7 @@ class SrsCardRulesTest {
             String name = "de_gymnasium_physics_flashcards_mechanics_ephase." + language + ".json";
             var cards = SrsDeck.parse(Files.readAllBytes(Path.of("../curricula/DE/Gymnasium/memory-decks", name)), MAPPER)
                     .cards(true);
-            assertThat(cards).hasSize(105);
+            assertThat(cards).hasSize(109);
             var all = cards.stream().flatMap(c -> c.understandingGoalIds().stream()).collect(java.util.stream.Collectors.toSet());
             for (String id : List.of("de-sn-gym-seki-physics", "de-st-gym-seki-physics", "de-bw-gym-seki-physics",
                     "de-bw-gym-physics-gk", "de-bw-gym-physics-lk", "merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk",
