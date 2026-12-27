@@ -109,9 +109,22 @@ const semantic=read<{ counts: { curricularAtomic: number }; decisions: { goalId:
 // and one for estimating an unknown proportion from a sample.
 const complexGoals = ['b2fab23f-4b80-5f94-97a8-4e821a1bb642', 'f198e1c7-2c58-4c41-a444-7b3b4040b07e']
 const proportionGoal = 'e712d450-9fd7-5f99-8148-4ae27f4f777e'
-for (const id of [...complexGoals, proportionGoal]) {
+// Ten goals of grades 5 to 10 follow the standards for the Mittlerer Schulabschluss (27 December 2026).
+const schoolLeavingGoals = [
+  '6bf1f69b-a98d-5bda-b7fa-e9258be3b69e',
+  '8965dbd2-ec7f-5f29-b10b-373f973c2446',
+  'f63e01b5-2719-5f4b-8755-9faaee9e1743',
+  '61220fea-42db-5ca7-93bb-24d465686d8a',
+  '568eea29-1ac7-58a3-a8b6-a6e5a15eda49',
+  '955c8fa3-0ad5-5881-adde-3d7657515a5b',
+  '4b9c210b-efd8-5b26-a9ec-57a377c313c6',
+  'e4b354d0-0479-5af0-8027-0801d2d858b4',
+  'a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c',
+  'c7f25a62-d617-543c-b392-99ca02c6e079',
+]
+for (const id of [...complexGoals, proportionGoal, ...schoolLeavingGoals]) {
   assert.equal(semantic.decisions.find(row => row.goalId === id)?.semanticKind, 'curricularAtomic')
 }
-assert.equal(semantic.counts.curricularAtomic, 812 + complexGoals.length + 1, 'Unexpected number of curricular Mathematics goals')
+assert.equal(semantic.counts.curricularAtomic, 812 + complexGoals.length + 1 + schoolLeavingGoals.length, 'Unexpected number of curricular Mathematics goals')
 for(const [,id] of expected)assert.equal(semantic.decisions.find(d=>d.goalId===id)?.semanticKind,'practiceAssessment')
 console.log('Math diagram assessment release guards passed: exact approved content/assets, essential scoring, task/solution separation and narrow Task5 correction.')

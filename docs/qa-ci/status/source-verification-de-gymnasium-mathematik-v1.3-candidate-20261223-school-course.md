@@ -80,7 +80,7 @@ Reviewer, Zeitstempel und Begründung sind für jede abgeschlossene Entscheidung
 
 ## Evidenzbindung und technische Grenze
 
-- Profil: `contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261223-school-course.profile.json` (`sha256:76471a3b4c9aefa6ccbe85c8d75b95106835f910f448b2c874ef499aa269f1f4`)
+- Profil: `contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261223-school-course.profile.json` (`sha256:b27a817fcb7f5e93a1b550694e074f18dc3e7723172300390ef2ed80d6bd2787`)
 - Source-Extraction-Dateien: 31
 - Source-Dokument-Referenzen: 55 auf 49 unterschiedliche PDF-Pfade
 - PDF-Projektions-Metadatensätze: 10

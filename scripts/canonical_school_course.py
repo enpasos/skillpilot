@@ -166,7 +166,7 @@ class Course:
             missing = {g for g in missing if self.blocks[self.owner[g]]['level'] != 'I'}
         if missing:
             raise ValueError(f'{profile}: unprepared course {sorted(missing)}')
-        practice = {}
+        practice, closing = {}, set()
         for row in self.data['practice']:
             # The final paper closes the lower secondary level, as the Abitur closes the upper one.
             if row['kind'] not in ('practice', 'review', 'paper', 'abitur') or (row['kind'] == 'paper') > (row['term'] == LOWER[-1]):
@@ -178,6 +178,8 @@ class Course:
                     if not exam or exam.get('reviewStatus', 'released' if row['kind'] == 'abitur' else None) != 'released':
                         raise ValueError(f'{profile}: inactive practice task {task}')
                 practice.setdefault((row['term'], row['kind']), []).extend(row['taskIds'])
+                if row.get('closesTerm'):
+                    closing.add((row['term'], row['kind']))
 
         entries = {}
         for bid, block in blocks.items():
@@ -306,6 +308,10 @@ class Course:
                     if kind == 'abitur' and (term == 'Q4' or (self.subject == 'physics' and ('Q4', kind) not in practice)):
                         group_id = self.subject + '-abitur'
                     group = section(group_id, title, caption, list(map(target, tasks)))
+                    if (term, kind) in closing:
+                        # This group closes the term: it follows every block that no other block follows.
+                        followed = {prior for _, prior in edges}
+                        edges = [*edges, *((group_id, n['id']) for n in nodes if n['id'] not in followed)]
                     nodes.append(group)
             return section(key, label, english, nodes, edges)
 
