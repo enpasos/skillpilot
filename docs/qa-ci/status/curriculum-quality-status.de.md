@@ -35,7 +35,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 
 | Curriculum | Reifegrad | Ziele | Atomar | Passagenextraktion | Bundesländer | QS-Scopes | Warnungen | Fehler |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Biologie (Gymnasium, DE) | M7 | 734 | 677 | 33/33 | 16/16 | 1 | 0 | 0 |
+| Biologie (Gymnasium, DE) | M7 | 735 | 678 | 33/33 | 16/16 | 1 | 0 | 0 |
 | Chemie (Gymnasium, DE) | M7 | 1069 | 968 | 31/32 | 16/16 | 1 | 0 | 0 |
 | Chinesisch (Gymnasium, DE) | M0 | 192 | 181 | 2/2 | 2/16 | 0 | 2 | 0 |
 | Deutsch (Gymnasium, DE) | M6 | 354 | 291 | 31/31 | 16/16 | 1 | 0 | 0 |
@@ -61,7 +61,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 
 | Fach | Bis Klasse 10 | Grundkurs | Leistungskurs |
 | --- | --- | --- | --- |
-| Biologie | M7 | M7 | M7 |
+| Biologie | M9 | M9 | M9 |
 | Chemie | M9 | M9 | M9 |
 | Mathematik | M9 | M9 | M7 |
 | Physik | M7 | M7 | M7 |
@@ -393,7 +393,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 
 | Curriculum | Vollständig | DE-Quellsicht-Atome | Rohatome | Quellgestützte Länder | Extrahierte Quellziele | Registrierte Quelloriginale | Voll abgedeckte Originale | Unregistrierte Quellziele | Extrahierte Quellatome | Unregistrierte Quellatome | Nicht gestützte Zuordnungen | Nicht zugeordnete Quellatome | Teilweise | Fehler | Max. quellgestützte Sichtabdeckung |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Biologie (Gymnasium, DE) | 16/16 | 450 | 677 | 16 | 7009 | 7009 | 7009 | 0 | 7009 | 0 | 0 | 0 | 0 | 0 | 317 (100%) |
+| Biologie (Gymnasium, DE) | 16/16 | 450 | 678 | 16 | 7009 | 7009 | 7009 | 0 | 7009 | 0 | 0 | 0 | 0 | 0 | 317 (100%) |
 | Chemie (Gymnasium, DE) | 16/16 | 492 | 968 | 16 | 6134 | 6134 | 6134 | 0 | 6134 | 0 | 0 | 0 | 0 | 0 | 309 (100%) |
 | Chinesisch (Gymnasium, DE) | 2/16 | 170 | 181 | 2 | 399 | 399 | 399 | 0 | 399 | 0 | 0 | 0 | 0 | 0 | 170 (100%) |
 | Deutsch (Gymnasium, DE) | 16/16 | 232 | 291 | 16 | 6222 | 6222 | 6222 | 0 | 6222 | 0 | 0 | 0 | 0 | 0 | 232 (100%) |
