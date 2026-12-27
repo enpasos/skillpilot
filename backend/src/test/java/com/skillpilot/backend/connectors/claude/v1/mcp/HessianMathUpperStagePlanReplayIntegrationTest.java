@@ -19,6 +19,9 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             com.skillpilot.backend.service.CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
     private static final String Q43_CORE = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
     private static final String Q43_MATRIX = "29a3514b-f2fa-577f-8888-f0bd6f408194";
+    /** The folder of proof and number theory in Q4.2 and its card deck. */
+    private static final String PROOF_FOLDER = "a5f07620-a895-52db-a0cc-1d05bf64c3d6";
+    private static final String PROOF_DECK = "5f002398-7091-5bdd-a6cf-dd5deed64d9c";
 
     @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
     @org.junit.jupiter.params.provider.MethodSource("historicalMathEPlanSelections")
@@ -362,6 +365,8 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             in.add("f198e1c7-2c58-4c41-a444-7b3b4040b07e");
             in.add("0908a10d-9b8c-4c09-8e8f-04e236bd2af8");
         }
+        // The deck joined the catalog on 27 December 2026 and closes Q4.2. A stored block does not gain it.
+        if (List.of("q4", "he-upper-4-q4-2", PROOF_FOLDER).contains(focus)) in.add(PROOF_DECK);
         switch (focus) {
             case "he-upper-4-q4-2" -> { out.addAll(toQ43); out.addAll(tasksToQ43); }
             case "he-upper-4-q4-3" -> {
