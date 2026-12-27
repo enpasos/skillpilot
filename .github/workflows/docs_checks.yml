@@ -93,6 +93,17 @@ jobs:
         run: npm run check:docs-indexes
       - name: Check Terminology
         run: npm run check:terminology
+      # docs/quickstart has a tracked copy in app/public. The complete check finds a stale copy only much later.
+      - name: Check public copies of the quickstart files
+        working-directory: .
+        run: |
+          python3 scripts/deploy_story.py > /dev/null
+          changes="$(git status --porcelain -- app/public)"
+          if [ -n "${changes}" ]; then
+            echo "Run python3 scripts/deploy_story.py and commit these files:" >&2
+            echo "${changes}" >&2
+            exit 1
+          fi
 
   claude-revocation-postgres:
     name: Claude Revocation PostgreSQL 15

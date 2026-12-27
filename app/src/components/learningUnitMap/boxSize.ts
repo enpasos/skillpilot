@@ -12,6 +12,8 @@ const BESIDE_TITLE = 60
 const FORMULA_STRETCH = 1.3
 /** A line that ends inside a word ends after a syllable, so up to this width of it stays empty. */
 const SYLLABLE = 24
+/** The share of a line that the rest of a broken word can fill: a compound breaks between its parts, and at least six letters move down (`hyphenate-limit-chars`). */
+const BROKEN_REST = 0.6
 
 type Measure = (text: string) => number
 
@@ -33,7 +35,7 @@ export function titleLineCount(title: string, lineWidth: number, measure: Measur
       const width = measure(word) * (formula ? FORMULA_STRETCH : 1)
       if (used && used + space + width > lineWidth) { lines++; used = 0 }
       used += (used ? space : 0) + width
-      while (used > lineWidth) { lines++; used -= lineWidth - SYLLABLE }
+      while (used > lineWidth) { lines++; used = Math.max(used - lineWidth + SYLLABLE, lineWidth * BROKEN_REST) }
     }
   }
   // Raised and lowered symbols make their lines higher; one more line has room for them.

@@ -107,6 +107,18 @@ test('every small scope retains all local edges while excluding outside prerequi
   }
 })
 
+test('boxes without any arrow stand in learning order, such as the numbered tasks of a paper', async () => {
+  const children = ['task-d', 'task-b', 'task-a', 'task-c']
+  const fixture = { entries: { paper: { ...goal('paper', 'unit'), children }, ...Object.fromEntries(children.map(id => [id, goal(id, 'assessment')])) } }
+  for (const direction of ['RIGHT', 'DOWN']) {
+    const layout = await computeLearningScopeLayout(new Elk(), fixture, 'paper', direction)
+    verifyGeometry(layout, fixture, 'paper')
+    const { x } = layout.positions[children[0]]
+    assert.ok(children.every(id => layout.positions[id].x === x), 'four boxes share one column')
+    assert.deepEqual([...children].sort((a, b) => layout.positions[a].y - layout.positions[b].y), children)
+  }
+})
+
 test('rounded paths follow the supplied ELK route instead of re-routing between card centres', () => {
   const points = [{ x: 220, y: 30 }, { x: 250, y: 30 }, { x: 250, y: 120 }, { x: 300, y: 120 }]
   assert.equal(elkRoutePath(points), 'M 220 30 L 246 30 Q 250 30 250 34 L 250 116 Q 250 120 254 120 L 300 120')

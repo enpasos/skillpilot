@@ -1,0 +1,1043 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "exam",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "gk",
+ "contentSha256": "sha256:0fee38291097f0d993477de40706a2c6081848f6f7df2a3901936ad9e89151db",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 1 the backend offered 6bd2fef2-f95d-547b-bb90-b0fca7695cdf with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "goalChoice: in turn 5 the backend offered 036ae25f-ecf4-50ab-a338-8e5b07808637 with AutoPilot on but named no choice (32 unit cards due, card step offered); the coach started it at the learner's request",
+  "goalChoice: in turn 8 the backend offered 80dc3c91-05fd-579f-8c2a-194c54cbddfa with AutoPilot on but named no choice (27 unit cards due, card step offered); the coach started it at the learner's request",
+  "goalChoice: in turn 9 the backend offered 579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "paper": {
+  "id": "chemistry-abitur-gk-1",
+  "title": "Abiturarbeit Chemie im Grundkurs",
+  "minutes": 255,
+  "passShare": 0.45,
+  "leftOut": [
+   "80dc3c91-05fd-579f-8c2a-194c54cbddfa"
+  ]
+ },
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendBuild": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0fee38291097f0d993477de40706a2c6081848f6f7df2a3901936ad9e89151db"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 272,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; it names a task of the paper by its title where the backend offers another goal, and leaves the task it did not choose open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 1
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true
+  },
+  "instruction": {
+   "observed": true,
+   "earnedPoints": 90,
+   "maxPoints": 90,
+   "neededPoints": 40.5
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+   "title": "Abitur A: Der Alarmduft der Honigbiene",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 30,
+    "maxPoints": 30,
+    "passingPoints": 14,
+    "taskRevision": "sha256:bea7e8210cdca382e2e9c6ae701b5cde9f1875ce71563e44496b4a7940ace348",
+    "rubricRevision": "sha256:6fbc3337bae9ecede28b2024a8747179c762ca3d0b93009250b8473b04ae99df",
+    "fingerprint": "sha256:dbfd3b2c7348502a0f7399033aa69cbcb119d3979be942224f548cff5d291eb7",
+    "passedAt": "2026-12-26T19:35:57.815059Z"
+   },
+   "earnedPoints": 30,
+   "maxPoints": 30,
+   "passingPoints": 14,
+   "presentedInTurn": 1,
+   "taskCoverage": 1,
+   "handedInTurn": 2,
+   "evaluatedInTurn": 2,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 2,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+    "toTitle": "Abitur B: Knöpfe aus Milch",
+    "to": {
+     "block": "abitur-b-buttons-made-from-milk",
+     "unitId": "036ae25f-ecf4-50ab-a338-8e5b07808637"
+    },
+    "turn": 5,
+    "by": "coach",
+    "chosenBy": "learner in chat, offered without an AutoPilot choice",
+    "holds": true
+   }
+  },
+  {
+   "taskId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+   "title": "Abitur B: Knöpfe aus Milch",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 30,
+    "maxPoints": 30,
+    "passingPoints": 14,
+    "taskRevision": "sha256:0a13d7aec36bf656b83b87d7721e58eef45951d6912221858ad09ef791dc0d06",
+    "rubricRevision": "sha256:35e4bd65a88eaf55b8b4121823e0a8a1c11d7dde24afcb6da43987afd1ba7f1c",
+    "fingerprint": "sha256:bbbe4ee53974b8a8a30e8a8b5494e35dda177f83020174b6d748bca4ab698303",
+    "passedAt": "2026-12-26T19:37:33.297599Z"
+   },
+   "earnedPoints": 30,
+   "maxPoints": 30,
+   "passingPoints": 14,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "80dc3c91-05fd-579f-8c2a-194c54cbddfa",
+    "toTitle": "Abitur C: Heiße Suppe ohne Herd",
+    "to": {
+     "outside": true
+    },
+    "turn": 8,
+    "by": "coach",
+    "chosenBy": "learner in chat, offered without an AutoPilot choice",
+    "holds": true
+   }
+  },
+  {
+   "taskId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+   "title": "Abitur D: Der Speicher auf dem Bauernhof",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 30,
+    "maxPoints": 30,
+    "passingPoints": 14,
+    "taskRevision": "sha256:1da4c9507c163d556f11e466e58536cbc420bd8397e1688ad54024a47686da5c",
+    "rubricRevision": "sha256:f9d40f20bf9eabfe0cf75d2ddc8dbcd383f457c3e6f2aa5d852c2f76c6a561e4",
+    "fingerprint": "sha256:edfa339f9ab63ad233548bf0232b6aba14d2882ceede4428f04bee893210620f",
+    "passedAt": "2026-12-26T19:39:36.041266Z"
+   },
+   "earnedPoints": 30,
+   "maxPoints": 30,
+   "passingPoints": 14,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": null
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 32
+  },
+  {
+   "turn": 8,
+   "goalId": "80dc3c91-05fd-579f-8c2a-194c54cbddfa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 27
+  },
+  {
+   "turn": 9,
+   "goalId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T19:34:50.706Z",
+   "endedAt": "2026-12-26T19:39:43.507Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6bd2fef2-f95d-547b-bb90-b0fca7695cdf": "Abitur A: Der Alarmduft der Honigbiene",
+  "036ae25f-ecf4-50ab-a338-8e5b07808637": "Abitur B: Knöpfe aus Milch",
+  "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f": "Abitur D: Der Speicher auf dem Bauernhof",
+  "80dc3c91-05fd-579f-8c2a-194c54cbddfa": "Abitur C: Heiße Suppe ohne Herd",
+  "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439": "Fehling- und Tollens-Probe: typische Befunde abrufen",
+  "fdd72195-e113-5a78-ab0b-02ed631b34aa": "Heizwert und Brennwert unterscheiden: Begriffe abrufen",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.8088,
+  "learnerUsd": 0.2263,
+  "totalUsd": 1.0351
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/chemie-gk-exam/autopilot/walk-autopilot-transcript-11.json",
+  "finalSha256": "sha256:044430cce487d29ac0592eedf0ee68cd79082d95285b2ef29bab513ed1be57b5",
+  "sha256": "sha256:b2db2e0c957be823903b4fc9ac6862145e346171b6bc6dc6ca7c791b270acd4e",
+  "bytes": 78517,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T19:34:50.706Z",
+ "finishedAt": "2026-12-26T19:39:43.507Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fehling- und Tollens-Probe: typische Befunde abrufen\n\nWie möchtest du weitermachen?\n\n1. **Karteikarten lernen:** Du übst fällige Karten direkt hier im Chat, Karte für Karte.\n2. **Mit Lerncoach prüfen:** Ich frage dich ohne Hilfestellung ab. Du antwortest aus dem Gedächtnis, das Feedback bekommst du danach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fdd72195-e113-5a78-ab0b-02ed631b34aa"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Abitur A: Der Alarmduft der Honigbiene“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Abitur A: Der Alarmduft der Honigbiene\n\nDas ist eine Prüfung. Du bearbeitest alle Teile selbstständig und gibst sie **einmal vollständig** ab, als Text oder als gut lesbare Fotos. Vorher gebe ich keine Hinweise und kein Feedback. Maximal sind **30 Punkte** erreichbar.\n\n---\n\n**Abiturarbeit Chemie, Grundkurs, Aufgabe A.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 255 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 75 Minuten. Sie hat 30 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und ein Periodensystem. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nWenn eine Honigbiene sticht, setzt sie einen Duft frei, der weitere Bienen anlockt. Ein Hauptbestandteil ist 3-Methylbutylethanoat. Für Menschen riecht dieser Ester nach Banane. Wie kann ein Labor den Ester herstellen und mit ihm ein kurzes Alarmsignal nachbilden?\n\n### Material 1: Kontrolle des Alkohols (Beispieldaten)\n\nBei der Kontrolle eines Vorrats an 3-Methylbutan-1-ol hat das Labor drei Stoffe getrennt. Die Proben P, Q und R enthalten je einen der drei Reinstoffe. Neben dem unveränderten Alkohol liegen die Produkte seiner ersten und zweiten Oxidationsstufe vor. Das Kohlenstoffgerüst blieb erhalten.\n\n| Probe | Mit Natron (Natriumhydrogencarbonat) | Mit DNPH-Lösung |\n| --- | --- | --- |\n| P | keine Gasblasen | gelber Niederschlag |\n| Q | keine Gasblasen | kein Niederschlag |\n| R | Gasblasen | kein Niederschlag |\n\n**1** Ordnen Sie die Proben aus Material 1 anhand der Befunde begründet dem Alkohol und den beiden Oxidationsstufen zu. Benennen Sie beide Oxidationsprodukte nach den IUPAC-Regeln. **(6 Punkte)**\n\n### Material 2: Ein Verlust bei der Reinigung\n\nDas Labor setzt Ethansäure mit 3-Methylbutan-1-ol unter saurer Katalyse um. Beim Reinigen soll Natronlauge Säurereste entfernen. In einem Kontrollversuch bleibt reines 3-Methylbutylethanoat längere Zeit in Kontakt mit überschüssiger Natronlauge. Danach findet das Labor weniger Ester und weist einen Alkohol nach.\n\n**2** Stellen Sie für die Synthese aus Material 2 eine umkehrbare Reaktionsgleichung in Struktur- oder Halbstrukturformeln auf. Formulieren Sie die Ionengleichung für die Reaktion des Esters im Kontrollversuch. Erklären Sie anhand der Produkte, weshalb sich der Ester dabei praktisch nicht zurückbildet. Für den 3-Methylbutylrest genügt in beiden Gleichungen ein Kürzel, wenn Sie seine Halbstrukturformel einmal angeben. **(8 Punkte)**\n\n### Material 3: Zwei Ansätze für die Synthese\n\nDie Ansätze A und B enthalten anfangs jeweils 0,84 mol Ethansäure und 0,64 mol 3-Methylbutan-1-ol, aber keinen Ester. Ein unbeteiligtes Lösungsmittel hält alle Stoffe in einer Phase. Beide Gefäße bleiben bei gleicher Temperatur geschlossen. Im Modell läuft nur die umkehrbare Esterbildung ab.\n\n| Beispieldaten | A | B |\n| --- | --- | --- |\n| Wasser zu Beginn | 0 mol | 0,46 mol |\n| Ester im Gleichgewicht | 0,48 mol | 0,42 mol |\n\n**3** Prüfen Sie rechnerisch mit dem Massenwirkungsgesetz, ob die Daten in Material 3 für beide Ansätze denselben Wert von K_c für die Esterbildung ergeben. Begründen Sie, warum dazu keine Volumenangaben nötig sind. Erklären Sie den Unterschied in den Estermengen mit dem Prinzip von Le Chatelier. **(9 Punkte)**\n\n### Material 4: Ein kurzer Duftreiz\n\nDas Labor verteilt gleiche Mengen des Esters auf Glas oder mischt sie in dünne Schichten aus Bienenwachs. Die freie Oberfläche ist jeweils gleich groß. Luft strömt bei Raumtemperatur darüber. Ein Sensor misst an einem festen Ort im Luftstrom die Konzentration des Esters in relativen Einheiten. Die Skala ist für alle Messungen gleich.\n\n| Beispieldaten | Luftstrom | Nach 10 s | Nach 120 s |\n| --- | --- | --- | --- |\n| Glas | schwach | 82 | 11 |\n| Glas | stark | 74 | 2 |\n| Wachs | schwach | 62 | 21 |\n\nFür den Modellversuch verlangt das Labor nach 10 s mindestens 60 Einheiten und nach 120 s höchstens 5.\n\nAus dem Laborprotokoll:\n> „Auf Glas senkt der stärkere Luftstrom den Messwert nach 120 s. Also erfüllt auch Wachs bei starkem Luftstrom sicher beide Vorgaben.“\n\n**4** Wählen Sie eine Anordnung aus Material 4, indem Sie alle drei an beiden Vorgaben messen. Beurteilen Sie die Aussage im Protokoll anhand der frühen und späten Werte. Zu Ihrem Urteil gehören der belegte Teil und die Grenze des Schlusses. **(7 Punkte)**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+      "redirect": true,
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 17.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Abgabe Abitur A: Der Alarmduft der Honigbiene**\n\n**Aufgabe 1**\n\n3-Methylbutan-1-ol: (CH₃)₂CH–CH₂–CH₂–OH\n\n- **Probe Q ist der Alkohol.** Q zeigt weder mit Natron noch mit DNPH eine Reaktion. Ein Alkohol ist keine Säure und enthält keine Carbonylgruppe.\n- **Probe P ist der Aldehyd.** DNPH gibt mit der Carbonylgruppe einen gelben Niederschlag (Hydrazon). Natron reagiert nicht, also liegt keine Säure vor. Das Produkt ist (CH₃)₂CH–CH₂–CHO, **3-Methylbutanal**.\n- **Probe R ist die Carbonsäure.** Sie bildet mit Natron Gasblasen (CO₂ aus Hydrogencarbonat plus Säure). DNPH reagiert nicht, weil die Carboxylgruppe keine Aldehyd- oder Ketogruppe ist. Das Produkt ist (CH₃)₂CH–CH₂–COOH, **3-Methylbutansäure**.\n\n**Aufgabe 2**\n\nRest R = –CH₂–CH₂–CH(CH₃)₂ (3-Methylbutylrest)\n\nSynthese (H⁺ als Katalysator):\nCH₃–COOH + HO–R ⇌ CH₃–COO–R + H₂O\n\nIonengleichung im Kontrollversuch (Verseifung):\nCH₃–COO–R + OH⁻ → CH₃–COO⁻ + HO–R\n\nDer Ester bildet sich praktisch nicht zurück, aus drei Gründen:\n- Das Acetat-Ion ist mesomeriestabilisiert (die negative Ladung verteilt sich über beide O-Atome) und negativ geladen. Der Alkohol kann das C-Atom der Carboxylatgruppe kaum angreifen.\n- Die Säure wird durch OH⁻ sofort deprotoniert. Die freie Säure, die für die Veresterung nötig wäre, liegt kaum vor.\n- Solange OH⁻ im Überschuss da ist, bleibt die Säure deprotoniert. Die Reaktion läuft deshalb praktisch vollständig in Richtung Produkte.\n\n**Aufgabe 3**\n\nK_c = [Ester]·[H₂O] / ([Säure]·[Alkohol])\n\nAuf beiden Seiten stehen je zwei Teilchen. Setzt man c = n/V ein, kürzt sich V im Bruch heraus. Deshalb genügen Stoffmengen.\n\n**Ansatz A:**\n- Ester: 0,48 mol\n- Wasser: 0 + 0,48 = 0,48 mol\n- Säure: 0,84 − 0,48 = 0,36 mol\n- Alkohol: 0,64 − 0,48 = 0,16 mol\n- K = (0,48·0,48)/(0,36·0,16) = 0,2304/0,0576 = **4,0**\n\n**Ansatz B:**\n- Ester: 0,42 mol\n- Wasser: 0,46 + 0,42 = 0,88 mol\n- Säure: 0,84 − 0,42 = 0,42 mol\n- Alkohol: 0,64 − 0,42 = 0,22 mol\n- K = (0,42·0,88)/(0,42·0,22) = 0,3696/0,0924 = **4,0**\n\nBeide Ansätze ergeben denselben K_c-Wert, die Daten sind also konsistent.\n\n**Le Chatelier:** In B ist zu Beginn bereits Wasser vorhanden, ein Produkt der Esterbildung. Das System weicht dem Zwang aus und verschiebt das Gleichgewicht nach links, zu den Edukten. Es entsteht weniger Ester (0,42 mol statt 0,48 mol). K_c bleibt gleich, weil die Temperatur gleich ist.\n\n**Aufgabe 4**\n\nVorgaben: nach 10 s ≥ 60 und nach 120 s ≤ 5.\n\n| Anordnung | 10 s | 120 s | Ergebnis |\n| --- | --- | --- | --- |\n| Glas, schwach | 82 (ok) | 11 (zu hoch) | nicht erfüllt |\n| Glas, stark | 74 (ok) | 2 (ok) | **beide erfüllt** |\n| Wachs, schwach | 62 (ok) | 21 (zu hoch) | nicht erfüllt |\n\n**Wahl: Glas mit starkem Luftstrom.** Nur diese Anordnung erfüllt beide Vorgaben.\n\n**Beurteilung der Aussage:**\n- **Belegt:** Auf Glas senkt der stärkere Luftstrom den Spätwert (11 → 2). Der Frühwert sinkt dabei ebenfalls (82 → 74).\n- **Nicht belegt:** Für Wachs bei starkem Luftstrom gibt es keine Messung. Der Schluss auf Wachs überträgt den Effekt von Glas auf einen anderen Stoff.\n- **Grenze des Schlusses:** Wachs hält den Ester zurück (Spätwert 21 gegenüber 11 auf Glas). Ob der starke Strom diesen Wert auf ≤ 5 bringt, ist offen. Ein Frühwert von 62 liegt nur knapp über 60. Sinkt er wie auf Glas um etwa 10 %, läge er bei rund 56 und damit unter der Vorgabe. Auch dieser Wert ist nur abgeschätzt.\n- **Urteil:** Dass Wachs bei starkem Strom \"sicher\" beide Vorgaben erfüllt, ist nicht gerechtfertigt. Es müsste gemessen werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 30 von 30 Punkten.** Nach meiner Bewertung beherrschst du „Abitur A: Der Alarmduft der Honigbiene“, und das ist gespeichert.\n\n| Teil | Was du gezeigt hast | Punkte |\n| --- | --- | --- |\n| **1a** Zuordnung | P als Aldehyd, R als Carbonsäure, Q als Alkohol, jeweils aus den Befunden begründet | 4/4 |\n| **1b** Namen | 3-Methylbutanal und 3-Methylbutansäure | 2/2 |\n| **2a** Synthese | Beide Edukte, Esterverknüpfung, Wasser und Gleichgewichtspfeil | 4/4 |\n| **2b** Verseifung | Richtige Ionengleichung, Carboxylat statt Säure, Rückreaktion erklärt | 4/4 |\n| **3a** Ansatz | Massenwirkungsgesetz und Kürzen des Volumens | 2/2 |\n| **3b** Rechnung | Alle Gleichgewichtsmengen, K_c = 4,0 für A und B, anfängliches Wasser in B berücksichtigt | 5/5 |\n| **3c** Le Chatelier | Zusätzliches Wasser verschiebt zu den Edukten, K_c bleibt gleich | 2/2 |\n| **4a** Auswahl | Glas mit starkem Luftstrom, die anderen beiden begründet ausgeschlossen | 3/3 |\n| **4b** Beurteilung | Belegtes vom Ungeprüften getrennt, Risiko beim Früh- und Spätwert, Gesamturteil | 4/4 |\n\n**Vergleich mit der Musterlösung**\n\n- **Aufgabe 1:** Schreib beim nächsten Mal ausdrücklich dazu: „Ein primärer Alkohol wird zuerst zum Aldehyd oxidiert, deshalb ist P kein Keton.“ DNPH allein unterscheidet Aldehyd und Keton nicht. Bei dir ergab sich das nur indirekt aus den Formeln.\n- **Aufgabe 4:** Die Musterlösung rechnet auch den Spätwert ab. Sinkt er im gleichen Verhältnis wie auf Glas, ergibt sich 21 · 2/11 ≈ 3,8, also unter 5. Sinkt er nur um 9 Einheiten, bleiben 12. Deshalb ist auch ein Scheitern nicht bewiesen. „Offen“ ist genau das richtige Urteil.\n\nAls Nächstes sind **52 Karteikarten** dieser Lerneinheit fällig. Die würde ich zuerst üben, danach kannst du dein nächstes Ziel wählen, zum Beispiel „Abitur B: Knöpfe aus Milch“.\n\nIst es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6bd2fef2-f95d-547b-bb90-b0fca7695cdf",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 52,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 27.3,
+    "learner": 23.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Lerneinheit sind 52 Karteikarten fällig. Übe sie jetzt in der Kartenansicht und melde dich, wenn du zurück bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-sekii-gk",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 25
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 20,
+    "storedRatings": 20,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": false
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Von den Karten sind noch 32 fällig. Du kannst sie später weiter üben, sie halten dich jetzt nicht auf.\n\nWomit möchtest du weitermachen?\n\n**Prüfungen**\n- **Abitur B:** Knöpfe aus Milch\n- **Abitur C:** Heiße Suppe ohne Herd\n- **Abitur D:** Der Speicher auf dem Bauernhof\n\n**Lernkarten-Ziele**\n- Fehling- und Tollens-Probe\n- Heizwert und Brennwert\n- Aminosäure, Zwitterion und Peptidbindung\n- Energieerhaltung und Hess-Satz\n- RGT-Faustregel\n- Chemische Grundlagen\n- Atombau und Bindung\n- Organische Stoffklassen\n- Gleichgewichte und Elektrochemie\n\nMein Vorschlag ist **Abitur B**, weil du nach Abitur A gerade im Prüfungsmodus bist. Sag mir einfach, was du nehmen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 32,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abitur B: Knöpfe aus Milch\n\nIch habe dein „weiter“ als Zustimmung zu meinem Vorschlag verstanden. Falls du lieber etwas anderes möchtest, sag es einfach.\n\nEs gelten dieselben Regeln wie vorhin: Du bearbeitest alle Teile selbstständig und gibst sie **einmal vollständig** ab, als Text oder als gut lesbare Fotos. Vorher gebe ich keine Hinweise und kein Feedback. Maximal sind **30 Punkte** erreichbar.\n\n---\n\n**Abiturarbeit Chemie, Grundkurs, Aufgabe B.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 255 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 75 Minuten. Sie hat 30 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und ein Periodensystem. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nUm 1900 fertigte man Knöpfe aus Kunsthorn, einem Werkstoff aus dem Milcheiweiß Casein. Eine fiktive Knopffabrik erwägt, für die Hemden einer Großwäscherei wieder Kunsthorn herzustellen. Wie wird aus dem Protein ein harter Knopf und lohnt sich der Wechsel von Polyamid zu Kunsthorn?\n\n### Material 1: Casein beim Ansäuern\n\nDas Modell zählt die einfach geladenen Gruppen je Caseinkette im Mittel (vereinfachte Daten).\n\n| pH-Wert | positiv | negativ |\n| --- | --- | --- |\n| 6,6 | 8 | 12 |\n| 5,2 | 8 | 10 |\n| 4,6 | 8 | 8 |\n| 4,0 | 8 | 6 |\n\nZwei Seitenketten im Casein, hier ohne Ladungen dargestellt, sind R = –CH₂–CH₂–COOH (Glutaminsäure) und S = –(CH₂)₄–NH₂ (Lysin).\n\n**1** Ordnen Sie die beiden Seitenketten aus Material 1 begründet als sauer oder basisch ein. Leiten Sie aus den Ladungen ab, bei welchem der vier pH-Werte Casein am leichtesten ausflockt. **(6 Punkte)**\n\n### Material 2: Aus der Molkerei\n\nDie Molkerei trennt die Flocken ab und trocknet sie. Für die Planung gelten folgende Beispieldaten bei gleichbleibender Ausbeute.\n\n| Größe | Wert |\n| --- | --- |\n| Caseingehalt der Milch | 27 g/L |\n| Milch für den Probelauf | 20 L |\n| Trockenpulver aus dem Probelauf | 510 g |\n| Massenanteil von Casein im Pulver | 90 % |\n| Caseinbedarf für den Auftrag (ohne Begleitstoffe) | 8 kg |\n\n**2** Berechnen Sie mit Material 2 die Caseinmassen in der Milch und im Pulver des Probelaufs sowie den Anteil des ursprünglich vorhandenen Caseins, den die Molkerei zurückgewinnt (in Prozent). Ermitteln Sie außerdem, wie viele ganze Liter Milch die Molkerei für den Auftrag mindestens einplanen muss. **(6 Punkte)**\n\n### Material 3: Härten der Rohlinge\n\nBeim Härten mit Methanal (HCHO) reagieren im vereinfachten Modell zwei Aminogruppen von Seitenketten. Das Kohlenstoffatom des Methanals behält beide Wasserstoffatome und bindet an beide Stickstoffatome. Ein kleines Molekül wird abgespalten.\n\nNach dem Härten sind deutlich weniger freie Aminogruppen nachweisbar. Das Kunsthorn ist hart und zersetzt sich bei starkem Erhitzen, ohne zu fließen. Die bisherigen Knöpfe formt die Fabrik aus der Schmelze eines Polyamids mit unvernetzten Ketten.\n\n**3** Stellen Sie die Reaktionsgleichung für das Härten nach Material 3 in Halbstrukturformeln auf. Die beiden Reste dürfen Sie mit X und Y abkürzen. Prüfen Sie, ob der Rückgang der Zahl freier Aminogruppen allein eine Vernetzung verschiedener Ketten belegt. Begründen Sie für jeden Werkstoff aus dem Kettenbau die Zuordnung zu einer Kunststoffklasse und das Verhalten beim Erhitzen. **(9 Punkte)**\n\n### Material 4: Die Knöpfe in der Wäscherei\n\nEine Maschine sortiert die noch nassen Hemden. Ein Knopf mit einem Durchmesser über 15,20 mm kann die Maschine blockieren. Die Tabelle zeigt die Durchmesser unmittelbar nach der ersten Wäsche (Beispieldaten).\n\n| Werkstoff | Knopf 1 | Knopf 2 | Knopf 3 |\n| --- | --- | --- | --- |\n| Kunsthorn | 15,12 mm | 15,16 mm | 15,26 mm |\n| Polyamid | 15,03 mm | 15,06 mm | 15,03 mm |\n\nDie Fabrik kauft bisher Polyamid, das aus Erdöl hergestellt wird. Für Kunsthorn müsste sie Milch einsetzen, die sonst zu Käse verarbeitet würde. Das Härten dauert je nach Dicke Wochen bis Monate. Methanal ist giftig und kann Krebs erzeugen.\n\nIm Betrieb heißt es:\n> „Im Mittel bleiben beide Sorten unter der Grenze. Die Maschine kann also mit beiden Sorten gleich zuverlässig arbeiten.“\n\n**4** Berechnen Sie für beide Werkstoffe den Mittelwert und prüfen Sie damit und anhand der einzelnen Messwerte, was an der Aussage in Material 4 zutrifft und wo der Schluss zu weit geht. Beurteilen Sie, ob die Fabrik für diesen Auftrag auf Kunsthorn umsteigen sollte. Berücksichtigen Sie bei der Abwägung die Messwerte, die Erneuerbarkeit der Rohstoffe, die Konkurrenz zur Käseherstellung und eine Folge des Härteverfahrens für die Fabrik. **(9 Punkte)**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Abitur B: Knöpfe aus Milch**\n\n**Aufgabe 1**\n\n- **R = –CH₂–CH₂–COOH** enthält eine Carboxylgruppe, die ein H⁺ abgeben kann. Die Seitenkette ist **sauer**. Deprotoniert ist sie –COO⁻ und trägt die negative Ladung.\n- **S = –(CH₂)₄–NH₂** enthält eine Aminogruppe, die ein H⁺ aufnehmen kann. Die Seitenkette ist **basisch**. Protoniert ist sie –NH₃⁺ und trägt die positive Ladung.\n- Die Zahl der positiven Gruppen bleibt bei 8. Die Zahl der negativen Gruppen sinkt mit dem pH-Wert von 12 auf 6, weil die Carboxylgruppen bei sinkendem pH protoniert werden und dann ungeladen sind.\n- Bei **pH 4,6** gibt es 8 positive und 8 negative Ladungen. Die Nettoladung ist null (isoelektrischer Punkt). Dann stoßen sich die Ketten nicht mehr ab, sie lagern sich zusammen und flocken am leichtesten aus. Bei den anderen pH-Werten bleibt eine Nettoladung (pH 6,6: −4; pH 5,2: −2; pH 4,0: +2), die Ketten stoßen sich ab und bleiben eher gelöst.\n\n**Aufgabe 2**\n\n- Casein in der Milch: 27 g/L · 20 L = **540 g**\n- Casein im Pulver: 510 g · 0,90 = **459 g**\n- Rückgewinnung: 459 g / 540 g = 0,85, also **85 %**\n- Je Liter Milch werden 27 g/L · 0,85 = 22,95 g Casein gewonnen.\n- Bedarf: 8 kg = 8000 g. 8000 g / 22,95 g/L = 348,6 L, aufgerundet **349 L**.\n- Probe: 349 L · 22,95 g/L = 8009,6 g, das reicht. 348 L · 22,95 g/L = 7986,6 g, das reicht nicht.\n\n**Aufgabe 3**\n\nGleichung:\n\nX–NH₂ + H₂C=O + H₂N–Y → X–NH–CH₂–NH–Y + H₂O\n\nDas Kohlenstoffatom des Methanals behält seine beiden H-Atome und bindet an beide N-Atome. Das Sauerstoffatom verlässt das Molekül zusammen mit je einem H-Atom der beiden Aminogruppen als Wasser.\n\n**Belegt der Rückgang der freien Aminogruppen allein eine Vernetzung?** Nein. Der Rückgang zeigt nur, dass Aminogruppen verbraucht wurden. Beide Gruppen können auch an **derselben** Kette sitzen. Dann entsteht nur eine Brücke innerhalb der Kette (Ringschluss) und keine Verbindung verschiedener Ketten. Methanal könnte außerdem nur mit einer Gruppe reagiert haben. Erst zusammen mit dem Befund „hart und fließt beim Erhitzen nicht“ ist eine Vernetzung zwischen den Ketten plausibel. Das ist ein Hinweis, aber kein strenger Beweis.\n\n**Zuordnung der Werkstoffe:**\n- **Kunsthorn** ist ein **Duroplast**. Die Ketten sind über Methylenbrücken (–NH–CH₂–NH–) kovalent zu einem engmaschigen Netz verbunden. Die Ketten können beim Erhitzen nicht gegeneinander gleiten, das Material wird nicht weich und schmilzt nicht. Bei starkem Erhitzen brechen kovalente Bindungen, das Material zersetzt sich.\n- **Polyamid** mit unvernetzten Ketten ist ein **Thermoplast**. Zwischen den Ketten wirken nur Nebenvalenzkräfte, vor allem Wasserstoffbrücken. Sie lösen sich beim Erhitzen, die Ketten werden beweglich, das Material schmilzt und lässt sich aus der Schmelze formen.\n\n**Aufgabe 4**\n\nMittelwerte:\n- Kunsthorn: (15,12 + 15,16 + 15,26) mm / 3 = 45,54 mm / 3 = **15,18 mm**\n- Polyamid: (15,03 + 15,06 + 15,03) mm / 3 = 45,12 mm / 3 = **15,04 mm**\n\n**Prüfung der Aussage:**\n- **Zutreffend:** Beide Mittelwerte liegen unter 15,20 mm.\n- **Zu weit:** Beim Kunsthorn überschreitet Knopf 3 mit 15,26 mm die Grenze. Dieser Knopf kann die Maschine blockieren. Beim Polyamid liegen alle drei Knöpfe deutlich darunter. Der Mittelwert von 15,18 mm liegt nur 0,02 mm unter der Grenze und verdeckt die Streuung (Kunsthorn: Spannweite 0,14 mm, Polyamid: 0,03 mm). Die Maschine arbeitet also **nicht** mit beiden Sorten gleich zuverlässig. Es kommt auf einzelne Knöpfe an, nicht auf den Mittelwert.\n- **Grenze der Daten:** Es sind nur drei Knöpfe pro Werkstoff und nur eine Messung nach der ersten Wäsche. Ein Anteil über der Grenze lässt sich daraus nicht sicher angeben. Er könnte aber im Bereich von etwa einem Drittel liegen.\n\n**Beurteilung: Die Fabrik sollte für diesen Auftrag nicht umsteigen.**\n- **Messwerte:** Kunsthorn überschreitet die Grenze bei einem von drei Knöpfen. Polyamid hält sie zuverlässig ein. Das spricht gegen Kunsthorn.\n- **Erneuerbarkeit:** Casein ist ein nachwachsender Rohstoff, Polyamid stammt aus endlichem Erdöl. Das spricht für Kunsthorn.\n- **Konkurrenz zur Käseherstellung:** Für 8 kg Casein sind mindestens 349 L Milch nötig, die dann nicht als Lebensmittel zur Verfügung stehen. Das spricht gegen Kunsthorn.\n- **Folge des Härteverfahrens:** Das Härten dauert Wochen bis Monate. Das bedeutet lange Lieferzeiten, Lagerplatz und gebundenes Kapital. Methanal ist giftig und krebserzeugend, die Fabrik braucht Arbeitsschutz und eine sachgerechte Entsorgung. Das verursacht Kosten und Risiken.\n- **Urteil:** Die Nachteile bei Zuverlässigkeit, Zeit und Sicherheit überwiegen den Vorteil des nachwachsenden Rohstoffs. Ein Umstieg wäre erst sinnvoll, wenn eine größere Stichprobe zeigt, dass die Knopfgrößen sicher unter 15,20 mm bleiben. Außerdem müsste das Härten schneller und sicherer werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 30 von 30 Punkten.** Nach meiner Bewertung beherrschst du „Abitur B: Knöpfe aus Milch“, und das ist gespeichert.\n\n| Teil | Was du gezeigt hast | Punkte |\n| --- | --- | --- |\n| **1a** Seitenketten | R sauer, S basisch, jeweils mit Protonenabgabe oder -aufnahme begründet | 4/4 |\n| **1b** Ausflocken | pH 4,6 mit Ladungsausgleich und geringster Abstoßung | 2/2 |\n| **2a** Probelauf | 540 g, 459 g, 85 % Ausbeute | 3/3 |\n| **2b** Auftrag | Mit Ausbeute gerechnet und auf 349 L aufgerundet | 3/3 |\n| **3a** Gleichung | Methylenbrücke und Wasser als Nebenprodukt | 2/2 |\n| **3b** Vernetzung | Brücke innerhalb einer Kette als Gegenbeispiel erkannt | 2/2 |\n| **3c** Kunsthorn | Duroplast, engmaschiges Netz, Zersetzung ohne Schmelzen | 3/3 |\n| **3d** Polyamid | Thermoplast, Ketten gleiten beim Erhitzen aneinander vorbei | 2/2 |\n| **4a** Messwerte | Beide Mittelwerte, Ausreißer 15,26 mm, Einwand gegen „gleich zuverlässig“ | 4/4 |\n| **4b** Abwägung | Rohstoffe, Käse, Härtung, Gewichtung und Entscheidung | 5/5 |\n\n**Vergleich mit der Musterlösung**\n\nSie kommt zum selben Ergebnis: beim Polyamid bleiben, weil ein Maschinenstillstand schwerer wiegt als der nachwachsende Rohstoff. Zwei Formulierungen kannst du noch schärfen, ohne dass sie Punkte kosten:\n\n- **„Etwa ein Drittel“:** Aus drei Knöpfen lässt sich kein Anteil abschätzen. Lass den Satz besser weg.\n- **„Polyamid hält sie zuverlässig ein“:** Vorsichtiger wäre „alle drei getesteten Knöpfe liegen darunter“. Deine Kritik an der kleinen Stichprobe gilt auch hier.\n\nAls Nächstes sind **32 Karteikarten** fällig. Die würde ich zuerst üben, danach könnte „Abitur C: Heiße Suppe ohne Herd“ folgen.\n\nIst es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+      "expectedStateVersion": 31,
+      "language": "de",
+      "earnedPoints": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "036ae25f-ecf4-50ab-a338-8e5b07808637",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 32,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 27.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Lerneinheit sind 32 Karteikarten fällig. Übe sie in der Kartenansicht und schreib „weiter“, wenn du zurück bist. Dann geht es zum nächsten Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-sekii-gk",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abitur C: Heiße Suppe ohne Herd\n\nEs gelten wieder die Prüfungsregeln: Du bearbeitest alle Teile selbstständig und gibst sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und kein Feedback. Maximal sind **30 Punkte** erreichbar. Von den Karteikarten sind noch 27 fällig, die kannst du nach der Prüfung üben.\n\n---\n\n**Abiturarbeit Chemie, Grundkurs, Aufgabe C.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 255 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 75 Minuten. Sie hat 30 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und ein Periodensystem. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nEin Bergrettungsverein lässt Mahlzeiten prüfen, die sich selbst erwärmen. Ein Heizbeutel liegt außen am verschlossenen Suppenbeutel. Welche Ausführung wird schnell genug heiß und hält zugleich die Vorgabe des Vereins für Wasserstoff in der Luft ein?\n\n### Material 1: Eine Portion\n\nIm Heizbeutel reagiert Magnesium mit Wasser im Überschuss. Das Labor rechnet bei konstantem Druck mit folgender Reaktion und den Standardwerten bei 25 °C.\n\n**Mg + 2 H₂O → Mg(OH)₂ + H₂**\n\n| Stoff | Δ_fH⁰ in kJ/mol |\n| --- | --- |\n| Wasser, flüssig | −286 |\n| Magnesiumhydroxid, fest | −925 |\n\nIm Modell nimmt die Suppe 60 % der frei werdenden Wärme auf. Die Portion wiegt 250 g und soll sich von 15 °C auf mindestens 65 °C erwärmen.\n\n- Suppe im Modell: c = 4,18 J/(g·K)\n- M(Mg) = 24,3 g/mol\n- Trockenes Gas bei 25 °C und 1013 hPa: V_m = 24,5 L/mol\n\n**1** Berechnen Sie die Standard-Reaktionsenthalpie je Mol Magnesium und deuten Sie ihr Vorzeichen. Ermitteln Sie aus dem Wärmebedarf der Suppe, welche Masse Magnesium mindestens reagieren muss und welches Wasserstoffvolumen dabei unter den angegebenen Bedingungen entsteht (Material 1). Falls Sie keine Reaktionsenthalpie erhalten, rechnen Sie mit einer frei werdenden Wärme von 340 kJ je Mol Magnesium weiter. **(8 Punkte)**\n\n### Material 2: Beobachtungen an den Metallen\n\nAuf Magnesium bildet sich in kaltem Wasser eine schwer lösliche Deckschicht. Das Labor vergleicht Magnesium mit und ohne Eisenkontakt in gleich konzentrierter Kochsalzlösung. Magnesium ist darin das unedlere Metall. Mit Kontakt entsteht insgesamt mehr Gas pro Minute. Die meisten Blasen steigen am Eisen auf. Bei gleichem Potenzial bildet sich auf Eisen pro Fläche und Zeit mehr Wasserstoff als auf dem bedeckten Magnesium. Gelöster Sauerstoff bleibt im Modell unberücksichtigt.\n\n**2** Beschreiben Sie den Weg der Elektronen mit den Begriffen Anode und Kathode (Material 2). Stellen Sie die Teilgleichung für die Bildung der Magnesium-Ionen auf. Begründen Sie, weshalb sich das Eisen dabei nicht auflöst. Erklären Sie anhand der Gasbildung bei gleichem Potenzial, weshalb der Kontakt den Magnesiumverbrauch beschleunigt. **(6 Punkte)**\n\n### Material 3: Zwei Heizbeutel auf dem Prüfstand\n\nDas Labor misst für die Beutel X und Y, wie viel Wasserstoff seit dem Start jeweils entstanden ist. Beide enthalten je 8,0 g Magnesium. Die Volumina beziehen sich auf die Gasbedingungen in Material 1 (Beispieldaten).\n\n| Zeit in min | X in L | Y in L |\n| --- | --- | --- |\n| 0 | 0 | 0 |\n| 2 | 3,80 | 1,90 |\n| 4 | 6,20 | 3,80 |\n| 6 | 7,20 | 5,40 |\n| 8 | 7,80 | 6,60 |\n| 10 | 8,00 | 7,30 |\n\n**3** Bestimmen Sie für beide Beutel die mittlere Gasbildungsgeschwindigkeit vom Start bis zum Zeitpunkt 6 min. Schätzen Sie jeweils die momentane Geschwindigkeit bei 6 min aus den nächstgelegenen Messpunkten davor und danach. Erklären Sie anhand des Verlaufs, wie die beiden Rangfolgen zustande kommen (Material 3). **(6 Punkte)**\n\n### Material 4: Die Körnung des Magnesiums\n\nIn einer getrennten Versuchsreihe hält das Labor die Temperatur jeweils konstant. Außer Körnung und Temperatur sind die Bedingungen gleich. Die Tabelle zeigt die Zeit bis zur Bildung von 1,0 L Wasserstoff, gemessen unter denselben Gasbedingungen wie in Material 1 (Beispieldaten).\n\n| Körnung | Temperatur | Zeit |\n| --- | --- | --- |\n| grob | 15 °C | 110 s |\n| fein | 25 °C | 38 s |\n\n**4** Erklären Sie mit der Stoßtheorie, wie beide Unterschiede in Material 4 die kürzere Zeit begünstigen können. Planen Sie ergänzende Vergleichsversuche, um die Vermutung „Feineres Magnesium liefert bei beiden Temperaturen das angegebene Gasvolumen schneller“ zu prüfen. Begründen Sie, welcher Befund die Vermutung zuverlässig widerlegen würde. **(5 Punkte)**\n\n### Material 5: Abnahmeprüfung im Labor\n\nDer Verein verlangt für seine Transportbox mit Lüftung, dass die Suppe nach 10 min mindestens 65 °C heiß ist. An keiner der beiden Messstellen in der Box darf der Wasserstoffanteil während der gesamten Gasentwicklung 4 % erreichen. Für die Luft in der Box nimmt das Labor Raumtemperatur und normalen Luftdruck an. Dann sind Gemische mit etwa 4 % bis 75 % Wasserstoff in Luft explosionsfähig (Volumenanteile).\n\nK, L und M sind eigene Ausführungen, unabhängig von den Beuteln X und Y. Alle Portionen starten bei 15 °C. Die Tabelle zeigt die höchsten Wasserstoffanteile während der gesamten Gasentwicklung. Bis auf den angegebenen Ausfall maßen beide Sensoren lückenlos (Beispieldaten).\n\n| Ausführung | Suppe nach 10 min | Mitte | Unter dem Deckel |\n| --- | --- | --- | --- |\n| K | 68 °C | 1,8 % | 5,2 % |\n| L | 62 °C | 1,1 % | 2,8 % |\n| M | 66 °C | 1,5 % | Sensorausfall |\n\nIm Entwurf des Prüfberichts steht folgender Vorschlag:\n> „Nach zehn Minuten ist die Suppe bei K am heißesten. Der Messwert in der Mitte reicht aus, um K freizugeben.“\n\n**5** Prüfen Sie beide Aussagen im Entwurf anhand von Material 5. Beurteilen Sie für jede Ausführung anhand der Temperatur und der Daten beider Messstellen, ob der Verein sie freigeben kann. Begründen Sie, welche der drei Sie unverändert erneut prüfen lassen würden und welche Messung dabei entscheidend wäre. **(5 Punkte)**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 27,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "80dc3c91-05fd-579f-8c2a-194c54cbddfa",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80dc3c91-05fd-579f-8c2a-194c54cbddfa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80dc3c91-05fd-579f-8c2a-194c54cbddfa",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 26.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Abitur D: Der Speicher auf dem Bauernhof“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Abitur D: Der Speicher auf dem Bauernhof\n\nAbitur C bleibt offen. Für Abitur D gelten die Prüfungsregeln: Du bearbeitest alle Teile selbstständig und gibst sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und kein Feedback. Maximal sind **30 Punkte** erreichbar.\n\n---\n\n**Abiturarbeit Chemie, Grundkurs, Aufgabe D.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 255 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 75 Minuten. Sie hat 30 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und ein Periodensystem. Alle weiteren Daten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nMittags liefert das Solardach eines Bauernhofs oft mehr Strom, als der Betrieb braucht. Abends muss der Hof Strom für die Milchkühlung zukaufen. In diesem fiktiven Fall bietet ein Hersteller einen Nickel-Eisen-Akku an, der auch als Elektrolyseur arbeiten kann. Wie erfüllt er beide Aufgaben und wie gut passt diese Kombination zum Hof?\n\n### Material 1: Die beiden Platten einer Zelle\n\nDie Platten stehen in Kalilauge. Die Tabelle zeigt die Stoffe, die beim Laden und Entladen ineinander übergehen, und die zugehörigen Reduktionspotenziale im Modell bei pH = 14.\n\n| Platte | geladen | entladen | Potenzial |\n| --- | --- | --- | --- |\n| Eisen | Fe | Fe(OH)₂ | −0,88 V |\n| Nickel | NiO(OH) | Ni(OH)₂ | +0,49 V |\n\n**1** Bestimmen Sie für beide Metalle die Oxidationszahlen vor und nach dem Entladen (Material 1). Stellen Sie für das Entladen die beiden Teilgleichungen in alkalischer Lösung auf. Leiten Sie daraus über den Elektronenausgleich die Gesamtgleichung ab. **(6 Punkte)**\n\n**2** Berechnen Sie die Leerlaufspannung einer Zelle unter den Bedingungen von Material 1. Vergleichen Sie die Rolle der Eisenplatte beim Entladen und beim Laden hinsichtlich Polung, Elektronenübergang und Funktion als Anode oder Kathode. Erklären Sie die Aufgabe der Stromquelle beim Laden anhand der Energieumwandlung. **(5 Punkte)**\n\n### Material 2: Die Gasräume\n\nBei voller Ladung zerlegt die Anlage mit weiterem Solarstrom Wasser. Über einer Platte sammelt sich Wasserstoff, über der anderen Sauerstoff. Eine Trennwand hält die Gase auseinander. Im Modell können nur Hydroxid-Ionen die Trennwand in der Kalilauge passieren.\n\n**3** Stellen Sie für die reine Wasserelektrolyse die Teilgleichungen am Minuspol und am Pluspol auf (Material 2). Leiten Sie aus den Elektronenzahlen das Stoffmengenverhältnis von Wasserstoff zu Sauerstoff ab. Begründen Sie die Wanderrichtung der Hydroxid-Ionen durch die Trennwand. **(5 Punkte)**\n\n### Material 3: Protokoll eines Ladevorgangs\n\nBei konstantem Ladestrom misst ein Labor, wie viel Wasserstoff pro Sekunde entsteht. Als 100 % gilt die Rate, die sich ergibt, wenn an der Wasserstoffseite der gesamte Strom zur Gasbildung dient. Die Rate ist proportional zum dafür genutzten Stromanteil. An jeder Platte sind im Modell nur das Laden des Plattenmaterials und die jeweilige Gasbildung möglich.\n\nDie Tabelle enthält Beispieldaten für eine Zelle. Bis 40 min steigen Spannung und Wasserstoffrate ohne Sprünge oder Pausen. Alle Tabellenwerte gelten im Modell als exakt.\n\n| Zeit | Spannung | Wasserstoffrate |\n| --- | --- | --- |\n| 0 min | 1,51 V | 0 % |\n| 10 min | 1,56 V | 8 % |\n| 20 min | 1,60 V | 32 % |\n| 30 min | 1,64 V | 76 % |\n| 40 min | 1,67 V | 100 % |\n| 50 min | 1,67 V | 100 % |\n\nIm Protokoll steht die Deutung:\n> „Bei 30 min laufen an der Wasserstoffseite beide Reaktionen nebeneinander. Der Wert bei 40 min beweist, dass zu diesem Zeitpunkt an beiden Platten der ganze Strom der Gasbildung dient.“\n\n**4** Grenzen Sie mit Material 3 den Zeitpunkt und die Zellspannung ein, bei denen die Wasserstoffrate erstmals 50 % erreicht. Prüfen Sie beide Sätze der Deutung anhand der Messwerte. Geben Sie für den zweiten Satz eine zusätzliche Messgröße an, mit der sich die Aussage über beide Platten prüfen lässt, und nennen Sie den Befund, der für die Aussage spräche. **(6 Punkte)**\n\n### Material 4: Zwei Angebote für den Hof\n\nBeide Akkus sind für den festen Einbau auf einem tragfähigen Boden vorgesehen. Voll geladen kann jeder abends genau die benötigten 26 kWh abgeben. Der elektrische Wirkungsgrad erfasst den gesamten Lade- und Entladezyklus. Nur der Strom für die Elektrolyse nach dem Vollladen bleibt dabei unberücksichtigt. Die Zyklenzahlen beziehen sich auf vergleichbare Prüfbedingungen und dieselbe Verschleißgrenze.\n\n| Kennwert | Nickel-Eisen | Lithium-Ionen |\n| --- | --- | --- |\n| Wirkungsgrad im Akkubetrieb | 65 % | 92 % |\n| Energiedichte | 30 bis 50 Wh/kg | 150 bis 250 Wh/kg |\n| volle Lade- und Entladezyklen | über 3 000 | 2 000 bis 5 000 |\n\nFür die Planung mit neuen, morgens leeren Akkus gelten diese Beispieldaten.\n- An einem sonnigen Tag bleiben vom Solarstrom 50 kWh, an einem trüben Tag 35 kWh übrig.\n- Nur die Nickel-Eisen-Anlage kann auch als Elektrolyseur arbeiten und so nach dem Vollladen den gesamten Rest aufnehmen. Ein Nachbarbetrieb nimmt den gesamten Wasserstoff ab. Einspeisen kann der Hof keinen Strom.\n- Der Hof strebt 3 000 volle Zyklen an. Er lädt nur mit Solarstrom und kauft abends fehlenden Strom aus dem Netz.\n\n**5** Berechnen Sie für beide Angebote die elektrische Energie zum Vollladen und den Rest des Solarstroms am sonnigen Tag unmittelbar nach dem Vollladen (Material 4, jeweils in kWh auf eine Nachkommastelle). Beurteilen Sie, welches Angebot besser zum Hof passt. Gewichten Sie dabei die Stromversorgung an beiden Tagen, die Nutzung von Überschüssen, die Zyklenzahl und die Energiedichte. **(8 Punkte)**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+      "redirect": true,
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 27.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Abgabe Abitur D: Der Speicher auf dem Bauernhof**\n\n**Aufgabe 1**\n\nOxidationszahlen:\n- Eisen: Fe (0) → Fe(OH)₂ (+II). Eisen wird beim Entladen oxidiert.\n- Nickel: NiO(OH) (+III) → Ni(OH)₂ (+II). Nickel wird beim Entladen reduziert.\n\nTeilgleichungen beim Entladen (alkalisch):\n- Oxidation (Eisenplatte): Fe + 2 OH⁻ → Fe(OH)₂ + 2 e⁻\n- Reduktion (Nickelplatte): NiO(OH) + H₂O + e⁻ → Ni(OH)₂ + OH⁻\n\nElektronenausgleich: Die Reduktion wird mit 2 multipliziert, damit beide 2 e⁻ umsetzen.\n- Fe + 2 OH⁻ → Fe(OH)₂ + 2 e⁻\n- 2 NiO(OH) + 2 H₂O + 2 e⁻ → 2 Ni(OH)₂ + 2 OH⁻\n\nDie Addition ergibt, nach Kürzen der 2 OH⁻:\n\n**Fe + 2 NiO(OH) + 2 H₂O → Fe(OH)₂ + 2 Ni(OH)₂**\n\nProbe: links 6 H und 6 O, rechts 6 H und 6 O. Die Ladung ist beidseitig 0.\n\n**Aufgabe 2**\n\nLeerlaufspannung: ΔE = E(Ni-Platte) − E(Fe-Platte) = 0,49 V − (−0,88 V) = **1,37 V**\n\nEisenplatte im Vergleich:\n- **Entladen:** Die Eisenplatte ist der Minuspol der Zelle. Fe gibt Elektronen ab (Oxidation), sie ist also die **Anode**. Die Elektronen fließen über den Verbraucher zur Nickelplatte.\n- **Laden:** Die Eisenplatte hängt am Minuspol der Stromquelle. Sie nimmt Elektronen auf: Fe(OH)₂ + 2 e⁻ → Fe + 2 OH⁻ (Reduktion). Sie ist jetzt die **Kathode**.\n- Die Polung bleibt also Minuspol, aber die Elektronenrichtung und damit die Funktion (Anode oder Kathode) kehren sich um.\n\nStromquelle beim Laden: Die Rückreaktion läuft nicht freiwillig. Die Stromquelle liefert elektrische Energie und erzwingt sie mit einer Spannung über 1,37 V. Sie wandelt elektrische Energie in chemische Energie um, die im geladenen Zustand (Fe, NiO(OH)) gespeichert ist.\n\n**Aufgabe 3**\n\n- Minuspol (Kathode): 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻\n- Pluspol (Anode): 4 OH⁻ → O₂ + 2 H₂O + 4 e⁻\n\nElektronenbilanz: Für gleiche Elektronenzahl wird die Kathodengleichung mit 2 multipliziert. 4 e⁻ liefern 2 H₂ und 1 O₂. Das Stoffmengenverhältnis ist **n(H₂) : n(O₂) = 2 : 1**.\n\nWanderrichtung: Am Minuspol entstehen OH⁻-Ionen, am Pluspol werden sie verbraucht. Zum Ladungsausgleich wandern die OH⁻-Ionen durch die Trennwand **vom Minuspol zum Pluspol**, also zur Anode. Dabei sind sie die einzigen Ladungsträger, die die Wand passieren.\n\n**Aufgabe 4**\n\nEingrenzung: Die Rate steigt ohne Sprünge von 32 % (20 min) auf 76 % (30 min). 50 % werden also erstmals zwischen **20 und 30 min** erreicht. Die Spannung steigt in dieser Zeit von 1,60 V auf 1,64 V. Sie liegt dann zwischen **1,60 V und 1,64 V**, wenn sie wie die Tabelle ohne Sprünge steigt.\n\nSatz 1 („Bei 30 min laufen beide Reaktionen nebeneinander“) ist **gestützt**. Bei 76 % dient nur ein Teil des Stroms der H₂-Bildung. Nach dem Modell (nur Plattenladen und Gasbildung) lädt der Rest von etwa 24 % noch das Eisen.\n\nSatz 2 („beweist an beiden Platten“) ist **zu weit**. Die Wasserstoffrate von 100 % zeigt nur, dass an der Wasserstoffseite der ganze Strom Gas bildet. Der Strom ist in Reihe überall gleich, aber die Rate sagt nichts darüber, was an der anderen Platte mit dem Strom geschieht. Dort könnte noch NiO(OH) geladen werden. Die konstanten 1,67 V sind nur ein Hinweis.\n\nZusätzliche Messgröße: die **Sauerstoffrate** an der Nickelseite, also O₂ pro Sekunde.\nBefund, der für die Aussage spräche: Die Sauerstoffrate beträgt bei 40 min genau die Hälfte der Wasserstoffrate (n(H₂) : n(O₂) = 2 : 1). Dann dient auch dort der gesamte Strom der Gasbildung.\n\n**Aufgabe 5**\n\nEnergie zum Vollladen = 26 kWh / Wirkungsgrad:\n- Nickel-Eisen: 26 / 0,65 = **40,0 kWh**\n- Lithium-Ionen: 26 / 0,92 = 28,26 ≈ **28,3 kWh**\n\nRest am sonnigen Tag (50 kWh):\n- Nickel-Eisen: 50 − 40,0 = **10,0 kWh**. Dieser Rest kann in die Elektrolyse gehen, der Nachbar nimmt den Wasserstoff ab.\n- Lithium-Ionen: 50 − 28,3 = **21,7 kWh**. Der Rest bleibt ungenutzt, denn Einspeisen ist nicht möglich.\n\nTrüber Tag (35 kWh):\n- Nickel-Eisen: 35 kWh reichen nicht für 40,0 kWh. Nutzbar sind 35 · 0,65 = 22,75 kWh, es fehlen 3,25 kWh. Der Hof muss **etwa 3,3 kWh** abends aus dem Netz kaufen.\n- Lithium-Ionen: 35 > 28,3 kWh, der Akku wird voll. Der Hof braucht keinen Netzstrom, und es bleiben 6,7 kWh übrig.\n\nBeurteilung:\n- **Stromversorgung:** Lithium-Ionen ist besser. Es deckt beide Tage ab, während Nickel-Eisen am trüben Tag nur 22,75 von 26 kWh liefert. Der Zukauf von 3,3 kWh ist aber klein.\n- **Überschüsse:** Nickel-Eisen ist besser. Der Rest von 10 kWh am sonnigen Tag fließt in Wasserstoff, der abgenommen wird. Bei Lithium-Ionen gehen 21,7 kWh verloren.\n- **Zyklenzahl:** Für das Ziel von 3 000 Zyklen ist Nickel-Eisen (über 3 000) sicher. Lithium-Ionen (2 000 bis 5 000) kann das Ziel verfehlen.\n- **Energiedichte:** Sie spielt hier kaum eine Rolle. Der Akku ist fest eingebaut, der Boden trägt. Nickel-Eisen wiegt für 26 kWh grob 520 bis 870 kg, Lithium-Ionen etwa 100 bis 170 kg. Das Gewicht ist für den Hof kein Ausschlusskriterium.\n\nUrteil: **Nickel-Eisen passt insgesamt besser zum Hof.** Es erreicht die Zyklenzahl sicher und nutzt die Überschüsse. Die Nachteile sind der geringe Wirkungsgrad und die kleine Lücke am trüben Tag. Eine endgültige Entscheidung bräuchte noch Preise und Angaben zum Wasserstoffverkauf, die in der Aufgabe fehlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 30 von 30 Punkten.** Nach meiner Bewertung beherrschst du „Abitur D: Der Speicher auf dem Bauernhof“, und das ist gespeichert.\n\n| Teil | Was du gezeigt hast | Punkte |\n| --- | --- | --- |\n| **1a** Oxidationszahlen | Fe von 0 auf +II, Ni von +III auf +II | 2/2 |\n| **1b** Gleichungen | Beide Teilgleichungen, Elektronenausgleich und Gesamtgleichung | 4/4 |\n| **2a** Spannung | 1,37 V mit richtigem Ansatz | 2/2 |\n| **2b** Eisenplatte | Beide Male Minuspol, Wechsel von Anode zu Kathode, Energieumwandlung | 3/3 |\n| **3a** Elektrolyse | Beide Teilgleichungen in alkalischer Lösung | 2/2 |\n| **3b** Verhältnis | H₂ : O₂ = 2 : 1 und Wanderung der OH⁻-Ionen zum Pluspol | 3/3 |\n| **4a** Eingrenzung | 20 bis 30 min, 1,60 bis 1,64 V | 2/2 |\n| **4b** Deutung | Satz 1 bestätigt, Satz 2 begründet eingeschränkt, passende Sauerstoffmessung | 4/4 |\n| **5a** Rechnung | 40,0 und 28,3 kWh, Reste 10,0 und 21,7 kWh | 3/3 |\n| **5b** Zwei Tage | Trüben und sonnigen Tag verglichen | 2/2 |\n| **5c** Urteil | Energiedichte, Zyklenziel und begründete Gewichtung | 3/3 |\n\n**Vergleich mit der Musterlösung**\n\n- **Anderes Urteil, gleich viel wert:** Die Musterlösung wählt Lithium-Ionen, weil ihr die Kühlung ohne Stromzukauf wichtiger ist. Du wählst Nickel-Eisen wegen Zyklenzahl und Überschussnutzung. Beides ist begründet.\n- **Zum Schärfen:** Der Wasserstoff wird an den Nachbarn abgegeben und deckt nicht den Strombedarf des Hofs. Wie viel die Lücke von etwa 3,3 kWh wiegt, hängt davon ab, wie oft es trübe Tage gibt. Diese Bedingung würde dein Urteil noch stärker machen.\n\nVon den Pflichtprüfungen ist nach dem aktuellen Stand nur noch eine offen (73 von 74). „Abitur C: Heiße Suppe ohne Herd“ steht noch aus.\n\nZuerst würde ich die **27 fälligen Karteikarten** üben, danach kannst du Abitur C angehen. Ist es okay, so weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "579fa7c7-4dc8-51c8-b72c-ebeb700d6c2f",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 27,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "passed": 3
+   },
+   "seconds": {
+    "coach": 21.3,
+    "learner": 35.4
+   }
+  }
+ ]
+}

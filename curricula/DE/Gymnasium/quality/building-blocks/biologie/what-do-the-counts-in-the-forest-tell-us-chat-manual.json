@@ -1,0 +1,1257 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "c56d176f-5407-56b5-815d-1f5792700525",
+ "label": "what-do-the-counts-in-the-forest-tell-us",
+ "title": "Was verraten die Zählungen im Wald?",
+ "taskId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+ "contentSha256": "sha256:ecc04ed60eb9717ddb77582cd62d95695b13eb47c3463dbb61abd8d538599b91",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6d6af3fa18fa8d7b52fb99b5f3617b2fa57d5df5c01a4aab1d7a207320df5153"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-881ff006",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-a-stimulus-to-a-quick-response",
+   "what-do-the-counts-in-the-forest-tell-us",
+   "from-data-sheet-to-short-talk",
+   "several-paths-through-the-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 53,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-881ff006/manual/walk-manual-transcript-53.json",
+   "finalSha256": "sha256:16c1ab44ec3394076a2afd7fe239a60252433b82f7126bd487c767a5b9cf4655",
+   "sha256": "sha256:9913196ef43a709e492fc4b7cf62691a0caf43af1857ec39b6ba2f2aa78c7c66",
+   "bytes": 193570,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9bce055b-6c99-54d2-9432-18e6d65d9874",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6af18460-858c-5b05-9787-53efaf7f7351",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 16,
+   "conversation": 3,
+   "stoppedAtGoalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 17,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:84e26ba1b223274ea20ddca80ad37a5e6a24a646303f5dddb67e18bd98cc82f0",
+    "rubricRevision": "sha256:e9c84b8884458342fc7cfe241a9a652e3bb2df61731123d5e05bcab518aace07",
+    "fingerprint": "sha256:f0e83ab97ccd6dc0577a87147cbe59cb8ed2038c754b48e25386119732ca8947",
+    "passedAt": "2026-12-26T14:24:59.733185Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:84e26ba1b223274ea20ddca80ad37a5e6a24a646303f5dddb67e18bd98cc82f0",
+    "rubricRevision": "sha256:e9c84b8884458342fc7cfe241a9a652e3bb2df61731123d5e05bcab518aace07",
+    "fingerprint": "sha256:f0e83ab97ccd6dc0577a87147cbe59cb8ed2038c754b48e25386119732ca8947",
+    "passedAt": "2026-12-26T14:24:59.733185Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+   "toTitle": "Daten für ein Publikum darstellen",
+   "to": {
+    "block": "from-data-sheet-to-short-talk",
+    "unitId": "9f851852-e3d8-5e05-8e38-6df098ffd504"
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "9bce055b-6c99-54d2-9432-18e6d65d9874",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "6af18460-858c-5b05-9787-53efaf7f7351",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:21:17.326Z",
+   "endedAt": "2026-12-26T14:22:53.974Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:22:54.676Z",
+   "endedAt": "2026-12-26T14:25:21.668Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c4181e87-58d1-5192-a94d-d9400ca5f456": "Eine Hypothese über einen Zusammenhang formulieren",
+  "9bce055b-6c99-54d2-9432-18e6d65d9874": "Eine Messreihe digital erfassen",
+  "2c2760ae-0084-59a7-94a6-a69aaf9a7434": "Beobachtungsdaten digital auswerten",
+  "6af18460-858c-5b05-9787-53efaf7f7351": "Eine Modellvorhersage an Daten prüfen",
+  "4c01f19c-83f2-5cde-89e5-c383d0b944d8": "Gänse an der Landstraße",
+  "277e0660-ec5a-5d25-b24c-0e91184c46b9": "Daten für ein Publikum darstellen",
+  "3f6c296b-afe2-5b19-b9e8-4adfc5236661": "Trophiestufen im Nahrungsnetz bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.7473,
+  "learnerUsd": 0.1762,
+  "totalUsd": 0.9235
+ },
+ "startedAt": "2026-12-26T14:21:17.326Z",
+ "finishedAt": "2026-12-26T14:25:21.668Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Hypothese über einen Zusammenhang formulieren\n\nUnter feuchtem Laub siehst du viele Asseln, auf einem trockenen Weg kaum eine. Daraus kannst du zwei Vermutungen machen:\n\n- „Unter Laub finde ich mehr Asseln als auf dem Weg.“\n- „Je feuchter der Boden, desto mehr Asseln finde ich pro Fläche.“\n\n**Was ist deiner Meinung nach der Unterschied zwischen diesen beiden Hypothesen? Und warum reicht es nicht, nur die erste zu prüfen, wenn du wissen willst, ob die Feuchtigkeit etwas mit der Zahl der Asseln zu tun hat?**\n\nSchreib deine erste Idee auf. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9bce055b-6c99-54d2-9432-18e6d65d9874"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Hypothese über einen Zusammenhang formulieren\n\n**Worum geht's?** Unter feuchtem Laub siehst du viele Asseln, auf einem trockenen Weg kaum eine. Daraus kannst du zwei verschiedene Vermutungen machen:\n\n- **Hypothese über einen Unterschied:** „Unter Laub finde ich mehr Asseln als auf dem Weg.“ Hier vergleichst du **zwei Gruppen** von Stellen.\n- **Hypothese über einen Zusammenhang:** „Je feuchter der Boden, desto mehr Asseln finde ich pro Fläche.“ Hier misst du an vielen Stellen **zwei Größen** (Bodenfeuchte und Asselzahl) und schaust, ob sie sich gemeinsam ändern.\n\nEin passender Zusammenhang beweist aber noch keine Ursache. Die feuchten Stellen könnten zum Beispiel auch kühler sein.\n\n**Jetzt du: Rund um die Baumstämme**\n\nIn einer erfundenen Parknotiz steht: „An dicken Stämmen sehe ich oft viele Moospolster. Im Nordteil gibt es mehr Polster pro Baum als im Südteil.“ Ein Polster ist hier ein zusammenhängender Fleck Moos.\n\n1. Entwickle aus der **ersten** Beobachtung eine Frage mit zwei messbaren Größen und eine passende Je-desto-Hypothese. Wie würdest du an jedem Baum messen und zählen?\n2. Warum reicht eine Liste mit Parkteil und Polsterzahl je Baum nur für die **zweite** Vermutung?\n3. Wie könntest du prüfen, ob der Zusammenhang auch **innerhalb** der Parkteile auftritt?\n\nSchreib einfach deine Ideen auf, auch wenn sie noch nicht fertig sind. Wenn dir etwas unklar ist, frag mich."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9bce055b-6c99-54d2-9432-18e6d65d9874"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Frage und Hypothese**\nFrage: Hängt die Zahl der Moospolster an einem Baum von der Dicke des Stamms ab?\nHypothese: Je dicker der Stamm, desto mehr Moospolster hat er.\n\nMessen würde ich so:\n- Ich messe an jedem Baum den Stammumfang in 1,30 m Höhe mit einem Maßband, in cm.\n- Ich zähle alle Polster rund um den Stamm, aber nur bis 2 m Höhe, damit es bei jedem Baum gleich ist.\n- Ich nehme möglichst Bäume derselben Art und schaue bei vielen Bäumen (etwa 20).\n- Dickere Stämme haben mehr Fläche, deshalb könnte ich auch Polster pro Meter Stammhöhe oder pro 100 cm² Rinde ausrechnen. Da bin ich mir aber nicht ganz sicher.\n\n**2. Warum reicht die Liste nur für die zweite Vermutung?**\nMit Parkteil und Polsterzahl vergleiche ich nur zwei Gruppen, Nord und Süd. Das passt zu einer Hypothese über einen Unterschied. Für einen Zusammenhang brauche ich zwei gemessene Größen, und die Stammdicke fehlt in der Liste.\n\n**3. Zusammenhang innerhalb der Parkteile**\nIch notiere für jeden Baum Stammumfang und Polsterzahl und schreibe dazu, ob er im Nord- oder Südteil steht. Dann zeichne ich zwei Punktdiagramme, eins für den Nordteil und eins für den Südteil. Wenn in beiden die Punkte mit dem Umfang ansteigen, tritt der Zusammenhang auch innerhalb der Teile auf. Vielleicht gibt es im Norden nur mehr dicke Bäume, und das würde den Unterschied zwischen Nord und Süd erklären.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert. 🎉\n\n- **Frage und Hypothese:** Du hast aus „dicke Stämme“ und „viele Polster“ zwei messbare Größen gemacht und eine gerichtete Je-desto-Hypothese formuliert. Mit fester Messhöhe und gleicher Zählregel kannst du die Bäume gut vergleichen.\n- **Unterschied oder Zusammenhang:** Du hast richtig erkannt, dass der Liste die zweite gemessene Größe fehlt.\n- **Innerhalb der Parkteile:** Zwei getrennte Punktdiagramme sind ein guter Weg. Auch deine Überlegung passt: Mehr dicke Bäume im Norden **könnten** den Unterschied erklären.\n\n**Zu deiner Unsicherheit mit der Fläche:** Beides ist möglich, beantwortet aber verschiedene Fragen.\n- **Polster pro Baum** (bis 2 m Höhe): Haben dickere Bäume insgesamt mehr Polster? Das ist deine Hypothese.\n- **Polster pro Rindenfläche:** Sitzen die Polster an dickeren Bäumen auch *dichter*? Ein dicker Stamm kann nämlich allein deshalb mehr Polster haben, weil er mehr Rinde bietet.\n\nAls Nächstes käme **„Eine Messreihe digital erfassen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zu den Moospolstern?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c4181e87-58d1-5192-a94d-d9400ca5f456",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9bce055b-6c99-54d2-9432-18e6d65d9874"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Messreihe digital erfassen\n\n**Worum geht's?** Am Teich sitzen Frösche auf einem Stein, ab und zu springt einer ins Wasser oder klettert hinauf. Um das festzuhalten, planst du eine **Messreihe**, also mehrere Messungen nach derselben Regel:\n\n- **Vorher festlegen:** die Zeitpunkte und Wiederholungen (z. B. 0, 5 und 10 Minuten ab Start) und den Bildausschnitt\n- **Digital eintragen:** jedes Bild sofort in eine eigene Zeile der Tabellenkalkulation, mit der Einheit in der Spaltenüberschrift\n- **Rechnen lassen:** `=C2+D2` in Zelle E2 addiert die Werte aus C2 und D2\n\n**Jetzt du: Wer sitzt auf dem Seil?**\n\nEine Kamera zeigt dasselbe Seil zwischen zwei Pfosten. Wie viele Schwalben sitzen darauf? Plane für die folgende erfundene Bildfolge eine Zählung mit mindestens zwei Wiederholungen. Wähle vorher die Zeitpunkte aus. Bilder gibt es morgens um 6, 7, 8 und 9 Uhr. Warum lohnt es sich, mehrmals zu zählen?\n\nIn der Mitte des Seils ist ein Knoten.\n- **6 Uhr:** Auf jeder Seite des Knotens sitzt ein Schwalbenpaar.\n- **7 Uhr:** Ein Vogel fliegt über das leere Seil.\n- **8 Uhr:** Links sitzen drei, rechts zwei und genau auf dem Knoten eine Schwalbe.\n- **9 Uhr:** Ein Blatt verdeckt den Knoten und die rechte Hälfte. Links sitzen zwei.\n\nZähle selbst auf den gewählten Bildern. Prüfe in jedem Fall auch das letzte Bild. Erstelle dein digitales Rohprotokoll in einer Tabellenkalkulation. Zähle links, auf dem Knoten und rechts getrennt. Lass das Programm die Gesamtzahl für jedes vollständige Bild berechnen. Zeige im Chat Spalten, Zeiten, Bildausschnitt, Werte und Zellformeln. Wie unterscheidest du ein leeres Seil von einer unvollständigen Aufnahme?\n\nDu kannst deine Tabelle abtippen, hineinkopieren oder als Screenshot schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9bce055b-6c99-54d2-9432-18e6d65d9874",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9bce055b-6c99-54d2-9432-18e6d65d9874",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9bce055b-6c99-54d2-9432-18e6d65d9874",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9bce055b-6c99-54d2-9432-18e6d65d9874",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Plan**\n- **Bildausschnitt:** Das ganze Seil von Pfosten zu Pfosten, mit dem Knoten als Mittelmarke. „Links\" ist vom linken Pfosten bis zum Knoten, „Knoten\" ist genau der Knoten, „rechts\" ist vom Knoten bis zum rechten Pfosten. Der Vogel, der nur darüber fliegt, zählt nicht, weil er nicht sitzt.\n- **Zeitpunkte:** Ich nehme alle vier Bilder (6, 7, 8 und 9 Uhr), weil sie nach derselben Regel gemacht wurden. Das 9-Uhr-Bild prüfe ich extra, ob es vollständig ist.\n- **Wiederholungen:** Ich zähle jedes Bild zweimal, mit etwas Abstand dazwischen, und trage beide Zählungen in eigene Zeilen ein.\n\n**Tabelle (Spalten A bis G)**\n\n| | A: Uhrzeit | B: Zählung | C: links (Anzahl) | D: Knoten (Anzahl) | E: rechts (Anzahl) | F: Bild vollständig? | G: Gesamt (Anzahl) |\n|---|---|---|---|---|---|---|---|\n| 2 | 6:00 | 1 | 2 | 0 | 2 | ja | 4 |\n| 3 | 6:00 | 2 | 2 | 0 | 2 | ja | 4 |\n| 4 | 7:00 | 1 | 0 | 0 | 0 | ja | 0 |\n| 5 | 7:00 | 2 | 0 | 0 | 0 | ja | 0 |\n| 6 | 8:00 | 1 | 3 | 1 | 2 | ja | 6 |\n| 7 | 8:00 | 2 | 3 | 1 | 2 | ja | 6 |\n| 8 | 9:00 | 1 | 2 | (leer) | (leer) | nein | (leer) |\n| 9 | 9:00 | 2 | 2 | (leer) | (leer) | nein | (leer) |\n\n**Zellformel** in G2, dann bis G9 nach unten gezogen:\n`=WENN(F2=\"ja\";SUMME(C2:E2);\"\")`\n\nDas Programm rechnet die Gesamtzahl also nur, wenn das Bild vollständig ist. Bei „nein\" bleibt die Zelle leer.\n\n**Ergebnis:** Beide Zählungen stimmen bei 6, 7 und 8 Uhr überein (4, 0, 6). Das macht mich sicherer, dass ich mich nicht verzählt habe. Beim 9-Uhr-Bild sehe ich nur links 2 Schwalben. Ich kann also nur sagen „mindestens 2\", aber keine Gesamtzahl angeben.\n\n**Leeres Seil oder unvollständige Aufnahme?**\n- **Leeres Seil (7 Uhr):** Das ganze Seil ist sichtbar, links, Knoten und rechts. Es sitzt dort kein Vogel, also trage ich echte Nullen ein.\n- **Unvollständige Aufnahme (9 Uhr):** Ein Teil ist verdeckt, hier durch das Blatt über Knoten und rechter Hälfte. Ich trage dort keine 0 ein, sondern lasse die Zelle leer und schreibe in Spalte F „nein\". Eine 0 würde sonst behaupten, dort säße sicher keine Schwalbe.\n\n**Warum mehrmals zählen?**\n- Beim Zählen passieren leicht Fehler, zum Beispiel wenn man Vögel doppelt oder gar nicht zählt, vor allem nahe am Knoten.\n- Wenn die Zählungen gleich sind, kann man den Werten eher trauen. Weichen sie ab, schaue ich das Bild noch einmal genau an.\n- Bei den Zeitpunkten sehe ich so auch, ob sich wirklich etwas ändert (4, 0, 6) oder ob es nur Zählfehler sind.",
+   "coach": [
+    "Sehr gut gemacht. Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist gespeichert. ✅\n\n- **Planung:** Du hast Ausschnitt, Zählregel, Zeiten und Wiederholungen festgelegt und begründet, warum mehrmals gezählt wird.\n- **Werte und Formel:** Deine Zahlen stimmen (4, 0, 6), und `=WENN(F2=\"ja\";SUMME(C2:E2);\"\")` passt genau.\n- **Leer oder unvollständig:** Das ist dir besonders gut gelungen. 7 Uhr ist eine echte Null, um 9 Uhr weißt du nur „mindestens 2“.\n\n**Zwei Tipps für die Zukunft:**\n- Schreib den Bildausschnitt auch in die Tabelle oder darüber, z. B. „ganzes Seil, Pfosten bis Pfosten“. Dann ist sie ohne deinen Plan verständlich.\n- Zweimal dasselbe Bild zu zählen prüft, ob du dich **verzählt** hast. Ob die Zahl der Schwalben **schwankt**, zeigen nur Aufnahmen zu verschiedenen Zeiten.\n\nAls Nächstes käme **„Beobachtungsdaten digital auswerten“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9bce055b-6c99-54d2-9432-18e6d65d9874",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9bce055b-6c99-54d2-9432-18e6d65d9874",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2c2760ae-0084-59a7-94a6-a69aaf9a7434"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beobachtungsdaten digital auswerten\n\n**Worum geht's?** Jetzt wertest du gesammelte Daten aus. Ein Beispiel: Du hast auf mehreren gleich großen Waldflächen Eicheln gezählt, bei wenig und bei viel Laub.\n\n- **Zusammenfassen:** Du ordnest die ganzen Zeilen nach einem Kriterium, hier dem Laubanteil.\n- **Zählen:** `=ZÄHLENWENN(A2:A6;D2)` zählt, wie viele Flächen den Wert aus D2 haben.\n- **Mittelwert:** `=MITTELWERT(B2:B4)` teilt die Summe durch die Zahl der Werte, bei 6, 1 und 2 also 9 : 3 = 3. Das ist fairer als die Summe, wenn die Gruppen verschieden groß sind.\n- **Diagramm:** Für Gruppen mit Namen wie Wald und Wiese eignet sich ein Säulendiagramm.\n\n**Jetzt du: Ameisen auf den Platten**\n\nAuf welchen gleich großen Platten siehst du im Mittel mehr Ameisen, auf hellen oder auf dunklen? Die Beispieldaten stammen von gleichzeitigen Fotos. Du siehst immer die ganze Platte. Die Notizen lauten: „hell 8, dunkel 5, hell 1, dunkel 6, hell 3“.\n\n1. Ordne die Beobachtungen in einer Tabellenkalkulation nach Farbe. Lass das Programm die Platten je Farbe zählen und die Mittelwerte berechnen. Gib Spalten, Zellformeln und Ergebnisse im Chat an.\n2. Erstelle ein Säulendiagramm der Mittelwerte. Beschreibe Achsen und Höhen.\n3. Wie beantwortest du die Frage? Warum kann dich der höchste Einzelwert auf die falsche Spur bringen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Pause. Für das nächste Mal wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald, du hast heute gut gearbeitet! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Beobachtungsdaten digital auswerten**\n\nDie Ausgangsfrage: Sieht man im Wald bei dichterer Laubdecke im Schnitt mehr Eicheln?\n\n**So gehst du vor** (Beispieldaten)\n\n| Zeilen | A: Boden unter Laub (%) | B: Eicheln |\n|---|---|---|\n| 2 bis 4 | jeweils 10 | 6, 1, 2 |\n| 5 und 6 | jeweils 55 | 3, 5 |\n\n1. **Gruppieren:** Ordne ganze Zeilen nach dem Kriterium, damit die Wertepaare zusammenbleiben. Schreibe dann 10 in D2 und 55 in D3.\n2. **Zählen:** `=ZÄHLENWENN(A2:A6;D2)` ergibt 3 Flächen mit dem Wert 10.\n3. **Mitteln:** `=MITTELWERT(B2:B4)` ergibt 3, `=MITTELWERT(B5:B6)` ergibt 4.\n4. **Darstellen:** Bei Zahlen wie dem Laubanteil passt ein Punktdiagramm, bei Gruppen wie „Wald“ und „Wiese“ ein Säulendiagramm.\n5. **Antworten:** In diesem Beispiel waren bei mehr Laub im Schnitt mehr Eicheln sichtbar.\n\n**Jetzt du: Ameisen auf den Platten**\n\nAuf welchen gleich großen Platten siehst du im Mittel mehr Ameisen, auf hellen oder auf dunklen? Die Beispieldaten stammen von gleichzeitigen Fotos. Du siehst immer die ganze Platte. Die Notizen lauten „hell 8, dunkel 5, hell 1, dunkel 6, hell 3“.\n\n1. Ordne die Beobachtungen in einer Tabellenkalkulation nach Farbe. Lass das Programm die Platten je Farbe zählen und die Mittelwerte berechnen. Gib Spalten, Zellformeln und Ergebnisse im Chat an.\n2. Erstelle ein Säulendiagramm der Mittelwerte. Beschreibe Achsen und Höhen.\n3. Wie beantwortest du die Frage? Warum kann dich der höchste Einzelwert auf die falsche Spur bringen?\n\nWenn dir vorher etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tabelle**\n\nIch habe ganze Zeilen nach Farbe sortiert, damit die Wertepaare zusammenbleiben.\n\n| Zeile | A: Farbe | B: Ameisen |\n|---|---|---|\n| 2 | hell | 8 |\n| 3 | hell | 1 |\n| 4 | hell | 3 |\n| 5 | dunkel | 5 |\n| 6 | dunkel | 6 |\n\nDaneben stehen die Auswertungsspalten:\n\n| Zelle | Inhalt | Ergebnis |\n|---|---|---|\n| D2 / D3 | hell / dunkel | |\n| E1 | Anzahl Platten | |\n| E2 | `=ZÄHLENWENN(A2:A6;D2)` | 3 |\n| E3 | `=ZÄHLENWENN(A2:A6;D3)` | 2 |\n| F1 | Mittelwert | |\n| F2 | `=MITTELWERT(B2:B4)` | 4 |\n| F3 | `=MITTELWERT(B5:B6)` | 5,5 |\n\nRechenweg:\n- hell: 8 + 1 + 3 = 12, und 12 : 3 = 4.\n- dunkel: 5 + 6 = 11, und 11 : 2 = 5,5.\n- Kontrolle: 3 + 2 = 5 Platten, das passt zu den 5 Notizen.\n\n**2. Säulendiagramm**\n\nIch markiere D2:D3 und F2:F3 und wähle ein Säulendiagramm, weil „hell“ und „dunkel“ Gruppen sind und keine Zahlen.\n- Die x-Achse zeigt die Plattenfarbe mit den Säulen „hell“ und „dunkel“.\n- Die y-Achse heißt „Mittelwert der Ameisen pro Platte“ und läuft von 0 bis 6.\n- Die Säule „hell“ ist 4 hoch, die Säule „dunkel“ ist 5,5 hoch, also etwas mehr als ein Drittel höher.\n\n**3. Antwort**\n\nAuf den dunklen Platten sah man im Mittel mehr Ameisen (5,5 gegenüber 4 pro Platte). Allerdings sind es nur 5 Platten, und der Unterschied ist nicht groß. Ich würde deshalb sagen: In diesen Daten sind dunkle Platten etwas bevorzugt, aber sicher ist das noch nicht.\n\nDer höchste Einzelwert ist 8 und liegt bei „hell“. Wer nur auf ihn schaut, würde hell wählen. Dieser Wert ist aber ein Ausreißer, denn die anderen hellen Platten haben nur 1 und 3. Ein Einzelwert sagt also wenig über die typische Platte, der Mittelwert nutzt alle Platten der Gruppe. Bei dunkel liegen die Werte 5 und 6 dagegen dicht zusammen. Mit mehr Platten wäre das Ergebnis verlässlicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **Das Lernziel „Beobachtungsdaten digital auswerten“ ist damit gemeistert und gespeichert.**\n\n- **Gruppieren und Zählen:** Du hast ganze Zeilen sortiert, und deine `ZÄHLENWENN`-Formeln mit den Ergebnissen 3 und 2 stimmen.\n- **Mittelwerte:** Die Zellbereiche passen, 4 für hell und 5,5 für dunkel sind richtig.\n- **Diagramm:** Ein Säulendiagramm ist für die Gruppen passend, und du hast Achsen und Höhen klar beschrieben.\n- **Deutung:** Du hast mit den Mittelwerten geantwortet und gut erklärt, warum die einzelne 8 täuscht.\n\nEin kleiner Feinschliff: „Dunkle Platten sind bevorzugt“ geht etwas weiter als die Daten. Sie zeigen, dass dort im Mittel mehr Ameisen **zu sehen waren**, aber nicht, warum. Deine Einschränkung, dass das noch nicht sicher ist, war deshalb richtig.\n\nAls Nächstes schlage ich **„Eine Modellvorhersage an Daten prüfen“** vor. Dabei vergleichst du, was ein einfaches Modell vorhersagt, mit beobachteten Werten.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Ameisen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c2760ae-0084-59a7-94a6-a69aaf9a7434",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6af18460-858c-5b05-9787-53efaf7f7351"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine Modellvorhersage an Daten prüfen**\n\nAuf einer Mauer sitzen Eidechsen. Auf dem längeren Abschnitt siehst du mehr. Liegt das nur an der Länge?\n\n**Das Vorgehen am Beispiel**\n\nDas Modell nimmt an, dass sich die Tiere im Mittel gleichmäßig verteilen, mit einer Eidechse je 2 m. In der Tabelle steht in Spalte A die Länge und in B die beobachtete Zahl.\n\n| A: Länge (m) | B: gesehen | C: erwartet `=A2/2` | D: Abweichung `=B2-C2` |\n|---|---|---|---|\n| 6 | 3 | 3 | 0 |\n| 10 | 7 | 5 | +2 |\n\n- Auf dem langen Stück sind es 2 Tiere mehr als erwartet. Die Länge erklärt hier also vielleicht nicht alles.\n- **Ein** Foto widerlegt das Modell noch nicht, denn es beschreibt einen Durchschnitt.\n- Bleibt die Abweichung bei vielen Aufnahmen bestehen, muss man die Annahme für dieses Stück einschränken oder ändern. Mehr warme Plätze wären eine mögliche Erklärung, die man eigens prüfen müsste.\n\n**Jetzt du: Die Spur im Sand**\n\nEine Kamera filmt Käfer an einer Weggabelung. Du zählst nur Durchgänge, bei denen ein Käfer nach links oder rechts abbiegt. Im Modell sind beide Richtungen bei jedem Durchgang gleich wahrscheinlich.\n\nDie Zählungen sind erfunden:\n\n| Zeit | Durchgänge | davon nach links |\n|---|---|---|\n| morgens | 8 | 6 |\n| mittags | 10 | 8 |\n| abends | 10 | 7 |\n\n1. Welchen Anteil der Durchgänge nach links erwartest du auf Dauer?\n2. Vergleiche für jede Zeit in einer Tabellenkalkulation die beobachtete Zahl nach links mit deiner Vorhersage. Zeige Spalten, Zellformeln und Abweichungen im Chat.\n3. Wie gut passt das Modell zu den drei Zählungen? Begründe, ob du es als gestützt ansiehst, einschränkst oder änderst.\n4. Wie würdest du das Modell weiter prüfen, wenn immer wieder derselbe Käfer vorbeigelaufen sein könnte?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6af18460-858c-5b05-9787-53efaf7f7351",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6af18460-858c-5b05-9787-53efaf7f7351",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "277e0660-ec5a-5d25-b24c-0e91184c46b9"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6af18460-858c-5b05-9787-53efaf7f7351",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6af18460-858c-5b05-9787-53efaf7f7351",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erwarteter Anteil**\n\nBeide Richtungen sind gleich wahrscheinlich, also erwarte ich auf Dauer 1/2 = 0,5 (50 %) der Durchgänge nach links.\n\n**2. Tabelle**\n\nSpalten: A: Zeit, B: Durchgänge, C: nach links (beobachtet), D: erwartet, E: Abweichung\n\n| Zeile | A | B | C | D: `=B2*0,5` | E: `=C2-D2` |\n|---|---|---|---|---|---|\n| 2 | morgens | 8 | 6 | 4 | +2 |\n| 3 | mittags | 10 | 8 | 5 | +3 |\n| 4 | abends | 10 | 7 | 5 | +2 |\n\nDie Formeln in D3 und D4 sind `=B3*0,5` und `=B4*0,5`, in E3 und E4 entsprechend `=C3-D3` und `=C4-D4`.\n\nRechenweg:\n- morgens: 8 · 0,5 = 4, 6 − 4 = +2\n- mittags: 10 · 0,5 = 5, 8 − 5 = +3\n- abends: 10 · 0,5 = 5, 7 − 5 = +2\n\nZusatz: In F2 setze ich `=SUMME(C2:C4)/SUMME(B2:B4)`. Das ergibt (6 + 8 + 7) : (8 + 10 + 10) = 21 : 28 = 0,75.\nKontrolle: Die Abweichungen sind 2 + 3 + 2 = 7, und 21 − 14 = 7. Das passt.\n\n**3. Passt das Modell?**\n\nIn allen drei Zeiten liegen die Käfer über dem Erwartungswert, immer nach links, insgesamt 21 von 28 (75 % statt 50 %). Das ist keine zufällige Schwankung nach oben und unten, sondern die Abweichung hat jedes Mal dasselbe Vorzeichen. Das spricht gegen das Modell „beide Richtungen gleich wahrscheinlich\". Ich würde es deshalb nicht einfach als gestützt ansehen, sondern einschränken: An dieser Weggabelung scheint links bevorzugt zu werden. Ganz sicher ist das aber nicht, denn es sind nur 28 Durchgänge, und kleine Zahlen können auch zufällig abweichen. Warum links bevorzugt wird (zum Beispiel Schatten, Feuchtigkeit oder Untergrund), sagen die Daten nicht. Das müsste man eigens prüfen.\n\n**4. Weitere Prüfung bei möglichem Dauerläufer**\n\nWenn immer derselbe Käfer vorbeilaufen könnte, sind die Durchgänge nicht unabhängig, und er könnte seine Lieblingsrichtung einfach wiederholen. Ich würde deshalb:\n- die Käfer einzeln erkennen, zum Beispiel an Größe, Farbe oder einer Markierung im Video, und je Käfer nur einen Durchgang zählen,\n- oder pro Käfer separat auswerten und schauen, ob mehrere verschiedene Käfer nach links gehen,\n- viel mehr Durchgänge über mehrere Tage aufnehmen,\n- die Gabelung testweise spiegeln oder den Weg so verändern, dass links und rechts gleich aussehen. Bleibt die Vorliebe für links, liegt es nicht am Untergrund.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gemacht. **„Eine Modellvorhersage an Daten prüfen“ ist gemeistert und gespeichert.**\n\n- **Vorhersage:** Du hast aus den gleichen Chancen den Anteil 1/2 abgeleitet.\n- **Vergleich:** Deine Formeln und die Abweichungen +2, +3 und +2 stimmen, ebenso der Gesamtanteil von 75 %.\n- **Urteil:** Du hast das Modell begründet eingeschränkt und offengelassen, warum die Käfer öfter links abbiegen.\n- **Weitere Prüfung:** Den Einwand mit demselben Käfer löst du gut, indem du Tiere unterscheidest und je Käfer nur einen Durchgang zählst.\n\nEine Feinheit: Dreimal dasselbe Vorzeichen ist ein Hinweis, aber kein Beweis gegen Zufall. Auch ein faires Modell kann so etwas gelegentlich liefern. Du hast das mit „ganz sicher ist das aber nicht“ richtig abgesichert.\n\nAls Nächstes kommt die Abschlussprüfung der Einheit, **„Gänse an der Landstraße“**. Du prüfst darin einen vermuteten Zusammenhang mit eigenen Bildzählungen und beurteilst ein Modell zur Verteilung von Gänsen. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst einmal vollständig ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6af18460-858c-5b05-9787-53efaf7f7351",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6af18460-858c-5b05-9787-53efaf7f7351",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4c01f19c-83f2-5cde-89e5-c383d0b944d8"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Gänse an der Landstraße**\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab.\n\n---\n\n## A · Auf der Weide\n\nDer Fall ist erfunden. Auf einem Streifen nahe der Straße steht ein kleiner Trupp Gänse, auf einem Streifen weiter hinten ein großer. Eine andere Gruppe berichtet „Auf Weide West stehen mehr Gänse als auf Weide Ost.“ Formuliere zur ersten Beobachtung eine messbare Frage zum Abstand von der Straße und eine passende Je-desto-Hypothese. Erkläre den Unterschied zum Satz über West und Ost. Warum ist die Größe der Streifen beim Zählen wichtig?\n\nWerte die folgende Bildfolge in einer beliebigen Tabellenkalkulation aus. Auch ein kostenloses Programm im Browser geht. Wähle vor dem Zählen für alle gleich großen Streifen dieselben Aufnahmezeiten und lege fest, wie oft du zählst. Nutze je Streifen mindestens zwei verschiedene Zeiten. Jede Kamera zeigt stets den ganzen Streifen. Die erste Zahl steht für Gänse mit erhobenem Kopf, die zweite für alle übrigen mit gesenktem Kopf.\n\n| Aufnahme | 40 m Abstand | 80 m Abstand | 120 m Abstand |\n|---|---|---|---|\n| 13 Uhr | 12 und 11 | 16 und 18 | 11 und 16 |\n| 14 Uhr | 13 und 12 | 17 und 19 | 16 und 13 |\n| 15 Uhr | 15 und 12 | 20 und 18 | 17 und 14 |\n\nGib dein eigenes digitales Rohprotokoll mit Zeiten, Abständen samt Einheit, beiden Teilzahlen und der Gesamtzahl je Bild im Chat wieder. Begründe den gemeinsamen Zeitplan. Lass das Programm für jeden Abstand den Mittelwert berechnen und erstelle daraus ein Punktdiagramm. Wie beantwortest du damit deine Frage? Beschreibe die Achsen und den Verlauf von Abstand zu Abstand. Nenne auch den Abstand mit dem höchsten Mittelwert. Gib für die Gänsezahlen je Bild und die Mittelwerte deine Tabellenformeln mit Zellen und Ergebnissen an.\n\nAm Folgetag siehst du auf einem Streifen 41 Gänse um 13 Uhr, 47 um 14 Uhr und 57 um 15 Uhr. Aus genau zwei verschiedenen Bildern ergab sich ein Mittelwert von 49. Welche Zeiten wurden ausgewählt? Begründe und nenne die zugehörige Summe.\n\n## B · Die zweite Weide\n\nEin Modell erwartet auf jeder Teilfläche im Mittel eine Gans je 20 m² Weidefläche. Die Einheit m² steht für Quadratmeter. Bei jedem Rundgang zählt das Team auf allen Teilflächen gleichzeitig. Hier sind Beispieldaten von wenigen Rundgängen.\n\n| Teilfläche | Größe | beobachteter Mittelwert an Gänsen |\n|---|---|---|\n| Bach | 600 m² | 43 |\n| Hang | 800 m² | 52 |\n| Tor | 1000 m² | 25 |\n\n„In der Summe passt es. Also sagt das Modell auch die Verteilung auf die Flächen genau voraus.“ Prüfe das mit einer digitalen Tabelle. Berechne für jede Teilfläche die Vorhersage und die Abweichung. Schreibe auch hier deine Tabellenformeln mit Zellen und Ergebnissen auf. Gib beide Summen an und erkläre, wie sie zustande kommen. Was kann das Modell nach so wenigen Rundgängen schon leisten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "277e0660-ec5a-5d25-b24c-0e91184c46b9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Gänse an der Landstraße\n\n## A · Auf der Weide\n\n**Messbare Frage:** Wie verändert sich die Zahl der Gänse auf gleich großen Streifen, wenn der Abstand zur Straße 40 m, 80 m und 120 m beträgt?\n\n**Je-desto-Hypothese:** Je weiter ein Streifen von der Straße entfernt ist, desto mehr Gänse stehen dort im Mittel.\n\n**Unterschied zum Satz über West und Ost:** „West hat mehr als Ost“ vergleicht nur zwei Orte. Es gibt keine Größe, die sich Schritt für Schritt ändert, und es lässt sich keine Je-desto-Aussage prüfen. Der Abstand ist dagegen eine Zahl in Metern, die ich einstellen und vergleichen kann. West und Ost können sich auch in vielem anderen unterscheiden, etwa im Gras oder in der Größe.\n\n**Warum die Streifengröße wichtig ist:** Auf einem größeren Streifen sehe ich schon allein wegen der Fläche mehr Gänse. Dann wüsste ich nicht, ob der Abstand oder die Größe den Unterschied macht. Deshalb müssen die Streifen gleich groß sein.\n\n**Zeitplan:** Ich zähle alle Streifen um 13, 14 und 15 Uhr, also dreimal pro Streifen, und nutze immer die ganze Aufnahme. Alle Streifen haben dieselben Zeiten, weil sich die Gänsezahl im Tagesverlauf ändert (sie steigt von 13 bis 15 Uhr). Hätte jeder Streifen andere Zeiten, könnte ein Unterschied von der Uhrzeit kommen und nicht vom Abstand.\n\n**Rohprotokoll** (ganze Zeilen nach Abstand geordnet)\n\n| Zeile | A: Zeit | B: Abstand (m) | C: Kopf erhoben | D: Kopf gesenkt | E: Gesamt `=C+D` |\n|---|---|---|---|---|---|\n| 2 | 13 Uhr | 40 | 12 | 11 | 23 |\n| 3 | 14 Uhr | 40 | 13 | 12 | 25 |\n| 4 | 15 Uhr | 40 | 15 | 12 | 27 |\n| 5 | 13 Uhr | 80 | 16 | 18 | 34 |\n| 6 | 14 Uhr | 80 | 17 | 19 | 36 |\n| 7 | 15 Uhr | 80 | 20 | 18 | 38 |\n| 8 | 13 Uhr | 120 | 11 | 16 | 27 |\n| 9 | 14 Uhr | 120 | 16 | 13 | 29 |\n| 10 | 15 Uhr | 120 | 17 | 14 | 31 |\n\n**Formeln für die Gesamtzahl:** In E2 steht `=C2+D2`, das ergibt 23. Diese Formel ziehe ich bis E10 nach unten. Die Ergebnisse stehen in der Tabelle. Beispiele: E5 = 16 + 18 = 34 und E10 = 17 + 14 = 31.\n\n**Mittelwerte:** G2 bis G4 enthalten 40, 80 und 120.\n\n| Zelle | Formel | Rechnung | Ergebnis |\n|---|---|---|---|\n| H2 | `=MITTELWERT(E2:E4)` | (23 + 25 + 27) : 3 = 75 : 3 | 25 |\n| H3 | `=MITTELWERT(E5:E7)` | (34 + 36 + 38) : 3 = 108 : 3 | 36 |\n| H4 | `=MITTELWERT(E8:E10)` | (27 + 29 + 31) : 3 = 87 : 3 | 29 |\n\n**Punktdiagramm** aus G2:H4. Ich wähle ein Punktdiagramm, weil der Abstand eine Zahl ist.\n- Die x-Achse zeigt den Abstand zur Straße in m (0 bis 140).\n- Die y-Achse zeigt den Mittelwert der Gänse pro Streifen (0 bis 40).\n- Die drei Punkte liegen bei (40 | 25), (80 | 36) und (120 | 29).\n- Von 40 m auf 80 m steigt der Mittelwert um 11. Von 80 m auf 120 m sinkt er um 7.\n- Den höchsten Mittelwert hat der Abstand **80 m** mit 36 Gänsen.\n\n**Antwort auf die Frage:** Ein gleichmäßiges „je weiter, desto mehr“ zeigen die Daten nicht. Von 40 m auf 80 m sind es mehr Gänse, bei 120 m aber wieder weniger, auch wenn dort noch mehr stehen als bei 40 m. Meine Hypothese ist also nur teilweise gestützt. Dazu kommt, dass ich nur drei Abstände habe, jeweils einen Streifen und drei Zeiten. Warum die Gänse so verteilt sind, sagen die Daten nicht. Zusätzlich fällt auf, dass auf jedem Streifen die Zahl von 13 bis 15 Uhr steigt, und zwar um je 2 pro Stunde.\n\n**Folgetag:** Zwei Bilder haben den Mittelwert 49, also ist die Summe 2 · 49 = 98. Ich probiere die Paare:\n- 41 + 47 = 88, das passt nicht.\n- 41 + 57 = 98, das passt.\n- 47 + 57 = 104, das passt nicht.\n\nAusgewählt wurden **13 Uhr und 15 Uhr**, die Summe ist **98**.\nKontrolle: 98 : 2 = 49.\n\n## B · Die zweite Weide\n\nDie Vorhersage ist die Größe geteilt durch 20, denn es gibt eine Gans je 20 m².\n\n| Zeile | A: Teilfläche | B: Größe (m²) | C: beobachtet | D: Vorhersage `=B/20` | E: Abweichung `=C-D` |\n|---|---|---|---|---|---|\n| 2 | Bach | 600 | 43 | 30 | +13 |\n| 3 | Hang | 800 | 52 | 40 | +12 |\n| 4 | Tor | 1000 | 25 | 50 | −25 |\n| 5 | Summe | 2400 | 120 | 120 | 0 |\n\n**Formeln:**\n- D2 `=B2/20` ergibt 600 : 20 = 30.\n- D3 `=B3/20` ergibt 800 : 20 = 40.\n- D4 `=B4/20` ergibt 1000 : 20 = 50.\n- E2 `=C2-D2` ergibt 43 − 30 = +13.\n- E3 `=C3-D3` ergibt 52 − 40 = +12.\n- E4 `=C4-D4` ergibt 25 − 50 = −25.\n- C5 `=SUMME(C2:C4)` ergibt 43 + 52 + 25 = 120.\n- D5 `=SUMME(D2:D4)` ergibt 30 + 40 + 50 = 120.\n- E5 `=SUMME(E2:E4)` ergibt 13 + 12 − 25 = 0.\n\n**Beide Summen:** Beobachtet sind es 120 und vorhergesagt auch 120. Die Vorhersagesumme kommt von der Gesamtfläche, denn 2400 m² : 20 m² = 120. Die beobachtete Summe stimmt zufällig genau damit überein, weil sich die Abweichungen ausgleichen. Bach und Hang haben zusammen 25 Gänse zu viel, das Tor hat 25 zu wenig.\n\n**Urteil:** Die Aussage „Die Summe passt, also stimmt auch die Verteilung“ ist falsch. Die Summe passt, die Verteilung aber nicht. Am Tor sind es nur halb so viele Gänse wie erwartet (25 statt 50). Am Bach sind es 13 mehr, also rund 43 % über der Vorhersage, und am Hang 12 mehr, also 30 %.\n\n**Was das Modell nach so wenigen Rundgängen leisten kann:** Es sagt die Gesamtzahl auf der ganzen Weide ungefähr voraus. Für die einzelnen Teilflächen taugt es bisher nicht. Ich würde es für die Verteilung einschränken: Die Fläche allein erklärt sie nicht. Warum das so ist, etwa wegen Wasser am Bach, Gras am Hang oder Störung am Tor, sagen die Zahlen nicht. Das müsste man eigens prüfen. Nach wenigen Rundgängen kann auch der Zufall eine Rolle spielen. Deshalb würde ich viel mehr Rundgänge zählen und schauen, ob die Abweichungen gleich bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**20 von 20 Punkten, bestanden.** Die Prüfung **„Gänse an der Landstraße“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| Frage und Hypothese | 4 / 4 | Messbare Frage, klare Je-desto-Hypothese, sauber vom Vergleich West/Ost abgegrenzt und gleiche Streifengröße begründet |\n| Zählprotokoll | 4 / 4 | Beide Teilzahlen, Einheit, Summenformel und ein begründeter gemeinsamer Zeitplan |\n| Diagramm und Antwort | 4 / 4 | Mittelwerte 25, 36 und 29 richtig, kein durchgehender Anstieg behauptet, höchsten Wert bei 80 m genannt |\n| Folgetag | 4 / 4 | 13 und 15 Uhr mit der Summe 98 nachvollziehbar erschlossen |\n| Zweite Weide | 4 / 4 | Vorhersagen und Abweichungen stimmen, und du hast erklärt, warum gleiche Summen nichts über die Verteilung beweisen |\n\n**Vergleich mit der Musterlösung:** Ihre Ergebnisse und Schlüsse entsprechen deinen. Du bist mit den Prozentangaben zu den Abweichungen und den Ideen zur weiteren Prüfung sogar etwas weiter gegangen.\n\n**Ein Tipp:** Den Zeitplan legst du vor dem Zählen fest. Begründe ihn deshalb vor allem damit, dass die Uhrzeit die Zahl beeinflussen **könnte**. Dass sie hier tatsächlich von 13 bis 15 Uhr steigt, siehst du erst hinterher. Das bestätigt, dass die Vorsicht sinnvoll war.\n\nAls Nächstes schlage ich **„Daten für ein Publikum darstellen“** vor. Dabei wählst du eine passende Darstellung und untersuchst, wie ein anderer Maßstab den Eindruck verändert.\n\nWollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+      "expectedStateVersion": 23,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "277e0660-ec5a-5d25-b24c-0e91184c46b9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 29.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Daten für ein Publikum darstellen**\n\nAuf einem Plakat ist eine Säule doppelt so hoch wie die andere. „Doppelt so viele Spatzen!“, ruft ein Kind. Stimmt das?\n\n**Die Idee am Beispiel** (9 Spatzen auf dem Sportplatz, 10 im Garten)\n\n- **Darstellung wählen:** Für Kinder im Vorbeigehen eignet sich eine Säule pro Ort. Ein Verlauf über die Zeit passt zu einer Linie, ein Zusammenhang zweier Messgrößen zu Punkten, Anteile an einem Ganzen zu einem Kreis.\n- **Maßstab beachten:** Beginnt die Achse bei 8, ragt die erste Säule 1 Schritt hoch und die zweite 2. Sie wirkt doppelt so hoch, obwohl der Unterschied nur 1 Spatz ist. Säulen beginnen deshalb bei null.\n- **Rückwärts denken:** Endet eine Achse oben bei 30 und füllen 5 Tiere ein Drittel der Höhe, umfasst die ganze Höhe 15 Tiere. Unten steht also 15.\n\n**Jetzt du: Ein Bildschirm am Schulgarten**\n\nEine Garten-AG will beim Schulfest zeigen, wie die Zahl offener Blüten mit den Besuchen von Hummeln zusammenhängt. Gleich große Beete wurden gleichzeitig für je 5 min beobachtet. Jede Landung zählt als Besuch. Das sind Beispieldaten.\n\n| offene Blüten | 2 | 4 | 8 |\n|---|---|---|---|\n| Besuche | 3 | 7 | 9 |\n\n1. Wähle für Kinder, die kurz vor einem Bildschirm stehen bleiben, ein Diagramm. Erstelle es digital. Nenne Werkzeug und Eingaben. Beschreibe im Chat Art, Achsen und Verlauf und begründe deine Wahl.\n2. Zeige dieselben Daten bei gleicher Bildhöhe einmal mit einer senkrechten Achse von null bis 10 und einmal von null bis 30. Was verändert sich für die Kinder, was bleibt gleich? Welche Fassung zeigst du und warum?\n3. Die Nachbar-AG zeigt ihre eigenen Zahlen. Ihre Achse endet oben bei 20, unten ist die Zahl verdeckt. Der Abstand von 14 bis 17 Besuchen füllt ein Viertel der Höhe. Welche Zahl ist verdeckt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

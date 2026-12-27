@@ -375,7 +375,12 @@ Every evidence file states that layer and
   models of a walk. A host may answer single messages with another model than
   the one named, as Sonnet 5.6 did for learners in Chemistry. Such a turn is no
   evidence and ends the walk with an error. Chemistry therefore walks with
-  Sonnet 5.5 for the learner. A walk that stays outside its focus for more
+  Sonnet 5.5 for the learner. When the safeguards of the model declined the
+  turn, the error names their category and the model the host went on with, and
+  a repeat ends the same way. In December 2026 Sonnet 5.6 declined the closing
+  task on gene therapy in Biology (`bio`). The part that starts with it is
+  walked with `--model claude-sonnet-5-5`, the model the host itself chooses,
+  and the evidence names that model. A walk that stays outside its focus for more
   than `stallTurns` turns ends, and the blocks left over are walked with
   `--blocks`. An exam on a goal of these blocks belongs to the focus wherever
   it stands in the view. The learner pauses once in every block, while its
@@ -392,7 +397,9 @@ Every evidence file states that layer and
     of the first term, also what the course assumes from earlier grades and
     other subjects, and set no learning focus. The chat plays that closing
     task, its grading, the way on and the first goal of the next term. In the
-    advanced course the extensions follow Q3, so `Q3-frei` is a seam too.
+    advanced course the extensions follow Q3, so `Q3-frei` is a seam too. The
+    papers of Q4 stand between them on the map, so the learner of this seam
+    has already passed them.
   - *The complete paper at the end* (`--part exam`). The learner has passed the
     whole course and chooses the tasks as the paper of the course file allows
     (`papers`). It hands in each task once and complete.
