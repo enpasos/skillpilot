@@ -236,12 +236,14 @@ class RegularTargetOwnDemandTest {
         SrsCard ofCovered = new SrsCard("card-a", "front", "back", null, null, List.of("A"));
         SrsCard ofUncovered = new SrsCard("card-z", "front", "back", null, null, List.of("Z"));
         mastery.put("Q", 1.0);
-        SrsCardRelease release = ReflectionTestUtils.invokeMethod(service, "cardRelease", projection, Map.copyOf(mastery), Set.of());
+        SrsCardRelease release = ReflectionTestUtils.invokeMethod(service, "cardRelease", LEARNER, projection,
+                Map.copyOf(mastery), Set.of());
         assertThat(waived()).contains("A");
         assertThat(release.isReleased(ofCovered)).isFalse();
         assertThat(release.isReleased(ofUncovered)).isFalse();
         mastery.put("Z", 1.0);
-        release = ReflectionTestUtils.invokeMethod(service, "cardRelease", projection, Map.copyOf(mastery), Set.of());
+        release = ReflectionTestUtils.invokeMethod(service, "cardRelease", LEARNER, projection,
+                Map.copyOf(mastery), Set.of());
         assertThat(release.isReleased(ofUncovered)).isTrue();
     }
 

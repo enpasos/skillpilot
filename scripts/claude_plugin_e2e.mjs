@@ -670,6 +670,7 @@ export async function runScenario({ scenario, suite, config, candidate, cli, bac
       currentTurn = turn.id
       const problem = preconditionProblem(turn.precondition, { snapshots: outcome.snapshots, events: outcome.events })
       assert.ok(!problem, `Precondition of turn ${turn.id} not met (${problem}); the learner profile no longer leads to the state this scenario tests`)
+      if (turn.nextDay) letTheNextDayCome(backend.state.schema, learnerId)
       if (turn.kind === 'prepared-start') await say(preparedPrompt, turn.id)
       else if (turn.kind === CARD_PRACTICE) {
         const opened = cardPracticeOpening(scenario, turn.id, outcome.events)
@@ -746,12 +747,24 @@ function listenerPid(port) {
   return pid ? Number(pid) : null
 }
 
+function psql(statement, variables = {}) {
+  const database = databaseSettings()
+  return spawnSync('psql', ['-h', database.host, '-p', database.port, '-U', database.user, '-d', database.database, '-v', 'ON_ERROR_STOP=1', ...Object.entries(variables).flatMap(([name, value]) => ['-v', `${name}=${value}`]), '-qtA'],
+    { encoding: 'utf8', env: { ...childEnvironment(), PGPASSWORD: database.password }, input: `${statement};\n`, timeout: 30_000 })
+}
+
+/** Moves the results of a test learner to the day before, in the schema of the test backend only. */
+function letTheNextDayCome(schema, learnerId) {
+  assert.match(schema ?? '', /^[a-z][a-z0-9_]*$/u, 'The test backend names no schema of its own')
+  assert.notEqual(schema, 'public', 'Results are moved only in a test schema')
+  const moved = psql(`with moved as (update ${schema}.mastery set updated_at = updated_at - interval '1 day' where skillpilot_id = :'learner' returning 1) select count(*) from moved`, { learner: learnerId })
+  assert.ok(moved.status === 0 && Number(moved.stdout.trim()) > 0, `No result was moved to the day before: ${(moved.stderr ?? moved.error?.message ?? '').trim().split('\n').at(-1)}`)
+}
+
 async function backendStart(config) {
   const backend = new BackendClient({ config, state: {} })
   assert.ok(!(await backend.healthy()) && !listenerPid(config.backend.port), `Port ${config.backend.port} is already in use; run "backend status" or "backend stop" first`)
-  const database = databaseSettings()
-  const schema = spawnSync('psql', ['-h', database.host, '-p', database.port, '-U', database.user, '-d', database.database, '-v', 'ON_ERROR_STOP=1', '-c', `create schema if not exists ${config.backend.schema}`],
-    { encoding: 'utf8', env: { ...childEnvironment(), PGPASSWORD: database.password }, timeout: 30_000 })
+  const schema = psql(`create schema if not exists ${config.backend.schema}`)
   assert.equal(schema.status, 0, `Cannot create schema ${config.backend.schema} with psql: ${(schema.stderr ?? schema.error?.message ?? '').trim().split('\n').at(-1)}`)
   const directory = resolve(root, BACKEND_STATE_DIR)
   mkdirSync(directory, { recursive: true, mode: 0o700 })

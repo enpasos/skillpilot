@@ -1,5 +1,6 @@
 package com.skillpilot.backend.service;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.doReturn;
 
@@ -29,6 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
@@ -56,6 +58,7 @@ class FixtureDeckLearnerServiceTest {
     @Autowired LandscapeService landscapes;
     @Autowired SrsCardStateStore cardStates;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     @PersistenceContext EntityManager entities;
     @MockitoSpyBean DeckResourceService decks;
 
@@ -80,6 +83,10 @@ class FixtureDeckLearnerServiceTest {
         assertThat(mastery.findByLearner_SkillpilotId(LEARNER)).isEmpty();
 
         mastery.saveAndFlush(new Mastery(learner, REGULAR, 1.0));
+        // The card of a goal passed today is checked from tomorrow; the other card is available today.
+        assertThat(service.startVerifiedRecallBatch(LEARNER, "de", DECK).cards())
+                .extracting(VerifiedRecallPromptCard::cardId).containsExactly("other-card");
+        letTheNextDayCome(jdbc, LEARNER);
         var after = service.startVerifiedRecallBatch(LEARNER, "de", DECK);
         assertThat(after.cards()).extracting(VerifiedRecallPromptCard::cardId).containsExactly("regular-card", "other-card");
         assertThat(after.verifiedCards()).isZero();
@@ -94,6 +101,7 @@ class FixtureDeckLearnerServiceTest {
         assertThat(service.startVerifiedRecallBatch(LEARNER, "de", DECK).cards()).isEmpty();
 
         mastery.saveAndFlush(new Mastery(learner, PREPARATION, 1.0));
+        letTheNextDayCome(jdbc, LEARNER);
         assertThat(service.startVerifiedRecallBatch(LEARNER, "de", DECK).cards())
                 .extracting(VerifiedRecallPromptCard::cardId).containsExactly("preparation-card");
     }

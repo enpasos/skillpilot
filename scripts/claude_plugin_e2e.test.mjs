@@ -9,7 +9,7 @@ import {
   PLAN_BLOCK_LAST_DAY, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, portToStop, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig, withChosenPort,
 } from './claude_plugin_e2e.mjs'
 import {
-  APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilReached, validateSuite,
+  APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilNextDay, untilReached, validateSuite,
 } from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -455,6 +455,19 @@ test('a card practice follows the turn in which the coach opened it, and its sto
   assert.equal(ratingsStoredBetween({}, {}), 0)
   assert.equal(storedCardRatings([{ type: 'component', storedRatings: 2 }, { type: 'component' }, { type: 'tool', storedRatings: 5 }, { type: 'component', storedRatings: 1 }]), 3)
 })
+test('a card check follows on the next day; a run that cannot pass the night ends before it', () => {
+  const cards = scenario('unit-choice-cards-recall')
+  const night = cards.turns.findIndex(turn => turn.nextDay)
+  assert.deepEqual(cards.turns.slice(night - 1).map(turn => turn.id), ['cards', 'check', 'recall'])
+  const today = untilNextDay(cards)
+  assert.equal(today.turns.at(-1).id, 'cards')
+  assert.ok(cards.expect.requiredTools.some(tool => tool.includes('verified_recall')) && !today.expect.requiredTools.some(tool => tool.includes('verified_recall')))
+  assert.deepEqual([today.expect.backend.recallPassedAtLeast, today.expect.backend.cardsReviewedAtLeast], [undefined, 1])
+  assert.equal(untilNextDay(scenario('direct-exam')), scenario('direct-exam'))
+  assert.deepEqual(validateSuite({ ...suite, scenarios: suite.scenarios.map(untilNextDay) }), [])
+  assert.match(validateSuite({ ...suite, scenarios: [{ ...cards, turns: [{ ...cards.turns[0], nextDay: true }, ...cards.turns.slice(1)] }] }).join(' '), /nextDay may only be true/u)
+})
+
 test('a STALE_STATE right after a card practice is expected when the coach reloads and repeats the call', () => {
   // The component's ratings raise the state version the model last read (run 2026-12-06T06-13-53.450Z).
   const evaluate = mutate => {

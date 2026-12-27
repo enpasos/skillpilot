@@ -208,6 +208,13 @@ subject (`plan-subject-switch`). Besides its status, a run is evidence for
 that record only when its report states `toolCoverage.complete` (see
 [Report](#report)).
 
+A card can be checked at the earliest on the calendar day after its learning
+goal was passed. A run against production takes one day, so it ends
+`unit-choice-cards-recall` before the turn marked `nextDay` and expects no card
+check. Such a run leaves the three tools of Verified Recall uncovered. The
+[headless pre-check](claude-plugin-e2e.md) covers them, because it can move the
+results in its own test database to the day before.
+
 The first complete run of the nine scenarios, `2026-12-06T06-13-53.450Z`, on
 6 December 2026 from 06:13 to 08:00 UTC, ended `failed` with eight of nine
 scenarios passed and `toolCoverage.complete` false. It ran at commit
