@@ -1020,18 +1020,18 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       const positions = acquisitionPositions(view, graph, reading.seeds)
       if (land === 'de') {
         // Both profiles start E1 with the same three blocks and joint task.
-        const blocks = ['71774e62-0942-5c6c-b518-121a0e797c4a', 'f8e48cda-0bc0-51a9-877f-1602136eb95c',
-          '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be']
+        const blocks = ['71774e62-0942-5c6c-b518-121a0e797c4a', '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be',
+          'f8e48cda-0bc0-51a9-877f-1602136eb95c']
         assert.deepEqual(unit.ownGoalIds.toSorted(), [cart.id, closing.id].sort(), label)
         assert.deepEqual(unit.childUnitIds, blocks, label)
         assert(unit.ancestry.includes('physics-e1'), label)
         const home = (id: string) => trail.get(id)!.at(-1)!
         const folder = home(cart.id)
         assert(folder.endsWith(':' + unit.id), label)
-        const boards = [measure, area, tangent].map(goal => home(goal.id))
+        const boards = [measure, tangent, area].map(goal => home(goal.id))
         assert.deepEqual(map.entries[folder].children, [cart.id, ...boards, closing.id], label)
         // Each block ends with a closing task of its own. The individual checks belong to the Länder.
-        const contents = [[measure, uniform, find('4780423d')], [area, find('5601b8ca')], [tangent, find('d9b27c8f')]]
+        const contents = [[measure, uniform, find('4780423d')], [tangent, find('d9b27c8f')], [area, find('d36f1db5')]]
         for (const single of [task, uniformExam, areaExam, tangentExam]) {
           assert(!reading.seeds.has(single.id) && !visibleGoalIds.has(single.id) && !trail.has(single.id), label)
         }

@@ -236,6 +236,16 @@ const MOTION_PREDICTION_TARGET = 'ec183d9d-9d14-534c-a106-b788f3c8844a'
 const MOTION_LIMITS_TARGET = 'fb45c7a0-61e2-553b-aeac-5c815b1870b7'
 const MOTION_ATLAS_TARGETS = [MOTION_PREDICTION_TARGET, MOTION_LIMITS_TARGET]
 const MEAN_ACCELERATION_TARGET = '19872eeb-cfb0-5251-9a54-faaccb780fe1'
+// The seven goals on sources, reasons and advice of 27 Dec 2026, reviewed twice independently.
+const SOURCES_AND_ADVICE_GOAL_IDS = [
+  '8bb594c3-7097-5b5a-b553-88997c4cd697',
+  '5eeef42f-ba66-522c-90e8-e9e8cf4fcf8d',
+  'd0903df8-8ab2-5ca5-9943-1e3f3e4a6da9',
+  '055136c8-3e9b-53d1-96c6-dcc6f2f1eeab',
+  'db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39',
+  '9947ad49-7fbb-57c2-ac05-827f1aead7d8',
+  '6af38300-627c-58da-bff3-880e5711eb5a',
+]
 const SEMANTIC_RECHECK_ATOMIC_GOAL_IDS = new Set([
   // National course goals of the eight blocks of 24 Dec 2026, reviewed twice independently.
   '185bba34-05b8-5159-b26a-0f7fefe36c1e',
@@ -245,6 +255,7 @@ const SEMANTIC_RECHECK_ATOMIC_GOAL_IDS = new Set([
   'e8a2f235-3702-573a-a305-d13231acc501',
   '73d52175-f28e-5046-8193-9212da8d0ce9',
   'de332859-9dbb-5f0f-87ec-f9e1dc174332',
+  ...SOURCES_AND_ADVICE_GOAL_IDS,
   MEAN_ACCELERATION_TARGET,
   ...MOTION_ATLAS_TARGETS, // E.1: reviewed prediction and limiting-line skills.
   '6ba20688-8cbf-5db1-bda8-346893798d2f', // W1: individually reviewed force balance.
@@ -714,15 +725,16 @@ const COURSE_ASSESSMENT_IDS = new Set(physicsHistory.assessments.map(row => row.
 // Each verified course addition is one new assessment. Every prior count stays fixed.
 // The eight blocks of 24 Dec 2026 add six goals of the national course (prior curricularAtomic 503, total 921).
 // The lower secondary course of 25 Dec 2026 adds one goal on air resistance and one deck.
+// The basic course of 27 Dec 2026 adds seven goals on sources, reasons and advice.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
-  curricularAtomic: 510,
+  curricularAtomic: 517,
   curricularArea: 117,
   practiceAssessment: 269 + COURSE_ASSESSMENT_IDS.size,
   programStructure: 1,
   memory: 12,
   runtimeSupport: 4,
   orientation: 16,
-  total: 929 + COURSE_ASSESSMENT_IDS.size,
+  total: 936 + COURSE_ASSESSMENT_IDS.size,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
@@ -739,6 +751,7 @@ const NATIONAL_COURSE_ONLY_GOAL_IDS = [
   'e8a2f235-3702-573a-a305-d13231acc501',
   '73d52175-f28e-5046-8193-9212da8d0ce9',
   AIR_RESISTANCE_GOAL_ID,
+  ...SOURCES_AND_ADVICE_GOAL_IDS,
 ]
 const RESISTANCE_ATLAS_TARGET = '14fc5a25-0c9b-510f-8bdc-b3ec14704d07'
 const DISCHARGE_ATLAS_TARGET = '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e'
@@ -7104,11 +7117,12 @@ assert.equal(extensionExclusions, 1)
 const nationalGoalExclusions = NATIONAL_COURSE_ONLY_GOAL_IDS.reduce((count, goalId) => {
   const level = physicsCourse.blocks.find(({ goalIds }) => goalIds.includes(goalId))?.level
   assert(level, goalId)
-  // Bavaria does not apply the goal on air resistance, so its projections never contain it.
-  const authorities = lowerAuthorities.length - (goalId === AIR_RESISTANCE_GOAL_ID ? 1 : 0)
+  // Bavaria does not apply the goals on air resistance, sources and advice, so its projections never contain them.
+  const bavaria = rawGoalById.get(goalId)?.applicability?.jurisdiction?.includes('DE-BY')
+  const authorities = lowerAuthorities.length - (bavaria ? 0 : 1)
   return count + authorities * ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level)).length
 }, 0)
-assert.equal(nationalGoalExclusions, 201)
+assert.equal(nationalGoalExclusions, 425)
 assert(!rawGoalById.get(AIR_RESISTANCE_GOAL_ID)?.applicability?.jurisdiction?.includes('DE-BY'))
 // Bavaria now holds measuring mass and the magnetic poles as preparations of its lower stage.
 // Its authority therefore leaves them out of the three national views. The older task on

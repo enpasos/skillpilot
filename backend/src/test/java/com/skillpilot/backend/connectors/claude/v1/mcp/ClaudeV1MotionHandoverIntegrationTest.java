@@ -50,7 +50,7 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
         Walk lesson = hessen ? fall : motion;
         Walk exam = hessen ? section(walk, "physics-e-phase") : motion;
         // Passing the handover says nothing about the other task on accelerated motion.
-        String other = hessen ? "f13ca187-b680-5f47-b4ad-76bd474bd8a2" : "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a";
+        String other = hessen ? "f13ca187-b680-5f47-b4ad-76bd474bd8a2" : "8613e5e5-a58a-50e3-be97-59e932c9ca15";
 
         createLearner(walk, autoPilot);
         Object projection = projection();
