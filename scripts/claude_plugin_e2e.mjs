@@ -578,14 +578,21 @@ export class BackendClient {
       return component
     }
     let component = await call('start_skillpilot_memory_practice', opened)
-    const cards = (component.cardBatch?.cards ?? []).slice(0, maxCards)
-    for (const card of cards) {
-      component = await call(APP_ONLY_TOOLS[0], {
-        learningSessionId: opened.learningSessionId, goalId: component.goalId, cardId: card.id, reviewCapability: card.reviewCapability, rating,
-        expectedStateVersion: component.expectedStateVersion, clientRequestId: randomUUID(), ...(opened.language ? { language: opened.language } : {}),
-      })
+    let cardsRated = 0
+    for (;;) {
+      const cards = (component.cardBatch?.cards ?? []).slice(0, maxCards - cardsRated)
+      for (const card of cards) {
+        component = await call(APP_ONLY_TOOLS[0], {
+          learningSessionId: opened.learningSessionId, goalId: component.goalId, cardId: card.id, reviewCapability: card.reviewCapability, rating,
+          expectedStateVersion: component.expectedStateVersion, clientRequestId: randomUUID(), ...(opened.language ? { language: opened.language } : {}),
+        })
+      }
+      cardsRated += cards.length
+      if (!cards.length || cardsRated >= maxCards || !(component.progress?.due > 0)) break
+      // The window holds at most twenty cards and then offers the next set.
+      component = await call('start_skillpilot_memory_practice', { ...opened, expectedStateVersion: component.expectedStateVersion })
     }
-    return { cardsRated: cards.length, completed: component.completed === true }
+    return { cardsRated, completed: component.completed === true }
   }
 }
 
@@ -761,25 +768,15 @@ function letTheNextDayCome(schema, learnerId) {
   assert.ok(moved.status === 0 && Number(moved.stdout.trim()) > 0, `No result was moved to the day before: ${(moved.stderr ?? moved.error?.message ?? '').trim().split('\n').at(-1)}`)
 }
 
-async function backendStart(config) {
-  const backend = new BackendClient({ config, state: {} })
-  assert.ok(!(await backend.healthy()) && !listenerPid(config.backend.port), `Port ${config.backend.port} is already in use; run "backend status" or "backend stop" first`)
-  const schema = psql(`create schema if not exists ${config.backend.schema}`)
-  assert.equal(schema.status, 0, `Cannot create schema ${config.backend.schema} with psql: ${(schema.stderr ?? schema.error?.message ?? '').trim().split('\n').at(-1)}`)
-  const directory = resolve(root, BACKEND_STATE_DIR)
-  mkdirSync(directory, { recursive: true, mode: 0o700 })
-  const token = () => randomBytes(32).toString('base64url')
-  // The archive signing secret lets a test program sign a learner backup for the import route of the web app,
-  // as the block walkthrough (scripts/claude_block_walkthrough.mjs) does to restore earlier learning results.
-  const state = { port: config.backend.port, schema: config.backend.schema, clientId: OAUTH_CLIENT_ID, clientSecret: token(), archiveSigningSecret: token(), startedAt: new Date().toISOString() }
+/** What the test backend gets beside its defaults: port, database and schema of its own, and secrets that are random per start. */
+export function backendProperties({ state, database, logFile, token }) {
   const prefix = 'skillpilot.claude.connector.v1'
-  // Random per start and handed over through the environment, not the command line.
-  const properties = {
-    'server.port': config.backend.port,
-    'spring.datasource.url': `jdbc:postgresql://${database.host}:${database.port}/${database.database}?currentSchema=${config.backend.schema}`,
-    'spring.liquibase.default-schema': config.backend.schema,
+  return {
+    'server.port': state.port,
+    'spring.datasource.url': `jdbc:postgresql://${database.host}:${database.port}/${database.database}?currentSchema=${state.schema}`,
+    'spring.liquibase.default-schema': state.schema,
     'skillpilot.security.signing-secret': state.archiveSigningSecret,
-    'logging.file.name': join(directory, 'skillpilot.log'),
+    'logging.file.name': logFile,
     [`${prefix}.enabled`]: true,
     [`${prefix}.signing-secret`]: token(),
     [`${prefix}.capability-secret`]: token(),
@@ -792,6 +789,21 @@ async function backendStart(config) {
     [`${prefix}.oauth.client-authentication-method`]: 'client_secret_basic',
     [`${prefix}.oauth.authorization-policy-version`]: 'e2e-local-v1',
   }
+}
+
+async function backendStart(config) {
+  const backend = new BackendClient({ config, state: {} })
+  assert.ok(!(await backend.healthy()) && !listenerPid(config.backend.port), `Port ${config.backend.port} is already in use; run "backend status" or "backend stop" first`)
+  const schema = psql(`create schema if not exists ${config.backend.schema}`)
+  assert.equal(schema.status, 0, `Cannot create schema ${config.backend.schema} with psql: ${(schema.stderr ?? schema.error?.message ?? '').trim().split('\n').at(-1)}`)
+  const directory = resolve(root, BACKEND_STATE_DIR)
+  mkdirSync(directory, { recursive: true, mode: 0o700 })
+  const token = () => randomBytes(32).toString('base64url')
+  // The archive signing secret lets a test program sign a learner backup for the import route of the web app,
+  // as the block walkthrough (scripts/claude_block_walkthrough.mjs) does to restore earlier learning results.
+  const state = { port: config.backend.port, schema: config.backend.schema, clientId: OAUTH_CLIENT_ID, clientSecret: token(), archiveSigningSecret: token(), startedAt: new Date().toISOString() }
+  // Handed over through the environment, not the command line.
+  const properties = backendProperties({ state, database: databaseSettings(), logFile: join(directory, 'skillpilot.log'), token })
   const log = openSync(join(directory, 'bootrun.log'), 'w', 0o600)
   const child = spawn('./gradlew', ['bootRun'], {
     cwd: resolve(root, 'backend'), detached: true, stdio: ['ignore', log, log],

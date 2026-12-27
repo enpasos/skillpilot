@@ -52,7 +52,9 @@ export const HARNESS = ['scripts/claude_block_walkthrough.mjs', 'scripts/claude_
 export const PHASES = ['entry', 'instruction', 'pause', 'resumption', 'assessment', 'feedback', 'nextStep']
 export const MODES = { manual: false, autopilot: true }
 export const CARD_RATING = 'known'
-const MAX_CARDS = 20
+/** The window shows twenty cards and then offers the next set. The learner goes on until it says that no card is left for today. */
+const CARD_SET = 20
+const MAX_CARDS = 200
 export const DEFAULT_MAX_LOAD = 13
 /** Share of the host's usage limit at which a run stops by itself. A higher one is the owner's decision for that run. */
 export const DEFAULT_USAGE_LIMIT = 0.9
@@ -851,7 +853,8 @@ export function cardPracticeProblems(turns) {
     }
     if (turn.step === 'pause') fail('practice opened during the pause')
     else if (ready.length !== 1) fail('multiple ready practices in one turn')
-    else if (!practice || practice.cardsRated !== Math.min(MAX_CARDS, ready[0].outcome.dueCards)
+    // Walks recorded before 27 December 2026 ended every practice after its first set.
+    else if (!practice || ![CARD_SET, MAX_CARDS].some(most => practice.cardsRated === Math.min(most, ready[0].outcome.dueCards))
       || practice.storedRatings !== practice.cardsRated || practice.rating !== CARD_RATING || practice.ratedBy !== 'test-program') {
       fail('the opened batch lacks matching stored ratings')
     } else if (typeof practice.completed !== 'boolean'
