@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:876355702297c1c4c057dc6351fb7dc04d620d046f4ed72224b08b08179caffc
+Closing task: Is there enough room for the spring trolley? (796e0995-de94-5698-bd10-c0286f4876cb)
+Two readings by independent models: the first read the complete former edition sha256:1cab49a8e37ff1870c73678667d26f8a2d78d8f63eec0647f7ca678662a7c818, the second the corrections made after it and the complete present edition.
+Corrections: The first reader left no open remark; the changes unify the notation. The kinetic energy is now written $E_\mathrm{kin}$ throughout the lesson and the solution of A, with $E_\mathrm{k}$ named once as another form, and the turning distance is tied to the amplitude $\hat s$. I checked every changed passage of the block in German and English: no stray $E_\mathrm{k}$ remains, the symbol matches the picture and the prior goal 'Kinetische Energie', and $\hat s$ is defined in 'Charakteristische Schwingungsgrößen'. In the changed prior texts I recomputed the tangent slope $-1$ m/s, the final position $4-1+0.25=3.25$ m and the maximum speed $45\cdot2\pi/1.4\approx202$ mm/s, given as about $200$ mm/s; they are correct and do not conflict with this block.
+Path:
+- Energie und Energieerhaltung in Schwingungen: teaches conservation of $E_\mathrm{sp}+E_\mathrm{kin}$, $E_\mathrm{sp}=\frac12Ds^2$ from mean force times distance, the turning distance as the amplitude $\hat s$, the sum of both energies away from the centre and the comparison with the pendulum; the example ($0.0882$ J, $0.14$ m) and the exercise ($12$ N/m, $0.60$ m/s) are correct.
+Closing task:
+- A: uses $E_\mathrm{kin}+E_\mathrm{sp}$ at one position and $E_\mathrm{ges}=\frac12Ds_\mathrm{max}^2$ from the lesson; new is that only a moving state away from the centre is given, that the learner has to see the need for the sum, and that the result is a clearance on the opposite side.
+- B: uses equal spring energy at the same position from the lesson and reading errors as bounds from the prior goals 'Gleichförmige Bewegung und Geschwindigkeit' and 't-v-Diagramm und Ortsänderung als Fläche'; new is testing the frictionless model against two measured velocities and limiting the claim about the cause.
+- C: uses $E_\mathrm{sp}=\frac12Ds^2$ and its derivation from the mean force; new is refuting a proposed linear split, finding the kinetic share $5/9$ and giving the force argument for a part of the distance.
+- D: uses the pendulum comparison of the lesson, where a quarter of the height belongs to half the turning distance; new is that the condition is set through the kinetic share, so the learner passes from $0.64$ to $0.36$ and back to $0.64$, takes a root and names both sides of the track.
+Must fix: none.
