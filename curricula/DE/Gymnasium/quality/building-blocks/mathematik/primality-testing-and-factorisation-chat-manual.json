@@ -1,0 +1,1180 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "30bbdb52-2d30-5794-8dbc-3b2895918a1c",
+ "label": "primality-testing-and-factorisation",
+ "title": "Primzahltest und Zerlegung in Faktoren",
+ "taskId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+ "contentSha256": "sha256:0347bb5ba800f87fb0967faeae3cb33b228d72caa745474997fcaf2e4caf3761",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendBuild": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:750e9da98ffa55aa75a89e89436ff015b9570b6b4e5eef1e528067856c10af7d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-63d671f9",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 57,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-63d671f9/manual/walk-manual-transcript-57.json",
+   "finalSha256": "sha256:5fda33da41a11bb62b87ef51068680b3e892bba7307502a11a5f7fa193cfd71e",
+   "sha256": "sha256:e065715ef45099da18978c8ba724c6bb25781225b94547207eaa591099801470",
+   "bytes": 189201,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 19,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 28,
+   "firstGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 27
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+     "completed": true,
+     "turn": 31,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+     "completed": true,
+     "turn": 38,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 5,
+   "stoppedAtGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0e7bda6134fcb0624f4ea4664e7b629b0afc5a6d7454e8013a699b07df10f52b",
+    "rubricRevision": "sha256:62efa937df83cb2da360218d43d51a2edb2bb370d43336b5c4acc1280707776a",
+    "fingerprint": "sha256:e3a05e0cc06f27f40d19b61870e23fdab90d5d60fa1ef73cf45709d0de9aa093",
+    "passedAt": "2026-12-27T08:46:25.527669Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 1,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0e7bda6134fcb0624f4ea4664e7b629b0afc5a6d7454e8013a699b07df10f52b",
+    "rubricRevision": "sha256:62efa937df83cb2da360218d43d51a2edb2bb370d43336b5c4acc1280707776a",
+    "fingerprint": "sha256:e3a05e0cc06f27f40d19b61870e23fdab90d5d60fa1ef73cf45709d0de9aa093",
+    "passedAt": "2026-12-27T08:46:25.527669Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+   "toTitle": "RSA-Verfahren mathematisch erläutern und anwenden (LK)",
+   "to": {
+    "block": "why-the-two-exponentiations-in-rsa-undo-each-other",
+    "unitId": "98011ba6-dbac-5cb1-862c-1661c27db8ef"
+   },
+   "turn": 42,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 27,
+   "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 42,
+   "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T08:42:21.337Z",
+   "endedAt": "2026-12-27T08:43:51.992Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T08:43:52.989Z",
+   "endedAt": "2026-12-27T08:46:50.804Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d32f599e-3b38-5557-8ad3-565bcd99f4c6": "Primzahltests erläutern (LK)",
+  "1c1754b7-2cd3-5635-824d-ce93f7b99514": "Faktorisierungsverfahren erläutern (LK)",
+  "37cfd0f5-7c66-5c66-b568-22cf53ca8690": "Die Türen im Escape-Room",
+  "97b03cce-6641-5ec9-a6d2-f31838e2dbb9": "RSA-Verfahren mathematisch erläutern und anwenden (LK)",
+  "5f002398-7091-5bdd-a6cf-dd5deed64d9c": "Lernkarten - Beweise und Zahlentheorie"
+ },
+ "cost": {
+  "coachUsd": 0.7736,
+  "learnerUsd": 0.1632,
+  "totalUsd": 0.9368
+ },
+ "startedAt": "2026-12-27T08:42:21.337Z",
+ "finishedAt": "2026-12-27T08:46:50.804Z",
+ "transcript": [
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Primzahltests erläutern (LK)\n\nBei sehr großen Zahlen dauert die Suche nach Teilern viel zu lange. Ein Primzahltest sucht deshalb keinen Teiler, sondern prüft, ob sich die Zahl **wie eine Primzahl verhält**.\n\nNaheliegend wäre der kleine Satz von Fermat. Es gibt aber einen Haken: $2^{340}\\equiv1 \\pmod{341}$, obwohl $341=11\\cdot31$ ist.\n\nDer **Miller-Rabin-Test** schaut deshalb zusätzlich auf eine zweite Eigenschaft von Primzahlen. Die kannst du selbst finden:\n\n**Welche Reste $x$ erfüllen $x^2\\equiv1 \\pmod p$, wenn $p$ eine Primzahl ist? Begründe das. Prüfe dann, ob es modulo $15$ auch so ist.**\n\nWenn du lieber erst den ganzen Test an einem Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Primzahltests erläutern (LK)**\n\nVerschlüsselungsverfahren wie RSA brauchen sehr große Primzahlen. Aber wie erkennt man bei einer Zahl mit 100 Stellen, ob sie prim ist? Alle möglichen Teiler durchzuprobieren, würde viel zu lange dauern. Tests wie der **Miller-Rabin-Test** suchen deshalb keinen Teiler. Sie prüfen, ob sich die Zahl **wie eine Primzahl verhält**.\n\nEin Ausgangspunkt ist der kleine Satz von Fermat, den du schon kennst: Ist p prim und kein Teiler von a, dann gilt a^(p−1) ≡ 1 (mod p).\n\n**Deine erste Einschätzung:** Du prüfst eine große Zahl n und findest für eine Basis a, dass a^(n−1) ≡ 1 (mod n) gilt. Darfst du daraus schließen, dass n eine Primzahl ist? Warum oder warum nicht?\n\nEine Vermutung reicht. Wenn du lieber zuerst den Test an einem Beispiel erklärt haben möchtest, sag es einfach. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute nein: Der Satz von Fermat sagt nur „wenn p prim ist, dann gilt die Kongruenz“, die Umkehrung muss nicht stimmen. Es könnte also auch zusammengesetzte Zahlen geben, die für eine bestimmte Basis a zufällig 1 liefern, z. B. ist bei a = 1 das Ergebnis immer 1.",
+   "coach": [
+    "**Ja, deine Begründung trifft den Kern:** Fermat gilt nur in eine Richtung. Dein Beispiel a = 1 zeigt auch, dass manche Basen gar nichts verraten. Und selbst mit anderen Basen kann man getäuscht werden: 2³⁴⁰ ≡ 1 (mod 341), obwohl 341 = 11 · 31 ist.\n\n**Was Miller-Rabin zusätzlich prüft**\n\nIst p prim, dann folgt aus x² ≡ 1 (mod p) immer x ≡ 1 oder x ≡ −1. Denn p teilt x² − 1 = (x − 1)(x + 1) und muss als Primzahl einen der beiden Faktoren teilen.\n\nEine 1 darf beim Quadrieren also nur aus 1 oder −1 entstehen.\n\n**Der Ablauf** (für ungerades n > 3):\n1. Schreibe n − 1 = 2ˢ · d mit ungeradem d.\n2. Wähle eine Basis a zwischen 2 und n − 2.\n3. Berechne a^d (mod n) und quadriere weiter, bis zum Exponenten 2^(s−1) · d.\n4. Die Zahl **besteht**, wenn der erste Rest 1 ist oder irgendeiner dieser Reste −1 ist. Sonst besteht sie nicht.\n\n**Am Beispiel 341:** 340 = 2² · 85. Es ist 2⁸⁵ ≡ 32 und 2¹⁷⁰ ≡ 1. Die 1 entsteht also aus 32, und das ist bei einer Primzahl unmöglich.\n\n**Jetzt du:** Ein Programm testet n = 561 zur Basis 2 und erhält diese (richtigen) Reste:\n\n| Exponent | 35 | 70 | 140 | 280 | 560 |\n|---|---|---|---|---|---|\n| Rest | 263 | 166 | 67 | 1 | 1 |\n\nEs meldet: „Am Ende steht 1, also besteht 561 den Test.“\n\nStimmt das? Begründe, und sag, was man aus diesen Resten **sicher** über 561 schließen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das stimmt nicht. Dass am Ende 1 steht, ist nur der Fermat-Test. Miller-Rabin schaut darauf, **woraus** die 1 entsteht.\n\n**Rechenweg:**\n- 561 − 1 = 560 = 2⁴ · 35, also s = 4 und d = 35.\n- Zu prüfen sind die Exponenten 35, 70, 140 und 280 mit den Resten 263, 166, 67 und 1.\n- Der erste Rest ist 263, also nicht 1.\n- −1 wäre modulo 561 die Zahl 560, und die kommt nirgends vor.\n\nAlso besteht 561 den Test **nicht**.\n\n**Sicherer Schluss:** 561 ist zusammengesetzt. Es ist 67² ≡ 1 (mod 561), obwohl 67 weder 1 noch −1 ist. Bei einer Primzahl wäre das unmöglich.\n\n**Kontrolle:** 67² = 4489 = 8 · 561 + 1. Man kann damit sogar Teiler finden: 561 teilt 66 · 68, und ggT(66, 561) = 33, ggT(68, 561) = 17. Tatsächlich ist 561 = 33 · 17 = 3 · 11 · 17.",
+   "coach": [
+    "**Alles richtig, und sauber begründet.** Du hast erkannt, dass nicht die letzte 1 entscheidet, sondern ihre Herkunft: 67² ≡ 1 verrät, dass 561 zusammengesetzt ist. Auch deine Zerlegung über den ggT stimmt. 561 ist ein besonders schöner Fall: Für jede zu 561 teilerfremde Basis ist sogar a⁵⁶⁰ ≡ 1, der reine Fermat-Test lässt sich dort also sehr leicht täuschen.\n\nJetzt fehlt noch die andere Seite, nämlich ein **bestandener** Test.\n\n**a)** Führe den Miller-Rabin-Test für n = 25 zur Basis a = 7 selbst durch. Was darfst du aus dem Ergebnis über 25 schließen, und was zeigt das über den Test?\n\n**b)** Ohne Beweis darfst du benutzen: Eine ungerade zusammengesetzte Zahl n > 3 besteht den Test bei höchstens ¼ der erlaubten Basen. Ein Programm prüft eine große ungerade Zahl mit 10 zufällig und unabhängig gewählten Basen, und sie besteht jedes Mal. Was weiß man dann, und was nicht? Und was wüsste man, wenn sie bei nur einer der 10 Basen durchfiele?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 25 − 1 = 24 = 2³ · 3, also s = 3 und d = 3. Zu prüfen sind die Exponenten 3, 6 und 12.\n\n- 7³ = 343 = 13 · 25 + 18, also 7³ ≡ 18\n- 7⁶ ≡ 18² = 324 ≡ 24 ≡ −1 (mod 25)\n- 7¹² ≡ (−1)² = 1\n\nEs taucht eine −1 auf, also **besteht** 25 den Test zur Basis 7. Trotzdem ist 25 = 5 · 5 zusammengesetzt. Aus einem bestandenen Test darf man also nicht schließen, dass n prim ist. Die Basis 7 „lügt“ hier. Kontrolle: 7² = 49 ≡ −1, also 7³ ≡ −7 ≡ 18. Passt.\n\n**b)** *10-mal bestanden:* Bewiesen ist damit nicht, dass n prim ist. Man weiß nur: **Falls** n zusammengesetzt wäre, läge die Wahrscheinlichkeit, trotzdem alle 10 Tests zu bestehen, bei höchstens (1/4)¹⁰ = 1/1 048 576, also unter etwa 0,0001 %. Deshalb kann man n für praktische Zwecke als prim behandeln.\n\nDas heißt aber nicht, dass „n mit dieser Wahrscheinlichkeit zusammengesetzt ist“. n ist entweder prim oder nicht, der Zufall steckt nur in der Wahl der Basen.\n\n*Bei einer von 10 Basen durchgefallen:* Dann ist n **sicher** zusammengesetzt, egal wie die anderen 9 ausgehen, denn eine Primzahl besteht bei jeder erlaubten Basis. Einen Teiler kennt man dadurch aber nicht unbedingt.",
+   "coach": [
+    "**Sehr stark, beides stimmt.**\n- **a)** Du hast den Test korrekt durchgeführt und richtig gefolgert: 25 besteht zur Basis 7 und ist trotzdem zusammengesetzt. „Bestanden“ beweist also nichts.\n- **b)** Du hast die Unterscheidung getroffen, an der viele scheitern: (¼)¹⁰ begrenzt die Wahrscheinlichkeit, dass eine zusammengesetzte Zahl alle Runden übersteht. Es ist nicht die Wahrscheinlichkeit, dass dein n zusammengesetzt ist. Ein einziges Durchfallen ist dagegen ein Beweis.\n\nDamit ist **„Primzahltests erläutern“ gemeistert und gespeichert**. 🎉\n\nIn dieser Einheit sind **3 Karteikarten fällig**. Danach wäre als nächstes Thema **Faktorisierungsverfahren erläutern** dran. Das passt gut, denn der Test sagt dir zwar, *dass* eine Zahl zusammengesetzt ist, aber meist nicht, *welche* Teiler sie hat.\n\nMöchtest du mit den Karten weitermachen, oder hast du erst noch Fragen zu den Primzahltests?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1c1754b7-2cd3-5635-824d-ce93f7b99514"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **3 Karteikarten** zu „Primzahltest und Zerlegung in Faktoren“ sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**, dann geht es mit den Faktorisierungsverfahren weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "30bbdb52-2d30-5794-8dbc-3b2895918a1c",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Faktorisierungsverfahren erläutern (LK)**\n\nDer Miller-Rabin-Test kann beweisen, *dass* eine Zahl zusammengesetzt ist, liefert aber meist keine Faktoren. Bei 561 hast du selbst schon gezeigt, wie man welche finden kann: Aus 67² ≡ 1² hast du mit dem ggT Teiler gewonnen.\n\n**Die Grundidee** hinter dem quadratischen Sieb ist genau das. Will man N zerlegen, sucht man x und y mit\n\nx² ≡ y² (mod N).\n\nDann teilt N das Produkt (x − y)(x + y), und ggT(x − y, N) oder ggT(x + y, N) kann einen echten Faktor liefern.\n\nDie Kunst ist, solche Paare zu **finden**. Dafür wählt man x knapp über √N, sodass x² − N klein ist und sich oft in kleine Primzahlen zerlegen lässt.\n\n**Probier es an N = 1649** (√1649 ≈ 40,6):\n\n| x | x² − 1649 | Zerlegung |\n|---|---|---|\n| 41 | 32 | 2⁵ |\n| 43 | 200 | 2³ · 5² |\n\nKeiner der beiden Werte ist eine Quadratzahl. **Hast du eine Idee, wie man trotzdem an x² ≡ y² (mod 1649) kommt?** Wenn ja, führe es bis zu den Faktoren durch. Wenn nicht, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1c1754b7-2cd3-5635-824d-ce93f7b99514"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. **„Primzahltests erläutern“** ist gemeistert und gespeichert. Die **Faktorisierungsverfahren** haben wir gerade erst begonnen, das Ziel ist noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**.\n\nBis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Faktorisierungsverfahren erläutern (LK)\n\n**Die Ausgangsfrage:** Ein Primzahltest kann beweisen, dass 1649 zusammengesetzt ist, ohne einen einzigen Faktor zu nennen. Wie findet man die Faktoren? Ein Weg ist das **quadratische Sieb**.\n\n**Die Grundidee**\nSuche Zahlen x und y mit x² ≡ y² (mod N). Dann teilt N die Differenz x² − y², also das Produkt (x − y)·(x + y). Mit etwas Glück steckt ein Faktor von N in der ersten Klammer und ein anderer in der zweiten.\n\n**Schritt 1: Sammeln**\nWir nehmen x knapp über √1649 ≈ 40,6, damit x² − 1649 klein bleibt:\n\n| x | x² − 1649 | Primfaktoren |\n|---|---|---|\n| 41 | 32 | 2⁵ |\n| 42 | 115 | 5 · 23 |\n| 43 | 200 | 2³ · 5² |\n\nBehalten werden nur Zeilen, die ausschließlich kleine Primzahlen enthalten, hier 2, 3, 5 und 7 (die *Faktorbasis*). Die 115 fällt wegen der 23 weg.\n\n**Schritt 2: Kombinieren**\nWeder 32 noch 200 ist eine Quadratzahl, ihr Produkt aber schon: 32 · 200 = 2⁸ · 5² = 80². Wegen 41² ≡ 32 und 43² ≡ 200 (mod 1649) folgt:\n\n(41 · 43)² ≡ 80², und mit 41 · 43 = 1763 ≡ 114 also **114² ≡ 80² (mod 1649)**.\n\n**Jetzt du:** Wie kommst du von dieser Kongruenz zu den Faktoren von 1649? Rechne es aus und erkläre in eigenen Worten, warum dabei Teiler von 1649 herauskommen können.\n\nWenn du unsicher bist, frag einfach nach. Falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du schon gelöst hast. Danach schauen wir uns an, woher das „Sieb“ seinen Namen hat und wann der Trick scheitert."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Aus 114² ≡ 80² (mod 1649) folgt, dass 1649 die Differenz 114² − 80² = (114 − 80)·(114 + 80) = 34 · 194 teilt. Jetzt bestimme ich den ggT von jeder Klammer mit 1649 (euklidischer Algorithmus):\n\n- ggT(1649, 34): 1649 = 48 · 34 + 17 und 34 = 2 · 17, also **17**\n- ggT(1649, 194): 1649 = 8 · 194 + 97 und 194 = 2 · 97, also **97**\n\nProbe: 17 · 97 = 1649 ✓, und 114² − 80² = 12996 − 6400 = 6596 = 4 · 1649 ✓\n\n**Warum das klappt:** 1649 teilt das Produkt 34 · 194, aber keine der beiden Zahlen allein, denn beide sind nicht durch 1649 teilbar (34 ist kleiner, und 194 ist kein Vielfaches davon). Also müssen sich die Primfaktoren von 1649 auf beide Klammern verteilen. Der ggT holt dann den jeweiligen Anteil heraus, und das ist ein echter Teiler, also weder 1 noch 1649.\n\nWäre dagegen 114 ≡ ±80 (mod 1649), dann würde eine Klammer schon ganz von 1649 geteilt, und man bekäme nur die nutzlosen Teiler 1 und 1649.",
+   "coach": [
+    "Das ist richtig und sauber begründet. Du hast den ggT-Schritt ausgeführt, erklärt, warum echte Teiler herauskommen, und den nutzlosen Fall x ≡ ±y erkannt.\n\nDas Sammeln und Kombinieren habe ich dir aber vorgemacht. Das probierst du jetzt selbst, mit **N = 2041** und der Faktorbasis **2, 3, 5, 7**:\n\n| x | 46 | 47 | 48 | 49 | 50 | 51 |\n|---|---|---|---|---|---|---|\n| x² − 2041 | 75 | 168 | 263 | 360 | 459 | 560 |\n\n**a) Sammeln und kombinieren:** Welche Zeilen sind brauchbar? Wähle daraus Zeilen, deren Produkt eine Quadratzahl ist, erkläre, woran du das erkennst, und zerlege damit 2041.\n\n**b) Sieben:** Die Werte bei x = 46 und x = 49 sind durch 5 teilbar. Nenne drei weitere x > 49, für die das auch gilt, ohne die Werte auszurechnen. Begründe das, und erkläre, warum diese Beobachtung beim Suchen brauchbarer Zeilen viel Arbeit spart.\n\nSchreib deine Überlegungen in eigenen Worten dazu. Zwischenergebnisse darfst du modulo 2041 klein halten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Sammeln und kombinieren**\n\nIch zerlege die Werte:\n\n| x | x² − 2041 | Zerlegung | brauchbar? | Exponenten mod 2 für (2, 3, 5, 7) |\n|---|---|---|---|---|\n| 46 | 75 | 3 · 5² | ja | (0,1,0,0) |\n| 47 | 168 | 2³ · 3 · 7 | ja | (1,1,0,1) |\n| 48 | 263 | prim | nein | – |\n| 49 | 360 | 2³ · 3² · 5 | ja | (1,0,1,0) |\n| 50 | 459 | 3³ · 17 | nein | – |\n| 51 | 560 | 2⁴ · 5 · 7 | ja | (0,0,1,1) |\n\nEin Produkt ist genau dann eine Quadratzahl, wenn jeder Primfaktor insgesamt mit geradem Exponenten vorkommt. Die Vektoren müssen sich also modulo 2 zu (0,0,0,0) addieren. Das klappt mit allen vier brauchbaren Zeilen:\n\n75 · 168 · 360 · 560 = 2¹⁰ · 3⁴ · 5⁴ · 7² = (2⁵ · 3² · 5² · 7)² = 50400²\n\nModulo 2041:\n- rechts: 50400 ≡ 1416\n- links: 46 · 47 = 2162 ≡ 121, dann 121 · 49 = 5929 ≡ 1847, dann 1847 · 51 = 94197 ≡ 311\n\nAlso **311² ≡ 1416² (mod 2041)**. Es ist 311 ≢ ±1416, denn die Differenz ist 1105 und die Summe 1727.\n\n- ggT(1105, 2041) = **13**\n- ggT(1727, 2041) = **157**\n\nProbe: 13 · 157 = 2041 ✓\n\n**b) Sieben**\n\nWeitere x mit durch 5 teilbarem Wert sind **51, 54 und 56**.\n\nBegründung: (x+5)² − 2041 = (x² − 2041) + 10x + 25, und 10x + 25 ist durch 5 teilbar. Die Teilbarkeit durch 5 wiederholt sich also alle 5 Schritte, ausgehend von 46 und von 49. Anders gesagt: 2041 ≡ 1 (mod 5), also braucht man x² ≡ 1, das heißt x ≡ 1 oder 4 (mod 5). Zur Kontrolle: x = 51 liefert 560, das ist durch 5 teilbar ✓\n\nDie Arbeitsersparnis: Man muss nicht jeden Wert einzeln durch jede Primzahl der Faktorbasis probeweise teilen. Für jede Primzahl p sucht man einmal die passenden Startstellen und springt dann in p-Schritten durch die Liste. Nur dort teilt man p heraus (auch mehrfach, falls es geht). Wo am Ende 1 übrig bleibt, ist die Zeile brauchbar.",
+   "coach": [
+    "Alles richtig: Zerlegungen, Exponentenvektoren, beide ggT und die Begründung für die Schrittweite 5. Die Faktorbasis und die Parität der Exponenten hast du fachsprachlich sauber eingesetzt.\n\nOffen ist noch eine Frage: **Für welche Zahlen taugt das Verfahren überhaupt?**\n\n1. **N = p · q** mit zwei verschiedenen ungeraden Primzahlen: Warum gibt es hier Paare mit x² ≡ y² (mod N), aber x ≢ ±y? Betrachte dazu die Kongruenz getrennt modulo p und modulo q. y darfst du als teilerfremd zu N annehmen.\n2. **N = 343 = 7³:** Warum hilft bei einem zu N teilerfremden y kein einziges solches Paar?\n3. **Vor dem Start:** Jemand gibt dir eine große Zahl zum Zerlegen. Was prüfst du, bevor du das Sieb anwirfst, und wo liegt auch danach noch seine Grenze?\n\nEine kurze Begründung in eigenen Worten genügt jeweils. Zu Punkt 1 kann dir der chinesische Restsatz helfen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. N = p · q**\n\nx² ≡ y² (mod N) gilt genau dann, wenn es modulo p und modulo q gilt. Modulo einer Primzahl p heißt das p | (x − y)(x + y), also x ≡ y oder x ≡ −y (mod p). Für q ist es genauso.\n\nNach dem chinesischen Restsatz darf ich die Vorzeichen für p und q unabhängig wählen. Ich nehme x ≡ y (mod p) und x ≡ −y (mod q). Dann ist x² ≡ y² (mod N).\n\n- x ≢ y (mod N), denn modulo q wäre sonst y ≡ −y, also q | 2y. Das geht nicht, weil q ungerade und y teilerfremd zu N ist.\n- x ≢ −y (mod N), aus demselben Grund modulo p.\n\nDann ist ggT(x − y, N) = p und ggT(x + y, N) = q. Von den vier Vorzeichenkombinationen sind also zwei nützlich.\n\nKontrolle mit N = 15 und y = 1: x = 4 gibt 16 ≡ 1, und ggT(4 − 1, 15) = 3 ✓\n\n**2. N = 343 = 7³**\n\nEs muss 7³ | (x − y)(x + y) gelten. Würde 7 beide Klammern teilen, dann auch ihre Differenz 2y, also y. Das ist ausgeschlossen. Deshalb steckt die ganze 7³ in einer einzigen Klammer, und es ist x ≡ y oder x ≡ −y (mod 343). Man bekommt nur die Teiler 1 und 343.\n\n**3. Vor dem Start**\n\n- Ist N gerade oder hat es andere kleine Primfaktoren? Das findet Probedivision schneller.\n- Ist N selbst prim? Das zeigt ein Primzahltest. Sonst sucht man vergeblich.\n- Ist N eine Primzahlpotenz? Dazu ziehe ich die k-te Wurzel für k = 2, 3, … (solange 3^k ≤ N) und schaue, ob sie ganzzahlig ist.\n\n**Grenze:** Auch dann kann eine Kombination nur x ≡ ±y liefern, und man muss eine andere probieren. Vor allem wird bei großem N der Wert x² − N groß und zerfällt nur noch selten in kleine Primzahlen. Man braucht dann eine viel größere Faktorbasis, deshalb auch viel mehr brauchbare Zeilen und eine viel längere Liste zum Sieben. Der Aufwand wächst zwar langsamer als bei Probedivision, aber viel schneller als jedes Polynom in der Stellenzahl (soweit ich weiß). Zahlen mit mehreren hundert Stellen, wie bei RSA, schafft man damit praktisch nicht.",
+   "coach": [
+    "Das stimmt in allen drei Punkten. **Ich werte das Lernziel „Faktorisierungsverfahren erläutern (LK)“ als gemeistert, und es ist gespeichert.** 🎉\n\n- **Verfahren:** Du hast 2041 selbst zerlegt: Werte gesammelt, mit den Exponentenvektoren kombiniert, den ggT gebildet und das Sieben in p-Schritten begründet.\n- **N = p · q:** Dein Argument mit den unabhängig wählbaren Vorzeichen ist vollständig, auch der Nachweis, dass x ≢ ±y gilt.\n- **7³:** Der Schluss über die Differenz 2y trifft den Kern.\n- **Grenzen:** Deine Einschätzung passt. Die Laufzeit des quadratischen Siebs gilt nach heuristischer Analyse als subexponentiell, also schneller wachsend als jedes Polynom in der Stellenzahl und langsamer als exponentiell.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Ist es für dich in Ordnung, damit weiterzumachen und danach die Prüfungsaufgabe „Die Türen im Escape-Room“ anzugehen, oder hast du noch Fragen zum Sieb?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "37cfd0f5-7c66-5c66-b568-22cf53ca8690"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht bereit. Beantworte sie dort und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Danach geht es zur Prüfungsaufgabe **„Die Türen im Escape-Room“**. Falls die Kartenansicht bei dir nicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "30bbdb52-2d30-5794-8dbc-3b2895918a1c",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 33,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Türen im Escape-Room\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Sie läuft wie eine Klassenarbeit: Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich weder Hinweise noch Rückmeldungen.\n\n---\n\nIn einem Escape-Room trägt jede Tür eine Zahl N. Die Tür geht auf, wenn man zwei natürliche Zahlen größer als eins eingibt, deren Produkt N ist. Ein Programm hat zwei Türzahlen mit dem Miller-Rabin-Test zur Basis 2 untersucht. Es berechnet zu mehreren Exponenten k den Rest von 2ᵏ modulo N. Dabei rechnet es immer bis k = N − 1 weiter. Alle Reste sind richtig. Du darfst einen Taschenrechner für die Grundrechenarten benutzen, aber keine Funktion zum Zerlegen in Faktoren.\n\n**Protokoll der ersten Tür mit N = 2701:**\n\n| k | 675 | 1350 | 2700 |\n|---|---|---|---|\n| Rest von 2ᵏ | 2337 | 147 | 1 |\n\n**Protokoll der zweiten Tür mit N = 3401:**\n\n| k | 425 | 850 | 1700 | 3400 |\n|---|---|---|---|---|\n| Rest von 2ᵏ | 1820 | 3227 | 3068 | 2057 |\n\n### A\nBeide Protokolle beweisen, dass die Türzahl zusammengesetzt ist. Zeige das für jede Tür auf dem angegebenen Weg.\n\n**Erste Tür:** Nimm an, 2701 wäre eine Primzahl. Begründe, welche Reste dann im Protokoll unmittelbar vor der 1 stehen könnten. Vergleiche sie mit dem Rest, der dort wirklich steht, und zieh den Schluss.\n\n**Zweite Tür:** Nenne die Eigenschaft von Primzahlen, gegen die der Rest beim Exponenten 3400 verstößt, und zieh den Schluss.\n\nZwei Tatsachen darfst du ohne Beweis benutzen: den kleinen Satz von Fermat und den Satz „Teilt eine Primzahl ein Produkt, dann teilt sie einen der Faktoren“. Jede andere Eigenschaft von Primzahlen, die du brauchst, musst du begründen.\n\nDanach testet das Programm 2701 auch zur Basis 16. Zeige mit dem Protokoll der ersten Tür, dass 16⁶⁷⁵ modulo 2701 den Rest 1 hat. Welche Meldung muss das Programm zur Basis 16 ausgeben, „bestanden“ oder „nicht bestanden“? Begründe, warum der Rest beim Exponenten 675 für diese Meldung genügt. Entscheide mit Begründung, ob die Meldung deinem Ergebnis zur ersten Tür widerspricht.\n\n### B\nBerechne aus dem Protokoll der ersten Tür zwei Zahlen, die diese Tür öffnen. Probedivision ist nicht erlaubt. Erkläre, warum dein Weg echte Faktoren liefert, und schreib eine Probe für deine beiden Zahlen auf.\n\nMira sucht in einem Protokoll immer einen Rest, dessen Quadrat den Rest 1 hat. Aus ihm will sie die Faktoren gewinnen. Sie sagt: „Das gelingt bei jedem Protokoll, das beweist, dass eine Zahl zusammengesetzt ist.“ Prüfe das an jedem der vier Reste im Protokoll der zweiten Tür, auch am letzten. Beurteile dann Miras Behauptung.\n\n### C\nFür die zweite Tür liegt diese Tabelle bereit:\n\n| x | 59 | 61 | 64 | 67 | 69 |\n|---|---|---|---|---|---|\n| x² − 3401 | 80 | 320 | 695 | 1088 | 1360 |\n\nLea wählt die Spalten 59, 67 und 69. Das Produkt der unteren Werte ist die Quadratzahl 10 880². Sie rechnet nach der Idee des quadratischen Siebs weiter und bildet zum Schluss zwei ggT mit 3401. Gib beide ggT an und zeige den Rechenweg. Erkläre, warum Lea die Tür mit dieser Auswahl nicht öffnen kann. Wähle dann andere Spalten und bestimme mit ihnen zwei Zahlen, die die zweite Tür öffnen. Erläutere, wie du deine Spalten auswählst, welche zwei Quadrate du vergleichst und wie du daraus die Faktoren bekommst.\n\n### D\nBen kombiniert keine Spalten. Er prüft für x = 59, x = 60, x = 61 und so weiter, ob x² − 3401 selbst eine Quadratzahl ist. Bis x = 75 findet er keine. Er sagt: „Also lässt sich 3401 nicht in zwei Faktoren größer als eins zerlegen.“ Beurteile seinen Schluss. Leite dazu aus deinen beiden Faktoren aus C her, bei welchem x Ben zum ersten Mal Erfolg hätte. Begründe, dass es vorher nicht geht, ohne weitere Werte für x durchzuprobieren. Du darfst benutzen, dass beide Faktoren aus C Primzahlen sind. Gib auch an, wie viele Werte für x Ben von 59 bis zu diesem Erfolg insgesamt prüfen müsste.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "37cfd0f5-7c66-5c66-b568-22cf53ca8690"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n**Erste Tür (N = 2701)**\n\nAngenommen, 2701 ist prim. 2701 ist ungerade, also gilt nach Fermat 2²⁷⁰⁰ ≡ 1. Setze a = 2¹³⁵⁰. Dann ist a² ≡ 1, also teilt 2701 das Produkt (a − 1)(a + 1). Eine Primzahl muss dann einen der beiden Faktoren teilen. Also ist a ≡ 1 oder a ≡ −1 ≡ 2700.\n\nIm Protokoll steht aber 147. Das ist ein Widerspruch, **2701 ist zusammengesetzt**.\n\n**Zweite Tür (N = 3401)**\n\nWäre 3401 prim (und ungerade, also teilerfremd zu 2), müsste nach Fermat 2³⁴⁰⁰ ≡ 1 sein. Der Rest ist aber 2057, also ist **3401 zusammengesetzt**.\n\n**Basis 16**\n\n16⁶⁷⁵ = (2⁴)⁶⁷⁵ = 2²⁷⁰⁰ ≡ 1 (mod 2701).\n\nDie Meldung ist **„bestanden“**. Es ist 2700 = 2² · 675 mit ungeradem 675, der Test beginnt also bei 16⁶⁷⁵. Ist dieser Rest 1, sind alle weiteren Quadrate auch 1. Es kann also weder eine 1 mit einem Vorgänger ungleich ±1 auftreten noch am Ende ein Rest ungleich 1.\n\nDas ist **kein Widerspruch**: „Bestanden“ heißt nur, dass diese Basis keinen Beweis für „zusammengesetzt“ liefert, nicht dass N prim ist. Die Basis 2 hat den Beweis schon geliefert.\n\n**B**\n\n147² = 21609 = 8 · 2701 + 1, also 147² ≡ 1. Damit teilt 2701 das Produkt 146 · 148.\n\n- ggT(146, 2701): 2701 = 18 · 146 + 73 und 146 = 2 · 73, also **73**\n- ggT(148, 2701): 2701 = 18 · 148 + 37 und 148 = 4 · 37, also **37**\n\nProbe: 37 · 73 = 2701 ✓\n\nWarum die Faktoren echt sind: 147 ≢ ±1, also teilt 2701 keine der Klammern allein. Der ggT ist daher nicht 2701. Er ist auch nicht 1, denn sonst müsste 2701 die andere Klammer ganz teilen.\n\n**Miras Behauptung** (Quadrate modulo 3401):\n\n| Rest r | r² mod 3401 |\n|---|---|\n| 1820 | 3227 |\n| 3227 | 3068 |\n| 3068 | 2057 |\n| 2057 | 405 (2057² = 4231249 = 1244 · 3401 + 405) |\n\nKeines der Quadrate ist 1. Das Protokoll beweist trotzdem, dass 3401 zusammengesetzt ist. **Miras Behauptung ist also falsch.** Sie gelingt nur, wenn in der Folge eine 1 auftaucht, deren Vorgänger nicht ±1 ist.\n\n**C**\n\n**Leas Auswahl**\n\n80 · 1088 · 1360 = 10880². Links steht 59 · 67 · 69 = 272757 ≡ 677. Rechts ist 10880 ≡ 677 (mod 3401).\n\nAlso ist x ≡ y:\n\n- ggT(677 − 677, 3401) = ggT(0, 3401) = **3401**\n- ggT(677 + 677, 3401) = ggT(1354, 3401) = **1**\n\nDen zweiten Wert habe ich so berechnet: 3401 = 2 · 1354 + 693, 1354 = 693 + 661, 693 = 661 + 32, 661 = 20 · 32 + 21, 32 = 21 + 11, 21 = 11 + 10, 11 = 10 + 1.\n\nDas sind nur die trivialen Teiler. Die Kongruenz 677² ≡ 677² ist zwar wahr, sagt aber nichts über 3401.\n\n**Andere Spalten**\n\nIch zerlege die Werte und notiere die Exponenten mod 2 für (2, 5, 17):\n\n- 80 = 2⁴ · 5 → (0,1,0)\n- 320 = 2⁶ · 5 → (0,1,0)\n- 695 = 5 · 139 → unbrauchbar\n- 1088 = 2⁶ · 17 → (0,0,1)\n- 1360 = 2⁴ · 5 · 17 → (0,1,1)\n\n59 und 61 haben denselben Vektor, ihre Summe ist mod 2 also null. 80 · 320 = 25600 = 160².\n\nLinks: 59 · 61 = 3599 ≡ 198. Verglichen werden also **198² ≡ 160² (mod 3401)**, und 198 ≢ ±160.\n\n- ggT(38, 3401): 3401 = 89 · 38 + 19 und 38 = 2 · 19, also **19**\n- ggT(358, 3401): 3401 = 9 · 358 + 179 und 358 = 2 · 179, also **179**\n\nProbe: 19 · 179 = 3401 ✓\n\n**D**\n\nBens Schluss ist **falsch**, denn 3401 = 19 · 179. Er hat nur zu früh aufgehört.\n\nIst x² − 3401 = y², dann ist (x − y)(x + y) = 3401. Beide Klammern sind positive ganze Zahlen, weil ihr Produkt positiv und x + y positiv ist. Da 19 und 179 prim sind, gibt es nur die Zerlegungen 1 · 3401 und 19 · 179:\n\n- x − y = 19, x + y = 179 → **x = 99**, y = 80\n- x − y = 1, x + y = 3401 → x = 1701, y = 1700\n\nProbe: 99² − 3401 = 9801 − 3401 = 6400 = 80² ✓\n\nWeitere Möglichkeiten gibt es nicht, also hat Ben bei x = 99 zum ersten Mal Erfolg. Von 59 bis 99 sind das 99 − 59 + 1 = **41 Werte**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden (nötig waren 10). **In meiner Bewertung ist „Die Türen im Escape-Room“ gemeistert, und das ist gespeichert.** 🎉\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | Bei 2701 hast du begründet, dass vor der 1 nur ±1 stehen dürfte, dort aber 147 steht. Bei 3401 hast du den Verstoß gegen Fermat genannt. Zur Basis 16 stimmen die Herleitung über 2²⁷⁰⁰, die Meldung „bestanden“ und die Deutung. |\n| **B** | 3 / 3 | Du hast 37 und 73 über den ggT gefunden, ihre Echtheit begründet und die Probe gemacht. Mira hast du an allen vier Resten widerlegt, auch beim letzten durch eigene Rechnung. |\n| **C** | 3 / 3 | Bei Lea hast du beide ggT berechnet und damit erklärt, warum die Auswahl scheitert. Mit den Spalten 59 und 61 hast du 19 und 179 sauber hergeleitet. |\n| **D** | 3 / 3 | Du hast Bens Schluss abgelehnt, x = 99 ohne Probieren aus den Faktorpaaren hergeleitet und die 41 Werte angegeben. |\n\n**Zum Vergleich mit der Musterlösung**\n- Dein Weg deckt sich im Wesentlichen mit ihr.\n- In C hätten auch die Spalten **61, 67 und 69** zum Ziel geführt.\n- Bei Lea zeigt die Musterlösung eine Abkürzung: 272 757 und 10 880 haben schon vor dem Quadrieren denselben Rest 677. Die Differenz ist deshalb zwangsläufig durch 3401 teilbar. Du hast denselben Punkt mit „x ≡ y“ erfasst.\n\nAls Nächstes käme **„RSA-Verfahren mathematisch erläutern und anwenden (LK)“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37cfd0f5-7c66-5c66-b568-22cf53ca8690",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 25.4
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: RSA-Verfahren mathematisch erläutern und anwenden (LK)\n\n**Die Frage:** Wie kann Ben Ada eine geheime Zahl schicken, wenn beide vorher nichts Geheimes austauschen konnten und jeder mitlesen darf?\n\n**Die Idee von RSA:** Ada erzeugt zwei *verschiedene* Schlüssel. Den zum Verschlüsseln gibt sie allen, den zum Entschlüsseln behält sie. Deshalb heißt das Verfahren **asymmetrisch**.\n\n**Ein kleines Beispiel**\n\n1. **Ada erzeugt die Schlüssel.** Sie wählt die Primzahlen p = 5 und q = 11 und bildet n = 55 sowie (p−1)·(q−1) = 40.\n2. **Öffentlich:** n = 55 und ein e, das zu 40 teilerfremd ist, hier e = 3.\n3. **Geheim:** d mit e·d ≡ 1 (mod 40). Hier ist d = 27, denn 3 · 27 = 81 = 2 · 40 + 1.\n4. **Ben verschlüsselt** die Nachricht 7: 7³ = 343 ≡ **13** (mod 55).\n5. **Ada entschlüsselt:** 13²⁷ ≡ 7 (mod 55).\n\nSicher ist das bei großen Primzahlen, weil man für d die Zahl (p−1)·(q−1) braucht. Dafür müsste ein Mitleser n zerlegen, und dafür ist kein schnelles Verfahren für heutige Computer bekannt. Damit kennst du dich inzwischen aus. 🙂\n\n**Jetzt du:** Warum kommt *jede* Nachricht m von 0 bis 54 zurück, also warum gilt m⁸¹ ≡ m (mod 55)?\n\nTipp: Betrachte die Reste modulo 5 und modulo 11 getrennt, und denk auch an Nachrichten wie m = 10 oder m = 22.\n\nWenn an dem Beispiel noch etwas unklar ist, frag einfach nach. Danach wendest du das Verfahren an einem neuen Fall selbst an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2.5
+   }
+  }
+ ]
+}

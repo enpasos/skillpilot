@@ -18,6 +18,7 @@ import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.service.DeckResourceService;
 import com.skillpilot.backend.service.LearnerService;
+import com.skillpilot.backend.service.srs.CardReleaseFixtures;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
 import java.nio.charset.StandardCharsets;
@@ -36,6 +37,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.io.ByteArrayResource;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -103,6 +105,7 @@ class ClaudeV1UnreadableDeckFrontierIntegrationTest {
     @Autowired MasteryRepository masteries;
     @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     @MockitoSpyBean DeckResourceService decks;
     private String learnerId;
     private String session;
@@ -219,6 +222,8 @@ class ClaudeV1UnreadableDeckFrontierIntegrationTest {
         deckUnresolved();
         Learner learner = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(DECK_GOAL_PREPARATIONS.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        // The card of a goal can be checked from the day after it was passed.
+        CardReleaseFixtures.letTheNextDayCome(jdbc, learnerId);
         newChat();
         JsonNode readable = readableContext(DECK_GOAL_PREPARATION);
         assertThat(uncompactedIdsWithReadableDeck(DECK_GOAL_PREPARATION))

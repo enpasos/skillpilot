@@ -42,7 +42,7 @@ class LearnerCardReleaseTest {
         Object projection = constructor.newInstance(graph, Set.copyOf(graph.keySet()), Set.of("prerequisite"), graph,
                 Set.of(), List.of(), false, null, graph);
 
-        SrsCardRelease release = ReflectionTestUtils.invokeMethod(service, "cardRelease", projection,
+        SrsCardRelease release = ReflectionTestUtils.invokeMethod(service, "cardRelease", "learner", projection,
                 Map.of("passed", 1.0, "legacyPassed", 0.95, "partial", 0.5), Set.of("credited"));
 
         assertThat(release.isReleased(card("passed", "credited"))).isTrue();

@@ -17,6 +17,8 @@ from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR
 HARMONIC_TASK = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
 ARCHIVE = '72c22362-17b9-5b6a-804e-286819e380ef'
 PREVIOUS_Q3 = {current: former for former, current in Q3_ASSESSMENT_EDITIONS.items()}
+# The deck on proofs and number theory joined the catalog on 27 December 2026. No earlier catalog state knows it.
+PROOF_DECK = '5f002398-7091-5bdd-a6cf-dd5deed64d9c'
 
 
 def understands(goal):
@@ -442,7 +444,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         cls.course_goals = {row['goalId'] for row in replay['courseGoals']['goals']}
         # The tasks of an advanced block belong to the advanced course only.
         course = read(ROOT / 'scripts/config/canonical-course-mathematik.json')
-        cls.advanced_tasks = {task for block in course['blocks'] if block['level'] == 'L'
+        cls.advanced_tasks = {task for block in course['blocks'] if block['level'] in ('L', 'X')
                               for task in [block.get('taskId'), *block.get('practiceIds', [])] if task}
         # The tasks of grades 5 to 10 stand in every national view that holds the lower stage.
         cls.lower_tasks = {task for block in course['blocks'] if str(block.get('term')) in {'5', '6', '7', '8', '9', '10'}
@@ -1343,9 +1345,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
         tasks = {translation: '0908a10d-9b8c-4c09-8e8f-04e236bd2af8',
                  roots: 'd4c44697-d842-4346-be8f-38c3b9a305a4'}
         bavaria = {'de-by-gym-math-lk', 'de-by-gym-sekii-math-lk'}
-        national_lk = {'de-de-gym-math-lk', 'de-de-gym-sekii-math-lk'}
-        expected = {translation: bavaria | national_lk | set(self.normalizer.he_q4_groups['viewIds']),
-                    roots: bavaria | national_lk}
+        # Without a Land the building blocks of both goals have closing tasks of their own (27 December 2026).
+        self.assertLessEqual(set(tasks.values()), self.withdrawn)
+        expected = {translation: bavaria | set(self.normalizer.he_q4_groups['viewIds']), roots: bavaria}
         seen = {goal: set() for goal in tasks}
 
         def lists(nodes):
@@ -1367,20 +1369,6 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     self.assertEqual(len(places), 1)
                     nodes, i = places[0]
                     self.assertEqual(roles[goal], 'target')
-                    if view['viewId'] in national_lk and goal == translation:
-                        # The LK teaches addition and translation together. The old
-                        # single-skill exercise remains available after that block.
-                        order = []
-                        def collect(items):
-                            for item in items:
-                                if item['kind'] == 'structure':
-                                    collect(item['children'])
-                                elif item.get('projectionRole', 'target') == 'target':
-                                    order.append(item['goalId'])
-                        collect(view['rootNodes'])
-                        self.assertEqual(order.count(goal), 1)
-                        self.assertLess(order.index(goal), order.index(task))
-                        continue
                     self.assertGreater(i, 0)
                     self.assertEqual(nodes[i - 1].get('goalId'), goal)
         self.assertEqual(seen, expected)
@@ -2283,7 +2271,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         self.assertTrue(understanding, key)
                         self.assertLessEqual(len(understanding), 8, key)
                     # Source and destination sets: each Themenfeld holds the configured goals of its leaves and nothing
-                    # else besides its preparations. The coordinate pair is learned in the unit that uses it.
+                    # else besides its preparations. The coordinate pair is learned in the unit that uses it. Q4.2 ends
+                    # with the deck on proofs and number theory, whose card goals all stand in it.
+                    self.assertEqual(by_id[q42]['children'][-1], dict(kind='canonicalSubtree', goalId=PROOF_DECK))
                     q4_targets = set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id['q4'])
                                                if entry.get('projectionRole') != 'prerequisiteOnly'))
                     for field in fields:
@@ -2292,7 +2282,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                                       for goal in children[key]['goalIds']}
                         targets = set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id[field])
                                                 if entry.get('projectionRole') != 'prerequisiteOnly'))
-                        self.assertEqual(targets, configured & q4_targets, field)
+                        self.assertEqual(targets, (configured & q4_targets) | ({PROOF_DECK} if field == q42 else set()), field)
                         self.assertTrue(all(entry in by_id[field]['children'] or (field == q43 and entry == coordinates)
                                             for entry in entries(by_id[field])
                                             if entry.get('projectionRole') == 'prerequisiteOnly'), field)
@@ -2325,8 +2315,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
                                      {(q41, q42), (q42, exercises)} | ({(q43, exercises)} if course == 'lk' else set()))
                     def replay_edges(model):
                         previous = copy.deepcopy(view)
-                        copy.copy(model).declare_orders(previous)
                         former, = (s for s in sections(previous['rootNodes']) if s['id'] == q42)
+                        former['children'] = [child for child in former['children'] if child.get('goalId') != PROOF_DECK]
+                        copy.copy(model).declare_orders(previous)
                         return {(edge['after'], edge['unit']) for edge in former['childOrder']['after']}
 
                     shared = {(a, b), (b, c)} | ({(a, g)} if course == 'lk' else set())
@@ -3269,6 +3260,40 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual([c['goalId'] for c in rates['children']], [average, instant, slope])
         self.assertEqual(phase['childOrder']['after'], [dict(unit=fields[1]['id'], after=fields[0]['id'])])
 
+    def test_proof_deck_stands_once_behind_all_its_card_goals(self):
+        n = self.normalizer
+        cards = read(ROOT / 'curricula/DE/Gymnasium/memory-decks/'
+                     'de_gymnasium_math_flashcards_proof_number_theory.de.json')['cards']
+        origins = {goal for card in cards for goal in card['originGoalIds']}
+        self.assertEqual((len(cards), len(origins)), (28, 13))
+        self.assertNotIn(PROOF_DECK, n.course_replay().goals)
+
+        def ordered(goal):
+            children = n.goals[goal].get('contains') or []
+            return [atom for child in children for atom in ordered(child.split(':')[-1])] if children else [goal]
+
+        def regular(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from regular(node['children'])
+                elif node.get('projectionRole', 'target') == 'target':
+                    yield from ordered(node['goalId']) if node['kind'] == 'canonicalSubtree' else [node['goalId']]
+
+        with_deck = set()
+        for path in VIEW_DIR.glob('*.view.json'):
+            view = read(path)
+            sequence = [goal for goal in regular(view['rootNodes']) if n.goal_applies(goal, view['scope'])]
+            held = origins & set(sequence)
+            with self.subTest(view=path.name):
+                # Lower-secondary excerpts and a course without any of these goals show no empty deck.
+                if view['scope']['stage'] == 'SekI' or not held:
+                    self.assertNotIn(PROOF_DECK, sequence)
+                    continue
+                with_deck.add(path.name)
+                self.assertEqual(sequence.count(PROOF_DECK), 1)
+                self.assertGreater(sequence.index(PROOF_DECK), max(sequence.index(goal) for goal in held))
+        self.assertEqual(len(with_deck), 76)
+
     def before_path_b(self):
         # Keep the pre-course → first course comparison separate from Path B.
         # Neither the replay cache nor the active catalog may absorb the other.
@@ -3309,8 +3334,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
                 def support(model):
                     editions = {} if model is n else PREVIOUS_Q3
-                    selected = {editions.get(g, g) for g in seeds}
-                    regular = {editions.get(g, g) for g in targets}
+                    later = set() if model is n else {PROOF_DECK}
+                    selected = {editions.get(g, g) for g in seeds - later}
+                    regular = {editions.get(g, g) for g in targets - later}
                     return ((selected | {p for g in selected for p in model.prerequisite_closure(g)})
                             & model.math_atoms) - regular
 
@@ -3365,6 +3391,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
             'c3b9c561-dd83-5903-9ec6-49c7f51bafd5': 1,  # Bedingte
             'd711bc18-c27c-4739-8289-edac53dc8ba3': 5,  # Zufallsgrößen
             'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a': 3,  # Binomialkoeffizienten
+            # The Bavarian advanced course compares strategies of proof, and one of them is this one (27 December 2026).
+            '740ab443-776a-5c7a-8f1d-2b0b59a5ed32': 2,  # Umkehrung und Kontraposition
+            '81527aac-1abf-588d-acae-b82a86564b06': 2,  # Beweis durch Kontraposition
             # Grades 5 to 10 name the skills their lessons use (24 and 25 December 2026).
             '0bd7dc9b-c7f9-52e6-b374-a019edfd821c': 32,  # Rechteckfläche
             '4acca6ef-5344-4dd1-b53d-506907573cf7': 32,  # Nullstellen linearer Funktionen
@@ -3524,17 +3553,14 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(self.normalizer.normalize(value), value)
                 roles = self.normalizer.atomic_roles(value['rootNodes'])
                 self.assertTrue((Q3_ASSESSMENT_EDITIONS.keys() | self.former_tasks).isdisjoint(roles))
-                harmonic = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
-                if path.name.startswith('de-de-'):
-                    for task in PREVIOUS_Q3:
-                        self.assertEqual(roles.get(task), 'target' if harmonic else None)
-                self.assertEqual(roles.get(HARMONIC_TASK), 'target' if harmonic else None)
+                advanced = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
+                self.assertIsNone(roles.get(HARMONIC_TASK))
                 national_upper = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json',
                                                'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
                 national_lower = path.name in ('de-de-lk.view.json', 'de-de-gk.view.json', 'de-de-seki.view.json')
                 for task in self.path_b_tasks | self.course_tasks:
                     offered = (path.name in self.papers[task] if task in self.papers else
-                               harmonic if task in self.advanced_tasks else
+                               advanced if task in self.advanced_tasks else
                                national_lower if task in self.lower_tasks else
                                national_upper and task not in self.withdrawn)
                     self.assertEqual(roles.get(task), 'target' if offered else None, task)

@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -37,6 +38,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.dao.QueryTimeoutException;
@@ -98,6 +100,7 @@ class ClaudeV1AutopilotChoiceUnitIntegrationTest {
     @Autowired CoachStateProjection coachStateProjection;
     @Autowired CoachToolFacade coachToolFacade;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     private String learnerId;
     private String session;
 
@@ -395,6 +398,7 @@ class ClaudeV1AutopilotChoiceUnitIntegrationTest {
         Learner saved = learners.saveAndFlush(learner);
         if (focus != null) learnerService.setPlannedGoals(id, Set.of(focus));
         masteries.saveAllAndFlush(passed.stream().map(goal -> new Mastery(saved, goal, 1.0)).toList());
+        letTheNextDayCome(jdbc, id);
         if (storedActiveGoal != null) {
             Learner stale = learners.findById(id).orElseThrow();
             stale.setActiveGoalId(storedActiveGoal);

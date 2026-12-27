@@ -656,6 +656,20 @@ def acceleration_receipts(read, document, *, camera=False):
     if receipt.get("reviewAuthority") != "independent-ai-review":
         return result
     registered = document("curricula/unit-learning-materials.json").get("goalExercises", [])
+    corrections = document(ACCELERATION.removesuffix("/assessment") + "/exercise-corrections.actual.json").get("corrections", [])
+
+    def accepted(source):
+        """An exercise corrected later counts only in the edition that a reading of its block confirmed.
+
+        app/scripts/lib/correctedExercise.ts applies the same rule."""
+        matches = [c for c in corrections if c["path"] == source["path"] and c["gradedSha256"] == source["sha256"]]
+        if not matches:
+            return source["sha256"]
+        reading = matches[0]["confirmedBy"]
+        confirmed = (len(matches) == 1 and reading.startswith(f"{GYM}/quality/building-blocks/") and ".." not in reading
+                     and (read(reading) or b"").startswith(b"Verdict: confirmed\n"))
+        return matches[0]["currentSha256"] if confirmed else None
+
     for key, name, task, *_ in ACCELERATION_CASES:
         rows = [r for r in receipt.get("additions", []) if r["goalId"] == task]
         if len(rows) != 1 or task not in goals:
@@ -685,7 +699,7 @@ def acceleration_receipts(read, document, *, camera=False):
                 and all(registered.count(r.get("path", "").removeprefix("curricula/")) == 1 for r in practice)
                 and all(r.get("path", "").startswith(GYM + "/") and r["path"].isprintable()
                         and ".." not in r["path"]
-                        and r.get("sha256") and checksum(r["path"]) == r["sha256"] for r in sources)):
+                        and r.get("sha256") and checksum(r["path"]) == accepted(r) for r in sources)):
             result[key] = review_digest(task, bindings, [row, practice])
         chat = files((MOTION_CHAT + "Motion" + name + "IntegrationTest.java", MOTION_CHAT + "SectionWalkSupport.java",
                       *motion_services(read), SERVICE + "srs/SrsCardScope.java"))

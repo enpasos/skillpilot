@@ -116,7 +116,7 @@ test('the actual audit validates current ledgers and records pending routes with
   assert.deepEqual(report.scopes.filter(scope => scope.outcome === 'fail').map(scope => [scope.scopeId, scope.findings!.length]), [
     ['canonical-chemistry-sek2', 1],
   ])
-  for (const [scopeId, count] of [['canonical-physics-sek1', 136], ['canonical-physics-sek2', 405]] as const) {
+  for (const [scopeId, count] of [['canonical-physics-sek1', 136], ['canonical-physics-sek2', 412]] as const) {
     const scope = report.scopes.find(scope => scope.scopeId === scopeId)!
     assert.equal(scope.selectedCurricularGoals, count)
     assert.deepEqual(scope.findings, [])
@@ -174,7 +174,9 @@ test('Physics course tasks close the new Sek I routes and keep the earlier stage
 test('the harmonic series requires its own assessed LK route and keeps Land offers unchanged', async () => {
   const { goals, semanticKindByGoalId, profiles } = await currentRoutes()
   const origin = '565fcd3f-52cd-5402-a0ac-a1069ed9c598'
-  const terminal = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+  // The closing task of its block since 27 December 2026. The former one stays in the catalog without a course.
+  const terminal = '800ce73c-75c5-5e9d-b3c4-816b34e07d16'
+  const former = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
   const profile = profiles.find(row => row.profileId === 'canonical-math-sek2')!
   assert.deepEqual(profiles.filter(row => row.terminalGoalIds?.includes(terminal)).map(row => row.profileId), [profile.profileId])
   const byId = new Map(goals.map(goal => [goal.id, goal]))
@@ -182,10 +184,12 @@ test('the harmonic series requires its own assessed LK route and keeps Land offe
   assert.equal(semanticKindByGoalId.get(terminal), 'practiceAssessment')
   assert.deepEqual(task.requires, [origin])
   assert.deepEqual(task.examData!.coveredGoalIds, [origin])
-  const findings = (graph = goals, scope = profile) =>
+  // Without the former task the present one alone has to close the route.
+  const present = { ...profile, terminalGoalIds: profile.terminalGoalIds!.filter(id => id !== former) }
+  const findings = (graph = goals, scope = present) =>
     validateHardDirectAtomicRoutes(graph, semanticKindByGoalId, scope).map(finding => finding.goalId)
   assert.deepEqual(findings(), [])
-  const removed = { ...profile, terminalGoalIds: profile.terminalGoalIds!.filter(id => id !== terminal) }
+  const removed = { ...present, terminalGoalIds: present.terminalGoalIds.filter(id => id !== terminal) }
   assert.deepEqual(findings(goals, removed), [origin])
   assert.deepEqual(findings(goals.map(goal => goal.id === terminal
     ? { ...task, examData: { ...task.examData!, coveredGoalIds: [] } } : goal)), [origin])
@@ -199,6 +203,7 @@ test('the harmonic series requires its own assessed LK route and keeps Land offe
     const view = normalizeCompositionView(JSON.parse(readFileSync(resolve(directory, file), 'utf8')))
     const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, byId, rootIds)
     assert(!prerequisiteOnlyGoalIds.has(terminal), file)
+    assert(!targetGoalIds.has(former) && !prerequisiteOnlyGoalIds.has(former), file)
     if (targetGoalIds.has(terminal)) {
       assert(targetGoalIds.has(origin), file)
       offers.push(view.viewId)

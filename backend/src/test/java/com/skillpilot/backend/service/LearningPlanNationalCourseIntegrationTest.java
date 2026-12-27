@@ -679,7 +679,16 @@ class LearningPlanNationalCourseIntegrationTest {
     }
 
     static Stream<DissolvedFolder> dissolvedFolders() {
+        // Rows for each subject that dissolves a folder. These two held folders, not blocks.
+        String mathematics = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
+        String derivedAndIntegrated = "b9bbd2a8-1379-5ffb-817f-41467d48abef";
         return Stream.of(
+                new DissolvedFolder("mathematik", mathematics, "de-de-gym-math-lk", "LK", "044ad03b-cc5d-52e8-992a-96d7df90f81a",
+                        List.of("7b2b3c7c-6143-50e5-951a-412e072ea301", "dcb3e057-57cf-5a87-9e8a-e3e1dcd20fab"),
+                        "54541d08-61cc-5a6d-b6d9-d0270a7d1949", "7bb3c312-f714-55e6-a31f-f31605a93760", derivedAndIntegrated),
+                new DissolvedFolder("mathematik", mathematics, "de-de-gym-math-lk", "LK", "6d7f1579-aded-5890-a54b-3da0c900baa4",
+                        List.of("19f43636-5559-5292-af65-90e4677c8f19", "7b01c59e-4a89-5ba0-bb10-22d80e06f906"),
+                        "e7350739-c89f-5c7b-b4d1-717d6a767298", "164921f6-3bf7-5efc-a438-ea4759dca9ef", derivedAndIntegrated),
                 // The Nernst equation, Faraday's laws and the overpotential do not need one another.
                 new DissolvedFolder("chemie", CHEMISTRY, "de-de-gym-chemistry-lk", "LK",
                         "af3a2fef-fc3b-582a-acce-83a042349567", List.of("d28efb4f-1176-5464-ac8a-3cf26e003e7c",
@@ -956,7 +965,8 @@ class LearningPlanNationalCourseIntegrationTest {
     /** The current course with the folder that held these blocks until late December 2026. */
     private CompositionViewService courseWithFolder(DissolvedFolder example, Path directory) throws Exception {
         Path current = Path.of(curriculum.getDirectory()).resolve("DE/Gymnasium/composition-views").resolve(example.subject());
-        String name = example.view() + ".view.json";
+        // The files of Mathematics leave the subject out of their names.
+        String name = example.view().replace("-gym-math-", "-") + ".view.json";
         var view = json.readTree(Files.readString(current.resolve(name)));
         assertThat(wrapInFolder(view, example)).isTrue();
         return course(example.subject(), Map.of(name, json.writeValueAsString(view)), directory);

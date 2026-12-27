@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -272,6 +273,7 @@ class ClaudeV1PublishedToolBoundaryIntegrationTest {
             }
             successful(ClaudeV1Contract.TOOL_SET_MASTERY, write(current, Map.of("goalId", goal)));
         }
+        letTheNextDayCome(jdbc, learnerId);
 
         JsonNode offer = context();
         JsonNode practiceAction = offer.path("cardStep").path("practiceAction");

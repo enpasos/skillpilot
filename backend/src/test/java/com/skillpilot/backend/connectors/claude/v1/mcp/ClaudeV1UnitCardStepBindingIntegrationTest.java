@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -9,6 +10,7 @@ import com.skillpilot.backend.api.VerifiedRecallBatchAnswerRequest;
 import com.skillpilot.backend.api.VerifiedRecallBatchCardResult;
 import com.skillpilot.backend.api.VerifiedRecallBatchResultRequest;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Properties;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
 import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
@@ -17,6 +19,7 @@ import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.service.LearnerService;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,6 +31,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -61,10 +65,12 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
 
     @Autowired ClaudeV1McpContractAdapter adapter;
     @Autowired ClaudeV1CapabilityService capabilities;
+    @Autowired ClaudeV1Properties properties;
     @Autowired ClaudeV1LearningSessionService sessions;
     @Autowired LearnerRepository learners;
     @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     private String learnerId;
     private String session;
 
@@ -160,8 +166,59 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
     }
 
     /**
-     * A batch issued before the exam: through MCP it ends with the exam's activation, because every
-     * recall batch is bound to the revision it was issued at, and the error tells the coach to reload.
+     * The learner sets the pace: answering the cards and talking about them takes longer than the
+     * technical lifetime of a capability, and the batch is still answered and saved.
+     */
+    @Test
+    void aLearnerMayTakeLongerThanTheTechnicalLifetimeForTheWholeCheck() throws Exception {
+        startPartBoundary();
+        JsonNode offer = context();
+        Duration configured = properties.getCapabilityTtl();
+        properties.setCapabilityTtl(Duration.ofMillis(1));
+        try {
+            JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, checkArguments(offer));
+            Thread.sleep(20);
+            JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                    Map.of("batchCapability", batch.path("batchCapability").asText()));
+            Thread.sleep(20);
+            JsonNode recorded = read(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                    results(batch, answers, version(answers)));
+            assertThat(recorded.path("verifiedCards").asInt()).isEqualTo(2);
+        } finally {
+            properties.setCapabilityTtl(configured);
+        }
+    }
+
+    /** A change outside the check, here a new focus from the Cockpit, neither ends the batch nor loses the answers. */
+    @Test
+    void aStateChangeOutsideTheCheckKeepsTheIssuedBatch() throws Exception {
+        List<String> part = startPartBoundary();
+        focus("Child A");
+        JsonNode offer = context();
+        JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, checkArguments(offer));
+
+        learnerService.setPlannedGoals(learnerId, Set.copyOf(part));
+        JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.path("batchCapability").asText()));
+        assertThat(version(answers)).isGreaterThan(version(offer));
+
+        // The write keeps its own revision check; the batch survives it and is saved after the reload.
+        assertThat(errorCode(call(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                results(batch, answers, version(offer))))).isEqualTo("STALE_STATE");
+        JsonNode recorded = read(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                results(batch, answers, version(context())));
+        assertThat(recorded.path("status").asText()).isEqualTo("SUCCESS");
+
+        // Its results are saved, so the same batch releases no answers and saves nothing again.
+        assertThat(errorCode(call(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.path("batchCapability").asText())))).isEqualTo("CAPABILITY_MISMATCH");
+        assertThat(errorCode(call(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                results(batch, answers, version(recorded))))).isEqualTo("CAPABILITY_MISMATCH");
+    }
+
+    /**
+     * A batch issued before the exam: through MCP it ends with the exam's activation, because no unit
+     * card work runs beside an exam, and the error tells the coach to reload.
      * The service still answers and grades it within its unit.
      */
     @Test
@@ -228,8 +285,87 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
         assertThat(claim.practiceScopeId()).isEqualTo(scope);
     }
 
-    /** A learner without AutoPilot focuses the part and passes its goals up to the integrating goal; the box holds two cards. */
+    /**
+     * Product decision of 27 December 2026: a card is practised at once, but checked at the earliest on the calendar
+     * day after its learning goal was passed, also when the learner asks for it. Learning goes on meanwhile.
+     */
+    @Test
+    void cardsOfGoalsPassedTodayArePractisedTodayAndCheckedFromTomorrow() throws Exception {
+        passThePartToday();
+        JsonNode today = context();
+        assertThat(today.path("cardStep").has("practiceAction")).isTrue();
+        assertThat(today.path("cardStep").has("checkAction")).isFalse();
+        assertThat(today.path("cardStep").path("proposeCheck").asBoolean()).isFalse();
+        assertThat(today.path("cardStep").path("instruction").asText()).contains("the check opens tomorrow");
+        assertThat(ids(today.path("frontier"))).contains(EXAM).doesNotContain(DECK);
+
+        assertThat(call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of()).isError()).isTrue();
+        assertThat(call(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Map.of("goalId", DECK,
+                "expectedStateVersion", version(today), "clientRequestId", UUID.randomUUID().toString())).isError()).isTrue();
+        assertThat(learnerService.getClientState(learnerId, DECK).learnedTodayCardIds()).hasSize(2);
+        read(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE, practiceArguments(context()));
+
+        letTheNextDayCome(jdbc, learnerId);
+        JsonNode tomorrow = context();
+        assertThat(tomorrow.path("cardStep").path("instruction").asText()).doesNotContain("opens tomorrow");
+        assertThat(ids(tomorrow.path("frontier"))).contains(EXAM, DECK);
+        assertThat(learnerService.getClientState(learnerId, DECK).learnedTodayCardIds()).isEmpty();
+        JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, checkArguments(tomorrow));
+        assertThat(batch.path("cards")).hasSize(2);
+    }
+
+    /** Only the cards of goals passed today wait; an older card of the same deck is checked today. */
+    @Test
+    void anOlderCardIsCheckedWhileTheCardOfTodayWaits() throws Exception {
+        createLearner();
+        newChat();
+        focus("Part");
+        for (String goal : List.of(PART_OPENING, A_OPENING, A_GOAL, B_OPENING, B_GOAL)) {
+            complete(activatePublished(context(), goal));
+        }
+        letTheNextDayCome(jdbc, learnerId);
+        complete(activatePublished(context(), INTEGRATING_GOAL));
+
+        JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, checkArguments(context()));
+        assertThat(batch.path("cards")).singleElement()
+                .satisfies(card -> assertThat(card.path("prompt").asText()).isEqualTo("Inner concept A?"));
+        JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.path("batchCapability").asText()));
+        JsonNode recorded = read(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                results(batch, answers, version(answers)));
+        assertThat(recorded.path("verifiedCards").asInt()).isEqualTo(1);
+        assertThat(recorded.path("masterySaved").asBoolean()).isFalse();
+
+        // The deck goal waits for its second card and never holds up the learner.
+        JsonNode after = context();
+        assertThat(after.path("cardStep").has("checkAction")).isFalse();
+        assertThat(ids(after.path("frontier"))).contains(EXAM).doesNotContain(DECK);
+    }
+
+    /** With nothing but waiting cards left in a narrow focus, the learner is offered a broader focus at once. */
+    @Test
+    void aFocusWithOnlyWaitingCardsLeftOffersABroaderFocusToday() throws Exception {
+        passThePartToday();
+        learnerService.setPlannedGoals(learnerId, Set.of(DECK));
+        JsonNode today = context();
+        assertThat(ids(today.path("frontier"))).isEmpty();
+        assertThat(today.path("stateMachine").path("requiredAction").asText()).isEqualTo("setScope");
+
+        letTheNextDayCome(jdbc, learnerId);
+        JsonNode tomorrow = context();
+        assertThat(ids(tomorrow.path("frontier"))).containsExactly(DECK);
+        assertThat(tomorrow.path("stateMachine").path("requiredAction").asText()).isNotEqualTo("setScope");
+    }
+
+    /** The part up to its integrating goal on an earlier day, so the two cards of the box can be checked today. */
     private List<String> startPartBoundary() throws Exception {
+        List<String> part = passThePartToday();
+        letTheNextDayCome(jdbc, learnerId);
+        return part;
+    }
+
+    /** A learner without AutoPilot focuses the part and passes its goals up to the integrating goal; the box holds two cards. */
+    private List<String> passThePartToday() throws Exception {
         createLearner();
         newChat();
         List<String> part = focus("Part");
@@ -313,6 +449,17 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
         Map<String, Object> current = new LinkedHashMap<>(arguments);
         current.put("expectedStateVersion", version(context));
         return current;
+    }
+
+    /** Every card of the batch passed, with the grading capability of its answers. */
+    private Map<String, Object> results(JsonNode batch, JsonNode answers, long expectedStateVersion) {
+        return Map.of(
+                "gradingCapability", answers.path("gradingCapability").asText(),
+                "results", StreamSupport.stream(batch.path("cards").spliterator(), false)
+                        .map(card -> Map.<String, Object>of("cardId", card.path("cardId").asText(), "passed", true))
+                        .toList(),
+                "expectedStateVersion", expectedStateVersion,
+                "clientRequestId", UUID.randomUUID().toString());
     }
 
     private JsonNode write(String name, JsonNode context, Map<String, ?> extra) throws Exception {

@@ -119,6 +119,26 @@ class LearningPlanScopeResolverTest {
                 .isEqualTo("second");
     }
 
+    @Test
+    void resumeKeepsTheExamWhoseSectionGainedANewDeck() {
+        String section = "composition:de-he-gym-math-lk-g9:structure:he-upper-4-q4-2";
+        String proofs = "5f002398-7091-5bdd-a6cf-dd5deed64d9c";
+        var first = exam("first", TODAY.minusDays(1), List.of(section), true);
+        var second = exam("second", TODAY.plusDays(2), List.of("next"), true);
+        var current = List.of("a", "b", proofs);
+        java.util.function.Function<List<String>, List<String>> expand = roots -> roots.contains(section) ? current : roots;
+
+        var resume = LearningPlanScopeResolver.resolve(List.of(first, second), TODAY, expand, List.of("a", "b"));
+        assertThat(resume.sourceBlockId()).isEqualTo("first");
+        assertThat(resume.goalIds()).containsExactly("a", "b");
+        assertThat(LearningPlanScopeResolver.resolve(List.of(first, second), TODAY, expand, current).goalIds())
+                .containsExactlyElementsOf(current);
+        for (var other : List.of(List.of("a"), List.of("a", "c"), List.of(proofs))) {
+            assertThat(LearningPlanScopeResolver.resolve(List.of(first, second), TODAY, expand, other).sourceBlockId())
+                    .isEqualTo("second");
+        }
+    }
+
     private LearnerLearningPlanApi.Block exam(String id, LocalDate date, List<String> roots, boolean active) {
         return new LearnerLearningPlanApi.Block(id, "milestone", null, "Klausur " + id,
                 null, null, date, null, roots, active);

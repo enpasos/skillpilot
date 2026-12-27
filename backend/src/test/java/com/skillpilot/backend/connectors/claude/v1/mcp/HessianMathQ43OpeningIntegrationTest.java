@@ -254,10 +254,10 @@ class HessianMathQ43OpeningIntegrationTest extends ClaudeV1CompletionRouteTestSu
         }
         String prompt = exercise.required("prompt").asText();
         if (selected.equals(MULTIPLY)) {
-            assertThat(prompt).contains("−1", "−4", "3-i", "1+i").doesNotContain("2i");
+            assertThat(prompt).contains("−1", "−4", "2-3i", "1+2i").doesNotContain("$2i$", "$-2i$");
         } else {
             // Complete the square-root argument even if the multiplication goal has not been taught.
-            assertThat(prompt).contains("−9", "i^2=-1", "a^2-b^2=(a-b)(a+b)").doesNotContain("3i");
+            assertThat(prompt).contains("−25", "i^2=-1", "a^2-b^2=(a-b)(a+b)").doesNotContain("5i");
         }
         assertThat(exercise.has("solution") || exercise.has("hint")).isFalse();
         var paused = stored();

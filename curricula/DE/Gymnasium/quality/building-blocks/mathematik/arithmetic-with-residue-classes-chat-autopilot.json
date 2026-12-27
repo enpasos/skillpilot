@@ -1,0 +1,867 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "97a06243-19eb-531f-93fa-d42968f06dce",
+ "label": "arithmetic-with-residue-classes",
+ "title": "Rechnen mit Restklassen",
+ "taskId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+ "contentSha256": "sha256:81e310f340196469e3b630e98382bcac00d0b6597eab1ba160c1fc441902d8ff",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendBuild": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:78673fe7dceda7f43a4268e5bc05df16a1f57aa024ccb4fbbe98955baf023cf2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f3742f86",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 42,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-f3742f86/autopilot/walk-autopilot-transcript-42.json",
+   "finalSha256": "sha256:3d2d8e1532b2f79e2a7bd43d592c177823c868ced37066febe2c952567957782",
+   "sha256": "sha256:540b75a9ce064fbb7e0dbe1db8ac076b6cafe3c60e3d9a2cf0e4b5dd671590cf",
+   "bytes": 132035,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+   "chosenBy": "backend",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+     "completed": true,
+     "turn": 22,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 18,
+   "conversation": 3,
+   "stoppedAtGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 19,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3deb14aa71470142bc1d56d012590fdf1eba9a82fb29e347f040ade7e55f432b",
+    "rubricRevision": "sha256:fb4751e548b1b3b250ec2d896a392d26ca5d68cdfbc19f63087d43c6a5259ec3",
+    "fingerprint": "sha256:057106a8d5a9498eebeefec4a238b0890bca04f3b2d0dbb658fefe3eca45a80c",
+    "passedAt": "2026-12-27T08:41:31.917904Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 24,
+   "taskCoverage": 1,
+   "handedInTurn": 25,
+   "evaluatedInTurn": 25,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 25,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 25,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3deb14aa71470142bc1d56d012590fdf1eba9a82fb29e347f040ade7e55f432b",
+    "rubricRevision": "sha256:fb4751e548b1b3b250ec2d896a392d26ca5d68cdfbc19f63087d43c6a5259ec3",
+    "fingerprint": "sha256:057106a8d5a9498eebeefec4a238b0890bca04f3b2d0dbb658fefe3eca45a80c",
+    "passedAt": "2026-12-27T08:41:31.917904Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+   "toTitle": "Chinesischen Restsatz formulieren und Voraussetzungen prüfen (LK)",
+   "to": {
+    "block": "simultaneous-congruences-and-the-chinese-remainder-theorem",
+    "unitId": "942d3527-5b43-56af-a1bb-b75c8eb44d43"
+   },
+   "turn": 25,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 25,
+   "goalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T08:39:02.495Z",
+   "endedAt": "2026-12-27T08:39:26.641Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T08:39:27.600Z",
+   "endedAt": "2026-12-27T08:41:37.233Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d8cbf2bd-2512-5661-b431-4aea7e688912": "Modulare Arithmetik nutzen (LK)",
+  "9c9dbedf-beee-59f4-bed3-2046ec5ac915": "Die Mischmaschine",
+  "a7c2aa01-4942-597f-a65f-ebb913d0019b": "Chinesischen Restsatz formulieren und Voraussetzungen prüfen (LK)",
+  "8c3163b2-a62f-5ec6-abef-1f1d8779aee2": "Die Drehbühne",
+  "5f002398-7091-5bdd-a6cf-dd5deed64d9c": "Lernkarten - Beweise und Zahlentheorie"
+ },
+ "cost": {
+  "coachUsd": 0.5672,
+  "learnerUsd": 0.1427,
+  "totalUsd": 0.7099
+ },
+ "startedAt": "2026-12-27T08:39:02.495Z",
+ "finishedAt": "2026-12-27T08:41:37.233Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Große Bühne (n = 344, m = 240)**\n\nNach k Befehlen und u vollen Umdrehungen ist der Versatz d = k·240 − u·344.\n\nEuklidischer Algorithmus:\n- 344 = 1·240 + 104\n- 240 = 2·104 + 32\n- 104 = 3·32 + 8\n- 32 = 4·8 + 0\n\nAlso ist ggT(344, 240) = 8.\n\n**Kein kleinerer Versatz:** 8 teilt 240 und 344, also auch jedes d = k·240 − u·344. Jeder Versatz ist damit ein Vielfaches von 8, und der kleinste mögliche Versatz größer als 0 ist 8.\n\nRückwärts einsetzen:\n- 8 = 104 − 3·32\n- = 104 − 3·(240 − 2·104) = 7·104 − 3·240\n- = 7·(344 − 240) − 3·240 = 7·344 − 10·240\n\nDas heißt k = −10, aber die Bühne kann nur nach rechts drehen. Wegen 344 = 8·43 und 240 = 8·30 ist 43·240 = 30·344. 43 zusätzliche Befehle ändern den Versatz also nicht. Damit ist k = −10 + 43 = **33 Befehle**.\n\nProbe: 33·240 = 7920 = 23·344 + 8. Der Versatz ist **8**, nach **23 vollen Umdrehungen**.\n\n**B. Beschädigter Ausdruck**\n\nDie vier Divisionen mit g = ggT (der letzte Rest ungleich 0) sind:\n- n = 3·m + r₁\n- m = 1·r₁ + r₂\n- r₁ = 2·r₂ + g\n- r₂ = 5·g\n\nVon unten eingesetzt:\n- r₂ = 5g\n- r₁ = 2·5g + g = 11g\n- m = 11g + 5g = 16g\n- n = 3·16g + 11g = 59g\n\nAus 300 < 59g < 400 folgt g = 6, denn 59·5 = 295 ist zu klein und 59·7 = 413 zu groß. Also **n = 354 und m = 96**.\n\nEs passt nur dieses Paar, weil die Quotienten n = 59g und m = 16g erzwingen und nur ein g in den Bereich passt.\n\nProbe: 354 = 3·96 + 66, 96 = 1·66 + 30, 66 = 2·30 + 6, 30 = 5·6 + 0 ✓\n\n**C. Programm**\n\nKleine Bühne (186, 54):\n\n| Durchlauf | q | r | s | t |\n|---|---|---|---|---|\n| 1 | 3 | 186 − 3·54 = 24 | 1 − 3·0 = 1 | 0 + 3·1 = 3 |\n| 2 | 2 | 54 − 2·24 = 6 | 0 − 2·1 = −2 | 1 + 2·3 = 7 |\n\nIm dritten Durchlauf ist q = 4 und r = 0, danach endet die Schleife mit der Ausgabe 6, −2, 7.\n\nZuordnung:\n- `r = r0 - q*r1` ist die nach dem Rest aufgelöste Division.\n- `s = s0 - q*s1` führt den Faktor vor n mit derselben Rechnung mit.\n- `t = t0 + q*t1` soll den Faktor vor m mitführen, hat aber das **falsche Vorzeichen**. Richtig wäre `t = t0 - q*t1`.\n\nMan sieht das schon nach dem ersten Durchlauf: 1·186 + 3·54 = 348, und nicht 24.\n\n**Urteil:** Der Schluss der Technikerin ist falsch. Ein Beispiel beweist nichts für alle Bühnen, und hier stimmt das Ergebnis nur zufällig. Das Programm liefert für t immer den richtigen Betrag, das richtige Vorzeichen wechselt aber von Schritt zu Schritt (1, −3, 7, …). Bei 3 Divisionen ist das ausgegebene t positiv und passt, bei einer geraden Anzahl von Divisionen müsste es negativ sein.\n\n**Gegenbeispiel: n = 10, m = 4**\n- Durchlauf 1: q = 2, r = 2, s = 1, t = 2\n- Durchlauf 2: q = 2, r = 0, s = −2, t = 5\n\nDie Ausgabe ist **2, 1, 2**. Einsetzen: 1·10 + 2·4 = 18 ≠ 2. Richtig wäre t = −2, denn 10 − 8 = 2.\n\n**D. Jonas**\n\nFünf Befehle sind zwei volle Umdrehungen plus 18 Rasten:\n\n**5m = 2n + 18**, also **18 = (−2)·n + 5·m**\n\nWeil 18 der Versatz ist, gilt außerdem n > 18.\n\n**Erster Satz:** Er ist richtig, 18 ist mit den ganzen Zahlen −2 und 5 eine Linearkombination von n und m.\n\n**Zweiter Satz:** Der Schluss ist falsch. Aus der Linearkombination folgt nur, dass der ggT ein **Teiler von 18** ist. Der ggT ist die kleinste *positive* Linearkombination, und 18 muss nicht die kleinste sein.\nBeispiel: n = 21, m = 12. Es ist 5·12 = 60 = 2·21 + 18 ✓, aber ggT(21, 12) = 3 und nicht 18.\n\n**Mögliche Werte:** **1, 2, 3, 6, 9, 18**\n\nAndere Werte gehen nicht: Der ggT teilt n und m, also auch 5m − 2n = 18.\n\nJeder dieser Werte kommt wirklich vor:\n\n| ggT | n | m | 5m | 2n + 18 |\n|---|---|---|---|---|\n| 1 | 31 | 16 | 80 | 80 |\n| 2 | 26 | 14 | 70 | 70 |\n| 3 | 21 | 12 | 60 | 60 |\n| 6 | 66 | 30 | 150 | 150 |\n| 9 | 81 | 36 | 180 | 180 |\n| 18 | 36 | 18 | 90 | 90 |\n\nDer ggT *kann* also 18 sein, er muss es aber nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden ✅\n\n(Bestanden ist die Prüfung ab 10 Punkten.)\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast die 8 als kleinsten Versatz über die Teilbarkeit begründet und rückwärts eingesetzt. Aus −10 Befehlen hast du sauber **33** gemacht und die **23 Umdrehungen** angegeben. |\n| **B** | 3 / 3 | Du hast $n=59g$ und $m=16g$ hergeleitet und mit dem Intervall eindeutig auf **354 und 96** geschlossen. |\n| **C** | 3 / 3 | Deine Werte beider Durchläufe stimmen. Du hast die falsche Zeile `t = t0 + q*t1` benannt, den Schluss der Technikerin zurückgewiesen und ein gültiges Gegenbeispiel geprüft. |\n| **D** | 3 / 3 | Gleichung, Urteil zu beiden Sätzen, Gegenbeispiel $(21,12)$ mit $n>18$ und alle sechs Teiler sind richtig begründet. |\n\n**Zum Vergleich mit der Musterlösung**\n- Dein Weg entspricht in A bis D im Wesentlichen der Musterlösung.\n- In C hast du zusätzlich erkannt, dass der Fehler von der Anzahl der Divisionen abhängt. Bei einer geraden Anzahl ist die Ausgabe falsch.\n- In D hast du sogar für jeden der sechs Werte ein Beispiel angegeben, was nicht verlangt war. Die Musterlösung macht das allgemein mit $n=36+5g$ und $m=18+2g$.\n\nDamit ist **„Die Drehbühne“ aus meiner Sicht gemeistert und gespeichert**. Das ist deine erste bestandene Pflichtprüfung. 🎉\n\nAls Nächstes steht **„Modulare Arithmetik nutzen“** an: Wie findet man die letzten Ziffern von riesigen Potenzen, ohne sie auszurechnen?\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 27.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modulare Arithmetik nutzen (LK)\n\nAm Ende kannst du Potenzen modulo \\(n\\) geschickt berechnen und erklären, warum die Rechenschritte erlaubt sind.\n\nUnsere Einstiegsfrage: Die Zahl \\(2347^{13}\\) hat 44 Stellen. **Wie könntest du ihre letzte Ziffer herausfinden, ohne die ganze Potenz auszurechnen?**\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unfertig ist. Ein guter Ansatzpunkt ist die Frage, welche Ziffern der Grundzahl 2347 die letzte Ziffer überhaupt beeinflussen.\n\nWenn dir Kongruenzen und „modulo“ noch neu sind, sag „erklär es mir“. Dann gehen wir es zuerst gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Für die letzte Ziffer zählt nur die letzte Ziffer der Grundzahl, also reicht es, \\(7^{13}\\) anzuschauen. Die Endziffern von \\(7^1, 7^2, 7^3, 7^4\\) sind 7, 9, 3, 1 und wiederholen sich dann, und wegen \\(13 = 3\\cdot 4+1\\) müsste die letzte Ziffer 7 sein.",
+   "coach": [
+    "**Richtig, die letzte Ziffer ist 7, und dein Weg ist sehr geschickt.** Du hast zwei Dinge genutzt: Von der Grundzahl zählt nur die letzte Ziffer, und die Endziffern wiederholen sich in Viererblöcken.\n\nIn der Fachsprache heißt dein erster Schritt: \\(2347 \\equiv 7 \\pmod{10}\\), also \\(2347^{13} \\equiv 7^{13} \\pmod{10}\\). Beide Zahlen lassen beim Teilen durch 10 denselben Rest.\n\nNicht immer zeigt sich so schnell ein kurzer Zyklus. Dann hilft **wiederholtes Quadrieren**. Probier das an dieser Aufgabe:\n\n**Die Türcodes im Escape-Room**\nDie Türen sind mit 1, 2, 3 und so weiter nummeriert. Der Code von Tür \\(k\\) ist der Rest von \\(3^k\\) modulo 23.\n\n**a)** Berechne den Code von Tür 20 mit wiederholtem Quadrieren. Erkläre mit den Wörtern „kongruent“ und „Rest“, warum du nach jedem Schritt mit dem Rest weiterrechnen darfst.\n\n**c)** Lea sucht den Code von Tür 25. Sie rechnet: „25 hat modulo 23 den Rest 2. Also ist der Code \\(3^2 = 9\\).“ Finde ihren Fehler und berechne den richtigen Code."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, klick auf skillpilot.com auf „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modulare Arithmetik nutzen (LK)\n\n**Die Frage für heute:** 2347¹³ hat 44 Stellen. Wie findest du die letzten Ziffern, ohne die ganze Potenz auszurechnen?\n\nDer Schlüssel ist, **nur mit Resten zu rechnen**. Zwei ganze Zahlen heißen *kongruent modulo n*, wenn sie beim Teilen durch n denselben Rest lassen. Zum Beispiel ist 2347 ≡ 7 (mod 10), denn 2347 = 234 · 10 + 7.\n\nIn Produkten darfst du eine Zahl durch eine kongruente ersetzen. Deshalb gilt:\n\n2347¹³ ≡ 7¹³ (mod 10)\n\n**Probier es einmal selbst:** Welche letzte Ziffer hat 2347¹³? Beschreibe kurz, wie du rechnest und warum du dabei mit Resten weiterarbeiten darfst. Eine erste Idee reicht.\n\nWenn dir das neu ist, sag einfach „Erklär es mir“, dann gehen wir es Schritt für Schritt an einem Beispiel durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du dabei selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die letzte Ziffer ist 7: Die Endziffern der Potenzen von 7 wiederholen sich als 7, 9, 3, 1, und wegen 13 = 3 · 4 + 1 lande ich wieder bei 7. Mit Resten darf ich rechnen, weil sich 2347 und 7 nur um ein Vielfaches von 10 unterscheiden und beim Ausmultiplizieren von (2340 + 7)¹³ alle Terme mit 2340 durch 10 teilbar sind, also nichts an der letzten Ziffer ändern.",
+   "coach": [
+    "**Richtig, die letzte Ziffer ist 7.** Deine Begründung trägt: In der ausmultiplizierten Potenz ist jeder Term mit mindestens einem Faktor 2340 ein Vielfaches von 10. Übrig bleibt nur 7¹³. In Fachsprache: Wegen 2347 ≡ 7 (mod 10) ist auch 2347¹³ ≡ 7¹³ (mod 10). Auch den Viererzyklus hast du gut genutzt.\n\nJetzt kommt ein Fall, in dem du größere Potenzen geschickt zerlegen musst:\n\n**Die Türcodes im Escape-Room**\n\nIn einem Escape-Room sind die Türen mit 1, 2, 3 und so weiter nummeriert. Der Code von Tür k ist der Rest von 3ᵏ modulo 23.\n\n**a)** Berechne den Code von Tür 20 mit wiederholtem Quadrieren. Erkläre mit den Wörtern „kongruent“ und „Rest“, warum du nach jedem Schritt mit dem Rest weiterrechnen darfst.\n\n**b)** Ein zweiter Raum benutzt die Grundzahl 72 statt 3, aber denselben Modul 23. Begründe, dass alle Türen dieselben Codes haben wie im ersten Raum. Nenne auch eine negative Grundzahl, für die das gilt.\n\n**c)** Lea sucht im ersten Raum den Code von Tür 25. Sie rechnet: „25 hat modulo 23 den Rest 2. Also ist der Code 3² = 9.“ Finde ihren Fehler und berechne den richtigen Code.\n\n**d)** Zeige, dass Tür 11 im ersten Raum den Code 1 hat. Finde damit drei Türen mit dem Code 8.\n\nSchreib deine Rechenschritte mit auf. Du kannst alles auf einmal oder Teil für Teil schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich quadriere immer wieder und nehme jedes Mal den Rest modulo 23:\n\n- 3² = 9\n- 3⁴ = 9² = 81 ≡ 12 (81 − 3·23)\n- 3⁸ ≡ 12² = 144 ≡ 6 (144 − 6·23)\n- 3¹⁶ ≡ 6² = 36 ≡ 13\n\nWegen 20 = 16 + 4 ist 3²⁰ = 3¹⁶ · 3⁴ ≡ 13 · 12 = 156 ≡ 18. **Der Code von Tür 20 ist 18.**\n\nWeiterrechnen darf ich so, weil zum Beispiel 81 und 12 kongruent modulo 23 sind, also denselben Rest lassen. In Produkten darf man eine Zahl durch eine kongruente ersetzen, deshalb ändert sich der Rest am Ende nicht.\n\n**b)** 72 = 3·23 + 3, also 72 ≡ 3 (mod 23). Damit ist auch 72ᵏ ≡ 3ᵏ für jede Türnummer k, die Codes sind also alle gleich. Eine negative Grundzahl wäre 3 − 23 = **−20**.\n\n**c)** Lea hat den Exponenten modulo 23 reduziert. Ersetzen darf man aber nur die Grundzahl (bzw. Faktoren), nicht den Exponenten, denn der zählt, wie oft multipliziert wird.\nRichtig: 3²⁵ = 3¹⁶ · 3⁸ · 3 ≡ 13 · 6 · 3 = 234 ≡ **4** (234 − 10·23).\n\n**d)** 3¹¹ = 3⁸ · 3² · 3 ≡ 6 · 9 · 3 = 162 ≡ 1 (162 − 7·23). Tür 11 hat also den Code 1, und danach wiederholen sich die Codes alle 11 Türen.\n\nFür den Code 8 gehe ich die Reste der Reihe nach durch (immer mal 3): 3, 9, 4, 12, 13, 16, 2, 6, 18, 8, 1. Tür 10 hat den Code 8, damit auch die **Türen 10, 21 und 32**.\n\nKontrolle zu c): 25 = 2·11 + 3, also 3²⁵ ≡ 3³ = 27 ≡ 4. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, in allen vier Teilen.** Die Zerlegungen 20 = 16 + 4 und 25 = 16 + 8 + 1 sitzen. Bei c) hast du den Fehler genau benannt, und deine Kontrolle mit der Periode 11 zeigt, wie man den Exponenten *richtig* verkleinert.\n\nZum Abschluss des Lernziels fehlen mir noch ein paar Fälle: negative Zahlen, die letzten zwei Ziffern, Summen und Teilen. Dafür eine kurze Aufgabe:\n\n**a)** Sei N = (−13)⁷.\n- Bestimme den Rest von N modulo 100. Rechne mit wiederholtem Quadrieren und nutze dabei mindestens einmal einen negativen Repräsentanten.\n- Auf welche zwei Ziffern endet die Zahl N?\n- Welchen Rest hat N + 213 modulo 100?\n\n**b)** Tom behauptet: „Aus 4 · x ≡ 4 · y (mod 100) folgt immer x ≡ y (mod 100).“ Stimmt das? Begründe deine Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)** Ich rechne mit wiederholtem Quadrieren modulo 100:\n\n- (−13)² = 169 ≡ 69 ≡ −31 (hier nehme ich den negativen Repräsentanten)\n- (−13)⁴ ≡ (−31)² = 961 ≡ 61\n\nWegen 7 = 4 + 2 + 1 ist N ≡ 61 · (−31) · (−13). Dabei ist 61 · (−31) = −1891 ≡ 9, und 9 · (−13) = −117 ≡ 83.\n\n**Der Rest von N modulo 100 ist 83.**\n\n**Endziffern:** N ist negativ, weil der Exponent ungerade ist. Deshalb endet N **nicht** auf 83, sondern auf **17**. Es ist N = −k mit k = 13⁷, und aus −k ≡ 83 folgt k ≡ −83 ≡ 17 (mod 100). Zur Kontrolle: 13⁷ = 62 748 517, also N = −62 748 517.\n\n**N + 213:** N + 213 ≡ 83 + 13 = **96** (mod 100). Kontrolle: N + 213 = −62 748 304. Die Zahl endet auf 04, und der Rest ist 100 − 4 = 96. Das passt.\n\n**b)** Toms Behauptung stimmt nicht. Gegenbeispiel: x = 25 und y = 0. Dann ist 4 · 25 = 100 ≡ 0 = 4 · 0 (mod 100), aber 25 ≢ 0 (mod 100).\n\nDer Grund: 4 · (x − y) muss nur durch 100 teilbar sein, also x − y durch 25. Es folgt deshalb nur x ≡ y (mod 25). Durch 4 darf man nicht einfach teilen, weil 4 und 100 den gemeinsamen Teiler 4 haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Damit ist „Modulare Arithmetik nutzen“ aus meiner Sicht gemeistert und gespeichert.**\n\n- **Rechnen:** Du hast effizient quadriert, den Exponenten zerlegt und einen negativen Repräsentanten geschickt genutzt.\n- **Negative Zahl:** Du hast sauber zwischen dem Rest 83 und den Endziffern 17 unterschieden.\n- **Teilen:** Dein Gegenbeispiel widerlegt Toms Behauptung. Deine Folgerung x ≡ y (mod 25) sagt genau, was stattdessen gilt.\n\nIn dieser Einheit sind noch **2 Karteikarten fällig**. Mit denen würde ich weitermachen. Danach kannst du zwischen dem chinesischen Restsatz und der Prüfungsaufgabe „Die Mischmaschine“ wählen.\n\nWollen wir mit den Karten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9c9dbedf-beee-59f4-bed3-2046ec5ac915"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **2 Karteikarten** dieser Einheit fällig. Übe sie im Kartenfenster und melde dich danach einfach wieder, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "97a06243-19eb-531f-93fa-d42968f06dce",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Karten habe ich geübt. weiter",
+   "coach": [
+    "Die Karten sind erledigt. Ich habe als Nächstes die Prüfungsaufgabe geöffnet und gebe sie dir jetzt vollständig.\n\nDein aktives Lernziel: Die Mischmaschine\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen einmal ab.\n\n---\n\nEine Maschine mischt einen Stapel aus 52 Karten. Die Plätze sind von oben nach unten mit 1 bis 52 nummeriert. In jedem Durchlauf teilt die Maschine den Stapel in zwei Hälften. Die obere Hälfte sind die Plätze 1 bis 26, die untere die Plätze 27 bis 52. Dann fügt sie die Hälften abwechselnd zusammen. Ganz oben liegt danach die erste Karte der unteren Hälfte, darunter die erste Karte der oberen Hälfte, dann die zweite der unteren, dann die zweite der oberen und so weiter:\n\n| neuer Platz | 1 | 2 | 3 | 4 | … | 51 | 52 |\n|---|---|---|---|---|---|---|---|\n| alter Platz | 27 | 1 | 28 | 2 | … | 52 | 26 |\n\nMit „Karte p“ ist immer die Karte gemeint, die vor dem ersten Durchlauf auf Platz p liegt.\n\n**A.** Eine Karte liegt vor einem Durchlauf auf Platz q. Zeige für beide Hälften, dass ihr neuer Platz der Rest von 2 · q modulo 53 ist. Leite daraus eine Formel für den Platz her, auf dem Karte p nach k Durchläufen liegt, und begründe sie. Gib an, auf welchem Platz Karte 30 nach drei Durchläufen liegt.\n\n**B.** Ein Programm soll für alle 52 Karten ausgeben, auf welchem Platz sie nach 75 Durchläufen liegen. Es beginnt mit Karte 1. Für diese Karte darf es nur addieren, multiplizieren und Reste modulo 53 bilden. Additionen und Multiplikationen zählen zusammen, und es dürfen höchstens zwölf sein. Einmal Quadrieren zählt als eine Multiplikation. Das Bilden der Reste zählt nicht mit. Danach geht es der Reihe nach von Karte zu Karte und darf nur noch addieren und Reste bilden. Berechne den Platz von Karte 1 auf diese Weise und schreib alle Zwischenreste auf. Stelle eine Regel auf, mit der das Programm vom Platz einer Karte zum Platz der nächsten Karte kommt. Erläutere mit den Wörtern „kongruent“ und „Rest“, warum deine Rechnung und deine Regel die richtigen Plätze liefern. Gib mit deiner Regel die Plätze der Karten 2 und 3 an.\n\n**C.** Nach 26 Durchläufen liegt der Stapel genau in umgekehrter Reihenfolge. Karte p liegt dann auf Platz 53 − p. Beweise das für alle Karten. Nenne eine Anzahl von Durchläufen größer als null, nach der jede Karte wieder auf ihrem Anfangsplatz liegt. Eine bestimmte Karte liegt nach 50 Durchläufen auf Platz 10. Bestimme ihren Anfangsplatz und begründe dein Vorgehen, ohne alle Karten durchzuprobieren.\n\n**D.** Ein Skatspiel hat nur 32 Karten. Die Maschine mischt es auf dieselbe Art. Von Platz q kommt eine Karte hier auf den Platz, der gleich dem Rest von 2 · q modulo 33 ist. Emre fragt sich, wo die Karten nach 68 Durchläufen liegen. Er sagt: „Modulo 33 darf ich jede Zahl durch ihren Rest ersetzen. 68 hat den Rest 2. Also liegt jede Karte nach 68 Durchläufen dort, wo sie nach zwei Durchläufen liegt.“ Er prüft das an Karte 11 und findet beide Male Platz 11. Diese Probe ist richtig gerechnet. Beurteile Emres Behauptung und belege dein Urteil mit einer Rechnung für eine Karte deiner Wahl. Erkläre, was an seiner Begründung falsch ist und warum seine Probe nicht genügt. Bestimme die kleinste Anzahl von Durchläufen größer als null, nach der alle 32 Karten wieder auf ihrem Anfangsplatz liegen. Begründe, warum dann alle Karten zurück sind und warum keine kleinere Anzahl genügt.\n\n---\n\nDu kannst alles als Text abgeben. Für „kongruent“ darfst du das Zeichen „=“ schreiben, wenn du „mod 53“ oder „mod 33“ dazusetzt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9c9dbedf-beee-59f4-bed3-2046ec5ac915"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9c9dbedf-beee-59f4-bed3-2046ec5ac915"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a7c2aa01-4942-597f-a65f-ebb913d0019b"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ein Durchlauf und die Formel**\n\n- **Obere Hälfte** (q = 1 bis 26): Die Karte kommt auf Platz 2q (1 → 2, 2 → 4, …, 26 → 52). 2q liegt zwischen 2 und 52, ist also selbst der Rest von 2q mod 53.\n- **Untere Hälfte** (q = 27 bis 52): Die Karte ist die (q − 26)-te der unteren Hälfte und kommt auf Platz 2(q − 26) − 1 = 2q − 53 (27 → 1, 28 → 3, …, 52 → 51). Das liegt zwischen 1 und 51 und ist kongruent zu 2q mod 53, also genau dieser Rest.\n\n**Formel:** Nach k Durchläufen liegt Karte p auf dem Rest von 2ᵏ · p mod 53.\nBegründung: Jeder Durchlauf verdoppelt den Platz modulo 53. In Produkten darf ich eine Zahl durch eine kongruente ersetzen, deshalb kann ich nach jedem Schritt mit dem Rest weiterrechnen. Nach k Schritten wurde p also k-mal mit 2 multipliziert.\n\n**Karte 30, drei Durchläufe:** 8 · 30 = 240 ≡ 240 − 4·53 = **28**.\n\n**B. Programm für 75 Durchläufe**\n\nKarte 1 liegt auf dem Rest von 2⁷⁵. In Klammern zähle ich die Rechenoperationen.\n\n- 2² = 4 (1)\n- 2⁴ = 4² = 16 (2)\n- 2⁸ = 16² = 256 ≡ 44 (3)\n- 2¹⁶ ≡ 44² = 1936 ≡ 28 (4)\n- 2³² ≡ 28² = 784 ≡ 42 (5)\n- 2⁶⁴ ≡ 42² = 1764 ≡ 15 (6)\n\nMit 75 = 64 + 8 + 2 + 1:\n\n- 15 · 44 = 660 ≡ 24 (7)\n- 24 · 4 = 96 ≡ 43 (8)\n- 43 · 2 = 86 ≡ 33 (9)\n\n**Karte 1 liegt auf Platz 33.** Das sind 9 Multiplikationen, also höchstens zwölf.\n\n**Regel:** Neuer Platz = Rest von (voriger Platz + 33) mod 53.\n\n**Warum das stimmt:** Jeder Zwischenrest ist kongruent zur Zahl, die er ersetzt. In Summen und Produkten darf ich Kongruentes ersetzen, also ist 33 kongruent zu 2⁷⁵. Für die nächste Karte gilt 2⁷⁵ · (p + 1) = 2⁷⁵ · p + 2⁷⁵, und das ist kongruent zu (Platz von Karte p) + 33. Der Rest davon liegt zwischen 0 und 52 und ist der richtige Platz (0 kommt nicht vor, weil die Primzahl 53 weder 2 noch p ≤ 52 teilt).\n\n**Karte 2:** 33 + 33 = 66 ≡ **13**. **Karte 3:** 13 + 33 = **46**.\n\n**C. 26 Durchläufe und Rückkehr**\n\n2²⁶ = 2¹⁶ · 2⁸ · 2² ≡ 28 · 44 · 4. Es ist 28 · 44 = 1232 ≡ 13 und 13 · 4 = 52 ≡ −1 (mod 53).\nAlso gilt für **jede** Karte 2²⁶ · p ≡ −p ≡ 53 − p. Da 53 − p zwischen 1 und 52 liegt, ist das der Platz.\n\n**Rückkehr:** Nach **52** Durchläufen, denn 2⁵² = (2²⁶)² ≡ (−1)² = 1.\n\n**Platz 10 nach 50 Durchläufen:** 2⁵⁰ · p ≡ 10. Ich multipliziere beide Seiten mit 4, dann steht links 2⁵² · p ≡ p. Also p ≡ 40. Der **Anfangsplatz ist 40**. Anschaulich: Zwei weitere Durchläufe bringen die Karte zum Start zurück.\n\n**D. Skatspiel**\n\n**Emres Behauptung ist falsch.** Karte 1: Nach zwei Durchläufen liegt sie auf Platz 4. Für 68 Durchläufe gilt 2⁵ = 32 ≡ −1, also 2¹⁰ ≡ 1 (mod 33). Damit ist 2⁶⁸ = (2¹⁰)⁶ · 2⁸ ≡ 256 ≡ 25. Sie liegt also auf **Platz 25**, nicht auf 4.\n\n**Fehler in der Begründung:** Ersetzen darf man Summanden und Faktoren, aber nicht den Exponenten. Er zählt, wie oft mit 2 multipliziert wird, und 2³³ ist nicht kongruent zu 1 mod 33.\n\n**Warum die Probe nicht genügt:** Ein einzelnes Beispiel beweist nichts für alle Karten. Außerdem ist Karte 11 ein Sonderfall, weil 11 ein Teiler von 33 ist: Sie wechselt nur zwischen 22 und 11 und ist nach jeder geraden Anzahl wieder auf Platz 11.\n\n**Kleinste Anzahl: 10.**\n\n- Alle sind zurück, weil 2¹⁰ ≡ 1 ist und damit 2¹⁰ · p ≡ p für jede Karte p.\n- Früher geht es nicht, weil Karte 1 nach 1 bis 10 Durchläufen auf den Plätzen 2, 4, 8, 16, 32, 31, 29, 25, 17, 1 liegt. Sie ist also erstmals nach 10 Durchläufen zurück.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Die Mischmaschine“ ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Hälften sauber als Verdopplung modulo 53 nachgewiesen, die Formel 2ᵏ · p begründet, Karte 30 liegt auf Platz 28. |\n| **B** | 3 / 3 | Platz 33 mit 9 statt höchstens 12 Multiplikationen und allen Zwischenresten, die Additionsregel begründet, Plätze 13 und 46. |\n| **C** | 3 / 3 | 2²⁶ ≡ −1 nachgerechnet und auf alle Karten übertragen, Rückkehr nach 52 Durchläufen, Anfangsplatz 40. |\n| **D** | 3 / 3 | Behauptung mit Karte 1 widerlegt, den Fehler beim Exponenten und die Schwäche der Probe erklärt, Minimalzahl 10 in beide Richtungen begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt im Wesentlichen mit ihr überein. In D hast du 2⁶⁸ über 2¹⁰ ≡ 1 berechnet, was kürzer ist als das fortgesetzte Quadrieren dort. Die Musterlösung ergänzt noch, wie man Emres Idee retten kann: Den Exponenten darf man um Vielfache von 10 verkleinern, also von 68 auf 8, aber nicht modulo 33.\n\nAls Nächstes käme **„Chinesischen Restsatz formulieren und Voraussetzungen prüfen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 20.6
+   }
+  }
+ ]
+}

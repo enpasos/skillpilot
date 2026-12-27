@@ -1,0 +1,584 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "Q3-frei",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "lk",
+ "contentSha256": "sha256:4789d6c7173f99ffd21845a0a89b13aa17daebb2208d951775e5f7a666c6b298",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "Q3",
+ "to": "frei",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "64243bf6603cf25a9a821b262d6e221c01884cf6",
+  "backendBuild": "64243bf6603cf25a9a821b262d6e221c01884cf6",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4789d6c7173f99ffd21845a0a89b13aa17daebb2208d951775e5f7a666c6b298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 694,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+   "title": "Beweis durch Kontraposition",
+   "turn": 3,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+     "title": "Beweis durch Kontraposition",
+     "savedInTurn": 4
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+     "title": "Beweis durch Kontraposition",
+     "savedInTurn": 4
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+   "title": "Die beiden Fehlerrisiken eines Tests",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22b2572340bc577b8199a23ea4839af73e7c18a75ce7b096563e7860ecc6a242",
+    "rubricRevision": "sha256:34d8324456bf8f16fdead082ee0296e772ad1a1a78ecbaffa4bbdc2457874bad",
+    "fingerprint": "sha256:dbe194c895657c4ceff33764bf27076ca030470d181ef543d5352081b25cbe69",
+    "passedAt": "2026-12-27T05:52:39.511917Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+    "toTitle": "Beweis durch Kontraposition",
+    "to": {
+     "block": "proving-that-3-is-irrational",
+     "unitId": "05ef006e-6125-53bc-a5b7-0c8d9d9797ff"
+    },
+    "turn": 3,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-27T05:51:54.599Z",
+   "endedAt": "2026-12-27T05:53:40.461Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2adc632b-a6de-55a5-940b-d740ce028caf": "Ersatz für eine Stiftlieferung",
+  "81527aac-1abf-588d-acae-b82a86564b06": "Beweis durch Kontraposition",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe",
+  "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9": "Beweis durch Widerspruch"
+ },
+ "cost": {
+  "coachUsd": 0.3426,
+  "learnerUsd": 0.0533,
+  "totalUsd": 0.3959
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/mathematik-lk-q3-frei/manual/walk-manual-transcript-5.json",
+  "finalSha256": "sha256:9599319ce850f2e5a740681dc16b5af92ed481e921adb310fe2571e413535480",
+  "sha256": "sha256:b685e98215e46490848dc60286d7188e7837535f25afe51ce62275ccd8c7c128",
+  "bytes": 55903,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-27T05:51:54.599Z",
+ "finishedAt": "2026-12-27T05:53:40.461Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ersatz für eine Stiftlieferung\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen.\n\n---\n\n## Ersatz für eine Stiftlieferung\n\nEin Großhändler kauft Buntstifte bei einem Lieferanten. Als Käufer prüft er je Lieferung 73 Stifte unabhängig voneinander, jeden mit derselben Bruchwahrscheinlichkeit *p*. Jede Spitze ist entweder ganz oder gebrochen.\n\n**A.** Der Vertrag erlaubt eine Bruchquote bis 0,08 und sieht eine Beanstandung vor, wenn höchstens 64 Stifte eine ganze Spitze haben. Wie groß sind bei dieser Regel das höchste Risiko einer falschen Beanstandung und das Risiko, eine Lieferung mit Bruchquote 0,19 durchzulassen? Zeige die Eingaben für eine nachvollziehbare digitale Rechnung und gib die Risiken auf vier Nachkommastellen an. Dafür kannst du die gerundete Tabelle am Ende nutzen. Dort zählt *X* die gebrochenen Spitzen.\n\n**B.** Bei einer Beanstandung ersetzt der Lieferant die Ware auf eigene Kosten. Andernfalls übernimmt der Käufer sie zum vollen Preis. Als Nullhypothese wurde H₀: *p* ≤ 0,08 vereinbart, vorgeschlagen war auch H₀: *p* ≥ 0,08. Welche Überlegung kann für die vereinbarte Wahl gesprochen haben? Begründe mit der Fehlentscheidung, deren Risiko ein Signifikanzniveau begrenzt. In der Buchhaltung steht später nur „Ersatz auf Kosten des Lieferanten“. Warum belegt dieser Eintrag eine solche Fehlentscheidung noch nicht?\n\n**C.** Der Käufer verlangt für die neue Regel, dass bei einer Bruchquote von 0,19 höchstens 0,18 der Lieferungen durchkommen. Innerhalb dieser Vorgabe darf der Lieferant die Grenze wählen, die für ihn am günstigsten ist. Ab wie vielen gebrochenen Spitzen wird dann beanstandet? Begründe die Grenze und beziffere zum Vergleich mit der bisherigen Regel das größte Fehlalarmrisiko der neuen Regel.\n\n**D.** Für eine Lieferung verzeichnet die Stichprobe 63 ganze Spitzen. Im Entwurf für den Käufer steht: „Diese Probe bestätigt, dass die gesamte Lieferung die zugesagte Quote einhält.“ Ersetze den Satz durch eine verständliche Nachricht nach der neuen Regel. Belege die Entscheidung mit dem Protokoll und erkläre, was über die Lieferung offenbleibt.\n\n| *k* | P(*X* ≤ *k*) bei *p* = 0,08 | P(*X* ≤ *k*) bei *p* = 0,19 |\n|---|---|---|\n| 6 | 0,6332 | 0,0090 |\n| 7 | 0,7724 | 0,0223 |\n| 8 | 0,8722 | 0,0480 |\n| 9 | 0,9349 | 0,0916 |\n| 10 | 0,9698 | 0,1569 |\n| 11 | 0,9872 | 0,2448 |\n| 12 | 0,9950 | 0,3512 |\n| 13 | 0,9982 | 0,4684 |\n\n---\n\nSchick mir deine Lösung zu A bis D, als Text oder als gut lesbares Foto."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2adc632b-a6de-55a5-940b-d740ce028caf"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81527aac-1abf-588d-acae-b82a86564b06"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 19
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** X = Anzahl der gebrochenen Spitzen, X ~ B(73; p).\nHöchstens 64 ganze Spitzen heißt mindestens 73 − 64 = 9 gebrochene. Beanstandet wird also bei X ≥ 9.\n\n*Falsche Beanstandung* (p ≤ 0,08): P(X ≥ 9) wächst mit p, das höchste Risiko liegt also bei p = 0,08.\nEingabe in GeoGebra: `1 - Binomial(73, 0.08, 8, true)`\nP(X ≥ 9) = 1 − 0,8722 = **0,1278**\n\n*Schlechte Lieferung durchlassen* (p = 0,19):\nEingabe: `Binomial(73, 0.19, 8, true)`\nP(X ≤ 8) = **0,0480**\n\n**B.** Bei H₀: p ≤ 0,08 ist der Fehler 1. Art, dass beanstandet wird, obwohl die Lieferung die Quote einhält. Der Lieferant müsste dann gute Ware auf eigene Kosten ersetzen. Das Signifikanzniveau begrenzt genau dieses Risiko. Die Wahl schützt also den Lieferanten, und das kann der Grund für die Vereinbarung gewesen sein. Bei H₀: p ≥ 0,08 wäre dagegen das Risiko begrenzt, schlechte Ware anzunehmen und voll zu bezahlen, was den Käufer schützen würde.\n\nDer Eintrag „Ersatz auf Kosten des Lieferanten“ zeigt nur, dass beanstandet wurde. Ein Fehler war das nur, wenn in Wahrheit p ≤ 0,08 galt, und das steht dort nicht. Die Lieferung kann auch wirklich schlecht gewesen sein.\n\n**C.** Beanstandet wird bei X ≥ c. Die Lieferung kommt bei X ≤ c − 1 durch.\nForderung: P(X ≤ c − 1) ≤ 0,18 bei p = 0,19.\nAus der Tabelle: P(X ≤ 10) = 0,1569 ≤ 0,18, aber P(X ≤ 11) = 0,2448 > 0,18.\nAlso ist c − 1 höchstens 10. Für den Lieferanten ist eine möglichst hohe Grenze günstig, weil dann seltener beanstandet wird. **Beanstandet wird ab 11 gebrochenen Spitzen.**\n\nGrößtes Fehlalarmrisiko (bei p = 0,08): P(X ≥ 11) = 1 − 0,9698 = **0,0302**, bisher waren es 0,1278.\n\n**D.** 63 ganze Spitzen bedeuten 73 − 63 = 10 gebrochene. Wegen 10 < 11 wird nicht beanstandet.\n\nNachricht an den Käufer:\n„In der Stichprobe von 73 Stiften waren 10 Spitzen gebrochen. Beanstandet wird erst ab 11, deshalb wird diese Lieferung nicht beanstandet und Sie übernehmen sie zum vollen Preis. Das bestätigt aber nicht, dass die gesamte Lieferung die Quote von höchstens 8 % einhält. In der Stichprobe lag der Anteil bei 10/73 ≈ 13,7 %, und selbst eine Lieferung mit 19 % Bruch käme mit dieser Regel noch mit einer Wahrscheinlichkeit von etwa 15,7 % durch. Wie hoch die Bruchquote der Lieferung wirklich ist, bleibt offen.“\n\nKontrolle: Nach der alten Regel (ab 9) wäre diese Probe beanstandet worden. Die neue Grenze ist also für den Lieferanten günstiger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Aufgabe ist damit beherrscht und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Fehlerrisiken | 3/3 | Du hast „höchstens 64 ganze“ richtig in X ≥ 9 übersetzt und erklärt, warum p = 0,08 der ungünstigste Fall ist. Die Eingaben sind nachvollziehbar, 0,1278 und 0,0480 stimmen. |\n| **B** Nullhypothese | 3/3 | Du begründest den Schutz des Lieferanten mit dem Fehler, den das Signifikanzniveau begrenzt. Du erklärst auch, warum der Buchhaltungseintrag keinen Fehler belegt. |\n| **C** Neue Grenze | 3/3 | „Ab 11“ ist mit P(X ≤ 10) und P(X ≤ 11) als größte zulässige Grenze belegt. Auch der Vergleich 0,0302 gegenüber 0,1278 stimmt. |\n| **D** Nachricht | 3/3 | Die Entscheidung folgt aus 10 < 11, und du lässt klar offen, ob die Lieferung die Quote einhält. |\n\n**Vergleich mit der Musterlösung:** Deine Rechnungen und Entscheidungen stimmen mit ihr überein. Bei D formuliert sie knapper: „Die Stichprobe gibt zu wenig Anlass, die zugesagte Quote anzuzweifeln.“ Deine Fassung nennt zusätzlich 13,7 % und das Durchlassrisiko von 15,7 %. Das ist richtig, für einen Käufer ohne Statistikkenntnisse könnte man die zweite Zahl aber auch weglassen.\n\nIn dieser Einheit sind **3 Lernkarten fällig**. Danach wäre „Beweis durch Kontraposition“ das nächste Thema.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2adc632b-a6de-55a5-940b-d740ce028caf",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "81527aac-1abf-588d-acae-b82a86564b06"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **3 fälligen Lernkarten** zu „Entscheiden unter Unsicherheit“ sind jetzt in der Lernkarten-Ansicht geöffnet. Beantworte und bewerte sie dort.\n\nWenn du fertig bist, schreib „weiter“. Falls die Ansicht bei dir nicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "2d6a6e6b-1608-515d-b73e-30ab8e319778",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beweis durch Kontraposition\n\n**Die Frage:** Wenn n² durch 3 teilbar ist, ist dann auch n durch 3 teilbar? Der direkte Weg hakt: Aus n² = 3m folgt n = √(3m), und dem sieht man die Teilbarkeit nicht an. Diese Aussage brauchst du übrigens, um zu beweisen, dass √3 irrational ist.\n\n**Die Idee:** Statt „A ⇒ B“ beweist du die Kontraposition „¬B ⇒ ¬A“, hier also: *Ist n nicht durch 3 teilbar, dann ist auch n² nicht durch 3 teilbar.* Jetzt kannst du bei n anfangen und rechnen:\n\n- n = 3k + 1: n² = 9k² + 6k + 1 = 3(3k² + 2k) + 1\n- n = 3k + 2: n² = 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1\n\nIn beiden Fällen bleibt der Rest 1. Damit ist auch die ursprüngliche Aussage bewiesen.\n\nWarum das erlaubt ist, also warum beide Sätze logisch äquivalent sind, darfst du unten selbst begründen.\n\n---\n\n## Jetzt du: Zwei gezogene Karten\n\nAuf jeder Karte eines Spiels steht eine natürliche Zahl ab 1. Du ziehst zwei Karten mit den Zahlen *a* und *b*.\n\n**a)** Satz: „Wenn *a* + *b* größer als 100 ist, dann ist mindestens eine der beiden Zahlen größer als 50.“ Formuliere die Kontraposition und beweise sie.\n\n**b)** Satz: „Wenn *a* · *b* gerade ist, dann ist mindestens eine der beiden Zahlen gerade.“ Beweise ihn über die Kontraposition.\n\n**c)** Jonas behauptet: „Wenn *a* · *b* durch 6 teilbar ist, dann ist mindestens eine der beiden Zahlen durch 6 teilbar.“ Er schreibt: „Ist *a* = 6*k*, dann ist *a* · *b* = 6*kb* durch 6 teilbar. Für *b* geht es genauso. Also stimmt mein Satz.“ Was hat Jonas wirklich bewiesen? Ist seine Behauptung wahr? Begründe.\n\n**d)** Mira hat bewiesen: „Wenn *a* und *b* beide nicht durch 5 teilbar sind, dann ist *a* · *b* nicht durch 5 teilbar.“ Welcher Satz, der mit „Wenn *a* · *b* durch 5 teilbar ist“ beginnt, ist damit auch bewiesen? Erkläre, warum kein neuer Beweis nötig ist. Begründe dabei auch allgemein, warum ein Satz und seine Kontraposition immer gleichzeitig wahr oder falsch sind.\n\n---\n\nSchick mir deine Lösungen. Wenn an der Idee noch etwas unklar ist, frag einfach vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "81527aac-1abf-588d-acae-b82a86564b06"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Kontraposition: „Wenn beide Zahlen höchstens 50 sind, dann ist a + b höchstens 100.“\nBeweis: Aus a ≤ 50 und b ≤ 50 folgt durch Addieren a + b ≤ 100. Damit ist auch der ursprüngliche Satz bewiesen. ∎\n\n**b)** Kontraposition: „Wenn a und b beide ungerade sind, dann ist a · b ungerade.“\nBeweis: a = 2m + 1 und b = 2n + 1 mit ganzen Zahlen m, n ≥ 0. Dann ist\na · b = 4mn + 2m + 2n + 1 = 2(2mn + m + n) + 1.\nDas ist ungerade. Also gilt: Ist a · b gerade, dann ist mindestens eine der Zahlen gerade. ∎\nKurze Probe: 3 · 5 = 15, ungerade.\n\n**c)** Jonas hat nur die Umkehrung bewiesen: „Wenn mindestens eine der Zahlen durch 6 teilbar ist, dann ist a · b durch 6 teilbar.“ Das ist nicht sein Satz und auch nicht dessen Kontraposition.\nSeine Behauptung ist falsch. Gegenbeispiel: a = 2, b = 3. Dann ist a · b = 6 durch 6 teilbar, aber weder 2 noch 3.\n\n**d)** Damit ist auch bewiesen: „Wenn a · b durch 5 teilbar ist, dann ist mindestens eine der beiden Zahlen durch 5 teilbar.“\nDas ist genau die Kontraposition von Miras Satz. Das Gegenteil von „a · b ist nicht durch 5 teilbar“ ist „a · b ist durch 5 teilbar“, und das Gegenteil von „beide sind nicht durch 5 teilbar“ ist „mindestens eine ist durch 5 teilbar“.\n\nAllgemein: „A ⇒ B“ ist nur in einem Fall falsch, nämlich wenn A wahr und B falsch ist. „¬B ⇒ ¬A“ ist nur falsch, wenn ¬B wahr und ¬A falsch ist, also wenn B falsch und A wahr ist. Das ist derselbe Fall. Deshalb sind beide Sätze immer gleichzeitig wahr oder falsch, und ein neuer Beweis ist nicht nötig.",
+   "coach": [
+    "**Alles richtig. „Beweis durch Kontraposition“ ist damit beherrscht und gespeichert.**\n\n- **a) und b):** Du hast beide Kontrapositionen genau verneint („höchstens 50“, „beide ungerade“) und allgemein bewiesen. Die Probe mit 3 · 5 war nicht nötig, weil dein Beweis schon alle Fälle abdeckt.\n- **c):** Du hast die Umkehrung erkannt, und a = 2, b = 3 widerlegt die Behauptung.\n- **d):** Du hast den richtigen Satz gebildet und die Äquivalenz mit dem einen Fall begründet, in dem beide Sätze falsch sind.\n\nIn dieser Einheit sind **3 Lernkarten fällig**. Danach wäre „Beweis durch Widerspruch“ das nächste Thema.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du noch Fragen zur Kontraposition?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 7.9
+   }
+  }
+ ]
+}

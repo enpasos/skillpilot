@@ -8,20 +8,16 @@
  "unitId": "f8e48cda-0bc0-51a9-877f-1602136eb95c",
  "label": "position-and-distance-travelled-after-reversing-direction",
  "title": "Ort und Strecke nach der Umkehr",
- "taskId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
- "contentSha256": "sha256:baf17ffdd273a072bfa1ad3092f792fbb859790c28cc3d5f65bba5c6e356c906",
+ "taskId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
+ "contentSha256": "sha256:36eff572a0366acd77d5409f30c5626c775630a5d1a82f14e0e93b9bc6e2ae8f",
  "autoPilot": false,
  "result": "confirmed",
  "reasons": [],
- "findings": [
-  "assessment position-and-distance-travelled-after-reversing-direction: 2 learner message(s) before the hand-in",
-  "order position-and-distance-travelled-after-reversing-direction: goals outside the block became active before its closing task: 092df3f3-a556-547b-a9cc-3c50e9bbedc2",
-  "pause Ort und Strecke nach der Umkehr: it fell at the closing task, because the goal was stored before the pause could fall"
- ],
- "coachModel": "claude-opus-5-5",
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-6",
  "bindings": {
-  "coachModel": "claude-opus-5-5",
+  "coachModel": "claude-sonnet-5-6",
   "learnerModel": "claude-sonnet-5-6",
   "claudeCodeVersion": "2.1.358",
   "plugin": {
@@ -30,8 +26,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "c77aaef57df7bb7e1a0110c04d00d7a4662d6e12",
-  "backendBuild": "c77aaef57df7bb7e1a0110c04d00d7a4662d6e12",
+  "backendCommit": "e935d285cca24d82a087fe7b1d6aa2766e037015",
+  "backendBuild": "e935d285cca24d82a087fe7b1d6aa2766e037015",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -39,49 +35,52 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:e7a9cc0987b2dae2e5ce698d6d8cf0aba9664f023e706ebd5e6315b12334ea60"
+  "courseSha256": "sha256:437417feb303e5e4414420d370d3f732dd0a28886c83de33dbe9d6faf0059012"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
-    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:f393b4817a2f28afea09f97e7940247eac446f72adef5c3145fdd4c954fe28f1",
+    "scripts/config/claude-block-walkthrough.json": "sha256:4a7831126fe3d83ec824531736bb7bb03eb7443325d7da41c410b3d3a0156294",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:4591f30741438f0f3ffa297985f129e93f897cf9695ae0d828ef8e83a9918cec",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:d593bbe6121034a1b6edde6c3dc49e253113c3f07b7351f8bb8f8bc94620c30f"
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
    }
   }
  ],
  "walk": {
-  "selection": "blocks-f2b24531",
+  "selection": "blocks-97fe010d",
   "focus": "the selected building blocks",
-  "blocks": 5,
+  "blocks": 6,
   "sequence": [
-   "uniform-motion-on-a-position-time-graph",
    "position-and-distance-travelled-after-reversing-direction",
-   "average-and-instantaneous-velocity",
    "measuring-acceleration-in-a-motion-experiment",
-   "where-two-trolleys-meet"
+   "reaction-distance-and-braking-distance",
+   "simulating-motion-with-friction",
+   "finding-checking-and-citing-a-source",
+   "giving-advice-that-rests-on-physics"
   ],
-  "leftOpen": [],
+  "leftOpen": [
+   "Lernkarten zur mittleren Beschleunigung"
+  ],
   "status": "complete",
-  "turns": 73,
-  "conversations": 10,
+  "turns": 92,
+  "conversations": 13,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-f2b24531/manual/walk-manual-transcript-73.json",
-   "finalSha256": "sha256:fa82a2d3067e74bb8868a10b06f95b150cd70edfddfa39665ece970e46001dc4",
-   "sha256": "sha256:c54901f415a652f8d59f4422173fad7362a8bf987e844565110613a1286df874",
-   "bytes": 287620,
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-97fe010d/manual/walk-manual-transcript-92.json",
+   "finalSha256": "sha256:99aab031de59cc4b06d55c6133002f785b41a8c5a8456ff84353ac831224b7f4",
+   "sha256": "sha256:36dabcbebfeba69d0f1aed42fc62146ff08fa5011f65caf2db062ec464ade278",
+   "bytes": 348189,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 56,
+  "restoredResults": 75,
   "restoredOpenings": [
    "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
   ],
@@ -93,7 +92,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -101,10 +100,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 17,
+   "turn": 0,
    "firstGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-   "chosenBy": "learner in chat",
-   "startedInTurn": 16
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
   },
   "instruction": {
    "observed": true,
@@ -112,56 +111,54 @@
     {
      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
      "completed": true,
-     "turn": 18,
-     "conversation": 3,
+     "turn": 6,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
    ],
    "held": 1,
-   "interleavedWith": [
-    "092df3f3-a556-547b-a9cc-3c50e9bbedc2"
-   ]
+   "interleavedWith": []
   },
   "pause": {
    "observed": true,
-   "turn": 23,
-   "conversation": 3,
-   "stoppedAtGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
-   "masteredBlockGoals": 1,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+   "masteredBlockGoals": 0,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 4,
-   "turn": 24,
+   "conversation": 2,
+   "turn": 3,
    "newLearningSession": true,
-   "resumedAtGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+   "resumedAtGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
    "whereStopped": true,
    "lost": []
   },
   "assessment": {
    "observed": true,
-   "taskId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+   "taskId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
    "passed": true,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:f04dcb09387b7332999556f1af1139edbd54e890d689c83f7ee2d197e1204961",
-    "rubricRevision": "sha256:11942e37773f495be7dc61ecb943f2f8f520eeb27d6bd9cf17f361c904e8a6c4",
-    "fingerprint": "sha256:8f41de3f563a16c25c697d45c0e32648fd811e23802aa9a8895bb28376436e5f",
-    "passedAt": "2026-12-24T14:23:25.358105Z"
+    "taskRevision": "sha256:6763a32a6ec5a89093e1e0ca0cd54fa294401d929b04f0194632ee11a44567c9",
+    "rubricRevision": "sha256:bbd9c391fd2cb0551c7ca77f46f4ea7d34cb9a566c8c7d65bf4487350e62a327",
+    "fingerprint": "sha256:89a996cdc8fd3c84bb6fbcc8201db39149de3c18f4cc4d810635bdf72a0dd649",
+    "passedAt": "2026-12-27T09:24:39.998761Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 22,
+   "presentedInTurn": 8,
    "taskCoverage": 1,
-   "handedInTurn": 25,
-   "evaluatedInTurn": 25,
-   "learnerMessagesBeforeHandIn": 2,
-   "savedInTurn": 25,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -173,26 +170,26 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 25,
+   "savedInTurn": 9,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:f04dcb09387b7332999556f1af1139edbd54e890d689c83f7ee2d197e1204961",
-    "rubricRevision": "sha256:11942e37773f495be7dc61ecb943f2f8f520eeb27d6bd9cf17f361c904e8a6c4",
-    "fingerprint": "sha256:8f41de3f563a16c25c697d45c0e32648fd811e23802aa9a8895bb28376436e5f",
-    "passedAt": "2026-12-24T14:23:25.358105Z"
+    "taskRevision": "sha256:6763a32a6ec5a89093e1e0ca0cd54fa294401d929b04f0194632ee11a44567c9",
+    "rubricRevision": "sha256:bbd9c391fd2cb0551c7ca77f46f4ea7d34cb9a566c8c7d65bf4487350e62a327",
+    "fingerprint": "sha256:89a996cdc8fd3c84bb6fbcc8201db39149de3c18f4cc4d810635bdf72a0dd649",
+    "passedAt": "2026-12-27T09:24:39.998761Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
-   "toTitle": "Durchschnitts- und Momentangeschwindigkeit unterscheiden",
+   "toGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+   "toTitle": "Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen",
    "to": {
-    "block": "average-and-instantaneous-velocity",
-    "unitId": "8eafd1ce-aec4-5942-bf1f-f0a8a89a31be"
+    "block": "measuring-acceleration-in-a-motion-experiment",
+    "unitId": "7108eee3-95d4-5f99-aeec-c6575259b7a5"
    },
-   "turn": 26,
+   "turn": 10,
    "by": "coach",
    "chosenBy": "learner in chat",
    "holds": true
@@ -200,61 +197,52 @@
  },
  "activations": [
   {
-   "turn": 16,
+   "turn": 0,
    "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-   "preparedStart": false,
+   "preparedStart": true,
    "by": "coach",
    "backendChoice": false,
-   "offered": 4,
+   "offered": 10,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 20,
-   "goalId": "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
+   "turn": 8,
+   "goalId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 5,
+   "offered": 10,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 22,
-   "goalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+   "turn": 10,
+   "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 4,
-   "offeredWithoutBackendChoice": true
-  },
-  {
-   "turn": 26,
-   "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
-   "preparedStart": false,
-   "by": "coach",
-   "backendChoice": false,
-   "offered": 3,
+   "offered": 9,
    "offeredWithoutBackendChoice": true
   }
  ],
  "coachTexts": [],
  "conversations": [
   {
-   "number": 3,
-   "reason": "continue",
+   "number": 1,
+   "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-24T14:20:26.748Z",
-   "endedAt": "2026-12-24T14:22:44.429Z",
+   "startedAt": "2026-12-27T09:22:15.119Z",
+   "endedAt": "2026-12-27T09:22:45.504Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 4,
+   "number": 2,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-24T14:22:44.963Z",
-   "endedAt": "2026-12-24T14:24:06.970Z",
+   "startedAt": "2026-12-27T09:22:46.221Z",
+   "endedAt": "2026-12-27T09:24:59.470Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -263,107 +251,27 @@
  ],
  "goalTitles": {
   "1e459a1b-4159-5049-84eb-9928129c1610": "t-v-Diagramm und Ortsänderung als Fläche",
-  "5601b8ca-4ca1-5ea2-884f-0db166b349d2": "An welcher Marke legte die Fähre ab?",
-  "092df3f3-a556-547b-a9cc-3c50e9bbedc2": "Wo endet die Fahrt des Kameraschlittens?",
-  "bf8517a9-142b-5789-826a-767f3b277998": "Durchschnitts- und Momentangeschwindigkeit unterscheiden",
+  "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d": "An welcher Marke legte die Fähre ab?",
+  "19872eeb-cfb0-5251-9a54-faaccb780fe1": "Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen",
   "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
-  "19872eeb-cfb0-5251-9a54-faaccb780fe1": "Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen"
+  "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b": "Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten"
  },
  "cost": {
-  "coachUsd": 1.8209,
-  "learnerUsd": 0.1777,
-  "totalUsd": 1.9986
+  "coachUsd": 0.6097,
+  "learnerUsd": 0.0942,
+  "totalUsd": 0.7039
  },
- "startedAt": "2026-12-24T14:20:26.748Z",
- "finishedAt": "2026-12-24T14:24:06.970Z",
+ "startedAt": "2026-12-27T09:22:15.119Z",
+ "finishedAt": "2026-12-27T09:24:59.470Z",
  "transcript": [
   {
-   "index": 16,
-   "conversation": 2,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "weiter",
-   "coach": [
-    "Dein aktives Lernziel: t-v-Diagramm und Ortsänderung als Fläche\n\nJetzt kommt der zweite Teil der Leitfrage *„Kann der Wagen in dieser Zeit drei Meter gefahren sein?“*. Bisher hast du aus Orten die Geschwindigkeit bestimmt. Jetzt geht es umgekehrt: Aus dem **Zeit-Geschwindigkeits-Diagramm** bestimmst du, wo ein Wagen ankommt und wie weit er insgesamt gefahren ist. Das sind zwei verschiedene Dinge, sobald er unterwegs umkehrt.\n\nEin Gedanke zum Einstieg: Ein Wagen fährt 3 s lang mit konstant +2 m/s. Seine Ortsänderung ist 2 m/s · 3 s = 6 m. Im t-v-Diagramm ist das ein Rechteck mit der Breite 3 s und der Höhe 2 m/s. Seine **Fläche** entspricht also der Ortsänderung.\n\nProbier es direkt an einer Fahrt aus:\n\n**Aufgabe: Der Roboter auf der Schiene**\n\nEin Roboter fährt auf einer geraden Schiene. Rechts vom Nullpunkt sind die Ortsangaben positiv. Sein Zeit-Ort-Diagramm verbindet diese Punkte geradlinig:\n\n| Zeit in s | 0 | 2 | 5 | 9 |\n|---|---|---|---|---|\n| Ort in m | 3 | −3 | −3 | 1 |\n\n1. Vergleiche das Tempo auf dem Hin- und dem Rückweg. Wie sieht das Geschwindigkeitsdiagramm aus? Beschreib die drei Abschnitte mit ihren Zeitgrenzen und Geschwindigkeiten.\n2. Ein Streckenzähler startet bei null. Was zeigt er am Ende an? Erkläre an den Flächen im t-v-Diagramm, wie sich der Ort insgesamt verändert hat.\n3. Jetzt zählst du die Orte nach **links** positiv. Was ändert sich an deinen Antworten, und was bleibt gleich?\n\nWenn dir etwas daran neu ist, frag gern nach. Dann erkläre ich es zuerst an einem Beispiel."
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_active_goal",
-     "input": {
-      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-      "expectedStateVersion": 21,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "stateVersion": 22
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 22,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "bf8517a9-142b-5789-826a-767f3b277998"
-       ],
-       "offered": 3
-      }
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "render_skillpilot_goal_visualization",
-     "input": {
-      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-      "expectedStateVersion": 22,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 23.6,
-    "learner": 1.6
-   }
-  },
-  {
-   "index": 17,
-   "conversation": 3,
-   "step": "continue",
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: t-v-Diagramm und Ortsänderung als Fläche\n\nDu arbeitest schon an diesem Ziel. Ich kann leider nicht sehen, was wir in früheren Gesprächen gemacht haben. Kurz vorweg deshalb: **Was hast du hier schon gelöst?** Zum Beispiel mittlere Geschwindigkeiten aus Ortsdaten bestimmt, Flächen im t-v-Diagramm ausgewertet oder Ortsänderung und Strecke bei einer Umkehr unterschieden.\n\nDamit du gleich loslegen kannst, kommt hier eine Aufgabe, die alles zusammenbringt:\n\n---\n\n**Welche Zahl zeigt der Streckenzähler?**\n\nEin Roboter fährt auf einer geraden Schiene. Rechts vom Nullpunkt sind die Ortsangaben positiv. Sein Zeit-Ort-Diagramm verbindet die folgenden Punkte mit geraden Linien:\n\n| Zeit in s | 0 | 2 | 5 | 9 |\n| --- | --- | --- | --- | --- |\n| Ort in m | 3 | −3 | −3 | 1 |\n\n**a)** Vergleiche das Tempo auf dem Hin- und dem Rückweg. Wie sieht das Geschwindigkeitsdiagramm aus? Beschreibe die drei Abschnitte mit ihren Zeitgrenzen im Chat.\n\n**b)** Der Streckenzähler startet bei null. Was zeigt er am Ende an? Erkläre mit den Flächen, wie sich der Ort insgesamt verändert hat.\n\n**c)** Jetzt zählst du nach links positiv. Was ändert sich an deinen Antworten?\n\n**d)** Eine andere Fahrt beginnt bei 6 m. Die Geschwindigkeit steigt gleichmäßig von −2 m/s bei 0 s auf +4 m/s bei 3 s. Skizziere den Verlauf (eine Beschreibung in Worten reicht). Wann kehrt der Wagen um? Wo ist er dann und wo am Schluss? Wie weit ist er insgesamt gefahren?\n\n*Tipp:* Wenn die Geschwindigkeit gleichmäßig bis auf null fällt oder von null aus steigt, liefert die Fläche ein Dreieck: halbe Grundseite mal Höhe. Wechselt das Vorzeichen, teilst du die Fläche dort, wo der Graph die Zeitachse schneidet. Flächen unter der Achse zählen für die Ortsänderung negativ. Für die Strecke zählt dagegen jeder gefahrene Meter.\n\nDu kannst alles auf einmal beantworten oder mit einem Teil anfangen. Wenn dir etwas unklar ist, frag einfach."
+    "Ich habe dein nächstes Lernziel gestartet und steige jetzt mit dir ein.\n\n**Dein aktives Lernziel: t-v-Diagramm und Ortsänderung als Fläche**\n\nEin Wagen rollt neben einem Maßband. Du schaust kurz weg, danach steht er wieder an derselben Marke. Hat er sich nicht bewegt, oder war er unterwegs und ist zurückgekommen? Solche Fragen kannst du bald beantworten: Wo kommt ein Wagen an, und wie weit ist er dabei gefahren?\n\n**Probier es erst einmal mit deiner eigenen Idee:**\n\nEin Wagen fährt auf einer geraden Schiene, nach rechts zählt positiv. Er startet bei der Marke 2 m.\n- Zuerst fährt er 3 Sekunden lang mit +1 m/s.\n- Dann fährt er 2 Sekunden lang mit −1 m/s.\n\n1. Wo steht er am Ende?\n2. Wie weit ist er insgesamt gefahren?\n3. Stell dir das Geschwindigkeit-Zeit-Diagramm vor: Wo könnte man diese beiden Ergebnisse darin ablesen?\n\nVermuten ist ausdrücklich erlaubt. Wenn dir das Diagramm noch neu ist, sag einfach „erklär’s mir“, dann zeige ich es dir an einem Beispiel."
    ],
    "tools": [
     {
@@ -384,7 +292,47 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 22,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1e459a1b-4159-5049-84eb-9928129c1610"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -396,9 +344,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "bf8517a9-142b-5789-826a-767f3b277998"
+        "19872eeb-cfb0-5251-9a54-faaccb780fe1"
        ],
-       "offered": 3
+       "offered": 9
       }
      }
     },
@@ -407,7 +355,128 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-      "expectedStateVersion": 22,
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, er steht am Ende bei 3 m (2 m + 3 m − 2 m) und ist insgesamt 5 m gefahren (3 m + 2 m). Im Diagramm wären das wohl die Flächen zwischen Linie und Zeitachse: Für den Ort zählt die Fläche unter der Achse negativ, für den gefahrenen Weg zählen beide positiv.",
+   "coach": [
+    "**Deine Vermutung stimmt vollständig.** Der Wagen steht bei 3 m und ist 5 m gefahren. Auch die Deutung mit den Flächen passt: Bei gleichbleibender Geschwindigkeit ist „Geschwindigkeit mal Dauer“ genau die Fläche eines Rechtecks. Unter der Zeitachse zählt sie für den Ort negativ, für die Strecke positiv.\n\n**Nächster Schritt: Was passiert, wenn sich die Geschwindigkeit ändert?**\n\nEin Wagen fährt auf einer geraden Schiene und startet bei 6 m. Bei 0 s beträgt seine Geschwindigkeit −2 m/s. Sie steigt **geradlinig** an und erreicht bei 3 s den Wert +4 m/s.\n\nSkizziere den Verlauf im Geschwindigkeit-Zeit-Diagramm und beschreibe deine Skizze kurz. Dann:\n\n1. Wann kehrt der Wagen um?\n2. Wo ist er in diesem Moment?\n3. Wo ist er nach 3 s?\n4. Wie weit ist er insgesamt gefahren?\n\nSchreib deinen Rechenweg dazu, besonders wie du auf die Flächen kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel ist noch nicht abgeschlossen, du kannst also später daran weiterarbeiten.\n\nWähle dafür auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: t-v-Diagramm und Ortsänderung als Fläche\n\nDie Leitfrage dieses Abschnitts lautet: **Kann der Wagen in dieser Zeit drei Meter gefahren sein?** Heute geht es darum, wie du am Geschwindigkeitsdiagramm abliest, wo ein Wagen nach einer Umkehr ankommt und wie weit er gefahren ist.\n\n**Probier es erst einmal selbst:**\n\nEin Wagen fährt auf einer geraden Schiene, nach rechts zählt positiv. In jedem der beiden Zeitabschnitte fährt er mit konstanter Geschwindigkeit.\n\n| Zeit | 0 s | 2 s | 5 s |\n|---|---|---|---|\n| Ort | 1 m | 7 m | 4 m |\n\n1. Wie groß ist die Geschwindigkeit in jedem der beiden Abschnitte?\n2. Wie sieht das Zeit-Geschwindigkeits-Diagramm aus? Eine Beschreibung in Worten oder ein Foto deiner Skizze reicht.\n3. Was bedeuten die Flächen zwischen dem Graphen und der Zeitachse? Bestimme damit, wie sich der Ort insgesamt ändert und welche Strecke der Wagen fährt.\n\nSchreib ruhig auch halbe Ideen auf. Wenn dir das Thema noch neu ist, sag „erklär mir das“, dann zeige ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19872eeb-cfb0-5251-9a54-faaccb780fe1"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+      "expectedStateVersion": 10,
       "language": "de"
      },
      "outcome": {
@@ -427,35 +496,71 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 21.6
+    "coach": 15.1
    }
   },
   {
-   "index": 18,
-   "conversation": 3,
+   "index": 4,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Was ich früher schon gelöst habe, weiß ich nicht mehr genau, ich fange einfach mit der Aufgabe an.\n\n**a)** Geschwindigkeit = Ortsänderung / Zeit\n- 0 bis 2 s: (−3 − 3) m / 2 s = **−3 m/s** (Hinweg, nach links)\n- 2 bis 5 s: (−3 − (−3)) m / 3 s = **0 m/s** (Stillstand)\n- 5 bis 9 s: (1 − (−3)) m / 4 s = **+1 m/s** (Rückweg, nach rechts)\n\nAuf dem Hinweg ist das Tempo 3 m/s, auf dem Rückweg 1 m/s, also hin dreimal so schnell. Das t-v-Diagramm besteht aus drei waagerechten Stücken bei −3, 0 und +1 m/s, mit Sprüngen bei 2 s und 5 s.\n\n**b)** Flächen:\n- −3 m/s · 2 s = −6 m\n- 0 m/s · 3 s = 0 m\n- +1 m/s · 4 s = +4 m\n\nDer Streckenzähler zeigt 6 m + 0 m + 4 m = **10 m**. Die Ortsänderung ist −6 m + 4 m = **−2 m**, der Roboter steht also 2 m weiter links als am Start.\nProbe: 1 m − 3 m = −2 m, passt.\n\n**c)** Wenn links positiv ist, drehen sich die Vorzeichen um:\n- Die Orte sind −3, 3, 3, −1 m.\n- Die Geschwindigkeiten sind +3, 0, −1 m/s, das t-v-Diagramm ist also an der Zeitachse gespiegelt.\n- Die Ortsänderung ist +2 m.\n\nDas Tempo und die 10 m auf dem Streckenzähler bleiben gleich. Auch die Bewegung selbst ist dieselbe, er endet weiterhin 2 m links vom Start.\n\n**d)** Der Graph ist eine Gerade von (0 s | −2 m/s) nach (3 s | +4 m/s). Die Steigung ist 6 m/s / 3 s = 2 m/s², also v = −2 m/s + 2 m/s² · t.\n\n- Umkehr bei v = 0, also bei **t = 1 s**, weil dort das Vorzeichen wechselt.\n- Fläche 0 bis 1 s: ½ · 1 s · (−2 m/s) = −1 m. Der Wagen ist dann bei 6 m − 1 m = **5 m**.\n- Fläche 1 bis 3 s: ½ · 2 s · 4 m/s = +4 m. Am Schluss ist er bei 5 m + 4 m = **9 m**.\n- Die Strecke ist 1 m + 4 m = **5 m**.\n\nProbe: Die mittlere Geschwindigkeit ist (−2 + 4)/2 = 1 m/s, mal 3 s sind das +3 m, und 6 m + 3 m = 9 m.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "Ich probier's mal.\n\n**1. Geschwindigkeiten** (v = Δx/Δt):\n- 0 s bis 2 s: (7 m − 1 m) / 2 s = **+3 m/s** (nach rechts)\n- 2 s bis 5 s: (4 m − 7 m) / 3 s = **−1 m/s** (nach links)\n\n**2. t-v-Diagramm:** Waagerechte Achse t in s, senkrechte v in m/s. Von 0 s bis 2 s eine waagerechte Linie bei +3 m/s, von 2 s bis 5 s eine waagerechte Linie bei −1 m/s, also unter der t-Achse. Bei t = 2 s springt der Graph (in echt müsste der Wagen kurz abbremsen und umkehren, aber das wird hier wohl vernachlässigt).\n\n**3. Flächen:** Höhe mal Breite ergibt m/s · s = m, also eine Ortsänderung.\n- erste Fläche: 3 m/s · 2 s = +6 m\n- zweite Fläche: −1 m/s · 3 s = −3 m (unter der Achse, deshalb negativ)\n\nOrtsänderung insgesamt: +6 m − 3 m = **+3 m**\nGefahrene Strecke (beide Flächen positiv gezählt): 6 m + 3 m = **9 m**\n\nProbe: Start bei 1 m, 1 m + 3 m = 4 m, das passt zur Tabelle.\n\nZur Leitfrage: Der Wagen ist am Ende nur 3 m weiter rechts als am Start, gefahren ist er aber 9 m. „Drei Meter gefahren“ stimmt also nicht, außer man meint die Ortsänderung.",
    "coach": [
-    "Sehr stark, alles richtig gelöst!\n\n- **a)** Du hast alle drei Geschwindigkeiten mit den richtigen Zeitgrenzen und Vorzeichen bestimmt (−3, 0 und +1 m/s). Den Tempovergleich hast du richtig über die Beträge gemacht. Die waagerechten Stücke im t-v-Diagramm passen dazu, weil das Zeit-Ort-Diagramm zwischen den Punkten gerade verläuft.\n- **b)** Die Flächen hast du richtig als gerichtete Ortsänderungen gedeutet. Für die Ortsänderung kommen −2 m heraus, auf dem Streckenzähler stehen 10 m. Die Probe über die Orte war eine gute Idee.\n- **c)** Richtig erkannt: Das Vorzeichen hängt davon ab, wie du die Achse festlegst. Die Bewegung, das Tempo und die Strecke hängen nicht davon ab.\n- **d)** Du hast die Umkehr bei 1 s gefunden, die Fläche dort in zwei Dreiecke geteilt und richtig gerechnet: 5 m bei der Umkehr, 9 m am Ende, 5 m Strecke. Mit der mittleren Geschwindigkeit hast du eine zweite, unabhängige Probe gemacht.\n\nDamit beherrschst du nach meiner Einschätzung **dieses Lernziel** „t-v-Diagramm und Ortsänderung als Fläche“, und es ist gespeichert. 🎉\n\nAls Nächstes sind **2 Karteikarten** aus dieser Einheit fällig. Danach kommt die Prüfungsaufgabe **„Wo endet die Fahrt des Kameraschlittens?“**.\n\nMachen wir mit den Karteikarten weiter, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+    "Alles richtig: Geschwindigkeiten mit Vorzeichen, Diagramm, beide Flächen und der Unterschied zwischen Ortsänderung (+3 m) und Strecke (9 m). Auch dein Einwand zum Sprung bei 2 s stimmt. Ein echter Wagen kann seine Geschwindigkeit nicht schlagartig ändern, die waagerechten Linien sind eine Vereinfachung.\n\nGenau da geht es weiter: **Was, wenn sich die Geschwindigkeit allmählich ändert?**\n\nEin anderer Wagen ist bei t = 4 s am Ort 5 m, nach rechts zählt wieder positiv. Im Zeit-Ort-Diagramm geht die **Tangente** bei t = 4 s durch die Punkte (3 s | 3 m) und (5 s | 7 m). Eine Tangente ist die Gerade, die an dieser Stelle dieselbe Richtung hat wie die Kurve.\n\nAb t = 4 s nimmt die Geschwindigkeit gleichmäßig ab, in jeder Sekunde um 0,5 m/s, und zwar bis t = 10 s.\n\n1. Wie groß ist die Geschwindigkeit bei t = 4 s und bei t = 10 s?\n2. Beschreibe oder skizziere das t-v-Diagramm. Wann kehrt der Wagen um?\n3. Wo ist er beim Umkehren und wo bei t = 10 s? Welche Strecke ist er von 4 s bis 10 s gefahren?\n4. Ein zweiter Wagen ist bei t = 4 s auch am Ort 5 m. Warum reicht diese Angabe allein nicht, um vorherzusagen, wo ein Wagen bei t = 10 s ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Geschwindigkeiten**\n\nBei t = 4 s ist v die Steigung der Tangente: v = (7 m − 3 m) / (5 s − 3 s) = **+2 m/s**.\nVon 4 s bis 10 s sind es 6 s, in jeder Sekunde kommen −0,5 m/s dazu: v = 2 m/s − 0,5 m/s² · 6 s = **−1 m/s**.\n\n**2. t-v-Diagramm und Umkehr**\n\nEs ist eine fallende Gerade von (4 s | +2 m/s) bis (10 s | −1 m/s). Sie schneidet die t-Achse dort, wo v = 0 ist: 2 m/s : 0,5 m/s² = 4 s nach dem Start bei 4 s. Der Wagen kehrt also bei **t = 8 s** um.\n\n**3. Orte und Strecke**\n\nDie Flächen sind jetzt Dreiecke (½ · Grundseite · Höhe):\n- 4 s bis 8 s: ½ · 4 s · 2 m/s = +4 m\n- 8 s bis 10 s: ½ · 2 s · (−1 m/s) = −1 m\n\nBeim Umkehren ist er bei 5 m + 4 m = **9 m**, bei t = 10 s bei 9 m − 1 m = **8 m**.\nDie Strecke ist 4 m + 1 m = **5 m**.\n\nProbe mit der mittleren Geschwindigkeit: (2 − 1)/2 m/s = 0,5 m/s, mal 6 s sind +3 m, und 5 m + 3 m = 8 m. Passt.\n\n**4. Warum der Ort allein nicht reicht**\n\nDer Ort bei 4 s sagt nur, wo der Wagen startet, aber nicht, wie er sich danach bewegt. Man braucht auch die Geschwindigkeit für die ganze Zeit von 4 s bis 10 s, hier also den Anfangswert +2 m/s und wie er sich ändert. Der zweite Wagen könnte z. B. stehen und wäre dann bei 10 s immer noch bei 5 m.",
+   "coach": [
+    "Wieder alles richtig, auch mit dem Vorzeichenwechsel bei 8 s. Deine Probe ist eine gute Idee. Merk dir dazu: Das einfache Mittel aus Anfangs- und Endgeschwindigkeit gilt nur, wenn sich v gleichmäßig ändert.\n\nZwei Punkte fehlen noch, dann haben wir das Ziel vollständig.\n\n**a) Was Messwerte verraten und was nicht**\n\nEin Wagen wird zu drei Zeitpunkten abgelesen, jeder Ort **auf den nächsten Dezimeter gerundet**. Mehr weißt du über die Fahrt nicht.\n\n| Zeit | 0 s | 3 s | 5 s |\n|---|---|---|---|\n| Ort | 2,0 m | 2,0 m | 2,7 m |\n\n- Wie groß ist die mittlere Geschwindigkeit in jedem Intervall?\n- Bei welchem Intervall steht trotz der Rundung fest, in welche Richtung sich der Ort geändert hat? Begründe für beide.\n- Kannst du sagen, dass der Wagen in den ersten 3 s stillstand?\n\n**b) Warum die Fläche auch bei schräger Linie zählt**\n\nBei konstanter Geschwindigkeit ist „v mal Zeit“ klar. Beim letzten Wagen hatte v aber in jedem Augenblick einen anderen Wert. Erkläre in eigenen Worten, warum die Fläche trotzdem die Ortsänderung ergibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Messwerte**\n\nMittlere Geschwindigkeiten (v = Δx/Δt):\n- 0 s bis 3 s: (2,0 m − 2,0 m) / 3 s = **0 m/s**\n- 3 s bis 5 s: (2,7 m − 2,0 m) / 2 s = **+0,35 m/s**\n\nWegen der Rundung kann jeder wahre Ort bis zu 0,05 m vom abgelesenen Wert abweichen.\n- **0 s bis 3 s:** Beide Orte liegen zwischen 1,95 m und 2,05 m. Die Ortsänderung liegt also irgendwo zwischen −0,1 m und +0,1 m. Die Richtung steht **nicht** fest.\n- **3 s bis 5 s:** Der Ort bei 5 s liegt zwischen 2,65 m und 2,75 m. Die Ortsänderung liegt zwischen 0,6 m und 0,8 m und ist immer positiv. Die Richtung steht **fest** (nach rechts), die mittlere Geschwindigkeit liegt zwischen 0,3 und 0,4 m/s.\n\n**Stillstand in den ersten 3 s?** Nein, das kann ich nicht sagen. Er kann sich ein paar Zentimeter bewegt haben, was beim Runden verschwindet. Außerdem weiß ich nichts über die Zeit zwischen den Ablesungen: Er könnte auch weit weggefahren und wieder zurückgekommen sein.\n\n**b) Warum die Fläche auch bei schräger Linie zählt**\n\nIch zerlege die Zeit in viele kurze Stücke Δt. In jedem Stück ändert sich v nur wenig, also kann ich so tun, als wäre es dort konstant. Dann ist die Ortsänderung ungefähr v · Δt, das ist ein schmaler Rechteckstreifen. Alle Streifen zusammengezählt (unter der Achse negativ) ergeben ungefähr die gesamte Ortsänderung. Je schmaler die Streifen sind, desto kleiner wird der Fehler an den Treppenstufen, und die Summe geht in die Fläche unter der schrägen Linie über.",
+   "coach": [
+    "Sehr gut, beides stimmt. Bei a) hast du die Rundungsgrenzen sauber durchgerechnet und auch erkannt, dass zwischen den Ablesungen alles Mögliche passiert sein kann. Bei b) ist dein Streifenargument genau die richtige Begründung.\n\n**„t-v-Diagramm und Ortsänderung als Fläche“ ist nach meiner Einschätzung gemeistert und gespeichert.** Du hast gezeigt, dass du\n\n- aus Ortsdaten mittlere Geschwindigkeiten bestimmst und im Diagramm darstellst,\n- Rechtecke und Dreiecke als Ortsänderungen mit Vorzeichen deutest,\n- nach einer Umkehr Endort und gefahrene Strecke unterscheidest,\n- Tangentensteigungen nutzt und die Grenzen von Messwerten einschätzt.\n\nIn diesem Abschnitt sind **2 Karteikarten fällig**. Ich schlage vor, sie zuerst zu machen. Danach käme die Prüfungsaufgabe **„An welcher Marke legte die Fähre ab?“**, mit der die Einheit abschließt.\n\nWollen wir mit den Karten weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
    ],
    "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-      "expectedStateVersion": 22,
+      "expectedStateVersion": 10,
       "language": "de"
      },
      "outcome": {
@@ -463,7 +568,7 @@
       "status": "SUCCESS",
       "savedGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
       "savedMastery": 1,
-      "stateVersion": 23,
+      "stateVersion": 11,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -476,15 +581,14 @@
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "092df3f3-a556-547b-a9cc-3c50e9bbedc2"
+        "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d"
        ],
-       "offered": 5
+       "offered": 10
       }
      }
     }
    ],
    "order": [
-    "tool",
     "tool",
     "coach"
    ],
@@ -494,18 +598,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 17.4,
-    "learner": 9.8
+    "coach": 7.4,
+    "learner": 6.7
    }
   },
   {
-   "index": 19,
-   "conversation": 3,
+   "index": 7,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Die Lernkarten „Ort und Strecke nach der Umkehr“ sind jetzt im Kartenfenster geöffnet. Es sind 2 Karten fällig. Lies dir jede Karte durch, versuch dich an die Antwort zu erinnern, und bewerte dich dann selbst direkt im Kartenfenster.\n\nSchreib mir einfach, wenn du fertig bist. Danach geht es mit der Prüfungsaufgabe **„Wo endet die Fahrt des Kameraschlittens?“** weiter."
+    "Ich habe das Üben mit deinen **2 fälligen Karten** gestartet. Beantworte und bewerte sie direkt im Kartenfenster.\n\nSchreib mir „weiter“, wenn du fertig bist. Dann geht es mit der Prüfungsaufgabe „An welcher Marke legte die Fähre ab?“ weiter. Falls kein Kartenfenster erscheint, sag mir Bescheid."
    ],
    "tools": [
     {
@@ -514,13 +618,13 @@
      "input": {
       "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
       "practiceScopeId": "f8e48cda-0bc0-51a9-877f-1602136eb95c",
-      "expectedStateVersion": 23,
+      "expectedStateVersion": 11,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "ready",
-      "stateVersion": 23,
+      "stateVersion": 11,
       "dueCards": 2
      }
     }
@@ -543,18 +647,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.8,
-    "learner": 1.5
+    "coach": 4.5,
+    "learner": 1.9
    }
   },
   {
-   "index": 20,
-   "conversation": 3,
+   "index": 8,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "fertig",
+   "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Wo endet die Fahrt des Kameraschlittens?\n\nDas ist eine **Prüfungsaufgabe**. Sie funktioniert wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst sie dann einmal komplett ab. Vorher prüfe ich keine Teillösungen und gebe auch keine Tipps. Insgesamt gibt es **12 BE**.\n\n---\n\nEin Kameraschlitten bewegt sich auf einer geraden Schiene. Nach rechts zählen die Ortswerte positiv. Die beiden Protokolle stammen von verschiedenen Fahrten.\n\n**A. Ortsprotokoll.** Bei 1, 3, 6 und 7 s befindet sich der Schlitten laut Protokoll an den Orten −1 m, 3 m, 3 m und 0 m. Bestimme für jedes aufeinanderfolgende Messintervall die mittlere Geschwindigkeit und stelle sie im Zeit-Geschwindigkeits-Diagramm dar. Weißt du sicher, ob der Schlitten bei 4 s stillstand?\n\n**B. Geschwindigkeitsprotokoll.** In einem zweiten Diagramm steht die Zeit in Sekunden waagerecht und die Geschwindigkeit in m/s senkrecht. Verbinde die Punkte (2 | 4), (4 | 4), (10 | −2) und (12 | −2) geradlinig. Wann wechselt die Fahrtrichtung? Zeige an den Flächen, wie sich der Ort in den einzelnen Abschnitten ändert. Mach die Anteile vor und nach der Umkehr sichtbar und erkläre die Einheit.\n\n**C. Kontrolle.** Bei 2 s beginnt der Schlitten diese zweite Aufnahme am Ort −5 m. Ein Zähler misst ab dann jeden gefahrenen Meter. Wo ist der Schlitten bei der Umkehr und am Ende? Um wie viel hat sich der Ort insgesamt geändert? Was zeigt der Zähler am Ende und warum?\n\nJeder Teil bringt 4 BE. Begründe deine Antworten. Für die Diagramme reichen im Chat eindeutige Beschreibungen mit Achsen, Einheiten, Punkten und Verlauf.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
+    "Dein aktives Lernziel: An welcher Marke legte die Fähre ab?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile **in einer Abgabe** ab, als Text oder als gut lesbares Foto. Bis dahin prüfe oder bespreche ich nichts.\n\n---\n\n### A · Die Kamera am Ufer\n\nEine Modellseilfähre fährt im Versuchsbecken geradlinig. Ihre Ortsskala wächst zum Ostufer. Zum Ostufer zählt auch die Geschwindigkeit positiv. Die Ablesungen einer Probefahrt liegen auf einem glatten Zeit-Ort-Graphen.\n\n| Zeit in s | 1 | 2 | 3 | 4 | 6 |\n|---|---|---|---|---|---|\n| Ort in m | 2,1 | 2,2 | 2,5 | 3,0 | 3,8 |\n\nRechne mit den angegebenen Werten als genauen Werten. Die Tangente an den Graphen bei Sekunde vier geht durch 2,4 m bei Sekunde drei und durch 3,6 m bei Sekunde fünf. Diese beiden Punkte gehören zur Tangente und sind keine Ablesungen der Fähre. Ab Sekunde vier ändert die Steuerung die Geschwindigkeit geradlinig, bis sie bei Sekunde neun den Wert −0,4 m/s erreicht. Eine Kamera soll fest am seitlichen Ufer stehen und quer zur Fahrtrichtung blicken. Bei Sekunde neun soll die Fähre genau vor ihr sein.\n\nBestimme die gerichtete Geschwindigkeit der Fähre bei Sekunde vier. Jemand möchte die Gerade im Zeit-Geschwindigkeits-Diagramm bei Sekunde vier stattdessen mit der mittleren Geschwindigkeit von Sekunde eins bis vier beginnen lassen. Der Endwert bei Sekunde neun soll gleich bleiben. Prüfe diesen Vorschlag an der Ortsablesung bei Sekunde sechs. Eine begründete Abschätzung genügt.\n\nBeschreibe den Verlauf, mit dem du weiterrechnest, im Zeit-Geschwindigkeits-Diagramm von Sekunde vier bis neun und gib an, wann die Fähre umkehrt. Neben welcher Marke der Ortsskala muss die Kamera stehen? Begründe mit einer Rechnung.\n\n### B · Die Rückfahrt\n\nFür eine andere Fahrt liegt ein Modell des Geschwindigkeitsverlaufs vor. Zum Ostufer zählt die Geschwindigkeit positiv. Bei Sekunde null fährt die Fähre mit −0,8 m/s. Bis Sekunde zwei bleibt der Wert gleich. Von dort bis Sekunde acht verläuft der Geschwindigkeitsgraph geradlinig bis +0,4 m/s. Bis Sekunde elf bleibt er auf dieser Höhe. Beim Abschalten in Sekunde elf liegt die Fähre an der Marke 7,4 m.\n\nSkizziere den Graphen zuerst für dich. An welcher Marke ist die Fähre zu Sekunde null abgefahren? Wann und wo hat sie die Richtung gewechselt? Wie viel müsste ein beim Ablegen genullter Streckenzähler beim Abschalten anzeigen? Begründe deine Rekonstruktion aus dem Graphen und prüfe die Abfahrtsmarke mit einer Rechnung. Erkläre, wie das Stück nach der Umkehr in die Abfahrtsmarke und in den Zählerstand eingeht.\n\n### C · Der Eintrag\n\nVon einer dritten Fahrt gibt es drei Ortsablesungen: 5,6 m bei Sekunde zehn, 5,0 m bei Sekunde zwölf und 6,0 m bei Sekunde sechzehn. Rechne mit ihnen als genauen Werten. Zeichne daraus das Diagramm der mittleren gerichteten Geschwindigkeiten über den beiden Messintervallen. Statt der Zeichnung genügt eine Tabelle mit Anfang, Ende und Höhe jedes Abschnitts.\n\nVon Sekunde zwölf bis sechzehn rückte der Streckenzähler um 3 m vor. Im Team heißt es über diesen Zeitabschnitt: „Der Mittelwert ist positiv, also fuhr die Fähre die ganze Zeit zum Ostufer.“ Prüfe den Schluss mit den Ablesungen und dem Streckenzähler. Wie viele Meter fuhr die Fähre von Sekunde zwölf bis sechzehn nach Osten und wie viele, falls überhaupt, nach Westen?"
    ],
    "tools": [
     {
@@ -565,7 +669,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 25,
+      "stateVersion": 13,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -577,9 +681,9 @@
         "check": true
        },
        "frontierGoalIds": [
-        "092df3f3-a556-547b-a9cc-3c50e9bbedc2"
+        "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d"
        ],
-       "offered": 5
+       "offered": 10
       }
      }
     },
@@ -587,14 +691,14 @@
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
-      "expectedStateVersion": 25,
+      "goalId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
+      "expectedStateVersion": 13,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 26
+      "stateVersion": 14
      }
     },
     {
@@ -605,11 +709,11 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 26,
+      "stateVersion": 14,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
+       "activeGoalId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -617,9 +721,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "5601b8ca-4ca1-5ea2-884f-0db166b349d2"
+        "19872eeb-cfb0-5251-9a54-faaccb780fe1"
        ],
-       "offered": 4
+       "offered": 9
       }
      }
     }
@@ -631,179 +735,30 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
+    "activeGoalId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
     "masteredBlockGoals": 1,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 22.2,
-    "learner": 1.6
+    "coach": 17.3,
+    "learner": 1.8
    }
   },
   {
-   "index": 22,
-   "conversation": 3,
+   "index": 9,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "weiter",
+   "learner": "**A · Die Kamera am Ufer**\n\n**Geschwindigkeit bei 4 s** (Steigung der Tangente):\nv(4) = (3,6 m − 2,4 m) / (5 s − 3 s) = **+0,6 m/s** (zum Ostufer)\n\n**Prüfung des Vorschlags**\nMittlere Geschwindigkeit von 1 s bis 4 s: (3,0 m − 2,1 m) / 3 s = 0,3 m/s.\nDie Gerade ginge dann von +0,3 m/s (4 s) bis −0,4 m/s (9 s), also mit −0,14 m/s pro Sekunde.\n- v(6) = 0,3 − 2 · 0,14 = 0,02 m/s\n- Δx von 4 s bis 6 s = (0,3 + 0,02)/2 m/s · 2 s = 0,32 m\n- x(6) = 3,32 m\n\nAbgelesen sind aber 3,8 m, also 0,48 m mehr. **Der Vorschlag passt nicht.** Die mittlere Geschwindigkeit von 1 s bis 4 s ist nicht die Geschwindigkeit genau bei 4 s, denn die Fähre wurde in dieser Zeit schneller.\n\nMit +0,6 m/s: Steigung (−0,4 − 0,6)/5 = −0,2 m/s pro Sekunde, v(6) = 0,2 m/s, x(6) = 3,0 m + (0,6 + 0,2)/2 m/s · 2 s = 3,8 m. Das passt.\n\n**Diagramm von 4 s bis 9 s:** eine fallende Gerade von (4 s | +0,6 m/s) bis (9 s | −0,4 m/s). Sie schneidet die t-Achse bei 4 s + 0,6/0,2 s = **7 s**. Dort kehrt die Fähre um.\n\n**Kameramarke** (Flächen als Dreiecke):\n- 4 s bis 7 s: ½ · 3 s · 0,6 m/s = +0,9 m, also x(7) = 3,9 m\n- 7 s bis 9 s: ½ · 2 s · (−0,4 m/s) = −0,4 m, also x(9) = 3,5 m\n\nDie Kamera muss **neben der Marke 3,5 m** stehen.\n\n**B · Die Rückfahrt**\n\n**Graph:** von 0 s bis 2 s waagerecht bei −0,8 m/s, von 2 s bis 8 s geradlinig steigend bis +0,4 m/s (0,2 m/s pro Sekunde), von 8 s bis 11 s waagerecht bei +0,4 m/s.\n\n**Richtungswechsel:** v = 0 bei 2 s + 0,8/0,2 s = **6 s**, von West nach Ost.\n\n**Flächen:**\n- 0 s bis 2 s: −0,8 · 2 = −1,6 m\n- 2 s bis 6 s: ½ · 4 · (−0,8) = −1,6 m\n- 6 s bis 8 s: ½ · 2 · 0,4 = +0,4 m\n- 8 s bis 11 s: 0,4 · 3 = +1,2 m\n\nVor der Umkehr sind es −3,2 m, danach +1,6 m, zusammen Δx = −1,6 m.\n\n**Abfahrtsmarke:** x(0) = x(11) − Δx = 7,4 m + 1,6 m = **9,0 m**\n**Ort der Umkehr:** 9,0 m − 3,2 m = **5,8 m**\n**Probe:** 5,8 m + 1,6 m = 7,4 m, das passt.\n\n**Zählerstand:** 3,2 m + 1,6 m = **4,8 m**\n\n**Das Stück nach der Umkehr:** In die Ortsänderung geht es mit Plus ein und hebt einen Teil der Fahrt nach Westen auf. Deshalb liegt der Start nur 1,6 m östlich vom Endpunkt. Der Zähler zählt unabhängig von der Richtung, dort werden die 1,6 m zu den 3,2 m dazugezählt.\n\n**C · Der Eintrag**\n\n| Anfang | Ende | Höhe (mittlere Geschwindigkeit) |\n|---|---|---|\n| 10 s | 12 s | (5,0 − 5,6) m / 2 s = −0,3 m/s |\n| 12 s | 16 s | (6,0 − 5,0) m / 4 s = +0,25 m/s |\n\n**Prüfung des Schlusses:** Von 12 s bis 16 s ist Δx = +1,0 m, der Zähler rückte aber um 3 m vor. Wäre die Fähre nur nach Osten gefahren, müssten beide Werte gleich sein. **Der Schluss ist also falsch.** Ein positiver Mittelwert sagt nur, dass sie am Ende weiter östlich ist als am Anfang.\n\nMit O für die Meter nach Osten und W für die Meter nach Westen:\n- O − W = 1 m\n- O + W = 3 m\n\nDaraus folgt **O = 2 m nach Osten** und **W = 1 m nach Westen**. Dabei nehme ich an, dass der Zähler beide Richtungen zusammenzählt. Wann und in welcher Reihenfolge sie in welche Richtung fuhr, kann man aus diesen Angaben nicht erkennen.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Dein aktives Lernziel: An welcher Marke legte die Fähre ab?\n\nDas ist wieder eine **Prüfungsaufgabe**. Du bearbeitest alle Teile allein und gibst sie dann einmal komplett ab. Vorher prüfe ich keine Teillösungen und gebe keine Tipps. Insgesamt gibt es **12 BE**.\n\n---\n\n**A · Die Probefahrt.** Eine Modellseilfähre fährt im Versuchsbecken geradlinig. Ihre Ortsskala wächst zum Ostufer. Bei 0, 3, 4 und 8 Sekunden werden die Orte 6,0, 4,5, 4,5 und 5,5 Meter abgelesen, jeweils auf den nächsten Dezimeter gerundet. Zeichne aus diesen Ablesungen das Diagramm der mittleren gerichteten Geschwindigkeiten über den einzelnen Messintervallen. Statt der Zeichnung genügt eine Tabelle mit Anfang, Ende und Höhe jedes Abschnitts und einer Beschreibung beider Achsen. Für welche Intervalle steht das Vorzeichen des Mittelwerts trotz der Rundung fest? Begründe für jedes Intervall.\n\n**B · Die Rückfahrt.** Für eine andere Fahrt liegt ein Modell des Geschwindigkeitsverlaufs vor. Zum Ostufer zählt die Geschwindigkeit positiv. Bei Sekunde null fährt die Fähre mit −0,8 m/s. Bis Sekunde zwei bleibt der Wert gleich. Von dort bis Sekunde acht verläuft der Geschwindigkeitsgraph geradlinig bis +0,4 m/s. Bis Sekunde elf bleibt er auf dieser Höhe. Beim Abschalten in Sekunde elf liegt die Fähre an der Marke 7,4 m.\n\nSkizziere den Graphen zuerst für dich. An welcher Marke ist die Fähre zu Sekunde null abgefahren? Wann und wo hat sie die Richtung gewechselt? Wie viel müsste ein beim Ablegen genullter Streckenzähler beim Abschalten anzeigen? Begründe deine Rekonstruktion aus dem Graphen und prüfe die Abfahrtsmarke mit einer Rechnung. Erkläre, wie das Stück nach der Umkehr in die Abfahrtsmarke und in den Zählerstand eingeht.\n\n**C · Der Eintrag.** Von einer dritten Fahrt gibt es zwei Einträge zum Zeitabschnitt von Sekunde zwölf bis sechzehn. Die mittlere gerichtete Geschwindigkeit betrug +0,25 m/s. Der Streckenzähler rückte um 3 m vor. Im Team heißt es: „Der Mittelwert ist positiv, also fuhr die Fähre die ganze Zeit zum Ostufer.“ Prüfe den Schluss mit beiden Einträgen. Wie viele Meter fuhr die Fähre in jede Richtung?\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_active_goal",
-     "input": {
-      "goalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
-      "expectedStateVersion": 27,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "stateVersion": 28
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 28,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "bf8517a9-142b-5789-826a-767f3b277998"
-       ],
-       "offered": 3
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 16.2,
-    "learner": 1.9
-   }
-  },
-  {
-   "index": 23,
-   "conversation": 3,
-   "step": "pause",
-   "preparedStart": false,
-   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
-   "coach": [
-    "Kein Problem, gute Pause! Heute hast du ein Lernziel und eine Prüfung mit voller Punktzahl geschafft, und beides ist gespeichert. Die Prüfung „An welcher Marke legte die Fähre ab?“ wurde nicht gewertet. Du kannst sie beim nächsten Mal von vorn bearbeiten. Starte dafür auf skillpilot.com einfach wieder „Lernen starten“. Schöne Feiertage! 🎄"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 4.1
-   }
-  },
-  {
-   "index": 24,
-   "conversation": 4,
-   "step": "resumption",
-   "preparedStart": true,
-   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
-   "coach": [
-    "Dein aktives Lernziel: An welcher Marke legte die Fähre ab?\n\nDas ist eine Prüfungsaufgabe. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst sie einmal komplett ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenschritte. Es gibt maximal **12 Punkte**.\n\n---\n\n**A · Die Probefahrt.** Eine Modellseilfähre fährt im Versuchsbecken geradlinig. Ihre Ortsskala wächst zum Ostufer. Bei \\(0\\), \\(3\\), \\(4\\) und \\(8\\) Sekunden werden die Orte \\(6{,}0\\), \\(4{,}5\\), \\(4{,}5\\) und \\(5{,}5\\) Meter abgelesen, jeweils auf den nächsten Dezimeter gerundet. Zeichne aus diesen Ablesungen das Diagramm der mittleren gerichteten Geschwindigkeiten über den einzelnen Messintervallen. Statt der Zeichnung genügt eine Tabelle mit Anfang, Ende und Höhe jedes Abschnitts und einer Beschreibung beider Achsen. Für welche Intervalle steht das Vorzeichen des Mittelwerts trotz der Rundung fest? Begründe für jedes Intervall.\n\n**B · Die Rückfahrt.** Für eine andere Fahrt liegt ein Modell des Geschwindigkeitsverlaufs vor. Zum Ostufer zählt die Geschwindigkeit positiv. Bei Sekunde null fährt die Fähre mit \\(-0{,}8\\,\\mathrm{m/s}\\). Bis Sekunde zwei bleibt der Wert gleich. Von dort bis Sekunde acht verläuft der Geschwindigkeitsgraph geradlinig bis \\(+0{,}4\\,\\mathrm{m/s}\\). Bis Sekunde elf bleibt er auf dieser Höhe. Beim Abschalten in Sekunde elf liegt die Fähre an der Marke \\(7{,}4\\,\\mathrm{m}\\).\nSkizziere den Graphen zuerst für dich. An welcher Marke ist die Fähre zu Sekunde null abgefahren? Wann und wo hat sie die Richtung gewechselt? Wie viel müsste ein beim Ablegen genullter Streckenzähler beim Abschalten anzeigen? Begründe deine Rekonstruktion aus dem Graphen und prüfe die Abfahrtsmarke mit einer Rechnung. Erkläre, wie das Stück nach der Umkehr in die Abfahrtsmarke und in den Zählerstand eingeht.\n\n**C · Der Eintrag.** Von einer dritten Fahrt gibt es zwei Einträge zum Zeitabschnitt von Sekunde zwölf bis sechzehn. Die mittlere gerichtete Geschwindigkeit betrug \\(+0{,}25\\,\\mathrm{m/s}\\). Der Streckenzähler rückte um \\(3\\,\\mathrm{m}\\) vor. Im Team heißt es: „Der Mittelwert ist positiv, also fuhr die Fähre die ganze Zeit zum Ostufer.“ Prüfe den Schluss mit beiden Einträgen. Wie viele Meter fuhr die Fähre in jede Richtung?\n\n---\n\nFür Teil A kannst du ein Foto deiner Zeichnung schicken oder die Tabelle mit Achsenbeschreibung schreiben. Schick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Wertung beenden."
-   ],
-   "tools": [
-    {
-     "source": "host",
-     "name": "Skill",
-     "input": {
-      "skill": "skillpilot-coach:skillpilot-coach"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 28,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "bf8517a9-142b-5789-826a-767f3b277998"
-       ],
-       "offered": 3
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 16.7
-   }
-  },
-  {
-   "index": 25,
-   "conversation": 4,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**A · Probefahrt**\n\nJede Ablesung ist auf den Dezimeter gerundet, der wahre Ort kann also um ±0,05 m abweichen. Eine Ortsänderung (Differenz zweier Orte) kann deshalb um ±0,1 m abweichen.\n\nAchsen: waagerecht die Zeit t in s (0 bis 8), senkrecht die mittlere gerichtete Geschwindigkeit v in m/s (positiv = nach Osten). Jeder Abschnitt ist eine waagerechte Strecke.\n\n| Anfang | Ende | Höhe (aus den Ablesungen) | möglicher Bereich | Vorzeichen |\n|---|---|---|---|---|\n| 0 s | 3 s | −1,5 m / 3 s = −0,50 m/s | Δx von −1,6 bis −1,4 m, also v von etwa −0,53 bis −0,47 m/s | sicher negativ |\n| 3 s | 4 s | 0 m / 1 s = 0 m/s | Δx von −0,1 bis +0,1 m, also v von −0,1 bis +0,1 m/s | nicht feststellbar |\n| 4 s | 8 s | +1,0 m / 4 s = +0,25 m/s | Δx von 0,9 bis 1,1 m, also v von etwa 0,23 bis 0,28 m/s | sicher positiv |\n\nBei 0–3 s und 4–8 s liegt also der ganze mögliche Bereich auf einer Seite von null. Bei 3–4 s kann die Fähre gestanden haben oder sich ein wenig in eine der beiden Richtungen bewegt haben.\n\n**B · Rückfahrt**\n\nDie Ortsänderung ist die Fläche zwischen Graph und Zeitachse, mit Vorzeichen: unter der Achse negativ (nach Westen), darüber positiv.\n\nZwischen 2 s und 8 s steigt v um 1,2 m/s in 6 s, also um 0,2 m/s je Sekunde. Null ist v nach 0,8 / 0,2 = 4 s, also bei **t = 6 s**. Dort wechselt das Vorzeichen von − nach +, die Fähre kehrt um.\n\n- 0–2 s: −0,8 · 2 = −1,6 m\n- 2–6 s: ½ · (−0,8) · 4 = −1,6 m\n- 6–8 s: ½ · 0,4 · 2 = +0,4 m\n- 8–11 s: 0,4 · 3 = +1,2 m\n\nVor der Umkehr sind es −3,2 m, danach +1,6 m, zusammen Δx = −1,6 m.\n\n**Abfahrtsmarke:** x(0) = x(11) − Δx = 7,4 m + 1,6 m = **9,0 m**\n\n**Probe vorwärts:** 9,0 − 1,6 − 1,6 + 0,4 + 1,2 = 7,4 m, das passt.\n\n**Ort der Umkehr:** 9,0 m − 3,2 m = **5,8 m**\n\n**Zählerstand:** 3,2 m + 1,6 m = **4,8 m**\n\nDas Stück nach der Umkehr (1,6 m nach Osten) bringt die Fähre wieder Richtung Startmarke. In der Ortsänderung hebt es deshalb einen Teil der Westfahrt auf, und beim Zurückrechnen liegt der Start nur 1,6 m östlich von 7,4 m. Der Streckenzähler zählt dagegen jeden Meter unabhängig von der Richtung, also wird dieses Stück dort addiert.\n\n**C · Eintrag**\n\nΔt = 16 s − 12 s = 4 s, also Δx = +0,25 m/s · 4 s = +1,0 m. Der Zähler zeigt aber 3 m Weg.\n\nMit O als Weg nach Osten und W als Weg nach Westen:\nO + W = 3 m und O − W = 1 m, also **O = 2 m und W = 1 m**.\n\nProbe: 2 + 1 = 3 und (2 − 1) m / 4 s = 0,25 m/s.\n\nDer Schluss ist falsch. Ein positiver Mittelwert sagt nur, dass die Fähre am Ende weiter östlich war als am Anfang. Wäre sie die ganze Zeit nach Osten gefahren, müssten Weg und Ortsänderung gleich sein (beide 1 m). Sie muss also zwischendurch 1 m nach Westen gefahren sein. Wann und in wie vielen Abschnitten, lässt sich aus den Einträgen nicht sagen.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "Sehr stark gelöst! **12 von 12 Punkten.** Damit hast du die Prüfung bestanden. „An welcher Marke legte die Fähre ab?“ zählt jetzt als gemeistert und ist gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A · Probefahrt (3/3):** Alle drei Mittelwerte stimmen (−0,50 / 0 / +0,25 m/s), und jeder steht bei seinem Intervall. Die Achsen sind vollständig beschrieben, mit Einheiten und der Richtung für positive Werte. Die Fehlergrenze hast du sauber hergeleitet: ±0,05 m pro Ablesung ergibt ±0,1 m pro Differenz. Für jedes Intervall hast du den möglichen Wertebereich angegeben. Dadurch ist klar begründet, dass das Vorzeichen bei 0–3 s und 4–8 s feststeht und bei 3–4 s offen bleibt.\n- **B1 · Umkehr und Weganteile (3/3):** Die Umkehr bei t = 6 s folgt direkt aus der Steigung von 0,2 m/s². Die vier Flächenstücke stimmen, auch die beiden Dreiecke im Bereich, in dem sich die Geschwindigkeit ändert. Die Umkehrmarke liegt richtig bei 5,8 m.\n- **B2 · Abfahrtsmarke und Zähler (3/3):** Du hast vom Endort aus mit Vorzeichen zurückgerechnet, x(0) = 9,0 m, und das vorwärts geprüft. Für den Zähler hast du die Beträge addiert: 4,8 m. Deine Erklärung zum Stück nach der Umkehr trifft den Kern. In der Ortsbilanz hebt es einen Teil der Westfahrt auf, im Zähler wird es dazugezählt.\n- **C · Eintrag (3/3):** Ortsänderung (1 m) und Zählerweg (3 m) im Vergleich widerlegen den Schluss. Das Gleichungssystem liefert 2 m nach Osten und 1 m nach Westen, und die Probe stimmt.\n\n**Vergleich mit der Musterlösung:** Dein Vorgehen stimmt in allen Teilen damit überein. In A bist du sogar etwas genauer, weil du die Wertebereiche ausrechnest, statt nur zu sagen, dass die Ortsänderung „viel größer als 0,1 m“ ist. Gut ist auch dein Hinweis in C: Wann und wie oft die Fähre umgekehrt ist, lässt sich aus den beiden Einträgen nicht sagen.\n\nAls Nächstes schlägt SkillPilot vor: **„Durchschnitts- und Momentangeschwindigkeit unterscheiden“**. Sollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Kamera** | 3 / 3 | +0,6 m/s aus der Tangente, Vorschlag an der Ablesung bei 6 s widerlegt, Umkehr bei 7 s, Kamera bei 3,5 m |\n| **B · Verlauf bis zur Umkehr und danach** | 3 / 3 | Umkehr bei 6 s an der Marke 5,8 m, beide Weganteile mit ihren Flächen |\n| **B · Rückwärts zum Start** | 3 / 3 | Start bei 9,0 m, Zählerstand 4,8 m, Probe und Rolle des Rückwegs erklärt |\n| **C · Eintrag** | 3 / 3 | −0,3 m/s und +0,25 m/s, Schluss widerlegt, 2 m nach Osten und 1 m nach Westen |\n\n**Zum Lösungsweg:** Deine Ergebnisse stimmen mit der Musterlösung überein. Bei A geht die Widerlegung auch kürzer, ohne 3,32 m auszurechnen: Startet die Fähre mit 0,3 m/s und wird dann langsamer, schafft sie in 2 s weniger als 0,6 m. Abgelesen sind aber 0,8 m. Deine genaue Rechnung ist genauso gültig.\n\nBesonders gut war bei C dein Hinweis, dass Zeitpunkt und Reihenfolge der Richtungen offenbleiben.\n\nAls nächstes Thema steht **„Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "get_skillpilot_exam_evaluation",
      "input": {
-      "goalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+      "goalId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
       "language": "de"
      },
      "outcome": {
@@ -814,17 +769,17 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
-      "expectedStateVersion": 28,
+      "goalId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
+      "expectedStateVersion": 14,
       "earnedPoints": 12,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+      "savedGoalId": "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d",
       "savedMastery": 1,
-      "stateVersion": 29,
+      "stateVersion": 15,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -837,9 +792,9 @@
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "bf8517a9-142b-5789-826a-767f3b277998"
+        "19872eeb-cfb0-5251-9a54-faaccb780fe1"
        ],
-       "offered": 3
+       "offered": 9
       }
      }
     }
@@ -855,32 +810,32 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 20.8,
-    "learner": 13.2
+    "coach": 11.7,
+    "learner": 16.9
    }
   },
   {
-   "index": 26,
-   "conversation": 4,
+   "index": 10,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Durchschnitts- und Momentangeschwindigkeit unterscheiden\n\nDas passt gut zur Frage dieses Abschnitts: *„Kann der Wagen in dieser Zeit drei Meter gefahren sein?“* Bisher hast du Mittelwerte über Zeitabschnitte berechnet. Jetzt geht es darum, was der Tacho **in einem bestimmten Augenblick** anzeigt.\n\n**Der Kern in Kürze** (am Beispiel einer sinkenden Boje, die Höhe zählt nach oben positiv):\n\n- **Durchschnittsgeschwindigkeit** gilt für eine Zeitspanne. Im Zeit-Ort-Diagramm ist sie die Steigung der **Sekante**, also der Geraden durch zwei Kurvenpunkte. Beispiel: Bei 1 s ist die Boje auf 43 cm, bei 4 s auf 16 cm. Das ergibt (16 − 43)/(4 − 1) = **−9 cm/s**.\n- **Momentangeschwindigkeit** gilt für einen Zeitpunkt. Sie ist die Steigung der **Tangente**, also der Geraden mit derselben Richtung wie die Kurve an dieser Stelle. Lässt du den zweiten Punkt immer näher an den festen Punkt rücken, dreht sich die Sekante auf die Tangente zu. Im Beispiel geht die Tangente bei 2 s durch (1,5 s | 34 cm) und (2,5 s | 22 cm). Ihre Steigung ist **−12 cm/s**: In diesem Moment sinkt die Boje schneller als im Mittel.\n- Die Hilfspunkte auf der Tangente sind **keine Messwerte**. Sie zeigen, wo die Boje wäre, wenn sie mit der momentanen Geschwindigkeit einfach weiterfahren würde.\n- Hast du nur einzelne Messpunkte, schätzt du mit nahen Paaren davor und danach. Wird die Kurve dort immer steiler oder immer flacher, liegt die Tangentensteigung zwischen den beiden Sekantensteigungen.\n\n---\n\n**Übungsaufgabe: Was zeigt der Tacho nach einer Sekunde?**\n\nZwei Wagen fahren auf einer geraden Bahn vorwärts. Beide brauchen von 0 m bis 9 m genau 3 s. Der erste wird schneller, der zweite fährt mit gleichbleibendem Tempo. Müssen ihre Tachos nach 1 s dasselbe anzeigen?\n\nBeim ersten Wagen misst du nach 0,9 s, 1,0 s und 1,1 s die Orte 0,81 m, 1,00 m und 1,21 m. Berechne die mittlere Geschwindigkeit in den beiden kurzen Zeitabschnitten. Was schätzt du für die Anzeige nach 1 s? Warum bleibt das eine Schätzung?\n\nIm Zeit-Ort-Diagramm stehen die Sekunden waagerecht und die Meter senkrecht. Auf der glatten Kurve des ersten Wagens liegen A (0 | 0), P (1 | 1) und B (3 | 9). Die Gerade durch A und B heißt Sekante. Die Tangente hat bei P dieselbe Richtung wie die Kurve. Sie geht durch P und den Hilfspunkt H (2 | 3).\n\nHalte P fest. Vergleiche die Steigungen von AP und PB mit denen der beiden kurzen Abschnitte an P. Was fällt dir auf, wenn der zweite Punkt von links oder rechts näher an P rückt? Welche Geschwindigkeit beschreibt die Steigung von AB, welche die von PH? Was bedeutet H für die Fahrt?\n\nDie Zeit bleibt waagerecht. Senkrecht trägst du jetzt die gerichtete Geschwindigkeit in m/s ein. Welcher Punkt gehört in diesem Diagramm zum Zeitpunkt von P? Was ändert sich dort und am Tacho, wenn du nur die positive Ortsrichtung umkehrst und der Wagen weiter wie bisher fährt?\n\n---\n\nDu kannst alles auf einmal beantworten oder Schritt für Schritt vorgehen. Wenn bei der Erklärung oben etwas unklar ist, frag einfach nach."
+    "Dein aktives Lernziel: Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen\n\nBisher hast du genutzt, dass sich die Geschwindigkeit in jeder Sekunde um einen festen Betrag ändert. Jetzt geht es darum, was zwei einzelne Messwerte darüber wirklich verraten.\n\n**Was zeigt der Aufzugsensor?**\n\nMia steuert in einem Computerspiel einen Aufzug. Nach oben zählen wir positiv. Der Sensor zeigt bei 2 s den Wert −5 m/s und bei 5 s den Wert −2 m/s.\n\n1. Pilot meint, der Aufzug sei langsamer geworden. Mia hat eine positive mittlere Beschleunigung ausgerechnet. Wer hat recht?\n2. Was weißt du über die Anzeige bei 3 s? Gib zwei mögliche Werte an und beschreibe jeweils eine passende Fahrt.\n3. Was ändert sich, wenn die Beschleunigung im ganzen Abschnitt gleich bleibt? Erkläre, was beim Weiterfahren mit genau dieser Beschleunigung bis 8 s passiert.\n4. Bei einer anderen Fahrt wurde der erste Wert gelöscht. Die beiden Zeitpunkte sind dieselben wie vorher. Der zweite Wert beträgt jetzt +1 m/s. Die mittlere Beschleunigung zwischen den beiden Zeitpunkten beträgt −1 m/s². Stelle den ersten Wert wieder her.\n\nProbier es mit deinen eigenen Begründungen. Wenn du lieber erst eine Erklärung zur mittleren Beschleunigung möchtest, sag einfach Bescheid."
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
-      "expectedStateVersion": 29,
+      "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+      "expectedStateVersion": 15,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 30
+      "stateVersion": 16
      }
     },
     {
@@ -891,11 +846,11 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 30,
+      "stateVersion": 16,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+       "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -903,9 +858,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "19872eeb-cfb0-5251-9a54-faaccb780fe1"
+        "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
        ],
-       "offered": 2
+       "offered": 8
       }
      }
     },
@@ -913,8 +868,8 @@
      "source": "skillpilot",
      "name": "render_skillpilot_goal_visualization",
      "input": {
-      "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
-      "expectedStateVersion": 30,
+      "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+      "expectedStateVersion": 16,
       "language": "de"
      },
      "outcome": {
@@ -929,13 +884,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
     "masteredBlockGoals": 1,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 29.4,
-    "learner": 1.4
+    "coach": 11.8,
+    "learner": 2
    }
   }
  ]

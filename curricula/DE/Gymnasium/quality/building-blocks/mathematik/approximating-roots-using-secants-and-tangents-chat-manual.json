@@ -1,0 +1,1516 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "1b7b2b66-06d7-58a8-9364-5a8f7cc6efb0",
+ "label": "approximating-roots-using-secants-and-tangents",
+ "title": "Nullstellen mit Sekanten und Tangenten annähern",
+ "taskId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+ "contentSha256": "sha256:a0933bd29a157fe03f48b6c63fe072f71fb78fa97fb108f6b1f50f928587e59e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [
+   "Lernkarten - Komplexe Zahlen und Parameter"
+  ],
+  "status": "complete",
+  "turns": 643,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/manual/walk-manual-transcript-643.json",
+   "finalSha256": "sha256:e69b613321ecb4113f8660ed0f70fd8c36bf2339502fe7209e0d0891ec45001d",
+   "sha256": "sha256:4fdfe4052ccec35567cdc28bab3ae662b61081d656570403acbe0660d3b3b6d8",
+   "bytes": 2404340,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 363,
+   "firstGoalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 362
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+     "completed": true,
+     "turn": 365,
+     "conversation": 55,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "47400de4-b0e4-5bb6-a1bd-bd2beee616bb",
+     "completed": true,
+     "turn": 368,
+     "conversation": 55,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+     "completed": true,
+     "turn": 374,
+     "conversation": 56,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+     "completed": true,
+     "turn": 377,
+     "conversation": 56,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 371,
+   "conversation": 55,
+   "stoppedAtGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 56,
+   "turn": 372,
+   "newLearningSession": true,
+   "resumedAtGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:32be0b19697a4111f9ce233c2e9da717d707caac622b30370e8a987729fc3402",
+    "rubricRevision": "sha256:396fb190169cf058a8b9146abfcf10d52d507fa064a6df35384b5fd9401ddafb",
+    "fingerprint": "sha256:a96c943343dd31156cfa0aa2dbd680fdfe67386ec3dc08c65b2455041394592a",
+    "passedAt": "2026-12-27T04:44:06.261099Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 378,
+   "taskCoverage": 1,
+   "handedInTurn": 379,
+   "evaluatedInTurn": 379,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 379,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 379,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:32be0b19697a4111f9ce233c2e9da717d707caac622b30370e8a987729fc3402",
+    "rubricRevision": "sha256:396fb190169cf058a8b9146abfcf10d52d507fa064a6df35384b5fd9401ddafb",
+    "fingerprint": "sha256:a96c943343dd31156cfa0aa2dbd680fdfe67386ec3dc08c65b2455041394592a",
+    "passedAt": "2026-12-27T04:44:06.261099Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3773bd34-3631-5fd2-b9b7-dfa01adf5abd",
+   "toTitle": "Grundidee von Taylorpolynomen erläutern (LK)",
+   "to": {
+    "block": "taylor-polynomials-for-the-exponential-function",
+    "unitId": "8d5251df-5f39-58ce-a56d-59b0f2f84bb7"
+   },
+   "turn": 380,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 362,
+   "goalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 367,
+   "goalId": "47400de4-b0e4-5bb6-a1bd-bd2beee616bb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 370,
+   "goalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 375,
+   "goalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 378,
+   "goalId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 380,
+   "goalId": "3773bd34-3631-5fd2-b9b7-dfa01adf5abd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 55,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T04:39:36.053Z",
+   "endedAt": "2026-12-27T04:41:31.176Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 56,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T04:41:31.879Z",
+   "endedAt": "2026-12-27T04:44:25.532Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76": "Newton-Verfahren zur Nullstellennäherung anwenden",
+  "47400de4-b0e4-5bb6-a1bd-bd2beee616bb": "Regula falsi zur Nullstellennäherung anwenden",
+  "70a21623-6c87-55ae-b534-ab45a3b9b1d2": "Konvergenzgeschwindigkeit numerischer Verfahren vergleichen",
+  "3bfc2747-03e2-57db-b13f-01f78835eefd": "Konvergenz und Grenzen numerischer Verfahren reflektieren",
+  "06e08edf-70f1-5518-bfec-db3c2bcc1e56": "Der Fallschirmsprung",
+  "3773bd34-3631-5fd2-b9b7-dfa01adf5abd": "Grundidee von Taylorpolynomen erläutern (LK)",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln",
+  "6fcd6a1a-88d3-59d2-9bf7-ee32babb773e": "Aufwand und Genauigkeit vergleichen (LK)"
+ },
+ "cost": {
+  "coachUsd": 1.1339,
+  "learnerUsd": 0.1994,
+  "totalUsd": 1.3333
+ },
+ "startedAt": "2026-12-27T04:39:36.053Z",
+ "finishedAt": "2026-12-27T04:44:25.532Z",
+ "transcript": [
+  {
+   "index": 362,
+   "conversation": 54,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Newton-Verfahren zur Nullstellennäherung anwenden**\n\nEine Kiste hat einen quadratischen Boden mit der Kantenlänge $x$ (in dm). Sie ist 1 dm höher als breit und soll 10 dm³ fassen. Gesucht ist also die positive Nullstelle von\n\n$$f(x)=x^3+x^2-10$$\n\nDurch einfaches Umformen findest du sie nicht. Die Idee des Newton-Verfahrens: Du rätst einen Startwert, hier $x_0=2$, ersetzt den Graphen dort durch seine **Tangente** und nimmst deren Nullstelle als nächsten, besseren Näherungswert $x_1$.\n\n**Probier es selbst:**\n1. Berechne $x_1$ über die Tangente im Punkt $(2 \\mid f(2))$.\n2. Leite daraus eine allgemeine Formel her, mit der man von $x_n$ zu $x_{n+1}$ kommt.\n\nWenn dir die Idee neu ist oder du hängst, sag Bescheid, dann erkläre ich sie dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+      "expectedStateVersion": 263,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 264
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 264,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "47400de4-b0e4-5bb6-a1bd-bd2beee616bb"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+      "expectedStateVersion": 264,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 363,
+   "conversation": 55,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Newton-Verfahren zur Nullstellennäherung anwenden\n\nDie Grundidee: Du ersetzt den Graphen an deiner aktuellen Näherung durch seine Tangente. Deren Nullstelle ist der nächste, oft bessere Näherungswert:\n\n$$x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$$\n\nWas du dazu früher schon gerechnet hast, kann ich hier nicht sehen. **Was davon hast du schon selbst gelöst, oder ist das Verfahren noch neu für dich?**\n\nWenn du direkt loslegen willst, nimm diese Aufgabe (mit Taschenrechner):\n\n**Algen und Seerosen**\n\nAuf einem Teich bedecken Algen nach $t$ Wochen eine Fläche von $e^{0{,}5t}$ Quadratmetern. Seerosen bedecken dann $t+2$ Quadratmeter. Das Modell gilt für $t\\ge0$. Gesucht ist der Zeitpunkt, zu dem beide Flächen gleich groß sind.\n\n**a)** Stelle eine Funktion $f$ auf, die angibt, um wie viele Quadratmeter die Algenfläche größer ist als die Seerosenfläche. Bestimme ihre Ableitung. Berechne mit dem Newton-Verfahren ab $t_0=4$ die Werte $t_1$, $t_2$ und $t_3$ auf vier Nachkommastellen.\n\n**b)** Jonas beginnt mit $t_0=1$. Berechne seinen Wert $t_1$. Erkläre mit der Ableitung an der Stelle $1$, warum der Schritt in die falsche Richtung geht.\n\n**c)** Für einen anderen Teich gehört zur gleichen Frage eine Funktion $g$ mit $g(3)=2$. Ein Newton-Schritt führt von $3$ zu $2{,}5$. Welche Steigung hat der Graph von $g$ an der Stelle $3$?\n\nSchick mir deinen Rechenweg, gern auch Schritt für Schritt. Wenn du lieber erst ein vorgerechnetes Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 264,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "47400de4-b0e4-5bb6-a1bd-bd2beee616bb"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+      "expectedStateVersion": 264,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 364,
+   "conversation": 55,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Formel habe ich schon mal gesehen, aber sicher bin ich noch nicht. Ich probiere die Aufgabe direkt.\n\n**a)** $f(t)=e^{0{,}5t}-(t+2)=e^{0{,}5t}-t-2$, und $f'(t)=0{,}5\\,e^{0{,}5t}-1$.\n\n$t_{n+1}=t_n-\\dfrac{f(t_n)}{f'(t_n)}$, mit ungerundeten Werten weitergerechnet:\n\n- $t_0=4$: $f=1{,}3891$, $f'=2{,}6945$, also $t_1=4-0{,}5155=3{,}4845$\n- $f(t_1)=0{,}2257$, $f'(t_1)=1{,}8551$, also $t_2=3{,}4845-0{,}1216=3{,}3628$\n- $f(t_2)=0{,}0103$, $f'(t_2)=1{,}6866$, also $t_3=3{,}3628-0{,}0061=3{,}3567$\n\nKontrolle: $e^{0{,}5\\cdot 3{,}3567}\\approx 5{,}357$ und $3{,}3567+2=5{,}357$. Die Flächen sind also nach etwa 3,36 Wochen gleich groß.\n\n**b)** $f(1)=e^{0{,}5}-3=-1{,}3513$ und $f'(1)=0{,}5\\,e^{0{,}5}-1=-0{,}1756$.\n\n$t_1=1-\\dfrac{-1{,}3513}{-0{,}1756}=1-7{,}6935=-6{,}6935$\n\nDie gesuchte Lösung liegt rechts von 1, bei etwa 3,36. An der Stelle 1 ist die Ableitung aber negativ, die Tangente fällt also. Weil der Funktionswert dort schon unter null liegt, erreicht die fallende Tangente die t-Achse nur, wenn man nach links geht. Außerdem ist sie sehr flach, deshalb ist der Sprung so groß. Der Wert passt auch nicht zum Modell, weil $t\\ge0$ sein muss.\n\n**c)** $2{,}5=3-\\dfrac{2}{g'(3)}$, also $\\dfrac{2}{g'(3)}=0{,}5$ und damit $g'(3)=4$.\n\nProbe: $3-\\frac{2}{4}=2{,}5$. Die Steigung ist 4.",
+   "coach": [
+    "**Alles richtig.** Deine Sicherheit mit der Formel darf ruhig wachsen.\n\n- **a)** Funktion, Ableitung und alle drei Werte stimmen. Ungerundet weiterzurechnen und am Ende die Probe zu machen, war gut.\n- **b)** Deine Erklärung trifft den Kern: Der Funktionswert ist negativ und die Tangente fällt, also liegt ihre Nullstelle links. Weil sie so flach ist, wird der Sprung groß.\n- **c)** $g'(3)=4$ stimmt. Du hast den Newton-Schritt sauber rückwärts benutzt.\n\nEin Punkt fehlt noch: Woran erkennst du **am Verlauf der Werte**, ob das Verfahren ans Ziel kommt? Ein einzelner weiter Sprung wie bei Jonas beweist nämlich noch kein Scheitern.\n\n**Neue Aufgabe**\n\nGegeben ist $h(x)=x^3-2x+2$. Die Funktion hat genau eine Nullstelle, und die liegt zwischen $-2$ und $-1$.\n\n**a)** Mira startet mit $x_0=0$. Berechne so viele Newton-Schritte, bis du sagen kannst, wie es weitergeht. Kommt sie bei der Nullstelle an? Begründe.\n\n**b)** Wähle selbst einen besseren Startwert, führe zwei Schritte aus und begründe am Verlauf der Werte, ob er funktioniert.\n\n**c)** An welchen Stellen kann man das Verfahren gar nicht starten? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 365,
+   "conversation": 55,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Am Verlauf erkennt man es wohl daran, dass die Änderungen von Schritt zu Schritt immer kleiner werden und die Funktionswerte gegen 0 gehen. Springen die Werte dagegen weiter herum oder wiederholen sie sich, klappt es (zumindest bis dahin) nicht.\n\n**Neue Aufgabe:** $h(x)=x^3-2x+2$, $h'(x)=3x^2-2$\n\n**a)** Start bei $x_0=0$:\n- $h(0)=2$, $h'(0)=-2$, also $x_1=0-\\frac{2}{-2}=1$\n- $h(1)=1$, $h'(1)=1$, also $x_2=1-\\frac{1}{1}=0$\n\n$x_2$ ist wieder genau $x_0$. Weil jeder Wert nur vom vorherigen abhängt, geht es immer so weiter: $0, 1, 0, 1, \\dots$ Mira kommt also nie bei der Nullstelle an.\n\n**b)** Ich starte bei $x_0=-2$:\n- $h(-2)=-2$, $h'(-2)=10$, also $x_1=-2+0{,}2=-1{,}8$\n- $h(-1{,}8)=-0{,}232$, $h'(-1{,}8)=7{,}72$, also $x_2=-1{,}8+0{,}0301=-1{,}7699$\n\nDer Startwert funktioniert: Die Änderungen werden schnell kleiner (erst 0,2, dann 0,03), und die Funktionswerte gehen gegen 0 ($-2$, $-0{,}232$, $h(x_2)\\approx-0{,}0048$). Die Werte bleiben auch zwischen $-2$ und $-1$, wo die Nullstelle liegt.\n\n**c)** Man kann nicht starten, wo $h'(x)=0$ ist, weil man dann durch null teilen würde:\n$3x^2-2=0$, also $x=\\pm\\sqrt{\\tfrac23}\\approx\\pm0{,}8165$.\n\nDort ist die Tangente waagerecht. Weil $h$ an diesen Stellen nicht null ist (etwa 0,91 und 3,09), schneidet die Tangente die x-Achse nie, und es gibt kein $x_1$.",
+   "coach": [
+    "Alles richtig. Aus meiner Sicht beherrschst du das Newton-Verfahren jetzt, und **das Lernziel ist als gemeistert gespeichert.**\n\n- **Zyklus:** Du hast $0, 1, 0, 1, \\dots$ erkannt und sauber begründet: Jeder Wert hängt nur vom vorherigen ab.\n- **Guter Startwert:** Du hast mit kleiner werdenden Änderungen und Funktionswerten nahe 0 argumentiert ($h(x_2)\\approx-0{,}0049$).\n- **Waagerechte Tangente:** Du hast die beiden Stellen bestimmt und auch geprüft, dass dort keine Nullstelle liegt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme „Regula falsi zur Nullstellennäherung anwenden“, ein zweiter Weg zu Nullstellen.\n\n**Magst du mit der Karte weitermachen, oder hast du noch Fragen zum Newton-Verfahren?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+      "expectedStateVersion": 264,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76",
+      "savedMastery": 1,
+      "stateVersion": 265,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "47400de4-b0e4-5bb6-a1bd-bd2beee616bb"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 366,
+   "conversation": 55,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die fällige Lernkarte gestartet, du bearbeitest sie direkt in der Kartenansicht. Decke sie dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Regula falsi zur Nullstellennäherung anwenden“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 265,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 265,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 367,
+   "conversation": 55,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regula falsi zur Nullstellennäherung anwenden\n\n**Die Idee:** Du startest mit einem Intervall $[a;b]$, in dem die stetige Funktion $f$ das Vorzeichen wechselt. Darin liegt also sicher eine Nullstelle. Statt wie bei der Bisektion die Mitte zu nehmen, verbindest du die beiden Randpunkte durch eine Gerade (**Sekante**). Ihre Nullstelle ist\n\n$$s=a-f(a)\\cdot\\frac{b-a}{f(b)-f(a)}$$\n\nDanach behältst du das Teilintervall, in dem das Vorzeichen weiterhin wechselt, und wiederholst den Schritt. Anders als Newton brauchst du keine Ableitung, und die Nullstelle bleibt immer eingeschlossen.\n\nProbier es an dieser Aufgabe (mit Taschenrechner):\n\n**Der Kugeltank**\n\nEin kugelförmiger Tank hat den Radius $1\\,\\mathrm m$. Steht das Wasser darin $h$ Meter hoch, enthält er $V(h)=\\frac{\\pi}{3}\\cdot(3h^2-h^3)$ Kubikmeter Wasser. Dabei gilt $0\\le h\\le2$. Der Tank soll zu drei Vierteln gefüllt werden.\n\n**a)** Zeige, dass die gesuchte Höhe eine Nullstelle von $f(h)=3h^2-h^3-3$ ist. Begründe, dass zwischen $1$ und $2$ eine Nullstelle liegt.\n\n**b)** Führe ab dem Intervall $[1;2]$ zwei Schritte der Regula falsi aus. Begründe nach jedem Schritt das neue Intervall.\n\n**c)** Lea nimmt nach dem ersten Schritt das Intervall $[1{,}5;2]$. Sie sagt: „Der neue Wert ersetzt immer den linken Rand.“ Was ist daran falsch?\n\n**d)** Bei einer anderen stetigen Funktion $g$ ist $g(2)=-3$. Die Sekante zum Intervall $[2;6]$ hat ihre Nullstelle bei $5$. Bestimme $g(6)$. Welches Vorzeichen muss $g(5)$ haben, damit es mit $[5;6]$ weitergeht?\n\nSchick mir deinen Rechenweg. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 266,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "47400de4-b0e4-5bb6-a1bd-bd2beee616bb"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "47400de4-b0e4-5bb6-a1bd-bd2beee616bb",
+      "expectedStateVersion": 266,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 267
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 267,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47400de4-b0e4-5bb6-a1bd-bd2beee616bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3773bd34-3631-5fd2-b9b7-dfa01adf5abd"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "47400de4-b0e4-5bb6-a1bd-bd2beee616bb",
+      "expectedStateVersion": 267,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47400de4-b0e4-5bb6-a1bd-bd2beee616bb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 368,
+   "conversation": 55,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die ganze Kugel fasst $\\frac{4}{3}\\pi$ m³ (Probe: $V(2)=\\frac{\\pi}{3}(12-8)=\\frac43\\pi$). Drei Viertel davon sind $\\pi$ m³:\n\n$\\frac{\\pi}{3}(3h^2-h^3)=\\pi \\;\\Rightarrow\\; 3h^2-h^3=3 \\;\\Rightarrow\\; 3h^2-h^3-3=0$\n\n$f(1)=-1<0$ und $f(2)=1>0$. $f$ ist als ganzrationale Funktion stetig, also liegt zwischen 1 und 2 eine Nullstelle.\n\n**b)** 1. Schritt: $s_1=1-(-1)\\cdot\\dfrac{2-1}{1-(-1)}=1{,}5$\n\n$f(1{,}5)=6{,}75-3{,}375-3=0{,}375>0$. Das Vorzeichen wechselt zwischen 1 und 1,5, also ist das neue Intervall $[1;1{,}5]$.\n\n2. Schritt: $s_2=1-(-1)\\cdot\\dfrac{0{,}5}{0{,}375-(-1)}=1+\\dfrac{0{,}5}{1{,}375}\\approx1{,}3636$\n\n$f(s_2)\\approx0{,}0428>0$. Der Wechsel liegt zwischen 1 und $s_2$, also ist das neue Intervall $[1;1{,}3636]$.\n\n**c)** Welcher Rand ersetzt wird, hängt vom Vorzeichen ab. $f(1{,}5)$ und $f(2)$ sind beide positiv, in $[1{,}5;2]$ gibt es also keinen Vorzeichenwechsel und die Nullstelle ist dort nicht mehr sicher eingeschlossen. Der neue Wert ersetzt den Rand mit dem gleichen Vorzeichen, hier den rechten.\n\n**d)** $5=2-(-3)\\cdot\\dfrac{4}{g(6)+3}$, also $3=\\dfrac{12}{g(6)+3}$. Damit ist $g(6)+3=4$ und $g(6)=1$.\n\nWeil $g(6)>0$ ist, muss $g(5)<0$ sein, damit es mit $[5;6]$ weitergeht.",
+   "coach": [
+    "Alle vier Teile stimmen. Aus meiner Sicht beherrschst du die Regula falsi, und **das Lernziel ist als gemeistert gespeichert.**\n\n- **a)** Du hast die Gleichung aus „drei Viertel voll“ hergeleitet und die Nullstelle mit Stetigkeit und Vorzeichenwechsel begründet.\n- **b)** Beide Sekantenschritte sind richtig ($1{,}5$ und $\\approx1{,}3636$), die neuen Intervalle auch. Hier wandert der *rechte* Rand.\n- **c)** Gut widerlegt: Ersetzt wird der Rand, dessen Funktionswert dasselbe Vorzeichen hat wie der neue.\n- **d)** $g(6)=1$ und $g(5)<0$ sind richtig.\n\nEs ist wieder **1 Lernkarte** aus dieser Einheit fällig. Danach käme „Konvergenzgeschwindigkeit numerischer Verfahren vergleichen“: Bisektion, Newton und Regula falsi im direkten Vergleich.\n\n**Magst du mit der Karte weitermachen, oder hast du noch Fragen zur Regula falsi?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47400de4-b0e4-5bb6-a1bd-bd2beee616bb",
+      "expectedStateVersion": 267,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47400de4-b0e4-5bb6-a1bd-bd2beee616bb",
+      "savedMastery": 1,
+      "stateVersion": 268,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "70a21623-6c87-55ae-b534-ab45a3b9b1d2"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 369,
+   "conversation": 55,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Bearbeite sie in der Kartenansicht.\n\nSchreib danach **„weiter“**, dann vergleichen wir Bisektion, Newton und Regula falsi."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 268,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 268,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 370,
+   "conversation": 55,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konvergenzgeschwindigkeit numerischer Verfahren vergleichen\n\nDu kennst jetzt alle drei Verfahren. Verglichen werden sie nach drei Fragen:\n\n- **Tempo:** Wie schnell schrumpft der Fehler, also der Abstand zur Nullstelle?\n- **Aufwand:** Wie viele Werte von $f$ und $f'$ musst du dafür berechnen? Die Zahl der Schritte allein sagt das nicht.\n- **Voraussetzungen:** Was muss gelten, damit das Verfahren startet, und wie sicher kommt es ans Ziel?\n\n**Der Rechner ohne Wurzeltaste**\n\nEin einfacher Rechner hat keine Wurzeltaste. Drei Programme suchen deshalb die positive Nullstelle von $f(x)=x^2-7$. Auf sechs Nachkommastellen gerundet liegt sie bei $2{,}645751$. Bisektion und Regula falsi beginnen mit $[2;3]$, Newton beginnt mit $x_0=3$. In der Tabelle fehlen die Namen der Verfahren. Bei der Bisektion ist immer die Mitte angegeben.\n\n| Schritt | Programm P | Programm Q | Programm R |\n|---|---|---|---|\n| $1$ | $2{,}6$ | $2{,}5$ | $2{,}666667$ |\n| $2$ | $2{,}642857$ | $2{,}75$ | $2{,}645833$ |\n| $3$ | $2{,}645570$ | $2{,}625$ | $2{,}645751$ |\n\n**a)** Ordne jedem Programm sein Verfahren zu. Belege das für jedes Programm, indem du den ersten Wert nachrechnest.\n\n**b)** Der Fehler soll höchstens $0{,}001$ sein. Nach wie vielen Schritten erreichen P und R das? Nach wie vielen Schritten ist es bei der Bisektion garantiert?\n\n**c)** Jemand sagt: „R braucht weniger Schritte als P. Also muss R auch weniger Werte berechnen.“ Prüfe das für die Genauigkeit aus b). Zähle alle Werte von $f$ und von $f'$, auch die an den Rändern. Die letzte Näherung wird nicht mehr eingesetzt.\n\n**d)** Zwei andere Programme haben diese Fehler: U hat $0{,}4$, dann $0{,}2$, dann $0{,}1$. V hat $0{,}4$, dann $0{,}08$, dann $0{,}0032$. Welchen nächsten Fehler erwartest du jeweils? Beide Programme benutzen Newton. Was vermutest du über die Nullstelle bei U?\n\nEin Punkt kommt in der Aufgabe nicht direkt vor: Schreib zum Schluss noch kurz dazu, **welche Voraussetzungen jedes der drei Verfahren braucht** und wie sicher es ans Ziel führt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 269,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "70a21623-6c87-55ae-b534-ab45a3b9b1d2"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+      "expectedStateVersion": 269,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 270
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 270,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3773bd34-3631-5fd2-b9b7-dfa01adf5abd"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+      "expectedStateVersion": 270,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 371,
+   "conversation": 55,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du wiederkommst, starte auf skillpilot.com mit „Lernen starten“, falls die Sitzung bis dahin abgelaufen ist (sie gilt 24 Stunden).\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 372,
+   "conversation": 56,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konvergenzgeschwindigkeit numerischer Verfahren vergleichen\n\nNewton und Regula falsi kannst du schon anwenden. Jetzt geht es darum, **welches Verfahren wann die bessere Wahl ist**, auch im Vergleich mit der Bisektion.\n\n**Beispiel:** Alle drei Verfahren suchen die Nullstelle von $f(x)=x^3+x^2-10$. Sie liegt bei etwa $1{,}867460$. Bisektion und Regula falsi starten mit $[1;2]$, Newton mit $x_0=2$.\n\n| Schritt | Bisektion (Mitte) | Regula falsi | Newton |\n|---|---|---|---|\n| 1 | $1{,}5$ | $1{,}8$ | $1{,}875$ |\n| 2 | $1{,}75$ | $1{,}86339$ | $1{,}86749$ |\n| 3 | $1{,}875$ | $1{,}86722$ | $1{,}86746$ |\n\n**Deine erste Idee:** Der Fehler ist der Abstand zur Nullstelle. Wie verändert er sich bei Regula falsi und bei Newton von Schritt zu Schritt? Siehst du ein Muster? Und warum reicht es für einen fairen Vergleich vielleicht nicht, nur die Schritte zu zählen?\n\nEine grobe Vermutung genügt. Wenn dir das neu ist, sag einfach „erklär es mir“, dann gehen wir es zusammen am Beispiel durch. Falls du an diesem Ziel schon einmal gearbeitet hast: Was hattest du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 270,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3773bd34-3631-5fd2-b9b7-dfa01adf5abd"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+      "expectedStateVersion": 270,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 373,
+   "conversation": 56,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei Regula falsi schrumpft der Fehler ungefähr immer um denselben Faktor (0,067 → 0,0041 → 0,00024, also etwa durch 17), bei Newton viel schneller (0,0075 → ca. 0,00003 → fast 0), die richtigen Stellen scheinen sich etwa zu verdoppeln. Nur Schritte zählen ist vielleicht unfair, weil Newton pro Schritt $f$ und $f'$ auswerten muss, die anderen nur einen neuen Funktionswert.",
+   "coach": [
+    "Das ist richtig beobachtet:\n\n- **Regula falsi:** Der Fehler schrumpft hier etwa um einen festen Faktor, ungefähr $\\frac{1}{17}$.\n- **Newton:** Der neue Fehler ist ungefähr $0{,}46 \\cdot (\\text{alter Fehler})^2$. Deshalb verdoppeln sich die richtigen Stellen ungefähr.\n- **Aufwand:** Newton braucht pro Schritt zwei Werte ($f$ und $f'$), die Regula falsi nach dem Start nur einen neuen.\n\nJetzt vergleichst du alle drei an einem neuen Beispiel.\n\n### Der Rechner ohne Wurzeltaste\n\nEin einfacher Rechner hat keine Wurzeltaste. Drei Programme suchen deshalb die positive Nullstelle von $f(x)=x^2-7$. Auf sechs Nachkommastellen gerundet liegt sie bei $2{,}645751$. Bisektion und Regula falsi beginnen mit $[2;3]$, Newton beginnt mit $x_0=3$. In der Tabelle fehlen die Namen der Verfahren. Bei der Bisektion ist immer die Mitte angegeben.\n\n| Schritt | Programm P | Programm Q | Programm R |\n|---|---|---|---|\n| 1 | $2{,}6$ | $2{,}5$ | $2{,}666667$ |\n| 2 | $2{,}642857$ | $2{,}75$ | $2{,}645833$ |\n| 3 | $2{,}645570$ | $2{,}625$ | $2{,}645751$ |\n\n**a)** Ordne jedem Programm sein Verfahren zu. Belege das für jedes Programm, indem du den ersten Wert nachrechnest.\n\n**b)** Der Fehler soll höchstens $0{,}001$ sein. Nach wie vielen Schritten erreichen P und R das? Nach wie vielen Schritten ist es bei der Bisektion garantiert?\n\n**c)** Jemand sagt: „R braucht weniger Schritte als P. Also muss R auch weniger Werte berechnen.“ Prüfe das für die Genauigkeit aus b). Zähle alle Werte von $f$ und von $f'$, auch die an den Rändern. Die letzte Näherung wird nicht mehr eingesetzt.\n\n**d)** Zwei andere Programme haben diese Fehler: U hat $0{,}4$, dann $0{,}2$, dann $0{,}1$. V hat $0{,}4$, dann $0{,}08$, dann $0{,}0032$. Welchen nächsten Fehler erwartest du jeweils? Beide Programme benutzen Newton. Was vermutest du über die Nullstelle bei U?\n\n**Zusatzfrage e):** Was muss bei jedem der drei Verfahren vorausgesetzt werden, und welches hält die Nullstelle sicher eingeschlossen?\n\nSchick mir deine Lösung mit kurzen Rechnungen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 374,
+   "conversation": 56,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** f(x) = x² − 7, mit f(2) = −3 und f(3) = 2\n\n- **P ist die Regula falsi:** x₁ = 2 − (−3)·(3 − 2)/(2 − (−3)) = 2 + 3/5 = 2,6 ✓\n- **Q ist die Bisektion:** (2 + 3)/2 = 2,5 ✓\n- **R ist Newton:** x₁ = 3 − f(3)/f′(3) = 3 − 2/6 = 2,666667 ✓\n\n**b)** Fehler = Abstand zu 2,645751\n\n- P: 0,045751 → 0,002894 → 0,000181, also nach **3 Schritten**\n- R: 0,020916 → 0,000082, also nach **2 Schritten**\n- Bisektion: Das Startintervall hat die Länge 1, die n-te Mitte ist höchstens (1/2)ⁿ von der Nullstelle entfernt. (1/2)⁹ ≈ 0,00195 ist noch zu groß, (1/2)¹⁰ ≈ 0,00098 passt. Garantiert ist es also nach **10 Schritten**.\n\n**c)**\n- P (3 Schritte): f(2), f(3), f(2,6), f(2,642857), also **4 Werte**\n- R (2 Schritte): f(3), f′(3), f(2,666667), f′(2,666667), also **4 Werte**\n\nDie Aussage stimmt also nicht: R braucht weniger Schritte, aber hier gleich viele Werte.\n\n**d)**\n- U: Der Fehler halbiert sich immer, also kommt als Nächstes **0,05**.\n- V: 0,08 = 0,5·0,4² und 0,0032 = 0,5·0,08². Als Nächstes kommt 0,5·0,0032² = **0,00000512**.\n\nBei U ist Newton nur so langsam wie mit einem festen Faktor. Ich vermute, dass dort eine doppelte Nullstelle liegt, also auch f′ = 0 ist (wie bei x², da halbiert Newton den Fehler auch).\n\n**e)**\n- Bisektion und Regula falsi: f ist stetig auf dem Intervall und hat an den Rändern verschiedene Vorzeichen. Beide halten die Nullstelle **sicher eingeschlossen**, weil man immer das Teilintervall mit Vorzeichenwechsel nimmt.\n- Newton: f ist differenzierbar, f′(xₙ) ≠ 0, und der Startwert liegt nah genug an der Nullstelle. Eingeschlossen wird dabei nichts, Newton kann auch weglaufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, von a) bis e).** Nach meiner Einschätzung beherrschst du das Lernziel, und es ist als gemeistert gespeichert.\n\n- **Zuordnung und Genauigkeit:** Du hast alle drei Verfahren mit Rechnung zugeordnet und die nötigen Schritte korrekt bestimmt (3, 2 und garantiert 10).\n- **Aufwand:** Dein Vergleich in c) trifft den Kern. Weniger Schritte heißt nicht automatisch weniger Rechenarbeit, hier brauchen beide 4 Werte.\n- **Fehlermuster:** Halbieren gegenüber Quadrieren hast du sauber erkannt. Deine Vermutung stimmt auch: Halbiert Newton den Fehler nur, passt das zu einer doppelten Nullstelle mit $f'=0$.\n- **Voraussetzungen:** Du hast klar getrennt, dass Bisektion und Regula falsi die Nullstelle einschließen, Newton dagegen nicht.\n\nAls Nächstes schlage ich **„Konvergenz und Grenzen numerischer Verfahren reflektieren“** vor. Dort geht es darum, wie zuverlässig eine Näherung ist, wann man aufhören darf und was dabei schiefgehen kann.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+      "expectedStateVersion": 270,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70a21623-6c87-55ae-b534-ab45a3b9b1d2",
+      "savedMastery": 1,
+      "stateVersion": 271,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3bfc2747-03e2-57db-b13f-01f78835eefd"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 375,
+   "conversation": 56,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konvergenz und Grenzen numerischer Verfahren reflektieren\n\nBisher ging es darum, wie *schnell* die Verfahren sind. Jetzt geht es darum, wann du einem Ergebnis **trauen** kannst.\n\n**Beispiel:** Ein Programm sucht mit der Regula falsi die Nullstelle von $f(x)=x^3+x^2-10$ und startet mit $[0;10]$. Es hört auf, sobald sich zwei aufeinanderfolgende Näherungen um weniger als $0{,}1$ unterscheiden.\n\n| Schritt | Näherung |\n|---|---|\n| 1 | $\\approx 0{,}0909$ |\n| 2 | $\\approx 0{,}1809$ |\n\nDer Unterschied ist nur $0{,}09$, also stoppt das Programm und meldet etwa $0{,}18$.\n\n**Deine erste Idee:** Kannst du diesem Ergebnis trauen? Woran könnte man das prüfen, und welche Abbruchregel wäre besser?\n\nEine Vermutung genügt. Wenn du lieber erst eine Erklärung möchtest, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+      "expectedStateVersion": 271,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 272
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 272,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3773bd34-3631-5fd2-b9b7-dfa01adf5abd"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+      "expectedStateVersion": 272,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 376,
+   "conversation": 56,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, dem würde ich nicht trauen: f(0,18) ≈ −9,96 ist weit weg von 0 (die Nullstelle liegt ja bei etwa 1,87), kleine Schritte heißen also nur, dass das Verfahren langsam vorankommt. Besser wäre, erst aufzuhören, wenn auch ein Vorzeichenwechsel um die Näherung da ist, z. B. f(x − 0,1) und f(x + 0,1) haben verschiedene Vorzeichen; nur |f(x)| klein zu verlangen, ist schon besser, aber bei flachen Funktionen vielleicht auch nicht sicher.",
+   "coach": [
+    "Richtig, und gut begründet: Kleine Schritte heißen noch nicht, dass du nah dran bist. Deine **Vorzeichenprobe** ist der entscheidende Gedanke. Ist $f$ stetig und wechselt das Vorzeichen zwischen $x-0{,}1$ und $x+0{,}1$, dann liegt dort sicher eine Nullstelle, also höchstens $0{,}1$ von $x$ entfernt. Auch dein Vorbehalt stimmt: Bei flachem Graphen kann $|f(x)|$ klein sein, obwohl $x$ noch weit von der Nullstelle weg ist.\n\nJetzt prüfst du an einem neuen Beispiel, ob ein Verfahren überhaupt konvergiert und was das Ergebnis sonst noch unsicher machen kann.\n\n### Der Pegel im Speicherbecken\n\nDas Wasser in einem Speicherbecken steht nach $t$ Stunden $f(t)=t^3-9t^2+22t-12$ Zentimeter über einer Marke. Negative Werte bedeuten: Es steht darunter. Das Modell gilt für $0\\le t\\le6$. Gesucht sind Zeitpunkte, zu denen das Wasser genau an der Marke steht.\n\n**a)** Beginne das Newton-Verfahren mit $t_0=2$. Berechne $t_1$ und $t_2$. Beurteile, ob die Näherungen konvergieren.\n\n**b)** Jemand schließt aus a): „Zwischen $2$ und $4$ gibt es keine Nullstelle.“ Widerlege das. Nenne ein Verfahren, das hier sicher konvergiert, und finde damit eine Nullstelle.\n\n**c)** Ab $t_0=5{,}5$ liefert Newton ungefähr $5{,}2727$, dann $5{,}2369$, dann $5{,}2361$. Im Bericht steht: „$5{,}24$ ist auf zwei Nachkommastellen richtig, denn die letzten beiden Werte unterscheiden sich um weniger als $0{,}001$.“ Warum reicht diese Begründung nicht? Prüfe das Ergebnis mit einer sicheren Methode.\n\n**d)** Der Wasserstand ist nur auf $0{,}5\\,\\mathrm{cm}$ genau bekannt. Um wie viele Minuten ist der Zeitpunkt aus c) dadurch ungefähr unsicher?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 377,
+   "conversation": 56,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** f(t) = t³ − 9t² + 22t − 12, f′(t) = 3t² − 18t + 22\n\n- f(2) = 4 und f′(2) = −2, also t₁ = 2 − 4/(−2) = **4**\n- f(4) = −4 und f′(4) = −2, also t₂ = 4 − (−4)/(−2) = **2**\n\nNewton springt immer zwischen 2 und 4 hin und her. Die Näherungen **konvergieren nicht**.\n\n**b)** f ist stetig, f(2) = 4 > 0 und f(4) = −4 < 0. Also liegt dazwischen **mindestens eine Nullstelle**. Die Bisektion konvergiert hier sicher: Die erste Mitte ist t = 3, und f(3) = 27 − 81 + 66 − 12 = 0. Damit ist **t = 3 h** sogar exakt eine Nullstelle.\n\n**c)** Dass sich zwei Werte kaum noch unterscheiden, zeigt nur, dass die Schritte klein sind, nicht, dass man nah an der Nullstelle ist (wie beim Beispiel mit 0,18). Soll 5,24 auf zwei Nachkommastellen richtig sein, muss die Nullstelle zwischen 5,235 und 5,245 liegen:\n\n- f(5,235) ≈ −0,011 < 0\n- f(5,245) ≈ +0,090 > 0\n\nEs gibt einen Vorzeichenwechsel, und f ist stetig. Also **stimmt 5,24**, nur die Begründung im Bericht reichte nicht.\n\n**d)** Die Steigung an der Stelle ist f′(5,236) ≈ 10 cm pro Stunde. In der Nähe gilt Δf ≈ f′ · Δt, also Δt ≈ 0,5/10 = 0,05 h = 3 min. Der Zeitpunkt ist also um etwa **±3 Minuten** unsicher (ungefähr 5,19 h bis 5,29 h). Die zweite Nachkommastelle von 5,24 sagt demnach über den echten Wasserstand gar nicht so viel aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist gespeichert.\n\n- **Konvergenz:** Du hast den Zweierzyklus 2 → 4 → 2 erkannt. Ein schöner Fall dafür, dass Newton keine Garantie gibt.\n- **Sicheres Verfahren:** Du hast die Nullstelle mit dem Vorzeichenwechsel begründet, und die Bisektion trifft $t=3$ sogar exakt.\n- **Abbruchkriterium:** Deine Probe bei $5{,}235$ und $5{,}245$ sichert genau die zwei Nachkommastellen.\n- **Fehlerquelle:** Aus $0{,}5\\,\\mathrm{cm}$ Messfehler werden etwa $\\pm 3$ Minuten. Damit ist klar, dass die Rechengenauigkeit allein wenig über die Wirklichkeit sagt.\n\nVon den Lernkarten dieser Einheit ist gerade **1 Karte fällig**. Danach käme als nächster Schritt die Aufgabe **„Der Fallschirmsprung“**. Das ist eine Prüfung zu den Näherungsverfahren, die du allein bearbeitest.\n\nMöchtest du zuerst die fällige Karte wiederholen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+      "expectedStateVersion": 272,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3bfc2747-03e2-57db-b13f-01f78835eefd",
+      "savedMastery": 1,
+      "stateVersion": 273,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "06e08edf-70f1-5518-bfec-db3c2bcc1e56"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 378,
+   "conversation": 56,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Fallschirmsprung\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **auf einmal** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teillösungen.\n\n---\n\nEine Fallschirmspringerin verlässt ein Flugzeug. Ein Modell gibt an, wie weit sie nach $t$ Sekunden gefallen wäre, wenn der Schirm bis dahin geschlossen bliebe. Es sind $s(t)=50t-250+250e^{-0{,}2t}$ Meter. Dabei gilt $t\\ge0$. Der Schirm soll sich öffnen, wenn sie genau $300\\,\\mathrm m$ gefallen ist. Dieser Zeitpunkt heißt $t^*$. Ein Gerät berechnet ihn vor dem Sprung näherungsweise.\n\nRunde Zwischenergebnisse nicht gröber als auf vier Nachkommastellen.\n\n### A\nStelle die Funktion $f$ auf, die angibt, um wie viele Meter die gefallene Strecke nach $t$ Sekunden über der geforderten Strecke liegt. Liegt sie darunter, ist der Wert negativ. Verwende $f$ in allen Teilen. Berechne mit dem Newton-Verfahren ab $t_0=5$ die Näherungen $t_1$ und $t_2$ für $t^*$. Die Tangente des ersten Schritts beschreibt eine gedachte Bewegung der Springerin ab dem Zeitpunkt $t=5$. Ändert sich dabei ihre Geschwindigkeit, oder bleibt sie gleich? Gib diese Geschwindigkeit als Zahl an oder erkläre, welcher Geschwindigkeit aus dem Modell sie entspricht.\n\n### B\nBegründe, warum das Newton-Verfahren nicht mit $t_0=0$ beginnen kann. Mit $t_0=0{,}1$ liefert der erste Schritt $t_1\\approx303$. Eine Technikerin bricht hier ab. Sie urteilt: „Die Näherungen laufen von der Nullstelle weg. Weitere Schritte helfen nicht.“ Berechne den nächsten Schritt und beurteile ihre Aussage. Erkläre mit dem Verlauf des Graphen für große $t$, warum dieser Schritt so ausfällt.\n\n### C\nEin älteres Gerät benutzt die Regula falsi mit dem Startintervall $[5;15]$. Berechne die ersten zwei Nullstellen der Sekanten. Eine solche Nullstelle ist eine Zeit in Sekunden und heißt hier $t_S$. Begründe nach jeder das neue Intervall. Das Gerät soll aufhören, sobald das Intervall schmaler als $0{,}1$ Sekunden ist. Untersuche, ob es mit dieser Regel jemals aufhört, und begründe deine Antwort für alle weiteren Schritte. Eine Näherung für $t^*$ allein zählt dabei nicht als Beleg. Gib eine Abbruchregel für dieses Gerät an, die einen Fehler von höchstens $0{,}05$ Sekunden sichert, und begründe sie. Welche Funktionswerte muss das Gerät für deine Regel nach jeder neuen Näherung $t_S$ zusätzlich zu $f(t_S)$ berechnen?\n\n### D1\nDer Hersteller eines neuen Geräts wirbt: „Tangenten sind schneller als Sekanten. Deshalb muss unser Gerät mit dem Newton-Verfahren hier die wenigsten Werte berechnen.“ Prüfe das im Rückblick. Vergleiche Newton ab $t_0=5$, die Regula falsi ab $[5;15]$ und die Bisektion ab $[5;15]$. Verlangt ist eine Genauigkeit von $0{,}05$ Sekunden. Bei Newton und bei der Regula falsi zählst du bis zur ersten Näherung, die tatsächlich höchstens so weit von $t^*$ abweicht. Den Vergleichswert für $t^*$ bestimmst du selbst. Bei der Bisektion ist die Mitte des Intervalls die Näherung. Hier zählst du bis zur ersten Mitte, für die schon die Intervallbreite die Genauigkeit garantiert. Belege für jedes Verfahren, wie viele Schritte nötig sind. Zähle dann alle Werte von $f$ und von $f'$, auch die an den Rändern. Die letzte Näherung wird nicht mehr eingesetzt. Prüfungen für das Abbrechen zählen nicht mit. Beurteile damit die Werbung.\n\n### D2\nEine zweite Version des Geräts kennt den Term von $s$ nicht. Zu jeder Zeit, die sie eingibt, erhält sie nur die gefallene Strecke in Metern. Welche der drei Verfahren kann sie auf dem Intervall $[5;15]$ ohne weitere Angaben ausführen? Begründe deine Auswahl mit den Voraussetzungen der Verfahren.\n\n### D3\nBeantworte zum Schluss noch diese Frage: In Wirklichkeit weicht die gefallene Strecke etwas vom Modell ab. Wie viele Meter darf die Abweichung nahe $t^*$ ungefähr höchstens betragen, damit sie den richtigen Zeitpunkt um höchstens $0{,}05$ Sekunden verschiebt? Zeige deinen Rechenweg.\n\n---\n\nDu kannst alles als Text abgeben. Schreib zu jeder Rechnung die verwendeten Werte auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+      "expectedStateVersion": 273,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 274
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 274,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3773bd34-3631-5fd2-b9b7-dfa01adf5abd"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 379,
+   "conversation": 56,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Funktion für alle Teile:** f(t) = s(t) − 300 = 50t − 550 + 250e^(−0,2t), also f′(t) = 50 − 50e^(−0,2t)\n\n**A**\n- f(5) = −208,0301 und f′(5) = 31,6060, also t₁ = 5 + 208,0301/31,6060 = **11,5820**\n- f(11,5820) = 53,7559 und f′(11,5820) = 45,0686, also t₂ = 11,5820 − 53,7559/45,0686 = **10,3892**\n\nDie Tangente ist eine Gerade, die Geschwindigkeit der gedachten Bewegung **bleibt also gleich**. Sie ist f′(5) ≈ **31,61 m/s**, also die Geschwindigkeit, die die Springerin im Modell bei t = 5 s hat.\n\n**B**\nf′(0) = 50 − 50 = 0. Die Tangente ist waagerecht und hat keine Nullstelle (man müsste durch 0 teilen).\n\nMit t₀ = 0,1: f(0,1) = −299,9503 und f′(0,1) = 0,9901, also t₁ ≈ 303,0598.\nNächster Schritt: f(t₁) = 14602,99 und f′(t₁) ≈ 50, also t₂ = 303,0598 − 292,0598 = **11,0000**.\n\nDie Aussage ist **falsch**: Schon der nächste Schritt landet nah an der Nullstelle. Für große t geht 250e^(−0,2t) gegen 0, der Graph schmiegt sich also an die Gerade y = 50t − 550 an. Die Tangente bei t ≈ 303 ist praktisch diese Gerade, und deren Nullstelle ist 11.\n\n**C**\nStart: f(5) = −208,0301 < 0 und f(15) = 212,4468 > 0\n\n1. t_S = 5 + 208,0301 · 10/420,4769 = **9,9475**. f(t_S) = −18,4348 < 0, der Vorzeichenwechsel liegt also in **[9,9475; 15]**.\n2. t_S = 9,9475 + 18,4348 · 5,0525/230,8816 = **10,3509**. f(t_S) = −0,9142 < 0, neues Intervall **[10,3509; 15]**.\n\n**Hört das Gerät auf? Nein, nie.**\nf″(t) = 10e^(−0,2t) > 0, der Graph ist also überall linksgekrümmt. Deshalb liegt jede Sekante zwischen zwei Punkten des Graphen dazwischen oberhalb des Graphen. An der Sekantennullstelle ist also f(t_S) < 0. Das gilt in jedem Schritt: Immer wird nur der linke Rand ersetzt, und 15 bleibt für immer der rechte Rand. Alle linken Ränder liegen links von t*. Wegen f(11) = 250e^(−2,2) > 0 ist t* < 11. Die Breite bleibt also immer größer als 15 − 11 = 4 > 0,1.\n\n**Bessere Abbruchregel:** Nach jedem t_S zusätzlich **f(t_S + 0,05)** berechnen und aufhören, sobald dieser Wert ≥ 0 ist.\nBegründung: f(t_S) < 0 (siehe oben) und f(t_S + 0,05) ≥ 0, f ist stetig. Also liegt t* in ]t_S; t_S + 0,05], und der Fehler ist höchstens 0,05 s. Mehr als diesen einen Wert braucht es nicht. Die Regel greift auch irgendwann, weil die t_S sich t* nähern.\n\n**D1**\nVergleichswert: Ein weiterer Newton-Schritt ab t₂ (f = 0,7609, f′ = 43,7400) gibt t* ≈ 10,3718. Kontrolle: f(10,371) ≈ −0,04 und f(10,373) ≈ +0,05.\n\n| Verfahren | Beleg | Schritte | berechnete Werte | Anzahl |\n|---|---|---|---|---|\n| Newton | Fehler 1,2102, dann 0,0174 | 2 | f(5), f′(5), f(t₁), f′(t₁) | **4** |\n| Regula falsi | Fehler 0,4243, dann 0,0209 | 2 | f(5), f(15), f(erstes t_S) | **3** |\n| Bisektion | n-te Mitte hat höchstens den Fehler 10/2ⁿ; n = 7: 0,078, n = 8: 0,039 | 8 | f(5), f(15), f an den Mitten 1 bis 7 | **9** |\n\nDie Werbung ist **falsch**: Die Regula falsi braucht hier mit 3 Werten weniger als Newton mit 4. Schneller nach Schritten heißt nicht weniger Werte.\n\n**D2**\nDas Gerät kann aus s(t) den Wert f(t) = s(t) − 300 bilden, aber keine Ableitung.\n- **Bisektion: ja.** Sie braucht nur Funktionswerte, Stetigkeit (die gefallene Strecke macht keine Sprünge) und einen Vorzeichenwechsel. Den kann das Gerät prüfen: f(5) < 0 < f(15).\n- **Regula falsi: ja**, mit denselben Voraussetzungen.\n- **Newton: nein**, denn man braucht f′, und ohne Term ist die Ableitung nicht bekannt.\n\n**D3**\nIn der Nähe von t* gilt Δs ≈ s′(t*) · Δt.\ns′(10,3718) = 50 − 50e^(−2,0744) ≈ 43,72 m/s\nΔs ≈ 43,72 · 0,05 ≈ **2,19 m**\n\nDie Strecke darf also um höchstens etwa 2,2 m abweichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung „Der Fallschirmsprung“ ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Newton | 3/3 | Funktion richtig aufgestellt, $t_1\\approx11{,}58$ und $t_2\\approx10{,}39$. Die gleichbleibende Geschwindigkeit von etwa $31{,}6\\,\\mathrm{m/s}$ hast du richtig gedeutet. |\n| **B** Startwerte | 3/3 | $t_0=0$ mit $f'(0)=0$ ausgeschlossen. Mit $t_2\\approx11$ hast du die Technikerin widerlegt und den Sprung über die Näherungsgerade $50t-550$ erklärt. |\n| **C** Regula falsi | 3/3 | Beide Intervalle begründet. Mit der Linkskrümmung und $f(11)>0$ hast du für alle Schritte gezeigt, dass die Breite über 4 s bleibt. Deine Abbruchregel mit nur einem Zusatzwert ist sicher und sparsam. |\n| **D** Vergleich | 3/3 | 4, 3 und 9 Werte, damit ist die Werbung widerlegt. Richtig ausgewählt, welche Verfahren ohne Ableitung laufen, und etwa $2{,}2\\,\\mathrm m$ als erlaubte Abweichung bestimmt. |\n\n**Eine Anmerkung zur Musterlösung:** Bei der Bisektion ist schon die 7. Mitte ($10{,}390625$) tatsächlich genau genug. Garantiert die Intervallbreite das aber erst bei der 8. Mitte, und so war es in D1 verlangt. Am Vergleich ändert sich dadurch nichts.\n\nVon den Lernkarten der Einheit ist **1 Karte fällig**. Danach wäre als nächstes Thema **„Grundidee von Taylorpolynomen erläutern“** dran.\n\nSollen wir so weitermachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+      "expectedStateVersion": 274,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06e08edf-70f1-5518-bfec-db3c2bcc1e56",
+      "savedMastery": 1,
+      "stateVersion": 275,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3773bd34-3631-5fd2-b9b7-dfa01adf5abd"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 31.5
+   }
+  },
+  {
+   "index": 380,
+   "conversation": 56,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grundidee von Taylorpolynomen erläutern (LK)\n\nBisher hast du Nullstellen mit Tangenten angenähert. Jetzt näherst du **ganze Funktionen** an, und zwar durch Polynome.\n\n**Die Ausgangsfrage:** Wie groß ist $\\sqrt{1{,}2}$, wenn du nur addieren und multiplizieren darfst?\n\nGesucht ist also $f(x)=\\sqrt{1+x}$ bei $x=0{,}2$. Direkt nebenan, bei $x=0$, kennt man alles Nötige:\n\n$$f(0)=1,\\qquad f'(0)=\\tfrac12,\\qquad f''(0)=-\\tfrac14$$\n\n**Deine erste Idee:** Welche Eigenschaften sollte ein Polynom $p(x)=a_0+a_1x+a_2x^2$ bei $0$ haben, damit es sich dort „wie $f$ verhält“? Und wie müsstest du dann $a_0$, $a_1$ und $a_2$ wählen?\n\nProbier es ruhig auf Verdacht. Oder sag „erklär es mir“, dann gehe ich es mit dir am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3773bd34-3631-5fd2-b9b7-dfa01adf5abd",
+      "expectedStateVersion": 275,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 276
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 276,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3773bd34-3631-5fd2-b9b7-dfa01adf5abd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6fcd6a1a-88d3-59d2-9bf7-ee32babb773e"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3773bd34-3631-5fd2-b9b7-dfa01adf5abd",
+      "expectedStateVersion": 276,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3773bd34-3631-5fd2-b9b7-dfa01adf5abd",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.2
+   }
+  }
+ ]
+}

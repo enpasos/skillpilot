@@ -1,0 +1,1312 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e780fa6f-e8a2-55d6-b9c4-51e398f3ba6d",
+ "label": "the-highest-common-factor-as-a-linear-combination",
+ "title": "Der größte gemeinsame Teiler als Linearkombination",
+ "taskId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+ "contentSha256": "sha256:dc6bebccc7db3f4cd26d01b5574410ff481edb2ca259603ff00795f2e5dd027d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendBuild": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9dd8d7b4e45f7ac343b1d032331202e0b45fe9574841f3bf104328e60c217745"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-50866003",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 41,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-50866003/manual/walk-manual-transcript-41.json",
+   "finalSha256": "sha256:23946c39707bcb596c3e572f4fa078691884c5897f61a4b7ccc8768024ac208c",
+   "sha256": "sha256:8e1a1a541ac895da116329b2a6c77d8b0af5092f801b667099d05c870533a37c",
+   "bytes": 140747,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 12,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+     "completed": true,
+     "turn": 19,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+     "completed": true,
+     "turn": 25,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+     "completed": true,
+     "turn": 28,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 22,
+   "conversation": 3,
+   "stoppedAtGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 23,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e8f4a64c60c1b9cb6d95b5fc6cc77cb119d2a6a9821bf6d508772ef0e14fb573",
+    "rubricRevision": "sha256:85597d6c8560361615f0300c8546a01f20fb2c8470557e5ec2ccfd25aa075298",
+    "fingerprint": "sha256:be5205b4b74c6dc625eb4ef894b64d46c26fc61b23cc88b09d6e8a1bdad414f7",
+    "passedAt": "2026-12-27T08:43:05.685587Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 29,
+   "taskCoverage": 0.984,
+   "handedInTurn": 30,
+   "evaluatedInTurn": 30,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 30,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 30,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e8f4a64c60c1b9cb6d95b5fc6cc77cb119d2a6a9821bf6d508772ef0e14fb573",
+    "rubricRevision": "sha256:85597d6c8560361615f0300c8546a01f20fb2c8470557e5ec2ccfd25aa075298",
+    "fingerprint": "sha256:be5205b4b74c6dc625eb4ef894b64d46c26fc61b23cc88b09d6e8a1bdad414f7",
+    "passedAt": "2026-12-27T08:43:05.685587Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+   "toTitle": "Modulare Arithmetik nutzen (LK)",
+   "to": {
+    "block": "arithmetic-with-residue-classes",
+    "unitId": "97a06243-19eb-531f-93fa-d42968f06dce"
+   },
+   "turn": 31,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 27,
+   "goalId": "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 29,
+   "goalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T08:39:23.901Z",
+   "endedAt": "2026-12-27T08:40:36.529Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T08:40:37.517Z",
+   "endedAt": "2026-12-27T08:43:26.499Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c1f08d89-d65a-5041-8ff3-37538f771b8c": "Euklidischen Algorithmus anwenden (LK)",
+  "c371b3f0-dd0e-5263-b616-de6c362f70db": "Erweiterten euklidischen Algorithmus anwenden (LK)",
+  "16767f5e-5f21-5adb-8365-01b0d64c28f4": "Euklidische Algorithmen digital nachvollziehen (LK)",
+  "8c3163b2-a62f-5ec6-abef-1f1d8779aee2": "Die Drehbühne",
+  "d8cbf2bd-2512-5661-b431-4aea7e688912": "Modulare Arithmetik nutzen (LK)",
+  "5f002398-7091-5bdd-a6cf-dd5deed64d9c": "Lernkarten - Beweise und Zahlentheorie"
+ },
+ "cost": {
+  "coachUsd": 0.8402,
+  "learnerUsd": 0.153,
+  "totalUsd": 0.9932
+ },
+ "startedAt": "2026-12-27T08:39:23.901Z",
+ "finishedAt": "2026-12-27T08:43:26.499Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Euklidischen Algorithmus anwenden (LK)\n\nEr ist ein Verfahren, um den **größten gemeinsamen Teiler (ggT)** zweier Zahlen ohne Primfaktorzerlegung zu finden. Du teilst mit Rest (a = q · b + r mit 0 ≤ r < b), dann den alten Divisor durch den Rest, und so weiter, bis der Rest 0 ist. Der letzte Divisor ist der ggT. Er bildet den Einstieg in die Einheit „Der größte gemeinsame Teiler als Linearkombination“.\n\nProbier es direkt aus. Wenn du erst eine Erklärung mit Beispiel möchtest, sag Bescheid.\n\n### Perlen in gleichen Päckchen\n\nEine Werkstatt hat 1001 rote und 357 blaue Perlen. Daraus sollen Päckchen werden, die alle den gleichen Inhalt haben. Keine Perle darf übrig bleiben.\n\n**a)** Wie viele Päckchen sind höchstens möglich? Rechne mit dem euklidischen Algorithmus. Gib auch an, wie viele rote und blaue Perlen dann in einem Päckchen sind.\n\n**b)** Die erste Division in a) hat den Rest 287. Begründe: Jeder gemeinsame Teiler von 1001 und 357 teilt auch 287. Begründe ebenso: Jeder gemeinsame Teiler von 357 und 287 teilt auch 1001.\n\n**c)** Ben sucht den ggT von 180 und 48. Er beginnt mit 180 = 2 · 48 + 84. Welche Regel der Division mit Rest verletzt er? Haben 48 und 84 trotzdem denselben ggT wie 180 und 48? Wozu braucht man die Regel?\n\n**d)** Von einer anderen Rechnung kennst du nur die letzte Zeile 60 = 4 · 15 + 0. In der Zeile davor war der Quotient 2. Wie lautete diese Zeile? Welchen ggT haben die beiden Zahlen, mit denen sie begann?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Euklidischen Algorithmus anwenden (LK)\n\nAm Ende kannst du den größten gemeinsamen Teiler (ggT) zweier Zahlen berechnen und erklären, warum das Verfahren funktioniert. Wir starten mit einer konkreten Frage:\n\n> Ein Boden ist **221 cm lang und 91 cm breit**. Du willst ihn mit gleich großen quadratischen Fliesen belegen, ohne eine zu zerschneiden. Die Seitenlänge soll eine ganze Zahl von Zentimetern sein. **Wie groß dürfen die Fliesen höchstens sein?**\n\nWie würdest du vorgehen? Eine erste Idee reicht, auch eine unfertige. Wenn dir das Verfahren neu ist, sag einfach „Erklär es mir“, dann zeige ich es dir an einem Beispiel.\n\nFalls du schon früher an diesem Ziel gearbeitet hast, schreib mir auch kurz, was du dabei bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde den ggT von 221 und 91 suchen, weil die Seitenlänge beide Maße ohne Rest teilen muss, zum Beispiel indem ich erst 91 × 91-Quadrate abschneide (221 = 2 · 91 + 39) und mit dem Rest so weitermache. Gelöst habe ich zu diesem Ziel noch nichts, soweit ich weiß.",
+   "coach": [
+    "Das ist genau der richtige Ansatz. Du hast begründet, **warum** der ggT gesucht ist: Die Seitenlänge muss beide Maße teilen. Und dein erster Schritt 221 = 2 · 91 + 39 stimmt: Nach zwei großen Quadraten bleibt ein Streifen von 91 cm × 39 cm.\n\nFühre das jetzt selbst zu Ende:\n\n1. **Rechne weiter**, bis das Verfahren aufhört. Wie groß dürfen die Fliesen höchstens sein?\n2. **Woran erkennst du**, dass du fertig bist, und welche Zahl aus deiner Rechnung ist der ggT?\n3. **Warum darfst du mit dem Streifen weitermachen?** Begründe, warum 91 und 39 genau dieselben gemeinsamen Teiler haben wie 221 und 91. Denk dabei an beide Richtungen.\n\nBei Frage 3 reicht auch erst einmal eine Idee in eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weiterrechnen:**\n- 221 = 2 · 91 + 39\n- 91 = 2 · 39 + 13\n- 39 = 3 · 13 + 0\n\nDie Fliesen dürfen also höchstens **13 cm × 13 cm** groß sein.\nProbe: 221 = 17 · 13 und 91 = 7 · 13. Da 17 und 7 keinen gemeinsamen Teiler außer 1 haben, geht es nicht größer.\n\n**2. Wann bin ich fertig?** Wenn der Rest 0 ist. Der ggT ist dann der letzte Rest, der nicht 0 war, hier 13 (also der Teiler in der letzten Zeile).\n\n**3. Warum darf ich mit dem Streifen weitermachen?** Es ist 39 = 221 − 2 · 91.\n- **Richtung 1:** Wenn t die Zahlen 221 und 91 teilt, dann ist 221 = a · t und 91 = b · t. Daraus folgt 39 = (a − 2b) · t, also teilt t auch 39.\n- **Richtung 2:** Wenn t die Zahlen 91 und 39 teilt, dann ist 91 = b · t und 39 = c · t. Daraus folgt 221 = 2 · 91 + 39 = (2b + c) · t, also teilt t auch 221.\n\nBeide Paare haben deshalb genau dieselben gemeinsamen Teiler und damit auch denselben größten. Das gilt in jedem Schritt, und am Ende ist ggT(13, 0) = 13.",
+   "coach": [
+    "Alle drei Antworten stimmen. Stark ist, dass du beide Richtungen sauber begründet hast, denn erst damit ist klar, dass sich der ggT beim Schritt nicht ändert. Auch deine Probe mit 17 und 7 ist ein guter Kontrollweg.\n\nEs fehlen noch ein paar Sonderfälle und die Frage, ob das Verfahren immer endet:\n\n**a)** Bestimme mit dem euklidischen Algorithmus den ggT von **64 und 175**. Schreib die Zahlen in der ersten Zeile **genau in dieser Reihenfolge** hin (64 = …). Was passiert dort, und was sagt dein Ergebnis über die beiden Zahlen aus?\n\n**b)** Bestimme den ggT von **312 und 104**. Was ist hier besonders, und wie liest du den ggT ab, obwohl es vorher keinen Rest ungleich 0 gab?\n\n**c)** Begründe, warum das Verfahren für **jedes** Paar natürlicher Zahlen nach endlich vielen Schritten aufhören muss."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) ggT(64, 175)**\n- 64 = 0 · 175 + 64\n- 175 = 2 · 64 + 47\n- 64 = 1 · 47 + 17\n- 47 = 2 · 17 + 13\n- 17 = 1 · 13 + 4\n- 13 = 3 · 4 + 1\n- 4 = 4 · 1 + 0\n\nIn der ersten Zeile passt 175 nullmal in 64, der Rest ist 64 selbst. Dadurch tauschen die beiden Zahlen einfach die Plätze, die Reihenfolge am Anfang ist also egal.\n\nDer ggT ist 1, die Zahlen sind also **teilerfremd**. Probe: 64 = 2⁶ und 175 = 5² · 7 haben keinen gemeinsamen Primfaktor.\n\n**b) ggT(312, 104)**\n- 312 = 3 · 104 + 0\n\nHier ist der Rest sofort 0, weil 104 ein Teiler von 312 ist. Der ggT ist dann der Divisor in dieser Zeile, also **104**. Das passt auch, weil 104 sich selbst und 312 teilt und kein Teiler von 104 größer als 104 sein kann. Man kann es auch als ggT(104, 0) = 104 lesen.\n\n**c) Warum hört das Verfahren immer auf?**\nBei jeder Division mit Rest a = q · b + r gilt 0 ≤ r < b. Im nächsten Schritt ist r der neue Divisor, also ist der neue Rest wieder kleiner als r. Die Reste sind damit ganze Zahlen, die nie negativ werden und in jedem Schritt um mindestens 1 kleiner werden: b > r₁ > r₂ > … ≥ 0. Das geht höchstens b-mal, dann muss der Rest 0 sein.",
+   "coach": [
+    "Alles richtig. Ich bewerte das Lernziel als erreicht, und es ist **gespeichert**: Du beherrschst den euklidischen Algorithmus.\n\n- **a)** Du hast sauber gerechnet und erkannt, dass die erste Zeile nur die Zahlen tauscht. Der ggT ist 1, die Zahlen sind teilerfremd.\n- **b)** Ist der erste Rest 0, dann ist der Divisor selbst der ggT, hier 104.\n- **c)** Dein Argument trägt: Die Reste sind nichtnegative ganze Zahlen und werden in jedem Schritt echt kleiner. Deshalb muss nach endlich vielen Schritten der Rest 0 kommen.\n\nIn dieser Einheit ist außerdem **1 Karteikarte fällig**. Danach wäre als nächstes Thema der **erweiterte euklidische Algorithmus** dran. Damit stellst du den ggT als Kombination der beiden Ausgangszahlen dar.\n\nIst es für dich in Ordnung, mit der Karteikarte weiterzumachen, oder möchtest du noch bei Fragen zum Algorithmus bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c371b3f0-dd0e-5263-b616-de6c362f70db"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte ist zum Üben bereit. Bearbeite sie im Kartenfenster von SkillPilot; dort bewertest du dich auch selbst.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es mit dem erweiterten euklidischen Algorithmus los. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "e780fa6f-e8a2-55d6-b9c4-51e398f3ba6d",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erweiterten euklidischen Algorithmus anwenden (LK)\n\nDu knüpfst direkt an deinen Boden an. Stell dir vor, du hast viele Stäbe von **221 cm** und **91 cm** Länge und darfst sie vorwärts und rückwärts aneinanderlegen. **Kannst du damit genau 13 cm abmessen?**\n\nGesucht sind also ganze Zahlen s und t mit\n\n**13 = s · 221 + t · 91**\n\nDeine Rechnung von vorhin hilft dir:\n\n- 221 = 2 · 91 + 39\n- 91 = 2 · 39 + 13\n\nHast du eine Idee, wie du daraus s und t bekommst? Probier es gern aus, auch wenn du nicht weit kommst. Oder sag „Erklär es mir“, dann zeige ich dir das Verfahren an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c371b3f0-dd0e-5263-b616-de6c362f70db"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Der euklidische Algorithmus ist als beherrscht gespeichert. Der erweiterte euklidische Algorithmus ist begonnen, aber noch offen.\n\nWenn du weitermachen willst und deine Lernsitzung abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ eine neue. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erweiterten euklidischen Algorithmus anwenden (LK)\n\nDen ggT kannst du schon mit dem euklidischen Algorithmus bestimmen. Jetzt geht es darum, ihn aus den beiden Ausgangszahlen **zusammenzusetzen**. Die Frage dazu: Du hast viele Stäbe von 252 cm und 105 cm und darfst sie vorwärts und rückwärts anlegen. Kannst du damit genau 21 cm abmessen?\n\n**Ja.** Gesucht sind ganze Zahlen $s$ und $t$ mit $s\\cdot252+t\\cdot105=21$.\n\n1. **Teilen und jeweils nach dem Rest auflösen:**\n   $42=252-2\\cdot105$ und $21=105-2\\cdot42$\n2. **Rückwärts einsetzen**, also die $42$ durch die Klammer ersetzen:\n   $21=105-2\\cdot(252-2\\cdot105)=5\\cdot105-2\\cdot252$\n\nAlso gehen 5 kurze Stäbe vorwärts und 2 lange zurück. Probe: $525-504=21$.\n\n**Jetzt bist du dran: Wiegen mit zwei Sorten Gewichten**\n\nZu einer Balkenwaage gehören sehr viele Gewichtsstücke. Die eine Sorte wiegt $222\\,\\mathrm g$, die andere $66\\,\\mathrm g$. Du darfst Gewichtsstücke auf beide Schalen legen.\n\na) Bestimme den ggT von $222$ und $66$. Stelle ihn als Linearkombination $s\\cdot222+t\\cdot66$ mit ganzen Zahlen $s$ und $t$ dar.\n\nb) Beschreibe, wie du mit der Waage genau $6\\,\\mathrm g$ Mehl abwiegst.\n\nc) Finde zwei verschiedene Möglichkeiten, $30\\,\\mathrm g$ Mehl abzuwiegen. Begründe außerdem, dass $20\\,\\mathrm g$ nicht möglich sind.\n\nd) Tim setzt rückwärts ein und schreibt: „$6=24-18$ und $18=66-2\\cdot24$, also $6=24-66-2\\cdot24=-24-66$.“ Finde seinen Fehler und verbessere die Zeile.\n\nDu kannst auch erst einmal nur a) schicken, am besten mit deinem Rechenweg. Wenn du vorher noch eine Erklärung möchtest, etwa dazu, warum das Rückwärtseinsetzen immer klappt, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier ist meine Lösung zu allen vier Teilen.\n\n**a)** Euklidischer Algorithmus:\n- 222 = 3·66 + 24\n- 66 = 2·24 + 18\n- 24 = 1·18 + 6\n- 18 = 3·6 + 0\n\nAlso ist ggT(222, 66) = 6.\n\nRückwärts einsetzen:\n- 6 = 24 − 18\n- 6 = 24 − (66 − 2·24) = 3·24 − 66\n- 6 = 3·(222 − 3·66) − 66 = **3·222 − 10·66**\n\nProbe: 666 − 660 = 6 ✓\n\n**b)** Ich lege 3 Gewichte zu 222 g (666 g) auf die linke Schale und 10 Gewichte zu 66 g (660 g) auf die rechte. Dann fülle ich rechts Mehl dazu, bis die Waage im Gleichgewicht ist. Das sind genau 6 g.\n\n**c)** Weil 30 = 5·6 ist, nehme ich alles aus a) mal 5: 30 = 15·222 − 50·66.\n1. Möglichkeit: 15 große Gewichte links, 50 kleine rechts beim Mehl (3330 − 3300 = 30 ✓).\n\nFür die zweite nutze ich, dass 222 = 37·6 und 66 = 11·6 ist. Also wiegen 11 große genauso viel wie 37 kleine (beides 2442 g). Die kann ich auf beiden Seiten wegnehmen: 15 − 11 = 4 und 50 − 37 = 13.\n\n2. Möglichkeit: 4 große links, 13 kleine rechts beim Mehl (888 − 858 = 30 ✓).\n\n20 g gehen nicht: 222 und 66 sind beide durch 6 teilbar, also auch jede Kombination s·222 + t·66, egal auf welchen Schalen die Gewichte liegen. 20 ist aber nicht durch 6 teilbar (20 = 3·6 + 2).\n\n**d)** Tim hat beim Einsetzen die Klammer vergessen. Das Minus muss vor dem ganzen Ausdruck für 18 stehen, also auch vor dem −2·24:\n\n6 = 24 − (66 − 2·24) = 24 − 66 + 2·24 = **3·24 − 66**\n\nProbe: 72 − 66 = 6 ✓ (Bei Tim käme −90 raus.)",
+   "coach": [
+    "**Diese Aufgabe ist gelöst, alle vier Teile stimmen.**\n\n- **a)** Der euklidische Algorithmus und das Rückwärtseinsetzen sind sauber, und $3\\cdot222-10\\cdot66=6$ passt.\n- **b)** Du hast die Vorzeichen richtig auf die Waagschalen übertragen.\n- **c)** Beide Möglichkeiten stimmen. Stark ist, wie du die zweite erhältst, indem du gleich schwere Pakete ($11\\cdot222=37\\cdot66$) von beiden Schalen nimmst. Auch deine Begründung für $20\\,\\mathrm g$ ist vollständig.\n- **d)** Du hast die fehlende Klammer erkannt und richtig korrigiert.\n\nFür das ganze Lernziel fehlt noch ein Punkt. Es geht um **ganze** Zahlen, also auch um negative Zahlen und die Null.\n\n**Kurze Zusatzaufgabe:** Gib jeweils den ggT an und dazu ganze Zahlen $s$ und $t$, die ihn als Linearkombination darstellen. Begründe kurz die Vorzeichen.\n\n1. $-222$ und $66$\n2. $-222$ und $-66$\n3. $0$ und $-66$\n\nDein Ergebnis aus a) darfst du dabei verwenden."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. −222 und 66:** ggT = 6\n\nDie Teiler ändern sich durch ein Vorzeichen nicht, und der ggT ist positiv. Aus a) weiß ich: 6 = 3·222 − 10·66. Weil 3·222 = (−3)·(−222) ist, muss nur das Vorzeichen von s wechseln:\n\n6 = **(−3)**·(−222) + **(−10)**·66\n\nProbe: 666 − 660 = 6 ✓\n\n**2. −222 und −66:** ggT = 6\n\nJetzt sind beide Zahlen negativ, also drehe ich beide Koeffizienten aus a) um:\n\n6 = **(−3)**·(−222) + **10**·(−66)\n\nProbe: 666 − 660 = 6 ✓\n\n**3. 0 und −66:** ggT = 66\n\nJede Zahl teilt die 0, weil 0 = 0·d ist. Die gemeinsamen Teiler sind also genau die Teiler von −66, und der größte davon ist 66.\n\n66 = **0**·0 + **(−1)**·(−66)\n\nt muss −1 sein, damit aus −66 die positive 66 wird. s ist egal, weil s·0 immer 0 ist. Ich könnte also auch s = 5 nehmen.\n\nProbe: 0 + 66 = 66 ✓",
+   "coach": [
+    "**Alles richtig. Nach meiner Einschätzung ist das Lernziel „Erweiterten euklidischen Algorithmus anwenden“ gemeistert, und es ist gespeichert.**\n\n- **Negative Zahlen:** Du hast die Vorzeichen in beiden Fällen richtig angepasst und begründet, warum der ggT dabei 6 bleibt.\n- **Die Null:** $\\text{ggT}(0,-66)=66$ mit $t=-1$ stimmt. Du hast auch erkannt, dass $s$ hier beliebig sein kann.\n\nZusammen mit deiner Waagen-Aufgabe hast du Rechenweg, Deutung der Vorzeichen und Sonderfälle selbstständig gezeigt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das Thema „Euklidische Algorithmen digital nachvollziehen“.\n\nIst es okay, mit der Lernkarte weiterzumachen, oder möchtest du noch bei Fragen zum aktuellen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c371b3f0-dd0e-5263-b616-de6c362f70db",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "16767f5e-5f21-5adb-8365-01b0d64c28f4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkartenübung für diese Einheit ist gestartet, eine Karte ist fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nSchreib mir danach einfach „weiter“, dann geht es mit „Euklidische Algorithmen digital nachvollziehen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "e780fa6f-e8a2-55d6-b9c4-51e398f3ba6d",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Euklidische Algorithmen digital nachvollziehen (LK)\n\nDie Frage ist jetzt: Rechnet ein Programm oder eine Tabelle wirklich dasselbe wie du auf dem Papier? Im Programm sieht das für 252 und 105 so aus:\n\n```\na = 252\nb = 105\nwhile b != 0:        # wiederholen, solange b nicht 0 ist\n    r = a mod b      # Rest der Division a : b\n    a = b            # Divisor rückt nach\n    b = r            # Rest rückt nach\nreturn a             # ggT ausgeben\n```\n\nDas `=` ist dabei ein Befehl („rechne rechts aus und speichere links“), deshalb zählt die Reihenfolge. Eine Tabellenkalkulation kann außerdem in jeder Zeile $s$ und $t$ mitführen, sodass du nicht rückwärts einsetzen musst. `B3` bedeutet Spalte B, Zeile 3, und `GANZZAHL` rundet ab.\n\n**Deine Aufgabe: Linas Rechenblatt**\n\nLina hat für $312$ und $132$ ein Rechenblatt gebaut. In jeder Zeile soll $r=s\\cdot312+t\\cdot132$ gelten.\n\n| Zeile | A: $r$ | B: $q$ | C: $s$ | D: $t$ |\n|---|---|---|---|---|\n| 2 | $312$ | | $1$ | $0$ |\n| 3 | $132$ | $2$ | $0$ | $1$ |\n| 4 | $48$ | $2$ | $1$ | $-2$ |\n| 5 | $36$ | $1$ | $-2$ | $5$ |\n| 6 | | | | |\n| 7 | | | | |\n\na) In `B5` steht `=GANZZAHL(A4/A5)`, in `A6` steht `=A4-B5*A5` und in `C6` steht `=C4-B5*C5`. Erkläre, welche mathematische Rechnung jede der drei Formeln ausführt. Fülle dann die Zeilen 6 und 7 aus. In Zeile 7 brauchst du keinen Quotienten.\n\nb) Lina liest $s$ und $t$ aus der letzten Zeile ab und schreibt: „Der ggT ist $-11\\cdot312+26\\cdot132$.“ Was ergibt ihr Term wirklich? In welcher Zeile steht die richtige Antwort? Beweise mit zwei Proben, dass dort der ggT steht.\n\nc) In einer Kopie des Blatts gibt es eine Spalte E zur Kontrolle. In `E4` steht `=C4*312+D4*132`. Dort erscheint $312$ statt $48$. Die Werte in `A4` und `C4` stimmen. Welcher Wert steht in `D4`? In `D4` findet Lina die Formel `=D2-B2*D3`. Erkläre den Fehler. Eine leere Zelle zählt beim Rechnen als $0$.\n\nSchick mir deine Lösung mit kurzen Begründungen. Wenn dir vorher etwas an Programm oder Tabelle unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "16767f5e-5f21-5adb-8365-01b0d64c28f4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Die Formeln**\n\n- `B5 = GANZZAHL(A4/A5)` ist der Quotient der Division mit Rest, also wie oft 36 ganz in 48 passt: B5 = 1.\n- `A6 = A4 − B5·A5` ist der Rest dieser Division: 48 − 1·36 = 12.\n- `C6 = C4 − B5·C5` macht mit den s-Werten dieselbe Rechnung wie mit den Resten. Weil r = s·312 + t·132 in Zeile 4 und 5 gilt, gilt es dann auch für „Zeile 4 minus q mal Zeile 5“. Für t in Spalte D geht das genauso.\n\n| Zeile | r | q | s | t |\n|---|---|---|---|---|\n| 6 | 12 | 3 | 1 − 1·(−2) = **3** | −2 − 1·5 = **−7** |\n| 7 | 36 − 3·12 = **0** | | −2 − 3·3 = **−11** | 5 − 3·(−7) = **26** |\n\n**b) Linas Term**\n\n−11·312 + 26·132 = −3432 + 3432 = **0**, nicht der ggT. Sie hat die Zeile mit dem Rest 0 abgelesen. Richtig ist **Zeile 6**, die Zeile mit dem letzten Rest ungleich 0: 12 = 3·312 − 7·132 (936 − 924 = 12).\n\n- Probe 1: 312 = 26·12 und 132 = 11·12. Also ist 12 ein gemeinsamer Teiler.\n- Probe 2: 12 = 3·312 − 7·132. Jeder gemeinsame Teiler von 312 und 132 teilt die rechte Seite, also auch 12. Damit kann keiner größer als 12 sein.\n\nAlso ist ggT(312, 132) = 12.\n\n**c) Fehler in D4**\n\nE4 = 1·312 + D4·132 = 312, also D4·132 = 0 und damit **D4 = 0**.\n\nDie Formel `=D2−B2*D3` holt den Quotienten aus der falschen Zeile. B2 ist leer und zählt als 0, deshalb kommt 0 − 0·1 = 0 heraus. Richtig ist `=D2−B3*D3`, denn in B3 steht der Quotient 312 : 132, also 2. Das ergibt D4 = 0 − 2·1 = −2.\n\nProbe: 1·312 − 2·132 = 48 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Nach meiner Einschätzung ist das Lernziel „Euklidische Algorithmen digital nachvollziehen“ gemeistert, und es ist gespeichert.**\n\n- **a)** Du hast alle drei Formeln der passenden Rechnung zugeordnet (Quotient, Rest, neuer Faktor $s$) und die Zeilen 6 und 7 richtig ausgefüllt.\n- **b)** Du hast erkannt, dass die letzte Zeile zum Rest 0 gehört, und $12$ mit beiden Proben als ggT bewiesen.\n- **c)** Du hast aus dem Kontrollwert auf $D4=0$ geschlossen und den falschen Zellbezug `B2` statt `B3` erklärt.\n\nAls Nächstes kommt die **Prüfungsaufgabe „Die Drehbühne“**, der Abschluss dieser Einheit. Du bearbeitest sie allein und gibst einmal ab, ohne Hinweise von mir.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8c3163b2-a62f-5ec6-abef-1f1d8779aee2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Drehbühne\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Alles geht als Text, zeige dabei deine Rechenwege.\n\n---\n\nEine Drehbühne hat am Rand einen Ring mit $n$ Rasten in gleichen Abständen. Der Antrieb kennt nur einen Befehl: Er dreht die Bühne um genau $m$ Rasten nach rechts. Dabei sind $n$ und $m$ natürliche Zahlen mit $0<m<n$.\n\nDer Versatz $d$ gibt an, um wie viele Rasten die Bühne weiter rechts steht als am Start. Volle Umdrehungen zählen dabei nicht mit, also gilt $0\\le d<n$. Ein Beispiel: Bei $n=10$ und $m=7$ ist der Versatz nach zwei Befehlen $4$.\n\nJeder Teil handelt von einer anderen Bühne.\n\n**A.** Die große Bühne hat $n=344$ Rasten, und ein Befehl dreht sie um $m=240$ Rasten. Bestimme den kleinsten Versatz größer als $0$, der sich mit Befehlen erreichen lässt. Begründe, dass kein kleinerer möglich ist. Leite mit dem erweiterten euklidischen Algorithmus eine Anzahl von Befehlen her, nach der dieser Versatz auftritt. Probieren oder eine Liste von Stellungen genügt nicht. Gib außerdem die Zahl der vollen Umdrehungen bis dahin an.\n\n**B.** Von der Bühne im Nachbarhaus gibt es nur einen beschädigten Ausdruck. Ein Programm hat dort den euklidischen Algorithmus mit $n$ und $m$ ausgeführt. Es begann mit der Division von $n$ durch $m$. Lesbar sind nur die Quotienten der vier Divisionen, in der richtigen Reihenfolge: $3$, $1$, $2$, $5$. Bei der vierten Division war der Rest $0$. Man weiß noch, dass der Ring mehr als $300$ und weniger als $400$ Rasten hat. Zeige, wie $n$ und $m$ von ihrem ggT abhängen. Bestimme dann $n$ und $m$ und begründe, dass nur ein Zahlenpaar passt.\n\n**C.** Dieses Programm startet mit den Zahlen $n$ und $m$ einer Bühne:\n\n```\nr0 = n\nr1 = m\ns0 = 1\ns1 = 0\nt0 = 0\nt1 = 1\nwhile r1 != 0:\n    q = r0 div r1\n    r = r0 - q*r1\n    s = s0 - q*s1\n    t = t0 + q*t1\n    r0 = r1\n    r1 = r\n    s0 = s1\n    s1 = s\n    t0 = t1\n    t1 = t\nreturn r0, s0, t0\n```\n\n`div` liefert den Quotienten der Division mit Rest. Das Programm soll der Reihe nach den ggT $g$ und zwei ganze Zahlen $s$ und $t$ mit $g=s\\cdot n+t\\cdot m$ ausgeben. Für eine kleine Bühne mit $n=186$ und $m=54$ gibt es $6$, $-2$ und $7$ aus. Eine Technikerin sagt: „Es gilt $-2\\cdot186+7\\cdot54=6$. Also rechnet das Programm für alle Bühnen richtig.“\n\nBestimme für die kleine Bühne die Werte, die `r`, `s` und `t` im ersten und im zweiten Durchlauf erhalten. Ordne die drei Zeilen, die `r`, `s` und `t` berechnen, den Rechnungen des erweiterten euklidischen Algorithmus zu. Beurteile damit den Schluss der Technikerin. Gib, wenn möglich, ein Zahlenpaar $n$ und $m$ an, bei dem die Ausgabe falsch ist. Nenne diese Ausgabe und zeige durch Einsetzen, dass sie nicht stimmt.\n\n**D.** Von einer weiteren Bühne sind $n$ und $m$ unbekannt. Jonas hat beobachtet: Nach fünf Befehlen hatte die Bühne genau zwei volle Umdrehungen hinter sich, und der Versatz war $18$. Er sagt: „Also ist $18$ eine Linearkombination von $n$ und $m$. Deshalb ist $18$ der ggT von $n$ und $m$.“\n\nStelle die Beobachtung als Gleichung dar. Beurteile beide Sätze von Jonas. Belege dein Urteil über den zweiten Satz mit einem Zahlenpaar $n$ und $m$, das zur Beobachtung passt. Nenne außerdem alle Werte, die nach dieser Beobachtung für den ggT noch infrage kommen. Begründe, warum kein anderer Wert möglich ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d8cbf2bd-2512-5661-b431-4aea7e688912"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Große Bühne (n = 344, m = 240)**\n\nEuklidischer Algorithmus:\n- 344 = 1·240 + 104\n- 240 = 2·104 + 32\n- 104 = 3·32 + 8\n- 32 = 4·8 + 0, also ggT = 8\n\nRückwärts einsetzen:\n8 = 104 − 3·32 = 104 − 3·(240 − 2·104) = 7·104 − 3·240 = 7·(344 − 240) − 3·240 = **7·344 − 10·240**\n\n**Kleinster Versatz ist 8.** Nach k Befehlen und u vollen Umdrehungen ist d = k·240 − u·344. Beide Zahlen sind durch 8 teilbar, also auch d. Deshalb gibt es keinen Versatz zwischen 0 und 8.\n\n**Anzahl der Befehle:** k = −10 heißt 10 Befehle rückwärts, das kann der Antrieb nicht. Wegen 344 = 8·43 und 240 = 8·30 bringen 43 Befehle die Bühne genau an die alte Stelle (43·240 = 30·344). Also nehme ich k = −10 + 43 = **33 Befehle**.\n\n33·240 = 7920 = 23·344 + 8 ✓\n\nBis dahin sind es **23 volle Umdrehungen**.\n\n**B. Beschädigter Ausdruck**\n\nMit den Resten r₁, r₂ und g (letzter Rest ungleich 0, also der ggT):\n- n = 3·m + r₁\n- m = 1·r₁ + r₂\n- r₁ = 2·r₂ + g\n- r₂ = 5·g\n\nVon unten eingesetzt: r₂ = 5g, r₁ = 11g, **m = 16g**, **n = 59g**.\n\nAus 300 < 59g < 400 folgt g = 6, denn 59·5 = 295 ist zu klein und 59·7 = 413 zu groß. g ist eine natürliche Zahl, also passt nur dieses Paar: **n = 354, m = 96**.\n\nProbe: 354 = 3·96 + 66; 96 = 1·66 + 30; 66 = 2·30 + 6; 30 = 5·6 ✓\n\n**C. Programm**\n\n| Durchlauf | q | r | s | t |\n|---|---|---|---|---|\n| 1 | 3 | 186 − 3·54 = 24 | 1 − 3·0 = 1 | 0 + 3·1 = 3 |\n| 2 | 2 | 54 − 2·24 = 6 | 0 − 2·1 = −2 | 1 + 2·3 = 7 |\n\n(Der dritte Durchlauf liefert r = 0, danach werden 6, −2, 7 ausgegeben.)\n\nZuordnung:\n- `r = r0 - q*r1`: Rest der Division mit Rest (nächster Schritt im euklidischen Algorithmus)\n- `s = s0 - q*s1`: neuer Koeffizient von n, dieselbe Rechnung wie beim Rest\n- `t = t0 + q*t1`: soll der neue Koeffizient von m sein, hat aber das **falsche Vorzeichen**. Richtig ist `t = t0 - q*t1`.\n\nDer Schluss der Technikerin ist falsch. Ein passendes Beispiel beweist nicht, dass es immer stimmt. Hier stimmt es nur, weil sich zwei Vorzeichenfehler aufheben: Richtig wäre im ersten Durchlauf t = −3 und dann 1 − 2·(−3) = 7. Das Programm rechnet 1 + 2·3 = 7.\n\nGegenbeispiel **n = 7, m = 3**:\n- Durchlauf 1: q = 2, r = 1, s = 1, t = 2\n- Durchlauf 2: q = 3, r = 0, s = −3, t = 7\n- Ausgabe: **1, 1, 2**\n\nEinsetzen: 1·7 + 2·3 = 13 ≠ 1. Die Ausgabe ist also falsch (richtig wäre t = −2).\n\n**D. Jonas**\n\nGleichung: **5·m = 2·n + 18**, also 18 = 5·m − 2·n.\n\n**Satz 1 ist richtig:** 18 ist eine Linearkombination mit s = −2 und t = 5.\n\n**Satz 2 ist falsch:** Eine Linearkombination ist nur ein Vielfaches des ggT, sie muss nicht der ggT selbst sein. Beispiel: n = 41, m = 20. Dann ist 5·20 = 100 = 2·41 + 18 ✓, aber ggT(41, 20) = 1.\n\n**Mögliche Werte:** Der ggT teilt n und m, also auch 5m − 2n = 18. Er kann deshalb nur ein Teiler von 18 sein: **1, 2, 3, 6, 9, 18**. Jeder davon kommt wirklich vor (es gilt 0 < m < n und 18 < n):\n\n| n | m | 5m | 2n + 18 | ggT |\n|---|---|---|---|---|\n| 41 | 20 | 100 | 100 | 1 |\n| 46 | 22 | 110 | 110 | 2 |\n| 51 | 24 | 120 | 120 | 3 |\n| 66 | 30 | 150 | 150 | 6 |\n| 81 | 36 | 180 | 180 | 9 |\n| 36 | 18 | 90 | 90 | 18 |\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist „Die Drehbühne“ gemeistert, und es ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | ggT 8, Begründung als kleinster Versatz, $8=7\\cdot344-10\\cdot240$, Umrechnung auf 33 Befehle und 23 Umdrehungen |\n| **B** | 3 / 3 | $n=59g$ und $m=16g$ allgemein hergeleitet, dann $g=6$ als einzig passenden Wert begründet |\n| **C** | 3 / 3 | Werte beider Durchläufe, falsches Vorzeichen in der `t`-Zeile, gültiges Gegenbeispiel mit Probe |\n| **D** | 3 / 3 | Gleichung, beide Sätze richtig beurteilt, passendes Gegenbeispiel, alle sechs Teiler begründet |\n\n**Im Vergleich zur Musterlösung:**\n- **C:** Du hast das Gegenbeispiel $n=7$, $m=3$ gewählt, die Musterlösung $n=10$, $m=4$. Beide gelten. Falsch ist die Ausgabe immer dann, wenn bis zum Rest 0 eine gerade Anzahl von Divisionen nötig ist.\n- **D:** Dass jeder Teiler von 18 wirklich vorkommt, war nicht verlangt. Deine Tabelle zeigt es trotzdem. Allgemein geht es mit $n=36+5g$ und $m=18+2g$ für jeden Teiler $g$ von 18.\n\nAls Nächstes kommt **„Modulare Arithmetik nutzen“**: Potenzen modulo $n$ geschickt berechnen.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8c3163b2-a62f-5ec6-abef-1f1d8779aee2",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d8cbf2bd-2512-5661-b431-4aea7e688912"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 25.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modulare Arithmetik nutzen (LK)\n\nDie Frage: $2347^{13}$ hat 44 Stellen. Wie findest du die letzten zwei Ziffern, ohne die Potenz auszurechnen?\n\n**Die Idee:** Du rechnest nur mit Resten modulo 100. Zwei Zahlen heißen **kongruent modulo $n$**, wenn sie beim Teilen durch $n$ denselben Rest lassen, zum Beispiel $2347\\equiv47 \\pmod{100}$. In Produkten darfst du eine Zahl durch eine kongruente ersetzen.\n\n**Wiederholtes Quadrieren:**\n\n- $47^2=2209\\equiv9$\n- $47^4\\equiv9^2=81$\n- $47^8\\equiv81^2=6561\\equiv61$\n\nWegen $13=8+4+1$ ist dann\n\n$$47^{13}=47^8\\cdot47^4\\cdot47^1\\equiv61\\cdot81\\cdot47\\equiv27 \\pmod{100}.$$\n\n$2347^{13}$ endet also auf **27**.\n\n**Deine Aufgabe: Die Türcodes im Escape-Room**\n\nIn einem Escape-Room sind die Türen mit $1$, $2$, $3$ und so weiter nummeriert. Der Code von Tür $k$ ist der Rest von $3^k$ modulo $23$.\n\na) Berechne den Code von Tür 20 mit wiederholtem Quadrieren. Erkläre mit den Wörtern „kongruent“ und „Rest“, warum du nach jedem Schritt mit dem Rest weiterrechnen darfst.\n\nb) Ein zweiter Raum benutzt die Grundzahl $72$ statt $3$, aber denselben Modul $23$. Begründe, dass alle Türen dieselben Codes haben wie im ersten Raum. Nenne auch eine negative Grundzahl, für die das gilt.\n\nc) Lea sucht im ersten Raum den Code von Tür 25. Sie rechnet: „25 hat modulo 23 den Rest 2. Also ist der Code $3^2=9$.“ Finde ihren Fehler und berechne den richtigen Code.\n\nd) Zeige, dass Tür 11 im ersten Raum den Code 1 hat. Finde damit drei Türen mit dem Code 8.\n\nSchick mir deinen Rechenweg, oder frag zuerst, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8cbf2bd-2512-5661-b431-4aea7e688912",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.8
+   }
+  }
+ ]
+}

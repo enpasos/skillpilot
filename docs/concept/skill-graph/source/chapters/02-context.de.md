@@ -198,7 +198,7 @@ Ein Memorierziel bündelt die erforderlichen Karten eines Decks. Drei Dinge sind
 - **Verifizierter Abruf einer Karte.** Der kontrollierte Abruf hält fest, ob eine Karte ohne Kartenhilfe richtig beantwortet wurde. Umdrehen oder Selbsteinschätzung während der Übung sind kein solcher Nachweis.
 - **Abschluss des Ziels.** Das Memorierziel bleibt abgeleitet: Es ist beherrscht, sobald jede erforderliche Karte seines Decks den verifizierten Abruf bestanden hat, der *Abschlussabruf*.
 
-Übung und Prüfung sind voneinander unabhängig. Geübt wird nach dem Karteikartenprinzip; die Übung bestimmt nur, wann eine Karte wieder fällig ist. Die Prüfung, der verifizierte Abruf, kann auch ohne vorherige Übung abgelegt werden, und nur eine bestandene Prüfung hakt eine Karte endgültig ab.
+Übung und Prüfung sind voneinander unabhängig. Geübt wird nach dem Karteikartenprinzip; die Übung bestimmt nur, wann eine Karte wieder fällig ist. Die Prüfung, der verifizierte Abruf, kann auch ohne vorherige Übung abgelegt werden, und nur eine bestandene Prüfung hakt eine Karte endgültig ab. Sie braucht eine Nacht Abstand: Eine Karte lässt sich frühestens am Kalendertag nach dem Bestehen ihrer Verständnisziele prüfen, auch wenn die lernende Person es früher wünscht. Eine Prüfung direkt nach der Lektion würde nur zeigen, was noch im Kurzzeitgedächtnis ist. Üben ist sofort möglich.
 
 Kartenprozess und Zielabschluss sind zu unterscheiden; sie erzeugen keine zweite Mastery-Stufe oder ein zusätzliches gespeichertes Zielergebnis.
 
@@ -224,7 +224,7 @@ Der gegenwärtig dokumentierte SRS-Vertrag verwendet Zustand nach dem Verfahren 
 
 #### Ablauf des verifizierten Abrufs.
 
-Einen verifizierten Abruf, die *harte Abfrage*, kann die lernende Person beim aktiven Memorierziel auch beginnen, wenn die SRS-Warteschlange noch nicht leer ist. Zuerst wird nur die Frage abgerufen, dann antwortet die Person ohne Kartenhilfe. Erst anschließend wird die erwartete Antwort geladen und der Abruf als bestanden oder fehlgeschlagen gespeichert. Eine im verifizierten Abruf bestandene Karte verlässt den Karteikasten endgültig und wird nie wieder fällig; eine nicht bestandene Karte kehrt als fällig in die Übung zurück. In einer Lerneinheit läuft der verifizierte Abruf über die freigegebenen, noch nicht verifizierten Karten der Einheit, und jede Karte erhält ihr eigenes Ergebnis. Der Coach schlägt diese Prüfung erst vor, wenn die Karten an mindestens zwei Tagen gewusst wurden.
+Einen verifizierten Abruf, die *harte Abfrage*, kann die lernende Person beim aktiven Memorierziel auch beginnen, wenn die SRS-Warteschlange noch nicht leer ist. Zuerst wird nur die Frage abgerufen, dann antwortet die Person ohne Kartenhilfe. Erst anschließend wird die erwartete Antwort geladen und der Abruf als bestanden oder fehlgeschlagen gespeichert. Eine im verifizierten Abruf bestandene Karte verlässt den Karteikasten endgültig und wird nie wieder fällig; eine nicht bestandene Karte kehrt als fällig in die Übung zurück. In einer Lerneinheit läuft der verifizierte Abruf über die freigegebenen, noch nicht verifizierten Karten der Einheit, und jede Karte erhält ihr eigenes Ergebnis. Karten, deren Verständnisziele erst heute bestanden wurden, und heute geprüfte Karten warten bis morgen; gelernt wird so lange an anderen Zielen. Lässt sich im Fokus sonst nichts mehr beginnen, bietet der Coach einen größeren an. Der Coach schlägt diese Prüfung erst vor, wenn die Karten an mindestens zwei Tagen gewusst wurden.
 
 #### Implementierungsgrenze.
 

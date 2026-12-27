@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Network,
   Play,
+  Route,
   ShieldCheck,
   Timer,
   Trophy,
@@ -19,7 +20,7 @@ import { getPublicLandingCopy } from '../utils/publicLandingCopy'
 import { SkillPilotOverviewCard } from './SkillPilotOverviewCard'
 import { PublicLandingLearningScenes } from './PublicLandingLearningScenes'
 import { PublicLandingOer } from './PublicLandingOer'
-import { PUBLIC_LEARNING_MAP_PATH } from '../utils/publicLearningMap'
+import { goalPathExamples, PUBLIC_LEARNING_MAP_PATH } from '../utils/publicLearningMap'
 
 interface AccessBannerCopy {
   text: string
@@ -243,6 +244,18 @@ export const PublicLandingPanels = ({
                 <span>{copy.curricula.explorerAction}</span>
               </Link>
             </li>
+            {goalPathExamples(language).slice(0, 1).map(example => (
+              <li key={example.path}>
+                <Link
+                  to={example.path}
+                  data-testid="public-landing-action-goal-path"
+                  className={curriculaActionClassName}
+                >
+                  <Route size={14} className="shrink-0 text-sky-600 dark:text-sky-300" aria-hidden="true" />
+                  <span>{copy.curricula.goalPathAction} {example.title}</span>
+                </Link>
+              </li>
+            ))}
             {showGoalBook && (
               <li>
                 <Link

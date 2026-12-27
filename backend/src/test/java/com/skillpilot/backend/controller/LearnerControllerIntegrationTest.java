@@ -63,11 +63,16 @@ public class LearnerControllerIntegrationTest {
     private static final String CANONICAL_MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String CANONICAL_MATH_ROOT_ID = "c01b1ce9-a667-4a46-b251-ec33ae602b15";
     // The combined exam and two earlier Q3 editions have no current learning place.
-    // Of the 286 remaining exact equivalents, 15 are outside the Grundkurs.
+    // Of the 286 remaining exact equivalents, 16 are outside the Grundkurs.
     // None of the four replacements inherits evidence from the original exams.
     private static final String COMPLEX_CORE = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
     private static final String COMPLEX_MATRIX = "29a3514b-f2fa-577f-8888-f0bd6f408194";
-    private static final long HESSEN_GK_MATH_CHAMPION_SEED_GOALS = 271;
+    private static final long HESSEN_GK_MATH_CHAMPION_SEED_GOALS = 270;
+    /**
+     * Choosing and combining integration techniques. The goal needs substitution and integration by parts, which only
+     * a Leistungskurs teaches, and left the Grundkurse with them on 27 December 2026.
+     */
+    private static final String INTEGRATION_TECHNIQUES = "5ccf0d90-2967-576e-8f72-f002792d8515";
     /** The Hessian Mathematics tasks the Grundkurs does not offer (course rule of 5 December 2026). */
     private static final List<String> HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS =
             CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS;
@@ -732,6 +737,8 @@ public class LearnerControllerIntegrationTest {
         legacyTasks.removeAll(Set.of(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK));
         assertThat(legacyTasks).hasSize(15);
         withTasksOutsideCourse.addAll(historical);
+        assertThat(projection.seedAtomicGoalIds()).doesNotContain(INTEGRATION_TECHNIQUES);
+        withTasksOutsideCourse.add(INTEGRATION_TECHNIQUES);
         assertThat(hessenLegacyEquivalentTopicIds(withTasksOutsideCourse, CANONICAL_MATH_ROOT_ID))
                 .hasSize(286).containsAll(legacyTasks).doesNotContainAnyElementsOf(historical)
                 .doesNotContain(COMPLEX_CORE, CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
@@ -2362,6 +2369,7 @@ public class LearnerControllerIntegrationTest {
                 && Set.of("DE-HE", "DE-RP", "DE-SH").contains(jurisdiction)) {
             return Set.of(
                     "9cad015d-6dad-5658-bf0e-84529d49dab4", // cistern in GK and LK
+                    "5f002398-7091-5bdd-a6cf-dd5deed64d9c", // cards on proofs and number theory
                     // Path A adds the same ten tasks in all twelve cross-stage samples.
                     "44bfe7b6-53a1-5664-93ab-92fead52648e",
                     "27c5c260-152c-5252-be39-0a7bbef9c76b",
@@ -2458,6 +2466,9 @@ public class LearnerControllerIntegrationTest {
             removals.add(CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
             additions.add(CourseTaskScopeTestData.HYPOTHESIS_TASK);
             additions.add(CourseTaskScopeTestData.DATA_TASK);
+        }
+        if (CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage) && "GK".equals(course)) {
+            removals.add(INTEGRATION_TECHNIQUES);
         }
         // The basic level of the KMK standards names the product rule, simple compositions of functions and parameters
         // in context. The three goals are regular in the Grundkurs since 24 December 2026.
@@ -2673,13 +2684,15 @@ public class LearnerControllerIntegrationTest {
         // Path A adds ten shared assessment targets. HE G8 and SH also gain prerequisites.
         // The basic level of the KMK standards adds the product rule, simple compositions and parameters to the
         // Grundkurse of RP and SH (24 December 2026).
+        // Combining integration techniques leaves every Grundkurs with the two techniques it needs (27 December 2026).
+        // The cards on proofs and number theory have a deck of their own in every scope here (27 December 2026).
         String[][] scopes = {
                 { "DE-HE", "GK", "779", "793" },
-                { "DE-HE", "LK", "937", "951" },
+                { "DE-HE", "LK", "938", "952" },
                 { "DE-RP", "GK", "717", "727" },
-                { "DE-RP", "LK", "843", "853" },
+                { "DE-RP", "LK", "844", "854" },
                 { "DE-SH", "GK", "722", "726" },
-                { "DE-SH", "LK", "822", "826" }
+                { "DE-SH", "LK", "823", "827" }
         };
         SoftAssertions softly = new SoftAssertions();
         JsonNode reviewedFixtures = reviewedSeedFixtureScopes();

@@ -206,6 +206,9 @@ public class LearnerServiceTest {
     @Autowired
     private PlatformTransactionManager transactionManager;
 
+    @Autowired
+    private org.springframework.jdbc.core.JdbcTemplate jdbc;
+
     private String learnerId;
     private Clock originalPlanClock;
 
@@ -1931,6 +1934,8 @@ public class LearnerServiceTest {
                 .containsExactlyInAnyOrderElementsOf(scope.scopeAtomicGoalIds());
         masteryRepository.saveAllAndFlush(scope.scopeAtomicGoalIds().stream()
                 .map(id -> new Mastery(learner, id, 1.0)).toList());
+        // The cards of a goal can be checked from the day after it was passed.
+        com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome(jdbc, learnerId);
 
         // Memory targets derive their real completion from Verified Recall;
         // ordinary stored mastery must not make the personal subject look complete.
@@ -4195,6 +4200,7 @@ public class LearnerServiceTest {
                 PHYSICS_TV_AREA_ID, PHYSICS_MOTION_LAWS_ID)) {
             masteryRepository.saveAndFlush(new Mastery(learner, goal, 1.0));
         }
+        com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome(jdbc, learnerId);
         // The active goal is already mastered: unit practice no longer needs an open ordinary goal.
         learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setActiveGoalId(PHYSICS_ACCELERATED_MOTION_ID);
@@ -4296,6 +4302,7 @@ public class LearnerServiceTest {
         for (String goal : List.of(PHYSICS_E1_OPENING_ID, PHYSICS_ACCELERATED_MOTION_ID, PHYSICS_FREE_FALL_EXPERIMENT_ID)) {
             masteryRepository.saveAndFlush(new Mastery(learner, goal, 1.0));
         }
+        com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome(jdbc, learnerId);
         learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setActiveGoalId(PHYSICS_HORIZONTAL_THROW_ID);
         learner.setLearningState(LearningState.TEACHING);
@@ -5200,6 +5207,37 @@ public class LearnerServiceTest {
                 .isZero();
     }
 
+    /**
+     * Product decision of 27 December 2026: the cards of goals passed today are checked from tomorrow, also on the
+     * learner's request. The planned deck then holds up no plan: the next planned goal starts today.
+     */
+    @Test
+    void aPlannedDeckWaitingForTomorrowLeavesTheNextPlannedGoalToStartToday() {
+        prepareMemoryThenRepresentationLearningPlan();
+        LocalDate today = LocalDate.parse("2026-09-01");
+        ZoneId berlin = ZoneId.of("Europe/Berlin");
+        jdbc.update("update mastery set updated_at = ? where skillpilot_id = ?",
+                java.sql.Timestamp.from(today.atStartOfDay(berlin).toInstant()), learnerId);
+
+        var requested = learnerService.startVerifiedRecallBatch(learnerId, "de", SEK1_CORE_FORMULAS_FLASHCARDS_ID, 20);
+        assertThat(requested.status()).isEqualTo("waiting");
+        assertThat(requested.cards()).isEmpty();
+        assertThat(java.time.OffsetDateTime.parse(requested.nextEligibleAt()).toInstant())
+                .isEqualTo(today.plusDays(1).atStartOfDay(berlin).toInstant());
+
+        // Every coach turn and the Cockpit read the state first: a deck goal without a checkable card is let go.
+        learnerService.getLearnerState(learnerId);
+        assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+        LearnerLearningPlan plan = learnerLearningPlanRepository.findByLearner_SkillpilotIdAndLandscapeId(
+                learnerId, CANONICAL_MATH_LANDSCAPE_ID).orElseThrow();
+        ReflectionTestUtils.setField(learnerLearningPlanService, "clock",
+                Clock.fixed(today.atStartOfDay(berlin).toInstant(), berlin));
+        var continuation = learnerLearningPlanService.continuePlan(learnerId, plan.getId(),
+                new LearnerLearningPlanApi.ContinueRequest(plan.getRevision(), today));
+        assertThat(continuation.activeGoalId()).isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+        assertThat(learnerService.getMastery(learnerId).getOrDefault(SEK1_CORE_FORMULAS_FLASHCARDS_ID, 0.0)).isZero();
+    }
+
     @Test
     void verifiedRecallTrustedCustomSizeCarriesIntoTheNextCompleteBatch() {
         activateSekOneCoreFormulaFlashcards();
@@ -5825,6 +5863,11 @@ public class LearnerServiceTest {
             if (Boolean.TRUE.equals(state.goals().scope_completed())) {
                 return;
             }
+            if (state.frontier().stream().noneMatch(goal -> "atomic".equals(goal.type()))) {
+                // Only cards of goals passed today can be left: their check opens with the next day.
+                com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome(jdbc, learnerId);
+                state = learnerService.getLearnerState(learnerId);
+            }
             var nextGoal = state.frontier().stream()
                     .filter(goal -> "atomic".equals(goal.type()))
                     .findFirst()
@@ -5887,7 +5930,7 @@ public class LearnerServiceTest {
     private Set<String> releaseDeckCards(String deckGoalId) {
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
         return com.skillpilot.backend.service.srs.CardReleaseFixtures.passUnderstandingGoals(
-                masteryRepository, learner, landscapeService, deckResourceService, deckGoalId);
+                masteryRepository, jdbc, learner, landscapeService, deckResourceService, deckGoalId);
     }
 
     /** The deck holds more cards than one batch: passes every batch before the last, which then completes the deck. */

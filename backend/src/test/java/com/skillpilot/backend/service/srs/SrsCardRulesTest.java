@@ -207,6 +207,9 @@ class SrsCardRulesTest {
         assertThat(legacy.path("lockedCardIds").toString()).isEqualTo("[\"locked\"]");
         var scoped = MAPPER.valueToTree(new ClientStateSnapshot(null, Map.of(), List.of("locked"), List.of("outside")));
         assertThat(scoped.path("excludedCardIds").toString()).isEqualTo("[\"outside\"]");
+        assertThat(scoped.has("learnedTodayCardIds")).isFalse();
+        var learnedToday = MAPPER.valueToTree(new ClientStateSnapshot(null, Map.of(), List.of(), List.of(), List.of("new")));
+        assertThat(learnedToday.path("learnedTodayCardIds").toString()).isEqualTo("[\"new\"]");
     }
 
     @Test
@@ -252,6 +255,50 @@ class SrsCardRulesTest {
         assertThat(SrsCardSelection.nextRecallBatch(extensionOnlyDeck, existing, baseChoice, NOW, BERLIN, 10)).isEmpty();
         assertThat(SrsCardSelection.deckMastered(maximumChoice.countedCards(extensionOnlyDeck), existing)).isTrue();
         assertThat(existing).containsEntry("extension-only", passed);
+    }
+
+    /** Product decision of 27 December 2026: practice at once, the check from the next calendar day in Berlin. */
+    @Test
+    void aCardIsPractisedAtOnceAndCheckedFromTheCalendarDayAfterItsGoalWasPassed() {
+        Instant lateEvening = Instant.parse("2026-11-23T22:50:00Z"); // 23:50 in Berlin
+        Instant justAfterMidnight = Instant.parse("2026-11-23T23:05:00Z"); // 00:05 on 24 November in Berlin
+        SrsCardRelease release = new SrsCardRelease(Set.of("g1", "g2"), Set.of("g1", "g2"))
+                .passedAt(Map.of("g1", lateEvening));
+        SrsCard today = card("today", "g1");
+        SrsCard both = card("both", "g2", "g1");
+        SrsCard earlier = card("earlier", "g2");
+        SrsCard free = card("free");
+        List<SrsCard> deck = List.of(today, both, earlier, free);
+
+        assertThat(deck.stream().filter(release::isReleased)).containsExactlyElementsOf(deck);
+        assertThat(deck.stream().filter(card -> SrsCardSelection.due(card, null, release, lateEvening))).hasSize(4);
+        assertThat(SrsCardSelection.nextRecallBatch(deck, Map.of(), release, lateEvening, BERLIN, 10))
+                .containsExactly(earlier, free);
+        assertThat(SrsCardSelection.recallEligibleTomorrow(today, null, release, lateEvening, BERLIN)).isTrue();
+        assertThat(SrsCardSelection.recallEligibleTomorrow(earlier, null, release, lateEvening, BERLIN)).isFalse();
+        // Two cards of the deck wait for tomorrow, and the status says so.
+        assertThat(SrsCardSelection.recallStatus(deck, deck, Map.of(), release, lateEvening, BERLIN))
+                .isEqualTo(new SrsCardSelection.RecallStatus(4, 0, 4, 2, 2, 2));
+        assertThat(SrsCardSelection.nextRecallBatch(deck, Map.of(), release, justAfterMidnight, BERLIN, 10))
+                .containsExactlyElementsOf(deck);
+    }
+
+    @Test
+    void onlyACountedGoalMakesACardWaitAndALockedCardDoesNotWaitForTomorrow() {
+        Map<String, Instant> passedToday = Map.of("outside", NOW, "g1", NOW);
+        SrsCardRelease release = new SrsCardRelease(Set.of("g1", "g2", "credited"), Set.of("g1", "credited"))
+                .passedAt(passedToday);
+        // A goal that does not count and a credited goal without a result of its own make no card wait.
+        assertThat(SrsCardSelection.recallEligible(card("a", "outside"), null, release, NOW, BERLIN)).isTrue();
+        assertThat(SrsCardSelection.recallEligible(card("b", "credited"), null, release, NOW, BERLIN)).isTrue();
+        SrsCard locked = card("c", "g1", "g2");
+        assertThat(SrsCardSelection.recallEligible(locked, null, release, NOW, BERLIN)).isFalse();
+        assertThat(SrsCardSelection.recallEligibleTomorrow(locked, null, release, NOW, BERLIN)).isFalse();
+        // The narrowed releases of a course keep the times.
+        assertThat(release.within(SrsCardScope.UNCHANGED).waitsForNextDay(card("d", "g1"), NOW, BERLIN)).isTrue();
+        assertThat(release.excludingRemovedOrigins(Set.of("x")).waitsForNextDay(card("d", "g1"), NOW, BERLIN)).isTrue();
+        assertThat(release.excludingCourseLeftOrigins(Set.of("x"), Set.of()).waitsForNextDay(card("d", "g1"), NOW, BERLIN))
+                .isTrue();
     }
 
     @Test
@@ -380,7 +427,7 @@ class SrsCardRulesTest {
             String name = "de_gymnasium_physics_flashcards_mechanics_ephase." + language + ".json";
             var cards = SrsDeck.parse(Files.readAllBytes(Path.of("../curricula/DE/Gymnasium/memory-decks", name)), MAPPER)
                     .cards(true);
-            assertThat(cards).hasSize(105);
+            assertThat(cards).hasSize(109);
             var all = cards.stream().flatMap(c -> c.understandingGoalIds().stream()).collect(java.util.stream.Collectors.toSet());
             for (String id : List.of("de-sn-gym-seki-physics", "de-st-gym-seki-physics", "de-bw-gym-seki-physics",
                     "de-bw-gym-physics-gk", "de-bw-gym-physics-lk", "merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk",

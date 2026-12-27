@@ -118,6 +118,17 @@ class SprintEvidenceTest(TestCase):
                          f"app/public/data/de_gymnasium_physics_flashcards_{deck}.en.json"):
                 with self.subTest(path=file), patch.dict(changed, {file: None}):
                     self.assertEqual(run(), {**complete, key: [True, True, False]})
+        # A corrected exercise counts only in the exact edition that a reading of its block confirmed.
+        register = ACCELERATION.removesuffix("/assessment") + "/exercise-corrections.actual.json"
+        rows = json.loads(read(register))["corrections"]
+        windows, = [r for r in rows if r["path"].endswith("/motion-windows.json")]
+        for invalid in ([], [*rows, windows], [{**windows, "currentSha256": "stale"}],
+                        [{**windows, "confirmedBy": "scripts/README.md"}]):
+            with patch.dict(changed, {register: json.dumps({"corrections": invalid}).encode()}):
+                self.assertEqual(run(), {**complete, film: [False] * 3})
+        for file, text in ((windows["path"], read(windows["path"]) + b" "), (windows["confirmedBy"], b"Verdict: changes required\n")):
+            with self.subTest(path=file), patch.dict(changed, {file: text}):
+                self.assertEqual(run(), {**complete, film: [False] * 3})
         path = CATALOG + "PHYSIK.de.json"
         data = json.loads(read(path))
         task, = [g for g in data["goals"] if g["id"].startswith("627f0953")]

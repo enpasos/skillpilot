@@ -1,0 +1,976 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "05ef006e-6125-53bc-a5b7-0c8d9d9797ff",
+ "label": "proving-that-3-is-irrational",
+ "title": "Die Irrationalität der Wurzel aus drei beweisen",
+ "taskId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+ "contentSha256": "sha256:6cfa1ac7711c266e658c840eba4ce6b60522afa081ea2ed22876a761febcbdd7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendBuild": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a03fe244502a76b8ebf72cfd29fd2a1929157e0e9e8e3f946bbf95cd92f54768"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-be098bbc",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 23,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-be098bbc/autopilot/walk-autopilot-transcript-23.json",
+   "finalSha256": "sha256:00d5ea4e2e95ea0ee77856c81aa0c03b3c034e8e702a865a1dbb0ed56da07d93",
+   "sha256": "sha256:1c57f5ce682eb7f0a9063a1226a6d8dd822898c1447de410a4a40ec4abf4a95b",
+   "bytes": 73935,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d79104bbf14c28d64312d87ad3ad88d8c93e5ac67245201a8ae365601574dbd2",
+    "rubricRevision": "sha256:0a343daf09494c0ec5757112e76ecb2a212f92da375c6bb4ad1f8fab3eeb8ef6",
+    "fingerprint": "sha256:ddabb7473fd81d6ece236730bb22bedaa0e3e70f8e005247dbf04768064a9989",
+    "passedAt": "2026-12-27T08:37:55.566923Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d79104bbf14c28d64312d87ad3ad88d8c93e5ac67245201a8ae365601574dbd2",
+    "rubricRevision": "sha256:0a343daf09494c0ec5757112e76ecb2a212f92da375c6bb4ad1f8fab3eeb8ef6",
+    "fingerprint": "sha256:ddabb7473fd81d6ece236730bb22bedaa0e3e70f8e005247dbf04768064a9989",
+    "passedAt": "2026-12-27T08:37:55.566923Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+   "toTitle": "Induktionsbeweis durchführen",
+   "to": {
+    "block": "proving-formulae-for-sequences-by-induction",
+    "unitId": "a896d661-968b-504f-b1b5-4bf1fa0d9865"
+   },
+   "turn": 11,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 11,
+   "goalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T08:35:08.755Z",
+   "endedAt": "2026-12-27T08:35:58.715Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T08:35:59.734Z",
+   "endedAt": "2026-12-27T08:38:02.098Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "81527aac-1abf-588d-acae-b82a86564b06": "Beweis durch Kontraposition",
+  "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9": "Beweis durch Widerspruch",
+  "c7addf82-fa1c-5c6e-b0f5-5853ce67191e": "Die Stimmung eines Klaviers",
+  "5c632c68-fc34-582e-8581-ae9e55ab538f": "Induktionsbeweis durchführen",
+  "5f002398-7091-5bdd-a6cf-dd5deed64d9c": "Lernkarten - Beweise und Zahlentheorie"
+ },
+ "cost": {
+  "coachUsd": 0.5795,
+  "learnerUsd": 0.0773,
+  "totalUsd": 0.6568
+ },
+ "startedAt": "2026-12-27T08:35:08.755Z",
+ "finishedAt": "2026-12-27T08:38:02.098Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Beweis durch Kontraposition**\n\nSchau dir diese Quadratzahlen an: 36 = 6², 81 = 9², 144 = 12². Alle drei sind durch 3 teilbar, und 6, 9 und 12 sind es auch. Daraus entsteht die Vermutung:\n\n> **Wenn n² durch 3 teilbar ist, dann ist auch n durch 3 teilbar** (n ist eine natürliche Zahl).\n\nDirekt kommt man hier schlecht voran: Aus n² = 3m folgt zwar n = √(3m), aber dieser Wurzel sieht man nicht an, ob sie durch 3 teilbar ist.\n\nDer Trick ist, den Satz von hinten anzupacken. Statt „Wenn A, dann B“ beweist man die **Kontraposition**: „Wenn **nicht B**, dann **nicht A**.“\n\n**Deine erste Idee ist gefragt:**\n1. Wie lautet die Kontraposition unseres Satzes?\n2. Warum lässt sich mit ihr besser rechnen?\n\nEs muss noch nicht perfekt sein. Wenn dir das neu ist, sag es einfach, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Kontraposition lautet: „Wenn n nicht durch 3 teilbar ist, dann ist auch n² nicht durch 3 teilbar.“ Damit lässt sich besser rechnen, weil man n dann als 3k+1 oder 3k+2 schreiben und einfach quadrieren kann, statt eine Wurzel ziehen zu müssen.",
+   "coach": [
+    "Genau richtig. Du hast beide Teile vertauscht und verneint, und du hast den passenden Ansatz genannt: Mit n = 3k+1 oder n = 3k+2 startest du bei n und kannst einfach ausrechnen.\n\nJetzt wendest du das selbst an. Lösen kannst du die Teile auch nacheinander.\n\n**Zwei gezogene Karten**\n\nAuf jeder Karte eines Spiels steht eine natürliche Zahl ab 1. Du ziehst zwei Karten mit den Zahlen a und b.\n\n**a)** Satz: „Wenn a + b größer als 100 ist, dann ist mindestens eine der beiden Zahlen größer als 50.“\nFormuliere die Kontraposition und beweise sie.\n\n**b)** Satz: „Wenn a · b gerade ist, dann ist mindestens eine der beiden Zahlen gerade.“\nBeweise ihn über die Kontraposition.\n\n**c)** Jonas behauptet: „Wenn a · b durch 6 teilbar ist, dann ist mindestens eine der beiden Zahlen durch 6 teilbar.“\nEr schreibt: „Ist a = 6k, dann ist a · b = 6kb durch 6 teilbar. Für b geht es genauso. Also stimmt mein Satz.“\nWas hat Jonas wirklich bewiesen? Ist seine Behauptung wahr? Begründe.\n\n**d)** Mira hat bewiesen: „Wenn a und b beide nicht durch 5 teilbar sind, dann ist a · b nicht durch 5 teilbar.“\nWelcher Satz, der mit „Wenn a · b durch 5 teilbar ist“ beginnt, ist damit auch bewiesen? Erkläre, warum kein neuer Beweis nötig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Kontraposition: „Wenn beide Zahlen höchstens 50 sind, dann ist a + b höchstens 100.“\nBeweis: Aus a ≤ 50 und b ≤ 50 folgt durch Addieren a + b ≤ 50 + 50 = 100. Damit ist auch der ursprüngliche Satz bewiesen.\n\n**b)** Kontraposition: „Wenn a und b beide ungerade sind, dann ist a · b ungerade.“\nBeweis: a = 2k+1 und b = 2m+1 mit k, m ≥ 0.\na · b = (2k+1)(2m+1) = 4km + 2k + 2m + 1 = 2(2km + k + m) + 1.\nDas ist ungerade, also stimmt der Satz. Kurzer Test: 3 · 5 = 15, ungerade.\n\n**c)** Jonas hat die Umkehrung bewiesen: „Wenn mindestens eine der Zahlen durch 6 teilbar ist, dann ist a · b durch 6 teilbar.“ Er hat Voraussetzung und Folgerung vertauscht, aber nicht verneint, also ist das keine Kontraposition und sagt nichts über seine Behauptung.\nSeine Behauptung ist falsch. Gegenbeispiel: a = 2 und b = 3. Dann ist a · b = 6 durch 6 teilbar, aber weder 2 noch 3 ist durch 6 teilbar.\n\n**d)** Bewiesen ist damit auch: „Wenn a · b durch 5 teilbar ist, dann ist mindestens eine der beiden Zahlen durch 5 teilbar.“\nDas ist die Kontraposition zu Miras Satz: Das Gegenteil von „a · b ist nicht durch 5 teilbar“ ist „a · b ist durch 5 teilbar“, und das Gegenteil von „beide sind nicht durch 5 teilbar“ ist „mindestens eine ist durch 5 teilbar“. Ein Satz und seine Kontraposition sind immer gleichzeitig wahr, deshalb braucht man keinen neuen Beweis.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig:\n\n- **a) und b):** Du hast sauber verneint und allgemein bewiesen, nicht nur an Beispielen.\n- **c):** Du hast die Umkehrung erkannt, und dein Gegenbeispiel 2 · 3 = 6 widerlegt Jonas' Behauptung.\n- **d):** Der Satz stimmt, auch die Verneinung von „beide nicht“ zu „mindestens eine“.\n\nFür das Lernziel fehlt noch **ein Punkt**. In d) hast du gesagt, dass ein Satz und seine Kontraposition immer gleichzeitig wahr sind, aber noch nicht, **warum**.\n\n**Begründe in eigenen Worten:** Warum sind „Wenn A, dann B“ und „Wenn nicht B, dann nicht A“ für beliebige Aussagen A und B logisch äquivalent?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Eine Aussage „Wenn A, dann B“ ist nur in einem einzigen Fall falsch: wenn A wahr ist und B falsch.\n\nDie Kontraposition „Wenn nicht B, dann nicht A“ ist entsprechend nur dann falsch, wenn „nicht B“ wahr und „nicht A“ falsch ist. Das heißt, B ist falsch und A ist wahr. Das ist genau derselbe Fall.\n\nBeide Sätze sind also in genau denselben Fällen falsch und in allen anderen wahr. Zur Kontrolle alle vier Fälle:\n\n| A | B | Wenn A, dann B | Wenn nicht B, dann nicht A |\n|---|---|---|---|\n| w | w | w | w |\n| w | f | f | f |\n| f | w | w | w |\n| f | f | w | w |\n\nDie beiden letzten Spalten stimmen überein, deshalb sind die Sätze für beliebige A und B äquivalent. Wer die Kontraposition beweist, hat damit ausgeschlossen, dass A wahr und B zugleich falsch ist, und damit auch den ursprünglichen Satz bewiesen.",
+   "coach": [
+    "**„Beweis durch Kontraposition“ ist gemeistert und gespeichert.**\n\nDeine Begründung trifft den Kern: Beide Sätze sind nur im selben Fall falsch, nämlich wenn A wahr und B falsch ist, und deshalb sind sie äquivalent. Die Wahrheitstafel bestätigt das für alle vier Fälle. Vorher hattest du schon gezeigt, dass du genau verneinen, über die Kontraposition allgemein beweisen und sie von der Umkehrung unterscheiden kannst.\n\nAls Nächstes sind **3 Lernkarten** zu „Beweise und Zahlentheorie“ fällig. Danach kommt **„Beweis durch Widerspruch“**.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Kontraposition?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81527aac-1abf-588d-acae-b82a86564b06",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. „Beweis durch Kontraposition“ ist gespeichert, du kannst also beruhigt aufhören.\n\nWenn du weitermachst, warten die 3 Lernkarten und „Beweis durch Widerspruch“ auf dich. Ist mehr als ein Tag vergangen, wähle vorher auf [skillpilot.com](https://skillpilot.com/) noch einmal „Lernen starten“.\n\nGute Arbeit heute, bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zu dieser Lerneinheit sind **3 Lernkarten fällig**. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c632c68-fc34-582e-8581-ae9e55ab538f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "05ef006e-6125-53bc-a5b7-0c8d9d9797ff",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beweis durch Widerspruch\n\nDer Bruch $\\frac{97}{56}$ trifft $\\sqrt3$ fast genau: Sein Quadrat ist $\\frac{9409}{3136}$, und für genau $3$ müsste im Zähler $9408$ stehen. Gibt es irgendeinen anderen Bruch, der genau passt? Durchprobieren hilft nicht, denn es gibt unendlich viele Brüche.\n\nHier hilft ein **Widerspruchsbeweis**:\n\n1. Du nimmst das genaue Gegenteil der Behauptung an.\n2. Du folgerst daraus Schritt für Schritt, bis etwas Unmögliches herauskommt.\n3. Wenn alle Schritte richtig sind, muss die Annahme falsch sein. Also gilt die Behauptung.\n\nProbier die Idee an einer kleineren Frage aus:\n\n**Behauptung: Es gibt keine kleinste positive reelle Zahl.**\n\nWas würdest du annehmen, und wie könnte daraus ein Widerspruch entstehen? Eine erste Idee reicht. Wenn du lieber zuerst den ganzen Beweis für $\\sqrt3$ erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c632c68-fc34-582e-8581-ae9e55ab538f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde annehmen, dass es doch eine kleinste positive reelle Zahl gibt, und sie m nennen. Dann wäre m/2 aber auch positiv und kleiner als m, also kann m nicht die kleinste sein. Das ist der Widerspruch.",
+   "coach": [
+    "**Richtig, der Kern sitzt.** Du hast das genaue Gegenteil angenommen und mit $\\frac{m}{2}$ eine Zahl gefunden, die positiv und trotzdem kleiner als $m$ ist. Das widerspricht der Annahme, $m$ sei die kleinste.\n\nFür einen vollständigen Beweis fehlt nur der Schlusssatz: *Also ist die Annahme falsch, und es gibt keine kleinste positive reelle Zahl.*\n\nJetzt eine neue Behauptung. Du darfst dabei benutzen, dass $\\sqrt3$ irrational ist.\n\n**Die Zahl $2+\\sqrt3$ ist irrational.**\n\nBeweise das durch Widerspruch. Schreib den Beweis vollständig auf, und erkläre am Ende in eigenen Worten, **warum** der Widerspruch zeigt, dass die Behauptung stimmt.\n\nZur Erinnerung: Rational ist eine Zahl, die sich als Bruch ganzer Zahlen mit einem Nenner ungleich $0$ schreiben lässt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme das Gegenteil an: 2 + √3 ist rational. Dann gibt es ganze Zahlen p und q mit q ≠ 0, sodass\n\n2 + √3 = p/q\n\nJetzt ziehe ich auf beiden Seiten 2 ab:\n\n√3 = p/q − 2 = (p − 2q)/q\n\np − 2q ist eine ganze Zahl, weil p und q ganz sind, und q ist ungleich 0. Also wäre √3 ein Bruch ganzer Zahlen und damit rational. Das widerspricht der bekannten Tatsache, dass √3 irrational ist. Also ist die Annahme falsch, und 2 + √3 ist irrational.\n\n**Warum das die Behauptung zeigt:** Eine reelle Zahl ist entweder rational oder irrational, etwas Drittes gibt es nicht. Aus „2 + √3 ist rational“ folgt mit lauter richtigen Schritten etwas Falsches. Aus etwas Wahrem kann man durch richtiges Schließen aber nichts Falsches bekommen. Deshalb kann die Annahme nicht stimmen, und es bleibt nur, dass 2 + √3 irrational ist.",
+   "coach": [
+    "**Sehr guter Beweis.** Du hast die Annahme genau verneint, $\\sqrt3 = \\frac{p-2q}{q}$ sauber hergeleitet und begründet, dass das wirklich ein Bruch ganzer Zahlen mit Nenner ungleich $0$ ist. Auch deine Erklärung, warum der Widerspruch die Behauptung beweist, trifft den Punkt.\n\nDamit ist **Beweis durch Widerspruch** nach meiner Einschätzung gemeistert, und das ist gespeichert.\n\nJetzt ist noch **1 Lernkarte** dieser Einheit fällig. Danach kannst du mit **Induktionsbeweis durchführen** weitermachen oder dich an der Prüfungsaufgabe **Die Stimmung eines Klaviers** versuchen.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Widerspruchsbeweis?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5ea9b97-746f-5e8b-9fe1-26a8406ac3a9",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c7addf82-fa1c-5c6e-b0f5-5853ce67191e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "05ef006e-6125-53bc-a5b7-0c8d9d9797ff",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Prüfung ist geladen, hier kommt die vollständige Aufgabe.",
+    "Dein aktives Lernziel: Die Stimmung eines Klaviers\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal zusammen** ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen. Wenn du lieber nicht jetzt geprüft werden möchtest, kannst du auch ohne Wertung aussteigen.\n\n---\n\nJeder Ton hat eine Frequenz. Sie gibt an, wie oft er in einer Sekunde schwingt. Ein Tonschritt nach oben multipliziert die Frequenz mit einem festen Faktor. Bei einer Oktave ist der Faktor $2$, bei einer reinen Quinte $\\frac{3}{2}$. Gehst du mehrere Schritte nacheinander, werden ihre Faktoren multipliziert. Natürliche Zahlen beginnen in dieser Aufgabe bei $1$.\n\nDie Potenz $u^s$ ist das Produkt aus $s$ gleichen Faktoren $u$. Für $s=1$ ist sie einfach $u$. Die folgenden Regeln für Potenzen kennst du aus der Übung und darfst sie benutzen. Sie gelten für positive Zahlen $u$ und $v$ und für natürliche Zahlen $s$ und $t$:\n\n$$u^s\\cdot u^t=u^{s+t},\\qquad (u\\cdot v)^s=u^s\\cdot v^s,\\qquad \\left(\\frac{u}{v}\\right)^s=\\frac{u^s}{v^s}$$\n\n**A.** Zuerst geht es nur um Zahlen. Zwei Sätze sollen für alle natürlichen Zahlen $p$ und alle natürlichen Zahlen $k\\ge2$ gelten:\n\n- Satz I: „Wenn $p^k$ durch $2$ teilbar ist, dann ist $p$ durch $2$ teilbar.“\n- Satz II: „Wenn $p^k$ durch $8$ teilbar ist, dann ist $p$ durch $8$ teilbar.“\n\nEntscheide für jeden Satz, ob er wahr ist. Beweise einen wahren Satz über seine Kontraposition. Widerlege einen falschen Satz mit einem Gegenbeispiel. Rechne am Gegenbeispiel nach, dass die Voraussetzung erfüllt und die Folgerung falsch ist. Erkläre außerdem, warum ein Beweis der Kontraposition auch den ursprünglichen Satz beweist.\n\n**B.** Du startest bei einem Ton und gehst $m$ reine Quinten nach oben. Eine Freundin startet beim selben Ton und geht $n$ Oktaven nach oben. Die Anzahlen $m$ und $n$ sind natürliche Zahlen. Beweise durch Widerspruch, dass ihr nie beim selben Ton ankommt. Nimm außerdem $m=12$ und $n=7$. Berechne für dich und für deine Freundin, mit welchem Faktor die Frequenz des Starttons insgesamt multipliziert wird. Für diese Rechnung darfst du einen Taschenrechner benutzen. Runde auf eine Nachkommastelle, wenn ein Faktor keine ganze Zahl ist. Gib an, wer von euch bei der größeren Frequenz ankommt.\n\n**C.** Reine Quinten kommen jetzt nicht mehr vor. Stattdessen wird eine Oktave in $k$ gleiche Schritte geteilt. Jeder Schritt multipliziert die Frequenz mit demselben positiven Faktor $x$, und alle $k$ Schritte zusammen ergeben genau eine Oktave. Beweise durch Widerspruch, dass $x$ für jede natürliche Zahl $k\\ge2$ irrational ist. Du darfst benutzen, was du in A bewiesen hast. Nenne die Stelle in deinem Beweis, an der du $k\\ge2$ brauchst. Erkläre, was an dieser Stelle für $k=1$ geschieht.\n\n**D.** Ein beliebiger Tonschritt hat den positiven Faktor $y$. Zwei solche Schritte haben zusammen den Faktor $y^2$. Lea behauptet: „Wenn $y$ irrational ist, dann ist auch $y^2$ irrational.“ Sie begründet das so: „Ich nehme die Kontraposition. Ist $y$ rational, dann ist $y=\\frac{p}{q}$ mit natürlichen Zahlen $p$ und $q$. Dann ist $y^2=\\frac{p^2}{q^2}$ auch rational. Also stimmt meine Behauptung.“\n\nErkläre, welchen Fehler Lea macht. Formuliere die richtige Kontraposition ihrer Behauptung. Formuliere dann den Wenn-dann-Satz, dessen Kontraposition sie mit ihrer Rechnung wirklich bewiesen hat. Entscheide, ob Leas Behauptung wahr ist. Ist sie wahr, dann beweise sie. Ist sie falsch, dann nenne ein Gegenbeispiel und zeige daran ausdrücklich, dass die Voraussetzung erfüllt und die Folgerung falsch ist.\n\n---\n\nGib alles als Text ab. Potenzen kannst du als `p^k` schreiben und Wurzeln als „Wurzel aus“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c7addf82-fa1c-5c6e-b0f5-5853ce67191e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c7addf82-fa1c-5c6e-b0f5-5853ce67191e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c632c68-fc34-582e-8581-ae9e55ab538f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c632c68-fc34-582e-8581-ae9e55ab538f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n**Satz I ist wahr.** Die Kontraposition lautet: „Wenn p nicht durch 2 teilbar ist, dann ist p^k nicht durch 2 teilbar.“\n\nBeweis: p ist ungerade, also p = 2a+1 mit einer ganzen Zahl a ≥ 0. Das Produkt zweier ungerader Zahlen ist wieder ungerade, denn\n\n(2a+1)·(2b+1) = 2·(2ab+a+b) + 1.\n\np^k ist ein Produkt aus k Faktoren p. Ich multipliziere sie nacheinander: p·p ist ungerade, mal p wieder ungerade, und so weiter bis zum k-ten Faktor. Also ist p^k ungerade, also nicht durch 2 teilbar. Damit ist die Kontraposition und so auch Satz I bewiesen.\n\n**Satz II ist falsch.** Gegenbeispiel: p = 2, k = 3 (beide natürlich, k ≥ 2).\n- Voraussetzung: p^k = 2^3 = 8 ist durch 8 teilbar, sie ist also erfüllt.\n- Folgerung: p = 2 ist nicht durch 8 teilbar, weil 2/8 keine ganze Zahl ist. Sie ist also falsch.\n\n**Warum die Kontraposition genügt:** „Wenn V, dann F“ ist nur in einem Fall falsch, nämlich wenn V gilt und F nicht. „Wenn nicht F, dann nicht V“ ist genau in demselben Fall falsch. Beide Sätze sind also gleichwertig. Anders gesagt: Gilt V und wäre F falsch, dann würde nach der Kontraposition auch V nicht gelten, was nicht sein kann.\n\n**B.**\n\nAnnahme (Gegenteil): Es gibt natürliche Zahlen m und n, bei denen wir beim selben Ton ankommen. Der Startton hat eine positive Frequenz, also müssen die Gesamtfaktoren gleich sein:\n\n(3/2)^m = 2^n\n\n3^m / 2^m = 2^n\n\n3^m = 2^n · 2^m = 2^(n+m)\n\nRechts steht wegen n+m ≥ 1 eine gerade Zahl. Links ist 3^m ungerade: 3 ist nicht durch 2 teilbar, also nach der Kontraposition aus A auch 3^m nicht (für m = 1 ist es einfach 3). Eine Zahl kann nicht zugleich gerade und ungerade sein. Widerspruch. Also ist die Annahme falsch, und wir kommen nie beim selben Ton an.\n\nFür m = 12 und n = 7:\n- ich: (3/2)^12 = 531441/4096 ≈ 129,7\n- Freundin: 2^7 = 128\n\nIch komme bei der größeren Frequenz an.\n\n**C.**\n\nDie k gleichen Schritte ergeben eine Oktave, also x^k = 2.\n\nAnnahme: x ist rational. Weil x positiv ist, gilt x = p/q mit natürlichen Zahlen p und q, und ich wähle den Bruch vollständig gekürzt.\n\nDann ist p^k / q^k = 2, also p^k = 2·q^k.\n\nDamit ist p^k gerade. Nach Satz I ist p gerade, also p = 2r mit einer natürlichen Zahl r. Einsetzen:\n\n2^k · r^k = 2·q^k\n\nq^k = 2^(k−1) · r^k\n\n**Hier brauche ich k ≥ 2:** Dann ist k−1 ≥ 1, also steht rechts mindestens ein Faktor 2. Somit ist q^k gerade, und nach Satz I ist auch q gerade.\n\np und q sind also beide durch 2 teilbar. Das widerspricht der Annahme, dass p/q vollständig gekürzt ist. Also ist x irrational.\n\n**Für k = 1:** Dann ist 2^(k−1) = 2^0 = 1, und es steht nur q = r da. Daraus folgt nicht, dass q gerade ist, es entsteht also kein Widerspruch. Tatsächlich ist dann x = 2 = 2/1 rational.\n\n**D.**\n\n**Leas Fehler:** Sie hat die Kontraposition falsch gebildet. Sie hat Voraussetzung und Folgerung einzeln verneint, aber nicht vertauscht.\n\n**Richtige Kontraposition ihrer Behauptung:** „Wenn y^2 rational ist, dann ist y rational.“\n\n**Wirklich bewiesen** hat sie „Wenn y rational ist, dann ist y^2 rational“. Das ist die Kontraposition von: **„Wenn y^2 irrational ist, dann ist y irrational.“**\n\n**Leas Behauptung ist falsch.** Gegenbeispiel: y = Wurzel aus 2 (positiv).\n- Voraussetzung: y ist irrational. Das folgt aus C mit k = 2, denn y^2 = 2. Sie ist also erfüllt.\n- Folgerung: y^2 = 2 = 2/1 ist rational, also nicht irrational. Sie ist falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Die Prüfung **Die Stimmung eines Klaviers** ist nach meiner Bewertung gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Satz I sauber über die Kontraposition bewiesen, Satz II mit passendem Gegenbeispiel widerlegt und vollständig nachgerechnet. Auch die Gleichwertigkeit der Kontraposition ist richtig begründet. |\n| **B** | 3/3 | Widerspruch über $3^m=2^{m+n}$ (ungerade gegen gerade), allgemein für alle $m$ und $n$. Den Fall $m=1$ hast du extra bedacht. Beide Faktoren und der Vergleich stimmen. |\n| **C** | 3/3 | Vollständiger Beweis für alle $k\\ge2$. Die entscheidende Stelle $2^{k-1}$ hast du benannt und den Fall $k=1$ erklärt. |\n| **D** | 3/3 | Fehler erkannt, Kontraposition und tatsächlich bewiesenen Satz richtig formuliert, Behauptung mit Gegenbeispiel widerlegt. |\n\n**Vergleich mit der Musterlösung:** Die Wege sind im Kern dieselben. Du hast nur andere Gegenbeispiele gewählt:\n- **A:** du $p=2,\\ k=3$, die Musterlösung $p=4,\\ k=2$.\n- **D:** du $y=\\sqrt2$, die Musterlösung $y=\\sqrt3$. Dass $\\sqrt2$ irrational ist, hast du geschickt aus deinem eigenen Teil C mit $k=2$ gefolgert.\n\nAls Nächstes kommt **Induktionsbeweis durchführen**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+      "expectedStateVersion": 15,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 16.5
+   }
+  }
+ ]
+}

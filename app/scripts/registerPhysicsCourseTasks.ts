@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// Registers new tasks of the Physics course once they stand in the catalog: their semantic kind, the decision
+// Registers new tasks and goals of the Physics course once they stand in the catalog: their semantic kind, the decision
 // whether they ask for arrows of directed quantities, and the current receipts of both arrow checks.
-// Write <folder>/directed-quantity-arrows.actual.json first: one row per new task and per cluster that gained one
+// Write <folder>/directed-quantity-arrows.actual.json first: one row per new task or goal and per cluster that gained one
 // (goalId, usage, representationKinds, basis, rationale) and the paths of the readings under sourceBindings.
 // The script fills in the fingerprints. It refuses a catalog change that no row explains.
 // Usage (from app/): npx tsx scripts/registerPhysicsCourseTasks.ts --folder <folder under quality/learning-units>
@@ -54,11 +54,12 @@ ledger.decisions = goals.map(goal => {
     assert(decision?.sourceFingerprint === sourceFingerprint, `${goal.id} changed without a row in ${evidencePath}`)
     return decision
   }
-  assert(decision || goal.examData, `${goal.id} is new and no task`)
+  assert(decision || goal.examData || (goal.type === 'atomic' && !goal.nodeKind), `${goal.id} is new and neither a task nor an ordinary goal`)
   return {
-    goalId: goal.id, sourceFingerprint, semanticKind: decision?.semanticKind ?? 'practiceAssessment',
+    goalId: goal.id, sourceFingerprint, semanticKind: decision?.semanticKind ?? (goal.examData ? 'practiceAssessment' : 'curricularAtomic'),
     decisionStatus: 'authoritative',
-    decisionBasis: decision?.decisionBasis ?? 'reviewed-current-post-split-practice-assessment',
+    decisionBasis: decision?.decisionBasis ?? (goal.examData ? 'reviewed-current-post-split-practice-assessment'
+      : 'reviewed-current-semantic-recheck-curricular-atomic'),
     directedQuantityArrows: { usage: row.usage, representationKinds: row.representationKinds,
       evidence: { path: evidencePath, sha256: evidenceSha256, entryId: goal.id } },
   }
