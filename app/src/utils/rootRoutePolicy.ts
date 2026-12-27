@@ -1,4 +1,5 @@
 import { localizedVideoPaths } from '../config/publicVideos'
+import { goalPathRoute } from './goalPathSource'
 
 interface SessionSetupRouteContext {
   pathname: string
@@ -18,7 +19,7 @@ const CORELESS_PUBLIC_PATHS = new Set([
 
 const isCorelessPublicPath = (pathname: string) => {
   const normalized = pathname.replace(/\/+$/u, '')
-  return CORELESS_PUBLIC_PATHS.has(normalized)
+  return CORELESS_PUBLIC_PATHS.has(normalized) || goalPathRoute(normalized) !== null
 }
 
 export const shouldRunApplicationCore = (pathname: string) => (

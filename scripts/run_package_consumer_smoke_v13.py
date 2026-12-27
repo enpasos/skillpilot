@@ -92,7 +92,7 @@ PINNED_HELPER_SHA256 = {
     "scripts/v1.3/package_consumer_browser_smoke.cjs": "f3bc947aee48eb9bbeac8e9f975b655f35cde6dfbd3f0a947801230ca0a92643",
     "scripts/package_consumer_runtime.init.gradle": "e084d70053a16a9a499a3cab7e807035d9179ee0f318f26318de798f096b470b",
     "scripts/package_consumer_sandbox_entry.py": "32c348c4912271f3773705477bd4f2d86ad332ed2a68a92498188f45879499d3",
-    "scripts/package_consumer_smoke_http.py": "d66a383bb0d1188e69378022682fa7bfe68432de37e4ea70d5540b9d1b7a64f2",
+    "scripts/package_consumer_smoke_http.py": "4aab5421f647935a77c1135ec134f5cc192ee8fd651a20f09afacba9e6d42832",
 }
 
 BACKEND_CLASSPATH_RESOURCES = (
@@ -1622,12 +1622,13 @@ def self_test() -> None:
         goals: list[dict[str, Any]] | None = None,
         preferences_status: int = 200,
         origin_id: str | None = None,
+        restore_status: int = 200,
     ):
-        preference_calls: list[tuple[str, str, Any]] = []
+        plain_calls: list[tuple[str, str, Any]] = []
 
         def fake_request(path: str, *, method: str = "GET", json_body: Any | None = None):
-            preference_calls.append((path, method, json_body))
-            return preferences_status, {}, b""
+            plain_calls.append((path, method, json_body))
+            return restore_status if path.endswith("/import") else preferences_status, {}, b""
 
         queue = list(responses)
 
@@ -1650,12 +1651,10 @@ def self_test() -> None:
             {"fixture-deck"},
             origin_id=origin_id,
         )
-        expected_preference_call = (
-            f"/api/ui/learners/{encoded_learner}/preferences",
-            "PUT",
-            {"autoPilot": False},
-        )
-        if preference_calls != [expected_preference_call] or queue:
+        expected_calls = [(f"/api/ui/learners/{encoded_learner}/preferences", "PUT", {"autoPilot": False})]
+        if origin_id is not None:
+            expected_calls.append((f"/api/ui/learners/{encoded_learner}/import", "POST", earlier_results))
+        if plain_calls != expected_calls or queue:
             raise SmokeFailure("Fixture helper did not execute the exact closed request sequence")
         return result
 
@@ -1791,7 +1790,8 @@ def self_test() -> None:
     )
 
     # The v1.5 mathematics fixture requires one additional, ordinary goal. The
-    # orientation may neither reveal the deck nor allow activation by ID.
+    # orientation may neither reveal the deck nor allow activation by ID, and on
+    # the day of that goal the deck still waits. A signed backup dates it back.
     def origin_responses():
         sequence = fixture_json_responses()
         path, method, _, status, response, body = sequence[1]
@@ -1804,18 +1804,38 @@ def self_test() -> None:
             "stateMachine": {"requiredAction": "setActiveGoal", "goalOptions": [{"id": "origin"}]},
         }
         active = {"activeGoal": {"id": "origin"}, "stateMachine": {"requiredAction": "teachActiveGoal"}}
-        saved = {**orientation, "savedGoalId": "origin"}
+        saved = {
+            **orientation,
+            "savedGoalId": "origin",
+            "frontier": [],
+            "stateMachine": {"requiredAction": "setScope", "goalOptions": [{"id": "wider-scope"}]},
+        }
         sequence[10:11] = [
             (path, method, request_body, status, origin_frontier, helper_module.canonical_json(origin_frontier)),
             sequence[4],
             (sequence[6][0], "POST", {"goalId": "origin", "redirect": False}, 200, active, helper_module.canonical_json(active)),
             (path, method, {"goalId": "origin", "mastery": {"origin": 1.0}}, 200, saved, helper_module.canonical_json(saved)),
+            sequence[4],
         ]
         return sequence
 
-    def run_with_origin(sequence):
+    configured_secret = helper_module.SIGNING_SECRET_ARGUMENT + "consumer-smoke-not-production"
+    if runtime_configuration()["applicationArguments"].count(configured_secret) != 1:
+        raise SmokeFailure("The consumer configuration does not name the signing secret of its backups once")
+    helper_module.archive_signing_secret = lambda: b"consumer-smoke-not-production"
+    helper_module.earlier_day = lambda: "2026-12-25T12:00:00Z"
+    earlier_text = (
+        '{"learner":null,"mastery":{"orientation-goal":{"value":1.0,"updatedAt":"2026-12-25T12:00:00Z"},'
+        '"origin":{"value":1.0,"updatedAt":"2026-12-25T12:00:00Z"}},"plannedGoals":null,"copySources":null}'
+    )
+    earlier_results = {
+        "data": json.loads(earlier_text),
+        "signature": "8eeb836f463db3821dbaa8cc26fdda7403b8c3dd15f99d98119e6f10c5b5c497",
+    }
+
+    def run_with_origin(sequence, **options):
         origin = {"id": "origin", "type": "atomic", "requires": ["orientation-goal"]}
-        return run_fixture_helper(sequence, goals=[*fixture_goals, origin], origin_id="origin")
+        return run_fixture_helper(sequence, goals=[*fixture_goals, origin], origin_id="origin", **options)
 
     _, origin_evidence = run_with_origin(origin_responses())
     if origin_evidence.get("fixtureOriginGoalId") != "origin":
@@ -1827,6 +1847,19 @@ def self_test() -> None:
     path, method, body, _, response, raw = early_activation[11]
     early_activation[11] = (path, method, body, 200, response, raw)
     expect_fixture_failure("memory activated before card origin", lambda: run_with_origin(early_activation))
+    same_day_offer = origin_responses()
+    path, method, body, status, response, _ = same_day_offer[13]
+    response = {**response, "frontier": [{"id": "memory-goal"}]}
+    same_day_offer[13] = (path, method, body, status, response, helper_module.canonical_json(response))
+    expect_fixture_failure("memory offered on the day of its origin", lambda: run_with_origin(same_day_offer))
+    same_day_activation = origin_responses()
+    path, method, body, _, response, raw = same_day_activation[14]
+    same_day_activation[14] = (path, method, body, 200, response, raw)
+    expect_fixture_failure("memory activated on the day of its origin", lambda: run_with_origin(same_day_activation))
+    expect_fixture_failure(
+        "backup with the earlier results refused",
+        lambda: run_with_origin(origin_responses(), restore_status=400),
+    )
 
     wrong_memory_mode = fixture_json_responses()
     path, method, body, status, response, _response_body = wrong_memory_mode[13]

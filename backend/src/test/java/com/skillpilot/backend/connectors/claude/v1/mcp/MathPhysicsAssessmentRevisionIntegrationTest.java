@@ -9,6 +9,7 @@ import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.SignedLearnerDataDTO;
 import com.skillpilot.backend.completion.AssessmentMaterialRevision;
 import com.skillpilot.backend.completion.CompletionProfileCompiler;
+import com.skillpilot.backend.completion.LearningPlanCompletionContext;
 import com.skillpilot.backend.completion.LearningPlanCompletionProjection;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
@@ -171,8 +172,8 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         var projection = new LearningPlanCompletionProjection();
         var waived = projection.waivedGoals(context, observed, ids -> passes);
         assertThat(waived).doesNotContain(COORDINATES, ADDITION, TRANSLATION, ROOTS);
-        assertThat(own.rootGoalIds()).doesNotContain(COORDINATES, ADDITION, TRANSLATION);
-        assertThat(own.rootGoalIds().contains(ROOTS)).isEqualTo(land.equals("DE-HE"));
+        // Since 27 December 2026 the building block of the roots of unity has a closing task that applies in every Land.
+        assertThat(own.rootGoalIds()).doesNotContain(COORDINATES, ADDITION, TRANSLATION, ROOTS);
         assertThat(projection.waivedGoals(context, observed, ids -> Map.of(DECK, 1.0)))
                 .doesNotContain(COORDINATES, ADDITION, TRANSLATION);
         if (land.equals("DE-BY")) {
@@ -191,14 +192,14 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
             allExams.put(COMPLEX_CORE, 1.0);
             allExams.put(COMPLEX_MATRIX, 1.0);
         }
-        var afterSplit = projection.waivedGoals(context, observed, ids -> allExams);
-        assertThat(afterSplit.contains(POLAR)).isEqualTo(land.equals("DE-HE"));
-        assertThat(afterSplit).doesNotContain(COORDINATES, ADDITION, TRANSLATION, ROOTS);
         allExams.put(TRANSLATION_EXAM, 1.0);
         if (targets.contains(ROOTS_EXAM)) allExams.put(ROOTS_EXAM, 1.0);
-        var afterExams = projection.waivedGoals(context, observed, ids -> allExams);
-        assertThat(afterExams).contains(COORDINATES, ADDITION, TRANSLATION, POLAR);
-        assertThat(afterExams.contains(ROOTS)).isEqualTo(targets.contains(ROOTS_EXAM));
+        // The closing tasks of the building blocks still ask for these skills, so the older exams alone waive none of them.
+        assertThat(projection.waivedGoals(context, observed, ids -> allExams))
+                .doesNotContain(COORDINATES, ADDITION, TRANSLATION, ROOTS, POLAR);
+        var complexSkills = Set.of(COORDINATES, ADDITION, TRANSLATION, ROOTS, POLAR);
+        examsBuildingOn(context, complexSkills).forEach(exam -> allExams.put(exam, 1.0));
+        assertThat(projection.waivedGoals(context, observed, ids -> allExams)).containsAll(complexSkills);
         assertThat(projection.waivedGoalsWithCards(context, observed,
                 ids -> learners.resolveLearningPlanCompletionMastery(learnerId, allExams, ids), Map.of()))
                 .doesNotContain(COORDINATES, ADDITION, POLAR, ROOTS);
@@ -238,6 +239,23 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         }
     }
 
+    /** The exams of the learner's curriculum whose own prerequisites lead to one of these goals. */
+    private static Set<String> examsBuildingOn(LearningPlanCompletionContext context, Set<String> goals) {
+        var exams = new LinkedHashSet<String>();
+        for (String id : context.level2TargetGoalIds()) {
+            var goal = context.canonicalGoals().get(id);
+            if (goal == null || goal.getExamData() == null) continue;
+            var seen = new LinkedHashSet<>(goal.getRequires());
+            for (var queue = new java.util.ArrayDeque<>(seen); !queue.isEmpty();) {
+                var prerequisite = context.canonicalGoals().get(queue.remove());
+                if (prerequisite == null || prerequisite.getRequires() == null) continue;
+                prerequisite.getRequires().stream().filter(seen::add).forEach(queue::add);
+            }
+            if (goals.stream().anyMatch(seen::contains)) exams.add(id);
+        }
+        return exams;
+    }
+
     @ParameterizedTest
     @ValueSource(booleans = {false, true})
     void anOldExamPassCannotStrandTheLastLockedCardsInChat(boolean autoPilot) throws Exception {
@@ -245,15 +263,12 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         var learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setAutoPilot(autoPilot);
         learnerRepository.saveAndFlush(learner);
-        var chain = Set.of(COORDINATES, ADDITION, POLAR, RADIANS, MATRIX,
+        // Since 27 December 2026 the equations have a card too, so a card needs every goal the old exam covered.
+        var chain = Set.of(COORDINATES, ADDITION, POLAR, RADIANS, MATRIX, EQUATION,
                 "9a0987cd-1e6e-5c09-a602-9fda43b8f655", "5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d",
                 "a7fb1a7a-8315-5bcb-842e-48293293dfcc");
-        // Equations have no card. The matrix goal now unlocks the extension card.
-        var examOnly = Set.of(EQUATION);
-        var missing = new LinkedHashSet<>(chain);
-        missing.addAll(examOnly);
         var time = Instant.parse("2026-12-01T10:00:00Z");
-        var state = fillOtherResults(learner, missing, time);
+        var state = fillOtherResults(learner, chain, time);
         var old = previous(Exam.COMPLEX);
         masteryRepository.saveAndFlush(new Mastery(learner, Exam.COMPLEX.id, 1.0));
         transactions.executeWithoutResult(status ->
@@ -262,20 +277,23 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         var historical = examPasses.export(learnerId);
         assertThat(raw).containsEntry(Exam.COMPLEX.id, 1.0);
         assertThat(raw.keySet()).doesNotContainAnyElementsOf(chain);
-        assertThat(state.get(DECK)).hasSize(9).containsKeys("math_complex_c10", "math_complex_c11");
+        // The cards of the roots of unity and of the history of the complex numbers follow goals outside the chain.
+        var early = Set.of("math_complex_c14", "math_complex_c18");
+        assertThat(state.get(DECK)).containsKeys("math_complex_c11", "math_complex_c13").containsKeys(early.toArray(String[]::new));
+        var locked = new LinkedHashSet<>(state.get(DECK).keySet());
+        locked.removeAll(early);
         for (boolean done : List.of(false, true, false)) {
-            Map<String, Object> saved = done ? state.get(DECK) : Map.of("math_complex_c10", state.get(DECK).get("math_complex_c10"));
+            Map<String, Object> saved = new HashMap<>(state.get(DECK));
+            if (!done) saved.keySet().retainAll(early);
             transactions.executeWithoutResult(status -> cardStates.replaceNode(learnerId, DECK, saved, time));
             var level = learners.getCoachLearnerState(learnerId).levelCompletion();
             assertThat(level.complete()).isEqualTo(done);
             assertThat(level.planningCreditGoalIds()).isEmpty();
-            assertThat(level.waivedTargetGoalIds()).containsAll(examOnly);
             if (done) {
                 assertThat(level.pendingTargetCount()).isZero();
                 assertThat(level.waivedTargetGoalIds()).containsAll(chain);
             } else {
-                assertThat(learners.getClientState(learnerId, DECK).lockedCardIds()).hasSize(8)
-                        .contains("math_complex_c11");
+                assertThat(learners.getClientState(learnerId, DECK).lockedCardIds()).containsExactlyInAnyOrderElementsOf(locked);
                 assertThat(level.pendingTargetCount()).isEqualTo(chain.size() + 1);
                 assertThat(level.waivedTargetGoalIds()).doesNotContainAnyElementsOf(chain);
                 JsonNode chat = openSession("de");
@@ -453,7 +471,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         var choice = StreamSupport.stream(offer.required("frontier").spliterator(), false)
                 .filter(row -> goal.equals(row.path("id").asText())).findFirst().orElseThrow();
         assertThat(choice.path("autopilotChoice").asBoolean()).isEqualTo(autoPilot);
-        assertThat(offer.toString()).doesNotContain("Die fehlende erste Spalte");
+        assertThat(offer.toString()).doesNotContain("Das Heft mit dem Tintenfleck");
         if (!advanced) {
             assertThat(call(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Map.of("goalId", MATRIX,
                     "expectedStateVersion", version(), "clientRequestId", UUID.randomUUID().toString())).isError()).isTrue();
@@ -475,15 +493,16 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
     private void checkMatrixPractice(JsonNode chat, String goal, boolean english) {
         assertThat(chat.at("/activeGoal/id").asText()).isEqualTo(goal);
         if (!MATRIX.equals(goal)) {
-            assertThat(chat.toString()).doesNotContain("Die fehlende erste Spalte", "The missing first column");
+            assertThat(chat.toString()).doesNotContain("Das Heft mit dem Tintenfleck", "The notebook with the ink blot");
             return;
         }
         var practice = chat.at("/activeGoalContext/practiceExercise");
         assertThat(practice.path("title").asText())
-                .isEqualTo(english ? "The missing first column" : "Die fehlende erste Spalte");
+                .isEqualTo(english ? "The notebook with the ink blot" : "Das Heft mit dem Tintenfleck");
+        // The ink blot hides the first column, and only the second one can be read.
         assertThat(practice.path("prompt").asText())
-                .contains(english ? "second column" : "zweite Spalte", "3-2i", "x+yi");
-        assertThat(practice.path("evidenceCriteria").size()).isEqualTo(2);
+                .contains(english ? "second column" : "zweite Spalte", "$\\begin{pmatrix}3\\\\-2\\end{pmatrix}$", "$x+yi$");
+        assertThat(practice.path("evidenceCriteria").size()).isEqualTo(4);
         assertThat(practice.toString()).doesNotContain("solution", "hint", "-2-3i", "−2−3i");
         var render = call(ClaudeV1Contract.TOOL_RENDER_GOAL_VISUALIZATION, Map.of(
                 "goalId", MATRIX, "expectedStateVersion", chat.required("stateVersion").asLong()));

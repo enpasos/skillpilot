@@ -25,6 +25,8 @@ const MATH_DECK_FILES = [
   'de_gymnasium_math_flashcards_stochastics_core.en.json',
   'de_gymnasium_math_flashcards_complex_parameter.de.json',
   'de_gymnasium_math_flashcards_complex_parameter.en.json',
+  'de_gymnasium_math_flashcards_proof_number_theory.de.json',
+  'de_gymnasium_math_flashcards_proof_number_theory.en.json',
 ]
 
 const PHYSICS_DECK_FILES = [

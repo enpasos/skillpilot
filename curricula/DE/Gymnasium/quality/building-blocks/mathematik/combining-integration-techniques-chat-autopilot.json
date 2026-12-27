@@ -1,0 +1,752 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "154948eb-5004-54a0-86ba-78fb511b594f",
+ "label": "combining-integration-techniques",
+ "title": "Mehrere Integrationsregeln verbinden",
+ "taskId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+ "contentSha256": "sha256:9b3e80dd483971e52efbc994ee4cd48e7171b42a9360ae10a1bc503948499a2c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 596,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/autopilot/walk-autopilot-transcript-596.json",
+   "finalSha256": "sha256:cc3dd643a7ce168261863ee97eb64da1b587dbcd55b41e47e944e1b074c93c96",
+   "sha256": "sha256:90d880df7af806bc56b101badf69b59df64e8635dcfc12468a3c500ce137e55e",
+   "bytes": 2112503,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 418,
+   "firstGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+   "chosenBy": "backend",
+   "startedInTurn": 417
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+     "completed": true,
+     "turn": 424,
+     "conversation": 68,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 420,
+   "conversation": 67,
+   "stoppedAtGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 68,
+   "turn": 421,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9a6f3bb79c126aa9125c1f84d84888dadc8d640bff00c10609a75bfcda302bdd",
+    "rubricRevision": "sha256:46aec6d6f42f3d9ced66efdb2dfbb52579e79675693a71f4c579dea7643d07cb",
+    "fingerprint": "sha256:81230e773a4f669ce4fb253b2732aa51ae4ab546703e34096f3c70f79370f9e9",
+    "passedAt": "2026-12-27T04:54:21.671949Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 425,
+   "taskCoverage": 1,
+   "handedInTurn": 426,
+   "evaluatedInTurn": 426,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 426,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 426,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9a6f3bb79c126aa9125c1f84d84888dadc8d640bff00c10609a75bfcda302bdd",
+    "rubricRevision": "sha256:46aec6d6f42f3d9ced66efdb2dfbb52579e79675693a71f4c579dea7643d07cb",
+    "fingerprint": "sha256:81230e773a4f669ce4fb253b2732aa51ae4ab546703e34096f3c70f79370f9e9",
+    "passedAt": "2026-12-27T04:54:21.671949Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+   "toTitle": "Flächeninhalte mithilfe uneigentlicher Integrale ermitteln (LK)",
+   "to": {
+    "block": "finite-area-with-an-infinite-limit-of-integration",
+    "unitId": "5bbe31a1-2343-5eb5-9515-a40f1b3733ed"
+   },
+   "turn": 426,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 417,
+   "goalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 424,
+   "goalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 426,
+   "goalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 67,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T04:52:07.055Z",
+   "endedAt": "2026-12-27T04:52:49.910Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 68,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T04:52:50.773Z",
+   "endedAt": "2026-12-27T04:54:27.569Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5ccf0d90-2967-576e-8f72-f002792d8515": "Integrationstechniken gezielt kombinieren",
+  "d307e4c7-02b0-5cd1-9727-bab940e80f58": "Das Versuchsbecken",
+  "bfc2bf06-9b37-4912-a8eb-25fb5d489d72": "Flächeninhalte mithilfe uneigentlicher Integrale ermitteln (LK)",
+  "73b87aaa-625c-5f5c-9046-0ee3bd499640": "Der Graben nach dem Gewitter"
+ },
+ "cost": {
+  "coachUsd": 0.4735,
+  "learnerUsd": 0.1373,
+  "totalUsd": 0.6108
+ },
+ "startedAt": "2026-12-27T04:52:07.055Z",
+ "finishedAt": "2026-12-27T04:54:27.569Z",
+ "transcript": [
+  {
+   "index": 417,
+   "conversation": 66,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nDer Durchfluss wächst gleichmäßig von 2 auf 5 in 3 Stunden, also ist er $2+t$. Mal Schlamm pro Kubikmeter ergibt sich die Rate\n\n$$r(t)=(2+t)\\cdot 6\\sin t \\quad\\left(\\tfrac{m^3}{h}\\cdot\\tfrac{kg}{m^3}=\\tfrac{kg}{h}\\right)$$\n\nIch leite $u=t+2$ ab ($u'=1$) und integriere $v'=\\sin t$ ($v=-\\cos t$):\n\n$$\\int_0^3 r(t)\\,dt=6\\Big(\\big[-(t+2)\\cos t\\big]_0^3+\\int_0^3\\cos t\\,dt\\Big)=6\\,(-5\\cos 3+2+\\sin 3)\\approx 42{,}55$$\n\nIn den ersten drei Stunden kommen also etwa **42,55 kg Schlamm** vorbei.\n\nBei vertauschten Rollen ($u=\\sin t$, $v'=t+2$, $v=\\frac{t^2}{2}+2t$) entstünde das neue Integral $6\\int_0^3\\left(\\frac{t^2}{2}+2t\\right)\\cos t\\,dt$. Der Polynomgrad steigt von 1 auf 2, das Integral wird also schwieriger. Bei meiner Wahl bleibt nur $\\cos t$ übrig.\n\n**Teil B**\n\nIch folge dem Rat hier nicht. Ich leite $\\ln t$ ab und integriere die Potenz $t^{-2}$, denn aus $\\ln t$ wird $\\frac1t$, und das neue Integral enthält nur noch eine Potenz. Leitet man dagegen $t^{-2}$ ab, muss man $\\ln t$ integrieren, und im neuen Integral steht wieder $\\frac{\\ln t}{t^2}$. Das ließe sich zwar noch nach dem Integral auflösen, ist aber unnötig umständlich.\n\n$u=\\ln t,\\; u'=\\frac1t$ und $v'=t^{-2},\\; v=-\\frac1t$\n\n$$M(T)=20\\Big(\\big[-\\tfrac{\\ln t}{t}\\big]_1^T+\\int_1^T t^{-2}\\,dt\\Big)=20\\Big(-\\tfrac{\\ln T}{T}-\\tfrac1T+1\\Big)=20-\\frac{20\\,(1+\\ln T)}{T}$$\n\n(in kg)\n\nFür $T>1$ ist $\\ln T>0$ und $T>0$, also ist $\\frac{20(1+\\ln T)}{T}>0$. Von 20 wird immer etwas Positives abgezogen, deshalb gilt $M(T)<20$ kg.\n\n**Teil C**\n\nPartielle Integration mit $u=t$ und $v'=B'(t)$ (das geht, weil $B'$ stetig ist):\n\n$$\\int_0^4 t\\,B'(t)\\,dt=\\big[t\\,B(t)\\big]_0^4-\\int_0^4 B(t)\\,dt$$\n\n$$26=4B(4)-0\\cdot B(0)-30\\quad\\Rightarrow\\quad B(4)=14$$\n\nNach vier Stunden sind **14 kg Laub** im Gitter. Die Anfangsmasse $B(0)$ muss man nicht kennen, weil sie an der unteren Grenze mit $t=0$ multipliziert wird und damit wegfällt.\n\n**Teil D**\n\n$u=6-t,\\; u'=-1$ und $v'=e^t,\\; v=e^t$\n\n$$\\int_0^2 (6-t)e^t\\,dt=\\big[(6-t)e^t\\big]_0^2-\\int_0^2(-1)e^t\\,dt=(4e^2-6)+(e^2-1)=5e^2-7\\approx 29{,}95$$\n\nDie Sandmasse beträgt etwa **29,95 kg**.\n\nNora hat $4e^2-6\\approx 23{,}56$ kg. **Ihre Aussage ist falsch:** Ihr Ergebnis ist zu klein, nicht zu groß. Vor dem Integral steht zwar ein Minus, aber $u'=-1$ ist auch negativ. Der weggelassene Teil ist deshalb $-\\int_0^2(-1)e^t\\,dt=+\\int_0^2 e^t\\,dt=e^2-1>0$. Ihr Ergebnis weicht um $e^2-1\\approx$ **6,39 kg** nach unten ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** In meiner Bewertung ist die Prüfung „Der Graben nach dem Gewitter“ damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Schlamm | 3 / 3 | Rate $(t+2)\\cdot 6\\sin t$ richtig aufgestellt, Masse $\\approx 42{,}55$ kg. Deine Wahl ist mit dem höheren Polynomgrad bei vertauschten Rollen begründet. |\n| **B** Kies | 3 / 3 | Rat begründet abgelehnt, Term $20-\\frac{20(1+\\ln T)}{T}$ hergeleitet und die Schranke von $20$ kg sauber begründet. |\n| **C** Laub | 3 / 3 | $B(4)=14$ kg ohne Term für $B$ bestimmt. $B(0)$ fällt weg, weil es mit $0$ multipliziert wird. |\n| **D** Sand | 3 / 3 | $5e^2-7\\approx 29{,}95$ kg, Noras Aussage mit $u'=-1$ widerlegt und die Abweichung $e^2-1\\approx 6{,}39$ kg angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr. In B führt sie zusätzlich an, dass beim Ableiten der Potenz die Stammfunktion $t\\ln t-t$ nötig wird und der Logarithmus im neuen Integral bleibt. Du hast außerdem richtig bemerkt, dass man auch dann noch nach dem Integral auflösen könnte, nur umständlicher.\n\nAls nächstes Thema steht **„Integrationstechniken gezielt kombinieren“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+      "expectedStateVersion": 231,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+      "savedMastery": 1,
+      "stateVersion": 232,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 418,
+   "conversation": 67,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Integrationstechniken gezielt kombinieren\n\nEs geht darum, am Term zu erkennen, welches Verfahren passt (Substitution, partielle Integration, Formansatz), die Verfahren bei Bedarf zu verbinden und deine Wahl zu begründen.\n\nFalls du daran schon gearbeitet hast: **Was hast du bereits gelöst?** Frühere Gespräche sehe ich nicht. Sonst starte direkt mit dieser Aufgabe.\n\n### Algen im Labor\n\nIn einem Labor wachsen Algen in mehreren Gläsern. Für jedes Glas beschreibt ein Modell, wie schnell die Masse zunimmt. Die Rate wird in Gramm pro Tag angegeben, $x$ ist die Zeit in Tagen.\n\n**a)** Für $0\\le x\\le1$ gelten in drei Gläsern die Raten\n\n$$r_1(x)=x\\cdot e^{3x},\\quad r_2(x)=x^2\\cdot e^{x^3},\\quad r_3(x)=x^5\\cdot e^{x^3}$$\n\nGib für jede Rate an, mit welchem Verfahren oder welchen Verfahren du eine Stammfunktion findest. Begründe deine Wahl am Term. Rechnen musst du hier noch nicht.\n\n**b)** Berechne exakt, um wie viel Gramm die Masse im dritten Glas von $x=0$ bis $x=1$ zunimmt.\n\n**c)** In einem vierten Glas gilt für $1\\le x\\le4$ die Rate $r_4(x)=e^{\\sqrt x}$. Berechne exakt, um wie viel Gramm die Masse in dieser Zeit zunimmt. Benutze, dass $\\sqrt x$ für $x>0$ die Ableitung $\\frac{1}{2\\sqrt x}$ hat.\n\n**d)** Für ein fünftes Glas soll die Rate die Form $x^n\\cdot e^{x^4}$ mit einer natürlichen Zahl $n$ haben. Du beginnst immer mit $u=x^4$.\n- Für welches $n$ genügt diese Substitution allein?\n- Bleibt danach ein Produkt übrig, integrierst du partiell und leitest dabei die Potenz von $u$ ab. Für welches $n$ führt ein einziger solcher Schritt auf ein Integral, in dem nur noch eine Zahl mal $e^u$ steht?\n- Begründe auch, warum der Weg bei $n=5$ stecken bleibt.\n\nFang gern mit **a)** an. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 232,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+      "expectedStateVersion": 232,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6
+   }
+  },
+  {
+   "index": 419,
+   "conversation": 67,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe daran noch nichts gelöst und bearbeite gleich alle Teile.\n\n**a) Verfahren**\n- $r_1=x\\,e^{3x}$: **partielle Integration**. Es ist ein Produkt aus Potenz und e-Funktion. $x$ leite ich ab (wird zu 1), $e^{3x}$ integriere ich. Die innere Funktion $3x$ ist linear und macht keine Probleme.\n- $r_2=x^2e^{x^3}$: **Substitution** $u=x^3$. Der Faktor $x^2$ ist bis auf die 3 die innere Ableitung $3x^2$.\n- $r_3=x^5e^{x^3}$: **erst Substitution, dann partielle Integration**. Wegen $x^5=x^3\\cdot x^2$ steckt die innere Ableitung drin, es bleibt aber ein Faktor $x^3=u$ übrig. So entsteht das Produkt $u\\,e^u$.\n\n**b)** $u=x^3$, $du=3x^2\\,dx$, Grenzen 0 und 1:\n\n$$\\int_0^1 x^5e^{x^3}dx=\\frac13\\int_0^1 u\\,e^u\\,du=\\frac13\\Big([u e^u]_0^1-\\int_0^1 e^u du\\Big)=\\frac13\\big(e-(e-1)\\big)=\\frac13$$\n\nDie Masse nimmt um $\\frac13$ g zu.\nProbe: $F(x)=\\frac13(x^3-1)e^{x^3}$ hat die Ableitung $x^2e^{x^3}+(x^3-1)x^2e^{x^3}=x^5e^{x^3}$. ✓\n\n**c)** $u=\\sqrt x$, $du=\\frac{1}{2\\sqrt x}dx$, also $dx=2u\\,du$. Die Grenzen werden 1 und 2.\n\n$$\\int_1^4 e^{\\sqrt x}dx=\\int_1^2 2u\\,e^u\\,du=2\\big[(u-1)e^u\\big]_1^2=2e^2$$\n\nDie Masse nimmt um $2e^2\\approx 14{,}78$ g zu.\nKurze Prüfung: Die Rate liegt zwischen $e\\approx2{,}7$ und $e^2\\approx7{,}4$, über 3 Tage also zwischen etwa 8 und 22 g. ✓\n\n**d)** $u=x^4$, $du=4x^3dx$. Damit ist\n$$\\int x^n e^{x^4}dx=\\frac14\\int u^{\\frac{n-3}{4}}e^u\\,du$$\n\n- Die Substitution allein genügt bei **$n=3$**: Der Exponent ist 0, es bleibt $\\frac14 e^{x^4}+C$.\n- Ein einziger partieller Schritt reicht bei **$n=7$**: Der Exponent ist 1, also $\\frac14\\int u\\,e^u du=\\frac14(u-1)e^u+C$.\n- Bei **$n=5$** ist der Exponent $\\frac12$, also $\\frac14\\int\\sqrt u\\,e^u du$. Partielles Integrieren liefert $\\frac14\\big(\\sqrt u\\,e^u-\\int\\frac{1}{2\\sqrt u}e^u du\\big)$. Jedes weitere Ableiten senkt den Exponenten um 1 ($\\frac12,-\\frac12,-\\frac32,\\dots$). Er wird also nie 0, und es bleibt immer ein Produkt stehen. Dieser Weg führt deshalb nicht ans Ziel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, in allen vier Teilen.**\n\n- **a)** Du hast jede Wahl sauber am Term begründet, besonders den Unterschied zwischen $r_2$ und $r_3$.\n- **b) und c)** Beide Ergebnisse stimmen ($\\frac13$ g und $2e^2$ g), auch $dx$ und die Grenzen hast du korrekt umgerechnet. Probe und Abschätzung sind eine gute Gewohnheit.\n- **d)** $n=3$ und $n=7$ passen. Bei $n=5$ hast du den Kern getroffen: Der Exponent $\\frac12$ wird durch wiederholtes Ableiten nie $0$.\n\nZum Abschluss des Lernziels fehlt nur noch der **Formansatz**. Dafür eine letzte Aufgabe:\n\n$$\\int_0^1 x^5\\cdot e^{x^2}\\,dx$$\n\n**Berechne das Integral exakt, ohne partiell zu integrieren.** Wähle deine Verfahren selbst und begründe sie, auch warum dein Ansatz genau diese Form haben muss."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 13
+   }
+  },
+  {
+   "index": 420,
+   "conversation": 67,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Das Lernziel ist noch nicht als gemeistert gespeichert, offen ist nur der Formansatz.\n\nWenn du weitermachst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Sag dann kurz, dass du die Algen-Aufgabe (a bis d) schon gelöst hast, denn frühere Gespräche sehe ich nicht.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 421,
+   "conversation": 68,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Integrationstechniken gezielt kombinieren\n\nDie Kernfrage dabei ist: **Was sehe ich am Term, und welches Verfahren folgt daraus?** Substitution, partielle Integration und Formansatz kennst du schon. Jetzt geht es darum, sie auszuwählen und bei Bedarf zu verbinden.\n\n**Algen im Labor**\n\nIn einem Labor wachsen Algen in mehreren Gläsern. Für jedes Glas beschreibt ein Modell, wie schnell die Masse zunimmt. Die Rate wird in Gramm pro Tag angegeben, $x$ ist die Zeit in Tagen.\n\n**a)** Für $0\\le x\\le1$ gelten in drei Gläsern die Raten\n\n$$r_1(x)=x\\cdot e^{3x},\\qquad r_2(x)=x^2\\cdot e^{x^3},\\qquad r_3(x)=x^5\\cdot e^{x^3}$$\n\nGib für jede Rate an, mit welchem Verfahren oder welchen Verfahren du eine Stammfunktion findest. Begründe deine Wahl am Term. Rechnen musst du noch nicht.\n\nSchreib einfach deine erste Idee, auch wenn du noch unsicher bist. Wenn du lieber zuerst ein erklärtes Beispiel möchtest, sag Bescheid. Falls du an diesem Lernziel schon gearbeitet hast, nenne mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 232,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+      "expectedStateVersion": 232,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 422,
+   "conversation": 68,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n- **r₁ = x·e^(3x):** Partielle Integration. Es ist ein Produkt aus einem Polynom und einer e-Funktion mit linearem Exponenten. Ich leite x ab (dann wird es 1) und integriere e^(3x).\n- **r₂ = x²·e^(x³):** Substitution mit u = x³. Die innere Ableitung 3x² steht bis auf den Faktor 3 schon als x² davor.\n- **r₃ = x⁵·e^(x³):** Beides nacheinander. Ich schreibe x⁵ = x³·x² und substituiere u = x³ mit du = 3x² dx. Dann bleibt (1/3)·∫u·eᵘ du, und das löse ich mit partieller Integration.\n\nKurz geprüft: Bei r₃ bleibt nach der Substitution kein x mehr übrig, also passt das.",
+   "coach": [
+    "Alle drei Entscheidungen stimmen, und du hast sie jeweils am Term begründet. Bei $r_3$ hast du auch richtig erkannt, dass nach der Substitution nur noch $u$ vorkommt und ein Produkt übrig bleibt, das du partiell integrieren kannst.\n\nDas Rechnen probierst du jetzt an einem Term, bei dem die Substitution weniger offensichtlich ist:\n\n**c)** In einem vierten Glas gilt für $1\\le x\\le4$ die Rate\n\n$$r_4(x)=e^{\\sqrt x}$$\n\nBerechne exakt, um wie viel Gramm die Masse in dieser Zeit zunimmt. Benutze, dass $\\sqrt x$ für $x>0$ die Ableitung $\\frac{1}{2\\sqrt x}$ hat.\n\nSchreib deinen Rechenweg auf und sag bei jedem Schritt kurz, warum du ihn wählst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 423,
+   "conversation": 68,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gesucht:** die Zunahme, also ∫ von 1 bis 4 über e^(√x) dx.\n\n1. **Substitution u = √x:** Die Wurzel im Exponenten stört, deshalb ersetze ich sie. Die innere Ableitung 1/(2√x) steht nicht als Faktor da. Ich kann aber nach dx umstellen: du = 1/(2√x) dx, also dx = 2√x du = 2u du.\n2. **Grenzen mitsubstituieren,** damit ich nicht zurücksubstituieren muss: x = 1 gibt u = 1, x = 4 gibt u = 2. Damit wird das Integral zu ∫ von 1 bis 2 über 2u·e^u du.\n3. **Partielle Integration,** weil jetzt ein Produkt aus Polynom und e-Funktion dasteht. Ich leite 2u ab und integriere e^u:\n   [2u·e^u] von 1 bis 2 − ∫ von 1 bis 2 über 2e^u du = [2u·e^u − 2e^u] von 1 bis 2 = [2(u − 1)·e^u] von 1 bis 2\n4. **Grenzen einsetzen:** 2·1·e² − 2·0·e = 2e²\n\n**Ergebnis:** Die Masse nimmt um genau 2e² g ≈ 14,78 g zu.\n\n**Probe:** F(x) = 2(√x − 1)·e^(√x). Abgeleitet ergibt das (1/√x)·e^(√x) + (√x − 1)·e^(√x)/√x = e^(√x), das passt. Grob passt auch die Größe: Die Rate liegt zwischen e ≈ 2,7 und e² ≈ 7,4, über 3 Tage muss also etwas zwischen 8 und 22 g herauskommen.",
+   "coach": [
+    "Alles richtig: $2e^2$ g $\\approx 14{,}78$ g. Du hast $dx$ und die Grenzen sauber umgerechnet, obwohl die innere Ableitung nicht als Faktor dastand, und danach passend partiell integriert. Deine Probe und die Abschätzung sichern das Ergebnis gut ab.\n\nSubstitution und partielle Integration hast du damit verbunden. Offen ist noch ein dritter Weg, deshalb eine letzte Aufgabe:\n\n**Bestimme eine Stammfunktion von**\n\n$$g(x)=x^5\\cdot e^{x^2}$$\n\nLöse sie **ohne partielle Integration**. Wähle ein anderes Vorgehen und begründe am Term, warum es hier funktioniert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 424,
+   "conversation": 68,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Weg: Formansatz.** Ich schreibe die Form der Stammfunktion mit unbekannten Koeffizienten hin, leite ab und vergleiche.\n\n**Begründung am Term:** Vor e^(x²) steht ein Polynom. Leitet man p(x)·e^(x²) ab, kommt wieder \"Polynom mal e^(x²)\" heraus:\n\n(p(x)·e^(x²))′ = (p′(x) + 2x·p(x))·e^(x²)\n\nIch brauche also p′(x) + 2x·p(x) = x⁵. Durch 2x·p steigt der Grad um 1, deshalb muss p den Grad 4 haben. Weil rechts nur eine ungerade Potenz steht, reichen in p die geraden Potenzen.\n\n**Ansatz:** F(x) = (a·x⁴ + b·x² + c)·e^(x²)\n\n**Ableiten** (Produkt- und Kettenregel):\nF′(x) = [4a·x³ + 2b·x + 2x·(a·x⁴ + b·x² + c)]·e^(x²)\n= [2a·x⁵ + (4a + 2b)·x³ + (2b + 2c)·x]·e^(x²)\n\n**Koeffizientenvergleich** mit x⁵:\n- 2a = 1, also a = 1/2\n- 4a + 2b = 0, also b = −1\n- 2b + 2c = 0, also c = 1\n\n**Ergebnis:** G(x) = (½x⁴ − x² + 1)·e^(x²)\n\n**Probe:** G′(x) = (2x³ − 2x)·e^(x²) + (x⁵ − 2x³ + 2x)·e^(x²) = x⁵·e^(x²). Das passt.",
+   "coach": [
+    "Stimmt vollständig: $G(x)=\\left(\\tfrac12x^4-x^2+1\\right)e^{x^2}$. Du hast begründet, warum der Formansatz passt, Grad und gerade Potenzen aus dem Term abgeleitet und das Ergebnis durch Ableiten geprüft.\n\n**„Integrationstechniken gezielt kombinieren“ ist damit gemeistert und gespeichert.** Du hast Substitution, partielle Integration und Formansatz am Term ausgewählt, begründet und selbstständig durchgeführt.\n\nAls Nächstes folgt die Prüfungsaufgabe **„Das Versuchsbecken“** (12 Punkte), die du allein bearbeitest und einmal vollständig abgibst. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+      "expectedStateVersion": 232,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+      "savedMastery": 1,
+      "stateVersion": 233,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 425,
+   "conversation": 68,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Versuchsbecken\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nIn einem Versuchsbecken werden vier Steuerungen für Pumpen getestet. Jede Steuerung legt eine Rate $r(x)$ in Litern pro Minute fest. Dabei ist $x$ die Zeit in Minuten seit dem Einschalten. Ist die Rate positiv, fließt Wasser in das Becken. Ist sie negativ, fließt Wasser ab. Im Becken ist immer genug Wasser. Gerechnet wird im Bogenmaß.\n\n**A.** Die erste Steuerung hat für $0\\le x\\le\\pi$ die Rate $r(x)=\\sin^2 x\\cdot\\cos x\\cdot e^{\\sin x}$. Dabei bedeutet $\\sin^2 x$ dasselbe wie $(\\sin x)^2$. Berechne exakt, um wie viel Liter sich die Wassermenge von $x=0$ bis $x=\\frac{\\pi}{2}$ ändert. Begründe bei jedem Verfahren, das du einsetzt, woran du am Term erkennst, dass es passt. Gib außerdem an, um wie viel Liter sich die Wassermenge von $x=0$ bis $x=\\pi$ insgesamt ändert.\n\n**B.** Die zweite Steuerung hat für $1\\le x\\le e$ die Rate $r(x)=\\frac{\\ln x}{x^2}$. Jonas berechnet die Änderung der Wassermenge von $x=1$ bis $x=e$ so:\n\n- Zeile $1$: Ich setze $u=\\ln x$. Dann ist $du=\\frac1x\\,dx$ und $\\frac1x=e^{-u}$.\n- Zeile $2$: Damit gilt $\\int_1^e\\frac{\\ln x}{x^2}\\,dx=\\int_0^1u\\cdot e^{-u}\\,du$.\n- Zeile $3$: Eine Stammfunktion von $u$ ist $\\frac12u^2$, eine von $e^{-u}$ ist $-e^{-u}$. Also ist $-\\frac12u^2\\cdot e^{-u}$ eine Stammfunktion von $u\\cdot e^{-u}$.\n- Zeile $4$: Die Wassermenge ändert sich um $-\\frac{1}{2e}\\approx-0{,}18$ Liter.\n\nBegründe allein mit der Rate $r(x)$, warum das Ergebnis in Zeile $4$ nicht stimmen kann. Nenne die erste Zeile, die einen Fehler enthält. Erkläre den Fehler und belege ihn mit einer Rechnung. Berechne dann die richtige Änderung exakt. Den Weg wählst du selbst.\n\n**C.** Bei der dritten Steuerung ist die Rate verloren gegangen. Erhalten ist nur das Integral, das nach der Substitution $u=1+x^2$ entstanden ist. Es gibt an, um wie viel Liter sich die Wassermenge während der ganzen Messung geändert hat:\n\n$$\\frac12\\int_1^5(u-1)\\cdot\\ln u\\,du$$\n\nErmittle die ursprüngliche Rate $r(x)$. Gib an, bei welchem $x\\ge0$ die Messung begann und bei welchem sie endete. Berechne die Änderung der Wassermenge exakt. Gib dabei an, welchen Faktor du ableitest, und begründe deine Wahl.\n\n**D.** Die vierte Steuerung hat für $x\\ge0$ die Rate $r(x)=(x^4-k)\\cdot e^{-x^2}$. Die positive Zahl $k$ lässt sich am Gerät einstellen. Jemand schlägt vor, mit $u=x^2$ zu substituieren. Begründe für $x>0$, warum danach kein Polynom in $u$ mal $e^{-u}$ zu integrieren ist. Bestimme dann alle positiven Zahlen $k$, für die die Rate eine Stammfunktion der Form $p(x)\\cdot e^{-x^2}$ mit einem Polynom $p$ hat. Gib zu jedem solchen $k$ eine Stammfunktion dieser Form an und zeige, wie du sie findest. Begründe dabei, welchen Grad $p$ haben muss und warum kein weiterer Wert von $k$ möglich ist.\n\n---\n\nDu kannst deine Lösung als Text schreiben oder als gut lesbares Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 426,
+   "conversation": 68,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erste Steuerung**\n\n**Substitution u = sin x:** Die e-Funktion und sin² x hängen beide nur von sin x ab, und die innere Ableitung cos x steht als Faktor da. Mit du = cos x dx und den Grenzen x = 0 → u = 0, x = π/2 → u = 1:\n\n∫ von 0 bis 1 über u²·e^u du\n\n**Zweimal partielle Integration:** Jetzt steht ein Polynom mal e^u da. Ich leite jeweils das Polynom ab, weil sein Grad dabei sinkt, und integriere e^u.\n\n∫u²·e^u du = u²·e^u − ∫2u·e^u du = u²·e^u − (2u·e^u − ∫2e^u du) = (u² − 2u + 2)·e^u\n\nEinsetzen: 1·e − 2·1 = e − 2\n\n**Von 0 bis π/2 ändert sich die Menge um e − 2 ≈ 0,72 Liter (Zufluss).**\n\n**Von 0 bis π:** Die Grenzen werden u = sin 0 = 0 und u = sin π = 0. Das Integral ist also **0 Liter**. Zwischen π/2 und π ist cos x negativ, und es fließt genauso viel ab, wie vorher zugeflossen ist.\n\n**B. Zweite Steuerung**\n\n**Warum Zeile 4 nicht stimmen kann:** Für 1 < x ≤ e ist ln x > 0 und x² > 0, also r(x) > 0. Es fließt nur Wasser zu, daher muss die Änderung positiv sein.\n\n**Erste fehlerhafte Zeile: Zeile 3.** Zeile 1 und 2 stimmen: ln x / x² dx = u·(1/x)·(1/x) dx = u·e^(−u) du, mit den Grenzen 0 und 1.\n\nIn Zeile 3 werden die Stammfunktionen der Faktoren einfach multipliziert. Das ist nicht erlaubt, weil beim Ableiten die Produktregel gilt:\n\n(−½u²·e^(−u))′ = −u·e^(−u) + ½u²·e^(−u)\n\nDas ist nicht u·e^(−u). Bei u = 1 kommt zum Beispiel −½·e^(−1) heraus statt e^(−1).\n\n**Richtig (partielle Integration,** u ableiten, e^(−u) integrieren):\n\n∫u·e^(−u) du = −u·e^(−u) + ∫e^(−u) du = −(u + 1)·e^(−u)\n\nVon 0 bis 1: −2/e + 1\n\n**Änderung: 1 − 2/e ≈ 0,26 Liter.**\n\n**C. Dritte Steuerung**\n\n**Rate:** u = 1 + x², du = 2x dx, also ½ du = x dx und u − 1 = x². Damit ist\n½(u − 1)·ln u du = x²·ln(1 + x²)·x dx.\n\n**r(x) = x³·ln(1 + x²)**\n\n**Zeiten:** u = 1 gibt x = 0 (Beginn), u = 5 gibt x = 2 (Ende).\n\n**Partielle Integration, ich leite ln u ab:** Die Ableitung 1/u ist einfacher, der Logarithmus verschwindet, und u − 1 lässt sich leicht integrieren. Als Stammfunktion von u − 1 nehme ich u²/2 − u.\n\n½·{[(u²/2 − u)·ln u] − ∫(u/2 − 1) du} = ½·[(u²/2 − u)·ln u − u²/4 + u] von 1 bis 5\n\n- bei 5: 7,5·ln 5 − 1,25\n- bei 1: 0,75\n\n**Änderung: ½·(7,5·ln 5 − 2) = (15/4)·ln 5 − 1 ≈ 5,04 Liter.**\n\n**D. Vierte Steuerung**\n\n**Substitution u = x²:** Für x > 0 ist x = √u und dx = du/(2√u). Es entsteht\n\n∫ (u² − k)/(2√u) · e^(−u) du\n\nDer Faktor vor e^(−u) ist kein Polynom: Für k > 0 wächst sein Betrag für u → 0 unbegrenzt, ein Polynom bleibt dort aber beschränkt. Der Grund ist, dass in r kein Faktor x für die innere Ableitung 2x vorhanden ist.\n\n**Formansatz:** (p(x)·e^(−x²))′ = (p′(x) − 2x·p(x))·e^(−x²)\n\nGesucht ist also p′ − 2x·p = x⁴ − k.\n\n**Grad:** p = 0 geht nicht, weil x⁴ − k nicht das Nullpolynom ist. Hat p den Grad n, dann hat 2x·p den Grad n + 1 und p′ höchstens den Grad n − 1. Der höchste Term bleibt also erhalten, und es muss n + 1 = 4 gelten, also n = 3.\n\n**Ansatz:** p = ax³ + bx² + cx + d\n\np′ − 2x·p = −2a·x⁴ − 2b·x³ + (3a − 2c)·x² + (2b − 2d)·x + c\n\n**Koeffizientenvergleich:**\n- x⁴: −2a = 1, also a = −½\n- x³: −2b = 0, also b = 0\n- x²: 3a − 2c = 0, also c = −¾\n- x: 2b − 2d = 0, also d = 0\n- Konstante: c = −k, also k = ¾\n\nAlle Koeffizienten sind durch die oberen Gleichungen eindeutig festgelegt. Die letzte Gleichung erzwingt dann k = ¾, deshalb ist kein anderer Wert möglich.\n\n**k = ¾ mit der Stammfunktion F(x) = −(½x³ + ¾x)·e^(−x²)**\n\n**Probe:** F′(x) = [−(3/2)x² − ¾ + x⁴ + (3/2)x²]·e^(−x²) = (x⁴ − ¾)·e^(−x²). Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\n**„Das Versuchsbecken“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Substitution $u=\\sin x$ und zweimalige partielle Integration, beides am Term begründet. $e-2$ Liter bis $\\frac{\\pi}{2}$ und $0$ Liter bis $\\pi$ stimmen. |\n| **B** | 3 / 3 | Du hast das negative Vorzeichen über $r(x)$ widerlegt, Zeile 3 als ersten Fehler gefunden, ihn durch Ableiten belegt und richtig $1-\\frac{2}{e}$ berechnet. |\n| **C** | 3 / 3 | $r(x)=x^3\\ln(1+x^2)$, Messung von $x=0$ bis $x=2$, begründete Wahl von $\\ln u$ und Ergebnis $\\frac{15}{4}\\ln 5-1$. |\n| **D** | 3 / 3 | Wurzelproblem erklärt, Grad 3 begründet, $k=\\frac34$ mit Stammfunktion bestimmt und gezeigt, dass es keinen weiteren Wert gibt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr weitgehend. Für B gibt es auch einen Weg ohne Substitution: Du leitest $\\ln x$ ab und integrierst $\\frac{1}{x^2}$ direkt:\n\n$$\\int_1^e\\frac{\\ln x}{x^2}\\,dx=\\left[-\\frac{\\ln x+1}{x}\\right]_1^e=1-\\frac2e$$\n\nAls Nächstes folgt **„Flächeninhalte mithilfe uneigentlicher Integrale ermitteln“**: Wie kann eine unendlich lange Fläche einen endlichen Inhalt haben? Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+      "expectedStateVersion": 233,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+      "savedMastery": 1,
+      "stateVersion": 234,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 21.7
+   }
+  }
+ ]
+}

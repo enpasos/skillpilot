@@ -924,7 +924,9 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   const classes = motionCourse(root, inputs, 'physik', '71324482332ba3f82b300ca3a6dee2e716009a54e915344d23e37b87ecfb42bf', 'wagenfahrt-klassen')
   // Three redrawn pictures of goals that prepare the unit: number line, rounding, value of an expression.
   const numbers = motionCourse(root, inputs, 'physik', 'a3eb49f886df0dce9a8822d4c8d20d1f77a4004f1315d2da75cdd6cf64c7aa70', 'wagenfahrt-zahlbilder')
-  if (!math || !reading || !pictures || !prediction || !classes || !numbers) return []
+  // Drei geänderte Übungen im Umfeld der Wagenfahrt
+  const modellzug = motionCourse(root, inputs, 'physik', '3a506cfcd5ce3090da54e03a5a33796c8cd2858af0875b24428da6657101d967', 'wagenfahrt-modellzug')
+  if (!math || !reading || !pictures || !prediction || !classes || !numbers || !modellzug) return []
   return individualReviews(root, unit, inputs).flatMap(today => {
     // Every earlier edition is replayed with the neighbours it was signed with.
     const observed = previousCoursePath(today, classes)
@@ -963,7 +965,7 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
     // Each later edition has its own independent receipt.
     let review: Review | undefined = signed
     for (const course of [math, reading, pictures, prediction]) review = review && courseReview(review, observed, course)
-    for (const course of [classes, numbers]) review = review && courseReview(review, today, course)
+    for (const course of [classes, numbers, modellzug]) review = review && courseReview(review, today, course)
     return review ? [review] : []
   })
 }

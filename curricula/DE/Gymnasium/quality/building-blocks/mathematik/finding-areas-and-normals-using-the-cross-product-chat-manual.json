@@ -1,0 +1,1107 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "6a545f58-3bf2-5cca-bf8f-05f52a137fab",
+ "label": "finding-areas-and-normals-using-the-cross-product",
+ "title": "Flächeninhalt und Normale mit dem Kreuzprodukt",
+ "taskId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+ "contentSha256": "sha256:50fb8c2631c557f112223eaee7c8c0f0e6f74dc6c6141758b1c5178c75ec6b05",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [
+   "Lernkarten - Komplexe Zahlen und Parameter"
+  ],
+  "status": "complete",
+  "turns": 643,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/manual/walk-manual-transcript-643.json",
+   "finalSha256": "sha256:e69b613321ecb4113f8660ed0f70fd8c36bf2339502fe7209e0d0891ec45001d",
+   "sha256": "sha256:4fdfe4052ccec35567cdc28bab3ae662b61081d656570403acbe0660d3b3b6d8",
+   "bytes": 2404340,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 113,
+   "firstGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 112
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+     "completed": true,
+     "turn": 115,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+     "completed": true,
+     "turn": 121,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 118,
+   "conversation": 19,
+   "stoppedAtGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 119,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ee531fa0e4643433e247d679448c41eb03fc01fc2858c6ac960a5e67cc1da865",
+    "rubricRevision": "sha256:09f00b49c1704650d847843c38a774a7d4d3938435d551eb4ea5b3a6b38e6954",
+    "fingerprint": "sha256:cf91443bed66922207e089c61011907ca902378d5c90faa65a31d0de89988f16",
+    "passedAt": "2026-12-27T03:40:59.857928Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 122,
+   "taskCoverage": 1,
+   "handedInTurn": 123,
+   "evaluatedInTurn": 123,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 123,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 123,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ee531fa0e4643433e247d679448c41eb03fc01fc2858c6ac960a5e67cc1da865",
+    "rubricRevision": "sha256:09f00b49c1704650d847843c38a774a7d4d3938435d551eb4ea5b3a6b38e6954",
+    "fingerprint": "sha256:cf91443bed66922207e089c61011907ca902378d5c90faa65a31d0de89988f16",
+    "passedAt": "2026-12-27T03:40:59.857928Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "944dd479-9f30-5acb-ab32-3ea0b6dc8e06",
+   "toTitle": "Spatprodukt korrekt definieren und deuten",
+   "to": {
+    "block": "volume-and-orientation-using-the-scalar-triple-product",
+    "unitId": "28988de2-4e16-5fef-8c87-d33c059714e0"
+   },
+   "turn": 124,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 112,
+   "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 122,
+   "goalId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 124,
+   "goalId": "944dd479-9f30-5acb-ab32-3ea0b6dc8e06",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T03:38:16.656Z",
+   "endedAt": "2026-12-27T03:39:31.197Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T03:39:31.984Z",
+   "endedAt": "2026-12-27T03:41:19.955Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "54541d08-61cc-5a6d-b6d9-d0270a7d1949": "Vektorprodukt definieren (LK)",
+  "7bb3c312-f714-55e6-a31f-f31605a93760": "Vektorprodukt für Normalenvektoren und Flächeninhalte anwenden (LK)",
+  "e69b2ba0-3e5b-5127-8d0d-babddc331387": "Die neue Kletterwand",
+  "944dd479-9f30-5acb-ab32-3ea0b6dc8e06": "Spatprodukt korrekt definieren und deuten",
+  "c1c80b80-733f-599d-a2fc-f4dc50eabde2": "Mittelwerte von Funktionen mit Integralen bestimmen und deuten",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie"
+ },
+ "cost": {
+  "coachUsd": 0.7705,
+  "learnerUsd": 0.1221,
+  "totalUsd": 0.8926
+ },
+ "startedAt": "2026-12-27T03:38:16.656Z",
+ "finishedAt": "2026-12-27T03:41:19.955Z",
+ "transcript": [
+  {
+   "index": 112,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Vektorprodukt definieren (LK)**\n\nStell dir eine Glasplatte in Form eines Parallelogramms vor. Von einer Ecke gehen diese Kanten aus (in dm):\n\n$$\\vec a=\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix},\\qquad \\vec b=\\begin{pmatrix}3\\\\3\\\\0\\end{pmatrix}$$\n\nWelcher Pfeil steht senkrecht auf der Platte, und wie groß ist sie? Beides liefert das **Vektorprodukt** (Kreuzprodukt), das so definiert ist:\n\n$$\\vec a\\times\\vec b=\\begin{pmatrix}a_yb_z-a_zb_y\\\\a_zb_x-a_xb_z\\\\a_xb_y-a_yb_x\\end{pmatrix}$$\n\nAnders als beim Skalarprodukt ist das Ergebnis wieder ein **Vektor**. Für unsere Platte ergibt sich:\n\n$$\\vec a\\times\\vec b=\\begin{pmatrix}-6\\\\6\\\\3\\end{pmatrix}$$\n\n**Geometrisch bedeutet das:**\n- **Richtung:** Der Vektor steht senkrecht auf $\\vec a$ und auf $\\vec b$. Seine Seite gibt die Rechte-Hand-Regel an: Daumen $\\vec a$, Zeigefinger $\\vec b$, Mittelfinger $\\vec a\\times\\vec b$.\n- **Länge:** Sie ist so groß wie der Flächeninhalt des Parallelogramms, $|\\vec a|\\cdot|\\vec b|\\cdot\\sin\\varphi$. Dabei ist $\\varphi$ der Winkel zwischen $\\vec a$ und $\\vec b$.\n\n**Deine erste Idee:** Wie würdest du nachprüfen, dass $(-6,\\,6,\\,3)$ wirklich senkrecht auf der Platte steht, und wie groß ist die Platte dann?\n\nDu kannst auch erst nachfragen, zum Beispiel warum die Länge gerade der Flächeninhalt ist. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1c80b80-733f-599d-a2fc-f4dc50eabde2"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vektorprodukt definieren (LK)\n\nEs geht darum, wie man mit zwei Vektoren im Raum einen Pfeil findet, der auf beiden senkrecht steht, und was seine Länge über die aufgespannte Fläche verrät.\n\n**Unser Beispiel:** Eine ebene Glasplatte hat die Form eines Parallelogramms. Von einer Ecke gehen diese Kanten aus (Längen in dm):\n\n$$\\vec a=\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix},\\qquad \\vec b=\\begin{pmatrix}3\\\\3\\\\0\\end{pmatrix}$$\n\nWir wollen wissen, **welcher Pfeil senkrecht auf der Platte steht** und **wie groß die Platte ist**.\n\nDas Skalarprodukt kennst du schon. Hast du eine Idee, welche Bedingungen ein Vektor $\\vec n=\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}$ erfüllen muss, damit er senkrecht auf der Platte steht?\n\nSchreib einfach deinen Ansatz, auch wenn er noch unfertig ist. Wenn dir das Thema neu ist, erkläre ich dir das Vektorprodukt auch gern zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1c80b80-733f-599d-a2fc-f4dc50eabde2"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Eine erste Idee: $\\vec n$ muss auf beiden Kanten senkrecht stehen, also $\\vec a\\cdot\\vec n=0$ und $\\vec b\\cdot\\vec n=0$.\n\nDas gibt:\n- $2x+y+2z=0$\n- $3x+3y=0$\n\nAus der zweiten Gleichung folgt $y=-x$. In die erste eingesetzt: $2x-x+2z=0$, also $z=-\\tfrac{x}{2}$. Mit $x=2$ erhalte ich $\\vec n=\\begin{pmatrix}2\\\\-2\\\\-1\\end{pmatrix}$.\n\nProbe: $4-2-2=0$ und $6-6+0=0$, passt. Jedes Vielfache davon geht auch.\n\nWie man daraus die Größe der Platte bekommt, weiß ich noch nicht sicher. Hat das etwas mit der Länge des Pfeils zu tun? Die Länge von meinem $\\vec n$ ist 3, aber ich könnte ja auch ein anderes Vielfaches nehmen.",
+   "coach": [
+    "Ja, das stimmt alles. Du hast die beiden Bedingungen selbst aufgestellt, richtig gelöst und geprüft. Und du hast recht: **Die Länge hat mit der Größe zu tun**, aber nur bei *einem bestimmten* Vielfachen.\n\n**Das Vektorprodukt** legt dieses Vielfache fest:\n\n$$\\vec a\\times\\vec b=\\begin{pmatrix}a_yb_z-a_zb_y\\\\a_zb_x-a_xb_z\\\\a_xb_y-a_yb_x\\end{pmatrix}=\\begin{pmatrix}-6\\\\6\\\\3\\end{pmatrix}$$\n\nDas ist $-3$ mal dein $\\vec n$ und hat die Länge $9$.\n\n**Die Länge ist der Flächeninhalt.** Allgemein gilt (hier ohne Beweis):\n\n$$|\\vec a\\times\\vec b|=|\\vec a|\\cdot|\\vec b|\\cdot\\sin\\varphi$$\n\nDabei ist $\\varphi$ der Winkel zwischen den Kanten. $|\\vec a|$ ist die Grundseite und $|\\vec b|\\cdot\\sin\\varphi$ die Höhe des Parallelogramms. Bei der Platte ist $\\varphi=45^\\circ$, also $3\\cdot\\sqrt{18}\\cdot\\sin45^\\circ=9$. Sie ist **9 dm²** groß.\n\n**Die Richtung** gibt die rechte Hand an: Daumen entlang $\\vec a$, Zeigefinger entlang $\\vec b$, dann zeigt der Mittelfinger entlang $\\vec a\\times\\vec b$.\n\n**Jetzt du: das Solarpaneel am Satelliten**\n\nEin ebenes Solarpaneel hat die Form eines Parallelogramms. Von einer Ecke gehen diese Kanten aus (Längen in dm):\n\n$$\\vec p=\\begin{pmatrix}2\\\\-2\\\\1\\end{pmatrix},\\qquad \\vec q=\\begin{pmatrix}4\\\\2\\\\5\\end{pmatrix}$$\n\n**a)** Berechne $\\vec w=\\vec p\\times\\vec q$. Zeige, dass $\\vec w$ auf beiden Kanten senkrecht steht.\n\n**b)** Berechne die Länge von $\\vec w$ und deute sie für das Paneel. Berechne auch $|\\vec p|\\cdot|\\vec q|$ und erkläre, warum die beiden Zahlen verschieden sind.\n\n**c)** Eine gerade Antenne ist $3\\,\\mathrm{dm}$ lang und zeigt in die Richtung von $\\vec w$. Gib ihren Vektor an. Eine Technikerin rechnet stattdessen mit $\\vec q\\times\\vec p$. Was ändert sich an der Antenne und was bleibt gleich? Antworte, ohne ein neues Vektorprodukt zu berechnen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vektorprodukt**\n\n$$\\vec w=\\vec p\\times\\vec q=\\begin{pmatrix}(-2)\\cdot5-1\\cdot2\\\\1\\cdot4-2\\cdot5\\\\2\\cdot2-(-2)\\cdot4\\end{pmatrix}=\\begin{pmatrix}-12\\\\-6\\\\12\\end{pmatrix}$$\n\nProbe mit dem Skalarprodukt:\n- $\\vec w\\cdot\\vec p=-24+12+12=0$\n- $\\vec w\\cdot\\vec q=-48-12+60=0$\n\nBeide sind null, also steht $\\vec w$ auf beiden Kanten senkrecht.\n\n**b) Längen**\n\n$|\\vec w|=\\sqrt{144+36+144}=\\sqrt{324}=18$. Das Paneel ist also **18 dm²** groß.\n\n$|\\vec p|\\cdot|\\vec q|=3\\cdot\\sqrt{45}=9\\sqrt5\\approx 20{,}12$\n\nDie Zahlen sind verschieden, weil $|\\vec p|\\cdot|\\vec q|$ die Fläche eines Rechtecks mit diesen Seitenlängen wäre, also bei einem rechten Winkel. Hier ist $\\vec p\\cdot\\vec q=8-4+5=9\\neq0$, die Kanten stehen also nicht senkrecht aufeinander. Für die Fläche zählt nur die Höhe $|\\vec q|\\cdot\\sin\\varphi$, und die ist kürzer als $|\\vec q|$.\n\nKontrolle: $\\cos\\varphi=\\frac{9}{9\\sqrt5}$, also $\\varphi\\approx63{,}4^\\circ$, und $20{,}12\\cdot\\sin63{,}4^\\circ\\approx18$. Passt.\n\n**c) Antenne**\n\n$\\vec w$ hat die Länge 18, die Antenne soll 3 lang sein, also nehme ich ein Sechstel:\n\n$$\\vec s=\\tfrac{3}{18}\\vec w=\\begin{pmatrix}-2\\\\-1\\\\2\\end{pmatrix},\\qquad |\\vec s|=\\sqrt{4+1+4}=3$$\n\nBeim Vertauschen ist $\\vec q\\times\\vec p=-\\vec w$ (rechte Hand: Daumen und Zeigefinger tauschen, dann zeigt der Mittelfinger in die Gegenrichtung). Die Antenne der Technikerin ist also $\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$.\n\n- **Anders:** Die Richtung ist entgegengesetzt, die Antenne zeigt zur anderen Seite des Paneels.\n- **Gleich:** Die Länge ist weiter 3 dm, sie steht weiter senkrecht auf dem Paneel, und die berechnete Fläche bleibt 18 dm².\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst, **alles ist richtig**. Nach meiner Einschätzung beherrschst du **„Vektorprodukt definieren“**, und das ist jetzt gespeichert.\n\n- **Rechnung und Senkrechtstehen:** $\\vec w$ stimmt, und beide Proben ergeben null. Auch deine eigene Herleitung von $\\vec n$ über die zwei Skalarprodukte war sauber.\n- **Länge:** Du hast 18 dm² als Fläche gedeutet und den Unterschied zu $|\\vec p|\\cdot|\\vec q|$ mit der Höhe erklärt.\n- **Richtung:** Die Antenne stimmt, und du hast klar getrennt, was sich beim Vertauschen ändert und was gleich bleibt.\n\nIn dieser Einheit sind **4 Lernkarten fällig**. Danach würde „Vektorprodukt für Normalenvektoren und Flächeninhalte anwenden“ folgen.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zum Vektorprodukt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7bb3c312-f714-55e6-a31f-f31605a93760"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann geht es mit deinen **4 fälligen Lernkarten** weiter. Ich habe die Kartenübung gestartet; bearbeite und bewerte die Karten direkt dort.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann machen wir mit „Vektorprodukt für Normalenvektoren und Flächeninhalte anwenden“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 91,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vektorprodukt für Normalenvektoren und Flächeninhalte anwenden (LK)\n\nDas Rechnen kennst du schon. Jetzt nutzt du $\\vec a\\times\\vec b$ für ebene Flächen im Raum: Die Richtung liefert die Normale, die Länge den Flächeninhalt. Probier es direkt aus.\n\n**Das Sonnensegel über der Terrasse**\n\nEin straff gespanntes, ebenes Sonnensegel hängt an den Spitzen von drei Pfosten: $P(1\\mid1\\mid2)$, $Q(7\\mid1\\mid4)$ und $R(4\\mid5\\mid5)$. Alle Längen sind in Metern angegeben. Der Boden ist die waagerechte Ebene $z=0$, die $z$-Achse zeigt nach oben.\n\n**a)** Bestimme einen Normalenvektor des Segels, der nach oben zeigt. Berechne den Flächeninhalt des dreieckigen Segels.\n\n**b)** Damit Regen abläuft, soll das Segel um mindestens $25^\\circ$ gegen den Boden geneigt sein. Prüfe das.\n\n**c)** Das Dreieck soll durch ein ebenes viereckiges Segel $PQSR$ ersetzt werden. Der vierte Pfosten steht bei $x=7$ und $y=5$. Wie hoch muss seine Spitze $S$ liegen? Berechne den Flächeninhalt des neuen Segels.\n\n**d)** Ein Helfer teilt jede Komponente deines Normalenvektors $\\overrightarrow{PQ}\\times\\overrightarrow{PR}$ durch $4$. Mit dem neuen Vektor bestimmt er die Neigung und den Flächeninhalt des dreieckigen Segels. Welches Ergebnis stimmt, welches nicht? Begründe.\n\nSchick mir deine Lösung, gern auch Schritt für Schritt. Neu ist vor allem die Neigung in b). Wenn du dort hängst, gib mir ein Zeichen, dann erkläre ich dir den Gedanken dahinter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7bb3c312-f714-55e6-a31f-f31605a93760"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "944dd479-9f30-5acb-ab32-3ea0b6dc8e06"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weiterlernen möchtest, starte über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/), vor allem wenn mehr als 24 Stunden vergangen sind.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Vektorprodukt für Normalenvektoren und Flächeninhalte anwenden (LK)**\n\nDie Leitfrage: Was verraten zwei Kanten einer ebenen Fläche über ihre **Größe** und ihre **Neigung**? Das Kreuzprodukt beantwortet beides. Es liefert einen Vektor, der auf beiden Kanten senkrecht steht, und seine Länge ist der Flächeninhalt des aufgespannten Parallelogramms.\n\nProbier es an dieser Aufgabe aus:\n\n### Das Sonnensegel über der Terrasse\n\nEin straff gespanntes, ebenes Sonnensegel hängt an den Spitzen von drei Pfosten: $P(1\\mid1\\mid2)$, $Q(7\\mid1\\mid4)$ und $R(4\\mid5\\mid5)$. Alle Längen sind in Metern angegeben. Der Boden ist die waagerechte Ebene $z=0$, die $z$-Achse zeigt nach oben.\n\n**a)** Bestimme einen Normalenvektor des Segels, der nach oben zeigt. Berechne den Flächeninhalt des dreieckigen Segels.\n\n**b)** Damit Regen abläuft, soll das Segel um mindestens $25^\\circ$ gegen den Boden geneigt sein. Prüfe das.\n\n**c)** Das Dreieck soll durch ein ebenes viereckiges Segel $PQSR$ ersetzt werden. Der vierte Pfosten steht bei $x=7$ und $y=5$. Wie hoch muss seine Spitze $S$ liegen? Berechne den Flächeninhalt des neuen Segels.\n\n**d)** Ein Helfer teilt jede Komponente deines Normalenvektors $\\overrightarrow{PQ}\\times\\overrightarrow{PR}$ durch $4$. Mit dem neuen Vektor bestimmt er die Neigung und den Flächeninhalt des dreieckigen Segels. Welches Ergebnis stimmt, welches nicht? Begründe.\n\nSchick mir deinen Rechenweg, gern auch Schritt für Schritt. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "944dd479-9f30-5acb-ab32-3ea0b6dc8e06"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es direkt.\n\n**a)**\nPQ = (6 | 0 | 2), PR = (3 | 4 | 3)\n\nPQ × PR = (0·3 − 2·4 | 2·3 − 6·3 | 6·4 − 0·3) = (−8 | −12 | 24)\n\nDie z-Komponente ist positiv, also zeigt n = (−8 | −12 | 24) nach oben.\nProbe: n·PQ = −48 + 48 = 0 und n·PR = −24 − 48 + 72 = 0.\n\n|n| = √(64 + 144 + 576) = √784 = 28\nDas Dreieck ist das halbe Parallelogramm, also **A = 14 m²**.\n\n**b)**\nDer Neigungswinkel des Segels ist der Winkel zwischen n und der z-Achse (0 | 0 | 1):\ncos φ = 24/28 = 6/7, also **φ ≈ 31,0°**.\nDas ist mindestens 25°, die Bedingung ist also erfüllt.\n\n**c)**\nS(7 | 5 | z) muss in der Ebene des Dreiecks liegen. Mit n geteilt durch 4, also (−2 | −3 | 6), und dem Punkt P:\n−2x − 3y + 6z = −2 − 3 + 12 = 7\nFür S: −14 − 15 + 6z = 7, also **z = 6**. Die Spitze liegt 6 m hoch.\n\nDas Viereck PQSR teile ich an der Diagonale PS:\n- Dreieck PQS: PS = (6 | 4 | 4), PQ × PS = (−8 | −12 | 24), Länge 28, Fläche 14 m²\n- Dreieck PSR: PS × PR = (−4 | −6 | 12), Länge 14, Fläche 7 m²\n\nZusammen **A = 21 m²**. Beide Vektoren zeigen in dieselbe Richtung, die Dreiecke überlappen sich also nicht.\n\n**d)**\nDer neue Vektor ist (−2 | −3 | 6) mit der Länge 7.\n- **Die Neigung stimmt:** cos φ = 6/7 wie vorher. Der Vektor wurde nur mit einem positiven Faktor gestreckt, seine Richtung bleibt gleich.\n- **Der Flächeninhalt stimmt nicht:** Er bekäme 7/2 = 3,5 m² statt 14 m². Für die Fläche zählt die Länge des Kreuzprodukts, und die wurde auch durch 4 geteilt.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Stark ist, dass du bei a) die Probe gemacht und bei c) geprüft hast, dass sich die beiden Teildreiecke nicht überlappen. Auch die Begründung bei d) trifft den Kern: Kürzen erhält die Richtung, aber nicht die Länge.\n\nBevor ich das Lernziel als erreicht speichere, fehlen mir noch zwei Dinge, die auch dazugehören:\n\n**e)** Wie weit ist beim dreieckigen Segel $PQR$ die Spitze $R$ von der Geraden durch die Kante $PQ$ entfernt? Nutze dafür deine bisherigen Ergebnisse, ohne einen Lotfußpunkt zu berechnen.\n\n**f)** Ein zweites Segel soll an den Punkten $A(1\\mid0\\mid2)$, $B(3\\mid2\\mid3)$ und $C(7\\mid6\\mid5)$ befestigt werden. Berechne $\\overrightarrow{AB}\\times\\overrightarrow{AC}$. Was bedeutet das Ergebnis für das Segel, und lässt sich damit eine Ebene festlegen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**e)**\nDie Fläche des Dreiecks ist auch ½ · Grundseite · Höhe. Die Grundseite ist PQ, die Höhe ist der gesuchte Abstand h von R zur Geraden PQ.\n\n|PQ| = √(36 + 0 + 4) = √40\n\n14 = ½ · √40 · h, also h = 28/√40 = 14/√10 ≈ **4,43 m**\n\nDas ist also |PQ × PR| / |PQ|. Kurze Probe: |PR| = √34 ≈ 5,83 m, und h ist kleiner als das. Das passt.\n\n**f)**\nAB = (2 | 2 | 1), AC = (6 | 6 | 3)\n\nAB × AC = (2·3 − 1·6 | 1·6 − 2·3 | 2·6 − 2·6) = **(0 | 0 | 0)**\n\nDas liegt daran, dass AC = 3 · AB ist. Die drei Punkte liegen also auf einer Geraden. Das „Segel“ hat den Flächeninhalt 0 und lässt sich so nicht als Fläche aufspannen. Mindestens ein Befestigungspunkt müsste neben der Geraden liegen.\n\nEine eindeutige Ebene legen die drei Punkte auch nicht fest. Der Nullvektor hat keine Richtung und taugt deshalb nicht als Normalenvektor. Durch die Gerade AB gehen unendlich viele Ebenen.",
+   "coach": [
+    "**Auch e) und f) stimmen. Du hast das Lernziel „Vektorprodukt für Normalenvektoren und Flächeninhalte anwenden“ erreicht, und das ist gespeichert.** 🎉\n\n- **e)** Du hast die Höhe direkt aus dem Flächeninhalt gewonnen, ganz ohne Lotfußpunkt, und das Ergebnis mit $|PR|$ geprüft.\n- **f)** Du hast richtig erkannt, was der Nullvektor bedeutet: Die Punkte liegen auf einer Geraden. Es gibt also weder ein echtes Dreieck noch eine eindeutige Ebene.\n\nAls Nächstes steht die Abschlussaufgabe dieser Einheit an, **„Die neue Kletterwand“**. Sie läuft wie eine Klausur: Du bearbeitest sie allein und gibst einmal vollständig ab, die Rückmeldung bekommst du danach.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zum Kreuzprodukt bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+      "savedMastery": 1,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e69b2ba0-3e5b-5127-8d0d-babddc331387"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die neue Kletterwand**\n\nDas läuft wie eine Klausur: Bearbeite alle Teile A bis D allein und gib **einmal vollständig** ab. Vor der Abgabe prüfe oder bespreche ich nichts. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nEine Kletterhalle bekommt drei neue ebene Platten. Alle Koordinaten und Längen sind in Metern angegeben. Die $x$-Achse zeigt nach Osten, die $y$-Achse nach Norden und die $z$-Achse nach oben. Die Dicke der Platten wird nicht beachtet.\n\n### A\nDie erste Platte ist ein Parallelogramm $ABCD$. Bekannt sind die Ecken $A(1\\mid6\\mid0)$, $B(4\\mid7\\mid0)$ und $D(4\\mid5\\mid4)$. Der Überhang einer Platte ist der Winkel zwischen der lotrechten Richtung, also der Richtung der $z$-Achse, und der Ebene der Platte. Er liegt zwischen $0^\\circ$ und $90^\\circ$. Eine lotrechte Wand hat den Überhang $0^\\circ$, eine waagerechte Decke den Überhang $90^\\circ$. Gib die Ecke $C$ an. Berechne den Flächeninhalt der Platte und ihren Überhang. Begründe deinen Weg zum Überhang.\n\n### B\nIm Schnittpunkt der Diagonalen der ersten Platte wird ein gerader Ausleger befestigt. Er ist $0{,}7\\,\\mathrm m$ lang und steht senkrecht auf der Platte. Er ragt auf die Kletterseite. Das ist die Seite der Platte, die schräg nach unten zeigt. Berechne den Endpunkt des Auslegers. Ein Planungsprogramm bildet das Kreuzprodukt aus $\\overrightarrow{AB}$ und $\\overrightarrow{AD}$. Gib an, welcher der beiden Vektoren zuerst stehen muss, damit das Ergebnis auf die Kletterseite zeigt.\n\n### C\nAuch die zweite Platte ist ein Parallelogramm. Die Kanten $\\vec a$ und $\\vec b$ beginnen in derselben Ecke. Bekannt ist $\\vec a=\\begin{pmatrix}4\\\\1\\\\1\\end{pmatrix}$. Für das Kreuzprodukt $\\vec a\\times\\vec b$ gibt es zwei Notizen, eine von Ada und eine von Ben:\n\n$$\\text{Ada: }\\begin{pmatrix}5\\\\-10\\\\10\\end{pmatrix}\\qquad\\text{Ben: }\\begin{pmatrix}5\\\\-10\\\\-10\\end{pmatrix}$$\n\nEine der beiden Notizen kann nicht stimmen, die andere ist richtig. Entscheide, welche Notiz falsch ist. Begründe das mit der Richtung, die ein Kreuzprodukt zu seinen beiden Kanten hat. Zeige mit den Komponenten, dass diese Eigenschaft für beide Kanten gilt, und zwar bei jeder Kante $\\vec b$, die mit $\\vec a$ ein Parallelogramm bildet. Die Kante $\\vec b$ endet $3\\,\\mathrm m$ höher, als sie beginnt. Bestimme $\\vec b$. Nimm danach an, die Angabe zur Höhe fehlt. Gib einen anderen Vektor an, der dann ebenfalls als zweite Kante zur richtigen Notiz passt.\n\n### D\nDie dritte Platte ist das ebene Viereck $PQRS$ mit $P(10\\mid8\\mid0)$, $Q(13\\mid5\\mid0)$, $R(12\\mid4\\mid4)$ und $S(9\\mid8\\mid2)$. Ihre Diagonalen $PR$ und $QS$ schneiden sich. Jonas will wissen, für welchen Flächeninhalt er Farbe braucht. Er schreibt:\n\n> „Für das Kreuzprodukt brauche ich zwei Vektoren, die in der Platte liegen. Ich nehme die beiden Diagonalen. Der Vektor $\\overrightarrow{PR}\\times\\overrightarrow{QS}$ hat die Länge $30$. Also ist die Platte $30\\,\\mathrm{m^2}$ groß.“\n\nDie Länge $30$ hat Jonas richtig berechnet. Beurteile seine Schlussfolgerung. Erkläre dazu, welche Figur den Flächeninhalt $30\\,\\mathrm{m^2}$ hat und wie groß sie im Vergleich zur Platte ist. Berechne den Flächeninhalt der Platte und begründe deinen Weg. Diese Hilfslinien können dir nützen: Zeichne durch jede Ecke die Parallele zu der Diagonale, auf der diese Ecke nicht liegt. Gib zum Schluss an, ob das Verhältnis zwischen Jonas’ Wert und dem richtigen Flächeninhalt bei jedem ebenen Viereck gleich ist, dessen Diagonalen sich schneiden.\n\n---\n\nSchick mir deine Lösung mit Rechenwegen und Begründungen, sobald du alles fertig hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "944dd479-9f30-5acb-ab32-3ea0b6dc8e06"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\nC = B + AD, weil im Parallelogramm BC = AD gilt: **C(7 | 6 | 4)**\n\nAB = (3 | 1 | 0), AD = (3 | −1 | 4)\n\nn = AB × AD = (1·4 − 0·(−1) | 0·3 − 3·4 | 3·(−1) − 1·3) = (4 | −12 | −6)\n\n|n| = √(16 + 144 + 36) = √196 = 14, also **Flächeninhalt 14 m²**.\n\nÜberhang: Gesucht ist der Winkel α zwischen der z-Achse und der *Ebene*. n steht senkrecht auf der Ebene, deshalb ist der Winkel zwischen n und der z-Achse (spitz genommen) 90° − α. Also gilt:\n\nsin α = |n · (0|0|1)| / |n| = 6/14 = 3/7, **α ≈ 25,4°**\n\nKontrolle: Bei einer lotrechten Wand ist n waagerecht und α = 0°. Bei einer Decke ist n lotrecht und α = 90°.\n\n**B**\n\nDie Diagonalen eines Parallelogramms halbieren sich, also ist M der Mittelpunkt von AC: M(4 | 6 | 2). Der Mittelpunkt von BD ist derselbe.\n\nn = (4 | −12 | −6) hat eine negative z-Komponente, zeigt also schräg nach unten auf die Kletterseite. Der Einheitsvektor ist n/14 = 1/7 · (2 | −6 | −3).\n\nE = M + 0,7 · 1/7 · (2 | −6 | −3) = M + (0,2 | −0,6 | −0,3), also **E(4,2 | 5,4 | 1,7)**\n\nIm Programm muss **AB zuerst** stehen (AB × AD). Vertauscht zeigt das Ergebnis in die Gegenrichtung.\n\n**C**\n\na × b steht senkrecht auf beiden Kanten, das Skalarprodukt mit a muss also 0 sein.\n- Ada: a · (5 | −10 | 10) = 20 − 10 + 10 = 20 ≠ 0, **Adas Notiz ist falsch**.\n- Ben: a · (5 | −10 | −10) = 20 − 10 − 10 = 0\n\nAllgemein mit b = (b₁ | b₂ | b₃):\na × b = (b₃ − b₂ | b₁ − 4b₃ | 4b₂ − b₁)\n\na · (a × b) = 4b₃ − 4b₂ + b₁ − 4b₃ + 4b₂ − b₁ = 0\nb · (a × b) = b₁b₃ − b₁b₂ + b₁b₂ − 4b₂b₃ + 4b₂b₃ − b₁b₃ = 0\n\nDie Eigenschaft gilt also für jedes b.\n\nMit b₃ = 3:\n- 3 − b₂ = 5, also b₂ = −2\n- b₁ − 12 = −10, also b₁ = 2\n- Probe in der dritten Komponente: 4·(−2) − 2 = −10 ✓\n\n**b = (2 | −2 | 3)**\n\nOhne die Höhenangabe passt zum Beispiel auch b + a = **(6 | −1 | 4)**, denn a × a = 0. Probe: a × (6 | −1 | 4) = (5 | −10 | −10) ✓\n\n**D**\n\nJonas' Schluss ist **falsch**. Die Länge von PR × QS ist der Flächeninhalt des Parallelogramms, das von den beiden Diagonalen aufgespannt wird, nicht der der Platte.\n\nZeichnet man die Parallelen durch die Ecken, entsteht genau so ein Parallelogramm: Seine Seiten sind parallel zu den Diagonalen und genauso lang wie sie. Es umschließt die Platte und hat 30 m².\n\nDie beiden Diagonalen zerlegen es in vier kleine Parallelogramme (M ist der Diagonalenschnittpunkt). In jedem davon ist eine Plattenseite die Diagonale und halbiert es. Eine Hälfte gehört zur Platte, die andere liegt außerhalb. Das umschließende Parallelogramm ist also **doppelt so groß** wie die Platte.\n\n**Die Platte hat 15 m².**\n\nProbe mit zwei Dreiecken:\n- PQ × PR = (3 | −3 | 0) × (2 | −4 | 4) = (−12 | −12 | −6), Länge 18, Fläche 9 m²\n- PR × PS = (2 | −4 | 4) × (−1 | 0 | 2) = (−8 | −8 | −4), Länge 12, Fläche 6 m²\n\nZusammen 15 m² ✓\n\n**Das Verhältnis ist immer gleich**, nämlich Jonas' Wert : Flächeninhalt = 2 : 1. Die Zerlegung in vier halbierte Parallelogramme braucht nur, dass das Viereck eben ist und die Diagonalen sich schneiden. Längen und Winkel spielen keine Rolle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Die neue Kletterwand“ erreicht und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | $C(7\\mid6\\mid4)$, $14\\,\\mathrm{m^2}$ und $\\alpha\\approx25{,}4^\\circ$, mit sauberer Begründung über den Winkel zur Normalen |\n| **B** | 3 / 3 | Endpunkt $E(4{,}2\\mid5{,}4\\mid1{,}7)$, Kletterseite am Vorzeichen erkannt, $\\overrightarrow{AB}$ zuerst |\n| **C** | 3 / 3 | Adas Notiz widerlegt, beide Skalarprodukte allgemein gezeigt, $\\vec b$ bestimmt und eine zweite Lösung angegeben |\n| **D** | 3 / 3 | Jonas' Fehler erklärt, $15\\,\\mathrm{m^2}$ doppelt begründet, Verhältnis $2:1$ als allgemein erkannt |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie berechnet zuerst die Neigung gegen den Boden ($64{,}6^\\circ$) und ergänzt zu $90^\\circ$. Dein direkter Weg über $\\sin\\alpha$ ist gleichwertig und kürzer.\n- **C:** Neben $\\vec b+\\vec a$ passt jeder Vektor $\\vec b+t\\cdot\\vec a$ mit $t\\neq0$. Anschaulich verschiebt sich die gegenüberliegende Kante parallel zu $\\vec a$. Höhe, Fläche und Richtung des Kreuzprodukts bleiben dabei gleich.\n\nAls Nächstes ist **„Spatprodukt korrekt definieren und deuten“** vorgeschlagen. Dabei kommt zum Kreuzprodukt eine dritte Kante dazu, und es geht um Volumen und Orientierung.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Klausur bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+      "expectedStateVersion": 98,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e69b2ba0-3e5b-5127-8d0d-babddc331387",
+      "savedMastery": 1,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "944dd479-9f30-5acb-ab32-3ea0b6dc8e06"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Spatprodukt korrekt definieren und deuten**\n\nDie Leitfrage: Drei Kanten, die von einer Ecke ausgehen, spannen einen schiefen Körper auf, den **Spat**. Wie viel passt hinein? Dafür rechnest du erst ein Vektorprodukt und dann ein Skalarprodukt:\n\n$$[\\vec a,\\vec b,\\vec c]=\\vec a\\cdot(\\vec b\\times\\vec c)$$\n\nDer Betrag dieser Zahl ist das Volumen. Ihr Vorzeichen verrät die Orientierung der drei Vektoren.\n\n### Das Kristallmodell\n\nDas Modell eines Kristalls hat die Form eines Spats. Von einer Ecke gehen diese Kanten aus, alle Längen in Zentimetern:\n\n$$\\vec a=\\begin{pmatrix}3\\\\1\\\\1\\end{pmatrix},\\quad\\vec b=\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix},\\quad\\vec c=\\begin{pmatrix}0\\\\1\\\\2\\end{pmatrix}$$\n\n**a)** Berechne $[\\vec a,\\vec b,\\vec c]$. Gib das Volumen des Modells an. Bilden die Vektoren in dieser Reihenfolge ein Rechtssystem oder ein Linkssystem? Wie hoch ist das Modell über der Seite, die $\\vec b$ und $\\vec c$ aufspannen? Runde auf eine Stelle nach dem Komma.\n\n**b)** Gib $[\\vec b,\\vec a,\\vec c]$, $[\\vec b,\\vec c,\\vec a]$ und $[\\vec a,\\vec b,-\\vec c]$ an, ohne neu mit den Koordinaten zu rechnen. Begründe jeden Wert.\n\n**c)** Die Kante $\\vec a$ wird durch $\\begin{pmatrix}t\\\\1\\\\1\\end{pmatrix}$ mit einer Zahl $t$ ersetzt. Für welche $t$ ist das Volumen so groß wie in a)? Bei welchem dieser Werte ist die Orientierung anders als in a)? Für welches $t$ entsteht kein Körper?\n\n**d)** Ein anderer Spat hat Kanten mit den Längen $2\\,\\mathrm{cm}$, $3\\,\\mathrm{cm}$ und $4\\,\\mathrm{cm}$. Ihre Richtungen sind nicht bekannt. Eine Gruppe erhält als Spatprodukt $-20$, eine andere $30$. Welches Ergebnis ist sicher falsch? Begründe.\n\nProbier es direkt, oder frag mich, wenn ich dir die Idee zuerst an einem Beispiel erklären soll."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "944dd479-9f30-5acb-ab32-3ea0b6dc8e06",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 100
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "944dd479-9f30-5acb-ab32-3ea0b6dc8e06",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1c80b80-733f-599d-a2fc-f4dc50eabde2"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "944dd479-9f30-5acb-ab32-3ea0b6dc8e06",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "944dd479-9f30-5acb-ab32-3ea0b6dc8e06",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -6,19 +6,37 @@ Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen f
 
 ## 1. Wo wir stehen
 
-Von Klasse 5 bis Q3 ist alles gebaut: 401 Bausteine, 244 in Mathematik und 157 in Physik. Jedes Ziel hat eine Lektion und eine Übung, jeder Baustein eine Abschlussaufgabe. Weg, Niveau und Aufgabe haben unabhängige Leser bestätigt. **In Mathematik haben alle 244 Bausteine von Klasse 5 bis Q3 M9** (27. Dezember 2026). **Zwei Schulkurse der Mathematik haben M8 und M9**: der Grundkurs von E1 bis Q4 mit 92 Bausteinen, 17 Ordnern und einer vollständigen Abiturarbeit und die Klassen 5 bis 10 mit 118 Bausteinen, neun Ordnern und einer Abschlussarbeit nach Klasse 10. Beide stehen unter „Lernkarte erkunden“. Der Leistungskurs hat schon die Liste seiner Anforderungen und die Abiturarbeit. Ihm fehlen noch die Erweiterungen, die Lesungen und der Weg durch den ganzen Kurs. In Physik sind es die 84 der Oberstufe und 19 der 73 aus den Klassen 5 bis 10. Den übrigen 54, also den Klassen 8 bis 10 und zwei Bausteinen aus Klasse 7, fehlt nur der Durchgang im Chat. Danach bleiben die 107 Erweiterungen beider Fächer. Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
+**Die Mathematik ist fertig: Alle drei Schulkurse haben M8 und M9** (27. Dezember 2026), und sie stehen unter „Lernkarte erkunden“.
+
+| Kurs der Mathematik | Bausteine | Ordner | Abschluss |
+| --- | ---: | ---: | --- |
+| Klassen 5 bis 10 | 118 | 9 | Abschlussarbeit nach Klasse 10, 60 Punkte |
+| Grundkurs, E1 bis Q4 | 92 | 17 | vollständige Abiturarbeit, 80 Punkte |
+| Leistungskurs, E1 bis Q4 mit 48 Erweiterungen | 174 | 37 | vollständige Abiturarbeit, 100 Punkte |
+
+Ein Baustein des Grundkurses, den auch der Leistungskurs lehrt, zählt in beiden. Zusammen sind es 292 verschiedene, alle mit M9.
+
+**In der Physik hat der Grundkurs M8 und M9** (27. Dezember 2026). Die Klassen 5 bis 10 und der Leistungskurs folgen.
+
+| Kurs der Physik | Bausteine | mit M9 | Ordner | Was noch fehlt |
+| --- | ---: | ---: | ---: | --- |
+| Klassen 5 bis 10 | 73 | 19 | 8 | die Klassen 8 bis 10 und zwei Bausteine aus Klasse 7 im Chat, die Abschlussarbeit und der Weg durch den ganzen Kurs |
+| Grundkurs, E1 bis Q4 | 57 | 57 | 4 | nichts. Er endet mit einer Abiturarbeit: vier Aufgaben, drei davon gewählt, 90 Punkte |
+| Leistungskurs, E1 bis Q4 mit 61 Erweiterungen | 147 | 86 | 28 | die Erweiterungen, die Abiturarbeit und der Weg durch den ganzen Kurs |
+
+Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
 
 Das lokale Dashboard zeigt für jedes Fach die Stufe und für jeden Baustein, ob er M9 hat und was ihm sonst fehlt. Gestartet wird es mit `python3 scripts/progress_dashboard.py`, die Seiten stehen dann unter `http://127.0.0.1:8770/?kurs=mathematik` und `http://127.0.0.1:8770/?kurs=physik`. Ein Datum rechnet mit dem Tempo der letzten sieben Tage. Es erscheint erst ab fünf Bausteinen und reicht höchstens zehnmal so weit wie das in dieser Zeit Geschaffte.
 
 | Kursteil | Bausteine | Lernziele | mit eigener Abschlussaufgabe |
 | --- | ---: | ---: | ---: |
-| Sek I | 184 | 450 | 184 |
-| Sek II bis zum Grundkurs (E und GK) | 147 | 424 | 147 |
+| Sek I | 191 | 460 | 191 |
+| Sek II bis zum Grundkurs (E und GK) | 149 | 431 | 149 |
 | Leistungskurs-Kern | 63 | 133 | 63 |
-| Erweiterungen | 107 | 318 | 35 |
-| **Summe** | **501** | **1.325** | **429** |
+| Erweiterungen | 109 | 318 | 78 |
+| **Summe** | **512** | **1.342** | **481** |
 
-**Der größte Abstand lag in den Lerntexten.** Vor dieser Arbeit stand in beiden Fächern meist nur, was man können soll, im Mittel rund 200 Zeichen je Ziel. In der Linearen Algebra waren es 3.075 Zeichen mit einem durchgerechneten Beispiel. Der Coach erklärte aus eigenem Wissen, und niemand konnte prüfen, ob der Weg gangbar ist. Bei den Erweiterungen ist das noch so.
+**Der größte Abstand lag in den Lerntexten.** Vor dieser Arbeit stand in beiden Fächern meist nur, was man können soll, im Mittel rund 200 Zeichen je Ziel. In der Linearen Algebra waren es 3.075 Zeichen mit einem durchgerechneten Beispiel. Der Coach erklärte aus eigenem Wissen, und niemand konnte prüfen, ob der Weg gangbar ist. Bei den Erweiterungen der Physik ist das noch so.
 
 ## 2. Was zu jedem Baustein gehört
 
@@ -74,7 +92,7 @@ Höchstens fünf Bausteine sind zugleich in Arbeit. Schwere Läufe übernimmt di
 3. **Die Klassen 5 bis 10.**
 4. **Die Erweiterungen** zuletzt. GK und LK-Kern sind ohne sie abschließbar.
 
-**Ältere Aufgaben verlassen den Kurs ohne Land**, sobald jeder Baustein eines Halbjahrs oder Schuljahrs seine eigene Abschlussaufgabe hat. Sonst prüft der Coach dieselben Ziele zweimal. Im Katalog, in den Ländern und in den Lernständen bleiben die Aufgaben, und gespeicherte Pläne gelten ohne sie weiter. Der Product Owner hat am 26. Dezember 2026 alles pauschal freigegeben, was auf dem Weg zu M9 sinnvoll und nötig ist. Was einen Kurs verlässt und warum, steht seitdem im jeweiligen Pull Request. Aus der Einführungsphase gingen 35 Aufgaben in Mathematik und 34 in Physik, aus Q1 bis Q3 danach 45 und 36 (25. Dezember 2026). Am 26. Dezember folgten 85 und 73: die 152 älteren Aufgaben der Klassen 5 bis 10 und sechs aus Q1 und Q3, deren letzte Ziele die Abschlussaufgaben dieser Klassen prüfen. Danach gingen in der Mathematik 27 einzelne Abituraufgaben aus Q4 und den Erweiterungen, weil jetzt zwei vollständige Arbeiten im Kurs stehen. Aus Q3 bleibt eine ältere Aufgabe (`d0eb16e9`). Sie prüft auch die Bohr’schen Postulate, und dafür gibt es noch keine Abschlussaufgabe. Für weitere Aufgaben gilt dasselbe Vorgehen. Man nimmt sie aus `scripts/config/canonical-course-<Fach>.json` (`practice` und `practiceIds`), trägt sie mit den Abschnitten, die dadurch leer werden, im Backend in `withdrawn-national-tasks-20261225.json` ein und erzeugt die Sichten neu. Nennt `physics-course-assessment-replay-20261217.json` eine dieser Aufgaben, steht sie an ihrem Baustein unter `withdrawnPracticeIds`.
+**Ältere Aufgaben verlassen den Kurs ohne Land**, sobald jeder Baustein eines Halbjahrs oder Schuljahrs seine eigene Abschlussaufgabe hat. Sonst prüft der Coach dieselben Ziele zweimal. Im Katalog, in den Ländern und in den Lernständen bleiben die Aufgaben, und gespeicherte Pläne gelten ohne sie weiter. Der Product Owner hat am 26. Dezember 2026 alles pauschal freigegeben, was auf dem Weg zu M9 sinnvoll und nötig ist. Was einen Kurs verlässt und warum, steht seitdem im jeweiligen Pull Request. Aus der Einführungsphase gingen 35 Aufgaben in Mathematik und 34 in Physik, aus Q1 bis Q3 danach 45 und 36 (25. Dezember 2026). Am 26. Dezember folgten 85 und 73: die 152 älteren Aufgaben der Klassen 5 bis 10 und sechs aus Q1 und Q3, deren letzte Ziele die Abschlussaufgaben dieser Klassen prüfen. Danach gingen in der Mathematik 27 einzelne Abituraufgaben aus Q4 und den Erweiterungen, weil jetzt zwei vollständige Arbeiten im Kurs stehen. Am 27. Dezember folgten 31 Aufgaben der Erweiterungen in Mathematik, denn seitdem hat auch jede Erweiterung ihre eigene Abschlussaufgabe. In der Physik ersetzte am selben Tag die vollständige Abiturarbeit die beiden einzelnen Vorschläge für den Grundkurs. Aus Q3 bleibt eine ältere Aufgabe (`d0eb16e9`). Sie prüft auch die Bohr’schen Postulate, und dafür gibt es noch keine Abschlussaufgabe. Für weitere Aufgaben gilt dasselbe Vorgehen. Man nimmt sie aus `scripts/config/canonical-course-<Fach>.json` (`practice` und `practiceIds`), trägt sie mit den Abschnitten, die dadurch leer werden, im Backend in `withdrawn-national-tasks-20261225.json` ein und erzeugt die Sichten neu. Nennt `physics-course-assessment-replay-20261217.json` eine dieser Aufgaben, steht sie an ihrem Baustein unter `withdrawnPracticeIds`.
 
 Jede Lieferung endet mit Links zum Ansehen. Nach Q3 und nach der Klasse 10 folgen eine unabhängige Lesung des Kurses für M8 und vollständige Prüfungsaufgaben, in der Oberstufe auf Abiturniveau. Die Auswertung von M8 und M9 für einen ganzen Schulkurs bauen wir bis zum Ende von Q3.
 
@@ -95,12 +113,26 @@ Lektionen, Übungen, Aufgaben, unverzichtbare Leistungen und die große Frage in
 
 **Ein Baustein schließt einen Ordner ab.** Seine Aufgabe bringt die Antworten anderer Bausteine zusammen und darf deshalb deren Ziele unter `requires` nennen, ohne sie zu prüfen. Unter `coveredGoalIds` stehen weiter nur die Ziele des eigenen Bausteins. `canonical_school_course.py` lehnt einen Kurs ab, in dem sich solche Voraussetzungen im Kreis drehen.
 
+**Ein Ordner wird aufgelöst, und seine Bausteine bleiben im Kurs.** Dann kommt seine ID mit den Bausteinen und Unterordnern, die er enthielt, in `dissolved-national-folders.json` im Backend. Ein gespeicherter Lernfokus, ein Lernplan oder ein Backup, der den Ordner nennt, liest sich danach als diese Abschnitte. Verlässt ein Ordner den Kurs mit allem, was in ihm stand, gehört seine Adresse dagegen in `withdrawn-national-tasks-20261225.json`.
+
 | Mathematik | Physik |
 | --- | --- |
-| `app/scripts/renewMathCourseBindings.ts --goal <Aufgabe> --write` | `scripts/generate_laender_physics_stage_views.py --write --jurisdiction DE` |
-| `scripts/normalize_mathematics_stage_views.py --write` | `app/scripts/registerPhysicsCourseTasks.ts --folder <Nachweisordner>` |
-| `scripts/generate_curriculum_package_v13_contracts.py` und `…_v15_contracts.py` | bei geänderten Karten das gültige Kartenprotokoll (`voraussetzungen/physik/recall-and-atomicity/M.current.config.json`) |
-| `scripts/renew_math_package_digest.sh` | `app/scripts/testMotionLearningFlow.ts --write` |
+| `app/scripts/renewMathCourseBindings.ts --goal <Aufgabe> --write` | `scripts/physics_course_predecessor.py --write` |
+| `scripts/normalize_mathematics_stage_views.py --write` | `scripts/generate_laender_physics_stage_views.py --write --jurisdiction DE` |
+| `scripts/generate_curriculum_package_v13_contracts.py` und `…_v15_contracts.py` | die Pfeilangaben, danach `app/scripts/registerPhysicsCourseTasks.ts --folder <Nachweisordner>` |
+| `scripts/renew_math_package_digest.sh` | bei geänderten Karten das gültige Kartenprotokoll (`voraussetzungen/physik/recall-and-atomicity/M.current.config.json`) |
+| | `app/scripts/testMotionLearningFlow.ts --write` |
+
+**In der Physik hängen an einer Änderung mehr Nachweise.** Sie stehen hier, weil eine Prüfung sie erst spät bemerkt.
+
+- **Der frühere Katalog bleibt berechenbar.** `physics_course_predecessor.py --write` findet geänderte Aufgaben selbst. Neue Lernziele nennt man alle hinter einem `--goal`. Ändert sich ein Lernziel, das schon auf `main` steht, kommen sein früherer Text, seine früheren Voraussetzungen und sein früherer Bildtext in `app/scripts/config/physics-course-prerequisite-replay-20261217.json` (`previousTextByGoalId`, `previousRequiresByGoalId`, `previousImageTextsByGoalId`).
+- **Eine ersetzte Aufgabe bleibt bei ihrem Baustein**, unter `withdrawnPracticeIds`. Steht sie in Ansichten von Ländern, bleibt sie im Katalog unverändert und verlässt nur den Kurs ohne Land.
+- **Eine Abschlussaufgabe nennt, was sie aus früheren Bausteinen braucht**, unter `taskPreparationIds`. Diese Ziele werden vorbereitet, aber nicht geprüft.
+- **Jede Aufgabe nennt mindestens eine Leitidee** (`coveredStrands`). Ohne sie fällt das ganze Fach auf M4.
+- **Pfeile.** Jede Aufgabe und jedes Lernziel braucht eine Zeile in `directed-quantity-arrows.actual.json`. Verlangt eine neue Aufgabe Pfeile, steht sie auch in `courseArrowConsumerIds` (`scripts/physics_arrow_route_validation.ts`). Ein neues Zielbild braucht eine eigene Entscheidung über seine Pfeile.
+- **Die Übungen der Wagenfahrt** (`S1.06` und `S1.07`) sind an unterschriebene Lesungen gebunden. Eine berichtigte Übung, die in der Abnahme ihres Bausteins bestätigt ist, kommt in `exercise-corrections.actual.json` neben der Lesung.
+- **Der öffentliche Text zur Herkunft der Ziele** wird nach geänderten Zieltexten mit `npm --prefix app run quality:goal-source-rationales:physics-public` neu geschrieben.
+- **Neue Lernziele ändern feste Zahlen** in `applyLearningUnitAssessments.mjs`, `testPhysicsQaStageTargets.ts`, `testSemanticRouteInventory.ts` und `testPhysicsGoalBookInputs.ts`.
 
 Danach folgen für beide Fächer `reportGoalSourceRationaleCoverage.ts`, `reportGoalVisualizationRolloutStatus.ts` (Physik mit `--subject=physik`), die Zeilen des Fachs in `docs/legal/ai-transparency-inventory.json`, `generateLearningUnitQualityStatus.ts --write`, danach `generateBuildingBlockQualityStatus.ts --write` und `generateSchoolBuildingBlockStatus.ts --write`, zuletzt `generateCurriculumQualityStatus.ts`.
 
@@ -116,7 +148,7 @@ Diese Werkzeuge erneuern nur, was die geänderten Ziele betrifft. Vorher müssen
 
 ```bash
 (cd app && npx tsx scripts/schoolBuildingBlockPacket.ts --out <Ordner> --lang de --block <id>)   # Lesepaket eines Bausteins
-(cd app && npx tsx scripts/renewMathCourseBindings.ts --goal <id> --write)
+(cd app && npx tsx scripts/renewMathCourseBindings.ts --goal <id> --write)                       # Mathematik, für die Physik siehe die Tabelle oben
 npm --prefix app run report:building-block-quality                   # der Bericht nennt, was je Baustein neu zu prüfen ist
 python3 scripts/renew_sprint_evidence.py --file <Ansicht> --write
 scripts/renew_math_package_digest.sh                                 # etwa fünf Minuten
@@ -147,7 +179,7 @@ Die Dateien der Nachweise liegen bei den Bausteinen unter `curricula/DE/Gymnasiu
     { "id": "ahr-felder-2", "document": "ahr-2020", "page": 18, "level": "erhöht", "requirement": "in eigenen Worten", "goalIds": [], "reason": "warum sie nicht zum Kurs gehört" } ] }
 ```
 
-**Vollständige Arbeit.** Jeder Teil sagt, wie viele seiner Aufgaben gewählt werden. Die Aufgaben eines Teils haben gleich viele Punkte, alle stehen im Kurs, und keine braucht eine Erweiterung. Die Abituraufgaben stehen in Q4 in der Reihe `abitur`. In der Mathematik ist eine Arbeit eine einzige Aufgabe, die alle Teile enthält. Sie setzt nur den Einstieg ins Fach voraus und nennt unter `coveredGoalIds` nichts, denn sie prüft den ganzen Kurs und schreibt kein einzelnes Ziel gut. Die Arbeit nach Klasse 10 hat in Chemie und Biologie die eigene Reihe `{"term": "10", "kind": "paper"}` in `practice` und schließt damit das Schuljahr ab. Jede ihrer Aufgaben prüft Lernziele aus mindestens zwei Bausteinen, sonst zeigt die Lernkarte sie in dem einen Baustein.
+**Vollständige Arbeit.** Jeder Teil sagt, wie viele seiner Aufgaben gewählt werden. Die Aufgaben eines Teils haben gleich viele Punkte, alle stehen im Kurs, und keine braucht eine Erweiterung. Die Abituraufgaben stehen in Q4 in der Reihe `abitur`. In der Physik ist jede Aufgabe der Arbeit ein eigenes Prüfungsziel wie in Chemie und Biologie. Sie darf nur Ziele voraussetzen, die für ihren Kurs gelten: Hängt sie an einem Ziel, das allein für den Leistungskurs gilt, bietet das Backend sie im Grundkurs nicht an. Der kostenlose Weg durch den Kurs (`claude_course_route.mjs`) zeigt das. In der Mathematik ist eine Arbeit eine einzige Aufgabe, die alle Teile enthält. Sie setzt nur den Einstieg ins Fach voraus und nennt unter `coveredGoalIds` nichts, denn sie prüft den ganzen Kurs und schreibt kein einzelnes Ziel gut. Die Arbeit nach Klasse 10 hat in Chemie und Biologie die eigene Reihe `{"term": "10", "kind": "paper"}` in `practice` und schließt damit das Schuljahr ab. Jede ihrer Aufgaben prüft Lernziele aus mindestens zwei Bausteinen, sonst zeigt die Lernkarte sie in dem einen Baustein.
 
 ```json
 "papers": [ { "id": "abitur-gk-1", "course": "gk", "title": "Abiturarbeit im Grundkurs", "titleEn": "Abitur paper for the basic course",
@@ -179,6 +211,6 @@ Erreicht ein Kurs M8, kommt er in `courseFloors` in `app/scripts/config/curricul
 ## 6. Offen
 
 - **Der Durchlauf im Chat** für 54 Bausteine der Physik: die Klassen 8 bis 10 und zwei Bausteine aus Klasse 7 (Reflexionsgesetz und Brechung). Er läuft je Schuljahr als ein durchgehender Lernweg, einmal mit und einmal ohne AutoPilot. Die älteren Prüfungen, an denen AutoPilot in der Physik hängen blieb, stehen seit dem 26. Dezember nicht mehr im Kurs ohne Land.
-- **Länder für neue Ziele.** Der Kurs brauchte acht Ziele, die im Katalog fehlten, sieben in der Qualifikationsphase und den Luftwiderstand in Klasse 8. Aus den Bildungsstandards für den Mittleren Schulabschluss kamen in der Mathematik zehn weitere dazu, etwa zu Tabellenblättern, Zugfiguren, Simulationen und Umfragen. Sie stehen im Kurs ohne Landesbezug. In die Ansichten der Länder kommen sie in einem eigenen Schritt, jeweils mit der amtlichen Fundstelle. Bis dahin sehen Lernende mit einem Land sie nicht.
+- **Länder für neue Ziele.** Der Kurs brauchte acht Ziele, die im Katalog fehlten, sieben in der Qualifikationsphase und den Luftwiderstand in Klasse 8. Aus den Bildungsstandards für den Mittleren Schulabschluss kamen in der Mathematik zehn weitere dazu, etwa zu Tabellenblättern, Zugfiguren, Simulationen und Umfragen, aus denen für die Allgemeine Hochschulreife in der Physik sieben zu Recherche, Argumentation und Bewertung. Sie stehen im Kurs ohne Landesbezug. In die Ansichten der Länder kommen sie in einem eigenen Schritt, jeweils mit der amtlichen Fundstelle. Bis dahin sehen Lernende mit einem Land sie nicht.
 - **Länder für die neuen Abschlussaufgaben.** Auch sie stehen zuerst in den Ansichten ohne Land. Dort prüft der Qualitätsstatus jede Abschlussaufgabe des Kurses. Eine Landesansicht muss eine Aufgabe erst dann vollständig tragen, wenn sie sie aufnimmt.
-- **Vier Abschlussaufgaben der Erweiterungen** verlangen mehr als 85 Prozent der Punkte. Sie werden beim Bau ersetzt. Von Klasse 5 bis Q3 liegt keine mehr darüber.
+- **Zwei Abschlussaufgaben der Erweiterungen** in der Physik verlangen mehr als 85 Prozent der Punkte. Sie werden beim Bau ersetzt. Von Klasse 5 bis Q3 liegt keine mehr darüber.

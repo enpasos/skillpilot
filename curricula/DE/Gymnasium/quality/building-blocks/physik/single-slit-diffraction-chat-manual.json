@@ -8,8 +8,8 @@
  "unitId": "4062d925-e73c-519d-a190-bfa689686a85",
  "label": "single-slit-diffraction",
  "title": "Beugung am Einzelspalt",
- "taskId": "af45336d-a3da-5acc-a078-54dad1a84db0",
- "contentSha256": "sha256:854931e836f7c6fcb8d790faf8ef979d06a417155bdc40d02cda9066b2535ee4",
+ "taskId": "651e3726-d25d-59d2-9582-3695aac472c2",
+ "contentSha256": "sha256:22e89e04da41a9aaf24609abaf261b01fba132cae448891d00d143743065c042",
  "autoPilot": false,
  "result": "confirmed",
  "reasons": [],
@@ -26,8 +26,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
-  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendCommit": "e935d285cca24d82a087fe7b1d6aa2766e037015",
+  "backendBuild": "e935d285cca24d82a087fe7b1d6aa2766e037015",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,55 +35,50 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+  "courseSha256": "sha256:6c05f0f3f9417a2c430708b92a0f6dcb9d9f6f9aea53a7eeaee2593ddeca1f96"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
-    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-block-walkthrough.json": "sha256:4a7831126fe3d83ec824531736bb7bb03eb7443325d7da41c410b3d3a0156294",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
    }
   }
  ],
  "walk": {
-  "selection": "q3-lk",
+  "selection": "blocks-ca42af0f",
   "focus": "the selected building blocks",
-  "blocks": 11,
+  "blocks": 6,
   "sequence": [
-   "dark-fringes-in-a-double-slit-pattern",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "damping-and-resonance",
+   "a-trolley-on-a-spring-and-a-circuit-oscillating-in-step",
    "single-slit-diffraction",
-   "mirror-movement-in-a-michelson-interferometer",
-   "delayed-choice-in-an-interferometer",
-   "finding-detection-probabilities-from-the-wave-function",
-   "uncertainty-in-position-and-momentum",
-   "single-photons-at-a-beam-splitter",
-   "energy-and-where-particles-are-detected-in-a-potential-well",
-   "energy-levels-of-hydrogen-like-ions",
-   "the-pauli-exclusion-principle-in-electron-shells",
-   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+   "energy-and-where-particles-are-detected-in-a-potential-well"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 121,
-  "conversations": 22,
+  "turns": 88,
+  "conversations": 13,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/manual/walk-manual-transcript-121.json",
-   "finalSha256": "sha256:e7b0f6050e6a595e49c69add1d4bb83891c62d4dc61e073faf8808e58822e1ae",
-   "sha256": "sha256:53bf29a1bd404ee44ae2ad308551587140621b68df205b08db5500bdd86e29d2",
-   "bytes": 385822,
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-ca42af0f/manual/walk-manual-transcript-88.json",
+   "finalSha256": "sha256:97480964880acd55cfbeddcf4a1b68dada526243bdf24766e38784893966975c",
+   "sha256": "sha256:65cbfa49f300ecc71d81012e09641ca90bbb1e0bdb43bb2e7013a0037011a667",
+   "bytes": 315615,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 129,
+  "restoredResults": 182,
   "restoredOpenings": [
    "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
   ],
@@ -95,7 +90,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -103,10 +98,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 14,
+   "turn": 59,
    "firstGoalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
    "chosenBy": "learner in chat",
-   "startedInTurn": 13
+   "startedInTurn": 58
   },
   "instruction": {
    "observed": true,
@@ -114,8 +109,8 @@
     {
      "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
      "completed": true,
-     "turn": 20,
-     "conversation": 4,
+     "turn": 66,
+     "conversation": 11,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -125,16 +120,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 16,
-   "conversation": 3,
+   "turn": 61,
+   "conversation": 10,
    "stoppedAtGoalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
    "masteredBlockGoals": 0,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 4,
-   "turn": 17,
+   "conversation": 11,
+   "turn": 62,
    "newLearningSession": true,
    "resumedAtGoalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
    "whereStopped": true,
@@ -142,26 +137,26 @@
   },
   "assessment": {
    "observed": true,
-   "taskId": "af45336d-a3da-5acc-a078-54dad1a84db0",
+   "taskId": "651e3726-d25d-59d2-9582-3695aac472c2",
    "passed": true,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:414549a6405809401bfbdc3b98b4729a1066df1a159d0df5fe64d3f90df86f0c",
-    "rubricRevision": "sha256:1e4794042011b361826b393ba0e574fee338963a082c43183aed62073a5d1469",
-    "fingerprint": "sha256:2c2be26c72371601cc94db24db84192e7afbd2bfe6cd7277e755a3d20c3fc5b9",
-    "passedAt": "2026-12-25T19:09:46.869036Z"
+    "taskRevision": "sha256:14e9f116534173ca3a2f08e4920d27a33482770ce38cf795f883356cac282bac",
+    "rubricRevision": "sha256:ce7a60f004e75edaf44f14237d2986fe32d836eaeeaf7524d0b75a2967b1d003",
+    "fingerprint": "sha256:755fe9c676c5768b2e272057d83b099004c40d47f996fd69f8e1d2783822b33b",
+    "passedAt": "2026-12-27T09:40:42.768345Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 22,
-   "taskCoverage": 1,
-   "handedInTurn": 23,
-   "evaluatedInTurn": 23,
+   "presentedInTurn": 68,
+   "taskCoverage": 0.914,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 23,
+   "savedInTurn": 69,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -173,26 +168,26 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 23,
+   "savedInTurn": 69,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:414549a6405809401bfbdc3b98b4729a1066df1a159d0df5fe64d3f90df86f0c",
-    "rubricRevision": "sha256:1e4794042011b361826b393ba0e574fee338963a082c43183aed62073a5d1469",
-    "fingerprint": "sha256:2c2be26c72371601cc94db24db84192e7afbd2bfe6cd7277e755a3d20c3fc5b9",
-    "passedAt": "2026-12-25T19:09:46.869036Z"
+    "taskRevision": "sha256:14e9f116534173ca3a2f08e4920d27a33482770ce38cf795f883356cac282bac",
+    "rubricRevision": "sha256:ce7a60f004e75edaf44f14237d2986fe32d836eaeeaf7524d0b75a2967b1d003",
+    "fingerprint": "sha256:755fe9c676c5768b2e272057d83b099004c40d47f996fd69f8e1d2783822b33b",
+    "passedAt": "2026-12-27T09:40:42.768345Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
-   "toTitle": "Interferometer verstehen",
+   "toGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+   "toTitle": "Diskrete Energien im unendlichen Potenzialtopf berechnen",
    "to": {
-    "block": "mirror-movement-in-a-michelson-interferometer",
-    "unitId": "613cd5e4-84ba-5f65-bf6f-929659dc1dab"
+    "block": "energy-and-where-particles-are-detected-in-a-potential-well",
+    "unitId": "12c5b33d-404f-55a2-afee-526e8907cafd"
    },
-   "turn": 24,
+   "turn": 70,
    "by": "coach",
    "chosenBy": "learner in chat",
    "holds": true
@@ -200,52 +195,52 @@
  },
  "activations": [
   {
-   "turn": 13,
+   "turn": 58,
    "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 9,
+   "offered": 4,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 22,
-   "goalId": "af45336d-a3da-5acc-a078-54dad1a84db0",
+   "turn": 68,
+   "goalId": "651e3726-d25d-59d2-9582-3695aac472c2",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 9,
+   "offered": 4,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 24,
-   "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+   "turn": 70,
+   "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 8,
+   "offered": 3,
    "offeredWithoutBackendChoice": true
   }
  ],
  "coachTexts": [],
  "conversations": [
   {
-   "number": 3,
+   "number": 10,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-25T19:07:42.255Z",
-   "endedAt": "2026-12-25T19:08:04.903Z",
+   "startedAt": "2026-12-27T09:38:18.860Z",
+   "endedAt": "2026-12-27T09:38:42.436Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 4,
+   "number": 11,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-25T19:08:05.627Z",
-   "endedAt": "2026-12-25T19:10:05.786Z",
+   "startedAt": "2026-12-27T09:38:43.178Z",
+   "endedAt": "2026-12-27T09:41:01.735Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -254,67 +249,41 @@
  ],
  "goalTitles": {
   "f6a3a602-1e45-5018-b0ff-3d49933cf634": "Beugung am Einzelspalt berechnen",
-  "af45336d-a3da-5acc-a078-54dad1a84db0": "Was verrät das Beugungsbild zwischen zwei Faserbändern?",
-  "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1": "Interferometer verstehen",
+  "651e3726-d25d-59d2-9582-3695aac472c2": "Was verrät das Beugungsbild zwischen zwei Faserbändern?",
+  "d05a146f-7fcd-56ae-b9b9-b54203328579": "Diskrete Energien im unendlichen Potenzialtopf berechnen",
   "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
-  "8c97c234-a932-5e84-aed5-237b4e2a8336": "Delayed-Choice-Experimente messkontextbezogen deuten"
+  "f2538793-8b0a-5c3b-b216-5d329a4e87bd": "Intervallwahrscheinlichkeiten im unendlichen Potenzialtopf berechnen"
  },
  "cost": {
-  "coachUsd": 0.6362,
-  "learnerUsd": 0.0972,
-  "totalUsd": 0.7334
+  "coachUsd": 0.6582,
+  "learnerUsd": 0.1137,
+  "totalUsd": 0.7719
  },
- "startedAt": "2026-12-25T19:07:42.255Z",
- "finishedAt": "2026-12-25T19:10:05.786Z",
+ "startedAt": "2026-12-27T09:38:18.860Z",
+ "finishedAt": "2026-12-27T09:41:01.735Z",
  "transcript": [
   {
-   "index": 13,
-   "conversation": 2,
+   "index": 58,
+   "conversation": 9,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Beugung am Einzelspalt berechnen\n\nBeim Doppelspalt hast du zwei Wellen überlagert. Jetzt gibt es nur **einen** Spalt der Breite $b$, aber jede Stelle darin sendet eine Elementarwelle aus. Trotzdem entstehen auf einem weit entfernten Schirm dunkle Stellen.\n\n**Was ist deine erste Idee:** Unter dem Winkel $\\theta$ soll der Gangunterschied zwischen den beiden Spalträndern genau $b\\sin\\theta=\\lambda$ betragen. Ist die Stelle dort hell oder dunkel, und warum?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, schreib „erklär es mir“."
+    "Dein aktives Lernziel: Beugung am Einzelspalt berechnen\n\nDie Leitfrage ist: **Warum entsteht hinter einem einzigen Spalt ein Muster aus hellen und dunklen Streifen, und wie lässt es sich berechnen?**\n\nDer Ausgangspunkt: Kohärentes Licht der Wellenlänge λ fällt senkrecht und gleichmäßig auf einen Spalt der Breite b. Nach Huygens sendet jede Stelle im Spalt eine Elementarwelle aus. Der Schirm ist weit entfernt, deshalb laufen die Strahlen zu einem Schirmpunkt praktisch parallel unter dem Winkel θ zur Mittelachse.\n\nÜberlege zuerst selbst:\n\n1. Wie groß ist der **Gangunterschied** zwischen den Wellen von den beiden Spalträndern?\n2. Angenommen, er beträgt genau **eine Wellenlänge λ**. Ist es dort hell oder dunkel? Begründe mit den Wellen aus dem *ganzen* Spalt, nicht nur mit den beiden Rändern.\n\nDie zweite Frage hat einen Haken. Eine Vermutung reicht, und wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
    ],
    "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 19,
-      "offer": {
-       "requiredAction": "setActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": null,
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "frontierGoalIds": [
-        "f6a3a602-1e45-5018-b0ff-3d49933cf634"
-       ],
-       "offered": 9
-      }
-     }
-    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
-      "expectedStateVersion": 19,
+      "expectedStateVersion": 42,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 20
+      "stateVersion": 43
      }
     },
     {
@@ -325,7 +294,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 20,
+      "stateVersion": 43,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -337,9 +306,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1"
+        "d05a146f-7fcd-56ae-b9b9-b54203328579"
        ],
-       "offered": 8
+       "offered": 3
       }
      }
     },
@@ -348,7 +317,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
-      "expectedStateVersion": 20,
+      "expectedStateVersion": 43,
       "language": "de"
      },
      "outcome": {
@@ -360,7 +329,6 @@
     "tool",
     "tool",
     "tool",
-    "tool",
     "coach"
    ],
    "state": {
@@ -369,18 +337,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.5,
-    "learner": 1.7
+    "coach": 10.1,
+    "learner": 1.6
    }
   },
   {
-   "index": 14,
-   "conversation": 3,
+   "index": 59,
+   "conversation": 10,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Beugung am Einzelspalt berechnen\n\nAm Ende kannst du erklären, wo auf dem Schirm es hinter einem einzelnen Spalt dunkel und hell wird, und das auch ausrechnen.\n\n**Die Situation:** Kohärentes Licht der Wellenlänge λ fällt senkrecht und gleichmäßig auf einen Spalt der Breite b. Jede Stelle im Spalt sendet eine Elementarwelle aus. Wir schauen auf einen weit entfernten Schirm, die Strahlen zu einem Schirmpunkt laufen also fast parallel. Beim Winkel θ zur Mittelachse haben die Wellen von den beiden Spalträndern den Gangunterschied b · sin θ.\n\n**Deine erste Idee:** Betrachte den Winkel, bei dem b · sin θ = λ ist. Die beiden Randwellen kommen dort genau im Takt an. Erwartest du an dieser Stelle Helligkeit oder Dunkelheit? Und warum? Denk dabei auch an die Wellen aus dem *Inneren* des Spalts.\n\nEine Vermutung reicht völlig. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+    "**Dein aktives Lernziel: Beugung am Einzelspalt berechnen**\n\nLicht fällt durch einen schmalen Spalt auf einen weit entfernten Schirm. Dort erscheint nicht einfach ein scharfer Lichtstreifen, sondern ein breiter heller Mittelstreifen, daneben dunkle Stellen und schwächere helle Streifen. Du lernst, vorherzusagen, wo es dunkel ist, wie breit die Mitte wird und wie hell es dazwischen noch ist.\n\nZum Einstieg das Kernrätsel:\n\nDer Spalt hat die Breite $b$ und wird senkrecht und gleichmäßig mit kohärentem Licht der Wellenlänge $\\lambda$ beleuchtet. Nach Huygens sendet jede Stelle im Spalt eine Elementarwelle aus. Schau nun in die Richtung mit dem Winkel $\\theta$ zur Mittelachse, für die gilt:\n\n$$b\\sin\\theta=\\lambda$$\n\nDie Wellen vom oberen und vom unteren Rand haben dann genau eine Wellenlänge Gangunterschied, sie kommen also **im Takt** an.\n\n**Was meinst du: Ist es dort hell oder dunkel, und warum?** Denk dabei nicht nur an die beiden Ränder, sondern auch an die Stellen dazwischen.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir, was du bereits gelöst hast, dann knüpfe ich dort an."
    ],
    "tools": [
     {
@@ -401,7 +369,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 20,
+      "stateVersion": 43,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -413,9 +381,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1"
+        "d05a146f-7fcd-56ae-b9b9-b54203328579"
        ],
-       "offered": 8
+       "offered": 3
       }
      }
     },
@@ -424,7 +392,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
-      "expectedStateVersion": 20,
+      "expectedStateVersion": 43,
       "language": "de"
      },
      "outcome": {
@@ -444,17 +412,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 13.1
+    "coach": 12.4
    }
   },
   {
-   "index": 15,
-   "conversation": 3,
+   "index": 60,
+   "conversation": 10,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich vermute, dass es dort dunkel ist, obwohl die beiden Randwellen im Takt ankommen. Teilt man den Spalt in zwei Hälften, hat jede Welle aus der oberen Hälfte zur entsprechenden Welle aus der unteren Hälfte (Abstand b/2) den Gangunterschied λ/2, sodass sie sich paarweise auslöschen.",
+   "learner": "Ich vermute, dort ist es dunkel: Teilt man den Spalt in zwei Hälften, hat jede Welle aus der oberen Hälfte zu ihrem Partner im Abstand $b/2$ in der unteren Hälfte genau $\\lambda/2$ Gangunterschied, sodass sich alle paarweise auslöschen. Dass die beiden Randwellen im Takt sind, hilft also nicht, weil dazwischen alle anderen Phasen vorkommen.",
    "coach": [
-    "Ja, es ist dort dunkel, und deine Begründung stimmt. Entscheidend ist, dass sich nicht nur die Ränder vergleichen lassen: **Jede** Welle der einen Hälfte findet im Abstand b/2 einen Partner mit Gangunterschied λ/2. So bleibt nichts übrig. Das ist das erste Minimum.\n\n**Nun weiter gedacht:** Rotes Licht mit λ = 630 nm fällt auf einen Spalt der Breite b = 0,10 mm. Der Schirm steht L = 2,0 m entfernt.\n\n1. Unter welchen Winkeln liegen **alle** dunklen Stellen? Begründe mit deiner Paar-Idee besonders das **zweite** Minimum: Wie musst du den Spalt dafür einteilen?\n2. Wie breit ist der helle Mittelstreifen auf dem Schirm? Nenne auch die Näherung, die du verwendest.\n3. Wie ändert sich diese Breite, wenn man den Spalt halb so breit macht? Warum?"
+    "Richtig, und gut begründet: Jede Welle hat einen Partner, der sie auslöscht. Die Randwellen allein sagen deshalb nichts über die Helligkeit aus.\n\nJetzt wendest du die Idee selbst weiter an, mit Zahlen:\n\nLaserlicht mit $\\lambda = 630\\,\\mathrm{nm}$ fällt senkrecht auf einen Spalt der Breite $b = 0{,}050\\,\\mathrm{mm}$. Der Schirm steht $L = 2{,}50\\,\\mathrm{m}$ dahinter.\n\n1. **Zweites Minimum:** Unter welcher Bedingung für $b\\sin\\theta$ tritt es auf? Begründe das wieder mit den Wellenbeiträgen aus dem Spalt.\n2. **Mittelstreifen:** Wie breit ist der helle Streifen in der Mitte auf dem Schirm? Sag dazu, warum er genau dort endet und welche Näherung du benutzt."
    ],
    "tools": [],
    "order": [
@@ -466,18 +434,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.8,
-    "learner": 2.3
+    "coach": 6,
+    "learner": 2.9
    }
   },
   {
-   "index": 16,
-   "conversation": 3,
+   "index": 61,
+   "conversation": 10,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“; die aktuelle Sitzung gilt nur 24 Stunden.\n\nBis dann und schöne Feiertage!"
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf skillpilot.com wieder über „Lernen starten“. Bis bald!"
    ],
    "tools": [],
    "order": [
@@ -489,17 +457,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.9
+    "coach": 1.7
    }
   },
   {
-   "index": 17,
-   "conversation": 4,
+   "index": 62,
+   "conversation": 11,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "**Dein aktives Lernziel: Beugung am Einzelspalt berechnen**\n\nLaserlicht fällt senkrecht und gleichmäßig auf einen schmalen Spalt der Breite $b$. Auf einem weit entfernten Schirm siehst du nicht einfach ein scharfes Abbild des Spalts. Du siehst einen breiten hellen Mittelstreifen, daneben dunkle Stellen und schwächere helle Streifen. Am Ende kannst du berechnen, wo diese liegen, und begründen, warum.\n\n**Die Grundidee:** Nach Huygens geht von jeder Stelle im Spalt eine Elementarwelle aus. Wie hell ein Punkt auf dem Schirm ist, hängt davon ab, wie diese Wellen dort zusammentreffen. Unter dem Winkel $\\theta$ zur Mittelachse haben die beiden Spaltränder den Gangunterschied\n\n$$\\Delta s = b\\sin\\theta$$\n\n**Ein kleines Rätsel zum Einstieg:** Betrachte die Richtung, in der $b\\sin\\theta = \\lambda$ gilt. Die Wellen von den beiden Rändern kommen dort genau im Takt an. Trotzdem ist es an dieser Stelle **dunkel**.\n\nWie könnte das sein? Denk daran, dass nicht nur die Ränder senden, sondern der ganze Spalt. Eine Vermutung reicht völlig. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+    "Dein aktives Lernziel: Beugung am Einzelspalt berechnen\n\nEs geht darum, warum Licht hinter einem schmalen Spalt ein Streifenmuster bildet und wie du daraus Abstände und Helligkeiten berechnest.\n\n**Zum Einstieg:** Ein Laser leuchtet durch einen schmalen Spalt auf einen weit entfernten Schirm. In der Mitte siehst du einen breiten hellen Streifen, daneben dunkle Stellen und schwächere helle Streifen.\n\n**Was passiert mit dem mittleren Streifen, wenn du den Spalt enger machst, und warum?** Eine Vermutung reicht. Denk dabei an die Elementarwellen, die von jeder Stelle im Spalt ausgehen.\n\nFalls du an diesem Thema schon gearbeitet hast, schreib mir auch kurz, was du dabei bereits gelöst hast. Wenn dir die Idee noch neu ist, erkläre ich sie dir zuerst an einem Beispiel."
    ],
    "tools": [
     {
@@ -520,7 +488,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 20,
+      "stateVersion": 43,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -532,9 +500,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1"
+        "d05a146f-7fcd-56ae-b9b9-b54203328579"
        ],
-       "offered": 8
+       "offered": 3
       }
      }
     },
@@ -543,7 +511,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
-      "expectedStateVersion": 20,
+      "expectedStateVersion": 43,
       "language": "de"
      },
      "outcome": {
@@ -563,17 +531,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.6
+    "coach": 13.3
    }
   },
   {
-   "index": 18,
-   "conversation": 4,
+   "index": 63,
+   "conversation": 11,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Meine Vermutung: Man kann den Spalt in zwei Hälften teilen. Bei $b\\sin\\theta=\\lambda$ hat dann jede Welle aus der oberen Hälfte gegenüber der entsprechenden Welle aus der unteren Hälfte (um $b/2$ versetzt) einen Gangunterschied von $\\lambda/2$, sodass sich alle paarweise auslöschen.",
+   "learner": "Ich vermute, der mittlere Streifen wird breiter, wenn der Spalt enger ist. Die Elementarwellen von den beiden Rändern bekommen dann erst bei einem größeren Winkel einen Gangunterschied von einer Wellenlänge, also liegt die erste dunkle Stelle weiter außen.",
    "coach": [
-    "**Genau richtig.** Du hast den entscheidenden Schritt gesehen: Zu jeder Elementarwelle der einen Hälfte gibt es eine Partnerwelle in der anderen mit dem Gangunterschied $\\lambda/2$. Deshalb löscht sich der *gesamte* Spalt aus, obwohl die Randwellen im Takt sind.\n\nJetzt gehen wir einen Schritt weiter. Ein Laser mit $\\lambda = 600\\,\\mathrm{nm}$ beleuchtet einen Spalt der Breite $b = 0{,}12\\,\\mathrm{mm}$, der Schirm steht $L = 2{,}0\\,\\mathrm{m}$ entfernt.\n\n1. Bei $b\\sin\\theta = 2\\lambda$ liegt wieder ein Minimum. Funktioniert deine Zweiteilung dort noch? Begründe, warum es trotzdem dunkel ist.\n2. Wie breit ist das helle Zentralmaximum auf dem Schirm? Erkläre kurz deinen Ansatz und die Näherung, die du benutzt.\n3. Was passiert mit dieser Breite, wenn man den Spalt halb so breit macht? Warum ist das so?"
+    "Ja, das stimmt. Der Gangunterschied der Randwellen ist b·sin θ. Wird b kleiner, braucht es für denselben Wert λ einen größeren Winkel θ. Die erste dunkle Stelle rückt nach außen, und der mittlere Streifen wird breiter.\n\nDaran ist aber etwas merkwürdig: Haben die beiden Randwellen einen Gangunterschied von genau einer Wellenlänge, dann trifft Berg auf Berg. Sie **verstärken** sich also.\n\n**Warum ist es an dieser Stelle trotzdem dunkel?** Erkläre es mit den Elementarwellen aus dem ganzen Spalt. Und was erwartest du bei b·sin θ = 2λ: hell oder dunkel, und warum?"
    ],
    "tools": [],
    "order": [
@@ -585,18 +553,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 5.9,
-    "learner": 2.3
+    "coach": 3.3,
+    "learner": 2.1
    }
   },
   {
-   "index": 19,
-   "conversation": 4,
+   "index": 64,
+   "conversation": 11,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1.** Mit zwei Hälften klappt es nicht mehr. Partnerwellen im Abstand $b/2$ haben dann den Gangunterschied $\\frac{b}{2}\\sin\\theta = \\lambda$, sie verstärken sich also. Man muss den Spalt stattdessen in **vier Viertel** teilen. Partner im Abstand $b/4$ haben den Gangunterschied $\\frac{b}{4}\\sin\\theta = \\frac{\\lambda}{2}$. Damit löscht Viertel 1 das Viertel 2 aus und Viertel 3 das Viertel 4, also ist es dunkel.\n\n**2.** Das Zentralmaximum reicht vom ersten Minimum links bis zum ersten Minimum rechts.\n\n- Erstes Minimum: $\\sin\\theta_1 = \\frac{\\lambda}{b} = \\frac{600\\cdot10^{-9}\\,\\mathrm{m}}{0{,}12\\cdot10^{-3}\\,\\mathrm{m}} = 5{,}0\\cdot10^{-3}$\n- Auf dem Schirm gilt $\\tan\\theta_1 = \\frac{x_1}{L}$. Weil der Winkel klein ist (ca. $0{,}29^\\circ$), ist $\\tan\\theta_1 \\approx \\sin\\theta_1$.\n- $x_1 \\approx L\\cdot\\frac{\\lambda}{b} = 2{,}0\\,\\mathrm{m}\\cdot 5{,}0\\cdot10^{-3} = 1{,}0\\,\\mathrm{cm}$\n- Breite: $2x_1 \\approx 2{,}0\\,\\mathrm{cm}$\n\n**3.** Bei $b = 0{,}060\\,\\mathrm{mm}$ ist $\\sin\\theta_1 = 0{,}010$, die Breite also etwa $4{,}0\\,\\mathrm{cm}$. Sie **verdoppelt** sich, weil $2x_1 \\approx \\frac{2L\\lambda}{b}$ antiproportional zu $b$ ist. Anschaulich: Bei einem schmaleren Spalt braucht man einen größeren Winkel, damit zwischen den Rändern wieder ein Gangunterschied von $\\lambda$ entsteht.",
+   "learner": "Teilt man den Spalt in zwei gleich breite Hälften, hat bei b·sin θ = λ jede Elementarwelle aus der oberen Hälfte einen Partner in der unteren Hälfte, der genau b/2 entfernt liegt. Ihr Gangunterschied ist (b/2)·sin θ = λ/2, also trifft Berg auf Tal und jedes Paar löscht sich aus. Deshalb ist es dunkel, obwohl die beiden Randwellen allein sich verstärken würden.\n\nBei b·sin θ = 2λ erwarte ich auch dunkel. Ich teile den Spalt in vier gleiche Streifen: Partner aus benachbarten Streifen liegen b/4 auseinander und haben den Gangunterschied (b/4)·sin θ = λ/2. So löscht Streifen 1 den Streifen 2 aus und Streifen 3 den Streifen 4.",
    "coach": [
-    "**Alles richtig.** Du hast erkannt, warum die Zweiteilung bei $2\\lambda$ versagt, und mit der Viertelung die passende Zerlegung gefunden. Auch die Kleinwinkelnäherung, die Breite von $2{,}0\\,\\mathrm{cm}$ und die Verdopplung stimmen samt Begründung.\n\nJetzt fehlen noch die **Nebenmaxima** und die **Helligkeitsverteilung**. Du darfst dafür Folgendes benutzen: Überlagert man alle Elementarwellen, so ist mit $u = \\dfrac{b\\sin\\theta}{\\lambda}$ die resultierende Amplitude, bezogen auf die Mitte,\n\n$$\\frac{A}{A_0} = \\frac{\\sin(\\pi u)}{\\pi u}\\qquad(\\text{Bogenmaß})$$\n\nNimm wieder den ursprünglichen Spalt mit $b = 0{,}12\\,\\mathrm{mm}$.\n\n1. Wo auf dem Schirm liegt ungefähr das **erste Nebenmaximum**? Begründe deine Näherung.\n2. Wie hell ist es dort im Vergleich zur Mitte, also wie groß ist $I/I_0$?\n3. Erkläre das Ergebnis mit den Elementarwellen: Welcher Teil des Spalts löscht sich dort aus, was bleibt übrig, und warum ist der übrige Teil nicht so wirksam, wie es sein Anteil an der Spaltbreite vermuten lässt?"
+    "Beides stimmt, und die Begründung ist vollständig. Du hast selbst gezeigt, dass es auf die paarweise Auslöschung im ganzen Spalt ankommt und nicht auf die beiden Ränder allein. Dass du das Argument auf 2λ übertragen hast, war genau richtig.\n\nJetzt wissen wir, wo es dunkel ist. Offen ist, **wie hell** es dazwischen wird.\n\n**Neue Aufgabe:** Licht mit λ = 630 nm fällt senkrecht auf einen Spalt der Breite b = 0,050 mm. Der Schirm ist 2,00 m entfernt.\n\n1. Wie breit ist der helle Mittelstreifen? Darfst du dabei tan θ durch sin θ ersetzen, wenn du auf dem Schirm auf 1 mm genau misst? Begründe mit einer Zahl.\n2. Wo ungefähr liegt das erste Nebenmaximum rechts der Mitte?\n3. Schätze mit den Elementarwellen ab, wie hell es dort im Vergleich zur Mitte ist. Die Intensität ist proportional zum Quadrat der gesamten Feldamplitude.\n\nTeil 3 ist der anspruchsvollste. Eine grobe Abschätzung mit Begründung ist ein guter Anfang, und wenn du hängen bleibst, gehen wir ihn gemeinsam durch."
    ],
    "tools": [],
    "order": [
@@ -608,26 +576,60 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.5,
-    "learner": 7.4
+    "coach": 8.5,
+    "learner": 3.3
    }
   },
   {
-   "index": 20,
-   "conversation": 4,
+   "index": 65,
+   "conversation": 11,
    "step": "escalation",
    "preparedStart": false,
-   "learner": "**1. Lage des ersten Nebenmaximums**\n\nEs liegt ungefähr in der Mitte zwischen den ersten beiden Minima ($u=1$ und $u=2$), also bei $u\\approx1{,}5$. Dort ist $|\\sin(\\pi u)|=1$, der Zähler also maximal.\n\n- $\\sin\\theta = 1{,}5\\cdot\\frac{\\lambda}{b} = 1{,}5\\cdot 5{,}0\\cdot10^{-3} = 7{,}5\\cdot10^{-3}$\n- $x \\approx L\\sin\\theta = 2{,}0\\,\\mathrm{m}\\cdot7{,}5\\cdot10^{-3} = 1{,}5\\,\\mathrm{cm}$ von der Mitte, auf beiden Seiten\n\nDas ist nur eine Näherung: Der Nenner $\\pi u$ wächst, deshalb liegt das echte Maximum etwas weiter innen, bei etwas kleinerem $u$.\n\n**2. Helligkeit**\n\nDie Intensität ist proportional zum Amplitudenquadrat:\n\n$$\\frac{I}{I_0}=\\left(\\frac{\\sin(1{,}5\\pi)}{1{,}5\\pi}\\right)^2=\\left(\\frac{-1}{4{,}71}\\right)^2\\approx 0{,}045$$\n\nEs sind also nur etwa **4,5 %** der Helligkeit in der Mitte.\n\n**3. Erklärung mit Elementarwellen**\n\nDer Gangunterschied zwischen den Rändern ist $1{,}5\\lambda$. Ich teile den Spalt in **drei Drittel**. Partnerwellen im Abstand $b/3$ haben dann den Gangunterschied $\\lambda/2$. Zwei benachbarte Drittel löschen sich also aus, und ein Drittel bleibt übrig.\n\nDieses Drittel wirkt aber nicht voll, weil seine eigenen Wellen nicht im Takt sind: Zwischen seinen Rändern liegt noch ein Gangunterschied von $\\lambda/2$, die Phasen verteilen sich also von $0$ bis $\\pi$. Sie löschen sich nicht ganz aus, verstärken sich aber auch nur teilweise.\n\nKontrolle: Die Formel liefert $\\frac{A}{A_0}=\\frac{1}{1{,}5\\pi}=\\frac{2}{3\\pi}=\\frac13\\cdot\\frac{2}{\\pi}$. Das $\\frac13$ ist der übrige Anteil des Spalts. Das $\\frac{2}{\\pi}\\approx0{,}64$ kommt dann wohl von der Mittelung über die verschiedenen Phasen (Mittelwert vom Kosinus zwischen $-90^\\circ$ und $+90^\\circ$).",
+   "learner": "**1. Breite des Mittelstreifens**\n\nDie erste dunkle Stelle liegt bei b·sin θ = λ:\nsin θ = 630·10⁻⁹ m / 5,0·10⁻⁵ m = 0,0126\n\nAuf dem Schirm ist y = L·tan θ. Mit sin θ statt tan θ ergibt sich y ≈ 2,00 m · 0,0126 = 25,2 mm. Die Breite ist also 2y ≈ **50,4 mm**.\n\nDie Näherung ist erlaubt: tan θ − sin θ ≈ θ³/2 ≈ 1,0·10⁻⁶. Mal 2,00 m sind das 0,002 mm, also weit unter 1 mm.\n\n**2. Erstes Nebenmaximum**\n\nEs liegt ungefähr in der Mitte zwischen den Dunkelstellen bei λ und 2λ, also bei b·sin θ ≈ 1,5λ.\nsin θ = 0,0189, also y ≈ 2,00 m · 0,0189 = **37,8 mm** rechts der Mitte.\n\n**3. Helligkeit dort**\n\nIch teile den Spalt in drei gleiche Streifen. Zwei benachbarte löschen sich paarweise aus, weil Partner den Gangunterschied λ/2 haben. Es bleibt ein Drittel des Spalts übrig. Grob wäre die Amplitude dann 1/3 und die Intensität 1/9.\n\nDas ist aber zu hoch, denn auch im übrigen Drittel sind die Wellen nicht in Phase. Der Gangunterschied zwischen seinen Rändern ist λ/2, die Phasen verteilen sich also über 180°. Im Zeigerbild bilden die kleinen Zeiger einen Halbkreis. Die Bogenlänge entspricht der Amplitude, wenn alle in Phase wären, es zählt aber nur der Durchmesser. Das Verhältnis ist 2r/(πr) = 2/π.\n\nAmplitude: E/E₀ ≈ 1/3 · 2/π = 2/(3π) ≈ 0,212\nIntensität: I/I₀ ≈ 0,212² ≈ **0,045**\n\nDas Nebenmaximum ist also nur etwa 4,5 % so hell wie die Mitte. Zur Kontrolle: In der Mitte sind alle Zeiger parallel, deshalb ist es dort viel heller, und das passt zum Bild mit den schwachen Nebenstreifen.",
    "coach": [
-    "**Sehr stark, alle drei Punkte stimmen.**\n\n- **Lage:** $u\\approx1{,}5$ und damit $x\\approx1{,}5\\,\\mathrm{cm}$ sind richtig. Du hast auch erkannt, dass das echte Maximum weiter innen liegt, nämlich bei $u\\approx1{,}43$.\n- **Helligkeit:** $I/I_0\\approx0{,}045$ stimmt. Am exakten Maximum sind es etwa $0{,}047$.\n- **Deutung:** Dein „wohl“ kannst du streichen. Die Phasen im übrigen Drittel sind gleichmäßig von $0$ bis $\\pi$ verteilt, und die Mittelung ergibt genau den Faktor $\\frac{2}{\\pi}$. Damit hast du die Formel an dieser Stelle selbst aus der Überlagerung hergeleitet.\n\n**„Beugung am Einzelspalt berechnen“ hast du damit gemeistert, und das ist gespeichert.** ✅\n\nZum Weitermachen ist zuerst **1 Karteikarte** aus dieser Einheit fällig. Danach würde die Prüfungsaufgabe **„Was verrät das Beugungsbild zwischen zwei Faserbändern?“** folgen.\n\nWollen wir mit der Karte weitermachen, oder hast du erst noch Fragen zum Einzelspalt?"
+    "Alle drei Teile stimmen. Besonders stark ist, dass du 1/9 selbst als zu hoch erkannt und mit dem Zeigerbogen korrigiert hast. 0,045 ist genau der Wert, den das Modell bei b·sin θ = 1,5λ liefert.\n\nEine kleine Ergänzung zu Teil 2: Die Mitte zwischen den Dunkelstellen ist eine gute Näherung. Das eigentliche Maximum liegt etwas weiter innen, bei etwa 1,43λ.\n\nDu hast die Helligkeit bisher an einzelnen Stellen bestimmt. Zum Lernziel fehlt noch die **Verteilung für einen beliebigen Winkel**.\n\n**Leite mit deinem Zeigerbild I(θ)/I₀ für beliebiges θ her.** Prüfe dann an deiner Formel, ob sie zu den Dunkelstellen passt und was sie für θ → 0 ergibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Herleitung mit dem Zeigerbild**\n\nIch teile den Spalt in sehr viele schmale Streifen, jeder liefert einen kleinen Zeiger. Von einem Rand zum anderen ist der Gangunterschied b·sin θ, also die Phasendifferenz\nΔφ = 2π·b·sin θ / λ.\n\nDie Phase wächst gleichmäßig über den Spalt, deshalb bilden die Zeiger aneinandergehängt einen Kreisbogen mit dem Öffnungswinkel Δφ.\n\n- Die Bogenlänge ist E₀ (alle Zeiger parallel, wie in der Mitte). Also gilt E₀ = r·Δφ.\n- Die resultierende Amplitude ist die Sehne: E = 2r·|sin(Δφ/2)|.\n\nDamit ist E/E₀ = |sin(Δφ/2)| / (Δφ/2). Mit α = Δφ/2 = π·b·sin θ / λ ergibt sich\n\n**I(θ)/I₀ = (sin α / α)²**\n\n**Prüfungen**\n\n- **Dunkelstellen:** I = 0, wenn sin α = 0 und α ≠ 0 ist, also α = m·π mit m = ±1, ±2, … Das ergibt b·sin θ = m·λ und passt. Im Zeigerbild ist der Bogen dann m-mal ganz zum Kreis geschlossen, die Sehne ist null.\n- **θ → 0:** α → 0 und sin α ≈ α, also sin α / α → 1 und I → I₀. Einfach α = 0 einsetzen geht nicht, weil dann 0/0 dasteht.\n- **Vergleich mit vorhin:** Bei b·sin θ = 1,5λ ist α = 1,5π, also I/I₀ = 1/(1,5π)² ≈ 0,045. Das ist derselbe Wert wie oben.",
+   "coach": [
+    "Deine Herleitung ist richtig: Aus dem Kreisbogen der Zeiger folgt I(θ)/I₀ = (sin α/α)² mit α = π·b·sin θ/λ, und deine Prüfungen bestätigen sie.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Beugung am Einzelspalt berechnen“, und es ist gespeichert.** Du hast die Dunkelstellen begründet, die Breite des Mittelstreifens samt Näherung berechnet, das erste Nebenmaximum lokalisiert und die ganze Verteilung hergeleitet.\n\nZu dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als Nächstes die Abschlussaufgabe der Einheit dran: „Was verrät das Beugungsbild zwischen zwei Faserbändern?“\n\n**Möchtest du jetzt mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zum Einzelspalt?**"
    ],
    "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
-      "expectedStateVersion": 20,
+      "expectedStateVersion": 43,
       "language": "de"
      },
      "outcome": {
@@ -635,7 +637,7 @@
       "status": "SUCCESS",
       "savedGoalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
       "savedMastery": 1,
-      "stateVersion": 21,
+      "stateVersion": 44,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -648,14 +650,15 @@
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "af45336d-a3da-5acc-a078-54dad1a84db0"
+        "651e3726-d25d-59d2-9582-3695aac472c2"
        ],
-       "offered": 9
+       "offered": 4
       }
      }
     }
    ],
    "order": [
+    "tool",
     "tool",
     "coach"
    ],
@@ -666,18 +669,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.6,
-    "learner": 8.7
+    "coach": 9.1,
+    "learner": 6.5
    }
   },
   {
-   "index": 21,
-   "conversation": 4,
+   "index": 67,
+   "conversation": 11,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Die fällige Karte ist in der Lernkartenansicht bereit. Beantworte sie erst für dich, decke dann die Lösung auf und bewerte dich dort.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit dem nächsten Schritt weiter."
+    "Die fällige Lernkarte zu „Beugung am Einzelspalt“ ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du damit fertig bist, schreib mir wieder „weiter“. Dann geht es zur Abschlussaufgabe der Einheit, „Was verrät das Beugungsbild zwischen zwei Faserbändern?“."
    ],
    "tools": [
     {
@@ -686,13 +689,13 @@
      "input": {
       "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
       "practiceScopeId": "4062d925-e73c-519d-a190-bfa689686a85",
-      "expectedStateVersion": 21,
+      "expectedStateVersion": 44,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "ready",
-      "stateVersion": 21,
+      "stateVersion": 44,
       "dueCards": 1
      }
     }
@@ -715,18 +718,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.6,
-    "learner": 1.5
+    "coach": 4.4,
+    "learner": 2
    }
   },
   {
-   "index": 22,
-   "conversation": 4,
+   "index": 68,
+   "conversation": 11,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "**Dein aktives Lernziel: Was verrät das Beugungsbild zwischen zwei Faserbändern?**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab, als Text oder als gut lesbares Foto. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab.\n\n---\n\n**A.** Bei einer Fasermessung bilden die geraden Kanten zweier lichtundurchlässiger Bänder einen langen Einzelspalt, auf den kohärentes Licht mit $\\lambda=546\\,\\mathrm{nm}$ gleichmäßig und senkrecht fällt. Im Fernfeld bei $L=1{,}14\\,\\mathrm m$ ist die Mitte auf der Aufnahme verwischt. Vom dritten Minimum links bis zum ersten rechts sind es $27{,}36\\,\\mathrm{mm}$, auf $0{,}01\\,\\mathrm{mm}$ gerundet. Rekonstruiere die Spaltbreite und die Breite des verwischten Zentralmaximums. Kleine Winkel dürfen hier verwendet werden.\n\n**B.** Für eine zweite Aufnahme ist die mittlere Hälfte des Spalts abgedeckt. Die offenen Bereiche sind gleichmäßig beleuchtet. Im Protokoll steht: „Wo der Gangunterschied der beiden äußeren Ränder zwei Wellenlängen beträgt, muss es hell sein. Diese Ränder kommen ja im Takt an.“ Prüfe die Vorhersage für diesen teilweise verdeckten Spalt anhand der Beiträge aus den offenen Bereichen. Was stimmt an der Aussage über die Ränder?\n\n**C.** Zwei Messreihen bei gleicher Wellenlänge gehören zu einem schmaleren und einem breiteren Spalt. In P wurden die ersten Minima beiderseits der Mitte vermessen, in Q das zweite und dritte Minimum rechts. Die Orte sind auf $0{,}01\\,\\mathrm{mm}$ gerundet. Ordne die Reihen anhand der Breite des Zentralmaximums den Spalten zu. Zeige, wie sich die beiden Breiten trotz der verschiedenen Schirmabstände zahlenmäßig vergleichen lassen. Gib auch das Verhältnis der größeren zur kleineren Spaltbreite an. Kleine Winkel genügen.\n\n| Reihe | Schirmabstand | Ort der ersten Marke | Ort der zweiten Marke |\n|---|---:|---:|---:|\n| P | $1{,}35\\,\\mathrm m$ | $-5{,}40\\,\\mathrm{mm}$ | $+5{,}40\\,\\mathrm{mm}$ |\n| Q | $0{,}63\\,\\mathrm m$ | $+7{,}56\\,\\mathrm{mm}$ | $+11{,}34\\,\\mathrm{mm}$ |\n\n**D.** Rechts vom Zentralmaximum soll ein schmaler Detektor möglichst viel Licht aus dem ersten Nebenmaximum auffangen. Das erste Minimum liegt $11{,}00\\,\\mathrm{mm}$ von der Mitte entfernt. Zur Wahl stehen drei Plätze bei $y=14{,}19\\,\\mathrm{mm}$, $15{,}62\\,\\mathrm{mm}$ und $16{,}61\\,\\mathrm{mm}$. Im Modell hat der Mittelwert der Elementarwellen, bezogen auf die Mitte, den Betrag $|\\sin(\\pi u)/(\\pi u)|$ mit $u=b\\sin\\theta/\\lambda$. Wähle damit den hellsten Platz und gib seine Intensität relativ zur Mitte an. Kleine Winkel genügen. Für die drei Plätze ist $\\sin(\\pi u)$ der Reihe nach rund $-0{,}790$, $-0{,}969$ und $-1{,}000$. Du kannst $\\pi^2\\approx9{,}87$ verwenden."
+    "Dein aktives Lernziel: Was verrät das Beugungsbild zwischen zwei Faserbändern?\n\nDas ist die Abschlussaufgabe der Einheit, mit maximal **12 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie **zusammen in einem Mal** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n**A.** Bei einer Fasermessung bilden die geraden Kanten zweier lichtundurchlässiger Bänder einen langen Einzelspalt, auf den kohärentes Licht mit λ = 546 nm gleichmäßig und senkrecht fällt. Im Fernfeld bei L = 1,14 m ist die Mitte auf der Aufnahme verwischt. Vom dritten Minimum links bis zum ersten rechts sind es 27,36 mm. Für die Auswertung gilt eine zulässige Ortsabweichung von 0,01 mm.\n\nRekonstruiere die Spaltbreite und die Breite des verwischten Zentralmaximums. Beurteile, ob die Kleinwinkelnäherung bei dieser zulässigen Abweichung anwendbar ist. Vergleiche dazu am äußeren der beiden vermessenen Minima sin θ mit tan θ und gib an, wie viel der Unterschied auf dem Schirm ausmacht. Dabei ist θ der Winkel zur Mittelachse. Gib sin θ und tan θ mit mindestens sechs Nachkommastellen an.\n\n**B.** Für eine zweite Aufnahme ist die mittlere Hälfte des Spalts abgedeckt. Die offenen Bereiche sind gleichmäßig beleuchtet. Im Protokoll steht: „Wo der Gangunterschied der beiden äußeren Ränder zwei Wellenlängen beträgt, muss es hell sein. Diese Ränder kommen ja im Takt an.“\n\nPrüfe die Vorhersage für diesen teilweise verdeckten Spalt anhand der Beiträge aus den offenen Bereichen. Was stimmt an der Aussage über die Ränder?\n\n**C.** Zwei Messreihen bei gleicher Wellenlänge gehören zu einem schmaleren und einem breiteren Spalt. In P wurden die ersten Minima beiderseits der Mitte vermessen, in Q das zweite und dritte Minimum rechts. Die Orte sind auf 0,01 mm gerundet.\n\n| Reihe | Schirmabstand | Ort der ersten Marke | Ort der zweiten Marke |\n|---|---:|---:|---:|\n| P | 1,35 m | −5,40 mm | +5,40 mm |\n| Q | 0,63 m | +7,56 mm | +11,34 mm |\n\nOrdne die Reihen anhand der Breite des Zentralmaximums den Spalten zu. Zeige, wie sich die beiden Breiten trotz der verschiedenen Schirmabstände zahlenmäßig vergleichen lassen. Gib auch das Verhältnis der größeren zur kleineren Spaltbreite an. Kleine Winkel genügen.\n\n**D.** Ein Einzelspalt der Breite b ist jetzt ganz offen und gleichmäßig beleuchtet. Rechts vom Zentralmaximum soll ein schmaler Detektor möglichst viel Licht aus dem ersten Nebenmaximum auffangen.\n\nTeile den Spalt gedanklich in viele gleich breite Streifen. Erkläre daran, wie die Intensität an einem Schirmpunkt relativ zur Mitte entsteht. Beginne bei den Gangunterschieden der Streifen. Geh dann auf ihre Phasen, auf die Addition ihrer Felder und auf den Schritt zur Intensität ein.\n\nDas erste Minimum liegt 11,00 mm von der Mitte entfernt. Zur Wahl stehen drei Plätze bei y = 14,19 mm, 15,62 mm und 16,61 mm. Im Modell hat der Mittelwert der Feldbeiträge, bezogen auf die Schirmmitte, den Betrag |sin(πu)/(πu)| mit u = b·sin θ/λ. Wähle damit den hellsten Platz und gib seine Intensität relativ zur Mitte an. Kleine Winkel genügen. Für die drei Plätze ist sin(πu) der Reihe nach rund −0,790, −0,969 und −1,000. Du kannst π² ≈ 9,87 verwenden.\n\n---\n\nDu kannst deine Lösung tippen oder gut lesbare Fotos davon schicken."
    ],
    "tools": [
     {
@@ -737,7 +740,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 22,
+      "stateVersion": 45,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -749,9 +752,9 @@
         "check": true
        },
        "frontierGoalIds": [
-        "af45336d-a3da-5acc-a078-54dad1a84db0"
+        "651e3726-d25d-59d2-9582-3695aac472c2"
        ],
-       "offered": 9
+       "offered": 4
       }
      }
     },
@@ -759,14 +762,14 @@
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "af45336d-a3da-5acc-a078-54dad1a84db0",
-      "expectedStateVersion": 22,
+      "goalId": "651e3726-d25d-59d2-9582-3695aac472c2",
+      "expectedStateVersion": 45,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 23
+      "stateVersion": 46
      }
     },
     {
@@ -777,11 +780,11 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 23,
+      "stateVersion": 46,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "af45336d-a3da-5acc-a078-54dad1a84db0",
+       "activeGoalId": "651e3726-d25d-59d2-9582-3695aac472c2",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -789,9 +792,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1"
+        "d05a146f-7fcd-56ae-b9b9-b54203328579"
        ],
-       "offered": 8
+       "offered": 3
       }
      }
     }
@@ -803,30 +806,30 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "af45336d-a3da-5acc-a078-54dad1a84db0",
+    "activeGoalId": "651e3726-d25d-59d2-9582-3695aac472c2",
     "masteredBlockGoals": 1,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 14.4,
-    "learner": 1.5
+    "coach": 16.6,
+    "learner": 1.8
    }
   },
   {
-   "index": 23,
-   "conversation": 4,
+   "index": 69,
+   "conversation": 11,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A.** Die Minima liegen bei kleinen Winkeln bei $y_m = m\\cdot\\frac{\\lambda L}{b} = m\\cdot x_1$, sind also gleichabständig um die Mitte.\n\n- Vom 3. Minimum links bis zum 1. Minimum rechts sind es $3x_1 + x_1 = 4x_1 = 27{,}36\\,\\mathrm{mm}$, also $x_1 = 6{,}84\\,\\mathrm{mm}$.\n- Breite des Zentralmaximums: $2x_1 = 13{,}68\\,\\mathrm{mm}$\n- Spaltbreite: $b = \\frac{\\lambda L}{x_1} = \\frac{546\\cdot10^{-9}\\,\\mathrm m\\cdot 1{,}14\\,\\mathrm m}{6{,}84\\cdot10^{-3}\\,\\mathrm m} = 9{,}10\\cdot10^{-5}\\,\\mathrm m = 0{,}0910\\,\\mathrm{mm}$\n\n**B.** Offen sind nur die beiden äußeren Viertel, jeweils mit der Breite $b/4$. Betrachtet wird die Richtung $b\\sin\\theta = 2\\lambda$.\n\n- Zu jeder Stelle im oberen Viertel gibt es eine Partnerstelle im unteren Viertel im Abstand $\\frac{3}{4}b$.\n- Ihr Gangunterschied ist $\\frac34 b\\sin\\theta = \\frac32\\lambda$. Das ist gegenphasig, sie löschen sich aus.\n- Damit löschen sich alle Beiträge paarweise aus. Dort ist es **dunkel**, die Vorhersage ist falsch.\n\nAn der Aussage über die Ränder stimmt, dass die beiden äußersten Wellen mit $2\\lambda$ Gangunterschied tatsächlich im Takt ankommen. Daraus folgt aber keine Helligkeit, weil es auf die Summe aller Beiträge aus den offenen Bereichen ankommt. Jedes Viertel für sich ergibt nicht null (Gangunterschied über das Viertel nur $\\lambda/2$), die beiden Summen sind aber gegenphasig und gleich groß.\n\n**C.** Die Schirmabstände sind verschieden, deshalb vergleiche ich die Breite geteilt durch $L$, also die Winkelbreite $\\frac{2x_1}{L} = \\frac{2\\lambda}{b}$.\n\n- **P:** Die Marken sind die ersten Minima, die Breite ist $10{,}80\\,\\mathrm{mm}$. Also $\\frac{10{,}80}{1350} = 8{,}00\\cdot10^{-3}$.\n- **Q:** Der Abstand benachbarter Minima ist $x_1 = 11{,}34 - 7{,}56 = 3{,}78\\,\\mathrm{mm}$ (Kontrolle: $2\\cdot3{,}78 = 7{,}56$ passt). Die Breite ist $7{,}56\\,\\mathrm{mm}$. Also $\\frac{7{,}56}{630} = 12{,}0\\cdot10^{-3}$.\n\nWegen $b \\sim \\frac{1}{\\text{Winkelbreite}}$ gehört **Q zum schmaleren** und **P zum breiteren** Spalt, obwohl das Bild bei Q in Millimetern kleiner ist.\n\n$$\\frac{b_P}{b_Q} = \\frac{12{,}0}{8{,}00} = 1{,}50$$\n\n**D.** Bei kleinen Winkeln ist $u = y/y_1$ mit $y_1 = 11{,}00\\,\\mathrm{mm}$. Die Intensität ist das Quadrat des Amplitudenbetrags: $\\frac{I}{I_0} = \\frac{\\sin^2(\\pi u)}{\\pi^2u^2}$.\n\n| $y$ | $u$ | Rechnung | $I/I_0$ |\n|---|---|---|---|\n| $14{,}19\\,\\mathrm{mm}$ | $1{,}29$ | $0{,}624/(9{,}87\\cdot1{,}664)$ | $0{,}0380$ |\n| $15{,}62\\,\\mathrm{mm}$ | $1{,}42$ | $0{,}939/(9{,}87\\cdot2{,}016)$ | $0{,}0472$ |\n| $16{,}61\\,\\mathrm{mm}$ | $1{,}51$ | $1{,}000/(9{,}87\\cdot2{,}280)$ | $0{,}0444$ |\n\nDer hellste Platz ist **$y = 15{,}62\\,\\mathrm{mm}$** mit $I/I_0 \\approx 0{,}047$, also etwa 4,7 %. Bei $16{,}61\\,\\mathrm{mm}$ ist zwar der Zähler am größten, aber der Nenner ist schon stärker gewachsen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**A. Spaltbreite und Zentralmaximum**\n\nFür die Minima gilt b·sin θ = mλ, bei kleinen Winkeln also y_m = m·λL/b.\n\nVom 3. Minimum links bis zum 1. rechts sind es 3 + 1 = 4 solche Abstände:\nλL/b = 27,36 mm / 4 = 6,84 mm\n\n- b = 546·10⁻⁹ m · 1,14 m / 6,84·10⁻³ m = 9,10·10⁻⁵ m = **0,091 mm**\n- Breite des Zentralmaximums: 2 · 6,84 mm = **13,68 mm**\n\nPrüfung der Näherung am 3. Minimum:\n- sin θ = 3λ/b = 0,018000\n- tan θ = sin θ / √(1 − sin² θ) = 0,018003 (genauer 0,0180029)\n- Unterschied auf dem Schirm: 1,14 m · 2,9·10⁻⁶ ≈ 0,0033 mm\n\nDas ist kleiner als 0,01 mm, und beim 1. Minimum ist der Unterschied noch viel kleiner. **Die Näherung ist anwendbar.**\n\n**B. Mittlere Hälfte abgedeckt**\n\nOffen sind nur das obere und das untere Viertel. Betrachtet wird b·sin θ = 2λ.\n\nZu jeder Elementarwelle im oberen Viertel gibt es einen Partner im unteren Viertel im Abstand 3b/4. Ihr Gangunterschied ist (3/4)·2λ = 1,5λ, sie sind also gegenphasig und löschen sich aus. Das gilt für alle Paare, deshalb ist es dort **dunkel**. Die Vorhersage ist falsch.\n\nRichtig an der Aussage ist, dass die beiden äußeren Ränder mit 2λ Gangunterschied im Takt ankommen und sich gegenseitig verstärken. Sie sind aber nur zwei von sehr vielen Beiträgen und bestimmen die Helligkeit nicht.\n\nKontrolle mit Zeigern: Jedes Viertel überstreicht die Phase π und gibt allein nicht null. Die beiden Resultierenden sind gleich lang und entgegengesetzt.\n\n**C. Zuordnung**\n\nVerglichen wird die Breite geteilt durch den Schirmabstand, also die Winkelbreite 2λ/b.\n\n- P: Breite 2 · 5,40 mm = 10,80 mm, 10,80 mm / 1350 mm = 0,0080\n- Q: Der Abstand zwischen 2. und 3. Minimum ist λL/b = 3,78 mm. Die Breite ist also 7,56 mm, und 7,56 mm / 630 mm = 0,0120\n- Kontrolle: 2 · 3,78 = 7,56 und 3 · 3,78 = 11,34, das passt.\n\nWegen b = 2λ / Winkelbreite gehört die größere Winkelbreite zum schmaleren Spalt. **Q ist der schmalere, P der breitere Spalt**, obwohl der Mittelstreifen bei P auf dem Schirm in mm breiter ist.\n\nb_P / b_Q = 0,0120 / 0,0080 = **1,5**\n\n**D. Entstehung der Intensität und bester Detektorplatz**\n\n1. Ich teile den Spalt in N gleich breite Streifen. Ein Streifen im Abstand x vom Rand hat gegenüber dem Randstreifen den Gangunterschied x·sin θ.\n2. Daraus folgt die Phase φ = 2π·x·sin θ/λ. Sie wächst gleichmäßig von 0 bis 2πu.\n3. Die Felder werden mit ihren Phasen addiert, als aneinandergehängte Zeiger der Länge E₀/N. Sie bilden einen Kreisbogen. In der Mitte sind alle parallel und ergeben E₀. Sonst bleibt nur die Sehne: E/E₀ = |sin(πu)/(πu)|.\n4. Erst die fertige Summe wird quadriert: I/I₀ = (sin(πu)/(πu))². Man darf nicht die Intensitäten der Streifen addieren, sonst gäbe es keine Auslöschung.\n\nDas 1. Minimum (u = 1) liegt bei 11,00 mm, also ist u = y / 11,00 mm.\n\n| y | u | I/I₀ = sin²(πu) / (π²u²) |\n|---|---|---|\n| 14,19 mm | 1,29 | 0,624 / (9,87 · 1,664) = 0,0380 |\n| 15,62 mm | 1,42 | 0,939 / (9,87 · 2,016) = 0,0472 |\n| 16,61 mm | 1,51 | 1,000 / (9,87 · 2,280) = 0,0444 |\n\n**Der hellste Platz ist y = 15,62 mm mit I/I₀ ≈ 0,047 (4,7 %).**\n\nEr liegt etwas innerhalb der Mitte zwischen den Minima (u = 1,5). Dort ist |sin(πu)| zwar am größten, aber der Nenner wächst mit u weiter.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "# Bestanden mit 12 von 12 Punkten 🎉\n\nDie Prüfung **„Was verrät das Beugungsbild zwischen zwei Faserbändern?“** ist damit nach meiner Bewertung geschafft und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du hast richtig vier Ordnungsschritte gezählt, mit $b=91\\,\\mathrm{\\mu m}$ und $13{,}68\\,\\mathrm{mm}$ Breite des Zentralmaximums. |\n| **B** | 3 / 3 | Du hast die Vorhersage über die paarweise Auslöschung der beiden offenen Viertel widerlegt und die richtige Teilaussage zu den Rändern benannt. |\n| **C** | 3 / 3 | Du hast über $W/L$ verglichen, richtig zugeordnet und das Verhältnis $1{,}50$ bestimmt. |\n| **D** | 3 / 3 | Du hast die Intensitäten aller drei Plätze verglichen und $15{,}62\\,\\mathrm{mm}$ mit etwa 4,7 % gewählt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr im Wesentlichen.\n\n- **B** zeigt besonders schön: Jedes offene Viertel liefert für sich einen Beitrag. Erst die Summe beider ergibt null.\n- **D** entscheidet nur zwischen den drei angebotenen Plätzen. Das eigentliche Maximum liegt bei $u\\approx1{,}43$, also bei etwa $15{,}7\\,\\mathrm{mm}$. Dein Platz liegt sehr nah daran.\n\nAls nächstes Thema würde **„Interferometer verstehen“** folgen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du die Abschlussaufgabe, und sie ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Spaltbreite | 3/3 | Vier Ordnungsschritte richtig gezählt, b = 91 µm und Breite 13,68 mm. Die Näherung hast du mit 0,0033 mm gegen 0,01 mm zahlenmäßig belegt. |\n| **B** Verdeckter Spalt | 3/3 | Die Vorhersage über die Paare im Abstand 3b/4 widerlegt und klar gesagt, was an der Randaussage stimmt. |\n| **C** Zwei Messreihen | 3/3 | Über Breite durch Schirmabstand verglichen: Q ist der schmalere Spalt, Verhältnis 1,5. |\n| **D** Detektorplatz | 3/3 | Von den Gangunterschieden über Phasen und Feldaddition zur Intensität, richtiger Platz mit 4,7 %. |\n\n**Zwei Ideen aus der Musterlösung zum Vergleich:**\n- **A:** Man kann die Näherung schon vor jeder Rechnung absichern. Man setzt die ganzen 27,36 mm als Ort ein, also sicher zu weit außen, und erhält rund 0,008 mm. Selbst das liegt unter 0,01 mm. So setzt man die Näherung nicht schon voraus, um den Ort für ihre Prüfung zu bestimmen.\n- **B:** Es geht auch über eine Differenz. Bei 2λ ist der Beitrag des ganzen Spalts null, und der der mittleren Hälfte ebenfalls. Also bleibt auch für die offenen Viertel null.\n\nDamit hast du die Abschlussaufgabe der Einheit „Beugung am Einzelspalt“ geschafft. Als Nächstes schlage ich **„Diskrete Energien im unendlichen Potenzialtopf berechnen“** vor.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?**"
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "get_skillpilot_exam_evaluation",
      "input": {
-      "goalId": "af45336d-a3da-5acc-a078-54dad1a84db0",
+      "goalId": "651e3726-d25d-59d2-9582-3695aac472c2",
       "language": "de"
      },
      "outcome": {
@@ -837,17 +840,17 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "af45336d-a3da-5acc-a078-54dad1a84db0",
-      "expectedStateVersion": 23,
-      "language": "de",
-      "earnedPoints": 12
+      "goalId": "651e3726-d25d-59d2-9582-3695aac472c2",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "af45336d-a3da-5acc-a078-54dad1a84db0",
+      "savedGoalId": "651e3726-d25d-59d2-9582-3695aac472c2",
       "savedMastery": 1,
-      "stateVersion": 24,
+      "stateVersion": 47,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -860,9 +863,9 @@
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1"
+        "d05a146f-7fcd-56ae-b9b9-b54203328579"
        ],
-       "offered": 8
+       "offered": 3
       }
      }
     }
@@ -878,32 +881,32 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 12.5,
-    "learner": 16
+    "coach": 16.2,
+    "learner": 19.8
    }
   },
   {
-   "index": 24,
-   "conversation": 4,
+   "index": 70,
+   "conversation": 11,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "**Dein aktives Lernziel: Interferometer verstehen**\n\nMit einem Interferometer kann man Längenänderungen messen, die kleiner sind als eine Lichtwellenlänge. Das Werkzeug dafür kennst du schon aus der Interferenz am Doppelspalt: Es kommt darauf an, wie zwei Wellen zueinander ankommen.\n\n**Der Aufbau (Michelson-Interferometer):**\n\n1. Ein **Strahlteiler** teilt kohärentes Licht in zwei Teilstrahlen.\n2. Jeder läuft zu einem eigenen **Spiegel** und wieder zurück.\n3. Am Strahlteiler werden sie zusammengeführt und **überlagern** sich am **Detektor**.\n\nJe nach Unterschied der beiden Lichtwege ist das Signal dort hell oder dunkel.\n\n**Zum Einstieg eine Überlegung:** Am Anfang ist der Detektor hell. Nun verschiebst du *einen* Spiegel ganz langsam vom Strahlteiler weg. Das Licht hat die Wellenlänge $\\lambda$, und der Aufbau steht in Luft.\n\nWie weit musst du den Spiegel verschieben, bis der Detektor zum ersten Mal dunkel ist? Und warum gerade so weit?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+    "Dein aktives Lernziel: Diskrete Energien im unendlichen Potenzialtopf berechnen\n\nNach den Lichtwellen am Spalt geht es jetzt um Materiewellen: Warum kann ein eingesperrtes Elektron nur ganz bestimmte Energien haben?\n\n**Das Modell:** Ein kurzes Stück Nanodraht schließt ein Elektron längs des Drahts ein. Wir beschreiben das als eindimensionalen Topf der Breite L. Innen ist die potenzielle Energie null, an beiden Enden stehen unendlich hohe Wände.\n\nDu kennst schon stehende Wellen und de-Broglie-Wellen. Probiere damit die Herleitung selbst:\n\n1. **Welche Wellenlängen passen in den Topf, und warum gerade diese?**\n2. **Was folgt daraus für die erlaubten Energien des Elektrons?**\n\nEin erster Ansatz reicht. Wenn du lieber erst eine Erklärung an einem Beispiel möchtest, sag es mir."
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
-      "expectedStateVersion": 24,
+      "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+      "expectedStateVersion": 47,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 25
+      "stateVersion": 48
      }
     },
     {
@@ -914,21 +917,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 25,
+      "stateVersion": 48,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+       "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "frontierGoalIds": [
-        "8c97c234-a932-5e84-aed5-237b4e2a8336"
+        "f2538793-8b0a-5c3b-b216-5d329a4e87bd"
        ],
-       "offered": 7
+       "offered": 2
       }
      }
     },
@@ -936,8 +939,8 @@
      "source": "skillpilot",
      "name": "render_skillpilot_goal_visualization",
      "input": {
-      "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
-      "expectedStateVersion": 25,
+      "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+      "expectedStateVersion": 48,
       "language": "de"
      },
      "outcome": {
@@ -952,13 +955,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
     "masteredBlockGoals": 1,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 10.5,
-    "learner": 2.2
+    "coach": 10.3,
+    "learner": 1.6
    }
   }
  ]

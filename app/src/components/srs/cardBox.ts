@@ -31,6 +31,13 @@ export function readExcludedCardIds(snapshot: { excludedCardIds?: unknown } | un
     return ids.length ? new Set(ids) : NO_LOCKED_CARDS
 }
 
+/** Released cards whose learning goal was passed only today: practice now, the check from tomorrow. */
+export function readLearnedTodayCardIds(snapshot: { learnedTodayCardIds?: unknown } | undefined): ReadonlySet<string> {
+    if (!Array.isArray(snapshot?.learnedTodayCardIds)) return NO_LOCKED_CARDS
+    const ids = snapshot.learnedTodayCardIds.filter((id): id is string => typeof id === 'string' && id.length > 0)
+    return ids.length ? new Set(ids) : NO_LOCKED_CARDS
+}
+
 export function countedDeckCards<T extends { id: string }>(cards: T[], excludedCardIds: ReadonlySet<string>): T[] {
     return excludedCardIds.size ? cards.filter(card => !excludedCardIds.has(card.id)) : cards
 }
@@ -69,7 +76,7 @@ export interface CardBoxStats {
     verifiedPending: number
     /** Box cards that may be checked today. */
     verifiedEligible: number
-    /** Box cards already checked today. */
+    /** Box cards already checked today or learned only today. */
     verifiedBlockedToday: number
     /** Cards that follow once their understanding goals are passed. */
     locked: number
@@ -80,6 +87,7 @@ export function calculateCardBoxStats(
     stateByCardId: Readonly<Record<string, CardState>>,
     lockedCardIds: ReadonlySet<string>,
     now = Date.now(),
+    learnedTodayCardIds: ReadonlySet<string> = NO_LOCKED_CARDS,
 ): CardBoxStats {
     const stats: CardBoxStats = {
         total: cards.length, box: 0, box0: 0, box1: 0, box2: 0, box3: 0, due: 0, nextDueAt: Number.POSITIVE_INFINITY,
@@ -110,7 +118,7 @@ export function calculateCardBoxStats(
         } else {
             stats.nextDueAt = Math.min(stats.nextDueAt, parseReviewTimestamp(state?.nextReview))
         }
-        if (isVerifiedRecallTestedToday(state?.verifiedRecall, now)) stats.verifiedBlockedToday += 1
+        if (isVerifiedRecallTestedToday(state?.verifiedRecall, now) || learnedTodayCardIds.has(card.id)) stats.verifiedBlockedToday += 1
         else stats.verifiedEligible += 1
     }
     stats.verifiedPending = Math.max(0, cards.length - stats.verifiedPassed)

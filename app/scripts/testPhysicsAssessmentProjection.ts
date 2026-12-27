@@ -24,6 +24,8 @@ import { fingerprintCurrentCurriculumDocument, loadCurrentCurriculumCatalog } fr
 import { collectRenderedAtomicGoalIdsFromCompositionView, evaluateRouteProfile, createRouteProfiles } from './generateCurriculumQualityStatus'
 import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { checkPhysicsAssessmentReleases, physicsBlockRecords } from './lib/authoredAssessmentReview'
+import type { CoursePaper } from './lib/courseBlockTasks'
+import { withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
 import { PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
@@ -737,12 +739,14 @@ const coursePlans = readRepoJson(PHYSICS_COURSE_PATH) as {
     plannedGoalIds?: string[]; taskId?: string; practiceIds?: string[] }>
   folders: Record<string, Array<{ id: string; closingTaskId?: string }>>
   practice: Array<{ profiles: string[]; taskIds: string[] }>
+  papers?: CoursePaper[]
 }
 const physicsReleases = readRepoJson(PHYSICS_ASSESSMENT_REPLAY_PATH).assessments
-checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans.blocks, physicsReleases)
-const unaccepted = physicsBlockRecords(root).filter(row => row.criterion !== 'acceptance')
-assert.throws(() => checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans.blocks,
-  physicsReleases, unaccepted), /not accepted by an independent reader/)
+checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans, physicsReleases)
+const withoutReading = (criterion: string) => () => checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans,
+  physicsReleases, physicsBlockRecords(root).filter(row => row.criterion !== criterion))
+assert.throws(withoutReading('acceptance'), /not accepted by an independent reader/)
+if (coursePlans.papers?.length) assert.throws(withoutReading('paper'), /its paper was not read by an independent reader/)
 
 const nationalProfiles = new Set<string>()
 function checkNationalAssessmentProjection(view: CompositionView) {
@@ -799,6 +803,8 @@ function checkNationalAssessmentProjection(view: CompositionView) {
     // by each proposal. Earlier stages are available to both upper courses.
     const levelByGoal = new Map(coursePlans.blocks.flatMap(block => block.goalIds
       .filter(id => !block.plannedGoalIds?.includes(id)).map(id => [id, block.level] as const)))
+    const papers = (coursePlans.papers ?? []).filter(paper => paper.course === course.toLowerCase())
+      .flatMap(paper => paper.parts.flatMap(part => part.taskIds))
     const eligible = new Set<string>()
     for (const id of exams) {
       const levelsNeeded = new Set<string>()
@@ -818,15 +824,19 @@ function checkNationalAssessmentProjection(view: CompositionView) {
         }
       }
       assert(levelsNeeded.size, id)
-      const admitted = [...levelsNeeded].every(level => levels[course.toLowerCase()].includes(level))
+      // A complete paper has taken the place of the older proposals of its course; they stay in the Länder.
+      const admitted = !(papers.length && withdrawnNationalTasks.has(id))
+        && [...levelsNeeded].every(level => levels[course.toLowerCase()].includes(level))
       assert.equal(visible.has(id), admitted, id)
       if (!admitted) continue
       eligible.add(id)
       assert.equal(places(id).includes('physics-extensions'), levelsNeeded.has('X'), id)
       assert.equal(places(id).includes('physics-q4'), !levelsNeeded.has('X'), id)
     }
-    assert.equal(eligible.size, course === 'GK' ? 2 : 8, view.viewId)
-    assert.deepEqual(new Set([...offered].filter(id => places(id).includes('physics-abitur'))), eligible, view.viewId)
+    assert.equal(eligible.size, course === 'GK' ? 0 : 8, view.viewId)
+    assert.equal(papers.length, course === 'GK' ? 4 : 0, view.viewId)
+    for (const id of papers) assert(places(id).includes('physics-q4'), id)
+    assert.deepEqual(new Set([...offered].filter(id => places(id).includes('physics-abitur'))), new Set([...eligible, ...papers]), view.viewId)
   }
 }
 

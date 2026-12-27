@@ -355,6 +355,10 @@ function earlyMap(catalog: SkillLandscape[], graph: UnitGraph, selected: Composi
   return { map, regular, trail, seeds, visibleGoalIds, navigationGoals }
 }
 
+/** A quantity in TeX as it was written before: "$-16\\,\\mathrm{m/s}$" becomes "$-16 m/s$". */
+const plainUnits = (text: string) => text.replaceAll('{,}', ',').replaceAll('\\,\\%', ' %')
+  .replace(/\\,\\mathrm\s*(?:\{([^}]+)\}|(\w))/gu, (_, group, letter) => ' ' + (group ?? letter).replace('^2', '²'))
+
 /** Check the quantities in the actual DE/EN exercises selected by the learner map. */
 function checkAccelerationPractice(find: (prefix: string) => LearningGoal, goal: (g: LearningGoal) => UiGoal,
   practice: ReturnType<typeof readGoalExercises>, localMaterials: ReturnType<typeof repositoryUnitMaterials>) {
@@ -397,7 +401,7 @@ function checkAccelerationPractice(find: (prefix: string) => LearningGoal, goal:
 
     // Keep signed values and units together. A velocity must never pass as a position or acceleration.
     const values = (text: string, unit: string) =>
-      [...text.replaceAll('{,}', ',').replaceAll('\\,\\mathrm{m}', ' m')
+      [...plainUnits(text)
         .matchAll(/([+−-]?\d+(?:[.,]\d+)?) (m\/s²|m\/s|cm|ms|m|s)(?![\p{L}²/])/gu)]
         .filter(m => m[2] === unit).map(m => {
           assert(!m[1].includes(lang === 'de' ? '.' : ','), m[0])
@@ -491,7 +495,7 @@ function checkAccelerationPractice(find: (prefix: string) => LearningGoal, goal:
     const [reaction] = values(stop.prompt, 's')
     const [slow, fast] = values(stop.prompt, 'm/s')
     const [short, long, line, margin] = values(stop.prompt, 'm')
-    assert.match(stop.prompt, /25\s*%/)
+    assert.match(plainUnits(stop.prompt), /25\s*%/)
     assert.equal(long / short, (fast / slow) ** 2)
     const braking = long * 1.25, total = fast * reaction + braking
     assert(total > line && line > braking)
@@ -1020,18 +1024,18 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       const positions = acquisitionPositions(view, graph, reading.seeds)
       if (land === 'de') {
         // Both profiles start E1 with the same three blocks and joint task.
-        const blocks = ['71774e62-0942-5c6c-b518-121a0e797c4a', 'f8e48cda-0bc0-51a9-877f-1602136eb95c',
-          '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be']
+        const blocks = ['71774e62-0942-5c6c-b518-121a0e797c4a', '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be',
+          'f8e48cda-0bc0-51a9-877f-1602136eb95c']
         assert.deepEqual(unit.ownGoalIds.toSorted(), [cart.id, closing.id].sort(), label)
         assert.deepEqual(unit.childUnitIds, blocks, label)
         assert(unit.ancestry.includes('physics-e1'), label)
         const home = (id: string) => trail.get(id)!.at(-1)!
         const folder = home(cart.id)
         assert(folder.endsWith(':' + unit.id), label)
-        const boards = [measure, area, tangent].map(goal => home(goal.id))
+        const boards = [measure, tangent, area].map(goal => home(goal.id))
         assert.deepEqual(map.entries[folder].children, [cart.id, ...boards, closing.id], label)
         // Each block ends with a closing task of its own. The individual checks belong to the Länder.
-        const contents = [[measure, uniform, find('4780423d')], [area, find('5601b8ca')], [tangent, find('d9b27c8f')]]
+        const contents = [[measure, uniform, find('4780423d')], [tangent, find('d9b27c8f')], [area, find('d36f1db5')]]
         for (const single of [task, uniformExam, areaExam, tangentExam]) {
           assert(!reading.seeds.has(single.id) && !visibleGoalIds.has(single.id) && !trail.has(single.id), label)
         }
@@ -1058,7 +1062,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         for (const i of [1, 2]) {
           assert(edges.some(e => e.unitOrder === 'declared' && e.source === boards[i - 1] && e.target === boards[i]), label)
         }
-        for (const [target, source] of [[find('d9b27c8f').id, tangent.id], [closing.id, boards[2]]]) {
+        for (const [target, source] of [[find('d9b27c8f').id, tangent.id], [closing.id, home(tangent.id)]]) {
           assert(edges.some(e => e.source === source && e.target === target && e.provenance.some(f =>
             f.requiredGoalId === tangent.id && f.dependentGoalId === target && !f.inherited && !f.unresolved)), label)
         }

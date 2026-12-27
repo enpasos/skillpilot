@@ -1,13 +1,22 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Recover the Physics catalog used to author the previous national and Land courses."""
+"""Recover the Physics catalog used to author the previous national and Land courses.
+
+After new tasks or goals of the national course (new tasks are found, each new goal is named once):
+    python3 -B scripts/physics_course_predecessor.py --write [--goal <goalId> ...]
+"""
+import argparse
 from copy import deepcopy
 import hashlib
 import json
+from pathlib import Path
 
 from course_goal_additions import remove_course_goals
 from curriculum_learning_units import project_out_learning_units
 
 
+CATALOG = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'
+TASK_REPLAY = 'scripts/config/physics-course-assessment-replay-20261217.json'
+GOAL_REPLAY = 'app/scripts/config/physics-course-prerequisite-replay-20261217.json'
 QUANTUM_ASSESSMENT = 'b585ff81-6332-5d11-ae63-ee6a9928c00d'
 DECKS = {'69f0038a-6e2b-55b5-8ff0-d2ea8852e793', '266b6cf8-d49d-5197-862c-9998fcf179a5'}
 PHYSICS_ROOT = 'bf980fff-b62b-4ea4-a20d-31681a7ad785'
@@ -26,7 +35,7 @@ def former_physics_requires(root):
 
 
 def _delta(root):
-    return json.loads((root / 'app/scripts/config/physics-course-prerequisite-replay-20261217.json').read_text())
+    return json.loads((root / GOAL_REPLAY).read_text())
 
 
 def _restore_image_texts(goals, previous):
@@ -72,7 +81,7 @@ def _before_assessments(catalog, additions, expected):
 def catalog_before_physics_course(catalog, root):
     """Preserve learning units and every assessment of the earlier edition."""
     delta = _delta(root)
-    additions = json.loads((root / 'scripts/config/physics-course-assessment-replay-20261217.json').read_text())
+    additions = json.loads((root / TASK_REPLAY).read_text())
     previous = _before_assessments(catalog, additions, delta['currentCatalogSha256WithoutLearningUnits'])
     goals = {goal['id']: goal for goal in previous['goals']}
     for goal_id, requires in delta.get('revisedRequiresByGoalId', {}).items():
@@ -97,9 +106,9 @@ def catalog_before_physics_course(catalog, root):
     jurisdictions.append('DE-BY')
     jurisdictions.sort()
 
-    changed = delta['previousRequiresByGoalId'].keys() | {bohr}
+    # Any goal can have an earlier wording. The digest below proves that these texts restore the earlier catalog.
     for goal_id, fields in delta['previousTextByGoalId'].items():
-        if (goal_id not in changed and fields.keys() != {'title'} or not fields
+        if (not fields
                 or not fields.keys() <= {'title', 'titleEn', 'description', 'descriptionEn'}
                 or any(not isinstance(text, str) or goals[goal_id][k] == text for k, text in fields.items())):
             raise ValueError('Invalid earlier Physics wording: ' + goal_id)
@@ -109,3 +118,42 @@ def catalog_before_physics_course(catalog, root):
     if _sha256(project_out_learning_units(previous)) != delta['previousCatalogSha256WithoutLearningUnits']:
         raise ValueError('Physics course changes do not restore the previous catalog')
     return previous
+
+
+def renew_replay(root, new_goals=()):
+    """Record every task and every added goal as it stands now, then both digests of the present catalog.
+
+    The digest of the earlier catalog stays: replaying it afterwards proves that nothing else changed.
+    """
+    catalog, additions, delta = (json.loads((root / path).read_text()) for path in (CATALOG, TASK_REPLAY, GOAL_REPLAY))
+    goals = {goal['id']: goal for goal in catalog['goals']}
+    tasks = goals[PHYSICS_ROOT]['contains']
+    # New tasks stand behind the last recorded one, at the end of the catalog and of its root.
+    additions['assessments'] += [{'goalId': goal_id} for goal_id in tasks[tasks.index(additions['assessments'][-1]['goalId']) + 1:]]
+    for pin in additions['assessments']:
+        pin['releasedSha256'] = _sha256(goals[pin['goalId']])
+    additions['currentCatalogSha256WithoutLearningUnits'] = _sha256(project_out_learning_units(catalog))
+
+    known = {row['goalId'] for row in delta['courseGoals']}
+    delta['courseGoals'] += [{'goalId': goal_id} for goal_id in new_goals if goal_id not in known]
+    for row in delta['courseGoals']:
+        row['parentId'] = next(goal['id'] for goal in catalog['goals'] if row['goalId'] in goal.get('contains', []))
+        row['currentSha256'] = _sha256(goals[row['goalId']])
+    count = len(additions['assessments'])
+    del catalog['goals'][-count:], goals[PHYSICS_ROOT]['contains'][-count:]
+    _restore_image_texts(goals, additions.get('previousImageTextsByGoalId', {}))
+    delta['currentCatalogSha256WithoutLearningUnits'] = _sha256(project_out_learning_units(catalog))
+    for path, value in ((TASK_REPLAY, additions), (GOAL_REPLAY, delta)):
+        (root / path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--write', action='store_true')
+    parser.add_argument('--goal', nargs='*', default=[])
+    arguments = parser.parse_args()
+    repository = Path(__file__).resolve().parents[1]
+    if arguments.write:
+        renew_replay(repository, arguments.goal)
+    earlier = catalog_before_physics_course(json.loads((repository / CATALOG).read_text()), repository)
+    print(f"The earlier Physics catalog is restored: {len(earlier['goals'])} goals.")

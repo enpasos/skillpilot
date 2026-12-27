@@ -685,7 +685,22 @@ class LearningPlanNationalCourseIntegrationTest {
     }
 
     static Stream<DissolvedFolder> dissolvedFolders() {
+        // Rows for each subject that dissolves a folder. These two held folders, not blocks.
+        String mathematics = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
+        String derivedAndIntegrated = "b9bbd2a8-1379-5ffb-817f-41467d48abef";
         return Stream.of(
+                new DissolvedFolder("mathematik", mathematics, "de-de-gym-math-lk", "LK", "044ad03b-cc5d-52e8-992a-96d7df90f81a",
+                        List.of("7b2b3c7c-6143-50e5-951a-412e072ea301", "dcb3e057-57cf-5a87-9e8a-e3e1dcd20fab"),
+                        "54541d08-61cc-5a6d-b6d9-d0270a7d1949", "7bb3c312-f714-55e6-a31f-f31605a93760", derivedAndIntegrated),
+                new DissolvedFolder("mathematik", mathematics, "de-de-gym-math-lk", "LK", "6d7f1579-aded-5890-a54b-3da0c900baa4",
+                        List.of("19f43636-5559-5292-af65-90e4677c8f19", "7b01c59e-4a89-5ba0-bb10-22d80e06f906"),
+                        "e7350739-c89f-5c7b-b4d1-717d6a767298", "164921f6-3bf7-5efc-a438-ea4759dca9ef", derivedAndIntegrated),
+                // The Nernst equation, Faraday's laws and the overpotential do not need one another.
+                new DissolvedFolder("chemie", CHEMISTRY, "de-de-gym-chemistry-lk", "LK",
+                        "af3a2fef-fc3b-582a-acce-83a042349567", List.of("d28efb4f-1176-5464-ac8a-3cf26e003e7c",
+                                "dded57ab-9641-5d87-82d2-c209930facdb", "78d0d286-27a4-5e80-89ba-224ec9cae32f"),
+                        "b781745a-256e-52b2-8d86-c1072845ccdd", "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+                        "1dc15fa2-fca4-56b0-b5c1-4d215613dde0"),
                 // The success rates of clinics do not need the beginning of development.
                 new DissolvedFolder("biologie", BIOLOGY, "de-de-gym-biology-gk", "GK",
                         "cb81dc58-a0f9-5891-b693-e2c69f1ad347", List.of("cd014d61-f7a4-5a8c-a2cb-69a566ec1169",
@@ -697,13 +712,7 @@ class LearningPlanNationalCourseIntegrationTest {
                         "cdf75bc3-3dc3-5525-bf57-983cfd5e6c71", List.of("031c461c-b03e-5c5b-9bbf-5679d7ad225e",
                                 "a8ed99a5-e03a-535d-8247-228f8a64a4ab"),
                         "99544494-1825-5fc1-8e23-56f0df808e56", "7f76ff0b-218b-568d-91df-20bbe2b156e2",
-                        "11e90f71-a9a4-5a57-b619-ad5d81e81f96"),
-                // The Nernst equation, Faraday's laws and the overpotential do not need one another.
-                new DissolvedFolder("chemie", CHEMISTRY, "de-de-gym-chemistry-lk", "LK",
-                        "af3a2fef-fc3b-582a-acce-83a042349567", List.of("d28efb4f-1176-5464-ac8a-3cf26e003e7c",
-                                "dded57ab-9641-5d87-82d2-c209930facdb", "78d0d286-27a4-5e80-89ba-224ec9cae32f"),
-                        "b781745a-256e-52b2-8d86-c1072845ccdd", "0e3f849b-133d-57da-882c-0d67c3eb05b8",
-                        "1dc15fa2-fca4-56b0-b5c1-4d215613dde0"));
+                        "11e90f71-a9a4-5a57-b619-ad5d81e81f96"));
     }
 
     /** A folder goes, its sections stay: a plan, a date, a focus and a backup that name the folder read it as them. */
@@ -974,7 +983,8 @@ class LearningPlanNationalCourseIntegrationTest {
     /** The current course with the folder that held these blocks until late December 2026. */
     private CompositionViewService courseWithFolder(DissolvedFolder example, Path directory) throws Exception {
         Path current = Path.of(curriculum.getDirectory()).resolve("DE/Gymnasium/composition-views").resolve(example.subject());
-        String name = example.view() + ".view.json";
+        // The files of Mathematics leave the subject out of their names.
+        String name = example.view().replace("-gym-math-", "-") + ".view.json";
         var view = json.readTree(Files.readString(current.resolve(name)));
         assertThat(wrapInFolder(view, example)).isTrue();
         return course(example.subject(), Map.of(name, json.writeValueAsString(view)), directory);

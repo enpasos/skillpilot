@@ -6,6 +6,8 @@ import type { Language } from '../uiTypes';
 interface LanguageContextType {
     language: Language;
     setLanguage: (lang: Language) => void;
+    /** A page whose address names its language shows it without keeping it as the visitor's choice. */
+    showLanguage: (lang: Language) => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -32,7 +34,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode; defaultLang
     };
 
     return (
-        <LanguageContext.Provider value={{ language, setLanguage }}>
+        <LanguageContext.Provider value={{ language, setLanguage, showLanguage: updateLanguage }}>
             {children}
         </LanguageContext.Provider>
     );

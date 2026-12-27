@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { UiGoal } from '../goalTypes'
-import { calculateCardBoxStats, countedDeckCards, readExcludedCardIds, readLockedCardIds } from '../components/srs/cardBox'
+import { calculateCardBoxStats, countedDeckCards, readExcludedCardIds, readLearnedTodayCardIds, readLockedCardIds } from '../components/srs/cardBox'
 import { selectPracticeCards } from '../utils/flashcardPractice'
 import { getSrsFilterTags, isFlashcardDeckGoal } from '../utils/srsTags'
 import { waitForSrsPracticeWrites } from '../utils/srsPracticeSync'
@@ -40,6 +40,7 @@ type ClientStateSnapshot = {
   srsState?: Record<string, SrsReviewState>
   lockedCardIds?: string[]
   excludedCardIds?: string[]
+  learnedTodayCardIds?: string[]
 }
 
 const resolveSource = (goal: UiGoal, language: 'de' | 'en') => {
@@ -112,7 +113,8 @@ export function useFlashcardSetStatus(
           return
         }
         const counted = countedDeckCards(cards, readExcludedCardIds(snapshot))
-        const stats = calculateCardBoxStats(counted, snapshot.srsState, readLockedCardIds(snapshot))
+        const stats = calculateCardBoxStats(counted, snapshot.srsState, readLockedCardIds(snapshot), Date.now(),
+          readLearnedTodayCardIds(snapshot))
 
         if (!cancelled) {
           setStatus({

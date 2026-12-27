@@ -1,0 +1,1142 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "942d3527-5b43-56af-a1bb-b75c8eb44d43",
+ "label": "simultaneous-congruences-and-the-chinese-remainder-theorem",
+ "title": "Mehrere Restbedingungen und der chinesische Restsatz",
+ "taskId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+ "contentSha256": "sha256:7f046ce18524971eb4ebeffa10b21b4a22a35a02d75e0986874f5d18e711a769",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendBuild": "ca96419a4bf5223f7945c54ade9ff014d32f7455",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:78673fe7dceda7f43a4268e5bc05df16a1f57aa024ccb4fbbe98955baf023cf2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:97fe1957e69f1588c9e1b7d1f76bfabe5ac7f92940ef01332762c606d03a0b13",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f3742f86",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 42,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-f3742f86/autopilot/walk-autopilot-transcript-42.json",
+   "finalSha256": "sha256:3d2d8e1532b2f79e2a7bd43d592c177823c868ced37066febe2c952567957782",
+   "sha256": "sha256:540b75a9ce064fbb7e0dbe1db8ac076b6cafe3c60e3d9a2cf0e4b5dd671590cf",
+   "bytes": 132035,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+   "chosenBy": "backend",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+     "completed": true,
+     "turn": 28,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+     "completed": true,
+     "turn": 35,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+     "completed": true,
+     "turn": 38,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 29,
+   "conversation": 5,
+   "stoppedAtGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 30,
+   "newLearningSession": true,
+   "resumedAtGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:784cb429a04462ef4578662f9f559fe7bb88109e33d5e7138c325ae5bd135e72",
+    "rubricRevision": "sha256:dac09af3b258b1e85e52090d9e90ab6121039704b2d3a94d34c4c15eacf8e9a0",
+    "fingerprint": "sha256:0811ff22a4ee2c3ae539c1bac19c285d9cdadebc1332910f83e45caed53d9a04",
+    "passedAt": "2026-12-27T08:45:18.081611Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 39,
+   "taskCoverage": 1,
+   "handedInTurn": 40,
+   "evaluatedInTurn": 40,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 40,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 40,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:784cb429a04462ef4578662f9f559fe7bb88109e33d5e7138c325ae5bd135e72",
+    "rubricRevision": "sha256:dac09af3b258b1e85e52090d9e90ab6121039704b2d3a94d34c4c15eacf8e9a0",
+    "fingerprint": "sha256:0811ff22a4ee2c3ae539c1bac19c285d9cdadebc1332910f83e45caed53d9a04",
+    "passedAt": "2026-12-27T08:45:18.081611Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+   "toTitle": "Kleinen Satz von Fermat beweisen (LK)",
+   "to": {
+    "outside": true
+   },
+   "turn": 41,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T08:41:38.042Z",
+   "endedAt": "2026-12-27T08:42:27.908Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-27T08:42:28.772Z",
+   "endedAt": "2026-12-27T08:45:43.593Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a7c2aa01-4942-597f-a65f-ebb913d0019b": "Chinesischen Restsatz formulieren und Voraussetzungen prüfen (LK)",
+  "701b3942-9f70-548e-9d02-a34b7e64aa17": "Konstruktiven Beweis des chinesischen Restsatzes erläutern (LK)",
+  "e4eaff7f-1e3d-54ea-8a59-02864948b5eb": "Chinesischen Restsatz nutzen (LK)",
+  "27006422-3d4d-5e29-85a7-623c4c422d76": "Die Messgeräte im Gletscher",
+  "474fe553-d868-50d9-a19b-761e64f21c0d": "Kleinen Satz von Fermat beweisen (LK)",
+  "9c9dbedf-beee-59f4-bed3-2046ec5ac915": "Die Mischmaschine",
+  "5f002398-7091-5bdd-a6cf-dd5deed64d9c": "Lernkarten - Beweise und Zahlentheorie"
+ },
+ "cost": {
+  "coachUsd": 0.8214,
+  "learnerUsd": 0.2344,
+  "totalUsd": 1.0558
+ },
+ "startedAt": "2026-12-27T08:41:38.042Z",
+ "finishedAt": "2026-12-27T08:45:43.593Z",
+ "transcript": [
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ein Durchlauf und die Formel**\n\n- **Obere Hälfte** (q = 1 bis 26): Die Karte kommt auf Platz 2q (1 → 2, 2 → 4, …, 26 → 52). 2q liegt zwischen 2 und 52, ist also selbst der Rest von 2q mod 53.\n- **Untere Hälfte** (q = 27 bis 52): Die Karte ist die (q − 26)-te der unteren Hälfte und kommt auf Platz 2(q − 26) − 1 = 2q − 53 (27 → 1, 28 → 3, …, 52 → 51). Das liegt zwischen 1 und 51 und ist kongruent zu 2q mod 53, also genau dieser Rest.\n\n**Formel:** Nach k Durchläufen liegt Karte p auf dem Rest von 2ᵏ · p mod 53.\nBegründung: Jeder Durchlauf verdoppelt den Platz modulo 53. In Produkten darf ich eine Zahl durch eine kongruente ersetzen, deshalb kann ich nach jedem Schritt mit dem Rest weiterrechnen. Nach k Schritten wurde p also k-mal mit 2 multipliziert.\n\n**Karte 30, drei Durchläufe:** 8 · 30 = 240 ≡ 240 − 4·53 = **28**.\n\n**B. Programm für 75 Durchläufe**\n\nKarte 1 liegt auf dem Rest von 2⁷⁵. In Klammern zähle ich die Rechenoperationen.\n\n- 2² = 4 (1)\n- 2⁴ = 4² = 16 (2)\n- 2⁸ = 16² = 256 ≡ 44 (3)\n- 2¹⁶ ≡ 44² = 1936 ≡ 28 (4)\n- 2³² ≡ 28² = 784 ≡ 42 (5)\n- 2⁶⁴ ≡ 42² = 1764 ≡ 15 (6)\n\nMit 75 = 64 + 8 + 2 + 1:\n\n- 15 · 44 = 660 ≡ 24 (7)\n- 24 · 4 = 96 ≡ 43 (8)\n- 43 · 2 = 86 ≡ 33 (9)\n\n**Karte 1 liegt auf Platz 33.** Das sind 9 Multiplikationen, also höchstens zwölf.\n\n**Regel:** Neuer Platz = Rest von (voriger Platz + 33) mod 53.\n\n**Warum das stimmt:** Jeder Zwischenrest ist kongruent zur Zahl, die er ersetzt. In Summen und Produkten darf ich Kongruentes ersetzen, also ist 33 kongruent zu 2⁷⁵. Für die nächste Karte gilt 2⁷⁵ · (p + 1) = 2⁷⁵ · p + 2⁷⁵, und das ist kongruent zu (Platz von Karte p) + 33. Der Rest davon liegt zwischen 0 und 52 und ist der richtige Platz (0 kommt nicht vor, weil die Primzahl 53 weder 2 noch p ≤ 52 teilt).\n\n**Karte 2:** 33 + 33 = 66 ≡ **13**. **Karte 3:** 13 + 33 = **46**.\n\n**C. 26 Durchläufe und Rückkehr**\n\n2²⁶ = 2¹⁶ · 2⁸ · 2² ≡ 28 · 44 · 4. Es ist 28 · 44 = 1232 ≡ 13 und 13 · 4 = 52 ≡ −1 (mod 53).\nAlso gilt für **jede** Karte 2²⁶ · p ≡ −p ≡ 53 − p. Da 53 − p zwischen 1 und 52 liegt, ist das der Platz.\n\n**Rückkehr:** Nach **52** Durchläufen, denn 2⁵² = (2²⁶)² ≡ (−1)² = 1.\n\n**Platz 10 nach 50 Durchläufen:** 2⁵⁰ · p ≡ 10. Ich multipliziere beide Seiten mit 4, dann steht links 2⁵² · p ≡ p. Also p ≡ 40. Der **Anfangsplatz ist 40**. Anschaulich: Zwei weitere Durchläufe bringen die Karte zum Start zurück.\n\n**D. Skatspiel**\n\n**Emres Behauptung ist falsch.** Karte 1: Nach zwei Durchläufen liegt sie auf Platz 4. Für 68 Durchläufe gilt 2⁵ = 32 ≡ −1, also 2¹⁰ ≡ 1 (mod 33). Damit ist 2⁶⁸ = (2¹⁰)⁶ · 2⁸ ≡ 256 ≡ 25. Sie liegt also auf **Platz 25**, nicht auf 4.\n\n**Fehler in der Begründung:** Ersetzen darf man Summanden und Faktoren, aber nicht den Exponenten. Er zählt, wie oft mit 2 multipliziert wird, und 2³³ ist nicht kongruent zu 1 mod 33.\n\n**Warum die Probe nicht genügt:** Ein einzelnes Beispiel beweist nichts für alle Karten. Außerdem ist Karte 11 ein Sonderfall, weil 11 ein Teiler von 33 ist: Sie wechselt nur zwischen 22 und 11 und ist nach jeder geraden Anzahl wieder auf Platz 11.\n\n**Kleinste Anzahl: 10.**\n\n- Alle sind zurück, weil 2¹⁰ ≡ 1 ist und damit 2¹⁰ · p ≡ p für jede Karte p.\n- Früher geht es nicht, weil Karte 1 nach 1 bis 10 Durchläufen auf den Plätzen 2, 4, 8, 16, 32, 31, 29, 25, 17, 1 liegt. Sie ist also erstmals nach 10 Durchläufen zurück.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Die Mischmaschine“ ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Hälften sauber als Verdopplung modulo 53 nachgewiesen, die Formel 2ᵏ · p begründet, Karte 30 liegt auf Platz 28. |\n| **B** | 3 / 3 | Platz 33 mit 9 statt höchstens 12 Multiplikationen und allen Zwischenresten, die Additionsregel begründet, Plätze 13 und 46. |\n| **C** | 3 / 3 | 2²⁶ ≡ −1 nachgerechnet und auf alle Karten übertragen, Rückkehr nach 52 Durchläufen, Anfangsplatz 40. |\n| **D** | 3 / 3 | Behauptung mit Karte 1 widerlegt, den Fehler beim Exponenten und die Schwäche der Probe erklärt, Minimalzahl 10 in beide Richtungen begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt im Wesentlichen mit ihr überein. In D hast du 2⁶⁸ über 2¹⁰ ≡ 1 berechnet, was kürzer ist als das fortgesetzte Quadrieren dort. Die Musterlösung ergänzt noch, wie man Emres Idee retten kann: Den Exponenten darf man um Vielfache von 10 verkleinern, also von 68 auf 8, aber nicht modulo 33.\n\nAls Nächstes käme **„Chinesischen Restsatz formulieren und Voraussetzungen prüfen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9c9dbedf-beee-59f4-bed3-2046ec5ac915",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 20.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Chinesischen Restsatz formulieren und Voraussetzungen prüfen (LK)**\n\nEs geht um diese Frage: Du legst Karten in Fünferreihen, und 2 bleiben übrig. In Siebenerreihen bleiben 3 übrig. **Wie viele Karten können es sein?**\n\nGesucht ist also eine Zahl $x$ mit\n\n$$x\\equiv 2 \\pmod 5 \\quad\\text{und}\\quad x\\equiv 3 \\pmod 7.$$\n\nAm Ende kannst du sagen, wann solche gleichzeitigen Bedingungen sicher eine Lösung haben und wie viele Lösungen es dann gibt.\n\n**Dein erster Versuch:** Finde zwei passende Kartenzahlen und beschreibe, warum danach (oder dazwischen) weitere oder keine weiteren kommen. Eine Vermutung reicht.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Hast du schon früher daran gearbeitet, dann schreib mir kurz, was du bereits gelöst hast, denn frühere Chats sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zwei passende Zahlen sind **17 und 52**.\n\nIch habe die Zahlen mit Rest 3 bei Siebenerreihen aufgeschrieben (3, 10, 17, …) und geschaut, welche beim Teilen durch 5 den Rest 2 lässt. Probe: 17 = 3·5 + 2 = 2·7 + 3, und 52 = 10·5 + 2 = 7·7 + 3.\n\nMeine Vermutung: Die Lösungen wiederholen sich alle 35 Schritte, weil sich beim Addieren von 35 weder der Fünferrest noch der Siebenerrest ändert. Dazwischen dürfte keine liegen, weil der Abstand zweier Lösungen durch 5 und durch 7 teilbar sein muss, also durch 35.\n\nOb das auch bei anderen Reihenlängen immer klappt, weiß ich nicht. Der Restsatz ist mir neu, erklärst du mir, welche Voraussetzung man braucht?",
+   "coach": [
+    "Dein Versuch trägt schon weit: Beide Zahlen stimmen, und deine Begründung für den Abstand 35 auch.\n\n**Die fehlende Voraussetzung** steckt in deinem letzten Schritt, „durch 5 und durch 7 teilbar, also durch 35“. Das gilt nur, weil 5 und 7 **teilerfremd** sind, also $\\operatorname{ggT}(5,7)=1$.\n\n**Gegenbeispiel mit 4 und 6:** Die Zahl 12 ist durch 4 und durch 6 teilbar, aber nicht durch 24. Das hat zwei Folgen:\n\n- $x\\equiv1\\pmod4,\\ x\\equiv3\\pmod6$ wird von 9 erfüllt, aber schon wieder von 21, also nach 12 statt nach 24 Schritten.\n- $x\\equiv1\\pmod4,\\ x\\equiv2\\pmod6$ hat gar keine Lösung, denn $x$ müsste zugleich ungerade und gerade sein.\n\n**Chinesischer Restsatz:** Sind die Moduln $m_1,\\dots,m_k$ (alle größer als 1) **paarweise** teilerfremd, dann gibt es für *jede* Wahl der Reste eine Lösung. Alle Lösungen bilden genau eine Restklasse modulo $M=m_1\\cdot\\ldots\\cdot m_k$.\n\nDass es immer eine Lösung gibt, sieht man bei zwei Moduln durch Zählen: Die 35 Zahlen von 0 bis 34 haben nach deinem Abstandsargument lauter verschiedene Restpaare. Es gibt nur $5\\cdot7=35$ Paare, also kommt jedes genau einmal vor.\n\n**Jetzt du: Das Schloss mit den Zahnrädern**\n\nIn einem Schloss drehen sich zwei Räder. Rad A hat 8 Stellen mit den Zahlen von 0 bis 7. Rad B hat 15 Stellen mit den Zahlen von 0 bis 14. Bei jedem Klick rückt jedes Rad um eine Stelle weiter. Nach der größten Zahl folgt wieder 0. Am Anfang zeigen beide Räder 0.\n\n**a)** Prüfe die Voraussetzung des chinesischen Restsatzes. Formuliere dann, was er über die Anzeigen der beiden Räder aussagt.\n\n**b)** Nach 43 Klicks zeigt Rad A die 3 und Rad B die 13. Jemand sieht diese Anzeige. Er weiß nur, dass es weniger als 300 Klicks waren. Welche Klickzahlen sind möglich? Erkläre daran, was „eindeutig“ im Satz bedeutet.\n\n**c)** Rad B wird durch ein Rad mit 12 Stellen ersetzt. Nenne zwei Klickzahlen unter 96, die dieselbe Anzeige liefern. Warum widerspricht das dem Satz nicht?\n\n**d)** Ein anderes Schloss hat drei Räder mit 6, 10 und 15 Stellen. Jona sagt: „Keine Zahl über 1 teilt alle drei. Also gilt der Satz.“ Finde den Fehler. Reicht es, ein einziges Rad auszutauschen, damit der Satz gilt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** ggT(8, 15) = 1, denn 8 = 2³ und 15 = 3·5 haben keinen gemeinsamen Primfaktor. Die Voraussetzung ist also erfüllt.\nNach k Klicks zeigt Rad A den Rest k mod 8 und Rad B den Rest k mod 15. Der Satz sagt: Jede Kombination aus einer Zahl von 0 bis 7 und einer von 0 bis 14 kommt vor, und zwar genau einmal in 8·15 = 120 Klicks. Danach wiederholt sich alles.\n\n**b)** Gesucht ist k ≡ 3 (mod 8) und k ≡ 13 (mod 15) mit 0 ≤ k < 300.\n43 = 5·8 + 3 = 2·15 + 13 passt. Alle Lösungen sind 43 + 120·n, möglich sind also **43, 163 und 283** (403 ist zu groß).\n„Eindeutig“ heißt also nicht, dass es nur eine Klickzahl gibt, sondern nur eine Restklasse modulo 120. Aus der Anzeige weiß man k mod 120, aber nicht, wie viele volle Durchläufe schon passiert sind.\n\n**c)** Zum Beispiel **5 und 29**: 5 mod 8 = 5 und 29 mod 8 = 5, außerdem 5 mod 12 = 5 und 29 mod 12 = 5.\nDas widerspricht dem Satz nicht, weil ggT(8, 12) = 4 ist und die Voraussetzung damit fehlt. Die Anzeigen wiederholen sich schon nach kgV(8, 12) = 24 Klicks statt nach 96. Manche Anzeigen kommen auch nie vor, etwa A = 0 und B = 1, weil k dann zugleich gerade und ungerade sein müsste.\n\n**d)** Jona hat nur geprüft, ob alle drei Zahlen zusammen einen gemeinsamen Teiler haben. Verlangt ist aber **paarweise** Teilerfremdheit:\nggT(6, 10) = 2, ggT(6, 15) = 3, ggT(10, 15) = 5.\nKein einziges Paar ist teilerfremd.\nEin Rad auszutauschen reicht nicht, denn die beiden anderen bleiben und haben weiterhin einen gemeinsamen Teiler größer als 1. Man muss mindestens zwei Räder tauschen. Mit 6, 7 und 11 Stellen würde es zum Beispiel klappen, der Zyklus wäre dann 6·7·11 = 462 Klicks.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Das Lernziel „Chinesischen Restsatz formulieren und Voraussetzungen prüfen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du hast die Teilerfremdheit geprüft und den Satz richtig auf die beiden Räder übertragen.\n- **b)** 43, 163 und 283 sind vollständig, und du hast „eindeutig modulo 120“ treffend erklärt.\n- **c)** 5 und 29 passen. Mit dem kgV 24 und der nie vorkommenden Anzeige (0, 1) bist du über die Frage hinausgegangen.\n- **d)** Du hast den Unterschied zwischen „gemeinsam“ und „paarweise“ teilerfremd erkannt und schlüssig begründet, warum ein Tausch nicht reicht.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach folgt **„Konstruktiven Beweis des chinesischen Restsatzes erläutern“**: Dort geht es darum, wie man eine Lösung gezielt baut, statt sie zu suchen.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Erfolg beim chinesischen Restsatz ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht und schreib mir danach, dass du fertig bist, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "942d3527-5b43-56af-a1bb-b75c8eb44d43",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Konstruktiven Beweis des chinesischen Restsatzes erläutern (LK)\n\nDie Leitfrage: Eine Zahl soll beim Teilen durch 3 den Rest 2 lassen, durch 5 den Rest 3 und durch 7 den Rest 2. Der chinesische Restsatz verspricht, dass es so eine Zahl gibt. **Wie kann man sie bauen, ohne zu suchen?**\n\nDie Grundidee: Man baut für jeden Modul einen eigenen „Baustein“. Er lässt bei diesem Modul den Rest 1 und bei den beiden anderen den Rest 0.\n\n**Deine erste Überlegung:** Wie könntest du den Baustein für den Modul 3 finden? Er soll also durch 5 und durch 7 teilbar sein und beim Teilen durch 3 den Rest 1 lassen. Erkläre kurz, wie du darauf kommst.\n\nWenn dir das noch neu ist, sag einfach „erklär es mir“, dann gehen wir die Konstruktion zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Baustein für 3 muss durch 5 und 7 teilbar sein, also ein Vielfaches von 35. Ich probiere die Vielfachen durch: 35 = 11·3 + 2 lässt Rest 2, aber 70 = 23·3 + 1 lässt Rest 1. Also ist 70 der Baustein für den Modul 3 (Probe: 70 = 14·5 = 10·7).",
+   "coach": [
+    "Richtig, und die Probe passt. In der Fachsprache heißt das:\n\n- **M₁ = 5 · 7 = 35** ist das **Hilfsprodukt** zum Modul 3.\n- **y₁ = 2** ist das **modulare Inverse** von M₁ modulo 3, denn 35 · 2 ≡ 1 (mod 3).\n- Der Baustein ist M₁ · y₁ = 70.\n\nDurchprobieren klappt bei kleinen Zahlen gut. Warum es so ein Inverses immer gibt, klären wir noch.\n\n**Nächster Schritt:**\n\n1. Bestimme die Bausteine für die Moduln 5 und 7 und setze daraus eine Lösung x für die Reste 2, 3 und 2 zusammen.\n2. Erkläre dann allgemein, warum x = a₁·M₁·y₁ + a₂·M₂·y₂ + a₃·M₃·y₃ modulo m₁ genau den Rest a₁ lässt. Was passiert dabei mit jedem der drei Summanden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bausteine und Lösung**\n\n- Modul 5: M₂ = 3 · 7 = 21, und 21 = 4·5 + 1. Also ist y₂ = 1 und der Baustein 21.\n- Modul 7: M₃ = 3 · 5 = 15, und 15 = 2·7 + 1. Also ist y₃ = 1 und der Baustein 15.\n\nx = 2·70 + 3·21 + 2·15 = 140 + 63 + 30 = 233\n\nWeil man Vielfache von 3·5·7 = 105 abziehen kann, ohne die Reste zu ändern, ist auch 233 − 2·105 = 23 eine Lösung.\n\nProbe: 23 = 7·3 + 2, 23 = 4·5 + 3, 23 = 3·7 + 2. Passt.\n\n**2. Allgemein, modulo m₁**\n\n- Erster Summand: M₁·y₁ ≡ 1 (mod m₁), also ist a₁·M₁·y₁ ≡ a₁.\n- Zweiter Summand: M₂ = m₁·m₃ enthält den Faktor m₁, also ist a₂·M₂·y₂ ≡ 0.\n- Dritter Summand: M₃ = m₁·m₂ enthält auch den Faktor m₁, also ist a₃·M₃·y₃ ≡ 0.\n\nDamit ist x ≡ a₁ + 0 + 0 = a₁ (mod m₁). Für m₂ und m₃ geht es genauso, nur mit vertauschten Rollen.\n\nOffen ist für mich noch, warum es y₁ immer gibt. Ich vermute, es liegt daran, dass die Moduln teilerfremd sind, also ggT(M₁, m₁) = 1 ist. Wie begründet man das genau?",
+   "coach": [
+    "Alles richtig, auch die allgemeine Begründung. Deine Vermutung stimmt ebenfalls. Sie besteht aus zwei Schritten.\n\n**Schritt 1: Warum ist ggT(M₁, m₁) = 1?**\nAngenommen, eine Primzahl p teilt m₁ und M₁ = m₂·m₃. Als Primzahl teilt p dann m₂ oder m₃. Damit hätte m₁ mit einem der beiden den gemeinsamen Teiler p. Das geht nicht, weil die Moduln **paarweise** teilerfremd sind.\n\n**Schritt 2: Warum folgt daraus das Inverse?**\nDer erweiterte euklidische Algorithmus (Lemma von Bézout) liefert bei ggT(M₁, m₁) = 1 ganze Zahlen y und v mit\n\ny · M₁ + v · m₁ = 1.\n\nModulo m₁ fällt v·m₁ weg. Es bleibt M₁·y ≡ 1 (mod m₁), also ist y das gesuchte y₁.\n\nDamit ist gezeigt, dass es eine Lösung **gibt**. Es fehlt noch, dass es modulo M nur **eine** gibt.\n\n**Deine Aufgabe:** Seien x und x′ zwei Lösungen desselben Systems mit paarweise teilerfremden Moduln m₁, m₂, m₃. Begründe, dass x ≡ x′ (mod m₁·m₂·m₃) gilt. Sag dabei auch, an welcher Stelle du die Teilerfremdheit brauchst, und zeig mit einem kleinen Gegenbeispiel, was ohne sie schiefgehen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Eindeutigkeit**\n\nx und x′ lassen bei jedem Modul denselben Rest. Also gilt x − x′ ≡ 0 (mod mᵢ), das heißt m₁, m₂ und m₃ teilen jeweils die Differenz d = x − x′.\n\nJetzt brauche ich die Teilerfremdheit: Jede Primzahlpotenz pᵏ aus der Zerlegung von m₁·m₂·m₃ steckt komplett in **genau einem** der Moduln, weil p nicht zwei davon teilen kann. Dieser Modul teilt d, also teilt auch pᵏ die Zahl d. Das gilt für alle Primzahlpotenzen im Produkt, deshalb teilt m₁·m₂·m₃ die Zahl d. Also ist x ≡ x′ (mod m₁·m₂·m₃).\n\n**Gegenbeispiel ohne Teilerfremdheit**\n\nModuln 4, 6 und 5 (ggT(4, 6) = 2), x = 1 und x′ = 61:\n\n- 61 = 15·4 + 1\n- 61 = 10·6 + 1\n- 61 = 12·5 + 1\n\nBeide Zahlen lassen also überall den Rest 1. Aber 4·6·5 = 120 teilt 61 − 1 = 60 nicht. Die Differenz ist nur durch das kgV(4, 6, 5) = 60 sicher teilbar, weil sich 4 und 6 einen Faktor 2 „teilen“.\n\nOhne Teilerfremdheit kann es außerdem sein, dass es gar keine Lösung gibt: Bei x ≡ 1 (mod 4) und x ≡ 2 (mod 6) müsste x nach der ersten Bedingung ungerade und nach der zweiten gerade sein.",
+   "coach": [
+    "Das ist vollständig und sauber begründet. Die Primzahlpotenzen sind genau der richtige Hebel, und dein Gegenbeispiel mit 1 und 61 zeigt, wo der Schluss ohne Teilerfremdheit scheitert. Dein Argument funktioniert auch für beliebig viele Moduln.\n\nEin Baustein des Beweises fehlt noch von dir selbst: die **Existenz der Inversen**, denn die habe ich dir eben vorgemacht. Deshalb eine letzte Aufgabe mit neuen Zahlen:\n\n**Moduln 4, 11 und 13**\n\n1. Bestimme zum Modul 13 das Hilfsprodukt M₃ und berechne das Inverse y₃ mit dem erweiterten euklidischen Algorithmus, also ohne Durchprobieren.\n2. Erläutere in eigenen Worten für **k** paarweise teilerfremde Moduln m₁, …, mₖ, warum es zu jedem Mᵢ ein Inverses yᵢ modulo mᵢ gibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Modul 13**\n\nM₃ = 4 · 11 = 44\n\nEuklidischer Algorithmus:\n- 44 = 3·13 + 5\n- 13 = 2·5 + 3\n- 5 = 1·3 + 2\n- 3 = 1·2 + 1\n\nAlso ist ggT(44, 13) = 1. Jetzt setze ich rückwärts ein:\n- 1 = 3 − 2\n- = 3 − (5 − 3) = 2·3 − 5\n- = 2·(13 − 2·5) − 5 = 2·13 − 5·5\n- = 2·13 − 5·(44 − 3·13) = 17·13 − 5·44\n\nModulo 13 bleibt (−5)·44 ≡ 1. Also ist y₃ ≡ −5 ≡ 8 (mod 13).\n\nProbe: 44·8 = 352 = 27·13 + 1. Passt.\n\n**2. Warum es bei k Moduln jedes yᵢ gibt**\n\nMᵢ ist das Produkt aller Moduln außer mᵢ.\n\n*Teilerfremdheit:* Angenommen, eine Primzahl p teilt sowohl mᵢ als auch Mᵢ. Weil p eine Primzahl ist und das Produkt Mᵢ teilt, muss p mindestens einen der Faktoren mⱼ mit j ≠ i teilen. Dann hätten mᵢ und mⱼ den gemeinsamen Teiler p. Das widerspricht der paarweisen Teilerfremdheit. Also ist ggT(Mᵢ, mᵢ) = 1.\n\n*Inverses:* Der erweiterte euklidische Algorithmus liefert dann ganze Zahlen yᵢ und vᵢ mit yᵢ·Mᵢ + vᵢ·mᵢ = 1. Modulo mᵢ fällt vᵢ·mᵢ weg, also ist Mᵢ·yᵢ ≡ 1 (mod mᵢ).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut. Nach meiner Einschätzung beherrschst du das Lernziel, und es ist **als gemeistert gespeichert**.\n\n- **Zum letzten Schritt:** Der euklidische Algorithmus und das Rückwärtseinsetzen stimmen, y₃ = 8 ist richtig. Deine allgemeine Begründung für k Moduln ist vollständig.\n- **Insgesamt:** Du hast die Konstruktion mit Mᵢ und yᵢ erklärt, begründet, warum die Summe die richtigen Reste hat, und die Eindeutigkeit modulo des Produkts gezeigt.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig, danach folgt „Chinesischen Restsatz nutzen“. Wollen wir so weitermachen, oder hast du noch Fragen zum Beweis?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "701b3942-9f70-548e-9d02-a34b7e64aa17",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir danach „fertig“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "5f002398-7091-5bdd-a6cf-dd5deed64d9c",
+      "practiceScopeId": "942d3527-5b43-56af-a1bb-b75c8eb44d43",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 23,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Chinesischen Restsatz nutzen (LK)\n\nJetzt wendest du den Satz an, auch dort, wo die Moduln nicht teilerfremd sind. Probier es direkt, oder sag „erklär es mir“, wenn du vorher ein Beispiel sehen möchtest.\n\n**Die Kapelle beim Festumzug**\n\nEine Musikkapelle stellt sich zum Umzug auf. In Viererreihen bleiben 3 Personen übrig, in Fünferreihen 2 und in Siebenerreihen 5. Es sind mehr als 100 und weniger als 300 Personen.\n\n**a)** Stelle die simultanen Kongruenzen auf und begründe, dass der chinesische Restsatz gilt. Bestimme dann mit Hilfsprodukten und Inversen die Anzahl der Personen.\n\n**b)** Löse dieselben Kongruenzen Schritt für Schritt, ohne Inverse. Vergleiche die Ergebnisse.\n\n**c)** Bei einer zweiten Kapelle notiert jemand: „In Sechserreihen bleiben 5 übrig, in Neunerreihen 4.“ Zeige, dass er sich verzählt hat. Eine neue Zählung ergibt in Sechserreihen wieder den Rest 5, in Neunerreihen aber den Rest 2. Welche Anzahlen sind nun möglich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Mit Hilfsprodukten und Inversen**\n\nx sei die Anzahl der Personen:\n\n- x ≡ 3 (mod 4)\n- x ≡ 2 (mod 5)\n- x ≡ 5 (mod 7)\n\n4, 5 und 7 sind paarweise teilerfremd. Deshalb gibt es nach dem chinesischen Restsatz genau eine Lösung modulo 4·5·7 = 140.\n\n| mᵢ | Mᵢ | Mᵢ mod mᵢ | yᵢ (Probe) |\n|---|---|---|---|\n| 4 | 35 | 3 | 3 (3·3 = 9 ≡ 1) |\n| 5 | 28 | 3 | 2 (3·2 = 6 ≡ 1) |\n| 7 | 20 | 6 | 6 (6·6 = 36 ≡ 1) |\n\nx = 3·35·3 + 2·28·2 + 5·20·6 = 315 + 112 + 600 = 1027\n\n1027 − 7·140 = 47, also x ≡ 47 (mod 140). Zwischen 100 und 300 liegt nur 47 + 140 = **187** (die nächste Zahl 327 ist zu groß).\n\nProbe: 187 = 46·4 + 3 = 37·5 + 2 = 26·7 + 5. Passt.\n\n**b) Schrittweise**\n\n- Aus der ersten Kongruenz folgt x = 4a + 3.\n- Einsetzen in die zweite: 4a + 3 ≡ 2 (mod 5), also 4a ≡ 4. Das gilt für a ≡ 1, also a = 5b + 1 und x = 20b + 7.\n- Einsetzen in die dritte: 20b + 7 ≡ 5 (mod 7), also 6b ≡ 5. Durch Testen von b = 0, 1, 2 finde ich b ≡ 2.\n- Mit b = 7c + 2 ist x = 140c + 47.\n\nDas ist dasselbe Ergebnis wie in a), also wieder 187 Personen.\n\n**c) Zweite Kapelle**\n\n*Erste Zählung:* 6 und 9 sind beide durch 3 teilbar.\n- Aus x ≡ 5 (mod 6) folgt x ≡ 5 ≡ 2 (mod 3).\n- Aus x ≡ 4 (mod 9) folgt x ≡ 4 ≡ 1 (mod 3).\n\nBeides zugleich geht nicht, also hat er sich verzählt.\n\n*Neue Zählung:* x ≡ 5 (mod 6) und x ≡ 2 (mod 9). Modulo 3 ergeben beide den Rest 2, das widerspricht sich also nicht.\n\n- x = 9t + 2\n- 9t + 2 ≡ 5 (mod 6), also 3t ≡ 3 (mod 6)\n- Daraus folgt t ≡ 1 (mod 2), also t = 2s + 1.\n- x = 18s + 11\n\nMöglich sind also **x ≡ 11 (mod 18)** mit s ≥ 0: 11, 29, 47, 65, … Der Modul ist kgV(6, 9) = 18 und nicht 6·9 = 54.\n\nProbe: 29 = 4·6 + 5 = 3·9 + 2. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist **als gemeistert gespeichert**.\n\n- **a) und b):** Beide Wege führen sauber zu x ≡ 47 (mod 140), also 187 Personen.\n- **c):** Du hast den Widerspruch modulo 3 erkannt und richtig mit dem kgV 18 statt mit 54 weitergerechnet.\n\nAls Nächstes kommt die Prüfung **„Die Messgeräte im Gletscher“** (12 Punkte). Du bearbeitest sie ohne Hilfen und gibst alles auf einmal ab. Wollen wir sie starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e4eaff7f-1e3d-54ea-8a59-02864948b5eb",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Messgeräte im Gletscher\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab. Du kannst alles als Text schreiben.\n\n---\n\nMessgeräte im Eis zählen die vollen Stunden seit ihrem Start. Der Start ist Stunde 0. Jedes Gerät hat mehrere kleine Zähler. Die Länge m eines Zählers ist eine ganze Zahl ab 2. Der Zähler zeigt nacheinander die Zahlen von 0 bis m−1 und springt dann wieder auf 0. In jeder Stunde rückt jeder Zähler um eins weiter. Das Gerät funkt nur die Stände seiner Zähler. Alle Stände zusammen heißen Signal. Denkbar heißt jedes Signal, bei dem jeder Zähler irgendeine seiner Zahlen zeigt. Wenn nichts anderes angegeben ist, stehen in Stunde 0 alle Zähler auf 0.\n\n### A\nFür ein neues Gerät liegen fünf Zähler bereit, je einer mit der Länge 7, 8, 9, 11 und 12. Genau drei davon werden eingebaut. Das Signal aus Stunde 0 soll möglichst spät zum ersten Mal wiederkehren. Wähle die drei Zähler aus. Berechne, nach wie vielen Stunden das Signal dann wiederkehrt. Begründe, warum keine andere Auswahl besser ist. Formuliere den chinesischen Restsatz mit Voraussetzung und Aussage für die drei Längen deines Geräts. Erkläre damit, wie oft jedes denkbare Signal vorkommt, bevor das Signal aus Stunde 0 zum ersten Mal wiederkehrt. Nenne außerdem alle späteren Stunden bis zur Stunde 2000, in denen dein Gerät dasselbe Signal sendet wie in Stunde 100.\n\n### B\nEin älteres Gerät hat drei Zähler mit den Längen 5, 9 und 13. In Stunde 0 standen sie in dieser Reihenfolge auf 2, 0 und 7. Jetzt kommt ein Signal mit den Ständen 1, 6 und 3, wieder in dieser Reihenfolge. Das Gerät läuft seit mehr als 20 und weniger als 50 Tagen. Stelle simultane Kongruenzen für die Stunde x auf, in der das Signal gesendet wurde. Löse sie und zeige deinen Weg. Gib alle ganzen Zahlen an, die deine Kongruenzen erfüllen. Begründe mit dem chinesischen Restsatz, dass es keine weiteren gibt. Bestimme dann x. Gib die Laufzeit auch in ganzen Tagen und restlichen Stunden an.\n\n### C\nVon einem dritten Gerät ist nur eine Programmzeile erhalten. Es hat drei Zähler mit den Ständen a, b und c. Das Produkt der drei Längen ist 396. Das Programm teilt die Zahl 297·a + 352·b + 144·c durch 396. Der Rest ist für jedes denkbare Signal die richtige Stunde von 0 bis 395.\n\nBestimme die Längen der drei Zähler in der Reihenfolge a, b, c. Begründe sie mit den Resten, die 297, 352 und 144 beim Teilen durch die einzelnen Längen lassen müssen. Begründe auch, warum keine anderen Längen möglich sind. Erkläre dann, warum die Zahl 297·a + 352·b + 144·c für beliebige Stände bei jeder Länge den Stand des zugehörigen Zählers als Rest lässt.\n\nIm konstruktiven Beweis ist 144 das Produkt aus einem Hilfsprodukt und einem modularen Inversen. Gib beide Zahlen an. Erkläre, welche Bedingung das Inverse erfüllen muss. Begründe allein mit den Eigenschaften der drei Längen, warum es ein solches Inverses geben muss.\n\n### D\nEin viertes Gerät hat zwei Zähler mit den Längen 10 und 14. Nele schreibt dazu drei Sätze:\n\n> „Satz eins: Sendet das Gerät in zwei verschiedenen Stunden dasselbe Signal, dann ist der Abstand d dieser Stunden durch 10 und durch 14 teilbar. Satz zwei: Also ist d durch 140 teilbar. Satz drei: Deshalb sind die Signale in den Stunden von 0 bis 139 alle verschieden.“\n\nWelcher Satz enthält den ersten falschen Schluss? Erkläre, warum der Schluss nicht gilt, und widerlege ihn mit zwei konkreten Stunden. Berichtige dann Satz drei: Wie viele verschiedene Signale sendet das Gerät in den Stunden von 0 bis 139, und wie oft sendet es jedes davon? Begründe.\n\nSpäter empfängt die Station ein Signal: Der Zähler der Länge 10 steht auf 7, der Zähler der Länge 14 steht auf 4. Kann das vierte Gerät dieses Signal gesendet haben, wenn es wie beschrieben läuft? Begründe.\n\nNun wird der Zähler der Länge 10 durch einen Zähler der Länge 9 ersetzt, und das Gerät startet neu. Nele schreibt in ihren Sätzen jetzt 9 statt 10, 126 statt 140 und 125 statt 139. Entscheide für jeden der drei neuen Sätze, ob er stimmt, und begründe. Berufe dich dabei nicht auf den chinesischen Restsatz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\nAlle Zähler starten auf 0. Das Signal aus Stunde 0 kehrt wieder, wenn die Stunde durch alle drei Längen teilbar ist, zum ersten Mal also nach kgV Stunden. Es gibt 10 Auswahlen:\n\n| Auswahl | kgV | Auswahl | kgV |\n|---|---|---|---|\n| 7,8,9 | 504 | 7,11,12 | **924** |\n| 7,8,11 | 616 | 8,9,11 | 792 |\n| 7,8,12 | 168 | 8,9,12 | 72 |\n| 7,9,11 | 693 | 8,11,12 | 264 |\n| 7,9,12 | 252 | 9,11,12 | 396 |\n\nIch baue also **7, 11 und 12** ein. Das Signal kehrt nach **924 Stunden** wieder. Keine andere Auswahl ist besser, weil alle zehn verglichen sind.\n\n*Chinesischer Restsatz:* 7, 11 und 12 sind paarweise teilerfremd. Dann gibt es für beliebige ganze Zahlen a, b, c eine Lösung von x ≡ a (mod 7), x ≡ b (mod 11), x ≡ c (mod 12), und sie ist modulo 7·11·12 = 924 eindeutig.\n\nEs gibt 7·11·12 = 924 denkbare Signale. Nach dem Satz gehört zu jedem genau eine Stunde von 0 bis 923. **Jedes denkbare Signal kommt also genau einmal vor**, bevor das Startsignal wiederkehrt.\n\nDas Signal aus Stunde 100 kommt wieder in den Stunden **1024 und 1948** (die nächste wäre 2872).\n\n**B**\n\nDer Stand ist (Startstand + x) mod m:\n\n- 2 + x ≡ 1 (mod 5), also x ≡ 4 (mod 5)\n- 0 + x ≡ 6 (mod 9), also x ≡ 6 (mod 9)\n- 7 + x ≡ 3 (mod 13), also x ≡ 9 (mod 13)\n\nLösen:\n- x = 5a + 4. Aus 5a + 4 ≡ 6 (mod 9) folgt 5a ≡ 2. Das Inverse von 5 ist 2, also a ≡ 4 und x = 45b + 24.\n- Aus 45b + 24 ≡ 9 (mod 13) folgt 6b + 11 ≡ 9, also 6b ≡ 11. Das Inverse von 6 ist 11 (66 = 5·13 + 1), also b ≡ 121 ≡ 4.\n- **x = 204 + 585k mit k ∈ ℤ**\n\nWeitere Lösungen gibt es nicht: 5, 9 und 13 sind paarweise teilerfremd, also ist die Lösung nach dem chinesischen Restsatz modulo 5·9·13 = 585 eindeutig.\n\nMehr als 20 und weniger als 50 Tage heißt 480 < x < 1200. Von 204, 789, 1374 passt nur **x = 789**. Das sind **32 Tage und 21 Stunden**.\n\nProbe: 791 ≡ 1 (mod 5), 789 ≡ 6 (mod 9), 796 ≡ 3 (mod 13). Passt.\n\n**C**\n\nDie Längen seien m_a, m_b, m_c mit Produkt 396. Das Signal (1,0,0) ist denkbar, und das Programm liefert dafür die Stunde 297. In Stunde 297 stehen die Zähler also wirklich auf 1, 0, 0. Ebenso gehört (0,1,0) zu Stunde 352 und (0,0,1) zu Stunde 144. Die Reste müssen daher so sein:\n\n| | mod m_a | mod m_b | mod m_c |\n|---|---|---|---|\n| 297 | 1 | 0 | 0 |\n| 352 | 0 | 1 | 0 |\n| 144 | 0 | 0 | 1 |\n\n*Warum nur diese Längen:*\n- m_a teilt 352 und 144 und auch 396. Der ggT dieser drei Zahlen ist 4, also m_a ∈ {2, 4}.\n- m_b teilt 297, 144 und 396. Der ggT ist 9, also m_b ∈ {3, 9}.\n- m_c teilt 297, 352 und 396. Der ggT ist 11, also m_c = 11.\n- Das Produkt ist 396, also m_a·m_b = 36. Das geht nur mit 4·9.\n\nDie Längen sind also **4, 9, 11**. Probe: 297 mod 4, 9, 11 ergibt 1, 0, 0. 352 ergibt 0, 1, 0. 144 ergibt 0, 0, 1.\n\n*Beliebige Stände:* Modulo 4 ist 297a + 352b + 144c ≡ 1·a + 0 + 0 = a. Modulo 9 bleibt ebenso nur b, modulo 11 nur c. Da jeder Stand zwischen 0 und m−1 liegt, ist der Rest genau der Stand.\n\n*Inverses:* 144 = 36 · 4. Das Hilfsprodukt ist M₃ = 4·9 = 36, das Inverse y₃ = 4. Die Bedingung ist 36·y₃ ≡ 1 (mod 11), und 144 = 13·11 + 1 passt.\n\nExistenz: 11 ist eine Primzahl und teilt weder 4 noch 9, also auch nicht 36. Damit ist ggT(36, 11) = 1. Nach Bézout gibt es y, v mit 36y + 11v = 1, also 36y ≡ 1 (mod 11).\n\n**D**\n\nSatz eins stimmt. **Satz zwei enthält den ersten falschen Schluss.** 10 und 14 haben den gemeinsamen Teiler 2. Aus der Teilbarkeit durch beide folgt nur die Teilbarkeit durch kgV(10, 14) = 70.\n\nGegenbeispiel: In **Stunde 0 und Stunde 70** sendet das Gerät (0, 0). Der Abstand 70 ist durch 10 und 14 teilbar, aber nicht durch 140.\n\n*Berichtigter Satz drei:* In den Stunden 0 bis 139 sendet das Gerät **70 verschiedene Signale, jedes genau zweimal**. Zwei Stunden haben genau dann dasselbe Signal, wenn 70 ihren Abstand teilt. Also sind die Stunden 0 bis 69 alle verschieden, und jede Stunde h davon wiederholt sich genau in h + 70.\n\n*Signal (7, 4):* **Nein.** Aus x ≡ 7 (mod 10) folgt, dass x ungerade ist. Aus x ≡ 4 (mod 14) folgt, dass x gerade ist. Das ist ein Widerspruch.\n\n*Mit 9 und 14:*\n- **Satz eins stimmt:** Bei gleichem Signal hat jeder Zähler den gleichen Stand, also teilen 9 und 14 den Abstand d.\n- **Satz zwei stimmt:** 9 = 3² und 14 = 2·7 haben keinen gemeinsamen Primfaktor. In d müssen also 2, 3² und 7 stecken, deshalb gilt 126 | d.\n- **Satz drei stimmt:** Zwei verschiedene Stunden von 0 bis 125 haben einen Abstand mit 0 < d < 126. Dieser ist nicht durch 126 teilbar. Nach den Sätzen eins und zwei sind die Signale also verschieden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist „Die Messgeräte im Gletscher“ gemeistert, und das ist **gespeichert**.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3 / 3 | 7, 11, 12 mit 924 Stunden, belegt durch den Vergleich aller zehn kgV. Der Satz ist richtig formuliert und angewendet, die Stunden 1024 und 1948 stimmen. |\n| **B** | 3 / 3 | Die Startstände sind richtig eingerechnet. Alle Lösungen 204 + 585k sind begründet, und x = 789 ergibt 32 Tage und 21 Stunden. |\n| **C** | 3 / 3 | Restmuster, Längen 4, 9, 11 und ihre Eindeutigkeit sind sauber hergeleitet. Hilfsprodukt 36, Inverses 4 und dessen Existenz stimmen. |\n| **D** | 3 / 3 | Der Fehler in Satz zwei ist mit den Stunden 0 und 70 widerlegt. Es sind 70 Signale, je zweimal. (7, 4) ist unmöglich, und die Sätze für 9 und 14 sind ohne den Restsatz begründet. |\n\n**Zwei Vergleiche mit der Musterlösung:**\n- **A:** Statt alle zehn Auswahlen zu berechnen, reicht es, nur die mit einem Produkt über 924 zu prüfen: 9·11·12 wiederholt sich schon nach 396 Stunden, 8·11·12 nach 264.\n- **C:** Du begründest das Inverse damit, dass 11 eine Primzahl ist. Die Musterlösung nutzt nur, dass 4 und 9 zu 11 teilerfremd sind. Beides zählt voll.\n\nDamit sind alle 10 Lernziele in deinem aktuellen Bereich geschafft. Wollen wir den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+      "expectedStateVersion": 26,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27006422-3d4d-5e29-85a7-623c4c422d76",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 30.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe keine Fragen mehr zur Prüfung und habe heute noch Zeit, also würde ich gern weiterlernen. Lass uns den nächsten Lernbereich auswählen. Ich nehme den, den du empfiehlst.",
+   "coach": [
+    "Ich habe **„Teilbarkeit und Reste“** für dich gewählt. Der Bereich schließt direkt an den chinesischen Restsatz an, und du hast dort schon 10 von 17 Zielen.\n\nDein aktives Lernziel: Kleinen Satz von Fermat beweisen (LK)\n\n**Der Spielstein im Ring**\n\nEin Ring hat sieben Felder mit den Nummern 0 bis 6. Ein Spielstein steht am Anfang auf Feld 1. In jedem Zug multiplizierst du die Nummer seines Feldes mit 3. Der Stein springt auf das Feld, dessen Nummer der Rest dieses Produkts modulo 7 ist.\n\n**a)** Gib die Felder nach dem ersten bis sechsten Zug an. Erkläre, was der kleine Satz von Fermat über den sechsten Zug sagt. Formuliere den Satz dabei mit seinen Voraussetzungen.\n\n**b)** Lea will wissen, wo der Stein nach 100 Zügen steht. Sie rechnet 100 = 14·7 + 2 und sagt: „Er steht dort, wo er nach zwei Zügen stand, also auf Feld 2.“ Finde ihren Fehler und bestimme das richtige Feld.\n\n**c)** Beweise 3⁶ ≡ 1 (mod 7), ohne die Potenz auszurechnen und ohne den Satz von Fermat zu benutzen. Begründe dabei auch, warum die Reste von 3·1 bis 3·6 alle verschieden sind und warum du am Ende kürzen darfst.\n\nWenn dir der Satz noch neu ist, sag „erklär es mir“, dann schauen wir uns zuerst den Beweis an einem Beispiel an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-math-lk:structure:322f2b21-054f-5ed0-ad0f-7a3e474688bb"
+      ],
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 2.2
+   }
+  }
+ ]
+}

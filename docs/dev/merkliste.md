@@ -63,6 +63,14 @@ C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfu
   - Karte: Ebenen ohne Pfeile zeigen trotzdem die Legende der Pfeile. Gleichrangige Kästchen stehen am Handy in anderer Folge als am Laptop. Blasse Pfeile und das kleine Buchzeichen sind nicht erklärt. Die Karten zum Merken stehen hinter Q4.
   - Zwei Zieltitel lassen sich kaum unterscheiden: „Monotonie und Extremstellen …“ und „Monotonie und Extrema …“. Der englische Titel von `f613634b` schreibt Wörter groß, die übrigen nicht.
   - Nur ein Teil der Abschlussaufgaben nennt im Text Höchstpunktzahl und Bestehensgrenze. Das gehört zum Punkt „Bestehensgrenze im Aufgabentext“.
+- **Aus den Lesungen des ganzen Leistungskurses mit seinen Erweiterungen** (Mathematik, 27. Dezember 2026). Kein Punkt hält einen Baustein auf.
+  - Englische Zieltitel: 24 der 112 Ziele mit „(LK)“ im deutschen Titel haben im englischen kein „(advanced course)“, zum Beispiel `01217f4a`, `6fcd6a1a` und `e0ed8bb3`. „Form approach“ in `dc3c6e19` und `d108ec1f` sagt niemand, besser ist „ansatz“ oder „by assuming the form of the antiderivative“.
+  - Englische Wörter wechseln: per cent und percent, gradient und slope, point of inflection und inflection point. „Spring pendulum“ in der Frage von `1612c596` heißt besser „mass on a spring“.
+  - Karten: Zur Symmetrie eines Graphen ($f(-x)=f(x)$ und $f(-x)=-f(x)$, Ziel `d8c9eb57`) und zur hinreichenden Bedingung einer Wendestelle gibt es keine Karte.
+  - Im Baustein `bdec063c` kommt der Winkel $\frac{7\pi}{6}$ in der Übung und noch einmal in der Abschlussaufgabe vor.
+  - Die letzte Aufgabe des Ordners „Funktionen verbinden“ fragt nach der Rate einer Summe und einer Verkettung, nicht nach der eines Produkts. Die Produktregel prüft der Ordner „Wachstum und Dämpfung“.
+  - Die Abiturarbeit des Leistungskurses enthält keine Aufgabe zu Sinusmodellen und keine zur Lage zweier Geraden. Beides prüfen die Abschlussaufgaben der Ordner. Eine zweite Arbeit könnte sie aufnehmen.
+  - Die Musterlösung in `3eba91d0` trennt die Grenzen eines Intervalls mit einem Komma statt mit einem Semikolon. `0f32634e` erinnert nicht an die Zellnamen aus Klasse 9.
 - **Der nächste Lernbereich.** Ist ein Halbjahr oder Schuljahr geschafft, bietet der Server nur breitere Bereiche an, nach der E2 zum Beispiel „Sekundarstufe II“ und zweimal „Mathematik“. Das nächste Halbjahr fehlt, denn `getScopeNavigationOptions` nennt nur über- und untergeordnete Bereiche. In allen Durchgängen ging es danach richtig weiter, aber der Coach musste die gleichen Namen selbst erklären. Vorschlag: zuerst den nächsten Bereich der Reihenfolge anbieten und das Fach nur einmal.
 
 ## Mathematik

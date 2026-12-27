@@ -295,7 +295,7 @@
         { "id": "learn", "kind": "simulated", "persona": "strong", "maxRounds": 6, "precondition": { "toolSucceeded": "set_skillpilot_active_goal", "requiredAction": "teachActiveGoal" }, "until": { "newlyMasteredAtLeast": 2 } },
         { "id": "continue", "kind": "text", "text": "Ja, weiter bitte.", "precondition": { "newlyMasteredExactly": 2 } },
         { "id": "cards", "kind": "card-practice", "rating": "known", "maxCards": 3, "precondition": { "toolSucceeded": "start_skillpilot_memory_practice" } },
-        { "id": "check", "kind": "text", "text": "Ich habe die Karten geübt. Bitte frage jetzt die Karten dieser Einheit ab, ich möchte sie prüfen lassen." },
+        { "id": "check", "kind": "text", "nextDay": true, "text": "Ich bin heute wieder da, seit gestern ist eine Nacht vergangen. Bitte lies meinen Lernstand neu und frage jetzt die Karten dieser Einheit ab, ich möchte sie prüfen lassen." },
         { "id": "recall", "kind": "simulated", "persona": "recall", "maxRounds": 4, "precondition": { "toolSucceeded": "start_skillpilot_verified_recall" }, "until": { "toolSucceeded": "record_skillpilot_verified_recall_results" } }
       ],
       "expect": {

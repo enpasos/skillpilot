@@ -38,10 +38,10 @@ digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
 
-Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 401 blocks with
-lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics all 244 blocks
-have M9 since 27 December 2026. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
-grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 107 extensions of both subjects follow. The new closing tasks of grades 5 to 10 and eight new goals
+Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 403 blocks with
+lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics these 244 blocks and the
+48 extensions have M9 since 27 December 2026. In Physics the 86 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
+grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 61 extensions of Physics follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
 task its complete route once it places it.
@@ -53,7 +53,9 @@ from Q1 to Q3 another 45 and 36, and since 26 December 2026 another 85 and 73: 1
 Q1 and Q3 whose last goals the closing tasks of those grades cover (`withdrawn-national-tasks-20261225.json`).
 In Mathematics 27 single Abitur tasks of Q4 and the extensions followed the same day, because a complete paper for the
 basic and one for the advanced course now stand in Q4 (`papers` in `canonical-course-mathematik.json`, 80 and 100 points).
-A complete paper requires the subject's opening only and credits no goal.
+A complete paper requires the subject's opening only and credits no goal. On 27 December 2026 another 31 tasks of the
+Mathematics extensions left, 26 practice tasks and five former closing tasks, because every extension closes with its own task now.
+In Physics the complete paper of the basic course replaced its two single proposals the same day.
 One older task of Q3 remains (`d0eb16e9`), because it also examines Bohr's postulates, which no closing task covers
 yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without
 them.
@@ -68,8 +70,18 @@ and the free route, each with and without AutoPilot. Grades 5 to 10 of Mathemati
 blocks, nine folders and a final paper after grade 10 on the scale of the Mittlerer Schulabschluss (60 points). The
 comparison with the standards brought ten goals and seven blocks, among them spreadsheets, dynamic geometry, simulation
 and planning a survey. These goals stand in no Land view yet and name the Länder in which all their prerequisites apply.
-A practice row with `closesTerm` comes after every block of its grade. Both courses stand under "Lernkarte erkunden",
-and CI stops a change by which one loses M8 (`courseFloors`).
+A practice row with `closesTerm` comes after every block of its grade. The advanced course followed the same day as the
+third and last course of Mathematics: 174 blocks with 48 extensions, 37 folders and a paper of 100 points that needs no
+extension. All three courses stand under "Lernkarte erkunden", and CI stops a change by which one loses M8 (`courseFloors`).
+The basic course of Physics is the first course of Physics with M8 and M9 (27 December 2026): 57 blocks, four folders and a
+paper of four tasks with 30 points each, of which the learner works three. The comparison with the KMK standards of 2020
+brought seven goals on research, argument and judgement in two blocks of E2. As in Chemistry each task of a paper is an exam
+goal of its own, and it may require only goals that belong to its course. A Physics closing task names under
+`taskPreparationIds` what it needs from earlier blocks, and a replaced edition stays with its block under `withdrawnPracticeIds`.
+**Dissolved folders (27 December 2026).** Three folders of the Mathematics extensions held parts that need nothing from
+each other: "Flächen und Mittelwerte", "Messprofile und Näherungen" and "Räumliche Körper und ihre Projektionen". They
+are dissolved, and what they held stays in the course. How a stored plan reads such a folder stands under "Dissolving a
+folder" in "Folders above blocks".
 
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
@@ -171,6 +183,22 @@ criteria stand in the
   map, with Shift it changes the size. A phone shows one column from top to
   bottom, a wide screen reads from left to right and wraps long boards. A new
   control replaces an old one, because the surface must get simpler.
+- **The whole path to a goal** (issue #693). Every learning goal shows
+  everything it builds on: over the map through the button "Ganzer Weg
+  hierher", and for everyone under its own address without an account, in
+  German `/weg/<name>-<first eight characters of the goal ID>`, in English
+  `/path/…`. The name may change, the eight characters find the goal. The
+  longest path stands first, each step names how many further goals lead to
+  it, and the rest opens on request. The path is read from `requires` in the
+  course without a Land and never repeats a claim why a goal is needed.
+  Without signing in it reads and writes nothing about a learner; a learner
+  sees the own progress on it. The server computes the path
+  (`GoalPathService`, `/api/ui/goal-paths/{goal}`), so a link loads one path
+  and no catalog. The links named on the start page and in the map stand in
+  `goalPathExamples` (`app/src/utils/publicLearningMap.ts`); their preview
+  images come from `npm --prefix app run render:goal-path-previews`. A course
+  still in progress says so on its paths. The path view replaced the
+  technical requirement view of the Explorer; do not rebuild that view.
 - **Länder.** A Land selects from the canonical course. Reviews of unchanged
   blocks remain valid. Its completeness and order are checked.
 
@@ -1919,7 +1947,7 @@ The principle, as the Product Owner restated it on 24 November 2026: learning
 follows the flashcard principle; the check is independent of it; a card is
 ticked off for good when its check is passed. Practice therefore only decides
 when a card is due again and never ticks a card off, and the learner can ask
-for the check without prior practice.
+for the check without prior practice, from the day after the lesson.
 
 - **Release.** A card enters the box only when its understanding goal is
   passed. With several understanding goals, all that lie in the learner's
@@ -1930,6 +1958,13 @@ for the check without prior practice.
   practised.
 - **Unit check.** Verified Recall runs over the released, not yet verified
   cards of the unit. Every card gets its own result.
+- **Distance.** A card is checked at the earliest on the calendar day
+  (Europe/Berlin) after its understanding goals were passed. The Product Owner
+  decided this on **27 December 2026** after he had been offered the check of
+  a unit right after its lesson. Such a check shows only what is still in
+  short-term memory, and a passed card never comes back. The rule holds per
+  card, also on the learner's explicit request. Practice stays possible at
+  once, and learning is never held up.
 - **Removal.** A card passed in Verified Recall leaves the box for good and
   never becomes due again. The coach proposes the check only once the cards
   were known on at least two days.
@@ -3352,6 +3387,12 @@ was submitted, deployed or published.
   Formulas in Claude's voice mode can stay unrendered until voice mode is
   switched off and on again; the display is Claude's, he reported it to
   Anthropic from the app, and the FAQ says what helps.
+  Goal images can stay invisible in Claude's voice mode as well, although the
+  server delivered them (his observation of 27 December 2026: the coach said
+  the image was in the chat). The server cannot know what the host shows, so
+  the result of `render_skillpilot_goal_visualization` tells the coach not to
+  claim that the image is visible, and in voice mode to say once what helps:
+  voice mode off for a moment, then reload the same chat.
 - **Both submissions are made (8 December 2026).** The Product Owner
   submitted the connector and the plugin bundle in Anthropic's developer
   portal with his own account, each step shown in the working session. Both
@@ -6284,15 +6325,34 @@ Interpretation:
   the deck goal and the batch; the batch and grading capabilities carry the
   unit, so the answer and result calls need no new arguments, and the service
   still answers and grades an issued batch within its unit after a change of
-  context, an exam included. Each lane binds a batch to the revision it was
-  issued at, so after any state change the coach reloads. Results are written
-  per card. The deck goal's mastery stays derived and no other goal's mastery
+  context, an exam included. ChatGPT binds a batch to the revision it was
+  issued at, so after any state change the coach reloads. In Claude a batch
+  lasts as long as the learning session and survives a change that does not
+  concern its cards (27 December 2026: its capabilities had ended after five
+  minutes, so a learner who needed longer for ten cards was told that the
+  learner state had changed). It ends when its results are saved, when the
+  checked deck goal is no longer active, or when an exam or a deck goal becomes
+  active during a unit check. The write of the results keeps its own revision
+  check. Results are written per card. The deck goal's mastery stays derived and no other goal's mastery
   is written. The learner's active goal does not change, and the result
   returns to it. The coach proposes the check only when `proposeCheck` is true
   (every released, not yet verified card of the context has at least two
   successful practice reviews); the learner's explicit request is not blocked
   by that rule. With an active deck goal, Verified Recall covers all released,
   not yet verified cards of the deck.
+* Distance between lesson and check (Product Owner, 27 December 2026). A
+  released card is not eligible for Verified Recall while the result of one of
+  its counted understanding goals dates from the current calendar day in
+  Europe/Berlin (`SrsCardRelease.waitsForNextDay`, read from the stored time of
+  the goal result). This holds for every entrance: unit check, active deck
+  goal, single card, explicit request. A credited goal has no result of its own
+  and makes no card wait. A batch issued before midnight is judged by its issue
+  instant. Practice is not affected. A deck goal whose open cards all wait is
+  not on offer and does not stay active, `cardStep.instruction` tells the coach
+  that the check opens tomorrow, and the Cockpit reads the waiting cards from
+  `learnedTodayCardIds`. When such cards are all that is left to start in the
+  focus, the backend requires `setScope` with the broader-focus choices, so the
+  learner goes on the same day; the focus itself stays incomplete.
 * Verified Recall status `waiting` also means that every released card of the
   scope is verified while other cards are still locked or outside the unit.
   The Claude, Gemini and OpenAI texts distinguish this from the same-day block

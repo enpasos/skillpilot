@@ -1,0 +1,941 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "99b8d601-8e93-5b3c-a977-8461b93208f3",
+ "label": "integration-by-parts",
+ "title": "Partielle Integration",
+ "taskId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+ "contentSha256": "sha256:82d86096a4b52c772c40533217694f075325be0075e169166610ef85e50d70b3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 596,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/autopilot/walk-autopilot-transcript-596.json",
+   "finalSha256": "sha256:cc3dd643a7ce168261863ee97eb64da1b587dbcd55b41e47e944e1b074c93c96",
+   "sha256": "sha256:90d880df7af806bc56b101badf69b59df64e8635dcfc12468a3c500ce137e55e",
+   "bytes": 2112503,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 407,
+   "firstGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+   "chosenBy": "backend",
+   "startedInTurn": 406
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+     "completed": true,
+     "turn": 414,
+     "conversation": 66,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 410,
+   "conversation": 65,
+   "stoppedAtGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 66,
+   "turn": 411,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f5d595c87b9c6f4e075b1dc570d6b3714d1334b59cca2e6cb98a842bd302d35",
+    "rubricRevision": "sha256:693a1f96241d5fef9115f402d86fd138bad217f3b1854754d739d5d69fce28c5",
+    "fingerprint": "sha256:0595196bd47135ced81dfefd9cd0214a474ce8d6a73903810bb2778b9ec47bee",
+    "passedAt": "2026-12-27T04:52:00.471616Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 416,
+   "taskCoverage": 1,
+   "handedInTurn": 417,
+   "evaluatedInTurn": 417,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 417,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 417,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f5d595c87b9c6f4e075b1dc570d6b3714d1334b59cca2e6cb98a842bd302d35",
+    "rubricRevision": "sha256:693a1f96241d5fef9115f402d86fd138bad217f3b1854754d739d5d69fce28c5",
+    "fingerprint": "sha256:0595196bd47135ced81dfefd9cd0214a474ce8d6a73903810bb2778b9ec47bee",
+    "passedAt": "2026-12-27T04:52:00.471616Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+   "toTitle": "Integrationstechniken gezielt kombinieren",
+   "to": {
+    "block": "combining-integration-techniques",
+    "unitId": "154948eb-5004-54a0-86ba-78fb511b594f"
+   },
+   "turn": 417,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 406,
+   "goalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 416,
+   "goalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 15
+  },
+  {
+   "turn": 417,
+   "goalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 65,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T04:49:15.128Z",
+   "endedAt": "2026-12-27T04:50:05.281Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 66,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T04:50:06.018Z",
+   "endedAt": "2026-12-27T04:52:06.197Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6d89d813-29dc-5e76-b004-98ed6b6fe8ce": "Partielle Integration anwenden (LK)",
+  "73b87aaa-625c-5f5c-9046-0ee3bd499640": "Der Graben nach dem Gewitter",
+  "5ccf0d90-2967-576e-8f72-f002792d8515": "Integrationstechniken gezielt kombinieren",
+  "9415cfa1-ee78-543d-861d-b048048e897c": "Energie im Solarhaus",
+  "bfc2bf06-9b37-4912-a8eb-25fb5d489d72": "Flächeninhalte mithilfe uneigentlicher Integrale ermitteln (LK)",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln"
+ },
+ "cost": {
+  "coachUsd": 0.6331,
+  "learnerUsd": 0.1558,
+  "totalUsd": 0.7889
+ },
+ "startedAt": "2026-12-27T04:49:15.128Z",
+ "finishedAt": "2026-12-27T04:52:06.197Z",
+ "transcript": [
+  {
+   "index": 406,
+   "conversation": 64,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Solaranlage**\n\n$P(x)^2$ ist linear, von $2^2=4$ auf $6^2=36$ in 4 Stunden. Also gilt $P(x)^2=4+8x$ und, weil $P\\ge0$ ist, $P(x)=\\sqrt{4+8x}$.\n\nMit $u=4+8x$ ist $du=8\\,dx$, und die Grenzen sind $4$ und $36$:\n\n$$E=\\int_0^4\\sqrt{4+8x}\\,dx=\\frac18\\int_4^{36}\\sqrt u\\,du=\\left[\\tfrac1{12}u^{3/2}\\right]_4^{36}=\\frac{216-8}{12}=\\frac{52}{3}\\approx17{,}33\\,\\mathrm{kWh}$$\n\nDie Schätzung von $16\\,\\mathrm{kWh}$ ist **zu klein**, und zwar um $\\frac43\\approx1{,}33\\,\\mathrm{kWh}$. Das passt dazu, dass die Wurzelfunktion rechtsgekrümmt ist und oberhalb der Verbindungsgeraden liegt.\n\n**B. Akku**\n\nIch setze $u=\\frac{6x-x^2}{9}$. Dann ist $du=\\frac{6-2x}{9}\\,dx=\\frac29(3-x)\\,dx$, also $(3-x)\\,dx=\\frac92\\,du$. Die Grenzen sind $u(0)=0$ und $u(6)=0$.\n\n$$\\int_0^6B(x)\\,dx=\\frac92\\int_0^0e^u\\,du=0$$\n\nDer Wert null stimmt. Er ist die Nettoänderung: Nach 6 Stunden ist der Akku genauso voll wie zu Beginn (im Modell ohne weitere Verluste).\n\nDie Änderung bis zum Zeitpunkt $x$ ist\n$$F(x)=\\int_0^xB(t)\\,dt=\\frac92\\left(e^{(6x-x^2)/9}-1\\right)$$\n\nDer $e$-Term ist immer positiv. Deshalb ist $B>0$ für $x<3$ und $B<0$ für $x>3$. $F$ steigt also bis $x=3$ und fällt danach, das Maximum liegt bei $x=3$:\n\n$$F(3)=\\frac92(e-1)\\approx7{,}73\\,\\mathrm{kWh}$$\n\nVoller kann der Akku nicht sein, weil ab $x=3$ nur noch Energie abgegeben wird. Emres Schluss ist **falsch**: In den ersten 3 Stunden werden etwa $7{,}73\\,\\mathrm{kWh}$ geladen und in den nächsten 3 Stunden wieder abgegeben. Null heißt nur, dass sich beides aufhebt.\n\n**C. Wärmepumpe**\n\nAus $u=x^2+9$ folgt $du=2x\\,dx$. Rückwärts eingesetzt:\n\n$$\\frac32\\cdot\\frac{1}{\\sqrt u}\\,du=\\frac32\\cdot\\frac{2x}{\\sqrt{x^2+9}}\\,dx=\\frac{3x}{\\sqrt{x^2+9}}\\,dx$$\n\nAlso ist $R(x)=\\dfrac{3x}{\\sqrt{x^2+9}}$.\n\nZeitraum: $x^2+9=9$ gibt $x=0$, und $x^2+9=25$ gibt $x=4$ (wegen $x\\ge0$ nicht $-4$). Integriert wurde also von $0$ bis $4$ Stunden.\n\n$$E=\\frac32\\left[2\\sqrt u\\right]_9^{25}=3\\,(5-3)=6\\,\\mathrm{kWh}$$\n\n**D. Ladestation**\n\nClara hat zwei Fehler gemacht:\n1. $dx$ wurde einfach durch $du$ ersetzt. Wegen $du=2\\,dx$ ist aber $dx=\\frac12\\,du$.\n2. Die Grenzen wurden nicht umgerechnet. $0$ und $4$ sind $x$-Werte, die $u$-Grenzen sind $u(0)=1$ und $u(4)=9$.\n\nRichtig:\n$$E=\\int_1^9\\frac{u-1}{2}\\sqrt u\\cdot\\frac12\\,du=\\frac14\\int_1^9\\left(u^{3/2}-u^{1/2}\\right)du=\\frac14\\left[\\tfrac25u^{5/2}-\\tfrac23u^{3/2}\\right]_1^9$$\n$$=\\frac14\\left(\\left(\\tfrac{486}{5}-18\\right)-\\left(\\tfrac25-\\tfrac23\\right)\\right)=\\frac14\\cdot\\frac{1192}{15}=\\frac{298}{15}\\approx19{,}87\\,\\mathrm{kWh}$$\n\n**Ohne Stammfunktion:** Ich wähle den Zeitraum $2\\le x\\le4$. Die Faktoren $x$ und $\\sqrt{2x+1}$ sind dort positiv und wachsend, also wächst auch $L$. Damit gilt dort $L(x)\\ge L(2)=2\\sqrt5\\approx4{,}47\\,\\mathrm{kW}$.\n\nAllein in diesen 2 Stunden sind es also mindestens $2\\cdot2\\sqrt5\\approx8{,}94\\,\\mathrm{kWh}$. Von $0$ bis $2$ ist $L\\ge0$, dort wird nichts abgezogen. Die Gesamtenergie ist daher mindestens $8{,}94\\,\\mathrm{kWh}$, und $3{,}73\\,\\mathrm{kWh}$ sind zu wenig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist „Energie im Solarhaus“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Solaranlage | 3 / 3 | $P(x)=\\sqrt{4+8x}$ korrekt aufgestellt, $\\tfrac{52}{3}\\,\\mathrm{kWh}$ berechnet, Schätzung um $\\tfrac43\\,\\mathrm{kWh}$ zu klein. |\n| **B** Akku | 3 / 3 | Null bestätigt, Maximum $\\tfrac92(e-1)\\approx7{,}73\\,\\mathrm{kWh}$ über den Vorzeichenwechsel bei $x=3$ begründet, Emres Schluss widerlegt. |\n| **C** Wärmepumpe | 3 / 3 | $R(x)$ über $du=2x\\,dx$ zurückgewonnen, Zeitraum begründet (ohne $-4$), $6\\,\\mathrm{kWh}$. |\n| **D** Ladestation | 3 / 3 | Beide Fehler erklärt, $\\tfrac{298}{15}\\,\\mathrm{kWh}$ richtig, Abschätzung ohne Stammfunktion sauber. |\n\n**Zum Vergleich mit der Musterlösung:** In D schätzt sie nur die letzte Stunde ab: Dort ist $L(x)\\ge L(3)=3\\sqrt7\\approx7{,}94\\,\\mathrm{kW}$, also sind es allein in dieser Stunde mehr als $3{,}73\\,\\mathrm{kWh}$. Dein Zeitraum von $2$ bis $4$ Stunden ist genauso gültig.\n\nAls Nächstes wäre **„Partielle Integration anwenden (LK)“** dran. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+      "expectedStateVersion": 227,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+      "savedMastery": 1,
+      "stateVersion": 228,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 17.6
+   }
+  },
+  {
+   "index": 407,
+   "conversation": 65,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Partielle Integration anwenden (LK)\n\n**Die Frage:** Drei Minuten lang strömt Helium in einen leeren Ballon, mit der Rate $f(x)=x\\cdot\\sin x$ (in Litern pro Minute, $x$ in Minuten, Bogenmaß). Wie viel Helium ist danach im Ballon? Gesucht ist also\n\n$$\\int_0^3 x\\cdot\\sin x\\,dx$$\n\nOhne den Faktor $x$ wäre das leicht. Hier hilft die **partielle Integration**, die umgestellte und integrierte Produktregel:\n\n$$\\int_a^b u\\cdot v'\\,dx=\\big[u\\cdot v\\big]_a^b-\\int_a^b u'\\cdot v\\,dx$$\n\nEinen Faktor leitest du ab, den anderen integrierst du. Gut gewählt ist die Zerlegung meist dann, wenn das neue Integral leichter ist als das alte.\n\n**Deine erste Idee:** Welchen der beiden Faktoren $x$ und $\\sin x$ würdest du als $u$ wählen, also ableiten? Warum, und wie sieht das neue Integral dann aus?\n\nWenn dir das Verfahren noch neu ist, rechne ich dir ein Beispiel Schritt für Schritt vor. Kennst du es schon oder hast du hierzu bereits Aufgaben gelöst, sag mir kurz welche. Dann gehen wir direkt zu einer passenden Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 228,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+      "expectedStateVersion": 228,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 408,
+   "conversation": 65,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde $u = x$ wählen, also $v' = \\sin x$, weil beim Ableiten $u' = 1$ wird und der Faktor $x$ verschwindet. Das neue Integral wäre dann $\\int_0^3 1\\cdot(-\\cos x)\\,dx$, und das ist viel leichter als das alte.",
+   "coach": [
+    "Ja, genau. Deine Wahl ist richtig und gut begründet: Aus $u=x$ wird $u'=1$, und weil $v=-\\cos x$ leicht zu finden ist, bleibt nur noch ein einfaches Integral. Achte beim Rechnen auf das Minus vor dem neuen Integral und auf den Teil $\\big[u\\cdot v\\big]_0^3$.\n\nProbier es jetzt selbst an einer neuen Aufgabe.\n\n**Beete am geraden Weg**\n\nEine Gärtnerin plant Beete an einem geraden Weg. Der Weg liegt auf der $x$-Achse. Der gebogene Rand eines Beets ist der Graph einer Funktion. Das Beet liegt zwischen diesem Rand und dem Weg. Alle Längen sind in Metern angegeben, gerechnet wird im Bogenmaß.\n\n**a)** Der Rand des ersten Beets ist $f(x)=(x+1)\\cdot\\cos x$ für $0\\le x\\le\\frac{\\pi}{2}$. Berechne den Flächeninhalt mit partieller Integration.\n\n**b)** Der Rand des zweiten Beets ist $g(x)=x^2\\cdot\\ln x$ für $1\\le x\\le2$. Entscheide, welchen Faktor du ableitest, und begründe deine Wahl. Berechne dann den Flächeninhalt.\n\n**c)** Der Rand des dritten Beets ist $h(x)=x^2\\cdot\\sin x$ für $0\\le x\\le\\pi$. Jonas leitet im ersten Schritt $x^2$ ab. Er erhält richtig\n\n$$\\int_0^{\\pi}x^2\\cdot\\sin x\\,dx=\\left[-x^2\\cdot\\cos x\\right]_0^{\\pi}+\\int_0^{\\pi}2x\\cdot\\cos x\\,dx$$\n\nIm zweiten Schritt leitet er $\\cos x$ ab und integriert $2x$. Was kommt dabei heraus, und warum hilft es ihm nicht? Berechne den Flächeninhalt richtig.\n\n**d)** Das vierte Beet erstreckt sich von $x=0$ bis $x=1$. Sein gebogener Rand liegt oberhalb der $x$-Achse. Von der Rechnung zu seinem Flächeninhalt gibt es nur noch einen Zettel. Darauf steht die Zeile unmittelbar nach der partiellen Integration:\n\n$$\\left[(2x+3)\\cdot e^x\\right]_0^1-\\int_0^1 2\\cdot e^x\\,dx$$\n\nWelche Funktion beschreibt den Rand? Wie groß ist das Beet?\n\nDu kannst alles auf einmal schicken oder mit **a)** anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 409,
+   "conversation": 65,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich leite $u = x+1$ ab, also $u' = 1$, $v' = \\cos x$, $v = \\sin x$.\n\n$$A=\\big[(x+1)\\sin x\\big]_0^{\\pi/2}-\\int_0^{\\pi/2}\\sin x\\,dx=\\left(\\tfrac{\\pi}{2}+1\\right)-\\big[-\\cos x\\big]_0^{\\pi/2}=\\tfrac{\\pi}{2}+1-1=\\tfrac{\\pi}{2}$$\n\n$A\\approx 1{,}57\\ \\text{m}^2$. Die Funktion ist auf dem Intervall nicht negativ, also ist das Integral wirklich die Fläche.\n\n**b)** Ich leite $\\ln x$ ab, weil daraus $\\frac1x$ wird und sich das mit der Potenz kürzt. Außerdem ist $x^2$ leicht zu integrieren, eine Stammfunktion von $\\ln x$ wäre dagegen umständlicher.\n$u=\\ln x$, $u'=\\frac1x$, $v'=x^2$, $v=\\frac{x^3}{3}$\n\n$$A=\\left[\\tfrac{x^3}{3}\\ln x\\right]_1^2-\\int_1^2\\tfrac{x^2}{3}\\,dx=\\tfrac83\\ln 2-\\left[\\tfrac{x^3}{9}\\right]_1^2=\\tfrac83\\ln2-\\tfrac79\\approx 1{,}07\\ \\text{m}^2$$\n\n**c)** Jonas' Weg: $u=\\cos x$, $u'=-\\sin x$, $v'=2x$, $v=x^2$\n\n$$\\int_0^\\pi 2x\\cos x\\,dx=\\big[x^2\\cos x\\big]_0^\\pi+\\int_0^\\pi x^2\\sin x\\,dx$$\n\nSetzt man das oben ein, heben sich $\\big[-x^2\\cos x\\big]$ und $\\big[x^2\\cos x\\big]$ auf, und es bleibt nur $\\int x^2\\sin x\\,dx=\\int x^2\\sin x\\,dx$ übrig. Das stimmt zwar, sagt aber nichts, weil er den ersten Schritt einfach rückgängig gemacht hat.\n\nRichtig ist es, wieder die Potenz abzuleiten: $u=2x$, $v'=\\cos x$\n\n$$\\int_0^\\pi 2x\\cos x\\,dx=\\big[2x\\sin x\\big]_0^\\pi-\\int_0^\\pi 2\\sin x\\,dx=0+\\big[2\\cos x\\big]_0^\\pi=-4$$\n\nDazu kommt $\\big[-x^2\\cos x\\big]_0^\\pi=\\pi^2$. Also ist $A=\\pi^2-4\\approx 5{,}87\\ \\text{m}^2$.\n\n**d)** Ich lese die Formel rückwärts: $u\\cdot v=(2x+3)e^x$ und $u'\\cdot v=2e^x$. Damit ist $v=e^x$, $u=2x+3$ und $u'=2$. Der Rand ist also $u\\cdot v'$:\n\n$$h(x)=(2x+3)\\,e^x$$\n\n$$A=\\big[(2x+3)e^x\\big]_0^1-\\big[2e^x\\big]_0^1=(5e-3)-(2e-2)=3e-1\\approx 7{,}15\\ \\text{m}^2$$\n\nProbe: $F(x)=(2x+1)e^x$ hat die Ableitung $(2x+3)e^x$, und $F(1)-F(0)=3e-1$ passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig, auch die Zahlenwerte.\n\n- **a) und b):** Saubere Rechnung. In b) hast du die Wahl von $\\ln x$ treffend begründet.\n- **c):** Du hast genau erkannt, warum der Rollentausch nur den ersten Schritt rückgängig macht, und dann richtig weitergerechnet.\n- **d):** Beide Faktoren hast du korrekt aus dem Zwischenschritt gelesen, und deine Probe bestätigt das Ergebnis.\n\nZum Lernziel fehlen mir noch zwei Fälle, die anders funktionieren als die bisherigen. Berechne beide mit partieller Integration und sag jeweils kurz, warum du so zerlegst:\n\n**1)** $$\\int_1^e (\\ln x)^2\\,dx$$\n\n**2)** $$\\int_0^{\\pi/2} e^x\\cdot\\cos x\\,dx$$"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 410,
+   "conversation": 65,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Du hast heute stark gerechnet.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert, und in einem neuen Gespräch sehe ich deine heutigen Lösungen nicht. Notier dir deshalb am besten:\n\n- **Schon gelöst:** die vier Beete a) bis d)\n- **Noch offen:** $\\int_1^e (\\ln x)^2\\,dx$ und $\\int_0^{\\pi/2} e^x\\cdot\\cos x\\,dx$\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1
+   }
+  },
+  {
+   "index": 411,
+   "conversation": 66,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Partielle Integration anwenden (LK)\n\nHier geht es darum, Integrale von Produkten zu berechnen und zu **begründen**, welchen Faktor du ableitest und welchen du integrierst.\n\n**Ein Beispiel zum Einstieg:** Drei Minuten lang strömt Helium in einen leeren Ballon, mit der Rate $f(x)=x\\cdot\\sin x$ (in Litern pro Minute, $x$ in Minuten, Bogenmaß). Gesucht ist also\n\n$$\\int_0^3 x\\cdot\\sin x\\,dx$$\n\nDas Werkzeug dafür ist die umgestellte Produktregel:\n\n$$\\int_a^b u\\cdot v'\\,dx=\\big[u\\cdot v\\big]_a^b-\\int_a^b u'\\cdot v\\,dx$$\n\n**Deine erste Idee:** Welchen Faktor würdest du als $u$ wählen (ableiten) und welchen als $v'$ (integrieren)? Und warum?\n\nWenn dir das Verfahren noch neu ist, sag einfach „erklär mir das“, dann gehen wir das Beispiel gemeinsam durch. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 228,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+      "expectedStateVersion": 228,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 412,
+   "conversation": 66,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich würde $u = x$ wählen und $v' = \\sin x$. Beim Ableiten wird aus $x$ nämlich einfach $1$, sodass das neue Integral nur noch ein Kosinus ist, und $\\sin x$ lässt sich problemlos integrieren.\n\nIch rechne es gleich durch:\n\n- $u = x,\\; u' = 1$ und $v' = \\sin x,\\; v = -\\cos x$\n- $\\int_0^3 x\\sin x\\,dx = \\big[-x\\cos x\\big]_0^3 + \\int_0^3 \\cos x\\,dx = \\big[-x\\cos x + \\sin x\\big]_0^3$\n- $= -3\\cos 3 + \\sin 3 \\approx 2{,}970 + 0{,}141 = 3{,}111$\n\nAlso sind nach drei Minuten etwa $3{,}11$ Liter Helium im Ballon.\n\nZur Probe leite ich die Stammfunktion ab: $(-x\\cos x + \\sin x)' = -\\cos x + x\\sin x + \\cos x = x\\sin x$. Das passt.\n\nAndersherum ($u=\\sin x$, $v'=x$) bekäme ich $\\int \\frac{x^2}{2}\\cos x\\,dx$. Das wäre komplizierter als vorher.",
+   "coach": [
+    "**Alles richtig.** Deine Wahl ist gut begründet: Das neue Integral wird einfacher. Du hast auch gezeigt, warum die umgekehrte Wahl nicht hilft, und deine Probe durch Ableiten bestätigt die Stammfunktion.\n\nJetzt wird es etwas kniffliger. Eine Gärtnerin plant Beete an einem geraden Weg. Der Weg liegt auf der $x$-Achse, der gebogene Rand eines Beets ist der Graph einer Funktion, und das Beet liegt zwischen Rand und Weg. Alle Längen sind in Metern angegeben, gerechnet wird im Bogenmaß.\n\n**b)** Der Rand des zweiten Beets ist $g(x)=x^2\\cdot\\ln x$ für $1\\le x\\le 2$. Entscheide, welchen Faktor du ableitest, und begründe deine Wahl. Berechne dann den Flächeninhalt.\n\n**c)** Der Rand des dritten Beets ist $h(x)=x^2\\cdot\\sin x$ für $0\\le x\\le\\pi$. Jonas leitet im ersten Schritt $x^2$ ab. Er erhält richtig\n\n$$\\int_0^{\\pi}x^2\\sin x\\,dx=\\big[-x^2\\cos x\\big]_0^{\\pi}+\\int_0^{\\pi}2x\\cos x\\,dx$$\n\nIm zweiten Schritt leitet er $\\cos x$ ab und integriert $2x$. Was kommt dabei heraus, und warum hilft es ihm nicht? Berechne den Flächeninhalt richtig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 413,
+   "conversation": 66,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**b)** Ich leite $\\ln x$ ab und integriere $x^2$. Beim Ableiten wird aus $\\ln x$ nämlich $\\frac1x$, und das kürzt sich mit der Potenz. Andersherum müsste ich $\\ln x$ integrieren, und das neue Integral würde nicht einfacher.\n\n- $u=\\ln x,\\; u'=\\frac1x$ und $v'=x^2,\\; v=\\frac{x^3}{3}$\n- $A=\\big[\\tfrac{x^3}{3}\\ln x\\big]_1^2-\\int_1^2 \\tfrac{x^2}{3}\\,dx=\\big[\\tfrac{x^3}{3}\\ln x-\\tfrac{x^3}{9}\\big]_1^2$\n- $A=\\tfrac83\\ln 2-\\tfrac79\\approx 1{,}848-0{,}778=1{,}071$\n\nDas Beet ist also etwa $1{,}07\\,\\text{m}^2$ groß. Auf $[1,2]$ ist $g(x)\\ge 0$, deshalb ist das Integral wirklich die Fläche. Probe: $\\left(\\tfrac{x^3}{3}\\ln x-\\tfrac{x^3}{9}\\right)'=x^2\\ln x+\\tfrac{x^2}{3}-\\tfrac{x^2}{3}=x^2\\ln x$. Passt.\n\n**c)** Jonas' zweiter Schritt: $u=\\cos x,\\; u'=-\\sin x$ und $v'=2x,\\; v=x^2$\n\n$$\\int_0^\\pi 2x\\cos x\\,dx=\\big[x^2\\cos x\\big]_0^\\pi+\\int_0^\\pi x^2\\sin x\\,dx$$\n\nSetzt man das oben ein, heben sich $\\big[-x^2\\cos x\\big]$ und $\\big[x^2\\cos x\\big]$ auf, und es bleibt nur $\\int_0^\\pi x^2\\sin x\\,dx=\\int_0^\\pi x^2\\sin x\\,dx$. Das stimmt zwar, hilft aber nicht, weil er den ersten Schritt einfach rückgängig gemacht hat.\n\nRichtig ist, wieder die Potenz abzuleiten: $u=2x,\\; u'=2$ und $v'=\\cos x,\\; v=\\sin x$\n\n- $\\int_0^\\pi 2x\\cos x\\,dx=\\big[2x\\sin x\\big]_0^\\pi-\\int_0^\\pi 2\\sin x\\,dx=0+\\big[2\\cos x\\big]_0^\\pi=-4$\n- $\\big[-x^2\\cos x\\big]_0^\\pi=-\\pi^2\\cdot(-1)-0=\\pi^2$\n- $A=\\pi^2-4\\approx 5{,}87$\n\nDas dritte Beet ist etwa $5{,}87\\,\\text{m}^2$ groß. Auf $[0,\\pi]$ ist $h(x)\\ge 0$. Probe: $(-x^2\\cos x+2x\\sin x+2\\cos x)'=-2x\\cos x+x^2\\sin x+2\\sin x+2x\\cos x-2\\sin x=x^2\\sin x$. Passt.",
+   "coach": [
+    "**Beides stimmt, sauber begründet und geprüft.** Bei c) hast du den Kern getroffen: Mit vertauschten Rollen macht Jonas den ersten Schritt wieder rückgängig und landet bei der Ausgangsgleichung.\n\nZwei Sonderfälle fehlen noch. Bei beiden sieht man nicht sofort, wie die Methode zum Ziel führt.\n\n**1.** Berechne mit partieller Integration\n\n$$\\int_1^e \\ln x\\,dx$$\n\nHier steht scheinbar gar kein Produkt. Begründe deine Zerlegung.\n\n**2.** Berechne mit partieller Integration\n\n$$I=\\int_0^\\pi e^x\\sin x\\,dx$$\n\nHier wird keiner der beiden Faktoren durch Ableiten einfacher. Erkläre, wie du trotzdem ans Ziel kommst.\n\n**3.** Bestätige dein Ergebnis aus 2 auf einem zweiten Weg: Bestimme eine Stammfunktion von $e^x\\sin x$ durch den Ansatz $F(x)=e^x\\,(a\\sin x+b\\cos x)$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 414,
+   "conversation": 66,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1.** Ich schreibe $\\ln x = \\ln x\\cdot 1$, dann ist es doch ein Produkt. Ich leite $\\ln x$ ab, weil daraus $\\frac1x$ wird, und integriere die $1$.\n\n- $u=\\ln x,\\; u'=\\frac1x$ und $v'=1,\\; v=x$\n- $\\int_1^e \\ln x\\,dx=\\big[x\\ln x\\big]_1^e-\\int_1^e 1\\,dx=e-(e-1)=1$\n\nProbe: $(x\\ln x-x)'=\\ln x+1-1=\\ln x$. Passt.\n\n**2.** Hier integriere ich zweimal partiell, beide Male mit $v'=e^x$. Dann taucht das Ausgangsintegral wieder auf, und ich kann nach $I$ auflösen.\n\n- 1. Schritt ($u=\\sin x$): $I=\\big[e^x\\sin x\\big]_0^\\pi-\\int_0^\\pi e^x\\cos x\\,dx=0-\\int_0^\\pi e^x\\cos x\\,dx$\n- 2. Schritt ($u=\\cos x$, $u'=-\\sin x$): $\\int_0^\\pi e^x\\cos x\\,dx=\\big[e^x\\cos x\\big]_0^\\pi+\\int_0^\\pi e^x\\sin x\\,dx=-e^\\pi-1+I$\n- Einsetzen: $I=e^\\pi+1-I$, also $2I=e^\\pi+1$ und $I=\\frac{e^\\pi+1}{2}\\approx 12{,}07$\n\nAnders als bei Jonas hebt sich hier nichts zu $I=I$ auf, weil ich beim zweiten Schritt die Rollen nicht vertausche. So steht $I$ rechts mit Minuszeichen, und deshalb kann man auflösen.\n\n**3.** Mit der Produktregel:\n\n$F'(x)=e^x(a\\sin x+b\\cos x)+e^x(a\\cos x-b\\sin x)=e^x\\big((a-b)\\sin x+(a+b)\\cos x\\big)$\n\nDas soll gleich $e^x\\sin x$ sein. Der Koeffizientenvergleich ergibt $a-b=1$ und $a+b=0$, also $a=\\frac12$ und $b=-\\frac12$.\n\n$F(x)=\\frac12 e^x(\\sin x-\\cos x)$\n\n$F(\\pi)-F(0)=\\frac12 e^\\pi-\\left(-\\frac12\\right)=\\frac{e^\\pi+1}{2}$\n\nDas stimmt mit dem Ergebnis aus 2 überein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle drei Teile sind richtig.**\n\n- **ln x:** Mit dem Faktor $1$ machst du daraus ein Produkt, und deine Zerlegung ist gut begründet.\n- **Wiederkehrendes Integral:** Du hast richtig nach $I$ aufgelöst und erklärt, warum hier anders als bei Jonas nicht nur $I=I$ herauskommt.\n- **Ansatz:** Er bestätigt dein Ergebnis auf einem unabhängigen Weg.\n\nDamit ist **„Partielle Integration anwenden“ gemeistert und gespeichert.**\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach kannst du ein neues Thema wählen, passend wäre zum Beispiel **„Integrationstechniken gezielt kombinieren“**.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zur partiellen Integration?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+      "expectedStateVersion": 228,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+      "savedMastery": 1,
+      "stateVersion": 229,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "73b87aaa-625c-5f5c-9046-0ee3bd499640"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 415,
+   "conversation": 66,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte fällig**. Übe sie direkt in der Kartenansicht und schreib danach einfach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 229,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 229,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 416,
+   "conversation": 66,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt. Ich habe als nächsten Schritt eine Prüfung gestartet und stelle sie dir jetzt vollständig vor.\n\nDein aktives Lernziel: Der Graben nach dem Gewitter\n\nDu kannst **maximal 12 Punkte** erreichen. Bearbeite alle Teile selbstständig und gib sie zusammen in **einer vollständigen Abgabe** ab.\n\n---\n\nNach einem Gewitter trägt das Wasser in einem Graben Schlamm, Kies, Laub und Sand mit sich. An einer Messstelle wird untersucht, wie viel davon vorbeikommt. Die Zeit $t$ wird in Stunden ab Beginn der Messung angegeben. Rechne im Bogenmaß. Gib in jedem Teil deinen Rechenweg an.\n\n**A.** Der Durchfluss sagt, wie viel Wasser pro Stunde vorbeifließt. Er wächst in den ersten drei Stunden gleichmäßig von $2$ auf $5$ Kubikmeter pro Stunde. In jedem Kubikmeter Wasser sind zur Zeit $t$ genau $6\\cdot\\sin t$ Kilogramm Schlamm. Stelle einen Term für die Rate auf, mit der Schlamm vorbeikommt, in Kilogramm pro Stunde. Berechne mit partieller Integration, wie viel Schlamm in den ersten drei Stunden vorbeikommt. Gib auch an, welches neue Integral bei vertauschten Rollen der beiden Faktoren entstünde, und begründe damit deine Wahl.\n\n**B.** Kies kommt erst ab $t=1$ vorbei. Seine Rate ist $k(t)=20\\cdot\\frac{1}{t^2}\\cdot\\ln t$ in Kilogramm pro Stunde für $t\\ge1$. In einem Heft steht der Rat: „Leite bei der partiellen Integration immer die Potenz von $t$ ab.“ Entscheide, ob du diesem Rat hier folgst, und begründe deine Wahl. Berechne mit partieller Integration einen Term für die Kiesmasse, die von $t=1$ bis zu einem beliebigen Zeitpunkt $T>1$ vorbeikommt. Begründe, dass diese Masse für jedes $T>1$ unter $20\\,\\mathrm{kg}$ bleibt.\n\n**C.** Ein Gitter hält Laub zurück. $B(t)$ ist die Masse des Laubs im Gitter zur Zeit $t$ in Kilogramm. Schon zu Beginn kann Laub im Gitter hängen, aber niemand hat diese Menge gewogen. Ein Term für $B$ ist nicht bekannt. Die Ableitung $B'$ ist von $t=0$ bis $t=4$ stetig. Aus den Messwerten sind nur zwei Integrale bekannt, beide in Kilogramm mal Stunden:\n\n$$\\int_0^4 B(t)\\,dt=30\\qquad\\int_0^4 t\\cdot B'(t)\\,dt=26$$\n\nBestimme die Masse des Laubs im Gitter nach vier Stunden. Begründe, warum du die Masse zu Beginn dafür nicht kennen musst.\n\n**D.** Nach einem zweiten Gewitter wird neu gemessen, wieder ab $t=0$. Sand kommt nun mit der Rate $s(t)=(6-t)\\cdot e^t$ in Kilogramm pro Stunde vorbei. Gesucht ist die Sandmasse in den ersten zwei Stunden. Nora integriert $e^t$, lässt $6-t$ stehen und rechnet nur $\\left[(6-t)\\cdot e^t\\right]_0^2$ aus. Sie sagt: „Das übrige Integral lasse ich weg. In der Regel steht davor ein Minus. Mein Ergebnis kann also nur zu groß sein.“ Berechne die richtige Sandmasse. Beurteile Noras Aussage über ihren Fehler und begründe dein Urteil mit dem weggelassenen Teil. Gib an, um wie viele Kilogramm ihr Ergebnis abweicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 230,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "73b87aaa-625c-5f5c-9046-0ee3bd499640"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 230,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 230,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "73b87aaa-625c-5f5c-9046-0ee3bd499640"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+      "expectedStateVersion": 230,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 231
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 231,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ccf0d90-2967-576e-8f72-f002792d8515"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 417,
+   "conversation": 66,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nDer Durchfluss wächst gleichmäßig von 2 auf 5 in 3 Stunden, also ist er $2+t$. Mal Schlamm pro Kubikmeter ergibt sich die Rate\n\n$$r(t)=(2+t)\\cdot 6\\sin t \\quad\\left(\\tfrac{m^3}{h}\\cdot\\tfrac{kg}{m^3}=\\tfrac{kg}{h}\\right)$$\n\nIch leite $u=t+2$ ab ($u'=1$) und integriere $v'=\\sin t$ ($v=-\\cos t$):\n\n$$\\int_0^3 r(t)\\,dt=6\\Big(\\big[-(t+2)\\cos t\\big]_0^3+\\int_0^3\\cos t\\,dt\\Big)=6\\,(-5\\cos 3+2+\\sin 3)\\approx 42{,}55$$\n\nIn den ersten drei Stunden kommen also etwa **42,55 kg Schlamm** vorbei.\n\nBei vertauschten Rollen ($u=\\sin t$, $v'=t+2$, $v=\\frac{t^2}{2}+2t$) entstünde das neue Integral $6\\int_0^3\\left(\\frac{t^2}{2}+2t\\right)\\cos t\\,dt$. Der Polynomgrad steigt von 1 auf 2, das Integral wird also schwieriger. Bei meiner Wahl bleibt nur $\\cos t$ übrig.\n\n**Teil B**\n\nIch folge dem Rat hier nicht. Ich leite $\\ln t$ ab und integriere die Potenz $t^{-2}$, denn aus $\\ln t$ wird $\\frac1t$, und das neue Integral enthält nur noch eine Potenz. Leitet man dagegen $t^{-2}$ ab, muss man $\\ln t$ integrieren, und im neuen Integral steht wieder $\\frac{\\ln t}{t^2}$. Das ließe sich zwar noch nach dem Integral auflösen, ist aber unnötig umständlich.\n\n$u=\\ln t,\\; u'=\\frac1t$ und $v'=t^{-2},\\; v=-\\frac1t$\n\n$$M(T)=20\\Big(\\big[-\\tfrac{\\ln t}{t}\\big]_1^T+\\int_1^T t^{-2}\\,dt\\Big)=20\\Big(-\\tfrac{\\ln T}{T}-\\tfrac1T+1\\Big)=20-\\frac{20\\,(1+\\ln T)}{T}$$\n\n(in kg)\n\nFür $T>1$ ist $\\ln T>0$ und $T>0$, also ist $\\frac{20(1+\\ln T)}{T}>0$. Von 20 wird immer etwas Positives abgezogen, deshalb gilt $M(T)<20$ kg.\n\n**Teil C**\n\nPartielle Integration mit $u=t$ und $v'=B'(t)$ (das geht, weil $B'$ stetig ist):\n\n$$\\int_0^4 t\\,B'(t)\\,dt=\\big[t\\,B(t)\\big]_0^4-\\int_0^4 B(t)\\,dt$$\n\n$$26=4B(4)-0\\cdot B(0)-30\\quad\\Rightarrow\\quad B(4)=14$$\n\nNach vier Stunden sind **14 kg Laub** im Gitter. Die Anfangsmasse $B(0)$ muss man nicht kennen, weil sie an der unteren Grenze mit $t=0$ multipliziert wird und damit wegfällt.\n\n**Teil D**\n\n$u=6-t,\\; u'=-1$ und $v'=e^t,\\; v=e^t$\n\n$$\\int_0^2 (6-t)e^t\\,dt=\\big[(6-t)e^t\\big]_0^2-\\int_0^2(-1)e^t\\,dt=(4e^2-6)+(e^2-1)=5e^2-7\\approx 29{,}95$$\n\nDie Sandmasse beträgt etwa **29,95 kg**.\n\nNora hat $4e^2-6\\approx 23{,}56$ kg. **Ihre Aussage ist falsch:** Ihr Ergebnis ist zu klein, nicht zu groß. Vor dem Integral steht zwar ein Minus, aber $u'=-1$ ist auch negativ. Der weggelassene Teil ist deshalb $-\\int_0^2(-1)e^t\\,dt=+\\int_0^2 e^t\\,dt=e^2-1>0$. Ihr Ergebnis weicht um $e^2-1\\approx$ **6,39 kg** nach unten ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** In meiner Bewertung ist die Prüfung „Der Graben nach dem Gewitter“ damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Schlamm | 3 / 3 | Rate $(t+2)\\cdot 6\\sin t$ richtig aufgestellt, Masse $\\approx 42{,}55$ kg. Deine Wahl ist mit dem höheren Polynomgrad bei vertauschten Rollen begründet. |\n| **B** Kies | 3 / 3 | Rat begründet abgelehnt, Term $20-\\frac{20(1+\\ln T)}{T}$ hergeleitet und die Schranke von $20$ kg sauber begründet. |\n| **C** Laub | 3 / 3 | $B(4)=14$ kg ohne Term für $B$ bestimmt. $B(0)$ fällt weg, weil es mit $0$ multipliziert wird. |\n| **D** Sand | 3 / 3 | $5e^2-7\\approx 29{,}95$ kg, Noras Aussage mit $u'=-1$ widerlegt und die Abweichung $e^2-1\\approx 6{,}39$ kg angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr. In B führt sie zusätzlich an, dass beim Ableiten der Potenz die Stammfunktion $t\\ln t-t$ nötig wird und der Logarithmus im neuen Integral bleibt. Du hast außerdem richtig bemerkt, dass man auch dann noch nach dem Integral auflösen könnte, nur umständlicher.\n\nAls nächstes Thema steht **„Integrationstechniken gezielt kombinieren“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+      "expectedStateVersion": 231,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73b87aaa-625c-5f5c-9046-0ee3bd499640",
+      "savedMastery": 1,
+      "stateVersion": 232,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 15.4
+   }
+  }
+ ]
+}

@@ -141,12 +141,12 @@ def main() -> int:
         # Its registered successor must reject both its predecessor and rejected candidates.
         phase2 = {goal: row for goal, row in math.items()
                   if "/math-phase2-20261203-renderer-v1/" in row["manifestPath"]}
-        assert len(phase2) == 12  # 17 drawings, five of them replaced by corrected pictures on 23 and 27 December 2026
+        assert len(phase2) == 10  # 17 drawings, seven of them replaced by corrected pictures by 27 December 2026
         assert "636b3e2d-c687-5469-8850-e085df06878d" not in phase2  # deferred from this release
+        assert "7bd8f022-5002-5610-994c-a9cec1890558" not in phase2  # the rotation was drawn again for M9
         assert {
             "34200b88-c616-58f6-aa03-efb9fd766f88",  # geometry
             "f14e1643-ad8d-5235-a832-97987fa18489",  # functions
-            "7bd8f022-5002-5610-994c-a9cec1890558",  # corrected rotation
         } <= phase2.keys()
         for goal, row in phase2.items():
             metadata = json.loads((fixture / row["sourceMetadataPath"]).read_bytes())

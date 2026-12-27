@@ -1,0 +1,914 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ad38bed1-9a1d-59f2-8c10-6ecb4b47d193",
+ "label": "complex-sequences-and-the-mandelbrot-set",
+ "title": "Komplexe Folgen und die Mandelbrot-Menge",
+ "taskId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+ "contentSha256": "sha256:730367c8f7bd9cf35264c19908385bea4081dc4bd402d91bb6134f4074aaa1ec",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 596,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/autopilot/walk-autopilot-transcript-596.json",
+   "finalSha256": "sha256:cc3dd643a7ce168261863ee97eb64da1b587dbcd55b41e47e944e1b074c93c96",
+   "sha256": "sha256:90d880df7af806bc56b101badf69b59df64e8635dcfc12468a3c500ce137e55e",
+   "bytes": 2112503,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 535,
+   "firstGoalId": "9b339361-7719-573d-a913-432246c502ee",
+   "chosenBy": "backend",
+   "startedInTurn": 534
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9b339361-7719-573d-a913-432246c502ee",
+     "completed": true,
+     "turn": 541,
+     "conversation": 90,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 537,
+   "conversation": 89,
+   "stoppedAtGoalId": "9b339361-7719-573d-a913-432246c502ee",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 90,
+   "turn": 538,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9b339361-7719-573d-a913-432246c502ee",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bacace52e7c158735636c6e6e7ffc6299928607eaa06fd83b6d442799432a5fc",
+    "rubricRevision": "sha256:4e7701dfb0da5254c3508363fcb56b8cd9685e8767ea8c7510950602223763ab",
+    "fingerprint": "sha256:0c42a904800f786ecb8e2601c5a3b3f5bdb8e776d75510adbf18432d81f8bbf3",
+    "passedAt": "2026-12-27T05:24:23.092041Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 543,
+   "taskCoverage": 1,
+   "handedInTurn": 544,
+   "evaluatedInTurn": 544,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 544,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 544,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bacace52e7c158735636c6e6e7ffc6299928607eaa06fd83b6d442799432a5fc",
+    "rubricRevision": "sha256:4e7701dfb0da5254c3508363fcb56b8cd9685e8767ea8c7510950602223763ab",
+    "fingerprint": "sha256:0c42a904800f786ecb8e2601c5a3b3f5bdb8e776d75510adbf18432d81f8bbf3",
+    "passedAt": "2026-12-27T05:24:23.092041Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1eb0b286-2dac-5164-8d39-cd36c5704bc4",
+   "toTitle": "Lernkarten - Komplexe Zahlen und Parameter",
+   "to": {
+    "deck": true
+   },
+   "turn": 544,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 534,
+   "goalId": "9b339361-7719-573d-a913-432246c502ee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 543,
+   "goalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 7
+  },
+  {
+   "turn": 544,
+   "goalId": "1eb0b286-2dac-5164-8d39-cd36c5704bc4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 89,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T05:21:28.709Z",
+   "endedAt": "2026-12-27T05:21:58.789Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 90,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T05:21:59.827Z",
+   "endedAt": "2026-12-27T05:24:29.615Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9b339361-7719-573d-a913-432246c502ee": "Mandelbrot-Folgen komplexer Zahlen softwaregestützt untersuchen (LK)",
+  "5db01049-30b5-559f-b8ad-5e908caa1570": "Das Mosaik in der Aula",
+  "1eb0b286-2dac-5164-8d39-cd36c5704bc4": "Lernkarten - Komplexe Zahlen und Parameter",
+  "4e682e72-f830-5fc2-9f63-c20f4dc2a90c": "Die Lasershow"
+ },
+ "cost": {
+  "coachUsd": 0.5832,
+  "learnerUsd": 0.1814,
+  "totalUsd": 0.7646
+ },
+ "startedAt": "2026-12-27T05:21:28.709Z",
+ "finishedAt": "2026-12-27T05:24:29.615Z",
+ "transcript": [
+  {
+   "index": 534,
+   "conversation": 88,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erster Effekt**\n\nDer Lichtpunkt ist $z=x+yi$. Dreimal der Pfeil ergibt $3z$. Die Drehung um $90^\\circ$ im Uhrzeigersinn ist die Multiplikation mit $-i$, zweimal gegangen also $-2iz$. Zusammen ist der Bildpunkt $3z-2iz=(3-2i)z$.\n\nDie Spalten der Matrix sind die Bilder von $1$ und $i$:\n\n- **1. Spalte (wo $1$ landet):** $3\\binom{1}{0}+2\\binom{0}{-1}=\\binom{3}{-2}$\n- **2. Spalte (wo $i$ landet):** $3\\binom{0}{1}+2\\binom{1}{0}=\\binom{2}{3}$\n\n$$M_A=\\begin{pmatrix}3&2\\\\-2&3\\end{pmatrix}$$\n\nDer Faktor ist $3-2i$.\n\nFür $-1+2i$ gilt $M_A\\binom{-1}{2}=\\binom{-3+4}{2+6}=\\binom{1}{8}$. Der Punkt landet bei $1+8i$, also 1 dm rechts und 8 dm oben.\nProbe: $(3-2i)(-1+2i)=-3+6i+2i+4=1+8i$ ✓\n\n**B. Zweiter Effekt**\n\nEs gilt $w(1+i)=2+6i$, also\n\n$$w=\\frac{2+6i}{1+i}=\\frac{(2+6i)(1-i)}{2}=\\frac{8+4i}{2}=4+2i$$\n\n$$M_B=\\begin{pmatrix}4&-2\\\\2&4\\end{pmatrix}$$\n\nProbe: $M_B\\binom{1}{1}=\\binom{2}{6}$ ✓\n\n**Warum eine Angabe genügt:** Gesucht ist nur eine Zahl $w$. Weil $1+i\\neq0$ ist, kann man durch $1+i$ teilen, und $w$ ist eindeutig bestimmt. Damit liegt auch die Matrix fest.\n\n**Andere Matrix:** $\\begin{pmatrix}2&0\\\\0&6\\end{pmatrix}$ bringt $\\binom{1}{1}$ ebenfalls nach $\\binom{2}{6}$. Sie ist keine komplexe Multiplikation, weil dafür beide Diagonaleinträge gleich sein müssten, aber $2\\neq6$ ist.\n\n**C. Jonas' Behauptung**\n\nDie Behauptung ist falsch.\n\nSeine Proben $1$, $5$ und $-3$ sind alle reelle Vielfache von $1$. Wegen der Linearität testen sie dreimal dasselbe, nämlich die erste Spalte $\\binom{2}{1}$. Sie zeigen, dass der Effekt **reelle** Zahlen mit $2+i$ multipliziert. Über die zweite Spalte, also das Bild von $i$, sagen sie nichts. Zwei Proben reichen nur, wenn die beiden Punkte keine Vielfachen voneinander sind, zum Beispiel $1$ und $i$.\n\nGegenbeispiel: Die Matrix liefert für $i$ den Punkt $\\binom{1}{2}$, also $1+2i$. Dagegen ist $(2+i)\\,i=-1+2i$.\n\nAlle Punkte mit gleichem Ergebnis:\n\n$$\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\binom{x}{y}=\\binom{2x+y}{x+2y},\\qquad(2+i)(x+yi)=(2x-y)+(x+2y)i$$\n\nDie zweiten Komponenten stimmen immer überein. Die ersten verlangen $2x+y=2x-y$, also $y=0$. Es sind genau die reellen Zahlen, also alle Punkte auf der waagerechten Achse.\n\n**D. Samiras Test**\n\nDie Drehung um $90^\\circ$ gegen den Uhrzeigersinn ist die Multiplikation mit $i$.\n\n**Richtung 1 (jede komplexe Multiplikation besteht):** Der Effekt sei die Multiplikation mit $w$. Erst drehen, dann Effekt ergibt $w(iz)$. Erst Effekt, dann drehen ergibt $i(wz)$. Weil man komplexe Faktoren vertauschen und beliebig klammern darf, ist $w(iz)=i(wz)$ für jedes $z$.\n\n**Richtung 2 (wer besteht, ist eine komplexe Multiplikation):** Sei $M=\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}$ eine Matrix, die den Test besteht. Er gilt dann für jeden Punkt, also auch für den Punkt $1$:\n\n- Erst drehen ($1\\to i$), dann $M$: $\\binom{c}{d}$\n- Erst $M$ ($\\binom{a}{b}$), dann drehen: $i(a+bi)=-b+ai$, also $\\binom{-b}{a}$\n\nDaraus folgt $c=-b$ und $d=a$. Damit ist für jeden Punkt\n\n$$M\\binom{x}{y}=\\binom{ax-by}{bx+ay},$$\n\nund das entspricht $(a+bi)(x+yi)=(ax-by)+(bx+ay)i$. Also multipliziert $M$ jeden Lichtpunkt mit derselben Zahl $a+bi$.\n\n**Spiegelung an der waagerechten Achse** (Punkt $1$):\n\n- Erst drehen: $1\\to i$, dann spiegeln: $-i$\n- Erst spiegeln: $1\\to1$, dann drehen: $i$\n\nWegen $-i\\neq i$ besteht die Spiegelung den Test nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Die Lasershow“ ist damit aus meiner Sicht gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Matrix $\\begin{pmatrix}3&2\\\\-2&3\\end{pmatrix}$ hergeleitet, beide Spalten als Bilder von $1$ und $i$ erklärt, Faktor $3-2i$ und Bildpunkt $1+8i$ richtig. |\n| **B** | 3 / 3 | Faktor $4+2i$ und Matrix richtig. Die Eindeutigkeit folgt sauber aus der Division durch $1+i\\neq0$. Dein Gegenbeispiel passt und ist begründet. |\n| **C** | 3 / 3 | Behauptung widerlegt: Alle drei Proben prüfen nur die erste Spalte. Gegenbeispiel bei $i$, und Übereinstimmung genau für $y=0$. |\n| **D** | 3 / 3 | Beide Richtungen allgemein bewiesen und die Spiegelung am Punkt $1$ widerlegt. |\n\n**Vergleich mit der Musterlösung:**\n- In **B** rechnet sie mit den Gleichungen $a-b=2$ und $a+b=6$. Du hast stattdessen direkt durch $1+i$ geteilt, was kürzer und genauso gültig ist.\n- In **D** nutzt sie wie du den Punkt $1$, um aus dem Test den Zusammenhang der Spalten zu gewinnen. Ein einziger Testpunkt genügt für diese Richtung.\n\nAls Nächstes käme **„Mandelbrot-Folgen komplexer Zahlen softwaregestützt untersuchen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4e682e72-f830-5fc2-9f63-c20f4dc2a90c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e682e72-f830-5fc2-9f63-c20f4dc2a90c",
+      "expectedStateVersion": 298,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e682e72-f830-5fc2-9f63-c20f4dc2a90c",
+      "savedMastery": 1,
+      "stateVersion": 299,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 535,
+   "conversation": 89,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mandelbrot-Folgen komplexer Zahlen softwaregestützt untersuchen (LK)\n\nDie Leitfrage ist: **Für welche komplexen Zahlen c bleibt diese Folge beschränkt?**\n\nz₀ = 0, zₙ₊₁ = zₙ² + c\n\n„Beschränkt“ heißt, dass alle Beträge |zₙ| unter einer festen Schranke bleiben. Die Mandelbrot-Menge besteht genau aus den c, für die das so ist. Eine Software probiert das für viele Werte von c aus und macht daraus ein Bild. Uns interessiert auch, was dieses Bild wirklich beweist und was nicht.\n\nFür c = −1 erhältst du abwechselnd 0, −1, 0, −1, …, die Folge ist also beschränkt.\n\n**Dein Einstieg:** Nimm jetzt **c = −1 + i**.\n\n1. Berechne z₁, z₂ und z₃.\n2. Bestimme die Beträge. Was vermutest du: Bleibt die Folge beschränkt, und warum?\n\nEine erste Idee reicht, auch eine unsichere. Wenn dir das Quadrieren komplexer Zahlen oder der Betrag nicht mehr geläufig ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 299,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1eb0b286-2dac-5164-8d39-cd36c5704bc4"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b339361-7719-573d-a913-432246c502ee",
+      "expectedStateVersion": 299,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 536,
+   "conversation": 89,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe mit (a+bi)² = a² − b² + 2abi gerechnet:\n\n- z₁ = 0² + c = **−1 + i**\n- z₂ = (−1+i)² + c = −2i − 1 + i = **−1 − i**\n- z₃ = (−1−i)² + c = 2i − 1 + i = **−1 + 3i**\n\nBeträge: |z₁| = √2 ≈ 1,41, |z₂| = √2 ≈ 1,41, |z₃| = √10 ≈ 3,16\n\n**Vermutung:** Die Folge ist nicht beschränkt. Der Betrag springt bei z₃ über 2, und dann ist das Quadrat viel größer als das, was c (Betrag √2) wieder abziehen kann. Zur Kontrolle: z₄ = (−1+3i)² + c = −9 − 5i, also |z₄| = √106 ≈ 10,3. Ein Beweis ist das aber noch nicht, und ich weiß nicht sicher, ob 2 wirklich die richtige Grenze ist.",
+   "coach": [
+    "**Alles richtig gerechnet, auch z₄.** Du trennst auch sauber zwischen Vermutung und Beweis. Und 2 ist tatsächlich die richtige Grenze.\n\n**Warum die 2 reicht**\n\nHier ist |c| = √2 ≤ 2. Nimm an, ein Glied hat den Betrag |zₙ| = 2 + d mit d > 0. Quadrieren quadriert den Betrag, und das Addieren von c kann höchstens |c| ≤ 2 wieder abziehen:\n\n|zₙ₊₁| ≥ (2 + d)² − 2 = 2 + 4d + d² > 2 + 4d\n\nDer Überschuss über 2 wird also bei jedem Schritt mehr als viermal so groß und wächst über jede Schranke. Mit |z₃| ≈ 3,16 ist damit **bewiesen**, dass −1 + i nicht zur Mandelbrot-Menge gehört. Dein Gedanke war genau der Kern davon. (Für |c| > 2 entweicht die Folge ohnehin immer.)\n\n**Jetzt mit Software**\n\nEin Programm prüft für jeden Bildpunkt ein c, aber nur bis zu einer Schrittgrenze N. Ist einer der Beträge |z₁| bis |z_N| größer als 2, wird der Punkt **weiß**, sonst **schwarz**.\n\nUntersuche **c = −0,5 + 0,7i** mit einer Tabellenkalkulation. Lege Spalten für n, x, y und |z| an, mit zₙ = x + yi, und starte bei n = 0 mit x = 0 und y = 0.\n\n1. Welche Formeln gibst du in der nächsten Zeile für x, y und |z| ein?\n2. Bei welchem Schritt ist der Betrag zum ersten Mal größer als 2?\n3. Welche Farbe hat der Punkt bei N = 6 und welche bei N = 10?\n4. Was weißt du bei jeder der beiden Grenzen darüber, ob c zur Mandelbrot-Menge gehört?\n\nFalls du gerade keine Tabellenkalkulation zur Hand hast oder beim Einrichten hängst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 537,
+   "conversation": 89,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 538,
+   "conversation": 90,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Mandelbrot-Folgen komplexer Zahlen softwaregestützt untersuchen (LK)**\n\nDu startest bei 0 und wiederholst immer denselben Schritt: quadrieren, dann eine feste komplexe Zahl $c$ addieren.\n\n$$z_0=0,\\qquad z_{n+1}=z_n^2+c$$\n\nDie Frage ist, ob die Beträge $|z_n|$ dabei **beschränkt** bleiben, also nie über eine feste Schranke wachsen. Alle $c$, für die das so ist, bilden die **Mandelbrot-Menge**.\n\nEin Beispiel: Für $c=-1$ erhältst du abwechselnd $0, -1, 0, -1, \\dots$ Die Folge bleibt beschränkt, also gehört $-1$ dazu.\n\nDu untersuchst hier, wie eine Software daraus ein Bild macht und was sie nach endlich vielen Schritten **nicht** entscheiden kann.\n\n**Zum Einstieg:** Was passiert bei $c=-1+i$? Berechne $z_1$, $z_2$ und $z_3$ samt Beträgen und äußere eine Vermutung, ob die Folge beschränkt bleibt.\n\nZur Erinnerung: $(x+yi)^2=(x^2-y^2)+2xy\\,i$ und $|x+yi|=\\sqrt{x^2+y^2}$.\n\nWenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 299,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1eb0b286-2dac-5164-8d39-cd36c5704bc4"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b339361-7719-573d-a913-432246c502ee",
+      "expectedStateVersion": 299,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 539,
+   "conversation": 90,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Rechnung:\n\n- $z_1 = 0^2 + c = -1+i$, also $|z_1| = \\sqrt2 \\approx 1{,}41$\n- $z_2 = (-1+i)^2 + c = -2i + (-1+i) = -1-i$, also $|z_2| = \\sqrt2 \\approx 1{,}41$\n- $z_3 = (-1-i)^2 + c = 2i + (-1+i) = -1+3i$, also $|z_3| = \\sqrt{10} \\approx 3{,}16$\n\nIch vermute, dass die Folge **nicht** beschränkt ist und $-1+i$ nicht zur Mandelbrot-Menge gehört. Nach $z_2$ sah es noch harmlos aus, aber $|z_3|$ ist schon größer als 2, und zur Kontrolle ist $z_4 = -9-5i$ mit $|z_4| = \\sqrt{106} \\approx 10{,}3$.\n\nIch meine, mal gehört zu haben, dass die Folge ab $|z_n|>2$ immer wegläuft. Warum das so ist, weiß ich aber nicht.",
+   "coach": [
+    "**Alles richtig.** Alle vier Glieder und Beträge stimmen, und $-1+i$ gehört nicht zur Mandelbrot-Menge. Was du über die 2 gehört hast, stimmt auch.\n\n**Warum läuft die Folge ab $|z_n|>2$ weg?**\n\nQuadrieren quadriert den Betrag, und das Addieren von $c$ kann davon höchstens $|c|$ wieder wegnehmen:\n\n$$|z_{n+1}|\\ge |z_n|^2-|c|$$\n\nNimm zuerst $|c|\\le 2$ und schreibe $|z_n|=2+d$ mit $d>0$:\n\n$$|z_{n+1}|\\ge (2+d)^2-2 = 2+4d+d^2 > 2+4d$$\n\nDer Vorsprung $d$ über der 2 wird also in jedem Schritt mehr als viermal so groß. Damit übersteigt die Folge jede Schranke.\n\nFür $|c|>2$ läuft die Folge ohnehin immer weg: Schon $z_1=c$ liegt außerhalb, und von da an wächst der Betrag jedes Mal um mindestens $|c|\\cdot(|c|-2)$.\n\nBei dir ist $|c|=\\sqrt2$, und $|z_3|\\approx 3{,}16$ reicht daher als Beweis. $z_4$ brauchtest du gar nicht.\n\n**Jetzt mit Software**\n\nEin Programm zeichnet das Bild so: Für ein $c$ berechnet es $z_1$ bis $z_N$, wobei $N$ die **Schrittgrenze** ist. Ist einer der Beträge größer als 2, wird der Punkt **weiß**, sonst **schwarz**.\n\nUntersuche $c=-0{,}5+0{,}7i$ mit einer Tabellenkalkulation, mit Spalten für $n$, Realteil $x$, Imaginärteil $y$ und $|z_n|$.\n\n1. Welche Formeln gibst du ein, um aus einer Zeile die nächste zu berechnen?\n2. Bei welchem Schritt ist der Betrag zum ersten Mal größer als 2?\n3. Welche Farbe hat der Punkt bei $N=6$, welche bei $N=10$?\n4. Was darfst du aus der Farbe bei $N=6$ über die Zugehörigkeit zur Mandelbrot-Menge schließen?\n\nFalls du gerade keine Tabellenkalkulation zur Hand hast, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 540,
+   "conversation": 90,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das in **Google Tabellen** gemacht.\n\n**1. Aufbau und Formeln**\n\nIn G1 steht $-0{,}5$ (Realteil von $c$), in G2 steht $0{,}7$ (Imaginärteil). Die Spalten sind A: $n$, B: $x$, C: $y$, D: $|z_n|$. Zeile 2 ist der Start mit $n=0$, $x=0$, $y=0$.\n\nIn Zeile 3 habe ich eingegeben und dann nach unten gezogen:\n\n- A3: `=A2+1`\n- B3: `=B2^2-C2^2+$G$1`\n- C3: `=2*B2*C2+$G$2`\n- D3: `=WURZEL(B3^2+C3^2)`\n\nDie Dollarzeichen sorgen dafür, dass $c$ beim Runterziehen fest bleibt.\n\n**2. Abgelesene Werte (gerundet)**\n\n| $n$ | $x$ | $y$ | $\\lvert z_n\\rvert$ |\n|---|---|---|---|\n| 1 | −0,500 | 0,700 | 0,860 |\n| 2 | −0,740 | 0,000 | 0,740 |\n| 3 | 0,048 | 0,700 | 0,702 |\n| 4 | −0,988 | 0,767 | 1,250 |\n| 5 | −0,112 | −0,814 | 0,822 |\n| 6 | −1,151 | 0,883 | 1,450 |\n| 7 | 0,045 | −1,331 | 1,332 |\n| 8 | −2,271 | 0,579 | 2,343 |\n\nZum ersten Mal größer als 2 ist der Betrag bei **$n=8$**.\n\nKontrolle für $z_2$ von Hand: $(-0{,}5+0{,}7i)^2 = -0{,}24-0{,}7i$, plus $c$ ergibt $-0{,}74$. Das passt.\n\n**3. Farben**\n\n- $N=6$: **schwarz**, weil bis dahin kein Betrag über 2 liegt.\n- $N=10$: **weiß**, weil $|z_8|>2$ ist.\n\n**4. Schlussfolgerung bei $N=6$**\n\nAus dem Schwarz darf ich nichts über die Zugehörigkeit schließen. Es heißt nur, dass die Folge in den ersten 6 Schritten noch nicht über 2 gekommen ist. Hier sieht man, dass sie später doch wegläuft, also gehört $c$ **nicht** zur Mandelbrot-Menge.\n\nWeiß ist dagegen ein sicherer Beweis. Schwarz heißt nur „bisher nicht widerlegt“, auch bei größerem $N$.",
+   "coach": [
+    "**Alles richtig**: die Formeln, die Werte, der erste Schritt $n=8$ und beide Farben. Auch die Schlussfolgerung stimmt: Weiß beweist, dass $c$ nicht zu $M$ gehört, Schwarz allein lässt es offen.\n\nEs fehlt noch der Schritt vom einzelnen Punkt zum **ganzen Bild**.\n\nDas Programm kann nicht unendlich viele Zahlen $c$ prüfen. Es zerlegt deshalb die Ebene in kleine Quadrate, rechnet für jedes nur den **Mittelpunkt** bis zur Schrittgrenze $N$ durch und färbt damit das ganze Quadrat.\n\nDein Freund sagt:\n\n> „Ich setze $N$ auf eine Million. Dann ist das Bild exakt: Die schwarze Fläche ist genau die Mandelbrot-Menge, und in weißen Quadraten liegt keine einzige Zahl aus $M$.“\n\n**Was stimmt daran nicht?** Erkläre dabei:\n\n1. Wie verändert sich das schwarze Bild, wenn du $N$ erhöhst, und was wird dadurch besser?\n2. Was kann trotz sehr großem $N$ noch falsch oder offen sein?\n3. Was müsstest du zusätzlich ändern, um $M$ genauer abzubilden, und warum reicht auch das nach endlich vielem Rechnen nicht für „exakt“?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b339361-7719-573d-a913-432246c502ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 541,
+   "conversation": 90,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Der Freund verwechselt „sehr genau gerechnet“ mit „exakt“. Er dreht nur an $N$, aber das Bild hat noch eine zweite Grenze: die Größe der Quadrate.\n\n**1. Größeres $N$**\n\nDie schwarze Fläche kann nur **kleiner** werden (oder gleich bleiben). Was einmal weiß ist, bleibt weiß, weil der Betrag schon über 2 war. Manche schwarzen Quadrate werden weiß, wenn ihr Mittelpunkt erst spät wegläuft, so wie bei $c=-0{,}5+0{,}7i$ erst bei $n=8$. Besser wird also die Entscheidung für die **Mittelpunkte**, vor allem nahe am Rand.\n\n**2. Was trotzdem falsch oder offen bleibt**\n\n- **Schwarzer Mittelpunkt:** Er kann auch erst nach mehr als einer Million Schritten weglaufen. Ich habe gelesen oder gehört, dass das knapp rechts von $0{,}25$ passiert, z. B. bei $c=0{,}25+10^{-12}$ erst nach einigen Millionen Schritten. Selbst nachgerechnet habe ich das nicht.\n- **Weißes Quadrat:** Weiß ist nur für den Mittelpunkt bewiesen. Beispiel: Ein Quadrat mit Seitenlänge $0{,}01$ und Mittelpunkt $0{,}254$ reicht von $0{,}249$ bis $0{,}259$ und enthält damit $c=0{,}25$.\n  - $0{,}25$ gehört zu $M$: Ist $0\\le z_n<0{,}5$, dann ist $z_{n+1}=z_n^2+0{,}25<0{,}5$. Die Folge bleibt also beschränkt.\n  - Der Mittelpunkt $0{,}254$ läuft dagegen weg: Es ist $z_{n+1}-z_n=(z_n-0{,}5)^2+0{,}004\\ge 0{,}004$, die Folge wächst also immer weiter und kommt über 2.\n  - Das Quadrat wird also weiß, obwohl eine Zahl aus $M$ darin liegt.\n- **Schwarzes Quadrat:** Umgekehrt können darin auch Zahlen liegen, die nicht zu $M$ gehören.\n- Außerdem rechnet der Computer mit gerundeten Zahlen, was bei sehr vielen Schritten das Ergebnis am Rand verfälschen kann.\n\n**3. Was man zusätzlich ändern muss**\n\nDie Quadrate müssen **kleiner** werden (höhere Auflösung), und $N$ sollte dabei mitwachsen. Exakt wird es trotzdem nicht: Jedes noch so kleine Quadrat enthält unendlich viele Zahlen, von denen ich nur eine prüfe. Und für diese eine heißt Schwarz nach endlich vielen Schritten immer noch nur „bisher nicht weggelaufen“. Am Rand, wo ich das Bild noch so stark vergrößern kann und immer neue Details auftauchen, bleiben deshalb Zweifelsfälle.",
+   "coach": [
+    "**Sehr gut, das Lernziel ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Mit Software untersucht:** Deine Tabelle war korrekt aufgebaut, mit festem $c$ über `$G$1` und `$G$2`, und du hast den ersten Schritt über 2 richtig gefunden.\n- **Offene Aussage:** Du trennst sauber zwischen „Weiß ist bewiesen“ und „Schwarz ist bisher nicht widerlegt“.\n- **Annäherung durch das Bild:** Du hast die beiden Grenzen, Schrittzahl und Quadratgröße, klar auseinandergehalten.\n- **Besonders stark:** Dein Gegenbeispiel mit dem weißen Quadrat um $0{,}254$, das trotzdem $0{,}25\\in M$ enthält, samt Beweis für beide Zahlen.\n\nAuch dein Hinweis zu $0{,}25+10^{-12}$ passt: Dort dauert es ungefähr 3 Millionen Schritte, bis die Folge wegläuft.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig, danach wählen wir dein nächstes Thema.\n\n**Wollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Mandelbrot-Menge?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b339361-7719-573d-a913-432246c502ee",
+      "expectedStateVersion": 299,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b339361-7719-573d-a913-432246c502ee",
+      "savedMastery": 1,
+      "stateVersion": 300,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5db01049-30b5-559f-b8ad-5e908caa1570"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 11
+   }
+  },
+  {
+   "index": 542,
+   "conversation": 90,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **2 Lernkarten** aus dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „fertig“, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1eb0b286-2dac-5164-8d39-cd36c5704bc4",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 300,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 300,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 543,
+   "conversation": 90,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die Karten sind erledigt, und ich habe dir als Nächstes die passende Prüfung zum Thema geöffnet.\n\n**Dein aktives Lernziel: Das Mosaik in der Aula**\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib alles **einmal zusammen** als Text ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\nIn der Aula entsteht ein Mosaik aus quadratischen Platten. Man denkt es sich in die Gaußsche Zahlenebene gelegt. Jede Platte steht für die Zahl $c$ in ihrem Mittelpunkt. Ein Programm berechnet dazu die Folge $z_0=0$, $z_{n+1}=z_n^2+c$. Bei der Grenze $N$ prüft es die Glieder $z_1$ bis $z_N$. Ist einer der Beträge größer als $2$, wird die Platte weiß. Sonst wird sie schwarz. Rundungsfehler des Programms darfst du vernachlässigen.\n\n**A.** Zwei Programme P und Q sollen diese Regel ausführen. Beide schreiben ihre Zahlen in nummerierte Zeilen. Von jeder Zeile zur nächsten rechnen beide richtig: Sie quadrieren und addieren $c$. Für die Platte mit $c=-0{,}75+0{,}1i$ melden sie die erste Zeile, in der der Betrag größer als $2$ ist. P meldet die Zeile $33$, Q meldet die Zeile $32$. Im Protokoll von Q steht in der Zeile $0$ die Zahl $c$.\n\nBerechne die Glieder der Folge selbst mit einer Tabellenkalkulation oder einem anderen Programm. Gib $|z_{32}|$ und $|z_{33}|$ auf zwei Nachkommastellen an. Entscheide, welches Programm den richtigen Schritt $n$ meldet. Erkläre, wie die falsche Meldung entsteht. Bei der Grenze $N$ prüft jedes der beiden Programme seine Zeilen $1$ bis $N$. Bei welchen Grenzen $N$ geben P und Q dieser Platte verschiedene Farben? Nenne dazu beide Farben.\n\n**B.** Im Protokoll einer anderen Platte sind nur zwei aufeinanderfolgende Glieder lesbar: Auf $-1-i$ folgt $i$. Bestimme die Zahl $c$ dieser Platte. Entscheide, ob $c$ zur Mandelbrot-Menge gehört. Begründe deine Entscheidung so, dass sie für alle Glieder der Folge gilt.\n\nIn einem zweiten Mosaik sind die Platten größer und liegen anders. Dort überdeckt eine weiße Platte den Punkt, der zu deiner Zahl $c$ gehört. Widerspricht das deiner Entscheidung? Begründe kurz.\n\nBeschreibe zum Schluss den Schritt von $-1-i$ nach $i$ geometrisch: Was macht das Quadrieren mit dem Betrag und dem Winkel, und was macht danach das Addieren von $c$?\n\n**C.** Beweise: Für jede komplexe Zahl $c$ mit $|c|\\le\\frac14$ ist die Folge beschränkt. Finde dafür eine gemeinsame obere Schranke für alle Beträge $|z_n|$. Jemand behauptet, die Folge sei sogar für jede Zahl $c$ mit $|c|\\le0{,}255$ beschränkt. Entscheide, ob das stimmt, und belege deine Antwort.\n\n**D.** Zwei Personen deuten die Farben im ersten Mosaik.\n\nJana sagt: „Bei einer weißen Platte kann der Mittelpunkt trotzdem zur Mandelbrot-Menge gehören. Nach einem Betrag über $2$ können die Beträge ja wieder klein werden und beschränkt bleiben.“\n\nBen sagt: „Zwischen der Grenze $150$ und der Grenze $200$ hat keine Platte mehr die Farbe gewechselt. Damit steht für jede schwarze Platte fest, dass ihr $c$ zur Mandelbrot-Menge gehört.“\n\nBeurteile beide Aussagen und begründe dein Urteil. Danach liegen drei Ausdrucke desselben Mosaiks auf dem Tisch. Sie entstanden mit den Grenzen $20$, $50$ und $200$, aber die Beschriftung fehlt. Ausdruck X hat $187$ schwarze Platten, Ausdruck Y hat $201$ und Ausdruck Z hat $183$. Ordne jedem Ausdruck seine Grenze zu und begründe die Zuordnung.\n\n---\n\nDu gibst alles als Text ab. Deine Tabelle bleibt bei dir, die verlangten Werte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 302,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5db01049-30b5-559f-b8ad-5e908caa1570"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 302,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 302,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5db01049-30b5-559f-b8ad-5e908caa1570"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+      "expectedStateVersion": 302,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 303
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 303,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1eb0b286-2dac-5164-8d39-cd36c5704bc4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 544,
+   "conversation": 90,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Programme P und Q**\n\nIch habe wieder Google Tabellen benutzt, mit dem Aufbau wie vorhin und $c=-0{,}75+0{,}1i$ (G1 = −0,75, G2 = 0,1), Start $z_0=0$, bis $n=33$ heruntergezogen.\n\n- $z_{32}\\approx 1{,}119+1{,}117i$, also $|z_{32}|\\approx 1{,}58$\n- $z_{33}\\approx -0{,}747+2{,}599i$, also $|z_{33}|\\approx 2{,}70$\n\nVorher liegt kein Betrag über 2. Der richtige erste Schritt ist also $n=33$, und **P meldet richtig**.\n\n**Fehler bei Q:** Q schreibt in Zeile 0 schon $c=z_1$ statt $z_0=0$. Damit steht in Zeile $k$ immer $z_{k+1}$. $z_{33}$ steht bei Q in Zeile 32, die Nummerierung ist also um eins verschoben.\n\n**Farben:**\n- P prüft $z_1$ bis $z_N$ und färbt weiß ab $N\\ge 33$.\n- Q prüft mit den Zeilen 1 bis $N$ in Wahrheit $z_2$ bis $z_{N+1}$ und färbt weiß ab $N\\ge 32$. Dass $z_1$ fehlt, macht hier nichts, weil $|z_1|<2$ ist.\n\nVerschiedene Farben gibt es also **nur bei $N=32$**: P färbt **schwarz**, Q färbt **weiß**.\n\n**B. Die andere Platte**\n\nAus $i=(-1-i)^2+c=2i+c$ folgt $c=-i$.\n\nFolge: $z_0=0$, $z_1=-i$, $z_2=(-i)^2-i=-1-i$, $z_3=(-1-i)^2-i=i$, $z_4=i^2-i=-1-i$.\n\n$z_4=z_2$, und jedes Glied hängt nur vom vorigen ab. Deshalb wechseln sich ab $n=2$ für immer $-1-i$ und $i$ ab. Alle Beträge sind also höchstens $\\sqrt2$. Damit gehört **$c=-i$ zur Mandelbrot-Menge**.\n\n**Weiße Platte im zweiten Mosaik:** Das ist kein Widerspruch. Weiß beweist nur etwas über den Mittelpunkt der Platte. $-i$ wird von ihr bloß überdeckt und muss nicht der Mittelpunkt sein. (Wäre $-i$ der Mittelpunkt, könnte die Platte nie weiß werden.)\n\n**Geometrie:** $-1-i$ hat den Betrag $\\sqrt2$ und den Winkel $225^\\circ$. Quadrieren quadriert den Betrag (2) und verdoppelt den Winkel ($450^\\circ$, also $90^\\circ$). Das ergibt $2i$. Das Addieren von $c=-i$ verschiebt den Punkt um 1 nach unten, also nach $i$.\n\n**C. Beweis für $|c|\\le\\frac14$**\n\nBehauptung: $|z_n|\\le\\frac12$ für alle $n$ (Induktion).\n- Anfang: $|z_0|=0\\le\\frac12$.\n- Schritt: Gilt $|z_n|\\le\\frac12$, dann ist nach der Dreiecksungleichung $|z_{n+1}|\\le|z_n|^2+|c|\\le\\frac14+\\frac14=\\frac12$.\n\nAlso ist $\\frac12$ eine gemeinsame obere Schranke, und die Folge ist beschränkt.\n\n**Behauptung mit $0{,}255$:** Sie ist **falsch**. Gegenbeispiel ist $c=0{,}255$. Alle $z_n$ sind dann reell, und es gilt\n$$z_{n+1}-z_n=z_n^2-z_n+0{,}255=(z_n-0{,}5)^2+0{,}005\\ge 0{,}005.$$\nDie Folge wächst in jedem Schritt um mindestens $0{,}005$ und übersteigt deshalb jede Schranke.\n\n**D. Jana und Ben**\n\n**Jana liegt falsch.** Nach einem Betrag über 2 werden die Beträge nie wieder klein.\n- Für $|c|\\le2$ und $|z_n|=2+d$ mit $d>0$ gilt $|z_{n+1}|\\ge(2+d)^2-2\\ge 2+4d$. Der Abstand zur 2 wird also mindestens vervierfacht und wächst unbegrenzt.\n- Für $|c|>2$ gilt, sobald $|z_n|\\ge|c|$ ist (ab $z_1=c$): $|z_{n+1}|\\ge|z_n|^2-|c|\\ge|z_n|\\cdot(|z_n|-1)\\ge|z_n|\\cdot(|c|-1)$. Der Faktor ist größer als 1, also wächst der Betrag ebenfalls unbegrenzt.\n\nWeiß heißt deshalb sicher: Der Mittelpunkt gehört nicht zu $M$.\n\n**Ben liegt auch falsch.** Dass sich zwischen 150 und 200 nichts ändert, sagt nichts darüber, was nach Schritt 200 passiert. Zum Beispiel läuft $c=0{,}2501$ weg, weil $z_{n+1}-z_n=(z_n-0{,}5)^2+0{,}0001\\ge0{,}0001$ ist. In der Tabelle liegt $z_{200}$ aber erst bei etwa $0{,}50$. Eine solche Platte wäre bei 150 und 200 schwarz, obwohl $c\\notin M$ ist.\n\n**Zuordnung der Ausdrucke:** Bei größerer Grenze bleiben weiße Platten weiß, und schwarze können nur weiß werden. Die Anzahl der schwarzen Platten kann mit $N$ also nicht steigen.\n- **Y** (201 schwarze Platten): $N=20$\n- **X** (187): $N=50$\n- **Z** (183): $N=200$\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Bestehensgrenze lag bei 10. Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Beide Beträge stimmen und P hat recht. Die Verschiebung bei Q ist richtig erklärt, und $N=32$ ist mit beiden Farben angegeben. |\n| **B** | 3 / 3 | $c=-i$ ist über die Wiederholung für alle Glieder begründet. Die weiße Platte und die Geometrie sind richtig gedeutet. |\n| **C** | 3 / 3 | Die Induktion mit der Schranke $\\frac12$ ist vollständig, und $c=0{,}255$ ist ein gültiges Gegenbeispiel. |\n| **D** | 3 / 3 | Beide Aussagen sind begründet widerlegt, für Jana auch im Fall $\\lvert c\\rvert>2$. Die Zuordnung Y = 20, X = 50, Z = 200 stimmt. |\n\n**Vergleich mit der Musterlösung**\n\n- **C:** Die Musterlösung belegt das Entweichen bei $0{,}255$ mit der Tabelle ($\\lvert z_{43}\\rvert\\approx 4{,}08$). Dein Argument, dass jeder Schritt um mindestens $0{,}005$ wächst, kommt ganz ohne Rechnerwerte aus.\n- **B:** Die Musterlösung nennt zusätzlich ein konkretes Beispiel für die weiße Platte: Mittelpunkt $0{,}2-i$, Seitenlänge $0{,}5$. Verlangt war das nicht, deine Begründung reicht.\n\nAls Nächstes stehen die **Lernkarten zu komplexen Zahlen und Parametern** an.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+      "expectedStateVersion": 303,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5db01049-30b5-559f-b8ad-5e908caa1570",
+      "savedMastery": 1,
+      "stateVersion": 304,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "1eb0b286-2dac-5164-8d39-cd36c5704bc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1eb0b286-2dac-5164-8d39-cd36c5704bc4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 33.1
+   }
+  }
+ ]
+}

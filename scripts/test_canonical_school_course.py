@@ -254,12 +254,27 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
         rows = [row for row in read(CONFIG / 'mathematics-course-tasks.json')['tasks']
                 if row.get('alsoRequires') and not row.get('replacedBy')]
         self.assertTrue(rows)
+        # Three extensions use a rule that some Länder teach after the goals themselves. The goals cannot require it there,
+        # so the task of the course without a Land does: substitution and bell curves the chain rule, improper integrals
+        # the integration by substitution.
+        chain_rule, substitution = 'b82ce573-cdd7-5cca-bc64-02bf6f5200fe', '0620c886-3b2a-5121-a484-1f50a7eb89d7'
+        rule = {substitution: {chain_rule}, '5bbe31a1-2343-5eb5-9515-a40f1b3733ed': {substitution},
+                'a74d41ba-8229-5e09-8c73-ed76fdc497ab': {chain_rule}}
         for row in rows:
             block = closes[row['goalId']]
             others = {b for folders in source.data['folders'].values() for folder in folders
-                      if folder['closingBlockId'] == block for b in blocks(folder)} - {block}
+                      if folder['closingBlockId'] == block for b in blocks(folder)} - {block} | rule.get(block, set())
             with self.subTest(source.blocks[block]['title']):
                 self.assertLessEqual({owner[goal] for goal in row['alsoRequires']}, others)
+
+    def test_a_dissolved_folder_names_sections_of_its_course(self):
+        """The backend reads a stored address of such a folder as these sections (CompositionViewService)."""
+        shown = {s: {n['id'] for view in views(s).values() for n in structures(view['rootNodes'])} for s in SUBJECTS}
+        for folder, held in read(DISSOLVED).items():
+            with self.subTest(folder=held['label']):
+                self.assertTrue(held['labelEn'])
+                self.assertFalse(any(folder in ids for ids in shown.values()))
+                self.assertEqual(sum(set(held['sections']) <= ids for ids in shown.values()), 1)
 
     def test_a_dissolved_folder_names_sections_of_its_course(self):
         """The backend reads a stored address of such a folder as these sections (CompositionViewService)."""

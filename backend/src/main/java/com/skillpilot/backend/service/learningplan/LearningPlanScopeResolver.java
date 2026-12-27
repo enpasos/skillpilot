@@ -78,7 +78,9 @@ public final class LearningPlanScopeResolver {
 
     /** In December 2026 seven decks moved from the stage into their own topics.
      * Each key lists precisely the decks newly inside that selection, including
-     * the intervening semesters. Never accept an arbitrary subset as a binding. */
+     * the intervening semesters. The key "*" lists decks that are new in the
+     * catalog and therefore in every selection that holds them. Never accept an
+     * arbitrary subset as a binding. */
     private static final class PreviousDeckPlacement {
         private static final Map<String, Set<String>> ADDED = read();
 
@@ -94,10 +96,12 @@ public final class LearningPlanScopeResolver {
 
         static boolean matches(List<String> roots, List<String> current, Set<String> bound,
                 Function<List<String>, List<String>> expandRoots) {
+            var former = new LinkedHashSet<>(current);
+            former.removeAll(ADDED.getOrDefault("*", Set.of()));
+            if (former.equals(bound)) return true;
             var moved = new LinkedHashSet<String>();
             for (String root : roots) moved.addAll(ADDED.getOrDefault(root, Set.of()));
             if (moved.isEmpty()) return false;
-            var former = new LinkedHashSet<>(current);
             if (!former.containsAll(moved) || !former.containsAll(bound)) return false;
             // Another selected root (the stage or an explicitly selected deck)
             // may already have contributed a moved deck to the original union.

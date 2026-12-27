@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -34,6 +35,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.params.provider.Arguments;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -85,6 +87,7 @@ abstract class ClaudeV1SectionWalkSupport {
     @Autowired LearnerService learnerService;
     @Autowired com.skillpilot.backend.service.CompositionViewService compositionViews;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     String learnerId;
     private String session;
 
@@ -108,7 +111,7 @@ abstract class ClaudeV1SectionWalkSupport {
     // The course without a Land ends three blocks of this section with a task of their own, in learning order.
     // The individual checks of the Länder are no part of it.
     static final List<String> NATIONAL_CLOSINGS = List.of("4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
-            "5601b8ca-4ca1-5ea2-884f-0db166b349d2", "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea");
+            "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea", "d36f1db5-cfbf-5c15-97f9-2dcfd797b88d");
     static final String MOTION_CLOSING = "eb19a416-1df6-5016-b7ef-1f0b99d42c46";
     static final String TANGENT_CARD = "physics_e1_secant_tangent";
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
@@ -302,10 +305,10 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(pending.lockedCardIds()).contains(card);
         var exercise = active.at("/activeGoalContext/practiceExercise");
         if (bavaria) {
-            assertThat(exercise.required("prompt").asText()).contains("Aufzug", "−5 m/s", "−2 m/s");
+            assertThat(exercise.required("prompt").asText()).contains("Aufzug", "$-5\\,\\mathrm{m/s}$", "$-2\\,\\mathrm{m/s}$");
             assertThat(exercise.required("evidenceCriteria").toString()).contains("Zwischenwerte", "Anfangswert");
         } else {
-            assertThat(exercise.required("prompt").asText()).contains("0,40 s", "Bremsweg", "3,90 m", "Reaktionszeit");
+            assertThat(exercise.required("prompt").asText()).contains("$0{,}40\\,\\mathrm s$", "Bremsweg", "$3{,}90\\,\\mathrm m$", "Reaktionszeit");
             assertThat(exercise.required("evidenceCriteria").toString()).contains("Anhaltewegs", "Messwerte", "Reserve");
         }
         complete(active);
@@ -616,6 +619,7 @@ abstract class ClaudeV1SectionWalkSupport {
         prior.removeAll(learnedInChat);
         prior.removeAll(learnerService.getMastery(learnerId).keySet());
         masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        letTheNextDayCome(jdbc, learnerId);
         return prior;
     }
 
@@ -981,8 +985,11 @@ abstract class ClaudeV1SectionWalkSupport {
         return context;
     }
 
+    /** Every goal of these walks is learned on a day of its own, so its cards can be checked right afterwards. */
     JsonNode complete(JsonNode context) throws Exception {
-        return write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
+        JsonNode saved = write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
+        letTheNextDayCome(jdbc, learnerId);
+        return saved;
     }
 
     JsonNode context() throws Exception {
