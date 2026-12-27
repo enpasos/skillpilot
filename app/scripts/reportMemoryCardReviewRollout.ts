@@ -21,7 +21,6 @@ interface CurriculumStatus {
 }
 
 interface StatusDocument {
-  generatedAt: string
   curricula: CurriculumStatus[]
 }
 
@@ -262,7 +261,7 @@ function renderReport(status: StatusDocument, statusPath: string): string {
   lines.push('# Memory-Card Review Rollout')
   lines.push('')
   pushGeneratedMarkdownNotice(lines, statusPath)
-  lines.push(`Generated from \`${statusPath}\`; status snapshot generated at ${status.generatedAt}.`)
+  lines.push(`Generated from \`${statusPath}\`.`)
   lines.push('')
   lines.push('This report is a reproducible triage view, not a semantic decision ledger. It helps decide which curricula need real CQR-302 work next.')
   lines.push('')

@@ -82,20 +82,23 @@ try {
   write(original, figureBytes)
   write(published, figureBytes)
   const inventory = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     snapshot: { asOf: 'fixed-date', sourceRevision: 'fixed-revision', policy: 'Intentional update only' },
     artifactClasses: {
       goalVisualizations: {
-        canonicalLandscapeFiles: 1, canonicalGoalCount: 2, count: 2,
-        fileExtensions: { jpg: 1, png: 1 },
-        providerCounts: { 'Nano Banana Pro': 1, 'Native SVG': 1 },
+        byLandscapeFile: { 'fixture.json': {
+          canonicalGoalCount: 2, count: 2,
+          fileExtensions: { jpg: 1, png: 1 },
+          providerCounts: { 'Nano Banana Pro': 1, 'Native SVG': 1 },
+          c2paDetected: 1, c2paNotDetectedUrls: [png],
+        } },
         c2paStructure: {
-          method: 'Shallow markers only', detected: 1, notDetectedUrls: [png],
+          method: 'Shallow markers only',
           cryptographicallyValidated: false, complianceConclusion: 'Not a verified credential',
         },
       },
       canonicalLearningContent: {
-        memoryDeckFiles: 1, cardRecords: 2, uniqueCardIds: 1,
+        cardRecordsByDeckFile: { 'fixture.json': 2 },
         humanReviewPolicy: 'No inventory-derived human approval',
       },
       narrativeIllustrations: { collections: [{
@@ -137,17 +140,15 @@ try {
   json(canonicalPath, { goals })
   const stale = check()
   assert.equal(stale.status, 1)
-  for (const label of ['fileExtensions', 'providerCounts', 'c2paStructure.detected', 'c2paStructure.notDetectedUrls']) {
-    assert.ok(stale.stderr.includes(`goalVisualizations.${label}:`), stale.stderr)
+  for (const field of ['fileExtensions', 'providerCounts', 'c2paDetected', 'c2paNotDetectedUrls']) {
+    assert.ok(stale.stderr.includes(`goalVisualizations.byLandscapeFile.fixture.json.${field}:`), stale.stderr)
   }
   assert.ok(stale.stderr.includes('4 issue(s)'), stale.stderr)
   const updated = patchInventory()
   const expected = structuredClone(inventory)
-  Object.assign(expected.artifactClasses.goalVisualizations, {
+  Object.assign(expected.artifactClasses.goalVisualizations.byLandscapeFile['fixture.json'], {
     fileExtensions: { png: 2 }, providerCounts: { 'Native SVG': 2 },
-  })
-  Object.assign(expected.artifactClasses.goalVisualizations.c2paStructure, {
-    detected: 0, notDetectedUrls: [replacement, png],
+    c2paDetected: 0, c2paNotDetectedUrls: [replacement, png],
   })
   assert.deepEqual(updated, expected, 'Only measured drift fields change; every policy/claim/hash stays identical')
   json(inventoryPath, updated)
@@ -160,11 +161,20 @@ try {
   goals.push({ id: 'new-goal' })
   json(canonicalPath, { goals })
   json(deckPath, { cards: [{ id: 'new-card' }] })
+  // A second subject and a second deck get rows of their own and leave the other rows alone.
+  json('curricula/DE/Gymnasium/canonical/second.json', { goals: [{ id: 'other-subject' }] })
+  json('curricula/DE/Gymnasium/memory-decks/second.json', { cards: [] })
   const counts = patchInventory()
-  assert.equal(counts.artifactClasses.goalVisualizations.canonicalGoalCount, 3)
-  assert.equal(counts.artifactClasses.goalVisualizations.count, 2)
-  assert.equal(counts.artifactClasses.canonicalLearningContent.cardRecords, 1)
-  assert.equal(counts.artifactClasses.canonicalLearningContent.uniqueCardIds, 1)
+  assert.deepEqual(counts.artifactClasses.goalVisualizations.byLandscapeFile, {
+    'fixture.json': {
+      ...updated.artifactClasses.goalVisualizations.byLandscapeFile['fixture.json'], canonicalGoalCount: 3,
+    },
+    'second.json': {
+      canonicalGoalCount: 1, count: 0, fileExtensions: {}, providerCounts: {}, c2paDetected: 0, c2paNotDetectedUrls: [],
+    },
+  })
+  assert.deepEqual(counts.artifactClasses.canonicalLearningContent.cardRecordsByDeckFile,
+    { 'fixture.json': 1, 'second.json': 0 })
   json(inventoryPath, counts)
   assertPass(check())
 
@@ -177,9 +187,9 @@ try {
   write(narrativePath, 'unauthorized changed fixed media')
   assertBlocked(check('--emit-layer-a-patch'), 'narrativeIllustrations.fixed.sourceDigestSha256')
   write(narrativePath, narrativeBytes)
-  counts.schemaVersion = 2
+  counts.schemaVersion = 1
   json(inventoryPath, counts)
-  assertBlocked(check('--emit-layer-a-patch'), 'schemaVersion: expected 1')
+  assertBlocked(check('--emit-layer-a-patch'), 'schemaVersion: expected 2')
   assert.equal(check('--write').status, 2, 'No implicit write/unknown-option mode')
   console.log('AI transparency inventory regression PASS: active-link JPG/PNG/provider/C2PA drift, count refresh, exact patch lease, no-op, unchanged claims, copy/hash/schema fail-closed checks.')
 } finally {
