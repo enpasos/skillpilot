@@ -710,15 +710,20 @@ try {
     await scope(unitPage, largeUnit)
     if (hydrate) {
       await node(unitPage, 'force-016').click()
-      await unitPage.getByRole('button', { name: 'Load last goal' }).click()
-    }
-    if (!hydrate) {
+      // The learner fits the level while the board with the new goal is still being arranged: the fit waits for that board.
+      await unitPage.evaluate(async () => {
+        const press = (name: string) => [...document.querySelectorAll('button')]
+          .find(button => (button.getAttribute('aria-label') ?? button.textContent) === name)!.click()
+        press('Load last goal')
+        await new Promise(resolve => setTimeout(resolve))
+        press('Diese Ebene einpassen')
+      })
+    } else {
       const openedZoom = await unitPage.getByLabel('Zoomwert').innerText()
       assert(Number.parseInt(openedZoom) >= 60, 'a board whose boxes stay readable opens as a whole')
       await unitPage.getByRole('button', { name: 'Diese Ebene einpassen' }).click()
       assert.equal(await unitPage.getByLabel('Zoomwert').innerText(), openedZoom)
     }
-    await unitPage.getByRole('button', { name: 'Diese Ebene einpassen' }).click()
     await node(unitPage, 'force-017').click()
     await unitPage.getByTestId('unit-map-selected').filter({ hasText: 'force-017' }).waitFor()
     const fits = await unitPage.locator('.lum-flow').evaluate(surface => {

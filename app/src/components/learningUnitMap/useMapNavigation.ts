@@ -69,8 +69,12 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
     return getViewportForBounds(wrappedWidth ? { ...boxes, x: 0, width: wrappedWidth } : boxes, width, height,
       minZoom, 1.1, fitMargins(upButtonOverBoard && !narrow))
   }, [flow, store, upButtonOverBoard, wrappedWidth])
-  const fitLevel = useCallback(() => void flow.setViewport(wholeBoard(0.08), { duration: reducedMotion ? 0 : 200 }),
-    [flow, wholeBoard, reducedMotion])
+  /** The view that asked to be fitted while its board was still being arranged; the fit follows once the board stands. */
+  const fitWhenPlaced = useRef<string | null>(null)
+  const fitLevel = useCallback(() => {
+    if (busy.current) fitWhenPlaced.current = viewKey
+    else void flow.setViewport(wholeBoard(0.08), { duration: reducedMotion ? 0 : 200 })
+  }, [flow, wholeBoard, reducedMotion, viewKey])
 
   useEffect(() => {
     const version = ++epoch.current
@@ -129,6 +133,9 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
           busy.current = false
           setPlacedTarget(cameraTarget)
           setPhase('idle')
+          const fitNow = fitWhenPlaced.current === viewKey
+          fitWhenPlaced.current = null
+          if (fitNow) void flow.setViewport(wholeBoard(0.08), { duration: reducedMotion ? 0 : 200 })
         }, reducedMotion ? 0 : 150)
       })
     })
