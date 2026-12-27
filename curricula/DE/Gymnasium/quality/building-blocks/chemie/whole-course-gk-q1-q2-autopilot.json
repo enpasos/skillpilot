@@ -1,0 +1,872 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "Q1-Q2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "gk",
+ "contentSha256": "sha256:a5a979ef7e30e74fc7fe5ca8e4be324cadf5a7501510153c2adf593900ae7bef",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "Q1",
+ "to": "Q2",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendBuild": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a5a979ef7e30e74fc7fe5ca8e4be324cadf5a7501510153c2adf593900ae7bef"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 197,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+   "chosenBy": "backend",
+   "startedInTurn": 9
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "title": "1. Hauptsatz anwenden",
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+     "title": "1. Hauptsatz anwenden",
+     "savedInTurn": 13
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+     "title": "1. Hauptsatz anwenden",
+     "savedInTurn": 13
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+   "title": "Kunststoffe bewerten",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bc6cf664065f7564e39844dab3a41d49882af197dfa90f0c9672eeabd6c28b93",
+    "rubricRevision": "sha256:18fc5cbe3d3f8d7c1e7e7f2caf9fb6083d5238c17f672e86ded005acef5eba56",
+    "fingerprint": "sha256:2a336c939fdc72f4706311a80502881ecfecf79780036fe0f4051417b2863b08",
+    "passedAt": "2026-12-26T19:37:24.479389Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "toTitle": "1. Hauptsatz anwenden",
+    "to": {
+     "block": "heat-work-and-internal-energy",
+     "unitId": "4bed713c-b993-5486-9100-1392625ee245"
+    },
+    "turn": 10,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T19:34:50.278Z",
+   "endedAt": "2026-12-26T19:38:10.194Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5e71b066-3ca9-5aaa-8904-f52c5379a580": "Schwarzes Vlies, rote Beeren",
+  "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439": "Fehling- und Tollens-Probe: typische Befunde abrufen",
+  "fdd72195-e113-5a78-ab0b-02ed631b34aa": "Heizwert und Brennwert unterscheiden: Begriffe abrufen",
+  "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81": "Aminosäure, Zwitterion und Peptidbindung abrufen",
+  "801790f9-be3a-51fe-9b0f-3452c1bba887": "1. Hauptsatz anwenden",
+  "4928d5d1-e790-5883-9349-3b03a1c63b99": "Innere Energie und Enthalpie in Reaktionssystemen abgrenzen"
+ },
+ "cost": {
+  "coachUsd": 0.4987,
+  "learnerUsd": 0.15,
+  "totalUsd": 0.6487
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/chemie-gk-q1-q2/autopilot/walk-autopilot-transcript-14.json",
+  "finalSha256": "sha256:048c085447d45f0fcb2fdb979ded63570373ade16e06c0986b19518d9282205a",
+  "sha256": "sha256:ae446774204a332cc941d8d3709285f8bf0916c0775dfc2b89f1a0b6dfbafb80",
+  "bytes": 52959,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T19:34:50.278Z",
+ "finishedAt": "2026-12-26T19:38:10.194Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fehling- und Tollens-Probe: typische Befunde abrufen\n\nEs geht darum, woran du bei diesen beiden Proben Aldehyde und Ketone unterscheidest. Das gehört zur Einheit „Der Silberspiegel im Reagenzglas“. Die Nachweise selbst durchzuführen und zu deuten, hast du schon nachgewiesen. Jetzt geht es nur noch darum, die Befunde sicher aus dem Gedächtnis abzurufen.\n\nWie möchtest du vorgehen?\n\n1. **Mit Lerncoach prüfen:** Ich frage dich ohne Hilfestellung ab. Das würde ich dir empfehlen, wenn du die Befunde noch im Kopf hast.\n2. **Karteikarten lernen:** Du übst Karte für Karte hier im Chat. Das passt, wenn du erst auffrischen willst. Im Moment ist allerdings keine Karte als fällig vermerkt. Üben allein schließt das Lernziel auch nicht ab.\n\nSchreib einfach **1** oder **2**."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fdd72195-e113-5a78-ab0b-02ed631b34aa"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Hier ist deine Prüfkarte. In diesem Durchgang ist es nur eine. Antworte aus dem Kopf, ich gebe vorher keine Hilfen.\n\n**Wie unterscheiden sich Aldehyde und einfache Ketone bei der Fehling-Probe und bei der Tollens-Probe?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/verified-recall.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_verified_recall",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Aldehyde reagieren bei beiden Proben positiv, einfache Ketone bei beiden nicht.\n\n**Fehling-Probe:** Bei Aldehyden wird die tiefblaue Lösung (Cu²⁺-Ionen) beim Erwärmen zu einem ziegelroten Niederschlag von Kupfer(I)-oxid (Cu₂O). Das Aldehyd wird dabei zur Carbonsäure oxidiert. Bei Ketonen bleibt die Lösung blau, es gibt keine Veränderung.\n\n**Tollens-Probe:** Bei Aldehyden entsteht beim leichten Erwärmen ein Silberspiegel an der Glaswand (Ag⁺ wird zu elementarem Silber reduziert), das Aldehyd wird auch hier zur Carbonsäure oxidiert. Bei Ketonen bildet sich kein Silberspiegel, die Lösung bleibt klar.\n\nDer Grund: Aldehyde lassen sich leicht oxidieren, einfache Ketone nicht.",
+   "coach": [
+    "**Richtig, die Karte ist bestanden.** Du hast die Befunde beider Proben für Aldehyde und Ketone genannt: ziegelroten Niederschlag, Silberspiegel und keine Reaktion bei einfachen Ketonen. Auch deine Begründung über die Oxidierbarkeit stimmt, sie ging sogar über das Gefragte hinaus.\n\nZwei Feinheiten, die nichts an der Bewertung ändern:\n- Beide Proben laufen in alkalischer Lösung ab. Deshalb entsteht streng genommen nicht die Carbonsäure selbst, sondern ihr Anion, das **Carboxylat**.\n- „Aldehyde sind positiv“ gilt **meist**. Aromatische Aldehyde wie Benzaldehyd reagieren bei der Fehling-Probe in der Regel nicht.\n\nHast du noch eine Frage dazu, oder soll ich die Abfrage so abschließen und das Ergebnis speichern? Mit „Alles klar, weiter“ geht es danach weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_verified_recall_answers",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gespeichert: **Fehling- und Tollens-Probe ist gemeistert.** Du stehst jetzt bei 198 von 285 Lernzielen.\n\nDein aktives Lernziel: Heizwert und Brennwert unterscheiden: Begriffe abrufen\n\nDas gehört zur Einheit „Brennstoffe gerecht vergleichen“. Die beiden Größen zu erläutern, hast du schon nachgewiesen. Jetzt geht es darum, die Unterscheidung sicher abzurufen.\n\n1. **Mit Lerncoach prüfen:** Abfrage ohne Hilfestellung.\n2. **Karteikarten lernen:** erst auffrischen, Karte für Karte. Auch hier ist gerade keine Karte als fällig vermerkt.\n\n**1** oder **2**?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "chem_org_q1_005",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Auch dieser Durchgang hat nur eine Karte.\n\n**Worin unterscheiden sich Heizwert und Brennwert eines Brennstoffs?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_verified_recall",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 2.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Brennwert ist die Wärme, die bei vollständiger Verbrennung frei wird, wenn das entstehende Wasser am Ende flüssig vorliegt, also inklusive der Kondensationswärme des Wasserdampfs. Der Heizwert rechnet dagegen mit gasförmigem Wasser (Wasserdampf), diese Kondensationswärme ist nicht mitgezählt. Deshalb ist der Brennwert immer etwas größer als der Heizwert (bei Brennstoffen, die Wasserstoff enthalten, also Wasser bilden).",
+   "coach": [
+    "**Richtig, die Karte ist bestanden.** Der entscheidende Punkt sitzt: Beim Brennwert kondensiert das entstandene Wasser und die Kondensationswärme zählt mit, beim Heizwert bleibt es gasförmig. Deine Einschränkung ist auch gut: Der Brennwert ist nur dann größer, wenn bei der Verbrennung Wasser entsteht.\n\nHast du noch eine Frage, oder soll ich abschließen und speichern? Mit „weiter“ geht es zum nächsten Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_verified_recall_answers",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gespeichert: **Heizwert und Brennwert ist gemeistert.** Damit sind es 199 von 285 Lernzielen.\n\nDein aktives Lernziel: Aminosäure, Zwitterion und Peptidbindung abrufen\n\nDas gehört zur Einheit „Proteine“. Peptidbindungen zu erklären, hast du schon nachgewiesen. Jetzt kommt der sichere Abruf der Grundbegriffe.\n\n1. **Mit Lerncoach prüfen:** Abfrage ohne Hilfestellung.\n2. **Karteikarten lernen:** erst auffrischen. Auch hier ist gerade keine Karte als fällig vermerkt.\n\n**1** oder **2**?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "chem_energy_q4_006",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5e71b066-3ca9-5aaa-8904-f52c5379a580"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Diesmal sind es drei Karten. Beantworte bitte alle drei in einer Nachricht.\n\n1. **Welche beiden funktionellen Gruppen kennzeichnen eine Aminosäure?**\n2. **Was ist das Zwitterion einer Aminosäure?**\n3. **Wie entsteht eine Peptidbindung zwischen zwei Aminosäuren?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_verified_recall",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Eine Aminosäure hat eine Aminogruppe (–NH₂) und eine Carboxygruppe (–COOH). Beide sitzen am selben C-Atom (α-C-Atom), dazu kommt ein Rest R.\n\n2. Das Zwitterion ist die Form, in der die Aminosäure gleichzeitig eine positive und eine negative Ladung trägt, insgesamt aber nach außen neutral ist. Die Carboxygruppe gibt ein Proton ab (–COO⁻) und die Aminogruppe nimmt es auf (–NH₃⁺). Im festen Zustand und in wässriger Lösung nahe dem isoelektrischen Punkt liegt die Aminosäure so vor.\n\n3. Die Peptidbindung entsteht in einer Kondensationsreaktion: Die Carboxygruppe der einen Aminosäure reagiert mit der Aminogruppe der anderen, dabei wird Wasser abgespalten. Es entsteht eine Amidbindung –CO–NH– zwischen dem C-Atom der Carbonylgruppe und dem N-Atom. Das Produkt ist ein Dipeptid, das an einem Ende noch eine freie Aminogruppe und am anderen eine freie Carboxygruppe hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle drei Karten sind bestanden.**\n\n1. **Funktionelle Gruppen: richtig.** Du hast Amino- und Carboxygruppe genannt. Kleine Ergänzung: Am selben C-Atom sitzen sie bei den **α-Aminosäuren**, also denen, aus denen Proteine bestehen. Es gibt auch Aminosäuren, bei denen die Gruppen weiter auseinanderliegen.\n2. **Zwitterion: richtig.** –NH₃⁺ und –COO⁻ im selben Teilchen, insgesamt neutral. Die Protonenübertragung hast du gut erklärt.\n3. **Peptidbindung: richtig.** Carboxygruppe plus Aminogruppe, Wasser wird abgespalten, und zwischen C und N entsteht die neue Bindung.\n\nHast du noch eine Frage, oder soll ich abschließen und speichern? Mit „weiter“ geht es zum nächsten Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_verified_recall_answers",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gespeichert: **Aminosäure, Zwitterion und Peptidbindung ist gemeistert.** Du stehst jetzt bei 200 von 285 Lernzielen.\n\nDein aktives Lernziel: Schwarzes Vlies, rote Beeren\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Vorher gebe ich keine Hinweise oder Zwischenrückmeldungen.\n\n---\n\nEin erfundener Hof baut auf einem Hektar Erdbeeren an. Vor dem Pflanzen legt er schwarzes Vlies oder schwarze Folie als Abdeckung auf die Erde. So wächst kein Unkraut, und die Beeren bleiben sauber. Nach einer Saison ist die Abdeckung zerrissen und voller Erde, umschmelzen kann man sie dann nicht mehr. Die Modellwerte gelten für einen Hektar und eine Saison. PBAT ist die Abkürzung für einen weichen Kunststoff.\n\n| | Abdeckung 1 | Abdeckung 2 | Abdeckung 3 |\n| --- | --- | --- | --- |\n| Kunststoff | Polypropylen | Polymilchsäure | PBAT |\n| Rohstoff | Erdöl | Mais | Erdöl |\n| Masse | 300 kg | 300 kg | 120 kg |\n| fossiles Kohlenstoffdioxid bei der Herstellung | 600 kg | 600 kg | 480 kg |\n| fossiles Kohlenstoffdioxid beim Verbrennen oder beim Abbau | 940 kg | 0 kg | 280 kg |\n| Acker für den Rohstoff | keiner | 750 m² | keiner |\n\nEin Labor hat Stücke jeder Abdeckung bei Zimmertemperatur in feuchte Ackererde gelegt und nach zwei Jahren nachgesehen. Auch diese Ergebnisse sind Modellwerte:\n\n| | Abdeckung 1 | Abdeckung 2 | Abdeckung 3 |\n| --- | --- | --- | --- |\n| mit bloßem Auge | Stücke wie am Anfang | feine Krümel | nichts mehr |\n| zu Kohlenstoffdioxid geworden | 0 % | 4 % | 92 % |\n\n### A · Was kommt aufs Feld?\n\nVergleiche die drei Abdeckungen nach Rohstoff, fossilem Kohlenstoffdioxid und Entsorgung. Was ist in der Erde mit Abdeckung 2 und was mit Abdeckung 3 geschehen? Welche Abdeckung empfiehlst du dem Hof? Trenne dabei Fakten von deiner Gewichtung. Was zeigt der Labortest über das Feld nicht?\n\nEin Nachbarhof hat auch einen Hektar. Er nimmt jedes Jahr Abdeckung 1 und sammelt sie nach der Ernte ein, aber jedes Mal bleiben 5 % als Fetzen in der Erde. In 25 Jahren sollen höchstens 150 kg mehr Kunststoff in der Erde liegen als heute. Welchen Anteil muss er jedes Jahr mindestens einsammeln? Warum darfst du die Fetzen aller Jahre einfach zusammenzählen? Der Hof überlegt, auf Abdeckung 2 umzusteigen, weil sie aus Mais ist. Löst das sein Problem?\n\nEine Nachbarin schlägt Vlies aus Schafwolle vor: „Wolle wächst nach, und nach zwei Jahren ist nichts mehr davon da.“ Wieder mit Modellwerten: Für einen Hektar braucht man 3 t Wolle. Im ganzen Land liegen 10 000 Hektar Erdbeerfelder, und alle Schafe zusammen geben 5000 t Wolle im Jahr. Ganz ohne Abdeckung faulen auf jedem Hektar 2 t von 9 t Beeren, und Helfer müssen 180 Stunden mehr jäten. Kann Wolle den Kunststoff auf allen Feldern ersetzen? Rechne. Welche Bedeutung hat der Kunststoff hier für Alltag, Technik, Wirtschaft und Gesellschaft? Nenne zu jedem Bereich einen Gesichtspunkt, darunter mindestens einen Nachteil. Fälle dann ein Urteil, das auch die Wolle berücksichtigt. Abdeckung 1 wiegt nur 30 g je Quadratmeter und bleibt beim Auslegen trotzdem ganz. Erkläre das mit dem Bau der Moleküle und den Kräften zwischen ihnen.\n\n### B · Eine Zuschrift\n\nEine Kundin des Hofs schreibt: „Makromoleküle kommen aus der Fabrik. Die Natur kennt sie nicht, deshalb kann der Boden sie auch nicht abbauen. Also sollte man alle Kunststoffe abschaffen.“ Prüfe diesen Gedankengang Satz für Satz. Was stimmt, was nicht? Belege deine Antwort zu jedem Satz und nutze dabei auch die Tabellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "chem_nat_q2_001",
+        "passed": true
+       },
+       {
+        "cardId": "chem_nat_q2_002",
+        "passed": true
+       },
+       {
+        "cardId": "chem_nat_q2_003",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "801790f9-be3a-51fe-9b0f-3452c1bba887"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Vergleich der drei Abdeckungen**\n\n| | Abdeckung 1 (PP) | Abdeckung 2 (PLA) | Abdeckung 3 (PBAT) |\n|---|---|---|---|\n| Rohstoff | Erdöl | Mais (nachwachsend) | Erdöl |\n| Masse | 300 kg | 300 kg | 120 kg |\n| fossiles CO₂ insgesamt | 600 + 940 = **1540 kg** | 600 + 0 = **600 kg** | 480 + 280 = **760 kg** |\n| Acker | keiner | 750 m² | keiner |\n| Entsorgung / Abbau | 0 % zu CO₂, Stücke unverändert | 4 % zu CO₂, Rest feine Krümel | 92 % zu CO₂, nichts mehr sichtbar |\n\n**2. Was geschah in der Erde**\n- **Abdeckung 2:** Sie ist nur zerfallen. Mit bloßem Auge sieht man feine Krümel, aber nur 4 % sind zu CO₂ geworden. Der größte Teil des Kunststoffs liegt also noch als kleine Teilchen im Boden, die Makromoleküle sind kaum zerlegt.\n- **Abdeckung 3:** Sie wurde von Bodenlebewesen weitgehend abgebaut. 92 % des Kohlenstoffs sind zu CO₂ geworden, es ist also wirklich fast alles verschwunden und nicht nur zerkleinert.\n\n**3. Empfehlung**\n- **Fakten:**\n  - Abdeckung 3 hat die kleinste Masse und braucht keinen Acker.\n  - Sie wird zu 92 % abgebaut.\n  - Beim fossilen CO₂ ist sie besser als Abdeckung 1 (780 kg weniger), aber schlechter als Abdeckung 2 (160 kg mehr).\n- **Gewichtung (mein Urteil):** Ich empfehle Abdeckung 3. Ich gewichte, dass nichts im Boden bleibt, höher als die 160 kg CO₂ Unterschied zu Abdeckung 2. Wer das Klima am höchsten gewichtet, könnte Abdeckung 2 wählen. Dann bleiben aber Krümel im Boden und 750 m² Acker gehen für den Rohstoff drauf.\n- **Was der Labortest nicht zeigt:**\n  - Er lief bei Zimmertemperatur in feuchter Erde. Auf dem Feld gibt es Frost, Trockenheit, Hitze, UV-Licht und andere Böden.\n  - Er dauerte nur zwei Jahre und nutzte nur Stücke.\n  - Er sagt nichts über die restlichen 8 % von Abdeckung 3 und über Zwischenprodukte.\n  - Er sagt nichts über Zusatzstoffe wie den schwarzen Farbstoff oder über Wirkungen auf Regenwürmer und Pflanzen.\n  - Er misst keine Mikroplastikteilchen.\n  - Ein Feldversuch wäre nötig.\n\n**4. Nachbarhof (Abdeckung 1)**\n- Erlaubt sind 150 kg in 25 Jahren, also 150 : 25 = 6 kg pro Jahr. Das sind 6/300 = 2 % der Abdeckung.\n- Er müsste mindestens 98 % einsammeln.\n- Er schafft aber nur 95 %. Es bleiben 5 % von 300 kg = 15 kg pro Jahr, nach 25 Jahren also 25 · 15 = 375 kg. Das ist mehr als das Doppelte des Ziels. Das Ziel ist mit dieser Methode nicht erreichbar.\n- **Warum man die Fetzen einfach addieren darf:** Abdeckung 1 wird nicht abgebaut (0 % in zwei Jahren). Die Masse geht nicht verloren, jedes Jahr kommt etwas dazu, und nichts verschwindet wieder. Das Zusammenzählen gilt im Modell, solange nichts abgebaut oder abtransportiert wird.\n\n**5. Umstieg auf Abdeckung 2**\n- Das löst das Problem nicht. „Aus Mais“ sagt nur etwas über den Rohstoff, nicht über die Abbaubarkeit. Abdeckung 2 baut sich nach der Tabelle kaum ab (4 %).\n- Auch hier bleiben Reste im Boden, sogar als feinere Krümel, und man braucht 750 m² Acker.\n- Gewonnen wird nur ein geringeres fossiles CO₂.\n\n**6. Wolle**\n- Bedarf: 3 t · 10 000 ha = 30 000 t. Vorhanden sind nur 5000 t.\n- 5000 t : 3 t = ca. 1667 ha, das sind 16,7 % der Felder. Wolle kann den Kunststoff also nicht auf allen Feldern ersetzen. Es fehlen 25 000 t.\n- Ohne Abdeckung gehen 2 t von 9 t Beeren verloren, das sind 22 %. Dazu kommen 180 Stunden mehr Jäten pro Hektar.\n\n**7. Bedeutung des Kunststoffs**\n- **Alltag:** Die Beeren bleiben sauber und es gibt günstiges Obst. Nachteil: Reste und Müll in der Erde.\n- **Technik:** Das Vlies ist sehr leicht (30 g/m²) und reißfest. Nachteil: Es zerreißt irgendwann in Fetzen, die man kaum zurückholen kann.\n- **Wirtschaft:** Es spart 180 Arbeitsstunden pro Hektar und verhindert 22 % Ernteverlust. Nachteil: Kosten für Einsammeln und Entsorgung und Abhängigkeit vom Erdöl.\n- **Gesellschaft:** Es hilft, Lebensmittel zu sichern und Verluste zu vermeiden. Nachteil: Die Belastung des Bodens für spätere Generationen.\n\n**Urteil:** Kunststoff abzuschaffen wäre nicht sinnvoll, denn ohne Abdeckung sind 22 % der Ernte weg. Ich empfehle Abdeckung 3 für den Großteil der Fläche und Wolle als Ergänzung auf etwa 1667 ha. Abdeckung 1 sollte zurückgedrängt werden. Das ist meine Gewichtung, und der Feldversuch muss sie noch bestätigen.\n\n**8. Warum Abdeckung 1 trotz 30 g/m² ganz bleibt**\n- Polypropylen besteht aus sehr langen Kettenmolekülen (Makromolekülen), die aus vielen Propen-Monomeren aufgebaut sind.\n- Zwischen den Ketten wirken van-der-Waals-Kräfte. Bei einer einzelnen kurzen Kette sind sie schwach.\n- Bei sehr langen Ketten gibt es entlang der ganzen Länge viele Berührungsstellen, und die Ketten sind verknäuelt und teils geordnet. Die Kräfte summieren sich, und die Ketten lassen sich nur schwer aneinander vorbeiziehen. Deshalb ist die Folie auch dünn reißfest.\n- Die Kette selbst besteht aus unpolaren C–C- und C–H-Bindungen, die stabil sind. Das erklärt auch, dass sie im Boden nicht abgebaut wird.\n\n**Teil B: Die Zuschrift**\n\n**Satz 1: „Makromoleküle kommen aus der Fabrik. Die Natur kennt sie nicht.“** Das ist falsch.\n- Die Natur kennt viele Makromoleküle: Stärke und Cellulose (Mais, Holz), Proteine (Wolle besteht aus Keratin, mit Peptidbindungen) und DNA.\n- Der Kern stimmt nur für künstliche Kunststoffe wie PP und PBAT, die aus Erdöl in der Fabrik hergestellt werden.\n- PLA stammt aus Mais, also aus natürlichen Rohstoffen, wird aber trotzdem in der Fabrik hergestellt.\n\n**Satz 2: „Deshalb kann der Boden sie auch nicht abbauen.“** Das ist als Verallgemeinerung falsch, und der Schluss „deshalb“ stimmt nicht.\n- Entscheidend ist der Bau des Moleküls, nicht, ob es aus der Fabrik kommt. PBAT ist ein Erdölprodukt aus der Fabrik und wird zu 92 % zu CO₂ abgebaut.\n- Für PP stimmt es: 0 % Abbau.\n- PLA ist aus Mais und wird trotzdem kaum abgebaut (4 %). Die Herkunft sagt also nichts über den Abbau.\n\n**Satz 3: „Also sollte man alle Kunststoffe abschaffen.“** Das ist nicht begründet.\n- Die Prämissen stimmen nicht in dieser Allgemeinheit. Es gibt abbaubare und nicht abbaubare Kunststoffe.\n- Ohne Abdeckung gehen 22 % der Ernte verloren, und es fallen 180 Stunden mehr Arbeit pro Hektar an.\n- Wolle reicht nur für 16,7 % der Felder.\n- Berechtigt ist die Sorge um Kunststoffe, die im Boden bleiben (PP, PLA). Daraus folgt, dass man Kunststoffe nach Abbaubarkeit auswählen sollte, nicht alle verbieten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Bewertung ist „Schwarzes Vlies, rote Beeren“ damit gemeistert und gespeichert. Du stehst bei 201 von 285 Lernzielen und 44 von 74 Pflichtprüfungen.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| Abdeckungen vergleichen und empfehlen | 3/3 | Zerfall und Abbau sauber unterschieden, CO₂-Summen richtig, Fakten von der Gewichtung getrennt, Grenzen des Labortests benannt |\n| Rückwärtsfrage zum Sammelanteil | 3/3 | 6 kg pro Jahr und mindestens 98 %, das Aufsummieren begründet, Abdeckung 2 zu Recht verworfen |\n| Bedeutung, Wolle, Festigkeit | 3/3 | 30 000 t gegen 5000 t, alle vier Bereiche mit Nachteilen, Kräfte zwischen langen Ketten erklärt |\n| Zuschrift prüfen | 3/3 | Die ersten beiden Sätze mit Gegenbeispielen widerlegt, den Fall PP eingeräumt, den dritten Satz eingegrenzt |\n\n**Zum Vergleich mit der Musterlösung**, ohne Einfluss auf die Punkte:\n- **Die restlichen 8 % bei Abdeckung 3** können laut Musterlösung in den Mikroorganismen stecken, die vom Material gelebt haben. Sie müssen also nicht als Kunststoff übrig sein.\n- **Gegen „alle Kunststoffe abschaffen“** bringt sie ein Beispiel von außerhalb des Felds: Ein Blutbeutel muss dicht, biegsam und keimfrei sein, und dafür fehlt ein gleich guter Ersatz. So zeigst du, dass man jeden Zweck einzeln beurteilen muss.\n- **Deine Wolle-Ergänzung auf etwa 1667 ha** setzt voraus, dass die gesamte Wolle des Landes auf Erdbeerfelder geht. Das lohnt sich in einem Urteil dazuzusagen.\n\nIst es okay, mit **„1. Hauptsatz anwenden“** weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 52.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: 1. Hauptsatz anwenden\n\nEs gehört zur Einheit „Wärme, Arbeit und innere Energie“. Du nimmst einen Topf heiße Suppe vom Herd, und eine Stunde später ist sie kalt.\n\n**Ist ihre Energie verschwunden? Was meinst du?** Ziehe dazu in Gedanken eine Grenze um den Topfinhalt: Was kann hinüber, Stoffe, Energie oder beides?\n\nAntworte einfach mit deiner ersten Idee. Wenn du lieber erst eine Erklärung möchtest oder gleich eine Anwendungsaufgabe probieren willst, sag es."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Energie ist nicht verschwunden. Die Suppe gibt Wärme an die Luft und den Topf ab, also geht Energie über die Grenze hinüber, aber kaum Stoff (nur etwas Dampf). Die Energie steckt dann in der Umgebung, die sich ein kleines bisschen erwärmt.",
+   "coach": [
+    "Ja, genau. Die Energie ist nicht verschwunden, sie steckt jetzt in der Umgebung. Zwei Dinge schärfe ich noch:\n\n**Die Art des Systems.** Entscheidend ist, was über die Grenze *kann*, nicht wie viel:\n\n| System | Stoffe | Energie |\n| --- | --- | --- |\n| offen | ja | ja |\n| geschlossen | nein | ja |\n| isoliert | nein | nein |\n\nDein Topf ohne Deckel ist also **offen**, auch wenn nur wenig Dampf abzieht. Ein isoliertes System ist ein Modell, eine gute Thermoskanne kommt ihm nur nahe.\n\n**Die Bilanz.** Die innere Energie U des Systems ändert sich durch Wärme Q und Arbeit W: **ΔU = Q + W**. Aus Sicht des Systems ist positiv, was hineingeht, und negativ, was hinausgeht. Nach dem 1. Hauptsatz entsteht oder verschwindet dabei keine Energie.\n\nJetzt bist du dran. Löse das bitte selbstständig:\n\n---\n\n**Zwei Beutel im Vergleich**\n\nEin Trockenbeutel enthält Körnchen, die Wasserdampf aus der Luft binden. Solange die dichte Schutzfolie darum sitzt, lässt sie nur Wärme durch. Ohne Folie wird der Beutel in feuchter Luft schwerer. Beim Binden des Wassers wird Wärme frei.\n\nEine Kältekompresse ist ein dichter Beutel. Darin liegen Wasser und ein Salz getrennt voneinander. Drückst du kräftig darauf, löst sich das Salz, und der Beutel wird sehr kalt. Du legst ihn mit einer warmen Flasche Saft in eine Kühlbox mit gut gedämmten Wänden und dichtem, gedämmtem Deckel.\n\n1. Ordne vier Systeme ein: den Trockenbeutel mit Folie, den Trockenbeutel ohne Folie, die Kältekompresse und die Kühlbox mit ihrem ganzen Inhalt. Welches ist offen, welches geschlossen, welches beinahe isoliert? Woran erkennst du es?\n2. In unserem Rechenbeispiel nimmt die Kompresse in der Box 25 kJ Wärme auf. Die Flasche gibt aber nur 21 kJ ab. Vernachlässige Arbeit und Änderungen der inneren Energie von Luft, Wänden und Deckel. Wie passt das zum ersten Hauptsatz? Gib ΔU für die Kompresse, für die Flasche und für die ganze Box an.\n3. Abends hat der Trockenbeutel wieder Zimmertemperatur. Tom sagt: „Die frei gewordene Energie ist jetzt weg.“ Was antwortest du ihm?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einordnung der Systeme**\n\n- **Trockenbeutel mit Folie:** geschlossen. Die dichte Folie lässt nur Wärme durch, keinen Stoff, also keinen Wasserdampf. Energie kann hinüber, Stoffe nicht.\n- **Trockenbeutel ohne Folie:** offen. Wasserdampf aus der Luft kommt hinein (der Beutel wird schwerer), und Wärme kann auch abgegeben werden. Stoffe und Energie gehen über die Grenze.\n- **Kältekompresse:** geschlossen. Der Beutel ist dicht, es geht kein Stoff hinein oder heraus. Wärme geht aber über die Beutelwand. Dass sich das Salz im Wasser löst, passiert innerhalb des Systems und ändert nichts an der Grenze.\n- **Kühlbox mit ganzem Inhalt:** beinahe isoliert. Die Wände und der Deckel sind gut gedämmt und dicht, also geht kaum Stoff und kaum Energie hinüber. Ganz isoliert ist sie nicht, weil Dämmung nie perfekt ist. Das isolierte System ist ein Modell.\n\n**2. Rechenbeispiel Kühlbox**\n\nIch nehme Arbeit W = 0 an und vernachlässige Luft, Wände und Deckel. Dann gilt ΔU = Q.\n\n- **Kompresse:** nimmt 25 kJ Wärme auf, Q = +25 kJ, also ΔU = +25 kJ.\n- **Flasche:** gibt 21 kJ ab, Q = −21 kJ, also ΔU = −21 kJ.\n- **Ganze Box:** ΔU = +25 kJ + (−21 kJ) = **+4 kJ**.\n\nDas passt zum 1. Hauptsatz nur, wenn die Box wirklich isoliert wäre und die Summe 0 ergäbe. Das tut sie hier nicht. Die Box ist nur beinahe isoliert. Die 4 kJ müssen also von irgendwo anders kommen, und zwar von außen über die Wände oder den Deckel (Wärme von der Umgebung in die Box). Dann ist Q der Box = +4 kJ und ΔU = +4 kJ, das ist stimmig. Energie ist nicht aus dem Nichts entstanden. Die Aufgabe sagt aber, dass ich Luft, Wände und Deckel vernachlässigen soll. Deshalb sage ich: Die Rechnung geht nur mit diesen 4 kJ Zufuhr von außen auf. Wäre die Box ideal isoliert, müsste die Kompresse genau 21 kJ aufnehmen.\n\nPrüfung: 25 − 21 = 4, die Vorzeichen stimmen (aufgenommen +, abgegeben −).\n\n**3. Antwort an Tom**\n\nTom hat nicht recht. Die Energie ist nicht weg, sie ist nur nicht mehr im Beutel. Beim Binden des Wassers wurde Wärme frei, der Beutel hat sie an die Umgebung abgegeben (Q negativ für den Beutel, ΔU des Beutels sinkt). Die Umgebung, also Luft und Raum, hat sie aufgenommen und ist dadurch ein winziges bisschen wärmer. Nach dem 1. Hauptsatz entsteht oder verschwindet keine Energie, sie wird nur übertragen. Insgesamt (Beutel plus Umgebung) bleibt die Energie gleich. Sie ist nur so verteilt, dass man sie schlecht wieder nutzen kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. „1. Hauptsatz anwenden“ ist gemeistert und gespeichert.** Damit sind es 202 von 285 Lernzielen.\n\n- **Systeme:** Alle vier sind richtig eingeordnet, jeweils damit begründet, was über die Grenze kann.\n- **Kühlbox:** +25 kJ, −21 kJ und +4 kJ stimmen samt Vorzeichen. Die fehlenden 4 kJ hast du richtig als Wärme von außen erklärt.\n- **Tom:** Richtig berichtigt, die Energie steckt jetzt in der Umgebung.\n\nEin Punkt zu deinem Zögern bei der Kühlbox: Es gibt keinen Widerspruch zur Aufgabe. Zu vernachlässigen waren nur die Änderungen der **inneren Energie** von Luft, Wänden und Deckel. Wärme darf trotzdem **durch** Wände und Deckel nach innen gelangen.\n\nAls Nächstes sind **2 Karteikarten** aus dieser Einheit fällig. Danach folgt „Innere Energie und Enthalpie in Reaktionssystemen abgrenzen“. Ist es okay, mit den Karten weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 9.2
+   }
+  }
+ ]
+}

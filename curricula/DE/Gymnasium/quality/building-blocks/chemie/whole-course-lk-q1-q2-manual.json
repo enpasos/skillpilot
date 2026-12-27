@@ -1,0 +1,586 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "Q1-Q2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "lk",
+ "contentSha256": "sha256:86b7c29b324dc687fa7413d32fc505eeff4d0cdb30c9a9abc0a497a6f11d077b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "Q1",
+ "to": "Q2",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendBuild": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:86b7c29b324dc687fa7413d32fc505eeff4d0cdb30c9a9abc0a497a6f11d077b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 256,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "title": "1. Hauptsatz anwenden",
+   "turn": 3,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+     "title": "1. Hauptsatz anwenden",
+     "savedInTurn": 4
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+     "title": "1. Hauptsatz anwenden",
+     "savedInTurn": 4
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+   "title": "Was im schwarzen Filzstift steckt",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:5f5d0844121c201758b7c8ace94b9f7ef041cbdcfbe9386f73ba90e89bb5e7f3",
+    "rubricRevision": "sha256:6f8a017806962a10e200b6ed54acc4f9f23e31fad649be3615eece1a4b4d96c5",
+    "fingerprint": "sha256:9d2669bf047154a2c202f6246fd8d0497ec6cf58aba17b5ce1a8a250d17ad0b8",
+    "passedAt": "2026-12-26T19:45:40.240218Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "toTitle": "1. Hauptsatz anwenden",
+    "to": {
+     "block": "heat-work-and-internal-energy",
+     "unitId": "4bed713c-b993-5486-9100-1392625ee245"
+    },
+    "turn": 3,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 10
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T19:44:03.476Z",
+   "endedAt": "2026-12-26T19:46:53.694Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3b88c3d3-421d-5d37-82ed-52649bc64d8c": "Safran zum halben Preis",
+  "801790f9-be3a-51fe-9b0f-3452c1bba887": "1. Hauptsatz anwenden",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "56bc6377-1291-58bc-b433-5b9f673888e9": "Geschwindigkeiten bestimmen",
+  "4928d5d1-e790-5883-9349-3b03a1c63b99": "Innere Energie und Enthalpie in Reaktionssystemen abgrenzen"
+ },
+ "cost": {
+  "coachUsd": 0.42,
+  "learnerUsd": 0.1138,
+  "totalUsd": 0.5338
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/chemie-lk-q1-q2/manual/walk-manual-transcript-5.json",
+  "finalSha256": "sha256:0b106298e17f7ef033548c3bb2d36c19f48caa862ad14a8daa18856abe612766",
+  "sha256": "sha256:bf9b6f92f8cd13bad3cb54d4990b8c9ba4bc54f7b83671514c40c91961533792",
+  "bytes": 44483,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T19:44:03.476Z",
+ "finishedAt": "2026-12-26T19:46:53.694Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Safran zum halben Preis\n\nDas ist eine Prüfung, sie läuft wie eine Klausur (maximal 20 Punkte). Bearbeite alle Teile selbstständig und gib sie **einmal gesammelt** ab, als Text oder als gut lesbare Fotos. Vorher bespreche ich keinen Teil und gebe keine Hinweise. Für Teil C brauchst du einen eigenen Versuch mit Filzstiften.\n\n---\n\n## Safran zum halben Preis\n\nSafran ist das teuerste Gewürz der Welt. Auf einem Markt wird Safranpulver zum halben Preis verkauft. Ein Labor löst die gelben Farbstoffe aus dieser Probe U heraus und vergleicht sie mit drei reinen Farbstoffen. Die Geschichte ist erfunden, die Strecken sind Modellwerte ab der Startlinie.\n\n- **Crocin**, C₄₄H₆₄O₂₄, färbt echten Safran. Eine leicht verzweigte Kette aus zwanzig Kohlenstoffatomen trägt an beiden Enden Zuckerreste mit zusammen vierzehn OH-Gruppen.\n- **Curcumin**, C₂₁H₂₀O₆, stammt aus dem Gewürz Kurkuma. Das Molekül hat an jedem Ende eine OH-Gruppe und dazwischen wenige weitere polare Stellen.\n- **F** ist ein gelboranger Lebensmittelfarbstoff. Sein Teilchen trägt zwei negativ geladene Gruppen −SO₃⁻.\n\nLauf 1 fand auf einer Kieselgelplatte statt. Das Laufmittel war ein Gemisch aus Butan-1-ol, Essigsäure und Wasser, in allen dreien sitzen Wasserstoffatome an Sauerstoffatomen. Für Lauf 2 nahm das Labor eine andere Platte und ein Gemisch aus Methanol und Wasser. Beide Laufmittel sind polar und lösen alle drei Farbstoffe.\n\n| Probe | Lauf 1, Front bei 6,4 cm | Lauf 2, Front bei 5,8 cm |\n| --- | --- | --- |\n| Crocin | 1,7 cm | 3,3 cm |\n| Curcumin | 5,5 cm | 0,9 cm |\n| F | 1,7 cm | 5,2 cm |\n| U | 1,7 cm und 5,5 cm | 0,9 cm und 5,2 cm |\n\n### A · Zwei Läufe deuten\n\nVor Lauf 1 hatte das Labor auf derselben Sorte Platte Benzin als Laufmittel probiert. Benzin besteht nur aus Kohlenstoff und Wasserstoff. Alle Farbstoffe blieben am Start. Warum? Warum kommt Curcumin in Lauf 1 so viel weiter als Crocin und F? Beschreibe, was die Teilchen unterwegs tun.\n\nBerechne die R_f-Werte beider Läufe. Was verrät Lauf 1 allein über U? Was kommt durch Lauf 2 dazu? Welche Farbstoffe enthält U vermutlich, welcher fehlt, und wie sicher bist du bei beidem?\n\nAuf der Packung der zweiten Platte ist das Etikett abgerissen. Schließ aus den Strecken zurück: Ist ihre Schicht polar wie Kieselgel, oder ist sie unpolar? Welche Molekülteile könnten an ihrer Oberfläche sitzen? Warum läuft F dort fast mit der Front?\n\n### B · Und der andere Stand?\n\nEmil prüft eine Probe V von einem anderen Stand. Er nimmt eine neue Kieselgelplatte und das Laufmittel aus Lauf 1. V läuft allein und zeigt nur einen gelben Fleck. Emil legt das Lineal an die untere Kante der Platte und notiert: Startlinie 1,4 cm, Fleck 3,2 cm, Front 8,1 cm. Er sagt: „Das macht 3,2 : 8,1 = 0,40. Gleiche Stoffe laufen unter gleichen Bedingungen gleich weit, und Crocin hatte in Lauf 1 einen anderen Wert. Also ist in V kein Crocin.“\n\nWelcher Teil seines Gedankens ist richtig, wo steckt der Fehler? Rechne nach. Was weiß man jetzt über den Farbstoff in V, was nicht? Plane einen Lauf, der weiterhilft, und sag, was du aus welchem Ergebnis schließt.\n\n### C · Deine eigene Trennung\n\nTrenne die Farbe eines auswaschbaren Filzstifts, den du in der Übung nicht untersucht hast, zum Beispiel Braun oder Grün. Das machst du vorher, wie in der Übung mit Papier und mit Wasser oder Salzwasser. Daneben laufen mindestens zwei andere Stifte zum Vergleich mit. Leg dein Rohprotokoll vor: Papier, Laufmittel, Höhe der Startlinie, Front und die Strecken aller Flecken.\n\nWarum Papier und warum Wasser oder Salzwasser? Begründe beides mit dem, was die Farbstoffe am Papier und im Laufmittel tun, und zeig an deinen Flecken, ob es zu deiner Tinte passte. Berechne die R_f-Werte und vergleiche. Welchem Vergleichsstift ordnest du welchen Fleck vorläufig zu, was bleibt offen? Was kann dein Versuch nicht zeigen?\n\n---\n\nLass dir ruhig Zeit. Wenn du fertig bist, schick alles zusammen. Wenn du lieber erst etwas anderes lernen möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b88c3d3-421d-5d37-82ed-52649bc64d8c"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "801790f9-be3a-51fe-9b0f-3452c1bba887"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 25.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Safran zum halben Preis\n\n## A · Zwei Läufe deuten\n\n**Benzin:** Benzin ist unpolar und hat nur schwache London-Kräfte. Es kann mit den polaren Farbstoffen keine Wasserstoffbrücken oder Ionenwechselwirkungen eingehen. Sie lösen sich darin nicht und haften stattdessen an der polaren Kieselgelschicht (Si–OH). Ohne Lösen gibt es keinen Transport, also bleiben alle am Start.\n\n**Lauf 1, was die Teilchen tun:** Jedes Teilchen wechselt ständig zwischen \"an der Schicht gebunden\" und \"im Laufmittel gelöst\". Es wird nur mitgetragen, solange es gelöst ist. Je länger es gebunden ist, desto kürzer ist sein Weg.\n- Crocin hat 14 OH-Gruppen und bildet sehr viele Wasserstoffbrücken zum Kieselgel. Es haftet stark und kommt kaum voran.\n- F hat zwei −SO₃⁻-Gruppen. Sie sind geladen und polar und haften ebenfalls stark am Kieselgel.\n- Curcumin hat nur wenige polare Stellen. Es haftet schwach, löst sich gut im Laufmittel und wandert fast mit der Front.\n\n**R_f = Strecke / Front** (beide ab Startlinie):\n\n| Probe | Lauf 1 (Front 6,4) | Lauf 2 (Front 5,8) |\n| --- | --- | --- |\n| Crocin | 1,7/6,4 = 0,27 | 3,3/5,8 = 0,57 |\n| Curcumin | 5,5/6,4 = 0,86 | 0,9/5,8 = 0,16 |\n| F | 1,7/6,4 = 0,27 | 5,2/5,8 = 0,90 |\n| U | 0,27 und 0,86 | 0,16 und 0,90 |\n\n**Lauf 1 allein:** U hat zwei Flecken. Der bei 0,86 passt zu Curcumin. Der bei 0,27 passt zu Crocin oder F, denn beide haben 0,27. Lauf 1 kann diese beiden nicht unterscheiden.\n\n**Lauf 2 dazu:** Hier haben Crocin (0,57) und F (0,90) verschiedene Werte. U hat Flecken bei 0,16 (Curcumin) und 0,90 (F). Bei 0,57 ist kein Fleck. Der Fleck bei 0,27 aus Lauf 1 war also F und nicht Crocin.\n\n**Ergebnis:** U enthält vermutlich Curcumin und F, und Crocin fehlt. Das wäre also gefärbtes, gefälschtes Safranpulver.\n\n**Sicherheit:**\n- Bei Curcumin und F bin ich ziemlich sicher, weil beide Läufe stimmen. Bewiesen ist die Identität aber nicht, denn ein anderer Stoff könnte in beiden Systemen zufällig gleich laufen.\n- Dass Crocin fehlt, ist unter diesen Bedingungen sicher. Eine sehr kleine Menge unter der Nachweisgrenze könnte ich aber nicht sehen.\n\n**Platte 2:** Die Reihenfolge ist fast umgekehrt, also ist die Schicht unpolar.\n- Curcumin ist der am wenigsten polare Stoff und haftet jetzt am stärksten (R_f 0,16).\n- F, der polarste Stoff, läuft fast mit der Front (0,90).\n\nAn der Oberfläche könnten lange Kohlenwasserstoffketten sitzen, z. B. C₁₈-Ketten. F ist geladen und von Wasser umhüllt. Es löst sich gut im polaren Laufmittel und hat mit der unpolaren Schicht kaum Wechselwirkung. Deshalb wird es fast ohne Verzögerung mitgetragen.\n\n## B · Der andere Stand\n\n**Richtig bei Emil:** Gleiche Stoffe haben unter gleichen Bedingungen den gleichen R_f. Ein anderer R_f würde also auf einen anderen Stoff hindeuten.\n\n**Fehler:** Er misst vom Plattenrand und nicht von der Startlinie. Richtig sind:\n- Fleck: 3,2 − 1,4 = 1,8 cm\n- Front: 8,1 − 1,4 = 6,7 cm\n- R_f = 1,8/6,7 = **0,27**\n\nDas ist der Wert von Crocin (und F) in Lauf 1. Sein Schluss \"kein Crocin\" ist nicht begründet.\n\n**Was man weiß:** V ist nicht Curcumin (0,86). V ist vereinbar mit Crocin und mit F. V könnte auch ein dritter Stoff mit gleichem R_f sein, oder ein Gemisch.\n\n**Was man nicht weiß:** Welcher der beiden Stoffe es ist, und ob es überhaupt einer davon ist.\n\n**Plan:** Lauf 2 mit der unpolaren Platte und Methanol/Wasser. Auf dieselbe Platte kommen V, Crocin und F nebeneinander, dazu ein Mischfleck V + Crocin. Die Startlinie zeichne ich mit Bleistift, und alle Strecken messe ich ab der Startlinie.\n- V bei R_f ≈ 0,57 (Crocin-Höhe), und der Mischfleck bleibt ein Fleck: V ist mit Crocin vereinbar, aber nicht bewiesen.\n- V bei R_f ≈ 0,90: vereinbar mit F, nicht mit Crocin.\n- V bei einem anderen Wert: weder Crocin noch F, also ein anderer Stoff.\n- V mit zwei Flecken: Gemisch, das in Lauf 1 nicht getrennt war.\n\n## C · Eigene Trennung (Protokoll)\n\n**Aufbau:**\n- Papier: Kaffeefilter, Streifen 12 × 3 cm.\n- Laufmittel: Salzwasser, ca. ½ TL Salz in 150 mL Leitungswasser, Füllhöhe 1 cm.\n- Startlinie: mit Bleistift bei 2,0 cm vom unteren Rand, Wasserspiegel darunter bei 1 cm.\n- Stifte: Braun (Testprobe, in der Übung nicht untersucht), Gelb, Rot und Blau (Vergleich), alle auswaschbar. Die Punkte haben 1 cm Abstand zueinander.\n\n**Was schiefging:**\n- Beim ersten Versuch standen die Punkte zu dicht und liefen ineinander.\n- Außerdem stand der Wasserspiegel knapp über der Startlinie, sodass sich die Farbe im Glas löste. Beide Streifen habe ich verworfen.\n- Beim zweiten Versuch lehnte der Streifen an der Glaswand und die Front war leicht schief (7,3 links, 7,5 rechts). Ich messe an der Fleckenmitte und nehme 7,5 cm.\n- Ein Vorversuch mit reinem Wasser schmierte stärker, vor allem der blaue Fleck. Mit Salzwasser waren die Flecken schärfer.\n\n**Messwerte** (Front 7,5 cm ab Startlinie):\n\n| Probe | Fleck | Strecke | R_f |\n| --- | --- | --- | --- |\n| Braun | gelb | 6,6 cm | 0,88 |\n| Braun | rot-rosa | 4,1 cm | 0,55 |\n| Braun | blau-violett | 1,2 cm | 0,16 |\n| Gelb | gelb | 6,5 cm | 0,87 |\n| Rot | rot | 4,4 cm | 0,59 |\n| Blau | blau | 1,4 cm | 0,19 |\n\n**Warum Papier:** Papier besteht aus Cellulose mit vielen OH-Gruppen und ist polar. Die Farbstoffe bilden Wasserstoffbrücken oder Ionenbindungen mit dem Papier und haften je nach Polarität unterschiedlich stark.\n\n**Warum Wasser oder Salzwasser:** Auswaschbare Tinten sind wasserlöslich, also polar oder geladen. Wasser löst sie, wandert per Kapillarkraft nach oben und nimmt sie mit. Die Salzionen schirmen Ladungen ab und konkurrieren um Bindungsstellen am Papier. Das macht die Flecken schärfer und weniger verschmiert.\n\n**Passte es zur Tinte?** Ja. Alle Farbstoffe haben den Start verlassen und laufen verschieden weit.\n- Der blaue Farbstoff haftet stark am Papier (R_f 0,16) und ist vermutlich stark polar oder geladen.\n- Der gelbe löst sich gut im Laufmittel und läuft fast mit der Front (0,88).\n\n**Zuordnung (vorläufig):**\n- Gelber Fleck von Braun (0,88) ↔ Gelb-Stift (0,87): sehr nah.\n- Roter Fleck (0,55) ↔ Rot-Stift (0,59): Differenz 0,04, wahrscheinlich gleich.\n- Blauer Fleck (0,16) ↔ Blau-Stift (0,19): Differenz 0,03, wahrscheinlich gleich.\n\nAlle drei Zuordnungen sind nur vorläufig. Offen bleibt, ob es wirklich derselbe Stoff ist oder nur einer mit ähnlichem R_f.\n\n**Was der Versuch nicht zeigen kann:**\n- Er beweist keine Identität, denn gleiche R_f-Werte sind nur vereinbar mit \"gleicher Stoff\".\n- Ich habe nur ein System (Papier + Salzwasser) benutzt. Ein zweites Laufmittel oder eine zweite Platte würde die Zuordnung erst absichern.\n- Farblose Stoffe sieht man nicht.\n- Meine Messung hat eine Unsicherheit von etwa ±0,1 bis 0,2 cm, dazu kommen Papier, Temperatur und Salzgehalt.\n- Ein Fleck kann mehrere Stoffe enthalten, die gleich weit laufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 20 von 20 Punkten, bestanden\n\n„Safran zum halben Preis“ ist damit gemeistert und gespeichert. Eine starke Abgabe.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 · Haften und Lösen | 4/4 | Das Wechselspiel zwischen Schicht und Laufmittel erklärt Benzin, Crocin, F und Curcumin schlüssig. |\n| A2 · Zwei Läufe | 4/4 | Alle R_f-Werte stimmen. Du hast Lauf 1 richtig offengelassen und Nachweis und Beweis sauber getrennt. |\n| A3 · Unbekannte Platte | 4/4 | Unpolare Schicht richtig erschlossen, mit C₁₈-Ketten und dem Verhalten von F. |\n| B · Emils Fehler | 4/4 | Auf 0,27 korrigiert und einen aussagekräftigen Lauf mit allen Folgerungen geplant. |\n| C · Eigene Trennung | 4/4 | Nachvollziehbares Protokoll, richtige R_f-Werte, vorsichtige Zuordnung und klare Grenzen. |\n\n**Zum Weiterdenken (ohne Punktabzug):**\n- **Benzin im Vergleich:** Das Laufmittel aus Lauf 1 löst die Farbstoffe nicht nur. Es besetzt auch selbst Plätze am Kieselgel und verdrängt sie so. Benzin kann beides kaum.\n- **Crocin in Lauf 2:** Sein mittlerer Wert passt ins Bild. Die Kohlenstoffkette haftet etwas an der unpolaren Schicht, die Zuckerreste ziehen ins Laufmittel.\n- **Salzwasser:** Das bessere Argument ist, dass sich die Farbstoffe darin schlechter lösen und deshalb länger am Papier bleiben. Konkurrenz um Bindungsstellen würde sie eher weiter laufen lassen.\n- **Roter Fleck:** Der Abstand zum Rot-Stift beträgt 0,3 cm. Das ist mehr als deine geschätzte Messunsicherheit, auf demselben Streifen also eher ein Hinweis auf zwei verschiedene Farbstoffe. „Wahrscheinlich gleich“ ist daher zu zuversichtlich.\n- **Nächster Versuch:** Vier Punkte mit 1 cm Abstand füllen einen 3 cm breiten Streifen bis an die Ränder. Ein breiterer Streifen wäre besser.\n\nAls Nächstes sind **11 Karteikarten** dieser Einheit fällig. Danach wäre „1. Hauptsatz anwenden“ dran.\n\n**Möchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 11,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "801790f9-be3a-51fe-9b0f-3452c1bba887"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 29.1,
+    "learner": 53.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten zum Halbjahr Q1 sind gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib hier **„weiter“**, dann geht es mit dem nächsten Schritt weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-q1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: 1. Hauptsatz anwenden\n\nDu nimmst einen Topf heiße Suppe vom Herd, eine Stunde später ist sie kalt. **Ist ihre Energie verschwunden?**\n\nUm das zu klären, ziehst du in Gedanken eine Grenze: Innen ist das **System**, außen die **Umgebung**.\n\n| System | Stoffe hinüber? | Energie hinüber? | Beispiel |\n| --- | --- | --- | --- |\n| offen | ja | ja | Topf ohne Deckel, Dampf zieht ab |\n| geschlossen | nein | ja | zugeschraubtes Glas |\n| isoliert | nein | nein | ideale Thermoskanne (ein Modell) |\n\nDie **innere Energie U** eines geschlossenen Systems ändert sich durch Wärme Q oder Arbeit W:\n\n**ΔU = Q + W**\n\nWas ins System hineingeht, zählt positiv, was hinausgeht, negativ. Der **1. Hauptsatz** sagt: Energie entsteht nicht und verschwindet nicht, sie wird nur übertragen oder umgewandelt. Gibt der Inhalt eines starren Glases 60 kJ Wärme an ein Wasserbad ab, gilt für ihn ΔU = −60 kJ und für das Wasser ΔU = +60 kJ. Glas, Schüssel und Luft sind dabei vernachlässigt.\n\n## Jetzt du: Zwei Beutel im Vergleich\n\nEin **Trockenbeutel** enthält Körnchen, die Wasserdampf aus der Luft binden. Solange die dichte Schutzfolie darum sitzt, lässt sie nur Wärme durch. Ohne Folie wird der Beutel in feuchter Luft schwerer. Beim Binden des Wassers wird Wärme frei.\n\nEine **Kältekompresse** ist ein dichter Beutel. Darin liegen Wasser und ein Salz getrennt voneinander. Drückst du kräftig darauf, löst sich das Salz, und der Beutel wird sehr kalt. Du legst ihn mit einer warmen Flasche Saft in eine **Kühlbox** mit gut gedämmten Wänden und dichtem, gedämmtem Deckel.\n\n1. Ordne vier Systeme ein: den Trockenbeutel mit Folie, den Trockenbeutel ohne Folie, die Kältekompresse und die Kühlbox mit ihrem ganzen Inhalt. Welches ist offen, welches geschlossen, welches beinahe isoliert? Woran erkennst du es?\n2. In unserem Rechenbeispiel nimmt die Kompresse in der Box 25 kJ Wärme auf. Die Flasche gibt aber nur 21 kJ ab. Vernachlässige Arbeit und Änderungen der inneren Energie von Luft, Wänden und Deckel. Wie passt das zum ersten Hauptsatz? Gib ΔU für die Kompresse, für die Flasche und für die ganze Box an.\n3. Abends hat der Trockenbeutel wieder Zimmertemperatur. Tom sagt: „Die frei gewordene Energie ist jetzt weg.“ Was antwortest du ihm?\n\nVersuch es ruhig mit deinen ersten Ideen. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 10,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "801790f9-be3a-51fe-9b0f-3452c1bba887"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "56bc6377-1291-58bc-b433-5b9f673888e9"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 25.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Systeme einordnen**\n- Trockenbeutel mit Folie: geschlossen. Die Folie lässt nur Wärme durch, keinen Stoff (Wasserdampf).\n- Trockenbeutel ohne Folie: offen. Wasserdampf kommt hinein (der Beutel wird schwerer), und Wärme kann auch hinaus.\n- Kältekompresse: geschlossen. Der Beutel ist dicht, es geht kein Stoff durch. Wärme kann durch die Wand, und durch das Drücken wird Arbeit verrichtet.\n- Kühlbox mit ganzem Inhalt: beinahe isoliert. Die Wände und der Deckel sind gut gedämmt und dicht, also geht kaum Stoff oder Energie durch. Ganz isoliert ist sie nicht, weil Dämmung nie perfekt ist.\n\n**2. Kompresse und Flasche**\nRechnung mit ΔU = Q + W, Arbeit vernachlässigt (W = 0):\n- Kompresse: Q = +25 kJ, also ΔU = +25 kJ\n- Flasche: Q = −21 kJ, also ΔU = −21 kJ\n- Ganze Box: ΔU = +25 kJ + (−21 kJ) = +4 kJ\n\nDie Box ist beinahe isoliert, also müsste ΔU insgesamt etwa 0 sein. Die Summe zeigt aber +4 kJ. Der erste Hauptsatz wird dadurch nicht verletzt. Die 4 kJ müssen aus einer anderen Stelle kommen, die ich vernachlässigt habe: aus Luft, Wänden oder Deckel, oder von außen durch die nicht perfekte Dämmung. Wenn ich die innere Energie von Luft und Wänden mitrechne, die um etwa −4 kJ sinkt, geht die Bilanz auf. Die Energie ist also nicht aus dem Nichts entstanden, ich habe nur nicht alles mitgezählt.\n\n**3. Antwort an Tom**\nDie Energie ist nicht weg. Sie ist als Wärme an die Umgebung (Luft, Raum) übergegangen und hat sie ein bisschen erwärmt. Der Beutel hat Zimmertemperatur, weil er die Wärme abgegeben hat. Nach dem 1. Hauptsatz geht Energie nicht verloren, sie verteilt sich nur auf die Umgebung, und dort ist sie nur schwer wieder nutzbar. Beim Beutel gilt ΔU = Q mit negativem Q, und die Umgebung nimmt genau diese Energie auf.",
+   "coach": [
+    "**Sehr gut gelöst.** „1. Hauptsatz anwenden“ ist aus meiner Sicht gemeistert und gespeichert.\n\n- **Systeme:** Alle vier sind richtig eingeordnet und damit begründet, was über die Grenze kommt.\n- **Energiebilanz:** ΔU ist mit den richtigen Vorzeichen angegeben: +25 kJ, −21 kJ und +4 kJ.\n- **Tom:** Du hast klar erklärt, dass die Energie in die Umgebung übergegangen ist.\n\n**Eine Präzisierung zu Aufgabe 2:** Änderungen in Luft, Wänden und Deckel solltest du hier vernachlässigen. Damit bleibt nur eine Erklärung: **Die 4 kJ sind als Wärme von außen durch die Dämmung in die Box gelangt.** Die Umgebung hat also 4 kJ abgegeben. Die Box ist eben nur *beinahe* isoliert, deshalb muss ihr ΔU nicht null sein.\n\nAls Nächstes sind **2 Karteikarten** dieser Einheit fällig. Danach käme „Innere Energie und Enthalpie in Reaktionssystemen abgrenzen“.\n\n**Möchtest du mit den Karten weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4928d5d1-e790-5883-9349-3b03a1c63b99"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 7.4
+   }
+  }
+ ]
+}

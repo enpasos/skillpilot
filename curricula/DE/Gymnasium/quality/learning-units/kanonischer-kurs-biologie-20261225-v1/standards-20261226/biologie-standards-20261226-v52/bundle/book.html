@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Biologie · neue Lernziele zu den Bildungsstandards und geänderte Voraussetzungen, Teil 4</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1.5mm; }
+    /* The same stacks reach a little past the text edge when a formula ends a line. */
+    .goal-description > p:has(.katex .vlist) { padding-right: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Biologie · neue Lernziele zu den Bildungsstandards und geänderte Voraussetzungen, Teil 4</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>11 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Biologie · neue Lernziele zu den Bildungsstandards und geänderte Voraussetzungen, Teil 4, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:biologie-standards-20261226-scope-v51-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-c8755664f4a2cdcdd99ac84f" aria-label="Biologie"><a href="#goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3"><span class="toc-entry-label">Biologie</span></a></h2>
+          <span class="toc-entry-meta"><span>11 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3" data-goal-id="7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3" data-page-number="1" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-title"><a class="goal-self-link" href="#goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3">Dauerbelastung und Erholung beurteilen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:c811f061c3cb03b58071be36d6f393379f7c6513f68e5daa21cfedd896c375c2" data-rendered-digest="sha256:ef0d51a0d7961c5589f3802e85efbf661c6b532d1454f1947ec5e5a2d7fcb142" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3/7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3.p1-20261226.png" alt="Neben einem Volleyball steht die Frage „Wann lässt die Anspannung nach?“ Zwei schematische Diagramme zeigen die Anspannung über die Zeit. In beiden markiert eine gestrichelte Linie den Ruhewert. Links unter „Rund um das Spiel“ steigt die grüne Kurve vor dem Spiel an, bleibt im schattierten Bereich „Spiel“ hoch und fällt danach auf den Ruhewert zurück. Der Abfall ist mit „Erholung“ beschriftet. Rechts unter „Sorge über Wochen“ bleibt die rotbraune Kurve meist hoch. Sie sinkt dreimal kurz ab, bleibt dabei jeweils deutlich über dem Ruhewert und steigt wieder an.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-description-heading">
+        <p class="section-heading" id="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einer erfundenen Person Auslöser von Stress und Erholungsphasen erkennen, mögliche Folgen anhaltender Belastung erläutern und passende Möglichkeiten der Entlastung begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-requires-heading">
+          <p class="section-heading" id="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-reverse-heading">
+          <p class="section-heading" id="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-ecb36424-419a-5aed-8b1e-ae579992b3b5" rel="noreferrer noopener"><span>Die Stressreaktion des Körpers erklären</span> <code>ecb36424-419a-5aed-8b1e-ae579992b3b5</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-9f30d1c8-c99c-581c-abe6-dc79ce129db8" rel="noreferrer noopener"><span>Hinter dem Vorhang</span> <code>9f30d1c8-c99c-581c-abe6-dc79ce129db8</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:abb8a1df1cc854d6c5317784a727fcc12156fe8724dd717f36065efe8cd2e9ab</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3&amp;goalFingerprint=sha256%3Aabb8a1df1cc854d6c5317784a727fcc12156fe8724dd717f36065efe8cd2e9ab&amp;pageFingerprint=sha256%3A9f74f4d0e7d10e55b135cc30646330e2b0d3b34500fa8a2488c3a82ca94575ae&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-ba96880f-d31e-54c2-8139-4a748fc9541a" data-goal-id="ba96880f-d31e-54c2-8139-4a748fc9541a" data-page-number="2" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-title"><a class="goal-self-link" href="#goal-ba96880f-d31e-54c2-8139-4a748fc9541a">HIV und AIDS einordnen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>ba96880f-d31e-54c2-8139-4a748fc9541a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:b102a1d3f2bc1adb5b2f4450b9a726fae3c2c09b01866b2551ed89b8c67b86aa" data-rendered-digest="sha256:f5c5ecd21f365984e062304fe4f9c8fc8a120d38b0b0be98b5bbd21099e07c90" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/ba96880f-d31e-54c2-8139-4a748fc9541a/ba96880f-d31e-54c2-8139-4a748fc9541a.p1-20261225.png" alt="Ein violettes HIV-Teilchen dockt an eines von fünf sichtbaren blauen Oberflächeneiweißen einer CD4-Helferzelle an. Die Größen sind nicht maßstäblich dargestellt. Ein Pfeil zeigt, dass sich aus einer unbehandelten HIV-Infektion AIDS entwickeln kann, ein Stadium mit stark geschwächter Abwehr. Eine Therapie kann AIDS meist verhindern, und Kondome schützen beim Sex vor HIV.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-description-heading">
+        <p class="section-heading" id="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann erklären, wie eine HIV-Infektion zu AIDS führen kann, und daraus darstellen, warum Prävention wichtig ist und worauf sie zielt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-requires-heading">
+          <p class="section-heading" id="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-reverse-heading">
+          <p class="section-heading" id="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-41467314-3611-5ee3-98c5-f1e8eca2efc2" rel="noreferrer noopener"><span>Bakterielle und virale Infektionen unterscheiden</span> <code>41467314-3611-5ee3-98c5-f1e8eca2efc2</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-1f65f78e-b528-5d88-ad00-8e8714a2303e" rel="noreferrer noopener"><span>Unspezifische, spezifische Abwehr und Allergien erläutern</span> <code>1f65f78e-b528-5d88-ad00-8e8714a2303e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-63856e48-8ed9-5942-8a1d-1d53ad29416d" rel="noreferrer noopener"><span>Sexuell übertragbare Erkrankungen vermeiden</span> <code>63856e48-8ed9-5942-8a1d-1d53ad29416d</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-ba96880f-d31e-54c2-8139-4a748fc9541a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-54fbb029-d816-5d24-bb14-7a75d9237221" rel="noreferrer noopener"><span>Vor der Sendung</span> <code>54fbb029-d816-5d24-bb14-7a75d9237221</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-7bafef1d-e835-505e-b149-4174a14bdeb4" rel="noreferrer noopener"><span>Fragen an das Schulradio</span> <code>7bafef1d-e835-505e-b149-4174a14bdeb4</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d0e072f83815c69899367630b889c12b2f268e038a3772102f4d18080ad7d222</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=ba96880f-d31e-54c2-8139-4a748fc9541a&amp;goalFingerprint=sha256%3Ad0e072f83815c69899367630b889c12b2f268e038a3772102f4d18080ad7d222&amp;pageFingerprint=sha256%3A57c5ee521fc732d40e86fa2f606a95404a65e524865e415216bc0cd380223b43&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b" data-goal-id="b358d8c5-d6d0-5ae5-91ad-57f84a3d779b" data-page-number="3" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-title"><a class="goal-self-link" href="#goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b">Die Entstehung neuer Arten erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>b358d8c5-d6d0-5ae5-91ad-57f84a3d779b</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:1463ac340a13d89818d5137fe6735dbb952a1db3076e00a7a8a52209460507ef" data-rendered-digest="sha256:c3c0930126f9e5b67d4c46f373a9ba776ab6de68610261d4602bde670acb7bfc" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/b358d8c5-d6d0-5ae5-91ad-57f84a3d779b/b358d8c5-d6d0-5ae5-91ad-57f84a3d779b.p1-20261226.png" alt="1 Auf einer Insel leben Grillen einer Population, die rasch oder langsam zirpen. Eine Lupe zeigt eine Grille mit sechs Beinen und zwei Fühlern. 2 Das steigende Meer trennt die Population, und über viele Generationen überwiegt auf der kleinen Insel rasches Zirpen (drei kurze orange Bögen), auf der großen langsames Zirpen (zwei lange violette Bögen). 3 Eine Landbrücke verbindet die Inseln wieder, doch die beiden Herzen zwischen gleichfarbigen Rufsymbolen zeigen, dass sich Paare nur innerhalb der jeweiligen Gruppe bilden.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-description-heading">
+        <p class="section-heading" id="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann erklären, wie sich getrennte Populationen über viele Generationen durch Zufall und Auslese auseinanderentwickeln, und an Befunden zum Fortpflanzungserfolg begründen, ob dabei neue Arten entstanden sind.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-requires-heading">
+          <p class="section-heading" id="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-reverse-heading">
+          <p class="section-heading" id="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-e21a05ef-affb-580d-aa04-ae8670e9fbff"><span>Verwandtschaft in einem Stammbaum ablesen</span><code>e21a05ef-affb-580d-aa04-ae8670e9fbff</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-72fac740-85c5-593f-9115-8a98d0106bf1" rel="noreferrer noopener"><span>Evolution durch Variabilität und Selektion erklären</span> <code>72fac740-85c5-593f-9115-8a98d0106bf1</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-2164195d-2987-54d6-8f9a-cbb1c3a3b6cb" rel="noreferrer noopener"><span>Arten als Fortpflanzungsgemeinschaft unterscheiden</span> <code>2164195d-2987-54d6-8f9a-cbb1c3a3b6cb</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-ad24991a-e43f-569d-adcf-db8d359cfa04" rel="noreferrer noopener"><span>Die Fischkartei vom Felssee</span> <code>ad24991a-e43f-569d-adcf-db8d359cfa04</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:0e7b5f1e95b46913a0a150d3129975a3284f44aa7c15b5731323211efa5ef53f</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=b358d8c5-d6d0-5ae5-91ad-57f84a3d779b&amp;goalFingerprint=sha256%3A0e7b5f1e95b46913a0a150d3129975a3284f44aa7c15b5731323211efa5ef53f&amp;pageFingerprint=sha256%3A9ce6f708a147f200fcb9d91c168098003f56b762832db2756d293bc9d3a02930&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-e3dba699-eca0-514a-8f06-79b4a5db8274" data-goal-id="e3dba699-eca0-514a-8f06-79b4a5db8274" data-page-number="4" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-title"><a class="goal-self-link" href="#goal-e3dba699-eca0-514a-8f06-79b4a5db8274">Fossilien zeitlich einordnen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>e3dba699-eca0-514a-8f06-79b4a5db8274</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:23723db3500e83f99d595f32fb6953d1491bdc2b53c2822ac2bcf34d225fe449" data-rendered-digest="sha256:3aeee40e9ba14dd72a26c7565fc74fe0793701aae9fd1c4b16bedf1c3d937793" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/e3dba699-eca0-514a-8f06-79b4a5db8274/e3dba699-eca0-514a-8f06-79b4a5db8274.p1-20261226.png" alt="Wie alt ist die Schicht? Im erfundenen Beispiel steckt links im Stein ein Ammonit der Art A mit weit auseinanderliegenden Rippen und rechts in der Felswand einer der Art B mit engen Rippen. Die Zeitachse läuft von alt nach jung, von links nach rechts über die Marken 165, 160, 155, 150 und 145 Millionen Jahre vor heute. Der grüne Balken für A reicht von 161 bis 159, der violette für B von 152 bis 149 Millionen Jahren vor heute, also ist die Schicht mit A älter.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-description-heading">
+        <p class="section-heading" id="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Funde aus der Geschichte der Wirbeltiere mit Leitfossilien zeitlich einordnen und auf einer Zeitachse von alt nach jung ordnen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-requires-heading">
+          <p class="section-heading" id="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-reverse-heading">
+          <p class="section-heading" id="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985"><span>Den Landgang der Wirbeltiere rekonstruieren</span><code>6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985</code><span class="reference-page">S. 6</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e3dba699-eca0-514a-8f06-79b4a5db8274-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-9425347d-25bd-5095-9198-7574f255c938" rel="noreferrer noopener"><span>Merkmale und Gemeinsamkeiten der fünf Wirbeltiergruppen nennen</span> <code>9425347d-25bd-5095-9198-7574f255c938</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:b13ab7f53f20d1fdced9b2e9598b833596d475589bf871121522132cdfd5a3c7</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=e3dba699-eca0-514a-8f06-79b4a5db8274&amp;goalFingerprint=sha256%3Ab13ab7f53f20d1fdced9b2e9598b833596d475589bf871121522132cdfd5a3c7&amp;pageFingerprint=sha256%3Aa89e5a5aaf01a25dac7a08df093106f1dd632a73805b0efcebce649af388eefc&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff" data-goal-id="e21a05ef-affb-580d-aa04-ae8670e9fbff" data-page-number="5" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff-title"><a class="goal-self-link" href="#goal-e21a05ef-affb-580d-aa04-ae8670e9fbff">Verwandtschaft in einem Stammbaum ablesen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>e21a05ef-affb-580d-aa04-ae8670e9fbff</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:2da6e461fc247326ff18995543336a99d827f447e90919f102397d272d3d9568" data-rendered-digest="sha256:f3bf31d0798032923551694aa6d8a410f7c19aaff6fc79e26284a77ca9ea5837" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/e21a05ef-affb-580d-aa04-ae8670e9fbff/e21a05ef-affb-580d-aa04-ae8670e9fbff.p1-20261226.png" alt="Zwei Stammbäume zeigen dieselbe Verwandtschaft. Ein Zeitpfeil weist nach oben zu „heute“, wo alle drei Spitzen auf gleicher Höhe liegen. Links stehen Katze, Krokodil und Reiher, rechts sind die Äste von Krokodil und Reiher vertauscht. Der violette Punkt markiert den gemeinsamen Vorfahren aller drei, der grüne darüber den jüngeren gemeinsamen Vorfahren von Krokodil und Reiher.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff-description-heading">
+        <p class="section-heading" id="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem Stammbaum gemeinsame Vorfahren und die Reihenfolge der Verzweigungen ablesen und erklären, warum heute lebende Arten keine Vorstufen voneinander sind.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff-requires-heading">
+          <p class="section-heading" id="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-b358d8c5-d6d0-5ae5-91ad-57f84a3d779b"><span>Die Entstehung neuer Arten erklären</span><code>b358d8c5-d6d0-5ae5-91ad-57f84a3d779b</code><span class="reference-page">S. 3</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff-reverse-heading">
+          <p class="section-heading" id="goal-e21a05ef-affb-580d-aa04-ae8670e9fbff-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985"><span>Den Landgang der Wirbeltiere rekonstruieren</span><code>6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985</code><span class="reference-page">S. 6</span></a></li></ul>
+        </section>
+        
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ba72120f1876f401c99ac4f03248f537dec8f165e444806f44bdf999ce4b3320</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=e21a05ef-affb-580d-aa04-ae8670e9fbff&amp;goalFingerprint=sha256%3Aba72120f1876f401c99ac4f03248f537dec8f165e444806f44bdf999ce4b3320&amp;pageFingerprint=sha256%3A3a3813520c89271f9b65b989494333061a0c5a248cb7d60606e913427270b1a0&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985" data-goal-id="6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985" data-page-number="6" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-title"><a class="goal-self-link" href="#goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985">Den Landgang der Wirbeltiere rekonstruieren</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:7fa34d7f34a7cc70c321d4b82f030af32618b07cc672fd2e64dd72a685a4b8e8" data-rendered-digest="sha256:7e8d65724fcab7edb1418f3fa50869b9b2112a82993e41bf6b992dc7ffa3d259" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985/6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985.p1-20261226.png" alt="Unter der Überschrift „Gleicher Bauplan“ stehen links die Brustflosse von Tiktaalik und rechts das Vorderbein des Bären. Von der Schulter aus folgen bei beiden auf 1 orangefarbenen Knochen 2 grüne Knochen nebeneinander und dann mehrere kleine violette Knochen. Am Flossenrand liegen dünne blaue Flossenstrahlen, beim Bären folgen auf die Handwurzel die gelben Mittelhandknochen und fünf Finger. Das Schema ist nicht maßstäblich.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-description-heading">
+        <p class="section-heading" id="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an fossilen und heutigen Wirbeltieren beschreiben, wie sich die Gliedmaßen beim Übergang vom Wasser an Land veränderten, und mit einer Übergangsform eine Hypothese zur Verwandtschaft prüfen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-requires-heading">
+          <p class="section-heading" id="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-e3dba699-eca0-514a-8f06-79b4a5db8274"><span>Fossilien zeitlich einordnen</span><code>e3dba699-eca0-514a-8f06-79b4a5db8274</code><span class="reference-page">S. 4</span></a></li><li><a href="#goal-e21a05ef-affb-580d-aa04-ae8670e9fbff"><span>Verwandtschaft in einem Stammbaum ablesen</span><code>e21a05ef-affb-580d-aa04-ae8670e9fbff</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-reverse-heading">
+          <p class="section-heading" id="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-5e812290-8d1d-51be-b873-0c3a55e315c1" rel="noreferrer noopener"><span>Die Knochen aus dem Flusstal</span> <code>5e812290-8d1d-51be-b873-0c3a55e315c1</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:b23e673e6bb20ccd3dda58f05b797f9fd162d134f82f569493f5caa1f5048efe</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985&amp;goalFingerprint=sha256%3Ab23e673e6bb20ccd3dda58f05b797f9fd162d134f82f569493f5caa1f5048efe&amp;pageFingerprint=sha256%3A85cd36661709ee3fcebea8fdb1955efd9c4435aed7ff7f429501cf8752af2b28&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604" data-goal-id="031fd4f3-906e-5919-ae7f-a2b0b9220604" data-page-number="7" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-title"><a class="goal-self-link" href="#goal-031fd4f3-906e-5919-ae7f-a2b0b9220604">Genetische Familienberatung ethisch bewerten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>031fd4f3-906e-5919-ae7f-a2b0b9220604</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:16c5f23e5e21db2b9de05bd932a3aac61130f3523f4a5abb9a03f1249ec30d0c" data-rendered-digest="sha256:0b69883a5e98ae379b590245b002afe028ba34b51f21ec033b47db9750ac8e22" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/031fd4f3-906e-5919-ae7f-a2b0b9220604/031fd4f3-906e-5919-ae7f-a2b0b9220604.png" alt="Zwei Erwachsene führen ein ruhiges Beratungsgespräch am leeren Tisch. Daneben stehen drei gleichrangige Optionen: Gespräch mit Stammbaumsymbol, gezielter Test mit Lupe auf einer Stelle und breites Panel mit mehreren Sequenzstreifen und Fragezeichen. Ein Schloss steht für den Schutz familiärer Informationen; die große Beschriftung lautet Informierte Wahl.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-description-heading">
+        <p class="section-heading" id="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Methoden der genetischen Familienberatung gegeneinander abgrenzen, Vor- und Nachteile bewerten und in Entscheidungssituationen begründete Entscheidungen auch aus ethischer Sicht treffen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-requires-heading">
+          <p class="section-heading" id="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-reverse-heading">
+          <p class="section-heading" id="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-440854be-7f06-5678-91cb-ba8dcab56959" rel="noreferrer noopener"><span>Stammbäume analysieren</span> <code>440854be-7f06-5678-91cb-ba8dcab56959</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-f0969375-476b-5de3-91c0-3031de7c50d1" rel="noreferrer noopener"><span>Kriteriengeleitete Entscheidungen treffen</span> <code>f0969375-476b-5de3-91c0-3031de7c50d1</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-9dc56d7d-3321-55b6-8988-cfc74abdc341" rel="noreferrer noopener"><span>Genetische Beratung</span> <code>9dc56d7d-3321-55b6-8988-cfc74abdc341</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-031fd4f3-906e-5919-ae7f-a2b0b9220604-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-1cfb2f8b-d44b-57f4-aae0-c5d9f55a1c6a" rel="noreferrer noopener"><span>Sek-II-Abschlussaufgaben Biologie bearbeiten</span> <code>1cfb2f8b-d44b-57f4-aae0-c5d9f55a1c6a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-a493c7f7-b5da-51c9-93aa-74c71bf9a2f1" rel="noreferrer noopener"><span>Zwei Stellen am Handrücken</span> <code>a493c7f7-b5da-51c9-93aa-74c71bf9a2f1</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 7 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:acc9c0744c46694f032f7f23d8095ad85b0f145cbb031c902ed9b4927c686218</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=031fd4f3-906e-5919-ae7f-a2b0b9220604&amp;goalFingerprint=sha256%3Aacc9c0744c46694f032f7f23d8095ad85b0f145cbb031c902ed9b4927c686218&amp;pageFingerprint=sha256%3A3d2b2f6f8fa32ff2cfcb79e5cb310242ea1d7cfafb49210385e8c89b0ceb7403&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=7" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-32f47903-0788-5c27-ac88-7464f481f2f7" data-goal-id="32f47903-0788-5c27-ac88-7464f481f2f7" data-page-number="8" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-32f47903-0788-5c27-ac88-7464f481f2f7-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-32f47903-0788-5c27-ac88-7464f481f2f7-title"><a class="goal-self-link" href="#goal-32f47903-0788-5c27-ac88-7464f481f2f7">Fotosynthese modellieren</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>32f47903-0788-5c27-ac88-7464f481f2f7</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:a0e5ad59e128ab313e9b884c9ec01156a82ee41c3f9b2473bf4639a28233652d" data-rendered-digest="sha256:6f487fef951872aea38543fcd4156eded8c68600d1a58752d9ef33144c611e7b" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/32f47903-0788-5c27-ac88-7464f481f2f7/32f47903-0788-5c27-ac88-7464f481f2f7.png" alt="Ein grüner Chloroplast zeigt links die Lichtreaktion an Thylakoiden und rechts den Calvin-Zyklus im Stroma. Wasser geht in die Lichtreaktion, Sauerstoff hinaus. ATP und NADPH führen zum Calvin-Zyklus, ADP, anorganisches Phosphat und NADP plus zurück. Kohlenstoffdioxid geht in den Zyklus, Zuckerbausteine hinaus. Unten sind Licht, CO2 und Temperatur als Einflussfaktoren dargestellt. Stoffzeichen sind schematisch und keine Molekülstrukturen.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-32f47903-0788-5c27-ac88-7464f481f2f7-description-heading">
+        <p class="section-heading" id="goal-32f47903-0788-5c27-ac88-7464f481f2f7-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann mit den lichtabhängigen und den lichtunabhängigen Reaktionen erklären, wie äußere Faktoren die Fotosynthese beeinflussen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-32f47903-0788-5c27-ac88-7464f481f2f7-requires-heading">
+          <p class="section-heading" id="goal-32f47903-0788-5c27-ac88-7464f481f2f7-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-32f47903-0788-5c27-ac88-7464f481f2f7-reverse-heading">
+          <p class="section-heading" id="goal-32f47903-0788-5c27-ac88-7464f481f2f7-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-32f47903-0788-5c27-ac88-7464f481f2f7-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-32f47903-0788-5c27-ac88-7464f481f2f7-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-232125a4-d269-5935-b696-e5dc77190e3d" rel="noreferrer noopener"><span>Kopplung von Lichtreaktion und Calvin-Zyklus</span> <code>232125a4-d269-5935-b696-e5dc77190e3d</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-32f47903-0788-5c27-ac88-7464f481f2f7-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-32f47903-0788-5c27-ac88-7464f481f2f7-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-1cfb2f8b-d44b-57f4-aae0-c5d9f55a1c6a" rel="noreferrer noopener"><span>Sek-II-Abschlussaufgaben Biologie bearbeiten</span> <code>1cfb2f8b-d44b-57f4-aae0-c5d9f55a1c6a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-9539cd9e-88db-5bf1-addb-65cacce4ddbb" rel="noreferrer noopener"><span>Ein Schattennetz auf dem Schuldach</span> <code>9539cd9e-88db-5bf1-addb-65cacce4ddbb</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 8 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:16653525c78afa7674586ca0c2055479757828965198eafd8fc57e5e7c00f220</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=32f47903-0788-5c27-ac88-7464f481f2f7&amp;goalFingerprint=sha256%3A16653525c78afa7674586ca0c2055479757828965198eafd8fc57e5e7c00f220&amp;pageFingerprint=sha256%3Ab98ca45ae10d1fd4652527f662ac2dfba503e903870dd27a0d07bc5c24b3b619&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=8" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee" data-goal-id="2d061f9f-bc88-51e0-af33-f6e8e00b2dee" data-page-number="9" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-title"><a class="goal-self-link" href="#goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee">Ökologische Nische als Faktorengefüge erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>2d061f9f-bc88-51e0-af33-f6e8e00b2dee</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:4b800cef26c8f2a34a5e5381b898a9d4a4461c41c79f765d92d16c909ee2db78" data-rendered-digest="sha256:67d83460a3f07202abff1711c99218357994be84c9ac94260a052983358414cd" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/2d061f9f-bc88-51e0-af33-f6e8e00b2dee/2d061f9f-bc88-51e0-af33-f6e8e00b2dee.png" alt="Eine Maus ist von Nahrung, Versteck, Wasser, Temperatur, Räubern und Konkurrenz als biotischen und abiotischen Umweltfaktoren umgeben.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-description-heading">
+        <p class="section-heading" id="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann biotische Einflussfaktoren auf Lebewesen beschreiben und die ökologische Nische als Zusammenspiel biotischer und abiotischer Faktoren erklären, das die Biozönose eines Ökosystems mitbestimmt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-requires-heading">
+          <p class="section-heading" id="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-reverse-heading">
+          <p class="section-heading" id="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-a8af382c-0410-5aef-8908-b72b2fb8a476" rel="noreferrer noopener"><span>Beziehungen im Ökosystem</span> <code>a8af382c-0410-5aef-8908-b72b2fb8a476</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-16499073-567c-56b7-8667-f572165ffcb1" rel="noreferrer noopener"><span>Toleranzkurven und ökologische Potenz deuten</span> <code>16499073-567c-56b7-8667-f572165ffcb1</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-2d061f9f-bc88-51e0-af33-f6e8e00b2dee-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-8fec7df6-0d34-5a8c-9a9b-ce55a120f465" rel="noreferrer noopener"><span>Wer lebt unter der Rinde?</span> <code>8fec7df6-0d34-5a8c-9a9b-ce55a120f465</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-89ce2fc2-67ff-587a-b448-227cb68f53e1" rel="noreferrer noopener"><span>Populationsdynamik modellieren</span> <code>89ce2fc2-67ff-587a-b448-227cb68f53e1</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-ca6d4912-f4d2-5c57-86d9-70aa090cc32f" rel="noreferrer noopener"><span>Klimafolgen für Biodiversität</span> <code>ca6d4912-f4d2-5c57-86d9-70aa090cc32f</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-7749de90-68f4-53a6-b474-b6414f16f09e" rel="noreferrer noopener"><span>Renaturierung und Wiederansiedlung</span> <code>7749de90-68f4-53a6-b474-b6414f16f09e</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 9 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ecfda09c22b6a20ecaa81a1caaa9e721a8ba41d35a96503dece15cc7156d8ffd</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=2d061f9f-bc88-51e0-af33-f6e8e00b2dee&amp;goalFingerprint=sha256%3Aecfda09c22b6a20ecaa81a1caaa9e721a8ba41d35a96503dece15cc7156d8ffd&amp;pageFingerprint=sha256%3Ad93169d380d34a94d0acc0fe228c38eaaeda16511c12dad501e54c9453c99bfd&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=9" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-f2306104-e846-5c25-bfbf-5f3e33db623a" data-goal-id="f2306104-e846-5c25-bfbf-5f3e33db623a" data-page-number="10" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-title"><a class="goal-self-link" href="#goal-f2306104-e846-5c25-bfbf-5f3e33db623a">Anwendungen der Biologie nachhaltig bewerten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>f2306104-e846-5c25-bfbf-5f3e33db623a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:e04bbd51067cfda45c90623b12601f3b4386e48b817d18c4b977808d991f9aa6" data-rendered-digest="sha256:0970ff380de251df3ce6821a46af2ed37ef438a4691e08b86cb7907c2e7d8a96" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/f2306104-e846-5c25-bfbf-5f3e33db623a/f2306104-e846-5c25-bfbf-5f3e33db623a.png" alt="Ökologie, Ökonomie, Politik und Soziales sind als vier Perspektiven um eine Waage zum Abwägen angeordnet.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-description-heading">
+        <p class="section-heading" id="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Auswirkungen von Anwendungen der Biologie im Sinne nachhaltiger Entwicklung aus ökologischer, ökonomischer, politischer und sozialer Perspektive beurteilen und bewerten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-requires-heading">
+          <p class="section-heading" id="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-reverse-heading">
+          <p class="section-heading" id="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-9a0b6a24-2946-50ca-8a2a-703735650e5a" rel="noreferrer noopener"><span>Bewertungsprozesse ethisch reflektieren</span> <code>9a0b6a24-2946-50ca-8a2a-703735650e5a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-4edb6169-1202-5651-b23f-dcb6eddb58ba" rel="noreferrer noopener"><span>Prozesse in Systemen und Umwelt erläutern</span> <code>4edb6169-1202-5651-b23f-dcb6eddb58ba</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-85441f5a-aa66-55dd-bca4-a1c4cb0a745f" rel="noreferrer noopener"><span>Biodiversität begründen und nachhaltig einordnen</span> <code>85441f5a-aa66-55dd-bca4-a1c4cb0a745f</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-241825f3-c26c-5ddd-9c3b-1f0460384390" rel="noreferrer noopener"><span>Folgen von Entscheidungen lokal und global reflektieren</span> <code>241825f3-c26c-5ddd-9c3b-1f0460384390</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f2306104-e846-5c25-bfbf-5f3e33db623a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-1cfb2f8b-d44b-57f4-aae0-c5d9f55a1c6a" rel="noreferrer noopener"><span>Sek-II-Abschlussaufgaben Biologie bearbeiten</span> <code>1cfb2f8b-d44b-57f4-aae0-c5d9f55a1c6a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-5db95758-0aee-5a42-bc0e-4354c64ba20e" rel="noreferrer noopener"><span>Der Weg hinter der Düne</span> <code>5db95758-0aee-5a42-bc0e-4354c64ba20e</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 10 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:1d45c75e90c74193f8d336d67a5d6d3fe92d48a3c2225fd175e9be652f9d9106</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=f2306104-e846-5c25-bfbf-5f3e33db623a&amp;goalFingerprint=sha256%3A1d45c75e90c74193f8d336d67a5d6d3fe92d48a3c2225fd175e9be652f9d9106&amp;pageFingerprint=sha256%3Af55c40526d13d3bfc79eab70617442e0114ce06d4c82585fc59e9f369d1706d3&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=10" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7" data-goal-id="9dff0360-c2e9-5e43-af8b-87e264281cf7" data-page-number="11" data-chapter-ids="structure:biologie-standards-20261226-scope-v51-all" aria-labelledby="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-title"><a class="goal-self-link" href="#goal-9dff0360-c2e9-5e43-af8b-87e264281cf7">Systematikansätze vergleichen und beurteilen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>9dff0360-c2e9-5e43-af8b-87e264281cf7</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-c8755664f4a2cdcdd99ac84f">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:14437e42fd1a344b732985ae4bd689ffd26cc9e14b80b1c1570a3754bf12cbb0" data-rendered-digest="sha256:150d1f057a54ed034092f5441e6782d336150124d6ca9444771aa6a659e9898a" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/9dff0360-c2e9-5e43-af8b-87e264281cf7/9dff0360-c2e9-5e43-af8b-87e264281cf7.png" alt="Links sind Vogel und Fledermaus nach Flügeln gruppiert. Rechts verzweigt ein schematischer Stammbaum zuerst zu Frosch, dann Vogel und schließlich zu den Säugetieren Katze und Fledermaus.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-description-heading">
+        <p class="section-heading" id="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann historische und aktuelle Ansätze zur Systematisierung von Lebewesen vergleichen und deren Aussagekraft beurteilen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-requires-heading">
+          <p class="section-heading" id="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-reverse-heading">
+          <p class="section-heading" id="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-7008979d-7890-5f7b-ad07-27b8bb597cbe" rel="noreferrer noopener"><span>Evolutionsbelege bewerten</span> <code>7008979d-7890-5f7b-ad07-27b8bb597cbe</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-b56a5408-ed84-57f2-a9dd-d1a67496fdd1" rel="noreferrer noopener"><span>Artkonzepte vergleichen</span> <code>b56a5408-ed84-57f2-a9dd-d1a67496fdd1</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-9dff0360-c2e9-5e43-af8b-87e264281cf7-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-1cfb2f8b-d44b-57f4-aae0-c5d9f55a1c6a" rel="noreferrer noopener"><span>Sek-II-Abschlussaufgaben Biologie bearbeiten</span> <code>1cfb2f8b-d44b-57f4-aae0-c5d9f55a1c6a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-786e6a5f-6feb-504d-9551-65b9e96d7be9" rel="noreferrer noopener"><span>Die Grillen aus den Dünen</span> <code>786e6a5f-6feb-504d-9551-65b9e96d7be9</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 11 von 11</span>
+      <span>Buch-Digest <code>sha256:0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b</code></span>
+      <span>Ziel-Fingerprint <code>sha256:98a241bcc3fa4aa1069dcc910e1e9266689cccd58f8dddbf37256bd1ecbc4fd5</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-standards-20261226-v52-book&amp;edition=curricular-atomic-v1&amp;goalId=9dff0360-c2e9-5e43-af8b-87e264281cf7&amp;goalFingerprint=sha256%3A98a241bcc3fa4aa1069dcc910e1e9266689cccd58f8dddbf37256bd1ecbc4fd5&amp;pageFingerprint=sha256%3A68bbaa9a5e6e41e67e9c90259cbe5386400beb5deccac8a46930be2eb9939218&amp;bookDigest=sha256%3A0f720e5a62c48c3cbf8c4fdeb663ef348c513cffc8423e2091d76fe87dd42a3b&amp;page=11" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

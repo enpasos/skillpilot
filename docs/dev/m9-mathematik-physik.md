@@ -147,7 +147,7 @@ Die Dateien der Nachweise liegen bei den Bausteinen unter `curricula/DE/Gymnasiu
     { "id": "ahr-felder-2", "document": "ahr-2020", "page": 18, "level": "erhöht", "requirement": "in eigenen Worten", "goalIds": [], "reason": "warum sie nicht zum Kurs gehört" } ] }
 ```
 
-**Vollständige Arbeit.** Jeder Teil sagt, wie viele seiner Aufgaben gewählt werden. Die Aufgaben eines Teils haben gleich viele Punkte, alle stehen im Kurs, und keine braucht eine Erweiterung. In der Mathematik ist eine Arbeit eine einzige Aufgabe, die alle Teile enthält. Sie setzt nur den Einstieg ins Fach voraus und nennt unter `coveredGoalIds` nichts, denn sie prüft den ganzen Kurs und schreibt kein einzelnes Ziel gut.
+**Vollständige Arbeit.** Jeder Teil sagt, wie viele seiner Aufgaben gewählt werden. Die Aufgaben eines Teils haben gleich viele Punkte, alle stehen im Kurs, und keine braucht eine Erweiterung. Die Abituraufgaben stehen in Q4 in der Reihe `abitur`. In der Mathematik ist eine Arbeit eine einzige Aufgabe, die alle Teile enthält. Sie setzt nur den Einstieg ins Fach voraus und nennt unter `coveredGoalIds` nichts, denn sie prüft den ganzen Kurs und schreibt kein einzelnes Ziel gut. Die Arbeit nach Klasse 10 hat in Chemie und Biologie die eigene Reihe `{"term": "10", "kind": "paper"}` in `practice` und schließt damit das Schuljahr ab. Jede ihrer Aufgaben prüft Lernziele aus mindestens zwei Bausteinen, sonst zeigt die Lernkarte sie in dem einen Baustein.
 
 ```json
 "papers": [ { "id": "abitur-gk-1", "course": "gk", "title": "Abiturarbeit im Grundkurs", "titleEn": "Abitur paper for the basic course",
