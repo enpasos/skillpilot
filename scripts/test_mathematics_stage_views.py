@@ -442,7 +442,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         cls.course_goals = {row['goalId'] for row in replay['courseGoals']['goals']}
         # The tasks of an advanced block belong to the advanced course only.
         course = read(ROOT / 'scripts/config/canonical-course-mathematik.json')
-        cls.advanced_tasks = {task for block in course['blocks'] if block['level'] == 'L'
+        cls.advanced_tasks = {task for block in course['blocks'] if block['level'] in ('L', 'X')
                               for task in [block.get('taskId'), *block.get('practiceIds', [])] if task}
         # The tasks of grades 5 to 10 stand in every national view that holds the lower stage.
         cls.lower_tasks = {task for block in course['blocks'] if str(block.get('term')) in {'5', '6', '7', '8', '9', '10'}
@@ -1343,9 +1343,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
         tasks = {translation: '0908a10d-9b8c-4c09-8e8f-04e236bd2af8',
                  roots: 'd4c44697-d842-4346-be8f-38c3b9a305a4'}
         bavaria = {'de-by-gym-math-lk', 'de-by-gym-sekii-math-lk'}
-        national_lk = {'de-de-gym-math-lk', 'de-de-gym-sekii-math-lk'}
-        expected = {translation: bavaria | national_lk | set(self.normalizer.he_q4_groups['viewIds']),
-                    roots: bavaria | national_lk}
+        # Without a Land the building blocks of both goals have closing tasks of their own (27 December 2026).
+        self.assertLessEqual(set(tasks.values()), self.withdrawn)
+        expected = {translation: bavaria | set(self.normalizer.he_q4_groups['viewIds']), roots: bavaria}
         seen = {goal: set() for goal in tasks}
 
         def lists(nodes):
@@ -1367,20 +1367,6 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     self.assertEqual(len(places), 1)
                     nodes, i = places[0]
                     self.assertEqual(roles[goal], 'target')
-                    if view['viewId'] in national_lk and goal == translation:
-                        # The LK teaches addition and translation together. The old
-                        # single-skill exercise remains available after that block.
-                        order = []
-                        def collect(items):
-                            for item in items:
-                                if item['kind'] == 'structure':
-                                    collect(item['children'])
-                                elif item.get('projectionRole', 'target') == 'target':
-                                    order.append(item['goalId'])
-                        collect(view['rootNodes'])
-                        self.assertEqual(order.count(goal), 1)
-                        self.assertLess(order.index(goal), order.index(task))
-                        continue
                     self.assertGreater(i, 0)
                     self.assertEqual(nodes[i - 1].get('goalId'), goal)
         self.assertEqual(seen, expected)
@@ -3365,6 +3351,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
             'c3b9c561-dd83-5903-9ec6-49c7f51bafd5': 1,  # Bedingte
             'd711bc18-c27c-4739-8289-edac53dc8ba3': 5,  # Zufallsgrößen
             'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a': 3,  # Binomialkoeffizienten
+            # The Bavarian advanced course compares strategies of proof, and one of them is this one (27 December 2026).
+            '740ab443-776a-5c7a-8f1d-2b0b59a5ed32': 2,  # Umkehrung und Kontraposition
+            '81527aac-1abf-588d-acae-b82a86564b06': 2,  # Beweis durch Kontraposition
             # Grades 5 to 10 name the skills their lessons use (24 and 25 December 2026).
             '0bd7dc9b-c7f9-52e6-b374-a019edfd821c': 32,  # Rechteckfläche
             '4acca6ef-5344-4dd1-b53d-506907573cf7': 32,  # Nullstellen linearer Funktionen
@@ -3524,17 +3513,14 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(self.normalizer.normalize(value), value)
                 roles = self.normalizer.atomic_roles(value['rootNodes'])
                 self.assertTrue((Q3_ASSESSMENT_EDITIONS.keys() | self.former_tasks).isdisjoint(roles))
-                harmonic = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
-                if path.name.startswith('de-de-'):
-                    for task in PREVIOUS_Q3:
-                        self.assertEqual(roles.get(task), 'target' if harmonic else None)
-                self.assertEqual(roles.get(HARMONIC_TASK), 'target' if harmonic else None)
+                advanced = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
+                self.assertIsNone(roles.get(HARMONIC_TASK))
                 national_upper = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json',
                                                'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
                 national_lower = path.name in ('de-de-lk.view.json', 'de-de-gk.view.json', 'de-de-seki.view.json')
                 for task in self.path_b_tasks | self.course_tasks:
                     offered = (path.name in self.papers[task] if task in self.papers else
-                               harmonic if task in self.advanced_tasks else
+                               advanced if task in self.advanced_tasks else
                                national_lower if task in self.lower_tasks else
                                national_upper and task not in self.withdrawn)
                     self.assertEqual(roles.get(task), 'target' if offered else None, task)

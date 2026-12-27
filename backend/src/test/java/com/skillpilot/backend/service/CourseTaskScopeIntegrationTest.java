@@ -1140,17 +1140,32 @@ class CourseTaskScopeIntegrationTest {
     private static final String COMPLEX_MATRIX_TASK = "29a3514b-f2fa-577f-8888-f0bd6f408194";
     private static final String ROOTS_OF_UNITY = "8e18154d-41d6-592e-ba98-537edad338e8";
     private static final String ROOTS_TASK = "d4c44697-d842-4346-be8f-38c3b9a305a4";
-    private static final String ROOTS_CARD = "math_complex_c10";
+    private static final String ROOTS_CARD = "math_complex_c14";
     private static final String MATRIX_CARD = "math_complex_c11";
-    private static final List<String> COMPLEX_CORE_CARDS = List.of("math_complex_c01", "math_complex_c02",
-            "math_complex_c03", "math_complex_c04", "math_complex_c05", "math_complex_c06", "math_complex_c07");
+    /** The cards of the Grundkurse that teach complex numbers. Two joined them on 27 December 2026. */
+    private static final List<String> COMPLEX_BASIC_CARDS = List.of("math_complex_c01", "math_complex_c02",
+            "math_complex_c03", "math_complex_c04", "math_complex_c05", "math_complex_c06", "math_complex_c07",
+            "math_complex_c13", "math_complex_c16");
+    /** What a Leistungskurs adds: the matrix, the roots of unity and the history of the complex numbers. */
+    private static final List<String> COMPLEX_ADVANCED_CARDS = List.of(MATRIX_CARD, ROOTS_CARD, "math_complex_c18");
+    /** Only Bavaria and the course without a Land teach iterated complex sequences. */
+    private static final List<String> COMPLEX_ITERATION_CARDS = List.of("math_complex_c15", "math_complex_c17");
+    /** Two closing tasks of the course without a Land. They replaced the older exams there on 27 December 2026. */
+    private static final String NATIONAL_EQUATION_TASK = "b0690f85-3733-58fa-9936-00d2f5a46c21";
+    private static final String NATIONAL_MATRIX_TASK = "4e682e72-f830-5fc2-9f63-c20f4dc2a90c";
+
+    @SafeVarargs
+    private static List<String> union(List<String>... parts) {
+        return java.util.Arrays.stream(parts).flatMap(List::stream).toList();
+    }
 
     @Test
     void theReviewedExtensionCardsWaitForTheirOwnOriginAndStayOutsideTheGrundkurs() throws Exception {
         Object target = AopTestUtils.getUltimateTargetObject(learnerService);
         LearningGoal deck = landscapes.getGoalDefinition(COMPLEX_DECK);
         List<SrsCard> cards = deckCards(target, deck);
-        assertThat(cards).hasSize(9);
+        assertThat(cards).extracting(SrsCard::id).containsExactlyInAnyOrderElementsOf(
+                union(COMPLEX_BASIC_CARDS, COMPLEX_ADVANCED_CARDS, COMPLEX_ITERATION_CARDS));
         assertThat(cards).filteredOn(card -> ROOTS_CARD.equals(card.id())).singleElement()
                 .satisfies(card -> assertThat(card.understandingGoalIds()).containsExactly(ROOTS_OF_UNITY));
         assertThat(cards).filteredOn(card -> MATRIX_CARD.equals(card.id())).singleElement()
@@ -1163,11 +1178,11 @@ class CourseTaskScopeIntegrationTest {
             assertThat(removedTasks).doesNotContain(ROOTS_OF_UNITY);
             var counting = deckCardRelease(target, projection, deck, SrsCardRelease.all());
             boolean basic = "GK".equals(course);
-            assertThat(counting.countedCards(cards)).extracting(SrsCard::id).hasSize(basic ? 7 : 9)
-                    .containsAll(COMPLEX_CORE_CARDS);
+            assertThat(counting.countedCards(cards)).extracting(SrsCard::id).containsExactlyInAnyOrderElementsOf(
+                    basic ? COMPLEX_BASIC_CARDS : union(COMPLEX_BASIC_CARDS, COMPLEX_ADVANCED_CARDS));
             var initial = learnerService.getClientState(id, COMPLEX_DECK);
             assertThat(initial.excludedCardIds()).containsExactlyInAnyOrderElementsOf(
-                    basic ? List.of(ROOTS_CARD, MATRIX_CARD) : List.of());
+                    basic ? union(COMPLEX_ADVANCED_CARDS, COMPLEX_ITERATION_CARDS) : COMPLEX_ITERATION_CARDS);
             assertThat(initial.lockedCardIds()).contains(ROOTS_CARD, MATRIX_CARD);
             Learner owner = learners.findById(id).orElseThrow();
             masteries.saveAndFlush(new Mastery(owner, ROOTS_OF_UNITY, 1.0));
@@ -1207,16 +1222,19 @@ class CourseTaskScopeIntegrationTest {
         String id = courseChangingLearner(MATHEMATICS, land, "SekII", first);
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
         // The national GK has no complex numbers. Keep a shared goal in the plan across both switches.
-        List<String> shared = land == null ? List.of(MEAN_RATE) : List.of(COMPLEX_CORE);
+        // The national LK examines them with closing tasks of its own, the Länder still with the two older exams.
+        String coreTask = land == null ? NATIONAL_EQUATION_TASK : COMPLEX_CORE;
+        String matrixTask = land == null ? NATIONAL_MATRIX_TASK : COMPLEX_MATRIX_TASK;
+        List<String> shared = land == null ? List.of(MEAN_RATE) : List.of(coreTask);
         List<String> captured = first.equals("GK") ? shared : land == null
-                ? List.of(MEAN_RATE, COMPLEX_CORE, COMPLEX_MATRIX_TASK) : List.of(COMPLEX_CORE, COMPLEX_MATRIX_TASK);
+                ? List.of(MEAN_RATE, coreTask, matrixTask) : List.of(coreTask, matrixTask);
         learningPlans.upsert(id, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q4", List.of(
                 unfocusedBlock("complex", day.with(DayOfWeek.MONDAY), captured))), day);
         List<Object> row = storedRow(id, MATHEMATICS);
         String old = CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
         var revision = AssessmentMaterialRevision.of(landscapes.getGoalDefinition(old).getExamData());
         masteries.saveAndFlush(new Mastery(learners.findById(id).orElseThrow(), old, 1.0));
-        // Fail just one extension card. Each must prevent an LK pass even when all other eight cards passed.
+        // Fail just one extension card. Each must prevent an LK pass even when all other cards passed.
         String failed = first.equals("GK") ? MATRIX_CARD : ROOTS_CARD;
         Instant time = Instant.parse("2026-12-01T10:00:00Z");
         var target = AopTestUtils.getUltimateTargetObject(learnerService);
@@ -1245,17 +1263,18 @@ class CourseTaskScopeIntegrationTest {
                 assertThat(targets(id)).doesNotContain(old);
                 assertThat(learningScope(id).learningAtomicGoalIds()).doesNotContain(old);
                 if (outsideCourse) {
-                    assertThat(open).doesNotContain(COMPLEX_CORE, COMPLEX_DECK);
-                    assertThat(targets(id)).doesNotContain(COMPLEX_CORE, COMPLEX_DECK);
-                    assertThat(learningScope(id).learningAtomicGoalIds()).doesNotContain(COMPLEX_CORE, COMPLEX_DECK);
+                    assertThat(open).doesNotContain(coreTask, COMPLEX_DECK);
+                    assertThat(targets(id)).doesNotContain(coreTask, COMPLEX_DECK);
+                    assertThat(learningScope(id).learningAtomicGoalIds()).doesNotContain(coreTask, COMPLEX_DECK);
                 } else {
-                    assertThat(open).contains(COMPLEX_CORE);
-                    assertThat(targets(id)).contains(COMPLEX_CORE, COMPLEX_DECK);
+                    assertThat(open).contains(coreTask);
+                    assertThat(targets(id)).contains(coreTask, COMPLEX_DECK);
                 }
+                if (land == null) assertThat(open).doesNotContain(COMPLEX_CORE, COMPLEX_MATRIX_TASK, ROOTS_TASK);
                 if (basic) {
-                    assertThat(open).doesNotContain(COMPLEX_MATRIX_TASK, COMPLEX_MATRIX, ROOTS_OF_UNITY, ROOTS_TASK);
+                    assertThat(open).doesNotContain(matrixTask, COMPLEX_MATRIX, ROOTS_OF_UNITY, ROOTS_TASK);
                 } else {
-                    assertThat(open).contains(COMPLEX_MATRIX_TASK, COMPLEX_MATRIX, ROOTS_OF_UNITY);
+                    assertThat(open).contains(matrixTask, COMPLEX_MATRIX, ROOTS_OF_UNITY);
                 }
                 var read = learningPlans.getPlan(id, MATHEMATICS, day);
                 assertThat(read.stale()).isFalse();
@@ -1264,12 +1283,12 @@ class CourseTaskScopeIntegrationTest {
                                 basic ? shared : captured));
                 assertThat(storedRow(id, MATHEMATICS)).isEqualTo(row);
                 var mastery = learnerService.getMastery(id);
-                assertThat(mastery).containsEntry(old, 1.0).doesNotContainKeys(COMPLEX_CORE, COMPLEX_MATRIX_TASK);
+                assertThat(mastery).containsEntry(old, 1.0).doesNotContainKeys(coreTask, matrixTask);
                 if (outsideCourse) assertThat(mastery).doesNotContainKey(COMPLEX_DECK);
                 else assertThat(mastery).containsEntry(COMPLEX_DECK, basic ? 1.0 : 0.0);
                 assertThat(examPasses.findForGoal(id, old)).containsExactly(receipt);
-                assertThat(examPasses.findForGoal(id, COMPLEX_CORE)).isEmpty();
-                assertThat(examPasses.findForGoal(id, COMPLEX_MATRIX_TASK)).isEmpty();
+                assertThat(examPasses.findForGoal(id, coreTask)).isEmpty();
+                assertThat(examPasses.findForGoal(id, matrixTask)).isEmpty();
                 var counted = deckCardRelease(target, projection(id), deck, SrsCardRelease.all()).countedCards(cards);
                 var state = learnerService.getClientState(id, COMPLEX_DECK);
                 assertThat(state.srsState()).isEqualTo(stored);
@@ -1278,14 +1297,17 @@ class CourseTaskScopeIntegrationTest {
                     assertThat(state.lockedCardIds()).containsExactlyInAnyOrderElementsOf(stored.keySet());
                     assertThat(state.excludedCardIds()).containsExactlyInAnyOrderElementsOf(stored.keySet());
                 } else {
-                    assertThat(counted).extracting(SrsCard::id).hasSize(basic ? 7 : 9).containsAll(COMPLEX_CORE_CARDS);
-                    assertThat(state.lockedCardIds()).contains(ROOTS_CARD, MATRIX_CARD);
+                    // Every card counts in the course without a Land, the iterated sequences in no other one here.
+                    List<String> counting = basic ? COMPLEX_BASIC_CARDS : union(COMPLEX_BASIC_CARDS,
+                            COMPLEX_ADVANCED_CARDS, land == null ? COMPLEX_ITERATION_CARDS : List.of());
+                    assertThat(counted).extracting(SrsCard::id).containsExactlyInAnyOrderElementsOf(counting);
                     assertThat(state.excludedCardIds()).containsExactlyInAnyOrderElementsOf(
-                            basic ? List.of(ROOTS_CARD, MATRIX_CARD) : List.of());
+                            stored.keySet().stream().filter(card -> !counting.contains(card)).toList());
+                    assertThat(state.lockedCardIds()).contains(ROOTS_CARD, MATRIX_CARD);
                 }
                 if (basic) {
                     Map<String, Object> practice = new LinkedHashMap<>(stored);
-                    practice.keySet().retainAll(COMPLEX_CORE_CARDS);
+                    practice.keySet().retainAll(COMPLEX_BASIC_CARDS);
                     learnerService.upsertClientState(id, COMPLEX_DECK, new ClientStateRequest(time, practice, state.updatedAt()));
                 }
             });
@@ -1294,13 +1316,12 @@ class CourseTaskScopeIntegrationTest {
     }
 
     @Test
-    void theEightFormerVerifiedCardsDoNotProveTheNewMatrixCard() throws Exception {
+    void theOtherVerifiedCardsDoNotProveTheMatrixCard() throws Exception {
         String id = courseChangingLearner(MATHEMATICS, "DE-HE", "SekII", "LK");
         Instant time = Instant.parse("2026-12-01T10:00:00Z");
         var old = new LinkedHashMap<String, Object>();
-        var former = new java.util.ArrayList<>(COMPLEX_CORE_CARDS);
-        former.add(ROOTS_CARD);
-        for (String card : former) {
+        for (String card : union(COMPLEX_BASIC_CARDS, COMPLEX_ADVANCED_CARDS)) {
+            if (MATRIX_CARD.equals(card)) continue;
             old.put(card, Map.of("id", card, "nextReview", time.toEpochMilli(), "verifiedRecall",
                     Map.of("status", "passed", "passedAt", time.toString())));
         }

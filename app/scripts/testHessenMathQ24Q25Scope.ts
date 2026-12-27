@@ -273,8 +273,13 @@ for (const name of files) {
     assert.deepEqual(compileCompositionView(current, landscape).findings, [], name)
     const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(current.rootNodes, goalById, roots)
     const lk = current.scope.courseProfile === 'LK'
+    // The rotation belongs to LK and is examined by the closing task of its block. Its older exam and the
+    // separate matrix exam left the course on 27 December 2026; the Hessian course below keeps both.
+    assert.equal(targetGoalIds.has(rotation), lk, `${name}: the rotation belongs to LK`)
+    for (const id of [assessment, sharedAssessment]) {
+      assert(!targetGoalIds.has(id), `${name}: an older exam returned to the national course ${id}`)
+    }
     for (const id of [rotation, assessment, sharedAssessment]) {
-      assert.equal(targetGoalIds.has(id), lk, `${name}: rotation, its exam and the separate matrix exam belong to LK`)
       assert(!prerequisiteOnlyGoalIds.has(id), `${name}: no hidden rotation or assessment`)
     }
     for (const id of [cluster, ...statisticsSourceIds]) {

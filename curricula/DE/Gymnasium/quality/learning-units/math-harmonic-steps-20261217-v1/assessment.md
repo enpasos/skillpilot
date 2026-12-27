@@ -14,6 +14,8 @@ Am 17. Dezember 2026 erhielten zwei KI-Prüfer unabhängig voneinander jeweils n
 
 Die [Vorübung mit Tönen](../../../materials/mathematik/harmonic-steps.json) übt eine wiederholbare Untergrenze mit Abschnitten von $n+1$ bis $4n$. Der Beweis in A1 sichert das Lernziel `565fcd3f`. B lässt sich direkt am Term lösen und belegt keinen eigenen Abschluss zur geometrischen Reihe.
 
+Am 27. Dezember 2026 kamen in der Vorübung zwei Fragen hinzu: warum gleich lange Abschnitte nichts beweisen und warum die Dauern $1/k^2$ zusammen unter zwei Sekunden bleiben. Die Abschnitte von $n+1$ bis $4n$ blieben. Den Baustein schließt seitdem eine andere Aufgabe ab.
+
 **Kleiner Fehler** · Wer die richtige Schranke $1+99/2$ einmal als 51 ausrechnet, hat die strenge Garantie dennoch hergeleitet. Der Prüfer zog die zulässigen 0,5 Punkte einmal ab. Ein geringerer Abzug ist möglich. Selbst je ein solches Versehen in allen drei Teilen lässt mindestens 10,5 Punkte.
 
 **Fehlende Leistung** · Jeder Teil verlangt eine eigene Begründung. Fehlt eine davon, bleiben höchstens 8 Punkte. Ein gültiger Beleg zählt überall in der Abgabe. Beide Sprachfassungen führen bei den sieben Fällen zu denselben Bestehensentscheidungen.

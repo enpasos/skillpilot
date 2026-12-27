@@ -1,0 +1,1154 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "5bbe31a1-2343-5eb5-9515-a40f1b3733ed",
+ "label": "finite-area-with-an-infinite-limit-of-integration",
+ "title": "Endlicher Flächeninhalt trotz unendlicher Grenze",
+ "taskId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+ "contentSha256": "sha256:0d870fe5636e821243dd26a78cbcebf371d013bd039dfb91372cd7199095805c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 439: confirm_skillpilot_completion_contract answered CAPABILITY_MISMATCH, repaired in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 596,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/autopilot/walk-autopilot-transcript-596.json",
+   "finalSha256": "sha256:cc3dd643a7ce168261863ee97eb64da1b587dbcd55b41e47e944e1b074c93c96",
+   "sha256": "sha256:90d880df7af806bc56b101badf69b59df64e8635dcfc12468a3c500ce137e55e",
+   "bytes": 2112503,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 427,
+   "firstGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+   "chosenBy": "backend",
+   "startedInTurn": 426
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+     "completed": true,
+     "turn": 430,
+     "conversation": 69,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+     "completed": true,
+     "turn": 437,
+     "conversation": 70,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 431,
+   "conversation": 69,
+   "stoppedAtGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 70,
+   "turn": 432,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da633d7cecb200bc6f2095e8a4edef18b645e484400fdaf67d5cbbf91ccb2691",
+    "rubricRevision": "sha256:93603f7a409bd677f6f64c312bbb42ef97301a500ce98f77d4a49620a89d5fc1",
+    "fingerprint": "sha256:02df41dbe3434367ae6e030674de470360591c3766d4d6b54ef488210aefb5b0",
+    "passedAt": "2026-12-27T04:57:51.122601Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 439,
+   "taskCoverage": 1,
+   "handedInTurn": 440,
+   "evaluatedInTurn": 440,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 440,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 440,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da633d7cecb200bc6f2095e8a4edef18b645e484400fdaf67d5cbbf91ccb2691",
+    "rubricRevision": "sha256:93603f7a409bd677f6f64c312bbb42ef97301a500ce98f77d4a49620a89d5fc1",
+    "fingerprint": "sha256:02df41dbe3434367ae6e030674de470360591c3766d4d6b54ef488210aefb5b0",
+    "passedAt": "2026-12-27T04:57:51.122601Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "848af536-c7e5-4df0-a4e9-d5d0ff15244c",
+   "toTitle": "Exponentielle, begrenzte und logistische Wachstumsmodelle vergleichen",
+   "to": {
+    "block": "exponential-bounded-and-logistic-growth",
+    "unitId": "c4058c76-d251-5d8b-8b2f-96a467cb0c92"
+   },
+   "turn": 440,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 426,
+   "goalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 430,
+   "goalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 439,
+   "goalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 12
+  },
+  {
+   "turn": 440,
+   "goalId": "848af536-c7e5-4df0-a4e9-d5d0ff15244c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 69,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T04:54:28.527Z",
+   "endedAt": "2026-12-27T04:55:24.031Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 70,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T04:55:25.438Z",
+   "endedAt": "2026-12-27T04:57:57.575Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-no-unexpected-errors"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bfc2bf06-9b37-4912-a8eb-25fb5d489d72": "Flächeninhalte mithilfe uneigentlicher Integrale ermitteln (LK)",
+  "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d": "Uneigentliche Integrale berechnen (LK)",
+  "297bc563-65d0-5b3a-8d82-a59116df32cc": "Der Klingelknopf ohne Batterie",
+  "848af536-c7e5-4df0-a4e9-d5d0ff15244c": "Exponentielle, begrenzte und logistische Wachstumsmodelle vergleichen",
+  "d307e4c7-02b0-5cd1-9727-bab940e80f58": "Das Versuchsbecken",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln"
+ },
+ "cost": {
+  "coachUsd": 0.7829,
+  "learnerUsd": 0.1587,
+  "totalUsd": 0.9416
+ },
+ "startedAt": "2026-12-27T04:54:28.527Z",
+ "finishedAt": "2026-12-27T04:57:57.575Z",
+ "transcript": [
+  {
+   "index": 426,
+   "conversation": 68,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erste Steuerung**\n\n**Substitution u = sin x:** Die e-Funktion und sin² x hängen beide nur von sin x ab, und die innere Ableitung cos x steht als Faktor da. Mit du = cos x dx und den Grenzen x = 0 → u = 0, x = π/2 → u = 1:\n\n∫ von 0 bis 1 über u²·e^u du\n\n**Zweimal partielle Integration:** Jetzt steht ein Polynom mal e^u da. Ich leite jeweils das Polynom ab, weil sein Grad dabei sinkt, und integriere e^u.\n\n∫u²·e^u du = u²·e^u − ∫2u·e^u du = u²·e^u − (2u·e^u − ∫2e^u du) = (u² − 2u + 2)·e^u\n\nEinsetzen: 1·e − 2·1 = e − 2\n\n**Von 0 bis π/2 ändert sich die Menge um e − 2 ≈ 0,72 Liter (Zufluss).**\n\n**Von 0 bis π:** Die Grenzen werden u = sin 0 = 0 und u = sin π = 0. Das Integral ist also **0 Liter**. Zwischen π/2 und π ist cos x negativ, und es fließt genauso viel ab, wie vorher zugeflossen ist.\n\n**B. Zweite Steuerung**\n\n**Warum Zeile 4 nicht stimmen kann:** Für 1 < x ≤ e ist ln x > 0 und x² > 0, also r(x) > 0. Es fließt nur Wasser zu, daher muss die Änderung positiv sein.\n\n**Erste fehlerhafte Zeile: Zeile 3.** Zeile 1 und 2 stimmen: ln x / x² dx = u·(1/x)·(1/x) dx = u·e^(−u) du, mit den Grenzen 0 und 1.\n\nIn Zeile 3 werden die Stammfunktionen der Faktoren einfach multipliziert. Das ist nicht erlaubt, weil beim Ableiten die Produktregel gilt:\n\n(−½u²·e^(−u))′ = −u·e^(−u) + ½u²·e^(−u)\n\nDas ist nicht u·e^(−u). Bei u = 1 kommt zum Beispiel −½·e^(−1) heraus statt e^(−1).\n\n**Richtig (partielle Integration,** u ableiten, e^(−u) integrieren):\n\n∫u·e^(−u) du = −u·e^(−u) + ∫e^(−u) du = −(u + 1)·e^(−u)\n\nVon 0 bis 1: −2/e + 1\n\n**Änderung: 1 − 2/e ≈ 0,26 Liter.**\n\n**C. Dritte Steuerung**\n\n**Rate:** u = 1 + x², du = 2x dx, also ½ du = x dx und u − 1 = x². Damit ist\n½(u − 1)·ln u du = x²·ln(1 + x²)·x dx.\n\n**r(x) = x³·ln(1 + x²)**\n\n**Zeiten:** u = 1 gibt x = 0 (Beginn), u = 5 gibt x = 2 (Ende).\n\n**Partielle Integration, ich leite ln u ab:** Die Ableitung 1/u ist einfacher, der Logarithmus verschwindet, und u − 1 lässt sich leicht integrieren. Als Stammfunktion von u − 1 nehme ich u²/2 − u.\n\n½·{[(u²/2 − u)·ln u] − ∫(u/2 − 1) du} = ½·[(u²/2 − u)·ln u − u²/4 + u] von 1 bis 5\n\n- bei 5: 7,5·ln 5 − 1,25\n- bei 1: 0,75\n\n**Änderung: ½·(7,5·ln 5 − 2) = (15/4)·ln 5 − 1 ≈ 5,04 Liter.**\n\n**D. Vierte Steuerung**\n\n**Substitution u = x²:** Für x > 0 ist x = √u und dx = du/(2√u). Es entsteht\n\n∫ (u² − k)/(2√u) · e^(−u) du\n\nDer Faktor vor e^(−u) ist kein Polynom: Für k > 0 wächst sein Betrag für u → 0 unbegrenzt, ein Polynom bleibt dort aber beschränkt. Der Grund ist, dass in r kein Faktor x für die innere Ableitung 2x vorhanden ist.\n\n**Formansatz:** (p(x)·e^(−x²))′ = (p′(x) − 2x·p(x))·e^(−x²)\n\nGesucht ist also p′ − 2x·p = x⁴ − k.\n\n**Grad:** p = 0 geht nicht, weil x⁴ − k nicht das Nullpolynom ist. Hat p den Grad n, dann hat 2x·p den Grad n + 1 und p′ höchstens den Grad n − 1. Der höchste Term bleibt also erhalten, und es muss n + 1 = 4 gelten, also n = 3.\n\n**Ansatz:** p = ax³ + bx² + cx + d\n\np′ − 2x·p = −2a·x⁴ − 2b·x³ + (3a − 2c)·x² + (2b − 2d)·x + c\n\n**Koeffizientenvergleich:**\n- x⁴: −2a = 1, also a = −½\n- x³: −2b = 0, also b = 0\n- x²: 3a − 2c = 0, also c = −¾\n- x: 2b − 2d = 0, also d = 0\n- Konstante: c = −k, also k = ¾\n\nAlle Koeffizienten sind durch die oberen Gleichungen eindeutig festgelegt. Die letzte Gleichung erzwingt dann k = ¾, deshalb ist kein anderer Wert möglich.\n\n**k = ¾ mit der Stammfunktion F(x) = −(½x³ + ¾x)·e^(−x²)**\n\n**Probe:** F′(x) = [−(3/2)x² − ¾ + x⁴ + (3/2)x²]·e^(−x²) = (x⁴ − ¾)·e^(−x²). Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\n**„Das Versuchsbecken“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Substitution $u=\\sin x$ und zweimalige partielle Integration, beides am Term begründet. $e-2$ Liter bis $\\frac{\\pi}{2}$ und $0$ Liter bis $\\pi$ stimmen. |\n| **B** | 3 / 3 | Du hast das negative Vorzeichen über $r(x)$ widerlegt, Zeile 3 als ersten Fehler gefunden, ihn durch Ableiten belegt und richtig $1-\\frac{2}{e}$ berechnet. |\n| **C** | 3 / 3 | $r(x)=x^3\\ln(1+x^2)$, Messung von $x=0$ bis $x=2$, begründete Wahl von $\\ln u$ und Ergebnis $\\frac{15}{4}\\ln 5-1$. |\n| **D** | 3 / 3 | Wurzelproblem erklärt, Grad 3 begründet, $k=\\frac34$ mit Stammfunktion bestimmt und gezeigt, dass es keinen weiteren Wert gibt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr weitgehend. Für B gibt es auch einen Weg ohne Substitution: Du leitest $\\ln x$ ab und integrierst $\\frac{1}{x^2}$ direkt:\n\n$$\\int_1^e\\frac{\\ln x}{x^2}\\,dx=\\left[-\\frac{\\ln x+1}{x}\\right]_1^e=1-\\frac2e$$\n\nAls Nächstes folgt **„Flächeninhalte mithilfe uneigentlicher Integrale ermitteln“**: Wie kann eine unendlich lange Fläche einen endlichen Inhalt haben? Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+      "expectedStateVersion": 233,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d307e4c7-02b0-5cd1-9727-bab940e80f58",
+      "savedMastery": 1,
+      "stateVersion": 234,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 427,
+   "conversation": 69,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Flächeninhalte mithilfe uneigentlicher Integrale ermitteln (LK)\n\nDie Leitfrage: Die Fläche unter \\(f(x)=\\frac{1}{x^2}\\) beginnt bei \\(x=1\\) und reicht nach rechts **ohne Ende**. Kann ihr Inhalt trotzdem endlich sein, und wie würdest du das nachweisen?\n\nDu lernst dabei, solche Flächen mit Grenzwerten zu berechnen und zu entscheiden, wann ihr Inhalt wirklich endlich ist.\n\nBeschreib mir zuerst deine Idee: Wie würdest du rechnen, wo man doch „unendlich“ nicht einfach als Grenze einsetzen kann? Eine grobe Vermutung reicht. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 234,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+      "expectedStateVersion": 234,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 428,
+   "conversation": 69,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Man setzt statt „unendlich“ erst eine feste obere Grenze \\(b\\) ein, berechnet \\(\\int_1^b \\frac{1}{x^2}\\,dx\\) und schaut dann, was für \\(b\\to\\infty\\) passiert. Ich vermute, dass der Inhalt endlich ist, weil die Kurve sehr schnell gegen null geht und bei mir \\(1-\\frac{1}{b}\\) herauskommt, was gegen 1 strebt.",
+   "coach": [
+    "Dein Vorgehen ist richtig: erst bis \\(b\\) integrieren, dann \\(b\\to\\infty\\). Mit \\(1-\\frac1b\\to 1\\) ist der Inhalt endlich, nämlich 1.\n\nAn einer Stelle würde ich nachschärfen: Entscheidend ist der **Grenzwert des Integrals**. Dass die Kurve gegen null geht, reicht allein noch nicht, und was „schnell genug“ ist, sieht man ihr nicht sicher an. Das kannst du gleich selbst prüfen:\n\n**a)** Untersuche die Fläche unter \\(g(x)=\\frac1x\\) für \\(x\\ge 1\\). Ist ihr Inhalt endlich?\n\n**b)** Bestimme den Inhalt der gesamten Fläche zwischen dem Graphen von \\(h(x)=e^{-x}-2e^{-2x}\\) und der \\(x\\)-Achse für \\(x\\ge 0\\). Achte darauf, wo der Graph über und wo er unter der Achse liegt.\n\nSchreib deinen Rechenweg mit auf. Du kannst auch erst nur a) schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 429,
+   "conversation": 69,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Erst bis \\(b\\) integrieren:\n\n\\[\\int_1^b \\frac1x\\,dx=\\ln b-\\ln 1=\\ln b\\]\n\nFür \\(b\\to\\infty\\) wächst \\(\\ln b\\) über alle Grenzen. Der Inhalt ist also **nicht endlich**, obwohl \\(\\frac1x\\) auch gegen null geht. Zur Kontrolle: \\(\\ln 10\\approx 2{,}3\\), \\(\\ln 1000\\approx 6{,}9\\). Es wächst langsam, aber immer weiter.\n\n**b)** Nullstelle: \\(e^{-x}-2e^{-2x}=e^{-2x}(e^x-2)=0\\), also \\(x=\\ln 2\\).\n\nVorzeichen: \\(h(0)=1-2=-1\\), also liegt der Graph für \\(0\\le x<\\ln 2\\) unter der Achse und für \\(x>\\ln 2\\) darüber.\n\nStammfunktion: \\(H(x)=-e^{-x}+e^{-2x}\\)\n\nWerte: \\(H(0)=0\\), \\(H(\\ln 2)=-\\frac12+\\frac14=-\\frac14\\), \\(\\lim_{b\\to\\infty}H(b)=0\\)\n\n- unterer Teil: \\(A_1=\\left|H(\\ln 2)-H(0)\\right|=\\frac14\\)\n- oberer Teil: \\(A_2=\\lim_{b\\to\\infty}H(b)-H(\\ln 2)=\\frac14\\)\n\nGesamter Flächeninhalt: \\(A=A_1+A_2=\\frac12\\)\n\nProbe: \\(H'(x)=e^{-x}-2e^{-2x}=h(x)\\), das passt. Ohne Aufteilen käme beim Integral von 0 bis \\(\\infty\\) nur 0 heraus, weil sich die beiden gleich großen Teile aufheben. Das ist aber nicht der Flächeninhalt.",
+   "coach": [
+    "Beides ist richtig, mit sauberer Begründung. In a) hast du gezeigt, dass \\(\\frac1x\\) zwar gegen null geht, die Fläche aber trotzdem unendlich groß ist. In b) hast du an der Nullstelle zerlegt und erkannt, warum ein einziges Integral hier nicht den Flächeninhalt liefert.\n\nEin Fall fehlt noch: Flächen, die **nach beiden Seiten** ohne Ende reichen. Betrachte jeweils die Fläche zwischen Graph und \\(x\\)-Achse über ganz \\(\\mathbb{R}\\).\n\n**a)** Bestimme den Flächeninhalt für \\(k(x)=x\\cdot e^{-x^2}\\).\n\n**b)** Tom sagt über \\(m(x)=\\dfrac{2x}{x^2+1}\\): „Der Graph ist punktsymmetrisch. Von \\(-b\\) bis \\(b\\) heben sich die Teile für jedes \\(b\\) auf. Also sind die beiden Flächenstücke gleich groß, und der gesamte Flächeninhalt ist endlich.“ Prüfe das mit einer Rechnung und erkläre, was davon stimmt und was nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 430,
+   "conversation": 69,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Nullstelle ist nur \\(x=0\\): links liegt der Graph unter der Achse, rechts darüber. Deshalb teile ich dort auf.\n\nStammfunktion: \\(K(x)=-\\frac12 e^{-x^2}\\), Probe: \\(K'(x)=x\\,e^{-x^2}\\) ✓\n\n\\[\\int_0^b k(x)\\,dx=\\tfrac12-\\tfrac12 e^{-b^2}\\to\\tfrac12\\]\n\nWegen der Punktsymmetrie (\\(k(-x)=-k(x)\\)) ist das linke Stück genauso groß. **Gesamter Flächeninhalt:** \\(A=\\tfrac12+\\tfrac12=1\\)\n\n**b)** \\(m\\) ist auch punktsymmetrisch mit Nullstelle \\(x=0\\). Weil der Zähler die Ableitung des Nenners ist, gilt:\n\n\\[\\int_0^b \\frac{2x}{x^2+1}\\,dx=\\ln(b^2+1)-\\ln 1=\\ln(b^2+1)\\to\\infty\\]\n\n- **Richtig** ist: \\(\\int_{-b}^{b} m(x)\\,dx=0\\) für jedes \\(b\\), und die beiden Stücke von \\(-b\\) bis \\(0\\) und von \\(0\\) bis \\(b\\) sind gleich groß.\n- **Falsch** ist die Folgerung, dass der Flächeninhalt endlich ist. Jedes Stück hat den Inhalt \\(\\ln(b^2+1)\\) und wächst über alle Grenzen. Die 0 entsteht nur, weil man die Flächen mit Vorzeichen verrechnet. Der Flächeninhalt ist die Summe der Beträge, also \\(2\\ln(b^2+1)\\to\\infty\\).\n\nAuch das Integral über ganz \\(\\mathbb{R}\\) darf man nicht einfach als 0 angeben, weil man beide Grenzen getrennt gegen unendlich laufen lassen muss. Zum Test habe ich die Grenzen ungleich gewählt:\n\n\\[\\int_{-b}^{2b} m(x)\\,dx=\\ln(4b^2+1)-\\ln(b^2+1)=\\ln\\frac{4b^2+1}{b^2+1}\\to\\ln 4\\]\n\nJe nachdem, wie man die Grenzen wählt, kommt also etwas anderes heraus. Deshalb existiert dieses uneigentliche Integral nicht.",
+   "coach": [
+    "Stark gelöst: **„Flächeninhalte mithilfe uneigentlicher Integrale ermitteln“ ist damit gemeistert und gespeichert.**\n\n- Du hast Flächen als Grenzwerte berechnet und an Nullstellen vorzeichengerecht zerlegt.\n- Du hast gezeigt, dass \\(\\frac1x\\) trotz Annäherung an die Achse keinen endlichen Flächeninhalt liefert.\n- In der letzten Aufgabe hast du sauber getrennt: \\(\\int_{-b}^{b} m(x)\\,dx=0\\) heißt weder, dass die Fläche endlich ist, noch dass das Integral über \\(\\mathbb{R}\\) existiert. Dein Test mit den Grenzen \\(-b\\) und \\(2b\\) war ein sehr gutes Argument dafür.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach folgt „Uneigentliche Integrale berechnen (LK)“, wo auch Stellen dazukommen, an denen die Funktion selbst unbegrenzt wird.\n\nIst es okay, wenn wir mit den Karten weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+      "expectedStateVersion": 234,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+      "savedMastery": 1,
+      "stateVersion": 235,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 431,
+   "conversation": 69,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. Dein Lernziel zu den Flächeninhalten ist gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 432,
+   "conversation": 70,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt sind 2 Lernkarten fällig. Übe sie jetzt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 235,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "848af536-c7e5-4df0-a4e9-d5d0ff15244c"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 235,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 235,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 433,
+   "conversation": 70,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Uneigentliche Integrale berechnen (LK)\n\nDie Leitfrage lautet: **Kann eine Fläche, die unendlich weit reicht, trotzdem einen endlichen Inhalt haben?**\n\nNimm die Fläche zwischen dem Graphen von $f(x)=\\frac{1}{x^2}$ und der $x$-Achse, ab $x=1$ nach rechts ohne Ende.\n\n**Was vermutest du: Ist ihr Inhalt endlich oder unendlich? Und wie könntest du das mit einem Integral untersuchen, obwohl es keine obere Grenze „∞“ zum Einsetzen gibt?**\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 237,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "848af536-c7e5-4df0-a4e9-d5d0ff15244c"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+      "expectedStateVersion": 237,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 434,
+   "conversation": 70,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Inhalt ist endlich, weil die Funktion sehr schnell gegen 0 geht. Ich würde erst nur bis zu einer Grenze b integrieren, also ∫ von 1 bis b von 1/x² dx = 1 − 1/b, und dann b gegen ∞ laufen lassen, was 1 ergibt.",
+   "coach": [
+    "**Richtig:** $\\int_1^\\infty \\frac{1}{x^2}\\,dx=\\lim\\limits_{b\\to\\infty}\\left(1-\\frac1b\\right)=1$. Du hast die obere Grenze durch $b$ ersetzt und dann den Grenzwert gebildet. Weil er endlich ist, **konvergiert** das Integral. Die unendlich lange Fläche hat also den Inhalt $1$.\n\nAn der Begründung deiner Vermutung lohnt sich ein zweiter Blick. Dass die Funktion gegen $0$ geht, und wie schnell, solltest du mit den nächsten Aufgaben prüfen:\n\n**a)** Untersuche $\\displaystyle\\int_1^\\infty \\frac{1}{x}\\,dx$. Auch hier geht die Funktion gegen $0$. Was folgt daraus für deine Begründung?\n\n**b)** Untersuche $\\displaystyle\\int_{-1}^{8} \\frac{1}{\\sqrt[3]{x^2}}\\,dx$ und berechne den Wert, falls es konvergiert.\n\nSchreib deine Grenzwerte so auf wie eben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 435,
+   "conversation": 70,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** ∫₁ᵇ 1/x dx = [ln x]₁ᵇ = ln b − ln 1 = ln b.\nlim (b→∞) ln b = ∞, also **divergiert** das Integral und die Fläche ist unendlich groß.\n\nDamit war meine Begründung falsch: Dass f gegen 0 geht, reicht nicht. 1/x geht auch gegen 0, aber offenbar zu langsam. 1/x² fällt schnell genug. Entscheidend ist, ob der Grenzwert des Integrals endlich ist.\n\n**b)** 1/∛(x²) = x^(−2/3) ist bei x = 0 nicht definiert und wächst dort unbeschränkt. 0 liegt mitten im Intervall, also teile ich dort auf. Eine Stammfunktion ist 3·∛x.\n\nLinker Teil: lim (c→0⁻) ∫₋₁ᶜ x^(−2/3) dx = lim (3∛c − 3·∛(−1)) = lim (3∛c + 3) = 3\n\nRechter Teil: lim (d→0⁺) ∫_d⁸ x^(−2/3) dx = lim (3·∛8 − 3∛d) = lim (6 − 3∛d) = 6\n\nBeide Grenzwerte sind endlich, also **konvergiert** das Integral mit dem Wert 3 + 6 = **9**.\n\nKurze Probe: Der Integrand ist überall positiv, also passt ein positiver Wert.",
+   "coach": [
+    "**Beides stimmt vollständig.**\n\n- **a)** Du hast die Divergenz sauber gezeigt und deine Begründung selbst korrigiert. „Geht gegen $0$“ reicht nicht, es entscheidet der Grenzwert des Integrals.\n- **b)** Du hast die Singularität im Inneren erkannt, dort getrennt und beide Grenzwerte einzeln berechnet. Der Wert $9$ ist richtig.\n\nJetzt fehlen noch ein paar Fälle. Entscheide bei jedem Integral selbst, wie du vorgehen musst.\n\n**c)** Jemand sagt: „$\\displaystyle\\int_0^2 \\frac{1}{(x-1)^3}\\,dx$ ist $0$, weil sich die Flächen links und rechts von $1$ aufheben.“ Prüfe das.\n\n**d)** Untersuche $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{2x}{(x^2+1)^2}\\,dx$ und berechne gegebenenfalls den Wert.\n\n**e)** Ein Wassertank ändert seinen Inhalt mit der Rate $r(t)=\\dfrac{2}{\\sqrt t}-1$ Liter je Minute für $0<t\\le 9$. Berechne $\\displaystyle\\int_0^9 r(t)\\,dt$ und den Inhalt der Fläche zwischen dem Graphen und der $t$-Achse. Was bedeuten die beiden Zahlen für den Tank?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 436,
+   "conversation": 70,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** Die Aussage ist falsch. Bei x = 1 wird der Integrand unbeschränkt, deshalb teile ich dort auf. Eine Stammfunktion ist F(x) = −1/(2(x−1)²).\n\nLinks: lim (c→1⁻) [F(c) − F(0)] = lim (−1/(2(c−1)²) + 1/2) = −∞\n\nRechts: lim (d→1⁺) [F(2) − F(d)] = lim (−1/2 + 1/(2(d−1)²)) = +∞\n\nSchon ein divergenter Teil genügt, also **divergiert** das Integral. Es ist nicht 0, denn „−∞ + ∞“ darf man nicht verrechnen, auch wenn der Graph punktsymmetrisch zu (1|0) ist.\n\n**d)** Eine Stammfunktion ist F(x) = −1/(x²+1) (Probe: F′(x) = 2x/(x²+1)²). Beide Grenzen sind unendlich, also teile ich bei 0.\n\nRechts: lim (b→∞) (−1/(b²+1) + 1) = 1\n\nLinks: lim (a→−∞) (−1 + 1/(a²+1)) = −1\n\nBeide Teile sind endlich, also **konvergiert** das Integral mit dem Wert 1 + (−1) = **0**. Hier darf sich das aufheben, anders als bei c).\n\n**e)** r ist bei t = 0 unbeschränkt. Eine Stammfunktion ist R(t) = 4√t − t.\n\n∫₀⁹ r(t) dt = lim (c→0⁺) [(12 − 9) − (4√c − c)] = **3**\n\nFür die Fläche brauche ich die Nullstelle: 2/√t = 1, also √t = 2 und t = 4. Davor ist r positiv, danach negativ.\n\n∫₀⁴ r dt = 8 − 4 = 4 (auch hier mit c→0⁺)\n\n∫₄⁹ r dt = 3 − 4 = −1\n\nFläche: 4 + |−1| = **5**\n\nBedeutung: Nach 9 Minuten sind netto **3 Liter** mehr im Tank als am Anfang. Die **5 Liter** sind die insgesamt bewegte Menge: In den ersten 4 Minuten fließen 4 L zu, danach 1 L ab. Obwohl die Zuflussrate am Anfang unbeschränkt groß ist, kommt nur eine endliche Menge an.",
+   "coach": [
+    "**c), d) und e) sind alle richtig.**\n\n- **c)** Du hast beide Seiten einzeln betrachtet und dich von der Symmetrie nicht täuschen lassen.\n- **d)** Der Vergleich mit c) trifft den Kern: Aufheben dürfen sich nur Teile, die jeweils endlich sind.\n- **e)** Wert und Flächeninhalt sind sauber getrennt und passend gedeutet.\n\nEs bleibt eine letzte, kurze Runde:\n\n**f)** Untersuche $\\displaystyle\\int_0^\\infty \\sin x\\,dx$. Warum konvergiert es oder warum nicht?\n\n**g)** Begründe **ohne Stammfunktion**, nur mit Flächen, dass $\\displaystyle\\int_1^\\infty \\frac1x\\,dx$ divergiert.\n\n**h)** Für welche $r>0$ konvergiert $\\displaystyle\\int_1^\\infty x^{-r}\\,dx$, und für welche $\\displaystyle\\int_0^1 x^{-r}\\,dx$? Begründe mit Grenzwerten und gib jeweils den Wert an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 437,
+   "conversation": 70,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**f)** ∫₀ᵇ sin x dx = [−cos x]₀ᵇ = 1 − cos b\n\nFür b → ∞ pendelt 1 − cos b immer zwischen 0 und 2 (z. B. b = 2πn ergibt 0, b = π + 2πn ergibt 2). Es gibt keinen Grenzwert, also **divergiert** das Integral. Es wird dabei nicht unendlich groß, sondern kommt nur nicht zur Ruhe.\n\n**g)** Ich zerlege ab 1 in Abschnitte, deren Länge sich jeweils verdoppelt: [1; 2], [2; 4], [4; 8], …, allgemein [2ᵏ; 2ᵏ⁺¹].\n\n1/x ist fallend, also liegt der Graph in jedem Abschnitt mindestens so hoch wie am rechten Rand, nämlich 1/2ᵏ⁺¹. Unter den Graphen passt daher ein Rechteck mit der Fläche 2ᵏ · 1/2ᵏ⁺¹ = 1/2.\n\nEs gibt unendlich viele Abschnitte, und jeder trägt mindestens 1/2 bei. Nach n Abschnitten ist die Fläche mindestens n/2 und übersteigt damit jede Zahl. Also **divergiert** das Integral.\n\n**h)** Für r ≠ 1 ist x^(1−r)/(1−r) eine Stammfunktion, für r = 1 ist es ln x.\n\n**Von 1 bis ∞:** ∫₁ᵇ x^(−r) dx = (b^(1−r) − 1)/(1−r)\n\n- r > 1: Der Exponent 1−r ist negativ, also b^(1−r) → 0. Das Integral **konvergiert** mit dem Wert 1/(r−1).\n- r < 1: b^(1−r) → ∞, es divergiert.\n- r = 1: ln b → ∞, es divergiert.\n\n**Von 0 bis 1:** ∫_c¹ x^(−r) dx = (1 − c^(1−r))/(1−r), mit c → 0⁺\n\n- r < 1: c^(1−r) → 0. Das Integral **konvergiert** mit dem Wert 1/(1−r).\n- r > 1: c^(1−r) → ∞, es divergiert.\n- r = 1: −ln c → ∞, es divergiert.\n\nAlso: Bis ∞ konvergiert es genau für r > 1, bei 0 genau für 0 < r < 1. Für r = 1 divergiert beides.\n\nProbe: r = 2 von 1 bis ∞ ergibt 1/(2−1) = 1, wie am Anfang. r = 2/3 von 0 bis 1 ergibt 3, wie der linke Teil bei b).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Aus meiner Sicht beherrschst du „Uneigentliche Integrale berechnen (LK)“, und das Lernziel ist als gemeistert gespeichert.**\n\n- **f)** Du hast die zweite Art der Divergenz klar beschrieben: Der Wert wächst nicht ins Unendliche, sondern pendelt ohne Grenzwert.\n- **g)** Das Rechteckargument ist vollständig. Unendlich viele Stücke von je mindestens $\\frac12$ übersteigen jede Zahl.\n- **h)** Die Fallunterscheidung ist lückenlos, einschließlich $r=1$, und deine Proben passen zu den früheren Ergebnissen.\n\nStark war auch, wie du deine erste Begründung korrigiert hast: Nicht „$f$ geht gegen $0$“ entscheidet, sondern der Grenzwert des Integrals.\n\nAls Nächstes sind 2 Lernkarten in diesem Abschnitt fällig, danach kann es mit einem neuen Thema weitergehen. **Ist das für dich okay, oder hast du noch Fragen zu den uneigentlichen Integralen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+      "expectedStateVersion": 237,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+      "savedMastery": 1,
+      "stateVersion": 238,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "297bc563-65d0-5b3a-8d82-a59116df32cc"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 438,
+   "conversation": 70,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In diesem Abschnitt sind 2 Lernkarten fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist. Danach wählen wir dein nächstes Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 238,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 238,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 439,
+   "conversation": 70,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich starte jetzt dein nächstes Lernziel.",
+    "Dein aktives Lernziel: Der Klingelknopf ohne Batterie\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Du bearbeitest alle Teile selbstständig und gibst **einmal vollständig** ab. Vorher gibt es keine Hinweise oder Zwischenkorrekturen.\n\n---\n\nEin Funkknopf für eine Klingel braucht keine Batterie. Beim Drücken erzeugt er selbst einen elektrischen Puls. Die Zeit $t$ seit dem Drücken wird in Millisekunden gemessen, die Leistung in Milliwatt. Die Leistung gibt an, wie viel Energie gerade je Zeit fließt. Das Integral der Leistung über die Zeit ist deshalb eine Energie, hier in Mikrojoule. Mit „Gesamtenergie“ ist immer die Energie über die ganze, unbegrenzte Zeit nach dem Drücken gemeint.\n\n### A\nBei Knopf A steigt die Leistung kurz an und klingt dann ab. Das Modell ist $P(t)=k\\cdot t\\cdot e^{-t^2/8}$ für $t\\ge0$ mit einer festen Zahl $k>0$. Die Gesamtenergie beträgt $200$ Mikrojoule.\n\nBestimme $k$. Begründe dabei mit einem Grenzwert, warum die Gesamtenergie endlich ist, obwohl die Leistung nach dem Start nie wieder null wird. Berechne außerdem, nach welcher Zeit $99\\,\\%$ der Gesamtenergie geliefert sind.\n\n### B\nBei anderen Knöpfen beginnt die Leistung mit $10$ Milliwatt und klingt verschieden schnell ab. Das Modell ist $L_r(t)=10\\cdot(1+t)^{-r}$ für $t\\ge0$. Dabei ist $r$ eine rationale Zahl mit $r>0$ und $r\\ne1$.\n\nEiner dieser Knöpfe hat nach drei Millisekunden genau die Hälfte seiner Gesamtenergie geliefert. Bestimme sein $r$ mit einer Rechnung. Begründe den Grenzwert, den du dabei benutzt. Gib zur Probe an, wie viele Mikrojoule dieser Knopf in den ersten drei Millisekunden liefert und wie viele er insgesamt liefert.\n\nJemand behauptet: „Für jedes erlaubte $r$ nähert sich die Leistung der Null. Also ist die Gesamtenergie für jedes erlaubte $r$ endlich.“ Untersuche, für welche erlaubten $r$ die Gesamtenergie endlich ist. Begründe damit, ob die Behauptung stimmt.\n\n### C\nEin Speicher enthält zum Zeitpunkt $t=0$ schon $10$ Mikrojoule. Danach fließt Energie mit der Leistung $N(t)=10\\cdot(2-t)\\cdot e^{2t-t^2/2}$ für $t\\ge0$. Ist $N(t)$ positiv, fließt Energie in den Speicher hinein. Ist $N(t)$ negativ, fließt Energie heraus.\n\nBerechne die bewegte Energie über die ganze, unbegrenzte Zeit. Das ist die hineingeflossene Energie plus die herausgeflossene Energie. Zeige dabei, wie du den Grenzwert bildest. Gib außerdem an, welchem Wert sich der Inhalt des Speichers auf lange Sicht nähert.\n\n### D\nFür einen Knopf mit einer Leistungsspitze am Anfang gibt es zwei Modelle. Die Tabelle zeigt die Leistung.\n\n| | $0<t\\le4$ | $t>4$ |\n|---|---|---|\n| Modell $1$ | $\\frac{12}{\\sqrt t}$ | $\\frac{96}{t^2}$ |\n| Modell $2$ | $\\frac{96}{t^2}$ | $\\frac{12}{\\sqrt t}$ |\n\nJonas sagt: „In beiden Modellen wächst die Leistung nahe $t=0$ über jede Zahl. Außerdem hört der Puls nie auf. Also ist die Gesamtenergie in keinem der beiden Modelle endlich.“\n\nBeurteile seine Aussage für jedes Modell mit einer Rechnung. Zeige dabei jeden Grenzübergang, den du benutzt. Ist eine Gesamtenergie endlich, dann gib ihren Wert an und berechne, welcher Anteil davon auf die ersten vier Millisekunden entfällt.\n\n---\n\nSchick mir deine Lösung für A bis D, wenn du fertig bist. Du kannst sie tippen oder als gut lesbares Foto senden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 240,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "297bc563-65d0-5b3a-8d82-a59116df32cc"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "CAPABILITY_MISMATCH",
+      "message": "The supplied capability is missing, expired or does not belong to this context."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 240,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "297bc563-65d0-5b3a-8d82-a59116df32cc"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 240,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 240,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "297bc563-65d0-5b3a-8d82-a59116df32cc"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+      "expectedStateVersion": 240,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 241
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 241,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "848af536-c7e5-4df0-a4e9-d5d0ff15244c"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 440,
+   "conversation": 70,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n∫₀ᵇ k·t·e^(−t²/8) dt = [−4k·e^(−t²/8)]₀ᵇ = 4k·(1 − e^(−b²/8))\n\nFür b → ∞ geht −b²/8 → −∞, also e^(−b²/8) → 0. Die Gesamtenergie ist deshalb endlich und gleich 4k. Die Leistung wird zwar nie null, fällt aber so schnell ab, dass das Integral einen Grenzwert hat.\n\n4k = 200, also **k = 50**.\n\n99 %: 200·(1 − e^(−T²/8)) = 198, also e^(−T²/8) = 0,01 und T² = 8·ln 100 ≈ 36,84. Damit ist **T ≈ 6,07 ms**.\n\n**B**\n\n∫₀ᵇ 10·(1+t)^(−r) dt = 10/(1−r) · ((1+b)^(1−r) − 1)\n\n- r > 1: Der Exponent 1−r ist negativ, also (1+b)^(1−r) → 0. Die Gesamtenergie ist endlich: 10/(r−1).\n- 0 < r < 1: Der Exponent ist positiv, also (1+b)^(1−r) → ∞. Die Gesamtenergie ist unendlich.\n\nDer gesuchte Knopf muss eine endliche Gesamtenergie haben, sonst gibt es keine „Hälfte“. Also ist r > 1.\n\nEnergie bis 3 ms: 10/(r−1) · (1 − 4^(1−r))\n\nDie Hälfte bedeutet 1 − 4^(1−r) = 1/2, also 4^(1−r) = 1/2 = 4^(−1/2). Damit ist 1 − r = −1/2 und **r = 3/2**.\n\nProbe: In den ersten 3 ms sind es 20·(1 − 1/2) = **10 µJ**, insgesamt 10/0,5 = **20 µJ**.\n\nDie Behauptung ist **falsch**. Für jedes r > 0 geht die Leistung gegen 0, endlich ist die Gesamtenergie aber nur für r > 1. Gegenbeispiel r = 1/2: Die Energie bis b ist 20·(√(1+b) − 1) → ∞.\n\n**C**\n\nDie Ableitung von 2t − t²/2 ist 2 − t. Eine Stammfunktion ist also F(t) = 10·e^(2t − t²/2).\n\nN wechselt bei t = 2 das Vorzeichen: vorher positiv, danach negativ.\n\nHinein: F(2) − F(0) = 10e² − 10 ≈ 63,89 µJ\n\nHeraus: lim (b→∞) |F(b) − F(2)|. Weil 2b − b²/2 = b·(2 − b/2) → −∞, geht F(b) → 0. Also fließen 10e² ≈ 73,89 µJ heraus.\n\nBewegte Energie: **20e² − 10 ≈ 137,78 µJ**\n\nSpeicherinhalt: 10 + (10e² − 10) − 10e² = 0. Der Inhalt **nähert sich 0 µJ**.\n\n**D**\n\nBei beiden Modellen sind zwei Grenzübergänge nötig: bei 0 und bei ∞.\n\n**Modell 1**\n\n∫_c⁴ 12/√t dt = 24·√4 − 24·√c = 48 − 24√c → 48 für c → 0⁺\n\n∫₄ᵇ 96/t² dt = 96/4 − 96/b = 24 − 96/b → 24 für b → ∞\n\nDie Gesamtenergie ist endlich: **72 µJ**. Auf die ersten 4 ms entfallen 48/72 = **2/3**. Jonas' Aussage ist hier **falsch**.\n\n**Modell 2**\n\n∫_c⁴ 96/t² dt = 96/c − 24 → ∞ für c → 0⁺\n\n∫₄ᵇ 12/√t dt = 24√b − 48 → ∞ für b → ∞\n\nDie Gesamtenergie ist **unendlich**. Hier stimmt Jonas' Ergebnis, aber seine Begründung reicht nicht. Modell 1 zeigt, dass eine unbeschränkte Leistung und ein Puls ohne Ende trotzdem eine endliche Energie ergeben können. Entscheidend ist, wie schnell die Leistung bei 0 wächst und für große t abfällt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfung mit 12 von 12 Punkten bestanden.** Damit ist „Der Klingelknopf ohne Batterie“ aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was deine Lösung zeigt |\n|---|---|---|\n| **A** | 3/3 | Stammfunktion, Grenzwert $4k$ aus $e^{-b^2/8}\\to0$, $k=50$ und $T=\\sqrt{8\\ln 100}\\approx6{,}07$ ms |\n| **B** | 3/3 | Fallunterscheidung über den Exponenten $1-r$, $r=\\tfrac32$ aus der halben Gesamtenergie, Probe mit 10 und 20 µJ, Behauptung widerlegt |\n| **C** | 3/3 | Trennung beim Vorzeichenwechsel $t=2$, Grenzwert für den hinteren Teil, bewegte Energie $20e^2-10\\approx137{,}8$ µJ, Speicher nähert sich 0 |\n| **D** | 3/3 | Modell 1: 72 µJ mit Anteil $\\tfrac23$. Modell 2: unendlich. Alle Grenzübergänge gezeigt |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen mit ihr überein. Zwei Stellen waren besonders gut:\n\n- In **B** hast du begründet, warum $r>1$ sein muss, bevor du die Hälfte berechnet hast. Ohne endliche Gesamtenergie gibt es keine Hälfte.\n- In **D** hast du bei Modell 2 Ergebnis und Begründung getrennt beurteilt. Jonas' Gründe träfen auch auf Modell 1 zu, deshalb tragen sie seinen Schluss nicht.\n\nAls Nächstes käme das Thema **„Exponentielle, begrenzte und logistische Wachstumsmodelle vergleichen“**. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+      "expectedStateVersion": 241,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+      "savedMastery": 1,
+      "stateVersion": 242,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848af536-c7e5-4df0-a4e9-d5d0ff15244c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848af536-c7e5-4df0-a4e9-d5d0ff15244c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 13.4
+   }
+  }
+ ]
+}

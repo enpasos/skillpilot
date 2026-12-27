@@ -1,0 +1,892 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "2d94c2b2-9a21-5dc7-bbf4-27ffb6992e96",
+ "label": "roots-of-unity-on-the-unit-circle",
+ "title": "Einheitswurzeln am Einheitskreis",
+ "taskId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+ "contentSha256": "sha256:2aa01bdb82bbd427cbf25f62972c6c0cede56f70e30408506c06355ebab92f35",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 596,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/autopilot/walk-autopilot-transcript-596.json",
+   "finalSha256": "sha256:cc3dd643a7ce168261863ee97eb64da1b587dbcd55b41e47e944e1b074c93c96",
+   "sha256": "sha256:90d880df7af806bc56b101badf69b59df64e8635dcfc12468a3c500ce137e55e",
+   "bytes": 2112503,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 517,
+   "firstGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+   "chosenBy": "backend",
+   "startedInTurn": 516
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+     "completed": true,
+     "turn": 522,
+     "conversation": 86,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 519,
+   "conversation": 85,
+   "stoppedAtGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 86,
+   "turn": 520,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:29aeddc68ae785cf78a6b73205a609b38761fd4593dd49534c13044a397a32a1",
+    "rubricRevision": "sha256:0b90288706e64f417d41725f8a4d196c153fbcc3dfb183faaf8802e5ea196d2e",
+    "fingerprint": "sha256:2f50da63489b7d907f7a90ff2496a30bb8e565e2b83736dbbf3a8c6a26caa0ba",
+    "passedAt": "2026-12-27T05:19:12.478393Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 524,
+   "taskCoverage": 1,
+   "handedInTurn": 525,
+   "evaluatedInTurn": 525,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 525,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 525,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:29aeddc68ae785cf78a6b73205a609b38761fd4593dd49534c13044a397a32a1",
+    "rubricRevision": "sha256:0b90288706e64f417d41725f8a4d196c153fbcc3dfb183faaf8802e5ea196d2e",
+    "fingerprint": "sha256:2f50da63489b7d907f7a90ff2496a30bb8e565e2b83736dbbf3a8c6a26caa0ba",
+    "passedAt": "2026-12-27T05:19:12.478393Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "eda8580e-1f10-5dbd-9aaf-92367f40a6bd",
+   "toTitle": "Komplexe Zahlen als 2×2-Matrizen darstellen (LK)",
+   "to": {
+    "block": "representing-complex-multiplication-with-a-matrix",
+    "unitId": "a8262833-c9d8-5a5c-a68a-635a8083ba1b"
+   },
+   "turn": 525,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 516,
+   "goalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 524,
+   "goalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 525,
+   "goalId": "eda8580e-1f10-5dbd-9aaf-92367f40a6bd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 85,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T05:17:00.349Z",
+   "endedAt": "2026-12-27T05:17:29.117Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 86,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T05:17:30.093Z",
+   "endedAt": "2026-12-27T05:19:18.441Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8e18154d-41d6-592e-ba98-537edad338e8": "Einheitswurzeln komplexer Zahlen am Einheitskreis deuten (LK)",
+  "ef0dabea-8cbf-5ded-a418-b710bcaffe01": "Löcher in der Metallscheibe",
+  "eda8580e-1f10-5dbd-9aaf-92367f40a6bd": "Komplexe Zahlen als 2×2-Matrizen darstellen (LK)",
+  "2b515457-83bc-51f2-97fb-a07ae11645cc": "Das Mosaik im Innenhof",
+  "1eb0b286-2dac-5164-8d39-cd36c5704bc4": "Lernkarten - Komplexe Zahlen und Parameter"
+ },
+ "cost": {
+  "coachUsd": 0.566,
+  "learnerUsd": 0.1051,
+  "totalUsd": 0.6711
+ },
+ "startedAt": "2026-12-27T05:17:00.349Z",
+ "finishedAt": "2026-12-27T05:19:18.441Z",
+ "transcript": [
+  {
+   "index": 516,
+   "conversation": 84,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n|u| = √(9/16 + 3/16) = √3/2. Real- und Imaginärteil sind positiv, und tan φ = (√3/4)/(3/4) = √3/3, also φ = 30°.\n**u = (√3/2)·(cos 30° + i sin 30°)**\n\nStein 0: Betrag √(4+12) = 4, Argument 120° (2. Quadrant).\nStein n ist z₀·uⁿ, hat also den Betrag 4·(√3/2)ⁿ und das Argument 120° + n·30°.\n\nDie Richtung ist wieder dieselbe, wenn n·30° ein Vielfaches von 360° ist. Das kleinste n > 0 ist **12**. Also ist es **Stein 12**.\n\nAbstand: 4·(√3/2)¹² = 4·(3/4)⁶ = **729/1024 m ≈ 0,71 m**\n\nLage: (729/1024)·(cos 120° + i sin 120°) = −729/2048 + (729√3/2048)·i **≈ −0,36 + 0,62i**\n\n**B.**\nStein 2 ist Stein 0 mal v², also 2i·v² = −4√3 − 4i und damit v² = −2 + 2√3 i.\nv² hat den Betrag 4 und das Argument 120°. Für v folgt der Betrag 2, und 2·arg v = 120° + k·360°, also arg v = 60° oder 240°. Mehr verschiedene Richtungen gibt es nicht, deshalb passen genau zwei Faktoren:\n\n- **v₁ = 1 + √3 i**, Stein 1: 2i·v₁ = **−2√3 + 2i**\n- **v₂ = −1 − √3 i**, Stein 1: 2i·v₂ = **2√3 − 2i**\n\nProbe: (±(1+√3 i))² = 1 + 2√3 i − 3 = −2 + 2√3 i ✓\n\n**C.**\n- 2·(1−i) = 2 − 2i\n- 4·(1−i) = 4 − 4i\n- (4+2i)(1−i) = 6 − 2i\n- (2+2i)(1−i) = 4\n\n1. **Falsch.** Gedreht wird um den Ursprung, nicht um die Mitte des Felds (und zusätzlich gestreckt). Die Mitte 3+i landet bei (3+i)(1−i) = 4−2i, bleibt also nicht liegen. Richtig ist nur, dass die Seiten danach um 45° im Uhrzeigersinn gekippt sind.\n2. **Richtig.** Für zwei Punkte gilt |z₁(1−i) − z₂(1−i)| = |1−i|·|z₁ − z₂| = √2·|z₁ − z₂|. Die Seite wird also von 2 auf 2√2 verlängert.\n3. **Falsch.** Der Flächeninhalt geht von 2² = 4 auf (2√2)² = 8, wird also verdoppelt. Beide Seitenlängen bekommen den Faktor √2, die Fläche daher √2·√2 = 2.\n\n**D.**\np(5) = e^(i·5π/6), und es soll k·p(5) = −3i = 3·e^(−iπ/2) sein.\nk = 3·e^(i(−π/2 − 5π/6)) = 3·e^(−i·4π/3) = **3·e^(i·2π/3) = −3/2 + (3√3/2)·i**\n\nÖstlich heißt positiv reell: q(t) = 3·e^(i(2π/3 + πt/6)), also 2π/3 + πt/6 = n·2π und damit t = 12n − 4. Das kleinste t ≥ 0 ist **t = 8 s**. Probe: q(8) = 3·e^(i·2π) = 3 ✓\n\nNicht mehr berechnen kann man p bei **k = 0**. Dann ist q(t) = 0 für jedes t, alle Positionen von p führen auf denselben Punkt, und durch 0 kann man nicht teilen. Für jedes k ≠ 0 gilt dagegen p = q/k.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung hast du „Das Mosaik im Innenhof“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Polarform von $u$, Stein 12 über die volle Drehung, Abstand $\\tfrac{729}{1024}\\approx0{,}71$ m und Lage $-0{,}36+0{,}62i$. Du hast bis zum Schluss exakt gerechnet. |\n| **B** | 3 / 3 | Beide Faktoren $\\pm(1+\\sqrt3\\,i)$, mit Begründung, warum es keine weiteren gibt, und beide Lagen von Stein 1. |\n| **C** | 3 / 3 | Alle vier Bildecken und alle drei Urteile richtig begründet. Die wandernde Mitte $3+i\\to4-2i$ ist ein sehr klarer Beleg. |\n| **D** | 3 / 3 | $k=3e^{i\\,2\\pi/3}$ in beiden Formen, $t=8$ s und der Sonderfall $k=0$ mit Begründung. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen mit ihr überein. Eine Falle in A hast du vermieden: Mit dem gerundeten Betrag $0{,}87$ käme man auf etwa $0{,}75$ m statt $0{,}71$ m, weil sich der Rundungsfehler zwölfmal vervielfacht.\n\nAls Nächstes kommen die **Einheitswurzeln am Einheitskreis**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2b515457-83bc-51f2-97fb-a07ae11645cc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2b515457-83bc-51f2-97fb-a07ae11645cc",
+      "expectedStateVersion": 290,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2b515457-83bc-51f2-97fb-a07ae11645cc",
+      "savedMastery": 1,
+      "stateVersion": 291,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 517,
+   "conversation": 85,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einheitswurzeln komplexer Zahlen am Einheitskreis deuten (LK)\n\n**Die Leitfrage:** Welche Zahlen ergeben $1$, wenn du sie hoch $6$ nimmst? Zwei kennst du schon, nämlich $1$ und $-1$. In den komplexen Zahlen gibt es aber noch mehr.\n\nDer Schlüssel ist, was du über Produkte schon weißt: Beim Multiplizieren werden die **Beträge multipliziert** und die **Winkel addiert**.\n\n**Deine erste Idee:** Schreibe $z = r\\cdot e^{i\\varphi}$. Was muss dann für $r$ und für $\\varphi$ gelten, damit $z^6 = 1$ ist? Und wo liegen die Lösungen in der Gaußschen Zahlenebene?\n\nEin halber Gedanke reicht völlig. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 291,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eda8580e-1f10-5dbd-9aaf-92367f40a6bd"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+      "expectedStateVersion": 291,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 518,
+   "conversation": 85,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Weil sich die Beträge multiplizieren, muss $r^6=1$ sein, also $r=1$ (r ist ja nicht negativ). Die Winkel addieren sich, also muss $6\\varphi$ ein Vielfaches von $2\\pi$ sein, d. h. $\\varphi = k\\cdot\\frac{\\pi}{3}$ mit $k=0,\\dots,5$. Danach wiederholen sich die Punkte. Die Lösungen wären dann sechs Punkte auf dem Einheitskreis im Abstand von 60°, also die Ecken eines regelmäßigen Sechsecks mit einer Ecke bei $1$.\n\nKurze Probe: Für $k=1$ ist $6\\cdot 60^\\circ = 360^\\circ$, das ergibt wieder $1$. Für $k=3$ kommt $z=-1$ heraus, das passt zu dem, was ich schon kannte.",
+   "coach": [
+    "**Das stimmt vollständig.** Du hast Betrag und Winkel sauber getrennt, $r=1$ begründet und erklärt, warum es bei $k=0,\\dots,5$ bleibt. Auch das Sechseck mit der Ecke bei $1$ passt.\n\nBisher hast du das für $n=6$ gezeigt. Jetzt geht es um **jedes** $n$:\n\n**a)** Gib alle Lösungen von $z^n=1$ für eine beliebige natürliche Zahl $n\\ge 1$ an. Begründe, warum es genau $n$ verschiedene sind, und beschreibe ihre Lage. Was passiert bei $n=1$ und $n=2$?\n\n**b)** Ein Künstler baut einen Leuchtring in der Gaußschen Zahlenebene. Die Lampen sitzen genau an den Lösungen von $z^n=1$. Eine Lampe sitzt bei\n$$-\\frac{\\sqrt3}{2}+\\frac12 i.$$\nWelche Zahlen $n$ sind möglich? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 519,
+   "conversation": 85,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Sag mir dann kurz, dass du $z^6=1$ schon gelöst hast, denn im neuen Gespräch sehe ich das nicht. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 520,
+   "conversation": 86,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einheitswurzeln komplexer Zahlen am Einheitskreis deuten (LK)\n\n**Die Frage dahinter:** Welche Zahlen ergeben $1$, wenn du sie hoch $6$ nimmst? Zwei kennst du schon, nämlich $1$ und $-1$. Unter den komplexen Zahlen gibt es noch vier weitere.\n\n**Der Schlüssel** ist das, was du über Produkte schon weißt: Beim Multiplizieren werden die Beträge multipliziert und die Winkel addiert. Für $z = r\\,e^{i\\varphi}$ heißt das:\n\n$$z^n = r^n\\, e^{in\\varphi}$$\n\nPotenzieren heißt also: Der Betrag wird potenziert und der Winkel ver-$n$-facht.\n\n**Deine erste Idee:** Suche alle Lösungen von $z^3 = 1$.\n\n1. Welchen Betrag muss $z$ haben?\n2. Welche Winkel kommen infrage? Denk daran, dass du auch nach mehreren ganzen Runden wieder bei $1$ landest.\n3. Wo liegen die Lösungen in der Gaußschen Zahlenebene?\n\nEin halber Gedanke reicht völlig. Wenn dir das noch neu ist, sag „erklär mal“, dann rechne ich dir zuerst ein Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 291,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eda8580e-1f10-5dbd-9aaf-92367f40a6bd"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+      "expectedStateVersion": 291,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 521,
+   "conversation": 86,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n1. **Betrag:** Aus $z^3 = 1$ folgt $r^3 = 1$. Da $r$ eine nichtnegative reelle Zahl ist, muss $r = 1$ sein.\n2. **Winkel:** Es muss $3\\varphi = 2\\pi k$ mit ganzzahligem $k$ gelten, also $\\varphi = \\frac{2\\pi k}{3}$. Das ergibt $0$, $\\frac{2\\pi}{3}$ und $\\frac{4\\pi}{3}$ (0°, 120°, 240°). Für $k = 3$ ist man bei $2\\pi$ und damit wieder bei der ersten Lösung.\n3. **Lage:** Alle drei liegen auf dem Einheitskreis im Abstand von 120° und bilden ein gleichseitiges Dreieck mit einer Ecke bei $1$:\n$z_0 = 1$, $z_1 = -\\frac12 + \\frac{\\sqrt3}{2}i$, $z_2 = -\\frac12 - \\frac{\\sqrt3}{2}i$\n\nKurze Probe: Bei $z_1$ ist der Winkel $3 \\cdot 120° = 360°$, also wieder $1$.",
+   "coach": [
+    "**Alles richtig, und sauber begründet.** Du hast erst den Betrag und dann den Winkel bestimmt, mit $k$ alle Möglichkeiten erfasst und erklärt, warum ab $k=3$ nichts Neues mehr kommt.\n\nJetzt wendest du das ohne Leitfragen auf eine neue Situation an.\n\n### Lampen am Leuchtring\n\nEin Künstler baut Leuchtringe mit dem Radius $1\\,\\mathrm m$. Er plant sie in der Gaußschen Zahlenebene. Der Mittelpunkt ist der Ursprung, eine Einheit ist ein Meter.\n\n**a)** Beim ersten Ring sitzen die Lampen genau an den Lösungen von $z^5=1$. Bestimme alle Lösungen in Polarform. Gib die Lösung mit dem kleinsten positiven Winkel auch in der Form $a+bi$ an, gerundet auf zwei Nachkommastellen. Welche Figur bilden die Lampen?\n\n**b)** Berechne, wie weit zwei benachbarte Lampen des ersten Rings in gerader Linie voneinander entfernt sind.\n\n**c)** Beim zweiten Ring sitzen die Lampen genau an den Lösungen von $z^n=1$. Eine Lampe sitzt bei $-\\frac{\\sqrt3}{2}+\\frac12 i$. Welche Zahlen $n$ sind möglich?\n\n**d)** Ein dritter Ring hat zwölf Lampen an den Lösungen von $z^{12}=1$. Ein Licht startet bei $1$ und springt immer um denselben Winkel gegen den Uhrzeigersinn weiter. Tim sagt: „Ich nehme den Winkel irgendeiner Lösung außer $1$. Nach zwölf Sprüngen ist das Licht wieder am Start. Also hat es alle zwölf Lampen besucht.“ Prüfe das für die Winkel $120^\\circ$ und $150^\\circ$. Wo steckt der Fehler?\n\n**e)** Zum Schluss allgemein: Gib alle Lösungen von $z^n=1$ für eine beliebige natürliche Zahl $n\\ge1$ an. Begründe, wie sie auf dem Einheitskreis verteilt sind.\n\nDu kannst alles auf einmal oder Schritt für Schritt schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 522,
+   "conversation": 86,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Aus $r^5=1$ folgt $r=1$, aus $5\\varphi=2\\pi k$ folgt $\\varphi=\\frac{2\\pi k}{5}$:\n\n$$z_k=e^{i\\frac{2\\pi k}{5}},\\quad k=0,1,2,3,4$$\n\nDas sind die Winkel 0°, 72°, 144°, 216° und 288°.\nKleinster positiver Winkel: $z_1=\\cos72^\\circ+i\\sin72^\\circ\\approx 0{,}31+0{,}95i$.\nDie Lampen bilden ein regelmäßiges Fünfeck mit einer Ecke bei $1$.\n\n**b)** Zwei Nachbarn und der Mittelpunkt bilden ein gleichschenkliges Dreieck mit Schenkeln von 1 m und dem Winkel 72°. Halbiert man es, ergibt sich\n$d=2\\cdot\\sin36^\\circ\\approx 1{,}18\\,\\mathrm m$.\nProbe: $|z_1-1|=\\sqrt{(-0{,}691)^2+0{,}951^2}\\approx 1{,}18$.\n\n**c)** Die Zahl hat den Betrag $\\sqrt{\\frac34+\\frac14}=1$ und liegt im 2. Quadranten mit dem Winkel 150°.\nEs muss $n\\cdot150^\\circ=m\\cdot360^\\circ$ gelten, also $\\frac{5n}{12}=m$ ganzzahlig. Da 5 und 12 teilerfremd sind, muss $n$ ein Vielfaches von 12 sein: $n=12,24,36,\\dots$\n\n**d)** Die Lampen liegen im Abstand von 30°. Ich nummeriere sie von 0 bis 11.\n\n- **120°** (4 Schritte): $0\\to4\\to8\\to0$. Es werden nur 3 Lampen besucht.\n- **150°** (5 Schritte): $0,5,10,3,8,1,6,11,4,9,2,7$, dann wieder $0$. Es werden alle 12 besucht.\n\nTims Fehler: Dass das Licht nach 12 Sprüngen wieder am Start ist, gilt für jede Lösung, weil $z^{12}=1$ ist. Es kann aber schon vorher zurückkommen und dann nur dieselben Lampen wiederholen. Alle 12 werden nur besucht, wenn es erstmals nach genau 12 Sprüngen zurück ist. Das passiert, wenn die Schrittzahl teilerfremd zu 12 ist, also bei 30°, 150°, 210° und 330°.\n\n**e)** $z^n=r^n e^{in\\varphi}=1$. Daraus folgt $r=1$ und $n\\varphi=2\\pi k$, also\n\n$$z_k=e^{i\\frac{2\\pi k}{n}},\\quad k=0,1,\\dots,n-1$$\n\nAlle liegen auf dem Einheitskreis. Benachbarte Winkel unterscheiden sich immer um $\\frac{2\\pi}{n}$, die Punkte sind also gleichmäßig verteilt. Für $k=n$ ist man wieder bei $1$, deshalb gibt es genau $n$ verschiedene Lösungen. Für $n\\ge3$ bilden sie ein regelmäßiges $n$-Eck mit einer Ecke bei $1$. Für $n=1$ ist es nur der Punkt $1$, für $n=2$ sind es $1$ und $-1$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark, alles stimmt. Das Lernziel „Einheitswurzeln komplexer Zahlen am Einheitskreis deuten“ ist damit gemeistert und gespeichert.**\n\n- **Lösungen und Lage (a, e):** Du hast Betrag und Winkel sauber hergeleitet, auch allgemein, und die Sonderfälle $n=1$ und $n=2$ mitgenommen.\n- **Geometrie (b):** Der Abstand $2\\sin36^\\circ$ stimmt, und deine Probe über $|z_1-1|$ bestätigt ihn.\n- **Rückwärts gedacht (c):** Von einem einzelnen Punkt auf alle Vielfachen von 12 zu schließen, war genau richtig.\n- **Tims Fehler (d):** Entscheidend ist, wann das Licht *zum ersten Mal* zurück ist. Dein Kriterium „Schrittzahl teilerfremd zu 12“ geht sogar über die Frage hinaus. Solche Lösungen heißen *primitive* Einheitswurzeln.\n\nAls Nächstes ist **1 Lernkarte** aus diesem Themenbereich fällig. Danach könntest du zum Beispiel die Prüfungsaufgabe **„Löcher in der Metallscheibe“** angehen, die direkt an die Einheitswurzeln anschließt, oder **komplexe Zahlen als 2×2-Matrizen**.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Einheitswurzeln?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+      "expectedStateVersion": 291,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+      "savedMastery": 1,
+      "stateVersion": 292,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ef0dabea-8cbf-5ded-a418-b710bcaffe01"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 523,
+   "conversation": 86,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus diesem Themenbereich ist fällig. Übe sie in der Kartenansicht und schreib danach „weiter“, dann geht es mit dem nächsten Lernziel los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1eb0b286-2dac-5164-8d39-cd36c5704bc4",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 292,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 292,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 524,
+   "conversation": 86,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, hier ist sie.\n\nDein aktives Lernziel: Löcher in der Metallscheibe\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alles in einer Abgabe ab. Vorher prüfe oder bespreche ich keinen Teil.\n\n---\n\nEin Laser schneidet kleine Löcher in runde Metallscheiben. Die Pläne liegen in der Gaußschen Zahlenebene. Der Mittelpunkt der Scheibe ist der Ursprung. Eine Einheit entspricht $20\\,\\mathrm{cm}$. Die Mittelpunkte aller Löcher liegen auf dem Einheitskreis. Wenn ein Loch „bei“ einer Zahl liegt, ist sein Mittelpunkt gemeint. Winkel zählen ab der positiven reellen Achse gegen den Uhrzeigersinn. Die Teile hängen nicht voneinander ab.\n\n**A.** Der Laser startet bei $1$ und schneidet dort ein Loch. Danach geht er immer um denselben Winkel $\\alpha$ gegen den Uhrzeigersinn weiter und schneidet jeweils ein Loch. Es gilt $0^\\circ<\\alpha<360^\\circ$. Mit dem neunten Schritt soll er zum ersten Mal wieder genau bei $1$ ankommen. Er darf vorher über $1$ hinweglaufen, aber dort nicht anhalten. Die Zahl $w$ hat den Betrag $1$ und den Winkel $\\alpha$. Stelle eine Gleichung auf, die $w$ erfüllen muss. Bestimme damit alle passenden Winkel $\\alpha$. Begründe, dass kein Winkel fehlt. Begründe auch, welche Lösungen der Gleichung du aussortierst und warum die übrigen passen.\n\n**B.** Bei einem anderen Muster liegen die Löcher genau an den Lösungen von $z^n=1$ mit einer natürlichen Zahl $n\\ge3$. Zwei der Löcher liegen bei $\\frac12-\\frac{\\sqrt3}{2}i$ und bei $-\\frac{\\sqrt2}{2}-\\frac{\\sqrt2}{2}i$. Bestimme alle Zahlen $n$, die dazu passen, und begründe deine Antwort. Nun kommt eine Vorschrift dazu: Benachbarte Löcher müssen in gerader Linie mindestens $5\\,\\mathrm{cm}$ voneinander entfernt sein, gemessen von Mittelpunkt zu Mittelpunkt. Zeige mit einer Rechnung, welche Zahl $n$ dann noch möglich ist.\n\n**C.** Ein drittes Muster ist ein regelmäßiges Zehneck aus zehn Löchern. Ein Loch liegt bei $i$. Nico behauptet: „Alle zehn Löcher liegen auf dem Einheitskreis, und benachbarte Löcher sind immer gleich weit voneinander entfernt. Also sind sie die Lösungen von $z^{10}=1$.“ Beurteile die Behauptung und begründe dein Urteil. Alle zehn Löcher erfüllen eine Gleichung $z^{10}=c$ mit derselben Zahl $c$. Bestimme $c$ und zeige, dass die Gleichung für jedes der zehn Löcher stimmt. Um welchen kleinsten Winkel muss man das Muster um den Ursprung drehen, damit Nicos Gleichung passt?\n\n**D.** Auf eine letzte Scheibe kommen zwei Muster übereinander. Das eine hat Löcher an allen Lösungen von $z^8=1$, das andere an allen Lösungen von $z^{12}=1$. Wo zwei Löcher zusammenfallen, wird nur einmal geschnitten. Bestimme, welche Löcher zu beiden Mustern gehören, und begründe es. Wie viele verschiedene Löcher hat die Scheibe? Entscheide mit Begründung, ob alle Löcher zusammen wieder die Ecken eines regelmäßigen Vielecks sind.\n\n---\n\nDu gibst alles als Text ab. Eine Skizze kannst du beschreiben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 293,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ef0dabea-8cbf-5ded-a418-b710bcaffe01"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 293,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 293,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ef0dabea-8cbf-5ded-a418-b710bcaffe01"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+      "expectedStateVersion": 293,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 294
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 294,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eda8580e-1f10-5dbd-9aaf-92367f40a6bd"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 525,
+   "conversation": 86,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Winkel für neun Schritte**\n\nNach k Schritten steht der Laser bei $w^k$. Nach dem neunten Schritt soll er bei 1 sein, also muss gelten:\n$$w^9=1$$\n\nMit $w=e^{i\\alpha}$ folgt $9\\alpha=k\\cdot360^\\circ$, also $\\alpha=k\\cdot40^\\circ$ mit $k=0,\\dots,8$. Eine Gleichung $w^9=1$ hat genau diese 9 Lösungen, deshalb kann kein Winkel fehlen.\n\nAussortieren:\n- $k=0$: $\\alpha=0^\\circ$ ist wegen $0^\\circ<\\alpha<360^\\circ$ nicht erlaubt.\n- $k=3$ und $k=6$ ($120^\\circ$, $240^\\circ$): Hier ist schon $w^3=1$, der Laser hält also bereits nach 3 Schritten bei 1.\n\nÜbrig bleiben **$\\alpha=40^\\circ, 80^\\circ, 160^\\circ, 200^\\circ, 280^\\circ, 320^\\circ$**.\n\nSie passen, weil $w^m=1$ bedeutet, dass $\\frac{mk}{9}$ ganzzahlig ist. Für $k=1,2,4,5,7,8$ ist $k$ teilerfremd zu 9, also muss 9 ein Teiler von $m$ sein. Die erste Rückkehr ist damit bei $m=9$.\n\n**B. Mögliche n**\n\n$\\frac12-\\frac{\\sqrt3}{2}i$ hat den Betrag 1 und den Winkel $300^\\circ$. $-\\frac{\\sqrt2}{2}-\\frac{\\sqrt2}{2}i$ hat den Betrag 1 und den Winkel $225^\\circ$.\n\n- $n\\cdot300^\\circ$ ist ein Vielfaches von $360^\\circ$: $\\frac{5n}{6}$ ganzzahlig, also $6\\mid n$.\n- $n\\cdot225^\\circ$ ist ein Vielfaches von $360^\\circ$: $\\frac{5n}{8}$ ganzzahlig, also $8\\mid n$.\n\nBeides zusammen gilt genau für die Vielfachen von 24: **$n=24,48,72,\\dots$**\n\nAbstand benachbarter Löcher (1 Einheit = 20 cm):\n$$d=2\\sin\\left(\\tfrac{180^\\circ}{n}\\right)\\cdot20\\,\\text{cm}$$\n- $n=24$: $d=40\\sin7{,}5^\\circ\\approx5{,}22$ cm, das ist mindestens 5 cm.\n- $n=48$: $d=40\\sin3{,}75^\\circ\\approx2{,}62$ cm, das ist zu klein.\n\nFür größere $n$ wird $d$ noch kleiner. Also bleibt nur **$n=24$**.\n\n**C. Nicos Behauptung**\n\nDie Behauptung ist **falsch**. Die beiden genannten Eigenschaften gelten auch für jedes gedrehte Zehneck. Die Lösungen von $z^{10}=1$ haben die Winkel $k\\cdot36^\\circ$. Das Loch bei $i$ hat $90^\\circ$, und $90/36=2{,}5$ ist nicht ganzzahlig. Außerdem ist $i^{10}=i^2=-1\\neq1$.\n\nAlso ist **$c=-1$**. Die zehn Löcher sind $z_k=i\\cdot e^{ik\\cdot36^\\circ}$ mit $k=0,\\dots,9$, und es gilt\n$$z_k^{10}=i^{10}\\cdot e^{ik\\cdot360^\\circ}=-1\\cdot1=-1.$$\n\nDrehung: Die Löcher liegen bei $90^\\circ+k\\cdot36^\\circ$, also bei $18^\\circ, 54^\\circ, 90^\\circ,\\dots$. Jedes liegt genau in der Mitte zwischen zwei Vielfachen von $36^\\circ$. Der kleinste Drehwinkel ist deshalb **$18^\\circ$** (in beide Richtungen möglich). Kontrolle: $90^\\circ+18^\\circ=108^\\circ=3\\cdot36^\\circ$.\n\n**D. Zwei Muster übereinander**\n\nDie Winkel sind $k\\cdot45^\\circ$ und $m\\cdot30^\\circ$. Ein gemeinsames Loch erfüllt $45k=30m$, also $3k=2m$. Damit muss $k$ gerade sein, $k=2j$, und der Winkel ist $j\\cdot90^\\circ$. Jedes Vielfache von $90^\\circ$ kommt auch in beiden Mustern vor.\n\nGemeinsam sind also **$1, i, -1, -i$** (die Lösungen von $z^4=1$).\n\nAnzahl der Löcher: $8+12-4=$ **16**.\n\n**Kein regelmäßiges Vieleck:** Die ersten Winkel sind $0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$. Die Abstände sind $30^\\circ, 15^\\circ, 15^\\circ, 30^\\circ$, also nicht alle gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Löcher in der Metallscheibe“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | $w^9=1$ hergeleitet, Vollständigkeit begründet, $0^\\circ$, $120^\\circ$ und $240^\\circ$ richtig aussortiert. Alle sechs Winkel stimmen. |\n| **B** | 3 / 3 | Aus beiden Löchern $6\\mid n$ und $8\\mid n$ gefolgert, also Vielfache von 24. Mit den Abständen bleibt nur $n=24$. |\n| **C** | 3 / 3 | Behauptung mit $i^{10}=-1$ widerlegt, $c=-1$ für alle zehn Löcher gezeigt, Drehwinkel $18^\\circ$. |\n| **D** | 3 / 3 | Die vier gemeinsamen Löcher, 16 Löcher insgesamt und die ungleichen Winkelschritte begründet. |\n\n**Im Vergleich zur Musterlösung:** Dein Weg ist im Kern derselbe.\n- In A hast du mit „$k$ ist teilerfremd zu 9“ genau das Argument genutzt, das die Musterlösung so formuliert: „$k$ enthält keinen Faktor 3“.\n- In C war dein Zusatz stark, dass die beiden Eigenschaften, die Nico nennt, auf *jedes* gedrehte Zehneck zutreffen. Damit zeigst du, warum sein Schluss nicht trägt, und nicht nur, dass er falsch ist.\n\nAls Nächstes käme **„Komplexe Zahlen als 2×2-Matrizen darstellen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+      "expectedStateVersion": 294,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ef0dabea-8cbf-5ded-a418-b710bcaffe01",
+      "savedMastery": 1,
+      "stateVersion": 295,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eda8580e-1f10-5dbd-9aaf-92367f40a6bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eda8580e-1f10-5dbd-9aaf-92367f40a6bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 15.6
+   }
+  }
+ ]
+}

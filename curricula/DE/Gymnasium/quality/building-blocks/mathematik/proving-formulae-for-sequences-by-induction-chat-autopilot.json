@@ -1,0 +1,904 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "a896d661-968b-504f-b1b5-4bf1fa0d9865",
+ "label": "proving-formulae-for-sequences-by-induction",
+ "title": "Vollständige Induktion für Folgenformeln",
+ "taskId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+ "contentSha256": "sha256:756276bf337ea4b6a294878be7b3afb8dd090da76b184068d4abb2c8d4523d73",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 596,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/autopilot/walk-autopilot-transcript-596.json",
+   "finalSha256": "sha256:cc3dd643a7ce168261863ee97eb64da1b587dbcd55b41e47e944e1b074c93c96",
+   "sha256": "sha256:90d880df7af806bc56b101badf69b59df64e8635dcfc12468a3c500ce137e55e",
+   "bytes": 2112503,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 13,
+   "firstGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+   "chosenBy": "backend",
+   "startedInTurn": 12
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 15,
+   "conversation": 3,
+   "stoppedAtGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 16,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aa6bb35b60a1a064fb7ca18c4ccb0c658685c061f394d37dbf47ce5438456afb",
+    "rubricRevision": "sha256:68a47c4b4ad02f6f5eebddaa11d5ef56c49666cd2a48327c1da0ff0d78808338",
+    "fingerprint": "sha256:fc6d799fbb5d8b7b67f87cf98aa979db38c32b45b1b270a8b105aa7431a74524",
+    "passedAt": "2026-12-27T03:14:56.595219Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 20,
+   "taskCoverage": 1,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aa6bb35b60a1a064fb7ca18c4ccb0c658685c061f394d37dbf47ce5438456afb",
+    "rubricRevision": "sha256:68a47c4b4ad02f6f5eebddaa11d5ef56c49666cd2a48327c1da0ff0d78808338",
+    "fingerprint": "sha256:fc6d799fbb5d8b7b67f87cf98aa979db38c32b45b1b270a8b105aa7431a74524",
+    "passedAt": "2026-12-27T03:14:56.595219Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+   "toTitle": "Beweisstrategien vergleichen und wählen (LK)",
+   "to": {
+    "block": "proving-divisibility-for-all-natural-numbers",
+    "unitId": "217f484b-eacd-561e-856e-784c5c2a9c21"
+   },
+   "turn": 21,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 12,
+   "goalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 20
+  },
+  {
+   "turn": 21,
+   "goalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T03:12:50.220Z",
+   "endedAt": "2026-12-27T03:13:17.321Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T03:13:18.044Z",
+   "endedAt": "2026-12-27T03:15:02.905Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5c632c68-fc34-582e-8581-ae9e55ab538f": "Induktionsbeweis durchführen",
+  "259eacbd-d420-5ef3-b839-281bb3a4ddee": "Die Kristallhöhlen",
+  "01217f4a-5221-5df9-b379-7b241fccf809": "Beweisstrategien vergleichen und wählen (LK)",
+  "c7addf82-fa1c-5c6e-b0f5-5853ce67191e": "Die Stimmung eines Klaviers",
+  "54541d08-61cc-5a6d-b6d9-d0270a7d1949": "Vektorprodukt definieren (LK)",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen"
+ },
+ "cost": {
+  "coachUsd": 0.6191,
+  "learnerUsd": 0.0955,
+  "totalUsd": 0.7146
+ },
+ "startedAt": "2026-12-27T03:12:50.220Z",
+ "finishedAt": "2026-12-27T03:15:02.905Z",
+ "transcript": [
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n**Satz I ist wahr.** Die Kontraposition lautet: Wenn p nicht durch 2 teilbar ist, dann ist p^k nicht durch 2 teilbar.\n\nBeweis: p ist ungerade, also p = 2a+1 mit einer ganzen Zahl a ≥ 0. Das Produkt zweier ungerader Zahlen ist wieder ungerade:\n(2a+1)(2b+1) = 4ab + 2a + 2b + 1 = 2(2ab+a+b) + 1.\np^k ist ein Produkt aus k Faktoren p. Ich multipliziere sie nacheinander. p·p ist ungerade, mal p ist wieder ungerade, und so weiter, bis alle k Faktoren verbraucht sind. Also ist p^k ungerade, d. h. nicht durch 2 teilbar. ∎\n\n**Warum das Satz I beweist:** Ein Satz \"Wenn A, dann B\" ist nur dann falsch, wenn A wahr und B falsch ist. Die Kontraposition \"Wenn nicht B, dann nicht A\" ist genau im selben Fall falsch. Beide sind also gleichwertig. Anders gesagt: Wäre p^k gerade, aber p ungerade, dann müsste nach dem Bewiesenen p^k ungerade sein, was nicht geht.\n\n**Satz II ist falsch.** Gegenbeispiel: p = 2, k = 3.\nVoraussetzung: 2^3 = 8 ist durch 8 teilbar (8 = 8·1), also erfüllt.\nFolgerung: p = 2 ist nicht durch 8 teilbar (2 : 8 = 0,25), also falsch.\n\n**B.**\n\n*Annahme:* Es gibt natürliche Zahlen m und n, bei denen wir beim selben Ton ankommen. Da der Startton derselbe ist, gilt dann\n(3/2)^m = 2^n.\nMit den Potenzregeln: 3^m / 2^m = 2^n, also 3^m = 2^n · 2^m = 2^(m+n).\n\nRechte Seite: m+n ≥ 2, also enthält 2^(m+n) den Faktor 2 und ist gerade.\nLinke Seite: 3 ist ungerade, also ist auch 3^m ungerade (nach A, für m = 1 ist es einfach 3).\n\nEine Zahl kann nicht gleichzeitig gerade und ungerade sein. Widerspruch, also ist die Annahme falsch: Wir kommen nie beim selben Ton an. ∎\n\n**m = 12, n = 7:**\nIch: (3/2)^12 = 531441/4096 ≈ 129,7\nFreundin: 2^7 = 128\nIch komme bei der größeren Frequenz an. Es ist knapp, aber nicht derselbe Ton.\n\n**C.**\n\nDie k Schritte ergeben eine Oktave, also x^k = 2.\n\n*Annahme:* x ist rational. Da x positiv ist, gilt x = p/q mit natürlichen Zahlen p und q, vollständig gekürzt.\n\nDann ist p^k / q^k = 2, also p^k = 2·q^k.\nDamit ist p^k durch 2 teilbar, nach Satz I (k ≥ 2) also auch p. Ich schreibe p = 2a mit einer natürlichen Zahl a.\n\nEinsetzen: (2a)^k = 2^k · a^k = 2·q^k. Teilen durch 2 ergibt\nq^k = 2^(k−1) · a^k.\n\n**Hier brauche ich k ≥ 2:** Dann ist k−1 ≥ 1, in 2^(k−1) steckt also mindestens ein Faktor 2. Damit ist q^k gerade, und nach Satz I ist auch q gerade.\n\np und q sind beide durch 2 teilbar, das widerspricht dem vollständigen Kürzen. Also ist x irrational. ∎\n\n**Was bei k = 1 passiert:** Dann bleibt beim Teilen durch 2 kein Faktor 2 übrig, es steht nur q = a da. Daraus folgt nicht, dass q gerade ist, und es gibt keinen Widerspruch. Das passt auch, denn für k = 1 ist x = 2 = 2/1 rational (p = 2, q = 1).\n\n**D.**\n\n**Leas Fehler:** Sie hat nicht die Kontraposition ihrer Behauptung gebildet. Sie hat nur beide Teile verneint, aber die Richtung nicht vertauscht.\n\n**Richtige Kontraposition:** Wenn y^2 rational ist, dann ist y rational.\n\n**Was sie wirklich bewiesen hat:** \"Wenn y rational ist, dann ist y^2 rational.\" Das ist die Kontraposition von: **\"Wenn y^2 irrational ist, dann ist y irrational.\"**\n\n**Leas Behauptung ist falsch.** Gegenbeispiel: y = Wurzel aus 3 (positiv).\nVoraussetzung: y ist irrational (haben wir schon bewiesen), also erfüllt.\nFolgerung: y^2 = 3 = 3/1 ist rational, also ist \"y^2 ist irrational\" falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Die Stimmung eines Klaviers“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Satz I über die Kontraposition bewiesen und erklärt, warum das genügt. Satz II mit $p=2$, $k=3$ widerlegt und beides nachgerechnet. |\n| **B** | 3 / 3 | Aus der Annahme $3^m=2^{m+n}$ gewonnen und den Widerspruch „ungerade = gerade“ für alle $m, n$ begründet. $129{,}7$ gegen $128$ stimmt. |\n| **C** | 3 / 3 | Allgemein für $k\\ge2$ gezeigt, dass $p$ und $q$ gerade sind. Die Stelle für $k\\ge2$ und den Fall $k=1$ hast du richtig erklärt. |\n| **D** | 3 / 3 | Fehler benannt, richtige Kontraposition und wirklich bewiesenen Satz formuliert, mit $y=\\sqrt3$ widerlegt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr im Wesentlichen. Bei Satz II nimmt sie $p=4$, $k=2$; dein Beispiel ist genauso gültig. In D ergänzt sie noch zwei Punkte:\n- Der Satz, den Lea wirklich bewiesen hat, ist die **Umkehrung** ihrer Behauptung.\n- Ein falscher Beweis allein zeigt noch nicht, dass die Behauptung falsch ist. Dafür braucht es das Gegenbeispiel, das du geliefert hast.\n\nAls Nächstes kommt **Induktionsbeweis durchführen**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7addf82-fa1c-5c6e-b0f5-5853ce67191e",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 17.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Induktionsbeweis durchführen\n\nFalte in Gedanken einen Papierstreifen in der Mitte, dann noch einmal in dieselbe Richtung, und so weiter. Nach dem Aufklappen zählst du die Knicke: Nach 1 Faltung ist es 1 Knick, nach 2 Faltungen sind es 3.\n\nDie Zahlen scheinen dem Muster $a_n = 2^n - 1$ zu folgen. Ein paar nachgezählte Fälle beweisen das aber nicht für **alle** $n \\ge 1$. Genau dafür gibt es die vollständige Induktion.\n\n**Deine erste Idee:** Angenommen, du weißt für irgendein bestimmtes $n$, wie viele Knicke der Streifen hat. Was passiert beim nächsten Falten, und wie viele Knicke sind es danach?\n\nWenn dir das Verfahren noch neu ist, erkläre ich es dir gern zuerst am Beispiel. Falls du hier schon einmal daran gearbeitet hast: Frühere Gespräche sehe ich nicht, sag mir also kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beim nächsten Falten bleiben die alten Knicke, und jede der $2^n$ Papierlagen bekommt in der Mitte einen neuen dazu. Ich vermute also $a_{n+1} = a_n + 2^n$, und wenn $a_n = 2^n - 1$ stimmt, wären das $2^n - 1 + 2^n = 2^{n+1} - 1$.",
+   "coach": [
+    "Das stimmt, und du hast den Kern schon selbst gefunden. Beim Falten verdoppeln sich die Lagen, nach $n$ Faltungen sind es also $2^n$, und jede bekommt einen neuen Knick. Damit ist $a_{n+1} = a_n + 2^n$, und deine Umformung zu $2^{n+1} - 1$ ist richtig. Das ist der **Induktionsschritt**.\n\nFür einen vollständigen Beweis fehlt noch der Rahmen:\n\n- **Induktionsanfang:** Die Formel stimmt für den ersten Wert.\n- **Induktionsvoraussetzung:** Du sagst genau, was du für den Schritt annimmst. Dein „wenn $a_n = 2^n - 1$ stimmt“ geht schon in diese Richtung.\n- **Schlussfolgerung:** Du sagst, was aus Anfang und Schritt zusammen folgt und für welche $n$.\n\nDas probierst du jetzt an einem neuen Beispiel komplett selbst aus.\n\n### Das Schachturnier\n\nBei einem Schachturnier spielt jede Person genau einmal gegen jede andere. $p_n$ ist die Zahl der Partien bei $n$ Personen. Dabei ist $n$ eine natürliche Zahl mit $n \\ge 2$.\n\n**a)** Gib $p_2$ an. Begründe die Rekursion $p_{n+1} = p_n + n$. Berechne damit $p_3$, $p_4$ und $p_5$.\n\n**b)** Beweise durch vollständige Induktion: Für alle natürlichen Zahlen $n \\ge 2$ gilt $p_n = \\frac{n \\cdot (n-1)}{2}$. Schreibe Anfang, Voraussetzung, Schritt und Schlussfolgerung auf.\n\n**c)** Jonas schreibt zu b): „Voraussetzung: Die Formel gilt für alle $n \\ge 2$. Schritt: Auch $n+1$ ist mindestens $2$. Also gilt die Formel auch für $n+1$.“ Erkläre seinen Fehler. Zeige, dass er mit denselben Sätzen auch die Formel $p_n = 2n - 3$ „beweisen“ könnte. Prüfe diese Formel für $n=2$, $n=3$ und $n=4$.\n\n**d)** Bei einem anderen Turnier gibt es für $n$ Personen genau $t_n = n^2$ Partien, und zwar für alle $n \\ge 1$. Wie viele Partien kommen dazu, wenn zu $n$ Personen eine weitere kommt? Gib $t_1$ und eine Rekursion an. Erfinde eine Turnierregel, die dazu passt.\n\nDu kannst alles auf einmal oder Schritt für Schritt schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel ist noch nicht als beherrscht gespeichert. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Induktionsbeweis durchführen\n\nStell dir vor, du faltest einen Papierstreifen in der Mitte, dann noch einmal, immer in dieselbe Richtung. Nach dem Aufklappen siehst du nach 1 Faltung **1 Knick** und nach 2 Faltungen **3 Knicke**. Wie viele sind es nach $n$ Faltungen?\n\nAm Ende kannst du so eine Vermutung **für alle** $n$ beweisen, nicht nur für ein paar ausprobierte Fälle.\n\nWomit möchtest du anfangen?\n\n- **Selbst probieren:** Wie viele Knicke erwartest du nach 3 Faltungen, und wie kommst du allgemein von einer Anzahl zur nächsten?\n- **Erklärung:** Ich zeige dir die Induktion an diesem Beispiel Schritt für Schritt.\n\nFalls du Induktionsbeweise schon kennst, sag mir auch kurz, was du bereits selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute nach 3 Faltungen 7 Knicke, weil sich die Lagen jedes Mal verdoppeln und man von einer Anzahl zur nächsten wohl mit $2\\cdot$ alt $+1$ kommt, also allgemein $2^n-1$. Zeig mir bitte die Induktion an dem Beispiel Schritt für Schritt, ich habe so einen Beweis noch nicht selbst sicher hinbekommen.",
+   "coach": [
+    "Deine Vermutung stimmt: $a_3=7$. Auch die Idee mit dem Verdoppeln trägt.\n\n**Woher kommt $a_{n+1}=2a_n+1$?**\n$a_n$ ist die Zahl der Knicke nach $n$ Faltungen. Diese Knicke teilen den Streifen in $a_n+1$ Abschnitte, die gefaltet als Lagen übereinanderliegen. Beim nächsten Falten bekommt jede Lage einen neuen Knick, und die alten bleiben:\n\n$$a_{n+1}=a_n+(a_n+1)=2a_n+1$$\n\n**Behauptung:** $a_n=2^n-1$ für alle natürlichen $n\\ge1$.\n\n**1. Induktionsanfang:** Stimmt es beim ersten Fall?\nGezählt: $a_1=1$. Formel: $2^1-1=1$. ✓\n\n**2. Induktionsvoraussetzung:** Für ein beliebiges, aber festes $n\\ge1$ gelte $a_n=2^n-1$.\n\n**3. Induktionsschritt:** Zu zeigen ist $a_{n+1}=2^{n+1}-1$.\n\n$$\\begin{aligned}\na_{n+1} &= 2\\cdot a_n+1 && \\text{(Rekursion)}\\\\\n&= 2\\cdot(2^n-1)+1 && \\text{(Voraussetzung eingesetzt)}\\\\\n&= 2^{n+1}-1 && \\text{(da }2\\cdot2^n=2^{n+1}\\text{)}\n\\end{aligned}$$\n\n**4. Schlussfolgerung:** Die Formel gilt für $n=1$. Gilt sie für ein $n\\ge1$, dann auch für $n+1$. Also gilt sie für alle natürlichen $n\\ge1$.\n\nDer Anfang ist der erste Dominostein, der Schritt sorgt dafür, dass jeder Stein den nächsten umwirft. Du setzt dabei nicht die ganze Behauptung voraus, sondern nur *ein* $n$. Und im Schritt reicht es nicht, in der Formel $n$ durch $n+1$ zu ersetzen: Du musst von der Rekursion aus dort ankommen.\n\n**Jetzt du: Das Schachturnier**\nBei einem Turnier spielt jede Person genau einmal gegen jede andere. $p_n$ ist die Zahl der Partien bei $n$ Personen, mit $n\\ge2$.\n\n- **a)** Gib $p_2$ an. Begründe die Rekursion $p_{n+1}=p_n+n$ und berechne damit $p_3$, $p_4$ und $p_5$.\n- **b)** Beweise durch vollständige Induktion, dass für alle natürlichen $n\\ge2$ gilt: $p_n=\\dfrac{n\\cdot(n-1)}{2}$. Schreibe Anfang, Voraussetzung, Schritt und Schlussfolgerung auf.\n\nProbier es ruhig auch dann, wenn du beim Schritt unsicher bist, und schick mir, wie weit du kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Bei 2 Personen gibt es genau eine Partie, also $p_2=1$.\n\nZur Rekursion: Kommt zu $n$ Personen eine neue dazu, bleiben die $p_n$ alten Partien, und die neue Person spielt gegen jede der $n$ anderen einmal. Also ist $p_{n+1}=p_n+n$.\n\nDamit: $p_3=1+2=3$, $p_4=3+3=6$, $p_5=6+4=10$.\n\nb) Behauptung: $p_n=\\frac{n(n-1)}{2}$ für alle $n\\ge2$.\n\n**Anfang** ($n=2$): $\\frac{2\\cdot1}{2}=1=p_2$ ✓\n\n**Voraussetzung:** Für ein beliebiges, aber festes $n\\ge2$ gelte $p_n=\\frac{n(n-1)}{2}$.\n\n**Schritt:** Zu zeigen ist $p_{n+1}=\\frac{(n+1)n}{2}$.\n\n$p_{n+1}=p_n+n$ (Rekursion)\n$=\\frac{n(n-1)}{2}+n$ (Voraussetzung)\n$=\\frac{n^2-n+2n}{2}$\n$=\\frac{n^2+n}{2}=\\frac{(n+1)n}{2}$ ✓\n\n**Schlussfolgerung:** Die Formel gilt für $n=2$. Wenn sie für ein $n\\ge2$ gilt, dann auch für $n+1$. Also gilt sie für alle natürlichen $n\\ge2$.\n\nKurze Probe: $\\frac{5\\cdot4}{2}=10$, das passt zu $p_5$ aus a).",
+   "coach": [
+    "Sehr gut, beide Teile stimmen. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.**\n\n- **Rekursion:** Du hast sie inhaltlich begründet: Die alten Partien bleiben, und die neue Person bringt $n$ Partien dazu.\n- **Induktionsbeweis:** Der Anfang liegt richtig bei $n=2$, und die Voraussetzung gilt nur für *ein* festes $n$. Im Schritt bist du von der Rekursion ausgegangen, hast die Voraussetzung eingesetzt und sauber bis $\\frac{(n+1)n}{2}$ umgeformt.\n- **Schlussfolgerung:** Sie ist vollständig und korrekt formuliert.\n\nDu hast den Beweis hier selbstständig an einer neuen Folge geführt.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig, danach kannst du ein neues Lernziel wählen. Wollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Induktion?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c632c68-fc34-582e-8581-ae9e55ab538f",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "259eacbd-d420-5ef3-b839-281bb3a4ddee"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **2 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht und schreib mir „fertig“, wenn du durch bist. Dann geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die Karten sind durch. Als Nächstes kommt eine Prüfung, hier ist die ganze Aufgabe.\n\nDein aktives Lernziel: Die Kristallhöhlen\n\n**Maximal 12 Punkte.** Bearbeite alles allein und gib **alle Teile in einer vollständigen Abgabe** ab. Vorher prüfe ich nichts und gebe keine Hinweise.\n\n---\n\nIn einem Computerspiel gibt es vier Höhlen mit Kristallen. Tagsüber ändert sich nichts. In jeder Höhle bestimmt eine feste Regel, was in der Nacht geschieht und wie viele Kristalle am nächsten Tag dort liegen. Gezählt wird immer am Tag. Das Spiel läuft beliebig lange, und $n$ ist eine natürliche Zahl mit $n\\ge1$.\n\n**A.** In der ersten Höhle liegen am Tag $1$ genau $s$ Kristalle. Dabei ist $s$ eine natürliche Zahl mit $s\\ge2$. In jeder Nacht werden aus jedem Kristall drei Kristalle. Danach nimmt ein Drache $4$ Kristalle weg. $k_n$ ist die Zahl der Kristalle am Tag $n$. Stelle eine Rekursion für $k_n$ auf. Bei einem bestimmten Anfangsbestand $s$ liegen jeden Tag gleich viele Kristalle in der Höhle. Bestimme diesen Anfangsbestand mit einer kurzen Rechnung oder einer Begründung aus der Regel. Finde dann eine direkte Formel für $k_n$, die für jeden Anfangsbestand $s\\ge2$ gilt. Ein Tipp dazu: Beginne mit einem größeren Bestand. Beobachte von Tag zu Tag, wie weit er über dem gleichbleibenden Bestand liegt. Beweise deine Formel durch vollständige Induktion. Formuliere am Ende einen Schlusssatz. Er soll sagen, für welche $n$ die Formel gilt und woraus das folgt.\n\n**B.** In der zweiten Höhle liegen am Tag $n$ genau $m_n=6\\cdot2^n-5$ Kristalle, und zwar für alle $n\\ge1$. Dort werden in jeder Nacht aus jedem Kristall $q$ Kristalle. Danach legt ein Troll $t$ Kristalle dazu. Die Zahlen $q$ und $t$ sind in jeder Nacht dieselben. Gib an, wie viele Kristalle dort am Tag $1$ liegen. Bestimme $q$ und $t$. Begründe mit einer Rechnung für beliebiges $n$, dass deine Regel zu jeder Nacht passt.\n\n**C.** In der dritten Höhle liegen am Tag $1$ genau $3$ Kristalle. In jeder Nacht werden aus jedem Kristall zwei Kristalle. Danach nimmt ein Drache $1$ Kristall weg. $c_n$ ist die Zahl der Kristalle am Tag $n$. Ben behauptet: Für alle $n\\ge1$ gilt $c_n=n^2-n+3$. Er schreibt:\n\n> „Anfang: Für $n=1$ liefert die Formel $3$. Das stimmt. Auch am Tag $2$ und am Tag $3$ passt sie. Voraussetzung: Für ein festes $n\\ge1$ gelte $c_n=n^2-n+3$. Schritt: Ich ersetze $n$ durch $n+1$ und erhalte $c_{n+1}=(n+1)^2-(n+1)+3$. Das ist genau die Formel für $n+1$. Also gilt sie für alle $n\\ge1$.“\n\nErkläre, warum Bens Schritt nichts beweist. Berechne dann selbst aus Bens Voraussetzung und der Regel der Höhle einen Term für $c_{n+1}$. Vergleiche ihn mit Bens Term. Entscheide mit dem Vergleich, ob Bens Formel für alle $n\\ge1$ gilt. Erkläre mit dem Vergleich auch, warum sie an den ersten drei Tagen passt.\n\n**D.** In der vierten Höhle teilt sich kein Kristall. In der Nacht nach dem Tag $n$ kommen $4n$ Kristalle dazu. $d_n$ ist die Zahl der Kristalle am Tag $n$. Wie viele es am Tag $1$ sind, wissen Mia und Ole nicht. Mia behauptet $d_n=2n^2-2n+7$ für alle $n\\ge1$. Ole behauptet $d_n=2n^2-2n+1$ für alle $n\\ge1$. Beide sagen: „Mein Induktionsschritt stimmt. Also ist meine Formel bewiesen.“ Prüfe beide Induktionsschritte mit einer Rechnung. Beurteile, was Mia und Ole damit über die Höhle bewiesen haben und was nicht. Später erfahren sie: Am Tag $10$ liegen dort $200$ Kristalle. Berechne, wie viele Kristalle am Tag $1$ dort lagen, und zeige deinen Rechenweg. Gib dann die direkte Formel an, die zu dieser Höhle passt.\n\n---\n\nGib alles als Text ab. Rechnungen darfst du in einfacher Schreibweise tippen. Für Hochzahlen genügt das Zeichen `^`. Setze eine Hochzahl in Klammern, wenn sie aus mehreren Teilen besteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "259eacbd-d420-5ef3-b839-281bb3a4ddee"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "259eacbd-d420-5ef3-b839-281bb3a4ddee"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "01217f4a-5221-5df9-b379-7b241fccf809"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\nRekursion: k_1 = s und k_(n+1) = 3·k_n - 4.\n\nGleichbleibender Bestand x: x = 3x - 4, also 2x = 4 und x = 2. Bei s = 2 liegen jeden Tag 2 Kristalle dort.\n\nFormel finden, z. B. mit s = 5: Die Bestände sind 5, 11, 29. Über der 2 liegen 3, 9, 27. Der Überschuss verdreifacht sich also jede Nacht. Allgemein startet er bei s - 2, daher die Vermutung:\n\nk_n = (s - 2)·3^(n-1) + 2\n\nBeweis durch Induktion (s ≥ 2 beliebig, aber fest):\n\n- Anfang (n = 1): (s - 2)·3^0 + 2 = s = k_1. Das stimmt.\n- Voraussetzung: Für ein beliebiges, aber festes n ≥ 1 gelte k_n = (s - 2)·3^(n-1) + 2.\n- Schritt: Zu zeigen ist k_(n+1) = (s - 2)·3^n + 2.\n  k_(n+1) = 3·k_n - 4 = 3·((s - 2)·3^(n-1) + 2) - 4 = (s - 2)·3^n + 6 - 4 = (s - 2)·3^n + 2\n- Schluss: Die Formel gilt für n = 1, und aus der Gültigkeit für n folgt die für n+1. Also gilt sie für alle natürlichen n ≥ 1, und zwar für jeden Anfangsbestand s ≥ 2.\n\n**B.**\n\nTag 1: m_1 = 6·2 - 5 = 7. Außerdem ist m_2 = 19 und m_3 = 43.\n\nRegel: m_(n+1) = q·m_n + t, also\n19 = 7q + t\n43 = 19q + t\n\nSubtrahieren ergibt 24 = 12q, also q = 2 und damit t = 19 - 14 = 5.\n\nProbe für beliebiges n: 2·m_n + 5 = 2·(6·2^n - 5) + 5 = 6·2^(n+1) - 10 + 5 = 6·2^(n+1) - 5 = m_(n+1). Die Regel passt also zu jeder Nacht.\n\n**C.**\n\nBen hat in der Formel, die er beweisen will, nur n durch n+1 ersetzt. Damit schreibt er hin, was herauskommen *soll*. Die Regel der Höhle und die Voraussetzung benutzt er gar nicht.\n\nRichtiger Weg mit der Regel c_(n+1) = 2·c_n - 1 und der Voraussetzung:\n\nc_(n+1) = 2·(n^2 - n + 3) - 1 = 2n^2 - 2n + 5\n\nBens Term: (n+1)^2 - (n+1) + 3 = n^2 + n + 3\n\nDifferenz: (2n^2 - 2n + 5) - (n^2 + n + 3) = n^2 - 3n + 2 = (n-1)·(n-2)\n\nDie Differenz ist nur für n = 1 und n = 2 null. Deshalb führt die Formel von Tag 1 richtig zu Tag 2 und von Tag 2 richtig zu Tag 3. Zusammen mit c_1 = 3 passt sie also an den ersten drei Tagen.\n\nFür n = 3 ist die Differenz 2. An Tag 3 stimmt die Formel noch (c_3 = 9), aber an Tag 4 liegen 2·9 - 1 = 17 Kristalle dort, während Ben 4^2 - 4 + 3 = 15 vorhersagt. Die Formel gilt also **nicht** für alle n ≥ 1.\n\n**D.**\n\nRegel: d_(n+1) = d_n + 4n\n\nMia: (2n^2 - 2n + 7) + 4n = 2n^2 + 2n + 7, und 2(n+1)^2 - 2(n+1) + 7 = 2n^2 + 2n + 7. Ihr Schritt stimmt.\n\nOle: (2n^2 - 2n + 1) + 4n = 2n^2 + 2n + 1, und 2(n+1)^2 - 2(n+1) + 1 = 2n^2 + 2n + 1. Sein Schritt stimmt auch.\n\nBeurteilung: Beide haben nur bewiesen: *Wenn* ihre Formel an einem Tag n stimmt, *dann* auch am nächsten. Sie haben nicht bewiesen, dass sie an irgendeinem Tag stimmt, weil der Induktionsanfang fehlt. Beide Formeln zugleich können nicht gelten, denn sie unterscheiden sich immer um 6. Mias Formel stimmt genau dann, wenn d_1 = 7 ist, Oles genau dann, wenn d_1 = 1 ist. Bei jedem anderen Anfangsbestand sind beide falsch.\n\nAnfangsbestand: Bis Tag 10 gibt es 9 Nächte, in denen dazukommen:\n4·1 + 4·2 + ... + 4·9 = 4·45 = 180\nAlso d_1 = 200 - 180 = **20**.\n\nPassende Formel: **d_n = 2n^2 - 2n + 20**\n\nBegründung: Für n = 1 ergibt sie 20 = d_1. Der Schritt geht wie oben: (2n^2 - 2n + 20) + 4n = 2n^2 + 2n + 20 = 2(n+1)^2 - 2(n+1) + 20. Also gilt sie für alle n ≥ 1. Probe: 200 - 20 + 20 = 200.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. **Die Prüfung „Die Kristallhöhlen“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Rekursion und gleichbleibender Bestand $s=2$ stimmen. Die Formel $k_n=(s-2)\\cdot3^{n-1}+2$ gilt für jedes $s\\ge2$, und dein Induktionsbeweis ist vollständig. |\n| **B** | 3 / 3 | $m_1=7$, $q=2$, $t=5$, dazu die Rechnung für beliebiges $n$. |\n| **C** | 3 / 3 | Du hast Bens Lücke erkannt, $2n^2-2n+5$ hergeleitet und mit Tag 4 (17 statt 15) widerlegt. Die drei passenden Tage hast du über $(n-1)(n-2)$ erklärt. |\n| **D** | 3 / 3 | Beide Schritte geprüft und den fehlenden Anfang benannt. $d_1=20$ und die Formel stimmen. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Das Verdreifachen des Überschusses hast du an $s=5$ beobachtet und danach allgemein bewiesen. Man sieht es auch direkt: $k_{n+1}-2=3\\cdot(k_n-2)$.\n- **C:** Deine Faktorisierung der Differenz zeigt sehr klar, warum die Formel genau bis Tag 3 passt.\n- **D:** Du hast die neun Zuwächse addiert. Die Musterlösung setzt stattdessen $180+s=200$ an, beides ist gleichwertig.\n\nAls Nächstes käme **„Beweisstrategien vergleichen und wählen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "259eacbd-d420-5ef3-b839-281bb3a4ddee",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 16.5
+   }
+  }
+ ]
+}

@@ -6,6 +6,7 @@ import {
   buildCanonicalGraphIndex,
   normalizeCanonicalLandscape,
   type CanonicalAuthoringLandscape,
+  type CanonicalGraphIndex,
 } from './canonicalAuthoring'
 
 export type CompositionViewNode =
@@ -354,9 +355,8 @@ const stringifyNodePath = (path: number[]): string => (
 
 const expandCanonicalSubtree = (
   goalId: string,
-  landscape: CanonicalAuthoringLandscape,
+  index: CanonicalGraphIndex,
 ): Set<string> => {
-  const index = buildCanonicalGraphIndex(landscape)
   const expanded = new Set<string>([goalId])
   index.descendantsById.get(goalId)?.forEach((descendantId) => expanded.add(descendantId))
   return expanded
@@ -600,7 +600,7 @@ export const compileCompositionView = (
 
     subtreeRootsByPath.set(pathKey, {
       goalId: node.goalId,
-      expandedGoalIds: expandCanonicalSubtree(node.goalId, canonicalGoalUniverse),
+      expandedGoalIds: expandCanonicalSubtree(node.goalId, index),
     })
   }
 

@@ -4597,7 +4597,11 @@ public class LearnerService {
             }
             if (isCompositionStructureGoalId(storedGoalId)) {
                 if (isProjectedTargetFocus(storedGoalId, projection)) {
-                    projectedGoalIds.add(storedGoalId);
+                    // A stored focus on a dissolved folder stays. The learner and a backup see the sections it held.
+                    List<String> held = compositionViewService
+                            .sectionsOfDissolvedFolder(storedGoalId, projection.learnerViews()).stream()
+                            .filter(id -> isProjectedTargetFocus(id, projection)).toList();
+                    projectedGoalIds.addAll(held.isEmpty() ? List.of(storedGoalId) : held);
                 }
                 continue;
             }
@@ -5357,10 +5361,14 @@ public class LearnerService {
         } catch (IllegalStateException | IllegalArgumentException unreadable) {
             return true;
         }
+        return learningPlanFocusResolves(projection, requestedLandscapeId, focusGoalId);
+    }
+
+    private boolean learningPlanFocusResolves(GoalProjection projection, String landscapeId, String focusGoalId) {
         String focus = isCompositionStructureGoalId(focusGoalId) && compositionViewService != null
-                ? currentSectionFocusId(focusGoalId, requestedLandscapeId, projection) : focusGoalId;
+                ? currentSectionFocusId(focusGoalId, landscapeId, projection) : focusGoalId;
         try {
-            validateLearningPlanFocus(focus, null, requestedLandscapeId, projection);
+            validateLearningPlanFocus(focus, null, landscapeId, projection);
             return true;
         } catch (ResponseStatusException unresolved) {
             if (unresolved.getStatusCode().is5xxServerError()) throw unresolved;
@@ -5419,10 +5427,10 @@ public class LearnerService {
     }
 
     /**
-     * The older tasks of grades 5 to 13, and the collections that held nothing else, for a learner of the course without
-     * a Land that no longer offers them (25 December 2026, {@link NationalPlanHistory#withdrawnTasks}). They are
-     * named one by one: any other correction that takes a goal out of every course of the Land and stage still outdates
-     * a plan. A Land keeps its tasks.
+     * The older tasks of grades 5 to 13, and the collections and folders that hold nothing there any more, for a learner
+     * of the course without a Land that no longer offers them (25 December 2026,
+     * {@link NationalPlanHistory#withdrawnTasks}). They are named one by one: any other correction that takes a goal
+     * out of every course of the Land and stage still outdates a plan. A Land keeps its tasks.
      */
     private Set<String> withdrawnNationalTasks(Learner learner, String landscapeId) {
         Set<String> tasks = NationalPlanHistory.withdrawnTasks(landscapeId);
@@ -5433,8 +5441,15 @@ public class LearnerService {
         GoalProjection projection = getGoalProjection(learner);
         if (projection.compositionViewIds().stream()
                 .noneMatch(id -> compositionViewService.isNationalCourse(id, () -> landscapeId))) return Set.of();
+        ProjectionComputationCache cache = transactionProjectionCache();
+        if (cache == null) return withdrawnNationalTasks(tasks, landscapeId, projection);
+        return cache.withdrawnTasks.computeIfAbsent(projection, ignored -> new HashMap<>())
+                .computeIfAbsent(landscapeId, ignored -> withdrawnNationalTasks(tasks, landscapeId, projection));
+    }
+
+    private Set<String> withdrawnNationalTasks(Set<String> tasks, String landscapeId, GoalProjection projection) {
         return tasks.stream().filter(id -> isCompositionStructureGoalId(id)
-                ? !learningPlanFocusResolves(learner, landscapeId, id)
+                ? !learningPlanFocusResolves(projection, landscapeId, id)
                 : !projection.targetGoalIds().contains(id)).collect(Collectors.toSet());
     }
 
@@ -15180,6 +15195,8 @@ public class LearnerService {
         private final Map<OfferingScopeKey, Optional<Map<String, String>>> offeringScopes = new HashMap<>();
         private final Map<PlanProjectionKey, GoalProjection> planProjections = new HashMap<>();
         private final Map<PlanCompatibilityKey, Boolean> planCompatibility = new HashMap<>();
+        /** By projection and subject. Each address of the register has to be resolved, and one call asks several times. */
+        private final Map<GoalProjection, Map<String, Set<String>>> withdrawnTasks = new java.util.IdentityHashMap<>();
 
         private ProjectionComputationCache(LearnerService owner) {
             this.owner = owner;
@@ -15193,6 +15210,7 @@ public class LearnerService {
             offeringScopes.clear();
             planProjections.clear();
             planCompatibility.clear();
+            withdrawnTasks.clear();
         }
     }
 

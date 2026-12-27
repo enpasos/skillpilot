@@ -97,7 +97,8 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
     ['en', '669a88db2ef34cd8ba337c87d38aaf6552265dca5e9adf5bfb4e7e100051e7ea'],
   ] as const) {
     const { prompt, solution } = exercises[0][lang]
-    assert(prompt.includes('3-2i') && !prompt.includes('-2-3i') && solution.includes('-2-3i'))
+    // The learner sees only the second column 3-2i, the image of i, and has to find the factor.
+    assert(prompt.includes('\\begin{pmatrix}3\\\\-2\\end{pmatrix}') && !prompt.includes('-2-3i') && solution.includes('-2-3i'))
     const cards: { id: string, originGoalIds: string[], tags: string[] }[] = JSON.parse(input(
       gym + '/memory-decks/de_gymnasium_math_flashcards_complex_parameter.' + lang + '.json')).cards
     const additions = cards.filter(card => card.originGoalIds.includes(matrix))
@@ -122,8 +123,8 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
     assert(!targets.includes(previous) && !owners(previous).length, name)
     const common = owners(deck).length > 0
     const advanced = owners(matrix).length > 0
-    // Both national GK profiles now finish without the complex-number extension.
-    // Its two tasks and its cards stay available in the LK and the joint course.
+    // Both national GK profiles finish without the complex-number extension.
+    // Its goals and its cards stay available in the LK and the joint course.
     if (viewIds.some(id => id.startsWith('de-de-gym-'))) {
       const offered = viewIds.some(id => id.endsWith('-lk'))
       assert.equal(common, offered, name)
@@ -132,6 +133,10 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
         assert(!targets.some(id => covered.includes(id) || id === product), name)
         formerNationalGk.delete(viewIds[0])
       }
+      // Since 27 December 2026 every extension block of the national course ends with its own closing task.
+      // The two older tasks stay in the courses of the states.
+      assert(!targets.includes(core) && !targets.includes(extension), name)
+      continue
     }
     assert.equal(owners(core).length, Number(common), name)
     assert.equal(owners(extension).length, Number(common && advanced), name)
@@ -163,6 +168,6 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
     offers[path.split('/').at(-1)!.replace('.view.json', '')] = sources[path]
   }
   assert.equal(formerNationalGk.size, 0)
-  assert.deepEqual(counts, { GK: 12, LK: 14, joint: 14 })
+  assert.deepEqual(counts, { GK: 12, LK: 12, joint: 12 })
   return { files, offers, goals, goalExercises: [practice.slice('curricula/'.length)] }
 }

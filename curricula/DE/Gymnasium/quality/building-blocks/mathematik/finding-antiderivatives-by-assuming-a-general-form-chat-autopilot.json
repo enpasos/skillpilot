@@ -1,0 +1,962 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "f50227da-91da-529e-8232-006ffd7f3ad4",
+ "label": "finding-antiderivatives-by-assuming-a-general-form",
+ "title": "Stammfunktionen durch einen Formansatz",
+ "taskId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+ "contentSha256": "sha256:c416f52393a9c662ed368ac833c9546db131f666eb9e9207bf2ed396c868b9d9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 596,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/autopilot/walk-autopilot-transcript-596.json",
+   "finalSha256": "sha256:cc3dd643a7ce168261863ee97eb64da1b587dbcd55b41e47e944e1b074c93c96",
+   "sha256": "sha256:90d880df7af806bc56b101badf69b59df64e8635dcfc12468a3c500ce137e55e",
+   "bytes": 2112503,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 386,
+   "firstGoalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+   "chosenBy": "backend",
+   "startedInTurn": 385
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+     "completed": true,
+     "turn": 388,
+     "conversation": 61,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+     "completed": true,
+     "turn": 392,
+     "conversation": 62,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 389,
+   "conversation": 61,
+   "stoppedAtGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 62,
+   "turn": 390,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:01da281eae492165c056970db2befe0afae71f28ae798194728b1fc9f4566dc1",
+    "rubricRevision": "sha256:498942823750d23af4791d684a4db6f0575ccb2e5830ba6a0fa5a5e8f80e6efe",
+    "fingerprint": "sha256:b11b25e110bb94953b0d41f57ad4fdb55e225c0a6c840aea19d4ced1083f9c8a",
+    "passedAt": "2026-12-27T04:46:37.099475Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 394,
+   "taskCoverage": 0.99,
+   "handedInTurn": 395,
+   "evaluatedInTurn": 395,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 395,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 395,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:01da281eae492165c056970db2befe0afae71f28ae798194728b1fc9f4566dc1",
+    "rubricRevision": "sha256:498942823750d23af4791d684a4db6f0575ccb2e5830ba6a0fa5a5e8f80e6efe",
+    "fingerprint": "sha256:b11b25e110bb94953b0d41f57ad4fdb55e225c0a6c840aea19d4ced1083f9c8a",
+    "passedAt": "2026-12-27T04:46:37.099475Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+   "toTitle": "Erweiterte Integrationsregeln anwenden (LK)",
+   "to": {
+    "block": "integration-by-substitution",
+    "unitId": "0620c886-3b2a-5121-a484-1f50a7eb89d7"
+   },
+   "turn": 395,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 385,
+   "goalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 388,
+   "goalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 394,
+   "goalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 17
+  },
+  {
+   "turn": 395,
+   "goalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 61,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T04:44:22.169Z",
+   "endedAt": "2026-12-27T04:44:59.569Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 62,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T04:45:00.616Z",
+   "endedAt": "2026-12-27T04:46:43.160Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9": "Stammfunktionen durch Formansatz bestimmen",
+  "d108ec1f-2c8f-5267-be75-10e1b77edd7a": "Formansatz begründen und anwenden",
+  "36371e45-365f-562e-aae2-df4b82f2f9d4": "Das Regenrückhaltebecken",
+  "0d21097c-09bf-5375-8c56-34ce8dc5bc35": "Erweiterte Integrationsregeln anwenden (LK)",
+  "04f24477-be1c-51b3-9e06-b27634a3c937": "Der Algenfilter",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln"
+ },
+ "cost": {
+  "coachUsd": 0.6252,
+  "learnerUsd": 0.1363,
+  "totalUsd": 0.7615
+ },
+ "startedAt": "2026-12-27T04:44:22.169Z",
+ "finishedAt": "2026-12-27T04:46:43.160Z",
+ "transcript": [
+  {
+   "index": 385,
+   "conversation": 60,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Grad wählen**\n\nIch prüfe an der Stelle x = 0,5, mit e^0,5 ≈ 1,64872:\n\n| n | T_n(0,5) | Abweichung | ≤ 0,01? |\n|---|---|---|---|\n| 1 | 1,5 | 0,1487 | nein |\n| 2 | 1,625 | 0,0237 | nein |\n| 3 | 1,64583 | 0,0029 | ja |\n\n**Für alle x:** eˣ − T₃(x) = x⁴/4! + x⁵/5! + …. Für x ≥ 0 sind alle Summanden nicht negativ und wachsen mit x. Die Abweichung ist also bei x = 0,5 am größten und damit überall höchstens 0,0029 < 0,01.\n\n**Wahl: n = 3.** Kleinere Grade verfehlen die Toleranz bei x = 0,5. Ein höherer Grad kostet Rechenzeit, die für die verlangte Genauigkeit nicht nötig ist.\n\n**g(x) = T₃(x) − (2 − x) = x³/6 + x²/2 + 2x − 1**\n\n**B) Verfahren vergleichen**\n\ng(0) = −1 < 0, g(0,5) ≈ 0,1458 > 0 und g′(x) = x²/2 + x + 2 > 0. Es gibt also genau eine Nullstelle.\n\n**Bisektion:** Nach k Halbierungen ist das Intervall 0,5/2ᵏ breit. Die Mitte ist höchstens halb so weit von der Nullstelle entfernt. Jede Halbierung kostet einen g-Wert.\n- k = 8: Schranke 0,5/512 ≈ 0,00098 > 0,0005, reicht nicht.\n- k = 9: Schranke 0,5/1024 ≈ 0,00049 ≤ 0,0005, reicht.\n\nDie Bisektion braucht also **9 Werte**.\n\n**Newton:** x_neu = x − g(x)/g′(x), Start 0,5.\n- x₁ = 0,5 − 0,145833/2,625 = 0,444444\n- x₂ = 0,444444 − 0,002286/2,543210 = 0,443546\n\nKontrolle:\n- Ohne Schritt (z = 0,5): g(0,4995) ≈ 0,1445 und g(0,5005) ≈ 0,1471 sind beide positiv, reicht nicht.\n- Ein Schritt (z = 0,444444): g(0,443944) ≈ +0,00101 und g(0,444944) ≈ +0,00356 sind beide positiv, reicht nicht.\n- Zwei Schritte (z = 0,443546): g(0,443046) ≈ −0,00127 und g(0,444046) ≈ +0,00127 haben verschiedene Vorzeichen, reicht.\n\nAufwand: 2 Schritte mit je g und g′ sind 4 Werte, dazu 2 Kontrollwerte, zusammen **6 Werte**.\n\n**Entscheidung: Newton**, weil es die Genauigkeit mit 6 statt 9 Werten sichert. **Zeitpunkt: z ≈ 0,4435 Tage.**\n\n**C) Mias Aussage**\n\nDie Aussage ist falsch. Mia hat die **ersetzte** Gleichung 1 + x + x²/2 = 2 − x (also x² + 4x − 2 = 0) exakt gelöst, nicht eˣ = 2 − x. Die Näherung steckt schon in der Gleichung.\n\nMias Wert ist √6 − 2 ≈ 0,44949. Ich setze h(x) = eˣ + x − 2. h wächst streng, hat also nur eine Nullstelle.\n- h(0,44949) ≈ +0,0170\n- h(0,43949) ≈ −0,0086. Die Nullstelle liegt zwischen 0,43949 und 0,44949, der Fehler ist kleiner als 0,01. **Für 0,01 Tage genügt der Wert.**\n- h(0,44849) ≈ +0,0144. Die Nullstelle liegt unter 0,44849, der Fehler ist größer als 0,001. **Für 0,001 Tage genügt er nicht.**\n\n(Die Nullstelle ist etwa 0,44285, der Fehler also etwa 0,0066.)\n\n**D) Waage, Protokoll, Bewertung**\n\nDer Zeitpunkt 0,01 Tage früher ist t = 0,4335. Aus m·eᵗ = 2 − t folgt m = 1,5665/e^0,4335 ≈ **1,015 kg**.\n\nDie Waage erlaubt aber bis zu 1,02 kg. Dann ist der Wechsel noch früher fällig: 1,02·eˣ = 2 − x gibt x ≈ 0,4308. Bei 0,98 kg ergibt sich x ≈ 0,4551.\n\n**Protokoll**\n- **Anforderung:** Nullstelle von g auf höchstens 0,0005 Tage sicher bestimmen, mit möglichst wenigen Werten.\n- **Wahl und Grund:** Newton mit Start 0,5 und 2 Schritten sowie Vorzeichenkontrolle, 6 statt 9 Werte.\n- **Ergebnis:** 0,4435 Tage.\n- **Grenze:** Die Genauigkeit gilt nur für die Nullstelle von g bei genau 1 kg Startmasse, nicht für das wirkliche Becken.\n\n**Bewertung im Nachhinein**\n- **Gesichert:** Das Rechenverfahren ist weiterhin genau genug. Bei genau 1 kg liegt 0,4435 nur etwa 0,0007 Tage neben dem Wert mit eˣ (0,4429). Gilt das Modell, liegt der wahre Zeitpunkt zwischen etwa 0,4308 und 0,4551 Tagen.\n- **Nicht gesichert:** dass 0,4435 auf 0,01 Tage stimmt oder rechtzeitig ist. Im ungünstigsten Fall kommt der Wechsel etwa 0,013 Tage (rund 18 Minuten) zu spät.\n- **Änderung:** Newton würde ich behalten, denn mehr Rechengenauigkeit oder Bisektion helfen gegen die Waage nicht. Wenn der Filter nicht zu spät gewechselt werden darf, würde ich vorsichtshalber schon bei **0,43 Tagen** wechseln, oder die Startmasse genauer wiegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Bewertung ist „Der Algenfilter“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Grad und $g$ | 3 / 3 | Grad 3 gilt für alle $x$, weil die fehlenden Summanden nicht negativ sind und mit $x$ wachsen. Die kleineren Grade sind mit Zahlen ausgeschlossen, und $g$ stimmt. |\n| **B** Verfahrenswahl | 3 / 3 | 9 gegen 6 Werte, jeweils belegt, dass eine kleinere Anzahl nicht reicht. Die beiden Kontrollwerte hast du mitgezählt. |\n| **C** Mias Aussage | 3 / 3 | Du hast erkannt, dass die Näherung schon in der Gleichung steckt, und beide Genauigkeiten mit Vorzeichen entschieden. |\n| **D** Waage und Bewertung | 3 / 3 | $1{,}015\\,\\mathrm{kg}$ liegt im Bereich der Waage. Du hast die Garantie für $g$ vom wirklichen Zeitpunkt getrennt und sinnvolle Änderungen genannt. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt auf denselben Grad, dieselbe Verfahrenswahl und dieselben Ergebnisse. Ergänzend weist sie auf Folgendes hin: Genaueres Wiegen allein sichert den wirklichen Zeitpunkt noch nicht auf $0{,}0005$ Tage. Schon das Ersetzen von $e^x$ durch $T_3(x)$ macht etwa $0{,}0007$ Tage aus, dafür bräuchte es auch einen höheren Grad. Diese Abweichung hattest du selbst beziffert.\n\nAls Nächstes käme **„Stammfunktionen durch Formansatz bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "04f24477-be1c-51b3-9e06-b27634a3c937",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04f24477-be1c-51b3-9e06-b27634a3c937",
+      "expectedStateVersion": 216,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04f24477-be1c-51b3-9e06-b27634a3c937",
+      "savedMastery": 1,
+      "stateVersion": 217,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 32.9
+   }
+  },
+  {
+   "index": 386,
+   "conversation": 61,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stammfunktionen durch Formansatz bestimmen\n\n**Die Frage dahinter:** Ein Ventil öffnet sich, und zwei Minuten lang fließt Wasser in ein leeres Becken, mit der Rate\n\n$$f(x)=(3x+1)\\cdot e^x$$\n\n($x$ in Minuten, $f(x)$ in Litern pro Minute). Wie viel Wasser ist danach im Becken?\n\nDafür brauchst du eine Stammfunktion $F$. Die Schwierigkeit: $f$ ist ein **Produkt**, und du kannst nicht einfach jeden Faktor einzeln integrieren.\n\n**Ein Hinweis zum Start:** Leite mit der Produktregel ab:\n\n$$(x\\cdot e^x)' = 1\\cdot e^x + x\\cdot e^x = (x+1)\\cdot e^x$$\n\nAus „lineares Polynom mal $e^x$“ wird beim Ableiten wieder „lineares Polynom mal $e^x$“.\n\n**Deine Idee:** Welche allgemeine Form könnte $F$ dann haben, wenn du die genauen Zahlen noch nicht kennst? Und wie könntest du diese Zahlen herausfinden?\n\nProbier es einfach, auch eine halbe Idee hilft. Wenn dir das Verfahren neu ist, sag Bescheid, dann rechne ich es dir Schritt für Schritt vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 217,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0d21097c-09bf-5375-8c56-34ce8dc5bc35"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+      "expectedStateVersion": 217,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 387,
+   "conversation": 61,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: F hat wahrscheinlich die gleiche Form, also F(x) = (ax + b)·eˣ. Die Zahlen a und b finde ich, indem ich F ableite und mit f vergleiche.\n\n**Rechnung:**\nF'(x) = a·eˣ + (ax + b)·eˣ = (ax + a + b)·eˣ\n\nDas soll (3x + 1)·eˣ sein. Koeffizientenvergleich:\n- bei x: a = 3\n- konstant: a + b = 1, also b = −2\n\nDamit ist F(x) = (3x − 2)·eˣ.\n\n**Probe:** F'(x) = 3eˣ + (3x − 2)·eˣ = (3x + 1)·eˣ ✓\n\n**Wassermenge:** Das Becken ist am Anfang leer, also\nF(2) − F(0) = (3·2 − 2)·e² − (3·0 − 2)·e⁰ = 4e² + 2 ≈ 4·7,389 + 2 ≈ 31,56\n\nNach zwei Minuten sind also etwa 31,6 Liter im Becken. Das passt ungefähr, denn die Rate steigt von 1 L/min auf 7·e² ≈ 51,7 L/min, und zwar am Ende sehr steil.",
+   "coach": [
+    "Alles richtig: Der Ansatz passt, der Koeffizientenvergleich stimmt, und deine Probe durch Ableiten sichert das Ergebnis ab. Auch die 31,6 Liter sind korrekt.\n\nDieses Beispiel war allerdings auch im Bild zum Lernziel vorgerechnet. Deshalb noch eine neue Aufgabe, bei der sich zwei Dinge ändern:\n\n$$g(x)=(4x^2+2)\\cdot e^{2x}$$\n\n**Bestimme eine Stammfunktion $G$ von $g$** mit einem Formansatz. Schreib deinen Ansatz und den Koeffizientenvergleich mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 388,
+   "conversation": 61,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Beim Ableiten von „Polynom mal e^(2x)“ bleibt der Grad erhalten, deshalb setze ich ein quadratisches Polynom an, auch mit x-Glied, obwohl g keins hat:\n\nG(x) = (ax² + bx + c)·e^(2x)\n\n**Ableiten** (Produktregel, beim e^(2x) kommt durch die Kettenregel der Faktor 2 dazu):\n\nG'(x) = (2ax + b)·e^(2x) + (ax² + bx + c)·2e^(2x)\n= (2ax² + (2a + 2b)x + (b + 2c))·e^(2x)\n\n**Koeffizientenvergleich** mit (4x² + 0·x + 2)·e^(2x):\n- x²: 2a = 4, also a = 2\n- x: 2a + 2b = 0, also b = −2\n- konstant: b + 2c = 2, also c = 2\n\n**Ergebnis:** G(x) = (2x² − 2x + 2)·e^(2x)\n\n**Probe:** G'(x) = (4x − 2)·e^(2x) + (4x² − 4x + 4)·e^(2x) = (4x² + 2)·e^(2x) ✓",
+   "coach": [
+    "Sehr gut gelöst. **„Stammfunktionen durch Formansatz bestimmen“ hast du damit gemeistert, und das ist gespeichert.**\n\n- **Ansatz:** Du hast das x-Glied aufgenommen, obwohl es in $g$ fehlt.\n- **Ableiten:** Den Faktor 2 aus der Kettenregel hast du richtig berücksichtigt.\n- **Vergleich und Probe:** $a=2$, $b=-2$ und $c=2$ stimmen, und deine Probe bestätigt den ganzen Term.\n\nAls Nächstes käme **„Formansatz begründen und anwenden“**. Dort geht es darum, *warum* ein Ansatz genau diese Glieder braucht und was passiert, wenn man einen zu engen wählt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+      "expectedStateVersion": 217,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9",
+      "savedMastery": 1,
+      "stateVersion": 218,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 389,
+   "conversation": 61,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg bei „Stammfunktionen durch Formansatz bestimmen“ ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/), denn die aktuelle Lernsitzung ist nur 24 Stunden gültig. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 390,
+   "conversation": 62,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Formansatz begründen und anwenden**\n\nDu kannst Stammfunktionen schon mit einem Formansatz bestimmen. Jetzt geht es darum, **warum** der Ansatz genau so aussehen muss.\n\nUnser Beispiel: Wie groß ist die Fläche zwischen dem Graphen von $f(x)=4x^2\\cdot e^{2x}$ und der $x$-Achse von $x=0$ bis $x=1$? Dafür brauchst du eine Stammfunktion.\n\nVor $e^{2x}$ steht nur $4x^2$. Jemand schlägt deshalb diesen Ansatz vor:\n\n$$F(x)=a\\cdot x^2\\cdot e^{2x}$$\n\n**Was meinst du: Genügt das?** Leite den Ansatz ab, vergleiche mit $f(x)$ und beschreibe, was dir auffällt.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 218,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0d21097c-09bf-5375-8c56-34ce8dc5bc35"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+      "expectedStateVersion": 218,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 391,
+   "conversation": 62,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das genügt nicht. Mit Produkt- und Kettenregel ist F'(x) = (2a·x² + 2a·x)·e^(2x); für 4x² müsste a = 2 sein, dann bleibt aber ein störendes 4x·e^(2x) übrig, das in f(x) nicht vorkommt.\n\nIch vermute, man braucht noch ein b·x in der Klammer, um das auszugleichen, und dann wahrscheinlich auch noch ein c, also F(x) = (a·x² + b·x + c)·e^(2x).",
+   "coach": [
+    "**Richtig, und gut begründet.** Deine Ableitung stimmt: Bei $a=2$ passt $4x^2\\cdot e^{2x}$, aber $4x\\cdot e^{2x}$ bleibt übrig. Der Ansatz ist also zu eng. Auch deine Vermutung $(ax^2+bx+c)\\cdot e^{2x}$ ist richtig.\n\nAus der Vermutung machen wir jetzt eine Begründung, und zwar an einer **neuen Funktion**:\n\n$$g(x)=x^2\\cdot e^{-x}$$\n\n1. **Ansatz:** Welchen Ansatz wählst du? Begründe mit den Termen, die beim Ableiten entstehen, warum du jedes Glied brauchst, auch das ohne $x$.\n2. **Koeffizienten:** Bestimme sie durch Koeffizientenvergleich.\n3. **Kontrolle:** Prüfe deine Stammfunktion durch Ableiten.\n\nAchte auf das Minus im Exponenten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 392,
+   "conversation": 62,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ansatz:** G(x) = (a·x² + b·x + c)·e^(−x)\n\nBegründung: Beim Ableiten mit der Produktregel kommt wegen der Kettenregel ein Minus dazu.\n\n- a·x²·e^(−x) liefert −a·x²·e^(−x) + **2a·x·e^(−x)**. Das erste Stück brauche ich für x², das zweite stört.\n- Um 2a·x auszugleichen, brauche ich b·x·e^(−x). Das liefert −b·x·e^(−x) + **b·e^(−x)**. Jetzt stört ein Glied ohne x.\n- Um b auszugleichen, brauche ich c·e^(−x). Das liefert nur −c·e^(−x), also nichts Neues. Deshalb hört die Kette hier auf.\n\n**2. Koeffizienten:**\n\nG'(x) = (−a·x² + (2a − b)·x + (b − c))·e^(−x)\n\nVergleich mit 1·x² + 0·x + 0:\n\n- x²: −a = 1, also a = −1\n- x: 2a − b = 0, also b = −2\n- ohne x: b − c = 0, also c = −2\n\nG(x) = (−x² − 2x − 2)·e^(−x)\n\n**3. Kontrolle:**\n\nG'(x) = (−2x − 2)·e^(−x) + (−x² − 2x − 2)·(−1)·e^(−x)\n= (−2x − 2 + x² + 2x + 2)·e^(−x)\n= x²·e^(−x) ✓",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung beherrschst du „Formansatz begründen und anwenden“, und das ist gespeichert.\n\n- **Ansatz:** Du hast die Kette sauber begründet: Jedes neue Glied gleicht den Störterm davor aus und erzeugt selbst einen Term mit kleinerer Potenz. Bei $c$ endet das, weil nichts Neues mehr entsteht.\n- **Koeffizienten:** $a=-1$, $b=-2$, $c=-2$ stimmen, auch mit dem Minus aus der Kettenregel.\n- **Kontrolle:** Du hast den ganzen Term abgeleitet und genau $x^2\\cdot e^{-x}$ erhalten.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du dein nächstes Lernziel wählen.\n\n**Machen wir mit der Karte weiter, oder hast du noch Fragen zum Formansatz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+      "expectedStateVersion": 218,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d108ec1f-2c8f-5267-be75-10e1b77edd7a",
+      "savedMastery": 1,
+      "stateVersion": 219,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "36371e45-365f-562e-aae2-df4b82f2f9d4"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 393,
+   "conversation": 62,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** dieser Einheit ist fällig. Übe sie im Kartenfenster und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 219,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 219,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 394,
+   "conversation": 62,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, und ich habe dein nächstes Ziel gestartet: eine Prüfung. Hier kommt die ganze Aufgabe.\n\n**Dein aktives Lernziel: Das Regenrückhaltebecken**\n\nDu kannst **12 Punkte** erreichen. Bearbeite alles selbstständig und gib einmal vollständig ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teile. Gib alles als Text ab, mit erkennbaren Rechenwegen.\n\n---\n\nNach einem Gewitter sammelt sich Regenwasser in Becken. Die Zeit $t\\ge0$ wird in Stunden gemessen. In den Funktionen stehen alle Wassermengen in der Einheit „hundert Kubikmeter“ und alle Raten in der Einheit „hundert Kubikmeter pro Stunde“. Der Wert $1{,}5$ steht also für $150\\,\\mathrm{m^3}$. Sinus und Kosinus werden im Bogenmaß berechnet.\n\n**A.** Im Hauptbecken sind bei $t=0$ schon $150\\,\\mathrm{m^3}$ Wasser. Danach fließt Wasser mit der Rate $z(t)=t^3\\cdot e^{-t}$ zu. Nichts fließt ab. Wähle einen Formansatz für eine Stammfunktion von $z$ und begründe, welche Glieder er enthalten muss. Bestimme damit einen Term $W(t)$ für die Wassermenge im Hauptbecken. Das Becken fasst $800\\,\\mathrm{m^3}$. Entscheide mithilfe deines Terms, ob es überlaufen kann, wenn das Modell beliebig lange gilt.\n\n**B.** Durch ein Rohr schwappt Wasser zwischen zwei anderen Becken hin und her. Die Rate ist $v(t)=2\\cdot e^{-t}\\cdot\\sin t$. Mira und Ben suchen eine Stammfunktion.\n\nMira notiert: „Mein Ansatz ist $V(t)=a\\cdot e^{-t}\\cdot\\sin t$. Die Ableitung ist $V'(t)=a\\cdot(\\cos t-\\sin t)\\cdot e^{-t}$. Vor dem Sinus muss $-a=2$ gelten, vor dem Kosinus $a=0$. Das geht nicht. Also hat $v$ keine Stammfunktion.“\n\nBen notiert: „Ich ergänze Miras Ansatz um den Summanden $b\\cdot e^{-t}$. Mit $a=-1$ und $b=-1$ wird daraus $V(t)=-(\\sin t+1)\\cdot e^{-t}$. Ich habe geprüft: Bei $t=0$ und bei $t=\\frac{\\pi}{2}$ stimmen $V'(t)$ und $v(t)$ überein. Also ist $V$ eine Stammfunktion von $v$.“\n\nBeurteile beide Schlussfolgerungen und begründe dein Urteil. Nenne den Term, der in Miras Ableitung stört. Erkläre, warum Bens Summand ihn nicht für alle $t\\ge0$ aufheben kann. Bestimme dann mit einem eigenen Formansatz eine Stammfunktion von $v$. Kontrolliere dein Ergebnis durch Ableiten.\n\n**C.** In einem Nebenbecken sind bei $t=0$ genau $400\\,\\mathrm{m^3}$ Wasser. Es fließt nur Wasser ab, und zwar mit der Rate $c\\cdot t^2\\cdot e^{-0{,}5t}$. Dabei ist $c$ eine feste positive Zahl, die niemand notiert hat. Bekannt ist aber: Die Wassermenge im Nebenbecken ist $N(t)=P(t)\\cdot e^{-0{,}5t}$ mit einem Polynom $P$. Bestimme $P(t)$ und $c$. Berechne, wie viele Kubikmeter Wasser nach vier Stunden noch im Nebenbecken sind.\n\n**D.** Für künftige Gewitter soll ein Programm mit Raten der Form $r(t)=(mt+n)\\cdot e^{kt}$ rechnen. Dabei sind $m$, $n$ und $k$ feste Zahlen, und es gilt $m\\ne0$. Die Entwicklerin behauptet: „Für jede Zahl $k$ gibt es eine Stammfunktion der Form $R(t)=(at+b)\\cdot e^{kt}$.“ Leite her, wie man $a$ und $b$ aus $m$, $n$ und $k$ berechnet. Beurteile damit die Behauptung und begründe dein Urteil. Falls sie für einen Wert von $k$ nicht stimmt, gib für diesen Fall selbst eine Stammfunktion von $r$ an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 220,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "36371e45-365f-562e-aae2-df4b82f2f9d4"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 220,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 220,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "36371e45-365f-562e-aae2-df4b82f2f9d4"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+      "expectedStateVersion": 220,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 221
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 221,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0d21097c-09bf-5375-8c56-34ce8dc5bc35"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 395,
+   "conversation": 62,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Hauptbecken**\n\n**Ansatz:** Z(t) = (a·t³ + b·t² + c·t + d)·e^(−t)\n\nBegründung: a·t³ brauche ich für t³. Beim Ableiten entsteht dabei zusätzlich 3a·t²·e^(−t), das b·t² ausgleichen muss. Dieses erzeugt 2b·t·e^(−t), dafür brauche ich c·t. Daraus entsteht c·e^(−t), dafür brauche ich d. Das d liefert nur −d·e^(−t), also keine neue Termart, und die Kette endet.\n\nZ'(t) = (−a·t³ + (3a − b)·t² + (2b − c)·t + (c − d))·e^(−t)\n\nKoeffizientenvergleich mit t³: −a = 1, 3a − b = 0, 2b − c = 0, c − d = 0.\nAlso a = −1, b = −3, c = −6, d = −6.\n\nZ(t) = −(t³ + 3t² + 6t + 6)·e^(−t)\n\n**Wassermenge:** W(t) = 1,5 + Z(t) − Z(0), mit Z(0) = −6:\n\n**W(t) = 7,5 − (t³ + 3t² + 6t + 6)·e^(−t)**\n\nKontrolle: W(0) = 7,5 − 6 = 1,5 ✓\n\n**Überlaufen:** Für t ≥ 0 ist der abgezogene Term immer positiv, also gilt W(t) < 7,5. Für t → ∞ geht er gegen 0, weil e^(−t) schneller fällt als das Polynom wächst. Die Wassermenge nähert sich also 750 m³, bleibt aber darunter. Das Becken (800 m³) läuft **nicht** über.\n\n**B. Rohr**\n\n**Mira:** Ihre Ableitung und der Widerspruch (−a = 2 und a = 0) stimmen. Der störende Term ist **a·e^(−t)·cos t**. Ihre Schlussfolgerung ist aber falsch: Es scheitert nur dieser Ansatz. Daraus folgt nicht, dass es keine Stammfunktion gibt. v ist stetig und hat deshalb eine.\n\n**Ben:** Seine Schlussfolgerung ist auch falsch. Der Summand b·e^(−t) hat die Ableitung −b·e^(−t). Um den Störterm aufzuheben, müsste für alle t ≥ 0 gelten:\n\na·e^(−t)·cos t − b·e^(−t) = 0, also b = a·cos t.\n\nb ist eine Konstante, cos t ändert sich aber. Das geht nur mit a = b = 0, und dann kommt v nicht heraus.\n\nBens Ableitung ist V'(t) = (sin t − cos t + 1)·e^(−t). Bei t = 0 und t = π/2 passt das zufällig. Bei t = π ist aber V'(π) = 2·e^(−π), während v(π) = 0 ist. Zwei Stellen zu prüfen reicht nicht.\n\n**Eigener Ansatz:** V(t) = (a·sin t + b·cos t)·e^(−t)\n\nV'(t) = (−(a + b)·sin t + (a − b)·cos t)·e^(−t)\n\nVergleich: a − b = 0 und −(a + b) = 2, also a = b = −1.\n\n**V(t) = −(sin t + cos t)·e^(−t)**\n\nKontrolle: V'(t) = −(cos t − sin t)·e^(−t) + (sin t + cos t)·e^(−t) = 2·sin t·e^(−t) ✓\n\n**C. Nebenbecken**\n\nEs fließt nur ab, also N'(t) = −c·t²·e^(−0,5t).\nAndererseits ist N'(t) = (P'(t) − 0,5·P(t))·e^(−0,5t).\n\nAlso muss P' − 0,5P = −c·t² sein. P hat den Grad 2, denn bei höherem Grad bliebe die höchste Potenz von −0,5P übrig.\n\nP(t) = p·t² + q·t + s\nP' − 0,5P = −0,5p·t² + (2p − 0,5q)·t + (q − 0,5s)\n\nVergleich: p = 2c, q = 4p = 8c, s = 2q = 16c.\n\nAnfangswert: N(0) = P(0) = 16c = 4, also **c = 0,25**.\n\n**P(t) = 0,5t² + 2t + 4**\n\nN(4) = (8 + 8 + 4)·e^(−2) = 20·e^(−2) ≈ 2,707\n\nNach vier Stunden sind noch etwa **270,7 m³** im Becken.\n\nKontrolle: P' − 0,5P = t + 2 − 0,25t² − t − 2 = −0,25t² ✓\n\n**D. Programm**\n\nR'(t) = a·e^(kt) + (at + b)·k·e^(kt) = (ka·t + a + kb)·e^(kt)\n\nVergleich mit (mt + n)·e^(kt): ka = m und a + kb = n.\n\nFür k ≠ 0: **a = m/k** und **b = (n − a)/k = n/k − m/k²**\n\nFür k = 0 wird aus der ersten Gleichung 0 = m. Das widerspricht m ≠ 0. Dann ist R(t) = at + b, die Ableitung ist nur die Konstante a, r(t) = mt + n ist aber nicht konstant.\n\nDie Behauptung ist also **falsch**: Sie gilt für alle k ≠ 0, aber nicht für k = 0.\n\nStammfunktion für k = 0: **R(t) = (m/2)·t² + n·t**\nKontrolle: R'(t) = mt + n ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Das Regenrückhaltebecken“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Hauptbecken** | 3 / 3 | Vollständiger Ansatz mit begründeter Kette, richtiges $W(t)$ mit Anfangsbestand und klare Entscheidung: kein Überlaufen, da $W(t)<7{,}5<8$. |\n| **B. Rohr** | 3 / 3 | Beide Schlüsse begründet widerlegt, $V(t)=-(\\sin t+\\cos t)\\cdot e^{-t}$ bestimmt und durch Ableiten bestätigt. |\n| **C. Nebenbecken** | 3 / 3 | $P(t)=0{,}5t^2+2t+4$, $c=0{,}25$ und rund $271\\,\\mathrm{m^3}$ nach vier Stunden. |\n| **D. Programm** | 3 / 3 | $a$ und $b$ hergeleitet, den Fall $k=0$ begründet widerlegt und dafür eine Stammfunktion angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen mit ihr überein. Besonders stark ist dein Gegenbeispiel $t=\\pi$ in B: Es zeigt direkt, warum Bens Probe an zwei Stellen nicht reicht.\n\nAls Nächstes kommt **„Erweiterte Integrationsregeln anwenden (LK)“**. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+      "expectedStateVersion": 221,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+      "savedMastery": 1,
+      "stateVersion": 222,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 18.5
+   }
+  }
+ ]
+}

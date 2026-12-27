@@ -279,8 +279,9 @@ function checkStockCredit(root: string, read: (path: string) => string, math: Sk
       if (upper) hamburg[viewIds.length - 1]++
     }
     // Swapping two course profiles would leave the totals unchanged. The Bavarian
-    // courses include the cistern and omit this beaker task.
-    const expectedBeaker = view.scope.jurisdiction !== 'DE-BY' && viewIds.some(id =>
+    // courses include the cistern and omit this beaker task. In the national course each
+    // extension block has its own closing task since 27 December 2026.
+    const expectedBeaker = !['DE', 'DE-BY'].includes(view.scope.jurisdiction ?? 'DE') && viewIds.some(id =>
       views.find(candidate => candidate.viewId === id)!.scope.courseProfile === 'LK')
     assert.equal(owners(beaker).length > 0, expectedBeaker, viewIds.join(' + '))
     if (!expectedBeaker) continue
@@ -307,7 +308,7 @@ function checkStockCredit(root: string, read: (path: string) => string, math: Sk
     counts[viewIds.length - 1]++
   }
   assert.deepEqual(hamburg, [4, 2])
-  assert.deepEqual(counts, [38, 38], 'Individual and combined courses offering the beaker')
+  assert.deepEqual(counts, [36, 36], 'Individual and combined courses offering the beaker')
   const bindings = Object.fromEntries([beaker, model, mean, pool].map(id =>
     [id, sha(JSON.stringify(math.goals.find(g => g.id === id)))]))
   return { sources, bindings, configurations, views, shared, goalExercises: [path.slice('curricula/'.length)] }

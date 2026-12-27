@@ -1,0 +1,979 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "997a9e7e-1d3f-5f93-9715-2111592d1fa4",
+ "label": "fermat-s-little-theorem",
+ "title": "Der kleine Satz von Fermat",
+ "taskId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+ "contentSha256": "sha256:e35ac805234c0a7c2c2190373cd77f4d2b9adc1b72568697a42226a670ba5101",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [
+   "Lernkarten - Komplexe Zahlen und Parameter"
+  ],
+  "status": "complete",
+  "turns": 643,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/manual/walk-manual-transcript-643.json",
+   "finalSha256": "sha256:e69b613321ecb4113f8660ed0f70fd8c36bf2339502fe7209e0d0891ec45001d",
+   "sha256": "sha256:4fdfe4052ccec35567cdc28bab3ae662b61081d656570403acbe0660d3b3b6d8",
+   "bytes": 2404340,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 78,
+   "firstGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 77
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+     "completed": true,
+     "turn": 84,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 80,
+   "conversation": 13,
+   "stoppedAtGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 81,
+   "newLearningSession": true,
+   "resumedAtGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2efd645748fbfa57e144c922d1a877082eff787c1f8757663071e019d6d1a8bf",
+    "rubricRevision": "sha256:2daa6808938800f26f8279b29ab9a9e84abbc28e01fa50efa351c612f83d7375",
+    "fingerprint": "sha256:262f2203ae036ff33b9d9c40f1e6941502ede57b16569d92eb1e20de1fdab326",
+    "passedAt": "2026-12-27T03:31:09.331414Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 86,
+   "taskCoverage": 1,
+   "handedInTurn": 87,
+   "evaluatedInTurn": 87,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 87,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 87,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2efd645748fbfa57e144c922d1a877082eff787c1f8757663071e019d6d1a8bf",
+    "rubricRevision": "sha256:2daa6808938800f26f8279b29ab9a9e84abbc28e01fa50efa351c612f83d7375",
+    "fingerprint": "sha256:262f2203ae036ff33b9d9c40f1e6941502ede57b16569d92eb1e20de1fdab326",
+    "passedAt": "2026-12-27T03:31:09.331414Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+   "toTitle": "Primzahltests erläutern (LK)",
+   "to": {
+    "block": "primality-testing-and-factorisation",
+    "unitId": "30bbdb52-2d30-5794-8dbc-3b2895918a1c"
+   },
+   "turn": 88,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 77,
+   "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 86,
+   "goalId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 88,
+   "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T03:29:00.927Z",
+   "endedAt": "2026-12-27T03:29:24.587Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T03:29:25.322Z",
+   "endedAt": "2026-12-27T03:31:27.201Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "474fe553-d868-50d9-a19b-761e64f21c0d": "Kleinen Satz von Fermat beweisen (LK)",
+  "bad52e0d-400b-5f48-b381-d7acb079b2e8": "Das Kartenmischen",
+  "d32f599e-3b38-5557-8ad3-565bcd99f4c6": "Primzahltests erläutern (LK)",
+  "54541d08-61cc-5a6d-b6d9-d0270a7d1949": "Vektorprodukt definieren (LK)",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen",
+  "97b03cce-6641-5ec9-a6d2-f31838e2dbb9": "RSA-Verfahren mathematisch erläutern und anwenden (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.6446,
+  "learnerUsd": 0.1062,
+  "totalUsd": 0.7508
+ },
+ "startedAt": "2026-12-27T03:29:00.927Z",
+ "finishedAt": "2026-12-27T03:31:27.201Z",
+ "transcript": [
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kleinen Satz von Fermat beweisen (LK)**\n\nDer Satz sagt: Ist $p$ eine Primzahl und $a$ kein Vielfaches von $p$, dann gilt $a^{p-1}\\equiv1\\pmod p$. Wichtig ist vor allem, **warum** das so ist. Erkunde das an folgender Aufgabe.\n\n### Der Spielstein im Ring\n\nEin Ring hat sieben Felder mit den Nummern $0$ bis $6$. Ein Spielstein steht am Anfang auf Feld $1$. In jedem Zug multiplizierst du die Nummer seines Feldes mit $3$. Der Stein springt auf das Feld, dessen Nummer der Rest dieses Produkts modulo $7$ ist.\n\n**a)** Gib die Felder nach dem ersten bis sechsten Zug an. Erkläre, was der kleine Satz von Fermat über den sechsten Zug sagt.\n\n**b)** Lea will wissen, wo der Stein nach $100$ Zügen steht. Sie rechnet $100=14\\cdot7+2$ und sagt: „Er steht dort, wo er nach zwei Zügen stand, also auf Feld $2$.“ Finde ihren Fehler und bestimme das richtige Feld.\n\n**c)** Beweise $3^6\\equiv1\\pmod7$, ohne die Potenz auszurechnen und ohne den Satz von Fermat zu benutzen. Begründe dabei auch, warum die Reste von $3\\cdot1$ bis $3\\cdot6$ alle verschieden sind und warum du am Ende kürzen darfst.\n\n**d)** Jetzt wird statt mit $3$ mit einer unbekannten ganzen Zahl $a$ von $1$ bis $6$ multipliziert. Der Stein startet wieder auf Feld $1$ und steht nach $61$ Zügen auf Feld $5$. Bestimme $a$.\n\nWenn du zuerst eine Erklärung mit einem kleineren Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kleinen Satz von Fermat beweisen (LK)\n\n**Zuerst, wenn du magst:** 2 Lernkarten dieser Einheit sind fällig. Sag einfach „Karten“.\n\n**Oder direkt zum Ziel:** Teilst du \\(3^4=81\\) durch \\(5\\), bleibt der Rest \\(1\\). Bei \\(2^4=16\\) und \\(4^4=256\\) ist es genauso. Der kleine Satz von Fermat erklärt, warum:\n\n> Ist \\(p\\) eine Primzahl und die ganze Zahl \\(a\\) kein Vielfaches von \\(p\\), dann gilt \\(a^{p-1}\\equiv 1 \\pmod p\\).\n\nFür den Beweis probieren wir es mit \\(p=5\\) und \\(a=3\\): Berechne die Reste von \\(3\\cdot1,\\ 3\\cdot2,\\ 3\\cdot3,\\ 3\\cdot4\\) modulo \\(5\\).\n\nWas fällt dir an den vier Resten auf? Und hast du eine Idee, was passiert, wenn du alle vier Produkte miteinander multiplizierst? Eine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag das einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Reste sind 3, 1, 4, 2, also genau die Zahlen 1 bis 4, nur vertauscht. Multipliziert man alles, steht links \\(3^4\\cdot 4!\\) und das ist \\(\\equiv 4!\\pmod 5\\), also vermute ich, dass man \\(4!\\) kürzen darf (es ist nicht durch 5 teilbar) und so \\(3^4\\equiv 1\\) bekommt.",
+   "coach": [
+    "Genau, und deine Vermutung stimmt. Aus den vier Kongruenzen folgt \\(3^4\\cdot 4!\\equiv 4!\\pmod 5\\). Weil \\(5\\) eine **Primzahl** ist und \\(4!=24\\) nicht teilt, darfst du kürzen und erhältst \\(3^4\\equiv1\\).\n\n„Nicht teilbar“ allein reicht nur bei Primzahlen. Modulo \\(6\\) gilt zum Beispiel \\(2\\cdot1\\equiv 2\\cdot 4\\), obwohl \\(6\\) die \\(2\\) nicht teilt, und trotzdem ist \\(1\\not\\equiv4\\).\n\n**Jetzt du, allgemein:** Sei \\(p\\) eine beliebige Primzahl und \\(a\\) kein Vielfaches von \\(p\\). Beweise \\(a^{p-1}\\equiv1\\pmod p\\). Begründe dabei besonders diese drei Schritte, die wir bei \\(p=5\\) einfach abgelesen oder nur kurz genannt haben:\n\n1. Warum ist keiner der Reste von \\(a\\cdot1,\\dots,a\\cdot(p-1)\\) gleich \\(0\\)?\n2. Warum sind diese Reste alle verschieden?\n3. Warum darfst du am Ende kürzen?\n\nStichpunkte reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Idee mit dem Umordnen und Kürzen war richtig. Das Lernziel ist noch nicht als gemeistert gespeichert, dafür fehlt noch der allgemeine Beweis.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. In einem neuen Gespräch sehe ich unseren Verlauf nicht. Sag dann einfach, dass du beim allgemeinen Beweis für beliebiges \\(p\\) warst.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kleinen Satz von Fermat beweisen (LK)\n\n**Zuerst zur Wahl:** 2 Lernkarten dieser Einheit sind fällig. Möchtest du mit ihnen anfangen oder direkt beim Lernziel weitermachen?\n\n**Falls du direkt weitermachst, ist hier der Einstieg:**\n\nTeilst du \\(3^4=81\\) durch \\(5\\), bleibt der Rest \\(1\\). Bei \\(2^4=16\\) und \\(4^4=256\\) ist es genauso. Warum?\n\nProbier es mit dem Faktor \\(3\\): Berechne die Reste von \\(3\\cdot1,\\ 3\\cdot2,\\ 3\\cdot3,\\ 3\\cdot4\\) bei Division durch \\(5\\). Was fällt dir auf, und was könnte das mit \\(3^4\\) zu tun haben?\n\nEine erste Vermutung reicht. Wenn dir das neu ist, erkläre ich es dir auch gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Weiter direkt mit dem Lernziel. Die Reste von 3, 6, 9, 12 sind 3, 1, 4, 2, also wieder genau 1 bis 4, nur vertauscht. Ich vermute: Wenn man alle vier multipliziert, ist 3⁴·(1·2·3·4) ≡ 1·2·3·4 (mod 5), und wenn man die 24 „kürzen“ darf, bleibt 3⁴ ≡ 1.",
+   "coach": [
+    "Genau, das ist der Kern des Beweises: Die Reste werden nur umgeordnet, deshalb bleibt ihr Produkt gleich. Deine Einschränkung „wenn man kürzen darf“ ist der Punkt, den du noch begründen musst.\n\nMach jetzt aus deinem Beispiel den allgemeinen Satz:\n\n1. **Formulieren:** Was gilt für \\(a^{p-1}\\), und welche Voraussetzungen brauchen \\(p\\) und \\(a\\)?\n2. **Beweisen:** Übertrage deine Idee auf allgemeine \\(p\\) und \\(a\\). Begründe dabei auch:\n   - Warum sind die Reste von \\(a\\cdot1,\\ a\\cdot2,\\ \\ldots,\\ a\\cdot(p-1)\\) wieder genau \\(1\\) bis \\(p-1\\), jeder einmal?\n   - Warum darfst du am Ende kürzen?\n\nSchreib es in deinen Worten auf, Stichpunkte reichen. Wenn du an einer Stelle hängst, sag mir wo."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Satz:** Ist p eine Primzahl und a eine ganze Zahl, die nicht durch p teilbar ist (p ∤ a), dann gilt a^(p−1) ≡ 1 (mod p).\n\n**Beweis:** Ich betrachte a·1, a·2, …, a·(p−1). Ich benutze: Teilt eine Primzahl ein Produkt, dann teilt sie mindestens einen der Faktoren.\n\n1. **Kein Rest ist 0:** Wäre p ein Teiler von a·k (mit 1 ≤ k ≤ p−1), müsste p auch a oder k teilen. a ist nach Voraussetzung nicht durch p teilbar, und k ist positiv und kleiner als p.\n2. **Alle Reste sind verschieden:** Angenommen, a·i ≡ a·j (mod p). Dann gilt p | a·(i−j). Wegen p ∤ a folgt p | (i−j). Der Betrag von i−j ist aber höchstens p−2, also muss i−j = 0 sein, also i = j.\n3. Es sind also p−1 verschiedene Reste, und es gibt nur die p−1 möglichen Werte 1, …, p−1. Deshalb kommt jeder genau einmal vor.\n4. **Multiplizieren:** (a·1)·(a·2)·…·(a·(p−1)) ≡ 1·2·…·(p−1) (mod p), also a^(p−1)·(p−1)! ≡ (p−1)! (mod p).\n5. **Kürzen:** Das heißt p | (p−1)!·(a^(p−1) − 1). p teilt keinen der Faktoren 1, …, p−1, also auch nicht (p−1)!. Deshalb muss p | (a^(p−1) − 1) gelten, also a^(p−1) ≡ 1 (mod p). ∎\n\n**Probe:** p = 7, a = 2: 2⁶ = 64 = 9·7 + 1, passt.\nOhne Primzahl geht es schief: 3³ = 27 ≡ 3 (mod 4), obwohl 3 und 4 teilerfremd sind.",
+   "coach": [
+    "Dein Beweis ist vollständig und sauber. Die Voraussetzungen stimmen, du begründest, warum die Reste eine Umordnung bilden, und auch das Kürzen. Dein Gegenbeispiel mit dem Modul 4 zeigt zudem gut, dass Teilerfremdheit allein hier nicht reicht.\n\nBleibt noch, den Satz beim Rechnen zu deuten. Bestimme **ohne Taschenrechner** die Reste bei Division durch \\(11\\):\n\n1. \\(7^{222}\\)\n2. \\(22^{222}\\)\n\nErkläre jeweils kurz, ob und wie dir der Satz von Fermat hilft."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. 7²²² mod 11**\n\nHier hilft Fermat: 11 ist eine Primzahl und 11 ∤ 7, also gilt 7¹⁰ ≡ 1 (mod 11).\n\nIch zerlege den Exponenten: 222 = 22·10 + 2.\n\n7²²² = (7¹⁰)²² · 7² ≡ 1²² · 49 ≡ 5 (mod 11), denn 49 = 4·11 + 5.\n\n**Der Rest ist 5.**\n\n**2. 22²²² mod 11**\n\nHier hilft Fermat nicht, weil 22 = 2·11 durch 11 teilbar ist. Die Voraussetzung p ∤ a ist also verletzt. Man braucht den Satz aber auch nicht: 22 ≡ 0 (mod 11), also 22²²² ≡ 0²²² = 0.\n\n**Der Rest ist 0.**\n\nWenn man Fermat hier trotzdem blind anwenden würde (22²²² = (22¹⁰)²² · 22², mit 22¹⁰ ≡ 1), wäre das falsch, denn 22¹⁰ ≡ 0.",
+   "coach": [
+    "Alles richtig. Bei \\(7^{222}\\) hast du den Exponenten passend in Zehnerblöcke zerlegt. Bei \\(22^{222}\\) hast du erkannt, dass die Voraussetzung \\(11\\nmid a\\) verletzt ist und der Rest trotzdem sofort folgt.\n\n**Den kleinen Satz von Fermat hast du damit nach meiner Einschätzung gemeistert, und das ist gespeichert.** Du hast ihn korrekt formuliert, allgemein bewiesen und in Beispielen richtig gedeutet.\n\nJetzt sind 3 Lernkarten dieser Einheit fällig. Danach folgt als nächster Schritt die Prüfungsaufgabe „Das Kartenmischen“.\n\nIst es okay, mit den Lernkarten weiterzumachen, oder hast du noch Fragen zu Fermat?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "474fe553-d868-50d9-a19b-761e64f21c0d",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bad52e0d-400b-5f48-b381-d7acb079b2e8"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 3 fälligen Lernkarten sollten jetzt in einem eigenen Fenster bereitstehen. Deck die Antworten dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib „weiter“. Dann geht es mit der Prüfungsaufgabe „Das Kartenmischen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 66,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Kartenmischen\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile **in einer einzigen Abgabe** ab. Vorher prüfe und kommentiere ich nichts und gebe keine Hinweise.\n\n---\n\nAlma mischt einen Stapel aus \\(12\\) Karten nach einer festen Regel. Sie zählt die Positionen von oben, die oberste Karte liegt also auf Position \\(1\\). Zuerst teilt sie den Stapel. Die obere Hälfte hat die Positionen \\(1\\) bis \\(6\\), die untere Hälfte die Positionen \\(7\\) bis \\(12\\). Dann legt sie den Stapel von oben nach unten neu zusammen. Sie nimmt abwechselnd die nächste Karte aus der unteren und aus der oberen Hälfte und beginnt mit der unteren. In jeder Hälfte bleibt die Reihenfolge erhalten. So beginnt und endet der neue Stapel:\n\n| Neue Position | \\(1\\) | \\(2\\) | \\(3\\) | \\(4\\) | … | \\(11\\) | \\(12\\) |\n|---|---|---|---|---|---|---|---|\n| Alte Position | \\(7\\) | \\(1\\) | \\(8\\) | \\(2\\) | … | \\(12\\) | \\(6\\) |\n\n**A.** Eine Karte, die vor dem Mischen auf Position \\(i\\) liegt, kommt auf die Position, die der Rest von \\(2\\cdot i\\) modulo \\(13\\) angibt. Das darfst du benutzen. Eine bestimmte Karte liegt am Anfang auf Position \\(5\\). Berechne, auf welcher Position sie liegt, nachdem Alma \\(1000\\)-mal gemischt hat. Zeige deinen Rechenweg und begründe, warum du die Rechnung so abkürzen darfst.\n\n**B.** Eine Maschine mischt \\(p-1\\) Karten, wobei \\(p\\) eine Primzahl ist. An ihr ist eine ganze Zahl \\(a\\) eingestellt, die kein Vielfaches von \\(p\\) ist. In jedem Durchlauf kommt die Karte von Position \\(i\\) auf die Position, die der Rest von \\(a\\cdot i\\) modulo \\(p\\) angibt. Beweise, dass nach \\(p-1\\) Durchläufen jede Karte wieder auf ihrer Anfangsposition liegt. Begründe jeden Schritt. Dass eine Primzahl, die ein Produkt teilt, mindestens einen der Faktoren teilt, darfst du ohne Beweis benutzen. Den kleinen Satz von Fermat darfst du nicht als bekannt voraussetzen. Formuliere ihn am Ende deines Beweises vollständig als Wenn-dann-Aussage.\n\nBen hält den Beweis für überflüssig. Er sagt: „Vier Karten werden in jedem Durchlauf nach derselben festen Regel neu geordnet. Dabei dürfen Karten auch liegen bleiben. Nie kommen zwei Karten auf denselben Platz. Dann liegt nach vier Durchläufen immer jede Karte wieder auf ihrem Anfangsplatz.“ Prüfe das an der folgenden Regel: Die Karte von Position \\(1\\) kommt auf \\(2\\), die von \\(2\\) auf \\(3\\) und die von \\(3\\) auf \\(1\\). Die Karte auf Position \\(4\\) bleibt liegen. Erkläre dann, welche Eigenschaft der Maschine dein Beweis nutzt, die dieser Regel fehlt.\n\n**C.** Die Maschine aus B mischt nun \\(12\\) Karten modulo \\(13\\). Eingestellt ist eine unbekannte ganze Zahl \\(a\\) von \\(1\\) bis \\(12\\). Die Karte, die am Anfang auf Position \\(1\\) lag, liegt nach \\(35\\) Durchläufen auf Position \\(6\\). Bestimme \\(a\\) und begründe, dass nur dieser Wert möglich ist. Gib außerdem an, wo nach denselben \\(35\\) Durchläufen die Karte liegt, die am Anfang auf Position \\(3\\) lag.\n\n**D.** Alma mischt jetzt \\(14\\) Karten nach ihrer Regel, mit sieben Karten in jeder Hälfte. Die neue Position ist nun der Rest von \\(2\\cdot i\\) modulo \\(15\\). Mira behauptet: „Es ist \\(15-1=14\\). Nach dem kleinen Satz von Fermat liegt also nach \\(14\\)-maligem Mischen jede Karte wieder auf ihrer Anfangsposition. Ich habe das sogar geprüft. Ich habe eine Maschine die \\(14\\) Karten mischen lassen, die modulo \\(15\\) mit \\(4\\) multipliziert. Nach \\(14\\) Durchläufen lag jede Karte wieder richtig.“ Rechne nach, dass Miras Beobachtung an der Maschine stimmt. Entscheide mit einer Rechnung, ob ihre Behauptung für Almas Mischen stimmt. Nenne den Schritt im Beweis des kleinen Satzes von Fermat, der für Almas Mischen modulo \\(15\\) scheitert, und begründe, warum er scheitert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bad52e0d-400b-5f48-b381-d7acb079b2e8"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d32f599e-3b38-5557-8ad3-565bcd99f4c6"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Position nach 1000-mal Mischen**\n\nNach einem Durchlauf liegt die Karte auf dem Rest von 2·5, nach zwei Durchläufen auf dem Rest von 2·(2·5), also nach n Durchläufen auf dem Rest von 2ⁿ·5 (mod 13). Zwischendurch den Rest zu bilden ändert die Kongruenz nicht.\n\n13 ist prim und 13 ∤ 2, also gilt nach Fermat 2¹² ≡ 1 (mod 13). Mit 1000 = 83·12 + 4 folgt:\n2¹⁰⁰⁰·5 = (2¹²)⁸³·2⁴·5 ≡ 1·16·5 ≡ 3·5 = 15 ≡ 2 (mod 13).\n\n**Die Karte liegt auf Position 2.**\n\n**B. Beweis**\n\nSei i eine Position mit 1 ≤ i ≤ p−1.\n\n1. **k Durchläufe:** Nach einem Durchlauf ist die Position ≡ a·i. Jeder weitere Durchlauf multipliziert wieder mit a, und Reste darf man in Produkten ersetzen. Nach k Durchläufen ist die Position also ≡ aᵏ·i (mod p). Zu zeigen ist daher a^(p−1) ≡ 1.\n2. **Kein Rest ist 0:** Wir betrachten a·1, …, a·(p−1). Würde p ein a·k teilen, müsste p den Faktor a oder k teilen. a ist kein Vielfaches von p, und 1 ≤ k < p. Beides geht nicht.\n3. **Alle Reste sind verschieden:** Aus a·k ≡ a·m folgt p | a·(k−m), wegen p ∤ a also p | (k−m). Da |k−m| ≤ p−2 ist, folgt k = m.\n4. **Umordnung:** Es sind p−1 verschiedene Reste aus den p−1 Werten 1, …, p−1, also kommt jeder genau einmal vor.\n5. **Produkt:** a^(p−1)·(p−1)! ≡ (p−1)! (mod p).\n6. **Kürzen:** p | (p−1)!·(a^(p−1)−1). p teilt keinen der Faktoren 1, …, p−1, also auch nicht (p−1)!. Damit gilt p | (a^(p−1)−1), d. h. a^(p−1) ≡ 1.\n7. **Folgerung:** Nach p−1 Durchläufen ist die Position ≡ a^(p−1)·i ≡ i. Position und i liegen beide zwischen 1 und p−1, also sind sie gleich. ∎\n\n**Satz:** Wenn p eine Primzahl ist und a eine ganze Zahl, die kein Vielfaches von p ist, dann gilt a^(p−1) ≡ 1 (mod p).\n\n**Bens Regel:** Die Karten 1, 2, 3 laufen in einem Dreierkreis, sind also nach 3 Durchläufen zurück. Nach 4 Durchläufen ist es wie nach einem: Die Karte von 1 liegt auf 2, die von 2 auf 3, die von 3 auf 1, nur die 4 liegt richtig. **Ben irrt.**\n\nDer Maschine liegt eine **Multiplikation mit demselben Faktor a** für alle Karten modulo einer Primzahl zugrunde. Deshalb sind k Durchläufe einfach die Multiplikation mit aᵏ, und a^(p−1) ≡ 1 gilt. Bens Regel ist keine solche Multiplikation modulo 5: Aus 1 → 2 müsste a = 2 folgen, dann käme 2 aber auf 4 und nicht auf 3.\n\n**C. a bestimmen**\n\nFür die Karte von Position 1 gilt a³⁵ ≡ 6 (mod 13). Wegen 13 ∤ a ist a¹² ≡ 1, also a³⁶ = (a¹²)³ ≡ 1.\nMultipliziere a³⁵ ≡ 6 mit a: 1 ≡ 6a (mod 13).\n6·11 = 66 = 5·13 + 1, also ist a = 11 eine Lösung.\n\n**Eindeutig:** Aus 6a ≡ 1 folgt durch Multiplikation mit 11: 66a ≡ 11, also a ≡ 11. Von 1 bis 12 passt nur **a = 11**.\n**Probe:** 11³⁵ ≡ (−2)³⁵ = −2³⁵ = −(2¹²)²·2¹¹ ≡ −2048 ≡ −7 ≡ 6 (2048 = 157·13 + 7). Passt.\n\n**Karte von Position 3:** 11³⁵·3 ≡ 6·3 = 18 ≡ 5. Sie liegt auf **Position 5**.\n\n**D. 14 Karten, modulo 15**\n\n**Miras Maschine:** 4² = 16 ≡ 1, also 4¹⁴ = (4²)⁷ ≡ 1 (mod 15). Jede Karte i kommt auf 4¹⁴·i ≡ i. Ihre Beobachtung stimmt.\n\n**Almas Mischen:** 2⁴ = 16 ≡ 1, also 2¹⁴ = (2⁴)³·2² ≡ 4 (mod 15). Die Karte von Position 1 liegt nach 14-mal Mischen auf Position 4. **Miras Behauptung ist falsch.** Der Satz gilt nur für Primzahlen, und 15 = 3·5 ist keine.\n\n**Der scheiternde Schritt ist das Kürzen von 14!.** Die Umordnung klappt hier noch: 2 und 15 sind teilerfremd, aus 15 | 2·(k−m) folgt also 15 | (k−m). Man erhält 2¹⁴·14! ≡ 14! (mod 15). Aber 14! enthält die Faktoren 3 und 5, also ist 14! ≡ 0 (mod 15). Die Gleichung heißt nur 0 ≡ 0 und sagt nichts über 2¹⁴. Aus 15 | 14!·(2¹⁴−1) folgt nicht 15 | (2¹⁴−1), weil 15 schon 14! teilt.\n\nDass es bei der 4 trotzdem klappt, liegt an 4² ≡ 1 und nicht am Satz von Fermat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung hast du „Das Kartenmischen“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Mischen als wiederholtes Verdoppeln modulo 13, \\(1000=83\\cdot12+4\\), Position 2, Abkürzung mit beiden Voraussetzungen von Fermat begründet |\n| **B** | 3 / 3 | Vollständiger Beweis bis zur Rückkehr jeder Karte, Gegenbeispiel zu Ben, fehlende Eigenschaft seiner Regel benannt, Satz als Wenn-dann-Aussage |\n| **C** | 3 / 3 | \\(a=11\\) über \\(6a\\equiv1\\) bestimmt, Eindeutigkeit begründet, Position 5 |\n| **D** | 3 / 3 | Miras Beobachtung nachgerechnet, ihre Behauptung mit \\(2^{14}\\equiv4\\) widerlegt, das Kürzen von \\(14!\\) als scheiternden Schritt erklärt |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Zwei Punkte daraus lohnen sich noch:\n\n- **Zu Ben:** Auch bei seiner Regel landen nie zwei Karten auf demselben Platz. Diese Eigenschaft allein genügt also nicht, entscheidend ist, dass alle Positionen mit derselben Zahl multipliziert werden.\n- **Zu Mira:** Ein Durchlauf ihrer Maschine (\\(\\cdot4\\)) entspricht zweimal Mischen. Ihre 14 Durchläufe zeigen also nur, dass nach **28**-maligem Mischen alle Karten wieder richtig liegen.\n\nAls Nächstes käme „Primzahltests erläutern (LK)“. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+      "expectedStateVersion": 70,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bad52e0d-400b-5f48-b381-d7acb079b2e8",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d32f599e-3b38-5557-8ad3-565bcd99f4c6"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 20.2
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Primzahltests erläutern (LK)\n\n**Die Frage:** Ist eine Zahl mit 100 Stellen eine Primzahl? Alle möglichen Teiler durchzuprobieren, dauert selbst für Computer viel zu lange. Primzahltests wie der Miller-Rabin-Test suchen deshalb keinen Teiler. Sie prüfen, ob sich die Zahl **wie eine Primzahl verhält**.\n\nEine solche Verhaltensweise kennst du schon: den kleinen Satz von Fermat.\n\n**Deine erste Idee:** Für die Zahl \\(n=15\\) wählst du die Basis \\(a=2\\). Was bekommst du für \\(2^{14}\\) modulo \\(15\\), und was kannst du daraus über \\(15\\) schließen? Und wenn bei einer anderen Zahl \\(a^{n-1}\\equiv1\\) herauskommt, weißt du dann, dass sie prim ist?\n\nWenn du lieber zuerst den Miller-Rabin-Test an einem Beispiel erklärt bekommen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}
