@@ -1,0 +1,790 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "cf0d2b01-6486-5564-9e12-2a70efc65020",
+ "label": "stress-and-recovery",
+ "title": "Stress und Erholung",
+ "taskId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+ "contentSha256": "sha256:618cc2bba889fd4bad4ffd33dcd3918b2f1ab41d124af533e0b41d05a016146c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cbbdbb35918145a61389f72c9a688b7393791abbcb872fd81f3217637c5fb00c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-15b3fc9b",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "when-spring-comes-earlier",
+   "different-judgements-on-the-same-intervention",
+   "stress-and-recovery",
+   "hiv-and-preventing-transmission",
+   "when-one-species-becomes-two",
+   "life-in-the-history-of-the-earth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 68,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-15b3fc9b/autopilot/walk-autopilot-transcript-68.json",
+   "finalSha256": "sha256:d397a663bf5e7e1c095512da1947d03f31daa61e5d4ea20096ff8b8e097e4098",
+   "sha256": "sha256:1b34642265e0a77f108bba335f00ff9d951fdc516a07d1e803890974b1f368fa",
+   "bytes": 246212,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+   "chosenBy": "backend",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+     "completed": true,
+     "turn": 29,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+     "completed": true,
+     "turn": 33,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 30,
+   "conversation": 5,
+   "stoppedAtGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 31,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1ef22b03824feb178cf37b65c4056c6aca4ddd90bbd02a7f7d856b77fa85bd24",
+    "rubricRevision": "sha256:7a7ff3ab3605530d97b8545ce091ee2d6f30a77aad3d7526b0bfcdd51934c99c",
+    "fingerprint": "sha256:628c668fd346fbd03a8384f9df16036174164e0b5986885b7d42cb5be6a3bbc6",
+    "passedAt": "2026-12-26T14:28:08.057920Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 34,
+   "taskCoverage": 1,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1ef22b03824feb178cf37b65c4056c6aca4ddd90bbd02a7f7d856b77fa85bd24",
+    "rubricRevision": "sha256:7a7ff3ab3605530d97b8545ce091ee2d6f30a77aad3d7526b0bfcdd51934c99c",
+    "fingerprint": "sha256:628c668fd346fbd03a8384f9df16036174164e0b5986885b7d42cb5be6a3bbc6",
+    "passedAt": "2026-12-26T14:28:08.057920Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+   "toTitle": "Sexuell übertragbare Erkrankungen vermeiden",
+   "to": {
+    "block": "hiv-and-preventing-transmission",
+    "unitId": "22a25789-7b13-5dad-aae2-b06dad75add5"
+   },
+   "turn": 35,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 33,
+   "goalId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:25:51.754Z",
+   "endedAt": "2026-12-26T14:26:47.585Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:26:48.318Z",
+   "endedAt": "2026-12-26T14:28:13.922Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ecb36424-419a-5aed-8b1e-ae579992b3b5": "Die Stressreaktion des Körpers erklären",
+  "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3": "Dauerbelastung und Erholung beurteilen",
+  "9f30d1c8-c99c-581c-abe6-dc79ce129db8": "Hinter dem Vorhang",
+  "63856e48-8ed9-5942-8a1d-1d53ad29416d": "Sexuell übertragbare Erkrankungen vermeiden",
+  "c998f878-2da8-5584-a0d1-50c41d695f13": "Platz im Gemeinschaftsgarten"
+ },
+ "cost": {
+  "coachUsd": 0.4941,
+  "learnerUsd": 0.1486,
+  "totalUsd": 0.6427
+ },
+ "startedAt": "2026-12-26T14:25:51.754Z",
+ "finishedAt": "2026-12-26T14:28:13.922Z",
+ "transcript": [
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Warteliste**\n\n**Beiträge trennen**\n- **Mira**\n  - Prüfbare Behauptung: „Am Hang sind die meisten Blüten zu erwarten.\"\n  - Forderung: „Lasst alle Hecken stehen, auch wenn Familien warten müssen.\"\n  - Vorrang hat wohl der Schutz der Hummeln und ihrer Nahrung. Den Nachteil nimmt sie in Kauf: Die Familien warten weiter.\n- **Jona**\n  - Prüfbare Behauptung: „Seit dem Frühjahr warten schon 24 Familien.\" Das lässt sich an der Warteliste prüfen, nicht an der Tabelle.\n  - Forderung: „Gebt jeder Familie jetzt die Zusage, selbst wenn Blüten wegfallen.\"\n  - Vorrang hat wohl Fairness gegenüber den Wartenden. Den Nachteil nimmt er in Kauf: Es fallen Blüten weg.\n- **Prüfung an der Tabelle:** Miras Behauptung stimmt. Der Hang hat 420 Blüten, das Tor 180 und der Weg 150.\n\n**Rechnung mit Jonas Angabe (24 Familien)**\n- Blüten insgesamt: 180 + 420 + 150 = 750.\n- Die Regel schließt aus, die Hecke am Tor zu entfernen.\n- Beete: Hang 11 + Weg 13 = 24. Nur wenn beide Hecken weichen, bekommen alle 24 Familien ein Beet.\n\n**Meine Kriterien** (alle prüfbar)\n1. Anteil der Familien mit Beet (Beete : 24).\n2. Anteil der erhaltenen Blüten (Blüten : 750).\n3. Regel eingehalten (Tor bleibt). Das ist ein Muss, kein Punktekriterium.\n\n**Drei erlaubte Pläne**\n- **Plan 1, alles beim Alten:** 0 Beete, 24 Familien warten, 750 Blüten (100 %).\n- **Plan 2, Mittelweg:** Nur die Weg-Hecke weicht. Das ergibt 13 Beete (54 %), 11 Familien warten, 750 − 150 = 600 Blüten (80 %).\n  - Zum Vergleich: Würde nur der Hang weichen, gäbe es 11 Beete und 330 Blüten (44 %). Das ist schlechter.\n- **Plan 3, möglichst viele Beete:** Hang und Weg weichen. Das ergibt 24 Beete (100 %), niemand wartet, 180 Blüten (24 %).\n\n**Punkte (0 bis 3)**\n- Familien: 100 % = 3, 50–99 % = 2, 1–49 % = 1, 0 = 0.\n- Blüten: ab 90 % = 3, 60–89 % = 2, 30–59 % = 1, unter 30 % = 0.\n\n| Plan | Familien | Blüten |\n| --- | --- | --- |\n| 1 | 0 | 3 |\n| 2 | 2 | 2 |\n| 3 | 3 | 0 |\n\n**Gewichte**\n- Blüten: 3. Die Hecke wächst nur langsam nach, und die Hummeln brauchen die Nahrung im ganzen Sommer.\n- Familien: 2. Das Warten ist ärgerlich, aber für die Familien kein bleibender Schaden. Die Beete können später noch kommen.\n\n**Rechnung**\n- Plan 1: 0 · 2 + 3 · 3 = 9\n- Plan 2: 2 · 2 + 2 · 3 = 4 + 6 = 10\n- Plan 3: 3 · 2 + 0 · 3 = 6\n\nIch wähle **Plan 2 (Mittelweg)** mit 10 Punkten. Es gibt keinen Gleichstand.\n\nKontrolle mit anderen Gewichten:\n- Bei 1 und 1 ergibt sich 3, 4 und 3. Plan 2 gewinnt.\n- Bei Familien 3 und Blüten 2 ergibt sich 6, 10 und 9. Plan 2 gewinnt.\n\nDie Wahl ist also robust.\n\n**Einwand für Plan 3:** „24 Familien warten schon seit dem Frühjahr. Plan 2 lässt 11 weiter warten. Das ist unfair.\"\n\nMeine Antwort: Der Einwand ist zum Teil berechtigt. Aber der Hang ist teuer. Er liefert nur 11 Beete und kostet 420 Blüten, also etwa 38 Blüten pro Beet. Beim Weg sind es 150 : 13, also etwa 11,5 Blüten pro Beet. Die letzten 11 Beete kosten deutlich mehr Natur als die ersten 13. Für die übrigen 11 Familien würde ich die Zusage für den nächsten Winter vorsehen. Ich würde meine Wahl überdenken, wenn sich zeigt, dass die Hummeln anderswo genug Nahrung finden.\n\n**B · Die Abstimmung im Nachbargarten**\n\n- **Was stimmt:** Rechnerisch zählt jeder Punkt gleich, denn es wird einfach addiert.\n- **Was nicht stimmt:** Daraus folgt nicht, dass Wassersparen und Ernte gleich viel zählen. Wasser kann bis zu 45 Punkte beitragen, Ernte nur bis zu 15. Das Wasser hat damit dreifaches Gewicht, ohne dass jemand das entschieden hat.\n- **Beispiel:**\n  - Plan A hat Wasser 36 und Ernte 3, zusammen 39.\n  - Plan B hat Wasser 18 und Ernte 15, zusammen 33.\n  - Normiert, also durch das Skalenmaximum geteilt, ergibt sich A: 36/45 + 3/15 = 0,8 + 0,2 = 1,0 und B: 18/45 + 15/15 = 0,4 + 1,0 = 1,4. Die Reihenfolge dreht sich.\n- **Korrektur:** Beide Skalen auf dieselbe Spanne bringen, entweder als Anteil vom Maximum (0 bis 1) oder indem man die Ernte mit 3 multipliziert. Erst dann zählen beide Anliegen bei gleichem Gewicht gleich viel.\n- „Wer die Zahlen kennt, muss für den Sieger stimmen\" ist eine Forderung, keine Behauptung. Sie hängt davon ab, ob man die Skalen fair findet.\n\n**C · Zurück zu meiner Wahl**\n\n- **Übersehen:** die Nistplätze. Hecken sind auch Nester für Hummeln, nicht nur Nahrung.\n- **Fehlende Angabe:** Wie viele Hummelnester gibt es in welcher Hecke?\n- **Möglicher Fall (erfunden):** Tor 2 Nester, Hang 1, Weg 4, zusammen 7.\n  - Plan 1: 7 Nester (100 %), Punkte 3.\n  - Plan 2 (Weg weg): 3 Nester (43 %), Punkte 1.\n  - Plan 3: 2 Nester (29 %), Punkte 0.\n- **Nur bei Gleichstand:** Meine Gesamtpunkte hatten keinen Gleichstand (10, 9 und 6). Das neue Kriterium entscheidet also nicht, und **Plan 2 bleibt vorn**.\n- **Mit Vorrang:** Das Nest-Kriterium zählt zuerst, und Plan 1 hat mit 3 die meisten Punkte. Dann liegt **Plan 1 (alles beim Alten)** vorn, obwohl alle 24 Familien weiter warten.\n- **Zum Vergleich:** Auch mit Punkten und Gewicht 2 kippt es. Plan 1 hat dann 9 + 3 · 2 = 15, Plan 2 hat 10 + 1 · 2 = 12.\n- **Fazit:** Meine Wahl hängt daran, ob die Nistplätze nur als Tiebreaker oder als Vorrang zählen. Das müsste ich offen begründen, nachdem die Nest-Zahlen bekannt sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** „Platz im Gemeinschaftsgarten“ ist aus meiner Sicht erreicht und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A1** Werte aus Forderungen erschließen | 4/4 | Behauptung und Forderung sauber getrennt, Werte mit dem hingenommenen Nachteil begründet, Miras Aussage an der Tabelle geprüft |\n| **A2** Pläne vergleichen | 4/4 | Drei erlaubte Pläne mit richtigen Zahlen, die Torhecke als Muss statt als Pluspunkt behandelt |\n| **A3** Wahl verteidigen | 4/4 | Gewichte begründet, Einwand mit dem Verlust pro Beet beantwortet (etwa 38 Blüten am Hang, 11,5 am Weg) |\n| **B** Skalen prüfen | 4/4 | Den verdeckten dreifachen Einfluss des Wassers erkannt und eine passende Korrektur vorgeschlagen |\n| **C** Eigene Wahl prüfen | 4/4 | Nistplätze ergänzt, fehlende Angabe genannt, Gleichstand und Vorrang richtig unterschieden |\n\n**Drei Hinweise ohne Punktabzug:**\n- **„Robust“ ist zu stark.** Mit Familien 3 und Blüten 1 gewinnt Plan 3 (9 gegen 8 und 3). Mit Familien 1 und Blüten 3 gewinnt Plan 1 (9 gegen 8 und 3).\n- **Die vertagten Zusagen haben einen Haken.** Nach Plan 2 bliebe für neue Beete nur noch die Hang-Hecke, weil die Torhecke gesperrt ist. Die übrigen 11 Familien bekämen ihre Beete also nur mit dem Eingriff, den du gerade ablehnst, sofern sich keine andere Fläche findet.\n- **Zu B:** Auch bei fair angeglichenen Skalen muss niemand für den Sieger stimmen. Wer die Anliegen anders gewichtet, kann anders entscheiden.\n\n**Zum Vergleich die Musterlösung:** Sie wählt ebenfalls nur den Weg, aber ohne Punkte. Mehr als die Hälfte der Blüten soll bleiben, danach zählen möglichst viele Beete. In C prüft sie, ob es während der ganzen Blütezeit Futter gibt. Deine Nistplätze sind ein gleichwertiger Weg.\n\nIst es für dich in Ordnung, zum nächsten Thema weiterzugehen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+      "expectedStateVersion": 25,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25,
+    "learner": 41.9
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Stressreaktion des Körpers erklären\n\nStell dir vor, neben Lina platzt ein Luftballon und sie erschrickt. Der Knall ist längst vorbei, aber ihr Herz klopft immer noch schnell.\n\n**Was glaubst du, woran das liegt?** Wie erfährt das Herz von dem Schreck, und warum beruhigt es sich nicht sofort wieder?\n\nEine erste Vermutung reicht. Du kennst schon das Nervensystem und die hormonelle Regulation, daran kannst du anknüpfen. Wenn du lieber erst eine Erklärung hören möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "63856e48-8ed9-5942-8a1d-1d53ad29416d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Lina hat sich erschrocken, und das Gehirn hat über Nerven dem Herz schnell ein Signal geschickt. Danach wurden wahrscheinlich Hormone wie Adrenalin ins Blut ausgeschüttet, die wirken länger, deshalb beruhigt sich das Herz nicht sofort wieder.",
+   "coach": [
+    "Das ist ein guter Grundgedanke: **Nerven sind schnell, Hormone wirken länger nach.** Jetzt fehlen noch ein paar Zwischenschritte.\n\n1. **Sofort:** Das Gehirn deutet den Knall als Gefahr. Ein Teil des vegetativen Nervensystems, der **Sympathikus**, wird aktiv. Er treibt das Herz direkt an. Auch die Atmung wird schneller, weil das Gehirn die Atemmuskeln über Nerven häufiger anregt.\n2. **Ebenfalls über den Sympathikus:** Er regt das **Nebennierenmark** an, das Adrenalin ins Blut abgibt.\n3. **Nach einigen Sekunden:** Adrenalin erreicht das Herz und lässt es weiter schnell schlagen. Außerdem weitet es die Atemwege und regt die Leber an, aus ihrem Speicherstoff Glykogen Traubenzucker freizusetzen.\n4. **Erholung:** Die Gefahr ist vorbei, der Sympathikus wird ruhiger. Sein Gegenspieler, der **Parasympathikus**, bremst das Herz wieder stärker, und die Adrenalinwirkung lässt nach.\n\n**Jetzt du, mit einem neuen Fall:** Herr Kaya hat ein Spenderherz. Nimm an, dass keine Nerven mehr zu diesem Herz führen, alles andere in seinem Körper arbeitet normal. Plötzlich rennt ein großer Hund bellend auf ihn zu.\n\n- Wie verändert sich sein Herzschlag zeitlich im Vergleich zu Lina, am Anfang und bei der Erholung? Begründe.\n- Sein Atem wird schneller und sein Blutzucker steigt. **Wozu** ist beides in dieser Situation gut?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beim Spenderherz fehlt der schnelle Nervenweg. Ich rechne also so:\n\n**Herzschlag:**\n- **Am Anfang:** Bei Lina steigt der Herzschlag sofort, weil der Sympathikus das Herz direkt über Nerven antreibt. Bei Herrn Kaya geht das nicht, denn zu seinem Herz führen keine Nerven. Sein Herzschlag steigt deshalb erst nach einigen Sekunden, wenn das Adrenalin aus dem Nebennierenmark über das Blut beim Herz ankommt. Das Nebennierenmark bekommt seine Nervensignale ja noch, denn es hängt nicht am Herz.\n- **Bei der Erholung:** Auch der Parasympathikus kann das Herz nicht mehr über Nerven bremsen. Sein Herzschlag sinkt also wohl langsamer als bei Lina, weil er nur wartet, bis das Adrenalin im Blut abgebaut wird.\n\n**Atmung und Blutzucker:**\n- **Schnellere Atmung:** Die Muskeln brauchen bei Flucht oder Kampf mehr Sauerstoff. Durch schnelleres Atmen kommt mehr Sauerstoff ins Blut und mehr Kohlenstoffdioxid wird abgegeben.\n- **Höherer Blutzucker:** Traubenzucker ist der Brennstoff für die Zellatmung. Die Muskeln gewinnen daraus Energie, um wegzurennen oder sich zu wehren. Das Gehirn braucht ihn auch, um klar zu reagieren.\n\nBeides zusammen versorgt die Muskeln mit Sauerstoff und Traubenzucker, damit sie schnell viel Energie freisetzen können.\n\nHabe ich das richtig gedacht, dass sein Herz trotzdem schneller schlägt, nur später?",
+   "coach": [
+    "**Ja, genau richtig:** Sein Herz schlägt trotzdem schneller, nur verzögert, weil Adrenalin über das Blut auch ohne Nerven ankommt. Stark hergeleitet, auch die langsamere Erholung. Bei Atmung und Blutzucker hast du den Zweck klar erklärt: Die Muskeln bekommen, was sie zur Energiegewinnung brauchen.\n\nEine Ergänzung: Weil auch die Bremse des Parasympathikus fehlt, schlägt ein Spenderherz meist schon in Ruhe etwas schneller.\n\n**Ein Punkt fehlt noch, nämlich wie der Blutzucker zustande kommt.** Stell dir in einem vereinfachten Modell vor, dass die Blutmenge gleich bleibt und in Herrn Kayas Blut zu Beginn 30 „Traubenzucker-Marken“ sind:\n\n| Phase | kommen ins Blut | werden aus dem Blut aufgenommen |\n|---|---|---|\n| kurz nach dem Schreck, er steht wie erstarrt | 10 | 4 |\n| danach, er rennt | 10 | 10 |\n\n1. Wie viele Marken sind nach jeder Phase im Blut?\n2. Woher kommen die zusätzlichen Marken, und wie führt der Weg vom Anblick des Hundes bis dorthin?\n3. Jemand sagt: „Beim Rennen steigt der Blutzucker nicht weiter, also wirkt das Adrenalin nicht mehr.“ Stimmt das? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Marken im Blut:**\n- Start: 30 Marken.\n- Phase 1 (erstarrt): 10 kommen dazu, 4 werden aufgenommen. Das sind netto +6. Also 30 + 6 = **36 Marken**.\n- Phase 2 (rennt): 10 kommen dazu, 10 werden aufgenommen. Das sind netto 0. Also bleiben es **36 Marken**.\n\nKontrolle: 30 + 10 − 4 = 36, und 36 + 10 − 10 = 36. Passt.\n\n**2. Woher die Marken kommen und der Weg:**\nDie zusätzlichen Marken kommen aus der Leber. Sie baut ihren Speicherstoff Glykogen ab und gibt Traubenzucker ins Blut ab.\nDer Weg: Herr Kaya sieht den Hund, und das Gehirn deutet ihn als Gefahr. Der Sympathikus wird aktiv und regt das Nebennierenmark an. Das Nebennierenmark gibt Adrenalin ins Blut ab. Das Adrenalin wird mit dem Blut zur Leber transportiert und regt sie an, Glykogen in Traubenzucker umzuwandeln und ins Blut abzugeben. Dieser Weg geht ohne Nerven zum Herz, deshalb klappt er auch bei Herrn Kaya.\n\n**3. Aussage „Beim Rennen steigt der Blutzucker nicht weiter, also wirkt das Adrenalin nicht mehr\":**\nDas stimmt nicht. In Phase 2 kommen weiterhin 10 Marken pro Zeitschritt ins Blut, die Leber gibt also immer noch genauso viel Traubenzucker ab wie vorher. Das Adrenalin wirkt also weiter. Nur werden jetzt auch 10 Marken aufgenommen, weil die Muskeln beim Rennen viel Traubenzucker für die Zellatmung verbrauchen. Abgabe und Aufnahme sind gleich groß, deshalb bleibt der Wert konstant bei 36. Ein gleichbleibender Blutzucker heißt also nicht, dass nichts passiert, sondern dass Zufuhr und Verbrauch im Gleichgewicht sind. Ohne das Adrenalin würde weniger Zucker nachkommen, und der Blutzucker würde beim Rennen sinken.",
+   "coach": [
+    "**Das hast du gemeistert, und das Lernziel ist gespeichert.** 🎉\n\n- **Nerven und Hormone:** Am Spenderherz hast du selbst hergeleitet, warum der Herzschlag ohne Nerven erst verzögert steigt und wohl auch langsamer wieder sinkt.\n- **Wozu das Ganze:** Schnellere Atmung und mehr Blutzucker versorgen die Muskeln mit Sauerstoff und Traubenzucker für die Energiegewinnung.\n- **Blutzucker:** Du hast richtig gerechnet (36 und 36) und den Weg bis zur Leber vollständig beschrieben.\n- **Besonders gut:** Ein gleichbleibender Wert heißt nicht, dass nichts passiert. Zufuhr und Verbrauch können gleich groß sein.\n\nAls Nächstes käme **„Dauerbelastung und Erholung beurteilen“**: Was passiert, wenn der Stress nicht wieder nachlässt, und was hilft dann?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Stressreaktion?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die Stressreaktion ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**. Bis dann und einen schönen Tag! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dauerbelastung und Erholung beurteilen\n\nStell dir ein Volleyballspiel vor. Vor dem ersten Aufschlag ist es still in der Halle, und Nuri spürt sein Herz klopfen. Im Spiel ist er hellwach. Danach lacht er mit den anderen, und sein Herzschlag wird wieder ruhiger.\n\nAnders sieht es aus, wenn Nuri **seit Wochen** fürchtet, seinen Platz in der Mannschaft zu verlieren. Abends liegt er auf dem Sofa und geht im Kopf jeden missglückten Aufschlag durch.\n\n**Was meinst du: Warum ist die zweite Situation problematischer als die Aufregung beim Spiel, obwohl Nuri dabei ruhig auf dem Sofa liegt?**\n\nAntworte einfach mit deiner ersten Idee. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "63856e48-8ed9-5942-8a1d-1d53ad29416d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die zweite Situation ist schlimmer, weil der Stress bei Nuri nie aufhört. Beim Spiel ist die Aufregung nach dem Spiel vorbei und der Körper kann sich erholen, aber auf dem Sofa bleibt sein Körper wegen der Sorgen die ganze Zeit angespannt.",
+   "coach": [
+    "Ja, genau. Der Unterschied liegt in der **Erholung**. Beim Spiel löst sich die Anspannung danach wieder, und kurzzeitig hilft sie Nuri sogar, wach und schnell zu sein. Die Sorge um den Mannschaftsplatz kommt dagegen immer wieder, deshalb kommt sein Körper kaum zur Ruhe. Du hast auch gut erkannt, dass still auf dem Sofa zu liegen noch keine Erholung ist. Den Auslöser, hier die Sorge, nennt man **Stressor**.\n\nJetzt geht es um die Folgen und darum, was helfen kann. Probier es an einem neuen Fall:\n\n**Wer öffnet den Kunstraum?**\n\nIn einer erfundenen Schule öffnet Ada in der Mittagspause den Kunstraum für eine Gruppe. Die Tür fällt von selbst ins Schloss. Von außen lässt sie sich nur mit dem Schlüssel öffnen. Seit Wochen kommen alle zu unterschiedlichen Zeiten. Ada ist allein für den Schlüssel zuständig. Sie fürchtet, jemanden vor verschlossener Tür stehen zu lassen. Beim Essen schaut sie ständig auf die Uhr. Freitags übernimmt jemand anderes den Schlüssel. Dann isst Ada in Ruhe und freut sich auf das Zeichnen.\n\n1. Vergleiche die übrigen Tage mit dem Freitag. Was setzt Ada unter Druck? Woran erkennst du Erholung?\n2. Ada hat in letzter Zeit öfter Kopfschmerzen. Wie könnten sie mit der Situation zusammenhängen? Was bleibt offen?\n3. Schlage eine Änderung für die Gruppe und eine Möglichkeit zur Erholung für Ada vor. Begründe jeweils, warum das zu diesem Fall passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich mit dem Freitag**\nUnter Druck setzt Ada, dass sie allein für den Schlüssel zuständig ist, dass alle zu unterschiedlichen Zeiten kommen und dass sie Angst hat, jemanden vor der verschlossenen Tür stehen zu lassen. Das geht seit Wochen so, es ist also ein Dauerstressor. Beim Essen schaut sie ständig auf die Uhr, ihr Kopf ist also schon in der Pause bei der Aufgabe.\nAm Freitag fällt dieser Druck weg, weil jemand anderes den Schlüssel hat. Erholung erkenne ich daran, dass sie in Ruhe isst und sich aufs Zeichnen freut. Sie kann also abschalten und denkt nicht mehr an die Sorge.\n\n**2. Kopfschmerzen**\nSie könnten mit dem Dauerstress zusammenhängen. Wenn Ada ständig angespannt ist und sich nicht erholt, kann sich der Körper verspannen, zum Beispiel Nacken und Schultern, und das kann Kopfschmerzen machen. Auch schlechter Schlaf wegen der Sorgen wäre möglich.\nOffen bleibt, ob es wirklich der Stress ist. Kopfschmerzen können auch von zu wenig Trinken, zu wenig Schlaf, Bildschirmzeit oder einer Krankheit kommen. Man weiß auch nicht, wann genau die Kopfschmerzen auftreten, zum Beispiel ob sie am Freitag oder am Wochenende weniger sind. Das müsste Ada beobachten, und bei häufigen Schmerzen sollte ein Arzt draufschauen.\n\n**3. Vorschläge**\nÄnderung für die Gruppe: Feste Zeiten, zu denen der Kunstraum geöffnet wird, zum Beispiel um 12:30 Uhr und um 12:45 Uhr, und wer später kommt, wartet bis zum nächsten Termin. Das passt, weil das Problem die unterschiedlichen Zeiten sind. Dann muss Ada nicht ständig auf die Uhr schauen und hat weniger Angst, jemanden zu verpassen. Alternativ könnte man den Schlüssel auf mehrere Personen verteilen, so wie am Freitag.\nErholung für Ada: Sie sollte mindestens ihre Essenszeit ungestört haben, zum Beispiel abwechselnd mit anderen den Schlüsseldienst machen, und danach etwas tun, das ihr Spaß macht, etwa Zeichnen. Das passt, weil man am Freitag sieht, dass sie sich erholt, sobald die Verantwortung weg ist und sie sich auf etwas Schönes freuen kann.",
+   "coach": [
+    "Das war eine starke Lösung. Nach meiner Einschätzung hast du das Lernziel **„Dauerbelastung und Erholung beurteilen“** erreicht, und es ist gespeichert.\n\n- **Vergleich:** Du hast den Dauerstressor benannt und die Erholung am Freitag an konkreten Zeichen festgemacht.\n- **Kopfschmerzen:** Du hast einen möglichen Zusammenhang erklärt und trotzdem offengelassen, ob wirklich der Stress die Ursache ist. Auch die Idee, auf freie Tage zu achten, ist gut.\n- **Vorschläge:** Beide passen zum Fall. Feste Zeiten verringern die Ungewissheit, und das Abwechseln verschafft Ada eine ungestörte Pause.\n\nAls Nächstes käme die Prüfung **„Hinter dem Vorhang“** zum Thema Stress. Sie funktioniert wie eine Klassenarbeit: Du bekommst alle Aufgaben auf einmal, bearbeitest sie ohne Hilfen und gibst einmal ab.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zum bisherigen Thema stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c9bb52f-ae34-5ff8-afe5-a3627d44f9d3",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hinter dem Vorhang\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab.\n\n---\n\n**A. Die fallende Mauer.** Bei einer Theaterprobe sieht Kim eine Mauer auf sich zukippen und erschrickt. Gleich darauf erkennt Kim die leichten Schaumstoffsteine. Sie hängen sicher an Seilen. Der Fall ist erfunden.\n\nEin vereinfachtes Modell spielt den Schreck nach. Ein Schalter verhindert zunächst, dass zusätzliches Adrenalin ins Blut gelangt. Die Nerven arbeiten normal. Kurz darauf wird die Sperre aufgehoben. Zu diesem Zeitpunkt sind die Nerven im Modell noch so aktiv wie beim Schreck.\n\nWie reagieren Herz und Atmung schon während der Sperre? Erkläre vom Sehen der Mauer an, wie die Nerven wirken und wie die Wirkung des Hormons nach der Freigabe hinzukommt. Welcher Körperteil gibt das Hormon ins Blut ab, und was regt ihn dazu an? Gleich darauf läuft Kim in der nächsten Szene mehrere Runden über die Bühne. Wie helfen der schnellere Herzschlag und die schnellere Atmung zusammen den Muskeln beim Laufen?\n\nBei der Freigabe stehen im Modell 46 Marken für den Traubenzucker im Blut. Von da an verlassen insgesamt 13 Marken das Blut. Sie wandern zu den Körperzellen. Am Ende sind 51 im Blut. Die Blutmenge bleibt gleich. Nur die Leber kann Marken hinzufügen. Sie nutzt dafür ihren Zuckervorrat.\n\nWie viele Marken muss die Leber abgegeben haben? Zeige den Rechenweg. Erkläre, wie das Stresshormon aus der Szene die Leber dazu anregt und warum der Blutzucker trotz der Aufnahme durch die Zellen steigt.\n\nSeit Wochen kommen bei Kim kurz vor jeder Probe noch Änderungswünsche für die Kostüme an. Kim fürchtet, nicht fertig zu werden. In der Pause legt Kim die Nadel weg, wartet aber angespannt an der Tür auf neue Aufträge. Auf dem Heimweg mit dem Rad summt Kim ein Lied und denkt zum ersten Mal seit der Probe nicht mehr an die Kostüme. Zu Hause näht Kim oft bis spät in die Nacht.\n\nWas setzt Kim unter Druck? Seit wann? Vergleiche die Pause und den Heimweg. Woran erkennst du, wann Kim sich erholt?\n\n**B. Der neue Plan.** Kim hat morgens oft Mühe, dem Unterricht zu folgen. Nach langen Nähabenden schläft Kim nur kurz. Der Wecker klingelt jeden Schultag gleich früh. „Wenn Kim noch später ins Bett geht, bleibt mehr Zeit zum Nähen“, meint jemand im Team. „Am Morgen nach dem letzten langen Nähabend ist alles fertig. Dann kann der fehlende Schlaf die Konzentration nicht mehr stören.“\n\nPrüfe beide Behauptungen. Was könnte das Team ändern, um Kim zu entlasten? Begründe deinen Vorschlag damit, wie sich die kurzen Nächte auf den nächsten Schultag auswirken könnten. Wie sicher kennst du die Ursache für Kims Schwierigkeiten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Hinter dem Vorhang**\n\n**A. Die fallende Mauer**\n\n*Herz und Atmung während der Sperre:*\nKim sieht die Mauer, die Augen melden das ans Gehirn, und das Gehirn schlägt Alarm. Der Sympathikus wird aktiv. Seine Nerven wirken schnell, innerhalb von Sekunden. Deshalb schlägt das Herz schon während der Sperre schneller und kräftiger, und die Atmung wird schneller. Das Adrenalin ist dafür nicht nötig.\n\n*Nach der Freigabe:*\nJetzt kommt das Adrenalin über das Blut dazu. Es erreicht Herz und andere Organe und verstärkt die Nervenwirkung. Außerdem hält es sie länger an, weil Hormone langsamer wirken, dafür aber länger.\n\n*Hormon-Abgabe:*\nDas Nebennierenmark an den Nieren gibt das Adrenalin ins Blut ab. Angeregt wird es von Nerven des Sympathikus.\n\n*Laufen:*\nDie schnellere Atmung nimmt mehr Sauerstoff auf und gibt mehr Kohlenstoffdioxid ab. Das schnellere Herz pumpt das Blut schneller durch den Körper. Das Blut bringt Sauerstoff und Traubenzucker zu den Muskeln. Dort entsteht durch die Zellatmung Energie für die Bewegung. Das Blut transportiert das Kohlenstoffdioxid wieder ab. Nur zusammen versorgen Atmung und Herz die Muskeln ausreichend.\n\n*Rechnung:*\nAnfang 46, Aufnahme durch die Zellen −13, Abgabe der Leber +x, Ende 51.\n46 − 13 + x = 51\n33 + x = 51\nx = 18\nProbe: 46 − 13 = 33 und 33 + 18 = 51. ✓\n**Die Leber hat 18 Marken abgegeben.**\n\n*Leber und Blutzucker:*\nDas Adrenalin aus dem Blut regt die Leber an, ihren Zuckervorrat (Glykogen) abzubauen und Traubenzucker ins Blut abzugeben. Der Blutzucker steigt trotz der Aufnahme durch die Zellen, weil die Leber mehr abgibt (18), als die Zellen aufnehmen (13). Netto sind das +5 Marken.\n\n*Kim und der Druck:*\nKurz vor jeder Probe kommen Änderungswünsche für die Kostüme, und Kim fürchtet, nicht fertig zu werden. Das geht seit Wochen so, es ist also ein Dauerstressor.\n- **Pause:** Kim legt zwar die Nadel weg, wartet aber angespannt an der Tür auf neue Aufträge. Das ist keine Erholung, weil die Sorge bleibt.\n- **Heimweg:** Kim summt und denkt zum ersten Mal nicht mehr an die Kostüme. Daran erkenne ich Erholung: Der Kopf schaltet ab, und es gibt eine angenehme Stimmung.\n- **Zu Hause:** Wenn Kim bis spät in die Nacht näht, ist die Erholung wieder vorbei.\n\n**B. Der neue Plan**\n\n*Behauptung 1: „Später ins Bett bringt mehr Zeit zum Nähen.“*\nDas stimmt nur auf den ersten Blick. Der Wecker klingelt jeden Schultag gleich früh, also wird der Schlaf noch kürzer. Die Zeit zum Nähen kommt auf Kosten der Erholung, und die Konzentration am Morgen wird wahrscheinlich noch schlechter.\n\n*Behauptung 2: „Nach dem letzten Nähabend stört fehlender Schlaf nicht mehr.“*\nDas glaube ich nicht. Der Schlafmangel wirkt am nächsten Schultag noch, und der Körper holt ihn nicht in einer Nacht auf. Außerdem kommen seit Wochen immer neue Änderungswünsche. Es ist unklar, ob es überhaupt einen „letzten“ Abend gibt.\n\n*Vorschlag zur Entlastung:*\nDas Team legt einen Schlusstermin für Änderungswünsche fest, zum Beispiel eine Woche vor der Probe. Die Näharbeit wird auf mehrere Personen verteilt. Außerdem gibt es eine feste Uhrzeit, zu der das Nähen endet, etwa um 21 Uhr. Das passt, weil dann der Dauerstressor kleiner wird (weniger Ungewissheit und weniger Arbeit allein). Kim schläft dann länger, und das hilft am nächsten Schultag bei der Konzentration.\n\n*Wie sicher ist die Ursache?*\nNicht sicher. Schlafmangel ist eine plausible Ursache, aber es könnten auch die Sorgen selbst, andere Belastungen oder eine Krankheit mitspielen. Man müsste Kims Schlafdauer und Konzentration über einige Tage aufschreiben und Tage mit mehr Schlaf mit Tagen mit weniger Schlaf vergleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Hinter dem Vorhang“** hast du nach meiner Einschätzung geschafft, und das Ergebnis ist gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Stressreaktion | 3 / 3 | Du hast die schnellen Nervensignale trotz Sperre vom später wirkenden Adrenalin getrennt. Auch das Nebennierenmark, seine Anregung durch den Sympathikus und das Zusammenspiel von Atmung und Herz stimmen. |\n| **A2** Blutzucker | 3 / 3 | Deine Rechnung mit 18 Marken ist richtig und geprüft. Du hast erklärt, dass die Leber mehr abgibt, als die Zellen aufnehmen. |\n| **A3** Belastung und Erholung | 3 / 3 | Du hast die angespannte Pause mit dem Heimweg verglichen und die wochenlange Dauer genannt. |\n| **B** Der neue Plan | 3 / 3 | Deine Entlastung führt nachvollziehbar zu mehr Schlaf. Du hast die zweite Behauptung zurückgewiesen und die Ursache offengelassen. |\n\n**Ein Zusatz aus der Musterlösung:** Adrenalin erweitert auch die Atemwege. So kommt beim Laufen leichter Luft in die Lunge. Für die volle Punktzahl war das nicht nötig.\n\nAls Nächstes käme das Thema **„Sexuell übertragbare Erkrankungen vermeiden“**.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f30d1c8-c99c-581c-abe6-dc79ce129db8",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 19.7
+   }
+  }
+ ]
+}
