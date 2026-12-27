@@ -8,3 +8,15 @@ export type BlockTasks = { taskId?: string; practiceIds?: string[]; withdrawnPra
  */
 export const blockHoldsTask = (block: BlockTasks, taskId: string): boolean =>
   block.taskId === taskId || Boolean(block.practiceIds?.includes(taskId)) || Boolean(block.withdrawnPracticeIds?.includes(taskId))
+
+export type CoursePaper = { id: string; course: 'seki' | 'gk' | 'lk'; passShare: number; parts: { taskIds: string[] }[] }
+
+/** The levels of the building blocks each course teaches. */
+export const COURSE_LEVELS: Record<CoursePaper['course'], string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX' }
+
+/**
+ * The complete paper a task belongs to. Such a task has no building block: it examines goals of several blocks of the
+ * course, and the reading of the whole paper is its review.
+ */
+export const paperWithTask = (papers: readonly CoursePaper[] | undefined, taskId: string): CoursePaper | undefined =>
+  papers?.find(paper => paper.parts.some(part => part.taskIds.includes(taskId)))

@@ -80,8 +80,10 @@ def register(field, entry):
     """Add a file name to a register without touching the layout of the rest."""
     path = ROOT / "curricula/unit-learning-materials.json"
     raw = path.read_text(encoding="utf8")
-    rows = json.loads(raw)[field]
-    if entry in rows:
+    registers = json.loads(raw)
+    rows = registers[field]
+    # The backend reads the exercises of a unit file through the unit and refuses the file as one of single goals.
+    if entry in rows or field == "goalExercises" and entry in registers["materials"]:
         return
     folder = entry.rsplit("/", 1)[0]
     near = [row for row in rows if row.rsplit("/", 1)[0] == folder] or rows

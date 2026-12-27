@@ -26,7 +26,7 @@ import {
   type TaskUnitTreeOptions,
 } from '../src/utils/taskUnitPlacement'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
-import { blockHoldsTask, type BlockTasks } from './lib/courseBlockTasks'
+import { blockHoldsTask, paperWithTask, type BlockTasks, type CoursePaper } from './lib/courseBlockTasks'
 import { UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import {
@@ -482,8 +482,8 @@ function checkPublishedPhysics(pathAMath: UnitGraphLandscape) {
 
 // Grades 5 to 10 name further prerequisites since 24 December 2026.
 checkCurveInputs(catalog, 83)
-const physicsBlocks = read('scripts/config/canonical-course-physik.json').blocks as
-  (BlockTasks & { id: string; level: 'I' | 'E' | 'G' | 'L' | 'X' })[]
+const { blocks: physicsBlocks, papers: physicsPapers, practice: physicsPractice } = read('scripts/config/canonical-course-physik.json') as
+  { blocks: (BlockTasks & { id: string; level: 'I' | 'E' | 'G' | 'L' | 'X' })[]; papers: CoursePaper[]; practice: { profiles: string[]; taskIds: string[] }[] }
 for (const [suffix, levels] of [
   ['seki-physics', 'I'], ['sekii-physics-gk', 'EG'], ['sekii-physics-lk', 'EGLX'],
   ['physics-gk', 'IEG'], ['physics-lk', 'IEGLX'],
@@ -523,6 +523,17 @@ for (const [suffix, levels] of [
     assert(!learner.units.some(unit => unit.preparationGoalIds.includes(centripetal)))
   }
   for (const { goalId } of physicsHistory.assessments) {
+    const paper = paperWithTask(physicsPapers, goalId)
+    if (paper) {
+      // The tasks of a complete paper stand together, in the views the course names for them.
+      const profile = suffix.replace('physics-', '').replace('-physics', '')
+      if (!physicsPractice.some(row => row.profiles.includes(profile) && row.taskIds.includes(goalId))) { absent(goalId); continue }
+      const home = owners(authored, goalId).map(row => row.id)
+      assert.equal(home.length, 1, view.viewId + '/' + goalId)
+      assert.deepEqual(home, owners(authored, paper.parts[0].taskIds[0]).map(row => row.id), view.viewId + '/' + goalId)
+      assert.deepEqual(owners(learner, goalId).map(row => row.id), home, view.viewId + '/' + goalId)
+      continue
+    }
     const matches = physicsBlocks.filter(block => blockHoldsTask(block, goalId))
     assert.equal(matches.length, 1, goalId)
     if (matches[0].withdrawnPracticeIds?.includes(goalId)) absent(goalId)

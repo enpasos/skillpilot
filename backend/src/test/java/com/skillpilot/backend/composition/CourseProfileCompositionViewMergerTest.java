@@ -545,10 +545,11 @@ class CourseProfileCompositionViewMergerTest {
         }
     }
 
-    // The national Physics course places the two GK A options in Q4. The eight LK
-    // options need extensions. The other six GK options remain in the saved-plan views.
+    // The national Physics course places the four tasks of the GK paper in Q4. The eight LK
+    // options need extensions. The eight former GK options remain in the saved-plan views.
     private static final List<String> GK_Q4 = List.of(
-            "26c1e946-e858-57ef-a19b-d6bb295c76f4", "58c4b989-5cd0-5bf2-99d1-a0163fc837a1");
+            "723ad232-79c6-5d28-918a-8bbc9fe6abaa", "b8b52b69-d3a2-538b-85dc-755e020fe383",
+            "a956c62c-b519-5b69-902b-b54c49f26cd1", "087ac750-c88f-503c-b9b9-bd7201cbbbf0");
     private static final List<String> LK_EXTENSIONS = List.of(
             "86015397-23c4-5ed7-b893-bc619ec961a8", "fa333c2f-3150-5831-a649-28615164b2f2",
             "e73de7c5-5f09-5e84-8a95-8d764b422ec3", "5733c2c5-be2d-5879-89db-4ed4e5f3eff3",
@@ -558,8 +559,8 @@ class CourseProfileCompositionViewMergerTest {
             GK_Q4.stream(), LK_EXTENSIONS.stream()).toList();
 
     private void assertFormerPhysicsExaminations(ObjectMapper mapper, Map<String, List<String>> graph) throws Exception {
-        var formerGk = new ArrayList<>(GK_Q4);
-        formerGk.addAll(List.of(
+        var formerGk = new ArrayList<>(List.of(
+                "26c1e946-e858-57ef-a19b-d6bb295c76f4", "58c4b989-5cd0-5bf2-99d1-a0163fc837a1",
                 "d8a08f79-befc-5a29-9b74-6481d40c02c3", "706703af-b936-5e64-8fe2-ab1128feaf49",
                 "d82ac375-2aa8-578a-893a-025e0a27e60f", "7be8cb95-7174-5beb-94c5-c0e7bb9b1836",
                 "66100588-17bb-58c6-91dd-2349c880dd87", "c3c24489-4907-585f-8b56-2cb069aa6bf2"));
