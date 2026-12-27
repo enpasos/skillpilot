@@ -74,7 +74,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
     /** Closing tasks of the matrix blocks that also apply in Bavaria. */
     private static final Set<String> MATRIX_EXAMS = Set.of(
             "f2fd0dc1-7e7c-56ad-aadc-856a61c01756", "9fa41c90-055d-5ca9-9b31-876b18e274db",
-            "5c3af33f-c7e6-5292-9967-8f38ec599663");
+            "b737e35b-be7c-5c62-a91c-43aee106c9a1");
     private static final Set<String> PREVIOUSLY_WAIVED = Stream.concat(MATRIX_SKILLS.stream(), Stream.of(POLAR, ROOTS))
             .collect(Collectors.toUnmodifiableSet());
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
