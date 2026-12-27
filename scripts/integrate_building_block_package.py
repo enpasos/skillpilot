@@ -85,10 +85,12 @@ def register(field, entry):
         return
     folder = entry.rsplit("/", 1)[0]
     near = [row for row in rows if row.rsplit("/", 1)[0] == folder] or rows
-    line = re.compile(r'^( *)"' + re.escape(near[-1]) + r'"(,?)$', re.M)
-    if len(line.findall(raw)) != 1:
-        raise SystemExit(f"{near[-1]} is not a single line of {path.name}")
-    raw = line.sub(lambda m: f'{m[1]}"{near[-1]}",\n{m[1]}"{entry}"{m[2]}', raw)
+    # A file can stand in two registers. The new one goes behind the last neighbour that stands on one line only.
+    lines = {row: re.compile(r'^( *)"' + re.escape(row) + r'"(,?)$', re.M) for row in near}
+    last = next((row for row in reversed(near) if len(lines[row].findall(raw)) == 1), None)
+    if last is None:
+        raise SystemExit(f"No neighbour of {entry} is a single line of {path.name}")
+    raw = lines[last].sub(lambda m: f'{m[1]}"{last}",\n{m[1]}"{entry}"{m[2]}', raw)
     if json.loads(raw)[field].count(entry) != 1:
         raise SystemExit(f"{entry} was not registered in {field}")
     path.write_text(raw, encoding="utf8")
