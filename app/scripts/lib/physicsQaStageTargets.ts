@@ -158,7 +158,10 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
       && [...covered].every(goalId => block.goalIds.includes(goalId))
       && block.goalIds.every((goalId: string) => (covered.has(goalId) || !complete) && classified.has(goalId) && !assessed.has(goalId)),
     'course assessment does not match exactly one block: ' + id)
-    courseEndpoints[block.level === 'I' ? 'SekI' : 'SekII'].push(id)
+    // A withdrawn edition whose offer is closed ends no route. The valid task of a block always ends one.
+    const closed = task.extendedData?.applicabilityProjection === 'excluded'
+    ensure(!closed || !complete, 'the closing task of a block has no offer: ' + id)
+    if (!closed) courseEndpoints[block.level === 'I' ? 'SekI' : 'SekII'].push(id)
   }
   const explicitTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])
   const allTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])

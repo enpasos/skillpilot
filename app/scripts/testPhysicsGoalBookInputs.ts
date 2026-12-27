@@ -4435,13 +4435,16 @@ const physicsCourse = readJson<{
 }>('scripts/config/canonical-course-physik.json')
 const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
 // A task that a new edition has replaced stays with its block as an exercise or leaves the course.
-// The task of a complete paper belongs to the course of its paper alone.
+// The task of a complete paper belongs to no block. It stands in every full course that names it: a paper of the
+// basic course there alone, the final paper after grade 10 in all three.
 const addedCourseTasks = [
   ...physicsCourse.blocks.flatMap(({ taskId, practiceIds, withdrawnPracticeIds, level }) =>
     [...(taskId ? [taskId] : []), ...(practiceIds ?? []), ...(withdrawnPracticeIds ?? [])].map(id => ({ taskId: id, level,
       withdrawn: Boolean(withdrawnPracticeIds?.includes(id)), courses: ['seki', 'gk', 'lk'].filter(course => courseLevels[course].includes(level)) }))),
   ...physicsCourse.papers.flatMap(({ course, parts }) => parts.flatMap(({ taskIds }) =>
-    taskIds.map(id => ({ taskId: id, level: course === 'seki' ? 'I' : 'G', withdrawn: false, courses: [course] as string[] })))),
+    taskIds.map(id => ({ taskId: id, level: course === 'seki' ? 'I' : 'G', withdrawn: false,
+      courses: ['seki', 'gk', 'lk'].filter(profile => physicsCourse.practice
+        .some(({ profiles, taskIds: listed }) => profiles.includes(profile) && listed.includes(id))) })))),
 ].filter(row => COURSE_ASSESSMENT_IDS.has(row.taskId))
 assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
 assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
@@ -7141,15 +7144,18 @@ const extensionExclusions = movedToExtensions.reduce((count, goalId) => {
 assert.equal(extensionExclusions, 1)
 // The goals no Land places yet stand in the national full courses only, so every
 // lower-stage authority leaves them out there.
-const nationalGoalExclusions = NATIONAL_COURSE_ONLY_GOAL_IDS.reduce((count, goalId) => {
+const exclusionsOf = (goalIds: string[]) => goalIds.reduce((count, goalId) => {
   const level = physicsCourse.blocks.find(({ goalIds }) => goalIds.includes(goalId))?.level
   assert(level, goalId)
-  // Bavaria does not apply the goals on air resistance, sources and advice, so its projections never contain them.
+  // Bavaria does not apply the goals on air resistance, sources and advice, nor seven of the nine goals of grade 10,
+  // so its projections never contain them.
   const bavaria = rawGoalById.get(goalId)?.applicability?.jurisdiction?.includes('DE-BY')
   const authorities = lowerAuthorities.length - (bavaria ? 0 : 1)
   return count + authorities * ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level)).length
 }, 0)
-assert.equal(nationalGoalExclusions, 884)
+const nationalGoalExclusions = exclusionsOf(NATIONAL_COURSE_ONLY_GOAL_IDS)
+const gradeTenExclusions = exclusionsOf(GRADE_10_COURSE_GOAL_IDS)
+assert.deepEqual([nationalGoalExclusions, gradeTenExclusions], [863, 438])
 assert(!rawGoalById.get(AIR_RESISTANCE_GOAL_ID)?.applicability?.jurisdiction?.includes('DE-BY'))
 // Bavaria now holds measuring mass and the magnetic poles as preparations of its lower stage.
 // Its authority therefore leaves them out of the three national views. The older task on
@@ -7224,7 +7230,8 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noBell' | 'noMv' | 
       + lowerCourseExclusions - 3
       - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions)
       - leftOut,
-    [selected]: metrics[selected] + 945 + widenedExclusions + 3 * (lowerAuthorities.length - 1) + lowerCourseExclusions,
+    [selected]: metrics[selected] + 945 + widenedExclusions + 3 * (lowerAuthorities.length - 1) + lowerCourseExclusions
+      + gradeTenExclusions,
     [imported]: metrics[imported] + 53 + withdrawnOccurrences.held,
     // In five Länder the lower stage swaps mathematical preparations: proportional and linear functions
     // go, the rectangle formula, quadrilaterals and the circle come. Together that is one less.
@@ -7435,11 +7442,15 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   assert(upperProfile.terminalAutonomyGoalIds?.includes(handover.goalId))
   assert(upperProfile.terminalAutonomyGoalIds?.includes(motionClosingId))
   // Keep the six existing upper-stage tasks and check the new endpoints on both sides of the cut.
-  for (const { taskId, level } of addedCourseTasks) {
-    assert.equal(currentRouteProfile.terminalAutonomyGoalIds?.includes(taskId), level === 'I', taskId)
-    assert.equal(upperProfile.terminalAutonomyGoalIds?.includes(taskId), level !== 'I', taskId)
+  // A former edition whose offer is closed ends no route on either side.
+  const endsRoute = ({ taskId, withdrawn }: { taskId: string; withdrawn: boolean }) =>
+    !withdrawn || rawGoalById.get(taskId)?.extendedData?.applicabilityProjection !== 'excluded'
+  assert(addedCourseTasks.some(row => !endsRoute(row)))
+  for (const row of addedCourseTasks) {
+    assert.equal(currentRouteProfile.terminalAutonomyGoalIds?.includes(row.taskId), endsRoute(row) && row.level === 'I', row.taskId)
+    assert.equal(upperProfile.terminalAutonomyGoalIds?.includes(row.taskId), endsRoute(row) && row.level !== 'I', row.taskId)
   }
-  const courseTerminals = 6 + addedCourseTasks.filter(row => row.level !== 'I').length
+  const courseTerminals = 6 + addedCourseTasks.filter(row => row.level !== 'I' && endsRoute(row)).length
   const addedTerminals = motionExtensions.length + 2 + DISCHARGE_TERMINALS.length + courseTerminals
   function withExtensions(rule: BellMvRouteRule): BellMvRouteRule {
     const { terminalAutonomyGoals, releasedCoverageCompleteExamData } = rule.metrics
@@ -7458,7 +7469,10 @@ const legacySelectedGoalIds = currentPhysics.goals.filter(legacyRouteProfile.goa
 const currentSelectedGoalIds = currentPhysics.goals.filter(currentRouteProfile.goalSelector).map(goal => goal.id)
 assert(legacySelectedGoalIds.includes(film.skillGoalId))
 assert(legacySelectedGoalIds.includes(RESISTANCE_ATLAS_TARGET))
-assert.equal(legacySelectedGoalIds.filter(id => id !== film.skillGoalId && id !== RESISTANCE_ATLAS_TARGET).length, 103)
+// The nine goals of grade 10 of 27 Dec 2026 join the 103 earlier ones.
+assert.equal(legacySelectedGoalIds.filter(id => id !== film.skillGoalId && id !== RESISTANCE_ATLAS_TARGET).length,
+  103 + GRADE_10_COURSE_GOAL_IDS.length)
+for (const id of GRADE_10_COURSE_GOAL_IDS) assert(legacySelectedGoalIds.includes(id), id)
 assert(legacySelectedGoalIds.includes(AIR_RESISTANCE_GOAL_ID))
 assert(legacySelectedGoalIds.includes(DIRECTED_QUANTITY_GOAL_ID))
 for (const id of W1_ADDED_ATLAS_TARGET_IDS) assert(legacySelectedGoalIds.includes(id))
