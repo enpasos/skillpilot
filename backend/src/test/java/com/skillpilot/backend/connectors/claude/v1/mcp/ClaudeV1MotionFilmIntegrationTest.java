@@ -81,7 +81,7 @@ class ClaudeV1MotionFilmIntegrationTest extends ClaudeV1SectionWalkSupport {
         newChat();
         JsonNode measurement = next(context(), autoPilot, WINDOWS);
         var experiment = measurement.at("/activeGoalContext/practiceExercise");
-        assertThat(experiment.required("prompt").asText()).contains("20 Bildabstände", "eigene Messung");
+        assertThat(experiment.required("prompt").asText()).contains("$20$ Bildabstände", "eigene Messung");
         assertThat(experiment.required("evidenceCriteria").toString()).contains("Abstand der Fenstermitten", "eigenen Aufbau");
         // The film supplies no evidence that the learner has carried out a real experiment.
         var after = learnerService.getMastery(learnerId);
