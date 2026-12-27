@@ -318,8 +318,9 @@ test('Motion evidence applies only to the independently reviewed learner project
     if (direct) {
       const displacement = p.placements.find(m => 'id' in m && m.id === cartSections.displacement)
       assert(displacement && 'after' in displacement)
-      assert.deepEqual(displacement.after, [cartSections.measurement], p.key)
-      assert.deepEqual(speed.after, [cartSections.displacement], p.key)
+      // The course without a Land takes the velocity at one moment first. The journey with a turn closes the folder.
+      assert.deepEqual(speed.after, [cartSections.measurement], p.key)
+      assert.deepEqual(displacement.after, [cartSections.speed], p.key)
     } else if (p.jurisdiction === 'DE-BY' || p.jurisdiction === 'DE-BW') {
       // The cart has a local successor. The tangent and model share a later section.
       const bavaria = p.jurisdiction === 'DE-BY'
