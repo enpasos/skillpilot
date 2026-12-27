@@ -1,0 +1,1049 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0620c886-3b2a-5121-a484-1f50a7eb89d7",
+ "label": "integration-by-substitution",
+ "title": "Integration durch Substitution",
+ "taskId": "9415cfa1-ee78-543d-861d-b048048e897c",
+ "contentSha256": "sha256:db7f49f35ee0052b9287c64eebb65ce8d5299d142caf78e6d549fb9617e9e6cd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 596,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/autopilot/walk-autopilot-transcript-596.json",
+   "finalSha256": "sha256:cc3dd643a7ce168261863ee97eb64da1b587dbcd55b41e47e944e1b074c93c96",
+   "sha256": "sha256:90d880df7af806bc56b101badf69b59df64e8635dcfc12468a3c500ce137e55e",
+   "bytes": 2112503,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 396,
+   "firstGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+   "chosenBy": "backend",
+   "startedInTurn": 395
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+     "completed": true,
+     "turn": 398,
+     "conversation": 63,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+     "completed": true,
+     "turn": 403,
+     "conversation": 64,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 399,
+   "conversation": 63,
+   "stoppedAtGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 64,
+   "turn": 400,
+   "newLearningSession": true,
+   "resumedAtGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9415cfa1-ee78-543d-861d-b048048e897c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6fd767377104073047294d4a89fcfa7a2eb8ad997c7be90cb247e52fd2172a32",
+    "rubricRevision": "sha256:7f2cae118321214677989dbaca1fbe7e8880d2d61d7cbd1a9c5bdc13409c547b",
+    "fingerprint": "sha256:f18817b78429c70abed60b0c89a25d3610a93b953ce2bf5197bfb7774adda5ac",
+    "passedAt": "2026-12-27T04:49:08.818545Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 405,
+   "taskCoverage": 1,
+   "handedInTurn": 406,
+   "evaluatedInTurn": 406,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 406,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 406,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6fd767377104073047294d4a89fcfa7a2eb8ad997c7be90cb247e52fd2172a32",
+    "rubricRevision": "sha256:7f2cae118321214677989dbaca1fbe7e8880d2d61d7cbd1a9c5bdc13409c547b",
+    "fingerprint": "sha256:f18817b78429c70abed60b0c89a25d3610a93b953ce2bf5197bfb7774adda5ac",
+    "passedAt": "2026-12-27T04:49:08.818545Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+   "toTitle": "Partielle Integration anwenden (LK)",
+   "to": {
+    "block": "integration-by-parts",
+    "unitId": "99b8d601-8e93-5b3c-a977-8461b93208f3"
+   },
+   "turn": 406,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 395,
+   "goalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 398,
+   "goalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 405,
+   "goalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 15
+  },
+  {
+   "turn": 406,
+   "goalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 63,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T04:46:43.905Z",
+   "endedAt": "2026-12-27T04:47:28.920Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 64,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T04:47:29.643Z",
+   "endedAt": "2026-12-27T04:49:14.372Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0d21097c-09bf-5375-8c56-34ce8dc5bc35": "Erweiterte Integrationsregeln anwenden (LK)",
+  "12f4b957-da3d-53d5-a924-45a634ab8d44": "Substitutionsmethode anwenden (LK)",
+  "9415cfa1-ee78-543d-861d-b048048e897c": "Energie im Solarhaus",
+  "6d89d813-29dc-5e76-b004-98ed6b6fe8ce": "Partielle Integration anwenden (LK)",
+  "36371e45-365f-562e-aae2-df4b82f2f9d4": "Das Regenrückhaltebecken",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln"
+ },
+ "cost": {
+  "coachUsd": 0.6837,
+  "learnerUsd": 0.1225,
+  "totalUsd": 0.8062
+ },
+ "startedAt": "2026-12-27T04:46:43.905Z",
+ "finishedAt": "2026-12-27T04:49:14.372Z",
+ "transcript": [
+  {
+   "index": 395,
+   "conversation": 62,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Hauptbecken**\n\n**Ansatz:** Z(t) = (a·t³ + b·t² + c·t + d)·e^(−t)\n\nBegründung: a·t³ brauche ich für t³. Beim Ableiten entsteht dabei zusätzlich 3a·t²·e^(−t), das b·t² ausgleichen muss. Dieses erzeugt 2b·t·e^(−t), dafür brauche ich c·t. Daraus entsteht c·e^(−t), dafür brauche ich d. Das d liefert nur −d·e^(−t), also keine neue Termart, und die Kette endet.\n\nZ'(t) = (−a·t³ + (3a − b)·t² + (2b − c)·t + (c − d))·e^(−t)\n\nKoeffizientenvergleich mit t³: −a = 1, 3a − b = 0, 2b − c = 0, c − d = 0.\nAlso a = −1, b = −3, c = −6, d = −6.\n\nZ(t) = −(t³ + 3t² + 6t + 6)·e^(−t)\n\n**Wassermenge:** W(t) = 1,5 + Z(t) − Z(0), mit Z(0) = −6:\n\n**W(t) = 7,5 − (t³ + 3t² + 6t + 6)·e^(−t)**\n\nKontrolle: W(0) = 7,5 − 6 = 1,5 ✓\n\n**Überlaufen:** Für t ≥ 0 ist der abgezogene Term immer positiv, also gilt W(t) < 7,5. Für t → ∞ geht er gegen 0, weil e^(−t) schneller fällt als das Polynom wächst. Die Wassermenge nähert sich also 750 m³, bleibt aber darunter. Das Becken (800 m³) läuft **nicht** über.\n\n**B. Rohr**\n\n**Mira:** Ihre Ableitung und der Widerspruch (−a = 2 und a = 0) stimmen. Der störende Term ist **a·e^(−t)·cos t**. Ihre Schlussfolgerung ist aber falsch: Es scheitert nur dieser Ansatz. Daraus folgt nicht, dass es keine Stammfunktion gibt. v ist stetig und hat deshalb eine.\n\n**Ben:** Seine Schlussfolgerung ist auch falsch. Der Summand b·e^(−t) hat die Ableitung −b·e^(−t). Um den Störterm aufzuheben, müsste für alle t ≥ 0 gelten:\n\na·e^(−t)·cos t − b·e^(−t) = 0, also b = a·cos t.\n\nb ist eine Konstante, cos t ändert sich aber. Das geht nur mit a = b = 0, und dann kommt v nicht heraus.\n\nBens Ableitung ist V'(t) = (sin t − cos t + 1)·e^(−t). Bei t = 0 und t = π/2 passt das zufällig. Bei t = π ist aber V'(π) = 2·e^(−π), während v(π) = 0 ist. Zwei Stellen zu prüfen reicht nicht.\n\n**Eigener Ansatz:** V(t) = (a·sin t + b·cos t)·e^(−t)\n\nV'(t) = (−(a + b)·sin t + (a − b)·cos t)·e^(−t)\n\nVergleich: a − b = 0 und −(a + b) = 2, also a = b = −1.\n\n**V(t) = −(sin t + cos t)·e^(−t)**\n\nKontrolle: V'(t) = −(cos t − sin t)·e^(−t) + (sin t + cos t)·e^(−t) = 2·sin t·e^(−t) ✓\n\n**C. Nebenbecken**\n\nEs fließt nur ab, also N'(t) = −c·t²·e^(−0,5t).\nAndererseits ist N'(t) = (P'(t) − 0,5·P(t))·e^(−0,5t).\n\nAlso muss P' − 0,5P = −c·t² sein. P hat den Grad 2, denn bei höherem Grad bliebe die höchste Potenz von −0,5P übrig.\n\nP(t) = p·t² + q·t + s\nP' − 0,5P = −0,5p·t² + (2p − 0,5q)·t + (q − 0,5s)\n\nVergleich: p = 2c, q = 4p = 8c, s = 2q = 16c.\n\nAnfangswert: N(0) = P(0) = 16c = 4, also **c = 0,25**.\n\n**P(t) = 0,5t² + 2t + 4**\n\nN(4) = (8 + 8 + 4)·e^(−2) = 20·e^(−2) ≈ 2,707\n\nNach vier Stunden sind noch etwa **270,7 m³** im Becken.\n\nKontrolle: P' − 0,5P = t + 2 − 0,25t² − t − 2 = −0,25t² ✓\n\n**D. Programm**\n\nR'(t) = a·e^(kt) + (at + b)·k·e^(kt) = (ka·t + a + kb)·e^(kt)\n\nVergleich mit (mt + n)·e^(kt): ka = m und a + kb = n.\n\nFür k ≠ 0: **a = m/k** und **b = (n − a)/k = n/k − m/k²**\n\nFür k = 0 wird aus der ersten Gleichung 0 = m. Das widerspricht m ≠ 0. Dann ist R(t) = at + b, die Ableitung ist nur die Konstante a, r(t) = mt + n ist aber nicht konstant.\n\nDie Behauptung ist also **falsch**: Sie gilt für alle k ≠ 0, aber nicht für k = 0.\n\nStammfunktion für k = 0: **R(t) = (m/2)·t² + n·t**\nKontrolle: R'(t) = mt + n ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Das Regenrückhaltebecken“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Hauptbecken** | 3 / 3 | Vollständiger Ansatz mit begründeter Kette, richtiges $W(t)$ mit Anfangsbestand und klare Entscheidung: kein Überlaufen, da $W(t)<7{,}5<8$. |\n| **B. Rohr** | 3 / 3 | Beide Schlüsse begründet widerlegt, $V(t)=-(\\sin t+\\cos t)\\cdot e^{-t}$ bestimmt und durch Ableiten bestätigt. |\n| **C. Nebenbecken** | 3 / 3 | $P(t)=0{,}5t^2+2t+4$, $c=0{,}25$ und rund $271\\,\\mathrm{m^3}$ nach vier Stunden. |\n| **D. Programm** | 3 / 3 | $a$ und $b$ hergeleitet, den Fall $k=0$ begründet widerlegt und dafür eine Stammfunktion angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen mit ihr überein. Besonders stark ist dein Gegenbeispiel $t=\\pi$ in B: Es zeigt direkt, warum Bens Probe an zwei Stellen nicht reicht.\n\nAls Nächstes kommt **„Erweiterte Integrationsregeln anwenden (LK)“**. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+      "expectedStateVersion": 221,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36371e45-365f-562e-aae2-df4b82f2f9d4",
+      "savedMastery": 1,
+      "stateVersion": 222,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 18.5
+   }
+  },
+  {
+   "index": 396,
+   "conversation": 63,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Erweiterte Integrationsregeln anwenden (LK)**\n\nEs geht darum, die Kettenregel rückwärts zu lesen. So findest du Stammfunktionen zu Klammerpotenzen wie $(ax+b)^r$ und zu Termen der Form $f'(x)\\cdot e^{f(x)}$.\n\n**Unsere Einstiegsfrage:** Aus einem Hahn fließt Wasser in eine leere Wanne. Nach $x$ Minuten fließen gerade $\\sqrt{4x+1}$ Liter je Minute hinein. Wie viele Liter sind nach zwei Minuten in der Wanne? Gesucht ist also\n\n$$\\int_0^2 \\sqrt{4x+1}\\,dx$$\n\n**Wie würdest du hier eine Stammfunktion suchen?** Eine erste Idee reicht, auch wenn sie noch nicht aufgeht. Du kannst zum Beispiel etwas ausprobieren und durch Ableiten prüfen, was dabei herauskommt.\n\nWenn dir das Thema neu ist, erkläre ich es dir gern zuerst an einem Beispiel. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 222,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12f4b957-da3d-53d5-a924-45a634ab8d44"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+      "expectedStateVersion": 222,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 397,
+   "conversation": 63,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich schreibe die Wurzel als Potenz, also $(4x+1)^{1/2}$, und probiere die Potenzregel: $F(x)=\\frac{2}{3}(4x+1)^{3/2}$.\n\nZur Probe leite ich mit der Kettenregel ab: $F'(x)=\\frac{2}{3}\\cdot\\frac{3}{2}(4x+1)^{1/2}\\cdot 4 = 4\\sqrt{4x+1}$. Das ist um den Faktor 4 zu groß, weil die innere Ableitung dazukommt. Also muss ich durch 4 teilen: $F(x)=\\frac{1}{6}(4x+1)^{3/2}$.\n\nDann ist $\\int_0^2\\sqrt{4x+1}\\,dx = F(2)-F(0)=\\frac{1}{6}\\cdot 9^{3/2}-\\frac{1}{6}\\cdot 1=\\frac{27-1}{6}=\\frac{13}{3}$.\n\nNach zwei Minuten sind also etwa 4,33 Liter in der Wanne. Das passt grob, denn der Zufluss steigt von 1 auf 3 Liter je Minute, und 2 Minuten mal ungefähr 2,2 ergibt etwa 4,4.",
+   "coach": [
+    "**Das ist vollständig richtig.** Du hast die Potenz angesetzt, durch Ableiten den überzähligen Faktor 4 gefunden, ihn ausgeglichen und damit das Integral berechnet. Auch die Plausibilitätsprüfung am Zufluss ist gut.\n\nDie Klammerpotenz hat hier geklappt. Offen ist noch die Form $f'(x)\\cdot e^{f(x)}$. Die nächste Aufgabe verbindet beides:\n\n### Zwei Spielzeugautos rollen\n\nZwei Spielzeugautos rollen geradeaus. Die Zeit $x\\ge0$ wird in Sekunden gemessen, die Geschwindigkeit in Metern je Sekunde. Auto A hat die Geschwindigkeit $v(x)=6\\cdot(2x+1)^{-3/2}$. Auto B hat die Geschwindigkeit $w(x)=8x\\cdot e^{-x^2}$.\n\n**a)** Berechne mit einer Stammfunktion, wie weit Auto A in den ersten $4$ Sekunden rollt.\n\n**b)** Nach welcher Zeit hat Auto A genau $4{,}8\\,\\mathrm m$ zurückgelegt?\n\n**c)** Jonas behauptet: „$W(x)=8\\cdot e^{-x^2}$ ist eine Stammfunktion von $w$.“ Prüfe das durch Ableiten. Verbessere seinen Term und berechne, wie weit Auto B in der ersten Sekunde rollt.\n\n**d)** Die Funktion $e^{x^3-6x}$ ist eine Stammfunktion von $k\\cdot(x^2-2)\\cdot e^{x^3-6x}$. Bestimme die Zahl $k$. Erkläre danach, warum die Regel für $f'(x)\\cdot e^{f(x)}$ zu $(x^2-1)\\cdot e^{x^3-6x}$ nicht passt.\n\nRechne so weit, wie du kommst, und schreib kurz dazu, wie du vorgehst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 398,
+   "conversation": 63,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich probiere $(2x+1)^{-1/2}$. Abgeleitet ergibt das $-\\frac12(2x+1)^{-3/2}\\cdot 2=-(2x+1)^{-3/2}$. Also ist $V(x)=-6\\cdot(2x+1)^{-1/2}$.\n\n$$\\int_0^4 v(x)\\,dx=V(4)-V(0)=-\\frac{6}{3}+6=4$$\n\nAuto A rollt in 4 Sekunden $4\\,\\mathrm m$.\n\n**b)** Die obere Grenze ist jetzt unbekannt, ich nenne sie $t$:\n\n$$6-\\frac{6}{\\sqrt{2t+1}}=4{,}8 \\;\\Rightarrow\\; \\frac{6}{\\sqrt{2t+1}}=1{,}2 \\;\\Rightarrow\\; \\sqrt{2t+1}=5 \\;\\Rightarrow\\; t=12$$\n\nNach $12$ Sekunden sind es $4{,}8\\,\\mathrm m$. Probe: $6-\\frac65=4{,}8$.\n\n**c)** $W'(x)=8e^{-x^2}\\cdot(-2x)=-16x\\,e^{-x^2}$. Das ist nicht $w(x)$, sondern das $(-2)$-Fache, also hat Jonas unrecht. Ich teile durch $-2$ und erhalte $W(x)=-4e^{-x^2}$.\n\n$$\\int_0^1 w(x)\\,dx=-4e^{-1}+4=4\\left(1-\\frac1e\\right)\\approx 2{,}53$$\n\nAuto B rollt in der ersten Sekunde etwa $2{,}53\\,\\mathrm m$.\n\n**d)** $\\left(e^{x^3-6x}\\right)'=(3x^2-6)\\,e^{x^3-6x}=3(x^2-2)\\,e^{x^3-6x}$, also ist $k=3$.\n\nBei $(x^2-1)\\,e^{x^3-6x}$ müsste der Vorfaktor ein konstantes Vielfaches von $f'(x)=3x^2-6$ sein. Das ist er nicht: Bei $x=1$ ist $x^2-1=0$, aber $f'(1)=-3$, und bei $x=0$ ist $x^2-1=-1$ und $f'(0)=-6$. Es gibt also keine feste Zahl, mit der man das ausgleichen kann. Ein Faktor mit $x$ darf auch nicht einfach vor die Stammfunktion, weil man dann beim Ableiten die Produktregel bräuchte. Das heißt aber nur, dass diese Regel nicht passt, nicht, dass es gar keine Stammfunktion gibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile stimmen.** Damit ist „Erweiterte Integrationsregeln anwenden“ aus meiner Sicht geschafft und gespeichert.\n\n- **a)** Deine Stammfunktion zum negativen Exponenten ist richtig, und du kommst auf $4\\,\\mathrm m$.\n- **b)** Die Gleichung ist sauber aufgestellt und gelöst: $t=12$, mit passender Probe.\n- **c)** Du hast den Faktor $-2$ durch Ableiten gefunden und korrigiert. Die $\\approx 2{,}53\\,\\mathrm m$ stimmen.\n- **d)** $k=3$ ist richtig und deine Begründung überzeugend. Auch dein Zusatz trifft zu: Dass die Regel nicht passt, heißt noch nicht, dass es keine Stammfunktion gibt.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach folgt „Substitutionsmethode anwenden“.\n\n**Ist es für dich in Ordnung, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zu dieser Aufgabe bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+      "expectedStateVersion": 222,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+      "savedMastery": 1,
+      "stateVersion": 223,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 399,
+   "conversation": 63,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Erfolg bei den erweiterten Integrationsregeln ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf skillpilot.com wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 400,
+   "conversation": 64,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 223,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6d89d813-29dc-5e76-b004-98ed6b6fe8ce"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 223,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 223,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 401,
+   "conversation": 64,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Substitutionsmethode anwenden (LK)\n\n**Die Idee:** Substitution ist die Kettenregel rückwärts. Stört im Integral eine innere Funktion, nennst du sie $u$. Dann ersetzt du **drei Dinge**:\n\n1. die innere Funktion durch $u$,\n2. $dx$ mithilfe von $du = u'(x)\\,dx$,\n3. **beide Grenzen** durch die zugehörigen $u$-Werte.\n\nDanach darf kein $x$ mehr vorkommen.\n\n**Probier es selbst:**\n\n$$\\int_0^1 2x\\cdot(x^2+1)^3\\,dx$$\n\nWelches $u$ wählst du, was wird aus $dx$ und den Grenzen, und welcher Wert kommt heraus? Schreib deinen Rechenweg auf, auch wenn er noch unvollständig ist.\n\nWenn dir das Thema neu ist, sag Bescheid, dann rechne ich dir zuerst ein Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 224,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6d89d813-29dc-5e76-b004-98ed6b6fe8ce"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+      "expectedStateVersion": 224,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 402,
+   "conversation": 64,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich wähle $u = x^2+1$, weil das die innere Funktion ist und ihre Ableitung $2x$ direkt als Faktor davorsteht.\n\n- **$dx$:** $du = 2x\\,dx$, also wird $2x\\,dx$ komplett zu $du$.\n- **Grenzen:** $x=0 \\Rightarrow u=1$ und $x=1 \\Rightarrow u=2$.\n\n$$\\int_0^1 2x\\,(x^2+1)^3\\,dx = \\int_1^2 u^3\\,du = \\left[\\tfrac14 u^4\\right]_1^2 = \\tfrac{16}{4}-\\tfrac14 = \\tfrac{15}{4} = 3{,}75$$\n\n**Kurze Probe:** $\\frac14(x^2+1)^4$ abgeleitet ergibt mit der Kettenregel $(x^2+1)^3\\cdot 2x$, also genau den Integranden. Das passt.",
+   "coach": [
+    "Alles richtig: Die Wahl von $u$ ist gut begründet, $dx$ und beide Grenzen sind korrekt umgerechnet, und $\\tfrac{15}{4}$ stimmt. Auch deine Ableitungsprobe ist sauber.\n\nHier passte alles direkt zusammen. Jetzt ein Fall, in dem das nicht so ist:\n\n$$\\int_0^3 \\frac{x}{\\sqrt{4-x}}\\,dx$$\n\nWähle selbst eine Substitution und berechne den Wert. Schreib wieder auf, was aus $dx$, den Grenzen und dem restlichen Integranden wird."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 403,
+   "conversation": 64,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich wähle $u = 4-x$, also den Ausdruck unter der Wurzel.\n\n- **$dx$:** $du = -dx$, also $dx = -du$.\n- **Restliches $x$:** Aus $u = 4-x$ folgt $x = 4-u$.\n- **Grenzen:** $x=0 \\Rightarrow u=4$ und $x=3 \\Rightarrow u=1$.\n\n$$\\int_0^3 \\frac{x}{\\sqrt{4-x}}\\,dx = \\int_4^1 \\frac{4-u}{\\sqrt{u}}\\,(-du) = \\int_1^4 \\left(4u^{-1/2}-u^{1/2}\\right)du$$\n\nDas Minus habe ich genutzt, um die Grenzen zu tauschen.\n\n$$= \\left[8\\sqrt{u}-\\tfrac23 u^{3/2}\\right]_1^4 = \\left(16-\\tfrac{16}{3}\\right)-\\left(8-\\tfrac23\\right) = \\tfrac{32}{3}-\\tfrac{22}{3} = \\tfrac{10}{3}$$\n\n**Kurze Probe:** Der Integrand steigt von $0$ auf $3$ und ist linksgekrümmt, liegt also unter der Verbindungsgeraden mit der Fläche $4{,}5$. Damit ist $\\tfrac{10}{3}\\approx 3{,}33$ plausibel.",
+   "coach": [
+    "Stark gelöst: $\\tfrac{10}{3}$ ist richtig. Du hast das restliche $x$ durch $4-u$ ausgedrückt, beide Grenzen umgerechnet und das Minus aus $dx$ korrekt zum Tauschen der Grenzen genutzt. Auch deine Abschätzung über die Gerade ($4{,}5$ als obere Schranke) ist schlüssig.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Substitutionsmethode anwenden (LK)“, und es ist als erreicht gespeichert.**\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach können wir mit einem neuen Lernziel weitermachen. Passt das so, oder hast du noch Fragen zur Substitution?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+      "expectedStateVersion": 224,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+      "savedMastery": 1,
+      "stateVersion": 225,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9415cfa1-ee78-543d-861d-b048048e897c"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 404,
+   "conversation": 64,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 225,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 225,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 405,
+   "conversation": 64,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt, als Nächstes steht eine Prüfung an. Hier ist sie.\n\nDein aktives Lernziel: Energie im Solarhaus\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab, als Text oder als gut lesbares Foto. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nIn einem Haus gibt es eine Solaranlage, einen Akku, eine Wärmepumpe und eine Ladestation. Alle Leistungen sind in Kilowatt angegeben, alle Zeiten $x$ in Stunden. Das Integral der Leistung über die Zeit ist die Energie in Kilowattstunden. In jedem Teil beginnt die Zeit neu bei $x=0$. Berechne die Integrale mit einer Stammfunktion und zeige deinen Rechenweg. Mit einem digitalen Werkzeug darfst du nur prüfen.\n\n**A.** Am Morgen steigt die Leistung $P(x)$ der Solaranlage in $4$ Stunden von $2\\,\\mathrm{kW}$ auf $6\\,\\mathrm{kW}$. Dabei wächst nicht die Leistung selbst linear mit der Zeit, sondern ihr Quadrat $P(x)^2$. Stelle einen Term für $P(x)$ auf. Berechne die Energie, die die Anlage in diesen $4$ Stunden liefert. Eine Technikerin schätzt die Energie mit dem Mittelwert aus Anfangsleistung und Endleistung auf $16\\,\\mathrm{kWh}$. Gib an, ob ihre Schätzung im Modell zu groß oder zu klein ist und um wie viele Kilowattstunden.\n\n**B.** Für den Akku gilt $B(x)=(3-x)\\cdot e^{(6x-x^2)/9}$ mit $0\\le x\\le6$. Bei positiven Werten wird er geladen, bei negativen gibt er Energie ab. Emre untersucht die ganzen $6$ Stunden. Er schreibt: „Das Integral ist null. Also wurde der Akku in dieser Zeit gar nicht geladen.“ Prüfe mit einer eigenen Rechnung, ob der Wert null stimmt. Wähle dafür selbst eine passende Substitution oder Regel. Was sagt der Wert des Integrals über den Akkustand nach $6$ Stunden? Berechne, um wie viele Kilowattstunden der Akku in dieser Zeit höchstens voller ist als zu Beginn. Begründe, warum es nicht mehr sein kann, und beurteile damit Emres Schluss.\n\n**C.** Von der Auswertung der Wärmepumpe ist nur eine Zeile übrig. Die Energie in Kilowattstunden ist dort nach der Substitution $u=x^2+9$ mit $x\\ge0$ so angegeben:\n\n$$\\frac32\\int_9^{25}\\frac{1}{\\sqrt u}\\,du$$\n\nBestimme den Term $R(x)$ der ursprünglichen Leistung und den Zeitraum, über den integriert wurde. Begründe beides. Berechne auch die Energie.\n\n**D.** Die Ladestation hat die Leistung $L(x)=x\\cdot\\sqrt{2x+1}$ mit $0\\le x\\le4$. Clara will die Energie in diesen $4$ Stunden berechnen. Sie setzt $u=2x+1$, löst nach $x=\\frac{u-1}{2}$ auf und schreibt:\n\n$$\\int_0^4x\\cdot\\sqrt{2x+1}\\,dx=\\int_0^4\\frac{u-1}{2}\\cdot\\sqrt u\\,du=\\frac{56}{15}\\approx3{,}73$$\n\nDas zweite Integral hat sie richtig ausgerechnet. Beim Übergang vom ersten zum zweiten Integral stecken aber Fehler. Finde alle Fehler, erkläre sie und berechne die richtige Energie. Zeige außerdem ohne Stammfunktion, dass $3{,}73\\,\\mathrm{kWh}$ zu wenig sind. Wähle dazu einen geeigneten Zeitraum. Gib einen Wert an, den die Leistung $L(x)$ dort nie unterschreitet, und begründe das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 226,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9415cfa1-ee78-543d-861d-b048048e897c"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 226,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 226,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9415cfa1-ee78-543d-861d-b048048e897c"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+      "expectedStateVersion": 226,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 227
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 227,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d89d813-29dc-5e76-b004-98ed6b6fe8ce"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 406,
+   "conversation": 64,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Solaranlage**\n\n$P(x)^2$ ist linear, von $2^2=4$ auf $6^2=36$ in 4 Stunden. Also gilt $P(x)^2=4+8x$ und, weil $P\\ge0$ ist, $P(x)=\\sqrt{4+8x}$.\n\nMit $u=4+8x$ ist $du=8\\,dx$, und die Grenzen sind $4$ und $36$:\n\n$$E=\\int_0^4\\sqrt{4+8x}\\,dx=\\frac18\\int_4^{36}\\sqrt u\\,du=\\left[\\tfrac1{12}u^{3/2}\\right]_4^{36}=\\frac{216-8}{12}=\\frac{52}{3}\\approx17{,}33\\,\\mathrm{kWh}$$\n\nDie Schätzung von $16\\,\\mathrm{kWh}$ ist **zu klein**, und zwar um $\\frac43\\approx1{,}33\\,\\mathrm{kWh}$. Das passt dazu, dass die Wurzelfunktion rechtsgekrümmt ist und oberhalb der Verbindungsgeraden liegt.\n\n**B. Akku**\n\nIch setze $u=\\frac{6x-x^2}{9}$. Dann ist $du=\\frac{6-2x}{9}\\,dx=\\frac29(3-x)\\,dx$, also $(3-x)\\,dx=\\frac92\\,du$. Die Grenzen sind $u(0)=0$ und $u(6)=0$.\n\n$$\\int_0^6B(x)\\,dx=\\frac92\\int_0^0e^u\\,du=0$$\n\nDer Wert null stimmt. Er ist die Nettoänderung: Nach 6 Stunden ist der Akku genauso voll wie zu Beginn (im Modell ohne weitere Verluste).\n\nDie Änderung bis zum Zeitpunkt $x$ ist\n$$F(x)=\\int_0^xB(t)\\,dt=\\frac92\\left(e^{(6x-x^2)/9}-1\\right)$$\n\nDer $e$-Term ist immer positiv. Deshalb ist $B>0$ für $x<3$ und $B<0$ für $x>3$. $F$ steigt also bis $x=3$ und fällt danach, das Maximum liegt bei $x=3$:\n\n$$F(3)=\\frac92(e-1)\\approx7{,}73\\,\\mathrm{kWh}$$\n\nVoller kann der Akku nicht sein, weil ab $x=3$ nur noch Energie abgegeben wird. Emres Schluss ist **falsch**: In den ersten 3 Stunden werden etwa $7{,}73\\,\\mathrm{kWh}$ geladen und in den nächsten 3 Stunden wieder abgegeben. Null heißt nur, dass sich beides aufhebt.\n\n**C. Wärmepumpe**\n\nAus $u=x^2+9$ folgt $du=2x\\,dx$. Rückwärts eingesetzt:\n\n$$\\frac32\\cdot\\frac{1}{\\sqrt u}\\,du=\\frac32\\cdot\\frac{2x}{\\sqrt{x^2+9}}\\,dx=\\frac{3x}{\\sqrt{x^2+9}}\\,dx$$\n\nAlso ist $R(x)=\\dfrac{3x}{\\sqrt{x^2+9}}$.\n\nZeitraum: $x^2+9=9$ gibt $x=0$, und $x^2+9=25$ gibt $x=4$ (wegen $x\\ge0$ nicht $-4$). Integriert wurde also von $0$ bis $4$ Stunden.\n\n$$E=\\frac32\\left[2\\sqrt u\\right]_9^{25}=3\\,(5-3)=6\\,\\mathrm{kWh}$$\n\n**D. Ladestation**\n\nClara hat zwei Fehler gemacht:\n1. $dx$ wurde einfach durch $du$ ersetzt. Wegen $du=2\\,dx$ ist aber $dx=\\frac12\\,du$.\n2. Die Grenzen wurden nicht umgerechnet. $0$ und $4$ sind $x$-Werte, die $u$-Grenzen sind $u(0)=1$ und $u(4)=9$.\n\nRichtig:\n$$E=\\int_1^9\\frac{u-1}{2}\\sqrt u\\cdot\\frac12\\,du=\\frac14\\int_1^9\\left(u^{3/2}-u^{1/2}\\right)du=\\frac14\\left[\\tfrac25u^{5/2}-\\tfrac23u^{3/2}\\right]_1^9$$\n$$=\\frac14\\left(\\left(\\tfrac{486}{5}-18\\right)-\\left(\\tfrac25-\\tfrac23\\right)\\right)=\\frac14\\cdot\\frac{1192}{15}=\\frac{298}{15}\\approx19{,}87\\,\\mathrm{kWh}$$\n\n**Ohne Stammfunktion:** Ich wähle den Zeitraum $2\\le x\\le4$. Die Faktoren $x$ und $\\sqrt{2x+1}$ sind dort positiv und wachsend, also wächst auch $L$. Damit gilt dort $L(x)\\ge L(2)=2\\sqrt5\\approx4{,}47\\,\\mathrm{kW}$.\n\nAllein in diesen 2 Stunden sind es also mindestens $2\\cdot2\\sqrt5\\approx8{,}94\\,\\mathrm{kWh}$. Von $0$ bis $2$ ist $L\\ge0$, dort wird nichts abgezogen. Die Gesamtenergie ist daher mindestens $8{,}94\\,\\mathrm{kWh}$, und $3{,}73\\,\\mathrm{kWh}$ sind zu wenig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist „Energie im Solarhaus“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Solaranlage | 3 / 3 | $P(x)=\\sqrt{4+8x}$ korrekt aufgestellt, $\\tfrac{52}{3}\\,\\mathrm{kWh}$ berechnet, Schätzung um $\\tfrac43\\,\\mathrm{kWh}$ zu klein. |\n| **B** Akku | 3 / 3 | Null bestätigt, Maximum $\\tfrac92(e-1)\\approx7{,}73\\,\\mathrm{kWh}$ über den Vorzeichenwechsel bei $x=3$ begründet, Emres Schluss widerlegt. |\n| **C** Wärmepumpe | 3 / 3 | $R(x)$ über $du=2x\\,dx$ zurückgewonnen, Zeitraum begründet (ohne $-4$), $6\\,\\mathrm{kWh}$. |\n| **D** Ladestation | 3 / 3 | Beide Fehler erklärt, $\\tfrac{298}{15}\\,\\mathrm{kWh}$ richtig, Abschätzung ohne Stammfunktion sauber. |\n\n**Zum Vergleich mit der Musterlösung:** In D schätzt sie nur die letzte Stunde ab: Dort ist $L(x)\\ge L(3)=3\\sqrt7\\approx7{,}94\\,\\mathrm{kW}$, also sind es allein in dieser Stunde mehr als $3{,}73\\,\\mathrm{kWh}$. Dein Zeitraum von $2$ bis $4$ Stunden ist genauso gültig.\n\nAls Nächstes wäre **„Partielle Integration anwenden (LK)“** dran. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+      "expectedStateVersion": 227,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9415cfa1-ee78-543d-861d-b048048e897c",
+      "savedMastery": 1,
+      "stateVersion": 228,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 17.6
+   }
+  }
+ ]
+}

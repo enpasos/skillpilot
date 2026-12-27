@@ -953,7 +953,8 @@ class LearningPlanNationalCourseIntegrationTest {
     /** The current course with the folder that held these blocks until late December 2026. */
     private CompositionViewService courseWithFolder(DissolvedFolder example, Path directory) throws Exception {
         Path current = Path.of(curriculum.getDirectory()).resolve("DE/Gymnasium/composition-views").resolve(example.subject());
-        String name = example.view() + ".view.json";
+        // The files of Mathematics leave the subject out of their names.
+        String name = example.view().replace("-gym-math-", "-") + ".view.json";
         var view = json.readTree(Files.readString(current.resolve(name)));
         assertThat(wrapInFolder(view, example)).isTrue();
         return course(example.subject(), Map.of(name, json.writeValueAsString(view)), directory);

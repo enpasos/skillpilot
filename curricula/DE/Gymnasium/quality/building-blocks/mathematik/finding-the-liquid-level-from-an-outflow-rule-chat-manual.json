@@ -1,0 +1,1406 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "448b6bcb-f479-5ba8-965f-19032c9439e0",
+ "label": "finding-the-liquid-level-from-an-outflow-rule",
+ "title": "Die Füllhöhe aus einer Abflussregel bestimmen",
+ "taskId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+ "contentSha256": "sha256:85e841630036e019fb4b0ea37c24607cf0a6edae6fd1f6dfefc3dbe8338fae82",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [
+   "Lernkarten - Komplexe Zahlen und Parameter"
+  ],
+  "status": "complete",
+  "turns": 643,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/manual/walk-manual-transcript-643.json",
+   "finalSha256": "sha256:e69b613321ecb4113f8660ed0f70fd8c36bf2339502fe7209e0d0891ec45001d",
+   "sha256": "sha256:4fdfe4052ccec35567cdc28bab3ae662b61081d656570403acbe0660d3b3b6d8",
+   "bytes": 2404340,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 148,
+   "firstGoalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 147
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+     "completed": true,
+     "turn": 150,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+     "completed": true,
+     "turn": 156,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+     "completed": true,
+     "turn": 161,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 152,
+   "conversation": 25,
+   "stoppedAtGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 153,
+   "newLearningSession": true,
+   "resumedAtGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:61e49c017b372d2e24a519e24e330e00f851a5bef3cb75c7343d3f18cfc0e06c",
+    "rubricRevision": "sha256:4c6893ae3a0b8544c38d667fac173aa5aa1da1c6d35f58f07cf8bfa30a35032e",
+    "fingerprint": "sha256:d183baac9fc5a3ea049854dd712588369b896738a9d8bace50d781058194a9f2",
+    "passedAt": "2026-12-27T03:50:29.421946Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 163,
+   "taskCoverage": 1,
+   "handedInTurn": 164,
+   "evaluatedInTurn": 164,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 164,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 164,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:61e49c017b372d2e24a519e24e330e00f851a5bef3cb75c7343d3f18cfc0e06c",
+    "rubricRevision": "sha256:4c6893ae3a0b8544c38d667fac173aa5aa1da1c6d35f58f07cf8bfa30a35032e",
+    "fingerprint": "sha256:d183baac9fc5a3ea049854dd712588369b896738a9d8bace50d781058194a9f2",
+    "passedAt": "2026-12-27T03:50:29.421946Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "58fda9b4-4336-5594-99ce-722c4a453372",
+   "toTitle": "Differenzialgleichungen zweiter Ordnung untersuchen (LK)",
+   "to": {
+    "block": "the-second-order-differential-equation-for-oscillations",
+    "unitId": "1612c596-99ae-524c-bd91-a0ea633f7f1c"
+   },
+   "turn": 165,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 147,
+   "goalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 151,
+   "goalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 158,
+   "goalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 163,
+   "goalId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 165,
+   "goalId": "58fda9b4-4336-5594-99ce-722c4a453372",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T03:46:35.558Z",
+   "endedAt": "2026-12-27T03:47:27.216Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T03:47:27.965Z",
+   "endedAt": "2026-12-27T03:50:48.865Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5fe4218e-4fb0-5339-8764-c989befa244e": "Modelle mit Differenzialgleichungen erster Ordnung bilden",
+  "963907f9-8d4c-5e1c-945d-10b7be07e1b9": "Richtungsfelder erarbeiten und interpretieren",
+  "28cdee95-3c8e-5760-a68a-405b7f9c6cbf": "Differenzialgleichungen erster Ordnung elementar lösen",
+  "77c67c92-20ff-58c3-9e9d-3850df1f255f": "Zwei Wasseruhren im Museum",
+  "58fda9b4-4336-5594-99ce-722c4a453372": "Differenzialgleichungen zweiter Ordnung untersuchen (LK)",
+  "eb112b6f-4cc4-58af-975a-f1ea61b727f0": "Parabelbahnen mithilfe von Parametern darstellen (LK)",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln"
+ },
+ "cost": {
+  "coachUsd": 1.0249,
+  "learnerUsd": 0.1709,
+  "totalUsd": 1.1958
+ },
+ "startedAt": "2026-12-27T03:46:35.558Z",
+ "finishedAt": "2026-12-27T03:50:48.865Z",
+ "transcript": [
+  {
+   "index": 147,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modelle mit Differenzialgleichungen erster Ordnung bilden\n\nBisher hattest du meist die Änderungsrate als Funktion der **Zeit**, etwa $a(t)=12-3t$. Jetzt hängt sie oft vom **Bestand selbst** ab.\n\nZum Einstieg:\n\nEin zylindrisches Regenfass hat die Grundfläche $2000\\,\\mathrm{cm}^2$, das Wasser steht $100\\,\\mathrm{cm}$ hoch. Du öffnest unten den Hahn. Im ersten Augenblick fließen $10\\,000\\,\\mathrm{cm}^3$ pro Minute ab. Für solche Gefäße nimmt man an, dass die Sinkgeschwindigkeit proportional zur Wurzel aus der Füllhöhe ist.\n\n**Wie könnte eine Gleichung aussehen, die die Änderungsrate $h'(t)$ der Füllhöhe mit der Füllhöhe $h(t)$ verknüpft?**\n\nProbier deine erste Idee und erkläre kurz, was die Zahlen darin bedeuten. Wenn dir das neu ist, sag „erklär es mir“. Wenn du dich schon sicher fühlst, kannst du auch „Aufgabe“ schreiben und direkt an einer Anwendung arbeiten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 115
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eb112b6f-4cc4-58af-975a-f1ea61b727f0"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Modelle mit Differenzialgleichungen erster Ordnung bilden**\n\nDie Frage dahinter: Wie beschreibt man einen Vorgang, wenn man nur weiß, **wie schnell** sich etwas gerade ändert?\n\n**Ein Beispiel:** Ein Regenfass hat die Grundfläche $2000\\,\\text{cm}^2$, und das Wasser steht $100\\,\\text{cm}$ hoch. Du öffnest unten den Hahn. Im ersten Augenblick fließen $10\\,000\\,\\text{cm}^3$ pro Minute ab.\n\nDer Wasserstand sinkt dann zuerst mit $\\frac{10\\,000}{2000} = 5\\,\\text{cm}$ pro Minute.\n\nIst das Fass also nach $\\frac{100}{5} = 20$ Minuten leer?\n\n**Was meinst du, und warum?** Eine erste Vermutung reicht. Wenn du magst, erkläre ich dir auch zuerst, wie man daraus eine Differenzialgleichung baut."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eb112b6f-4cc4-58af-975a-f1ea61b727f0"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, nein, es dauert länger als 20 Minuten. Wenn der Wasserstand sinkt, wird der Druck am Hahn kleiner und es fließt weniger ab, also sinkt das Wasser immer langsamer. Die 5 cm pro Minute gelten nur ganz am Anfang.",
+   "coach": [
+    "Genau richtig, und gut begründet: Die Änderungsrate bleibt nicht gleich, weil sie **vom aktuellen Stand abhängt**.\n\nGenau das hält eine Differenzialgleichung fest. $h'(t)$ ist die momentane Änderungsrate der Füllhöhe. Für solche Gefäße nimmt man oft an, dass die Sinkgeschwindigkeit proportional zur Wurzel aus der Füllhöhe ist:\n\n$$h'(t) = -k\\cdot\\sqrt{h(t)} \\qquad (k>0)$$\n\nDas Minus steht da, weil der Stand sinkt. Aus $h=100$ und $h'=-5$ folgt $k=0{,}5$.\n\nJetzt stellst du selbst solche Gleichungen auf.\n\n**Der Fischteich**\n\nIn einem Teich leben Fische. $B(t)$ ist ihre gesamte Masse in Kilogramm nach $t$ Jahren.\n\n**a)** Der Teich ist neu und bietet viel Platz. Je Kilogramm Fisch kommen zu jedem Zeitpunkt $0{,}4\\,\\text{kg}$ pro Jahr hinzu. Stelle eine Differenzialgleichung für $B$ auf.\n\n**b)** Zusätzlich holen Angler gleichmäßig $60\\,\\text{kg}$ pro Jahr heraus. Ändere die Gleichung. Erkläre beide Zahlen mit ihrer Einheit. Berechne die Änderungsrate bei $200\\,\\text{kg}$ und bei $100\\,\\text{kg}$ und deute sie.\n\n**c)** In einem zweiten Teich wird nicht geangelt. Dort ist nur Platz für $500\\,\\text{kg}$ Fisch. Die Änderungsrate ist proportional zum noch freien Platz. Bei $200\\,\\text{kg}$ wächst der Bestand mit $45\\,\\text{kg}$ pro Jahr. Stelle die Differenzialgleichung auf und bestimme alle Zahlen darin.\n\n**d)** Für einen dritten Teich gilt $B'=-0{,}1\\cdot(B-300)$. Mila sagt: „Wegen des Minuszeichens nimmt der Bestand immer ab.“ Prüfe das mit einem Zahlenbeispiel und erkläre, was die $300$ und die $0{,}1$ bedeuten.\n\nSchick mir deine Lösung mit kurzen Begründungen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Pro Kilogramm kommen 0,4 kg pro Jahr dazu, also ist der Zuwachs proportional zum Bestand:\n$$B'(t)=0{,}4\\cdot B(t)$$\n\n**b)** $$B'(t)=0{,}4\\cdot B(t)-60$$\n- 0,4 hat die Einheit „1/Jahr“ (kg pro Jahr je kg Fisch). Das ist der Zuwachs.\n- 60 hat die Einheit kg/Jahr. Das ist die Fangmenge, die nicht vom Bestand abhängt.\n\nBei 200 kg: $0{,}4\\cdot200-60=+20$ kg/Jahr, der Bestand wächst.\nBei 100 kg: $0{,}4\\cdot100-60=-20$ kg/Jahr, der Bestand schrumpft, weil mehr geangelt wird, als nachwächst.\nDazwischen liegt $B=150$, denn $0{,}4\\cdot150=60$. Dort bleibt der Bestand gleich.\n\n**c)** Der freie Platz ist $500-B$, also $B'(t)=k\\cdot(500-B(t))$.\nEinsetzen: $45=k\\cdot(500-200)=300k$, also $k=0{,}15$ (1/Jahr).\n$$B'(t)=0{,}15\\cdot(500-B(t))$$\nProbe: $0{,}15\\cdot300=45$ ✓\n\n**d)** Mila hat nicht recht. Bei $B=200$ ist $B'=-0{,}1\\cdot(200-300)=+10$ kg/Jahr, der Bestand nimmt also zu. Bei $B=400$ ist $B'=-10$ kg/Jahr, er nimmt ab. Das Vorzeichen hängt also auch von der Klammer ab.\n\nDie 300 (kg) ist der Bestand, bei dem sich nichts ändert, weil dort $B'=0$ ist. Von beiden Seiten bewegt sich der Bestand darauf zu.\nDie 0,1 (1/Jahr) gibt an, wie schnell das geht: Die momentane Änderungsrate ist 10 % des Abstands zu 300 pro Jahr. Bei 100 kg Abstand sind das also 10 kg/Jahr.",
+   "coach": [
+    "Alles richtig, a) bis d). Nach meiner Einschätzung hast du das Lernziel **„Modelle mit Differenzialgleichungen erster Ordnung bilden“** erreicht, und es ist gespeichert.\n\n- **a) und b):** Du hast den bestandsabhängigen Zuwachs sauber von der festen Entnahme getrennt und die Einheiten korrekt angegeben. Stark ist auch, dass du zusätzlich $B=150$ gefunden hast, wo sich nichts ändert. Liegt der Bestand darüber, wächst er weiter, liegt er darunter, schrumpft er. Von diesem Wert läuft er also weg.\n- **c):** Freier Platz, Ansatz, $k=0{,}15$ pro Jahr und Probe stimmen.\n- **d):** Dein Gegenbeispiel widerlegt Mila, und du hast $300$ und $0{,}1$ richtig gedeutet. Anders als bei $150$ in b) läuft der Bestand hier auf $300$ **zu**.\n\nAls Nächstes käme **„Richtungsfelder erarbeiten und interpretieren“**. Dort siehst du solchen Gleichungen an, wie ihre Lösungskurven verlaufen, ohne sie zu lösen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5fe4218e-4fb0-5339-8764-c989befa244e",
+      "savedMastery": 1,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "963907f9-8d4c-5e1c-945d-10b7be07e1b9"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Richtungsfelder erarbeiten und interpretieren**\n\nDie Frage dahinter: Was kann man über den Verlauf einer Lösung sagen, **ohne die Gleichung zu lösen**?\n\n**Die Idee:** Eine Differenzialgleichung gibt dir an jeder Stelle eine Steigung vor. Nimm den Patienten mit Tropf: Er bekommt $6\\,\\text{mg}$ Wirkstoff pro Stunde, und je vorhandenem Milligramm werden pro Stunde $0{,}2\\,\\text{mg}$ abgebaut:\n\n$$m' = 6 - 0{,}2\\cdot m$$\n\nBei $m=10$ ist die Steigung $4$. Also zeichnest du im $t$-$m$-Koordinatensystem auf der Höhe $10$ kurze Striche mit der Steigung $4$. Machst du das auf vielen Höhen, entsteht das **Richtungsfeld**. Eine Lösungskurve folgt diesen Strichen.\n\n**Deine erste Vermutung:** Der Patient startet ohne Wirkstoff, also bei $m(0)=0$. Wie verläuft die Kurve, und sammelt sich auf Dauer immer mehr Wirkstoff an? Begründe mit den Steigungen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 117
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Richtungsfelder erarbeiten und interpretieren\n\nEin Patient bekommt 6 mg Wirkstoff pro Stunde, und gleichzeitig baut sein Körper einen Teil davon ab. Für die Wirkstoffmenge m (in mg) gilt:\n\n$$m' = 6 - 0{,}2 \\cdot m$$\n\nSammelt sich dabei immer mehr Wirkstoff an? Das kannst du beantworten, **ohne die Funktion m(t) zu kennen**.\n\n**Die Idee:** Die Gleichung sagt dir zu jeder Menge m, wie steil der Graph dort verläuft. Bei m = 10 ist zum Beispiel m′ = 6 − 2 = 4, die Menge wächst dort also um 4 mg pro Stunde.\n\nZeichnest du in einem Koordinatensystem (Zeit t nach rechts, Menge m nach oben) an vielen Punkten einen kurzen Strich mit dieser Steigung, entsteht das **Richtungsfeld**. Eine **Lösungskurve** beginnt bei einem Anfangswert und folgt den Strichen.\n\n**Jetzt du:** Berechne die Steigung bei m = 30 und bei m = 40. Was vermutest du damit: Wie entwickelt sich die Menge auf Dauer, wenn der Patient mit m(0) = 0 startet?\n\nEine erste Vermutung reicht. Wenn du lieber erst ein vollständiges Beispiel sehen möchtest oder an diesem Thema schon gearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "m = 30: m′ = 6 − 0,2·30 = 0, die Menge ändert sich dort also nicht.\nm = 40: m′ = 6 − 0,2·40 = −2, die Menge nimmt dort um 2 mg pro Stunde ab.\n\nMeine Vermutung: Bei Start mit m(0) = 0 steigt die Menge, aber immer langsamer, und nähert sich 30 mg an, ohne darüber hinauszugehen. Es sammelt sich also nicht unbegrenzt Wirkstoff an.",
+   "coach": [
+    "Alles richtig. Bei m = 30 liegt ein **Gleichgewicht**: Wer dort startet, bleibt dort. Deine Vermutung stimmt auch. Unterhalb von 30 mg ist die Steigung positiv, wird aber immer kleiner, je näher die Menge an 30 herankommt.\n\nJetzt probierst du das an einer neuen Situation selbst aus.\n\n**Das Konto der Stiftung**\n\nEine Stiftung hat ihr Geld angelegt und zahlt daraus laufend Stipendien. K(t) ist der Kontostand in tausend Euro nach t Jahren. Im Modell gilt für K > 0 die Gleichung\n\n$$K' = 0{,}04 \\cdot K - 2$$\n\nIst das Konto leer, enden die Zahlungen, und das Modell gilt nicht mehr.\n\n**a)** Berechne die Steigungen für K = 10, 25, 50, 75 und 100. Beschreibe, wie das Richtungsfeld aussieht.\n\n**b)** Skizziere die Lösungskurven mit K(0) = 75, K(0) = 50 und K(0) = 40 und beschreibe ihren Verlauf. Was geschieht jeweils auf Dauer? Prüfe deine Skizze mit einem digitalen Werkzeug.\n\nDeine Skizze kannst du als Foto schicken. Für die Prüfung eignet sich zum Beispiel GeoGebra mit dem Befehl `Richtungsfeld(...)`, wobei die Achsen dort x und y heißen. Schreib dazu, was du eingegeben hast und was du siehst. Falls du gerade kein Werkzeug zur Hand hast, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Steigungen** mit K′ = 0,04·K − 2:\n\n| K | 10 | 25 | 50 | 75 | 100 |\n|---|---|---|---|---|---|\n| K′ | −1,6 | −1 | 0 | 1 | 2 |\n\nDie Steigung hängt nur von K ab, nicht von t. In jeder waagerechten Zeile sind die Striche also parallel. Bei K = 50 liegen sie waagerecht, darüber steigen sie und werden nach oben steiler, darunter fallen sie und werden nach unten steiler.\n\n**b) Skizze und Verlauf**\n- **K(0) = 75:** Start mit Steigung 1. Die Kurve steigt immer steiler, weil mit K auch K′ wächst. Auf Dauer wächst das Konto unbegrenzt.\n- **K(0) = 50:** waagerechte Gerade, denn K′ = 0. Die Zinsen (2 000 € pro Jahr) decken genau die Stipendien, der Stand bleibt bei 50 000 €.\n- **K(0) = 40:** Start mit Steigung −0,4. Die Kurve fällt immer steiler, und das Konto ist irgendwann leer. Dort endet das Modell.\n\n50 ist also wieder ein Gleichgewicht, aber anders als beim Medikament: Die Kurven laufen davon weg statt darauf zu.\n\n**Prüfung mit GeoGebra**\nZuerst habe ich `Richtungsfeld(0.04K - 2)` eingegeben, das ging nicht, weil die Variable y heißen muss. Dann:\n- `Richtungsfeld(0.04y - 2)`\n- `LöseDGL(0.04y - 2, (0, 75))`, ebenso mit (0, 50) und (0, 40)\n- Fenster auf x von 0 bis 45 und y von 0 bis 110 gestellt, weil man im Standardausschnitt kaum etwas gesehen hat\n\nZu sehen ist das Feld wie oben beschrieben. Die Kurve ab 75 geht nach oben und ist bei x = 20 etwa bei 106. Die ab 50 bleibt waagerecht. Die ab 40 ist bei x = 20 etwa bei 28 und schneidet die x-Achse bei ungefähr 40. Das Konto wäre also nach rund 40 Jahren leer. Das passt zu meiner Skizze.",
+   "coach": [
+    "Das ist vollständig richtig, und deine GeoGebra-Werte passen. Ein Gleichgewicht wie bei K = 50, von dem die Kurven weglaufen, heißt **instabil**. Das beim Medikament war **stabil**. Gut ist auch, dass du das Modellende beim leeren Konto beachtet hast.\n\nBisher hing die Steigung nur von der Höhe ab. Ein Fall fehlt noch, nämlich dass auch die Zeit in der Gleichung steht:\n\n$$y' = 1 + t - y \\qquad (t \\ge 0)$$\n\n1. Berechne die Steigungen in den Punkten (0 | 0), (0 | 3), (2 | 1) und (2 | 3). Wo im Koordinatensystem sind die Striche waagerecht? Ist das eine Lösungskurve, also ein Gleichgewicht?\n2. Skizziere **ohne Werkzeug** die Lösungskurven mit y(0) = 3 und y(0) = −1. Beschreibe ihren Verlauf und was auf Dauer mit ihnen geschieht.\n\nSchick mir diesmal möglichst ein Foto deiner Skizze. Wenn das nicht geht, beschreibe, durch welche Punkte und in welche Richtungen deine Kurven laufen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Steigungen** mit y′ = 1 + t − y:\n\n| Punkt | (0 \\| 0) | (0 \\| 3) | (2 \\| 1) | (2 \\| 3) |\n|---|---|---|---|---|\n| y′ | 1 | −2 | 2 | 0 |\n\nWaagerecht sind die Striche dort, wo 1 + t − y = 0 ist, also auf der Geraden **y = t + 1**.\n\nDiese Gerade ist aber **keine Lösungskurve** und auch kein Gleichgewicht. Sie selbst hat die Steigung 1, das Feld verlangt auf ihr aber die Steigung 0. Eine Kurve kreuzt sie also nur waagerecht.\n\n**2. Skizze** (ein Foto geht gerade nicht, deshalb beschreibe ich sie)\n\n- **y(0) = 3:** Start in (0 | 3) mit Steigung −2. Die Kurve fällt immer flacher und erreicht ungefähr bei (1 | 2) die Gerade y = t + 1. Dort hat sie einen Tiefpunkt. Danach steigt sie wieder, etwa durch (2 | 2,4) und (4 | 4,05), und wird fast so steil wie 1.\n- **y(0) = −1:** Start in (0 | −1) mit Steigung 2. Die Kurve steigt, schneidet die t-Achse etwa bei t = 0,6 und wird dabei flacher, etwa durch (1 | 0,6), (2 | 1,9) und (4 | 4).\n\n**Auf Dauer** wachsen beide unbegrenzt und nähern sich der Geraden **y = t** an, die erste von oben, die zweite von unten.\n\n**Probe:** Für y = t ist y′ = 1, und 1 + t − t = 1. Also ist y = t selbst eine Lösungskurve. Liegt eine Kurve darüber (y > t), ist y′ < 1 und der Abstand schrumpft. Liegt sie darunter, ist y′ > 1 und sie holt auf.",
+   "coach": [
+    "Alles richtig, auch deine Probe mit y = t. Du hast sauber unterschieden: Auf der Geraden y = t + 1 sind die Striche waagerecht, sie ist aber keine Lösung. Die Gerade y = t dagegen ist eine Lösung, und die anderen Kurven nähern sich ihr an.\n\n**„Richtungsfelder erarbeiten und interpretieren“ ist damit nach meiner Einschätzung geschafft und gespeichert.** Du hast die Felder ausgewertet, Kurven skizziert, sie mit GeoGebra geprüft und das Langzeitverhalten begründet.\n\nIn dieser Einheit sind jetzt **3 Lernkarten fällig**. Danach wäre als nächstes Thema **„Differenzialgleichungen erster Ordnung elementar lösen“** dran.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zu den Richtungsfeldern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+      "savedMastery": 1,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 8
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet, **3 Karten sind fällig**. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit den Differenzialgleichungen erster Ordnung weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 118,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Differenzialgleichungen erster Ordnung elementar lösen\n\nBisher hast du gesehen, wohin Lösungen laufen. Jetzt berechnest du die Funktion selbst, zum Beispiel um zu sagen, **wann** ein Fass leer ist.\n\n**Variablen trennen** am Beispiel P′ = 0,3·P mit P(0) = 100:\n\n1. P′ als dP/dt schreiben und alles mit P auf eine Seite bringen (für P ≠ 0):\n $$\\frac{dP}{P} = 0{,}3\\,dt$$\n2. Beide Seiten integrieren:\n $$\\ln|P| = 0{,}3t + C$$\n3. Nach P auflösen. Das ergibt die **allgemeine Lösung**:\n $$P(t) = A\\cdot e^{0{,}3t}$$\n Dabei ist A = ±e^C. Auch die beim Teilen ausgeschlossene Lösung P = 0 ist mit A = 0 wieder dabei.\n4. Den Anfangswert einsetzen: A = 100. Die **spezielle Lösung** ist P(t) = 100·e^{0,3t}.\n\n**Jetzt du:** Ein Fass läuft aus. Die Wasserhöhe h (in cm, t in Minuten) erfüllt\n\n$$h' = -0{,}5\\cdot\\sqrt{h}, \\qquad h(0) = 100$$\n\nBestimme die allgemeine und die spezielle Lösung. **Wann ist das Fass leer?**\n\nWenn ein Schritt hakt, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 122
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eb112b6f-4cc4-58af-975a-f1ea61b727f0"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Trennen** (für h > 0):\n\n$$\\frac{dh}{\\sqrt{h}} = -0{,}5\\,dt$$\n\n**Integrieren:**\n\n$$2\\sqrt{h} = -0{,}5t + C$$\n\n**Allgemeine Lösung:** Mit c = C/2 gilt √h = c − 0,25t, also\n\n$$h(t) = (c - 0{,}25t)^2 \\quad \\text{für } c - 0{,}25t \\ge 0$$\n\nDie Einschränkung braucht man, weil eine Wurzel nicht negativ sein kann.\n\n**Anfangswert:** √100 = c − 0, also c = 10.\n\n$$h(t) = (10 - 0{,}25t)^2$$\n\n**Leer:** h = 0 gilt, wenn 10 − 0,25t = 0 ist, also **nach 40 Minuten**.\n\nDanach bleibt h = 0. Das ist die Lösung, die ich beim Teilen durch √h ausgeschlossen hatte. Die Formel allein würde nach t = 40 wieder ansteigen, was für ein auslaufendes Fass keinen Sinn ergibt. Sie gilt also nur für 0 ≤ t ≤ 40.\n\n**Probe:** h′ = 2·(10 − 0,25t)·(−0,25) = −0,5·(10 − 0,25t) = −0,5·√h ✓, und h(0) = 100 ✓",
+   "coach": [
+    "Alles richtig, mit Probe. Besonders gut ist, dass du an die verlorene Lösung h = 0 gedacht und den Gültigkeitsbereich der Formel angegeben hast.\n\nAls Nächstes zwei Vorgänge aus dem Labor, bei denen t wieder die Zeit in Minuten ist.\n\n**a)** Eine heiße Flüssigkeit kühlt ab. Für ihre Temperatur T in Grad Celsius gilt\n\n$$T' = -0{,}1\\cdot(T - 20)$$\n\nBestimme die allgemeine Lösung und die Lösung mit T(0) = 80. Wann ist die Flüssigkeit 35 Grad warm?\n\n**b)** Ein Stoff zerfällt, wenn sich zwei seiner Teilchen treffen. Für seine Konzentration y in Gramm pro Liter gilt\n\n$$y' = -0{,}5\\cdot y^2, \\qquad y(0) = 4$$\n\nLöse die Gleichung durch Trennen der Variablen. Wann ist die Konzentration auf 0,5 Gramm pro Liter gesunken? Wird sie im Modell jemals null?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Abkühlung**\n\nTrennen (für T ≠ 20):\n\n$$\\frac{dT}{T-20} = -0{,}1\\,dt \\quad\\Rightarrow\\quad \\ln|T-20| = -0{,}1t + C$$\n\n**Allgemeine Lösung:** T(t) = 20 + A·e^{−0,1t}. Mit A = 0 ist auch die beim Teilen ausgeschlossene Lösung T = 20 dabei.\n\n**Anfangswert:** 80 = 20 + A, also A = 60 und damit **T(t) = 20 + 60·e^{−0,1t}**.\n\n**35 Grad:** 35 = 20 + 60·e^{−0,1t}, also e^{−0,1t} = 1/4. Daraus folgt t = 10·ln 4 ≈ **13,9 Minuten**.\n\nProbe: T′ = −6·e^{−0,1t} = −0,1·(T − 20) ✓\n\n**b) Zerfall**\n\nTrennen (für y ≠ 0):\n\n$$\\frac{dy}{y^2} = -0{,}5\\,dt \\quad\\Rightarrow\\quad -\\frac{1}{y} = -0{,}5t + C$$\n\n**Allgemeine Lösung:** y(t) = 1/(0,5t + c) mit c = −C. Dazu kommt die Lösung y = 0, die diesmal durch kein c in der Formel entsteht.\n\n**Anfangswert:** 4 = 1/c, also c = 0,25 und damit **y(t) = 1/(0,5t + 0,25) = 4/(2t + 1)**.\n\n**0,5 g/l:** 4/(2t + 1) = 0,5, also 2t + 1 = 8 und damit t = **3,5 Minuten**.\n\n**Wird sie null?** Nein. Der Zähler ist 4 und der Nenner für t ≥ 0 positiv, also ist immer y > 0. Die Konzentration nähert sich für große t nur der Null an. Beim Fass war das anders, das war nach 40 Minuten wirklich leer.\n\nProbe: y′ = −8/(2t + 1)² und −0,5·y² = −0,5·16/(2t + 1)² = −8/(2t + 1)² ✓",
+   "coach": [
+    "Beides ist vollständig richtig, auch die Zeitpunkte und die Proben. Gut beobachtet ist der Unterschied zum Fass: Bei y′ = −0,5·y² wird die Null nie erreicht.\n\nNoch eine letzte Aufgabe. Diesmal entscheidest du selbst, welcher Weg passt:\n\n1. y′ = 6t − 4\n2. y′ = 2t·y\n3. y′ = t + y\n\n**a)** Gib für jede Gleichung an, ob du direkt integrieren oder die Variablen trennen kannst oder ob beides nicht geht. Begründe kurz.\n\n**b)** Wo es mit einem dieser beiden Wege geht, bestimme die allgemeine Lösung und die Lösung mit y(0) = 5."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Welcher Weg passt?**\n\n1. **y′ = 6t − 4: direkt integrieren.** Rechts steht nur t, kein y.\n2. **y′ = 2t·y: Variablen trennen.** Rechts steht ein Produkt aus einem Teil mit t und einem Teil mit y. Direkt integrieren geht nicht, weil y vorkommt und noch unbekannt ist.\n3. **y′ = t + y: beides geht nicht.** Direkt integrieren scheitert am y auf der rechten Seite. Trennen scheitert, weil t + y eine Summe ist und sich nicht als Produkt g(t)·k(y) schreiben lässt. Teilt man durch y, bekommt man y′/y = t/y + 1, und rechts steht immer noch beides zusammen.\n\n**b) Lösungen**\n\n**Zu 1:**\ny(t) = 3t² − 4t + C\nMit y(0) = 5 ist C = 5, also **y(t) = 3t² − 4t + 5**.\nProbe: y′ = 6t − 4 ✓\n\n**Zu 2:** Für y ≠ 0:\ndy/y = 2t dt\nln|y| = t² + C\n**y(t) = A·e^{t²}**, wobei mit A = 0 auch die ausgeschlossene Lösung y = 0 dabei ist.\nMit y(0) = 5 ist A = 5, also **y(t) = 5·e^{t²}**.\nProbe: y′ = 5·e^{t²}·2t = 2t·y ✓\n\nBei Gleichung 3 kann man trotzdem mit dem Richtungsfeld sehen, wie die Lösungen ungefähr verlaufen, auch ohne Formel.",
+   "coach": [
+    "Alles richtig, auch deine Entscheidungen und Begründungen. Dein Schlusssatz stimmt ebenfalls: Für y′ = t + y hilft das Richtungsfeld, auch wenn keiner der beiden Wege greift. (Lösen lässt sich die Gleichung trotzdem, nur mit einer anderen Methode.)\n\n**„Differenzialgleichungen erster Ordnung elementar lösen“ ist damit nach meiner Einschätzung geschafft und gespeichert.** Du hast direkt integriert, Variablen getrennt, Anfangswerte eingesetzt, verlorene konstante Lösungen beachtet und erkannt, wann Trennen nicht geht.\n\nIn dieser Einheit sind jetzt **2 Lernkarten fällig**. Danach käme die Abschlussaufgabe **„Zwei Wasseruhren im Museum“**. Das ist eine Prüfungsaufgabe, die du allein und ohne Hilfen bearbeitest und einmal vollständig abgibst.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zum Lösen der Gleichungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+      "savedMastery": 1,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "77c67c92-20ff-58c3-9e9d-3850df1f255f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet, **2 Karten sind fällig**. Bearbeite und bewerte sie in der Kartenansicht.\n\nSchreib danach wieder **„weiter“**, dann kommt die Abschlussaufgabe „Zwei Wasseruhren im Museum“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 123,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Wasseruhren im Museum\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest sie allein und gibst einmal **alle Teile zusammen** ab. Vor der Abgabe prüfe und kommentiere ich nichts.\n\n---\n\nEin Museum baut Wasseruhren nach. Aus einem Gefäß läuft unten Wasser ab, und am Wasserstand liest man die Zeit ab. $h(t)$ ist die Füllhöhe in Zentimetern nach $t$ Minuten. Die Sinkgeschwindigkeit sagt, um wie viele Zentimeter pro Minute der Wasserstand gerade sinkt.\n\nDie erste Uhr ist ein Zylinder mit der Grundfläche $200\\,\\mathrm{cm}^2$ und einem kleinen Loch im Boden. Der Abfluss in Kubikzentimetern pro Minute ist proportional zur Wurzel aus der Füllhöhe. Steht das Wasser $36\\,\\mathrm{cm}$ hoch, fließen in diesem Augenblick $240\\,\\mathrm{cm}^3$ pro Minute ab. Der Abfluss hängt nur vom Loch und von der Füllhöhe ab, nicht von der Grundfläche.\n\n**A.** Das Museum möchte das gleiche Loch auch in andere Zylinder bohren. $F$ ist die Grundfläche eines solchen Zylinders in Quadratzentimetern. Stelle für die Füllhöhe eine Differenzialgleichung auf, in der außer $h$ und $h'$ nur noch $F$ als Buchstabe vorkommt. Begründe, wie die Grundfläche in die Gleichung eingeht. Gib damit auch die Gleichung für die erste Uhr an. In einem der Zylinder sinkt das Wasser bei der Füllhöhe $25\\,\\mathrm{cm}$ gerade mit $0{,}5\\,\\mathrm{cm}$ pro Minute. Berechne seine Grundfläche.\n\n**B.** Eine Pumpe füllt in die erste Uhr gleichmäßig Wasser nach. Auf Dauer soll sich der Wasserstand bei $16\\,\\mathrm{cm}$ einstellen. Bestimme, wie viele Kubikzentimeter die Pumpe pro Minute liefern muss, und gib die neue Differenzialgleichung an.\n\nSkizziere dann auf Papier das Richtungsfeld mit den beiden Lösungskurven, die zur Zeit $t=0$ bei $4\\,\\mathrm{cm}$ und bei $36\\,\\mathrm{cm}$ beginnen. Gib deine Skizze als Text ab, und zwar so:\n- Gib in einer Tabelle an, welche Steigung die Striche auf den Höhen $4\\,\\mathrm{cm}$, $16\\,\\mathrm{cm}$ und $36\\,\\mathrm{cm}$ haben, jeweils zur Zeit $t=0$ und zur Zeit $t=10$.\n- Folge von beiden Anfangspunkten aus den Strichen. Gib für jede Kurve an, auf welcher Höhe sie zur Zeit $t=5$ ungefähr liegt. Berechne die neue Steigung auf dieser Höhe. Zeige, wie du mit ihr bis zur Zeit $t=10$ weitergehst, und nenne die Höhe, auf der du dann ungefähr ankommst. Näherungswerte genügen.\n- Gib für jede Kurve an, ob sie steigt oder fällt und ob sie dabei steiler oder flacher wird.\n\nBegründe mit den Steigungen, warum sich beide Kurven auf Dauer der Höhe $16\\,\\mathrm{cm}$ nähern.\n\n**C.** Bei einer zweiten Uhr läuft das Wasser durch ein langes, dünnes Rohr ab. Eine Pumpe gibt es hier nicht. Bei dieser Uhr ist die Sinkgeschwindigkeit proportional zur Füllhöhe selbst und nicht zu ihrer Wurzel. Am Anfang steht das Wasser $36\\,\\mathrm{cm}$ hoch, nach $20$ Minuten noch $12\\,\\mathrm{cm}$. Stelle die Differenzialgleichung auf. Leite durch Trennen der Variablen ihre allgemeine Lösung für $h>0$ her. Bestimme dann die Lösung für diese Uhr. Nach welcher Zeit steht das Wasser $6\\,\\mathrm{cm}$ hoch? Das Museum möchte, dass das völlig leere Gefäß das Ende einer Führung anzeigt. Entscheide mit deiner Lösung, ob diese Uhr im Modell dafür geeignet ist.\n\n**D.** Nun geht es wieder um die erste Uhr, aber ohne Pumpe. Jona will eine Zeitskala auf das Gefäß kleben. Er sagt: „Nach der halben Zeit bis zum Leerlaufen steht das Wasser auf der halben Anfangshöhe. Marken für gleich lange Zeiten haben also überall den gleichen Abstand.“ Prüfe das allgemein. Nimm dafür deine Gleichung für die erste Uhr, aber mit einer Konstante $k>0$ statt der Zahl und mit einer beliebigen Anfangshöhe $h_0>0$. Leite die Füllhöhe $h(t)$ für die Zeit bis zum Leerlaufen her und bestimme die Zeit $T$, nach der das Gefäß leer ist. Welcher Anteil der Anfangshöhe ist nach der Zeit $\\frac T2$ noch übrig? Hat Jona recht? Begründe dein Urteil auch damit, wie sich die Sinkgeschwindigkeit ändert. Die erste Uhr startet mit $36\\,\\mathrm{cm}$. Berechne für sie die Zeit bis zum Leerlaufen und die richtigen Höhen der Marken nach einem Viertel, nach der Hälfte und nach drei Vierteln dieser Zeit."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "77c67c92-20ff-58c3-9e9d-3850df1f255f"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 126
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58fda9b4-4336-5594-99ce-722c4a453372"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Zwei Wasseruhren im Museum\n\n## A. Gleichung für beliebige Grundfläche\n\n**Loch:** Der Abfluss ist A = c·√h. Aus 240 = c·√36 folgt c = 40.\n\n**Grundfläche:** Im Zylinder ist das Volumen V = F·h, also V′ = F·h′. Das Volumen nimmt genau um den Abfluss ab: F·h′ = −40·√h. Damit gilt\n\n$$h' = -\\frac{40}{F}\\sqrt h$$\n\nF steht im Nenner, weil sich dasselbe abfließende Volumen auf die Grundfläche verteilt. Bei doppelter Fläche sinkt der Stand nur halb so schnell. Das Loch und damit die 40 bleiben gleich.\n\n**Erste Uhr** (F = 200): **h′ = −0,2·√h**\n\n**Gesuchter Zylinder:** 0,5 = 40·√25 / F = 200/F, also **F = 400 cm²**.\n\n## B. Mit Pumpe\n\nLiefert die Pumpe p cm³ pro Minute, gilt 200·h′ = p − 40·√h. Im Gleichgewicht bei h = 16 ist h′ = 0, also p = 40·4 = **160 cm³ pro Minute**.\n\n$$h' = 0{,}8 - 0{,}2\\sqrt h$$\n\n**Skizze als Text:** t nach rechts, h nach oben von 0 bis 40.\n\n| Höhe | Steigung bei t = 0 | Steigung bei t = 10 |\n|---|---|---|\n| 4 cm | 0,4 | 0,4 |\n| 16 cm | 0 | 0 |\n| 36 cm | −0,4 | −0,4 |\n\nDie Steigung hängt nicht von t ab.\n\n**Kurve ab 4 cm**\n- Bis t = 5: h ≈ 4 + 5·0,4 = **6 cm**\n- Neue Steigung: 0,8 − 0,2·√6 ≈ 0,31\n- Bis t = 10: h ≈ 6 + 5·0,31 = **7,55 cm**\n- Die Kurve **steigt** und wird dabei **flacher**.\n\n**Kurve ab 36 cm**\n- Bis t = 5: h ≈ 36 − 5·0,4 = **34 cm**\n- Neue Steigung: 0,8 − 0,2·√34 ≈ −0,37\n- Bis t = 10: h ≈ 34 − 5·0,37 = **32,17 cm**\n- Die Kurve **fällt** und wird dabei **flacher**.\n\n**Warum beide sich 16 cm nähern:**\n- Für h < 16 ist √h < 4, also h′ > 0: Die Kurve steigt.\n- Für h > 16 ist h′ < 0: Die Kurve fällt.\n- h = 16 ist selbst eine Lösung. Die anderen Kurven kreuzen sie nicht, und ihre Steigung geht gegen 0, je näher sie ihr kommen.\n- Sie bleiben auch nicht vorher stehen. Solange zum Beispiel h ≤ 15 ist, ist die Steigung mindestens 0,8 − 0,2·√15 > 0, die Kurve steigt also weiter. Oberhalb von 16 gilt das entsprechend.\n\n## C. Uhr mit dünnem Rohr\n\n**Differenzialgleichung:** h′ = −k·h mit k > 0\n\n**Trennen** (h > 0):\n\n$$\\frac{dh}{h} = -k\\,dt \\;\\Rightarrow\\; \\ln h = -kt + C \\;\\Rightarrow\\; h(t) = A e^{-kt},\\quad A = e^C > 0$$\n\n**Diese Uhr:** h(0) = 36 gibt A = 36. Aus 12 = 36·e^{−20k} folgt e^{−20k} = 1/3, also k = ln 3 / 20 ≈ 0,0549.\n\n$$h' = -\\tfrac{\\ln 3}{20}\\,h,\\qquad h(t) = 36\\,e^{-\\frac{\\ln 3}{20}t} = 36\\cdot 3^{-t/20}$$\n\n**6 cm:** 3^{−t/20} = 1/6, also t = 20·ln 6 / ln 3 ≈ **32,6 Minuten**.\n\n**Eignung:** **Nicht geeignet.** e^{−kt} ist immer positiv, also wird h nie 0. Der Stand nähert sich der Null nur an, das Gefäß ist im Modell nie völlig leer.\n\n## D. Jonas Behauptung\n\n**Herleitung** aus h′ = −k·√h, für h > 0:\n\n$$\\frac{dh}{\\sqrt h} = -k\\,dt \\;\\Rightarrow\\; 2\\sqrt h = -kt + C$$\n\nMit h(0) = h₀ ist C = 2√h₀, also\n\n$$h(t) = \\left(\\sqrt{h_0} - \\tfrac{k}{2}t\\right)^2 \\quad (0 \\le t \\le T)$$\n\n**Leer:** √h₀ − (k/2)·T = 0, also **T = 2√h₀ / k**. Danach bleibt h = 0.\n\n**Halbe Zeit:** (k/2)·(T/2) = √h₀/2, also h(T/2) = (√h₀/2)² = **h₀/4**.\n\n**Urteil:** **Jona hat nicht recht.** Nach der halben Zeit ist nur noch ein Viertel der Anfangshöhe übrig, unabhängig von k und h₀. Die Sinkgeschwindigkeit k·√h ist am Anfang am größten und nimmt mit sinkendem Wasserstand ab (gleichmäßig in der Zeit, denn k·√h = k·√h₀ − (k²/2)·t). In gleich langen Zeiten sinkt das Wasser also zuerst weit und später immer weniger. Die Abstände der Marken werden nach unten kleiner.\n\n**Erste Uhr** (k = 0,2, h₀ = 36): T = 2·6/0,2 = **60 Minuten**, h(t) = (6 − 0,1t)²\n\n| Zeit | Höhe der Marke | Abstand zur vorigen |\n|---|---|---|\n| 0 min | 36 cm | |\n| 15 min | **20,25 cm** | 15,75 cm |\n| 30 min | **9 cm** | 11,25 cm |\n| 45 min | **2,25 cm** | 6,75 cm |\n| 60 min | 0 cm | 2,25 cm |\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten, bestanden\n\nDie Aufgabe **„Zwei Wasseruhren im Museum“** ist damit nach meiner Einschätzung geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Gleichung für beliebige Grundfläche | 3 / 3 | c = 40 bestimmt, die Division durch F über V = F·h begründet, F = 400 cm² |\n| **B** Pumpe und Richtungsfeld | 3 / 3 | 160 cm³ pro Minute aus dem Gleichgewicht, Tabelle richtig, beide Kurven mit neuer Steigung bei t = 5 fortgesetzt (7,55 cm und 32,17 cm), Verhalten auf Dauer begründet |\n| **C** Uhr mit dünnem Rohr | 3 / 3 | sauber getrennt, h(t) = 36·3^(−t/20), 32,6 Minuten, Eignung richtig verneint |\n| **D** Jonas Behauptung | 3 / 3 | allgemein hergeleitet, T = 2√h₀/k, ein Viertel der Höhe, mit der abnehmenden Sinkgeschwindigkeit begründet, Marken richtig |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Wege stimmen mit ihr überein.\n\n- **B:** Du schreibst, die anderen Kurven kreuzen die Gerade h = 16 nicht. Das hast du nicht eigens bewiesen. Für die Bewertung war es nicht nötig, weil dein Argument über die Vorzeichen und die Mindeststeigung trägt.\n- **D:** Deine Zusatzbeobachtung ist stark: Die Sinkgeschwindigkeit nimmt gleichmäßig mit der Zeit ab. Das sieht man auch in deiner Tabelle, denn die Abstände werden jedes Mal um 4,5 cm kleiner.\n\nAls Nächstes käme **„Differenzialgleichungen zweiter Ordnung untersuchen“**, zum Beispiel für periodische Vorgänge wie Schwingungen.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+      "expectedStateVersion": 126,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77c67c92-20ff-58c3-9e9d-3850df1f255f",
+      "savedMastery": 1,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "58fda9b4-4336-5594-99ce-722c4a453372"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 21
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Differenzialgleichungen zweiter Ordnung untersuchen (LK)\n\nJetzt steht in der Gleichung die **zweite** Ableitung, also die Beschleunigung. Ein Beispiel ist ein Körper an einer Feder, mit y als Höhe über der Ruhelage:\n\n$$y'' = -4y$$\n\n- **Vorzeichen:** Über der Ruhelage ist y″ < 0, der Graph biegt sich nach unten. Darunter biegt er sich nach oben. Der Körper wird also immer zurückgezogen und schwingt.\n- **Lösungen:** Sinus und Kosinus passen, denn zweimal abgeleitet ergibt cos(2t) gerade −4·cos(2t). Allgemein ist y(t) = A·cos(2t) + B·sin(2t). Dass es keine weiteren Lösungen gibt, nutzen wir ohne Beweis.\n- **Zwei Startwerte:** Du brauchst den Startort y(0) *und* die Startgeschwindigkeit y′(0), um A und B festzulegen.\n\n**Jetzt du: Das Floß**\n\nEin Floß wippt im Wasser auf und ab. y(t) ist seine Höhe über der Ruhelage in cm, t die Zeit in Sekunden, nach oben zählt positiv. Ohne Reibung gilt\n\n$$y'' = -9y$$\n\n**a)** Berechne die Beschleunigung bei y = 4, bei y = 0 und bei y = −2. Beschreibe, wie sich der Graph von y über und unter der Nulllinie biegt.\n\n**b)** Bei t = 0 ist das Floß 5 cm über der Ruhelage und bewegt sich mit 36 cm/s nach oben. Bestimme y(t), die Periode und den größten Ausschlag."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58fda9b4-4336-5594-99ce-722c4a453372",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 128
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 128,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58fda9b4-4336-5594-99ce-722c4a453372",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eb112b6f-4cc4-58af-975a-f1ea61b727f0"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "58fda9b4-4336-5594-99ce-722c4a453372",
+      "expectedStateVersion": 128,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58fda9b4-4336-5594-99ce-722c4a453372",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}
