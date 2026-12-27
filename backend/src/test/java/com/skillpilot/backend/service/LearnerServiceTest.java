@@ -3008,11 +3008,11 @@ public class LearnerServiceTest {
                 "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
                 cylinderSurfaceTaskId,
                 "f9277795-521b-55fd-9eec-421d7b97e812",
-                "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+                "c192bb22-e0d2-59bb-a2ad-4977732b2aa7",
                 "c2cc22a6-6da2-5779-a877-b2a5555274bf",
                 "692df834-cd1a-5900-a8fa-d31431bc041b",
-                "5a6383cc-7349-56d9-925c-c74564ff95af",
-                "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae");
+                "b0e3e545-132a-5a91-ad5c-5e1473ab0c53",
+                "c72dd9c3-f05a-52ef-80ef-d6cf898d716d");
         // The earlier tasks left the course without a Land on 26 December 2026. Saved plans still know them.
         Set<String> olderExamTaskIds = Set.of(
                 J8_EXAM_TASK_1_ID, J8_EXAM_TASK_2_ID, J8_EXAM_TASK_3_ID,
@@ -3044,7 +3044,7 @@ public class LearnerServiceTest {
             compositionViewService.formerSectionGoals("composition:" + viewId + ":structure:j8", CANONICAL_MATH_LANDSCAPE_ID)
                     .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, former));
             assertThat(former).as(viewId).containsExactlyInAnyOrderElementsOf(previousJ8);
-            assertThat(sourceJ8AtomicGoalIds).as(viewId).hasSize(90)
+            assertThat(sourceJ8AtomicGoalIds).as(viewId).hasSize(100)
                     .containsAll(remainingExamTaskIds)
                     .doesNotContainAnyElementsOf(olderExamTaskIds);
             if (currentJ8.isEmpty()) currentJ8.addAll(sourceJ8AtomicGoalIds);

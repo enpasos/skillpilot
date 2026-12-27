@@ -40,8 +40,9 @@ const landscapes = [{
   framework: 'canonical-gymnasium-math',
   // The four curricular goals of the planar vector ladder raise the reviewed total from 807 to 811,
   // the second-derivative extremum criterion to 812, the two complex-number goals to 814 and
-  // the estimate of an unknown proportion from a sample (e712d450) to 815.
-  curricularAtomicCount: 815,
+  // the estimate of an unknown proportion from a sample (e712d450) to 815,
+  // the ten goals of grades 5 to 10 from the standards for the Mittlerer Schulabschluss to 825.
+  curricularAtomicCount: 825,
   units: [{
     id: 'math-dot-product-projection',
     revision: '2026-11-13-v2',

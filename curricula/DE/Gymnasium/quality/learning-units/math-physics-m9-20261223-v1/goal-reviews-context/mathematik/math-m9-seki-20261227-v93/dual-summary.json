@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:07f7004d99305b6033d109516e8563c588bcdcc6b70f5ab26c342a2b118a5a08",
+  "reviewInputFingerprint": "sha256:2af3e69e4592a799259cf3258df2e05bf62d27098dcafacee488826fe6893cf9",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "math-m9-seki-20261227-v93-a",
+      "roundId": "math-m9-seki-20261227-v93-first-pass-a",
+      "independenceGroupId": "math-m9-seki-20261227-v93-independent-a",
+      "runIds": [
+        "math-m9-seki-20261227-v93-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic"
+      ],
+      "modelIdentities": [
+        "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-m9-seki-20261227-v93-b",
+      "roundId": "math-m9-seki-20261227-v93-first-pass-b",
+      "independenceGroupId": "math-m9-seki-20261227-v93-independent-b",
+      "runIds": [
+        "math-m9-seki-20261227-v93-first-pass-b.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic"
+      ],
+      "modelIdentities": [
+        "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "Anthropic"
+    ],
+    "sharedModelIdentities": [
+      "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+      "firstRecordId": "math-m9-seki-20261227-v93-first-pass-a.batch-001-claude-c7f25a62-d617-543c-b392-99ca02c6e079",
+      "secondRecordId": "math-m9-seki-20261227-v93-first-pass-b.batch-001-claude-c7f25a62-d617-543c-b392-99ca02c6e079",
+      "firstRunId": "math-m9-seki-20261227-v93-first-pass-a.batch-001-claude",
+      "secondRunId": "math-m9-seki-20261227-v93-first-pass-b.batch-001-claude",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

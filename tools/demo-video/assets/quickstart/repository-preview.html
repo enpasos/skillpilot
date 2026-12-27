@@ -1,31 +1,109 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>SkillPilot · preview picture of the repository</title>
-<!-- app/scripts/renderLinearAlgebraSession.ts photographs this page into docs/readme/social-preview.png. -->
+<title>SkillPilot · pictures of the repository</title>
+<!--
+  app/scripts/renderLinearAlgebraSession.ts photographs #next-step into docs/readme/next-step.en.webp and #preview
+  into docs/readme/social-preview.png. The goals and the arrows between them are real ones of the Gymnasium catalogs
+  (Physics 971beafa needs ce431132 and Mathematics af3d6bff, and 1e459a1b and 68c90ba6 need it), with shortened
+  titles; the progress is an example. The marks are those of the learning map (app/src/components/GoalMark.tsx).
+-->
 <style>
   * { box-sizing: border-box; margin: 0 }
-  body { width: 1280px; height: 640px; overflow: hidden; position: relative; background: #0f1b2b; color: #fff; font: 500 30px/1.3 Lato, sans-serif }
-  .text { position: absolute; left: 64px; top: 56px; bottom: 52px; width: 560px; display: flex; flex-direction: column }
+  body { width: 1280px; background: #fff; color: #14202e; font: 500 30px/1.3 Lato, sans-serif }
+  section { position: relative; overflow: hidden }
+  .box { position: absolute; display: flex; align-items: center; gap: 15px; padding: 0 16px; background: #fff; border: 2px solid #c3d0dd; border-radius: 13px }
+  .box small { display: block; color: #516274; font-weight: 700; letter-spacing: .02em }
+  .box b { display: block; font-weight: 800; line-height: 1.2 }
+  .box .mark { flex: none; overflow: visible }
+  .own { border-color: #7cc7a9 }
+  .own .mark { color: #059669 }
+  .next { border: 4px solid #d97706; background: #fffaf0; box-shadow: 0 8px 26px #b4530926 }
+  .next .mark { color: #b45309 }
+  .later .mark { color: #475569 }
+  .lines { position: absolute; inset: 0; fill: none; stroke-width: 3 }
+  .lines .met { stroke: #059669 }
+  .lines .open { stroke: #8fa3b7 }
+
+  #next-step { width: 1000px; height: 344px; background: #f3f6fa }
+  #next-step h2 { position: absolute; top: 20px; width: 276px; font-size: 22px; font-weight: 800; text-align: center }
+  #next-step .box { width: 276px; height: 106px }
+  #next-step .box .mark { width: 40px; height: 40px }
+  #next-step .box small { margin-bottom: 2px; font-size: 16px }
+  #next-step .box b { font-size: 23px; line-height: 1.16 }
+
+  #preview { width: 1280px; height: 640px; background: #0f1b2b; color: #fff }
+  .text { position: absolute; left: 64px; top: 56px; bottom: 52px; width: 590px; display: flex; flex-direction: column }
   .brand { display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 800 }
   .brand svg { width: 46px; height: 46px }
   .brand em { margin-left: 4px; color: #c9d5e2; font-size: 27px; font-style: normal; font-weight: 500 }
-  h1 { margin-top: 46px; font-size: 62px; font-weight: 800; line-height: 1.08; letter-spacing: -.6px }
-  .lead { margin-top: 24px; color: #c9d5e2; line-height: 1.34 }
-  .offers { margin-top: auto; display: flex; gap: 14px }
-  .offers span { padding: 8px 22px 9px; border: 2px solid #f59e0b; border-radius: 999px; font-size: 25px; font-weight: 700; white-space: nowrap }
-  .map { position: absolute; left: 690px; top: 0; width: 590px; height: 640px; overflow: hidden; background: #fff; border-left: 6px solid #f59e0b }
-  .map img { position: absolute; left: -136px; top: -35px; width: 1152px }
-  /* Only the boxes of the map are shown, not its frame above and below. */
-  .map::before, .map::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; background: #fff }
-  .map::before { top: 0; height: 100px }
-  .map::after { bottom: 0; height: 88px }
+  h1 { margin-top: 44px; font-size: 72px; font-weight: 800; line-height: 1.06; letter-spacing: -.8px }
+  .lead { margin-top: 24px; color: #c9d5e2; font-size: 31px; line-height: 1.34 }
+  .open-to { margin-top: auto; display: flex; gap: 14px }
+  .open-to span { padding: 8px 19px 9px; border: 2px solid #f59e0b; border-radius: 999px; font-size: 24px; font-weight: 700; white-space: nowrap }
+  .map { position: absolute; left: 706px; top: 0; width: 574px; height: 640px; background: #f3f6fa; border-left: 6px solid #f59e0b; color: #14202e }
+  .map h2 { position: absolute; left: 0; right: 0; font-size: 25px; font-weight: 800; text-align: center }
+  .map .box { width: 244px; height: 112px; gap: 14px; padding: 0 14px 0 18px; border-width: 3px }
+  .map .box .mark { width: 48px; height: 48px }
+  .map .box b { font-size: 27px; line-height: 1.14 }
+  .map .next { width: 440px; height: 132px; gap: 24px; padding: 0 30px; border-width: 6px; border-radius: 17px }
+  .map .next .mark { width: 60px; height: 60px }
+  .map .next small { margin-bottom: 4px; font-size: 25px }
+  .map .next b { font-size: 36px }
 </style>
-<div class="text">
-  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>SkillPilot<em>open source</em></div>
-  <h1>Claude as your learning coach</h1>
-  <p class="lead">A map of the whole course, saved progress and a clear next step.</p>
-  <div class="offers"><span>Linear Algebra</span><span>German Gymnasium</span></div>
-</div>
-<div class="map"><img src="linear-algebra-map-after.webp" alt=""></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="met" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5z" fill="#059669"/></marker>
+    <marker id="open" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5z" fill="#8fa3b7"/></marker>
+    <mask id="around-check" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="30"><rect width="30" height="30" fill="#fff"/><circle cx="21.8" cy="21.8" r="9"/></mask>
+    <mask id="around-plane" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="30"><rect width="30" height="30" fill="#fff"/><use href="#plane" stroke="#000" stroke-width="3.95" stroke-linejoin="round"/></mask>
+    <path id="plane" transform="translate(11.8 12) scale(.81)" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/>
+    <g id="target" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g>
+    <symbol id="mark-own" viewBox="0 0 30 30"><use href="#target" mask="url(#around-check)"/><circle cx="21.8" cy="21.8" r="7.4" fill="currentColor"/><path d="m25.4 19.5-4.95 4.95-2.25-2.25" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mark-next" viewBox="0 0 30 30"><use href="#target" mask="url(#around-plane)"/><use href="#plane" fill="currentColor"/><path d="M20.3 22.4 28.4 14.8" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></symbol>
+    <symbol id="mark-later" viewBox="0 0 30 30"><use href="#target"/></symbol>
+  </defs>
+</svg>
+
+<section id="next-step">
+  <h2 style="left:24px;color:#047857">Mastered</h2>
+  <h2 style="left:362px;color:#b45309">Your next step</h2>
+  <h2 style="left:700px;color:#516274">Later</h2>
+  <svg class="lines" viewBox="0 0 1000 344">
+    <path class="met" marker-end="url(#met)" d="M300 115H321Q331 115 331 125V169Q331 179 341 179H357"/>
+    <path class="met" marker-end="url(#met)" d="M300 267H321Q331 267 331 257V213Q331 203 341 203H357"/>
+    <path class="open" marker-end="url(#open)" d="M638 179H659Q669 179 669 169V125Q669 115 679 115H695"/>
+    <path class="open" marker-end="url(#open)" d="M638 203H659Q669 203 669 213V257Q669 267 679 267H695"/>
+  </svg>
+  <div class="box own" style="left:24px;top:62px"><svg class="mark"><use href="#mark-own"/></svg><div><small>Mathematics</small><b>Describe linear functions</b></div></div>
+  <div class="box own" style="left:24px;top:214px"><svg class="mark"><use href="#mark-own"/></svg><div><small>Physics</small><b>Position–time graphs</b></div></div>
+  <div class="box next" style="left:362px;top:138px"><svg class="mark"><use href="#mark-next"/></svg><div><small>Physics</small><b>Uniform motion and velocity</b></div></div>
+  <div class="box later" style="left:700px;top:62px"><svg class="mark"><use href="#mark-later"/></svg><div><small>Physics</small><b>Velocity–time graphs</b></div></div>
+  <div class="box later" style="left:700px;top:214px"><svg class="mark"><use href="#mark-later"/></svg><div><small>Physics</small><b>Frames of reference</b></div></div>
+</section>
+
+<section id="preview">
+  <div class="text">
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>SkillPilot<em>open source</em></div>
+    <h1>Every learner<br>has a next step.</h1>
+    <p class="lead">SkillPilot turns a curriculum into a map of learning goals and guides you through it with an AI coach.</p>
+    <div class="open-to"><span>Open to any curriculum</span><span>Choice of AI coaches</span></div>
+  </div>
+  <div class="map">
+    <h2 style="top:28px;color:#047857">Mastered</h2>
+    <h2 style="top:580px;color:#516274">Later</h2>
+    <svg class="lines" viewBox="0 0 568 640" style="stroke-width:4">
+      <path class="met" marker-end="url(#met)" d="M150 184V203Q150 213 160 213H252Q262 213 262 223V243"/>
+      <path class="met" marker-end="url(#met)" d="M418 184V203Q418 213 408 213H316Q306 213 306 223V243"/>
+      <path class="open" marker-end="url(#open)" d="M262 390V409Q262 419 252 419H160Q150 419 150 429V449"/>
+      <path class="open" marker-end="url(#open)" d="M306 390V409Q306 419 316 419H408Q418 419 418 429V449"/>
+    </svg>
+    <div class="box own" style="left:28px;top:70px"><svg class="mark"><use href="#mark-own"/></svg><b>Linear functions</b></div>
+    <div class="box own" style="left:296px;top:70px"><svg class="mark"><use href="#mark-own"/></svg><b>Position–time graphs</b></div>
+    <div class="box next" style="left:64px;top:254px"><svg class="mark"><use href="#mark-next"/></svg><div><small style="color:#b45309">Your next step</small><b>Uniform motion</b></div></div>
+    <div class="box later" style="left:28px;top:460px"><svg class="mark"><use href="#mark-later"/></svg><b>Velocity–time graphs</b></div>
+    <div class="box later" style="left:296px;top:460px"><svg class="mark"><use href="#mark-later"/></svg><b>Frames of reference</b></div>
+  </div>
+</section>
 </html>

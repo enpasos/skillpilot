@@ -23,15 +23,26 @@ cd app
 npx tsx scripts/serveQuickstartCapture.ts              # läuft weiter, Port 4177
 npx tsx scripts/captureQuickstartImages.ts 4177 en     # in einem zweiten Terminal
 npx tsx scripts/renderLinearAlgebraSession.ts 2026-12-26
+python3 ../scripts/deploy_story.py
 ```
 
 Das zweite Skript fotografiert die Schritte der Anleitung. Das dritte baut daraus
 und aus `tools/demo-video/assets/quickstart/linear-algebra-session.html` das
-Video mit Poster und Untertiteln, das Chatbild der Anleitung, die Aufnahme der
-README und das Vorschaubild des Repositorys (`docs/readme/`). Trage die
-ausgegebenen Adressen in `app/src/config/quickstartVideo.ts` ein. Eine
+Video mit Poster und Untertiteln, das Chatbild der Anleitung und die Aufnahme der
+README. Diese stellt SkillPilot mit einem beliebigen Coach vor. Ihre erste Zeile
+nennt deshalb „The coach“ statt „Claude“, und ihr Hinweis sagt, dass die lernende
+Person simuliert ist. Aus `repository-preview.html` daneben entstehen das Bild zum
+nächsten Lernschritt in der README und das Vorschaubild des Repositorys (alle drei
+in `docs/readme/`). Beide Skripte brauchen ffmpeg und die Schrift Lato
+(`fonts-lato`).
+
+Trage die ausgegebenen Adressen in `app/src/config/quickstartVideo.ts` ein. Eine
 veröffentlichte Datei behält ihre Adresse, nenne für eine neue Fassung also den
-neuen Tag. Beide Skripte brauchen ffmpeg und die Schrift Lato (`fonts-lato`).
+neuen Tag.
+
+Das letzte Skript kopiert den ganzen Ordner `docs/quickstart/` nach `app/public/`.
+Führe es nach jeder Änderung in diesem Ordner aus und nimm die Kopien mit in den
+Commit.
 
 ## Deutsche Fassung vom 24. November 2026
 

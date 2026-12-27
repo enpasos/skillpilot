@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-26T19:25:19.062Z
+Generated: 2026-12-27T01:00:32.730Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1604 |
-| Atomare Ziele im Visualisierungs-Scope | 815 |
-| Ziele mit primaerem Visualisierungslink | 815 |
+| Alle Ziele in der Landschaft | 1641 |
+| Atomare Ziele im Visualisierungs-Scope | 825 |
+| Ziele mit primaerem Visualisierungslink | 825 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 815 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 825 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -31,17 +31,17 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Provider-Quota-blockierte Ledger | 2 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
 | Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 0 |
-| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 68 |
+| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 78 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 23 |
+| `accepted` | 22 |
 | `ai-reviewed` | 7 |
 | `approved` | 7 |
-| `pilot` | 778 |
+| `pilot` | 789 |
 
 ## Ledger Decisions
 
@@ -190,21 +190,21 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `a7778885-17aa-5eeb-a6a7-fbf4c8d55a16` | Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK) | `deferred_provider_limitation` | `sha256:e6e17f71e56d6a3991b567451945c43e1d5e3b2d77e2f34ed0cc3a9d124ae558` |
 | `a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0` | Die Zahlbereichserweiterung zu komplexen Zahlen mathematisch begründen (LK) | `deferred_provider_limitation` | `sha256:ac42af07cb94d6131e20ee4d3de6a7011661b4a19f21c536615692372486f70b` |
 | `3017e774-8d9f-5129-828f-7684db5afc1e` | Dreiecke aus Kongruenzangaben konstruieren | `deferred_provider_limitation` | `sha256:90cc10eb382f715b7cfc217685d2ee8c86eef357d7d651b7d71ef31877799a71` |
+| `955c8fa3-0ad5-5881-adde-3d7657515a5b` | Durch Ziehen und Messen einen Zusammenhang entdecken | - | `sha256:ed74467bc0f7ae6386e065cefd51dc2c50600d6bc428acd3f03dcd3f3acefdc7` |
+| `61220fea-42db-5ca7-93bb-24d465686d8a` | Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen | - | `sha256:d566b70f72841726d2c02c81cbcdc7db2d68b4bc79e6ea424738167e75d00ef6` |
 | `570d5931-f126-5bb4-8b7f-db236d6b727f` | Eine Kreistangente im Berührpunkt konstruieren | `deferred_provider_limitation` | `sha256:48971c7fddbb8ab7fdf890a2a65f0063ad7ea617df5341823ae5c23f84031778` |
 | `976def9e-c81c-5875-9d87-a1024318ce48` | Eine Raumgerade an einem Punkt spiegeln (LK) | - | `sha256:a88da81e42825ebffe3a81e5cbc811116e820bce467b320d65d53f99e4aaf2a9` |
+| `8965dbd2-ec7f-5f29-b10b-373f973c2446` | Eine statistische Erhebung planen | - | `sha256:d7863fb7ce861f5d90193a84188a33814c50d75223c5d59239ed56d48d86a806` |
 | `e712d450-9fd7-5f99-8148-4ae27f4f777e` | Einen unbekannten Anteil aus einer Stichprobe schätzen | - | `sha256:405a1b3bb1769e8e37cfa93fd3066e50739db6a9d177ab8491fb1a83b05b126b` |
 | `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:08580d32fe8336a28369b1e555010d7c3bedcc15e36b330e96c505778b34e0cd` |
 | `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | - | `sha256:b47ac1ee383f4d801093bc7f5864e5bdfed23afdd0ac96561fca05e19ccc29f1` |
+| `568eea29-1ac7-58a3-a8b6-a6e5a15eda49` | Figuren konstruieren, die beim Ziehen richtig bleiben | - | `sha256:93539356b967fe87638461c967fa5bb2af7ea9b9374c3ae1d287d721805aa50a` |
 | `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | - | `sha256:cf5253f1819d27b671c6d780fc3e22b46ff24b127508603bb069771aa890863c` |
 | `1a63bf83-1dd5-4eb2-bd8e-f9cfa02f4c42` | Fixpunktmengen affiner Abbildungen bestimmen (LK, A1) | - | `sha256:e8432615942c82fd684f6e33994eeaa20e7e278d40a8483c4e41cd4979cae88e` |
 | `2f073195-52ef-5219-926c-f3f58ebdc556` | Flächeninhalte von Kreisen und Kreisausschnitten bestimmen | - | `sha256:75f10fcf70cc0e3b7c2c34a1cabd50eab3d6f10657256e207210b948c53968f5` |
-| `5518ceb3-f668-5b52-a9b1-57653b16ca98` | Funktions- und Ableitungsgraphen in Beziehung setzen | - | `sha256:908bd0b39983e463536a47fc3392962afaec979bf7af90baed4028a917c34d99` |
-| `bc6e4c14-d4f7-537e-8e83-9b5c0086e807` | Graphen einfacher Hyperbeln mit Asymptoten zeichnen | `deferred_provider_limitation` | `sha256:0a92fbd2f1b3327e58d1e6dd05a6dbac7d426ba4e4cd4dc3e0a3d545ffe5d1d7` |
-| `ad26e4d9-b025-57ec-8f25-df4a2415cc62` | Größen mit geeigneten Messmitteln erfassen | `deferred_provider_limitation` | `sha256:110889b4aa70f56e8cc5803ca3cf482bb5400f2a48ea90d4abdf98dcc73f82c1` |
-| `04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8` | Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK) | `deferred_provider_limitation` | `sha256:579872722ce77aea68631aabadb72d185737051401e5cb884fb92ce70e77ece5` |
-| `8823e26e-694c-581b-9adf-4db7db6f43c9` | Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen | `deferred_provider_limitation` | `sha256:1d1942cdde3d42dd8086ad98ded83431986b4f6e27487e9f88c450a3d0cfc8a7` |
+| `f63e01b5-2719-5f4b-8755-9faaee9e1743` | Formeln mit Zellbezügen aufstellen | - | `sha256:08d05e4ab78ee127996f24bfd097898479765fef282022a56e9ffc93908b33be` |
 
-Weitere 38 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 48 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Linked Without Accepted Ledger Review or Current AI QA
 

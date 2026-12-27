@@ -695,14 +695,15 @@ const genericJ8ScopeGoalIds = buildCanonicalFocusScope(
   [canonicalMathJ8GoalId], mathGoalById, prepareLandscapeEntries([canonicalMathLandscape]),
 )
 // The persisted canonical scope keeps all 48 members (40 atoms), independently
-// of how the repaired current view groups its visible members.
-assert.equal(genericJ8ScopeGoalIds.size, 48)
+// of how the repaired current view groups its visible members. The six grade 8 goals
+// from the standards for the Mittlerer Schulabschluss joined it on 27 December 2026.
+assert.equal(genericJ8ScopeGoalIds.size, 54)
 assert.equal(
   createHash('sha256').update(`${[...genericJ8ScopeGoalIds].sort().join('\n')}\n`).digest('hex'),
-  'c0209d5435bb65d340103b84f675e5480955eb84bd002edfce2bd5a106a02783',
+  'cbfd1c07ff957386cf1aa5a45e7861f7c32d807e4954515386ad29f78c1a92a6',
   'Current presentation groups must not narrow or expand the persisted canonical J8 selection.',
 )
-assert.equal([...genericJ8ScopeGoalIds].filter((id) => canonicalMathGoalById.get(id)?.type === 'atomic').length, 40)
+assert.equal([...genericJ8ScopeGoalIds].filter((id) => canonicalMathGoalById.get(id)?.type === 'atomic').length, 46)
 assert.ok(genericJ8ScopeGoalIds.has(canonicalIntegerExponentGoalId))
 assert.ok(!genericJ8ScopeGoalIds.has(canonicalPowerFunctionGoalId))
 
@@ -913,7 +914,8 @@ for (const view of [genericMathSekIView, bavariaMathGkView]) {
     const expectedAtoms = [...genericJ8ScopeGoalIds]
       .filter((id) => paths.has(id) && canonicalMathGoalById.get(id)?.type === 'atomic').sort()
     // The nine older tasks of year 8 left the course without a Land on 26 December 2026. Bavaria keeps them.
-    assert.equal(expectedAtoms.length, view === genericMathSekIView ? 31 : 40)
+    // Six new goals joined that course the next day. They stand in no Land view yet.
+    assert.equal(expectedAtoms.length, view === genericMathSekIView ? 37 : 40)
     assert.deepEqual(focusAtoms, expectedAtoms,
       `${view.viewId}/${routeId ?? 'no route'}: retain every canonical J8 atom of the current learning basis.`)
     const markers = buildRenderedScopeMarkerGoalIds(presentedGoals, children, focus, [canonicalMathJ8GoalId])
