@@ -31,6 +31,7 @@ export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = import.meta.env?
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'seki' },
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'gk' },
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'lk' },
+  { landscapeId: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', course: 'gk' },
 ]
 
 /**

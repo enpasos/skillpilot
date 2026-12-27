@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import type { SkillLandscape } from '../../src/landscapeTypes'
+import { COURSE_LEVELS, paperWithTask, type CoursePaper } from './courseBlockTasks'
 import {
   collectCompositionProjectionRoleGoalIds,
   normalizeCompositionView,
@@ -140,6 +141,15 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
       || [block.practiceIds, block.withdrawnPracticeIds].some(ids => Array.isArray(ids) && ids.includes(id))))
     const block = blocks[0]
     const covered = new Set(task.examData.coveredGoalIds)
+    const paper = paperWithTask(plan.papers as CoursePaper[] | undefined, id)
+    if (paper) {
+      const taught = new Set(plan.blocks.filter(row => COURSE_LEVELS[paper.course]?.includes(row.level)).flatMap(row => row.goalIds))
+      ensure(!blocks.length && covered.size > 0 && covered.size === task.examData.coveredGoalIds.length
+        && [...covered].every(goalId => taught.has(goalId) && classified.has(goalId) && !assessed.has(goalId)),
+      'the task of a complete paper does not examine goals of its own course: ' + id)
+      courseEndpoints[paper.course === 'seki' ? 'SekI' : 'SekII'].push(id)
+      continue
+    }
     ensure(blocks.length === 1 && ['I', 'E', 'G', 'L', 'X'].includes(block.level)
       && covered.size === task.examData.coveredGoalIds.length
       && Array.isArray(block.goalIds) && covered.size > 0 && covered.size === block.goalIds.length

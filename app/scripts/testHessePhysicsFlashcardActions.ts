@@ -92,6 +92,9 @@ assert(memoryId && examId)
 const horizontalThrowId = '89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2'
 const displacementGoalId = '1e459a1b-4159-5049-84eb-9928129c1610'
 const displacementCardIds = ['physics_motion_signed_area', 'physics_motion_velocity_triangle']
+// Goals of the course without a Land: their cards stand in the deck, and a Land without the goal does not count them.
+const sourceGoalId = 'd0903df8-8ab2-5ca5-9943-1e3f3e4a6da9'
+const argumentGoalId = '055136c8-3e9b-53d1-96c6-dcc6f2f1eeab'
 const horizontalThrowAssessmentIds = ['39f52dcb-ff1d-5cad-9ccb-30da803cfa85', 'bcc56921-7107-5f5f-b721-3d5e0d7e1cd9']
 // Since the E.1 cut (23 Nov 2026) both throw assessments require the throw goal, so
 // their order follows from requires; the former study recommendations were removed.
@@ -253,15 +256,16 @@ for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'l
     for (const language of ['de', 'en'] as const) {
       const deck = await read<{ deckId: string; cards: { id: string; tags?: string[]; originGoalIds?: string[] }[] }>(`memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`)
       assert.equal(deck.deckId, 'de_gymnasium_physics_mechanics_ephase')
-      // 94 original cards, nine pilot cards and two for signed displacement.
-      assert.equal(deck.cards.length, 105)
+      // 94 original cards, nine pilot cards, two for signed displacement and four of the basic course (sources, argument).
+      assert.equal(deck.cards.length, 109)
       assert.deepEqual(deck.cards.slice(94).map(card => card.originGoalIds), [
         ['ce431132-dfc4-42c2-aff6-bd72035190f8'], ['bf8517a9-142b-5789-826a-767f3b277998'], ['e0004439-ed34-5caf-858a-6107918224eb'],
         ['f6b1d812-ce8b-5852-b417-e6c29b533c7a'], ['d9a6ea85-f7e8-5cbd-afe9-62596e22040d'], ['5f289cdc-fda1-4058-b44f-041ba1398e79'],
         ['2eecd0e2-a7ca-4568-9b12-3d47706c65fb'], ['d30fd37b-1f05-44e3-a40a-4c5a88fa28c2'], ['0fee53f2-1c02-5b12-9b6c-aa9fa462d921'],
         [displacementGoalId], [displacementGoalId],
+        [sourceGoalId], [sourceGoalId], [sourceGoalId], [argumentGoalId],
       ])
-      assert.deepEqual(deck.cards.slice(103).map(card => card.id), displacementCardIds)
+      assert.deepEqual(deck.cards.slice(103, 105).map(card => card.id), displacementCardIds)
       assert.deepEqual(deck.cards.filter(card => card.id.startsWith('physics_e2_forces_')).map(card => card.id),
         ['physics_e2_forces_b', 'physics_e2_forces_g'],
         'W1 activates only B/G cards; T/F cards wait outside the deck for the voluntary role')
