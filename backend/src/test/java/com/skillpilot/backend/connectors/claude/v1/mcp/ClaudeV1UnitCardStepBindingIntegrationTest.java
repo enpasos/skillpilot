@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -30,6 +31,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -68,6 +70,7 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
     @Autowired LearnerRepository learners;
     @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     private String learnerId;
     private String session;
 
@@ -282,8 +285,87 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
         assertThat(claim.practiceScopeId()).isEqualTo(scope);
     }
 
-    /** A learner without AutoPilot focuses the part and passes its goals up to the integrating goal; the box holds two cards. */
+    /**
+     * Product decision of 27 December 2026: a card is practised at once, but checked at the earliest on the calendar
+     * day after its learning goal was passed, also when the learner asks for it. Learning goes on meanwhile.
+     */
+    @Test
+    void cardsOfGoalsPassedTodayArePractisedTodayAndCheckedFromTomorrow() throws Exception {
+        passThePartToday();
+        JsonNode today = context();
+        assertThat(today.path("cardStep").has("practiceAction")).isTrue();
+        assertThat(today.path("cardStep").has("checkAction")).isFalse();
+        assertThat(today.path("cardStep").path("proposeCheck").asBoolean()).isFalse();
+        assertThat(today.path("cardStep").path("instruction").asText()).contains("the check opens tomorrow");
+        assertThat(ids(today.path("frontier"))).contains(EXAM).doesNotContain(DECK);
+
+        assertThat(call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of()).isError()).isTrue();
+        assertThat(call(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Map.of("goalId", DECK,
+                "expectedStateVersion", version(today), "clientRequestId", UUID.randomUUID().toString())).isError()).isTrue();
+        assertThat(learnerService.getClientState(learnerId, DECK).learnedTodayCardIds()).hasSize(2);
+        read(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE, practiceArguments(context()));
+
+        letTheNextDayCome(jdbc, learnerId);
+        JsonNode tomorrow = context();
+        assertThat(tomorrow.path("cardStep").path("instruction").asText()).doesNotContain("opens tomorrow");
+        assertThat(ids(tomorrow.path("frontier"))).contains(EXAM, DECK);
+        assertThat(learnerService.getClientState(learnerId, DECK).learnedTodayCardIds()).isEmpty();
+        JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, checkArguments(tomorrow));
+        assertThat(batch.path("cards")).hasSize(2);
+    }
+
+    /** Only the cards of goals passed today wait; an older card of the same deck is checked today. */
+    @Test
+    void anOlderCardIsCheckedWhileTheCardOfTodayWaits() throws Exception {
+        createLearner();
+        newChat();
+        focus("Part");
+        for (String goal : List.of(PART_OPENING, A_OPENING, A_GOAL, B_OPENING, B_GOAL)) {
+            complete(activatePublished(context(), goal));
+        }
+        letTheNextDayCome(jdbc, learnerId);
+        complete(activatePublished(context(), INTEGRATING_GOAL));
+
+        JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, checkArguments(context()));
+        assertThat(batch.path("cards")).singleElement()
+                .satisfies(card -> assertThat(card.path("prompt").asText()).isEqualTo("Inner concept A?"));
+        JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.path("batchCapability").asText()));
+        JsonNode recorded = read(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
+                results(batch, answers, version(answers)));
+        assertThat(recorded.path("verifiedCards").asInt()).isEqualTo(1);
+        assertThat(recorded.path("masterySaved").asBoolean()).isFalse();
+
+        // The deck goal waits for its second card and never holds up the learner.
+        JsonNode after = context();
+        assertThat(after.path("cardStep").has("checkAction")).isFalse();
+        assertThat(ids(after.path("frontier"))).contains(EXAM).doesNotContain(DECK);
+    }
+
+    /** With nothing but waiting cards left in a narrow focus, the learner is offered a broader focus at once. */
+    @Test
+    void aFocusWithOnlyWaitingCardsLeftOffersABroaderFocusToday() throws Exception {
+        passThePartToday();
+        learnerService.setPlannedGoals(learnerId, Set.of(DECK));
+        JsonNode today = context();
+        assertThat(ids(today.path("frontier"))).isEmpty();
+        assertThat(today.path("stateMachine").path("requiredAction").asText()).isEqualTo("setScope");
+
+        letTheNextDayCome(jdbc, learnerId);
+        JsonNode tomorrow = context();
+        assertThat(ids(tomorrow.path("frontier"))).containsExactly(DECK);
+        assertThat(tomorrow.path("stateMachine").path("requiredAction").asText()).isNotEqualTo("setScope");
+    }
+
+    /** The part up to its integrating goal on an earlier day, so the two cards of the box can be checked today. */
     private List<String> startPartBoundary() throws Exception {
+        List<String> part = passThePartToday();
+        letTheNextDayCome(jdbc, learnerId);
+        return part;
+    }
+
+    /** A learner without AutoPilot focuses the part and passes its goals up to the integrating goal; the box holds two cards. */
+    private List<String> passThePartToday() throws Exception {
         createLearner();
         newChat();
         List<String> part = focus("Part");

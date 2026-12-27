@@ -1,12 +1,14 @@
 package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
 import static org.springframework.test.util.ReflectionTestUtils.invokeMethod;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.landscape.GoalMappingService;
 import com.skillpilot.backend.landscape.LandscapeProperties;
 import com.skillpilot.backend.landscape.LandscapeService;
+import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.service.srs.SrsCard;
 import com.skillpilot.backend.service.srs.SrsCardRelease;
 import com.skillpilot.backend.service.srs.SrsCardScope;
@@ -29,7 +31,8 @@ class RegularOriginCardsTest {
         var mappings = new GoalMappingService(properties, mapper);
         var landscape = new LandscapeService(properties, mapper, mappings);
         var views = new CompositionViewService(properties, mapper);
-        var service = new LearnerService(null, null, null, null, landscape, mappings, null, views, mapper, null, null);
+        var service = new LearnerService(null, null, mock(MasteryRepository.class), null, landscape, mappings, null,
+                views, mapper, null, null);
         var deck = landscape.getGoalDefinition("fixture-deck");
         var metadata = new LinkedHashMap<>(deck.getExtendedData());
         metadata.put("regularOriginCardIds", List.of("other-card", "preparation-card", "joint", "missing"));
@@ -62,7 +65,7 @@ class RegularOriginCardsTest {
                 Map<String, Double> mastery = learned
                         ? Map.of("preparation-understanding", 1.0, "other-understanding", 1.0)
                         : Map.of();
-                SrsCardRelease base = invokeMethod(service, "cardRelease", projection, mastery, Set.of());
+                SrsCardRelease base = invokeMethod(service, "cardRelease", "learner", projection, mastery, Set.of());
                 SrsCardRelease release = invokeMethod(service, "deckCardRelease", projection, deck, base);
                 assertThat(release.countedCards(cards)).isEqualTo(unit.countedCards(cards));
                 assertThat(cards.stream().filter(release::isReleased).map(SrsCard::id).toList())

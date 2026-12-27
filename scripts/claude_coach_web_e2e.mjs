@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BackendClient, childEnvironment, compareVersions, learnerSay, readCandidate, renderTranscript, resolveCli, sanitizeReport } from './claude_plugin_e2e.mjs'
-import { APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, unknownSuiteTools, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
+import { APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, unknownSuiteTools, untilNextDay, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SUITE = 'ai/claude/plugin-e2e/scenarios.json'
@@ -654,7 +654,7 @@ export function checkedWebSources(repositoryRoot = root) {
   assert.deepEqual(unknownSuiteTools(suite, toolCatalog), [], 'The scenario suite names tools the plugin contract does not offer to the model')
   const driver = readFileSync(resolve(repositoryRoot, DRIVER), 'utf8')
   for (const term of ['step.cmd', 'observationFile', 'preflight', 'new-chat', CARD_PRACTICE, 'cardPractice', ...CARD_PRACTICE_ENDS.map(end => `\`${end}\``), 'blocked', 'toolCalls', 'responseFields', 'responseTopLevel', 'connectorLoads', 'responseTruncated', '`note`', '10 minutes']) assert.ok(driver.includes(term), `The agent instructions no longer describe ${term}`)
-  return { config, suite, candidate: readCandidate(repositoryRoot), toolCatalog, toolInputs: readToolInputs(repositoryRoot), componentToolInputs: readComponentToolInputs(repositoryRoot), harnessSha256: Object.fromEntries(HARNESS.map(path => [path, sha(readFileSync(resolve(repositoryRoot, path)))])) }
+  return { config, suite: { ...suite, scenarios: suite.scenarios.map(untilNextDay) }, candidate: readCandidate(repositoryRoot), toolCatalog, toolInputs: readToolInputs(repositoryRoot), componentToolInputs: readComponentToolInputs(repositoryRoot), harnessSha256: Object.fromEntries(HARNESS.map(path => [path, sha(readFileSync(resolve(repositoryRoot, path)))])) }
 }
 
 const runDirectory = runId => { assert.match(String(runId), /^[\w.-]{8,40}$/u, USAGE); return resolve(root, RUNS_DIR, runId) }

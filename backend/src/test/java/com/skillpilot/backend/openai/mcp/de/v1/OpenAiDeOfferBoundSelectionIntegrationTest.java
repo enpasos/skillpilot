@@ -1,5 +1,6 @@
 package com.skillpilot.backend.openai.mcp.de.v1;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -37,6 +38,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -88,6 +90,7 @@ class OpenAiDeOfferBoundSelectionIntegrationTest {
     @Autowired SrsCardStateStore cards;
     @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     @Autowired TransactionTemplate transactions;
     @MockitoSpyBean CoachToolFacade facade;
     private String learnerId;
@@ -143,6 +146,7 @@ class OpenAiDeOfferBoundSelectionIntegrationTest {
         masteries.saveAllAndFlush(List.of(REFRESHER_OPENING, REFRESHER_GOAL, PART_OPENING, A_OPENING,
                 A_GOAL, B_OPENING, B_GOAL, INTEGRATING_GOAL).stream()
                 .map(id -> new Mastery(learner, id, 1.0)).toList());
+        letTheNextDayCome(jdbc, learnerId);
         // After practice on two days the unit offers a voluntary check before its closing goal.
         Instant now = Instant.now();
         Map<String, Object> practised = Map.of("interval", 6, "nextReview", now.plusSeconds(6 * 86400).toEpochMilli(),

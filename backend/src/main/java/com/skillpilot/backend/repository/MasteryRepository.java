@@ -24,6 +24,18 @@ public interface MasteryRepository extends JpaRepository<Mastery, MasteryId> {
     Set<String> findMasteredGoalIds(@Param("learnerId") String learnerId,
             @Param("goalIds") List<String> goalIds, @Param("threshold") double threshold);
 
+    interface PassedGoal {
+        String getGoalId();
+
+        Instant getPassedAt();
+    }
+
+    /** The goals with a passed result stored since the given instant: normally the few of today and yesterday. */
+    @Query("select m.id.goalKey as goalId, m.updatedAt as passedAt from Mastery m "
+            + "where m.id.skillpilotId = :learnerId and m.value >= :threshold and m.updatedAt >= :since")
+    List<PassedGoal> findGoalsPassedSince(@Param("learnerId") String learnerId,
+            @Param("threshold") double threshold, @Param("since") Instant since);
+
     List<Mastery> findAllByValueGreaterThanEqual(double value);
 
     @Query("select m.learner.skillpilotId as skillpilotId, min(m.updatedAt) as firstAchievedAt " +

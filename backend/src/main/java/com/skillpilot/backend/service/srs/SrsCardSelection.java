@@ -15,8 +15,9 @@ import java.util.Optional;
  * <p>A card is in the box when it is released and not removed; it is removed
  * for good once its Verified Recall result is passed. A card in the box is due
  * when it has no practice schedule yet or its next review is reached. It is
- * eligible for Verified Recall when it is in the box and was not tested on the
- * same day. A locked card is never due, never delivered and never eligible.</p>
+ * eligible for Verified Recall when it is in the box, was not tested on the same
+ * day and none of its understanding goals was passed on the same day. A locked
+ * card is never due, never delivered and never eligible.</p>
  */
 public final class SrsCardSelection {
 
@@ -35,10 +36,21 @@ public final class SrsCardSelection {
 
     public static boolean recallEligible(SrsCard card, SrsCardStateSummary state, SrsCardRelease release,
             Instant now, ZoneId zone) {
-        return inBox(card, state, release) && (state == null || !state.testedOn(now, zone));
+        return inBox(card, state, release) && !blockedToday(card, state, release, now, zone);
     }
 
-    /** Cards of a set that a Verified Recall batch may contain now: in the box and not tested today. */
+    /** A card of the box that becomes available for Verified Recall with the next calendar day. */
+    public static boolean recallEligibleTomorrow(SrsCard card, SrsCardStateSummary state, SrsCardRelease release,
+            Instant now, ZoneId zone) {
+        return inBox(card, state, release) && blockedToday(card, state, release, now, zone);
+    }
+
+    private static boolean blockedToday(SrsCard card, SrsCardStateSummary state, SrsCardRelease release,
+            Instant now, ZoneId zone) {
+        return state != null && state.testedOn(now, zone) || release.waitsForNextDay(card, now, zone);
+    }
+
+    /** Cards of a set that a Verified Recall batch may contain now. */
     public static int recallEligibleCount(List<SrsCard> cards, Map<String, SrsCardStateSummary> states,
             SrsCardRelease release, Instant now, ZoneId zone) {
         int eligible = 0;
@@ -116,10 +128,11 @@ public final class SrsCardSelection {
      *
      * <p>Totals describe the deck goal, because its mastery needs every card:
      * {@code pending} counts every card without a passed result. Only cards of
-     * the scope that are in the box and not tested today are {@code eligible};
-     * every other pending card is {@code blocked} (tested today, not released
-     * yet, or outside the unit scope). {@code sameDayBlocked} counts the cards
-     * of the scope blocked only by today's test.</p>
+     * the scope that are in the box and not blocked today are {@code eligible};
+     * every other pending card is {@code blocked} (tested today, learned today,
+     * not released yet, or outside the unit scope). {@code sameDayBlocked} counts
+     * the cards of the scope that become available tomorrow, because they were
+     * tested today or their understanding goal was passed today.</p>
      */
     public record RecallStatus(int totalCards, int verifiedCards, int pendingCards, int eligibleCards,
             int blockedCards, int sameDayBlockedCards) { }
@@ -140,7 +153,7 @@ public final class SrsCardSelection {
             if (!inBox(card, state, release)) {
                 continue;
             }
-            if (state != null && state.testedOn(now, zone)) {
+            if (blockedToday(card, state, release, now, zone)) {
                 sameDay++;
             } else {
                 eligible++;
