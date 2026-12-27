@@ -1,0 +1,530 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "Q1-Q2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "lk",
+ "contentSha256": "sha256:7fe65bb53738dbf6dd14384097061860dd8410b454e43d7db3010b1dfc91f6d3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 3: working note before get_skillpilot_coach_context: \"Ratings change state, so reload context first.\""
+ ],
+ "from": "Q1",
+ "to": "Q2",
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "5121da49c5b824deba7cc5f7bea53929f167813f",
+  "backendBuild": "5121da49c5b824deba7cc5f7bea53929f167813f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7fe65bb53738dbf6dd14384097061860dd8410b454e43d7db3010b1dfc91f6d3"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:eec83b947e60ecc20ae1c7eb8d5e670f7a2c04abe0e0c5fb3dd911f2d12459b4",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 185,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+   "title": "Grundprinzipien der Evolution erläutern",
+   "turn": 1,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+     "title": "Grundprinzipien der Evolution erläutern",
+     "savedInTurn": 5
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+     "title": "Grundprinzipien der Evolution erläutern",
+     "savedInTurn": 5
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+   "title": "Gene ergänzen oder gezielt verändern",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8406d7fef883509cc25ae781196fe5a9db04e6a0ae86e46df4e10fa7dd823290",
+    "rubricRevision": "sha256:5bd8813eb56fcff38c1e4fb22a6f3ad2a6a5f57dd776f1598f3f1dc43d00db53",
+    "fingerprint": "sha256:60214868563de472d17d3089d50a2da9c4f9bd1dcdf22db23684dccf8c6f83c8",
+    "passedAt": "2026-12-26T20:48:32.126188Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+    "toTitle": "Grundprinzipien der Evolution erläutern",
+    "to": {
+     "block": "how-a-gene-pool-changes",
+     "unitId": "69c015fb-387f-5ddf-a25a-ceae0a9c8281"
+    },
+    "turn": 1,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Ratings change state, so reload context first."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:47:42.153Z",
+   "endedAt": "2026-12-26T20:49:29.632Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9b10fe75-5b50-5f94-a590-0b38d262f93d": "Wie viel Zug hält die Haut aus?",
+  "9f73b963-5fac-5a90-a993-d7b7c0cc8526": "Grundprinzipien der Evolution erläutern",
+  "183f3c47-ec20-5b98-8024-77ebd1c48abf": "Genetische Neukombination und Biodiversität verknüpfen",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5": "Populationsgenetik Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.2571,
+  "learnerUsd": 0.0742,
+  "totalUsd": 0.3313
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/biologie-lk-q1-q2/autopilot/walk-autopilot-transcript-6.json",
+  "finalSha256": "sha256:a73b6bb639745b283e052d08f8edef52c888678bf8de7f83e4f104ffe357ddbf",
+  "sha256": "sha256:dee1df463e9ddb81c9c3d4b2bfee76fe0118e1e19e25e35cdeaf5ce7d1cacb90",
+  "bytes": 34909,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T20:47:42.153Z",
+ "finishedAt": "2026-12-26T20:49:29.632Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Zug hält die Haut aus?\n\nDas ist eine Prüfung, wie eine schriftliche Klausur. Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Vorher kann ich nichts bestätigen, korrigieren oder Hinweise geben. Du kannst die Prüfung auch abgeben, wie sie ist, oder ohne Wertung verlassen. **Maximal erreichbar: 20 Punkte.**\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Hautmodell hält das Protein H benachbarte Zellen zusammen. Die Genform F liefert wirksames H. H bindet an bestimmte Stellen auf der Nachbarzelle. Die Variante V liefert ein Protein, das diese Plätze besetzt, aber keinen Halt gibt. Bei U endet die Proteinbildung vorzeitig. Im Modell entsteht dabei kein Protein, das diese Plätze besetzt. Jede Zelle hat ursprünglich zwei Kopien des Gens.\n\n**A · Die unbekannte Probe.** Im Labor wurden beide Kopien getrennt abgelesen. Die Tabelle zeigt für jede Kopie denselben Abschnitt des codierenden DNA-Strangs. Die Basentripletts sind im Leseraster des Gens angegeben. Im Modell kommen nur die aufgeführten Genformen vor.\n\n| Herkunft | Basenfolge |\n| --- | --- |\n| F | 5'-GAC TTC CAA-3' |\n| V | 5'-GAC TCC CAA-3' |\n| U | 5'-GAC TTC TAA-3' |\n| Probe X, erste Kopie | 5'-GAC TTC TAA-3' |\n| Probe X, zweite Kopie | 5'-GAC TCC CAA-3' |\n\n1. Welche Genformen liegen in X vor? Belege jede Zuordnung durch die Abweichung von F. Erkläre, weshalb ein Vergleich nur der Länge nicht genügt.\n\nAus jeweils gleich vielen Zellen von X und Zellen mit zwei U-Kopien entstehen vergleichbare Hautstücke. Ein viraler Vektor bringt außerhalb des Körpers eine zusätzliche Kopie von F in jede behandelte Zelle. Alle Zellen mit Zusatzkopie bilden im Modell gleich viel wirksames H. Die Kontrolle erhält denselben Vektor ohne F. Die Werte zeigen die Zugkraft, bei der ein Hautstück reißt. Je höher der Wert, desto fester der Zusammenhalt. Die Einheit der Kraft ist Newton. Haut mit zwei F-Kopien reißt im selben Test bei 48 N.\n\n| Herkunft | Kontrolle | mit Zusatzkopie |\n| --- | --- | --- |\n| X | 8 N | 26 N |\n| nur U | 8 N | 48 N |\n\n2. Wie könnte aus Zellen von X ein stabileres Hautstück zum Abdecken einer Wunde entstehen? Beschreibe die Gentherapie vom entnommenen Gewebe bis zur Rückgabe. Was sollte mit dem fertigen Hautstück vor der Rückgabe geschehen?\n3. Um wie viel steigt die Reißkraft in jeder der beiden Gruppen gegenüber der jeweiligen Kontrolle? Erkläre mit den Werten beider Zeilen und den Bindungsplätzen, wie weit die Zusatzkopie den Verlust in X ausgleicht.\n4. Eine weitere Probe Y enthält zwei V-Kopien. Beschreibe, wie CRISPR/Cas9 beide Kopien in die Form F überführen könnte. Nimm eine geeignete PAM und eine passende DNA-Vorlage als gegeben an. Wie ließe sich am ursprünglichen Genort prüfen, ob die gewünschte Korrektur gelungen ist?\n\n**B · Ein Bericht über weitere Proben.** Das Team prüft die Genaddition auch an Hautstücken aus einer weiteren Zellprobe. Von 40 Hautstücken mit Zusatzkopie halten 32 der geforderten Zugkraft stand. Bei 6 dieser 32 teilen sich Zellen ungewöhnlich häufig. Das kann später das Gewebe schädigen. In der Kontrolle mit leerem Vektor halten 10 von 40 Stücken der Kraft stand. Dort beobachtet das Team keine auffälligen Zellteilungen. Der Test dauerte nur wenige Tage.\n\n5. Eine Forscherin schreibt im erfundenen Bericht, mit Zusatzkopie hielten mehr Stücke der Kraft stand. Deshalb seien alle belastbaren Stücke dieser Gruppe für eine Übertragung sicher genug. Prüfe diese Schlussfolgerung mit den Zahlen beider Gruppen. Wie viele Stücke mit Zusatzkopie erfüllen beide bisherigen Kriterien? Wäge die Chance auf belastbare Haut gegen das Risiko für das Gewebe ab. Begründe, welches Kriterium du stärker gewichtest und welche spätere Beobachtung für dein Urteil wichtig wäre.\n\n---\n\nSchick mir deine Antworten gesammelt als eine Abgabe. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f73b963-5fac-5a90-a993-d7b7c0cc8526"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A1.** Ich vergleiche mit F (GAC TTC CAA).\n- Erste Kopie von X: GAC TTC **T**AA. Im dritten Triplett steht T statt C, also CAA → TAA. CAA codiert eine Aminosäure, TAA ist ein Stoppcodon. Die Proteinbildung endet vorzeitig, das ist also U.\n- Zweite Kopie von X: GAC T**C**C CAA. Im zweiten Triplett steht C statt T, also TTC → TCC. Es ist ein anderes Codon, aber kein Stopp, die Länge bleibt gleich. Das ist V.\n- X ist also U/V.\n\nDie Länge allein genügt nicht, weil alle drei Abschnitte 9 Basen lang sind. Beide Abweichungen sind Punktmutationen (Basenaustausch) ohne Längenänderung. Ob eine Kopie V oder U ist, erkennt man nur an der Stelle und Art des Austauschs (Aminosäure-Änderung oder Stopp).\n\n**A2.**\n1. Dem Menschen mit X wird eine Hautprobe entnommen (Biopsie).\n2. Die Hautzellen werden isoliert und im Labor vermehrt.\n3. Ein viraler Vektor bringt die zusätzliche F-Kopie in die Zellen, und zwar außerhalb des Körpers (ex vivo). Die Kontrolle bekommt den leeren Vektor.\n4. Aus den behandelten Zellen wächst ein Hautstück.\n5. Vor der Rückgabe prüfe ich am fertigen Stück:\n   - Wird H gebildet?\n   - Wie hoch ist die Reißkraft (an einer Probe)?\n   - Teilen sich die Zellen auffällig?\n   - Ist es frei von Keimen und von Resten des Vektors?\n6. Nur ein Stück, das alle Prüfungen besteht, wird auf die Wunde gebracht. Die Zellen stammen vom Patienten selbst, daher ist keine Abstoßung zu erwarten.\n\n**A3.**\n- X: 26 − 8 = **18 N** Anstieg.\n- Nur U: 48 − 8 = **40 N** Anstieg.\n\nBei „nur U\" gibt es kein Protein, das die Bindungsplätze besetzt. Das zusätzliche H findet alle Plätze frei, und die Reißkraft erreicht mit 48 N den Wert von zwei F-Kopien. In X bildet die V-Kopie weiter Protein, das Plätze besetzt, ohne Halt zu geben. Dieses V konkurriert mit dem H aus der Zusatzkopie. Deshalb gleicht die Zusatzkopie den Verlust nur teilweise aus.\n\nDer Verlust in X beträgt 48 − 8 = 40 N, ausgeglichen sind 18 N, das sind 18/40 = 45 %. Es fehlen 22 N bis 48 N. Diese Differenz erkläre ich mit den durch V blockierten Plätzen.\n\n**A4.**\n1. Eine Guide-RNA wird so gewählt, dass sie zur DNA nahe der V-Mutation (TCC) passt, direkt neben einer PAM.\n2. Cas9 schneidet dort an beiden Kopien den Doppelstrang.\n3. Gleichzeitig bekommt die Zelle die DNA-Vorlage mit der F-Sequenz (TTC) und Homologiearmen. Sie repariert den Bruch über homologiegerichtete Reparatur (HDR) und übernimmt dabei TTC statt TCC.\n4. Das muss an beiden Allelen geschehen. Eine Reparatur ohne Vorlage (NHEJ) kann dagegen kleine Insertionen oder Deletionen erzeugen.\n\nZur Prüfung am ursprünglichen Genort amplifiziere ich den Bereich per PCR mit Primern außerhalb der Vorlagen-Homologie, damit nicht die Vorlage selbst vervielfältigt wird. Dann sequenziere ich beide Allele, am besten an Einzelzell-Klonen. Zu sehen sein sollte GAC TTC CAA an beiden Kopien. Zusätzlich würde ich auf unerwünschte Schnitte an anderen Stellen (Off-Target) und auf Indels prüfen.\n\n**B5.**\n- Zusatzkopie: 32/40 = 80 % halten stand.\n- Kontrolle: 10/40 = 25 % halten stand.\n- Die Zusatzkopie erhöht also den Anteil belastbarer Stücke deutlich.\n\nDer Schluss „alle belastbaren Stücke sind sicher genug\" stimmt aber nicht. Bei 6 von 32 belastbaren Stücken (ca. 19 %) teilen sich die Zellen auffällig. Beide Kriterien erfüllen 32 − 6 = **26 von 40** Stücken (65 %). In der Kontrolle sind es 10 von 40 (25 %).\n\nAuch bei den 26 Stücken ist Sicherheit nicht belegt, denn der Test dauerte nur wenige Tage. Schäden zeigen sich möglicherweise erst später.\n\nAbwägung: Die Chance ist eine belastbare Haut bei 65 % statt 25 %. Das Risiko ist eine Schädigung des Gewebes durch auffällige Zellteilung, die später schwer rückgängig zu machen ist. Ich gewichte das Sicherheitskriterium stärker, weil ein Schaden am Gewebe schwerer wiegt als eine geringere Reißkraft, die sich notfalls durch weitere Behandlung verbessern lässt.\n\nFür mein Urteil wäre eine Langzeitbeobachtung der Stücke wichtig:\n- Teilen sich die Zellen weiter auffällig?\n- Entstehen Wucherungen oder Tumoren?\n- Wo hat sich der Vektor ins Erbgut eingebaut?\n\nZusätzlich bräuchte ich eine größere Zahl von Stücken. Erst dann würde ich eine Übertragung erwägen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkte. Bestanden.** Das Lernziel „Wie viel Zug hält die Haut aus?“ ist in deiner Bewertung gemeistert und gespeichert.\n\n**Bewertung je Teil**\n- **A1 (4/4):** Du hast U und V richtig zugeordnet. Bei der ersten Kopie wird CAA zu TAA (Stopp). Bei der zweiten wird TTC zu TCC (anderes Codon, kein Stopp). Auch dein Längenargument stimmt: Es sind Basenaustausche, alle Abschnitte sind 9 Basen lang.\n- **A2 (4/4):** Dein Ablauf ist vollständig: Biopsie, Zellen vermehren, Vektor mit F-Kopie ex vivo, Hautstück züchten, vor der Rückgabe prüfen, Rückgabe an dieselbe Person. Du hast die Genaddition nicht mit einer Korrektur von V verwechselt.\n- **A3 (4/4):** Die Anstiege von 18 N (X) und 40 N (nur U) sind richtig. Dass das V-Protein in X weiter Bindungsplätze besetzt, erklärt den nur teilweisen Ausgleich. Dein Zusatz von 45 % (18 von 40 N) passt dazu.\n- **A4 (4/4):** Du hast den Weg von Guide-RNA und PAM über den Doppelstrangschnitt bis zur HDR mit Vorlage beschrieben. Dass der Schnitt allein keine Korrektur garantiert, hast du ebenfalls genannt. Die Prüfung durch Sequenzieren beider Allele am Genort mit Erwartung GAC TTC CAA ist richtig. Off-Target und Indels als Zusatz sind sinnvoll.\n- **B (4/4):** Du hast 80 % gegen 25 % gerechnet und die 26 Stücke ermittelt, die beide Kriterien erfüllen. Den Schluss der Forscherin hast du zu Recht widerlegt. Dein Urteil zur Gewichtung ist begründet, und die Langzeitbeobachtung ist die passende spätere Beobachtung.\n\n**Vergleich mit der Musterlösung**\nIm Kern entspricht deine Lösung der Musterlösung. Zwei Punkte in der Musterlösung sind noch genauer als deine Antwort:\n- **Kontrollgruppe in B:** Alle 10 belastbaren Kontrollstücke erfüllen beide Kriterien. Die Auffälligkeiten treten nur in der Gruppe mit Zusatzkopie auf, das ist ein Warnsignal. Dass die Zusatzkopie sie verursacht hat, ist damit aber noch nicht bewiesen. Dein Vorschlag, beide Gruppen länger zu beobachten, trifft genau das.\n- **Vektor-Einbauort:** Deine Frage, wo sich der Vektor ins Erbgut eingebaut hat, ist ein zusätzlicher guter Ansatz zur Ursachenklärung.\n\n**Wie geht es weiter?** Als Nächstes sind 9 Lernkarten zu den Biologie-Kernbegriffen fällig. Danach käme das Thema „Grundprinzipien der Evolution erläutern“. Passt es dir, mit den Karten weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+      "expectedStateVersion": 8,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b10fe75-5b50-5f94-a590-0b38d262f93d",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 27
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit sind 9 Lernkarten fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag mir danach einfach Bescheid, dass du fertig bist. Dann geht es mit „Grundprinzipien der Evolution erläutern“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-sekii-lk",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 9,
+    "storedRatings": 9,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit den Lernkarten fertig. Lass uns mit „Grundprinzipien der Evolution erläutern“ weitermachen.",
+   "coach": [
+    "Ratings change state, so reload context first.",
+    "Dein aktives Lernziel: Grundprinzipien der Evolution erläutern\n\nAuf dunkler Rinde übersieht eine Kohlmeise einen dunklen Käfer leicht, helle Käfer fallen ihr auf. Wie kann der Anteil dunkler Käfer in der nächsten Generation steigen, obwohl kein einziger Käfer seine Farbe wechselt?\n\nSag mir gern, wie du dir das erklären würdest, auch nur grob. Wenn du unsicher bist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f4f3635-c0e9-517c-9a9d-1635b0d5fab5"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Käfer unterscheiden sich schon vorher in der Farbe, und das ist erblich. Die dunklen werden von der Meise seltener gefressen, also überleben mehr von ihnen und bekommen Nachkommen. Sie geben ihr Gen für dunkle Farbe weiter, und in der nächsten Generation ist der Anteil dunkler Käfer höher, ohne dass ein Käfer seine Farbe gewechselt hat.",
+   "coach": [
+    "Das ist ein guter Start. Du hast den Kern der Selektion erkannt: Die Unterschiede sind vorher da und erblich. Die dunklen Käfer überleben und vermehren sich häufiger, deshalb steigt der Anteil des Allels. Für dieses Lernziel fehlen noch die Herkunft der Variabilität und eine Rechnung zur Selektion. Das zeigst du an einer neuen Aufgabe.\n\n**Aufgabe: Wer blüht rechtzeitig?**\n\nBei einer erfundenen Wiesenblume tritt in einer Keimzelle eine bisher unbekannte DNA-Variante auf. Die Pflanze, die daraus nach der Befruchtung entsteht, blüht dadurch früh. Vom anderen Elternteil hat sie ein bekanntes Allel geerbt, das viele Blüten begünstigt.\n\n1. Wie erklärst du die beiden Neuerungen?\n2. Später vergleicht man auf oft gemähten Wiesen je 40 frühe und 40 späte Pflanzen. Im Mittel bilden 32 frühe und 16 späte Pflanzen reife Samen. Nur diese Pflanzen tragen zum Nachwuchs bei. Jede erfolgreiche Pflanze hinterlässt im Mittel gleich viele Nachkommen. Erkläre, wie sich das auf die frühe Variante auswirken kann.\n3. Wie viele Nachkommen müsste jede erfolgreiche späte Pflanze im Mittel im Vergleich zu einer frühen haben, um den Rückstand auszugleichen?\n\nAntworte in deinen eigenen Worten. Rechenweg und Begründung gehören dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die beiden Neuerungen**\n\n- Die unbekannte DNA-Variante in der Keimzelle ist eine **Mutation**, also eine zufällige Veränderung der DNA. Sie entsteht neu und nicht, weil die Pflanze sie braucht. Mutationen sind die Quelle ganz neuer Allele.\n- Das bekannte Allel vom anderen Elternteil war schon in der Population vorhanden. Dass es mit der neuen Variante in einer Pflanze zusammenkommt, liegt an der **Rekombination**: Bei der Meiose werden Chromosomen neu verteilt, und bei der Befruchtung treffen zwei Keimzellen zufällig aufeinander. So entstehen neue Kombinationen von schon vorhandenen Allelen.\n- Beides zusammen liefert die Variabilität, auf die die Selektion wirkt. Die Mutation schafft Neues, die Rekombination mischt es.\n\n**2. Wirkung auf die frühe Variante**\n\nAuf oft gemähten Wiesen werden späte Pflanzen vermutlich gemäht, bevor ihre Samen reif sind. Frühe Pflanzen blühen und fruchten vorher.\n\n- Früh: 32 von 40 = 80 % bilden Samen.\n- Spät: 16 von 40 = 40 % bilden Samen.\n\nFrühe Pflanzen haben also doppelt so viel Fortpflanzungserfolg. Wenn das Merkmal erblich ist und jede erfolgreiche Pflanze gleich viele Nachkommen hat, tragen die frühen mehr Allele zur nächsten Generation bei. Der Anteil der frühen Variante steigt, obwohl keine einzelne Pflanze ihre Blühzeit ändert. Das ist Selektion, und die Population verändert sich über die Generationen. Bei Pflanzen mit zwei Allelkopien hängt der genaue Verlauf davon ab, ob die frühe Variante dominant oder rezessiv ist. Der Vorteil bleibt aber nur auf Wiesen, die oft gemäht werden. Auf anderen Wiesen könnte er fehlen.\n\n**3. Ausgleich des Rückstands**\n\nAnnahme: Eine erfolgreiche frühe Pflanze hat im Mittel n Nachkommen.\n\n- Früh: 32 · n = 32n Nachkommen insgesamt.\n- Spät: 16 · x = 16x, wobei x die Nachkommen pro erfolgreicher später Pflanze sind.\n\nGleichsetzen: 16x = 32n, also x = 2n.\n\nJede erfolgreiche späte Pflanze müsste im Mittel **doppelt so viele Nachkommen** haben wie eine frühe. Das entspricht dem Verhältnis 32 : 16 = 2.\n\nProbe: Bei n = 10 haben die frühen 320 Nachkommen, die späten bräuchten 16 · 20 = 320. Das passt.",
+   "coach": [
+    "Das Lernziel „Grundprinzipien der Evolution erläutern“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Mutation und Rekombination:** Du hast die neue DNA-Variante als Mutation erklärt. Das bekannte Allel aus der Population kam durch die Verteilung der Chromosomen bei der Meiose und die zufällige Befruchtung dazu. Du hast auch gesagt, dass Mutationen zufällig entstehen und nicht, weil die Pflanze sie braucht.\n- **Selektion:** Du hast die Anteile berechnet: 80 % der frühen Pflanzen bilden Samen, bei den späten sind es 40 %. Daraus hast du abgeleitet, dass das frühe Allel häufiger wird, obwohl keine Pflanze ihre Blühzeit ändert.\n- **Ausgleich:** Du hast 16x = 32n angesetzt, daraus x = 2n gefolgert und mit n = 10 die Probe gemacht.\n- **Bedingungen:** Du hast richtig angemerkt, dass der Vorteil an die oft gemähten Wiesen gebunden ist. Das passt auch zu deiner ersten Antwort mit den Käfern.\n\nAls Nächstes käme „Genetische Neukombination und Biodiversität verknüpfen“. Dort geht es um Crossing-over und neue Merkmalskombinationen aus vorhandenen Allelen. Passt es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Selektion fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f73b963-5fac-5a90-a993-d7b7c0cc8526",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "183f3c47-ec20-5b98-8024-77ebd1c48abf",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.9
+   }
+  }
+ ]
+}
