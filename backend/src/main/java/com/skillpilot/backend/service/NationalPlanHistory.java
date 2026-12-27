@@ -39,7 +39,8 @@ final class NationalPlanHistory {
 
     /**
      * The older tasks of grades 5 to 13 that have left the course without a Land since 25 December 2026, by subject, and
-     * the collections that held nothing else, by their address in each view of that course.
+     * the collections that held nothing else, by their address in each view of that course. So are dissolved folders:
+     * a course that holds their sections still reads them ({@link CompositionViewService#sectionsOfDissolvedFolder}).
      */
     private static final class WithdrawnTasks {
         private static final Map<String, Set<String>> BY_SUBJECT = readGoalIds("withdrawn-national-tasks-20261225");

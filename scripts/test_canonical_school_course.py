@@ -11,6 +11,7 @@ from canonical_school_course import (CATALOG, CONFIG, LOWER, UPPER, Course, card
                                      read, selected_cards)
 
 SUBJECTS = ('mathematik', 'physik', 'chemie', 'biologie')
+DISSOLVED = CATALOG.parents[3] / 'backend/src/main/resources/curriculum-compatibility/dissolved-national-folders.json'
 
 
 def leaves(node, path=()):
@@ -282,6 +283,15 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
         data['supervisedPracticeIds'] = [next(iter(source.goals))]
         with self.assertRaisesRegex(ValueError, 'outside every block'):
             Course(data, source.goals)
+
+    def test_a_dissolved_folder_names_sections_of_its_course(self):
+        """The backend reads a stored address of such a folder as these sections (CompositionViewService)."""
+        shown = {s: {n['id'] for view in views(s).values() for n in structures(view['rootNodes'])} for s in SUBJECTS}
+        for folder, held in read(DISSOLVED).items():
+            with self.subTest(folder=held['label']):
+                self.assertTrue(held['labelEn'])
+                self.assertFalse(any(folder in ids for ids in shown.values()))
+                self.assertEqual(sum(set(held['sections']) <= ids for ids in shown.values()), 1)
 
     def test_the_final_paper_closes_the_lower_level(self):
         """Its tasks stand at the end of year 10 in every course that holds this year, and nowhere else.

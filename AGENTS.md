@@ -72,11 +72,10 @@ and planning a survey. These goals stand in no Land view yet and name the Lände
 A practice row with `closesTerm` comes after every block of its grade. The advanced course followed the same day as the
 third and last course of Mathematics: 174 blocks with 48 extensions, 37 folders and a paper of 100 points that needs no
 extension. All three courses stand under "Lernkarte erkunden", and CI stops a change by which one loses M8 (`courseFloors`).
-**A dissolved folder (27 December 2026).** Three folders of the Mathematics extensions held parts that need nothing from
-each other. They are dissolved, and what they held stays in the course. A stored focus, a stored plan or a backup that
-names such a folder reads as the sections it held (`dissolved-national-folders.json`, `DissolvedNationalFolders` in the
-backend), and the next save writes them. A folder that leaves together with all it held stays in
-`withdrawn-national-tasks-20261225.json`.
+**Dissolved folders (27 December 2026).** Three folders of the Mathematics extensions held parts that need nothing from
+each other: "Flächen und Mittelwerte", "Messprofile und Näherungen" and "Räumliche Körper und ihre Projektionen". They
+are dissolved, and what they held stays in the course. How a stored plan reads such a folder stands under "Dissolving a
+folder" in "Folders above blocks".
 
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
@@ -222,6 +221,14 @@ groups blocks. This rule holds for every subject and course.
   Built on 23 December 2026 for every Land and the courses without a Land
   (`sharedPeriodSections.ts`; Hesse keeps its earlier records). A demand of
   one subject against the calendar of the other shows as a backward arrow.
+- **Dissolving a folder.** After the Product Owner has approved it, its blocks
+  stand in the section above. Enter the folder, with the sections it held
+  last, in
+  `backend/src/main/resources/curriculum-compatibility/dissolved-national-folders.json`.
+  A stored plan, date, focus or backup that names the folder then reads it as
+  these sections. Enter its addresses in the register of withdrawn tasks as
+  well. They count only in a course that holds none of the sections. That
+  register alone would outdate each plan that names only the folder.
 
 Apply the rule to new cuts and whenever an existing cut is revised. It is
 built in the Linear Algebra course and decided for all others. Existing
