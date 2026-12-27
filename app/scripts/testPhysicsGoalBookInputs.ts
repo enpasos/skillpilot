@@ -7181,11 +7181,12 @@ for (const path of lowerAuthorities) {
 // Since 27 December 2026 three more older tasks have left the national courses and stay in the Länder: the joint outcomes
 // for four pairs of settings in both courses (2 times 17 lower stages) and the two exam proposals A "Felder und Induktion"
 // in the GK of every Land except Bavaria (2 times 16). No lower stage holds one of them.
-assert.deepEqual(withdrawnOccurrences, { held: 2391, leftOut: 2310 + 2 * 17 + 2 * 16 })
+const withdrawnBell = 2 * 17
+assert.deepEqual(withdrawnOccurrences, { held: 2391, leftOut: 2310 + withdrawnBell + 2 * 16 })
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
-function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interference' | 'both'): BellMvRouteRule {
+function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noBell' | 'noMv' | 'interference' | 'both'): BellMvRouteRule {
   const { metrics } = withMotionAndCircuits(rule)
   const excluded = 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority'
   const selected = 'nationalSelectedGoalOccurrencesExcludedByJurisdictionStageAuthority'
@@ -7196,11 +7197,13 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   // add 16 GK exposures back to the explicit, independently authored schedule.
   const tagControl = control === 'interference' || control === 'both'
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
+  // The task on joint outcomes is itself one of the withdrawn tasks: a control that leaves it out has nothing left to withdraw there.
+  const leftOut = withdrawnOccurrences.leftOut - (control && control !== 'noMv' ? withdrawnBell : 0)
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
     [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions + nationalGoalExclusions + widenedExclusions
       + lowerCourseExclusions - 3
       - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions)
-      - withdrawnOccurrences.leftOut,
+      - leftOut,
     [selected]: metrics[selected] + 945 + widenedExclusions + 3 * (lowerAuthorities.length - 1) + lowerCourseExclusions,
     [imported]: metrics[imported] + 53 + withdrawnOccurrences.held,
     // In five Länder the lower stage swaps mathematical preparations: proportional and linear functions
@@ -7392,7 +7395,7 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   const withoutBell = excludeFromJurisdictions([ids.bell])
   const withoutMv = excludeFromJurisdictions([ids.mvUnderstanding, ids.mv])
   assert.deepEqual(measure(currentPhysics, 'CQR-104'), withPhysicsCourse(bellMvSamples.bellAndMv.cqr104))
-  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), withPhysicsCourse(bellMvSamples.baseline.cqr104))
+  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), withPhysicsCourse(bellMvSamples.baseline.cqr104, 'noBell'))
   assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutMv), withPhysicsCourse(bellMvSamples.bell.cqr104, 'noMv'))
 
   // The historical counterfactuals passed under inherited placement. With
