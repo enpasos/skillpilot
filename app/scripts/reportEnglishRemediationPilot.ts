@@ -65,7 +65,6 @@ interface CurriculumStatus {
 }
 
 interface StatusDocument {
-  generatedAt: string
   rulesVersion: string
   curricula: CurriculumStatus[]
 }
@@ -262,7 +261,7 @@ function renderReport(status: StatusDocument, statusPath: string): string {
   ]
   pushGeneratedMarkdownNotice(lines, statusPath)
   lines.push(
-    `Generated from \`${statusPath}\`; status snapshot generated at ${status.generatedAt}.`,
+    `Generated from \`${statusPath}\`.`,
     '',
     'This pilot is the first concrete follow-up to the generated M0 remediation plan. Its purpose is to move `Englisch (Gymnasium, DE)` out of the vague M0 bucket by defining a reproducible source-expansion slice before any semantic atomicity or memory-card review is introduced.',
     '',

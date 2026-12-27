@@ -299,9 +299,7 @@ def main():
             del replay["previousImageTextsByGoalId"]
         replay["currentCatalogSha256WithoutLearningUnits"] = digest(project_out_learning_units(catalog))
         path.write_text(encode(replay), encoding="utf8")
-    inventory = ROOT / "docs/legal/ai-transparency-inventory.json"
-    before = re.search(r'"canonicalGoalCount": (\d+)', inventory.read_text(encoding="utf8"))
-    print(f"{len(listed)} closing tasks. canonicalGoalCount in {inventory.name} is {before[1]}; the legal check names the new number.")
+    print(f"{len(listed)} closing tasks. The legal check names the new counts of the subject in docs/legal/ai-transparency-inventory.json.")
 
 
 if __name__ == "__main__":

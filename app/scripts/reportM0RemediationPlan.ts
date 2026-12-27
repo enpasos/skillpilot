@@ -29,7 +29,6 @@ interface CurriculumStatus {
 }
 
 interface StatusDocument {
-  generatedAt: string
   rulesVersion: string
   summary: {
     curricula: number
@@ -211,7 +210,7 @@ function renderReport(status: StatusDocument, statusPath: string): string {
   ]
   pushGeneratedMarkdownNotice(lines, statusPath)
   lines.push(
-    `Generated from \`${statusPath}\`; status snapshot generated at ${status.generatedAt}.`,
+    `Generated from \`${statusPath}\`.`,
     '',
     'This report is a reproducible work queue for curricula that are still at `M0`. It deliberately does not create review ledgers or memory-card configs. Those are only added after source coverage and route semantics are ready.',
     '',
