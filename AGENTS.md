@@ -6770,6 +6770,11 @@ When an LLM/agent works on this repo, it should:
   * Generated Markdown starts with a "Generated artifact" notice naming its script; change the source and regenerate (`docs/dev/documentation-guidelines.md`).
   * The bilingual Graph Definition compendium is single-sourced in `docs/concept/skill-graph/source/` and compiled by `docs/concept/skill-graph/build_spec.py`. Its Markdown pages, PDFs and generated diagrams are build outputs.
 
+* **No line of a committed report that every pull request changes** (rule of the agents since 27 December 2026):
+  * Several subjects have an open pull request at the same time. On 26 and 27 December every merge stopped the others with a conflict, although each had changed only its own subject: the reports carried a time stamp, sums over all subjects and a hash that several subjects changed. After each merge the reports were computed again and the complete check started anew.
+  * A committed report has one row per subject, view or file. It carries no time stamp, no total over several subjects and no hash that nothing compares. The command prints the totals; a reader that needs one adds the rows up.
+  * This holds for the reports in `docs/qa-ci/status/` and for `docs/legal/ai-transparency-inventory.json`. A combined state is still computed and checked before the second of two pull requests is merged: no conflict does not mean that both fit together.
+
 * **Write documentation by its guidelines** (`docs/dev/documentation-guidelines.md`):
   * Write in English by default. Use German only for German-specific audiences, including curriculum law, Bundesland rollout and German learner-facing texts. Keep each document in one language. Bilingual pairs use `.de.md` and `.en.md` and stay aligned.
   * Add every new durable document to its section `index.md` and to `mkdocs.yml`. Dated dossiers and generated reports go into the section index only.

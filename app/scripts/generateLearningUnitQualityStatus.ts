@@ -140,9 +140,14 @@ export async function generateLearningUnitQualityStatus() {
   return { schemaVersion: 1, rulesVersion, courses: [await courseRow()],
     schoolControls: [{ landscapeId: physics.landscapeId, subjectMaturity: physics.subjectMaturity,
       expectedOfferings: scopes.length, fullyValidatedOfferings: checkedSchool.validatedOfferings.length,
-      offerings: scopes.map(s => ({ offeringId: s.expected.offeringId, viewId: s.viewId, projectionSha256: s.projectionSha256,
-        expectedUnits: s.expected.units.length, outsideUnits: s.outsideUnitGoalIds.length,
-        audited: s.expected.offeringId === physics.offeringId, openUnitIds: openSchoolUnits.get(s.expected.offeringId) ?? null })) }] }
+      offerings: scopes.map(s => {
+        const audited = s.expected.offeringId === physics.offeringId
+        // An audit is bound to a projection. For the other offerings nothing compares the digest, and as Physics builds on
+        // Mathematics and Chemistry, pull requests of several subjects would change it at the same time.
+        return { offeringId: s.expected.offeringId, viewId: s.viewId, ...(audited ? { projectionSha256: s.projectionSha256 } : {}),
+          expectedUnits: s.expected.units.length, outsideUnits: s.outsideUnitGoalIds.length,
+          audited, openUnitIds: openSchoolUnits.get(s.expected.offeringId) ?? null }
+      }) }] }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
