@@ -78,6 +78,8 @@ export const BACK_LINK_PAGES: readonly BackLinkPage[] = [
   { route: '/quickstart/:lang?', parent: 'home' },
   { route: '/whitepaper/:lang?', parent: 'home' },
   ...publicVideoRoutes.map((route): BackLinkPage => ({ route: `${route}/:lang?`, parent: 'home' })),
+  { route: '/weg/:name', parent: 'home', note: 'The whole path to a goal, opened by a sent link.' },
+  { route: '/path/:name', parent: 'home', note: 'The same page in English.' },
   { route: '/lernzielbuch', parent: 'home', origins: ['cockpit', 'trainerCoursePlan'] },
   {
     route: '/lernziel-feedback',
