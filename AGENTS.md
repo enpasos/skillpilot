@@ -38,9 +38,9 @@ digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
 
-Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 394 blocks with
-lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics all 237 blocks
-have M9 since 26 December 2026. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
+Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 401 blocks with
+lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics all 244 blocks
+have M9 since 27 December 2026. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
 grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 107 extensions of both subjects follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
@@ -57,15 +57,19 @@ A complete paper requires the subject's opening only and credits no goal.
 One older task of Q3 remains (`d0eb16e9`), because it also examines Bohr's postulates, which no closing task covers
 yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without
 them.
-**Whole courses (26 December 2026).** The requirements of the KMK standards and of the IQB for upper secondary
-Mathematics stand with their goals in `scripts/config/canonical-course-mathematik.requirements.json`. Every folder of the basic course
-has a question of its own and a last block whose closing task brings the answers of the others together. Such a task may
+**Whole courses (26 December 2026).** The requirements of the KMK standards (Mittlerer Schulabschluss for grades 5 to 10)
+and of the IQB for upper secondary Mathematics stand with their goals in `scripts/config/canonical-course-mathematik.requirements.json`.
+Every folder of grades 5 to 10 and of the basic course has a question of its own and a last block whose closing task brings the answers of the others together. Such a task may
 require goals of other blocks without examining them (`alsoRequires` in `scripts/config/mathematics-course-tasks.json`).
 A new edition of a closing task has its own ID, and the former one goes into the archive of the catalog.
 The basic course of Mathematics is the first school course with M8 and M9 (26 December 2026): 92 blocks, 17 folders, a
 complete paper, a reading of the map and one of the whole course, and the walk in chat with every transition, the paper
-and the free route, each with and without AutoPilot. It stands under "Lernkarte erkunden", and CI stops a change by
-which it loses M8 (`courseFloors`).
+and the free route, each with and without AutoPilot. Grades 5 to 10 of Mathematics followed on 27 December 2026: 118
+blocks, nine folders and a final paper after grade 10 on the scale of the Mittlerer Schulabschluss (60 points). The
+comparison with the standards brought ten goals and seven blocks, among them spreadsheets, dynamic geometry, simulation
+and planning a survey. These goals stand in no Land view yet and name the Länder in which all their prerequisites apply.
+A practice row with `closesTerm` comes after every block of its grade. Both courses stand under "Lernkarte erkunden",
+and CI stops a change by which one loses M8 (`courseFloors`).
 
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
@@ -6793,7 +6797,7 @@ When an LLM/agent works on this repo, it should:
   * A test that fails on a branch is run on the state of `main` before the failure is attributed to the branch.
 
 * **Keep review evidence in the repository small** (rule of the agents since 26 November 2026):
-  * In the repository: the overview, the decision and review records, the reviewer answers, the released task and image records and one compact binding list (path, SHA-256, role), each in one current version. No evidence file above 5 MiB and no evidence folder above 30 MiB without the approval of the agent who takes the package over.
+  * In the repository: the overview, the decision and review records, the reviewer answers, the released task and image records and one compact binding list (path, SHA-256, role), each in one current version. No evidence file above 5 MiB and no evidence folder above 30 MiB without the approval of the agent who takes the package over. The folder `building-blocks/<fach>` of a subject that is on its way to M9 is such an exception (27 December 2026): the report reads the two chat protocols of every block, about 100 KiB per block, so Mathematics passes 30 MiB with 244 blocks.
   * Outside the repository, kept by their author with the SHA-256 named in the overview: full inventory tables, superseded snapshots, logs and whatever a script regenerates from the tree. The verification script stays in the repository and must pass.
   * A branch that is handed over carries no large file in its history either. Whoever takes a branch over measures its added tree and its new blobs first.
   * **Only what a running check reads stays** (Product Owner, 22 December 2026). An input of a running check is immutable; Git history is enough for everything else, so protocols, candidates, copies and superseded states may be deleted from `main`. This replaces the sentence that evidence on `main` is not rewritten. Published contracts and releases under `contracts/` stay untouched, as do the source folders that `scripts/deploy.sh` copies into the app (`docs/whitepaper`, `docs/comic1` to `docs/comic3`, `docs/quickstart`, `curricula/**/visualizations`). A deletion needs its list approved by the Product Owner and a complete CI run without the files. On 22 December 2026 he approved the first list: 143,418 files of `goal-evidence`. The tag `nachweise-vollstaendig-2026-12-22` marks the last state that holds them. A remaining file may still name such a path as its origin; read it with `git show nachweise-vollstaendig-2026-12-22:<path>`.

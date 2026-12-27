@@ -1337,8 +1337,21 @@ const MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS = [
   'b954088f-edef-5009-b82e-02a2f05d3bc8',
 ]
 const [complexPlane, vectorLength, vectorAngle] = MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS
-// No Land teaches this step yet. It belongs to the upper secondary courses without a Land only.
-const MATH_NATIONAL_COURSE_ONLY_GOAL_IDS = ['e712d450-9fd7-5f99-8148-4ae27f4f777e']
+// No Land teaches these steps yet. They belong to the courses without a Land only: the first to the upper secondary, the
+// others to grades 5 to 10 (27 December 2026, educational standards for the Mittlerer Schulabschluss).
+const MATH_NATIONAL_LOWER_STAGE_ONLY_GOAL_IDS = [
+  '6bf1f69b-a98d-5bda-b7fa-e9258be3b69e',
+  '8965dbd2-ec7f-5f29-b10b-373f973c2446',
+  'f63e01b5-2719-5f4b-8755-9faaee9e1743',
+  '61220fea-42db-5ca7-93bb-24d465686d8a',
+  '568eea29-1ac7-58a3-a8b6-a6e5a15eda49',
+  '955c8fa3-0ad5-5881-adde-3d7657515a5b',
+  '4b9c210b-efd8-5b26-a9ec-57a377c313c6',
+  'e4b354d0-0479-5af0-8027-0801d2d858b4',
+  'a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c',
+  'c7f25a62-d617-543c-b392-99ca02c6e079',
+]
+const MATH_NATIONAL_COURSE_ONLY_GOAL_IDS = ['e712d450-9fd7-5f99-8148-4ae27f4f777e', ...MATH_NATIONAL_LOWER_STAGE_ONLY_GOAL_IDS]
 const courseTargets = new Map<string, string[]>([
   ['de-de-gym-seki-math', [vectorLength, vectorAngle]],
   ['de-de-gym-sekii-math-gk', []],
@@ -1364,7 +1377,9 @@ for (const file of mathViewFiles.filter(name => name.endsWith('.view.json'))) {
     assert.ok(!mathAtlasSources.has(path), `${view.viewId} cannot supply Land applicability`)
     assert.deepEqual(MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS.filter(id => targetGoalIds.has(id)), targets)
     for (const id of MATH_NATIONAL_COURSE_ONLY_GOAL_IDS) {
-      assert.equal(targetGoalIds.has(id), view.viewId !== 'de-de-gym-seki-math', `${id} in ${view.viewId}`)
+      const taughtHere = MATH_NATIONAL_LOWER_STAGE_ONLY_GOAL_IDS.includes(id)
+        ? !view.viewId.startsWith('de-de-gym-sekii-') : view.viewId !== 'de-de-gym-seki-math'
+      assert.equal(targetGoalIds.has(id), taughtHere, `${id} in ${view.viewId}`)
     }
     courseTargets.delete(view.viewId)
     continue

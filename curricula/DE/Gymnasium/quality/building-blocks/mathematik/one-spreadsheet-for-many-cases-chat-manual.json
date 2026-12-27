@@ -1,0 +1,1214 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "75656373-ad02-5182-8e70-a596345d141d",
+ "label": "one-spreadsheet-for-many-cases",
+ "title": "Ein Tabellenblatt für viele Fälle",
+ "taskId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+ "contentSha256": "sha256:daeb738aa94bda69ee33389eff7bea062886073c25878c350b2484450f257bf1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendBuild": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cae4aa45ea4d46228c961f4477c60ae5f49e6cd1e202c2d9672f467e08bb4619"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  },
+  {
+   "fromConversation": 45,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:25ad025aafa70c3e4e236b269b36349d869b38e209c891577f26aae3d3e9cf6a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-95118b49",
+  "focus": "the selected building blocks",
+  "blocks": 22,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "spotting-divisors-and-finding-prime-factors",
+   "estimating-and-measuring-with-familiar-units",
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "number-sets-and-the-density-of-rational-numbers",
+   "spotting-misleading-bars-in-charts",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "constructing-tangents-to-a-circle",
+   "one-spreadsheet-for-many-cases",
+   "drag-conjecture-justify",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "inverse-proportion-and-hyperbolas",
+   "relative-frequency-and-probability",
+   "settling-a-question-about-chance-with-a-simulation",
+   "planning-a-survey",
+   "testing-the-converse-of-the-second-intercept-theorem",
+   "try-draw-calculate-or-type",
+   "nets-of-pyramids-and-cones",
+   "half-life-and-doubling-time",
+   "finding-a-situation-that-fits-a-function",
+   "describing-oscillations-with-a-sine-function"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 348,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-95118b49/manual/walk-manual-transcript-348.json",
+   "finalSha256": "sha256:dd8e69d2750676a315cc94285707549548db336d863589fc23567f3addd13bae",
+   "sha256": "sha256:24d79a8620152b052f06bdf566485d41a4601bd211acb312f3203a9ebd449066",
+   "bytes": 1182964,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 142,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 172,
+   "firstGoalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 171
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+     "completed": true,
+     "turn": 175,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+     "completed": true,
+     "turn": 182,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 178,
+   "conversation": 19,
+   "stoppedAtGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 179,
+   "newLearningSession": true,
+   "resumedAtGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:369dcfcb10c1490a97ccb7880df5de040b7657e02d6a7160164ccb596b61609b",
+    "rubricRevision": "sha256:ac25437ffc3ae207db4f74b90f80327f0c414f01009a401477dc791fc0beca22",
+    "fingerprint": "sha256:e0b5def039ed5d73aca3e1452187913e862f0ec177e7e342b5e07c4eb46e5ac1",
+    "passedAt": "2026-12-26T16:41:41.731148Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 184,
+   "taskCoverage": 1,
+   "handedInTurn": 185,
+   "evaluatedInTurn": 185,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 185,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 185,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:369dcfcb10c1490a97ccb7880df5de040b7657e02d6a7160164ccb596b61609b",
+    "rubricRevision": "sha256:ac25437ffc3ae207db4f74b90f80327f0c414f01009a401477dc791fc0beca22",
+    "fingerprint": "sha256:e0b5def039ed5d73aca3e1452187913e862f0ec177e7e342b5e07c4eb46e5ac1",
+    "passedAt": "2026-12-26T16:41:41.731148Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "568eea29-1ac7-58a3-a8b6-a6e5a15eda49",
+   "toTitle": "Figuren konstruieren, die beim Ziehen richtig bleiben",
+   "to": {
+    "block": "drag-conjecture-justify",
+    "unitId": "cb80d25a-98e5-57b4-92e1-6541a867f76c"
+   },
+   "turn": 186,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 171,
+   "goalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 177,
+   "goalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 184,
+   "goalId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 186,
+   "goalId": "568eea29-1ac7-58a3-a8b6-a6e5a15eda49",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T16:38:20.671Z",
+   "endedAt": "2026-12-26T16:39:33.694Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T16:39:34.358Z",
+   "endedAt": "2026-12-26T16:42:02.499Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f63e01b5-2719-5f4b-8755-9faaee9e1743": "Formeln mit Zellbezügen aufstellen",
+  "61220fea-42db-5ca7-93bb-24d465686d8a": "Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen",
+  "5808f5f3-9b13-5a81-9f8a-011c52e7c880": "Die Kerzenwerkstatt",
+  "568eea29-1ac7-58a3-a8b6-a6e5a15eda49": "Figuren konstruieren, die beim Ziehen richtig bleiben",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "0272c501-2931-5e52-b62f-af068db63c44": "Aus Term einen Graphen erstellen"
+ },
+ "cost": {
+  "coachUsd": 0.9888,
+  "learnerUsd": 0.1378,
+  "totalUsd": 1.1266
+ },
+ "startedAt": "2026-12-26T16:38:20.671Z",
+ "finishedAt": "2026-12-26T16:42:02.499Z",
+ "transcript": [
+  {
+   "index": 171,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Formeln mit Zellbezügen aufstellen\n\nIn einem Laden stehen hundert verschiedene runde Gläser, und du willst für jedes das Volumen wissen. In einer Tabellenkalkulation haben die Spalten Buchstaben und die Zeilen Nummern. `B2` ist also die Zelle in Spalte B, Zeile 2.\n\n| | A | B | C | D |\n|---|---|---|---|---|\n| 1 | Glas | Radius in cm | Höhe in cm | Volumen in cm³ |\n| 2 | schmal | 3 | 10 | |\n| 3 | mittel | 4 | 10 | |\n| 4 | breit | 5 | 8 | |\n\nFormeln beginnen mit `=`, `*` heißt mal, `/` heißt geteilt, und `PI()` steht für π.\n\n**Deine erste Idee:**\n1. Was würdest du in `D2` tippen, damit du die Formel für alle Gläser nach unten kopieren kannst?\n2. Was steht dann vermutlich in `D3`, und warum?\n\nWenn dir Tabellenkalkulation neu ist, sag Bescheid, dann erkläre ich es zuerst am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+      "expectedStateVersion": 138,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 139
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 139,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "568eea29-1ac7-58a3-a8b6-a6e5a15eda49"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+      "expectedStateVersion": 139,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Formeln mit Zellbezügen aufstellen\n\nStell dir einen Laden mit hundert verschiedenen runden Gläsern vor. Wie viel passt in jedes? Du willst das nicht hundertmal einzeln ausrechnen, sondern **eine Formel einmal tippen und nach unten kopieren**.\n\nSo sieht der Anfang der Tabelle aus. Die Gläser sind innen Zylinder, Radius und Höhe sind innen gemessen:\n\n| | A | B | C | D |\n|---|---|---|---|---|\n| **1** | Glas | Radius in cm | Höhe in cm | Volumen in cm³ |\n| **2** | schmal | 3 | 10 | |\n| **3** | mittel | 4 | 10 | |\n| **4** | breit | 5 | 8 | |\n\n**Deine erste Idee:** Was würdest du in Zelle `D2` tippen, damit die Formel auch nach dem Kopieren in die Zeilen 3 und 4 richtig rechnet?\n\nEine Formel beginnt mit `=`, mal schreibst du als `*`, und für π tippst du `PI()`.\n\nEs muss nicht gleich stimmen. Wenn dir Tabellenkalkulation noch neu ist, sag einfach „Erklär mal“, dann zeige ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 139,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "568eea29-1ac7-58a3-a8b6-a6e5a15eda49"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+      "expectedStateVersion": 139,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee ist `=PI()*B2^2*C2` in `D2`, weil ein Zylinder V = π · r² · h hat. Beim Kopieren nach unten sollte aus `B2` und `C2` automatisch `B3`, `C3` und dann `B4`, `C4` werden.\n\nZur Probe für Zeile 2: π · 3² · 10 = 90π ≈ 282,7 cm³.",
+   "coach": [
+    "**Das passt.** Deine Formel `=PI()*B2^2*C2` ist richtig, `^2` ist eine gute Kurzschreibweise für `B2*B2`. Beim Kopieren werden daraus, wie du sagst, `B3`, `C3` und `B4`, `C4`. Auch deine Rechnung für Zeile 2 mit 90π ≈ 282,7 cm³ stimmt.\n\nJetzt probier es an einem neuen Blatt aus. Die Garten-AG sammelt ihre rechteckigen Beete:\n\n| | A | B | C | D |\n|---|---|---|---|---|\n| **1** | Beet | Länge in m | Breite in m | Fläche in m² |\n| **2** | Nord | 4 | 2 | |\n| **3** | Ost | 5 | 3 | |\n| **4** | Süd | 6 | 2 | |\n| **5** | West | 3 | 3 | |\n\n**a)** Schreibe eine Formel für `D2`, die man bis `D5` nach unten kopieren kann. Welche Formel steht danach in `D4`? Berechne den Wert in `D4` selbst, damit du das Blatt prüfen kannst. Erkläre auch kurz, *warum* sich die Zellbezüge beim Kopieren so ändern.\n\n**b)** In `D6` soll das Mittel der vier Flächen stehen. Gib die Formel und ihren Wert an. Dann wird das Beet Nord breiter: In `C2` steht jetzt 4 statt 2. Welche berechneten Zellen ändern sich, und was steht nun darin?\n\nWenn du eine Tabellenkalkulation zur Hand hast, kannst du deine Formeln danach dort ausprobieren. Überleg sie dir aber zuerst selbst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** In `D2`: `=B2*C2` (Länge mal Breite). Nach dem Kopieren bis `D5` steht in `D4` die Formel `=B4*C4`, also 6 · 2 = **12 m²**.\n\nDie Bezüge ändern sich, weil sie relativ sind. Die Tabelle merkt sich nicht fest „`B2`“, sondern „die Zelle zwei Spalten links in derselben Zeile“ (bei `C2` eine Spalte links). Kopiere ich die Formel zwei Zeilen nach unten, wandern die Bezüge auch zwei Zeilen mit, aus `B2` wird also `B4`.\n\n**b)** In `D6`: `=MITTELWERT(D2:D5)`, das ginge auch mit `=(D2+D3+D4+D5)/4`.\n\nDie Flächen sind 8, 15, 12 und 9. Die Summe ist 44, und 44 : 4 = **11 m²**.\n\nWenn in `C2` jetzt 4 steht:\n- `D2` = 4 · 4 = **16 m²** (vorher 8)\n- `D6` = (16 + 15 + 12 + 9) : 4 = 52 : 4 = **13 m²** (vorher 11)\n\n`D3`, `D4` und `D5` bleiben gleich, weil ihre Formeln `C2` nicht benutzen.\n\nProbe: `D2` ist um 8 größer geworden, und verteilt auf 4 Beete steigt das Mittel um 2. Das passt.",
+   "coach": [
+    "**Alles richtig.** Du hast die kopierte Zeile selbst nachgerechnet, die wandernden Bezüge gut erklärt und auch die Änderungen nach der neuen Breite vollständig erfasst. Deine Gegenprobe mit 8 : 4 = 2 ist sehr clever.\n\nJetzt fehlen noch die **Anteile**. Ein anderes Blatt zählt, wie viele Samen gekeimt sind:\n\n| | A | B | C | D |\n|---|---|---|---|---|\n| **1** | Samen | gekeimt | nicht gekeimt | zusammen |\n| **2** | Radieschen | 45 | 5 | 50 |\n| **3** | Bohnen | 15 | 15 | 30 |\n| **4** | zusammen | 60 | 20 | 80 |\n\n1. In `E2` steht `=B2/D2`. Welche Frage beantwortet diese Formel, und welcher Wert erscheint?\n2. Schreibe eine Formel für diese Frage: *Welcher Anteil der nicht gekeimten Samen sind Bohnen?* Gib auch den Wert an.\n3. Du kopierst `E2` eine Zeile nach unten. Welche Formel steht dann in `E3`, und was bedeutet ihr Ergebnis?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** `=B2/D2` rechnet 45 : 50. Die Frage dazu lautet: *Welcher Anteil der Radieschensamen ist gekeimt?* Es erscheint **0,9**, also 90 %.\n\n**2.** Hier sind die nicht gekeimten Samen das Ganze (`C4` = 20), und die Bohnen darunter sind der Teil (`C3` = 15). Die Formel ist `=C3/C4`, das ergibt 15 : 20 = **0,75**, also 75 %.\n\n**3.** In `E3` steht dann `=B3/D3`, weil beide Bezüge eine Zeile mit nach unten wandern. Das ergibt 15 : 30 = **0,5**: 50 % der Bohnensamen sind gekeimt.\n\nKurz geprüft: Bei den Bohnen sind 15 gekeimt und 15 nicht, also genau die Hälfte. Und `C3/C4` ist etwas anderes als `C3/D3` = 0,5 (Anteil der Bohnen, die nicht gekeimt sind), weil das Ganze ein anderes ist.",
+   "coach": [
+    "**Alle drei stimmen.** Du hast bei jeder Anteilsfrage das richtige Ganze gewählt, und dein Vergleich von `C3/C4` mit `C3/D3` trifft genau den Knackpunkt: Beide Male sind es dieselben 15 Bohnen, aber bezogen auf ein anderes Ganzes.\n\n**Aus meiner Sicht beherrschst du „Formeln mit Zellbezügen aufstellen“, und das Ziel ist gespeichert.** Du hast Formeln für Flächen, Volumen, Mittelwerte und Anteile aufgestellt, die wandernden Bezüge erklärt und eine kopierte Zeile selbst nachgerechnet.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach wäre der Vorschlag: **„Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen“**.\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+      "expectedStateVersion": 139,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f63e01b5-2719-5f4b-8755-9faaee9e1743",
+      "savedMastery": 1,
+      "stateVersion": 140,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "61220fea-42db-5ca7-93bb-24d465686d8a"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte ist jetzt im Lernkarten-Fenster bereit. Dreh sie dort um und bewerte selbst, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "75656373-ad02-5182-8e70-a596345d141d",
+      "expectedStateVersion": 140,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 140,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen\n\nJetzt kommt zum Rechnen das Zeichnen dazu: Ein Tabellenblatt soll eine Frage beantworten, mit einem Diagramm, das nicht in die Irre führt.\n\n**Die Frage:** Emre misst, wie hoch seine Sonnenblume ist, aber nicht jeden Tag. *In welchem Zeitraum zwischen zwei Messungen ist sie im Mittel am schnellsten gewachsen?*\n\n| | A | B | C |\n|---|---|---|---|\n| **1** | Tag | Höhe in cm | Mittleres Wachstum je Tag in cm |\n| **2** | 0 | 10 | |\n| **3** | 5 | 20 | |\n| **4** | 15 | 50 | |\n| **5** | 20 | 75 | |\n\n**a)** Schreibe eine Formel für `C3`, die man bis `C5` nach unten kopieren kann. Berechne alle drei Werte und beantworte Emres Frage.\n\n**b)** Welche Diagrammart passt zu den Höhen? Was kommt an welche Achse? Begründe deine Wahl.\n\nVersuch es erst selbst. Wenn du unsicher bist, sag „Erklär mal“. Hast du ein Tabellenprogramm zur Hand, kannst du das Blatt dort nachbauen, Papier reicht aber auch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 141,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "61220fea-42db-5ca7-93bb-24d465686d8a"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+      "expectedStateVersion": 141,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 142
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 142,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "568eea29-1ac7-58a3-a8b6-a6e5a15eda49"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+      "expectedStateVersion": 142,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast heute **„Formeln mit Zellbezügen aufstellen“** abgeschlossen, das ist gespeichert.\n\nBeim nächsten Mal geht es mit Emres Sonnenblume weiter. Starte dafür auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen\n\nDie Frage dazu: **Heißer Tee kühlt ab. Wann geht das am schnellsten?** Dafür planst du ein eigenes Tabellenblatt, wählst ein passendes Diagramm, prüfst es und erklärst das Blatt so, dass auch andere es benutzen können.\n\nDiese Messwerte hast du:\n\n| | A | B |\n|---|---|---|\n| 1 | Zeit in min | Temperatur in °C |\n| 2 | 0 | 80 |\n| 3 | 5 | 65 |\n| 4 | 15 | 50 |\n| 5 | 30 | 35 |\n\nDie Temperatur sinkt jedes Mal um 15 °C, aber die Zeitabstände sind verschieden.\n\n**Deine erste Idee:** Was sollte eine Spalte C ausrechnen, damit du die Frage beantworten kannst, und wie könnte die Formel in Zelle `C3` aussehen?\n\nWenn dir das noch neu ist, sag einfach „erklär mal“, dann gehen wir es gemeinsam durch. Und falls du an diesem Ziel schon gearbeitet hast: Schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 142,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "568eea29-1ac7-58a3-a8b6-a6e5a15eda49"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+      "expectedStateVersion": 142,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Spalte C sollte ausrechnen, wie viel Grad der Tee pro Minute abkühlt, weil die Zeitabstände ja verschieden sind. In `C3` würde ich `=(B2-B3)/(A3-A2)` schreiben, das ergibt (80 − 65) / 5 = 3 °C pro Minute.",
+   "coach": [
+    "Genau richtig. Du teilst den Temperaturunterschied durch die vergangene Zeit, so werden die verschieden langen Abschnitte vergleichbar. Auch dein Wert von 3 °C pro Minute stimmt.\n\nJetzt probierst du das an neuen Daten aus, diesmal vom Blatt bis zur Vorstellung.\n\n### Die Sonnenblume am Fenster\n\nEmre misst, wie hoch seine Sonnenblume ist. Er misst nicht jeden Tag. Seine Frage lautet: In welchem Zeitraum zwischen zwei Messungen ist sie im Mittel am schnellsten gewachsen? Bau das Blatt in einer Tabellenkalkulation nach und probiere auch die Diagramme aus. Hast du gerade kein Programm, löse alles auf Papier.\n\n| | A | B | C |\n|---|---|---|---|\n| 1 | Tag | Höhe in cm | Mittleres Wachstum je Tag in cm |\n| 2 | 0 | 10 | |\n| 3 | 5 | 20 | |\n| 4 | 15 | 50 | |\n| 5 | 20 | 75 | |\n\n**a)** Schreibe eine Formel für `C3`, die man bis `C5` nach unten kopieren kann. Berechne alle drei Werte und beantworte Emres Frage.\n\n**b)** Welche Diagrammart passt zu den Höhen? Was kommt an welche Achse? Begründe deine Wahl.\n\n**c)** Emre markiert die Spalten `A` und `B` und klickt auf „Liniendiagramm“. Er sieht zwei Linien. Die eine heißt „Höhe in cm“. Die andere heißt „Tag“ und geht durch die Werte 0, 5, 15 und 20. Unter dem Diagramm stehen in gleichen Abständen die Zahlen 1, 2, 3 und 4. Nenne die beiden Fehler. Zu welcher falschen Antwort auf Emres Frage verleitet die Linie der Höhe?\n\n**d)** Emres Freundin Nele will das Blatt für ihre eigene Pflanze benutzen. Schreibe ihr eine kurze Nachricht. Sage, was sie wo einträgt, wo das Ergebnis steht und wie das Blatt geprüft ist. Prüfe dafür auch einen einfachen Fall, bei dem du das Ergebnis schon kennst.\n\nVersuch es möglichst allein. Du kannst alles auf einmal schicken oder Teil für Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier ist alles auf einmal. Ich habe das Blatt in Excel im Web nachgebaut.\n\n**a)** In `C3` steht `=(B3-B2)/(A3-A2)`, nach unten kopiert bis `C5`. `C2` bleibt leer, weil es davor keine Messung gibt.\n\n- `C3`: (20 − 10) / (5 − 0) = 10 / 5 = **2**\n- `C4`: (50 − 20) / (15 − 5) = 30 / 10 = **3**\n- `C5`: (75 − 50) / (20 − 15) = 25 / 5 = **5**\n\nAm schnellsten ist die Sonnenblume im Mittel **zwischen Tag 15 und Tag 20** gewachsen, mit 5 cm je Tag.\n\n**b)** Ich nehme ein **Punktdiagramm (XY) mit geraden Linien und Datenpunkten**. Der Tag kommt an die x-Achse und die Höhe in cm an die y-Achse. So liegen die Tage in richtigen Abständen, und die steilste Strecke zeigt das schnellste Wachstum. Bei mir ist das die Strecke von (15 | 50) nach (20 | 75). Die Linien verbinden nur die Messpunkte, wie hoch die Blume dazwischen wirklich war, weiß man nicht.\n\n**c)**\n1. „Tag“ wird als zweite Linie gezeichnet, statt die x-Achse zu bilden.\n2. Das Liniendiagramm setzt alle Messungen in gleiche Abstände (1, 2, 3, 4), obwohl dazwischen 5, 10 und 5 Tage liegen.\n\nDie Höhe steigt dort um 10, 30 und 25 cm. Die mittlere Strecke sieht also am steilsten aus, und man würde fälschlich „zwischen Tag 5 und Tag 15“ antworten. Dort sind es zwar die meisten Zentimeter, aber auch doppelt so viele Tage.\n\n**d)** Nachricht an Nele:\n\n> Hallo Nele, trag in `A2` bis `A5` die Tage ein, an denen du gemessen hast (der Reihe nach, keinen doppelt), und in `B2` bis `B5` die Höhen in cm. In `C3` bis `C5` steht dann, wie viele cm je Tag deine Pflanze im Mittel seit der vorigen Messung gewachsen ist. Die größte Zahl zeigt den schnellsten Zeitraum. Die Formeln in Spalte C nicht überschreiben. Für mehr als vier Messungen musst du die Formel weiter nach unten kopieren und das Diagramm erweitern.\n> Geprüft habe ich das Blatt mit einer erfundenen Pflanze, die jeden Tag genau 2 cm wächst. Es kam überall 2 heraus.\n\nDer Testfall war: Tage 0, 3, 10, 12 und Höhen 5, 11, 25, 29.\nVon Hand: 6/3 = 2, 14/7 = 2, 4/2 = 2. Das Blatt zeigt auch dreimal 2. Danach habe ich wieder Emres Werte eingetragen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile stimmen.**\n\n- **a)** Formel und Werte sind richtig. Du hast hier auch die Reihenfolge beim Subtrahieren an wachsende Werte angepasst.\n- **b)** Dein Diagramm passt und ist gut begründet, auch mit dem Hinweis, dass man die Höhen zwischen den Messungen nicht kennt.\n- **c)** Du hast beide Fehler gefunden und erklärt, warum die meisten Zentimeter noch nicht das schnellste Wachstum bedeuten.\n- **d)** Nele kann mit deiner Nachricht arbeiten. Dein Testfall mit ungleichen Abständen ist stark, weil er auch die Teilung durch die Tage prüft.\n\nZwei Dinge fehlen noch: ein Blatt, dessen Spalten du selbst planst, und eine etwas andere Art von Diagramm. Dafür reicht eine kurze Aufgabe, auch ohne Excel.\n\n### Getränke am Kiosk\n\nDu willst wissen, **welches Getränk pro Liter am teuersten ist**:\n\n- Apfelsaft: 1,5 Liter für 2,10 €\n- Orangensaft: 1 Liter für 1,80 €\n- Eistee: 0,5 Liter für 0,80 €\n\n**a)** Plane das Blatt: Was steht in welcher Spalte, welche Formel rechnet, und was kommt heraus?\n\n**b)** Welche Diagrammart nimmst du für den Vergleich der Literpreise, und warum?\n\n**c)** Das Programm zeichnet die Literpreise und lässt die senkrechte Achse bei 1,20 € beginnen. Ist das in Ordnung? Begründe mit den Zahlen und sag, was du gegebenenfalls ändern würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 13
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Blatt**\n\n| | A | B | C | D |\n|---|---|---|---|---|\n| 1 | Getränk | Menge in l | Preis in € | Preis je Liter in € |\n| 2 | Apfelsaft | 1,5 | 2,10 | |\n| 3 | Orangensaft | 1 | 1,80 | |\n| 4 | Eistee | 0,5 | 0,80 | |\n\nIn `D2` steht `=C2/B2`, nach unten kopiert bis `D4`:\n\n- Apfelsaft: 2,10 / 1,5 = **1,40 € je Liter**\n- Orangensaft: 1,80 / 1 = **1,80 € je Liter**\n- Eistee: 0,80 / 0,5 = **1,60 € je Liter**\n\nAm teuersten pro Liter ist der **Orangensaft**. Probe: 1,5 · 1,40 = 2,10 und 0,5 · 1,60 = 0,80, das passt.\n\n**b) Diagramm**\n\nIch nehme ein **Säulendiagramm** mit den Getränken an der waagerechten Achse und dem Preis je Liter in € an der senkrechten. Die Getränke sind einzelne Sorten ohne Zahlenabstand oder Zwischenwerte, deshalb wäre eine Linie dazwischen sinnlos. An den Säulenhöhen kann man direkt vergleichen.\n\n**c) Achse ab 1,20 €**\n\nDas ist nicht in Ordnung. Man sieht dann von jeder Säule nur den Teil über 1,20 €:\n\n- Apfelsaft: 1,40 − 1,20 = 0,20\n- Orangensaft: 1,80 − 1,20 = 0,60\n- Eistee: 1,60 − 1,20 = 0,40\n\nDie Säule vom Orangensaft sieht also **3-mal** so hoch aus wie die vom Apfelsaft. In Wirklichkeit ist er nur 1,80 / 1,40 ≈ 1,29-mal so teuer, also etwa 29 % teurer. Die Reihenfolge stimmt zwar noch, aber die Unterschiede wirken viel zu groß. Ich würde die senkrechte Achse bei **0 €** beginnen lassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Du hast die Literpreise sauber berechnet, die Säulen gut begründet und gezeigt, wie die bei 1,20 € beginnende Achse aus rund 29 % Preisunterschied eine dreimal so hohe Säule macht.\n\nDamit ist **„Ein eigenes Tabellenblatt mit Diagramm planen und vorstellen“ nach meiner Einschätzung gemeistert und gespeichert.** Du hast eigene Formeln aufgestellt, Diagramme begründet gewählt, Fehler und Verzerrungen erkannt und dein Blatt verständlich erklärt und getestet.\n\nIn dieser Einheit sind noch **2 Lernkarten fällig**. Danach käme als nächster Schritt die Prüfung **„Die Kerzenwerkstatt“**.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du noch Fragen zu den Diagrammen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+      "expectedStateVersion": 142,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61220fea-42db-5ca7-93bb-24d465686d8a",
+      "savedMastery": 1,
+      "stateVersion": 143,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5808f5f3-9b13-5a81-9f8a-011c52e7c880"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind gestartet: **2 Karten** aus der Einheit „Ein Tabellenblatt für viele Fälle“ sind fällig. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Danach steht die Prüfung „Die Kerzenwerkstatt“ an. Falls die Kartenansicht bei dir nicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "75656373-ad02-5182-8e70-a596345d141d",
+      "expectedStateVersion": 143,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 143,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Kerzenwerkstatt\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alles allein und gib **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nEine Schülerfirma stellt Kerzen her und verkauft sie auf dem Markt. Für ihre Rechnungen benutzt sie Tabellenblätter. Du darfst ein Programm benutzen, du brauchst es aber nicht. Gib alles als Text ab, auch die Formeln.\n\n### A.\n\nRunde Kerzen werden aus Wachsblöcken geschnitten. Jede runde Kerze ist ein Zylinder. Jeder Block ist ein Quader mit quadratischer Grundfläche. Die Kerze passt genau hinein: Sie ist so hoch wie der Block, und ihr Durchmesser ist so lang wie eine Seite des Quadrats. Was außen herum übrig bleibt, ist Abfall.\n\n| | A | B | C | D | E |\n|---|---|---|---|---|---|\n| 1 | Kerze | Durchmesser in cm | Höhe in cm | Volumen der Kerze in cm³ | Abfall in cm³ |\n| 2 | Nr. 1 | 6 | 12 | | |\n| 3 | Nr. 2 | 8 | 9 | | |\n| 4 | Nr. 3 | 10 | 15 | | |\n| 5 | Nr. 4 | 4 | 20 | | |\n\nSchreibe eine Formel für `D2` und eine für `E2`. Beide sollen auch nach dem Kopieren bis Zeile 5 stimmen. Wähle dann eine der Zeilen 3 bis 5. Gib die beiden Formeln an, die dort nach dem Kopieren stehen. Berechne für diese Zeile das Volumen der Kerze und den Abfall selbst, damit man das Blatt prüfen kann. In `E6` soll stehen, wie viel Abfall im Mittel bei einer der vier Kerzen entsteht. Gib auch dafür die Formel an.\n\n### B.\n\nDie Firma zählt ihre verkauften Kerzen. Manche haben eine runde Grundfläche, alle anderen eine quadratische.\n\n| | A | B | C | D |\n|---|---|---|---|---|\n| 1 | Kerzen | mit Duft | ohne Duft | zusammen |\n| 2 | rund | 27 | 38 | 65 |\n| 3 | quadratisch | 9 | 6 | 15 |\n| 4 | zusammen | 36 | 44 | 80 |\n\nJonas will wissen, welcher Anteil der quadratischen Kerzen einen Duft hat. Er tippt `=B3/B4` und meldet: „Ein Viertel der quadratischen Kerzen hat einen Duft.“ Beurteile seine Meldung. Erkläre dazu, welchen Anteil seine Formel wirklich angibt. Gib die richtige Formel und ihren Wert an. In einer anderen Zelle zeigt sein Blatt 0,45. Dort hat Jonas eine Zelle dieser Tabelle durch eine andere geteilt. Finde die Formel und sage, welchen Anteil sie angibt.\n\n### C.\n\nEine Kerze brennt, und Mila misst ab und zu ihre Höhe.\n\n| | A | B |\n|---|---|---|\n| 1 | Zeit in h | Höhe in cm |\n| 2 | 0 | 24 |\n| 3 | 1 | 22 |\n| 4 | 2 | 20 |\n| 5 | 6 | 12 |\n\nDas Programm zeichnet daraus ein Diagramm mit einer Linie durch vier Punkte. Die beiden Achsen treffen sich in der linken unteren Ecke. Unter jedem Punkt steht seine Zeit. An der senkrechten Achse fehlen die Zahlen, sie ist aber gleichmäßig eingeteilt. Mila hält ein Lineal an den Bildschirm und misst, wo die Punkte liegen.\n\n| Zeit unter dem Punkt in h | So weit rechts von der Ecke, in cm | So weit über der waagerechten Achse, in cm |\n|---|---|---|\n| 0 | 0 | 7 |\n| 1 | 3 | 6 |\n| 2 | 6 | 5 |\n| 6 | 9 | 1 |\n\nMila sieht, wie die Linie verläuft, und schließt daraus zwei Dinge:\n\n- Erste Behauptung: „In den letzten vier Stunden ist die Kerze im Mittel schneller abgebrannt als vorher.“\n- Zweite Behauptung: „Nach sechs Stunden hat die Kerze fast ihre ganze Anfangshöhe verloren.“\n\nUntersuche zuerst die Achsen mit Milas Maßen vom Bildschirm. Wie viel Platz bekommt jeder der drei Zeiträume zwischen zwei Messungen? Bei welcher Kerzenhöhe beginnt die senkrechte Achse? Zeige, wie du darauf kommst.\n\nBeurteile dann beide Behauptungen. Belege dein Urteil jeweils mit Zahlen aus der ersten Tabelle, und erkläre jeweils, wie das Diagramm den falschen oder richtigen Eindruck erzeugt. Welche Diagrammart und welche Einteilung der Zeitachse wählst du? Beschreibe, wie die Linie dann verläuft.\n\n### D.\n\nAm Stand fragen viele: Bei welcher Kerze kostet eine Stunde Brennen am wenigsten? Die Kerze „Stern“ kostet 6 Euro und brennt 20 Stunden. Die Kerze „Mond“ kostet 9 Euro und brennt 36 Stunden. Die Kerze „Sonne“ kostet 12 Euro und brennt 30 Stunden. Plane ein Tabellenblatt, das diese Frage beantwortet und auch für fünfzig weitere Kerzen taugt. Stelle es in einer kurzen Nachricht Frau Yildiz vor, die am Stand arbeitet und das Blatt noch nie gesehen hat. Schreibe, was sie wo einträgt, welche Formel rechnet, wo das Ergebnis steht und wie sie daran die günstigste Kerze erkennt. Schreibe auch, wie du das Blatt geprüft hast, und nenne dabei die Zahlen. Nenne außerdem eine Diagrammart, mit der man die Kerzen gut vergleichen kann, und sage, was an beiden Achsen steht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 145,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5808f5f3-9b13-5a81-9f8a-011c52e7c880"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+      "expectedStateVersion": 145,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 146
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 146,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "568eea29-1ac7-58a3-a8b6-a6e5a15eda49"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zylinder und Abfall**\n\nFormeln:\n- `D2`: `=PI()*(B2/2)^2*C2`\n- `E2`: `=B2^2*C2-D2` (Volumen des Blocks minus Volumen der Kerze)\n\nIch wähle Zeile 3. Nach dem Kopieren steht dort:\n- `D3`: `=PI()*(B3/2)^2*C3`\n- `E3`: `=B3^2*C3-D3`\n\nVon Hand für Nr. 2 (d = 8 cm, h = 9 cm):\n- Kerze: π · 4² · 9 = 144π ≈ **452,39 cm³**\n- Block: 8² · 9 = 576 cm³\n- Abfall: 576 − 452,39 ≈ **123,61 cm³**\n\nMittlerer Abfall in `E6`: `=MITTELWERT(E2:E5)`\n\n**B. Jonas' Meldung**\n\nDie Meldung ist **falsch**. `=B3/B4` rechnet 9 / 36 = 0,25. `B4` sind alle Kerzen mit Duft, nicht alle quadratischen. Die Formel gibt also an: **Ein Viertel der Kerzen mit Duft ist quadratisch.**\n\nRichtig ist `=B3/D3` = 9 / 15 = **0,6**. Also haben 60 % der quadratischen Kerzen einen Duft.\n\nDie 0,45 kommt von `=B4/D4` = 36 / 80. Das ist der **Anteil der Kerzen mit Duft an allen Kerzen**.\n\n**C. Milas Diagramm**\n\n*Waagerechte Achse:* Die Punkte liegen bei 0, 3, 6 und 9 cm. Jeder der drei Zeiträume bekommt also **3 cm**, obwohl sie 1 h, 1 h und 4 h dauern.\n\n*Senkrechte Achse:* Von 24 cm auf 22 cm Kerzenhöhe geht es am Bildschirm von 7 cm auf 6 cm. 1 cm am Bildschirm sind also 2 cm Kerze. Die Achse beginnt bei 24 − 7 · 2 = **10 cm**. Probe: (20 − 10) / 2 = 5 und (12 − 10) / 2 = 1, das passt.\n\n*Erste Behauptung: falsch.*\n- 0 bis 1 h: 2 cm in 1 h, also 2 cm je h\n- 1 bis 2 h: 2 cm in 1 h, also 2 cm je h\n- 2 bis 6 h: 8 cm in 4 h, also 2 cm je h\n\nDie Kerze brennt immer gleich schnell ab. Im Diagramm sind die vier Stunden aber auf dieselben 3 cm zusammengedrückt wie eine Stunde. Die Linie fällt dort um 4 cm statt um 1 cm und sieht deshalb viel steiler aus.\n\n*Zweite Behauptung: falsch.*\nNach 6 h sind 24 − 12 = 12 cm abgebrannt, das ist genau die **Hälfte**. Weil die Achse erst bei 10 cm beginnt, fällt der Punkt am Bildschirm von 7 cm auf 1 cm. Es sieht so aus, als wären 6/7 der Kerze weg.\n\n*Besseres Diagramm:* Ein **Punktdiagramm (XY) mit Linien**. Die Zeitachse geht von 0 bis 6 h mit gleichen Schritten von 1 h, die Höhenachse beginnt bei 0 cm. Die Linie verläuft dann als **eine gerade Strecke ohne Knick** von (0 | 24) über (1 | 22) und (2 | 20) bis (6 | 12).\n\n**D. Blatt für Frau Yildiz** (in Excel im Web gebaut)\n\n| | A | B | C | D |\n|---|---|---|---|---|\n| 1 | Kerze | Preis in € | Brenndauer in h | Preis je Stunde in € |\n| 2 | Stern | 6 | 20 | 0,30 |\n| 3 | Mond | 9 | 36 | 0,25 |\n| 4 | Sonne | 12 | 30 | 0,40 |\n\n> Liebe Frau Yildiz,\n> tragen Sie ab Zeile 2 je Kerze eine Zeile ein: in Spalte A den Namen, in B den Preis in Euro, in C die Brenndauer in Stunden. Spalte D rechnet selbst, bitte dort nichts eintippen. In `D2` steht `=WENN(C2>0;B2/C2;\"\")`, nach unten kopiert bis `D54`. Damit ist Platz für die drei Kerzen und fünfzig weitere, und leere Zeilen bleiben leer.\n> In `F2` steht `=MIN(D2:D54)`, das ist der kleinste Preis je Brennstunde. In `G2` steht `=XVERWEIS(F2;D2:D54;A2:A54)`, das ist der Name der günstigsten Kerze. Bei Gleichstand wird nur die erste genannt, schauen Sie dann in Spalte D nach weiteren mit demselben Wert.\n> Zurzeit ist es **Mond** mit 0,25 € je Stunde.\n\n*Prüfung:* Ich habe von Hand nachgerechnet: 6 / 20 = 0,30, 9 / 36 = 0,25 und 12 / 30 = 0,40. Das Blatt zeigt dieselben Werte, in `F2` 0,25 und in `G2` Mond. Als einfachen Fall habe ich in Zeile 5 eine Testkerze mit 1 € und 10 h eingetragen. Es kamen wie erwartet 0,10 € je Stunde heraus, und `G2` sprang auf die Testkerze. Danach habe ich die Testzeile wieder gelöscht.\n\n*Diagramm:* Ein **Säulendiagramm** mit den Kerzennamen an der waagerechten Achse und dem Preis je Brennstunde in € an der senkrechten, beginnend bei 0. Die niedrigste Säule ist die günstigste Kerze. Bei vielen Kerzen wäre ein nach Preis sortiertes Balkendiagramm (Namen untereinander) besser lesbar.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Zylinder und Abfall** | 3 / 3 | Deine Formeln rechnen mit dem halben Durchmesser und stimmen auch nach dem Kopieren. Zeile 3 hast du richtig nachgerechnet (452,39 cm³ und 123,61 cm³), und der Mittelwert steht in `E6`. |\n| **B. Jonas' Meldung** | 3 / 3 | Du hast erkannt, dass er das falsche Ganze genommen hat: 9/36 statt 9/15 = 60 %. Auch 0,45 hast du richtig als Anteil der Duftkerzen an allen Kerzen gedeutet. |\n| **C. Milas Diagramm** | 3 / 3 | Du hast beide Achsen mit den Maßen untersucht, beide Behauptungen mit Zahlen widerlegt und die gerade Linie im besseren Diagramm beschrieben. |\n| **D. Blatt für Frau Yildiz** | 3 / 3 | Die Nachricht ist ohne Rückfrage nutzbar, reicht für die weiteren Kerzen und enthält eine Prüfung mit Zahlen und ein passendes Diagramm. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege sind gleichwertig. Für den Block schreibt sie `B2*B2` statt `B2^2`. In `E6` käme ungefähr 152 cm³ heraus. In D reicht ihr `=B2/C2`. Deine Absicherung gegen leere Zeilen und die automatische Anzeige der günstigsten Kerze gehen darüber hinaus.\n\n**„Die Kerzenwerkstatt“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\nAls Nächstes käme **„Figuren konstruieren, die beim Ziehen richtig bleiben“** mit einem Geometrieprogramm. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+      "expectedStateVersion": 146,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5808f5f3-9b13-5a81-9f8a-011c52e7c880",
+      "savedMastery": 1,
+      "stateVersion": 147,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "568eea29-1ac7-58a3-a8b6-a6e5a15eda49"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 20.1
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Figuren konstruieren, die beim Ziehen richtig bleiben\n\nDie Idee dahinter: In einem Geometrieprogramm kann eine Figur richtig **aussehen** und beim ersten Ziehen an einer Ecke kaputtgehen. Du lernst, Figuren so zu bauen, dass die verlangten Eigenschaften **erhalten bleiben**, und zu begründen, warum. Du brauchst dafür ein Geometrieprogramm, zum Beispiel GeoGebra im Browser.\n\n**Probier zum Einstieg das:** Du willst ein Dreieck ABC, bei dem die Seiten **AC und BC immer gleich lang** sind.\n\n- Warum reicht es nicht, C einfach so hinzusetzen, dass beide Messwerte übereinstimmen?\n- Mit welchem Befehl oder welchen Befehlen würdest du C stattdessen erzeugen, und warum bleiben die Seiten dann gleich lang?\n\nEine erste Vermutung genügt. Wenn dir das neu ist, sag „erklär mal“. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "568eea29-1ac7-58a3-a8b6-a6e5a15eda49",
+      "expectedStateVersion": 147,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 148
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 148,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "568eea29-1ac7-58a3-a8b6-a6e5a15eda49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0272c501-2931-5e52-b62f-af068db63c44"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "568eea29-1ac7-58a3-a8b6-a6e5a15eda49",
+      "expectedStateVersion": 148,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "568eea29-1ac7-58a3-a8b6-a6e5a15eda49",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.8
+   }
+  }
+ ]
+}

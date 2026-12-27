@@ -1,0 +1,861 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b384a2fe-f920-5192-974e-c63db52cfa78",
+ "label": "settling-a-question-about-chance-with-a-simulation",
+ "title": "Eine Zufallsfrage mit einer Simulation entscheiden",
+ "taskId": "42728285-b270-5c78-9c61-e7743f1a330c",
+ "contentSha256": "sha256:6c83ee28b1f227c6ce62b64005b737da38cc5d2832159961e382f7456698894c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendBuild": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cae4aa45ea4d46228c961f4477c60ae5f49e6cd1e202c2d9672f467e08bb4619"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  },
+  {
+   "fromConversation": 45,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:25ad025aafa70c3e4e236b269b36349d869b38e209c891577f26aae3d3e9cf6a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-95118b49",
+  "focus": "the selected building blocks",
+  "blocks": 22,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "spotting-divisors-and-finding-prime-factors",
+   "estimating-and-measuring-with-familiar-units",
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "number-sets-and-the-density-of-rational-numbers",
+   "spotting-misleading-bars-in-charts",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "constructing-tangents-to-a-circle",
+   "one-spreadsheet-for-many-cases",
+   "drag-conjecture-justify",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "inverse-proportion-and-hyperbolas",
+   "relative-frequency-and-probability",
+   "settling-a-question-about-chance-with-a-simulation",
+   "planning-a-survey",
+   "testing-the-converse-of-the-second-intercept-theorem",
+   "try-draw-calculate-or-type",
+   "nets-of-pyramids-and-cones",
+   "half-life-and-doubling-time",
+   "finding-a-situation-that-fits-a-function",
+   "describing-oscillations-with-a-sine-function"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 348,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-95118b49/manual/walk-manual-transcript-348.json",
+   "finalSha256": "sha256:dd8e69d2750676a315cc94285707549548db336d863589fc23567f3addd13bae",
+   "sha256": "sha256:24d79a8620152b052f06bdf566485d41a4601bd211acb312f3203a9ebd449066",
+   "bytes": 1182964,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 142,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 252,
+   "firstGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 251
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+     "completed": true,
+     "turn": 257,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 254,
+   "conversation": 29,
+   "stoppedAtGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 255,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "42728285-b270-5c78-9c61-e7743f1a330c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a951eb4c38210ade058365889d1a95b1ff2094ce42434fcefc855327a45ba2a6",
+    "rubricRevision": "sha256:8684a1b2664552c3031580c37b8b233e5a5ded3d6f617e003e29a4612f308e76",
+    "fingerprint": "sha256:686c26c95cb0de225a050e6f71724ea923bc64eb62af71b033d873a2f4164599",
+    "passedAt": "2026-12-26T16:59:52.820979Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 258,
+   "taskCoverage": 1,
+   "handedInTurn": 259,
+   "evaluatedInTurn": 259,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 259,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 259,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a951eb4c38210ade058365889d1a95b1ff2094ce42434fcefc855327a45ba2a6",
+    "rubricRevision": "sha256:8684a1b2664552c3031580c37b8b233e5a5ded3d6f617e003e29a4612f308e76",
+    "fingerprint": "sha256:686c26c95cb0de225a050e6f71724ea923bc64eb62af71b033d873a2f4164599",
+    "passedAt": "2026-12-26T16:59:52.820979Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+   "toTitle": "Eine statistische Erhebung planen",
+   "to": {
+    "block": "planning-a-survey",
+    "unitId": "53be2eb8-bf55-5b86-925f-5d328e2513cd"
+   },
+   "turn": 260,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 251,
+   "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 258,
+   "goalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 260,
+   "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T16:58:16.208Z",
+   "endedAt": "2026-12-26T16:58:43.368Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T16:58:44.012Z",
+   "endedAt": "2026-12-26T17:00:15.433Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e": "Zufallsfragen mit einer Simulation entscheiden",
+  "42728285-b270-5c78-9c61-e7743f1a330c": "Raten beim Quiz",
+  "8965dbd2-ec7f-5f29-b10b-373f973c2446": "Eine statistische Erhebung planen",
+  "e2d56885-a204-54b4-8717-a46d029ef416": "Gegenbeispiele konstruieren"
+ },
+ "cost": {
+  "coachUsd": 0.6045,
+  "learnerUsd": 0.0624,
+  "totalUsd": 0.6669
+ },
+ "startedAt": "2026-12-26T16:58:16.208Z",
+ "finishedAt": "2026-12-26T17:00:15.433Z",
+ "transcript": [
+  {
+   "index": 251,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zufallsfragen mit einer Simulation entscheiden**\n\nManche Wahrscheinlichkeiten sind schwer auszurechnen, aber leicht nachzuspielen. Man wählt dafür eine Münze, einen Würfel oder Zufallsziffern, führt sehr viele **Durchgänge** aus und schätzt aus dem Anteil, wie oft das Ereignis eintritt. Probier es gleich selbst:\n\n**Viermal dasselbe hintereinander**\n\nNoah wirft zehnmal eine Münze und schreibt K für Kopf und Z für Zahl auf: K Z K Z Z K K K K Z. Seine Freundin sagt: „Viermal hintereinander dasselbe? Das kommt bei einer fairen Münze fast nie vor.“ Wir fragen also: Wie oft kommt bei zehn Würfen irgendwo mindestens viermal hintereinander dasselbe vor?\n\n**a)** Plane eine Simulation dazu. Was ist ein Durchgang, und wann zählt er? Begründe auch, warum deine Simulation zum Vorgang passt.\n\n**b)** Hier sind fünf Durchgänge eines Programms. Welche zählen?\n\n| Durchgang | Würfe |\n|---:|---|\n| 1 | Z K K Z Z K K Z K K |\n| 2 | Z Z K K Z Z Z K Z Z |\n| 3 | K K K Z Z K Z K Z Z |\n| 4 | K Z Z Z Z Z K K Z Z |\n| 5 | K K K Z Z Z Z K K K |\n\n**c)** Nach 50 Durchgängen zählten 26, nach 5 000 waren es 2 356. Beantworte die Frage und sag, wie sicher deine Antwort ist. Was sagst du zu Noahs Freundin?\n\n**d)** Jetzt geht es um mindestens *fünfmal* hintereinander dasselbe. Ein Mitschüler schlägt vor, dafür in jedem Durchgang zwölfmal zu werfen. Was hältst du davon?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+      "expectedStateVersion": 189,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 190
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 190,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8965dbd2-ec7f-5f29-b10b-373f973c2446"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+      "expectedStateVersion": 190,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 252,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsfragen mit einer Simulation entscheiden\n\nStell dir vor: In jeder Tüte steckt eine von **sechs Figuren**, alle kommen gleich oft vor. **Reichen zehn Tüten meistens, um alle sechs zu haben?**\n\nDas auszurechnen ist schwer, aber man kann es nachspielen. So ein Nachspielen heißt **Simulation**.\n\n**Wie würdest du das mit einem Würfel nachspielen?** Beschreib kurz:\n\n1. Wofür stehen ein Wurf und die gewürfelte Zahl?\n2. Was ist ein Durchgang, und wann zählt er als „geklappt“?\n3. Wie kommst du am Ende zu einer Antwort auf die Frage?\n\nEine erste Idee reicht, sie muss noch nicht perfekt sein. Wenn dir Simulationen neu sind, erkläre ich es dir auch gern zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 190,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8965dbd2-ec7f-5f29-b10b-373f973c2446"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+      "expectedStateVersion": 190,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 253,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Wurf ist eine Tüte und die Augenzahl ist die Figur darin; ein Durchgang sind 10 Würfe, und er hat „geklappt“, wenn alle Zahlen von 1 bis 6 mindestens einmal dabei waren. Ich würde viele Durchgänge machen, zum Beispiel 50, und wenn mehr als die Hälfte klappt, reichen zehn Tüten meistens.",
+   "coach": [
+    "Dein Plan stimmt: Du hast Wurf, Augenzahl, Durchgang und „geklappt“ richtig festgelegt. Auch deine Entscheidungsregel passt: Du schaust auf den **Anteil** der geklappten Durchgänge, und „meistens“ heißt mehr als die Hälfte. Ob 50 Durchgänge dafür genügen, ist eine gute Frage für die nächste Aufgabe.\n\n**Neue Situation:** Bei einer Aktion steckt in 30 % aller Schokoriegel ein Gewinncode. Jana kauft 4 Riegel. **Bekommt sie dabei meistens mindestens einen Code?**\n\n**a)** Ein Würfel passt hier schlecht. Plane eine Simulation mit **Zufallsziffern von 0 bis 9** und begründe, warum sie zur Situation passt. Was musst du dabei über die Riegel annehmen?\n\n**b)** Ein Programm hat deine Simulation ausgeführt:\n\n| Durchgänge | mit mindestens einem Code |\n|---:|---:|\n| 20 | 17 |\n| 200 | 147 |\n| 5000 | 3790 |\n\nWie beantwortest du Janas Frage, und wie sicher ist deine Antwort? Begründe auch, auf welche Zeile du dich am ehesten verlässt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 254,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein Anfang mit den Tüten war gut.\n\nDas Lernziel ist noch offen. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 255,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Zufallsfragen mit einer Simulation entscheiden**\n\nStell dir vor, in jeder Tüte steckt eine von sechs Figuren, alle gleich häufig. Reichen 10 Tüten meistens, um alle sechs zu bekommen? Das ist schwer auszurechnen, aber leicht nachzuspielen.\n\n**So geht das Nachspielen (Simulation):**\n\n1. **Übersetzen:** Ein Würfelwurf steht für eine Tüte, die Zahlen 1 bis 6 stehen für die sechs Figuren. Das passt, weil jede Zahl so wahrscheinlich ist wie jede Figur (je $\\frac16$) und die Würfe sich nicht gegenseitig beeinflussen.\n2. **Durchgang festlegen:** 10 Würfe sind ein Durchgang. Er zählt, wenn alle sechs Zahlen dabei sind.\n3. **Oft wiederholen:** Ein einzelner Durchgang zeigt nur, wie es *einmal* ausgehen kann. Ein Programm macht deshalb sehr viele.\n4. **Auswerten:** Bei 1000 Durchgängen zählten 270. Die relative Häufigkeit ist $\\frac{270}{1000} = 0{,}27$.\n\nDie Antwort lautet also: Nein, meistens reichen 10 Tüten nicht, sie reichen nur in ungefähr 27 % der Fälle. Das ist ein Schätzwert, der bei so vielen Durchgängen aber schon recht stabil ist.\n\n**Jetzt du, mit einer neuen Frage:**\nEin Bus kommt an 3 von 10 Tagen zu spät. Wie oft kommt er in einer Schulwoche (5 Tage) mindestens zweimal zu spät?\n\nPlane dazu eine Simulation, du musst noch nichts ausrechnen:\n- Womit spielst du nach (Münze, Würfel oder Zufallsziffern), und was steht wofür?\n- Was ist ein Durchgang, und wann zählt er?\n- Warum passt deine Simulation zur Situation, und was nimmst du dabei an?\n\nWenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 190,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8965dbd2-ec7f-5f29-b10b-373f973c2446"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+      "expectedStateVersion": 190,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 256,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Womit und wofür:** Ich nehme Zufallsziffern von 0 bis 9. Eine Ziffer steht für einen Schultag:\n- 0, 1, 2 heißt: Der Bus ist zu spät (3 von 10 Ziffern).\n- 3 bis 9 heißt: Der Bus ist pünktlich (7 von 10 Ziffern).\n\n**Durchgang:** 5 Ziffern hintereinander sind eine Schulwoche. Der Durchgang zählt, wenn **mindestens zwei** davon 0, 1 oder 2 sind.\nBeispiel: 4 1 7 0 9 hat zweimal „zu spät“ (1 und 0) und zählt. 5 8 2 6 3 hat es nur einmal und zählt nicht.\n\nDann wiederhole ich das sehr oft, zum Beispiel 1000-mal, und teile die Anzahl der gezählten Durchgänge durch 1000.\n\n**Warum es passt:** Jede Ziffer ist gleich wahrscheinlich, also kommt „zu spät“ mit der Wahrscheinlichkeit 3/10 vor, genau wie beim Bus. Ich nehme dabei an, dass die Chance an jedem Tag gleich ist und die Tage sich nicht beeinflussen. In echt stimmt das vielleicht nicht ganz, zum Beispiel wenn eine Baustelle die ganze Woche für Verspätungen sorgt.",
+   "coach": [
+    "Dein Plan ist vollständig und richtig. Die Übersetzung, der Durchgang und die Zählregel passen, deine beiden Beispiele sind korrekt beurteilt, und die Baustelle ist ein gutes Beispiel dafür, wann die Annahme nicht stimmt.\n\n**Jetzt geht es ums Auswerten.** Drei Leute lassen deine Simulation am Computer laufen:\n\n| Wer | Durchgänge | davon mit mindestens zweimal „zu spät“ |\n|---|---:|---:|\n| Tom | 20 | 12 |\n| Aylin | 200 | 88 |\n| Ben | 5000 | 2360 |\n\nTom sagt: „Ganz klar, in den meisten Schulwochen kommt der Bus mindestens zweimal zu spät.“\n\n1. Wie beantwortest du die Frage, wie oft das vorkommt? Rechne mit den Zahlen, die du dafür nimmst.\n2. Was hältst du von Toms Aussage?\n3. Wie sicher ist deine Antwort, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 257,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wie oft?**\nIch nehme Bens Zahlen, weil er die meisten Durchgänge hat:\n2360 : 5000 = 0,472, also ungefähr **47 %**.\nDer Bus kommt also in etwas weniger als der Hälfte der Schulwochen mindestens zweimal zu spät.\n\nZum Vergleich:\n- Tom: 12/20 = 0,60\n- Aylin: 88/200 = 0,44\n\n**2. Toms Aussage**\nSie stimmt so nicht. Er hat nur 20 Durchgänge gemacht, da kann der Zufall viel ausmachen. Ein einziger Durchgang ändert bei ihm den Wert schon um 5 Prozentpunkte. Mit 12 von 20 liegt er über der Hälfte, Aylin und Ben mit viel mehr Durchgängen aber darunter. „Ganz klar“ kann man deshalb nicht sagen.\n\n**3. Wie sicher?**\nZiemlich sicher, dass es ungefähr 47 % sind, aber nicht auf die Nachkommastelle genau. Bei 5000 Durchgängen schwankt die relative Häufigkeit nur noch wenig. Wenn Ben nochmal simuliert, käme vielleicht 46 % oder 48 % heraus, aber wahrscheinlich nicht 60 %.\n\nDas gilt aber nur für das Modell. Wenn die Annahmen nicht stimmen (jeden Tag 3/10, die Tage unabhängig), helfen auch mehr Durchgänge nicht, dann kann es beim echten Bus anders sein.",
+   "coach": [
+    "Das war stark. **Das Lernziel „Zufallsfragen mit einer Simulation entscheiden“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Planung:** Deine Übersetzung in Zufallsziffern, der Durchgang und die Zählregel passen, und du hast die Annahmen dahinter genannt.\n- **Auswertung:** Du hast Bens Zahlen gewählt, $\\frac{2360}{5000} = 0{,}472$, und damit die Frage beantwortet.\n- **Sicherheit:** Du hast richtig erklärt, warum Toms 20 Durchgänge zu wenig sind. Besonders gut: Mehr Durchgänge machen die Schätzung stabiler, reparieren aber kein falsches Modell.\n\nAls Nächstes kommt **„Raten beim Quiz“**, die Abschlussaufgabe zu diesem Thema. Du planst dabei Simulationen zum Raten in einem Quiz und bearbeitest die Aufgabe wie einen kleinen Test, also allein und mit einer einzigen Abgabe.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zur Simulation?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+      "expectedStateVersion": 190,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+      "savedMastery": 1,
+      "stateVersion": 191,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "42728285-b270-5c78-9c61-e7743f1a330c"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 258,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Raten beim Quiz**\n\nDas ist die Abschlussaufgabe. Du kannst **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Vor der Abgabe gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nEin Quiz hat sechs Fragen. Zu jeder gibt es drei Antworten, genau eine ist richtig. Wer mindestens vier Fragen richtig hat, gewinnt. Leyla überlegt: Wie oft gewinnt man, wenn man nur rät?\n\n**A.** Leyla hat nur einen gewöhnlichen Würfel. Plane eine Simulation für sie. Was bedeutet ein Wurf, was gehört zu einem Durchgang, und wann zählt ein Durchgang als Gewinn? Begründe, warum deine Simulation zum Raten passt.\n\n**B.** Leyla lässt ein Programm viele Durchgänge machen. Es zählt alle Gewinne seit dem Anfang:\n\n| Durchgänge | Gewinne |\n|---:|---:|\n| $20$ | $3$ |\n| $500$ | $60$ |\n| $5\\,000$ | $515$ |\n\nBeantworte Leylas Frage mit einer Zahl. Warum nimmst du gerade diese? Ihr Bruder startet das Programm neu und zählt bei $5\\,000$ Durchgängen $490$ Gewinne. Er sagt: „Eines der beiden Ergebnisse muss falsch sein.“ Was antwortest du ihm?\n\n**C.** Für ein anderes Quiz gibt es schon ein Programm. In jedem Durchgang erzeugt es acht Zufallszahlen von $1$ bis $5$, alle gleich wahrscheinlich. Es zählt die Durchgänge, in denen mindestens viermal die $5$ vorkommt. Von $10\\,000$ Durchgängen waren das $580$. Wie könnte dieses Quiz aussehen? Beschreibe die Fragen, die Antworten und die Gewinnregel. Was sagt das Ergebnis über das Raten? Nenne dazu auch den Anteil.\n\n**D.** Ein drittes Quiz hat fünf Fragen, auf die man mit Ja oder Nein antwortet. Kemal will wissen, wie viele richtige Antworten man beim Raten bekommt. Er sagt: „Man kann $0$, $1$, $2$, $3$, $4$ oder $5$ Richtige haben. Das sind sechs Möglichkeiten. Also würfle ich in jedem Durchgang einmal. Die Zahlen $1$ bis $5$ bedeuten so viele Richtige, und die $6$ bedeutet $0$ Richtige.“ Warum passt diese Simulation nicht zum Raten? Begründe es mit einem Beispiel und beschreibe eine Simulation, die passt.\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+      "expectedStateVersion": 191,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 192
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 192,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8965dbd2-ec7f-5f29-b10b-373f973c2446"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 259,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Simulation mit dem Würfel**\n- **Ein Wurf** ist eine geratene Frage. 1 oder 2 heißt richtig, 3, 4, 5 oder 6 heißt falsch.\n- **Ein Durchgang** sind 6 Würfe, also ein ganzes Quiz.\n- **Gewinn:** Der Durchgang zählt, wenn mindestens 4 der 6 Würfe eine 1 oder 2 sind.\n- **Warum das passt:** Die Chance für 1 oder 2 ist 2/6 = 1/3, genau wie beim Raten mit drei Antworten, von denen eine richtig ist. Die Würfe beeinflussen sich nicht, so wie beim reinen Raten eine Frage nichts mit der nächsten zu tun hat.\n\nDann wiederholt Leyla das sehr oft und rechnet Gewinne : Durchgänge.\n\n**B. Wie oft gewinnt man?**\n515 : 5000 = 0,103, also **in ungefähr 10 % der Fälle**.\nIch nehme diese Zeile, weil sie die meisten Durchgänge hat und der Zufall dort am wenigsten ausmacht. Die anderen Werte sind 3/20 = 0,15 und 60/500 = 0,12.\n\nZum Bruder: Keines muss falsch sein. Das Programm arbeitet mit Zufall, deshalb kommt bei jedem Start etwas anderes heraus. 490 : 5000 = 0,098 liegt nah bei 0,103, beides heißt ungefähr 10 %.\n\n**C. Das andere Quiz**\n- Es hat **8 Fragen**.\n- Jede Frage hat **5 Antworten**, genau eine ist richtig (die Zufallszahl 5 steht für „richtig geraten“, Chance 1/5).\n- Man **gewinnt mit mindestens 4 richtigen** Antworten.\n\nAnteil: 580 : 10 000 = 0,058 = **5,8 %**. Wer nur rät, gewinnt also selten, ungefähr in 6 von 100 Fällen.\n\n**D. Kemals Simulation**\nBeim Würfel sind alle sechs Ergebnisse gleich wahrscheinlich (je 1/6). Beim Raten ist das nicht so, weil manche Anzahlen auf viel mehr Arten entstehen.\n\nBeispiel: 0 Richtige gibt es nur auf eine Art (FFFFF). 1 Richtige gibt es auf fünf Arten (RFFFF, FRFFF, FFRFF, FFFRF, FFFFR). 1 Richtige kommt also fünfmal so oft vor wie 0 Richtige. Insgesamt gibt es 2·2·2·2·2 = 32 Folgen, 0 Richtige hat also nur die Chance 1/32 und nicht 1/6.\n\n**Passende Simulation:**\n- Ein Münzwurf ist eine Frage: Kopf heißt richtig geraten, Zahl heißt falsch (je 1/2).\n- Ein Durchgang sind 5 Würfe.\n- Nach jedem Durchgang notiere ich, wie oft Kopf kam (0 bis 5).\n- Das wiederhole ich sehr oft und berechne für jede Anzahl die relative Häufigkeit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Raten beim Quiz“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Würfelsimulation | 3 / 3 | Zwei von sechs Zahlen für „richtig“, sechs Würfe als ein Quiz, Gewinn ab vier Richtigen. Begründet mit $\\frac26 = \\frac13$ und unabhängigen Würfen. |\n| **B** Ergebnisse auswerten | 3 / 3 | Ungefähr 10 % aus den $5\\,000$ Durchgängen, mit Begründung. Dem Bruder hast du richtig erklärt, dass beide Werte zufällig schwankende Schätzungen sind. |\n| **C** Quiz rekonstruieren | 3 / 3 | Acht Fragen, fünf Antworten, Gewinn ab vier Richtigen, Anteil $5{,}8\\,\\%$ richtig gedeutet. |\n| **D** Kemals Fehler | 3 / 3 | Die sechs Anzahlen sind nicht gleich wahrscheinlich. Du hast ein passendes Beispiel und eine passende Münzsimulation angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr. In D hast du sogar direkt gezeigt, dass 1 Richtige fünfmal so oft vorkommt wie 0 Richtige. Die Musterlösung argumentiert damit, dass 5 Richtige nur auf eine Art entstehen, mit der Wahrscheinlichkeit $\\frac1{32}$ statt $\\frac16$. Beides beruht auf derselben Idee.\n\nAls Nächstes schlage ich **„Eine statistische Erhebung planen“** vor. Wollen wir damit weitermachen, oder hast du noch Fragen zum Quiz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+      "expectedStateVersion": 192,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+      "savedMastery": 1,
+      "stateVersion": 193,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8965dbd2-ec7f-5f29-b10b-373f973c2446"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 260,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine statistische Erhebung planen**\n\nEine Schule mit 800 Kindern und Jugendlichen überlegt, neue Fahrradständer zu kaufen. Dafür will sie wissen, wie viele regelmäßig mit dem Rad kommen. Eine gute Umfrage klärt vier Dinge:\n\n1. **Was wird erfasst?** Die Eigenschaft, die man bei jeder Person erhebt, heißt **Merkmal**, hier: „An wie vielen der letzten fünf Schultage bist du mit dem Rad gekommen?“\n2. **Wer wird gefragt?** Alle 800 sind die **Grundgesamtheit**, die Befragten sind die **Stichprobe**. Fair ist eine **Zufallsstichprobe**: Zum Beispiel werden 80 Namen aus der Liste der ganzen Schule ausgelost. Wer nur am Fahrradständer fragt, erreicht die Buskinder nicht.\n3. **Wie wird gefragt?** Neutral und eindeutig. Bei den Antworten zum Ankreuzen muss jede Person genau eine passende finden.\n4. **Für wen gilt das Ergebnis?** Nur für die Gruppe, aus der gezogen wurde, und nur ungefähr.\n\n**Jetzt du: Zettel in der Bücherei**\n\nEine Stadtbücherei hat $3\\,000$ Mitglieder. Sie will wissen, ob sie ihre Öffnungszeiten ändern soll. Jemand schlägt vor, am Dienstagvormittag Zettel an die Ausleihe zu legen. Darauf steht: „Sind Sie mit unseren guten Öffnungszeiten zufrieden?“ Zum Ankreuzen gibt es „ja“, „meistens“ und „geht so“.\n\na) Wen erreicht diese Umfrage nicht? Warum ist das gerade bei dieser Frage schlimm?\n\nb) Was stört an der Frage und an den Antworten? Schreibe eine Frage mit Antworten, mit der die Bücherei wirklich etwas anfangen kann. Welches Merkmal erfasst du damit?\n\nc) Die Bücherei will $150$ Mitglieder fragen. Wie soll sie diese auswählen? Wie viel Prozent aller Mitglieder sind das?\n\nd) Von $150$ ausgelosten Mitgliedern wünschen sich $60$, dass samstags geöffnet ist. Was darf die Bücherei daraus schließen, und was nicht?\n\nDu kannst auch erst einmal nur eine Idee nennen oder nachfragen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+      "expectedStateVersion": 193,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 194
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 194,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2d56885-a204-54b4-8717-a46d029ef416"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+      "expectedStateVersion": 194,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 2.1
+   }
+  }
+ ]
+}

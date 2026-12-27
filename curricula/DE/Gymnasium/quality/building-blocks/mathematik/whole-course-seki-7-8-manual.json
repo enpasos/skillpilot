@@ -1,0 +1,607 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "7-8",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "seki",
+ "contentSha256": "sha256:74e15c027417540a8cf94113f8b421aab8767e69410a721337aebfb3b86a7d1e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "7",
+ "to": "8",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "9a342bbbfe6c40037b1763be7c66846565cc0c35",
+  "backendBuild": "9a342bbbfe6c40037b1763be7c66846565cc0c35",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:74e15c027417540a8cf94113f8b421aab8767e69410a721337aebfb3b86a7d1e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a873b935dcce73823460d5dd8b7474cce7d19a812aba28bc7c6a32039f51e4b1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 223,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+   "title": "Zahl Pi als Verhältnis am Kreis erklären",
+   "turn": 3,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+     "title": "Zahl Pi als Verhältnis am Kreis erklären",
+     "savedInTurn": 5
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+     "title": "Zahl Pi als Verhältnis am Kreis erklären",
+     "savedInTurn": 5
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+   "title": "Der Thaleskreis als Ort rechter Winkel",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:80270e1cd79f656bfe7a5ea79077f2c18bd5c2c8ad007cb738be63f3929d2d87",
+    "rubricRevision": "sha256:f8605be6942f4c9ed4485ec0365520f89b6aef269d04e6fdc8aa5a6df9e2a7a0",
+    "fingerprint": "sha256:d1de326baf37b7185e404fcf3e12d749a24b3642f6240c5651e3cdfe8ad819e7",
+    "passedAt": "2026-12-27T00:02:46.985098Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+    "toTitle": "Zahl Pi als Verhältnis am Kreis erklären",
+    "to": {
+     "block": "perimeter-and-area-of-parts-of-a-circle",
+     "unitId": "c9401844-596b-5134-9a8e-5044bc97ea2b"
+    },
+    "turn": 3,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-27T00:02:06.233Z",
+   "endedAt": "2026-12-27T00:03:32.987Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "326a96fb-1cd4-5746-8d4a-a50b188dee1d": "Die Drehbrücke",
+  "8a691345-3216-522c-a898-d65e8e94db28": "Zahl Pi als Verhältnis am Kreis erklären",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d": "Funktionen als eindeutige Zuordnungen charakterisieren",
+  "4dbb8e8e-c0b5-5d51-8897-0024d77e8602": "Kreisumfänge und Bogenlängen bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.3161,
+  "learnerUsd": 0.05,
+  "totalUsd": 0.3661
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/mathematik-seki-7-8/manual/walk-manual-transcript-6.json",
+  "finalSha256": "sha256:fa5ca692a6290b85231f8ac23f761c0ec4d735aa4008ffd1164338c19cc6779b",
+  "sha256": "sha256:a004fb4a4f6a35ccf1bc9cbfb4bb5f74237a22c7644780721e0a445b8fc863b6",
+  "bytes": 34003,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-27T00:02:06.233Z",
+ "finishedAt": "2026-12-27T00:03:32.987Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Drehbrücke\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie am Ende **zusammen in einem Mal** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Du kannst alles als Text abgeben, Stichworte genügen.\n\n---\n\nEine Drehbrücke ist 40 m lang. Sie dreht sich waagerecht über dem Wasser um ihre Mitte M. Ihre beiden Enden laufen dabei auf einem Kreis.\n\n**A.** Ein gerader Steg beginnt in P auf diesem Kreis, berührt ihn nur dort und endet in S. Die Strecke MS schneidet den Kreis in R. Zwischen MP und MS liegen 52°. Wie groß sind im Dreieck PRS die Winkel bei S und bei R? Begründe jeden kurz.\n\n**B.** Lea steht fest an einem Punkt C des Kreises. Sie vermutet: „Wenn sich die Brücke dreht, ändert sich der Winkel, unter dem ich ihre beiden Enden sehe.“ Was sagst du dazu? Begründe deine Antwort in wenigen Sätzen. Wenn du dabei einen bekannten Satz über Winkel am Kreis benutzt, begründe auch ihn. Den Augenblick, in dem ein Ende genau bei Lea ist, lässt du weg.\n\n**C.** Juri steht in D und sieht die beiden Enden der Brücke unter einem Winkel von 118°. Was folgt daraus für seinen Abstand von M? Begründe in einem Satz.\n\n**D.** Auf einem kleinen Plan steht die Brücke still, ihre Enden sind A(0 | 0) und B(8 | 0). Eine Einheit ist 1 cm. Eine Lampe soll von den Masten K(0 | 5) und L(4 | 7) gleich weit entfernt sein. Außerdem sollen A und B von ihr aus unter einem rechten Winkel erscheinen. Konstruiere alle möglichen Plätze und gib ihre Koordinaten an. Schreib auf, was du dafür zeichnest. Begründe in einem Satz, warum gerade diese Plätze passen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "326a96fb-1cd4-5746-8d4a-a50b188dee1d"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8a691345-3216-522c-a898-d65e8e94db28"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 15.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zur Drehbrücke**\n\n**A.** Der Steg berührt den Kreis nur in P, ist also eine Tangente. Deshalb steht er senkrecht auf dem Radius MP, und der Winkel MPS ist 90°.\n\n- **Winkel bei S:** Winkelsumme im Dreieck MPS: 180° − 90° − 52° = **38°**.\n- **Winkel bei R:** MP und MR sind beide Radien, also ist das Dreieck MPR gleichschenklig. Der Winkel MRP ist (180° − 52°) : 2 = 64°. R liegt auf MS, deshalb ist der Winkel PRS der Nebenwinkel: 180° − 64° = **116°**.\n- Probe: Der Winkel RPS ist 90° − 64° = 26°, und 38° + 116° + 26° = 180°.\n\n**B.** Lea hat nicht recht. Der Winkel ist immer **90°**, egal wie die Brücke steht. Die Enden A und B liegen sich auf dem Kreis gegenüber, AB ist also immer ein Durchmesser, und C liegt auf dem Kreis (Satz des Thales).\n\nBegründung des Satzes: MA, MB und MC sind Radien. Also sind die Dreiecke AMC und BMC gleichschenklig. Im ersten sind die Winkel bei A und C beide α, im zweiten die Winkel bei B und C beide β. Der Winkel ACB ist dann α + β. Die Winkelsumme im Dreieck ABC ist α + β + (α + β) = 180°, also α + β = 90°.\n\n**C.** Juri steht **weniger als 20 m von M entfernt**, denn auf dem Kreis sieht man die Enden unter 90° und außerhalb unter weniger als 90°, also muss er bei 118° innerhalb des Kreises stehen.\n\n**D.** Das zeichne ich:\n\n1. A(0|0), B(8|0), K(0|5) und L(4|7) im Koordinatensystem, 1 Einheit = 1 cm.\n2. Die Mittelsenkrechte von KL: Kreise um K und um L mit je 3 cm Radius, dann eine Gerade durch die beiden Schnittpunkte. Sie geht durch (2|6) und (5|0).\n3. Den Thaleskreis über AB: Mittelpunkt (4|0), Radius 4 cm, als ganzer Kreis, also auch unterhalb von AB.\n4. Die beiden Schnittpunkte von Gerade und Kreis sind die Lampenplätze.\n\nAbgelesen: **E(3,1|3,9)** und **F(6,5|−3,1)**\n\nProbe durch Rechnen: Die Gerade ist y = −2x + 10, der Kreis (x − 4)² + y² = 16. Eingesetzt ergibt das 5x² − 48x + 100 = 0, also x = (48 ± √304) : 10. Damit ist x ≈ 3,06 mit y ≈ 3,89 und x ≈ 6,54 mit y ≈ −3,09. Das passt zur Zeichnung.\n\nWarum diese Plätze passen: Alle Punkte, die von K und L gleich weit entfernt sind, liegen auf der Mittelsenkrechten, und alle Punkte, von denen aus A und B unter 90° erscheinen, liegen auf dem Thaleskreis (ohne A und B), also erfüllen genau die Schnittpunkte beides.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten – bestanden.** Die Drehbrücke ist gemeistert und gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Tangente ⟂ Radius, daraus 38° bei S. Gleichschenkliges Dreieck MPR und Nebenwinkel, daraus 116° bei R. Deine Probe stimmt auch. |\n| **B** | 3 / 3 | Du hast Lea widersprochen, 90° genannt und den Satz des Thales nicht nur benutzt, sondern auch bewiesen. Du hast auch gesagt, warum es in jeder Stellung gilt: AB ist immer ein Durchmesser. |\n| **C** | 3 / 3 | Weniger als 20 m, begründet mit dem Vergleich: 90° auf dem Kreis, weniger als 90° außerhalb. |\n| **D** | 3 / 3 | Mittelsenkrechte und Thaleskreis richtig zugeordnet, beide Plätze gefunden und begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen vier Teilen. Die Lampenplätze liegen dort ebenfalls bei etwa (3,1 | 3,9) und (6,5 | −3,1). Mit deiner Rechnung y = −2x + 10 und (x − 4)² + y² = 16 bist du sogar über das Verlangte hinausgegangen. Gut war auch, dass du den ganzen Thaleskreis gezeichnet hast: Mit nur dem oberen Halbkreis wäre dir der zweite Platz entgangen.\n\nAls Nächstes sind **2 Karteikarten** dieser Einheit fällig. Danach käme „Zahl Pi als Verhältnis am Kreis erklären“.\n\n**Wollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Drehbrücke?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "326a96fb-1cd4-5746-8d4a-a50b188dee1d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8a691345-3216-522c-a898-d65e8e94db28"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **2 Karteikarten** zum Thema „Der Thaleskreis als Ort rechter Winkel“ sind gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "7d45a18a-5aa8-598b-8dea-5306dd6970e6",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zahl Pi als Verhältnis am Kreis erklären\n\nStell dir eine Regentonne vor. Du legst ein Maßband einmal außen herum und misst so den **Umfang U**. Dann misst du quer durch die Mitte den **Durchmesser d**. Dasselbe machst du bei einem Becher, der viel schmaler ist.\n\n**Was vermutest du: Wie oft passt der Durchmesser jeweils in den Umfang? Und ist das bei der Tonne anders als beim Becher? Warum?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung hören möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8a691345-3216-522c-a898-d65e8e94db28"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der Durchmesser bei der Tonne und beim Becher gleich oft in den Umfang passt, nämlich ein bisschen mehr als dreimal. Alle Kreise haben ja dieselbe Form und sind nur vergrößert oder verkleinert, also wachsen U und d im gleichen Verhältnis.",
+   "coach": [
+    "Genau richtig, und gut begründet: Beim Vergrößern oder Verkleinern wachsen U und d im gleichen Maß, deshalb bleibt **U : d** bei jedem Kreis gleich.\n\nJetzt wende das an:\n\n**Zehn Runden Faden**\n\nDu wickelst einen dünnen Faden zehnmal eng nebeneinander um eine leere Garnrolle. Ihr Durchmesser ist 50 mm. Abgewickelt sind die zehn Runden zusammen 158 cm lang.\n\n1. Bestimme daraus das Verhältnis von Umfang zu Durchmesser.\n2. Was hat dein Ergebnis mit π zu tun, und warum ist es nicht genau π?\n3. Juri will es mit einer doppelt so dicken Rolle versuchen und sagt: „Dort kommt das Doppelte heraus.“ Hat er recht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zehn Runden sind 158 cm, also ist eine Runde U = 15,8 cm = 158 mm. Damit ist U : d = 158 : 50 = **3,16**.\nProbe: 3,16 · 50 mm = 158 mm, und 158 mm · 10 = 158 cm.\n\n**2.** π ist genau das Verhältnis U : d bei jedem Kreis, also ist 3,16 ein Messwert für π ≈ 3,14. Er ist ein bisschen zu groß, weil man nicht genau messen kann. Außerdem hat der Faden selbst eine Dicke: Seine Mitte läuft auf einem etwas größeren Kreis als die Rolle mit 50 mm. Und er läuft beim Wickeln leicht schräg, was ihn auch ein wenig länger macht.\n\n**3.** Nein, Juri hat nicht recht. Bei doppelt so dicker Rolle (d = 100 mm) ist eine Runde auch ungefähr doppelt so lang, und zehn Runden sind etwa 316 cm. Das Verhältnis U : d bleibt aber gleich, nämlich ungefähr π. Verdoppelt wird nur die Fadenlänge. Höchstens wird sein Messwert etwas genauer, weil die Fadendicke bei einer großen Rolle weniger ausmacht.",
+   "coach": [
+    "**Alles richtig, das Lernziel ist gemeistert und gespeichert.**\n\n- **Verhältnis:** Aus zehn Runden hast du eine gemacht und 158 : 50 = 3,16 berechnet.\n- **Bezug zu π:** Du hast 3,16 als Messwert für π erkannt. Deine Begründung mit der Fadendicke ist besonders gut: Die Fadenmitte läuft wirklich auf einem größeren Kreis, deshalb kommt etwas zu viel heraus.\n- **Juri:** Du hast richtig widersprochen. U und d verdoppeln sich beide, das Verhältnis bleibt gleich.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach käme „Kreisumfänge und Bogenlängen bestimmen“.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zu π?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4dbb8e8e-c0b5-5d51-8897-0024d77e8602"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.4
+   }
+  }
+ ]
+}
