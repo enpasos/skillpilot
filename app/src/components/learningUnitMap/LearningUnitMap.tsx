@@ -69,11 +69,11 @@ type MapProps = {
   locationBarContainer?: HTMLElement | null
 }
 
-/** An arrow as the board draws it: a line with its head, solid for the order, dashed for the need of the goals. */
-const LegendArrow = ({ dashed = false }: { dashed?: boolean }) => <svg className={dashed ? 'lum-legend-arrow lum-legend-arrow--derived' : 'lum-legend-arrow'}
-  aria-hidden="true" width="26" height="10" viewBox="0 0 26 10">
-  <path d="M0 5H18" stroke="currentColor" strokeWidth={dashed ? 1.2 : 1.5} {...dashed ? { strokeDasharray: '3 2.5' } : {}} />
-  <path d="M17 1L25 5L17 9Z" fill="currentColor" /></svg>
+/** An arrow as the board draws it, in the direction of the board: a line with its head, solid for the order, dashed for the need of the goals. */
+const LegendArrow = ({ dashed = false, down = false }: { dashed?: boolean; down?: boolean }) => <svg className={dashed ? 'lum-legend-arrow lum-legend-arrow--derived' : 'lum-legend-arrow'}
+  aria-hidden="true" {...down ? { width: 10, height: 16, viewBox: '0 0 10 16' } : { width: 26, height: 10, viewBox: '0 0 26 10' }}>
+  <path d={down ? 'M5 0V9' : 'M0 5H18'} stroke="currentColor" strokeWidth={dashed ? 1.2 : 1.5} {...dashed ? { strokeDasharray: '3 2.5' } : {}} />
+  <path d={down ? 'M1 8L5 16L9 8Z' : 'M17 1L25 5L17 9Z'} fill="currentColor" /></svg>
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -641,19 +641,19 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
             {unitOrderRelations && <span className="lum-order-legend" data-testid="learning-map-order-legend">
               {modelledOrder ? <span title={label('Ein durchgezogener Pfeil zeigt die Reihenfolge: Was an seinem Ende steht, kommt nach dem, was an seinem Anfang steht. Zwischen zwei Einheiten ist sie erklärt, sonst folgt sie aus den Voraussetzungen der Lernziele; die Abschlussziele einer Einheit kommen nach allen ihren Einheiten. Pfeile, die sich aus anderen ergeben, sind nicht gezeichnet.',
                 'A solid arrow shows the order: what stands at its end comes after what stands at its start. Between two units it is declared, otherwise it follows from the prerequisites of the goals; the closing goals of a unit come after all its units. Arrows that follow from others are not drawn.')}>
-                <LegendArrow />{label('Reihenfolge', 'order')}</span>
+                <LegendArrow down={direction === 'DOWN'} />{label('Reihenfolge', 'order')}</span>
                 : <span title={label('Zwischen zwei Einheiten zeigt ein durchgezogener Pfeil die erklärte Reihenfolge: Die eine Einheit kommt nach der anderen.',
                   'Between two units, a solid arrow shows the declared order: one unit comes after the other.')}>
-                  <LegendArrow />{label('erklärte Reihenfolge', 'declared order')}</span>}
+                  <LegendArrow down={direction === 'DOWN'} />{label('erklärte Reihenfolge', 'declared order')}</span>}
               {dashedRelations && <span title={label('Lernziele am Ende des Pfeils brauchen Lernziele an seinem Anfang. Zwischen zwei Einheiten ist dafür noch keine Reihenfolge erklärt.',
                 'Goals at the end of the arrow need goals at its start. Between two units, no order has been declared for this yet.')}>
-                <LegendArrow dashed />{label('Bedarf der Lernziele', 'need of the goals')}</span>}
+                <LegendArrow dashed down={direction === 'DOWN'} />{label('Bedarf der Lernziele', 'need of the goals')}</span>}
               {backwardCount > 0 && <span className="lum-legend-backward" title={label('Früheres braucht Späteres: Ein Ziel braucht ein Ziel aus einer Einheit, die nach seiner eigenen Einheit kommt.', 'Earlier needs later: a goal needs a goal from a unit that comes after its own unit.')}>
                 <i className="lum-legend-line lum-legend-line--backward" />{backwardCount} {label(backwardCount === 1 ? 'Rückgriff' : 'Rückgriffe', backwardCount === 1 ? 'backward dependency' : 'backward dependencies')}</span>}
             </span>}
             <span className="lum-map-hint">
-              {/* The legend already says how the arrows of a modelled order read. */}
-              {!(unitOrderRelations && modelledOrder) && <span title={label('Pfeile führen von der Vorbereitung zur Anwendung. Gestrichelte Pfeile fassen einzelne Anforderungen zusammen; sie beschreiben Zusammenhänge zwischen Bereichen.',
+              {/* The legend already says how the arrows of a modelled order read. A level without arrows needs no word about them. */}
+              {!(unitOrderRelations && modelledOrder) && !!activeLayout?.edges.length && <span title={label('Pfeile führen von der Vorbereitung zur Anwendung. Gestrichelte Pfeile fassen einzelne Anforderungen zusammen; sie beschreiben Zusammenhänge zwischen Bereichen.',
                 'Arrows lead from preparation to application. Dashed arrows summarize individual requirements and provide context between sections.')}>
                 {direction === 'RIGHT' ? '→' : '↓'} {label('Vorbereitung zur Anwendung', 'Preparation to application')}</span>}
               <span className="lum-map-hint-wheel">{label('Mausrad verschiebt · Shift + Mausrad ändert die Größe', 'Wheel moves the map · Shift + wheel changes its size')}</span></span>

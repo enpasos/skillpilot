@@ -6,8 +6,13 @@ import com.skillpilot.backend.api.MemoryPracticeStartRequest;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.service.srs.SrsCardStateStore;
+import java.nio.file.Path;
 import java.time.Instant;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,6 +32,8 @@ class CisternCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSuppor
     private static final String MEAN_CARD = "math_analysis_c16";
     private static final String STOCK_CARD = "math_analysis_c20";
     private static final String BALANCE_CARD = "math_analysis_c21";
+    private static final Path DECK_FILE = Path.of(
+            "../curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.de.json");
 
     @Autowired SrsCardStateStore cardStore;
 
@@ -46,6 +53,20 @@ class CisternCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSuppor
         masteryRepository.saveAndFlush(new Mastery(learnerRepository.findById(learnerId).orElseThrow(), id, 1.));
     }
 
+    /** The cards after the balance card test the extensions of the advanced course, each with its own origin goals. */
+    private Map<String, Set<String>> extensionCards() throws Exception {
+        Map<String, Set<String>> cards = new HashMap<>();
+        for (var card : mapper.readTree(DECK_FILE.toFile()).required("cards")) {
+            String id = card.required("id").asText();
+            if (id.compareTo(BALANCE_CARD) <= 0) continue;
+            Set<String> origins = new HashSet<>();
+            card.required("originGoalIds").forEach(goal -> origins.add(goal.asText()));
+            cards.put(id, origins);
+        }
+        assertThat(cards).as("cards of the extensions").isNotEmpty();
+        return cards;
+    }
+
     private void due(String... expected) {
         for (String language : new String[] {"de", "en"}) {
             var practice = learners.startMemoryPractice(learnerId, language, new MemoryPracticeStartRequest(DECK));
@@ -63,8 +84,15 @@ class CisternCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSuppor
         assertThat(scope.level2TargetGoalIds()).contains(DECK, ANTIDERIVATIVE, STOCK, BALANCE);
         assertThat(scope.canonicalGoals().get(ANTIDERIVATIVE).getRequires()).contains(POWER);
         var initial = learners.getClientState(learnerId, DECK);
-        assertThat(initial.excludedCardIds()).containsExactlyInAnyOrder(
+        var extensions = extensionCards();
+        assertThat(initial.excludedCardIds()).filteredOn(id -> !extensions.containsKey(id)).containsExactlyInAnyOrder(
                 "math_analysis_c05", "math_analysis_c14", MEAN_CARD);
+        // The course leaves out no extension card whose goal it teaches, and leaves out those of goals it does not have.
+        extensions.forEach((card, origins) -> {
+            if (!Collections.disjoint(origins, scope.level2TargetGoalIds()))
+                assertThat(initial.excludedCardIds()).doesNotContain(card);
+        });
+        assertThat(initial.excludedCardIds()).as("the card of the differential equations").contains("math_analysis_c32");
         assertThat(initial.lockedCardIds()).contains(POWER_CARD, STOCK_CARD, BALANCE_CARD);
         due();
 
@@ -143,9 +171,10 @@ class CisternCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSuppor
         assertThat(targets).contains(DECK).doesNotContain(MEAN, STOCK, BALANCE);
         var initial = learners.getClientState(learnerId, DECK);
         // Upper stage goals are no part of this lower stage curriculum, so their cards are neither asked nor counted.
-        var outsideTheLowerStage = java.util.Set.of(MEAN_CARD, STOCK_CARD, BALANCE_CARD,
+        var outsideTheLowerStage = new HashSet<>(Set.of(MEAN_CARD, STOCK_CARD, BALANCE_CARD,
                 "math_analysis_c02", "math_analysis_c03", "math_analysis_c04", "math_analysis_c05", "math_analysis_c08",
-                "math_analysis_c10", "math_analysis_c13", "math_analysis_c14", "math_analysis_c15");
+                "math_analysis_c10", "math_analysis_c13", "math_analysis_c14", "math_analysis_c15"));
+        outsideTheLowerStage.addAll(extensionCards().keySet());
         assertThat(initial.excludedCardIds()).containsExactlyInAnyOrderElementsOf(outsideTheLowerStage);
         assertThat(initial.lockedCardIds()).contains(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
 

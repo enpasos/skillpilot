@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "documentType": "goal-visualization-replacement-review",
+  "subject": "mathematik",
+  "purpose": "New and replaced goal images: former and new image, the author's measured self-check and the independent reading.",
+  "rows": [
+    {
+      "goalId": "0d21097c-09bf-5375-8c56-34ce8dc5bc35",
+      "title": "Erweiterte Integrationsregeln anwenden (LK)",
+      "oldImageUrl": "/assets/goal-visualizations/mathematik/0d21097c-09bf-5375-8c56-34ce8dc5bc35/0d21097c-09bf-5375-8c56-34ce8dc5bc35.jpg",
+      "oldAssetSha256": "sha256:38e2ed20d541723c04f32b493812d2a9f2f2ecb4a720c739001f54b617f2bee6",
+      "previousAltText": "Links steht ∫ (2x + 1)³ dx = (2x + 1)⁴/8 + C; bei der Ableitungsprobe gleichen der neue Exponent 4 und die innere Steigung 2 den Nenner 8 aus. Rechts steht ∫ 2x · e hoch (x² + 1) dx = e hoch (x² + 1) + C. Die Ableitungsprobe zeigt, dass der Faktor 2x vom Exponenten x² + 1 stammt.",
+      "imageUrl": "/assets/goal-visualizations/mathematik/0d21097c-09bf-5375-8c56-34ce8dc5bc35/0d21097c-09bf-5375-8c56-34ce8dc5bc35.m9-20261227.png",
+      "assetSha256": "sha256:5b4c8b49d72e66dc12e1540db8fe440a9468512fb8eadb956be31429bdc8dbd3",
+      "altText": "Das Bild „Kettenregel rückwärts: Stammfunktionen finden“ hat zwei gleich gebaute Felder. Links geht es um die Klammerpotenz (ax+b) hoch r mit a ungleich 0 und r ungleich −1: Der „Versuch“ (4x+1) hoch 3/2 ergibt beim Ableiten 6 · (4x+1) hoch 1/2, also „Faktor 6 zu viel“, denn 6 = 3/2 · 4, „neuer Exponent · innere Steigung“. Orange Pfeile teilen beide Seiten durch 6; so entstehen die „Stammfunktion“ 1/6 · (4x+1) hoch 3/2 und der „Integrand“ (4x+1) hoch 1/2, verbunden durch die Pfeile „Probe“ und „integrieren“. Darunter ist die Fläche unter dem Graphen des Integranden von 0 bis 2 gefärbt, sie beträgt 1/6 · (9 hoch 3/2 − 1 hoch 3/2) = (27−1)/6 = 13/3 ≈ 4,33. Rechts geht es um die Form f′(x) · e hoch f(x) mit f(x) = x³ und f′(x) = 3 · x², „innere Ableitung bringt Faktor 3“: Der Versuch e hoch x³ ergibt beim Ableiten 3 · x² · e hoch x³, also „Faktor 3 zu viel“, und nach dem Teilen durch 3 ist 1/3 · e hoch x³ eine Stammfunktion zu x² · e hoch x³. Die gefärbte Fläche von 0 bis 1 beträgt 1/3 · (e hoch 1 − e hoch 0) = (e−1)/3 ≈ 0,57. Im Band unten steht: „Kettenregel rückwärts lesen und den Zahlfaktor ausgleichen.“",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Zwei Felder lesen die Kettenregel rückwärts: Der Versuch (4x+1)^(3/2) liefert beim Ableiten den Faktor 6 zu viel, der Versuch e^(x³) den Faktor 3. Teilt man auf beiden Seiten durch diesen orange markierten Faktor, erhält man eine Stammfunktion und den Integranden; die Probe durch Ableiten bestätigt das. Darunter stehen die Flächen unter den Graphen mit den Werten 13/3 ≈ 4,33 von 0 bis 2 und (e−1)/3 ≈ 0,57 von 0 bis 1.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/0d21097c-09bf-5375-8c56-34ce8dc5bc35/0d21097c-09bf-5375-8c56-34ce8dc5bc35.m9-20261227.prompt.md",
+      "promptSha256": "sha256:db240b5453c9c811b94db40f8d708d4cc715e0193074918f65c17d6fabefc916",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-27T00:00:27Z",
+        "checks": [
+          "Alle Lagen sind aus Zahlen berechnet. Das Zeichenprogramm prüft 14 Bedingungen an den gezeigten Werten und bricht bei einem Widerspruch ab.",
+          "Das fertige Bild wurde in 4 Durchgängen angesehen und verbessert.",
+          "PNG mit dreifacher Überabtastung, ohne Alphakanal. Das Zeichenbrett prüft alle Textkästen auf Abstand zueinander und zum Rand: keine Meldung. Kleinste Schrift 25 px."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-27T00:00:11Z",
+        "accepted": true,
+        "measured": "Left graph: 100 px per x unit and about 50 px per y unit; the curve starts at y=1, reaches y=3 at x=2 (dashed line) and ends near (2.2, 3.13), which matches sqrt(4x+1). Right graph: 200 px per x unit and 50 px per y unit; the curve starts at 0, reaches about 2.72 at x=1 and ends near (1.03, 3.16), which matches x^2*e^(x^3), and both shaded areas have the correct limits. Recomputed 3/2*4=6, (27-1)/6=13/3≈4.33, (e-1)/3≈0.573 and both derivatives (6*(4x+1)^(1/2) and 3x^2*e^(x^3)), all correct. The two orange ':6' and two ':3' arrows and the Probe/integrieren arrows point the right way, nothing overlaps, and spelling, umlauts and decimal commas are correct. Every sentence of the German and English alternative texts agrees with the picture.",
+        "polish": "The left heading could also state that r is rational and that the rule holds on suitable intervals (e.g. 4x+1>0 for non-integer r, with 0 also allowed for positive r). A small line with the general antiderivative (ax+b)^(r+1)/(a*(r+1)) would tie the worked example to the rule named in the heading."
+      }
+    },
+    {
+      "goalId": "12f4b957-da3d-53d5-a924-45a634ab8d44",
+      "title": "Substitutionsmethode anwenden (LK)",
+      "oldImageUrl": "/assets/goal-visualizations/mathematik/12f4b957-da3d-53d5-a924-45a634ab8d44/12f4b957-da3d-53d5-a924-45a634ab8d44.jpg",
+      "oldAssetSha256": "sha256:55209ac0fd5955dc99c6cf47a1e2d8880dc04dafa4386574f7e68902cdae2130",
+      "previousAltText": "Links steht das Integral ∫ von 0 bis 1 über 2x · cos(x²) dx. In der Mitte wird u = x² gesetzt, sodass 2x dx = du gilt. Die Grenzen werden einzeln umgerechnet: Aus x = 0 wird u = 0² = 0, aus x = 1 wird u = 1² = 1. Rechts ergibt sich ∫ von 0 bis 1 über cos(u) du = sin(1) − sin(0) = sin(1).",
+      "imageUrl": "/assets/goal-visualizations/mathematik/12f4b957-da3d-53d5-a924-45a634ab8d44/12f4b957-da3d-53d5-a924-45a634ab8d44.m9-20261227.png",
+      "assetSha256": "sha256:c7278d6b16ab3dee7e5726fb30f6249b99926cf064d358db89d10870d577968b",
+      "altText": "Das Bild heißt „Substitution: Drei Teile werden ersetzt“. Links oben steht das Integral von 0 bis 2 über e hoch x² mal x dx, links unten nach einem Gleichheitszeichen das neue Integral von 0 bis 4 über e hoch u mal ein Halb du. Dazwischen führen Pfeile in drei Spalten durch die Umrechnungen: Bei „Grenzen“ wird aus x = 2 der Wert u = 2² = 4 und aus x = 0 der Wert u = 0² = 0, bei „innere Funktion“ steht u = x², bei „Faktor x mit dx“ steht du = 2x dx und darunter x dx = ein Halb du. Unter dem neuen Integral steht das Ergebnis: ein Halb mal (e hoch 4 minus e hoch 0), ungefähr 26,80. Rechts stehen unter „Gleicher Maßstab, gleicher Inhalt“ zwei Graphen: oben y = x mal e hoch x² von x = 0 bis 2, schmal und bis etwa 109 hoch, unten y = ein Halb mal e hoch u von u = 0 bis 4, doppelt so breit und nur bis etwa 27 hoch. Beide Flächen unter den Graphen tragen die Beschriftung „Inhalt ≈ 26,80“, und ihre Grenzen sind orange markiert. Im Band unten steht: „Ersetze alle drei Teile: Der Wert des Integrals bleibt gleich.“",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Links wird das Integral von x·e^(x²) von 0 bis 2 in drei farbigen Spalten umgeformt: Die Grenzen 0 und 2 werden zu 0 und 4, die innere Funktion x² wird zu u, und der Faktor x wird zusammen mit dx zu ½ du. Es entsteht das einfachere Integral von ½·e^u von 0 bis 4 mit dem Wert ½(e⁴ − e⁰) ≈ 26,80. Rechts zeigen zwei Graphen im gleichen Maßstab, dass beide Flächen verschieden geformt sind, aber denselben Inhalt von etwa 26,80 haben.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/12f4b957-da3d-53d5-a924-45a634ab8d44/12f4b957-da3d-53d5-a924-45a634ab8d44.m9-20261227.prompt.md",
+      "promptSha256": "sha256:8aefcbb5b68997a4600b6e0552b76f02c4e4bbab45cf652b88222ffeb3f3c3a6",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-27T00:00:27Z",
+        "checks": [
+          "Alle Lagen sind aus Zahlen berechnet. Das Zeichenprogramm prüft 8 Bedingungen an den gezeigten Werten und bricht bei einem Widerspruch ab.",
+          "Das fertige Bild wurde in 4 Durchgängen angesehen und verbessert.",
+          "PNG mit dreifacher Überabtastung, ohne Alphakanal. Das Zeichenbrett prüft alle Textkästen auf Abstand zueinander und zum Rand: keine Meldung. Kleinste Schrift 25 px."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-26T23:48:14Z",
+        "accepted": true,
+        "measured": "I recomputed (e^4 - 1)/2 = 26.799, which gives 26,80, and the converted limits 0 and 4, du = 2x dx and x dx = 1/2 du are correct. Both graphs use the same scale, about 110 px per unit horizontally and 2.5 px per unit vertically, so the heading about equal scale holds. The upper curve ends at x = 2 at about 109 (exact 2e^4 = 109.2), and the lower curve runs from about 0.5 to about 27 at u = 4 (exact 27.3). The upper label arrow ends near (1.88 | 30) and the lower one near (3.7 | 9), both inside the shaded regions, and no label covers another element. I checked the German words, umlauts and decimal commas, and every sentence of both alternative texts matches the picture.",
+        "polish": "The title and bottom band count three parts, which fits this example. In the lesson's second example, a leftover factor x must also be rewritten in u, so a short 'hier' (for example 'Hier werden drei Teile ersetzt') would avoid reading it as a complete rule."
+      }
+    },
+    {
+      "goalId": "4f64f771-20ba-581a-86ba-bcdb1759e4d2",
+      "title": "Zwischen algebraischer Form und Polarform komplexer Zahlen wechseln",
+      "oldImageUrl": "/assets/goal-visualizations/mathematik/4f64f771-20ba-581a-86ba-bcdb1759e4d2/4f64f771-20ba-581a-86ba-bcdb1759e4d2.png",
+      "oldAssetSha256": "sha256:baacfac873a3fe74f598ca759c70008b8f7705313c10771f79db4c8ad56da2dc",
+      "previousAltText": "Links zeigt ein Pfeil vom Ursprung zum Punkt 1 + i, mit Betrag √2 und Winkel 45°. Rechts durchläuft z(t) = 2 · e hoch (−iπt/2) im Uhrzeigersinn nach 0, 1, 2, 3 Sekunden die Punkte 2, −2i, −2, 2i. Unten steht die Polarform mit dem Hinweis, dass nur z ≠ 0 ein Argument hat.",
+      "imageUrl": "/assets/goal-visualizations/mathematik/4f64f771-20ba-581a-86ba-bcdb1759e4d2/4f64f771-20ba-581a-86ba-bcdb1759e4d2.m9-20261227.png",
+      "assetSha256": "sha256:f9cac5d07fae74f0099aa30f6449f72f9a6924a709b9e18d00fa845d8e1cdd81",
+      "altText": "Drei Felder nebeneinander zeigen die Gaußsche Zahlenebene mit dem Punkt z = −3 + 4i. Links, „Hin: aus a, b werden r, φ“: Ein rechtwinkliges Dreieck hat die Ecken 0, −3 und −3 + 4i; mit a = −3 und b = 4 ist der Abstand zum Ursprung r = 5. Der Dreieckswinkel α am Ursprung liegt an der negativen reellen Achse und ist etwa 53,13° groß, also ist φ = 180° − α ≈ 126,87° ≈ 2,21, und die „Polarform“ ist ungefähr 5 mal e hoch (i · 2,21). Mitte, „Zurück: aus r, φ werden a, b“: Auf dem Einheitskreis liegt in Richtung φ der Punkt P = e hoch (iφ) = cos φ + i sin φ, und z liegt in gleicher Richtung, aber 5-mal so weit weg; daraus folgt a = r · cos φ ≈ 5 · (−0,6) = −3 und b = r · sin φ ≈ 5 · 0,8 = 4. Rechts, „Prüfen: Wo liegt der Punkt?“: z und der Punkt 3 − 4i liegen vom Ursprung aus genau gegenüber, für beide ist b/a = −4/3, und der Taschenrechner zeigt für beide etwa −53,13°; ein grauer Pfeil dreht um diesen Winkel im Uhrzeigersinn zu 3 − 4i, ein orangefarbener um φ gegen den Uhrzeigersinn zu z. In der rechten Halbebene steht „a > 0: Rechner stimmt“, in der linken „a < 0: 180° addieren“, also gilt für z: φ ≈ −53,13° + 180° = 126,87°.",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Das Bild zeigt an der Zahl z = −3 + 4i den Wechsel in beide Richtungen. Links entstehen aus a = −3 und b = 4 der Betrag r = 5 und das Argument φ ≈ 126,87° ≈ 2,21, in der Mitte entstehen aus r und φ wieder a = r · cos φ ≈ −3 und b = r · sin φ ≈ 4. Rechts liegen z und 3 − 4i einander gegenüber: Beide haben den Quotienten −4/3, deshalb entscheidet erst die Lage des Punktes über den Winkel.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/4f64f771-20ba-581a-86ba-bcdb1759e4d2/4f64f771-20ba-581a-86ba-bcdb1759e4d2.m9-20261227.prompt.md",
+      "promptSha256": "sha256:4375917ac018e6d342e6a9863d66ba49ccf426f1afc7670f14a91e9bbbfa7cbe",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-27T00:00:27Z",
+        "checks": [
+          "Alle Lagen sind aus Zahlen berechnet. Das Zeichenprogramm prüft 13 Bedingungen an den gezeigten Werten und bricht bei einem Widerspruch ab.",
+          "Das fertige Bild wurde in 3 Durchgängen angesehen und verbessert.",
+          "PNG mit dreifacher Überabtastung, ohne Alphakanal. Das Zeichenbrett prüft alle Textkästen auf Abstand zueinander und zum Rand: keine Meldung. Kleinste Schrift 25 px."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-26T23:53:48Z",
+        "accepted": true,
+        "measured": "Axis scales are equal in both directions (64 px per unit in the left and middle panels, 42 px per unit on the right), and z sits at (−3|4) in all three panels, with 3 − 4i at (3|−4). In the middle panel, P is 1 unit from the origin at about (−0.6|0.8), the three blue dots are at distances 2, 3 and 4, z is at 5, and the grey semicircle has radius 1. The orange arcs end on the ray to z (about 126.87°), the α arc spans from the negative real axis to that ray, and the grey arrow turns clockwise to the ray to 3 − 4i (about −53.13°). I recomputed r = 5, α ≈ 53.13°, φ ≈ 126.87° ≈ 2.214 rad, cos φ = −0.6, sin φ = 0.8, b/a = −4/3 and −53.13° + 180° = 126.87°, all correct. I found no overlapping labels and no spelling, umlaut or decimal comma errors, and the statements in both alternative texts match the picture.",
+        "polish": "Both alternative texts could also quote the bottom banner („r ist der Abstand, φ die Richtung: Sieh nach, wo z liegt!“), which carries the takeaway. The middle panel could end with z = 5(cos φ + i sin φ) = 5e^(iφ), so that both ways of writing the polar form of z appear explicitly. The unit circle is drawn only as its upper half, which could be drawn or named more clearly."
+      }
+    },
+    {
+      "goalId": "5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d",
+      "title": "Komplexe Zahlen algebraisch dividieren",
+      "oldImageUrl": "/assets/goal-visualizations/mathematik/5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d/5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d.png",
+      "oldAssetSha256": "sha256:94d1cc06ba4ac0492aa54dca1604a1b0254113ed665498fad7de317d8b204f7b",
+      "previousAltText": "Beim Bruch (3 + 2i)/(1 − i) werden Zähler und Nenner mit 1 + i multipliziert, der konjugierten Zahl des Nenners. Rechts stehen die beiden Produkte: Der neue Zähler ist 1 + 5i, der neue Nenner ist 2. Im Ergebnisfeld steht der Quotient 1/2 + (5/2)i.",
+      "imageUrl": "/assets/goal-visualizations/mathematik/5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d/5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d.m9-20261227.png",
+      "assetSha256": "sha256:ca1875813cee961cb4ea07c57274cde543eb08cf8eec3216f120e77fa719e5f7",
+      "altText": "Oben steht der Bruch 5+10i durch 2+i. Er wird mit der grün hinterlegten Konjugierten 2−i erweitert, daneben steht „Regel: i² = −1“. Reelle Zahlen sind blau, Vielfache von i orange. Links, „Nenner wird reell“: Eine Multiplikationstafel für (2+i)·(2−i) enthält die Produkte 4, −2i, +2i und −i² = +1; −2i und +2i ergeben null („fällt weg“), der neue Nenner ist 4+1 = 5. In der Mitte, „Zähler: gleicher Faktor“: Die Tafel für (5+10i)·(2−i) enthält 10, −5i, +20i und −10i² = +10; der neue Zähler ist 20+15i. Rechts, „Einzeln teilen“: 20 durch 5 plus 15i durch 5 ergibt 4+3i in der Form a+bi; die Probe darunter lautet (4+3i)·(2+i) = 8+4i+6i+3i² = 8+10i−3 = 5+10i, „Zähler stimmt“. Im Band unten steht: „Mit der Konjugierten erweitern macht den Nenner reell.“",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Das Bild zeigt die Division (5+10i):(2+i), erweitert mit der Konjugierten 2−i. Zwei Multiplikationstafeln zeigen, dass der Nenner zu 5 wird, weil sich −2i und +2i aufheben, und dass der Zähler zu 20+15i wird. Danach werden 20 und 15i einzeln durch 5 geteilt, das Ergebnis ist 4+3i, und die Probe (4+3i)·(2+i) ergibt wieder 5+10i.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d/5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d.m9-20261227.prompt.md",
+      "promptSha256": "sha256:b2ab49f6b0798b86a954555842d2febda41541c7db0485b0945ee844be3eaa74",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-27T00:00:27Z",
+        "checks": [
+          "Alle Lagen sind aus Zahlen berechnet. Das Zeichenprogramm prüft 10 Bedingungen an den gezeigten Werten und bricht bei einem Widerspruch ab.",
+          "Das fertige Bild wurde in 3 Durchgängen angesehen und verbessert.",
+          "PNG mit dreifacher Überabtastung, ohne Alphakanal. Das Zeichenbrett prüft alle Textkästen auf Abstand zueinander und zum Rand: keine Meldung. Kleinste Schrift 25 px."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-27T00:00:06Z",
+        "accepted": true,
+        "measured": "I counted 3 panels and two 2×2 product tables, and recomputed all 8 cells: 4, −2i, +2i, +1 and 10, −5i, +20i, +10. The sums 4+1=5, −2i+2i=0, 10+10=20 and −5i+20i=15i are correct. (20+15i)/5 = 4+3i, and the check (4+3i)(2+i) = 8+4i+6i+3i² = 5+10i matches the original numerator. Cell tints and text colours match the legend (real blue, multiples of i orange, conjugate green), and I saw no overlaps, clipped text or spelling errors. Both alternative texts agree with the picture sentence by sentence.",
+        "polish": "In panel 3, „Zähler stimmt“ could read „ursprünglicher Zähler stimmt“, so that it is not confused with the „Neuer Zähler“ 20+15i from panel 2."
+      }
+    },
+    {
+      "goalId": "5ccf0d90-2967-576e-8f72-f002792d8515",
+      "title": "Integrationstechniken gezielt kombinieren",
+      "oldImageUrl": "/assets/goal-visualizations/mathematik/5ccf0d90-2967-576e-8f72-f002792d8515/5ccf0d90-2967-576e-8f72-f002792d8515.jpg",
+      "oldAssetSha256": "sha256:3d974b3711e04f8e6e27b454e2ac127ac0ab824cfdb9b95bd5e57d12db5ef85c",
+      "previousAltText": "Drei Kästen zeigen die Berechnung von ∫ von 0 bis 1 über 2x · (1 + x²) · e hoch (x²) dx. Die Substitution u = x² mit du = 2x dx führt auf ∫ von 0 bis 1 über (1 + u) · eᵘ du, weil die Grenzen 0 und 1 wieder auf 0 und 1 abgebildet werden. Die Produktregel bestätigt (u · eᵘ)′ = (1 + u) · eᵘ. Das Einsetzen der Grenzen ergibt e.",
+      "imageUrl": "/assets/goal-visualizations/mathematik/5ccf0d90-2967-576e-8f72-f002792d8515/5ccf0d90-2967-576e-8f72-f002792d8515.m9-20261227.png",
+      "assetSha256": "sha256:c5f0c7633dacdc2a5cd27dcbfda5d88f1360cf7559517d5775a7b0bfed4f38b8",
+      "altText": "Drei Felder stehen von links nach rechts und sind durch Pfeile verbunden. Im Feld „1 Substitution“ steht als Grund: Die innere Funktion ist x², ihre Ableitung ist 2x, und ein Faktor x ist da. Pfeile zeigen, was mit u = x² aus jedem Faktor wird: x² wird zu u, e hoch x² wird zu e hoch u, x dx wird zu ½ du; die Grenzen 0 und 2 werden zu 0 und 4, es entsteht ½ mal das Integral von u·e hoch u. Im Feld „2 Formansatz“ ist ein Polynom mal e hoch u übrig, dessen Form beim Ableiten bleibt. Der Ansatz G(u) = (a·u + b)·e hoch u hat die Ableitung (a·u + a + b)·e hoch u; der Vergleich mit (1·u + 0)·e hoch u ergibt a = 1 und a + b = 0, also b = −1 und G(u) = (u − 1)·e hoch u. Im Feld „3 Ergebnis“ ergibt das Einsetzen der Grenzen 0 und 4 den Wert ½·(3e⁴ + 1) ≈ 82,40, und mit u = x² folgt die Stammfunktion F(x) = ½·(x² − 1)·e hoch x². Darunter ist unter dem steil steigenden Graphen von f(x) = x³·e hoch x² die Fläche zwischen x = 0 und x = 2 gefärbt und mit „Fläche ≈ 82,40“ beschriftet.",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Das Bild zeigt am Integral von x³·e^(x²) zwischen 0 und 2, wie zwei Verfahren aufeinander folgen und warum jedes passt. Die Substitution u = x² führt Faktor für Faktor auf ½ mal das Integral von u·e^u zwischen 0 und 4, und der Formansatz (a·u + b)·e^u liefert durch Vergleich a = 1 und b = −1. Daraus folgen die Fläche ½·(3e⁴ + 1) ≈ 82,40 und die Stammfunktion F(x) = ½·(x² − 1)·e^(x²).",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/5ccf0d90-2967-576e-8f72-f002792d8515/5ccf0d90-2967-576e-8f72-f002792d8515.m9-20261227.prompt.md",
+      "promptSha256": "sha256:5f962706237eaa719f0c5b3c7c0b5575ebbee912293abd5dbdc285fbc609a1e9",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-27T00:00:27Z",
+        "checks": [
+          "Alle Lagen sind aus Zahlen berechnet. Das Zeichenprogramm prüft 10 Bedingungen an den gezeigten Werten und bricht bei einem Widerspruch ab.",
+          "Das fertige Bild wurde in 4 Durchgängen angesehen und verbessert.",
+          "PNG mit dreifacher Überabtastung, ohne Alphakanal. Das Zeichenbrett prüft alle Textkästen auf Abstand zueinander und zum Rand: keine Meldung. Kleinste Schrift 25 px."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-26T23:53:48Z",
+        "accepted": true,
+        "measured": "Recomputed (1/2)(3e^4+1) = 82.397 ≈ 82,40, G'(u) = (au+a+b)e^u giving a = 1 and b = −1, F(2) − F(0) with the same value, and the new limits 0 and 4. On the graph, ticks are about 130 px per x unit and 70.5 px per 200 y units; the curve top at x = 2 reads about 431 against f(2) = 8e^4 ≈ 436.8, and the height near x = 1.75 matches f ≈ 115. The area arrow ends near x = 1.9, below the curve and above the axis, so it points into the shaded region. All three downward arrows, both comparison arrows and both panel arrows link the matching items, and I saw no covered text, spelling error or wrong decimal comma. Every sentence of both alternative texts agrees with the picture.",
+        "polish": "Panel 1 could first show ∫₀² x³·e^(x²) dx and the split x³ = x²·x, because the picture starts with the integrand already split. Panel 2 could say explicitly that G′(u) should equal u·e^u before the comparison. A short note that partial integration also works here would link to the lesson, which solves this step that way. Both alternative texts could also quote the bottom banner „Frag nach jedem Schritt neu: Was steht da? Was hilft?“."
+      }
+    },
+    {
+      "goalId": "7bd8f022-5002-5610-994c-a9cec1890558",
+      "title": "Drehungen um Koordinatenachsen mit Matrizen darstellen (LK)",
+      "oldImageUrl": "/assets/goal-visualizations/mathematik/7bd8f022-5002-5610-994c-a9cec1890558/7bd8f022-5002-5610-994c-a9cec1890558.phase2-20261203.png",
+      "oldAssetSha256": "sha256:7c85c1f75ab371b2f5a924d3614aae7c7027e06eaa51d8b77f5701a3271c39c8",
+      "previousAltText": "Blick von der positiven z-Achse auf den Ursprung. Zwei gegen den Uhrzeigersinn gerichtete Viertelkreispfeile zeigen, wie die Drehung Vektor e_x auf Vektor e_y und Vektor e_y auf −Vektor e_x abbildet. Der Punkt im Kreis kennzeichnet den zum Betrachter gerichteten Vektor e_z, der fest bleibt. Die abgebildete Matrix führt (2 | 1 | 3) nach (−1 | 2 | 3).",
+      "imageUrl": "/assets/goal-visualizations/mathematik/7bd8f022-5002-5610-994c-a9cec1890558/7bd8f022-5002-5610-994c-a9cec1890558.m9-20261227.png",
+      "assetSha256": "sha256:7f4797913adc24c16b009a446fb4b76acbe67abe75c266fbcaaefbd5f41596a7",
+      "altText": "Zwei Felder zeigen Drehungen um die z-Achse von oben gesehen: x zeigt nach rechts, y nach oben, z zum Betrachter. Links, „Vierteldrehung um den Mast“: Der Haken H(30|10|25) ist über die dünnen Pfeile 30·e₁ nach rechts und 10·e₂ nach oben erreichbar, der Strichabstand auf den Achsen ist 10 m. Nach der Drehung um 90° gegen den Uhrzeigersinn führen die dicken Pfeile 30·e₂ nach oben und −10·e₁ nach links zu H′(−10|30|25); dabei steht „gleicher Abstand zum Mast“, „Höhe bleibt: 25 m“ und direkt an der Drehachse „Fixpunkte: ganze z-Achse“. Darunter steht die Matrix mit den Zeilen 0, −1, 0 und 1, 0, 0 und 0, 0, 1 mal (30, 10, 25) gleich (−10, 30, 25). Rechts, „Beliebiger Winkel φ“: Am Halbkreis mit dem Radius 1 drehen sich e₁ und e₂ beide um φ, das Bild von e₁ endet bei (cos φ|sin φ), das Bild von e₂ bei (−sin φ|cos φ). Gezeichnet sind cos φ = 0,8 und sin φ = 0,6, also φ ≈ 36,9°; darunter steht die Matrix mit den Zeilen cos φ, −sin φ, 0 und sin φ, cos φ, 0 und 0, 0, 1. Im Band unten steht: „Die Spalten der Matrix sind die Bilder der Basisvektoren.“",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Links dreht sich der Kranhaken H(30|10|25) von oben gesehen um 90° nach H′(−10|30|25): Aus 30·e₁ + 10·e₂ wird 30·e₂ − 10·e₁, die Höhe 25 m bleibt, und die Fixpunkte bilden die ganze z-Achse. Rechts drehen sich e₁ und e₂ am Kreis mit dem Radius 1 um denselben Winkel φ, gezeichnet mit cos φ = 0,8 und sin φ = 0,6, also φ ≈ 36,9°. Unter beiden Zeichnungen steht die passende Matrix, deren farbige Spalten die Bilder der Basisvektoren sind.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/7bd8f022-5002-5610-994c-a9cec1890558/7bd8f022-5002-5610-994c-a9cec1890558.m9-20261227.prompt.md",
+      "promptSha256": "sha256:004625a3082640b47cd89a0856271396805f74f7862ba3fa1a9cd7062391ba8f",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-27T00:00:27Z",
+        "checks": [
+          "Alle Lagen sind aus Zahlen berechnet. Das Zeichenprogramm prüft 11 Bedingungen an den gezeigten Werten und bricht bei einem Widerspruch ab.",
+          "Das fertige Bild wurde in 4 Durchgängen angesehen und verbessert.",
+          "PNG mit dreifacher Überabtastung, ohne Alphakanal. Das Zeichenbrett prüft alle Textkästen auf Abstand zueinander und zum Rand: keine Meldung. Kleinste Schrift 25 px."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-27T00:00:20Z",
+        "accepted": true,
+        "measured": "On the left, 80 px equals 10 m on both axes, so the marked points read H = (30|10) and H' = (-10|30), the dashed arc has radius about 253 px (the square root of 1000, about 31.6 m), and the angle arc runs counterclockwise from about 18° to 108°, which is 90°. On the right, the radius is 240 px, the image of e1 ends at (192|144) px = (0.8|0.6), the image of e2 at (-144|192) px = (-0.6|0.8), and both angle arcs measure about 36.9°, matching arccos 0.8. The four length labels cos φ and sin φ match the lengths of 192 px and 144 px, and both matrices and the product (-10, 30, 25) recompute correctly. I read all German words, umlauts and decimal commas and found no errors and no hidden labels. Every sentence of both alternative texts matches the picture.",
+        "polish": "The header row 'Bild von' continues visually to H and H', so it could be read as 'Bild von H'; a little more spacing or a separate header style would help. The labels cos φ and sin φ are drawn as lengths, which is valid for the acute angle shown; 'Gezeichnet (spitzer Winkel):' would make that explicit under the heading 'Beliebiger Winkel φ'. The 90° arc crosses the thick orange arrow; this is harmless but could be tidied."
+      }
+    },
+    {
+      "goalId": "c72a8032-71f6-56ed-a896-06ae435ff2ec",
+      "title": "Verkettete Exponential- und Logarithmusfunktionen analysieren (LK)",
+      "oldImageUrl": "/assets/goal-visualizations/mathematik/c72a8032-71f6-56ed-a896-06ae435ff2ec/c72a8032-71f6-56ed-a896-06ae435ff2ec.png",
+      "oldAssetSha256": "sha256:776f054c3eda82146f814671e7ecfea805a4e912c5753c525c648a7e341e7e0e",
+      "previousAltText": "Fünf Felder untersuchen f(x) = ln(x² + 1). Das Argument ist für alle reellen x positiv, und der Graph ist symmetrisch zur senkrechten Achse. Die Kettenregel liefert f′(x) = 2x/(x² + 1). Der gezeigte Graph fällt bis zum Tiefpunkt im Ursprung und steigt danach wieder an.",
+      "imageUrl": "/assets/goal-visualizations/mathematik/c72a8032-71f6-56ed-a896-06ae435ff2ec/c72a8032-71f6-56ed-a896-06ae435ff2ec.m9-20261227.png",
+      "assetSha256": "sha256:7c59265dff269cdc64d890713aefde7f721f5b192d6a2a0b5651e9af1ade177f",
+      "altText": "Zwei Felder nebeneinander, in jedem steht oben der Graph der inneren Funktion u und darunter über derselben t-Achse der Graph der Verkettung. Links ist innen u(t) = 2t − 0,5t², eine nach unten geöffnete Parabel mit Hochpunkt (2 | 2); außen steht 10 · e^u, das immer steigt. Ein Pfeil führt vom inneren Hochpunkt senkrecht nach unten zum Hochpunkt von f(t) = 10 · e^(2t − 0,5t²) mit 10 · e² ≈ 74 Personen nach 2 Stunden. Ein Streifen zwischen den Graphen sagt „beide steigen“ von t = 0 bis t = 2 und „beide fallen“ danach; für große t geht f(t) gegen 0, bleibt aber positiv. Rechts ist innen u(t) = 4t − t², eine Parabel mit Nullstellen 0 und 4 und Hochpunkt (2 | 4); unter dem Bogen steht „nur hier u > 0“. Darunter steigt g(t) = ln(4t − t²) zwischen 0 und 2 bis zum größten Wert ln 4 ≈ 1,39 bei t = 2 und fällt zwischen 2 und 4; an beiden Rändern geht u gegen 0 und g fällt unter jede Zahl. Links von 0 und rechts von 4 sind die Bereiche grau mit „u < 0“, rechts steht dort auch „hier kein Graph“.",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Zwei Felder zeigen jeweils oben die innere Funktion u und genau darunter die Verkettung über derselben t-Achse. Links steigen u(t) = 2t − 0,5t² und f(t) = 10 · e^u beide bis t = 2 und fallen danach; über dem Hochpunkt (2 | 2) von u ergibt sich der Höchstwert 10 · e² ≈ 74 Personen. Rechts gibt es g(t) = ln(4t − t²) nur für 0 < t < 4, weil nur dort u > 0 ist; der größte Wert ist ln 4 ≈ 1,39 bei t = 2, und an beiden Rändern fällt g unter jede Zahl.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/c72a8032-71f6-56ed-a896-06ae435ff2ec/c72a8032-71f6-56ed-a896-06ae435ff2ec.m9-20261227.prompt.md",
+      "promptSha256": "sha256:461f1c4c1ed86b3265035ce54ed347426ea7ca55b42c0634831692a80f84c0fb",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-27T00:00:27Z",
+        "checks": [
+          "Alle Lagen sind aus Zahlen berechnet. Das Zeichenprogramm prüft 17 Bedingungen an den gezeigten Werten und bricht bei einem Widerspruch ab.",
+          "Das fertige Bild wurde in 4 Durchgängen angesehen und verbessert.",
+          "PNG mit dreifacher Überabtastung, ohne Alphakanal. Das Zeichenbrett prüft alle Textkästen auf Abstand zueinander und zum Rand: keine Meldung. Kleinste Schrift 25 px."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-26T23:53:49Z",
+        "accepted": true,
+        "measured": "Scales: t is 115 px per unit in all four graphs; the left u-axis is 38 px per unit, the f-axis 2.5 px per person, the right u-axis 35 px per unit and the g-axis about 48 px per unit. Left: the vertex (2 | 2), the zero at t = 4, the end value u(5) = -2.5, f(0) = 10 and the maximum 10·e² = 73.9 (about 74) all sit at the correct positions. Right: the vertex (2 | 4), the zeros 0 and 4, the maximum ln 4 = 1.386 and the zeros of g at 2 ± √3 (0.27 and 3.73) match the curves. Both arrows end at the maxima of the composite functions, and the strips change from rising to falling exactly at t = 2. I found no overlapping labels and no spelling or decimal comma errors, and every sentence of both alternative texts agrees with the picture.",
+        "polish": "The bottom banner could add 'wo sie definiert ist' (on the right, u also rises for t < 0 and falls for t > 4 where g does not exist, although the grey areas already show this). Both alternative texts could also quote the banner 'Außen steigend: Die Verkettung steigt und fällt genau mit u.', since it is the main message. The u in the banner could be italic like elsewhere. The tick label 4 in the lower right graph sits noticeably to the right of its tick, beyond the dashed line."
+      }
+    },
+    {
+      "goalId": "ed5d869b-af4e-4b80-b34d-a2338e16ce34",
+      "title": "Orthogonale Projektionen als erste lineare Abbildungsintuition deuten",
+      "oldImageUrl": "/assets/goal-visualizations/mathematik/ed5d869b-af4e-4b80-b34d-a2338e16ce34/ed5d869b-af4e-4b80-b34d-a2338e16ce34.jpg",
+      "oldAssetSha256": "sha256:5b22a3496ce993ca96771331e287acfa647e13d7878b673dccdd9d33daeaa747",
+      "previousAltText": "Der blaue Vektor (3, 2) zerfällt in den roten Vektor (3, 0) auf der x-Achse und den grünen Rest (0, 2) senkrecht dazu. Unten zeigt die Matrix ((1, 0), (0, 0)), wie die Projektion die erste Komponente übernimmt und die zweite auf null setzt.",
+      "imageUrl": "/assets/goal-visualizations/mathematik/ed5d869b-af4e-4b80-b34d-a2338e16ce34/ed5d869b-af4e-4b80-b34d-a2338e16ce34.m9-20261227.png",
+      "assetSha256": "sha256:c5b033f2ea57d5f361cbb33c37212698d99663dbb7a2012f537231e68c2c26a5",
+      "altText": "Drei Felder nebeneinander zeigen je ein Koordinatensystem mit den Achsen „Ost in km“ und „Nord in km“ in gleichem Maßstab. Durch den Ursprung O läuft jeweils eine gerade Straße mit der Richtung (3; 1). Links, „Weg zerlegen“: Der blaue Weg v = (4; 8) ist die Summe aus dem orangefarbenen Anteil p = (6; 2) auf der Straße und dem grünen Rest r = (−2; 6), der im rechten Winkel zur Straße steht. Mitte, „Zwei Wege addieren“: An v schließt der Weg w = (4; −2) an, beschriftet mit „w mit Anteil q“, zusammen ergeben sie v + w = (8; 6). Gestrichelte Lote auf die Straße zeigen, dass die Anteile p = (6; 2) und q = (3; 1) aneinandergelegt genau der Anteil (9; 3) von v + w sind. Rechts, „Weg halbieren“: Der dick gezeichnete halbe Weg (2; 4) hat den Anteil (3; 1), also genau die Hälfte von p = (6; 2). Im Band unten steht: „Die Projektion überträgt Summen und Vielfache: Sie ist linear.“",
+      "provider": "Claude Code / drawn with Python",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "panel",
+      "change": "Drei Koordinatensysteme mit gleichem Maßstab auf beiden Achsen zeigen die Projektion auf die Straße durch O mit der Richtung (3; 1). Links wird der Weg v = (4; 8) in den Anteil p = (6; 2) und den senkrechten Rest r = (−2; 6) zerlegt. In der Mitte liegen die Anteile p = (6; 2) und q = (3; 1) der Wege v und w aneinander und ergeben den Anteil (9; 3) von v + w, rechts gehört zum halben Weg der halbe Anteil (3; 1).",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/ed5d869b-af4e-4b80-b34d-a2338e16ce34/ed5d869b-af4e-4b80-b34d-a2338e16ce34.m9-20261227.prompt.md",
+      "promptSha256": "sha256:5b4d40c6b34c1fc7e636407d996474593f375be4f437742a10e89885ce60ba09",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-27T00:00:27Z",
+        "checks": [
+          "Alle Lagen sind aus Zahlen berechnet. Das Zeichenprogramm prüft 9 Bedingungen an den gezeigten Werten und bricht bei einem Widerspruch ab.",
+          "Das fertige Bild wurde in 3 Durchgängen angesehen und verbessert.",
+          "PNG mit dreifacher Überabtastung, ohne Alphakanal. Das Zeichenbrett prüft alle Textkästen auf Abstand zueinander und zum Rand: keine Meldung. Kleinste Schrift 25 px."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-26T23:48:41Z",
+        "accepted": true,
+        "measured": "All three coordinate systems have 42 px per km on both axes, and the road runs through O with slope 145/436, about 1/3. Read from the pixel positions, the endpoints are v = (4; 8), p = (6; 2), r = (−2; 6), v+w = (8; 6), w = (4; −2), q from (6; 2) to (9; 3), 0,5v = (2; 4) and 0,5p = (3; 1). All five dashed or green perpendiculars meet the road at right angles at (6; 2), (9; 3) and (3; 1), with the markers placed correctly. I recomputed the projections 20/10 · (3; 1) = (6; 2), 10/10 · (3; 1) = (3; 1) and 30/10 · (3; 1) = (9; 3), the sum (6; 2) + (3; 1) = (9; 3) and the half 0,5 · (6; 2) = (3; 1). The title, panel headings, labels, formulas, bottom band and each sentence of both alternative texts agree with the picture, with correct umlauts and decimal commas.",
+        "polish": "In panel 3, the label „0,5 p“ sits just beyond the tip of the thick orange arrow, beside the part of the road that belongs only to p. Placing it below the thick arrow would make the assignment immediate. In panel 2, the label „v + w“ lies about midway between the arrows v and v + w and could move closer to the sum arrow. The components of w = (4; −2) could also be written in the picture, since they can otherwise only be read off the grid ticks."
+      }
+    }
+  ]
+}

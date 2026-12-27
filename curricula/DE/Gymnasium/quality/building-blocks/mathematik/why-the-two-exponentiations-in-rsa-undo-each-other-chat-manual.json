@@ -1,0 +1,953 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "98011ba6-dbac-5cb1-862c-1661c27db8ef",
+ "label": "why-the-two-exponentiations-in-rsa-undo-each-other",
+ "title": "Warum die Potenzen beim RSA-Verfahren einander aufheben",
+ "taskId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+ "contentSha256": "sha256:818796d84fadbd9f178f30586dfd0270902db2fbc05c6abadcf631a3f570ffc5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [
+   "Lernkarten - Komplexe Zahlen und Parameter"
+  ],
+  "status": "complete",
+  "turns": 643,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/manual/walk-manual-transcript-643.json",
+   "finalSha256": "sha256:e69b613321ecb4113f8660ed0f70fd8c36bf2339502fe7209e0d0891ec45001d",
+   "sha256": "sha256:4fdfe4052ccec35567cdc28bab3ae662b61081d656570403acbe0660d3b3b6d8",
+   "bytes": 2404340,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 103,
+   "firstGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 102
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+     "completed": true,
+     "turn": 108,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 105,
+   "conversation": 17,
+   "stoppedAtGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 106,
+   "newLearningSession": true,
+   "resumedAtGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a90cad02b0171c17295fd341473abf6c022f77dac9046793e87df463c9cdd406",
+    "rubricRevision": "sha256:affa2f7417674e01630a10cb3b39f3d877af6ab3d49472851a37b0cff2b7c608",
+    "fingerprint": "sha256:883676a61811fb14d790d940578e25af95b119bf3da7b1e38a3956e22b341a1a",
+    "passedAt": "2026-12-27T03:37:55.374459Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 110,
+   "taskCoverage": 1,
+   "handedInTurn": 111,
+   "evaluatedInTurn": 111,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 111,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 111,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a90cad02b0171c17295fd341473abf6c022f77dac9046793e87df463c9cdd406",
+    "rubricRevision": "sha256:affa2f7417674e01630a10cb3b39f3d877af6ab3d49472851a37b0cff2b7c608",
+    "fingerprint": "sha256:883676a61811fb14d790d940578e25af95b119bf3da7b1e38a3956e22b341a1a",
+    "passedAt": "2026-12-27T03:37:55.374459Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+   "toTitle": "Vektorprodukt definieren (LK)",
+   "to": {
+    "block": "finding-areas-and-normals-using-the-cross-product",
+    "unitId": "6a545f58-3bf2-5cca-bf8f-05f52a137fab"
+   },
+   "turn": 112,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 102,
+   "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 110,
+   "goalId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 112,
+   "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T03:35:36.354Z",
+   "endedAt": "2026-12-27T03:36:07.038Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T03:36:07.956Z",
+   "endedAt": "2026-12-27T03:38:15.770Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "97b03cce-6641-5ec9-a6d2-f31838e2dbb9": "RSA-Verfahren mathematisch erläutern und anwenden (LK)",
+  "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e": "Der geheime Briefkasten der Schülerzeitung",
+  "54541d08-61cc-5a6d-b6d9-d0270a7d1949": "Vektorprodukt definieren (LK)",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen",
+  "c1c80b80-733f-599d-a2fc-f4dc50eabde2": "Mittelwerte von Funktionen mit Integralen bestimmen und deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6636,
+  "learnerUsd": 0.1068,
+  "totalUsd": 0.7704
+ },
+ "startedAt": "2026-12-27T03:35:36.354Z",
+ "finishedAt": "2026-12-27T03:38:15.770Z",
+ "transcript": [
+  {
+   "index": 102,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: RSA-Verfahren mathematisch erläutern und anwenden (LK)**\n\nGerade hast du Zahlen wie 2701 und 3401 zerlegt. RSA beruht darauf, dass genau das bei sehr großen Zahlen praktisch nicht gelingt.\n\n**Ein Mini-Beispiel:** Ben will Ada die Zahl 7 geheim schicken.\n\n- Ada veröffentlicht **n = 55** und **e = 3**.\n- Ben rechnet 7³ = 343 ≡ 13 (mod 55) und schickt **13**.\n- Ada kennt die geheime Zahl **d = 27**. Sie berechnet 13²⁷ (mod 55) und erhält wieder **7**.\n\nJeder kann also verschlüsseln, aber nur Ada kann entschlüsseln. Deshalb heißt das Verfahren **asymmetrisch**.\n\n**Deine erste Idee:** Ada kennt die Zerlegung 55 = 5 · 11. Wie könnte sie damit d bestimmen, und warum liefert „erst hoch 3, dann hoch 27“ wieder die ursprüngliche Zahl? Du hast den kleinen Satz von Fermat schon bewiesen, er ist hier der Schlüssel.\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: RSA-Verfahren mathematisch erläutern und anwenden (LK)**\n\nDie Frage dahinter: Wie kann dir jemand etwas Geheimes schicken, ohne dass ihr vorher ein Passwort austauscht? Und warum heben sich die beiden Potenzen beim Entschlüsseln wieder auf?\n\n**Die Idee**\n\nAda hat zwei Schlüssel. Den öffentlichen $(n, e)$ darf jeder kennen und damit verschlüsseln. Den privaten $d$ kennt nur sie. Deshalb heißt das Verfahren *asymmetrisch*.\n\n**Ein Beispiel**\n\n1. **Schlüssel bauen:** Ada wählt die Primzahlen $p=5$ und $q=11$. Daraus folgen $n=55$ und $(p-1)(q-1)=40$.\n2. Sie wählt $e=3$, teilerfremd zu $40$.\n3. Sie bestimmt $d$ mit $e\\cdot d\\equiv 1 \\pmod{40}$. Das ist $d=27$, denn $3\\cdot 27=81=2\\cdot 40+1$.\n4. **Verschlüsseln:** Ben schickt die $7$ als $7^3=343\\equiv 13 \\pmod{55}$.\n5. **Entschlüsseln:** Ada rechnet $13^{27}\\equiv 7 \\pmod{55}$.\n\n**Warum kommt die 7 zurück?**\n\nZusammen wurde $7^{81}$ gerechnet. Modulo $5$ gilt nach Fermat $7^4\\equiv 1$, also\n\n$$7^{81}=(7^4)^{20}\\cdot 7\\equiv 7 \\pmod 5.$$\n\nModulo $11$ klappt dasselbe mit $7^{10}\\equiv 1$. Weil $5$ und $11$ teilerfremd sind, stimmt der Rest dann auch modulo $55$.\n\n**Jetzt du, mit neuen Zahlen**\n\nNimm $p=3$, $q=11$ und $e=3$. Die Nachricht ist $m=4$.\n\nBestimme $n$ und $d$, verschlüssele die $4$ und entschlüssele dein Ergebnis wieder. Schreib deinen Rechenweg dazu.\n\nWenn dir ein Schritt noch unklar ist, frag einfach, dann erkläre ich ihn zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**n und d:**\nn = 3 · 11 = 33 und (p−1)(q−1) = 2 · 10 = 20.\nGesucht ist d mit 3·d ≡ 1 (mod 20). Das ist **d = 7**, denn 3 · 7 = 21 = 20 + 1.\n\n**Verschlüsseln:**\nc = 4³ = 64 ≡ 64 − 33 = **31** (mod 33)\n\n**Entschlüsseln:**\n31⁷ mod 33. Weil 31 ≡ −2 (mod 33) ist, gilt\n31⁷ ≡ (−2)⁷ = −128 ≡ −128 + 4 · 33 = **4** (mod 33).\n\nEs kommt wieder die ursprüngliche Nachricht 4 heraus, das passt also.",
+   "coach": [
+    "**Alles richtig.** Du hast $d$ mit dem Modul $20$ statt $33$ bestimmt. Mit $31\\equiv -2$ hast du dir außerdem beim Entschlüsseln viel Rechnerei gespart.\n\nRechnen kannst du das also. Jetzt geht es vor allem darum, das Verfahren zu **erklären und zu begründen**, auch in kniffligen Fällen.\n\n### Geheime Punkte beim Vorlesewettbewerb\n\nBei einem Vorlesewettbewerb schickt jedes Jurymitglied seine Punktzahl verschlüsselt an die Leiterin. Eine Punktzahl ist eine ganze Zahl von $0$ bis $90$. Die Leiterin wählt für das RSA-Verfahren die Primzahlen $p=7$ und $q=13$ und den öffentlichen Exponenten $e=5$.\n\n**a)** Berechne $n$ und die kleinste positive Zahl $d$ mit $e\\cdot d\\equiv1\\pmod{(p-1)\\cdot(q-1)}$.\n\n**b)** Ein Jurymitglied vergibt $10$ Punkte. Berechne den Geheimtext und prüfe ihn durch Entschlüsseln. Welche der Zahlen $p$, $q$, $n$, $e$ und $d$ darf die Leiterin in den Gruppenchat schreiben? Begründe.\n\n**c)** Kim sagt: „Bei $35$ Punkten geht das Entschlüsseln schief. $35$ ist ein Vielfaches von $7$, und dann gilt der kleine Satz von Fermat modulo $7$ nicht.“ Berechne den Geheimtext zu $35$. Beurteile dann Kims Aussage mit einer Begründung.\n\n**d)** Kim möchte lieber $e=3$ benutzen, bei gleichem $n$. Berechne dafür die Geheimtexte zu $1$ und zu $9$. Erkläre, was daraus für das Entschlüsseln folgt und welche Bedingung an $e$ verletzt ist.\n\nDu kannst alles auf einmal oder Teil für Teil schicken. Bei b) und c) sind mir deine Begründungen am wichtigsten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel bleibt noch offen, ich habe es nicht als gemeistert gespeichert.\n\nWenn du weitermachst, starte auf [skillpilot.com](https://skillpilot.com/) am besten neu mit „Lernen starten“. Schön, dass du da warst, und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: RSA-Verfahren mathematisch erläutern und anwenden (LK)**\n\nDie Frage dahinter: Wie kann dir jeder etwas verschlüsselt schicken, das nur du lesen kannst, ohne dass ihr vorher ein Geheimnis austauscht?\n\n**Ein kleines Beispiel**\n\nBen will Ada die Zahl $7$ schicken.\n\n- Ada veröffentlicht $n=55$ und $e=3$. Das ist der **öffentliche Schlüssel**.\n- Ben rechnet $7^3 = 343 \\equiv 13 \\pmod{55}$ und schickt die $13$.\n- Ada kennt zusätzlich die geheime Zahl $d=27$, ihren **privaten Schlüssel**.\n- Sie rechnet $13^{27} \\pmod{55}$ und erhält wieder $7$.\n\nWeil zum Verschlüsseln und zum Entschlüsseln verschiedene Schlüssel dienen, heißt das Verfahren **asymmetrisch**.\n\n**Woher kommt $d$?**\n\nAda startet mit den Primzahlen $p=5$ und $q=11$, also $n=p\\cdot q=55$. Dann sucht sie $d$ mit\n\n$$e\\cdot d \\equiv 1 \\pmod{(p-1)(q-1)}.$$\n\nHier ist der Modul $4\\cdot 10=40$, und tatsächlich gilt $3\\cdot 27=81=2\\cdot 40+1$.\n\n**Deine erste Idee**\n\nInsgesamt wird aus der $7$ also $(7^3)^{27}=7^{81}$. Warum ist $7^{81}\\equiv 7 \\pmod 5$?\n\nTipp: Den kleinen Satz von Fermat hast du schon nachgewiesen. Ein halbfertiger Gedanke reicht völlig. Wenn du lieber erst eine Erklärung oder das schnelle Potenzieren sehen willst, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nach Fermat ist $7^4 \\equiv 1 \\pmod 5$, weil 5 die 7 nicht teilt, und wegen $81 = 20\\cdot 4 + 1$ folgt $7^{81} = (7^4)^{20}\\cdot 7 \\equiv 1^{20}\\cdot 7 \\equiv 7 \\pmod 5$.",
+   "coach": [
+    "Richtig, und sauber begründet: Du hast die Voraussetzung von Fermat geprüft ($5 \\nmid 7$) und den Exponenten passend zerlegt.\n\nModulo $11$ geht es genauso mit $81 = 8\\cdot 10+1$. Da $5$ und $11$ teilerfremd sind, gilt der Rest dann auch modulo $55$. Offen ist noch, was passiert, wenn Fermat **nicht** anwendbar ist. Das und das Rechnen mit dem Verfahren probierst du jetzt selbst aus, mit neuen Zahlen.\n\n**Geheime Punkte beim Vorlesewettbewerb**\n\nBei einem Vorlesewettbewerb schickt jedes Jurymitglied seine Punktzahl verschlüsselt an die Leiterin. Eine Punktzahl ist eine ganze Zahl von $0$ bis $90$. Die Leiterin wählt für das RSA-Verfahren die Primzahlen $p=7$ und $q=13$ und den öffentlichen Exponenten $e=5$.\n\n**a)** Berechne $n$ und die kleinste positive Zahl $d$ mit $e\\cdot d\\equiv1\\pmod{(p-1)\\cdot(q-1)}$.\n\n**b)** Ein Jurymitglied vergibt $10$ Punkte. Berechne den Geheimtext und prüfe ihn durch Entschlüsseln. Welche der Zahlen $p$, $q$, $n$, $e$ und $d$ darf die Leiterin in den Gruppenchat schreiben? Begründe.\n\n**c)** Kim sagt: „Bei $35$ Punkten geht das Entschlüsseln schief. $35$ ist ein Vielfaches von $7$, und dann gilt der kleine Satz von Fermat modulo $7$ nicht.“ Berechne den Geheimtext zu $35$. Beurteile dann Kims Aussage mit einer Begründung.\n\n**d)** Kim möchte lieber $e=3$ benutzen, bei gleichem $n$. Berechne dafür die Geheimtexte zu $1$ und zu $9$. Erkläre, was daraus für das Entschlüsseln folgt und welche Bedingung an $e$ verletzt ist.\n\nSchick deine Lösung gern auch Teil für Teil. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** $n = 7\\cdot 13 = 91$ und $(p-1)(q-1) = 6\\cdot 12 = 72$.\nGesucht ist $5d \\equiv 1 \\pmod{72}$. Wegen $5\\cdot 29 = 145 = 2\\cdot 72+1$ ist **$d=29$**.\n\n**b)** Verschlüsseln: $10^2 = 100 \\equiv 9$, $10^4 \\equiv 81$, $10^5 \\equiv 810 \\equiv 82 \\pmod{91}$. Der **Geheimtext ist 82**.\n\nEntschlüsseln: $82 \\equiv -9$, also $82^{29} \\equiv -9^{29}$.\n$9^2 = 81 \\equiv -10$, $9^4 \\equiv 100 \\equiv 9$, $9^8 \\equiv -10$, $9^{16} \\equiv 9$.\nMit $29 = 16+8+4+1$ folgt $-9^{29} \\equiv -(9\\cdot(-10)\\cdot 9\\cdot 9) = 7290 \\equiv 10 \\pmod{91}$ ✓\n\nIn den Chat dürfen **$n$ und $e$**, denn das ist der öffentliche Schlüssel, den man zum Verschlüsseln braucht. $d$ muss geheim bleiben, weil man damit entschlüsselt. $p$ und $q$ müssen auch geheim bleiben, weil man aus ihnen $(p-1)(q-1)=72$ und damit $d$ berechnen kann. Bei so kleinen Zahlen könnte man $91$ allerdings leicht selbst zerlegen, sicher ist das also nur mit sehr großen Primzahlen.\n\n**c)** $35^2 = 1225 \\equiv 42$, $35^4 \\equiv 42^2 = 1764 \\equiv 35$, $35^5 \\equiv 35\\cdot 35 \\equiv 42 \\pmod{91}$. Der **Geheimtext ist 42**.\n\nKim hat recht damit, dass Fermat modulo 7 hier nicht anwendbar ist. Das Entschlüsseln geht trotzdem nicht schief:\n- Modulo 7: $35 \\equiv 0$, also $35^{145} \\equiv 0 \\equiv 35$. Dafür braucht man Fermat gar nicht.\n- Modulo 13: $13 \\nmid 35$, also gilt $35^{12}\\equiv 1$. Mit $145 = 12\\cdot 12+1$ folgt $35^{145} \\equiv 35$.\n\nDa 7 und 13 teilerfremd sind, gilt $35^{145} \\equiv 35 \\pmod{91}$. Also liefert $42^{29}$ wieder 35.\n\n**d)** $1^3 = 1$ und $9^3 = 729 = 8\\cdot 91 + 1 \\equiv 1 \\pmod{91}$. Beide Geheimtexte sind **1**.\n\nDie Leiterin kann beim Geheimtext 1 nicht wissen, ob 1 oder 9 Punkte gemeint waren. Die Verschlüsselung ist nicht eindeutig umkehrbar, es kann also kein passendes $d$ geben. Verletzt ist die Bedingung $\\operatorname{ggT}(e,(p-1)(q-1))=1$, denn $\\operatorname{ggT}(3,72)=3$. Deshalb hat $3d\\equiv 1 \\pmod{72}$ keine Lösung: $3d-1$ ist nie durch 3 teilbar, müsste es aber sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig von a) bis d). **Das RSA-Verfahren ist damit in meiner Bewertung gemeistert und gespeichert.**\n\n- **Rechnen:** $d=29$, die Geheimtexte und die Probe beim Entschlüsseln stimmen.\n- **Schlüssel:** Du hast öffentlich und geheim sauber getrennt und erkannt, dass $91$ viel zu klein ist, um sicher zu sein.\n- **Korrektheit:** In c) hast du genau den entscheidenden Punkt getroffen: Modulo $7$ sind beide Seiten $0$, da braucht man Fermat gar nicht.\n- **Bedingung an $e$:** Dein Gegenbeispiel mit $1$ und $9$ und die Begründung über $\\operatorname{ggT}(3,72)=3$ sind schlüssig.\n\nAls Nächstes sind **4 Lernkarten dieser Einheit fällig**. Danach wäre die Prüfungsaufgabe **„Der geheime Briefkasten der Schülerzeitung“** dran.\n\nIst es für dich okay, mit den Lernkarten weiterzumachen, oder möchtest du noch bei Fragen zu RSA bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **4 fälligen Lernkarten** sind gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Danach kommt die Prüfungsaufgabe „Der geheime Briefkasten der Schülerzeitung“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 83,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Der geheime Briefkasten der Schülerzeitung**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest sie allein und gibst einmal vollständig ab. Vorher prüfe ich nichts und gebe keine Hinweise.\n\n---\n\nEine Schülerzeitung hat einen digitalen Briefkasten für Hinweise. Er benutzt das RSA-Verfahren. Auf ihrer Internetseite stehen der Modul $n=143$ und der öffentliche Exponent $e=7$. Eine Nachricht ist eine ganze Zahl von $0$ bis $142$. Verschlüsselt wird sie, indem man sie mit $7$ potenziert und den Rest modulo $143$ bildet.\n\n**A.** Die Redaktion hat den Modul aus den Primzahlen $11$ und $13$ gebildet. Bestimme für sie einen privaten Exponenten $d$, der jede Nachricht entschlüsselt. Zeige deinen Rechenweg. Ein Redaktionsmitglied schlägt den kleineren Exponenten $43$ vor, weil das alte Gerät der Redaktion damit schneller fertig ist. Entscheide, ob auch $43$ jede Nachricht von $0$ bis $142$ entschlüsselt. Begründe das allgemein, auch für Vielfache von $11$ und $13$. Erkläre dann kurz, warum ein Absender und die Redaktion vorher nichts Geheimes austauschen müssen. Wie könnte ein Fremder hier aus $n=143$ und $e=7$ einen privaten Exponenten finden? Warum gelingt ihm das nicht mehr, wenn die Redaktion sehr große Primzahlen nimmt?\n\n**B.** In der Redaktion kommt der Geheimtext $135$ an. Ihr altes Gerät kann nur mit kleinen Zahlen rechnen. Bestimme deshalb den Rest der Nachricht für jeden der beiden Primfaktoren von $143$ einzeln. Verwende für jede der beiden Potenzrechnungen einen kleineren Exponenten als $43$ und begründe, warum der Rest gleich bleibt. Ermittle dann aus den beiden Resten die Nachricht. Begründe auch, warum keine andere Nachricht infrage kommt.\n\n**C.** Timo rechnet $7\\cdot41=287=2\\cdot143+1$. Er schlägt deshalb $41$ als privaten Exponenten vor. Zum Test verschlüsselt er die Nachricht $12$, potenziert den Geheimtext mit $41$ und bildet den Rest modulo $143$. Er erhält wieder $12$. Timo schließt: „Mein Exponent entschlüsselt jede Nachricht.“ Widerlege das mit einer Nachricht deiner Wahl. Gib dazu den Geheimtext und das Ergebnis mit Timos Exponenten an. Erkläre, welcher Gedanke in Timos Rechnung falsch ist. Erkläre auch, warum sein Test mit $12$ trotzdem gelingt.\n\n**D.** Die Redaktion möchte den Modul künftig aus drei verschiedenen Primzahlen $p$, $q$ und $r$ bilden, also $N=p\\cdot q\\cdot r$. Eine Nachricht $m$ ist dann eine ganze Zahl von $0$ bis $N-1$. Verschlüsselt wird mit einem positiven ganzzahligen Exponenten $e$, entschlüsselt mit einem positiven ganzzahligen Exponenten $d$, beides modulo $N$. Stelle eine Bedingung an das Produkt $e\\cdot d$ auf, bei der jede Nachricht zurückkommt. Beweise, dass deine Bedingung dafür ausreicht. Behandle dabei auch Nachrichten, die durch eine der Primzahlen teilbar sind. Gib außerdem für die Primzahlen $3$, $5$ und $17$ und für $e=3$ ein passendes $d$ an.\n\n---\n\nDu kannst alles als Text abgeben. Für Potenzen darfst du ein digitales Werkzeug benutzen. Schreib dann auf, was du damit berechnet hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n**Privater Exponent:** $(p-1)(q-1)=10\\cdot12=120$. Gesucht ist $7d\\equiv1 \\pmod{120}$. Wegen $7\\cdot103=721=6\\cdot120+1$ ist **$d=103$**.\n\n**Geht auch 43? Ja.** Es ist $7\\cdot43=301=30\\cdot10+1=25\\cdot12+1$. Zu zeigen ist $m^{301}\\equiv m \\pmod{143}$ für jedes $m$.\n- Modulo 11: Falls $11\\nmid m$, gilt nach Fermat $m^{301}=(m^{10})^{30}\\cdot m\\equiv m$. Falls $11\\mid m$, sind beide Seiten $\\equiv0$.\n- Modulo 13: Falls $13\\nmid m$, gilt $m^{301}=(m^{12})^{25}\\cdot m\\equiv m$. Falls $13\\mid m$, sind beide Seiten $\\equiv0$.\n\nAlso teilen 11 und 13 die Zahl $m^{301}-m$. Da sie teilerfremd sind, teilt auch 143 diese Zahl. Somit ist $(m^7)^{43}\\equiv m \\pmod{143}$ für alle $m$ von 0 bis 142.\n\n**Kein Geheimnisaustausch:** Zum Verschlüsseln braucht der Absender nur $n$ und $e$, und die sind öffentlich. Den privaten Exponenten kennt nur die Redaktion, er wird nie verschickt.\n\n**Angriff:** Ein Fremder zerlegt $143=11\\cdot13$ durch Probieren, berechnet $120$ und löst $7d\\equiv1 \\pmod{120}$. Bei sehr großen Primzahlen ist mit den bekannten Verfahren das Zerlegen von $n$ praktisch nicht in vertretbarer Zeit möglich. Ohne $p$ und $q$ kennt er $(p-1)(q-1)$ nicht und kommt so nicht an $d$.\n\n**B.**\n\nDie Nachricht ist $m\\equiv135^{43} \\pmod{143}$. Es gilt $135\\equiv3 \\pmod{11}$ und $135\\equiv5 \\pmod{13}$.\n\n- Modulo 11: Wegen $3^{10}\\equiv1$ (Fermat, $11\\nmid3$) darf man vom Exponenten Vielfache von 10 weglassen: $3^{43}=(3^{10})^4\\cdot3^3\\equiv27\\equiv5$.\n- Modulo 13: Wegen $5^{12}\\equiv1$ ($13\\nmid5$) ist $5^{43}=(5^{12})^3\\cdot5^7\\equiv5^7$. Mit $5^2\\equiv-1$ und $5^4\\equiv1$ folgt $5^7\\equiv(-1)\\cdot5\\equiv8$.\n\nAlso $m\\equiv5 \\pmod{11}$ und $m\\equiv8 \\pmod{13}$. Die Zahlen $8+13k$ sind $8, 21, 34, 47, 60,\\dots$, und $60\\equiv5 \\pmod{11}$. Die **Nachricht ist 60**.\n\n**Keine andere Nachricht:** Zwei Zahlen mit denselben Resten modulo 11 und 13 unterscheiden sich um ein Vielfaches von 11 und von 13, also von 143. Von 0 bis 142 gibt es daher nur eine. Außerdem muss jede Nachricht mit $m^7\\equiv135$ nach A die Gleichung $m\\equiv(m^7)^{43}\\equiv135^{43}$ erfüllen.\n\n**C.**\n\n**Gegenbeispiel $m=2$:** Der Geheimtext ist $2^7=128$. Mit Timos Exponenten ergibt sich $128^{41}=2^{287}$.\n- Modulo 11: $287=28\\cdot10+7$, also $2^7=128\\equiv7$.\n- Modulo 13: $287=23\\cdot12+11$, also $2^{11}=2048\\equiv7$.\n\nDamit ist $128^{41}\\equiv\\mathbf{7}\\not\\equiv2 \\pmod{143}$.\n\n**Fehler:** Timo rechnet $7\\cdot41\\equiv1$ modulo $n=143$. Exponenten darf man aber nicht modulo $n$ reduzieren. Es kommt darauf an, dass $ed-1$ durch $p-1=10$ und $q-1=12$ teilbar ist. $286$ ist durch keine der beiden Zahlen teilbar.\n\n**Warum 12 klappt:** $12\\equiv1 \\pmod{11}$ und $12\\equiv-1 \\pmod{13}$. Es ist $1^{287}=1$, und weil 287 ungerade ist, gilt $(-1)^{287}=-1$. Beide Reste bleiben also erhalten. Das liegt an dieser besonderen Zahl und beweist nichts für andere Nachrichten.\n\n**D.**\n\n**Bedingung:** $e\\cdot d-1$ ist durch $p-1$, $q-1$ und $r-1$ teilbar, also $ed\\equiv1 \\pmod{\\operatorname{kgV}(p-1,q-1,r-1)}$.\n\n**Beweis:** Sei $m$ beliebig. Für $p$ gilt $ed=k(p-1)+1$ mit einer ganzen Zahl $k\\ge0$.\n- Falls $p\\nmid m$: $m^{ed}=(m^{p-1})^k\\cdot m\\equiv m \\pmod p$ nach Fermat.\n- Falls $p\\mid m$: $m^{ed}\\equiv0\\equiv m \\pmod p$, da $ed\\ge1$.\n\nGenauso folgt $m^{ed}\\equiv m$ modulo $q$ und modulo $r$. Also teilen $p$, $q$ und $r$ die Zahl $m^{ed}-m$. Als verschiedene Primzahlen sind sie paarweise teilerfremd, deshalb teilt auch $N$ diese Zahl. Mit dem Geheimtext $c\\equiv m^e$ ist also $c^d\\equiv m^{ed}\\equiv m \\pmod N$. Wegen $0\\le m\\le N-1$ ist der Rest genau $m$. ∎\n\n**Beispiel:** Für $3, 5, 17$ ist $\\operatorname{kgV}(2,4,16)=16$. Wegen $3\\cdot11=33=2\\cdot16+1$ passt **$d=11$**.\n\nDie Potenzen habe ich von Hand berechnet. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Bewertung ist die Prüfung damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | $d=103$ mit Probe. Du hast allgemein bewiesen, dass auch $43$ funktioniert, einschließlich der Vielfachen von $11$ und $13$. Schlüsselaustausch und Angriff sind richtig erklärt. |\n| **B** | 3 / 3 | Die Reste $5$ und $8$ mit den Exponenten $3$ und $7$, begründet mit Fermat. Die Nachricht $60$ und ihre Eindeutigkeit stimmen. |\n| **C** | 3 / 3 | Das Gegenbeispiel $2 \\to 128 \\to 7$ widerlegt Timo. Du hast den falschen Modul als Denkfehler benannt und den Sonderfall $12$ erklärt. |\n| **D** | 3 / 3 | Die Bedingung ist richtig, der Beweis lückenlos (auch für teilbare $m$), und $d=11$ passt. |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Die Musterlösung geht von $135^{103}$ aus, du von $135^{43}$. Beides führt auf dieselben kleinen Exponenten, und dein Weg ist durch A gedeckt.\n- **C:** Den Test mit $12$ erklärt sie über $12^2 = 144 \\equiv 1 \\pmod{143}$: Jede ungerade Potenz von $12$ ergibt wieder $12$. Dein Weg über beide Primfaktoren ist gleichwertig.\n- **D:** Du hast das $\\operatorname{kgV}$ verwendet. Die Musterlösung nennt auch die stärkere Bedingung mit dem Produkt $(p-1)(q-1)(r-1)$. Damit ergäbe sich $d=43$, das ebenfalls passt. Deine Wahl liefert den kleineren Exponenten.\n\nAls Nächstes wird **„Vektorprodukt definieren (LK)“** vorgeschlagen. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+      "expectedStateVersion": 88,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e336c14d-b1c7-5d20-a75d-82e77e0c2d1e",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 22.2
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Vektorprodukt definieren (LK)**\n\nStell dir eine Glasplatte in Form eines Parallelogramms vor. Von einer Ecke gehen diese Kanten aus (in dm):\n\n$$\\vec a=\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix},\\qquad \\vec b=\\begin{pmatrix}3\\\\3\\\\0\\end{pmatrix}$$\n\nWelcher Pfeil steht senkrecht auf der Platte, und wie groß ist sie? Beides liefert das **Vektorprodukt** (Kreuzprodukt), das so definiert ist:\n\n$$\\vec a\\times\\vec b=\\begin{pmatrix}a_yb_z-a_zb_y\\\\a_zb_x-a_xb_z\\\\a_xb_y-a_yb_x\\end{pmatrix}$$\n\nAnders als beim Skalarprodukt ist das Ergebnis wieder ein **Vektor**. Für unsere Platte ergibt sich:\n\n$$\\vec a\\times\\vec b=\\begin{pmatrix}-6\\\\6\\\\3\\end{pmatrix}$$\n\n**Geometrisch bedeutet das:**\n- **Richtung:** Der Vektor steht senkrecht auf $\\vec a$ und auf $\\vec b$. Seine Seite gibt die Rechte-Hand-Regel an: Daumen $\\vec a$, Zeigefinger $\\vec b$, Mittelfinger $\\vec a\\times\\vec b$.\n- **Länge:** Sie ist so groß wie der Flächeninhalt des Parallelogramms, $|\\vec a|\\cdot|\\vec b|\\cdot\\sin\\varphi$. Dabei ist $\\varphi$ der Winkel zwischen $\\vec a$ und $\\vec b$.\n\n**Deine erste Idee:** Wie würdest du nachprüfen, dass $(-6,\\,6,\\,3)$ wirklich senkrecht auf der Platte steht, und wie groß ist die Platte dann?\n\nDu kannst auch erst nachfragen, zum Beispiel warum die Länge gerade der Flächeninhalt ist. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1c80b80-733f-599d-a2fc-f4dc50eabde2"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54541d08-61cc-5a6d-b6d9-d0270a7d1949",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2
+   }
+  }
+ ]
+}

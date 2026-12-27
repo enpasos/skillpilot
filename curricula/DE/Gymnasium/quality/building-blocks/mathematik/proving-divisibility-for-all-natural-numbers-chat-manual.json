@@ -1,0 +1,1284 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "217f484b-eacd-561e-856e-784c5c2a9c21",
+ "label": "proving-divisibility-for-all-natural-numbers",
+ "title": "Teilbarkeit für alle natürlichen Zahlen beweisen",
+ "taskId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+ "contentSha256": "sha256:44340b0b7eee6b45bb575aa03ab34eea24779ce6e443cb7692c6620422ef5d19",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [
+   "Lernkarten - Komplexe Zahlen und Parameter"
+  ],
+  "status": "complete",
+  "turns": 643,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/manual/walk-manual-transcript-643.json",
+   "finalSha256": "sha256:e69b613321ecb4113f8660ed0f70fd8c36bf2339502fe7209e0d0891ec45001d",
+   "sha256": "sha256:4fdfe4052ccec35567cdc28bab3ae662b61081d656570403acbe0660d3b3b6d8",
+   "bytes": 2404340,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 23,
+   "firstGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 22
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+     "completed": true,
+     "turn": 25,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+     "completed": true,
+     "turn": 30,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+     "completed": true,
+     "turn": 34,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 5,
+   "stoppedAtGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d7149ae5f9c9ff0656bcd592036c9f019d343c4fe3cc73c3d91f4210e5a8c92b",
+    "rubricRevision": "sha256:f08ddea5533851d37572e1990f73d7b33c4e1a9c74c97f110f80cd0d1437a896",
+    "fingerprint": "sha256:e0faea6f56c03012296c3b1f23a4f25b5650ea9efaf5a02cd98cdf1ac58a3fb4",
+    "passedAt": "2026-12-27T03:18:27.910320Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 35,
+   "taskCoverage": 1,
+   "handedInTurn": 36,
+   "evaluatedInTurn": 36,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 36,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 36,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d7149ae5f9c9ff0656bcd592036c9f019d343c4fe3cc73c3d91f4210e5a8c92b",
+    "rubricRevision": "sha256:f08ddea5533851d37572e1990f73d7b33c4e1a9c74c97f110f80cd0d1437a896",
+    "fingerprint": "sha256:e0faea6f56c03012296c3b1f23a4f25b5650ea9efaf5a02cd98cdf1ac58a3fb4",
+    "passedAt": "2026-12-27T03:18:27.910320Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+   "toTitle": "Euklidischen Algorithmus anwenden (LK)",
+   "to": {
+    "block": "the-highest-common-factor-as-a-linear-combination",
+    "unitId": "e780fa6f-e8a2-55d6-b9c4-51e398f3ba6d"
+   },
+   "turn": 37,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 22,
+   "goalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 26,
+   "goalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 35,
+   "goalId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T03:15:14.715Z",
+   "endedAt": "2026-12-27T03:16:14.839Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T03:16:15.558Z",
+   "endedAt": "2026-12-27T03:18:50.409Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "01217f4a-5221-5df9-b379-7b241fccf809": "Beweisstrategien vergleichen und wählen (LK)",
+  "4ae439c0-ce3c-5c96-9755-9899bc70e948": "Argumentation formalisieren und präzisieren (LK)",
+  "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c": "Beweislücken identifizieren (LK)",
+  "afedf2b8-eea9-5ba5-87c2-b6acbb406010": "Die Mosaikwerkstatt",
+  "c1f08d89-d65a-5041-8ff3-37538f771b8c": "Euklidischen Algorithmus anwenden (LK)",
+  "54541d08-61cc-5a6d-b6d9-d0270a7d1949": "Vektorprodukt definieren (LK)",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen"
+ },
+ "cost": {
+  "coachUsd": 0.9109,
+  "learnerUsd": 0.1351,
+  "totalUsd": 1.046
+ },
+ "startedAt": "2026-12-27T03:15:14.715Z",
+ "finishedAt": "2026-12-27T03:18:50.409Z",
+ "transcript": [
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beweisstrategien vergleichen und wählen (LK)\n\nDie einzelnen Beweisverfahren kennst du schon. Jetzt geht es darum, **vor** dem Rechnen zu entscheiden, welches am besten passt.\n\n**Ein Beispiel:** n³ − n ist für jedes natürliche n ≥ 1 durch 6 teilbar.\n\n- **Direkt:** n³ − n = (n − 1)·n·(n + 1). Unter drei aufeinanderfolgenden Zahlen ist mindestens eine gerade und genau eine durch 3 teilbar. Man sieht sofort, *warum* die Aussage stimmt.\n- **Induktion:** (n+1)³ − (n+1) = (n³ − n) + 3n(n+1). Das funktioniert auch, denn beide Summanden sind durch 6 teilbar. Du brauchst aber Anfang, Voraussetzung und Schritt.\n\nHier ist also der direkte Weg die bessere Wahl. Als erste Orientierung hilft die Form der Behauptung:\n\n| Form der Behauptung | Versuche zuerst |\n|---|---|\n| Ein Term lässt sich geschickt umformen oder zerlegen. | direkter Beweis |\n| Mit „nicht B“ rechnet es sich leichter als mit A (bei „Wenn A, dann B“). | Kontraposition |\n| Etwas soll es nicht geben. | Widerspruch |\n| Jeder Fall entsteht aus dem vorigen. | Induktion |\n\nDas ist keine Garantie, oft führen mehrere Wege zum Ziel. Und ein n in der Behauptung heißt noch nicht, dass Induktion die beste Wahl ist.\n\n---\n\n## Jetzt du: Das Brett der Mathe-AG\n\nEine Mathe-AG hängt vier Behauptungen an ein Brett.\n\n- **(I)** Die Summe von drei aufeinanderfolgenden natürlichen Zahlen ist immer durch 3 teilbar.\n- **(II)** Für jede ganze Zahl n gilt: Wenn 3n + 1 gerade ist, dann ist n ungerade.\n- **(III)** Es gibt keine ganzen Zahlen x und y mit 6x + 9y = 100.\n- **(IV)** In einem Spiel hast du in Runde 1 genau a₁ = 5 Marken. Für die nächste Runde gilt immer aₙ₊₁ = 4·aₙ − 3. Dann hast du in jeder Runde n ≥ 1 genau 4ⁿ + 1 Marken.\n\n**a)** Wähle für jede Behauptung eine Beweisstrategie. Begründe deine Wahl mit der Form der Behauptung.\n\n**b)** Führe die Beweise zu (II) und (III).\n\n**c)** Beweise auf zwei Wegen, dass n² + 3n für alle natürlichen Zahlen n ≥ 1 gerade ist: einmal direkt und einmal mit Induktion. Welchen Weg findest du besser? Begründe.\n\n**d)** Mila will zeigen, dass x² − 6x + 10 > 0 für alle reellen Zahlen x gilt. Sie sagt: „Da steht ‚für alle‘, also nehme ich Induktion und beginne bei x = 1.“ Erkläre ihren Fehler. Wähle eine bessere Strategie und führe den Beweis.\n\nDu kannst alles auf einmal oder Schritt für Schritt schicken. Wenn dir vorher etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beweisstrategien vergleichen und wählen (LK)\n\nDirekter Beweis, Kontraposition, Widerspruch und Induktion haben für dich schon eine Rolle gespielt. Jetzt geht es darum, **welche Strategie zu welcher Behauptung passt und warum**.\n\nProbier es an diesem Beispiel aus:\n\n> **Für jede natürliche Zahl n ≥ 1 ist n³ − n durch 6 teilbar.**\n\n| n | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| n³ − n | 0 | 6 | 24 | 60 | 120 |\n\nDie Beispiele passen, beweisen die Aussage aber noch nicht.\n\n**Welche Strategie würdest du zuerst versuchen, und was an der Form der Behauptung oder des Terms spricht dafür?** Skizziere auch, wie dein erster Schritt aussähe. Eine halbe Idee reicht.\n\nWenn du lieber erst eine Erklärung zum Vergleich der vier Strategien möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zuerst den **direkten Beweis** versuchen, weil man den Term faktorisieren kann: n³ − n = n·(n² − 1) = (n − 1)·n·(n + 1). Das sind drei aufeinanderfolgende ganze Zahlen.\n\nUnter diesen ist mindestens eine gerade und genau eine durch 3 teilbar. Weil 2 und 3 teilerfremd sind, ist das Produkt dann durch 6 teilbar. Für n = 1 ist es 0, und 0 ist auch durch 6 teilbar. Kurze Probe mit n = 4: 3·4·5 = 60, das passt zur Tabelle.\n\nInduktion ginge wahrscheinlich auch, weil die Aussage für alle n ≥ 1 gilt. Der Schritt wäre (n+1)³ − (n+1) = (n³ − n) + 3n² + 3n = (n³ − n) + 3n(n+1). Dabei ist n(n+1) gerade, also 3n(n+1) durch 6 teilbar. Das ist aber etwas länger, und man sieht weniger direkt, *warum* die Aussage stimmt.",
+   "coach": [
+    "Das ist stark, und dein direkter Beweis ist vollständig. Du begründest, warum beide Teiler 2 und 3 vorkommen und warum daraus die 6 folgt. Auch dein Induktionsschritt stimmt. Für den ganzen Induktionsbeweis bräuchtest du noch den Anfang n = 1, den du mit 0 = 6·0 schon in der Hand hast. Dein Vergleich trifft den Punkt: Beide Wege funktionieren, aber der direkte zeigt besser, *warum* die Aussage gilt.\n\nJetzt fehlen noch Kontraposition und Widerspruch. Hier sind zwei neue Behauptungen:\n\n- **A:** Für jede ganze Zahl n gilt: Wenn n³ gerade ist, dann ist n gerade.\n- **B:** Es gibt keine ganzen Zahlen x und y mit 4x + 10y = 25.\n\n**Wähle für jede eine Strategie, begründe, warum sie hier besser passt als ein direkter Beweis oder Induktion, und führe den Beweis.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Kontraposition**\n\nEin direkter Beweis wäre hier unpraktisch: Aus „n³ = 2m“ komme ich schlecht auf n, weil ich eine dritte Wurzel ziehen müsste. Von n auf n³ zu rechnen ist dagegen leicht. Induktion passt auch nicht gut, weil die Aussage für alle ganzen Zahlen gilt, auch für negative, und die Voraussetzung nur manche n betrifft.\n\nIch zeige also: **Wenn n ungerade ist, dann ist n³ ungerade.**\n\nSei n = 2k + 1 mit k ∈ ℤ. Dann ist\nn³ = 8k³ + 12k² + 6k + 1 = 2·(4k³ + 6k² + 3k) + 1.\n\nDie Klammer ist eine ganze Zahl, also ist n³ ungerade. Damit gilt auch A: Wenn n³ gerade ist, ist n gerade.\nProbe mit n = 3: k = 1, 2·(4 + 6 + 3) + 1 = 27. Passt.\n\n**B: Widerspruch**\n\nBehauptet wird, dass es etwas *nicht* gibt. Direkt müsste ich unendlich viele Paare (x, y) ausschließen, und Induktion geht schlecht, weil es zwei ganzzahlige Variablen sind und keine natürliche Zahl n, über die man laufen könnte. Wenn ich aber annehme, dass es so ein Paar gibt, habe ich eine Gleichung, mit der ich arbeiten kann.\n\nAnnahme: Es gibt x, y ∈ ℤ mit 4x + 10y = 25.\nDann ist 25 = 2·(2x + 5y). Weil 2x + 5y eine ganze Zahl ist, wäre 25 gerade. 25 ist aber ungerade. Widerspruch, also gibt es solche x und y nicht.\n\nMan könnte das auch so sagen: Für alle ganzen x, y ist die linke Seite gerade, also nie 25. Das wäre eigentlich ein direkter Beweis, oder? Ist der Unterschied hier nur die Formulierung?",
+   "coach": [
+    "Beide Beweise sind vollständig und deine Strategiewahl ist gut begründet. Du hast jetzt direkten Beweis, Induktion, Kontraposition und Widerspruch gegeneinander abgewogen. **Damit ist „Beweisstrategien vergleichen und wählen“ aus meiner Sicht gemeistert und gespeichert.** ✅\n\n**Zu deiner Frage:** Ja, bei B ist der Unterschied im Wesentlichen die Formulierung. „Es gibt keine x, y mit 4x + 10y = 25“ bedeutet dasselbe wie „Für alle ganzen x, y ist 4x + 10y ≠ 25“. Diese Aussage beweist du direkt: 4x + 10y = 2·(2x + 5y) ist gerade, 25 nicht.\n\nEine Begründung würde ich deshalb etwas ändern: Auch direkt musst du die unendlich vielen Paare nicht einzeln ausschließen, denn das Rechnen mit Variablen erledigt alle auf einmal. Der Widerspruch ist hier also eine gute, aber nicht die einzig sinnvolle Wahl.\n\nMehr bringt er, wenn erst die Annahme dir etwas zum Rechnen gibt. Beim Beweis, dass √2 irrational ist, liefert sie einen gekürzten Bruch √2 = p/q, mit dem du weiterarbeiten kannst.\n\nAls Nächstes passt **„Argumentation formalisieren und präzisieren“**. Dort geht es um Quantoren, Bedingungen und Äquivalenzen und knüpft direkt an deine Frage an. **Wollen wir damit weitermachen, oder hast du noch Fragen zu den Beweisstrategien?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "01217f4a-5221-5df9-b379-7b241fccf809",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4ae439c0-ce3c-5c96-9755-9899bc70e948"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Argumentation formalisieren und präzisieren (LK)\n\nHier geht es darum, Aussagen so zu formulieren, dass niemand sie missverstehen kann. Vier Angaben sind dafür wichtig:\n\n- **Bereich:** Über welche Zahlen oder Objekte sprichst du?\n- **Quantor:** Gilt es „für alle“ (∀), oder „gibt es mindestens ein“ (∃)?\n- **Bedingung:** Was wird vorausgesetzt?\n- **Folgerung:** Was gilt dann?\n\nDazu kommt die Richtung: „wenn, dann“ (⇒) ist etwas anderes als „genau dann, wenn“ (⇔).\n\nIn einem Heft steht dieser schlampige Satz:\n\n> **„Bei Vielfachen von 3 geht n² + n durch 6.“**\n\n1. **Formuliere die Behauptung präzise**, einmal in Worten und einmal mit Zeichen.\n2. **Darf man daraus „genau dann, wenn“ machen?** Begründe deine Antwort.\n\nWenn du vorher lieber ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. **„Beweisstrategien vergleichen und wählen“** ist als gemeistert gespeichert. **„Argumentation formalisieren und präzisieren“** ist noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt höchstens 24 Stunden). Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Argumentation formalisieren und präzisieren (LK)\n\nDu sollst eine Behauptung so genau formulieren, dass niemand mehr rätseln muss, was gemeint ist. In einem Heft steht zum Beispiel:\n\n> „Bei ungeraden Zahlen klappt $n^3-n$ sogar mit $24$.“\n\nZum Ausprobieren: Für $n=3, 5, 9$ erhältst du $24, 120, 720$, und alle drei sind durch $24$ teilbar. Für $n=2$ und $n=4$ erhältst du $6$ und $60$, die sind es nicht.\n\n**Dein erster Versuch:** Wie würdest du den Satz so aufschreiben, dass er eindeutig ist? Überleg dir dabei:\n\n- Um welche Zahlen geht es?\n- Gilt das für alle davon oder nur für manche?\n- Was genau heißt „klappt“?\n\nWorte reichen völlig, Zeichen wie $\\forall$ oder $\\Rightarrow$ kannst du gern verwenden. Wenn dir das noch neu ist, sag einfach Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde schreiben: „Für alle ungeraden natürlichen Zahlen $n$ gilt: $n^3-n$ ist durch $24$ teilbar“, wobei „klappt“ heißt, dass es eine ganze Zahl $k$ mit $n^3-n=24k$ gibt. In Zeichen: $\\forall n\\in\\mathbb{N}: (n \\text{ ungerade} \\Rightarrow 24 \\mid n^3-n)$, und auch $n=1$ passt, weil $0=24\\cdot 0$ ist.",
+   "coach": [
+    "**Das sitzt.** Bereich, Quantor, Bedingung und Folgerung sind alle eindeutig. Du hast auch gesagt, was „klappt“ heißt, und mit $n=1$ den Randfall richtig geprüft.\n\nJetzt kommen Äquivalenzen, die Reihenfolge von Quantoren und das Begründen dazu.\n\n**Der Kachelboden**\n\nEin quadratischer Boden hat $n$ Reihen mit je $n$ Kacheln, $n\\ge1$ ist eine natürliche Zahl. Die Kacheln werden in Kartons zu je $4$ Stück gepackt. Eine Notiz sagt: „Bei ungerader Reihenzahl bleibt eine Kachel übrig.“ Gemeint ist: Man füllt so viele Kartons wie möglich, und genau eine Kachel bleibt.\n\n**b)** Darf man die Notiz auch mit „genau dann, wenn“ schreiben? Beweise deine Antwort.\n\n**c)** In den folgenden Sätzen ist $k\\ge1$ eine natürliche Zahl von Kartons.\n\n- (I) Zu jedem $n$ gibt es ein $k$ mit $4k\\ge n^2$.\n- (II) Es gibt ein $k$, sodass für alle $n$ gilt: $4k\\ge n^2$.\n\nWas bedeutet jeder Satz für die Kacheln? Verneine den Satz (II). Entscheide für beide Sätze mit Begründung, ob sie wahr sind.\n\n**d)** Jemand schreibt: „Für alle ganzen Zahlen $x$ gilt: $x^2=49\\Leftrightarrow x=7$.“ Welche Richtung ist falsch? Belege es. Ändere den Bereich so, dass die Aussage stimmt.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b)** Ja, man darf „genau dann, wenn“ schreiben: $n$ ist ungerade $\\Leftrightarrow$ beim Verpacken bleibt genau eine Kachel übrig.\n\n- **„⇒“:** Sei $n=2m+1$ mit $m\\ge0$. Dann ist $n^2=4m^2+4m+1=4(m^2+m)+1$. Man füllt also $m^2+m$ Kartons, und genau eine Kachel bleibt.\n- **„⇐“ (über die Kontraposition):** Sei $n$ nicht ungerade, also $n=2m$. Dann ist $n^2=4m^2$. Alles passt in $m^2$ Kartons, es bleibt keine Kachel übrig, also nicht genau eine.\n\nKurze Probe: $n=3$ ergibt $9=2\\cdot4+1$, und $n=4$ ergibt $16=4\\cdot4+0$.\n\n**c)**\n- (I) bedeutet: Für jeden Boden gibt es eine Kartonzahl, die für alle seine Kacheln reicht. $k$ darf dabei von $n$ abhängen.\n- (II) bedeutet: Es gibt eine feste Kartonzahl, die für jeden noch so großen Boden reicht.\n\n**Verneinung von (II):** Für alle $k$ gibt es ein $n$ mit $4k<n^2$.\n\n**(I) ist wahr:** Zu beliebigem $n$ wähle ich $k=n^2$. Dann ist $4k=4n^2\\ge n^2$.\n\n**(II) ist falsch:** Ich beweise die Verneinung. Zu beliebigem $k\\ge1$ wähle ich $n=2k+1$. Dann ist $n^2=4k^2+4k+1>4k$.\n\n**d)** Falsch ist die Richtung „⇒“, also $x^2=49\\Rightarrow x=7$. Gegenbeispiel: $x=-7$ ist ganz und $(-7)^2=49$, aber $-7\\ne7$. Die Richtung „⇐“ stimmt, weil $7^2=49$ ist.\n\nWenn man als Bereich die natürlichen Zahlen nimmt, stimmt die Aussage: Aus $x^2=49$ folgt $(x-7)(x+7)=0$. Wegen $x+7>0$ muss $x-7=0$ sein, also $x=7$. Die Rückrichtung gilt wie oben.",
+   "coach": [
+    "**Alles richtig.** Das Lernziel „Argumentation formalisieren und präzisieren (LK)“ ist damit gemeistert und gespeichert.\n\n- **b)** Du hast beide Richtungen sauber für alle $n$ bewiesen, die Rückrichtung geschickt über die Kontraposition.\n- **c)** Du hast den Unterschied zwischen „$k$ hängt von $n$ ab“ und „ein festes $k$ für alle“ klar getroffen. Verneinung und Gegenbeweis mit $n=2k+1$ stimmen.\n- **d)** Die falsche Richtung, das Gegenbeispiel $-7$ und der passende Bereich $\\mathbb{N}$ sind korrekt begründet.\n\nIn dieser Einheit sind **5 Lernkarten fällig**. Die würde ich zuerst machen, danach wäre „Beweislücken identifizieren (LK)“ dran: In einem vorgelegten Beweis findest du die erste Stelle, an der die Begründung fehlt oder nicht reicht.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zum gerade Bearbeiteten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind gestartet: **5 sind heute fällig.** Bearbeite sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit „Beweislücken identifizieren (LK)“ weiter. Falls keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beweislücken identifizieren (LK)\n\nEben hast du selbst bewiesen, jetzt bist du die prüfende Person. Bei jeder Zeile eines Beweises fragst du: **Woraus folgt das?** Gesucht ist die *erste* Stelle, an der die Begründung fehlt oder nicht reicht.\n\nEine Schülerzeitung sammelt Beweise. Hier ist die erste Einsendung:\n\n**Behauptung:** Für alle ganzen Zahlen $a$ und $b$ gilt: Wenn $a^2=b^2$ ist, dann ist $a=-b$.\n\n1. Aus $a^2=b^2$ folgt $a^2-b^2=0$.\n2. Also ist $(a-b)\\cdot(a+b)=0$.\n3. Teile durch $a-b$. Dann ist $a+b=0$.\n4. Also ist $a=-b$.\n\n**Deine Aufgabe:**\n- Benenne die erste Lücke genau: In welcher Zeile steht sie, welcher Schluss trägt nicht, und was fehlt?\n- Ist die Behauptung wahr? Begründe.\n- Verbessere die Behauptung, falls nötig.\n\nWenn du lieber zuerst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Erste Lücke: Zeile 3.** Durch $a-b$ darf man nur teilen, wenn $a-b\\neq0$ ist, und das wird nirgends begründet. Der Fall $a=b$ fehlt komplett. Zeile 1 und 2 stimmen (Subtraktion und 3. binomische Formel).\n\n**Die Behauptung ist falsch.** Gegenbeispiel: $a=1$, $b=1$. Dann ist $a^2=1=b^2$, aber $a=1\\neq-1=-b$. Die Voraussetzung ist also erfüllt, die Folgerung nicht.\n\n**Verbesserte Behauptung:** Für alle ganzen Zahlen $a,b$ gilt: $a^2=b^2 \\Leftrightarrow (a=b \\text{ oder } a=-b)$.\n\n**Beweis:**\n- „⇒“: Aus $a^2=b^2$ folgt $(a-b)(a+b)=0$. Ein Produkt ist genau dann null, wenn mindestens ein Faktor null ist. Also ist $a-b=0$ oder $a+b=0$, das heißt $a=b$ oder $a=-b$.\n- „⇐“: Ist $a=b$, so ist $a^2=b^2$. Ist $a=-b$, so ist $a^2=(-b)^2=b^2$.",
+   "coach": [
+    "**Stark.** Du hast die Lücke genau benannt, mit $a=b=1$ widerlegt und die verbesserte Behauptung in beiden Richtungen bewiesen.\n\nDie zweite Einsendung ist anders gebaut:\n\n**Behauptung:** Für alle natürlichen Zahlen $n\\ge1$ gilt: Wenn $n^2$ durch $12$ teilbar ist, dann ist $n$ durch $6$ teilbar.\n\n1. Sei $n=6k$ mit einer ganzen Zahl $k$.\n2. Dann ist $n^2=36k^2=12\\cdot3k^2$.\n3. Also ist $n^2$ durch $12$ teilbar.\n4. Damit ist die Behauptung bewiesen.\n\nAlle Rechnungen stimmen. **Wo steht die erste Lücke? Was ist hier bewiesen und was nicht?** Entscheide, ob die Behauptung wahr ist, und begründe es."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Die erste Lücke ist Zeile 1.** „Sei $n=6k$“ setzt schon voraus, dass $n$ durch $6$ teilbar ist, also genau das, was gezeigt werden soll. Voraussetzen darf man nur $12 \\mid n^2$.\n\n**Bewiesen** ist damit nur die Umkehrung: $6\\mid n \\Rightarrow 12\\mid n^2$. **Nicht bewiesen** ist $12\\mid n^2 \\Rightarrow 6\\mid n$.\n\n**Die Behauptung ist trotzdem wahr.** Beweis: Sei $12\\mid n^2$, also $n^2=12j$ mit einer ganzen Zahl $j$. Dann ist $n^2$ durch $2$ und durch $3$ teilbar.\n\n- **$2\\mid n$:** Wäre $n=2m+1$, dann wäre $n^2=4(m^2+m)+1$ ungerade. Das ist ein Widerspruch.\n- **$3\\mid n$:** Wäre $n$ nicht durch $3$ teilbar, dann wäre $n=3m+1$ oder $n=3m+2$.\n  - $(3m+1)^2=3(3m^2+2m)+1$\n  - $(3m+2)^2=3(3m^2+4m+1)+1$\n  \n  In beiden Fällen lässt $n^2$ den Rest $1$ bei Division durch $3$. Das ist auch ein Widerspruch.\n\nWeil $2$ und $3$ teilerfremd sind, folgt aus $2\\mid n$ und $3\\mid n$, dass $6\\mid n$ gilt.\n\nKurze Probe: $n=6$ ergibt $36=12\\cdot 3$. Bei $n=4$ ist $16$ nicht durch $12$ teilbar, das widerspricht also nicht.",
+   "coach": [
+    "**Alles richtig.** Das Lernziel „Beweislücken identifizieren (LK)“ ist gemeistert und gespeichert.\n\nDu hast zwei verschiedene Arten von Lücken sicher erkannt: das Teilen durch einen Term, der $0$ sein kann, und den Beweis der falschen Richtung. Besonders gut war, dass du „Beweis lückenhaft“ und „Behauptung falsch“ getrennt geprüft hast. Die erste Behauptung war tatsächlich falsch, die zweite trotz Lücke wahr, und dein Beweis dafür ist vollständig.\n\nAls Nächstes käme **„Die Mosaikwerkstatt“**, eine Abschlussaufgabe zu dieser Einheit. Du untersuchst, welche Mosaike sich ohne Rest legen lassen, beweist deine Ergebnisse und prüfst einen fremden Beweis. Sie läuft wie eine Klausur: Du arbeitest allein, ohne Hilfen, und gibst einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "afedf2b8-eea9-5ba5-87c2-b6acbb406010"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Mosaikwerkstatt\n\nDas ist eine Klausuraufgabe mit **maximal 12 Punkten**. Du arbeitest allein und gibst einmal ab, am besten alles in einer Nachricht. Vor der Abgabe prüfe oder bespreche ich keinen Teil.\n\n---\n\nEine Werkstatt legt Mosaike aus gleichen Steinen. Die Muster haben die Nummern $n=1,2,3,\\dots$ und werden immer größer. Muster $n$ besteht aus $m_n=n^3+5n$ Steinen. Diese Formel darfst du ohne Beweis benutzen.\n\n**A.** Die Steine gibt es in Beuteln mit je $6$ Steinen. Die Werkstatt behauptet: Jedes Muster lässt sich aus vollen Beuteln legen, ohne dass ein Stein übrig bleibt. Berechne zuerst, wie viele Steine von Muster $n$ zu Muster $n+1$ dazukommen. Vereinfache den Term so weit, dass keine dritte Potenz mehr vorkommt. Nenne dann zwei Beweisstrategien, mit denen sich die Behauptung beweisen lässt. Gib für jede den Ansatz an, also die Idee, mit der der Beweis beginnt. Wähle eine der beiden und begründe deine Wahl mit einer Eigenschaft der Formel oder der Muster. Führe diesen Beweis vollständig.\n\n**B.** Es gibt auch Beutel mit je $12$ Steinen. Ein Muster „geht auf“, wenn man es nur aus vollen Zwölferbeuteln legen kann und kein Stein übrig bleibt. An der Wand hängt ein Zettel: „Nummern aus der Achterreihe gehen auf.“ Schreib den Zettel als genaue Aussage mit Bereich, Quantor, Bedingung und Folgerung. Du darfst Worte oder Zeichen benutzen. Der Zettel stimmt, aber er erfasst nicht alle Muster, die aufgehen. Finde eine natürliche Zahl $d$, für die gilt: Muster $n$ geht genau dann auf, wenn $n$ durch $d$ teilbar ist. Beweise beide Richtungen. Das Ergebnis aus A darfst du benutzen.\n\n**C.** Nun geht es um quadratische Felder. Ein Feld hat $p$ Reihen mit je $p$ Steinen. Aus seinen Steinen sollen drei gleich große Felder entstehen, jedes mit $q$ Reihen zu je $q$ Steinen. Dabei sind $p\\ge1$ und $q\\ge1$ natürliche Zahlen. Genau $r$ Steine bleiben übrig. Untersuche die Fälle $r=0$, $r=1$ und $r=2$ einzeln. Gibt es jeweils passende Zahlen $p$ und $q$? Nenne ein Paar, wenn es eines gibt. Beweise sonst, dass es keines gibt.\n\n**D.** Ein Praktikant behauptet: „Die Steine eines quadratischen Feldes kann man nie ohne Rest zu zwölf gleich großen quadratischen Feldern umlegen.“ Er schreibt dazu:\n\n$(1)$ Angenommen, es gibt natürliche Zahlen $p\\ge1$ und $q\\ge1$ mit $p^2=12q^2$. Dann hat der Bruch $\\frac{p}{q}$ das Quadrat $12$. Ich kürze ihn vollständig und nenne Zähler und Nenner wieder $p$ und $q$.\n\n$(2)$ $p^2=12q^2$ ist durch $12$ teilbar. Also ist auch $p$ durch $12$ teilbar, und es gilt $p=12s$ mit einer natürlichen Zahl $s$.\n\n$(3)$ Einsetzen ergibt $144s^2=12q^2$, also $q^2=12s^2$. Mit demselben Schluss ist auch $q$ durch $12$ teilbar.\n\n$(4)$ Der Bruch war aber vollständig gekürzt. Das ist ein Widerspruch, also gilt die Behauptung.\n\nPrüfe den Beweis. Benenne die erste Stelle, an der die Begründung nicht ausreicht: Gib die Zeile an und den Schluss, der nicht trägt. Zeige mit einer Zahl, dass dieser Schluss nicht immer gilt. Entscheide dann, ob die Behauptung des Praktikanten wahr ist, und beweise deine Entscheidung. Ergebnisse aus C darfst du benutzen.\n\n---\n\nDu gibst alles als Text ab. Zeichen darfst du durch Worte ersetzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1f08d89-d65a-5041-8ff3-37538f771b8c"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n**Zuwachs:**\n$m_{n+1}-m_n=(n+1)^3+5(n+1)-n^3-5n=3n^2+3n+6=3n(n+1)+6$\n\n**Zwei Strategien:**\n1. **Vollständige Induktion:** Man zeigt $6\\mid m_1$ und dann, dass aus $6\\mid m_n$ auch $6\\mid m_{n+1}$ folgt.\n2. **Umformen in aufeinanderfolgende Zahlen:** $n^3+5n=(n^3-n)+6n=(n-1)n(n+1)+6n$. Unter drei aufeinanderfolgenden Zahlen ist eine durch $3$ und mindestens eine durch $2$ teilbar.\n\n**Wahl:** Induktion, weil die Muster der Reihe nach aufeinander aufbauen und der Zuwachs $3n(n+1)+6$ keine dritte Potenz mehr enthält und gut durch $6$ teilbar ist.\n\n**Beweis:**\n- **Anfang:** $m_1=1+5=6$, also $6\\mid m_1$.\n- **Voraussetzung:** Für ein beliebiges, festes $n\\ge1$ gilt $6\\mid m_n$.\n- **Schritt:** $m_{n+1}=m_n+3n(n+1)+6$. Von $n$ und $n+1$ ist eine Zahl gerade, also $n(n+1)=2t$ und damit $3n(n+1)=6t$. Alle drei Summanden sind durch $6$ teilbar, also auch $m_{n+1}$.\n\nDamit gilt $6\\mid m_n$ für alle $n\\ge1$.\n\n**B.**\n\n**Zettel genau:** Für alle natürlichen Zahlen $n\\ge1$ gilt: $8\\mid n\\Rightarrow 12\\mid m_n$.\n\n**Probieren:** $m_1,\\dots,m_8=6, 18, 42, 84, 150, 246, 378, 552$. Durch $12$ teilbar sind nur $m_4=84$ und $m_8=552$. Also $d=4$.\n\n**Behauptung:** Für alle $n\\ge1$ gilt $12\\mid m_n\\Leftrightarrow 4\\mid n$.\n\n**„⇐“:** Sei $n=4k$. Dann ist $m_n=64k^3+20k=4(16k^3+5k)$, also $4\\mid m_n$. Nach A gilt $6\\mid m_n$, also auch $3\\mid m_n$. Da $3$ und $4$ teilerfremd sind, folgt $12\\mid m_n$.\n\n**„⇒“ (Kontraposition):** Sei $n$ nicht durch $4$ teilbar. Ich zeige, dass dann $4\\nmid m_n=n(n^2+5)$ ist, also erst recht $12\\nmid m_n$.\n- **$n$ ungerade, $n=2a+1$:** $n^2+5=4(a^2+a)+6$ lässt bei Division durch $4$ den Rest $2$. Es ist also das Doppelte einer ungeraden Zahl. Mal die ungerade Zahl $n$ bleibt es das Doppelte einer ungeraden Zahl.\n- **$n=4k+2$:** $n=2(2k+1)$ ist das Doppelte einer ungeraden Zahl, und $n^2+5$ ist ungerade (gerade plus $5$). Das Produkt ist wieder das Doppelte einer ungeraden Zahl.\n\nIn beiden Fällen ist $m_n$ nicht durch $4$ teilbar. Der Zettel stimmt damit auch, denn aus $8\\mid n$ folgt $4\\mid n$.\n\n**C.**\n\nEs geht um $p^2=3q^2+r$.\n\n**$r=1$:** Es gibt ein Paar: $p=2$, $q=1$, denn $4=3\\cdot1+1$.\n\n**Vorüberlegung zu Resten:**\n- $(3a)^2=9a^2$ hat den Dreierrest $0$.\n- $(3a+1)^2=3(3a^2+2a)+1$ hat den Rest $1$.\n- $(3a+2)^2=3(3a^2+4a+1)+1$ hat den Rest $1$.\n\n**$r=2$:** Es gibt kein Paar. $3q^2+2$ hat den Dreierrest $2$, eine Quadratzahl hat aber nur den Rest $0$ oder $1$.\n\n**$r=0$:** Es gibt kein Paar. Angenommen, $p^2=3q^2$. Dann ist $(p/q)^2=3$. Ich kürze vollständig, $p$ und $q$ sind also teilerfremd, und $p^2=3q^2$ gilt weiterhin. Wegen $3\\mid p^2$ hat $p^2$ den Rest $0$, also gilt nach der Vorüberlegung $3\\mid p$. Sei $p=3s$. Dann ist $9s^2=3q^2$, also $q^2=3s^2$, und damit ebenso $3\\mid q$. Das widerspricht der Teilerfremdheit.\n\n**D.**\n\n**Erste Lücke: Zeile (2).** Der Schluss „$p^2$ ist durch $12$ teilbar, also ist auch $p$ durch $12$ teilbar“ trägt nicht.\n**Gegenbeispiel:** $p=6$. Es ist $12\\mid 36$, aber $12\\nmid 6$.\n\n**Die Behauptung ist trotzdem wahr.** Angenommen, es gibt $p,q\\ge1$ mit $p^2=12q^2$. Dann ist $p^2=3\\cdot(2q)^2$. Mit der natürlichen Zahl $q'=2q$ wäre also $p^2=3q'^2$. Nach C (Fall $r=0$) gibt es solche Zahlen nicht. Das ist ein Widerspruch. Also kann man ein quadratisches Feld nie ohne Rest in zwölf gleich große quadratische Felder umlegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). „Die Mosaikwerkstatt“ ist damit gemeistert und gespeichert. Sehr starke Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Zuwachs richtig, zwei Strategien mit Ansatz, begründete Wahl und eine vollständige Induktion |\n| **B** | 3 / 3 | Aussage mit Bereich und Quantor, $d=4$, beide Richtungen allgemein bewiesen |\n| **C** | 3 / 3 | Paar für $r=1$, saubere Unmöglichkeitsbeweise für $r=0$ und $r=2$ |\n| **D** | 3 / 3 | Erste Lücke in Zeile (2), Gegenbeispiel $6$ und ein kurzer, gültiger Beweis über C |\n\n**Ein kleiner Hinweis ohne Punktabzug zu B:** Bei $n=4k+2$ muss $k=0$ erlaubt sein, sonst fehlt $n=2$. Schreib das am besten dazu, und nimm dort einen anderen Buchstaben als in der „⇐“-Richtung.\n\n**Andere Wege aus der Musterlösung:**\n- **A:** Deine zweite Strategie wäre hier sogar kürzer gewesen: $(n^3-n)+6n$, und beide Summanden sind durch $6$ teilbar.\n- **B:** Es gilt $m_{n+4}-m_n=12(n^2+4n+7)$. Die Reste bei Division durch $12$ wiederholen sich also alle vier Muster. Damit wird aus der Tabelle für $n=1$ bis $4$ ein vollständiger Beweis.\n- **C:** Für $r=0$ reicht auch der Hinweis, dass sonst $\\sqrt3=\\frac pq$ rational wäre.\n\nAls Nächstes wäre **„Euklidischen Algorithmus anwenden (LK)“** dran, also wie man den größten gemeinsamen Teiler systematisch bestimmt. Möchtest du damit weitermachen, oder hast du noch Fragen zur Klausuraufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+      "expectedStateVersion": 37,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "afedf2b8-eea9-5ba5-87c2-b6acbb406010",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c1f08d89-d65a-5041-8ff3-37538f771b8c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Euklidischen Algorithmus anwenden (LK)\n\nGesucht ist der größte gemeinsame Teiler (ggT) zweier Zahlen, ohne Primfaktorzerlegung. Die Idee ist, so lange mit Rest zu teilen, bis der Rest $0$ ist: Im nächsten Schritt wird immer der alte Divisor durch den alten Rest geteilt. Wenn du erst ein vorgerechnetes Beispiel möchtest, sag Bescheid. Sonst probier es direkt:\n\n**Perlen in gleichen Päckchen**\n\nEine Werkstatt hat $1001$ rote und $357$ blaue Perlen. Daraus sollen Päckchen werden, die alle den gleichen Inhalt haben. Keine Perle darf übrig bleiben.\n\n**a)** Wie viele Päckchen sind höchstens möglich? Rechne mit dem euklidischen Algorithmus. Gib auch an, wie viele rote und blaue Perlen dann in einem Päckchen sind.\n\n**b)** Die erste Division in a) hat den Rest $287$. Begründe: Jeder gemeinsame Teiler von $1001$ und $357$ teilt auch $287$. Begründe ebenso: Jeder gemeinsame Teiler von $357$ und $287$ teilt auch $1001$.\n\n**c)** Ben sucht den ggT von $180$ und $48$. Er beginnt mit $180=2\\cdot48+84$. Welche Regel der Division mit Rest verletzt er? Haben $48$ und $84$ trotzdem denselben ggT wie $180$ und $48$? Wozu braucht man die Regel?\n\n**d)** Von einer anderen Rechnung kennst du nur die letzte Zeile $60=4\\cdot15+0$. In der Zeile davor war der Quotient $2$. Wie lautete diese Zeile? Welchen ggT haben die beiden Zahlen, mit denen sie begann?\n\n**e)** Erkläre in eigenen Worten, warum das Verfahren immer irgendwann aufhört und warum am Ende wirklich der ggT der beiden Ausgangszahlen steht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54541d08-61cc-5a6d-b6d9-d0270a7d1949"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -30,6 +30,7 @@ type SchoolCourse = { landscapeId: string; course: keyof typeof SCHOOL_COURSES }
 export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = import.meta.env.MODE === 'package-consumer' ? [] : [
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'seki' },
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'gk' },
+  { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'lk' },
 ]
 
 /** Opens the learning map at once instead of the goal behind it. */

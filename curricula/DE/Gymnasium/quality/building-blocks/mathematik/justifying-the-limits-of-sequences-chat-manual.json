@@ -1,0 +1,1438 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "6a69ebb0-3688-5048-ad27-9242fc9a752f",
+ "label": "justifying-the-limits-of-sequences",
+ "title": "Grenzwerte von Folgen begründen",
+ "taskId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+ "contentSha256": "sha256:eaf48aec2606e3b2929c3b728d6171171ec0a3e1d5115dfd414cf08e7a8a4d26",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c938f7bc2b3a0cc31aecef6d1395d4347d7b25f769332de5f193f75074c1f311"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 48,
+  "sequence": [
+   "proving-that-3-is-irrational",
+   "proving-formulae-for-sequences-by-induction",
+   "proving-divisibility-for-all-natural-numbers",
+   "the-highest-common-factor-as-a-linear-combination",
+   "arithmetic-with-residue-classes",
+   "simultaneous-congruences-and-the-chinese-remainder-theorem",
+   "fermat-s-little-theorem",
+   "primality-testing-and-factorisation",
+   "why-the-two-exponentiations-in-rsa-undo-each-other",
+   "finding-areas-and-normals-using-the-cross-product",
+   "volume-and-orientation-using-the-scalar-triple-product",
+   "the-mean-value-of-a-function-over-a-time-interval",
+   "finding-the-liquid-level-from-an-outflow-rule",
+   "the-second-order-differential-equation-for-oscillations",
+   "a-parabolic-flight-path-with-time-as-the-parameter",
+   "loci-of-extrema-and-points-of-inflection",
+   "matrices-for-projections-and-reflections",
+   "parallel-projection-onto-a-coordinate-plane",
+   "rotation-matrices-and-their-fixed-points",
+   "enlargement-surface-area-and-volume",
+   "parallel-projection-onto-a-tilted-plane-through-the-origin",
+   "fixed-points-and-invariant-lines-of-affine-transformations",
+   "designing-your-own-transformations",
+   "describing-sequences-explicitly-and-recursively",
+   "justifying-the-limits-of-sequences",
+   "partial-sums-and-limits-of-series",
+   "how-far-does-the-harmonic-series-take-you",
+   "approximating-roots-using-secants-and-tangents",
+   "taylor-polynomials-for-the-exponential-function",
+   "choosing-an-approximation-method-with-reasons",
+   "finding-antiderivatives-by-assuming-a-general-form",
+   "integration-by-substitution",
+   "integration-by-parts",
+   "combining-integration-techniques",
+   "finite-area-with-an-infinite-limit-of-integration",
+   "exponential-bounded-and-logistic-growth",
+   "the-catenary-as-an-exponential-model",
+   "bell-curves-as-exponential-models",
+   "the-imaginary-unit-and-the-complex-plane",
+   "adding-complex-numbers-as-translations",
+   "products-and-quotients-in-complex-equations",
+   "complex-multiplication-as-rotation-and-scaling",
+   "roots-of-unity-on-the-unit-circle",
+   "representing-complex-multiplication-with-a-matrix",
+   "complex-sequences-and-the-mandelbrot-set",
+   "the-poisson-distribution-for-rare-events",
+   "the-exponential-distribution-for-waiting-times",
+   "statistical-power-and-sample-size"
+  ],
+  "leftOpen": [
+   "Lernkarten - Komplexe Zahlen und Parameter"
+  ],
+  "status": "complete",
+  "turns": 643,
+  "conversations": 96,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-frei/manual/walk-manual-transcript-643.json",
+   "finalSha256": "sha256:e69b613321ecb4113f8660ed0f70fd8c36bf2339502fe7209e0d0891ec45001d",
+   "sha256": "sha256:4fdfe4052ccec35567cdc28bab3ae662b61081d656570403acbe0660d3b3b6d8",
+   "bytes": 2404340,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 263,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 312,
+   "firstGoalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 311
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+     "completed": true,
+     "turn": 315,
+     "conversation": 49,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+     "completed": true,
+     "turn": 324,
+     "conversation": 50,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+     "completed": true,
+     "turn": 321,
+     "conversation": 50,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 318,
+   "conversation": 49,
+   "stoppedAtGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 50,
+   "turn": 319,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a3860a7687063f400c16a9da4fa97f5d47ee1fb7bdc3740996c81611798b7ed9",
+    "rubricRevision": "sha256:34440e0db944cde06e8703804a53d49e1e5f4be51641880bf6badf9c769f08ca",
+    "fingerprint": "sha256:d50761ec719d071c15bed753f43ff1f5ffd2ad31ca75646f9e438cb96e89246a",
+    "passedAt": "2026-12-27T04:31:24.637626Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 326,
+   "taskCoverage": 0.991,
+   "handedInTurn": 327,
+   "evaluatedInTurn": 327,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 327,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 327,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a3860a7687063f400c16a9da4fa97f5d47ee1fb7bdc3740996c81611798b7ed9",
+    "rubricRevision": "sha256:34440e0db944cde06e8703804a53d49e1e5f4be51641880bf6badf9c769f08ca",
+    "fingerprint": "sha256:d50761ec719d071c15bed753f43ff1f5ffd2ad31ca75646f9e438cb96e89246a",
+    "passedAt": "2026-12-27T04:31:24.637626Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4",
+   "toTitle": "Arithmetische Reihen untersuchen",
+   "to": {
+    "block": "partial-sums-and-limits-of-series",
+    "unitId": "a8f0ae29-cb26-5532-a758-36a617aaf18f"
+   },
+   "turn": 328,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 311,
+   "goalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 9
+  },
+  {
+   "turn": 317,
+   "goalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 323,
+   "goalId": "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 326,
+   "goalId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 328,
+   "goalId": "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 49,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T04:27:47.136Z",
+   "endedAt": "2026-12-27T04:29:02.808Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 50,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T04:29:03.734Z",
+   "endedAt": "2026-12-27T04:31:44.149Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1b888f4c-df57-52a9-9551-b2b692e929fa": "Konvergenz und Divergenz von Folgen beschreiben",
+  "b66d13c5-187e-530b-b4d3-efc7506a7f34": "Folgen auf Monotonie, Beschränktheit und Konvergenz untersuchen (LK)",
+  "c61af0a9-7d56-5505-a70d-ee097c3b747f": "Grenzwerte von Folgen mit Grenzwertsätzen begründen",
+  "420db6a0-e003-57e0-811c-08c610f2d0e4": "Sterne für die Eisdiele",
+  "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4": "Arithmetische Reihen untersuchen",
+  "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76": "Newton-Verfahren zur Nullstellennäherung anwenden",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen",
+  "74b5a01b-c086-51d0-bc66-046029c92ef7": "Geometrische Reihen untersuchen"
+ },
+ "cost": {
+  "coachUsd": 1.0243,
+  "learnerUsd": 0.1525,
+  "totalUsd": 1.1768
+ },
+ "startedAt": "2026-12-27T04:27:47.136Z",
+ "finishedAt": "2026-12-27T04:31:44.149Z",
+ "transcript": [
+  {
+   "index": 311,
+   "conversation": 48,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konvergenz und Divergenz von Folgen beschreiben\n\nEine Folge **konvergiert** gegen \\(g\\), wenn ihre Glieder dem Wert \\(g\\) *beliebig* nahe kommen und ab einer Stelle so nahe bleiben. Sonst **divergiert** sie. Eine **Nullfolge** hat den Grenzwert \\(0\\). Probier es an dieser Aufgabe aus, oder sag Bescheid, wenn du erst mehr Erklärung möchtest.\n\n**Der Roboterarm**\nEin Roboterarm soll genau auf eine Markierung zeigen. Er korrigiert seine Lage immer wieder. Nach jeder Korrektur wird die Abweichung in Millimetern bestimmt. Rechts von der Markierung ist sie positiv, links davon negativ. Vier Programme werden verglichen. Dabei ist \\(n=1,2,3,\\dots\\) die Nummer der Korrektur.\n\n| \\(n\\) | 1 | 2 | 3 | 4 | 10 |\n|---|---|---|---|---|---|\n| \\(a_n=\\frac{12}{n}\\) | 12 | 6 | 4 | 3 | 1,2 |\n| \\(b_n=8\\cdot(-0{,}5)^n\\) | −4 | 2 | −1 | 0,5 | ≈ 0,008 |\n| \\(c_n=\\frac{3n+2}{n}\\) | 5 | 4 | ≈ 3,67 | 3,5 | 3,2 |\n| \\(d_n=2\\cdot(-1)^n\\) | −2 | 2 | −2 | 2 | 2 |\n\n**a)** Formuliere für jede Folge eine Vermutung: Konvergiert sie, und wenn ja, gegen welche Zahl?\n\n**b)** Begründe am Term, dass \\(a_n\\) und \\(b_n\\) Nullfolgen sind. Bestimme für beide, ab welcher Korrektur der Betrag der Abweichung kleiner als \\(0{,}05\\,\\mathrm{mm}\\) ist.\n\n**c)** Jonas sagt: „Bei \\(c_n\\) wird die Abweichung mit jeder Korrektur kleiner. Also geht sie gegen null.“ Finde den Fehler und bestimme den Grenzwert.\n\n**d)** Erfinde ein Bildungsgesetz für ein fünftes Programm. Der Arm soll bei jeder Korrektur die Seite wechseln, und die Abweichung soll gegen null gehen. Bei der Korrektur mit der Nummer 100 soll ihr Betrag aber noch mindestens 1 mm sein. Begründe, dass dein Term passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+      "expectedStateVersion": 215,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 216
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 216,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+      "expectedStateVersion": 216,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 312,
+   "conversation": 49,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konvergenz und Divergenz von Folgen beschreiben\n\nWie möchtest du weitermachen?\n\n1. **Lernkarten:** 9 Lernkarten dieser Einheit sind fällig.\n2. **Mit dem Lernziel weitermachen:** Wir gehen der Frage nach, wohin eine Folge führt, zum Beispiel die Trefferquote beim Freiwurftraining, und wie du deine Vermutung begründest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 216,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0c7bbd3f-0a04-4f0e-888b-40ab7841fb76"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+      "expectedStateVersion": 216,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 313,
+   "conversation": 49,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gut, dann zum Lernziel.\n\nLina übt Freiwürfe. Der erste Wurf geht daneben, danach trifft sie jedes Mal. Nach n Würfen ist ihre Trefferquote also\n\n$$a_n=\\frac{n-1}{n}$$\n\n| n | 1 | 2 | 10 | 100 | 1000 |\n|---|---|---|---|---|---|\n| aₙ | 0 | 0,5 | 0,9 | 0,99 | 0,999 |\n\n**Was vermutest du:** Wohin führt diese Folge? Und wie könntest du am Term begründen, dass die Werte dieser Zahl wirklich *beliebig* nahe kommen und nicht nur immer näher?\n\nEine erste Idee genügt. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir an diesem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 314,
+   "conversation": 49,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Folge geht gegen 1. Man kann $a_n = \\frac{n-1}{n} = 1 - \\frac{1}{n}$ schreiben, also ist der Abstand zu 1 genau $\\frac{1}{n}$. Der wird beliebig klein: Soll er zum Beispiel kleiner als 0,001 sein, reicht jedes $n > 1000$, und das klappt genauso für jede andere noch so kleine Grenze.",
+   "coach": [
+    "Das stimmt, und deine Begründung trägt: Du hast den Abstand zu 1 bestimmt und gezeigt, dass er für **jede** noch so kleine Grenze ab einer bestimmten Nummer unterschritten wird. Genau das heißt, die Folge **konvergiert** gegen den **Grenzwert** 1:\n\n$$\\lim_{n\\to\\infty}\\frac{n-1}{n}=1$$\n\nEine Folge ohne Grenzwert heißt **divergent**, eine mit Grenzwert 0 heißt **Nullfolge**. Darum geht es jetzt.\n\n### Der Roboterarm\n\nEin Roboterarm soll genau auf eine Markierung zeigen. Er korrigiert seine Lage immer wieder. Nach jeder Korrektur wird die Abweichung in Millimetern bestimmt. Rechts von der Markierung ist sie positiv, links davon negativ. Vier Programme werden verglichen. Dabei ist $n=1,2,3,\\dots$ die Nummer der Korrektur.\n\n| $n$ | $1$ | $2$ | $3$ | $4$ | $10$ |\n|---|---|---|---|---|---|\n| $a_n=\\frac{12}{n}$ | $12$ | $6$ | $4$ | $3$ | $1{,}2$ |\n| $b_n=8\\cdot(-0{,}5)^n$ | $-4$ | $2$ | $-1$ | $0{,}5$ | $\\approx0{,}008$ |\n| $c_n=\\frac{3n+2}{n}$ | $5$ | $4$ | $\\approx3{,}67$ | $3{,}5$ | $3{,}2$ |\n| $d_n=2\\cdot(-1)^n$ | $-2$ | $2$ | $-2$ | $2$ | $2$ |\n\n**a)** Formuliere für jede Folge eine Vermutung: Konvergiert sie, und wenn ja, gegen welche Zahl?\n\n**b)** Begründe am Term, dass $a_n$ und $b_n$ Nullfolgen sind. Bestimme für beide, ab welcher Korrektur der Betrag der Abweichung kleiner als $0{,}05\\,\\mathrm{mm}$ ist.\n\n**c)** Jonas sagt: „Bei $c_n$ wird die Abweichung mit jeder Korrektur kleiner. Also geht sie gegen null.“ Finde den Fehler und bestimme den Grenzwert.\n\n**d)** Erfinde ein Bildungsgesetz für ein fünftes Programm. Der Arm soll bei jeder Korrektur die Seite wechseln, und die Abweichung soll gegen null gehen. Bei der Korrektur mit der Nummer $100$ soll ihr Betrag aber noch mindestens $1\\,\\mathrm{mm}$ sein. Begründe, dass dein Term passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 315,
+   "conversation": 49,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- aₙ konvergiert gegen 0.\n- bₙ konvergiert gegen 0, wobei das Vorzeichen ständig wechselt.\n- cₙ konvergiert gegen 3.\n- dₙ konvergiert nicht, ist also divergent. Die Werte springen immer zwischen −2 und 2. Egal welche Zahl g man als Grenzwert nimmt, zu mindestens einem der beiden Werte hat sie immer den Abstand 2 oder mehr.\n\n**b)**\nBei aₙ ist der Abstand zu 0 gleich 12/n. Für eine beliebige Grenze ε > 0 gilt 12/n < ε, sobald n > 12/ε ist. Also ist aₙ eine Nullfolge.\nFür ε = 0,05 heißt das n > 240, also **ab der 241. Korrektur**. Probe: a₂₄₀ = 0,05 ist noch nicht kleiner, a₂₄₁ ≈ 0,0498 schon.\n\nBei bₙ ist |bₙ| = 8 · 0,5ⁿ = 8/2ⁿ. Das ist kleiner als ε, sobald 2ⁿ > 8/ε ist. Weil 2ⁿ über jede Zahl hinaus wächst, klappt das für jedes ε, also ist bₙ auch eine Nullfolge.\nFür ε = 0,05 braucht man 2ⁿ > 160. Es ist 2⁷ = 128 und 2⁸ = 256, also **ab der 8. Korrektur**. Probe: |b₇| = 0,0625 und |b₈| ≈ 0,031. Danach wird der Betrag nur noch kleiner.\n\n**c)**\nJonas' Fehler: Dass die Werte immer kleiner werden, heißt nicht, dass sie gegen 0 gehen. Sie können auch vorher „stehen bleiben“.\nEs ist cₙ = (3n+2)/n = 3 + 2/n. Der Abstand zu 3 ist 2/n und wird kleiner als jedes ε, wenn n > 2/ε ist. Also ist der Grenzwert **3**. Die Abweichung bleibt immer über 3 mm.\n\n**d)**\nMein Programm: **eₙ = (−1)ⁿ · 200/n**\n- Seitenwechsel: (−1)ⁿ ist abwechselnd −1 und 1, und 200/n ist immer positiv.\n- Gegen null: |eₙ| = 200/n < ε, sobald n > 200/ε ist.\n- 100. Korrektur: |e₁₀₀| = 200/100 = 2 mm, also mindestens 1 mm.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, und du hast es selbstständig gelöst. **„Konvergenz und Divergenz von Folgen beschreiben“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alle vier Vermutungen stimmen. Auch die Divergenz von dₙ hast du sauber begründet: −2 und 2 liegen 4 auseinander, also kann keine Zahl beiden näher als 2 sein.\n- **b)** Beide Nachweise gelten für jedes ε, und die Schwellen stimmen: ab der 241. bzw. 8. Korrektur.\n- **c)** Du hast den Grenzwert 3 über den Abstand 2/n begründet. Jonas verwechselt „wird immer kleiner“ mit „kommt der Null beliebig nahe“.\n- **d)** eₙ = (−1)ⁿ · 200/n erfüllt alle drei Bedingungen.\n\nAls Nächstes sind **13 Lernkarten dieser Einheit fällig**. Danach käme das Thema **„Grenzwerte von Folgen mit Grenzwertsätzen begründen“**.\n\nIst es okay, mit den Karten weiterzumachen, oder möchtest du noch Fragen zu den Folgen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+      "expectedStateVersion": 216,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b888f4c-df57-52a9-9551-b2b692e929fa",
+      "savedMastery": 1,
+      "stateVersion": 217,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 13,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c61af0a9-7d56-5505-a70d-ee097c3b747f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 316,
+   "conversation": 49,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: **13 Karten** dieser Einheit sind fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit den **Grenzwertsätzen** für Folgen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 217,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 217,
+      "dueCards": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 13,
+    "storedRatings": 13,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 317,
+   "conversation": 49,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grenzwerte von Folgen mit Grenzwertsätzen begründen\n\nBisher hast du Grenzwerte über den Abstand begründet. Jetzt setzt du sie aus bekannten Grenzwerten zusammen.\n\nIn einem Becken sind 50 Liter reines Wasser. Jede Minute fließen 10 Liter Salzwasser mit 300 g Salz dazu. Nichts läuft ab, und alles mischt sich sofort. Nach $n$ Minuten enthält ein Liter so viel Gramm Salz:\n\n$$c_n=\\frac{300n}{50+10n}$$\n\n**Was ist deine Idee:** Gegen welchen Wert geht $c_n$? Und wie könntest du den Term umformen, sodass du ihn aus einfacheren Grenzwerten berechnen kannst?\n\nWenn dir die Grenzwertsätze neu sind, sag es, dann erkläre ich sie dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 230,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c61af0a9-7d56-5505-a70d-ee097c3b747f"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+      "expectedStateVersion": 230,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 231
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 231,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+      "expectedStateVersion": 231,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 318,
+   "conversation": 49,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ eine neue Sitzung, falls die jetzige dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 319,
+   "conversation": 50,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grenzwerte von Folgen mit Grenzwertsätzen begründen\n\nEs geht darum, vorherzusagen, worauf eine Folge auf lange Sicht hinausläuft, und das sauber zu begründen.\n\n**Ein Beispiel zum Einstieg:** In einem Becken sind 50 Liter reines Wasser. Jede Minute fließen 10 Liter Salzwasser mit 300 g Salz dazu. Nichts läuft ab, und alles mischt sich sofort. Nach $n$ Minuten enthält ein Liter so viele Gramm Salz:\n\n$$c_n=\\frac{300n}{50+10n}$$\n\nNach 5 Minuten sind es 15 g, nach 95 Minuten 28,5 g.\n\n**Was glaubst du:** Welchem Wert nähert sich $c_n$, und wie könntest du das aus dem Term heraus begründen?\n\nEine erste Idee reicht. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 231,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+      "expectedStateVersion": 231,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 320,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, $c_n$ nähert sich 30 g pro Liter, weil das zufließende Salzwasser 300 g auf 10 L enthält und die 50 L reines Wasser irgendwann kaum noch ins Gewicht fallen.\n\nAus dem Term: Ich teile Zähler und Nenner durch $n$ und bekomme $c_n=\\frac{300}{\\frac{50}{n}+10}$. Für $n\\to\\infty$ geht $\\frac{50}{n}\\to 0$, also $c_n\\to\\frac{300}{10}=30$.",
+   "coach": [
+    "**Richtig, der Grenzwert ist 30 g pro Liter.** Deine anschauliche Begründung passt, und die Umformung trägt den Beweis.\n\nEine Sache gehört noch in die Begründung: Den Grenzwertsatz für Quotienten darfst du nur anwenden, weil Zähler und Nenner jeweils einen Grenzwert haben **und** der Grenzwert des Nenners, hier $10$, **nicht null** ist.\n\nJetzt eine Aufgabe, bei der die Voraussetzungen wichtig werden und nicht jede Folge brav konvergiert.\n\n### Rechtecke aus Licht\n\nBei einer Lichtshow zeigt ein Projektor nacheinander Rechtecke auf einer Wand. Das Rechteck mit der Nummer $n=1,2,3,\\dots$ hat diese Breite und diese Höhe, beide in Metern:\n\n$$b_n=\\frac{6n+4}{2n+1} \\qquad h_n=5-4\\cdot 0{,}5^n$$\n\nDen Flächeninhalt eines Rechtecks berechnest du als Breite mal Höhe.\n\n**a)** Bestimme die Grenzwerte der Breite und der Höhe mit den Grenzwertsätzen.\n\n**b)** Bestimme den Grenzwert des Flächeninhalts und den Grenzwert des Verhältnisses $\\frac{b_n}{h_n}$. Schreibe dein Argument in Zeichen und in Worten auf.\n\n**c)** In einer zweiten Show ist das Rechteck $\\frac{3}{n}$ Meter breit und $2n+1$ Meter hoch. Kim sagt: „Die Breite geht gegen null. Also geht auch der Flächeninhalt gegen null.“ Finde den Fehler und bestimme den richtigen Grenzwert.\n\n**d)** In einer dritten Show ist die Breite $\\frac{c\\cdot n+5}{4n+3}$ Meter mit einer festen Zahl $c$. Die Höhe ist $h_n$ wie oben. Bestimme $c$ so, dass der Flächeninhalt gegen $10\\,\\mathrm{m^2}$ geht. Was passiert mit dem Flächeninhalt, wenn die Breite so bleibt, die Höhe aber $n$ Meter beträgt?\n\n**e)** In einer vierten Show ist die Breite $\\frac{4n+3\\cdot(-1)^n}{n+1}$ Meter. Hat diese Folge einen Grenzwert? Trenne dazu gerade und ungerade Nummern und begründe deine Antwort.\n\nDu kannst alles auf einmal schicken oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 321,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bei der Breite teile ich Zähler und Nenner durch $n$:\n\n$$b_n=\\frac{6+\\frac4n}{2+\\frac1n}\\to\\frac{6+0}{2+0}=3$$\n\nDen Quotientensatz darf ich anwenden, weil Zähler und Nenner konvergieren und der Grenzwert des Nenners $2\\neq 0$ ist.\n\nBei der Höhe gilt $0{,}5^n\\to 0$, weil $|0{,}5|<1$ ist. Also $h_n\\to 5-4\\cdot 0=5$.\n\n**b)** Beide Folgen konvergieren, deshalb darf ich den Produktsatz benutzen:\n\n$$\\lim (b_n\\cdot h_n)=\\lim b_n\\cdot\\lim h_n=3\\cdot 5=15$$\n\nDer Flächeninhalt geht also gegen $15\\,\\mathrm{m^2}$.\n\nFür das Verhältnis nehme ich den Quotientensatz. Er gilt, weil beide Folgen konvergieren, $\\lim h_n=5\\neq0$ ist und auch jedes $h_n\\ge 3$ ist:\n\n$$\\lim\\frac{b_n}{h_n}=\\frac35$$\n\nIn Worten: Auf lange Sicht ist das Rechteck fast 3 m breit und 5 m hoch.\n\n**c)** Kims Fehler: Die Höhe $2n+1$ wächst unbeschränkt und hat keinen Grenzwert, also darf man den Produktsatz nicht anwenden. \"Null mal etwas\" gilt hier nicht. Ich multipliziere zuerst aus:\n\n$$\\frac3n\\cdot(2n+1)=6+\\frac3n\\to 6$$\n\nDer Flächeninhalt geht gegen $6\\,\\mathrm{m^2}$.\n\n**d)** Breite: $\\frac{c+\\frac5n}{4+\\frac3n}\\to\\frac c4$\n\nFläche: $\\frac c4\\cdot 5=10$, also $c=8$. Probe: $\\frac84\\cdot5=10$.\n\nMit Höhe $n$ und $c=8$ geht die Breite gegen 2, aber die Höhe wächst unbeschränkt. Die Fläche ist\n\n$$\\frac{8n^2+5n}{4n+3}=\\frac{8n+5}{4+\\frac3n}$$\n\nDer Zähler wächst unbeschränkt und der Nenner geht gegen 4. Die Fläche wächst also über jede Grenze und hat keinen (endlichen) Grenzwert.\n\n**e)** Gerade $n$, also $(-1)^n=1$:\n\n$$\\frac{4n+3}{n+1}=\\frac{4+\\frac3n}{1+\\frac1n}\\to 4$$\n\nUngerade $n$, also $(-1)^n=-1$:\n\n$$\\frac{4n-3}{n+1}=\\frac{4-\\frac3n}{1+\\frac1n}\\to 4$$\n\nJede Nummer ist entweder gerade oder ungerade, und beide Teilfolgen haben denselben Grenzwert. Deshalb hat die ganze Folge den Grenzwert 4. Das $(-1)^n$ lässt die Werte zwar hin und her springen, aber der Ausschlag wird durch das $n+1$ im Nenner immer kleiner.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. „Grenzwerte von Folgen mit Grenzwertsätzen begründen“ ist damit gemeistert und gespeichert.**\n\n- **a) und b):** Du hast die Voraussetzungen jeweils geprüft, auch den Nenner beim Quotientensatz. Die Grenzwerte 3, 5, 15 und $\\frac35$ stimmen.\n- **c):** Du hast den Fehler genau getroffen: Ohne Grenzwert der Höhe gibt es keinen Produktsatz. Erst umformen liefert richtig 6.\n- **d):** $c=8$ stimmt, und die Divergenz ist sauber begründet.\n- **e):** Die Aufteilung in gerade und ungerade Nummern mit dem gemeinsamen Grenzwert 4 ist vollständig.\n\nEine kleine Präzisierung zu e): Die Werte springen nicht *um* die 4 herum. Es ist $4-\\frac{1}{n+1}$ für gerade und $4-\\frac{7}{n+1}$ für ungerade $n$. Alle Glieder liegen also unter 4, nur unterschiedlich weit davon entfernt.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme „Folgen auf Monotonie, Beschränktheit und Konvergenz untersuchen“.\n\nIst es okay, wenn wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+      "expectedStateVersion": 231,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c61af0a9-7d56-5505-a70d-ee097c3b747f",
+      "savedMastery": 1,
+      "stateVersion": 232,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b66d13c5-187e-530b-b4d3-efc7506a7f34"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 322,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit: **1 fällige Karte**. Bearbeite sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit den Folgen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 232,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 232,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 323,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen auf Monotonie, Beschränktheit und Konvergenz untersuchen (LK)\n\nBisher hast du Grenzwerte ausgerechnet. Jetzt geht es auch darum, schon aus dem Verhalten einer Folge zu schließen, **ob** sie überhaupt einen Grenzwert hat: Steigt oder fällt sie durchgehend? Bleibt sie zwischen zwei Schranken?\n\n### Training mit dem Zauberwürfel\n\nMia trainiert mit dem Zauberwürfel. Ein Modell beschreibt, wie viele Sekunden sie nach $n$ Trainingswochen für eine Lösung braucht:\n\n$$t_n=\\frac{20n+70}{n+1}\\qquad(n=1,2,3,\\dots)$$\n\n**a)** Berechne $t_1$, $t_4$ und $t_9$. Zeige, dass $t_n=20+\\frac{50}{n+1}$ gilt. Untersuche die Folge auf Monotonie und Beschränktheit.\n\n**b)** Was folgt aus a) für die Konvergenz? Bestimme den Grenzwert. Ab welcher Woche braucht Mia im Modell weniger als $21$ Sekunden?\n\n**c)** Ben sagt: „Die Folge fällt, und alle Werte sind größer als $15$. Also ist der Grenzwert $15$.“ Was stimmt an seiner Aussage, und was ist falsch?\n\n**d)** Gib drei eigene Folgen an und begründe jeweils: eine beschränkte Folge ohne Grenzwert, eine monotone Folge ohne Grenzwert und eine Folge mit dem Grenzwert $20$, die nicht monoton ist.\n\nLeg gern direkt los. Wenn du zuerst eine Erklärung zu Monotonie und Schranken möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 233,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b66d13c5-187e-530b-b4d3-efc7506a7f34"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+      "expectedStateVersion": 233,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 234
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 234,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+      "expectedStateVersion": 234,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 324,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Werte:\n$t_1=\\frac{90}{2}=45$, $t_4=\\frac{150}{5}=30$, $t_9=\\frac{250}{10}=25$\n\nUmformung:\n$$t_n=\\frac{20(n+1)+50}{n+1}=20+\\frac{50}{n+1}$$\n\nMonotonie:\n$$t_{n+1}-t_n=\\frac{50}{n+2}-\\frac{50}{n+1}=\\frac{-50}{(n+1)(n+2)}<0$$\nDie Folge ist also streng monoton fallend.\n\nBeschränktheit: Weil $\\frac{50}{n+1}>0$ ist, gilt $t_n>20$. Weil die Folge fällt, gilt $t_n\\le t_1=45$. Also ist $20<t_n\\le 45$, die Folge ist beschränkt.\n\n**b)** Eine monotone und beschränkte Folge konvergiert. Wegen $\\frac{50}{n+1}\\to 0$ gilt $\\lim t_n=20$.\n\nWeniger als 21 Sekunden:\n$$20+\\frac{50}{n+1}<21 \\iff 50<n+1 \\iff n>49$$\nAlso ab Woche 50. Probe: $t_{49}=21$ (noch nicht weniger), $t_{50}=20+\\frac{50}{51}\\approx 20{,}98$.\n\n**c)** Richtig ist, dass die Folge fällt und alle Werte größer als 15 sind. Daraus folgt auch, dass sie konvergiert.\n\nFalsch ist der Schluss, dass 15 der Grenzwert ist. Eine untere Schranke muss nicht der Grenzwert sein. Hier ist sogar immer $t_n>20$, der Abstand zu 15 bleibt also größer als 5. Der Grenzwert ist 20, das ist die größte untere Schranke.\n\n**d)**\n- **Beschränkt ohne Grenzwert:** $a_n=(-1)^n$. Alle Werte liegen zwischen $-1$ und $1$. Die geraden Glieder sind immer 1, die ungeraden immer $-1$, es gibt also keinen gemeinsamen Grenzwert.\n- **Monoton ohne Grenzwert:** $a_n=n$. Wegen $a_{n+1}-a_n=1>0$ steigt sie, wächst aber über jede Schranke.\n- **Grenzwert 20, nicht monoton:** $a_n=20+\\frac{(-1)^n}{n}$. Die ersten Glieder sind $19;\\ 20{,}5;\\ 19{,}67$, also geht es erst hoch und dann wieder runter. Der Abstand zu 20 ist $\\frac1n\\to 0$, daher ist der Grenzwert 20.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. „Folgen auf Monotonie, Beschränktheit und Konvergenz untersuchen“ ist damit gemeistert und gespeichert.**\n\n- **a):** Die Werte und die Umformung stimmen. Monotonie und die Schranken $20<t_n\\le 45$ hast du für alle $n$ gezeigt, nicht nur an Beispielen.\n- **b):** Du schließt aus „monoton und beschränkt“ auf Konvergenz, bestimmst den Grenzwert 20 und findest mit Woche 50 die richtige Grenze, samt Probe bei $n=49$.\n- **c):** Du trennst sauber zwischen irgendeiner unteren Schranke (15) und der größten unteren Schranke (20).\n- **d):** Alle drei Beispiele passen und sind begründet.\n\nJetzt sind **3 Lernkarten** dieser Einheit fällig. Danach käme die Prüfungsaufgabe „Sterne für die Eisdiele“.\n\nMachen wir mit den Lernkarten weiter, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+      "expectedStateVersion": 234,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+      "savedMastery": 1,
+      "stateVersion": 235,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "420db6a0-e003-57e0-811c-08c610f2d0e4"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 325,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **3 fälligen Lernkarten** sind bereit. Bearbeite sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es zur Prüfungsaufgabe „Sterne für die Eisdiele“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-extensions",
+      "expectedStateVersion": 235,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 235,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 326,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sterne für die Eisdiele\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Du bearbeitest sie allein und gibst alles einmal als Text ab. Rechnungen und Begründungen müssen erkennbar sein.\n\n---\n\nEin Portal zeigt zu jedem Geschäft den Durchschnitt seiner Bewertungen an. Das ist die Summe aller Sterne geteilt durch die Anzahl aller Bewertungen. Jede Bewertung besteht aus einem, zwei, drei, vier oder fünf Sternen. Das Portal rundet den Durchschnitt nicht.\n\n**A.** Eine Eisdiele hat $20$ alte Bewertungen mit dem Durchschnitt $3$. Von nun an gibt jeder neue Gast $5$ Sterne. Stelle einen Term für den Durchschnitt $m_n$ nach $n$ neuen Bewertungen auf, $n=1,2,3,\\dots$ Untersuche die Folge auf Monotonie und Beschränktheit. Bestimme ihren Grenzwert. Gib dazu den Abstand zum Grenzwert als Term an und begründe, dass dieser Abstand beliebig klein wird. Berechne auch, ab welcher neuen Bewertung der Durchschnitt über $4{,}9$ liegt.\n\n**B.** Nimm für dieselbe Eisdiele einen anderen Verlauf an. Sie startet wieder mit $20$ alten Bewertungen und dem Durchschnitt $3$. Die neuen Gäste geben nun abwechselnd $5$ und $2$ Sterne, der erste gibt $5$. Der Durchschnitt nach $n$ neuen Bewertungen heißt jetzt $w_n$. Berechne $w_n$ für $n=1,2,3,4,1000,1001$ auf drei Nachkommastellen. Formuliere eine Vermutung über das Verhalten auf lange Sicht und beweise sie. Tarek behauptet: „Der Durchschnitt springt für immer auf und ab. Die Folge ist also nicht monoton. Deshalb hat sie keinen Grenzwert.“ Beurteile beides mit Begründung: Springt der Durchschnitt wirklich für immer auf und ab? Und ist Tareks Schluss richtig, dass es deshalb keinen Grenzwert gibt?\n\n**C.** Auch ein Café bekommt neue Bewertungen. Jeder neue Gast gibt dort dieselbe Anzahl von Sternen. Nach $n$ neuen Bewertungen ist der Durchschnitt\n\n$$q_n=2+\\frac{72}{n+30}\\qquad(n=0,1,2,\\dots)$$\n\nBei $n=0$ gibt es nur die alten Bewertungen. Ermittle aus dem Term drei Angaben: wie viele Sterne jeder neue Gast gibt, wie viele alte Bewertungen es gibt und welchen Durchschnitt die alten Bewertungen haben. Begründe jede Angabe. Ein zweites Café hat zehnmal so viele alte Bewertungen mit demselben alten Durchschnitt. Seine neuen Gäste geben genauso viele Sterne wie die im ersten Café. Stelle den Term für dieses zweite Café auf und gib den Grenzwert an.\n\n**D.** Eine Bäckerei zählt ihre Bewertungen nach Wochen. Nach $n$ Wochen hat sie insgesamt $f_n=n^2+6n$ Bewertungen mit fünf Sternen und $u_n=n^2+4$ andere Bewertungen, $n=1,2,3,\\dots$ Jule untersucht den Anteil der Bewertungen mit fünf Sternen an allen Bewertungen. Der Vorsprung der Bewertungen mit fünf Sternen ist $v_n=f_n-u_n$. Jule schreibt: „Der Vorsprung $6n-4$ wächst über jede Grenze. Also haben irgendwann fast alle Bewertungen fünf Sterne, und der Anteil geht gegen $1$.“ Erkläre Jules Fehler. Bestimme den richtigen Grenzwert mit den Grenzwertsätzen. Stelle dein Argument in Zeichen und in Worten dar. Prüfe außerdem mit einer Rechnung, ob Jule mit dem wachsenden Vorsprung recht hat. Konvergiert die Folge $v_n$?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 238,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "420db6a0-e003-57e0-811c-08c610f2d0e4"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+      "expectedStateVersion": 238,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 239
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 239,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 327,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Eisdiele, nur 5 Sterne**\n\nDie alten Bewertungen haben zusammen $20\\cdot 3=60$ Sterne, also\n\n$$m_n=\\frac{60+5n}{20+n}=5-\\frac{40}{n+20}$$\n\n- **Monotonie:** $m_{n+1}-m_n=\\frac{40}{n+20}-\\frac{40}{n+21}=\\frac{40}{(n+20)(n+21)}>0$. Die Folge steigt streng monoton.\n- **Beschränktheit:** Weil sie steigt, ist $m_n\\ge m_1=\\frac{65}{21}$. Wegen $\\frac{40}{n+20}>0$ ist $m_n<5$.\n- **Grenzwert:** $\\lim m_n=5$. Der Abstand ist $|m_n-5|=\\frac{40}{n+20}$. Für jedes noch so kleine $\\varepsilon>0$ gilt $\\frac{40}{n+20}<\\varepsilon$, sobald $n>\\frac{40}{\\varepsilon}-20$. Der Abstand wird also beliebig klein.\n- **Über 4,9:** $\\frac{40}{n+20}<0{,}1 \\iff n+20>400 \\iff n>380$. Also ab der 381. neuen Bewertung (bei $n=380$ ist es genau 4,9).\n\n**B. Abwechselnd 5 und 2 Sterne**\n\nJe zwei Gäste bringen 7 Sterne:\n\n$$w_{2k}=\\frac{60+7k}{20+2k}\\qquad w_{2k+1}=\\frac{65+7k}{21+2k}$$\n\n| $n$ | 1 | 2 | 3 | 4 | 1000 | 1001 |\n|---|---|---|---|---|---|---|\n| $w_n$ | 3,095 | 3,045 | 3,130 | 3,083 | 3,490 | 3,492 |\n\n**Vermutung:** $w_n\\to 3{,}5$.\n\n**Beweis:**\n$$w_{2k}=3{,}5-\\frac{10}{20+2k}\\to 3{,}5\\qquad w_{2k+1}=3{,}5-\\frac{8{,}5}{21+2k}\\to 3{,}5$$\nJedes $n$ ist gerade oder ungerade, und beide Teilfolgen haben denselben Grenzwert. Also ist $\\lim w_n=3{,}5$.\n\n**Springt er für immer?** Ja. Kommt die Bewertung $x$ neu dazu, gilt\n\n$$w_{n+1}-w_n=\\frac{(20+n)w_n+x}{21+n}-w_n=\\frac{x-w_n}{n+21}$$\n\nAus den Formeln oben folgt $3\\le w_n<3{,}5$ (beide Teile steigen, Startwerte 3 und $\\frac{65}{21}$). Bei $x=5$ ist die Änderung also immer positiv, bei $x=2$ immer negativ. Der Durchschnitt geht für immer abwechselnd hoch und runter und ist nicht monoton. Die Sprünge werden aber beliebig klein, denn ihr Betrag ist höchstens $\\frac{3}{n+21}$.\n\n**Tareks Schluss** ist falsch. „Monoton und beschränkt“ reicht für Konvergenz, ist aber nicht nötig. Eine nicht monotone Folge kann trotzdem konvergieren, wie diese hier gegen 3,5.\n\n**C. Café**\n\nDer Durchschnitt hat die Form $\\frac{A+sn}{N+n}$ ($N$ alte Bewertungen, $A$ alte Sterne, $s$ Sterne pro neuem Gast). Das kann man schreiben als $s+\\frac{A-sN}{n+N}$.\n\nVergleich mit $2+\\frac{72}{n+30}$:\n- **Sterne pro Gast:** Der Grenzwert ist links $s$ und rechts 2, also $s=2$.\n- **Anzahl alt:** Dann muss $\\frac{A-2N}{n+N}=\\frac{72}{n+30}$ für alle $n$ gelten, also $(A-2N)(n+30)=72(n+N)$. Der Vergleich der Faktoren vor $n$ gibt $A-2N=72$, der Vergleich der Zahlen ohne $n$ gibt $72\\cdot 30=72N$, also $N=30$.\n- **Alter Durchschnitt:** $q_0=2+\\frac{72}{30}=4{,}4$ (das sind $A=132$ Sterne).\n\n**Zweites Café:** 300 alte Bewertungen mit $300\\cdot 4{,}4=1320$ Sternen:\n\n$$r_n=\\frac{1320+2n}{300+n}=2+\\frac{720}{n+300}\\to 2$$\n\n**D. Bäckerei**\n\n**Jules Fehler:** Sie schaut nur auf den absoluten Vorsprung. Für den Anteil zählt der Vorsprung im Verhältnis zur Gesamtzahl. Der Vorsprung wächst nur wie $6n$, die Gesamtzahl aber wie $2n^2$.\n\nAnteil:\n$$a_n=\\frac{f_n}{f_n+u_n}=\\frac{n^2+6n}{2n^2+6n+4}=\\frac{1+\\frac6n}{2+\\frac6n+\\frac4{n^2}}$$\n\nZähler geht gegen 1, Nenner gegen $2\\neq0$. Nach dem Quotientensatz gilt $\\lim a_n=\\frac12$.\n\n**In Worten:** Auf lange Sicht hat nur etwa die Hälfte aller Bewertungen fünf Sterne. Beide Gruppen wachsen wie $n^2$, und der Vorsprung fällt im Vergleich dazu immer weniger ins Gewicht.\n\n**Vorsprung:** $v_n=(n^2+6n)-(n^2+4)=6n-4$. Für jede Schranke $S$ ist $6n-4>S$, sobald $n>\\frac{S+4}{6}$. Jule hat also recht, dass der Vorsprung über jede Grenze wächst. Deshalb konvergiert $v_n$ **nicht**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**„Sterne für die Eisdiele“ ist damit nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Term, strenge Monotonie und Schranken für alle $n$. Grenzwert 5 mit Abstandsterm und $\\varepsilon$-Argument. Ab der 381. Bewertung, mit Beleg. |\n| **B** | 3 / 3 | Alle sechs Werte, Beweis für gerade und ungerade $n$ mit Grenzwert 3,5. Dauerhaftes Auf und Ab begründet, Tareks Schluss widerlegt. |\n| **C** | 3 / 3 | $s=2$, $N=30$ und alter Durchschnitt 4,4 sauber hergeleitet. Term und Grenzwert für das zweite Café stimmen. |\n| **D** | 3 / 3 | Jules Fehler erklärt, Grenzwert $\\frac12$ in Zeichen und Worten. Vorsprung nachgerechnet und Divergenz begründet. |\n\n**Zwei Ideen aus der Musterlösung zum Vergleich:**\n\n- **Zu B:** Für das ewige Auf und Ab genügt schon, dass der Durchschnitt immer zwischen 2 und 5 liegt. Dann hebt jede 5 ihn an und jede 2 senkt ihn. Deine Eingrenzung auf $3\\le w_n<3{,}5$ ist genauer, aber dafür nicht nötig.\n- **Zu D:** Man kann den Anteil auch so schreiben:\n\n$$\\frac{f_n}{f_n+u_n}=\\frac12+\\frac12\\cdot\\frac{v_n}{f_n+u_n}$$\n\nDaran sieht man direkt, warum der Vorsprung keine Rolle spielt: Er wächst zwar, aber geteilt durch die Gesamtzahl geht er gegen null.\n\nAls Nächstes käme „Arithmetische Reihen untersuchen“. Machen wir damit weiter, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+      "expectedStateVersion": 239,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "420db6a0-e003-57e0-811c-08c610f2d0e4",
+      "savedMastery": 1,
+      "stateVersion": 240,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 22.5
+   }
+  },
+  {
+   "index": 328,
+   "conversation": 50,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arithmetische Reihen untersuchen\n\nBisher ging es um einzelne Folgenglieder. Jetzt **addierst** du sie: Wie groß ist die Summe der ersten $n$ Glieder, und was passiert mit ihr, wenn $n$ immer größer wird?\n\n### Plätze im Theater\n\nIn einem Theater hat die erste Reihe $14$ Plätze. Jede weitere Reihe hat $3$ Plätze mehr als die Reihe davor.\n\n**a)** Berechne, wie viele Plätze die zwölfte Reihe hat und wie viele Plätze die ersten zwölf Reihen zusammen haben.\n\n**b)** Ein neuer Saal soll nach demselben Muster gebaut werden und mindestens $600$ Plätze haben. Bestimme die kleinste Anzahl von Reihen, die dafür reicht.\n\n**c)** In einem kleineren Saal hat die erste Reihe ebenfalls $14$ Plätze, und von Reihe zu Reihe kommen immer gleich viele Plätze hinzu. Die ersten zehn Reihen haben zusammen $230$ Plätze. Berechne, wie viele Plätze je Reihe hinzukommen.\n\n**d)** Ein dritter Saal wird nach hinten schmaler. Die erste Reihe hat $40$ Plätze, jede weitere $2$ weniger. Jonas sagt: „Die Reihen werden immer kürzer. Also nähert sich $S_n$ in der Summenformel für immer größeres $n$ einem festen Wert.“ Beurteile das mit der Summenformel. Erkläre auch, bis zu welcher Reihe die Formel zum Saal passt.\n\nProbier es direkt. Wenn du die Summenformel zuerst hergeleitet sehen möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4",
+      "expectedStateVersion": 240,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 241
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 241,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "74b5a01b-c086-51d0-bc66-046029c92ef7"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4",
+      "expectedStateVersion": 241,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.1
+   }
+  }
+ ]
+}

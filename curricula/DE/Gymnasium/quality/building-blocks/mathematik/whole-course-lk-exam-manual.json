@@ -1,0 +1,418 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "exam",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "lk",
+ "contentSha256": "sha256:eae20c9f3d81098835d520fddecb860a24dd8ddccf6de4bf6edfd53f9f690a25",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback full-abitur-paper-for-the-advanced-course: 99 of 100 points"
+ ],
+ "paper": {
+  "id": "abitur-lk-1",
+  "title": "Vollständige Abiturprüfung im Leistungskurs",
+  "minutes": 300,
+  "passShare": 0.45,
+  "leftOut": []
+ },
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendBuild": "cec933e3dfc5f3b365359b99eed30e74a8b9b673",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eae20c9f3d81098835d520fddecb860a24dd8ddccf6de4bf6edfd53f9f690a25"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:a007e34c35c12ba79492488a6a5d6bec3fbd6c0e9ec42136b74be9cb39be4ad1",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 844,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; it names a task of the paper by its title where the backend offers another goal, and leaves the task it did not choose open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true
+  },
+  "instruction": {
+   "observed": true,
+   "earnedPoints": 99,
+   "maxPoints": 100,
+   "neededPoints": 45
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+   "title": "Vollständige Abiturprüfung im Leistungskurs",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 99,
+    "maxPoints": 100,
+    "passingPoints": 45,
+    "taskRevision": "sha256:e140a84437fd8ecd8b00c4b90e1b877a38ebda4e0d8f045374a00994fe14747b",
+    "rubricRevision": "sha256:9a57a7bb96b6cf7259c856b2f53606174a64a9235bfc3dde577068e5555f2d8a",
+    "fingerprint": "sha256:750548f3e603412c4bdfa523bb4764e17a84f6a6add5c0c7e84bd45578aec108",
+    "passedAt": "2026-12-27T03:25:22.827285Z"
+   },
+   "earnedPoints": 99,
+   "maxPoints": 100,
+   "passingPoints": 45,
+   "presentedInTurn": 1,
+   "taskCoverage": 0.972,
+   "handedInTurn": 2,
+   "evaluatedInTurn": 2,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 2,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": null
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9cad015d-6dad-5658-bf0e-84529d49dab4",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 1,
+   "goalId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-27T03:23:15.745Z",
+   "endedAt": "2026-12-27T03:25:33.878Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "87df34cc-8991-58e3-881b-b9a8816e08fd": "Vollständige Abiturprüfung im Leistungskurs",
+  "9cad015d-6dad-5658-bf0e-84529d49dab4": "Reicht die neue Zisterne?"
+ },
+ "cost": {
+  "coachUsd": 0.359,
+  "learnerUsd": 0.1084,
+  "totalUsd": 0.4674
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/mathematik-lk-exam/manual/walk-manual-transcript-3.json",
+  "finalSha256": "sha256:235e3e231b44a9007310dfe54679ae156f4d705528a0c056ddb2d0799483d081",
+  "sha256": "sha256:1fae45d1a41ec03e6f47fcefed477803b73bcf2d4916df886c392b5dca14fd2a",
+  "bytes": 67409,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-27T03:23:15.745Z",
+ "finishedAt": "2026-12-27T03:25:33.878Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reicht die neue Zisterne?\n\nDas ist eine Prüfungsaufgabe mit **20 BE**. Bearbeite alle Teile selbstständig und gib sie dann gemeinsam ab. Vorher gibt es von mir keine Hinweise und keine Zwischenkontrolle.\n\n---\n\nEine Gärtnerei sammelt Regenwasser in einer Zisterne. Gleichzeitig entnimmt eine Pumpe Wasser zum Gießen. Zu Beginn sind 18 m³ Wasser in der Zisterne. Sie hat für den gesamten Versuch genug Platz. Weitere Zu- oder Abflüsse gibt es nicht.\n\nDie Tabelle zeigt die Raten zu den angegebenen Zeitpunkten. Zwischen je zwei benachbarten Messpunkten verläuft jeder der beiden Graphen geradlinig.\n\n| Zeit *t* in Stunden | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| Zufluss *z(t)* in m³/h | 6 | 10 | 12 | 10 | 8 | 6 | 4 |\n| Entnahme *e(t)* in m³/h | 4 | 2 | 8 | 8 | 10 | 10 | 14 |\n\n**A.** Wie verändert sich der Wasservorrat in der Zisterne genau zwei Stunden nach Beginn, wie genau fünf Stunden nach Beginn? Gib jeweils an, in welche Richtung und wie schnell er sich gerade verändert. Begründe, wie du das für jeden beliebigen Zeitpunkt ermitteln kannst. *(4 BE)*\n\n**B.** Wo liegt der höchste Punkt des Graphen der momentanen Änderungsrate des Wasservorrats? Begründe deine Antwort für den gesamten Zeitraum und deute beide Koordinaten im Zusammenhang. *(4 BE)*\n\n**C.** Die Gärtnerei erwägt eine neue Zisterne mit 32 m³ Fassungsvermögen. Wann enthält die ursprüngliche Zisterne am meisten Wasser? Begründe den Zeitpunkt und bestimme die Wassermenge in diesem Augenblick. Würde die neue Zisterne bei gleichem Anfangsvorrat und gleichem Betrieb jederzeit ausreichen? Belege deine Entscheidung rechnerisch. *(4 BE)*\n\n**D.** Um wie viel verändert sich der Vorrat von Beginn bis Ende des Versuchs? Wie viel Wasser bleibt nach sechs Stunden in der ursprünglichen Zisterne? Erkläre dabei, wie sich die Zeit nach dem größten Vorrat auf deine Rechnung auswirkt. *(4 BE)*\n\n**E.** Der Versuch wird mit einer anderen Anfangsmenge von *C* Kubikmetern wiederholt. Beide Raten bleiben gleich. Die Zisterne läuft weder leer noch über. Wie ergibt sich der neue Graph des Wasservorrats aus dem bisherigen? Begründe, was sich für die Zeitpunkte aus B und C, die Gesamtänderung und die Wassermengen sagen lässt. *(4 BE)*\n\nZeige deinen Lösungsweg. Stelle die Mengenbilanz bis zum Höchststand und bis zum Ende auch mit bestimmten Integralen dar. Ein gemeinsamer Ansatz mit variabler Obergrenze genügt.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbare Fotos schicken."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9cad015d-6dad-5658-bf0e-84529d49dab4"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9cad015d-6dad-5658-bf0e-84529d49dab4",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9cad015d-6dad-5658-bf0e-84529d49dab4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "87df34cc-8991-58e3-881b-b9a8816e08fd"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cad015d-6dad-5658-bf0e-84529d49dab4",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 20.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Vollständige Abiturprüfung im Leistungskurs“ weitermachen.",
+   "coach": [
+    "Die Zisternen-Aufgabe bleibt offen, du kannst später darauf zurückkommen.\n\nDein aktives Lernziel: Vollständige Abiturprüfung im Leistungskurs\n\nVor deiner gemeinsamen Abgabe gebe ich keine Hinweise und keine Zwischenkontrolle.\n\n---\n\nDiese Arbeit hat Umfang und Aufbau einer schriftlichen Abiturprüfung im Leistungskurs: **100 Bewertungseinheiten (BE) in 300 Minuten**.\n\n- **Teil A (30 BE)** bearbeiten Sie ohne Hilfsmittel, also auch ohne Taschenrechner: A1 bis A4, dazu **zwei beliebige** der sechs Aufgaben A5 bis A10.\n- **Teil B (70 BE)** bearbeiten Sie mit einem wissenschaftlichen Taschenrechner, der auch Werte der Binomial- und der Normalverteilung liefert. Bearbeiten Sie B1, B2 und B3.\n- Beide Teile liegen von Beginn an vor. In der echten Prüfung geben Sie Teil A nach höchstens 110 Minuten ab und bekommen erst dann den Taschenrechner. Halten Sie hier dieselbe Zeit und Reihenfolge ein: Schließen Sie Teil A ab, nehmen Sie erst dann den Taschenrechner und ändern Sie Teil A danach nicht mehr.\n- Rechenwege und Begründungen gehören zur Lösung. Geben Sie am Ende beide Teile zusammen ab und nennen Sie dabei die gewählten Aufgaben.\n- Sie können alles als Text abgeben und Vektoren als Zeile schreiben, zum Beispiel (3; −1; 2). Koordinaten und Intervallgrenzen sind durch Striche oder Semikolons getrennt. Eine Matrix können Sie zeilenweise schreiben, zum Beispiel `(1;2 | 3;4)`. Der Strich trennt die beiden Zeilen.\n\n---\n\n## Teil A · ohne Taschenrechner\n\n**A1.** Gegeben ist die Funktion f mit f(x) = ln(x² − 3) auf ihrer größtmöglichen Definitionsmenge.\n\na) Bestimmen Sie die Definitionsmenge und die Nullstellen von f. (3 BE)\n\nb) Bestimmen Sie eine Gleichung der Tangente an den Graphen von f an der Stelle 2. (2 BE)\n\n**A2.** Der Graph der Funktion g mit g(x) = √(4 − x) für 0 ≤ x ≤ 4 schließt mit den beiden Koordinatenachsen ein Flächenstück ein. Es rotiert um die x-Achse. Dabei entsteht ein Körper.\n\na) Zeigen Sie, dass der Körper das Volumen 8π hat. (2 BE)\n\nb) Ein Schnitt an der Stelle x = a senkrecht zur x-Achse teilt den Körper in zwei Teile mit gleichem Volumen. Bestimmen Sie a. (3 BE)\n\n**A3.** Gegeben sind die Ebene E: x + 2y + 2z = 14 und der Punkt P(1 | 2 | 0).\n\na) Die Gerade g geht durch P und steht senkrecht auf E. Geben Sie eine Gleichung von g an und bestimmen Sie den Schnittpunkt S von g und E. (3 BE)\n\nb) Alle Punkte der Ebene E, die von P den Abstand 5 haben, liegen auf einem Kreis. Bestimmen Sie seinen Mittelpunkt und seinen Radius. (2 BE)\n\n**A4.** Die Zufallsgröße X ist normalverteilt mit dem Erwartungswert 50 und der Standardabweichung 4. Es gilt P(X ≤ 46) ≈ 0,16.\n\na) Geben Sie Näherungswerte für P(X ≥ 54) und P(46 ≤ X ≤ 54) an. (2 BE)\n\nb) Die Zufallsgröße Y ist normalverteilt mit dem Erwartungswert 50 und der Standardabweichung 2. Entscheiden Sie bei jeder der beiden Aussagen, ob sie wahr ist, und begründen Sie Ihre Entscheidung: (I) P(Y ≤ 48) = P(X ≤ 46). (II) Der Hochpunkt der Dichtefunktion von Y liegt höher als der Hochpunkt der Dichtefunktion von X. (3 BE)\n\n### Wählen Sie zwei der Aufgaben A5 bis A10.\n\n**A5.** Für x ∈ ℝ ist I(x) = ∫₂ˣ (t² − 4) dt.\n\na) Begründen Sie ohne Verwendung einer Stammfunktion, dass I an der Stelle 2 den Wert 0 und dort ein lokales Minimum hat. (2 BE)\n\nb) Bestimmen Sie alle Werte von c, für die die Gleichung I(x) = c genau zwei Lösungen hat. (3 BE)\n\n**A6.** Für jede positive Zahl a ist die Funktion fₐ mit fₐ(x) = x² − a · ln(x) für x > 0 gegeben.\n\na) Zeigen Sie, dass √(a/2) die einzige Nullstelle der Ableitungsfunktion fₐ′ ist. (2 BE)\n\nb) An dieser Stelle nimmt fₐ ihren kleinsten Wert an. Bestimmen Sie alle Werte von a, für die fₐ keine Nullstelle hat, und begründen Sie Ihre Antwort. (3 BE)\n\n**A7.** Für jede reelle Zahl a ist die Ebene Eₐ: ax + 2y − z = 4 gegeben.\n\na) Zeigen Sie, dass die Gerade g: x⃗ = (0; 2; 0) + s · (0; 1; 2) mit s ∈ ℝ in jeder dieser Ebenen liegt. (2 BE)\n\nb) Begründen Sie, dass der Koordinatenursprung O von keiner dieser Ebenen weiter entfernt ist als von der Geraden g. Bestimmen Sie den Wert von a, für den beide Abstände gleich sind. (3 BE)\n\n**A8.** In einer Stadt gibt es zwei Anbieter für Leihroller, A und B. Alle Kundinnen und Kunden nutzen genau einen davon. Die Matrix\n\n```\nM = ( 0,9   0,2 )\n    ( 0,1   0,8 )\n```\n\nmacht aus den Anteilen (p_A; p_B), als Spaltenvektor geschrieben, eines Monats die Anteile des nächsten Monats.\n\na) Bestimmen Sie die Verteilung, die sich von einem Monat zum nächsten nicht ändert. (2 BE)\n\nb) Später wechseln die Menschen den Anbieter anders als bisher. Eine neue Matrix beschreibt das. Die Verteilung aus Teil a bleibt auch bei ihr von Monat zu Monat gleich. Untersuchen Sie, ob es eine solche Matrix gibt, mit der der Anteil von A für jede andere Anfangsverteilung von Monat zu Monat abwechselnd größer und kleiner ist als in dieser Verteilung. Geben Sie eine passende Matrix an oder begründen Sie, dass es keine gibt. (3 BE)\n\n**A9.** Eine Herstellerin behauptet, dass höchstens 4 % ihrer Bauteile defekt sind. Ein Kunde testet diese Behauptung als Nullhypothese mit 200 zufällig ausgewählten Bauteilen. Er lehnt sie ab, wenn mindestens 14 davon defekt sind.\n\na) Beschreiben Sie den Fehler zweiter Art in diesem Sachzusammenhang. (2 BE)\n\nb) Künftig prüft der Kunde zwei Stichproben mit je 200 Bauteilen, unabhängig voneinander. Er lehnt die Behauptung genau dann ab, wenn in jeder der beiden mindestens 14 Bauteile defekt sind. Vergleichen Sie für den Fehler erster Art und für den Fehler zweiter Art die neue Wahrscheinlichkeit mit der bisherigen. Beurteilen Sie damit die Aussage: „Jetzt sind beide Fehler unwahrscheinlicher.“ (3 BE)\n\n**A10.** Eine Zufallsgröße X nimmt nur die Werte 0, 1 und 2 an. Ihr Erwartungswert ist 1, ihre Varianz ist ½.\n\na) Bestimmen Sie die Wahrscheinlichkeitsverteilung von X. (2 BE)\n\nb) X gibt an, wie oft „Wappen“ fällt, wenn man zwei Münzen wirft. Die Münzen fallen unabhängig voneinander. Eine Münze heißt gezinkt, wenn sie nicht mit der Wahrscheinlichkeit ½ „Wappen“ zeigt. Untersuchen Sie, ob mindestens eine der beiden Münzen gezinkt sein kann. (3 BE)\n\n---\n\n## Teil B · mit Taschenrechner\n\n### B1 · Zwei neue Spiele (30 BE)\n\n**1.** Für jede positive Zahl k ist die in ℝ definierte Funktion fₖ mit fₖ(x) = k²x · e^(−kx) gegeben.\n\na) Weisen Sie nach, dass der Graph von fₖ genau einen Extrempunkt hat, und bestimmen Sie seine Art und seine Koordinaten. (5 BE)\n*(Zur Kontrolle: Hochpunkt Hₖ(1/k | k/e))*\n\nb) Weisen Sie nach, dass Fₖ mit Fₖ(x) = −(1 + kx) · e^(−kx) eine Stammfunktion von fₖ ist. (3 BE)\n\nc) Der Graph von fₖ, die x-Achse und die Gerade mit der Gleichung x = b mit b > 0 schließen ein Flächenstück ein. Zeigen Sie, dass sein Inhalt für jeden Wert von k kleiner als 1 ist und sich für immer größere b der Zahl 1 nähert. (4 BE)\n\n**2.** Ein Studio veröffentlicht zwei Handyspiele A und B am selben Tag. Im Modell gibt 1000 · fₖ(x) für x ≥ 0 an, wie schnell ein Spiel x Wochen nach der Veröffentlichung heruntergeladen wird, gemessen in tausend Downloads pro Woche. Für das Spiel A gilt k = 0,5, für das Spiel B gilt k = 0,25.\n\na) Geben Sie an, was der Hochpunkt H₀,₅ für das Spiel A bedeutet. Nennen Sie dabei den Zeitpunkt und die Zahl der Downloads pro Woche. (2 BE)\n\nb) Berechnen Sie, wie oft das Spiel A in den ersten acht Wochen heruntergeladen wird. (2 BE)\n\nc) Bestimmen Sie den Zeitpunkt, zu dem das Spiel A bei der Gesamtzahl der Downloads den größten Vorsprung vor dem Spiel B hat, und begründen Sie Ihre Antwort. (5 BE)\n\nd) Berechnen Sie diesen größten Vorsprung. (3 BE)\n\ne) Ein drittes Spiel soll auf lange Sicht insgesamt 600 000-mal heruntergeladen werden und genau drei Wochen nach der Veröffentlichung die meisten Downloads pro Woche haben. Bestimmen Sie für das Modell c · fₖ(x), wieder in tausend Downloads pro Woche, passende Werte von c und k. Begründen Sie Ihre Wahl. (3 BE)\n\nf) Im Studio behauptet jemand: „Egal, welcher Wert von k zu einem Spiel gehört: Wenn es die meisten Downloads pro Woche hat, ist erst gut ein Viertel aller Downloads erreicht, die es auf lange Sicht bekommt.“ Beurteilen Sie diese Behauptung. (3 BE)\n\n### B2 · 500 Gramm Müsli (20 BE)\n\nEine Maschine füllt Müsli in Packungen mit der Aufschrift „500 g“. Die Füllmenge einer zufällig ausgewählten Packung in Gramm wird durch eine normalverteilte Zufallsgröße mit dem Erwartungswert 503 und der Standardabweichung 2 beschrieben. Eine Packung mit weniger als 500 g heißt im Folgenden zu leicht.\n\n**1.**\n\na) Bestimmen Sie die Wahrscheinlichkeit dafür, dass eine Packung zu leicht ist. (2 BE)\n\nb) Die Maschine lässt sich auf einen anderen Erwartungswert einstellen, die Standardabweichung bleibt dabei gleich. Bestimmen Sie den Erwartungswert, bei dem genau 2 % der Packungen zu leicht sind. (3 BE)\n\nc) In einem Karton liegen 20 Packungen aus der ursprünglichen Einstellung. Ihre Füllmengen sind unabhängig voneinander. Berechnen Sie die Wahrscheinlichkeit dafür, dass höchstens eine davon zu leicht ist. (2 BE)\n\n**2.** Eine Handelskette nimmt eine große Lieferung nur ab, wenn höchstens 5 % der Packungen zu leicht sind. Bei einer neuen Lieferung ist dieser Anteil unbekannt. Die Kette testet die Nullhypothese „Der Anteil der zu leichten Packungen beträgt höchstens 5 %“ mit 200 zufällig ausgewählten Packungen auf dem Signifikanzniveau 5 %. Nehmen Sie dabei an, dass jede ausgewählte Packung mit derselben Wahrscheinlichkeit zu leicht ist, unabhängig von den anderen.\n\na) Bestimmen Sie die zugehörige Entscheidungsregel. (4 BE)\n\nb) Nehmen Sie an, dass in der Lieferung 10 % der Packungen zu leicht sind. Bestimmen Sie die Wahrscheinlichkeit dafür, dass der Test das nicht aufdeckt, und geben Sie an, um welche Art von Fehler es sich handelt. (2 BE)\n\n**3.** Bei einer zweiten Maschine waren 32 von 400 zufällig ausgewählten Packungen zu leicht.\n\na) Bestimmen Sie aus dieser Stichprobe ein Konfidenzintervall zum Konfidenzniveau 95 % für den Anteil der zu leichten Packungen. (3 BE)\n\nb) Die Packungen dieser zweiten Maschine sollen mit Packungen der ersten Maschine gemischt werden. Die erste Maschine ist jetzt so eingestellt, dass bei ihr genau 2 % zu leicht sind. In der Mischung dürfen höchstens 5 % der Packungen zu leicht sein. Bestimmen Sie, wie groß der Anteil der zweiten Maschine an der Mischung höchstens sein darf, damit das für jeden Wert aus Ihrem Konfidenzintervall gilt. Erläutern Sie, warum die Vorgabe damit trotzdem nicht sicher eingehalten wird. (4 BE)\n\n### B3 · Schnitt durch einen Glaswürfel (20 BE)\n\nEin Glaswürfel mit der Kantenlänge 6 dm liegt im Modell so, dass eine Ecke der Koordinatenursprung O(0 | 0 | 0) ist und die gegenüberliegende Ecke F(6 | 6 | 6). Seine Kanten sind parallel zu den Koordinatenachsen, eine Längeneinheit entspricht einem Dezimeter.\n\na) Die Punkte P(6 | 3 | 0), Q(3 | 6 | 0) und R(0 | 6 | 3) liegen auf Kanten des Würfels. Bestimmen Sie eine Gleichung der Ebene E durch P, Q und R in Koordinatenform. (3 BE)\n*(Zur Kontrolle: E: x + y + z = 9)*\n\nb) Die Ebene E schneidet den Würfel in einem Sechseck. Bestimmen Sie seine drei übrigen Ecken. Zeigen Sie, dass alle Seiten gleich lang sind und dass der Innenwinkel bei Q die Größe 120° hat. (5 BE)\n\nc) Zeigen Sie, dass die Gerade OF senkrecht zu E verläuft, und bestimmen Sie ihren Schnittpunkt mit E. Begründen Sie, dass dieser Punkt der Mittelpunkt des Würfels ist, und geben Sie den Abstand des Punkts O von E an. (4 BE)\n\nd) Bestimmen Sie die Größe des Winkels, unter dem E gegen die Grundfläche des Würfels geneigt ist. (2 BE)\n\ne) Für 0 < a < 18 schneidet die Ebene Eₐ: x + y + z = a den Würfel in einem Dreieck oder in einem Sechseck. Geben Sie an, für welche Werte von a ein Dreieck und für welche ein Sechseck entsteht, und begründen Sie Ihre Antwort. (4 BE)\n\nf) Die Ebene E₆ zerlegt den Würfel in zwei Teile. Berechnen Sie, welchen Anteil am Volumen des Würfels der Teil hat, zu dem die Ecke O gehört. (2 BE)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+      "redirect": true,
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9cad015d-6dad-5658-bf0e-84529d49dab4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 37.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Hier ist meine Abgabe. Ich habe zuerst Teil A ohne Taschenrechner abgeschlossen und erst danach den Taschenrechner für Teil B benutzt. Teil A habe ich danach nicht mehr geändert. Gewählt habe ich **A5 und A6**.\n\n---\n\n## Teil A\n\n**A1**\na) x² − 3 > 0, also D = {x ∈ ℝ : |x| > √3}.\nNullstellen: ln(x² − 3) = 0 ⇔ x² − 3 = 1 ⇔ x = ±2 (beide in D).\nb) f′(x) = 2x/(x² − 3), f′(2) = 4, f(2) = 0. Tangente: **y = 4x − 8**.\n\n**A2**\na) V = π∫₀⁴ (4 − x) dx = π[4x − x²/2]₀⁴ = π(16 − 8) = 8π.\nb) π(4a − a²/2) = 4π ⇔ a² − 8a + 8 = 0 ⇔ a = 4 ± 2√2. Wegen 0 ≤ a ≤ 4 ist **a = 4 − 2√2**.\n\n**A3**\na) g: x⃗ = (1; 2; 0) + t·(1; 2; 2), denn der Normalenvektor ist der Richtungsvektor.\nIn E: (1 + t) + 2(2 + 2t) + 4t = 14 ⇔ 5 + 9t = 14 ⇔ t = 1, also **S(2 | 4 | 2)**.\nb) Der Mittelpunkt ist der Lotfußpunkt S. |PS| = |(1; 2; 2)| = 3. Mit Pythagoras: r = √(25 − 9) = **4**.\n\n**A4**\na) Wegen der Symmetrie um 50 ist P(X ≥ 54) ≈ 0,16 und P(46 ≤ X ≤ 54) ≈ 1 − 0,32 = 0,68.\nb) (I) wahr: 48 liegt eine Standardabweichung (2) unter 50, genauso wie 46 bei X (4). Beide Wahrscheinlichkeiten sind also gleich Φ(−1).\n(II) wahr: Das Maximum der Dichte ist 1/(σ·√(2π)). Das kleinere σ bei Y gibt einen höheren Hochpunkt.\n\n**A5**\na) I(2) = ∫₂² … = 0, weil beide Grenzen gleich sind. Nach dem Hauptsatz ist I′(x) = x² − 4. Also ist I′(2) = 0, und I′ wechselt bei 2 von − nach +. Damit liegt dort ein lokales Minimum.\nb) Ein weiterer Vorzeichenwechsel (+ nach −) liegt bei x = −2, dort ist ein lokales Maximum.\nI(−2) = −∫₋₂² (t² − 4) dt = −(16/3 − 16) = 32/3.\nI ist eine Funktion dritten Grades, sie steigt, fällt von 32/3 auf 0 und steigt wieder. Genau zwei Lösungen gibt es für **c = 0 und c = 32/3**.\n\n**A6**\na) fₐ′(x) = 2x − a/x = 0 ⇔ x² = a/2. Wegen x > 0 ist x = √(a/2) die einzige Nullstelle.\nb) Es gibt genau dann keine Nullstelle, wenn der kleinste Wert positiv ist:\nfₐ(√(a/2)) = a/2 − a·ln(√(a/2)) = (a/2)·(1 − ln(a/2)) > 0 ⇔ ln(a/2) < 1 ⇔ a < 2e.\nAlso **0 < a < 2e**. Für a = 2e ist der kleinste Wert 0, das ist eine Nullstelle. Für a > 2e ist er negativ, und wegen fₐ(x) → ∞ für x → ∞ gibt es dann Nullstellen.\n\n---\n\n## Teil B\n\n### B1\n\n**1a)** fₖ′(x) = k²·e^(−kx)·(1 − kx). Weil k² > 0 und e^(−kx) > 0 sind, ist die einzige Nullstelle x = 1/k, mit Vorzeichenwechsel von + nach −. Also gibt es genau einen Extrempunkt, den **Hochpunkt Hₖ(1/k | k/e)**.\n**b)** Fₖ′(x) = −k·e^(−kx) + (1 + kx)·k·e^(−kx) = k²x·e^(−kx) = fₖ(x).\n**c)** A(b) = Fₖ(b) − Fₖ(0) = 1 − (1 + kb)·e^(−kb). Der abgezogene Term ist positiv, also A(b) < 1. Für b → ∞ geht er gegen 0, weil die Exponentialfunktion schneller wächst als der lineare Faktor. Also A(b) → 1.\n\n**2a)** H₀,₅(2 | 0,5/e ≈ 0,1839): Zwei Wochen nach der Veröffentlichung wird A am schnellsten heruntergeladen, mit etwa 184 000 Downloads pro Woche.\n**b)** 1000·∫₀⁸ f₀,₅ dx = 1000·(1 − 5e^(−4)) ≈ 908,4 (in Tausend), also etwa **908 000 Downloads**.\n**c)** Vorsprung: D(x) = 1000·∫₀ˣ (f₀,₅ − f₀,₂₅) dt.\nD′(x) = 1000·(x/4·e^(−0,5x) − x/16·e^(−0,25x)) = 1000·(x/16)·e^(−0,25x)·(4e^(−0,25x) − 1).\nFür x > 0 ist D′(x) = 0 ⇔ e^(−0,25x) = 1/4 ⇔ x = 4·ln 4 ≈ 5,55.\nDavor ist D′ > 0, danach D′ < 0. Also ist dort das globale Maximum, **nach etwa 5,55 Wochen**.\n**d)** D(x) = 1000·[(1 + 0,25x)·e^(−0,25x) − (1 + 0,5x)·e^(−0,5x)]\nD(4 ln 4) = 1000·[(1 + ln 4)/4 − (1 + 2 ln 4)/16] ≈ 1000·(0,59657 − 0,23579) = 360,8 (in Tausend), also etwa **361 000 Downloads**.\n**e)** Auf lange Sicht ist das Integral von c·fₖ gleich c·1 (in Tausend), also **c = 600**. Das Maximum liegt bei 1/k = 3, also **k = 1/3**. Der Faktor c verschiebt die Maximumstelle nicht.\n**f)** Der Anteil bis x = 1/k ist Fₖ(1/k) − Fₖ(0) = 1 − 2/e ≈ 0,264. Er hängt nicht von k ab. Die Behauptung **stimmt** im Modell: Es sind rund 26 %, also gut ein Viertel.\n\n### B2\n\nX ist normalverteilt mit μ = 503 und σ = 2.\n**1a)** P(X < 500) = Φ(−1,5) ≈ **0,0668**.\n**b)** (500 − μ)/2 = −2,0537, also **μ ≈ 504,11 g**.\n**c)** Y ~ B(20; 0,0668): P(Y ≤ 1) = 0,9332²⁰ + 20·0,0668·0,9332¹⁹ ≈ 0,2509 + 0,3592 = **0,610**.\n\n**2a)** Z zählt die zu leichten Packungen, unter H₀ ist im Grenzfall Z ~ B(200; 0,05). Rechtsseitiger Test: gesucht ist das kleinste k mit P(Z ≥ k) ≤ 0,05.\nP(Z ≥ 15) = 1 − P(Z ≤ 14) ≈ 0,078 > 0,05\nP(Z ≥ 16) = 1 − P(Z ≤ 15) ≈ 0,044 ≤ 0,05\n**Regel:** Bei mindestens 16 zu leichten Packungen wird H₀ verworfen und die Lieferung abgelehnt, bei höchstens 15 wird sie angenommen.\n**b)** Mit p = 0,1: P(Z ≤ 15) ≈ **0,143**. Das ist ein Fehler 2. Art: H₀ ist falsch, wird aber nicht verworfen.\n\n**3a)** h = 32/400 = 0,08. Ich löse |h − p| ≤ 1,96·√(p(1 − p)/400). Quadriert ergibt das\n1,009604p² − 0,169604p + 0,0064 = 0, also p₁ ≈ 0,0572 und p₂ ≈ 0,1108.\nKonfidenzintervall: **[0,057; 0,111]**.\n**b)** a ist der Anteil der zweiten Maschine: (1 − a)·0,02 + a·p ≤ 0,05 ⇔ a ≤ 0,03/(p − 0,02).\nAm strengsten ist das größte p ≈ 0,1108: a ≤ 0,03/0,0908 ≈ 0,3306. Also **höchstens etwa 33 %**.\nNicht sicher ist das, weil das Konfidenzintervall den wahren Anteil nicht sicher enthält. Das Verfahren trifft ihn nur in etwa 95 % der Fälle. Außerdem sind 5 % nur der erwartete Anteil. In einer konkreten Mischung kann der Anteil der zu leichten Packungen zufällig höher sein.\n\n### B3\n\n**a)** PQ = (−3; 3; 0), PR = (−6; 3; 3), Kreuzprodukt = (9; 9; 9). Normalenvektor (1; 1; 1), mit P eingesetzt: **E: x + y + z = 9**.\n**b)** Die übrigen Ecken sind **S(0 | 3 | 6), T(3 | 0 | 6), U(6 | 0 | 3)**. Sie liegen auf Würfelkanten und erfüllen x + y + z = 9.\nDie Seiten PQ, QR, RS, ST, TU, UP haben als Verbindungsvektor jeweils zwei Einträge ±3 und eine 0. Alle sind also 3√2 dm lang.\nBei Q: QP = (3; −3; 0), QR = (−3; 0; 3), cos β = −9/(√18·√18) = −1/2, also **β = 120°**.\n**c)** OF = (6; 6; 6) = 6·(1; 1; 1) ist ein Vielfaches des Normalenvektors, also OF ⊥ E.\nt·(1; 1; 1) in E: 3t = 9, t = 3, also **M(3 | 3 | 3)**. M ist die Mitte der Raumdiagonale OF und damit der Würfelmittelpunkt. Abstand von O zu E: |OM| = **3√3 ≈ 5,20 dm**.\n**d)** cos φ = |(1; 1; 1)·(0; 0; 1)|/√3 = 1/√3, also **φ ≈ 54,7°**.\n**e)** Die Koordinatensumme der Würfelecken ist 0 (O), 6 (drei Nachbarn von O), 12 (drei Nachbarn von F) oder 18 (F).\n- 0 < a ≤ 6: Eₐ trifft die drei von O ausgehenden Kanten in (a|0|0), (0|a|0), (0|0|a). Es entsteht ein **Dreieck** (bei a = 6 liegen die Ecken in Würfelecken).\n- 6 < a < 12: Geschnitten werden genau die sechs Kanten, die eine Ecke mit Summe 6 mit einer Ecke mit Summe 12 verbinden. Es entsteht ein **Sechseck**.\n- 12 ≤ a < 18: Eₐ trifft die drei von F ausgehenden Kanten (bei a = 12 deren Endpunkte). Es entsteht ein **Dreieck**.\n\n**f)** Der Teil bei O ist eine Pyramide mit drei rechten Winkeln an O und Kantenlängen 6: V = 6³/6 = 36 dm³. Der Anteil ist 36/216 = **1/6**.\n\n---\n\nDas ist meine vollständige Abgabe. Gewählt: A5 und A6.",
+   "coach": [
+    "# Bestanden: 99 von 100 BE (15 Notenpunkte)\n\nDas ist eine ausgezeichnete Arbeit. Die Prüfung ist als gemeistert gespeichert.\n\n## Teil A: 30 von 30 BE\n\n| Aufgabe | BE | Bewertung |\n|---|---:|---|\n| A1 a | 3/3 | Definitionsmenge mit beiden Teilen und beide Nullstellen |\n| A1 b | 2/2 | Ableitung und Tangente richtig |\n| A2 a | 2/2 | Ansatz und Auswertung richtig |\n| A2 b | 3/3 | Gleichung gelöst, Auswahl von a begründet |\n| A3 a | 3/3 | Gerade und Schnittpunkt richtig |\n| A3 b | 2/2 | Mittelpunkt und Radius sauber hergeleitet |\n| A4 a | 2/2 | Beide Näherungswerte richtig |\n| A4 b | 3/3 | Beide Aussagen richtig entschieden und begründet |\n| A5 a | 2/2 | Gleiche Grenzen und Vorzeichenwechsel |\n| A5 b | 3/3 | Extremwerte, Verlauf und beide Werte von c |\n| A6 a | 2/2 | Einzige Nullstelle begründet |\n| A6 b | 3/3 | Kleinster Wert und Bedingung, auch mit dem Fall a = 2e |\n\n## Teil B: 69 von 70 BE\n\n| Aufgabe | BE | Bewertung |\n|---|---:|---|\n| B1 1 a | **4/5** | Ableitung und Hochpunkt begründet, aber der Funktionswert k/e ist nicht berechnet |\n| B1 1 b | 3/3 | Stammfunktion nachgewiesen |\n| B1 1 c | 4/4 | Beide Eigenschaften begründet |\n| B1 2 a, b | 4/4 | Deutung und Downloadzahl richtig |\n| B1 2 c, d | 8/8 | Globales Maximum überzeugend begründet, Vorsprung richtig |\n| B1 2 e, f | 6/6 | Parameter begründet, Anteil allgemein für jedes k gezeigt |\n| B2 1 a–c | 7/7 | Alle drei Werte richtig |\n| B2 2 a, b | 6/6 | Entscheidungsregel und Fehler 2. Art richtig |\n| B2 3 a, b | 7/7 | Intervall, Höchstanteil und Einschränkung richtig |\n| B3 a–d | 14/14 | Ebene, Sechseck, Mittelpunkt und Winkel vollständig |\n| B3 e, f | 6/6 | Fallunterscheidung über die Koordinatensummen und Volumenanteil richtig |\n\n## Zur Musterlösung\n\n- **Der eine Abzug (B1 1 a):** Die Angabe „Zur Kontrolle“ ersetzt die Rechnung nicht. Es fehlte nur die Zeile fₖ(1/k) = k² · (1/k) · e⁻¹ = k/e.\n- **B2 3:** Die Musterlösung nennt auch das Näherungsintervall [0,053; 0,107] mit höchstens etwa 34 %. Dein Weg über die quadratische Gleichung ergibt [0,057; 0,111] und etwa 33 %. Beides zählt voll.\n\n## Wie es weitergehen kann\n\nIn dieser Einheit sind **185 Lernkarten fällig**, die würde ich dir als Nächstes vorschlagen. Danach kannst du zur noch offenen Aufgabe „Reicht die neue Zisterne?“ zurückkehren.\n\nIst es für dich in Ordnung, mit den Lernkarten weiterzumachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+      "expectedStateVersion": 11,
+      "earnedPoints": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "87df34cc-8991-58e3-881b-b9a8816e08fd",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 185,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9cad015d-6dad-5658-bf0e-84529d49dab4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 30.8,
+    "learner": 48.4
+   }
+  }
+ ]
+}

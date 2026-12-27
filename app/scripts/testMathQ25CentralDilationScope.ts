@@ -26,6 +26,10 @@ const goals = new Map(landscape.goals.map((goal) => [goal.id, goal]))
 const rawGoals = new Map(canonical.goals.map((goal) => [goal.id, goal]))
 const goalId = '7d37513b-fa1a-54cc-9e2a-9279a381f0f0'
 const localAssessmentId = '7d160e08-d987-4a63-873b-44496f6e11d3'
+// The course without a Land closes the building block of the goal with a task of its own; the Hessian task stays in Hesse.
+const nationalBlock = (readJson('scripts/config/canonical-course-mathematik.json').blocks as Array<{ goalIds: string[], taskId: string }>).find((block) => block.goalIds.includes(goalId))
+assert(nationalBlock, 'The 7d goal has a building block in the course without a Land')
+const nationalTaskId = nationalBlock.taskId
 const q2PracticeId = '14b19ee4-364e-50bd-b6a3-499471356ef3'
 const oldParentId = '1a84cea4-d2a2-4527-b914-1a03e56e0814'
 const q25ParentId = 'b3d2284c-21e0-5af8-942a-a4c11390c84a'
@@ -40,9 +44,9 @@ assert.deepEqual(goal.requires, [
   '5f548596-9bc3-532e-88a0-81d5029809e9',
   matrixGoalId,
 ])
-assert.match(goal.description, /k²/u)
-assert.match(goal.description, /k³/u)
-assert.match(goal.description, /positivem Faktor k/u)
+assert.match(goal.description, /\$k\^2\$/u)
+assert.match(goal.description, /\$k\^3\$/u)
+assert.match(goal.description, /positivem Faktor \$k\$/u)
 assert(!rawGoals.get(oldParentId)?.contains.includes(goalId), 'The former Q2.2 parent must not retain 7d')
 const q25Children = rawGoals.get(q25ParentId)?.contains ?? []
 assert.equal(q25Children.filter((id) => id === goalId).length, 1)
@@ -91,7 +95,7 @@ let byGkM134Targets = 0
 let byLkM134Targets = 0
 let national7dTargets = 0
 let heLkAssessmentTargets = 0
-let nationalAssessmentTargets = 0
+let nationalTaskTargets = 0
 const bavarianM134GoalId = 'dc12f281-f161-572b-a973-8405ae9b2498'
 for (const name of files) {
   const view = normalizeCompositionView(readJson(`${viewDir}/${name}`))
@@ -108,16 +112,12 @@ for (const name of files) {
     national7dTargets++
   }
   if (targetGoalIds.has(localAssessmentId)) {
-    if (!view.scope.jurisdiction) {
-      assert.equal(view.scope.courseProfile, 'LK', `${name}: national GK must not target the HE-LK assessment`)
-      nationalAssessmentTargets++
-    } else {
-      assert.equal(view.scope.jurisdiction, 'DE-HE', `${name}: no non-HE target for the local Q2.5 assessment`)
-      assert.equal(view.scope.courseProfile, 'LK', `${name}: the local Q2.5 assessment is LK-only`)
-      heLkAssessmentTargets++
-    }
+    assert.equal(view.scope.jurisdiction, 'DE-HE', `${name}: no non-HE target for the local Q2.5 assessment`)
+    assert.equal(view.scope.courseProfile, 'LK', `${name}: the local Q2.5 assessment is LK-only`)
+    heLkAssessmentTargets++
     assert(targetGoalIds.has(goalId), `${name}: terminal assessment requires a target route through 7d`)
   }
+  if (!view.scope.jurisdiction && targetGoalIds.has(nationalTaskId)) nationalTaskTargets++
   if (targetGoalIds.has(goalId)) {
     if (!view.scope.jurisdiction) continue // National LK intentionally shows the cross-state union.
     assert.equal(view.scope.jurisdiction, 'DE-HE', `${name}: no source-backed non-HE projection for 7d`)
@@ -129,7 +129,7 @@ assert(heLkTargets > 0, '7d must be reachable in HE-LK composition views')
 assert(byGkM134Targets > 0 && byLkM134Targets > 0, 'BY M13.4 must remain reachable in both interim projection profiles')
 assert(national7dTargets > 0, 'The national view must retain its cross-state union')
 assert.equal(heLkAssessmentTargets, heLkTargets, 'Every HE-LK route to 7d needs its matching Q2 terminal')
-assert.equal(nationalAssessmentTargets, national7dTargets, 'National LK union must retain the Q2 terminal')
+assert.equal(nationalTaskTargets, national7dTargets, 'Every national route to 7d ends with the closing task of its building block')
 for (const [name, shouldHave7d, shouldHaveM134] of [
   ['de-he-lk.view.json', true, false],
   ['de-bb-gk.view.json', false, false],
@@ -140,7 +140,7 @@ for (const [name, shouldHave7d, shouldHaveM134] of [
 ] as const) {
   const runtimeTargets = collectAuthoritativeTargetAtomicGoalIds(canonical, readJson(`${viewDir}/${name}`))
   assert.equal(runtimeTargets.has(goalId), shouldHave7d, `${name}: runtime tree differs from the effective 7d target role`)
-  assert.equal(runtimeTargets.has(localAssessmentId), shouldHave7d, `${name}: runtime tree differs from the effective Q2.5 terminal role`)
+  assert.equal(runtimeTargets.has(name.startsWith('de-de-') ? nationalTaskId : localAssessmentId), shouldHave7d, `${name}: runtime tree differs from the effective Q2.5 terminal role`)
   assert.equal(runtimeTargets.has(bavarianM134GoalId), shouldHaveM134, `${name}: runtime tree differs from the effective M13.4 target role`)
 }
 
