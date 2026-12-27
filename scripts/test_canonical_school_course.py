@@ -162,10 +162,13 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
             blocks = source.blocks
 
             def latest(block):
-                """The last half-year of the course among everything the goals of a block need, counted from the goals."""
+                """The last half-year of the course among everything a block builds on, counted from the goals:
+                what they need, and the goals of the blocks that their own block names as earlier."""
                 seen, todo = set(), list(blocks[block]['goalIds'])
                 while todo:
-                    fresh = source.requires[todo.pop()] - seen
+                    goal = todo.pop()
+                    earlier = blocks[source.owner[goal]].get('after', []) if goal in source.owner else []
+                    fresh = (source.requires[goal] | {g for b in earlier for g in blocks[b]['goalIds']}) - seen
                     seen |= fresh
                     todo.extend(fresh)
                 core = [blocks[source.owner[g]] for g in seen if g in source.owner and blocks[source.owner[g]]['term'] in UPPER[:-1]]
@@ -250,23 +253,6 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                 self.assertTrue(held['labelEn'])
                 self.assertFalse(any(folder in ids for ids in shown.values()))
                 self.assertEqual(sum(set(held['sections']) <= ids for ids in shown.values()), 1)
-
-    def test_supervised_practice_follows_the_closing_task(self):
-        """AutoPilot takes the first open goal of a section, so an exam only a laboratory allows must not come first."""
-        source = course('chemie')
-        by_task = {t: b for b in source.blocks.values() for t in b.get('practiceIds', ())}
-        self.assertTrue(source.supervised)
-        for view in views('chemie').values():
-            sections = {n['id']: [c.get('goalId') for c in n['children']] for n in structures(view['rootNodes'])}
-            for task in source.supervised:
-                keys = sections.get(by_task[task]['id'])
-                if keys and task in keys:
-                    with self.subTest(view=view['viewId'], task=task):
-                        self.assertGreater(keys.index(task), keys.index(by_task[task]['taskId']))
-        data = deepcopy(source.data)
-        data['supervisedPracticeIds'] = [next(iter(source.goals))]
-        with self.assertRaisesRegex(ValueError, 'outside every block'):
-            Course(data, source.goals)
 
     def test_the_final_paper_closes_the_lower_level(self):
         """Its tasks stand at the end of year 10 in every course that holds this year, and nowhere else."""

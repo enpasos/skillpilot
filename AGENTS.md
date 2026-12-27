@@ -71,14 +71,17 @@ already holds such a goal keeps it (`former-preparations-20261217.json`). A clus
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. The first 247 blocks
 are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
 the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
-in both languages. The walk in chat has confirmed every block, so all 247 of them have M9 since 25 December 2026. An exam that
-needs a supervised experiment stands behind the closing task of its block
-(`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
-goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
+in both languages. The walk in chat has confirmed every block, so all 247 of them have M9 since 25 December 2026. When a learning
+area has no goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
 further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions). On 26 December 2026
 ten more followed for requirements of the KMK standards the course did not teach yet. All 273 have M9. Every requirement
 of the standards of 2020 and 2024 names its goals in
-`scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. A Land requires such a goal
+`scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. Each of the three
+courses ends with a complete paper (`papers` in the course file), checked as a whole for every permitted selection, and the
+transitions between its grades or half-years are played in chat. Since 27 December 2026 all three courses have M8 and M9 as a whole: the older
+tasks and nine folders left the views without a Land, both readings of map and course are confirmed, and a free run completes
+each course with and without AutoPilot. `courseFloors` in `curriculum-maturity-floor-policy.json` holds the M8, so a change of a
+title, question, place, order or prerequisite needs both readings and the run again before the merge. A Land requires such a goal
 only where its official row names it. All 6186 official rows of the Länder have been read
 again since then (`*.row-reading-20261225.review.json`). A mapping file with `replacesEarlierMappings: true` replaces the
 earlier entries of exactly the rows it decides. This settles what is compulsory. The Länder a goal applies in still
@@ -436,25 +439,36 @@ of the first unit by a person. Entries in directories and communities are the
 Product Owner's steps. See
 [the concept](docs/concept/idea-comics.md).
 
-## Product decision of 26 December 2026: Linear Algebra is the entry for visitors from all over the world
+## Product decision of 26 December 2026: SkillPilot introduces itself with its idea
 
-SkillPilot introduces itself with its Linear Algebra course, which exists in
-English and German. The German Gymnasium is named as the second offer (#677).
+SkillPilot is an idea before it is an offer: a curriculum becomes an open map
+of learning goals, an AI coach guides the learner through it, and SkillPilot
+saves the progress and works out the next step. It is not primarily about
+Claude or about the curricula that happen to exist already. They are examples
+(#677).
 
-- **README.** One sentence says what SkillPilot does. An excerpt from a real
-  learning session and the public learning map of the course show it.
+- **Public texts.** The README, the description and the preview picture of the
+  repository, posts and entries elsewhere begin with the idea: "Every learner
+  has a next step. Make it visible." They name an AI provider or a curriculum
+  as an example, or where the reader needs it, for instance in setup steps and
+  requirements. What exists today stands apart from the idea and promises
+  nothing that is only planned.
+- **Example for visitors from all over the world.** The Linear Algebra course
+  exists in English and German and has a public learning map. An excerpt from a
+  recorded learning session and this map show the idea at work.
 - **Language of the website.** A first visit follows the browser: German in a
   German browser, English in every other one (`LanguageContext`). Only a choice
   is stored, and it counts from then on. The documentation site follows the
-  same rule.
+  browser as well. There, opening a page of one language stores that language.
 - **Quickstart.** The English page leads to the first problem in Linear
   Algebra, the German one to the first problem at the Gymnasium. Their text,
   pictures and videos therefore differ on purpose. How the English edition is
   made stands in `docs/quickstart/video-production.md`.
 - **Honest pictures.** A picture of a learning session says where it comes
-  from: a real session with a test learner, set in our own layout, waiting time
-  cut. The course is "aligned with" MIT 18.06, links to MIT OpenCourseWare and
-  claims no cooperation.
+  from: a recorded session, its coach, a simulated learner, our own layout,
+  waiting time cut. A drawn map shows real goals with all prerequisites the
+  next step needs. The course is "aligned with" MIT 18.06, links to MIT
+  OpenCourseWare and claims no cooperation.
 - **Announcements.** Posts and entries outside the repository need the Product
   Owner's word each time.
 

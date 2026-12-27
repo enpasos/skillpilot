@@ -6,7 +6,8 @@
   Scenes for the recording in the README and for the silent English walkthrough.
   app/scripts/renderLinearAlgebraSession.ts photographs them.
   The cards are literal excerpts from a session of 26 December 2026 with Claude as the coach and a test learner on a
-  local backend; "…" marks an omission. The two maps show the Cockpit of that learner before and after the goal.
+  local backend. The coach set two problems at a time, and the cards show one of them with its answer. In the texts of
+  the coach "…" marks an omission. The two maps show the Cockpit of that learner before and after the goal.
 -->
 <link rel="stylesheet" href="../../../../app/node_modules/katex/dist/katex.min.css">
 <script src="../../../../app/node_modules/katex/dist/katex.min.js"></script>
@@ -118,8 +119,8 @@
     inHeader.textContent = `${scene.map ? 'Your learning map' : 'Linear Algebra'} · Vector arithmetic refresher`
     number.style.display = ''
     number.textContent = scene.number ?? scene.caption + 1
-    text.textContent = captions[scene.caption]
-    note.textContent = lessonNote
+    text.textContent = scene.text ?? captions[scene.caption]
+    note.textContent = scene.note ?? lessonNote
     if (scene.map) showMap(scene.map, scene.ring)
     else showCards(scene.cards)
   }

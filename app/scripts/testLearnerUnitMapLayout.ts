@@ -235,6 +235,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   }
   assert.equal(titleLineCount('Wort '.repeat(5).trim(), 60, sixPixels), 3, 'words stay whole')
   assert.equal(titleLineCount('Donaudampfschifffahrt', 60, sixPixels), 3, 'a word longer than a line breaks')
+  assert.equal(titleLineCount('Modell und Valenzstrichschreibweise anwenden', 130, sixPixels), 4, 'the last part of a broken compound fills most of the next line')
   // Every board of the course fits a laptop screen whole and stays readable (zoom 0.6 is the bound of the map).
   for (const unit of units) {
     const box = boardBoxSize(course.entries[boardOf(unit.id)].children!.map(id => course.entries[id].title), false, sixPixels)

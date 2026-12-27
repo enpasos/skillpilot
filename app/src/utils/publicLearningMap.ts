@@ -31,6 +31,9 @@ export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = [
   { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'seki' },
   { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'gk' },
   { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'lk' },
+  { landscapeId: 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0', course: 'seki' },
+  { landscapeId: 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0', course: 'gk' },
+  { landscapeId: 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0', course: 'lk' },
 ]
 
 /** Opens the learning map at once instead of the goal behind it. */

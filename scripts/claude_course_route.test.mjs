@@ -13,16 +13,16 @@ const blocks = [
   { unitId: 'two', title: 'Two', term: 'E2', goalIds: ['c'], taskId: 'tc' },
 ]
 const goals = new Map([goal('start', { semanticKind: 'orientation' }), goal('a'), goal('b'), goal('ta', { examData: {} }), goal('c'), goal('tc', { examData: {} }),
-  goal('deck', { semanticKind: 'memory' }), goal('lab', { examData: {} })].map(entry => [entry.id, entry]))
+  goal('deck', { semanticKind: 'memory' }), goal('cards', { semanticKind: 'memory' })].map(entry => [entry.id, entry]))
 const view = { viewId: 'view', rootNodes: [{ kind: 'structure', id: 's', children: [
   { kind: 'goalEntry', goalId: 'start' }, { kind: 'goalEntry', goalId: 'prep', projectionRole: 'prerequisiteOnly' },
-  ...['a', 'b', 'ta', 'c', 'tc', 'deck', 'lab'].map(goalId => ({ kind: 'goalEntry', goalId })), { kind: 'goalEntry', goalId: 'a' }] }] }
+  ...['a', 'b', 'ta', 'c', 'tc', 'deck', 'cards'].map(goalId => ({ kind: 'goalEntry', goalId })), { kind: 'goalEntry', goalId: 'a' }] }] }
 const course = { subject: 'chemie', level: 'gk', landscapeId: 'landscape', mapSha256: 'sha256:map', view, goals, blocks, targets: regularGoalIds(view),
-  open: leftOpenIds(goals, { supervisedPracticeIds: ['lab'] }), config: { course: { locale: 'de' } } }
+  open: leftOpenIds(goals), config: { course: { locale: 'de' } } }
 
 test('the targets are the regular goals of the view, each once', () => {
-  assert.deepEqual(course.targets, ['start', 'a', 'b', 'ta', 'c', 'tc', 'deck', 'lab'])
-  assert.deepEqual([...course.open], ['deck', 'lab'])
+  assert.deepEqual(course.targets, ['start', 'a', 'b', 'ta', 'c', 'tc', 'deck', 'cards'])
+  assert.deepEqual([...course.open], ['deck', 'cards'])
 })
 
 test('the coach takes only what the backend offers, the marked goal first', () => {
@@ -34,15 +34,15 @@ test('the coach takes only what the backend offers, the marked goal first', () =
   assert.deepEqual(coachStep({ frontier: [] }), { do: 'area' })
   // What the learner leaves open is passed over, in progress as well as on offer, and the step names it.
   assert.deepEqual(coachStep({ activeGoal: goal('deck'), frontier }, course.open), { do: 'start', goal: frontier[1], how: 'suggested', declined: 'deck' })
-  assert.deepEqual(coachStep({ frontier: [{ id: 'lab', suggested: true }, { id: 'b' }] }, course.open), { do: 'start', goal: { id: 'b' }, how: 'offered', declined: 'lab' })
-  assert.deepEqual(coachStep({ frontier: [{ id: 'lab' }] }, course.open), { do: 'area' })
+  assert.deepEqual(coachStep({ frontier: [{ id: 'cards', suggested: true }, { id: 'b' }] }, course.open), { do: 'start', goal: { id: 'b' }, how: 'offered', declined: 'cards' })
+  assert.deepEqual(coachStep({ frontier: [{ id: 'cards' }] }, course.open), { do: 'area' })
 })
 
 const areaId = id => `composition:view:structure:${id}`
 const entry = goalId => ({ kind: 'goalEntry', goalId })
 /** The course with some of its goals in learning areas of their own. */
 const withAreas = areas => ({ ...course, view: { viewId: 'view', rootNodes: [{ kind: 'structure', id: 's', children: [
-  ...['start', 'a', 'b', 'ta', 'c', 'tc', 'deck', 'lab'].filter(id => !Object.values(areas).flat().includes(id)).map(entry),
+  ...['start', 'a', 'b', 'ta', 'c', 'tc', 'deck', 'cards'].filter(id => !Object.values(areas).flat().includes(id)).map(entry),
   { ...entry('prep'), projectionRole: 'prerequisiteOnly' }, ...Object.entries(areas).map(([id, ids]) => ({ kind: 'structure', id, children: ids.filter(goalId => goals.has(goalId)).map(entry) }))] }] } })
 
 test('the learner chooses the first area on offer with an open goal, a wider one last', () => {
@@ -105,8 +105,8 @@ function fakeBackend({ order, needs = {}, broken = () => null, autoPilotStarts =
     },
   }
 }
-const needs = { a: ['start', 'prep'], b: ['a'], ta: ['a', 'b'], c: ['ta'], tc: ['c'], deck: ['a'], lab: ['b'] }
-const order = ['start', 'prep', 'deck', 'a', 'lab', 'b', 'ta', 'c', 'tc']
+const needs = { a: ['start', 'prep'], b: ['a'], ta: ['a', 'b'], c: ['ta'], tc: ['c'], deck: ['a'], cards: ['b'] }
+const order = ['start', 'prep', 'deck', 'a', 'cards', 'b', 'ta', 'c', 'tc']
 const walk = (backend, autoPilot, of = course) => walkRoute({ course: of, backend, profile: {}, autoPilot, now: () => '2026-12-26T10:00:00.000Z' })
 const documentOf = (run, mode = 'manual') => routeDocument({ course, mode, connector: { name: 'c', version: '1' }, backendCommit: 'commit', run })
 
@@ -117,9 +117,9 @@ test('a learner passes the whole course in both modes and comes past what stays 
     const document = documentOf(run, mode)
     assert.equal(document.result.complete, true, document.result.findings.join())
     assert.deepEqual([document.result.targets, document.result.targetsPassed, document.result.examsPassed, document.result.preparationsPassed], [8, 6, 2, 1])
-    assert.deepEqual(document.result.stayedOpen.map(entry => [entry.goalId, entry.reason]), [['deck', 'cards leave the box only in spaced recall'], ['lab', 'needs a supervised experiment']])
+    assert.deepEqual(document.result.stayedOpen.map(entry => [entry.goalId, entry.reason]), ['deck', 'cards'].map(id => [id, 'cards leave the box only in spaced recall']))
     // Without a card check the deck comes back in both modes; the evidence says how often.
-    assert.ok(document.result.passedOver.every(entry => ['deck', 'lab'].includes(entry.goalId) && entry.times > 0))
+    assert.ok(document.result.passedOver.every(entry => ['deck', 'cards'].includes(entry.goalId) && entry.times > 0))
     assert.ok(document.result.passedOver.some(entry => entry.goalId === 'deck'))
     assert.deepEqual(document.terms.map(term => [term.term, term.firstStep, term.lastStep]), [['E1', 3, 5], ['E2', 6, 7]])
     assert.deepEqual(document.steps[1], ['prep', autoPilot ? 'autopilot' : 'suggested', 'preparation'])

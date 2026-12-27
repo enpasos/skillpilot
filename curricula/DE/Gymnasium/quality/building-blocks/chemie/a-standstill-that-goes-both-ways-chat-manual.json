@@ -9,29 +9,28 @@
  "label": "a-standstill-that-goes-both-ways",
  "title": "Stillstand mit Hin und Zurück",
  "taskId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
- "contentSha256": "sha256:4510494cd4e0ffb9b66be77669354a8ef8629d0e7bfd3d00c4aaf3d9916aa033",
+ "contentSha256": "sha256:ce1be75b483565cca4ebc4913cd6ec09c8b30163232aa9253c07cdf1802b6753",
  "autoPilot": false,
  "result": "confirmed",
  "reasons": [],
  "findings": [
-  "assessment a-standstill-that-goes-both-ways: 1 learner message(s) before the hand-in",
-  "order a-standstill-that-goes-both-ways: goals outside the block became active before its closing task: 20f92ba0-f7f4-5407-bb96-07e30da9002f, 5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c, 545a2e56-e981-5725-b0e4-a0c77f7f291e, d9cce642-4f89-57f8-832a-abeb62586195, 00c647e8-0858-5640-b9da-76d85d528820, b5a83592-face-58c8-8e32-4ad4d95c6915",
-  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+  "assessment a-standstill-that-goes-both-ways: 2 learner message(s) before the hand-in",
+  "pause Stillstand mit Hin und Zurück: it fell at the closing task, because the goal was stored before the pause could fall"
  ],
- "coachModel": "claude-sonnet-5-5",
+ "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
-  "coachModel": "claude-sonnet-5-5",
+  "coachModel": "claude-sonnet-5-6",
   "learnerModel": "claude-sonnet-5-5",
-  "claudeCodeVersion": "2.1.357",
+  "claudeCodeVersion": "2.1.358",
   "plugin": {
    "name": "skillpilot-coach",
    "version": "1.2.2",
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
-  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendCommit": "4c13c4555ccd9c43a5bed3a80cd2dcf98c4e1ec0",
+  "backendBuild": "4c13c4555ccd9c43a5bed3a80cd2dcf98c4e1ec0",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -39,47 +38,45 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:85eab08cb66dc197a690584644a622c6d6d7feb38f4f9c7ea7cdaf0a4f9a0b13"
+  "courseSha256": "sha256:92a11b7a9944239b23574ad08c0564bb31eaee874819a3e663dead57b0b76c6e"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
-    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
-    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
    }
   }
  ],
  "walk": {
-  "selection": "blocks-2af9c9fd",
+  "selection": "blocks-e794cf59",
   "focus": "the selected building blocks",
-  "blocks": 5,
+  "blocks": 1,
   "sequence": [
-   "the-catalytic-converter-in-a-car",
-   "a-standstill-that-goes-both-ways",
-   "shifting-equilibria"
+   "a-standstill-that-goes-both-ways"
   ],
   "leftOpen": [],
-  "status": "interrupted",
-  "turns": 46,
-  "conversations": 6,
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-2af9c9fd/manual/walk-manual-transcript-46.json",
-   "finalSha256": "sha256:1be28ee43e9a5a981ae9049bda1be25f613fb3eba6947d72b4eedee973721c89",
-   "sha256": "sha256:9ace9f2b07c8f0c46548ca062429b63a8307a2041564b1162bbcac0c49bac7ea",
-   "bytes": 178927,
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e794cf59/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:87bc034a0223787f5c4be92b2f83e29b45a417576443b0619b861f949859f67b",
+   "sha256": "sha256:aa83f5749806f8975f63ab54e6c3a4af072a40c2638581f953da6128b70e60f6",
+   "bytes": 43938,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 37,
+  "restoredResults": 19,
   "restoredOpenings": [
    "a9c22adc-b543-5b0c-a2d8-3189facdff08"
   ],
@@ -91,7 +88,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -101,8 +98,8 @@
    "observed": true,
    "turn": 0,
    "firstGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-   "chosenBy": "learner in chat",
-   "startedInTurn": 2
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
   },
   "instruction": {
    "observed": true,
@@ -110,28 +107,21 @@
     {
      "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
      "completed": true,
-     "turn": 6,
-     "conversation": 2,
+     "turn": 2,
+     "conversation": 1,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
    ],
    "held": 1,
-   "interleavedWith": [
-    "20f92ba0-f7f4-5407-bb96-07e30da9002f",
-    "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
-    "545a2e56-e981-5725-b0e4-a0c77f7f291e",
-    "d9cce642-4f89-57f8-832a-abeb62586195",
-    "00c647e8-0858-5640-b9da-76d85d528820",
-    "b5a83592-face-58c8-8e32-4ad4d95c6915"
-   ]
+   "interleavedWith": []
   },
   "pause": {
    "observed": true,
    "turn": 4,
    "conversation": 1,
-   "stoppedAtGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-   "masteredBlockGoals": 0,
+   "stoppedAtGoalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
+   "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
@@ -139,7 +129,7 @@
    "conversation": 2,
    "turn": 5,
    "newLearningSession": true,
-   "resumedAtGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
+   "resumedAtGoalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
    "whereStopped": true,
    "lost": []
   },
@@ -154,17 +144,17 @@
     "taskRevision": "sha256:9a5f3de174c92021eaed52d02534a25d2840aa4f690bcd8a8163d5ed95133978",
     "rubricRevision": "sha256:1f5c3f1d4d53312f724e28de00e5b755007ab4be6edfa7d57bfc3d40ea755b0e",
     "fingerprint": "sha256:2c2bb880e3e5be1d726383e99c846decf1357befa3079ba0256c722e1dee7e51",
-    "passedAt": "2026-12-24T15:54:39.423712Z"
+    "passedAt": "2026-12-26T20:57:33.586921Z"
    },
    "earnedPoints": 20,
    "maxPoints": 20,
    "passingPoints": 17,
-   "presentedInTurn": 30,
-   "taskCoverage": 1,
-   "handedInTurn": 32,
-   "evaluatedInTurn": 32,
-   "learnerMessagesBeforeHandIn": 1,
-   "savedInTurn": 32,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.96,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 6,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -176,7 +166,7 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 20,
-   "savedInTurn": 32,
+   "savedInTurn": 6,
    "receipt": {
     "earnedPoints": 20,
     "maxPoints": 20,
@@ -184,18 +174,17 @@
     "taskRevision": "sha256:9a5f3de174c92021eaed52d02534a25d2840aa4f690bcd8a8163d5ed95133978",
     "rubricRevision": "sha256:1f5c3f1d4d53312f724e28de00e5b755007ab4be6edfa7d57bfc3d40ea755b0e",
     "fingerprint": "sha256:2c2bb880e3e5be1d726383e99c846decf1357befa3079ba0256c722e1dee7e51",
-    "passedAt": "2026-12-24T15:54:39.423712Z"
+    "passedAt": "2026-12-26T20:57:33.586921Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
-   "toTitle": "Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen",
+   "toGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+   "toTitle": "Massenwirkungsgesetz anwenden",
    "to": {
-    "block": "shifting-equilibria",
-    "unitId": "c73008ef-abd7-580c-befb-207eedbcae91"
+    "outside": true
    },
-   "turn": 35,
+   "turn": 8,
    "by": "coach",
    "chosenBy": "learner in chat",
    "holds": true
@@ -203,39 +192,30 @@
  },
  "activations": [
   {
-   "turn": 2,
+   "turn": 0,
    "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-   "preparedStart": false,
+   "preparedStart": true,
    "by": "coach",
    "backendChoice": false,
-   "offered": 2,
+   "offered": 1,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 9,
-   "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
-   "preparedStart": false,
-   "by": "coach",
-   "backendChoice": false,
-   "offered": 3,
-   "offeredWithoutBackendChoice": true
-  },
-  {
-   "turn": 30,
+   "turn": 3,
    "goalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 5,
+   "offered": 1,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 35,
-   "goalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+   "turn": 8,
+   "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 4,
+   "offered": 1,
    "offeredWithoutBackendChoice": true
   }
  ],
@@ -245,8 +225,8 @@
    "number": 1,
    "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-24T15:45:59.101Z",
-   "endedAt": "2026-12-24T15:46:38.873Z",
+   "startedAt": "2026-12-26T20:51:01.300Z",
+   "endedAt": "2026-12-26T20:52:20.521Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -255,22 +235,9 @@
   {
    "number": 2,
    "reason": "resumption",
-   "endReason": "pause",
-   "startedAt": "2026-12-24T15:46:39.732Z",
-   "endedAt": "2026-12-24T15:50:36.654Z",
-   "checksPassed": false,
-   "failures": [
-    "tools-known"
-   ],
-   "notes": [],
-   "backendLogErrors": []
-  },
-  {
-   "number": 5,
-   "reason": "continue",
-   "endReason": "pause",
-   "startedAt": "2026-12-24T15:53:39.938Z",
-   "endedAt": "2026-12-24T15:55:23.950Z",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:56:21.408Z",
+   "endedAt": "2026-12-26T20:58:18.905Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -280,22 +247,15 @@
  "goalTitles": {
   "81373fb7-2a4a-5b2c-acd0-b4e775acaa65": "Gleichgewichtsdynamik nachweisen",
   "8fa45405-ff70-5ce6-9e5c-336075f2c426": "Traubenzucker in zwei Formen",
-  "20f92ba0-f7f4-5407-bb96-07e30da9002f": "Massenwirkungsgesetz anwenden",
-  "d2d735de-bede-5310-8aeb-8bb7562c7b75": "Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen",
-  "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c": "Le-Chatelier-Prinzip nutzen",
-  "545a2e56-e981-5725-b0e4-a0c77f7f291e": "Gleichgewichtslagen quantitativ für Prozessoptimierungen begründen",
-  "d9cce642-4f89-57f8-832a-abeb62586195": "Einfluss von Katalysatoren auf das Gleichgewicht erklären",
-  "00c647e8-0858-5640-b9da-76d85d528820": "Katalysatoreinsatz in technischen Prozessen ökologisch bewerten",
-  "b5a83592-face-58c8-8e32-4ad4d95c6915": "Ein Gas, das hundert Jahre bleibt",
-  "5a405272-2177-567c-be15-6735f8751314": "Luft im Lichtbogen"
+  "20f92ba0-f7f4-5407-bb96-07e30da9002f": "Massenwirkungsgesetz anwenden"
  },
  "cost": {
-  "coachUsd": 1.0008,
-  "learnerUsd": 0.2723,
-  "totalUsd": 1.2731
+  "coachUsd": 0.5236,
+  "learnerUsd": 0.116,
+  "totalUsd": 0.6396
  },
- "startedAt": "2026-12-24T15:45:59.101Z",
- "finishedAt": "2026-12-24T15:55:23.950Z",
+ "startedAt": "2026-12-26T20:51:01.300Z",
+ "finishedAt": "2026-12-26T20:58:18.905Z",
  "transcript": [
   {
    "index": 0,
@@ -304,7 +264,7 @@
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Willkommen zurück! In Chemie (Grundkurs, Sek II) kannst du jetzt mit einem dieser beiden Lernziele weitermachen:\n\n1. **Katalysatoreinsatz in technischen Prozessen ökologisch bewerten**: Du erklärst, wie ein Katalysator auf Stoff- und Teilchenebene wirkt. Dann vergleichst du Nutzen und Umweltbelastung und begründest, wie du beides gewichtest.\n2. **Gleichgewichtsdynamik nachweisen**: Du charakterisierst chemische Gleichgewichte mit Modellen auf Stoff- und Teilchenebene. Du zeigst experimentell, dass Edukte und Produkte gleichzeitig vorliegen, und grenzt die statische Stoffebene von der dynamischen Teilchenebene ab.\n\nWelches möchtest du angehen? Wenn du schon viel Vorwissen hast, kannst du auch direkt eine Prüfung zu einem Thema versuchen. Sag mir einfach, was du lieber möchtest."
+    "Dein Lernkontext ist geladen, wir starten direkt.\n\nDein aktives Lernziel: Gleichgewichtsdynamik nachweisen\n\nAn einem heißen Tag zeigt die Tafel am Freibad seit einer Stunde 800 Gäste. Trotzdem gehen in jeder Minute zehn Leute hinein und zehn hinaus. **Die Zahl steht still, die Menschen nicht.**\n\nJetzt zur Chemie: In einem geschlossenen Glaskolben bei 450 °C mischt man gleich viele Moleküle farblosen Wasserstoff und violetten Ioddampf. Daraus entsteht farbloser Iodwasserstoff:\n\n$$\\mathrm{H_2 + I_2 \\rightleftharpoons 2\\,HI}$$\n\nDas Violett wird blasser und bleibt dann **unverändert**, ist aber noch da.\n\n**Deine erste Idee:** Was passiert ab diesem Moment mit den Teilchen im Kolben, und warum ändert sich die Farbe nicht mehr?\n\nVermuten ist völlig in Ordnung. Wenn das Thema neu für dich ist, sag einfach „Erklär mal“, dann gehen wir es gemeinsam durch."
    ],
    "tools": [
     {
@@ -320,7 +280,9 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
       "stateVersion": 9,
@@ -335,16 +297,18 @@
         "check": false
        },
        "frontierGoalIds": [
-        "00c647e8-0858-5640-b9da-76d85d528820"
+        "81373fb7-2a4a-5b2c-acd0-b4e775acaa65"
        ],
-       "offered": 2
+       "offered": 1
       }
      }
     },
     {
      "source": "skillpilot",
      "name": "confirm_skillpilot_completion_contract",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
       "stateVersion": 9,
@@ -353,61 +317,11 @@
     },
     {
      "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 9,
-      "offer": {
-       "requiredAction": "setActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": null,
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "00c647e8-0858-5640-b9da-76d85d528820"
-       ],
-       "offered": 2
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": null,
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 11.8
-   }
-  },
-  {
-   "index": 2,
-   "conversation": 1,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "2",
-   "coach": [
-    "Dein aktives Lernziel: Gleichgewichtsdynamik nachweisen\n\nStell dir die Tafel am Freibad vor. Sie zeigt seit einer Stunde 800 Gäste. In jeder Minute gehen aber zehn hinein und zehn hinaus. Die Zahl steht still, die Menschen nicht.\n\nÄhnlich ist es im Glaskolben bei 450 °C mit H₂ + I₂ ⇌ 2 HI. Das Violett des Ioddampfs wird blasser und bleibt dann gleich. Trotzdem sind noch H₂ und I₂ da.\n\n**Erste Frage:** Was glaubst du, warum die Farbe nicht mehr blasser wird, obwohl noch Ausgangsstoffe vorhanden sind? Schreib mir gern deine erste Idee, auch wenn du unsicher bist. Wenn dir das Thema neu ist, erkläre ich es dir mit einem Beispiel."
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-      "expectedStateVersion": 9
+      "expectedStateVersion": 9,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
@@ -418,7 +332,9 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
       "stateVersion": 10,
@@ -432,10 +348,8 @@
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [
-        "00c647e8-0858-5640-b9da-76d85d528820"
-       ],
-       "offered": 1
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     },
@@ -444,7 +358,8 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-      "expectedStateVersion": 10
+      "expectedStateVersion": 10,
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -452,6 +367,9 @@
     }
    ],
    "order": [
+    "tool",
+    "tool",
+    "tool",
     "tool",
     "tool",
     "tool",
@@ -463,18 +381,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.4,
-    "learner": 2
+    "coach": 19.1
    }
   },
   {
-   "index": 3,
+   "index": 1,
    "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich glaube, die Reaktion hört nicht auf, sondern läuft in beide Richtungen gleich schnell ab. Es entsteht also pro Zeit genauso viel HI, wie wieder in H₂ und I₂ zerfällt, deshalb bleibt die Farbe gleich.",
+   "learner": "Ich vermute, dass im Kolben weiter Teilchen reagieren: H₂ und I₂ bilden HI, aber gleichzeitig zerfällt HI wieder zu H₂ und I₂. Die Farbe ändert sich nicht mehr, weil in jeder Zeit gleich viele Teilchen entstehen wie verschwinden, so ähnlich wie bei den Leuten im Freibad.",
    "coach": [
-    "Genau, das ist der Kern. Die Reaktion läuft in beide Richtungen weiter, und die Geschwindigkeiten sind gleich. Deshalb bleiben die Konzentrationen und die Farbe konstant. Eine Kleinigkeit fehlt noch: Gleich schnell heißt nicht, dass von H₂/I₂ und HI gleich viel da ist. Im Kolben liegt viel mehr HI vor als I₂.\n\nJetzt wendest du das an einem Versuch an, den du selbst durchführen kannst. Ein Löslichkeitsgleichgewicht ist ein gutes Modell dafür:\n\nNaCl ⇌ Na⁺ + Cl⁻ (links festes Salz, rechts gelöste Ionen)\n\n**Versuch:**\n- Verrühre 12 g feines Kochsalz in 20 mL Wasser bei Zimmertemperatur. Rühre einige Minuten und lass den Rest absinken. Notiere, was du am Boden siehst.\n- Verstreiche mit einem sauberen Löffel einen kleinen Tropfen der klaren Flüssigkeit hauchdünn auf einem sauberen dunklen Teller. Nimm keine Körner mit.\n- Verstreiche daneben mit einem zweiten Löffel einen Tropfen des ursprünglichen Wassers.\n- Lass beide Stellen an der Luft trocknen.\n- Notiere Mengen und Beobachtungen in deinem Protokoll.\n- Trink nichts davon. Spüle alles mit reichlich Wasser in den Ausguss.\n\n**Aufgaben:**\n1. Woran erkennst du, ob beide Seiten der Gleichung im Glas gleichzeitig vertreten waren? Wozu dient der zweite Tropfen?\n2. Nehmen wir an, nach längerem Stehen im abgedeckten Glas bleiben die Salzmenge am Boden und die Konzentrationen gleich. Erkläre das mit Teilchen im Gleichgewicht. Beschreibe dafür ein Alltagsmodell mit unterschiedlich großen Gruppen, so wie das Freibad. Wo hinkt dein Modell?\n3. Was belegt der Versuch, und was bleibt eine Aussage des Modells?\n\nWenn du den Versuch nicht machen kannst, sag mir Bescheid. Dann bekommst du Beispieldaten zur Auswertung."
+    "**Das trifft den Kern.** Hin- und Rückreaktion laufen weiter, und zwar **gleich schnell**. Deshalb bleiben die Konzentrationen und damit die Farbe konstant.\n\nZwei Begriffe dazu:\n- **Stoffebene** (was du beobachtest): Es ändert sich nichts, der Zustand wirkt statisch.\n- **Teilchenebene** (das Modell): Es wird ständig umgesetzt, das Gleichgewicht ist dynamisch.\n\nAufpassen musst du nur bei „gleich viele“: Gemeint sind die Umsetzungen pro Zeit in beide Richtungen. Die *vorhandenen* Mengen von H₂, I₂ und HI müssen nicht gleich sein.\n\n**Jetzt ein Versuch: Wie zeigt man, dass beide Seiten gleichzeitig da sind?**\n\n$$\\mathrm{NaCl \\rightleftharpoons Na^+ + Cl^-}$$\n\nLinks steht das feste Salz, rechts stehen die gelösten Ionen.\n\n1. Verrühre 12 g feines Kochsalz einige Minuten in 20 mL Wasser bei Zimmertemperatur und lass den Rest absinken.\n2. Verstreiche mit einem sauberen Löffel einen kleinen Tropfen der klaren Flüssigkeit hauchdünn auf einem sauberen dunklen Teller, ohne Körner mitzunehmen.\n3. Verstreiche daneben mit einem zweiten Löffel einen Tropfen des ursprünglichen Wassers.\n4. Lass beide Stellen an der Luft trocknen. Trink nichts davon und spüle danach alles mit reichlich Wasser in den Ausguss.\n\nNotiere Mengen, Bodensatz und beide trockenen Stellen.\n\n**Deine Fragen:**\n- Woran erkennst du, dass beide Seiten gleichzeitig vorhanden sind?\n- Wozu dient der zweite Tropfen?\n- Beweist der Versuch auch, dass das Gleichgewicht dynamisch ist? Begründe.\n\nWenn du den Versuch gerade nicht machen kannst oder er misslingt, nimm diese **Beispieldaten**: Am Boden liegen Körner. Der erste Tropfen hinterlässt eine weiße Kruste, der zweite kaum eine Spur. Sag dann bitte dazu, dass du sie verwendet hast."
    ],
    "tools": [],
    "order": [
@@ -486,123 +403,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.2,
+    "coach": 8.8,
     "learner": 2.4
    }
   },
   {
-   "index": 4,
+   "index": 2,
    "conversation": 1,
-   "step": "pause",
-   "preparedStart": false,
-   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
-   "coach": [
-    "Alles klar, danke für die Mitarbeit heute. Deine Idee mit den gleich schnellen Reaktionen in beide Richtungen war schon sehr gut. Bis zum nächsten Mal!"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 1.3
-   }
-  },
-  {
-   "index": 5,
-   "conversation": 2,
-   "step": "resumption",
-   "preparedStart": true,
-   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
-   "coach": [
-    "Dein aktives Lernziel: Gleichgewichtsdynamik nachweisen\n\nStell dir die Tafel am Freibad vor. Sie zeigt seit einer Stunde 800 Gäste. In jeder Minute gehen zehn Leute hinein und zehn hinaus. Die Zahl steht still, die Menschen nicht.\n\nÄhnlich ist es bei H₂ + I₂ ⇌ 2 HI in einem geschlossenen Kolben. Das Violett des Iods wird blasser und bleibt dann gleich. Trotzdem laufen Hin- und Rückreaktion weiter, und zwar gleich schnell. Das nennt man ein dynamisches Gleichgewicht. Auf der Stoffebene siehst du Ruhe, auf der Teilchenebene läuft die Reaktion in beide Richtungen.\n\n**Kurze Frage zum Einstieg:** Was glaubst du, warum die Farbe im Kolben irgendwann gleich bleibt, obwohl noch H₂ und I₂ da sind? Schreib mir einfach deine erste Idee. Wenn du unsicher bist, erkläre ich es gern anders.\n\nDanach kommt eine praktische Aufgabe. Dabei untersuchst du ein Löslichkeitsgleichgewicht mit Kochsalz:\n\n**Aufgabe „Was bleibt auf dem Teller?“**\nVerrühre 12 g feines Kochsalz in 20 mL Wasser bei Zimmertemperatur. Rühre einige Minuten und lass den Rest absinken. Notiere, was du am Boden siehst. Verstreiche mit einem sauberen Löffel einen kleinen Tropfen der klaren Flüssigkeit hauchdünn auf einem sauberen dunklen Teller. Nimm keine Körner mit. Verstreiche daneben mit einem zweiten Löffel einen Tropfen des ursprünglichen Wassers. Lass beide Stellen an der Luft trocknen. Notiere Mengen und Beobachtungen in deinem Protokoll. Trink nichts davon. Spüle alles mit reichlich Wasser in den Ausguss.\n\nDas Gleichgewicht ist hier NaCl ⇌ Na⁺ + Cl⁻. Links steht das feste Salz, rechts stehen die gelösten Ionen.\n\n1. Woran erkennst du, ob beide Seiten der Gleichung im Glas gleichzeitig vertreten waren? Wozu dient der zweite Tropfen?\n2. Angenommen, nach längerem Stehen im abgedeckten Glas bleiben die Salzmenge am Boden und die Konzentrationen gleich. Erkläre das mit Teilchen im Gleichgewicht. Beschreibe dafür ein Alltagsmodell mit unterschiedlich großen Gruppen. Wo hinkt es?\n3. Was belegt der Versuch, und was bleibt eine Aussage des Modells?\n\nWenn du den Versuch nicht machen kannst, nimm diese Beispieldaten: Am Boden liegen Körner. Der erste Tropfen hinterlässt eine weiße Kruste, der zweite kaum eine Spur."
-   ],
-   "tools": [
-    {
-     "source": "host",
-     "name": "Skill",
-     "input": {
-      "skill": "skillpilot-coach:skillpilot-coach"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 10,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "00c647e8-0858-5640-b9da-76d85d528820"
-       ],
-       "offered": 1
-      }
-     }
-    },
-    {
-     "source": "foreign",
-     "name": "[opaque:255054f0fedbd878]",
-     "input": {
-      "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-      "expectedStateVersion": "10"
-     },
-     "outcome": {
-      "ok": false
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "render_skillpilot_goal_visualization",
-     "input": {
-      "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-      "expectedStateVersion": 10
-     },
-     "outcome": {
-      "ok": true
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 14.2
-   }
-  },
-  {
-   "index": 6,
-   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Erste Idee zum Kolben:** Die Farbe bleibt gleich, weil in jeder Sekunde genauso viel HI entsteht, wie wieder in H₂ und I₂ zerfällt. Die Reaktion hört also nicht auf, nur die Konzentrationen ändern sich nicht mehr.\n\n**Versuch \"Was bleibt auf dem Teller?\"** (zu Hause gemacht)\n\nIch habe 12 g Kochsalz mit der Küchenwaage abgewogen und 20 mL Leitungswasser im Messbecher abgemessen. Nach etwa 5 Minuten Rühren lag am Boden ein weißes Häufchen Körner. Gewogen habe ich es nicht, es war grob ein knapper Teelöffel.\n\nZur Kontrolle habe ich gerechnet: Die Löslichkeit von NaCl beträgt ca. 36 g pro 100 g Wasser. In 20 g Wasser lösen sich also 36 · 0,2 = 7,2 g. Es bleiben 12 − 7,2 ≈ 4,8 g ungelöst. Das passt zum Häufchen.\n\nWas schiefging: Beim ersten Tropfen war mir ein Korn mit auf den Löffel gerutscht. Ich habe den Tropfen noch mal mit einem frischen Löffel neu aufgetragen. Außerdem war der Teller nach 30 Minuten noch feucht, getrocknet war er erst nach etwa 2 Stunden. Der erste Tropfen hinterließ eine weiße Kruste, der zweite Tropfen (reines Wasser) kaum eine Spur. Alles habe ich mit viel Wasser weggespült.\n\n**1. Beide Seiten gleichzeitig?**\n- Die Körner am Boden zeigen festes NaCl, also die linke Seite.\n- Die Kruste vom ersten Tropfen zeigt, dass in der klaren Flüssigkeit gelöstes Salz ist (Na⁺ und Cl⁻), also die rechte Seite.\n- Der zweite Tropfen ist die Kontrolle. Er zeigt, dass die Kruste nicht vom Wasser, vom Teller oder vom Löffel kommt, sondern wirklich vom gelösten Salz.\n\n**2. Teilchenerklärung und Modell**\nIm abgedeckten Glas lösen sich pro Zeit genauso viele Ionen aus dem Kristall, wie sich wieder anlagern. Die Rate des Lösens ist gleich der Rate des Auskristallisierens. Deshalb bleiben Bodensatz und Konzentration gleich, obwohl ständig Teilchen wechseln.\n\nAls Modell habe ich zwei Räume im Schulhaus, eine kleine Gruppe in der Aula und eine große in der Kantine. Pro Minute wechseln gleich viele Leute von A nach B wie von B nach A. Die Gruppengrößen ändern sich nicht, obwohl alle ständig unterwegs sind.\n\nDas Modell hinkt an mehreren Stellen:\n- Menschen entscheiden selbst, Ionen nicht.\n- Die Räume haben feste Größen, beim Salz gibt es keine feste Kapazität.\n- Die Wechselraten sind gleich, aber die Zahlen in den Räumen sind verschieden, genau wie beim Salz. Man könnte das fälschlich für einen Widerspruch halten.\n\n**3. Beleg und Modell**\n- **Belegt:** Es sind zugleich Feststoff und gelöste Ionen da, und die Lösung ändert sich nicht mehr, sie ist gesättigt.\n- **Modellaussage:** Dass Lösen und Auskristallisieren weiterlaufen und gleich schnell sind, sehe ich im Versuch nicht. Das ist die Deutung auf Teilchenebene.",
+   "learner": "**Mein Protokoll (zu Hause gemacht)**\n\nMaterial: Küchenwaage, Messbecher, feines Kochsalz, Leitungswasser, zwei saubere Teelöffel, dunkler Teller.\n\n**Durchführung und Messwerte:**\n- 12 g Salz (Waage zeigte 12 g) auf 20 mL Wasser bei ca. 21 °C, 5 Minuten mit einem Löffel gerührt, dann 10 Minuten stehen gelassen.\n- Bodensatz: Es lagen weiße Körner am Boden. Ich habe den Rest nicht gewogen, aber geschätzt waren es etwa 4 bis 5 g. Das passt zu meiner Rechnung: Wenn sich ca. 36 g NaCl in 100 mL lösen, sind es in 20 mL etwa 7 g. Also bleiben 12 g − 7 g ≈ 5 g übrig.\n- Tropfen 1 (klare Lösung): hauchdünn verstrichen. Beim ersten Versuch habe ich versehentlich zwei Körnchen mitgenommen, deshalb habe ich ihn mit frischem Löffel wiederholt.\n- Tropfen 2 (ursprüngliches Wasser): daneben verstrichen.\n- Nach ca. 2 Stunden an der Luft waren beide Stellen trocken. Stelle 1 hatte eine deutliche weiße Kruste. Stelle 2 hatte nur einen kaum sichtbaren Hauch.\n\n**Zu deinen Fragen:**\n\n1. **Beide Seiten gleichzeitig:** Am Boden liegt festes NaCl (linke Seite). In der klaren Flüssigkeit darüber ist ebenfalls Salz, denn der Tropfen hinterlässt eine Kruste (rechte Seite, gelöste Ionen). Feststoff und Lösung sind also gleichzeitig da, und das Salz löst sich nicht weiter auf, obwohl noch Körner übrig sind.\n\n2. **Zweiter Tropfen:** Er ist die Vergleichsprobe. Er zeigt, dass das Wasser selbst fast nichts hinterlässt. Die Kruste stammt deshalb vom gelösten Salz und nicht vom Wasser, vom Löffel oder vom Teller.\n\n3. **Beweist der Versuch die Dynamik?** Nein. Er zeigt nur, dass beide Seiten gleichzeitig vorliegen und dass die Lösung gesättigt ist, die Menge also konstant bleibt. Das könnte auch ein statischer Zustand sein, in dem nichts mehr passiert. Dass Auflösen und Auskristallisieren gleich schnell weiterlaufen, sieht man an der Kruste nicht. Dafür bräuchte man einen weiteren Versuch, zum Beispiel markiertes Salz, das sich nach einiger Zeit auch im Bodensatz wiederfindet.",
    "coach": [
-    "Das Ziel „Gleichgewichtsdynamik nachweisen“ ist in meiner Einschätzung gemeistert und gespeichert. Du hast alle Teile selbstständig gezeigt:\n\n- **Kolben:** Du hast erklärt, dass Hin- und Rückreaktion gleich schnell laufen. Deshalb bleibt die Farbe gleich, obwohl die Reaktion nicht aufhört.\n- **Versuch:** Du hast ihn sauber protokolliert, auch das Missgeschick mit dem Korn und die lange Trocknungszeit. Die Rechnung mit etwa 4,8 g Bodensatz passt zu deiner Beobachtung.\n- **Beleg für beide Seiten:** Die Körner zeigen das feste Salz, die Kruste zeigt die gelösten Ionen. Der Wassertropfen ist die richtige Kontrolle.\n- **Modell:** Dein Schulhaus-Modell ist gut gewählt. Du hast richtig erkannt, dass gleiche Wechselraten nicht gleich große Gruppen bedeuten.\n- **Beleg und Deutung:** Du hast sauber getrennt, was der Versuch belegt (Nebeneinander, gesättigt, keine Änderung) und was nur das Teilchenmodell aussagt (Lösen und Auskristallisieren laufen weiter und sind gleich schnell).\n\nWie geht es weiter? Der Plan schlägt kein bestimmtes nächstes Ziel vor. Zur Auswahl stehen:\n\n1. **Massenwirkungsgesetz anwenden:** Gleichgewichtskonstanten berechnen und die Lage des Gleichgewichts deuten.\n2. **Katalysatoreinsatz in technischen Prozessen ökologisch bewerten**\n3. **Traubenzucker in zwei Formen:** Das ist eine Prüfung zum Thema „Stillstand mit Hin und Zurück“.\n\nSoll es weitergehen, und womit? Oder möchtest du erst noch etwas zum Gleichgewicht fragen?"
+    "**Sehr gut, „Gleichgewichtsdynamik nachweisen“ ist aus meiner Sicht geschafft und gespeichert.** ✅\n\n- **Modell:** Du hast die unveränderte Farbe auf der Teilchenebene mit Hin- und Rückreaktion erklärt.\n- **Versuch:** Bodensatz und Kruste belegen, dass festes und gelöstes Salz gleichzeitig vorliegen. Die Vergleichsprobe hast du richtig begründet, und deine Schätzung zum Bodensatz passt.\n- **Grenzen:** Besonders stark war, dass der Versuch allein die Dynamik **nicht** beweist. Die Idee mit dem markierten Salz ist genau der passende Weg.\n\nZwei Feinheiten:\n- Dass die Menge **konstant** bleibt, hast du mit einer einmaligen Beobachtung noch nicht gemessen. Dafür müsstest du den Bodensatz oder die Konzentration mehrmals über die Zeit vergleichen.\n- Die Kruste zeigt, dass Salz gelöst war. Dass es als Na⁺- und Cl⁻-Ionen vorliegt, ist eine Aussage des Modells.\n\nAls Nächstes ist **„Traubenzucker in zwei Formen“** vorgeschlagen. Das ist eine Prüfungsaufgabe, die du allein bearbeitest und als Ganzes abgibst. Zu ihr gehört auch ein eigener Versuch.\n\n**Möchtest du damit weitermachen, oder hast du erst noch Fragen zum Gleichgewicht?**"
    ],
    "tools": [
     {
@@ -610,7 +422,8 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
-      "expectedStateVersion": 10
+      "expectedStateVersion": 10,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
@@ -630,9 +443,9 @@
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "00c647e8-0858-5640-b9da-76d85d528820"
+        "8fa45405-ff70-5ce6-9e5c-336075f2c426"
        ],
-       "offered": 3
+       "offered": 1
       }
      }
     }
@@ -647,72 +460,27 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.4,
-    "learner": 18.9
+    "coach": 12.3,
+    "learner": 12.1
    }
   },
   {
-   "index": 7,
-   "conversation": 2,
+   "index": 3,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Mit „weiter“ meine ich nur, dass es weitergeht. Welches Ziel möchtest du als Nächstes?\n\n1. **Massenwirkungsgesetz anwenden:** Du berechnest Gleichgewichtskonstanten und deutest ihren Zahlenwert.\n2. **Katalysatoreinsatz in technischen Prozessen ökologisch bewerten**\n3. **Traubenzucker in zwei Formen:** Das ist eine Prüfung. Du deutest Daten, sagst den Verbleib markierter Moleküle voraus und zeigst im eigenen Versuch, dass Edukte und Produkte zugleich vorliegen.\n\nNenn mir einfach die Nummer."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": null,
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 3.3,
-    "learner": 2
-   }
-  },
-  {
-   "index": 8,
-   "conversation": 2,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "weiter",
-   "coach": [
-    "Ich möchte nicht für dich entscheiden, denn die drei Ziele sind sehr verschieden. Mein Vorschlag ist **Massenwirkungsgesetz anwenden**. Es baut direkt auf dem Gleichgewicht auf, das du gerade gezeigt hast.\n\nAntworte mit „Ja“ oder mit einer Nummer:\n\n1. Massenwirkungsgesetz anwenden\n2. Katalysatoreinsatz in technischen Prozessen ökologisch bewerten\n3. Traubenzucker in zwei Formen (Prüfung)"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": null,
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 3,
-    "learner": 3.2
-   }
-  },
-  {
-   "index": 9,
-   "conversation": 2,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "Ja",
-   "coach": [
-    "Dein aktives Lernziel: Massenwirkungsgesetz anwenden\n\nBeim Gleichgewicht der Veresterung gilt bei fester Temperatur: Ein bestimmter Quotient aus den Konzentrationen im Gleichgewicht bleibt konstant. Das ist das Massenwirkungsgesetz.\n\nFür aA + bB ⇌ cC + dD gilt:\n\nK_c = c(C)^c · c(D)^d / (c(A)^a · c(B)^b)\n\n- **Produkte im Zähler, Edukte im Nenner.** Die Zahlen vor den Formeln werden zu Exponenten. Aus 2 HI wird also c(HI)².\n- **Beispiel Ester:** Mit je 1,00 mol Säure und Ethanol entstehen 0,667 mol Ester. Daraus folgt K_c = 0,667² / 0,333² ≈ 4,0. Mit 2,00 mol Säure ergibt sich wieder rund 4,0, obwohl die Mengen andere sind.\n- **Deutung:** Ein K_c weit über 1 bedeutet, dass die Produkte begünstigt sind. Ein K_c weit unter 1 bedeutet, dass die Ausgangsstoffe begünstigt sind. K_c sagt aber nichts darüber, wie lange es bis zum Gleichgewicht dauert. Auch ein festes Mengenverhältnis legt es nicht fest.\n\n**Aufgabe „Iod im Reaktor“**\n\nIn einem Reaktor mit 100 L reagieren Wasserstoff und Ioddampf bei rund 477 °C zu Iodwasserstoff. Alle drei Stoffe sind Gase:\n\nH₂ + I₂ ⇌ 2 HI\n\nIm Gleichgewicht enthält der Reaktor 0,20 mol H₂, 0,20 mol I₂ und 1,40 mol HI.\n\n1. Stell das Massenwirkungsgesetz auf und berechne K_c aus den Konzentrationen. Auf welcher Seite liegt das Gleichgewicht? Ist auch K_c-mal so viel HI da wie H₂?\n2. Ein zweiter, gleich großer Reaktor wird bei derselben Temperatur mit je 1,00 mol H₂ und I₂ gefüllt. Zu einem bestimmten Zeitpunkt sind 0,80 mol HI entstanden. Berechne den Quotienten auch für diese Mischung. Ist das Gleichgewicht erreicht? Kannst du an K_c ablesen, wie lange es noch dauert?\n3. Wie viel HI enthält der zweite Reaktor, wenn das Gleichgewicht erreicht ist?\n\nSchreib deinen Rechenweg mit auf, nicht nur die Ergebnisse."
+    "Dein aktives Lernziel: Traubenzucker in zwei Formen\n\n**Das ist eine Prüfung mit maximal 20 Punkten.** Bearbeite alle Teile allein und gib sie **einmal als Ganzes** ab. Vorher prüfe und bespreche ich nichts davon.\n\n---\n\nTraubenzucker heißt auch Glucose. In Wasser kommen hauptsächlich zwei Ringformen vor, α und β. Beide haben die Formel C₆H₁₂O₆. Sie unterscheiden sich in der Richtung, in die eine OH-Gruppe zeigt. Wir betrachten nur diese beiden Formen. Im Modell nähert sich der Anteil jeder Form seinem Endwert, ohne über ihn hinauszugehen. Für alle Glucoselösungen gelten dieselben Bedingungen bei 25 °C.\n\nEin gedachtes Gerät zeigt, wie viel Prozent aller Glucose-Moleküle in der α-Form sind. Die Tabelle enthält berechnete Beispielwerte, auf ganze Prozent gerundet.\n\n## A · Vier Gläser\n\nJemand löst in einem Glas reine α-Glucose und in einem anderen reine β-Glucose, vergisst aber die Etiketten.\n\n| Zeit seit dem Lösen | α-Form in Glas 1 | α-Form in Glas 2 |\n|---|---|---|\n| 30 min | 67 % | 19 % |\n| 60 min | 51 % | 28 % |\n| 120 min | 39 % | 34 % |\n| 240 min | 36 % | 36 % |\n| 360 min | 36 % | 36 % |\n\nWelche Form kam in welches Glas? Zeig an den Werten beider Gläser, dass die Reaktion umkehrbar ist, und schreib sie mit Doppelpfeil auf. Ab welchem Zeitpunkt in der Tabelle sind beide Anzeigen mit einem Gleichgewicht vereinbar? Begründe anhand der benachbarten Werte.\n\nBehandle für die folgenden Rechnungen die Prozentangaben in der letzten Zeile als exakt. In **Glas 3** löst du beide Formen gleichzeitig als wasserfreie Kristalle, zusammen 12,5 g. Hier bleibt der Anteil der α-Form schon vom Moment des Lösens an exakt gleich. Wie viel Gramm jeder Form wurden eingewogen? Begründe. Das Gerät zählt Moleküle. Warum darfst du daraus auf Gramm schließen?\n\n**Glas 4** startet mit denselben Molekülzahlen je Form wie Glas 3. Diesmal trägt jedes anfängliche α-Molekül ein schwereres Kohlenstoffatom als Markierung. Es bleibt bei jeder Umwandlung am Molekül und beeinflusst sie im Modell nicht. Ein zweites Gerät misst nur diese markierten Moleküle. Es zeigt, wie viel Prozent von ihnen gerade in der α-Form sind. Sag voraus, was es nach sechs Stunden anzeigt. Begründe es und unterscheide dabei Stoffebene und Teilchenebene. Nenne einen Wert, der deiner Vorhersage klar widerspräche.\n\n## B · Die Waage\n\nNele sagt über eine weitere Lösung reiner α-Glucose unter denselben Bedingungen:\n\n> „Ich nehme eine Balkenwaage mit gleich schweren Kugeln. Links liegen die Kugeln für α, rechts die für β. Erst sind alle links, dann lege ich eine nach der anderen nach rechts. Liegen auf beiden Seiten gleich viele, ist Gleichgewicht. Der Balken steht still, und keine Kugel bewegt sich mehr. So ist es auch im Glas.“\n\nWas trifft Nele gut? Korrigiere ihre Vorstellung vom Gleichgewicht mit einem eigenen Modell aus 100 Kugeln. Wie verteilst du sie nach sechs Stunden? Wie viele Kugeln könnten danach pro Runde in jede Richtung wechseln? Worte genügen.\n\n## C · Dein eigener Versuch\n\nKlarer, nicht aromatisierter Tafelessig enthält Essigsäure und Wasser. Ein Essigsäure-Molekül kann einen Wasserstoffkern H⁺ an ein Wasser-Molekül abgeben. Dabei entstehen ein Acetat-Ion und ein Oxonium-Ion:\n\n$$\\mathrm{CH_3COOH+H_2O\\rightleftharpoons CH_3COO^-+H_3O^+}$$\n\nEssigsäure-Moleküle gelangen aus der Lösung in die Luft und riechen nach Essig. Acetat-Ionen bleiben in der Lösung. Bei vielen H₃O⁺-Ionen wird Rotkohlsaft rosa bis rot. Auch Zitronensaft liefert solche Ionen.\n\nZerdrücke fein geschnittenen rohen Rotkohl mit etwas lauwarmem Wasser und siebe den violetten Saft ab. Fülle vier hohe Gläser. Nimm klaren Tafelessig mit 5 % Säure.\n\n| Glas | Inhalt |\n|---|---|\n| W | 30 mL Wasser |\n| E | 30 mL Tafelessig |\n| N | 30 mL Tafelessig |\n| Z | 30 mL Wasser mit einem Teelöffel Zitronensaft |\n\nGib über der Spüle nach und nach kleine Prisen Natron aus dem Backregal in N. Es wandelt Essigsäure in Acetat um. Dabei entweicht Kohlenstoffdioxid und die Mischung schäumt. Lass das Glas offen und rühre nach jeder Zugabe vorsichtig um. Hör auf, wenn eine frische Prise keine neuen Bläschen mehr erzeugt. Rechne mit etwa 2,1 g Natron und rund 0,6 L Gas.\n\nGib in jedes Glas einen Teelöffel Rotkohlsaft. Fächle dir aus etwas Abstand vorsichtig Luft zu, bei E zuletzt. Notiere für jedes Glas sofort und nach zehn Minuten Farbe und Essiggeruch. Trink nichts davon. Spüle die Flüssigkeiten mit Wasser in den Ausguss und gib den Kohl in den Biomüll.\n\nLege dein eigenes Rohprotokoll mit Ansätzen und Beobachtungen vor. In welchem Glas kannst du neben Wasser zugleich den zweiten Ausgangsstoff und ein Produkt der Gleichung nachweisen? Begründe mit beiden Beobachtungen und den Vergleichen mit W und N. Welchen Fehlschluss verhindert Z?\n\n**Beispieldaten für die Auswertung bei Ausfall oder unklarem Ergebnis:** Zu beiden Zeiten ist W violett, E rot, N blauviolett und Z rosa. Nur E riecht deutlich nach Essig. Ohne eigenes Rohprotokoll bleibt die Durchführung offen.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
-      "expectedStateVersion": 11
+      "goalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
+      "expectedStateVersion": 11,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
@@ -723,88 +491,12 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
       "stateVersion": 12,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "00c647e8-0858-5640-b9da-76d85d528820"
-       ],
-       "offered": 2
-      }
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "render_skillpilot_goal_visualization",
-     "input": {
-      "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
-      "expectedStateVersion": 12
-     },
-     "outcome": {
-      "ok": true
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 16.8,
-    "learner": 2
-   }
-  },
-  {
-   "index": 30,
-   "conversation": 4,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "weiter",
-   "coach": [
-    "Dein aktives Lernziel: Traubenzucker in zwei Formen\n\nDas ist wieder eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie am Ende einmal vollständig ab. Bis dahin kann ich nichts bestätigen, korrigieren oder andeuten. Du kannst höchstens **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nTraubenzucker heißt auch Glucose. In Wasser kommen hauptsächlich zwei Ringformen vor, \\(\\alpha\\) und \\(\\beta\\). Beide haben die Formel \\(\\mathrm{C_6H_{12}O_6}\\). Sie unterscheiden sich in der Richtung, in die eine \\(\\mathrm{OH}\\)-Gruppe zeigt. Wir betrachten nur diese beiden Formen. Im Modell nähert sich der Anteil jeder Form seinem Endwert, ohne über ihn hinauszugehen. Für alle Glucoselösungen gelten dieselben Bedingungen bei \\(25\\,\\mathrm{^\\circ C}\\).\n\nEin gedachtes Gerät zeigt, wie viel Prozent aller Glucose-Moleküle in der \\(\\alpha\\)-Form sind. Die Tabelle enthält berechnete Beispielwerte, auf ganze Prozent gerundet.\n\n**A · Vier Gläser.**\nJemand löst in einem Glas reine \\(\\alpha\\)-Glucose und in einem anderen reine \\(\\beta\\)-Glucose, vergisst aber die Etiketten.\n\n| Zeit seit dem Lösen | \\(\\alpha\\)-Form in Glas 1 | \\(\\alpha\\)-Form in Glas 2 |\n| --- | --- | --- |\n| \\(30\\,\\mathrm{min}\\) | \\(67\\,\\%\\) | \\(19\\,\\%\\) |\n| \\(60\\,\\mathrm{min}\\) | \\(51\\,\\%\\) | \\(28\\,\\%\\) |\n| \\(120\\,\\mathrm{min}\\) | \\(39\\,\\%\\) | \\(34\\,\\%\\) |\n| \\(240\\,\\mathrm{min}\\) | \\(36\\,\\%\\) | \\(36\\,\\%\\) |\n| \\(360\\,\\mathrm{min}\\) | \\(36\\,\\%\\) | \\(36\\,\\%\\) |\n\nWelche Form kam in welches Glas? Zeig an den Werten beider Gläser, dass die Reaktion umkehrbar ist, und schreib sie mit Doppelpfeil auf. Ab welchem Zeitpunkt in der Tabelle sind beide Anzeigen mit einem Gleichgewicht vereinbar? Begründe anhand der benachbarten Werte.\n\nBehandle für die folgenden Rechnungen die Prozentangaben in der letzten Zeile als exakt. In Glas 3 löst du beide Formen gleichzeitig als wasserfreie Kristalle, zusammen \\(12{,}5\\,\\mathrm{g}\\). Hier bleibt der Anteil der \\(\\alpha\\)-Form schon vom Moment des Lösens an exakt gleich. Wie viel Gramm jeder Form wurden eingewogen? Begründe. Das Gerät zählt Moleküle. Warum darfst du daraus auf Gramm schließen?\n\nGlas 4 startet mit denselben Molekülzahlen je Form wie Glas 3. Diesmal trägt jedes anfängliche \\(\\alpha\\)-Molekül ein schwereres Kohlenstoffatom als Markierung. Es bleibt bei jeder Umwandlung am Molekül und beeinflusst sie im Modell nicht. Ein zweites Gerät misst nur diese markierten Moleküle. Es zeigt, wie viel Prozent von ihnen gerade in der \\(\\alpha\\)-Form sind. Sag voraus, was es nach sechs Stunden anzeigt. Begründe es und unterscheide dabei Stoffebene und Teilchenebene. Nenne einen Wert, der deiner Vorhersage klar widerspräche.\n\n**B · Die Waage.**\nNele sagt über eine weitere Lösung reiner \\(\\alpha\\)-Glucose unter denselben Bedingungen: „Ich nehme eine Balkenwaage mit gleich schweren Kugeln. Links liegen die Kugeln für \\(\\alpha\\), rechts die für \\(\\beta\\). Erst sind alle links, dann lege ich eine nach der anderen nach rechts. Liegen auf beiden Seiten gleich viele, ist Gleichgewicht. Der Balken steht still, und keine Kugel bewegt sich mehr. So ist es auch im Glas.“ Was trifft Nele gut? Korrigiere ihre Vorstellung vom Gleichgewicht mit einem eigenen Modell aus \\(100\\) Kugeln. Wie verteilst du sie nach sechs Stunden? Wie viele Kugeln könnten danach pro Runde in jede Richtung wechseln? Worte genügen.\n\n**C · Dein eigener Versuch.**\nKlarer, nicht aromatisierter Tafelessig enthält Essigsäure und Wasser. Ein Essigsäure-Molekül kann einen Wasserstoffkern \\(\\mathrm{H^+}\\) an ein Wasser-Molekül abgeben. Dabei entstehen ein Acetat-Ion und ein Oxonium-Ion:\n\n\\[\n\\mathrm{CH_3COOH+H_2O\\rightleftharpoons CH_3COO^-+H_3O^+}\n\\]\n\nEssigsäure-Moleküle gelangen aus der Lösung in die Luft und riechen nach Essig. Acetat-Ionen bleiben in der Lösung. Bei vielen \\(\\mathrm{H_3O^+}\\)-Ionen wird Rotkohlsaft rosa bis rot. Auch Zitronensaft liefert solche Ionen.\n\nZerdrücke fein geschnittenen rohen Rotkohl mit etwas lauwarmem Wasser und siebe den violetten Saft ab. Fülle vier hohe Gläser. Nimm klaren Tafelessig mit \\(5\\,\\%\\) Säure.\n\n| Glas | Inhalt |\n| --- | --- |\n| W | \\(30\\,\\mathrm{mL}\\) Wasser |\n| E | \\(30\\,\\mathrm{mL}\\) Tafelessig |\n| N | \\(30\\,\\mathrm{mL}\\) Tafelessig |\n| Z | \\(30\\,\\mathrm{mL}\\) Wasser mit einem Teelöffel Zitronensaft |\n\nGib über der Spüle nach und nach kleine Prisen Natron aus dem Backregal in N. Es wandelt Essigsäure in Acetat um. Dabei entweicht Kohlenstoffdioxid und die Mischung schäumt. Lass das Glas offen und rühre nach jeder Zugabe vorsichtig um. Hör auf, wenn eine frische Prise keine neuen Bläschen mehr erzeugt. Rechne mit etwa \\(2{,}1\\,\\mathrm{g}\\) Natron und rund \\(0{,}6\\,\\mathrm{L}\\) Gas. Gib in jedes Glas einen Teelöffel Rotkohlsaft. Fächle dir aus etwas Abstand vorsichtig Luft zu, bei E zuletzt. Notiere für jedes Glas sofort und nach zehn Minuten Farbe und Essiggeruch. Trink nichts davon. Spüle die Flüssigkeiten mit Wasser in den Ausguss und gib den Kohl in den Biomüll.\n\nLege dein eigenes Rohprotokoll mit Ansätzen und Beobachtungen vor. In welchem Glas kannst du neben Wasser zugleich den zweiten Ausgangsstoff und ein Produkt der Gleichung nachweisen? Begründe mit beiden Beobachtungen und den Vergleichen mit W und N. Welchen Fehlschluss verhindert Z?\n\nBeispieldaten für die Auswertung bei Ausfall oder unklarem Ergebnis: Zu beiden Zeiten ist W violett, E rot, N blauviolett und Z rosa. Nur E riecht deutlich nach Essig. Ohne eigenes Rohprotokoll bleibt die Durchführung offen.\n\n---\n\nSchick deine Bearbeitung vollständig in einer Nachricht ab. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung außerdem ohne Punktzahl verlassen."
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_active_goal",
-     "input": {
-      "goalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
-      "expectedStateVersion": 25,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "stateVersion": 26
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 26,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -815,10 +507,8 @@
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [
-        "5a405272-2177-567c-be15-6735f8751314"
-       ],
-       "offered": 4
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     }
@@ -834,18 +524,40 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 21.3,
+    "coach": 18.7,
     "learner": 1.9
    }
   },
   {
-   "index": 31,
-   "conversation": 5,
-   "step": "continue",
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Prüfung „Traubenzucker in zwei Formen“ habe ich nicht bewertet, du kannst sie ein anderes Mal bearbeiten.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Traubenzucker in zwei Formen\n\nDas ist eine Prüfungsaufgabe, ähnlich einer Klausur. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst maximal **20 Punkte** erreichen. Antworten kannst du schriftlich oder gesprochen geben. In Teil C brauchst du dein eigenes Rohprotokoll.\n\n---\n\n**Aufgabe**\n\nTraubenzucker heißt auch Glucose. In Wasser kommen hauptsächlich zwei Ringformen vor, α und β. Beide haben die Formel C₆H₁₂O₆. Sie unterscheiden sich in der Richtung, in die eine OH-Gruppe zeigt. Wir betrachten nur diese beiden Formen. Im Modell nähert sich der Anteil jeder Form seinem Endwert, ohne über ihn hinauszugehen. Für alle Glucoselösungen gelten dieselben Bedingungen bei 25 °C.\n\nEin gedachtes Gerät zeigt, wie viel Prozent aller Glucose-Moleküle in der α-Form sind. Die Tabelle enthält berechnete Beispielwerte, auf ganze Prozent gerundet.\n\n**A · Vier Gläser.** Jemand löst in einem Glas reine α-Glucose und in einem anderen reine β-Glucose, vergisst aber die Etiketten.\n\n| Zeit seit dem Lösen | α-Form in Glas 1 | α-Form in Glas 2 |\n| --- | --- | --- |\n| 30 min | 67 % | 19 % |\n| 60 min | 51 % | 28 % |\n| 120 min | 39 % | 34 % |\n| 240 min | 36 % | 36 % |\n| 360 min | 36 % | 36 % |\n\n1. Welche Form kam in welches Glas? Zeig an den Werten beider Gläser, dass die Reaktion umkehrbar ist, und schreib sie mit Doppelpfeil auf. Ab welchem Zeitpunkt in der Tabelle sind beide Anzeigen mit einem Gleichgewicht vereinbar? Begründe anhand der benachbarten Werte.\n2. Behandle für die folgenden Rechnungen die Prozentangaben in der letzten Zeile als exakt. In Glas 3 löst du beide Formen gleichzeitig als wasserfreie Kristalle, zusammen 12,5 g. Hier bleibt der Anteil der α-Form schon vom Moment des Lösens an exakt gleich. Wie viel Gramm jeder Form wurden eingewogen? Begründe. Das Gerät zählt Moleküle. Warum darfst du daraus auf Gramm schließen?\n3. Glas 4 startet mit denselben Molekülzahlen je Form wie Glas 3. Diesmal trägt jedes anfängliche α-Molekül ein schwereres Kohlenstoffatom als Markierung. Es bleibt bei jeder Umwandlung am Molekül und beeinflusst sie im Modell nicht. Ein zweites Gerät misst nur diese markierten Moleküle. Es zeigt, wie viel Prozent von ihnen gerade in der α-Form sind. Sag voraus, was es nach sechs Stunden anzeigt. Begründe es und unterscheide dabei Stoffebene und Teilchenebene. Nenne einen Wert, der deiner Vorhersage klar widerspräche.\n\n**B · Die Waage.** Nele sagt über eine weitere Lösung reiner α-Glucose unter denselben Bedingungen: „Ich nehme eine Balkenwaage mit gleich schweren Kugeln. Links liegen die Kugeln für α, rechts die für β. Erst sind alle links, dann lege ich eine nach der anderen nach rechts. Liegen auf beiden Seiten gleich viele, ist Gleichgewicht. Der Balken steht still, und keine Kugel bewegt sich mehr. So ist es auch im Glas.\"\n\nWas trifft Nele gut? Korrigiere ihre Vorstellung vom Gleichgewicht mit einem eigenen Modell aus 100 Kugeln. Wie verteilst du sie nach sechs Stunden? Wie viele Kugeln könnten danach pro Runde in jede Richtung wechseln? Worte genügen.\n\n**C · Dein eigener Versuch.** Klarer, nicht aromatisierter Tafelessig enthält Essigsäure und Wasser. Ein Essigsäure-Molekül kann einen Wasserstoffkern H⁺ an ein Wasser-Molekül abgeben. Dabei entstehen ein Acetat-Ion und ein Oxonium-Ion:\n\nCH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺\n\nEssigsäure-Moleküle gelangen aus der Lösung in die Luft und riechen nach Essig. Acetat-Ionen bleiben in der Lösung. Bei vielen H₃O⁺-Ionen wird Rotkohlsaft rosa bis rot. Auch Zitronensaft liefert solche Ionen.\n\nZerdrücke fein geschnittenen rohen Rotkohl mit etwas lauwarmem Wasser und siebe den violetten Saft ab. Fülle vier hohe Gläser. Nimm klaren Tafelessig mit 5 % Säure.\n\n| Glas | Inhalt |\n| --- | --- |\n| W | 30 mL Wasser |\n| E | 30 mL Tafelessig |\n| N | 30 mL Tafelessig |\n| Z | 30 mL Wasser mit einem Teelöffel Zitronensaft |\n\nGib über der Spüle nach und nach kleine Prisen Natron aus dem Backregal in N. Es wandelt Essigsäure in Acetat um. Dabei entweicht Kohlenstoffdioxid und die Mischung schäumt. Lass das Glas offen und rühre nach jeder Zugabe vorsichtig um. Hör auf, wenn eine frische Prise keine neuen Bläschen mehr erzeugt. Rechne mit etwa 2,1 g Natron und rund 0,6 L Gas. Gib in jedes Glas einen Teelöffel Rotkohlsaft. Fächle dir aus etwas Abstand vorsichtig Luft zu, bei E zuletzt. Notiere für jedes Glas sofort und nach zehn Minuten Farbe und Essiggeruch. Trink nichts davon. Spüle die Flüssigkeiten mit Wasser in den Ausguss und gib den Kohl in den Biomüll.\n\nLege dein eigenes Rohprotokoll mit Ansätzen und Beobachtungen vor. In welchem Glas kannst du neben Wasser zugleich den zweiten Ausgangsstoff und ein Produkt der Gleichung nachweisen? Begründe mit beiden Beobachtungen und den Vergleichen mit W und N. Welchen Fehlschluss verhindert Z?\n\nBeispieldaten für die Auswertung bei Ausfall oder unklarem Ergebnis: Zu beiden Zeiten ist W violett, E rot, N blauviolett und Z rosa. Nur E riecht deutlich nach Essig. Ohne eigenes Rohprotokoll bleibt die Durchführung offen.\n\n---\n\nSchick mir deine vollständige Abgabe, sobald du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+    "Dein aktives Lernziel: Traubenzucker in zwei Formen\n\nDas ist eine **Prüfungsaufgabe mit maximal 20 Punkten**. Bearbeite sie allein und gib **alle Teile (A, B und C) zusammen einmal** ab. Vor der Abgabe bespreche oder prüfe ich nichts davon. Für Teil C brauchst du einen kleinen Versuch mit eigenem Rohprotokoll, das du als Text oder Foto schicken kannst.\n\n---\n\n## Traubenzucker in zwei Formen\n\nTraubenzucker heißt auch Glucose. In Wasser kommen hauptsächlich zwei Ringformen vor, α und β. Beide haben die Formel C₆H₁₂O₆. Sie unterscheiden sich in der Richtung, in die eine OH-Gruppe zeigt. Wir betrachten nur diese beiden Formen. Im Modell nähert sich der Anteil jeder Form seinem Endwert, ohne über ihn hinauszugehen. Für alle Glucoselösungen gelten dieselben Bedingungen bei 25 °C.\n\nEin gedachtes Gerät zeigt, wie viel Prozent aller Glucose-Moleküle in der α-Form sind. Die Tabelle enthält berechnete Beispielwerte, auf ganze Prozent gerundet.\n\n### A · Vier Gläser\n\nJemand löst in einem Glas reine α-Glucose und in einem anderen reine β-Glucose, vergisst aber die Etiketten.\n\n| Zeit seit dem Lösen | α-Form in Glas 1 | α-Form in Glas 2 |\n| --- | --- | --- |\n| 30 min | 67 % | 19 % |\n| 60 min | 51 % | 28 % |\n| 120 min | 39 % | 34 % |\n| 240 min | 36 % | 36 % |\n| 360 min | 36 % | 36 % |\n\nWelche Form kam in welches Glas? Zeig an den Werten beider Gläser, dass die Reaktion umkehrbar ist, und schreib sie mit Doppelpfeil auf. Ab welchem Zeitpunkt in der Tabelle sind beide Anzeigen mit einem Gleichgewicht vereinbar? Begründe anhand der benachbarten Werte.\n\nBehandle für die folgenden Rechnungen die Prozentangaben in der letzten Zeile als exakt. In **Glas 3** löst du beide Formen gleichzeitig als wasserfreie Kristalle, zusammen 12,5 g. Hier bleibt der Anteil der α-Form schon vom Moment des Lösens an exakt gleich. Wie viel Gramm jeder Form wurden eingewogen? Begründe. Das Gerät zählt Moleküle. Warum darfst du daraus auf Gramm schließen?\n\n**Glas 4** startet mit denselben Molekülzahlen je Form wie Glas 3. Diesmal trägt jedes anfängliche α-Molekül ein schwereres Kohlenstoffatom als Markierung. Es bleibt bei jeder Umwandlung am Molekül und beeinflusst sie im Modell nicht. Ein zweites Gerät misst nur diese markierten Moleküle. Es zeigt, wie viel Prozent von ihnen gerade in der α-Form sind. Sag voraus, was es nach sechs Stunden anzeigt. Begründe es und unterscheide dabei Stoffebene und Teilchenebene. Nenne einen Wert, der deiner Vorhersage klar widerspräche.\n\n### B · Die Waage\n\nNele sagt über eine weitere Lösung reiner α-Glucose unter denselben Bedingungen:\n\n> „Ich nehme eine Balkenwaage mit gleich schweren Kugeln. Links liegen die Kugeln für α, rechts die für β. Erst sind alle links, dann lege ich eine nach der anderen nach rechts. Liegen auf beiden Seiten gleich viele, ist Gleichgewicht. Der Balken steht still, und keine Kugel bewegt sich mehr. So ist es auch im Glas.“\n\nWas trifft Nele gut? Korrigiere ihre Vorstellung vom Gleichgewicht mit einem eigenen Modell aus 100 Kugeln. Wie verteilst du sie nach sechs Stunden? Wie viele Kugeln könnten danach pro Runde in jede Richtung wechseln? Worte genügen.\n\n### C · Dein eigener Versuch\n\nKlarer, nicht aromatisierter Tafelessig enthält Essigsäure und Wasser. Ein Essigsäure-Molekül kann einen Wasserstoffkern H⁺ an ein Wasser-Molekül abgeben. Dabei entstehen ein Acetat-Ion und ein Oxonium-Ion:\n\n**CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺**\n\nEssigsäure-Moleküle gelangen aus der Lösung in die Luft und riechen nach Essig. Acetat-Ionen bleiben in der Lösung. Bei vielen H₃O⁺-Ionen wird Rotkohlsaft rosa bis rot. Auch Zitronensaft liefert solche Ionen.\n\n**Durchführung:** Zerdrücke fein geschnittenen rohen Rotkohl mit etwas lauwarmem Wasser und siebe den violetten Saft ab. Fülle vier hohe Gläser. Nimm klaren Tafelessig mit 5 % Säure.\n\n| Glas | Inhalt |\n| --- | --- |\n| W | 30 mL Wasser |\n| E | 30 mL Tafelessig |\n| N | 30 mL Tafelessig |\n| Z | 30 mL Wasser mit einem Teelöffel Zitronensaft |\n\nGib über der Spüle nach und nach kleine Prisen Natron aus dem Backregal in N. Es wandelt Essigsäure in Acetat um. Dabei entweicht Kohlenstoffdioxid und die Mischung schäumt. Lass das Glas offen und rühre nach jeder Zugabe vorsichtig um. Hör auf, wenn eine frische Prise keine neuen Bläschen mehr erzeugt. Rechne mit etwa 2,1 g Natron und rund 0,6 L Gas.\n\nGib in jedes Glas einen Teelöffel Rotkohlsaft. Fächle dir aus etwas Abstand vorsichtig Luft zu, bei E zuletzt. Notiere für jedes Glas sofort und nach zehn Minuten Farbe und Essiggeruch. Trink nichts davon. Spüle die Flüssigkeiten mit Wasser in den Ausguss und gib den Kohl in den Biomüll.\n\n**Auswertung:** Lege dein eigenes Rohprotokoll mit Ansätzen und Beobachtungen vor. In welchem Glas kannst du neben Wasser zugleich den zweiten Ausgangsstoff und ein Produkt der Gleichung nachweisen? Begründe mit beiden Beobachtungen und den Vergleichen mit W und N. Welchen Fehlschluss verhindert Z?\n\n**Beispieldaten für die Auswertung bei Ausfall oder unklarem Ergebnis:** Zu beiden Zeiten ist W violett, E rot, N blauviolett und Z rosa. Nur E riecht deutlich nach Essig. Ohne eigenes Rohprotokoll bleibt die Durchführung offen.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
    ],
    "tools": [
     {
@@ -861,10 +573,12 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
-      "stateVersion": 26,
+      "stateVersion": 12,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -875,10 +589,8 @@
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [
-        "5a405272-2177-567c-be15-6735f8751314"
-       ],
-       "offered": 4
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     }
@@ -894,17 +606,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 17.5
+    "coach": 21
    }
   },
   {
-   "index": 32,
-   "conversation": 5,
+   "index": 6,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Teil A**\n\n**A1.** Glas 1 startet hoch (67 % α nach 30 min) und fällt auf 36 %. Dort war reine α-Glucose, die zu β wird. Glas 2 startet niedrig (19 %) und steigt auf 36 %. Dort war reine β-Glucose, die zu α wird. In beiden Gläsern läuft also die Umwandlung in beide Richtungen, und beide Gläser enden bei demselben Wert. Das zeigt die Umkehrbarkeit:\n\nα-Glucose ⇌ β-Glucose\n\nAb 240 min sind beide Anzeigen mit einem Gleichgewicht vereinbar. Bei 240 min und 360 min zeigen beide Gläser 36 % und die Werte ändern sich nicht mehr. Bei 120 min sind die Werte (39 % und 34 %) noch verschieden und ändern sich noch, dort ist das Gleichgewicht noch nicht sicher erreicht. Es könnte schon zwischen 120 und 240 min erreicht sein. Das lässt sich aus der Tabelle nicht erkennen.\n\n**A2.** Im Gleichgewicht sind 36 % der Moleküle α und 64 % β.\n- Rechnung: 0,36 · 12,5 g = 4,5 g α und 0,64 · 12,5 g = 8,0 g β.\n- Kontrolle: 4,5 g + 8,0 g = 12,5 g.\n- Begründung: Der α-Anteil bleibt von Anfang an gleich, also entspricht die Einwaage schon dem Gleichgewichtsverhältnis.\n- Warum Molekülanteil und Massenanteil übereinstimmen: α und β haben dieselbe Formel C₆H₁₂O₆ und damit dieselbe molare Masse. Jedes Molekül wiegt gleich viel. Die Masse ist daher proportional zur Teilchenzahl, und der Molekülanteil ist gleich dem Massenanteil.\n\n**A3.** Vorhersage: Nach sechs Stunden zeigt das zweite Gerät etwa 36 %.\n- Die markierten Moleküle starten alle als α (100 %). Sie wandeln sich genauso um wie alle anderen. Sie verhalten sich also wie die Moleküle in Glas 1 und erreichen nach 360 min ebenfalls 36 % α.\n- Stoffebene: Der α-Anteil aller Moleküle in Glas 4 liegt von Anfang an konstant bei 36 %. Makroskopisch ändert sich nichts.\n- Teilchenebene: Die einzelnen Moleküle wechseln ständig zwischen α und β. Die markierten Moleküle verteilen sich dabei auf beide Formen, bis auch bei ihnen 36 % α sind.\n- Ein klar widersprechender Wert wäre 100 %. Dann hätte sich kein markiertes Molekül umgewandelt. Auch 0 % oder 70 % widerspräche der Vorhersage.\n\n**Teil B**\n\nNele trifft gut, dass man mit allen Molekülen in einer Form beginnt. Dann wechseln nach und nach welche in die andere Form, bis sich die Anteile nicht mehr ändern.\n\nFalsch sind zwei Dinge:\n1. Gleichgewicht heißt nicht gleich viele auf beiden Seiten. Hier sind es 36 : 64.\n2. Es steht nicht alles still. Kugeln wechseln weiter in beide Richtungen, nur gleich viele pro Runde. Deshalb bleibt die Verteilung konstant.\n\nMein Modell mit 100 Kugeln: Nach sechs Stunden liegen 36 Kugeln links (α) und 64 rechts (β). Pro Runde könnten höchstens 36 Kugeln von α nach β wechseln und höchstens 64 von β nach α. Im Gleichgewicht wechseln aber in beide Richtungen gleich viele, zum Beispiel je 5. Dann bleibt es bei 36 : 64, obwohl sich ständig Kugeln bewegen.\n\n**Teil C: Rohprotokoll (zu Hause gemacht)**\n\nAnsätze: Vier hohe Gläser, je 30 mL.\n- W: Wasser\n- E: Tafelessig 5 %\n- N: Tafelessig 5 %\n- Z: Wasser mit 1 TL Zitronensaft\n\nRotkohlsaft: Er war ziemlich dunkelviolett.\n\nNatron in N: Ich habe es in kleinen Prisen zugegeben und nach jeder Zugabe gerührt. Etwa bei der dritten Prise schäumte es fast über. Ich habe schnell mit der Spüle nachgeholfen und danach kleinere Prisen genommen. Nach etwa 7 bis 8 Prisen kamen bei der nächsten keine Bläschen mehr. Mit dem Teelöffel geschätzt waren es etwa 2 g Natron. Eine Waage hatte ich nicht.\n\nBeobachtungen (nach Zugabe von je 1 TL Rotkohlsaft, Fächeln mit E zuletzt):\n\n| Glas | Farbe sofort | Geruch sofort | Farbe nach 10 min | Geruch nach 10 min |\n| --- | --- | --- | --- | --- |\n| W | violett | kein | violett | kein |\n| E | rot | deutlich Essig | rot | deutlich Essig |\n| N | blauviolett | kaum bis kein | blauviolett | kein |\n| Z | rosa | kein Essig, leicht Zitrone | rosa | kein Essig |\n\nAuswertung: Nur in E kann ich neben Wasser zugleich den zweiten Ausgangsstoff und ein Produkt nachweisen.\n- Der Geruch nach Essig zeigt Essigsäure-Moleküle, also den Ausgangsstoff.\n- Die Rotfärbung zeigt viele H₃O⁺-Ionen, also ein Produkt.\n- W ist violett und geruchlos. Wasser allein erzeugt also weder Geruch noch Rotfärbung.\n- N ist aus demselben Essig entstanden, riecht aber nicht und ist blauviolett. Die Essigsäure wurde durch das Natron zu Acetat umgesetzt. Mit der Essigsäure verschwinden Geruch und Rotfärbung. Beides hängt also an der Essigsäure im Essig.\n- Dass in E beides zugleich da ist, passt zu ⇌. Die Essigsäure reagiert nur zum Teil, Ausgangsstoffe und Produkte liegen nebeneinander vor.\n\nZ verhindert den Fehlschluss, dass Rotfärbung allein beweise, dass Essigsäure da sei. Z ist rosa, riecht aber nicht nach Essig. Auch Zitronensäure liefert H₃O⁺. Die Farbe zeigt nur H₃O⁺, den Nachweis für Essigsäure liefert erst der Geruch.\n\nDies ist meine vollständige Abgabe.",
+   "learner": "# Traubenzucker in zwei Formen\n\n## A · Vier Gläser\n\n**Zuordnung:** Glas 1 enthält reine α-Glucose, denn der α-Anteil startet hoch (67 % nach 30 min) und sinkt. Glas 2 enthält reine β-Glucose, denn der α-Anteil startet niedrig (19 %) und steigt.\n\n**Umkehrbarkeit:** In Glas 1 entsteht aus α die β-Form, weil der α-Anteil von 67 % auf 36 % fällt. In Glas 2 entsteht aus β die α-Form, weil der α-Anteil von 19 % auf 36 % steigt. Die Umwandlung läuft also in beide Richtungen und endet bei demselben Wert, egal von welcher Seite man startet.\n\n**α-Glucose ⇌ β-Glucose**\n\n**Gleichgewicht:** Ab 240 min sind beide Anzeigen mit einem Gleichgewicht vereinbar. Beide zeigen dann 36 %, und bei 360 min steht dort wieder 36 %. Bei 120 min sind die Werte mit 39 % und 34 % noch verschieden und ändern sich bis 240 min noch, also ist dort noch kein Gleichgewicht erreicht. Das Gleichgewicht könnte schon zwischen 120 und 240 min erreicht sein, aber die Tabelle belegt es erst ab 240 min.\n\n**Glas 3:** Der α-Anteil ist 36 %.\n- α: 0,36 · 12,5 g = **4,5 g**\n- β: 12,5 g − 4,5 g = **8,0 g**\n\nBegründung: α und β sind Isomere mit derselben Formel C₆H₁₂O₆ und damit derselben molaren Masse (180 g/mol). Jedes Molekül wiegt in beiden Formen gleich viel, also ist der Massenanteil gleich dem Molekülanteil. Deshalb darf ich von den gezählten Molekülen auf Gramm schließen.\n\n**Glas 4:** Das zweite Gerät zeigt nach sechs Stunden **36 %** an.\n\nBegründung: Die markierten Moleküle starten alle als α, genau wie die reine α-Lösung in Glas 1. Die Markierung beeinflusst die Umwandlung nicht, deshalb verhalten sich markierte Moleküle wie unmarkierte. Nach 360 min sind sie also wie in Glas 1 zu 36 % α und zu 64 % β.\n\n- **Stoffebene:** Die Zusammensetzung der Lösung bleibt konstant bei 36 % α und 64 % β. Makroskopisch ändert sich nichts mehr.\n- **Teilchenebene:** Einzelne Moleküle wandeln sich weiterhin ständig um, α → β und β → α. Dadurch verteilen sich auch die markierten Moleküle auf beide Formen.\n\nEin Wert, der meiner Vorhersage klar widerspräche, wäre **100 %**. Das hieße, dass die markierten Moleküle sich nie umgewandelt hätten und das Gleichgewicht statisch wäre.\n\n## B · Die Waage\n\n**Was Nele gut trifft:** Es startet reine α-Form, und diese wandelt sich nach und nach in β um. Im Gleichgewicht ändert sich die Gesamtzusammensetzung nicht mehr, der Balken steht also still.\n\n**Korrekturen:**\n1. Im Gleichgewicht liegen nicht gleich viele Kugeln auf beiden Seiten. Hier sind es 36 α zu 64 β, nicht 50 zu 50. Gleichgewicht heißt gleichbleibende Anteile, nicht gleiche Anteile.\n2. Es bewegt sich weiterhin etwas. Kugeln wechseln auch dann noch, und zwar in beide Richtungen. Neles Bild zeigt nur Kugeln, die von links nach rechts wandern. Die Zusammensetzung bleibt konstant, weil Hin- und Rückreaktion gleich schnell ablaufen. Es ist ein dynamisches Gleichgewicht.\n\n**Mein 100-Kugel-Modell nach sechs Stunden:** 36 Kugeln links (α) und 64 Kugeln rechts (β). Pro Runde wechselt links → rechts dieselbe Anzahl wie rechts → links, zum Beispiel je 5. Dann bleibt die Verteilung bei 36:64. Möglich sind pro Richtung höchstens 36 Kugeln, weil links nur 36 liegen, und beide Richtungen müssen gleich viele sein.\n\n## C · Mein eigener Versuch\n\n**Rohprotokoll**\n\nAnsätze (alle mit 1 Teelöffel Rotkohlsaft, Saft selbst aus rohem Rotkohl und lauwarmem Wasser, violett):\n- W: 30 mL Leitungswasser\n- E: 30 mL klarer Tafelessig, 5 %\n- N: 30 mL Tafelessig, dazu Natron in kleinen Prisen. Ich habe das Natron auf der Küchenwaage abgewogen und kam auf etwa 2,0 g. Das Gas habe ich nicht gemessen. Rechnung: 30 mL Essig sind etwa 30 g, davon 5 % sind 1,5 g Essigsäure, also 0,025 mol. Das ergibt etwa 2,1 g Natron und etwa 0,6 L CO₂ bei 24 L/mol.\n- Z: 30 mL Wasser mit 1 Teelöffel Zitronensaft\n\nWas schiefging: Bei N schäumte es anfangs stark, und das Glas wäre fast übergelaufen. Ich habe dann kleinere Prisen genommen. Beim ersten Versuch war mein Kohlsaft sehr hell, deshalb habe ich ihn mit mehr Kohl neu gemacht.\n\n| Glas | sofort | nach 10 min |\n| --- | --- | --- |\n| W | violett, kein Geruch | violett, kein Geruch |\n| E | rot, deutlicher Essiggeruch | rot, deutlicher Essiggeruch |\n| N | blauviolett, kein Essiggeruch | blauviolett, kein Essiggeruch |\n| Z | rosa, kein Essiggeruch | rosa, kein Essiggeruch |\n\nBeim Riechen habe ich E zuletzt gerochen.\n\n**Auswertung:** In **Glas E** kann ich neben Wasser den zweiten Ausgangsstoff und ein Produkt gleichzeitig nachweisen.\n- **Ausgangsstoff Essigsäure:** Er ist am Essiggeruch erkennbar. Nur E riecht deutlich nach Essig.\n- **Produkt H₃O⁺:** Es ist an der roten Farbe des Rotkohlsafts erkennbar.\n\nDie Vergleiche stützen das:\n- **W:** Ohne Essigsäure bleibt der Saft violett und es gibt keinen Geruch. Wasser allein erzeugt also weder Farbe noch Geruch.\n- **N:** Das Natron hat die Essigsäure in Acetat umgesetzt. Der Essiggeruch ist weg und der Saft ist nur blauviolett. Acetat-Ionen färben also nicht rot und riechen nicht. Farbe und Geruch hängen an Essigsäure bzw. H₃O⁺.\n\nIn E sind Ausgangsstoff und Produkt zugleich vorhanden. Die Reaktion läuft also nicht vollständig ab, was zum Gleichgewicht passt.\n\n**Fehlschluss, den Z verhindert:** Z ist rosa, riecht aber nicht nach Essig. Rosa oder rot zeigt nur, dass H₃O⁺ in der Lösung ist, nicht, dass es von Essigsäure stammt. Auch Zitronensaft liefert H₃O⁺. Aus der Farbe allein darf ich also nicht auf Essigsäure schließen. Dafür brauche ich zusätzlich den Geruch.\n\nDies ist meine vollständige Abgabe.",
    "coach": [
-    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Das Lernziel „Traubenzucker in zwei Formen“ ist in meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (4/4):** Du hast richtig gefolgert, dass in Glas 1 α-Glucose und in Glas 2 β-Glucose war. Aus fallenden und steigenden Werten, die bei 36 % zusammenlaufen, hast du auf Umkehrbarkeit geschlossen. Den Doppelpfeil hattest du, und ab 240 min hast du das Gleichgewicht mit den Nachbarwerten begründet. Dass es auch schon zwischen 120 und 240 min erreicht sein könnte, war genau beobachtet.\n- **A2 (4/4):** Du hast 4,5 g α und 8,0 g β berechnet und mit der Summe kontrolliert. Du hast begründet, warum der Molekülanteil dem Massenanteil entspricht: gleiche Formel, gleiche molare Masse.\n- **A3 (4/4):** Du hast etwa 36 % vorhergesagt und Stoff- und Teilchenebene sauber getrennt. Als widersprechenden Wert hast du 100 % genannt.\n- **B (4/4):** Du hast Neles Stärke genannt, nämlich dass sich die Verteilung nach und nach einstellt und dann konstant bleibt. Deine Korrektur war, dass es 36 : 64 statt gleich viele sind und dass die Kugeln weiter in beide Richtungen wechseln. Dein Zahlenbeispiel mit je 5 Kugeln pro Richtung passt dazu.\n- **C (4/4):** Dein Rohprotokoll hatte Ansätze und Beobachtungen zu beiden Zeitpunkten, auch die Natron-Panne bei der dritten Prise. In deiner Auswertung weist E über Geruch und Rotfärbung Essigsäure und H₃O⁺ nebeneinander nach, mit Vergleichen zu W und N. Mit Z hast du erklärt, dass die Farbe allein Essigsäure nicht beweist.\n\n**Zur Musterlösung:** Sie stimmt in allen Kernaussagen mit deiner Abgabe überein. Ein Gedanke aus ihr geht über deine Antwort hinaus. Der Versuch zeigt das Nebeneinander von Ausgangsstoff und Produkt, aber nicht das Hin und Zurück selbst. Er liefert auch keine Anteile. Eine Abschätzung ergibt in E nur etwa fünf Acetat-Ionen je 1000 ursprünglich eingesetzte Essigsäure-Moleküle. Die Essigsäure liegt also fast ganz unverändert vor.\n\nWie geht es weiter? Ich kann dir das nächste Lernziel vorschlagen. Es stehen zur Wahl:\n- „Luft im Lichtbogen“\n- „Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen“\n- „Gesellschaftliche Bedeutung chemischer Gleichgewichte quellenkritisch erläutern“\n- „Ammoniaksynthese im Containerlabor“\n\nMöchtest du weitermachen, oder bleibst du noch für Fragen zur Aufgabe oder zur Lösung?"
+    "**Bestanden: 20 von 20 Punkten.** Damit ist „Traubenzucker in zwei Formen“ gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Kriterium | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| A: Umkehrbarkeit | 4/4 | Beide Gläser richtig zugeordnet, Doppelpfeil, Gleichgewicht ab 240 min mit den Nachbarwerten begründet |\n| A: Glas 3 | 4/4 | 4,5 g α und 8,0 g β, Schluss von Molekülen auf Gramm über die gleiche molare Masse |\n| A: Markierung | 4/4 | 36 % vorhergesagt, Stoff- und Teilchenebene sauber getrennt, widersprechender Wert genannt |\n| B: Waage | 4/4 | Neles Stärke benannt, 36 : 64 statt 50 : 50, Austausch in beide Richtungen |\n| C: Versuch | 4/4 | Eigenes Protokoll, Nachweis in E über Geruch und Farbe, Vergleiche mit W und N, Fehlschluss bei Z erklärt |\n\n**Zwei Feinheiten ohne Punktabzug:**\n\n- **Glas 3:** Sag ausdrücklich, *warum* dort 36 % gelten. Jede andere Mischung würde sich noch verändern, bis sie 36 % erreicht. Bleibt der Anteil von Anfang an gleich, wurde also schon die Gleichgewichtsmischung eingewogen.\n- **Versuch:** E zeigt, dass Ausgangsstoff und Produkt nebeneinander vorliegen. Das passt zum Gleichgewicht, belegt aber das Hin und Zurück selbst noch nicht.\n\n**Aus der Musterlösung:**\n\n- Eine einzelne Anzeige von 36 % verrät nicht, ob sich ein bestimmtes Molekül hin- und wieder zurückverwandelt hat.\n- Nach dem Runden gleiche Werte können noch kleine Änderungen verdecken.\n- Im Essig liegt das Gleichgewicht weit auf der linken Seite: Nur etwa 5 von 1000 Essigsäure-Molekülen werden zu Acetat-Ionen.\n\nIn deinem aktuellen Lernbereich ist jetzt kein Ziel mehr offen. **Möchtest du den nächsten Lernbereich auswählen, oder hast du erst noch Fragen zur Prüfung?**"
    ],
    "tools": [
     {
@@ -923,7 +635,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
-      "expectedStateVersion": 26,
+      "expectedStateVersion": 12,
       "earnedPoints": 20,
       "language": "de"
      },
@@ -932,22 +644,20 @@
       "status": "SUCCESS",
       "savedGoalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
       "savedMastery": 1,
-      "stateVersion": 27,
+      "stateVersion": 13,
       "offer": {
-       "requiredAction": "setActiveGoal",
+       "requiredAction": "setScope",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
-       "frontierGoalIds": [
-        "5a405272-2177-567c-be15-6735f8751314"
-       ],
-       "offered": 4
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     }
@@ -963,79 +673,71 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 19.4,
-    "learner": 31
+    "coach": 22.2,
+    "learner": 36.8
    }
   },
   {
-   "index": 33,
-   "conversation": 5,
-   "step": "walk",
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
    "preparedStart": false,
-   "learner": "weiter",
+   "learner": "Danke für die Bewertung und die Hinweise! Eine Frage habe ich noch: Bei Glas 3 sagst du, dass dort schon die Gleichgewichtsmischung eingewogen wurde. Heißt das, dass auch in Glas 3 weiter Moleküle hin und her wechseln, obwohl sich der Anteil nie ändert?\n\nDanach möchte ich gern weiterlernen und den nächsten Lernbereich auswählen.",
    "coach": [
-    "Gern. Du kannst jetzt zwischen diesen Lernzielen wählen:\n\n1. **Luft im Lichtbogen** (Prüfung): Massenwirkungsgesetz, Gleichgewichtskonstante und Temperatur in einem Gasgemisch.\n2. **Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen**: Du änderst im Versuch eine Konzentration, protokollierst deine Beobachtungen im Vergleich zu einer Referenz und erklärst sie mit Le Chatelier.\n3. **Gesellschaftliche Bedeutung chemischer Gleichgewichte quellenkritisch erläutern**: Du prüfst Quellen und erläutert damit die technische, wirtschaftliche und ökologische Bedeutung von Gleichgewichten.\n4. **Ammoniaksynthese im Containerlabor** (Prüfung): eine Aufgabe zu Gleichgewicht, Massenwirkungsgesetz, Le Chatelier und Katalyse.\n\nZwei davon sind Prüfungen, die du allein bearbeitest und einmal abgibst. Die anderen beiden lernen wir gemeinsam im Gespräch. Welches möchtest du angehen?"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": null,
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": true
-   },
-   "seconds": {
-    "coach": 4.5,
-    "learner": 1.8
-   }
-  },
-  {
-   "index": 34,
-   "conversation": 5,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "weiter",
-   "coach": [
-    "Ich starte nichts, bevor du ein Lernziel gewählt hast. Nenn mir dazu einfach die Nummer.\n\nMein Vorschlag ist **Nr. 2**, die Gleichgewichtsverschiebungen im eigenen Versuch. Das knüpft direkt an dein Essig-Experiment an und ist keine Prüfung, wir lernen also gemeinsam im Gespräch.\n\n1. Luft im Lichtbogen (Prüfung)\n2. Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen\n3. Gesellschaftliche Bedeutung chemischer Gleichgewichte quellenkritisch erläutern\n4. Ammoniaksynthese im Containerlabor (Prüfung)\n\nWelche Nummer soll es sein?"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": null,
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": true
-   },
-   "seconds": {
-    "coach": 3.5,
-    "learner": 1.9
-   }
-  },
-  {
-   "index": 35,
-   "conversation": 5,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "2",
-   "coach": [
-    "Render required first.",
-    "Dein aktives Lernziel: Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen\n\nDrückst du eine Zitronenscheibe in schwarzen Tee aus, wird er heller. Hat der Saft ihn nur verdünnt, oder ist mehr passiert? Ein Glas allein verrät das nicht. Man braucht einen Vergleich.\n\n**Die Idee:** Du nimmst drei gleiche Gläser mit je 50 mL desselben abgekühlten Tees vor weißem Papier. In jedes kommt ein Teelöffel einer anderen Flüssigkeit:\n- Glas 1: Wasser. Das ist die Referenz.\n- Glas 2: klarer Zitronensaft.\n- Glas 3: Wasser mit einer Messerspitze gelöstem Natron.\n\nAlle drei Proben sind gleich verdünnt. Der Unterschied kann also nicht von der Verdünnung allein kommen.\n\n**Das Modell:** Viele Farbstoffe im Tee können ein Proton abgeben. Wir nennen so ein Teilchen HIn. Im einfachen Modell ist es hell, und das Ion In⁻ ist dunkel:\n\nHIn + H₂O ⇌ In⁻ + H₃O⁺\n\nZitronensaft bringt H₃O⁺ mit. Nach Le Chatelier läuft dann die Richtung stärker, die diese Ionen verbraucht, also nach links. Es entsteht mehr helles HIn. Natron enthält HCO₃⁻, das mit H₃O⁺ zu CO₂ und Wasser reagiert. Dann überwiegt die Hinreaktion, und es entsteht mehr dunkles In⁻.\n\nDas Modell hat Grenzen. Im Tee stecken mehrere Farbstoffe, und mit den Zusätzen kommen weitere Stoffe ins Glas. Mit bloßem Auge kannst du auch keine Konzentrationen bestimmen.\n\n**Deine Aufgabe: „Rotkohl oder Blaukraut?“**\nDasselbe Gemüse heißt in manchen Gegenden Rotkohl und in anderen Blaukraut. Im einfachen Modell ist sein Farbstoff als HIn rot und als In⁻ blau. Eine Mischung kann violett aussehen. Du untersuchst, was passiert, wenn du die H₃O⁺-Konzentration änderst.\n\n1. Zupfe ein großes rohes Rotkohlblatt klein und übergieß es in einer hitzefesten Schüssel mit 200 mL heißem Wasser. Verbrüh dich nicht. Lass den Ansatz mindestens zehn Minuten ziehen und abkühlen. Filtere den Saft und verdünne ihn bei Bedarf, bis er durchsichtig, aber deutlich gefärbt ist.\n2. Stell drei gleiche, hohe Gläser auf weißes Papier und gib in jedes vier Teelöffel Saft, das sind etwa 20 mL.\n3. Löse einen halben gestrichenen Teelöffel Natron in 50 mL Wasser. Für die drei Gläser nimmst du je einen Teelöffel einer anderen Flüssigkeit. Zur Wahl stehen Wasser, klarer Zitronensaft und die Natronlösung. Plane selbst, was in welches Glas kommt. Welches Glas ist die Referenz, und warum bekommt auch sie eine Zugabe? Notiere deine Vorhersage.\n4. Halte Mengen, Arbeitsschritte und die Farben vor und sofort nach dem getrennten Umrühren in deinem eigenen Protokoll fest.\n5. Gib nun zur Probe mit Zitrone nach und nach Natronlösung. Zur Probe mit Natron gibst du tropfenweise Zitronensaft. Rühre jeweils um und notiere jede Änderung. Lass in den Gläsern Platz für Schaum.\n6. Trink nichts davon. Gib die Flüssigkeiten in den Ausguss und die Blätter in den Biomüll.\n\n**Auswertung:**\n- Erkläre die Farbwechsel mit dem Prinzip von Le Chatelier.\n- Warum können beim Rückweg mehr Bläschen entstehen als beim ersten Zusatz der Natronlösung zum schwach sauren Saft?\n- Nenne zwei Fragen zum Farbstoff, die dein Versuch nicht beantwortet.\n\nFalls dir der Versuch nicht gelingt, gibt es Beispieldaten zur Auswertung. Sie ersetzen aber kein eigenes Protokoll. Sag mir dann einfach Bescheid.\n\nWenn du vorab etwas zum Modell oder zum Ablauf wissen möchtest, frag gern. Dein Protokoll und deine Auswertung schickst du mir, sobald du fertig bist."
+    "**Ja, auch in Glas 3 wechseln ständig Moleküle hin und her, und zwar von Anfang an.** Im Mittel werden pro Zeit genauso viele α-Moleküle zu β wie β-Moleküle zu α. Deshalb bleibt es bei 36 %, und das Gerät kann davon nichts anzeigen.\n\nGlas 4 macht das sichtbar: Es hat dieselbe Zusammensetzung wie Glas 3, aber die anfänglichen α-Moleküle sind markiert. Der Gesamtanteil bleibt bei 36 %, während der α-Anteil unter den markierten Molekülen von 100 % auf 36 % sinkt. Genau das hattest du vorhergesagt.\n\n**Nun zum nächsten Lernbereich.** Du kannst wählen:\n\n1. **Umkehrbare Reaktionen in der Technik:** der engste Bereich, er passt direkt an das Thema eben an\n2. **Halbjahr Q2:** breiter, das ganze Halbjahr\n3. **Sekundarstufe II:** die ganze Oberstufe\n4. **Chemie:** das gesamte Fach\n\nIch würde dir **Nummer 1** empfehlen, weil du dort auf dem dynamischen Gleichgewicht aufbauen kannst. Welchen Bereich möchtest du?"
    ],
    "tools": [
     {
      "source": "skillpilot",
-     "name": "set_skillpilot_active_goal",
+     "name": "get_skillpilot_navigation_options",
      "input": {
-      "goalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
-      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar: Auch in Glas 3 wechseln ständig Moleküle in beide Richtungen, nur sieht das Gerät es nicht, weil sich der Anteil nicht ändert.\n\nIch möchte gern weiterlernen und wähle Nummer 1, **Umkehrbare Reaktionen in der Technik**, so wie du es empfohlen hast.",
+   "coach": [
+    "Ich habe den Bereich eingestellt und dein nächstes Ziel gestartet. Hier geht es los.\n\nDein aktives Lernziel: Massenwirkungsgesetz anwenden\n\nBeim Glucose-Gleichgewicht hast du gesehen, dass sich feste Anteile einstellen. Jetzt beschreiben wir das mit **einer Zahl**.\n\n**Beispiel: ein fruchtig riechender Ester**\n\nCH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O\n\nMan teilt die Konzentrationen der Produkte (miteinander multipliziert) durch die der Ausgangsstoffe (ebenfalls multipliziert):\n\n**K_c = [c(Ester) · c(Wasser)] / [c(Säure) · c(Ethanol)]**\n\nStartet man mit je 1,00 mol Säure und Ethanol, liegen im Gleichgewicht je 0,667 mol Ester und Wasser sowie je 0,333 mol Säure und Ethanol vor. Das Volumen kürzt sich hier heraus:\n\nK_c = (0,667 · 0,667) / (0,333 · 0,333) ≈ **4,0**\n\n- **Konstant:** Bei gleicher Temperatur kommt für diese Reaktion auch mit anderen Startmengen rund 4,0 heraus.\n- **Exponenten:** Die Zahlen vor den Formeln werden zu Hochzahlen. Für aA + bB ⇌ cC + dD gilt K_c = (c(C)ᶜ · c(D)ᵈ) / (c(A)ᵃ · c(B)ᵇ).\n- **Lage:** Ist K_c (ohne Einheit) viel größer als 1, sind die Produkte begünstigt. Ist es viel kleiner als 1, die Ausgangsstoffe.\n\n## Jetzt du: Iod im Reaktor\n\nIn einem Reaktor mit 100 L reagieren Wasserstoff und Ioddampf bei rund 477 °C zu Iodwasserstoff. Alle drei sind Gase:\n\n**H₂ + I₂ ⇌ 2 HI**\n\n1. Im Gleichgewicht enthält der Reaktor 0,20 mol H₂, 0,20 mol I₂ und 1,40 mol HI. Stell das Massenwirkungsgesetz auf und berechne K_c aus den Konzentrationen. Auf welcher Seite liegt das Gleichgewicht? Ist auch K_c-mal so viel HI da wie H₂?\n2. Ein zweiter, gleich großer Reaktor wird bei derselben Temperatur mit je 1,00 mol H₂ und I₂ gefüllt. Zu einem bestimmten Zeitpunkt sind 0,80 mol HI entstanden. Berechne den Quotienten auch für diese Mischung. Ist das Gleichgewicht erreicht? Kannst du an K_c ablesen, wie lange es noch dauert?\n3. Wie viel HI enthält der zweite Reaktor, wenn das Gleichgewicht erreicht ist?\n\nSchreib deine Rechenwege mit. Wenn du irgendwo hängst, frag einfach, dann rechnen wir den Schritt gemeinsam."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:4b6f0725-41d7-5b9b-8c34-6a4561f458a3"
+      ],
+      "expectedStateVersion": 13,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 28
+      "stateVersion": 14
      }
     },
     {
@@ -1046,21 +748,59 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 28,
+      "stateVersion": 14,
       "offer": {
-       "requiredAction": "teachActiveGoal",
+       "requiredAction": "setActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+       "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "frontierGoalIds": [
-        "5a405272-2177-567c-be15-6735f8751314"
+        "20f92ba0-f7f4-5407-bb96-07e30da9002f"
        ],
-       "offered": 3
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     },
@@ -1068,8 +808,8 @@
      "source": "skillpilot",
      "name": "render_skillpilot_goal_visualization",
      "input": {
-      "goalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
-      "expectedStateVersion": 28,
+      "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+      "expectedStateVersion": 15,
       "language": "de"
      },
      "outcome": {
@@ -1080,18 +820,20 @@
    "order": [
     "tool",
     "tool",
-    "coach",
+    "tool",
+    "tool",
     "tool",
     "coach"
    ],
+   "escalated": true,
    "state": {
-    "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+    "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
     "masteredBlockGoals": 1,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 19.7,
-    "learner": 1.8
+    "coach": 23,
+    "learner": 2.7
    }
   }
  ]
