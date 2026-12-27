@@ -190,6 +190,8 @@ class Normalizer:
                     raise ValueError('Unknown Mathematics planar-vector witness: ' + view_id)
                 if placement.get('deck') and placement['goalId'] in self.planar_goals:
                     raise ValueError('A deck placement cannot be a managed placement: ' + view_id)
+                if self.course_predecessor and self.later_deck(placement):
+                    raise ValueError('Unknown card deck in a placement: ' + view_id)
         self.preparation_topic_repairs = read(self.root / 'app/scripts/config/math-preparation-topic-repairs.json')['rules']
         topic_labels = read(self.root / 'app/scripts/config/math-single-skill-topic-labels.json')
         self.single_skill_topic_labels = topic_labels['labels']
@@ -2131,10 +2133,16 @@ class Normalizer:
         if self.atomic_roles(view['rootNodes']) != before:
             raise ValueError(f'Examination grouping changed atomic roles: {view["viewId"]}')
 
+    def later_deck(self, placement):
+        """A deck that this earlier catalog state does not know yet. refresh_course_preparations gives it its place."""
+        return bool(placement.get('deck')) and placement['goalId'] not in self.goals
+
     def planar_vector_targets(self, view_id):
         plan = getattr(self, 'planar_placements', {}).get(view_id, {})
         targets = set()
         for placement in plan.get('placements', []):
+            if self.later_deck(placement):
+                continue
             if 'source' in placement or placement.get('deck'):
                 # A deck placement makes its card deck a regular target as well.
                 targets.add(placement['goalId'])
@@ -2144,6 +2152,8 @@ class Normalizer:
 
     def without_planar_vector_places(self, nodes):
         managed = getattr(self, 'planar_goals', set()) | {COMPLEX_COORDINATES, COMPLEX_TRANSLATION, TRANSLATION_EXAM, ROOTS_OF_UNITY_EXAM}
+        managed |= {placement['goalId'] for plan in getattr(self, 'planar_placements', {}).values()
+                    for placement in plan['placements'] if self.later_deck(placement)}
         remaining = []
         for node in nodes:
             if node.get('goalId') in managed or (node['kind'] == 'goalEntry' and node.get('goalId') in self.path_closings):
@@ -2156,8 +2166,8 @@ class Normalizer:
             remaining.append(node)
         return remaining
 
-    def apply_planar_vector_places(self, view):
-        plan = getattr(self, 'planar_placements', {}).get(view['viewId'])
+    def apply_planar_vector_places(self, view, later_decks=()):
+        plan = dict(placements=later_decks) if later_decks else getattr(self, 'planar_placements', {}).get(view['viewId'])
         if not plan:
             return view
         roles = self.atomic_roles(view['rootNodes'])
@@ -2192,6 +2202,8 @@ class Normalizer:
         for placement in plan['placements']:
             goal_id = placement['goalId']
             target = 'source' in placement
+            if self.later_deck(placement):
+                continue
             if placement.get('deck'):
                 # A deck placement makes the card deck of a placed goal a regular target of a
                 # scope that holds no place for it yet, so that the goal's cards reach the
@@ -2271,7 +2283,9 @@ class Normalizer:
         for parent_id, before, leaves in inserts:
             if not insert_before(parents[parent_id]['children'], before, leaves):
                 raise ValueError(f'{view["viewId"]}: {before} is not below {parent_id}')
-        self.declare_orders(view)
+        if not later_decks:
+            # With later decks refresh_course_preparations declares the order once its preparations stand.
+            self.declare_orders(view)
         return view
 
     def apply_he_h1_placements(self, view):
@@ -3628,6 +3642,10 @@ class Normalizer:
     def refresh_course_preparations(self, view, prior):
         """Preserve each published Land placement unless its preparation demand changed."""
         before, former_targets = prior.order_scope(view)
+        decks = [placement for placement in getattr(self, 'planar_placements', {}).get(view['viewId'], {}).get('placements', [])
+                 if prior.later_deck(placement)]
+        if decks:
+            self.apply_planar_vector_places(view, later_decks=decks)
 
         # Whole Q3 subtrees inherit the new editions. The opened NRW collection
         # and passive Sek I entries name the exams directly. Keep each role.

@@ -16,6 +16,7 @@ import generate_curriculum_source_verification_review as source_verification
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "contracts/curriculum-package/v1"
 UNITS = BASE.parent / "v1.2"
+LEARNING_UNITS_PROFILE = UNITS / "profiles/de-gymnasium-mathematik-learning-units-release-model-v1.profile.json"
 OUTPUT = BASE.parent / "v1.3"
 PUBLICATION_PROFILE_ID = source_verification.V13_CANDIDATE.profile_id
 PUBLICATION_PROFILE_VERSION = "1.3.17"
@@ -152,7 +153,7 @@ def build_profile_schema() -> dict:
     views = schema["properties"]["compositionViews"]
     views["required"].append("publicationBaseViewCount")
     views["properties"]["publicationBaseViewCount"] = {
-        "const": load(UNITS / "profiles/de-gymnasium-mathematik-learning-units-release-model-v1.profile.json")["expectedCounts"]["views"],
+        "const": load(LEARNING_UNITS_PROFILE)["expectedCounts"]["views"],
         "description": "Immutable historical publication inventory; current view count is bound separately in expectedCounts.views.",
     }
     schema["properties"]["resources"]["required"].append("assessmentMaterialOutputPrefix")
@@ -624,6 +625,23 @@ def publication_evidence_20261218_path_b_profile() -> dict:
     )
 
 
+def card_decks() -> list[dict]:
+    """Both editions of every deck in the catalog, so a deck that joined it later is packaged like the earlier ones."""
+    source = load(ROOT / load(LEARNING_UNITS_PROFILE)["canonicalLandscape"]["sourcePath"])
+    names = [(Path(goal["extendedData"][field]).name, locale) for goal in source["goals"] if goal.get("nodeKind") == "memory"
+             for field, locale in (("vocabularySource", "de-DE"), ("vocabularySourceEn", "en"))]
+    return [{"sourcePath": "curricula/DE/Gymnasium/memory-decks/" + name, "outputPath": "data/cards/" + name, "locale": locale}
+            for name, locale in sorted(names)]
+
+
+def school_course_profile(predecessor: dict, successions: Path) -> dict:
+    """The current generation before its quality counts are moved: its ledgers and the deck editions it packages."""
+    profile = apply_review_successions(predecessor, successions, PUBLICATION_PROFILE_ID, PUBLICATION_PROFILE_VERSION, advance_cards=True)
+    # Each deck edition is one logical artifact. The earlier generations count the decks of the 1.2 package.
+    profile["expectedCounts"]["contentIndex"]["totalLogicalArtifacts"] += len(card_decks()) - len(load(LEARNING_UNITS_PROFILE)["cardDecks"])
+    return profile
+
+
 def publication_evidence_profile() -> dict:
     """The current generation. scripts/renew_course_card_review.py writes both records it reads."""
     predecessor = publication_evidence_20261218_path_b_profile()
@@ -632,14 +650,13 @@ def publication_evidence_profile() -> dict:
     successions = SCHOOL_COURSE / "successions.actual.json"
     check_lapsed_approvals(load(LAPSED_APPROVALS)["humanApprovalLapsed"])
     return apply_quality_count_record(
-        apply_review_successions(predecessor, successions, PUBLICATION_PROFILE_ID, PUBLICATION_PROFILE_VERSION, advance_cards=True),
-        PUBLICATION_PROFILE_20261218_PATH_B, successions,
+        school_course_profile(predecessor, successions), PUBLICATION_PROFILE_20261218_PATH_B, successions,
         SCHOOL_COURSE / "package-publication-quality-counts.actual.json", PUBLICATION_PROFILE,
     )
 
 
 def build_profile() -> dict:
-    value = copy.deepcopy(load(UNITS / "profiles/de-gymnasium-mathematik-learning-units-release-model-v1.profile.json"))
+    value = copy.deepcopy(load(LEARNING_UNITS_PROFILE))
     value["$schema"] = contracts.BUILD_PROFILE_SCHEMA_ID
     value["profileId"] = contracts.BUILD_PROFILE_ID
     value["contracts"]["fieldSemanticsRegistryPath"] = "contracts/curriculum-package/v1.3/profiles/" + contracts.FIELD_REGISTRY_NAME
@@ -650,6 +667,7 @@ def build_profile() -> dict:
     value["resources"]["assessmentMaterialOutputPrefix"] = "assets/assessment-materials"
     value["compositionViews"]["publicationBaseViewCount"] = value["expectedCounts"]["views"]
     source = load(ROOT / value["canonicalLandscape"]["sourcePath"])
+    value["cardDecks"] = card_decks()
     materials = material_bindings(source, value)
     value["resources"]["assessmentMaterials"] = materials
     base = learning_units.project_out_learning_units(source)

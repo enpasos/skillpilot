@@ -3,7 +3,7 @@
 # Renews the content digest of the Mathematics curriculum package after a reviewed catalog edit that touches no image,
 # license or package contract: compiles the release model, writes its three digests into the active redistribution
 # ledger and the content digest into the two checks that pin it. The counts of these two checks (package files, goals,
-# definitions, cards, resources, images and their bytes) follow the compiled model. A new task source named in
+# definitions, decks, cards, resources, images and their bytes) follow the compiled model. A new task source named in
 # generate_curriculum_package_redistribution_review.py is added to the ledger's list, and task drawings without a
 # decision are bound to the profile that declares them. Every decision stays as it is.
 # This proves nothing: run_curriculum_release_model_conformance.sh (required in CI) checks the ledger against a fresh
@@ -63,6 +63,8 @@ for path, pattern, value in (
         (conformance, r"--expect-binary-asset-count (\d+)", len(images)),
         (java_test, r"artifactsByKey\(\)\)\.hasSize\((\d+)\)", files),
         (java_test, r"landscapeIdByGoalId\(\)\)\.hasSize\((\d+)\)", model["goals"]),
+        (java_test, r"decksByKey\(\)\)\.hasSize\((\d+)\)", model["decks"]),
+        (java_test, r"deckHrefs\(\)\)\.hasSize\((\d+)\)", model["decks"]),
         (java_test, r"assertThat\(cardCount\)\.isEqualTo\((\d+)\)", model["cards"]),
         (java_test, r"definitionCount\(\)\)\.isEqualTo\((\d+)\)", len(closure["definitions"])),
         (java_test, r"resourcesById\(\)\)\.hasSize\((\d+)\)", len(resources)),
