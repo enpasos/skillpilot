@@ -37,7 +37,8 @@ try {
   ] as const) {
     const note = page.getByTestId('learning-map-root-note')
     assert.ok((await note.innerText()).startsWith(isFinished(here) ? done : work), 'the map says whether it is finished')
-    assert.equal(await note.getByRole('link').count(), 1 + finished.length - (isFinished(here) ? 1 : 0), 'it leads to every other finished map')
+    // Only the links to maps: the note may lead elsewhere as well.
+    assert.equal(await note.locator('a[href^="/explorer?"]').count(), 1 + finished.length - (isFinished(here) ? 1 : 0), 'it leads to every other finished map')
     assert.match(await note.getByRole('link', { name: algebra, exact: true }).getAttribute('href') ?? '', /^\/explorer\?l=.*&map=1$/u, 'the finished map is one click away')
     assert.deepEqual(errors, [])
     assert.deepEqual(requests.filter(request => !request.startsWith('GET ') || /learners|updates/u.test(request)), [], 'nothing about a learner is read or written')
