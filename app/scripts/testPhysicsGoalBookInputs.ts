@@ -247,6 +247,19 @@ const SOURCES_AND_ADVICE_GOAL_IDS = [
   '9947ad49-7fbb-57c2-ac05-827f1aead7d8',
   '6af38300-627c-58da-bff3-880e5711eb5a',
 ]
+// The nine goals of grade 10 of 27 Dec 2026 on induction and the generator, radiation and the climate,
+// sources and presentations, each reviewed twice independently.
+const GRADE_10_COURSE_GOAL_IDS = [
+  '42328777-a024-5979-9c84-b2a378dd891e',
+  '1e2cb879-2a35-56b7-8516-61a6a717bb77',
+  '6b10982f-e86d-5151-a70f-ac1fb35f2449',
+  'cde54e89-4550-5655-a37f-9204fe99b4b7',
+  '8af5b369-c3fb-5526-8ae3-2cafcd83fad7',
+  '5909b0a5-05f0-5cde-9424-496071ef117b',
+  'a7c5eb34-251a-59ca-a44a-61eace2106da',
+  '71f5f98a-5616-58e0-9fa7-762befedf8ea',
+  '8b6948c6-f5d4-5db8-b669-b564f258efd3',
+]
 const SEMANTIC_RECHECK_ATOMIC_GOAL_IDS = new Set([
   // National course goals of the eight blocks of 24 Dec 2026, reviewed twice independently.
   '185bba34-05b8-5159-b26a-0f7fefe36c1e',
@@ -257,6 +270,7 @@ const SEMANTIC_RECHECK_ATOMIC_GOAL_IDS = new Set([
   '73d52175-f28e-5046-8193-9212da8d0ce9',
   'de332859-9dbb-5f0f-87ec-f9e1dc174332',
   ...SOURCES_AND_ADVICE_GOAL_IDS,
+  ...GRADE_10_COURSE_GOAL_IDS,
   MEAN_ACCELERATION_TARGET,
   ...MOTION_ATLAS_TARGETS, // E.1: reviewed prediction and limiting-line skills.
   '6ba20688-8cbf-5db1-bda8-346893798d2f', // W1: individually reviewed force balance.
@@ -728,14 +742,14 @@ const COURSE_ASSESSMENT_IDS = new Set(physicsHistory.assessments.map(row => row.
 // The lower secondary course of 25 Dec 2026 adds one goal on air resistance and one deck.
 // The basic course of 27 Dec 2026 adds seven goals on sources, reasons and advice.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
-  curricularAtomic: 517,
+  curricularAtomic: 526,
   curricularArea: 117,
   practiceAssessment: 269 + COURSE_ASSESSMENT_IDS.size,
   programStructure: 1,
   memory: 12,
   runtimeSupport: 4,
   orientation: 16,
-  total: 936 + COURSE_ASSESSMENT_IDS.size,
+  total: 945 + COURSE_ASSESSMENT_IDS.size,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
@@ -753,6 +767,7 @@ const NATIONAL_COURSE_ONLY_GOAL_IDS = [
   '73d52175-f28e-5046-8193-9212da8d0ce9',
   AIR_RESISTANCE_GOAL_ID,
   ...SOURCES_AND_ADVICE_GOAL_IDS,
+  ...GRADE_10_COURSE_GOAL_IDS,
 ]
 const RESISTANCE_ATLAS_TARGET = '14fc5a25-0c9b-510f-8bdc-b3ec14704d07'
 const DISCHARGE_ATLAS_TARGET = '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e'
@@ -3604,7 +3619,12 @@ assert.equal(priorForeignEdges.size, foreignRequiresEdges.length)
 // swap between tasks cannot preserve the proof by keeping the same totals.
 // Predicting the effect of doubling a sphere's radius still requires
 // substitution. The GK now reaches it directly, bypassing Coulomb's law.
-assert.equal(foreignRequiresEdges.length, 178)
+assert.equal(foreignRequiresEdges.length, 180)
+// Two goals of grade 10 of 27 Dec 2026 convert units and multiply rational numbers themselves.
+for (const edge of [
+  '6b10982f-e86d-5151-a70f-ac1fb35f2449>f2e42af5-67a6-477e-82ea-e65b09cc6cb3',
+  '8af5b369-c3fb-5526-8ae3-2cafcd83fad7>ee48e811-4c9c-5080-9836-8403fc9f0810',
+]) assert(priorForeignEdges.delete(edge), edge)
 // The lower secondary course of 25 Dec 2026 adds five direct uses of Mathematics and drops eleven
 // that no action uses or that another prerequisite already reaches.
 for (const edge of [
@@ -7129,7 +7149,7 @@ const nationalGoalExclusions = NATIONAL_COURSE_ONLY_GOAL_IDS.reduce((count, goal
   const authorities = lowerAuthorities.length - (bavaria ? 0 : 1)
   return count + authorities * ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level)).length
 }, 0)
-assert.equal(nationalGoalExclusions, 425)
+assert.equal(nationalGoalExclusions, 884)
 assert(!rawGoalById.get(AIR_RESISTANCE_GOAL_ID)?.applicability?.jurisdiction?.includes('DE-BY'))
 // Bavaria now holds measuring mass and the magnetic poles as preparations of its lower stage.
 // Its authority therefore leaves them out of the three national views. The older task on
