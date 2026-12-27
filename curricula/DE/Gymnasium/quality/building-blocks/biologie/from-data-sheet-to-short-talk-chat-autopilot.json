@@ -1,0 +1,922 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "9f851852-e3d8-5e05-8e38-6df098ffd504",
+ "label": "from-data-sheet-to-short-talk",
+ "title": "Vom Messblatt zum Kurzvortrag",
+ "taskId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+ "contentSha256": "sha256:2348a07e7085769c6cf6ad83088781fa700a3999dab50c0a1315cfa4a5db8d3b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6d6af3fa18fa8d7b52fb99b5f3617b2fa57d5df5c01a4aab1d7a207320df5153"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-881ff006",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-a-stimulus-to-a-quick-response",
+   "what-do-the-counts-in-the-forest-tell-us",
+   "from-data-sheet-to-short-talk",
+   "several-paths-through-the-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 42,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-881ff006/autopilot/walk-autopilot-transcript-42.json",
+   "finalSha256": "sha256:3068c9f4967189ea24d28a90a7b7642accfd58240da174cb761e001f883f65a8",
+   "sha256": "sha256:43e6b6fe90e16b2303e32cde9d23fe96e3513c5e4de5effad657b92a0b3bfe74",
+   "bytes": 152472,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 20,
+   "firstGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+   "chosenBy": "backend",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+     "completed": true,
+     "turn": 21,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+     "completed": true,
+     "turn": 26,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+     "completed": true,
+     "turn": 28,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 5,
+   "stoppedAtGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:581f49b75a4839b58e000c6e72987e3bbd80278fa30e5367dffa1eea7e7d0c87",
+    "rubricRevision": "sha256:5df764ec98e3e935785430b19ebcfb687affd4c3af8c77f436e5752188963bb7",
+    "fingerprint": "sha256:eb10f09b21ff750d766983cd1d9654f2db87e2dfbf62dd2edab46006008152ed",
+    "passedAt": "2026-12-26T14:27:16.768395Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 29,
+   "taskCoverage": 1,
+   "handedInTurn": 30,
+   "evaluatedInTurn": 30,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 30,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 30,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:581f49b75a4839b58e000c6e72987e3bbd80278fa30e5367dffa1eea7e7d0c87",
+    "rubricRevision": "sha256:5df764ec98e3e935785430b19ebcfb687affd4c3af8c77f436e5752188963bb7",
+    "fingerprint": "sha256:eb10f09b21ff750d766983cd1d9654f2db87e2dfbf62dd2edab46006008152ed",
+    "passedAt": "2026-12-26T14:27:16.768395Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+   "toTitle": "Trophiestufen im Nahrungsnetz bestimmen",
+   "to": {
+    "block": "several-paths-through-the-food-web",
+    "unitId": "3553b59a-041c-5a23-976b-f67c925d7e6b"
+   },
+   "turn": 30,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:24:07.741Z",
+   "endedAt": "2026-12-26T14:25:18.430Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:25:19.208Z",
+   "endedAt": "2026-12-26T14:27:22.921Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "277e0660-ec5a-5d25-b24c-0e91184c46b9": "Daten für ein Publikum darstellen",
+  "c624b936-1abe-5478-bd55-a3be254f6c43": "Ein Untersuchungsergebnis präsentieren",
+  "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb": "Ein Fachgespräch führen",
+  "cfbe6006-1644-5fdf-9a0a-91ac990db26d": "Die eigene Medienwahl überprüfen",
+  "ccdc8b8f-05ab-522d-b448-4aeddfa87364": "Ein Fenster zum Teich",
+  "3f6c296b-afe2-5b19-b9e8-4adfc5236661": "Trophiestufen im Nahrungsnetz bestimmen",
+  "4c01f19c-83f2-5cde-89e5-c383d0b944d8": "Gänse an der Landstraße"
+ },
+ "cost": {
+  "coachUsd": 0.5531,
+  "learnerUsd": 0.1879,
+  "totalUsd": 0.741
+ },
+ "startedAt": "2026-12-26T14:24:07.741Z",
+ "finishedAt": "2026-12-26T14:27:22.921Z",
+ "transcript": [
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Auf der Weide**\n\n**Messbare Frage:** Wie verändert sich die mittlere Zahl der Gänse auf einem gleich großen Streifen mit dem Abstand von der Straße (40 m, 80 m, 120 m)?\n\n**Je-desto-Hypothese:** Je weiter ein Streifen von der Straße entfernt ist, desto mehr Gänse stehen im Mittel darauf.\n\n**Unterschied zum West-Ost-Satz:** „West hat mehr als Ost\" vergleicht nur zwei Orte. Es nennt keinen Faktor, der sich ändert, keine Richtung und keine Zahl, die man messen kann. Es sagt auch nicht, warum es so ist. Der Abstand dagegen ist eine Zahl in Metern, die ich bewusst verändere, und die Hypothese sagt voraus, wie die Gänsezahl darauf reagiert. Man kann sie mit Daten stützen oder einschränken.\n\n**Größe der Streifen:** Ein größerer Streifen hat mehr Platz und hätte schon deshalb mehr Gänse. Dann wüsste ich nicht, ob der Abstand oder die Fläche den Unterschied macht. Deshalb vergleiche ich nur gleich große Streifen, sonst müsste ich die Gänse je m² berechnen.\n\n**Zeitplan:** Alle Streifen werden zu denselben Zeiten gezählt (13, 14 und 15 Uhr), also je Streifen dreimal im Abstand von einer Stunde. Die Gänsezahl ändert sich im Lauf des Nachmittags. Würde ich einen Streifen um 13 Uhr und einen anderen um 15 Uhr zählen, könnte der Unterschied von der Uhrzeit kommen statt vom Abstand. Mit gleichen Zeiten ist nur der Abstand verschieden.\n\n**Rohprotokoll (LibreOffice Calc)**\n\nSpalten: A = Aufnahme, B = Abstand in m, C = Kopf erhoben, D = Kopf gesenkt, E = Gesamt je Bild\n\n| Zeile | A | B | C | D | E |\n|---|---|---|---|---|---|\n| 2 | 13 Uhr | 40 m | 12 | 11 | 23 |\n| 3 | 14 Uhr | 40 m | 13 | 12 | 25 |\n| 4 | 15 Uhr | 40 m | 15 | 12 | 27 |\n| 5 | 13 Uhr | 80 m | 16 | 18 | 34 |\n| 6 | 14 Uhr | 80 m | 17 | 19 | 36 |\n| 7 | 15 Uhr | 80 m | 20 | 18 | 38 |\n| 8 | 13 Uhr | 120 m | 11 | 16 | 27 |\n| 9 | 14 Uhr | 120 m | 16 | 13 | 29 |\n| 10 | 15 Uhr | 120 m | 17 | 14 | 31 |\n\nIn B steht nur die Zahl, die Einheit m steht in der Spaltenüberschrift „Abstand (m)\".\n\n**Formeln**\n- E2: `=C2+D2`, nach unten bis E10 kopiert. Ergebnisse: 23, 25, 27, 34, 36, 38, 27, 29, 31.\n- Auswertung: G2 = 40, G3 = 80, G4 = 120.\n- H2: `=MITTELWERTWENN($B$2:$B$10;G2;$E$2:$E$10)`, nach unten kopiert.\n- H2 (40 m) = (23 + 25 + 27) : 3 = 75 : 3 = **25**\n- H3 (80 m) = (34 + 36 + 38) : 3 = 108 : 3 = **36**\n- H4 (120 m) = (27 + 29 + 31) : 3 = 87 : 3 = **29**\n\nDie Nachrechnung von Hand stimmt mit dem Programm überein.\n\n**Punktdiagramm:** Ich markiere G2:H4 und wähle Einfügen, Diagramm, XY (Punkte nur).\n- Die x-Achse zeigt den Abstand von der Straße in m (40, 80, 120).\n- Die y-Achse zeigt die mittlere Gänsezahl pro Streifen und läuft von 0 bis 40.\n- Die Punkte liegen bei (40; 25), (80; 36) und (120; 29).\n- Von 40 auf 80 m steigt der Mittelwert um 11, von 80 auf 120 m sinkt er um 7.\n\n**Antwort auf meine Frage:** Der höchste Mittelwert liegt bei **80 m** mit 36 Gänsen. Meine Hypothese „je weiter, desto mehr\" stimmt nur bis 80 m. Bei 120 m sind es wieder weniger (29), aber immer noch mehr als bei 40 m. Die Hypothese wird also **eingeschränkt**. Vielleicht gibt es einen günstigsten Abstand, vielleicht spielt bei 120 m etwas anderes mit, etwa das Gras. Mit nur drei Abständen und drei Zeiten kann ich das nicht klären. Auffällig ist außerdem, dass in allen drei Streifen die Zahl von 13 bis 15 Uhr um 4 steigt, das ist ein Zeiteffekt.\n\n**Folgetag:** Mittelwert 49 aus genau zwei Bildern, also Summe 2 · 49 = **98**. Ich prüfe die Paare:\n- 41 + 47 = 88, Mittelwert 44, passt nicht.\n- 41 + 57 = 98, Mittelwert 49, passt.\n- 47 + 57 = 104, Mittelwert 52, passt nicht.\n\nGewählt wurden also **13 Uhr und 15 Uhr** mit der Summe **98**.\n\n---\n\n**Teil B · Die zweite Weide**\n\nSpalten: A = Teilfläche, B = Größe in m², C = beobachteter Mittelwert, D = Vorhersage, E = Abweichung (beobachtet − Vorhersage)\n\n| Zeile | A | B | C | D | E |\n|---|---|---|---|---|---|\n| 2 | Bach | 600 | 43 | 30 | +13 |\n| 3 | Hang | 800 | 52 | 40 | +12 |\n| 4 | Tor | 1000 | 25 | 50 | −25 |\n| 5 | Summe | 2400 | 120 | 120 | 0 |\n\n**Formeln**\n- D2: `=B2/20`, nach unten kopiert. Ergebnisse: 600 : 20 = 30, 800 : 20 = 40, 1000 : 20 = 50.\n- E2: `=C2-D2`, nach unten kopiert. Ergebnisse: 43 − 30 = +13, 52 − 40 = +12, 25 − 50 = −25.\n- B5: `=SUMME(B2:B4)` = 2400\n- C5: `=SUMME(C2:C4)` = 43 + 52 + 25 = **120**\n- D5: `=SUMME(D2:D4)` = 30 + 40 + 50 = **120**\n- E5: `=SUMME(E2:E4)` = 13 + 12 − 25 = 0\n\n**Beide Summen:** Beobachtet sind es 120 Gänse, vorhergesagt ebenfalls 120. Die Vorhersage kommt von 2400 m² : 20 m² je Gans = 120. Die Summe der Abweichungen ist 0, weil sich +13 und +12 mit −25 genau aufheben.\n\n**Beurteilung:** Der Satz „In der Summe passt es, also stimmt auch die Verteilung\" ist falsch. Die Summe kann passen, obwohl die einzelnen Flächen stark abweichen. Am Bach (+13) und am Hang (+12) sind mehr Gänse als erwartet, am Tor (−25) nur halb so viele wie erwartet. Das Modell trifft hier also die Gesamtzahl, aber nicht die Verteilung.\n\n**Was kann das Modell nach wenigen Rundgängen schon leisten?** Es sagt die Gesamtzahl auf der ganzen Weide gut voraus, soweit sich das aus diesen Daten sagen lässt. Die Annahme „überall gleich dicht\" wird für die einzelnen Teilflächen **eingeschränkt**. Ob die Abweichungen echt sind oder vom Zufall kommen, kann ich nach so wenigen Rundgängen nicht sicher sagen. Ich würde mehr Rundgänge zählen und prüfen, ob die Abweichungen in derselben Richtung bleiben. Dann könnte man nach Gründen suchen, zum Beispiel Wasser am Bach oder Störung am Tor. Die Daten sind erfunden, ich kann also nichts über echte Gänse sagen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** „Gänse an der Landstraße“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| Frage und Hypothese | 4 / 4 | Messbare Frage, Je-desto-Hypothese, klar vom West-Ost-Vergleich abgegrenzt, gleiche Streifengröße begründet |\n| Eigene Zählung | 4 / 4 | Vollständiges Protokoll mit beiden Teilzahlen und Gesamtformel, gemeinsamer Zeitplan begründet |\n| Mittelwerte und Diagramm | 4 / 4 | 25, 36 und 29 richtig, Achsen und Verlauf beschrieben, Höchstwert bei 80 m, Hypothese eingeschränkt |\n| Rückwärtsfrage | 4 / 4 | 13 und 15 Uhr mit Summe 98, alle drei Paare geprüft |\n| Zweite Weide | 4 / 4 | Vorhersagen und Abweichungen richtig; erklärt, warum gleiche Summen nicht die Verteilung belegen |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. Du hast `MITTELWERTWENN` verwendet, die Musterlösung drei einzelne `MITTELWERT`-Formeln. Beides ist richtig.\n\n**Zwei Feinheiten ohne Punktabzug:**\n- Du schreibst, den Abstand „bewusst zu verändern“. Genauer: Du *wählst* Streifen mit verschiedenem Abstand aus und beobachtest. Die Streifen können sich auch sonst unterscheiden, etwa im Gras. Deshalb zeigt der Zusammenhang noch keine Ursache.\n- Der Anstieg um 4 von 13 bis 15 Uhr ist eine gute Beobachtung. Ob das wirklich an der Tageszeit liegt, müsste man an mehreren Tagen prüfen.\n\nAls Nächstes käme **„Daten für ein Publikum darstellen“**: Wie wählst du ein passendes Diagramm, und wie verändert der Maßstab den Eindruck?\n\nWollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+      "expectedStateVersion": 14,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c01f19c-83f2-5cde-89e5-c383d0b944d8",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 30.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Daten für ein Publikum darstellen\n\nFalls du schon daran gearbeitet hast: Aus früheren Gesprächen sehe ich deine Lösungen nicht. **Was hast du dazu schon selbst gelöst?** Wenn das Thema neu für dich ist, sag es einfach, dann erkläre ich es dir zuerst an einem Beispiel.\n\nSonst kannst du direkt mit dieser Aufgabe loslegen:\n\n### Ein Bildschirm am Schulgarten\n\nEine Garten-AG will beim Schulfest zeigen, wie die Zahl offener Blüten mit den Besuchen von Hummeln zusammenhängt. Gleich große Beete wurden gleichzeitig für je $5\\,\\mathrm{min}$ beobachtet. Jede Landung zählt als Besuch. Das sind Beispieldaten.\n\n| offene Blüten | 2 | 4 | 8 |\n| --- | --- | --- | --- |\n| Besuche | 3 | 7 | 9 |\n\n1. **Darstellung wählen und erstellen:** Wähle ein Diagramm für Kinder, die kurz vor einem Bildschirm stehen bleiben. Erstelle es digital. Nenne Werkzeug und Eingaben, beschreibe Art, Achsen und Verlauf und begründe deine Wahl.\n2. **Maßstab vergleichen:** Zeige dieselben Daten bei gleicher Bildhöhe einmal mit einer senkrechten Achse von 0 bis 10 und einmal von 0 bis 30. Was verändert sich für die Kinder, was bleibt gleich? Welche Fassung zeigst du und warum?\n3. **Rückwärts denken:** Die Nachbar-AG zeigt ihre eigenen Zahlen. Ihre Achse endet oben bei 20, unten ist die Zahl verdeckt. Der Abstand von 14 bis 17 Besuchen füllt ein Viertel der Höhe. Welche Zahl ist verdeckt?\n\nDu kannst die Teile nacheinander bearbeiten und jederzeit nachfragen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das Thema ist für mich ziemlich neu, ich probiere die Aufgabe trotzdem mal selbst.\n\n**1. Darstellung**\nIch nehme eine Tabellenkalkulation (z. B. LibreOffice Calc).\nEingaben: A1 „offene Blüten“, B1 „Besuche in 5 min“. In A2 bis A4 stehen 2, 4, 8 und in B2 bis B4 stehen 3, 7, 9.\nDiagrammart: Punkte mit Linie (XY-Diagramm).\nDie x-Achse zeigt die offenen Blüten von 0 bis 8, die y-Achse die Besuche von 0 bis 10. Beide Achsen haben Beschriftungen. Über den Punkten stehen die Zahlen 3, 7 und 9, und die Schrift ist groß. Der Titel lautet „Mehr offene Blüten, mehr Hummelbesuche“.\nVerlauf: Die Linie steigt. Von 2 auf 4 Blüten gibt es 4 Besuche mehr, von 4 auf 8 Blüten nur 2 mehr. Sie wird also flacher.\nBegründung: Ich nehme keine Säulen, weil 2, 4 und 8 nicht gleich weit auseinanderliegen. Beim Punktdiagramm stimmen die Abstände auf der x-Achse. Die Kinder sehen auf einen Blick, dass es nach oben geht.\n\n**2. Maßstab**\n- Gleich bleiben die Daten und die Zahlen an den Punkten. Der Anstieg ist in beiden Fassungen vorhanden.\n- Bei 0 bis 10 reicht der Wert 9 bis fast ganz nach oben (90 % der Höhe). Der Anstieg sieht deutlich und steil aus.\n- Bei 0 bis 30 reicht der Wert 9 nur bis 30 % der Höhe. Die Linie wirkt flach und das Muster geht fast unter. Oben bleibt viel leerer Platz.\n- Ich zeige 0 bis 10, weil alle Werte hineinpassen und man das Muster von Weitem sieht. Die Achse beginnt bei 0 und ist nicht abgeschnitten, deshalb täuscht sie nicht.\n\n**3. Rückwärts**\nDer Abstand von 14 bis 17 ist 3 Besuche und füllt ein Viertel der Höhe. Die ganze Achsenlänge ist also 3 · 4 = 12. Die Achse endet oben bei 20, unten steht deshalb 20 − 12 = 8.\nProbe: Von 8 bis 20 sind es 12. Der Abstand 14 bis 17 beträgt 3, und 3/12 = 1/4. Das passt.\nDie verdeckte Zahl ist 8. Die Achse beginnt nicht bei 0, deshalb wirken die Unterschiede dort größer, als sie sind.\n\nStimmt das so, oder fehlt bei der Darstellung etwas Wichtiges?",
+   "coach": [
+    "Ja, das stimmt, und es fehlt nichts Wesentliches. Nach meiner Einschätzung hast du das Lernziel **„Daten für ein Publikum darstellen“** erreicht, und das ist jetzt gespeichert.\n\n- **Darstellung:** Ein Punktdiagramm passt gut zum Zusammenhang zweier Zahlen. Dein Argument mit den ungleichen Abständen 2, 4 und 8 ist richtig, und auch den flacher werdenden Anstieg hast du erkannt.\n- **Maßstab:** Du hast sauber getrennt, was gleich bleibt (die Daten) und was sich ändert (der Eindruck). Deine Wahl von 0 bis 10 ist gut begründet.\n- **Rückwärts:** 8 ist richtig, mit passender Probe.\n\nZwei kleine Verfeinerungen:\n\n- **Verbindungslinie:** Sie kann so wirken, als wüsste man auch die Werte dazwischen, etwa bei 6 Blüten. Dort wurde aber nicht gemessen. Nur Punkte wären deshalb die vorsichtigere Wahl.\n- **Titel:** „Mehr offene Blüten, mehr Hummelbesuche“ klingt wie eine allgemeine Regel. Gezeigt sind nur drei Beete, daher wäre „In unseren drei Beeten: mehr Blüten, mehr Besuche“ genauer.\n\nAls Nächstes käme **„Ein Untersuchungsergebnis präsentieren“**. Wollen wir damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Untersuchungsergebnis präsentieren\n\nStell dir vor: Nach einem Regen zählt eine Klasse Regenwürmer auf zwei Wegen und sieht auf einem gleich großen Streifen zur selben Zeit 2 Würmer auf Kies und 7 auf Erde. Wie erzählt man das so, dass andere es nachprüfen können? In vier Schritten:\n\n1. **Frage:** „Auf welchem Weg sahen wir mehr Regenwürmer?“\n2. **Vorgehen:** Was wurde wie gezählt? „Zur selben Zeit, gleich große Streifen, jedes sichtbare Tier einmal.“\n3. **Befund:** Was wurde beobachtet? „Kies 2, Erde 7.“\n4. **Deutung mit Grenze:** Was folgt daraus und was nicht? „An diesem Morgen sahen wir auf Erde mehr. Ob die Würmer Erde lieber mögen, haben wir nicht geprüft.“\n\nJetzt bist du dran.\n\n### Frühlingspost für die Parallelklasse\n\nEin Team hat an einem Apfelbaum gleich viele Knospen an der Südseite und an der Nordseite ausgewählt. Eine Knospe enthält hier junge Blätter. Sobald eine grüne Blattspitze herausragt, zählt die Knospe als offen. Am selben Morgen waren im Süden 8 von 10 Knospen offen, im Norden 5 von 10. Das sind Beispieldaten. Wie viel Sonne jede Seite bekam, hat niemand gemessen.\n\n1. Wie zeigst du der Parallelklasse die Ergebnisse in einer kleinen Tabelle?\n2. Schreibe dazu hier im Chat einen Vortrag von etwa 120 bis 180 Wörtern. Gehe von der Frage über das Vorgehen und den Befund zur Deutung. Erkläre „Knospe“ beim ersten Mal und nutze deine Tabelle beim Sprechen.\n3. Ein Kind vermutet, die Sonne habe den Unterschied bewirkt. Was lässt du dazu am Schluss offen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tabelle**\n\n| Seite am Apfelbaum | untersuchte Knospen | offene Knospen | nicht offene Knospen |\n| --- | --- | --- | --- |\n| Süd | 10 | 8 | 2 |\n| Nord | 10 | 5 | 5 |\n\nDarunter steht: „Beispieldaten, ein Baum, ein Morgen.“\n\n**2. Vortrag**\n\nLiebe Parallelklasse, wir wollten wissen: Auf welcher Seite eines Apfelbaums waren am selben Morgen mehr Knospen offen?\n\nEine Knospe ist eine kleine, feste Hülle am Zweig. Darin stecken die jungen Blätter, die später wachsen. Wir haben an der Südseite und an der Nordseite jeweils 10 Knospen ausgewählt, also gleich viele. Eine Knospe haben wir als offen gezählt, sobald eine grüne Blattspitze herausragte. Wir haben alle Knospen am selben Morgen angeschaut.\n\nJetzt schaut bitte auf die Tabelle. In der Zeile „Süd“ seht ihr 10 untersuchte Knospen, davon waren 8 offen und 2 nicht. In der Zeile „Nord“ seht ihr ebenfalls 10 Knospen, davon waren 5 offen und 5 nicht. Im Süden waren also 3 Knospen mehr offen als im Norden.\n\nUnsere Deutung: An diesem Morgen waren an diesem einen Baum im Süden mehr Knospen offen als im Norden. Mehr können wir aus unseren Zahlen nicht sagen. Wir haben nur einen Baum und nur einen Morgen angeschaut.\n\n**3. Was ich offen lasse**\n\nDie Vermutung mit der Sonne kann sein, aber wir haben sie nicht geprüft, weil niemand gemessen hat, wie viel Sonne jede Seite bekam. Es könnte auch an etwas anderem liegen, zum Beispiel an Wind, Temperatur oder an den einzelnen Zweigen. Ich sage am Schluss: „Ob die Sonne den Unterschied bewirkt hat, wissen wir nicht. Dafür müsste man die Sonnenzeit messen und mehrere Bäume und mehrere Tage vergleichen.“",
+   "coach": [
+    "Stark gelöst. Nach meiner Einschätzung hast du das Lernziel **„Ein Untersuchungsergebnis präsentieren“** erreicht, und das ist gespeichert.\n\n- **Tabelle:** Sie ist klar, mit beiden Seiten, Gesamtzahlen und offenen Knospen. Der Hinweis „ein Baum, ein Morgen“ ist sehr gut.\n- **Vortrag:** Frage, Vorgehen, Befund und Deutung sind sauber getrennt. Du erklärst die Zählregel und führst die Zuhörer durch die Tabelle.\n- **Grenze:** Du behandelst die Sonne als offene Vermutung und nennst weitere mögliche Ursachen.\n\nZwei Hinweise zum Verfeinern:\n\n- **Knospe:** Genauer ist sie ein junger, noch nicht entfalteter Trieb, oft von schützenden Knospenschuppen umhüllt. Darin können junge Blätter oder auch Blüten angelegt sein.\n- **Sonne prüfen:** Mehr Bäume und Tage machen den Vergleich verlässlicher. Trotzdem können sich Süd- und Nordseite auch in anderem unterscheiden, etwa in der Temperatur. Um die Wirkung des Lichts allein zu prüfen, bräuchte es einen Versuch, bei dem sich möglichst nur das Licht unterscheidet.\n\nAls Nächstes käme **„Ein Fachgespräch führen“**. Wollen wir weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Deine beiden Lernziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Mach’s gut!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Fachgespräch führen\n\nNach einem Vortrag kommen Rückfragen und Widerspruch. Heute übst du dreierlei: Fachbegriffe richtig verwenden, gezielt nachfragen und auf einen Einwand mit deinen Daten antworten.\n\n**Widerspruch am Bach**\n\nIn drei gleich langen Abschnitten eines Bachs waren gleichzeitig 1, 2 und 9 Enten zu sehen. Das sind Beispieldaten.\n\nEin Kind fragt: „Was ist denn der Mittelwert bei euch?“\nDann sagt es: „In einem Abschnitt sitzen neun. Also muss euer Mittelwert höher sein als bei uns. Bei uns sind es fünf.“\n\nSchreibe deine Antworten als Gesprächsbeiträge, so wie du sie dem Kind sagen würdest:\n\n1. Erkläre das Fachwort „Mittelwert“ an euren Zahlen.\n2. Was stimmt am Einwand, und was folgt aus euren Daten?\n3. Stelle dem Kind eine gezielte Frage zu seiner Fünf.\n4. Wie würde sich deine Antwort ändern, wenn die Fünf nur für einen einzigen Abschnitt steht?\n\nProbier es einfach. Wenn du lieber erst eine Erklärung mit einem anderen Beispiel möchtest oder diese Aufgabe schon einmal bearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cfbe6006-1644-5fdf-9a0a-91ac990db26d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg:** 1 + 2 + 9 = 12, und 12 : 3 = 4. Probe: 3 · 4 = 12, das stimmt.\n\n**1. Mittelwert erklären:**\n„Der Mittelwert sagt, wie viele Enten es pro Abschnitt im Durchschnitt waren. Wir zählen alle Enten zusammen, 1 + 2 + 9 = 12, und teilen durch die Zahl der Abschnitte, also 12 : 3 = 4. Bei uns waren es im Mittel 4 Enten pro Abschnitt.“\n\n**2. Was stimmt am Einwand, und was folgt aus den Daten?**\n„Du hast recht, dass in einem Abschnitt neun Enten saßen. Das stimmt auch bei uns. Aber ein einzelner hoher Wert macht den Mittelwert nicht automatisch hoch. Bei uns waren die beiden anderen Abschnitte mit 1 und 2 Enten sehr leer. Deshalb liegt unser Mittelwert mit 4 unter deiner Fünf. Die 9 zieht den Mittelwert zwar nach oben, aber er bleibt trotzdem niedriger als 5. Unsere Daten stützen also nicht, dass unser Mittelwert höher ist.“\n\n**3. Gezielte Frage an das Kind:**\n„Ist deine Fünf auch ein Mittelwert, also über mehrere Abschnitte gemittelt? Und wenn ja, wie viele gleich lange Abschnitte habt ihr gezählt?“\n\n**4. Wenn die Fünf nur für einen Abschnitt steht:**\n„Dann können wir die Fünf nicht mit unserem Mittelwert vergleichen. Das wäre ein Einzelwert gegen einen Mittelwert. Ihr müsstet dann auch mehrere Abschnitte zählen und den Mittelwert bilden. Oder wir vergleichen Einzelwerte mit Einzelwerten: Eure 5 liegt über unseren 1 und 2, aber unter unserer 9. Nur mit einem Abschnitt kann man nicht sagen, wo es mehr Enten gibt.“",
+   "coach": [
+    "Sehr gut gelöst. **„Ein Fachgespräch führen“ ist jetzt gemeistert und gespeichert.**\n\n- **Fachwort:** Du hast den Mittelwert an allen drei Zahlen richtig erklärt: 12 : 3 = 4 Enten pro Abschnitt.\n- **Einwand:** Du hast zuerst anerkannt, was stimmt (die 9), und dann mit dem Wert 4 gezeigt, warum daraus kein höherer Mittelwert folgt.\n- **Nachfrage:** Deine Frage klärt genau das Entscheidende, nämlich ob die Fünf ein Mittelwert ist und über wie viele gleich lange Abschnitte.\n- **Einzelwert:** Du hast richtig erkannt, dass sich aus einem einzelnen Abschnitt nicht schließen lässt, wo es insgesamt mehr Enten gibt.\n\nAls Nächstes kommt **„Die eigene Medienwahl überprüfen“**: Was zeigen oder verdecken analoge und digitale Werkzeuge bei einer Untersuchung und ihrer Präsentation?\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum Fachgespräch bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die eigene Medienwahl überprüfen\n\nJedes Werkzeug zeigt etwas und lässt anderes weg. Heute schaust du rückblickend darauf, was Papier und Handy bei einer Untersuchung festgehalten haben und was du beim nächsten Mal ändern würdest.\n\n**Ein Ruf im Schilf**\n\nIn diesem erfundenen Fall hörst du am See Vogelrufe.\n\n- **Auf Papier** führst du zwei getrennte Strichlisten für Rufe von links und von rechts. Zeiten notierst du nicht.\n- **Dein Handy** nimmt den Ton auf. Es speichert hier beide Richtungen zusammen.\n- **Im Vortrag** spielst du die Aufnahme vor. Ein Windstoß übertönt darin einige Rufe.\n\nAuf dem Papier stehen links 6 Striche und rechts 2. In der Aufnahme hörst du insgesamt 5 Rufe klar.\n\n1. Was verraten deine Notizen und die Aufnahme jeweils über die Rufe? Was fehlt jeweils?\n2. Begründe, warum du aus den Zahlen allein keinen Zählfehler ableiten kannst.\n3. Was würdest du beim nächsten Mal beim Beobachten **und** beim Vortragen ändern, damit die Klasse einzelne Rufe besser mit den Strichen vergleichen kann? Begründe deinen Vorschlag.\n\nAntworte mit deinen eigenen Ideen. Wenn du lieber erst eine Erklärung an einem anderen Beispiel möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was verraten Notizen und Aufnahme, was fehlt?**\n\nMeine Strichlisten verraten, aus welcher Richtung die Rufe kamen: links 6, rechts 2, zusammen 8 Rufe. Es fehlt, wann genau jeder Ruf kam und wie er klang. Ich kann also keinen einzelnen Strich einem bestimmten Ruf zuordnen.\n\nDie Aufnahme verrät, wie die Rufe klingen und in welcher Reihenfolge und zu welcher Zeit sie kamen. Es fehlt die Richtung, weil beide Seiten zusammen gespeichert sind. Außerdem hat der Wind einige Rufe übertönt, deshalb höre ich nur 5 klar.\n\n**2. Warum kein Zählfehler ableitbar ist:**\n\nRechnung: 6 + 2 = 8 Striche, in der Aufnahme 5 klare Rufe, Unterschied 8 − 5 = 3. Das heißt aber nicht, dass ich mich verzählt habe. Der Wind kann einige Rufe übertönt haben, die ich live gehört und notiert habe. Die Aufnahme kann also weniger zeigen als wirklich da war. Es könnte auch sein, dass ich einen Ruf doppelt gestrichelt habe. Ohne Zeiten kann ich das nicht prüfen, weil ich nicht weiß, welche Striche zu welchen Rufen gehören. Die Zahlen allein reichen also nicht.\n\n**3. Was ich beim nächsten Mal ändern würde:**\n\n*Beim Beobachten:* Ich würde zu jedem Ruf die Uhrzeit oder die Sekunde seit Aufnahmebeginn notieren, zum Beispiel „0:12 links“, „0:20 rechts“. Dafür starte ich die Aufnahme und meine Liste zusammen. Dann kann man jeden Strich mit einer Stelle in der Aufnahme vergleichen. Auch ein Vermerk „Windstoß bei 0:40“ wäre gut.\n\n*Beim Vortragen:* Ich würde die Aufnahme nicht nur abspielen, sondern dazu meine Liste mit den Zeiten zeigen und bei jedem Ruf kurz sagen, welcher Eintrag das ist. Wenn ein Ruf vom Wind übertönt ist, sage ich das offen, damit die Klasse weiß, warum er in der Aufnahme fehlt. Wenn möglich, würde ich die Aufnahme an einer windgeschützten Stelle wiederholen oder das Handy mit einem Windschutz aufnehmen lassen.\n\n*Begründung:* Mit Zeiten und Richtung kann die Klasse einzelne Rufe vergleichen. Dann sieht man, ob ein fehlender Ruf im Wind unterging oder ob ich mich verzählt habe. Papier liefert die Richtung, das Handy den Klang, und die Zeit verbindet beides.",
+   "coach": [
+    "Stark begründet. **„Die eigene Medienwahl überprüfen“ ist jetzt gemeistert und gespeichert.**\n\n- **Notizen und Aufnahme:** Du hast klar getrennt, dass die Liste die Richtung festhält, aber weder Zeit noch Klang. Die Aufnahme hält Klang und Zeitpunkt fest, aber hier nicht die Richtung.\n- **Zählfehler:** Du hast beide Möglichkeiten offengehalten, nämlich vom Wind übertönte Rufe oder ein doppelter Strich.\n- **Änderung:** Zeit und Richtung gemeinsam zu notieren, macht Striche und Rufe vergleichbar. Ein Nachteil wäre, dass das Notieren mehr Aufmerksamkeit kostet und du dabei einen Ruf verpassen könntest.\n\nZwei kleine Feinheiten: Auch mit Zeiten lässt sich bei starkem Wind nicht jeder Ruf klären. Und eine wiederholte Aufnahme hält andere Rufe fest, ersetzt also die alte nicht für den Vergleich mit deiner Liste.\n\nAls Nächstes steht die Prüfung **„Ein Fenster zum Teich“** an, mit maximal 20 Punkten. Du bearbeitest sie allein und gibst alle Teile zusammen ab; Hinweise gibt es erst nach der Bewertung. Ein Teil verlangt, dass du selbst eine digitale Darstellung erstellst, du brauchst dafür also ein passendes Werkzeug.\n\nMöchtest du jetzt mit der Prüfung weitermachen, oder hast du noch Fragen zum letzten Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Fenster zum Teich\n\nDies ist eine Prüfung mit maximal **20 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\n### A · Besuch aus der fünften Klasse\n\nDu berichtest im großen Saal über eine erfundene Untersuchung mit diesen Beispieldaten. **Wie verändert sich die Zahl der sichtbaren Schwimmblätter von Seerosen?** Schwimmblätter liegen auf der Wasseroberfläche. Dein Team hat jeden Montag mittags dasselbe Stück Teich vom Steg aus betrachtet. Für jeden Termin habt ihr auf einem neuen Papierplan jedes sichtbare Blatt an seiner Stelle mit einem Punkt markiert. Ein Blatt am Rand zählt mit, wenn seine Mitte im Feld liegt. Die Punkte sind alle gleich groß.\n\n| Montag im Juni | erster | zweiter | dritter | vierter |\n| --- | --- | --- | --- | --- |\n| sichtbare Schwimmblätter | 64 | 88 | 82 | 76 |\n\n1. Wähle für den Vortrag eine passende Darstellung und erstelle sie digital. Nenne dein Werkzeug. Beschreibe im Chat, was du eingegeben hast und wie dein Ergebnis aussieht. Gib bei einem Diagramm Art, Achsen, Maßstab und Verlauf an. Begründe deine Wahl für diese Klasse und den Saal.\n2. In einem anderen Diagramm sind die Abstände auf der senkrechten Achse gleichmäßig. Oben steht 100. Von 64 bis 88 ist es genau die halbe Höhe der Achse. Welcher Wert muss unten stehen? Begründe. Wie wirkt der Anstieg im Vergleich zu einer gleich hohen Achse von null bis 100? Wie groß ist er tatsächlich?\n3. Halte jetzt im Chat deinen Kurzvortrag mit etwa 120 bis 180 Wörtern. Führe die Klasse an deiner Darstellung von der Frage über das Vorgehen und den Befund zu deiner Deutung. Erkläre „Schwimmblatt“ beim ersten Mal. Nenne eine Grenze eurer Beobachtung und die Regel am Rand.\n\n### B · Gespräch über eine andere Bucht\n\nAuf den Beispielbildern hat jedes Blatt ein eigenes Zeichen. Ist ein Blatt wieder zu sehen, behält es sein Zeichen. Am Dienstag und am Freitag sind jeweils 46 Schwimmblätter zu sehen. Genau 31 Zeichen kommen auf beiden Bildern vor.\n\nEin Kind fragt: „Wozu sind die Zeichen gut?“ Es wendet ein: „Die Zahl ist gleich geblieben. Also sehen wir genau dieselben Blätter. Bei uns im Schulteich ist das auch so.“\n\nAntworte dem Kind in direkter Rede mit dem Fachwort „Schwimmblatt“. Prüfe den Einwand mit den Zahlen. Wie viele Zeichen vom Dienstag fehlen am Freitag? Frage gezielt nach, wie das Kind seinen Vergleich prüfen könnte.\n\n### C · Nach dem Vortrag\n\nVergleiche deinen Papierplan beim Zählen mit deiner digitalen Darstellung aus A beim Vortragen. Was konnte man jeweils gut erkennen, was ging verloren und warum? Was würdest du deshalb beim nächsten Zählen oder Vortragen konkret ändern? Begründe deinen Vorschlag und nenne einen Nachteil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n## A\n\n**1. Darstellung**\n\nWerkzeug: Tabellenkalkulation (LibreOffice Calc).\n\nEingegeben:\n- A1 „Montag im Juni“, B1 „Sichtbare Schwimmblätter“\n- A2 bis A5: „1. Montag“, „2. Montag“, „3. Montag“, „4. Montag“\n- B2 bis B5: 64, 88, 82, 76\n\nIch habe A1 bis B5 markiert und ein **Liniendiagramm mit Punkten** eingefügt.\n- **Rechtsachse (waagerecht):** die vier Montage, gleiche Abstände, weil die Termine jeweils eine Woche auseinanderliegen.\n- **Hochachse (senkrecht):** „Anzahl sichtbarer Schwimmblätter“, von 0 bis 100, Maßstab in 20er-Schritten.\n- **Beschriftung:** Titel „Schwimmblätter am Teich im Juni“, über jedem Punkt steht sein Wert.\n- **Verlauf:** Die Linie startet bei 64 und steigt steil auf 88. Danach sinkt sie in zwei kleinen Schritten auf 82 und 76.\n\nBegründung: Für eine 5. Klasse im großen Saal brauche ich eine einfache Darstellung mit wenigen Elementen. Vier Punkte, große Schrift und Zahlen direkt am Punkt kann man auch von hinten lesen. Die Linie zeigt das Auf und Ab über die Zeit besser als einzelne Säulen. Die Achse beginnt bei 0, damit der Anstieg nicht größer wirkt, als er ist.\n\n**2. Verkürzte Achse**\n\nRechnung: 88 − 64 = 24, und das ist die halbe Achsenhöhe. Die ganze Achse umfasst also 2 · 24 = 48. Unten steht 100 − 48 = **52**. Probe: 52 + 24 = 76 ist die Mitte, 52 + 48 = 100 oben. Das passt.\n\nAuf der Achse von 52 bis 100 liegt 64 bei 12 von 48, also bei 25 % der Höhe. 88 liegt bei 36 von 48, also bei 75 %. Der Anstieg füllt dort 50 % der Höhe. Auf der Achse von 0 bis 100 sind es nur 24 % der Höhe (von 64 % auf 88 %). Der Anstieg wirkt also etwa doppelt so groß.\n\nTatsächlich sind es 24 Blätter mehr, das sind 24 : 64 = 0,375, also 37,5 % mehr als am ersten Montag.\n\n**3. Kurzvortrag**\n\n„Liebe Klasse, unsere Frage war: Wie verändert sich die Zahl der sichtbaren Schwimmblätter von Seerosen? Ein Schwimmblatt ist ein Blatt, das auf der Wasseroberfläche liegt. Wir haben an vier Montagen im Juni jeweils mittags dasselbe Stück Teich vom Steg aus betrachtet. Auf einem neuen Papierplan haben wir jedes sichtbare Blatt mit einem gleich großen Punkt markiert. Die Regel am Rand: Ein Blatt zählt, wenn seine Mitte im Feld liegt. Das Diagramm zeigt unten die vier Montage und links die Blätter von 0 bis 100. Am ersten Montag waren es 64, am zweiten 88, am dritten 82 und am vierten 76. Die Linie steigt also zuerst um 24 und sinkt dann wieder. Wir deuten das so: Zuerst waren mehr Blätter sichtbar, später wieder weniger. Warum das so ist, wissen wir nicht. Eine Grenze unserer Beobachtung: Wir haben nur vier Termine und ein kleines Stück Teich gezählt. Außerdem sieht man vom Steg nicht, ob Blätter übereinanderliegen. Danke fürs Zuhören!“\n\n## B\n\n„Die Zeichen sind dafür da, dass wir ein einzelnes Schwimmblatt wiedererkennen. Nur die Zahl allein sagt nicht, ob es dieselben Blätter sind. Zu deinem Einwand: Am Dienstag und am Freitag sind es jeweils 46 Schwimmblätter, aber nur 31 Zeichen kommen auf beiden Bildern vor. Also fehlen am Freitag 46 − 31 = 15 Zeichen vom Dienstag. Dafür sind am Freitag 15 Zeichen neu, denn 46 − 31 = 15. Die Zahl ist gleich, aber nur 31 von 46 Blättern sind dieselben, das sind etwa zwei Drittel. Insgesamt haben wir 31 + 15 + 15 = 61 verschiedene Blätter gesehen. Dass die Zahl gleich bleibt, heißt also nicht, dass es dieselben Blätter sind. Zu deinem Schulteich habe ich eine Frage: Wie könntet ihr prüfen, ob dort wirklich dieselben Schwimmblätter zu sehen sind? Habt ihr die Blätter irgendwie unterscheidbar gemacht, zum Beispiel mit Nummern auf einem Plan?“\n\n## C\n\n**Papierplan beim Zählen:** Man konnte gut erkennen, wo jedes einzelne Blatt liegt, und man konnte Randblätter nach der Regel prüfen. Außerdem sah man, wie sich die Blätter im Feld verteilen. Verloren ging der Überblick über mehrere Termine. Vier Pläne sind schwer nebeneinander zu vergleichen, und die kleinen Punkte kann man im Saal nicht lesen.\n\n**Digitale Darstellung beim Vortragen:** Man konnte gut erkennen, wie sich die Zahl über die Wochen verändert, und das auch aus der Entfernung. Verloren gingen Lage und Identität der Blätter. Das Diagramm zeigt nur eine Summe pro Tag, daher sieht man nicht, ob es dieselben Blätter sind oder ob sie anders verteilt liegen. Der Grund ist, dass jeder Punkt im Diagramm viele Punkte vom Plan zu einer Zahl zusammenfasst.\n\n**Änderung:**\n- **Beim Zählen:** Ich gebe jedem Blatt eine Nummer auf dem Plan, ähnlich wie die Zeichen in B.\n- **Beim Vortragen:** Ich zeige neben dem Diagramm zwei vergrößerte Pläne, zum Beispiel vom ersten und zweiten Montag. Neue Blätter markiere ich darauf in einer Farbe.\n\nBegründung: Mit Nummern kann die Klasse sehen, ob die Zunahme von 64 auf 88 durch neue Blätter kommt. Das Diagramm zeigt dann den Verlauf, die Pläne zeigen die einzelnen Blätter.\n\nNachteil: Das Nummerieren kostet beim Zählen mehr Zeit, und der Plan wird unübersichtlicher. Im Vortrag brauche ich mehr Zeit für die zusätzlichen Pläne.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten.** „Ein Fenster zum Teich“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A · Darstellung | 4 / 4 | Werkzeug genannt, Eingaben, Diagrammart, Achsen, Maßstab und Verlauf beschrieben, passend für Klasse und Saal begründet |\n| A · Verkürzte Achse | 4 / 4 | Startwert 52 richtig erschlossen, stärkeren Eindruck erklärt und den tatsächlichen Anstieg von 24 Blättern genannt |\n| A · Kurzvortrag | 4 / 4 | Von der Frage über Vorgehen und Befund zur Deutung, Begriff erklärt, Randregel und Grenzen genannt |\n| B · Gespräch | 4 / 4 | Einwand mit den 31 gemeinsamen Zeichen geklärt, 15 fehlende Zeichen angegeben, gezielt nachgefragt |\n| C · Rückblick | 4 / 4 | Stärken und Grenzen von Plan und Diagramm verglichen, Änderung begründet, Nachteil genannt |\n\n**Vergleich mit der Musterlösung**\n- **Achse:** Die Lösung kommt wie du auf 52. Du hast zusätzlich mit 50 % gegenüber 24 % gezeigt, warum der Anstieg etwa doppelt so groß wirkt.\n- **Vortrag:** Die Musterlösung deutet etwas weiter: Am Ende waren trotz des Rückgangs noch mehr Blätter sichtbar als am Anfang (76 statt 64). Außerdem weiß man nichts über die Tage zwischen den Montagen. Beides würde deinen Vortrag noch stärker machen.\n- **Rückblick:** Die Musterlösung nennt auch, dass die gleich großen Punkte die Blattgrößen nicht zeigen.\n\n**Ein Tipp ohne Punktabzug:** Nummern auf wöchentlich neuen Plänen reichen allein nicht, um ein Blatt wiederzuerkennen. Du bräuchtest ein Merkmal oder eine Markierung am Blatt selbst oder Fotos zum Vergleichen, sonst könnte dasselbe Blatt eine neue Nummer bekommen.\n\nAls Nächstes geht es um **„Trophiestufen im Nahrungsnetz bestimmen“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+      "expectedStateVersion": 19,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 33.9
+   }
+  }
+ ]
+}
