@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:d54235dbb168b6be91dc8e02c60ab1666763f5637811959a94d7526d559ade34
+Closing task: How likely is a given range of successes? (6d1f4293-2973-5b1c-94bd-f3f61af2470d)
+Read with its idea comics: q2-stoch-04-kumulierte-trefferbereiche
+The texts of the block are unchanged since the former reading (success-ranges-path-2026-12-26-2.md); the comics are new or changed.
+
+Idea comics: For $n=8$, $p=0.4$ I get $F(1)=0.106376$, $F(2)=0.315395$, $F(3)=0.594086$ and $F(5)=0.950193$, so all four table values in both pictures and both sheet texts are correct to four decimals. This gives $P(X\ge3)=0.684605$ and $P(3\le X\le5)=0.634798$, matching $0.6846$ and $0.6348$. For $n=10$, $p=0.25$ I get $F(1)=0.244025$, $F(2)=0.525593$, $F(3)=0.775875$ and $F(5)=0.980272$, matching the board in panel 4; $P(Y\ge3)=0.474407$ matches $0.4744$, while $P(2\le Y\le5)=772011/1048576=0.736247$ differs in the last digit from the printed $0.7363$, which comes from the rounded table values. In both languages the strips have nine boxes $0$ to $8$; boxes $0,1,2$ are crossed out, and green covers $3$ to $8$ in the first strip and $3$ to $5$ in the second. The braces for $F(2)$ end at the right edge of box $2$ and the brace for $F(5)$ at the right edge of box $5$. The four translations in the word box, including $F(b)-F(a-1)$, are correct in both languages.
+
+Path: The prior goals supply Bernoulli chains, $\binom nk$, the formula for $P(X=k)$ and the complement. The comic stands at goal 1 and uses the same $F(k)=P(X\le k)$ and the same rule as the lesson, where $P(2\le X\le4)=F(4)-F(1)\approx0.700$ and $P(X\ge4)=1-F(3)\approx0.350$; only the short form $X\sim B(8;0.4)$ is not introduced in the supplied texts, and the comic's steps can be followed without it. Goal 1 also teaches writing a sum with $\sum$, converting failures into successes and finding an unknown limit, and the theatre exercise practises the sums with $0.6056$ and $0.6329$; this prepares A and the search in B. Goal 2 teaches reading powers, coefficient and limits as a story, which C needs. Goal 3 teaches cancelling common counts and comparing the rest, practised with $0.231928$ against $0.244612$, which the rule comparison in A needs. Goal 3 also teaches the symmetry for $p=\frac12$ and doubling of disjoint, equally likely ranges, which B and C need.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic sheet, German and English, answer to the pilot's question, part 2: The answer $0.7363$ ($73.63\,\%$) comes from subtracting rounded table values. The exact value is $772011/1048576=0.736247$, so a learner who uses the calculator gets $0.7362$, and the exercise at this goal says to round only at the end.
+- Comic sheet, English, answer to the pilot's question, part 2: The text writes $\{0, 1\} = F(1)$, which equates a set of counts with a probability. The German text avoids this.
+- Comic, panels 1 and 4 and sheet texts, both languages: The notation $X\sim B(8;0.4)$ is not introduced in the supplied lessons or prior goals, which say binomial with $n=\dots$ and $p=\dots$.
+- Comic, English picture and sheet texts: The comic says hits, while the English lesson beside it says successes throughout.
+- Comic, German panel 2 and its panel description: Jonas speaks of the Säule for $3$ Treffer, but the comic shows no bar chart, only a strip of equal boxes, and the goal image description says its markings are not bar heights.

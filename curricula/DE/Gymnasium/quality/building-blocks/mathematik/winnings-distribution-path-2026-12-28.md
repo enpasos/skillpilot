@@ -1,0 +1,16 @@
+Verdict: confirmed
+Edition: sha256:a248304a427aae3551fb360b9ad353649ae10492d40614a7694bdbcb6dd92ef8
+Closing task: From random outcomes to the distribution of winnings (a1bafddc-2969-5211-8e2a-58f497b47f14)
+Read with its idea comics: q2-stoch-01-zufallsgroesse-verteilung
+The texts of the block are unchanged since the former reading (winnings-distribution-path-2026-12-25.md); the comics are new or changed.
+
+Idea comics: The six chip pairs from $\{1,3\}$ and $\{1,3,5\}$ have the sums $2,4,6,4,6,8$, so after the stake of $4$ euros $X$ takes the values $-2,0,2,4$ with $1/6,2/6,2/6,1/6$ and total $1$. This agrees with the assignment list, table, bar labels and sum check in both pictures and with the sheet texts. In the English chart the bars labelled $2/6$ measure about $2.0$ times the height of the bars labelled $1/6$, in the tilted German chart about $2.2$ times. In both charts every bar stands above its correct value and the axes are labelled $x$ in € and $P(X=x)$. The four-sided die gives $G=-2$ with $1/4$, $G=0$ with $1/4$ and $G=3$ with $1/2$, as the answer on the page states in both languages. Lena's statement that $x=2$ is twice as likely as $x=4$ is correct, since $2/6=2\cdot 1/6$.
+
+Path: Goal 1 introduces the assignment, the gain as payout minus stake and the notation $X=x$, and goal 2 adds the probabilities of outcomes with the same value and separates the model from relative frequencies. The comic stands at goal 3 and uses only these ideas, with ordered pairs as in the dice example and the same symbols $X$, $x$, $P(X=x)$ as the lesson. The lesson then teaches two independent rounds with both orders, with $0.16+0.40+0.25+0.08+0.10+0.01=1$, and the parcel exercise practises this up to $P(S\le 4)=0.8720$. The reconstruction in part B is prepared by the bag of twelve tickets with the splits $1+4$, $2+3$, $3+2$, $4+1$, and the step from $p^2$ back to $p$ by the prior goal on tree diagrams with $1/16=1/4\cdot 1/4$. Part C is prepared by the ten spins in goal 2 with proportions $0.3$, $0.6$, $0.1$ and by the prior goal on empirical and theoretical probability.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic, English title in picture and sheet, English stumbling block: The title says 'Only Four Payouts' and the stumbling block 'each of the four payouts', but the table columns $-2,0,2,4$ are net gains, while the payouts are $2,4,6,8$. The lesson at goal 1 warns that payout and gain are easily confused, and the German version says 'Gewinne'.
+- Comic, English picture, panel 1, drawn bowls: Both bowls are drawn alike and heaped with many chips, although bowl 1 holds the two chips $1$ € and $3$ € and bowl 2 the three chips $1$ €, $3$ € and $5$ €. The drawing does not support the count of $2\cdot 3=6$ equally likely pairs.
+- Comic, German picture, panel 3, bar chart: The bars labelled $2/6$ measure about $2.2$ times the height of the bars labelled $1/6$ instead of $2$ times. The labels are correct, but the lesson reads probabilities as bar heights.
+- Comic sheet, core idea, both languages: For $X=0$ both orders $(1,3)$ and $(3,1)$ count, while for $X=2$ the pair $(1,5)$ appears without $(5,1)$. The lesson beside it says never to forget the second order, and the sheet does not say why it is missing here.
