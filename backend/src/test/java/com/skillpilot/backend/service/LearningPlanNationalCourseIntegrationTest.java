@@ -1174,9 +1174,13 @@ class LearningPlanNationalCourseIntegrationTest {
     }
 
     private void storeRow(String id, List<LearnerLearningPlanApi.Block> blocks) {
+        storeRow(id, ECONOMICS, blocks);
+    }
+
+    private void storeRow(String id, String subject, List<LearnerLearningPlanApi.Block> blocks) {
         var row = new LearnerLearningPlan();
         row.setLearner(owners.findById(id).orElseThrow());
-        row.setLandscapeId(ECONOMICS);
+        row.setLandscapeId(subject);
         row.setCurriculumId(ROOT);
         row.setRevision(1);
         row.setPlanLabel("Plan");
@@ -1225,6 +1229,72 @@ class LearningPlanNationalCourseIntegrationTest {
         learners.importLearner(other, backupRoundTrip(id, false));
         assertThat(plans.getPlan(other, ECONOMICS, day).stale()).isFalse();
         assertThat(plans.getPlan(other, ECONOMICS, day).blocks()).containsExactly(block);
+    }
+
+    static Stream<Arguments> goalsThatRequireMoreThanTodaysCourse() {
+        return Stream.of(
+                // A geometric series needs sequences and their limits. All three have left the basic course.
+                Arguments.of(null, "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "CrossStage",
+                        "74b5a01b-c086-51d0-bc66-046029c92ef7"),
+                // Length contraction needs the postulates of relativity.
+                Arguments.of(null, "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "CrossStage",
+                        "0c305cf9-3923-51cf-a9ae-5849edc99c9f"),
+                // The molar mass needs the mole.
+                Arguments.of(null, CHEMISTRY, "SekI", "8a2ad724-df5e-5986-8de9-560ba43caac2"),
+                // The expression of a foreign protein needs the change of the DNA.
+                Arguments.of(null, BIOLOGY, "CrossStage", "374e6de5-0747-57cb-99e3-e50ccb371124"),
+                // A balance sheet needs equity and debt.
+                Arguments.of(null, ECONOMICS, "SekI", "04c17efe-4451-52bd-8116-1042d1501c41"),
+                Arguments.of("DE-HE", ECONOMICS, "SekI", "04c17efe-4451-52bd-8116-1042d1501c41"));
+    }
+
+    /**
+     * What a target requires belongs to learning, progress and completion (Product Owner, 10 November 2026). So the goal
+     * of an earlier plan counts together with the requirements that have left the course as well, in every subject and in
+     * a Land as without one. The plan itself still counts its own goal only, and nobody else gets either of them.
+     */
+    @ParameterizedTest
+    @MethodSource("goalsThatRequireMoreThanTodaysCourse")
+    void aKeptGoalCountsWithWhatItRequiresInEverySubject(String land, String subject, String stage, String goal)
+            throws Exception {
+        String id = createLearner(subject, false);
+        String other = createLearner(subject, false);
+        for (String learner : List.of(id, other)) selectCourse(learner, config(land, subject, stage, "GK"));
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        storeRow(id, subject, List.of(new LearnerLearningPlanApi.Block("lernen", "learning", goal, "Lernen",
+                day.minusDays(6), day, null, List.of(goal), List.of(goal), true)));
+        var course = learners.getPlanningScope(other, subject);
+        var scope = learners.getPlanningScope(id, subject);
+        var added = new LinkedHashSet<>(scope.scopeAtomicGoalIds());
+        course.scopeAtomicGoalIds().forEach(added::remove);
+        assertThat(added).contains(goal).hasSizeGreaterThan(1);
+        assertThat(scope.totalAtomicGoalCount()).isEqualTo(course.totalAtomicGoalCount() + added.size());
+        assertThat(scope.openAtomicGoalIds()).containsAll(added);
+        var plan = plans.getPlan(id, subject, day);
+        assertThat(plan.stale()).isFalse();
+        assertThat(plan.learningScope().goalIds()).containsExactly(goal);
+        assertThat(plan.learningScope().targetGoalCount()).isEqualTo(1);
+
+        // With one of these requirements open the coach offers it, and then the goal of the plan.
+        var required = creditPrerequisites(id, goal);
+        assertThat(required).containsAll(added.stream().filter(atom -> !atom.equals(goal)).toList());
+        String open = catalog.getGoalDefinition(goal).getRequires().stream().filter(added::contains).findFirst().orElseThrow();
+        var learner = owners.findById(id).orElseThrow();
+        masteries.saveAndFlush(new Mastery(learner, open, 0.0));
+        assertThat(offeredNext(id, subject, day)).contains(open).doesNotContain(goal);
+        masteries.saveAndFlush(new Mastery(learner, open, 1.0));
+        assertThat(offeredNext(id, subject, day)).contains(goal);
+        assertThat(learners.getPlanningScope(id, subject).masteredAtomicGoalCount()).isEqualTo(
+                scope.scopeAtomicGoalIds().stream().filter(required::contains).count());
+    }
+
+    /** What the learner can start now: the offer of the coach and the next step of the plan. */
+    private Set<String> offeredNext(String id, String subject, LocalDate day) {
+        var offered = new LinkedHashSet<String>();
+        learners.getLearnerState(id).frontier().forEach(offer -> offered.add(offer.id()));
+        var next = plans.getPlan(id, subject, day).nextEligibleGoal();
+        if (next != null) offered.add(next.goalId());
+        return offered;
     }
 
     /** The basic course of a Land lost goals that its advanced course still has. A new plan never brings them back. */
