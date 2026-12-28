@@ -1,0 +1,758 @@
+[
+  {
+    "shortKey": "planck-boltzmann-factor",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person bestimmt das Verhältnis zweier Zustandshäufigkeiten und begründet seine Größe mit dem Verhältnis von Energieabstand und thermischer Energie.",
+    "atomicity": "Both cases compare individual state populations through the energy gap in thermal units.",
+    "profile": {
+      "archetype": "concept",
+      "expectations": [
+        {
+          "id": "single-state-ratio",
+          "essentialUnderstandingDe": "Der Energieabstand in Einheiten von $k_BT$ bestimmt, wie häufig der obere Einzelzustand gegenüber dem unteren ist.",
+          "essentialUnderstandingEn": "The gap in units of $k_BT$ determines how frequently the upper individual state occurs relative to the lower one.",
+          "observablePerformanceDe": "Die lernende Person bestimmt das Verhältnis zweier Zustandshäufigkeiten und begründet seine Größe mit dem Verhältnis von Energieabstand und thermischer Energie.",
+          "observablePerformanceEn": "The learner determines the ratio of two state populations and explains its size by comparing the gap with the thermal energy."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "single-state-ratio"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "gap-or-temperature",
+          "textDe": "Zwei Abstände werden zusammengesetzt oder verschiedene Abstände durch die Temperatur ausgeglichen.",
+          "textEn": "Two gaps are combined or different gaps are offset by adjusting the temperature."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "two-successive-gaps",
+          "taskDemandDe": "Ein Atom hat drei Einzelzustände im thermischen Gleichgewicht. Der mittlere kommt halb so oft vor wie der untere. Der obere kommt ein Drittel so oft vor wie der mittlere. Gib beide Energieabstände und den gesamten Abstand in Einheiten von $k_BT$ an. Erkläre damit, wie häufig der obere Zustand im Vergleich zum unteren ist.",
+          "taskDemandEn": "An atom has three individual states in thermal equilibrium. The middle state occurs half as often as the lower one. The upper state occurs one third as often as the middle one. Give both energy gaps and the total gap in units of $k_BT$. Use them to explain how often the upper state occurs relative to the lower one.",
+          "expectedPerformanceDe": "Aus $P_j/P_i=e^{-(E_j-E_i)/(k_BT)}$ folgen die Abstände $k_BT\\ln 2\\approx0{,}69\\,k_BT$ und $k_BT\\ln 3\\approx1{,}10\\,k_BT$. Zusammen ergeben sie $k_BT\\ln 6\\approx1{,}79\\,k_BT$. Daher kommt der obere Zustand $P_3/P_1=e^{-\\ln 6}=1/6$ so oft vor wie der untere.",
+          "expectedPerformanceEn": "The relation $P_j/P_i=e^{-(E_j-E_i)/(k_BT)}$ gives the gaps $k_BT\\ln 2\\approx0.69\\,k_BT$ and $k_BT\\ln 3\\approx1.10\\,k_BT$. Together they give $k_BT\\ln 6\\approx1.79\\,k_BT$. The upper state therefore occurs $P_3/P_1=e^{-\\ln 6}=1/6$ as often as the lower one.",
+          "understandingFocusDe": "Wenn du die Abstände addierst, multiplizieren sich die zugehörigen Boltzmann-Faktoren.",
+          "understandingFocusEn": "When you add the gaps, the corresponding Boltzmann factors multiply."
+        },
+        {
+          "id": "match-a-ratio",
+          "taskDemandDe": "Zwei Paare von Einzelzuständen haben Energieabstände von $1{,}8\\cdot10^{-21}\\,\\mathrm J$ und $4{,}5\\cdot10^{-21}\\,\\mathrm J$. Beide Paare sind im thermischen Gleichgewicht. Beim ersten Paar beträgt die Temperatur $180\\,\\mathrm K$. Das zweite Paar soll dasselbe Verhältnis von oberer zu unterer Besetzung haben. Jemand schlägt vor, die thermische Energie um genau die Differenz der Energieabstände zu erhöhen. Prüfe den Vorschlag und bestimme die passende Temperatur für das zweite Paar.",
+          "taskDemandEn": "Two pairs of individual states have energy gaps of $1.8\\cdot10^{-21}\\,\\mathrm J$ and $4.5\\cdot10^{-21}\\,\\mathrm J$. Both pairs are in thermal equilibrium. The temperature of the first pair is $180\\,\\mathrm K$. The second pair should have the same upper-to-lower population ratio. Someone proposes increasing the thermal energy by exactly the difference between the gaps. Test the proposal and find the required temperature for the second pair.",
+          "expectedPerformanceDe": "Mit $k_B=1{,}380649\\cdot10^{-23}\\,\\mathrm{J/K}$ ergibt das erste Paar $P_2/P_1=e^{-\\Delta E/(k_BT)}\\approx0{,}485$. Der Vorschlag ergibt $T=180\\,\\mathrm K+(4{,}5-1{,}8)\\cdot10^{-21}\\,\\mathrm J/k_B\\approx376\\,\\mathrm K$. Das zweite Paar hätte dann nur das Verhältnis $0{,}420$. Für gleiche Verhältnisse müssen die Exponenten übereinstimmen. Das verlangt $T_2=(4{,}5/1{,}8)\\,180\\,\\mathrm K=450\\,\\mathrm K$.",
+          "expectedPerformanceEn": "With $k_B=1.380649\\cdot10^{-23}\\,\\mathrm{J/K}$ the first pair gives $P_2/P_1=e^{-\\Delta E/(k_BT)}\\approx0.485$. The proposal gives $T=180\\,\\mathrm K+(4.5-1.8)\\cdot10^{-21}\\,\\mathrm J/k_B\\approx376\\,\\mathrm K$. The second pair would then have a ratio of only $0.420$. Equal population ratios require equal exponents. This requires $T_2=(4.5/1.8)\\,180\\,\\mathrm K=450\\,\\mathrm K$.",
+          "understandingFocusDe": "Für dasselbe Besetzungsverhältnis müssen Energieabstand und thermische Energie um denselben Faktor wachsen. Derselbe Zuwachs in Joule reicht dafür im Allgemeinen nicht.",
+          "understandingFocusEn": "For the same population ratio, the energy gap and the thermal energy must grow by the same factor. Adding the same number of joules to both generally does not work."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-state-probabilities",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person berechnet aus Verhältnissen die Anteile aller Zustände und gewinnt aus Anteilen wieder das Verhältnis des gefragten Paares.",
+    "atomicity": "Changing which states are available and recovering a ratio from measured fractions both require distinguishing relative weights from normalized probabilities.",
+    "profile": {
+      "archetype": "procedure",
+      "expectations": [
+        {
+          "id": "normalize-weights",
+          "essentialUnderstandingDe": "Verhältnisse legen die Gewichte nur bis auf einen gemeinsamen Faktor fest. Die Bedingung $\\sum_i P_i=1$ legt die Anteile fest.",
+          "essentialUnderstandingEn": "Ratios specify weights up to a common factor. The condition $\\sum_i P_i=1$ fixes the fractions.",
+          "observablePerformanceDe": "Die lernende Person berechnet aus Verhältnissen die Anteile aller Zustände und gewinnt aus Anteilen wieder das Verhältnis des gefragten Paares.",
+          "observablePerformanceEn": "The learner calculates all state fractions from ratios and recovers the ratio of the specified pair from fractions."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "normalize-weights"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "reference-state",
+          "textDe": "Einmal ändert sich die Zahl der verfügbaren Zustände, einmal wird der mittlere Zustand als Bezug gewählt.",
+          "textEn": "In one case the number of available states changes. In the other the middle state serves as the reference."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "remove-middle-state",
+          "taskDemandDe": "Drei Einzelzustände haben im thermischen Gleichgewicht die Gewichte $1$, $0{,}6$ und $0{,}15$ in aufsteigender Energie. In einem zweiten Modell fehlt der mittlere Zustand. Temperatur und Energien der beiden anderen bleiben gleich. Wie ändern sich ihre Anteile und ihr Verhältnis? Begründe.",
+          "taskDemandEn": "In thermal equilibrium three individual states have weights $1$, $0.6$ and $0.15$ in order of increasing energy. A second model lacks the middle state. The temperature and the other two energies stay the same. How do their fractions and their ratio change? Explain.",
+          "expectedPerformanceDe": "Das Verhältnis oben zu unten bleibt $0{,}15$, weil Energieabstand und Temperatur gleich bleiben. Die Summe der Gewichte sinkt von $1{,}75$ auf $1{,}15$. Unten steigt der Anteil von $4/7$ auf $20/23$, oben von $3/35$ auf $3/23$.",
+          "expectedPerformanceEn": "The upper-to-lower ratio stays at $0.15$ because the gap and temperature stay the same. The sum of weights falls from $1.75$ to $1.15$. The lower fraction rises from $4/7$ to $20/23$ and the upper fraction from $3/35$ to $3/23$.",
+          "understandingFocusDe": "Der mittlere Zustand verändert die Normierung der beiden anderen.",
+          "understandingFocusEn": "The middle state changes the normalization of the other two."
+        },
+        {
+          "id": "missing-fraction",
+          "taskDemandDe": "Ein System hat genau drei Zustände. Auf den tiefsten entfallen $60\\,\\%$ der Beobachtungen und auf den höchsten $12\\,\\%$. Wie häufig ist der höchste im Vergleich zum mittleren? Prüfe dein Ergebnis anhand aller drei Anteile. Erkläre, ob du dasselbe Verhältnis erhältst, wenn du die Anzahlen der Beobachtungen für den höchsten und den mittleren Zustand vergleichst.",
+          "taskDemandEn": "A system has exactly three states. The lowest accounts for $60\\,\\%$ of the observations and the highest for $12\\,\\%$. How often does the highest state occur relative to the middle one? Check your result against all three fractions. Explain whether you get the same ratio when you compare the observation counts for the highest and middle states.",
+          "expectedPerformanceDe": "Der mittlere Anteil ist $1-0{,}60-0{,}12=0{,}28$. Das gesuchte Verhältnis ist $0{,}12/0{,}28=3/7$. Die relativen Gewichte $(15/7,1,3/7)$ ergeben nach Normierung wieder $(0{,}60,0{,}28,0{,}12)$. Bei insgesamt $N$ Beobachtungen ist das Verhältnis der Anzahlen $0{,}12N/(0{,}28N)=3/7$.",
+          "expectedPerformanceEn": "The middle fraction is $1-0.60-0.12=0.28$. The requested ratio is $0.12/0.28=3/7$. Normalizing the relative weights $(15/7,1,3/7)$ gives $(0.60,0.28,0.12)$ again. For a total of $N$ observations, the ratio of the counts is $0.12N/(0.28N)=3/7$.",
+          "understandingFocusDe": "Wenn du zwei Zustände vergleichst, kürzt sich die gemeinsame Gesamtzahl der Beobachtungen.",
+          "understandingFocusEn": "When you compare two states, the common total number of observations cancels."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-equal-energy-states",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person zählt gleich wahrscheinliche Einzelzustände eines Niveaus zu Niveaugewichten zusammen und gewinnt daraus Verhältnis und Anteile ganzer Niveaus.",
+    "atomicity": "Both cases connect the population of a whole level to the number and populations of its individual states.",
+    "profile": {
+      "archetype": "concept",
+      "expectations": [
+        {
+          "id": "level-weight",
+          "essentialUnderstandingDe": "Für ein Niveau werden die Wahrscheinlichkeiten aller zugehörigen Zustände addiert. Bei gleicher Energie sind diese Beiträge gleich groß.",
+          "essentialUnderstandingEn": "A level population is the sum of its individual state probabilities. Contributions at equal energy are equal.",
+          "observablePerformanceDe": "Die lernende Person zählt gleich wahrscheinliche Einzelzustände eines Niveaus zu Niveaugewichten zusammen und gewinnt daraus Verhältnis und Anteile ganzer Niveaus.",
+          "observablePerformanceEn": "The learner adds equally probable individual states within each level to obtain level weights and uses them to find the ratio and fractions of whole levels."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "level-weight"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "multiplicity-or-population",
+          "textDe": "Ein gemessener Niveauanteil wird auf einzelne Zustände zurückgeführt oder aus gleichen Niveauhäufigkeiten die Zahl der Zustände erschlossen.",
+          "textEn": "A measured level fraction is traced back to individual states, or equal level populations are used to infer the number of states."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "upper-level-bound",
+          "taskDemandDe": "Alle Atome einer Wasserstoffprobe befinden sich in einem der beiden Hyperfeinniveaus des Grundzustands. Das untere Niveau hat einen Einzelzustand, das obere drei. Laut einer Messung sind $80\\,\\%$ der Atome im oberen Niveau. Prüfe, ob das im thermischen Gleichgewicht bei positiver Temperatur möglich ist.",
+          "taskDemandEn": "All atoms in a hydrogen sample occupy one of the two hyperfine levels of the ground state. The lower level has one individual state and the upper level has three. A measurement places $80\\,\\%$ of the atoms in the upper level. Test whether this is possible in thermal equilibrium at positive temperature.",
+          "expectedPerformanceDe": "Die drei oberen Zustände haben dieselbe Energie und damit denselben Anteil. Auf jeden entfielen $80\\,\\%/3\\approx26{,}7\\,\\%$, auf den unteren Zustand nur $20\\,\\%$. Bei positiver Temperatur hat ein höherer Einzelzustand ein kleineres Boltzmann-Gewicht als ein tieferer. Der gemeldete Anteil ist deshalb im Gleichgewicht unmöglich.",
+          "expectedPerformanceEn": "The three upper states have the same energy and therefore the same fraction. Each would account for $80\\,\\%/3\\approx26.7\\,\\%$, while the lower state would account for only $20\\,\\%$. At positive temperature a higher individual state has a smaller Boltzmann weight than a lower one. The reported fraction is therefore impossible in equilibrium.",
+          "understandingFocusDe": "Um das Niveau zu beurteilen, vergleichst du die Gewichte seiner Einzelzustände mit dem Gewicht des unteren Zustands.",
+          "understandingFocusEn": "To assess the level, you compare the weights of its individual states with the weight of the lower state."
+        },
+        {
+          "id": "infer-multiplicity",
+          "taskDemandDe": "Ein unteres Niveau umfasst zwei Zustände. Jeder Zustand eines höheren Niveaus kommt ein Viertel so oft vor wie ein einzelner unterer. Beide Niveaus sind gleich häufig. Wie viele Zustände umfasst das höhere? Begründe.",
+          "taskDemandEn": "A lower level has two states. Each state in a higher level is one quarter as frequent as an individual lower state. The levels are equally populated. How many states are in the higher level? Give your reasons.",
+          "expectedPerformanceDe": "In Einheiten des Gewichts eines einzelnen unteren Zustands hat das untere Niveau das Gewicht $2$ und das obere das Gewicht $g_2/4$. Gleichsetzen liefert $g_2=8$.",
+          "expectedPerformanceEn": "In units of one lower state's weight the lower level counts $2$ and the upper $g_2/4$. Equating them gives $g_2=8$.",
+          "understandingFocusDe": "Die Gleichheit der Summen erlaubt einen Rückschluss auf die Zahl der Summanden.",
+          "understandingFocusEn": "Equality of the sums reveals the number of terms."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-reservoir-counting",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person zählt die passenden Verteilungen im Speicher, bestimmt daraus die Zustandswahrscheinlichkeiten und erklärt, warum ein energiereicherer Einzelzustand seltener ist.",
+    "atomicity": "Both counting models assign each subsystem state the number of reservoir arrangements compatible with a fixed total energy.",
+    "profile": {
+      "archetype": "modeling",
+      "expectations": [
+        {
+          "id": "compatible-arrangements",
+          "essentialUnderstandingDe": "Bei fester Gesamtenergie erhält ein Zustand des kleinen Systems für jede passende Verteilung im Speicher ein Gewicht.",
+          "essentialUnderstandingEn": "At fixed total energy a subsystem state receives one unit of weight for each compatible reservoir arrangement.",
+          "observablePerformanceDe": "Die lernende Person zählt die passenden Verteilungen im Speicher, bestimmt daraus die Zustandswahrscheinlichkeiten und erklärt, warum ein energiereicherer Einzelzustand seltener ist.",
+          "observablePerformanceEn": "The learner counts the compatible reservoir arrangements, uses them to find the state probabilities and explains why a higher-energy individual state is rarer."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "compatible-arrangements"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "storage-rule",
+          "textDe": "Die Speicherplätze dürfen entweder höchstens eine oder beliebig viele Portionen tragen.",
+          "textEn": "Reservoir sites may hold at most one quantum or arbitrarily many."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "recover-reservoir-sites",
+          "taskDemandDe": "Ein Atom kann eine einzige Energieportion aufnehmen. Dieselbe Portion kann stattdessen auf einem von mehreren unterscheidbaren Speicherplätzen liegen. Alle Gesamtverteilungen sind gleich wahrscheinlich. Das Atom ist in einem Fünftel der Beobachtungen angeregt. Wie viele Plätze hat der Speicher im Modell?",
+          "taskDemandEn": "An atom can take up a single quantum of energy. Alternatively that same quantum can occupy one of several distinguishable reservoir sites. All joint arrangements are equally likely. The atom is excited in one fifth of observations. How many sites does the model reservoir have?",
+          "expectedPerformanceDe": "Bei angeregtem Atom ist der Speicher leer. Dafür gibt es genau eine Verteilung. Für ein Atom im Grundzustand gibt es eine Verteilung je Speicherplatz. Aus $1/(1+N)=1/5$ folgt $N=4$.",
+          "expectedPerformanceEn": "When the atom is excited the reservoir is empty. This gives exactly one arrangement. For an atom in the ground state there is one arrangement per reservoir site. From $1/(1+N)=1/5$ it follows that $N=4$.",
+          "understandingFocusDe": "Ein beobachteter Anteil kann die Zahl der mit dem anderen Atomzustand verträglichen Verteilungen festlegen.",
+          "understandingFocusEn": "An observed fraction can fix how many arrangements are compatible with the other atomic state."
+        },
+        {
+          "id": "shared-quanta",
+          "taskDemandDe": "Zwei unterscheidbare Schwingungen eines Speichers können beliebig viele gleiche Portionen tragen. Insgesamt gibt es drei Portionen. Ein angekoppeltes System kann genau null, eine oder zwei davon tragen, mit je einem Zustand. Alle Gesamtzustände sind gleich wahrscheinlich. Bestimme die drei Zustandswahrscheinlichkeiten und erkläre anhand der Zählung, warum der energiereichste Zustand am seltensten ist.",
+          "taskDemandEn": "Two distinguishable reservoir oscillations can hold arbitrarily many identical quanta. There are three quanta in all. A coupled system can hold zero, one or two of them with one state each. All joint states are equally likely. Find the three state probabilities and use your count to explain why the highest-energy state is the rarest.",
+          "expectedPerformanceDe": "Hat der Speicher $r$ Portionen, kann die erste Schwingung von null bis $r$ Portionen tragen. Die zweite ist dann festgelegt. Für $r=3,2,1$ sind es $4,3,2$ Möglichkeiten, also $P=(4/9,3/9,2/9)$. Mit jeder zusätzlichen Portion im System bleiben dem Speicher weniger Möglichkeiten. Jeder der drei Systemzustände zählt selbst genau einmal.",
+          "expectedPerformanceEn": "For $r$ reservoir quanta the first oscillation may hold any number from zero to $r$. This fixes the second. For $r=3,2,1$ the counts are $4,3,2$, giving $P=(4/9,3/9,2/9)$. Each extra quantum in the system leaves the reservoir fewer ways. Each of the three system states itself counts just once.",
+          "understandingFocusDe": "Eine geänderte Aufnahmeregel ändert die Zahl der kompatiblen Verteilungen.",
+          "understandingFocusEn": "A changed storage rule changes the count of compatible arrangements."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-large-reservoir",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person zählt denselben Schritt von beiden Seiten und erklärt, wann eine weitere Abgabe den Anteil kaum ändert.",
+    "atomicity": "Double counting one transfer fixes the exact fraction and explains when repeating that count changes it negligibly.",
+    "profile": {
+      "archetype": "proof",
+      "expectations": [
+        {
+          "id": "count-transitions",
+          "essentialUnderstandingDe": "Jeder Pfeil verbindet eine Abgabe mit ihrer möglichen Rückgabe. Der Anteil ist deshalb die Zahl der Geber vorher geteilt durch die Zahl der freien Plätze nachher.",
+          "essentialUnderstandingEn": "Each arrow pairs one release with its possible reversal. The fraction is therefore the number of givers before release divided by the number of free sites afterwards.",
+          "observablePerformanceDe": "Die lernende Person zählt denselben Schritt von beiden Seiten und erklärt, wann eine weitere Abgabe den Anteil kaum ändert.",
+          "observablePerformanceEn": "The learner counts the same step from both ends and explains when a further release hardly changes the fraction."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "count-transitions"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "step-size",
+          "textDe": "Verglichen werden viele und wenige besetzte Plätze bei gleicher Gesamtzahl.",
+          "textEn": "Many and few occupied sites are compared for the same total site count."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "dilute-crystal",
+          "taskDemandDe": "Ein Modellkristall hat $12000$ Plätze für je höchstens eine Anregung. Davon sind $3000$ besetzt. Ein Programm meldet bei der ersten Abgabe $3000$ Geber und für die Rückgabe $9000$ Abnehmer. Prüfe beide Zahlen und begründe, wie stark sich der verbleibende Anteil der Möglichkeiten bei der nächsten Abgabe ändert.",
+          "taskDemandEn": "A model crystal has $12000$ sites for at most one excitation each. Of these, $3000$ are occupied. A program reports $3000$ givers for the first release and $9000$ takers for its reversal. Check both counts and explain how much the remaining fraction of ways changes on the next release.",
+          "expectedPerformanceDe": "Die $3000$ Geber stimmen. Nach der Abgabe gibt es $9001$ Abnehmer, weil der frei gewordene Platz mitzählt. Mit $M_0$ alten und $M_1$ neuen Verteilungen zählst du in beiden Richtungen dieselben Übergänge. Daher gilt $3000M_0=9001M_1$. Der Anteil sinkt von $3000/9001\\approx0{,}33330$ auf $2999/9002\\approx0{,}33315$, also um rund $0{,}00015$. Ein Platz fällt bei beiden großen Anzahlen kaum ins Gewicht.",
+          "expectedPerformanceEn": "The $3000$ givers are correct. After release there are $9001$ takers because the newly vacant site counts. With $M_0$ old and $M_1$ new arrangements, you count the same transitions in either direction. Thus $3000M_0=9001M_1$. The fraction falls from $3000/9001\\approx0.33330$ to $2999/9002\\approx0.33315$, a drop of about $0.00015$. One site makes little relative difference to either large count.",
+          "understandingFocusDe": "Du zählst die Abnehmer nach der Abgabe.",
+          "understandingFocusEn": "You count the takers after the release."
+        },
+        {
+          "id": "misleading-size",
+          "taskDemandDe": "Ein Speicher hat $12000$ Plätze für je höchstens eine Portion. Nur zwei sind besetzt. Reicht die große Zahl von Plätzen für praktisch gleiche Anteile bei zwei aufeinanderfolgenden Abgaben? Berechne die beiden Anteile und begründe den Unterschied.",
+          "taskDemandEn": "A reservoir has $12000$ sites that hold at most one quantum each. Only two are occupied. Does the large site count guarantee nearly equal fractions on two successive releases? Calculate both fractions and explain the difference.",
+          "expectedPerformanceDe": "Nein. Die Übergangszählung liefert zuerst $2/11999$ und dann $1/12000$. Der Anteil sinkt ungefähr auf die Hälfte, weil ein Geber weniger hier die Hälfte der Geber ausmacht.",
+          "expectedPerformanceEn": "No. Transition counting gives $2/11999$ first and $1/12000$ next. The fraction drops to about half because losing one giver halves the giver population.",
+          "understandingFocusDe": "Für einen annähernd konstanten Anteil müssen sich beide beteiligten Anzahlen relativ wenig ändern.",
+          "understandingFocusEn": "Both populations involved must change little in relative terms for the ratio to remain nearly constant."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-exponential-law",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person begründet aus $w(a+b)=w(a)w(b)$ die Exponentialform und bestimmt die Konstante $\\beta$ aus einem bekannten Anteil.",
+    "atomicity": "Taking roots, composing steps and inferring a gap all use one history-independent multiplicative fraction of reservoir arrangements.",
+    "profile": {
+      "archetype": "proof",
+      "expectations": [
+        {
+          "id": "compose-fractions",
+          "essentialUnderstandingDe": "Der Speicher behält bei gleicher Abgabe denselben Anteil seiner Möglichkeiten. Damit bestimmt ein gemessener Anteil durch Potenzen und Wurzeln alle rationalen Vielfachen des Schritts und durch Stetigkeit die ganze Kurve.",
+          "essentialUnderstandingEn": "For a given release the reservoir retains the same fraction of its ways. One measured fraction thus determines all rational multiples of the step through powers and roots, and the whole curve through continuity.",
+          "observablePerformanceDe": "Die lernende Person begründet aus $w(a+b)=w(a)w(b)$ die Exponentialform und bestimmt die Konstante $\\beta$ aus einem bekannten Anteil.",
+          "observablePerformanceEn": "The learner justifies the exponential form from $w(a+b)=w(a)w(b)$ and determines the constant $\\beta$ from a known fraction."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "compose-fractions"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "substep-or-gap",
+          "textDe": "Aus einem bekannten Schritt folgen entweder der Anteil nach einem Teilschritt oder die Energielücke zu einem vorgegebenen Anteil.",
+          "textEn": "A known step gives either the fraction after a partial step or the gap for a given fraction."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "check-half-release",
+          "taskDemandDe": "Ein großer Speicher behält nach Abgabe von $6\\cdot10^{-21}\\,\\mathrm J$ den Anteil $0{,}216$ seiner Möglichkeiten. Um welchen Faktor ändert sich ihre Zahl, wenn er stattdessen $2\\cdot10^{-21}\\,\\mathrm J$ aufnimmt? Begründe die Regel für aufeinanderfolgende Schritte. Leite daraus das stetige Gesetz für eine Energieabgabe und seine Konstante $\\beta$ her.",
+          "taskDemandEn": "After releasing $6\\cdot10^{-21}\\,\\mathrm J$, a large reservoir retains a fraction $0.216$ of its ways. By what factor does their number change if it takes up $2\\cdot10^{-21}\\,\\mathrm J$ instead? Justify the rule for successive steps. Use it to derive the continuous law for an energy release and its constant $\\beta$.",
+          "expectedPerformanceDe": "Nach einer Abgabe von $a$ ist der große Speicher praktisch unverändert. Eine anschließende Abgabe von $b$, ob gleich groß oder nicht, lässt deshalb von den noch vorhandenen Möglichkeiten denselben Anteil $w(b)$ übrig wie ohne die erste Abgabe. Für aufeinanderfolgende Abgaben gilt damit $w(a+b)=w(a)w(b)$. Für $\\varepsilon=2\\cdot10^{-21}\\,\\mathrm J$ folgt $w(\\varepsilon)^3=0{,}216$, also $w(\\varepsilon)=0{,}6$. Eine Aufnahme macht eine Abgabe rückgängig und vergrößert die Zahl um den Faktor $1/0{,}6\\approx1{,}67$. Für gleich große Teilschritte erhältst du Wurzeln, für Wiederholungen Potenzen. Damit gilt für rationale Vielfache von $\\varepsilon$ und wegen der Stetigkeit für jede Abgabe $w(E)=0{,}6^{E/\\varepsilon}=e^{-\\beta E}$. Daraus folgt $\\beta=-\\ln(0{,}6)/\\varepsilon\\approx2{,}55\\cdot10^{20}\\,\\mathrm{J^{-1}}$.",
+          "expectedPerformanceEn": "After a release of $a$, the large reservoir is practically unchanged. A subsequent release of $b$, whether of the same size or not, therefore retains the same fraction $w(b)$ of the remaining ways as it would without the first release. Successive releases thus obey $w(a+b)=w(a)w(b)$. For $\\varepsilon=2\\cdot10^{-21}\\,\\mathrm J$ this gives $w(\\varepsilon)^3=0.216$, so $w(\\varepsilon)=0.6$. Taking up energy undoes the release and increases the count by a factor of $1/0.6\\approx1.67$. Equal subdivisions give roots, and repeated steps give powers. This fixes the law for all rational multiples of $\\varepsilon$, and continuity gives $w(E)=0.6^{E/\\varepsilon}=e^{-\\beta E}$ for every release. This yields $\\beta=-\\ln(0.6)/\\varepsilon\\approx2.55\\cdot10^{20}\\,\\mathrm{J^{-1}}$.",
+          "understandingFocusDe": "Beim Unterteilen ziehst du eine Wurzel des Faktors. Beim Umkehren eines Schritts nimmst du den Kehrwert.",
+          "understandingFocusEn": "When you subdivide a step, you take a root of its factor. When you reverse a step, you take the reciprocal."
+        },
+        {
+          "id": "two-probes",
+          "taskDemandDe": "An einem großen Speicher hat ein Atom mit dem Abstand $\\varepsilon$ das Verhältnis $1/4$ zwischen oberem und unterem Einzelzustand. Ein anderes Atom am selben Speicher zeigt das Verhältnis $1/8$. Welche Lücke muss es haben? Begründe, warum du den ersten Messwert für das zweite Atom verwenden darfst.",
+          "taskDemandEn": "An atom with gap $\\varepsilon$ at a large reservoir has an upper-to-lower individual-state ratio of $1/4$. A different atom at the same reservoir shows the ratio $1/8$. What gap must it have? Explain why the first reading applies to the second atom.",
+          "expectedPerformanceDe": "Der verbleibende Anteil hängt bei gegebener Energieabgabe nur vom Speicher ab. Das angekoppelte Atom spielt dafür keine Rolle. Zwei halbe Schritte ergeben einen ganzen, also ist $w(\\varepsilon/2)=1/2$. Für die Lücke $3\\varepsilon/2$ ergibt sich $(1/4)(1/2)=1/8$.",
+          "expectedPerformanceEn": "For a given energy release the remaining fraction depends only on the reservoir. The coupled atom makes no difference to it. Two half steps make a whole one, so $w(\\varepsilon/2)=1/2$. The gap $3\\varepsilon/2$ gives $(1/4)(1/2)=1/8$.",
+          "understandingFocusDe": "Ein zweites Atom am selben Speicher misst dieselbe Abnahme bei einer anderen Energie.",
+          "understandingFocusEn": "A second atom at the same reservoir samples the same decay at a different energy."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-gas-column",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person leitet das Dichteverhältnis aus der Lageenergie ab und bestimmt aus dem Höhenverlauf die Konstante $\\beta$.",
+    "atomicity": "Pairing equal velocities at different heights gives one density law whose half-height fixes its slope.",
+    "profile": {
+      "archetype": "modeling",
+      "expectations": [
+        {
+          "id": "density-ratio",
+          "essentialUnderstandingDe": "In einer isothermen Säule haben gleich schnelle Teilchen in gleich großen Volumina einen Energieunterschied von $mg\\Delta z$. Daher gilt derselbe Höhenfaktor für alle Geschwindigkeiten.",
+          "essentialUnderstandingEn": "In an isothermal column, equal-speed particles in equal volumes have an energy difference of $mg\\Delta z$. The same height factor therefore applies to all velocities.",
+          "observablePerformanceDe": "Die lernende Person leitet das Dichteverhältnis aus der Lageenergie ab und bestimmt aus dem Höhenverlauf die Konstante $\\beta$.",
+          "observablePerformanceEn": "The learner derives the density ratio from gravitational energy and infers $\\beta$ from the height dependence."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "density-ratio"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "height-or-volume",
+          "textDe": "Neben der Höhe ändert sich im zweiten Vergleich auch das betrachtete Volumen.",
+          "textEn": "The second comparison varies the sampled volume as well as the height."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "neon-altimeter",
+          "taskDemandDe": "In einer ruhenden Neonsäule mit überall gleicher Temperatur beträgt die Halbwertshöhe $8{,}0\\,\\mathrm{km}$. Zwei Sonden melden Teilchendichten im Verhältnis $3:2$. Wie weit liegt die Sonde mit der kleineren Dichte über der anderen? Begründe anhand von Zuständen gleicher Geschwindigkeit, warum die Ausgangshöhe keine Rolle spielt, und bestimme $\\beta$ für $m=3{,}35\\cdot10^{-26}\\,\\mathrm{kg}$ und $g=9{,}81\\,\\mathrm{m/s^2}$.",
+          "taskDemandEn": "In a neon column at rest at uniform temperature the half-height is $8.0\\,\\mathrm{km}$. Two probes report number densities in the ratio $3:2$. How far above the other probe is the one with the lower density? Use states of equal velocity to explain why the starting height makes no difference, and find $\\beta$ for $m=3.35\\cdot10^{-26}\\,\\mathrm{kg}$ and $g=9.81\\,\\mathrm{m/s^2}$.",
+          "expectedPerformanceDe": "Zustände gleicher Geschwindigkeit unterscheiden sich bei einem Anstieg um $\\Delta z$ in ihrer Energie um $mg\\,\\Delta z$. Ihr gemeinsamer Faktor $e^{-\\beta mg\\,\\Delta z}$ gilt auch für die Summe über alle Geschwindigkeiten. Er hängt nur vom Höhenunterschied ab. Aus der Halbierung folgt $\\beta=\\ln(2)/(mg h_{1/2})\\approx2{,}64\\cdot10^{20}\\,\\mathrm{J}^{-1}$. Das Verhältnis oben zu unten ist $2/3=2^{-\\Delta z/h_{1/2}}$. Der Höhenunterschied beträgt $h_{1/2}\\ln(3/2)/\\ln(2)\\approx4{,}68\\,\\mathrm{km}$.",
+          "expectedPerformanceEn": "For states with the same velocity, a rise of $\\Delta z$ gives an energy difference of $mg\\,\\Delta z$. Their common factor $e^{-\\beta mg\\,\\Delta z}$ also applies to the sum over all velocities. It depends only on the height difference. The halving gives $\\beta=\\ln(2)/(mg h_{1/2})\\approx2.64\\cdot10^{20}\\,\\mathrm{J}^{-1}$. The upper-to-lower density ratio is $2/3=2^{-\\Delta z/h_{1/2}}$. The height difference is $h_{1/2}\\ln(3/2)/\\ln(2)\\approx4.68\\,\\mathrm{km}$.",
+          "understandingFocusDe": "Die zusätzliche Lageenergie wächst mit der Höhe. Dadurch wird der Exponent $-\\beta mgz$ für alle Geschwindigkeiten im gleichen Maß negativer.",
+          "understandingFocusEn": "The extra potential energy grows with height. This makes the exponent $-\\beta mgz$ more negative by the same amount at every velocity."
+        },
+        {
+          "id": "larger-cell",
+          "taskDemandDe": "In einer idealen Kryptonsäule mit gleichmäßiger Temperatur zählst du oben ebenso viele Atome wie unten. Die obere Messzelle hat das doppelte Volumen der unteren. Sie liegt $1{,}8\\,\\mathrm{km}$ höher. Die Atommasse ist $m=1{,}39\\cdot10^{-25}\\,\\mathrm{kg}$ und die Fallbeschleunigung ist $g=9{,}81\\,\\mathrm{m/s^2}$. Bestimme die Halbwertshöhe und $\\beta$. Erkläre anhand von Zuständen gleicher Geschwindigkeit, wie sich die Dichte bei einem weiteren Anstieg um dieselbe Höhe ändert.",
+          "taskDemandEn": "In an ideal krypton column at uniform temperature you count as many atoms at the top as at the bottom. The upper sampling cell has twice the volume of the lower one. It is $1.8\\,\\mathrm{km}$ higher. The atomic mass is $m=1.39\\cdot10^{-25}\\,\\mathrm{kg}$ and the gravitational acceleration is $g=9.81\\,\\mathrm{m/s^2}$. Find the half-height and $\\beta$. Use states with the same velocity to explain how the density changes on a further rise through the same height.",
+          "expectedPerformanceDe": "Aus $n=N/V$ folgt bei gleicher Atomzahl oben die halbe Dichte. Damit ist $h_{1/2}=1{,}8\\,\\mathrm{km}$ und $\\beta=\\ln(2)/(mg h_{1/2})\\approx2{,}82\\cdot10^{20}\\,\\mathrm{J}^{-1}$. Beim nächsten Anstieg um dieselbe Höhe nimmt die Energie für jede Geschwindigkeit um $mgh_{1/2}$ zu. Der Faktor $e^{-\\beta mgh_{1/2}}=1/2$ gilt daher für jede Geschwindigkeit und auch für die Summe. Die Dichte sinkt auf ein Viertel ihres Werts unten.",
+          "expectedPerformanceEn": "From $n=N/V$ and the equal atom counts, the upper density is half the lower one. This gives $h_{1/2}=1.8\\,\\mathrm{km}$ and $\\beta=\\ln(2)/(mg h_{1/2})\\approx2.82\\cdot10^{20}\\,\\mathrm{J}^{-1}$. On the next rise through the same height, the energy increases by $mgh_{1/2}$ for every velocity. The factor $e^{-\\beta mgh_{1/2}}=1/2$ therefore applies to every velocity and also to their sum. The density falls to one quarter of its value at the bottom.",
+          "understandingFocusDe": "Die Halbwertshöhe liest du aus Dichten ab. Gleiche Höhenunterschiede geben für alle Geschwindigkeiten denselben Boltzmann-Faktor.",
+          "understandingFocusEn": "You read the half-height from densities. Equal height differences give the same Boltzmann factor for all velocities."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-beta-is-temperature",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person setzt die beiden Ausdrücke für die Drucksteigung gleich und erklärt, warum sich Masse und Fallbeschleunigung herauskürzen.",
+    "atomicity": "Both coordinate choices identify the same reservoir parameter by equating the mechanical and thermal expressions for one pressure gradient.",
+    "profile": {
+      "archetype": "proof",
+      "expectations": [
+        {
+          "id": "match-gradients",
+          "essentialUnderstandingDe": "Gewicht und Druckkräfte legen dieselbe Druckänderung fest wie Dichteverlauf und ideale Gasgleichung.",
+          "essentialUnderstandingEn": "Weight and pressure forces fix the same pressure change as the density profile and ideal gas law.",
+          "observablePerformanceDe": "Die lernende Person setzt die beiden Ausdrücke für die Drucksteigung gleich und erklärt, warum sich Masse und Fallbeschleunigung herauskürzen.",
+          "observablePerformanceEn": "The learner equates the two pressure gradients and explains why mass and gravitational acceleration cancel."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "match-gradients"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "coordinate-direction",
+          "textDe": "Die Koordinate läuft schräg aufwärts oder senkrecht abwärts.",
+          "textEn": "The coordinate runs obliquely upwards or vertically downwards."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "inclined-column",
+          "taskDemandDe": "Ein gerades Rohr mit ruhendem idealem Gas bei $215\\,\\mathrm K$ steigt je Meter Rohrlänge um einen halben Meter an. Leite mit der Koordinate $s$ entlang des Rohres aus Dichteverlauf und Kräftegleichgewicht $\\beta$ her. Ändert die Neigung das Ergebnis?",
+          "taskDemandEn": "A straight tube containing an ideal gas at rest at $215\\,\\mathrm K$ rises half a meter per meter of tube length. Use the coordinate $s$ along the tube and derive $\\beta$ from the density profile and force balance. Does the inclination change the result?",
+          "expectedPerformanceDe": "Je Rohrlänge wächst die Lageenergie mit $mg/2$. Aus $n(s)=n_0e^{-\\beta mgs/2}$ und $p=nk_BT$ folgt $dp/ds=-nmg\\beta k_BT/2$. Die Gewichtskraft entlang des Rohres ist je Volumen $nmg/2$, also mechanisch $dp/ds=-nmg/2$. Der gemeinsame Faktor kürzt sich und $\\beta=1/(k_BT)\\approx3{,}37\\cdot10^{20}\\,\\mathrm{J}^{-1}$ gilt auch im schrägen Rohr. Die Wandkräfte stehen senkrecht zur Rohrachse und tragen entlang der Achse nichts bei.",
+          "expectedPerformanceEn": "Per unit of tube length the potential energy increases at a rate $mg/2$. From $n(s)=n_0e^{-\\beta mgs/2}$ and $p=nk_BT$ one obtains $dp/ds=-nmg\\beta k_BT/2$. The weight component along the tube per volume is $nmg/2$, so mechanically $dp/ds=-nmg/2$. The common factor cancels and $\\beta=1/(k_BT)\\approx3.37\\cdot10^{20}\\,\\mathrm{J}^{-1}$ holds in the inclined tube too. The wall forces are perpendicular to the tube axis and make no contribution along it.",
+          "understandingFocusDe": "Die Neigung tritt in beiden Drucksteigungen an derselben Stelle auf.",
+          "understandingFocusEn": "The inclination appears in both pressure gradients in the same way."
+        },
+        {
+          "id": "downward-axis",
+          "taskDemandDe": "Eine sehr verdünnte Säule geladener Teilchen ruht bei gleichmäßiger Temperatur. Auf jedes Teilchen wirken die Gewichtskraft $mg$ nach unten und eine elektrische Kraft $3mg$ nach oben. Kräfte zwischen den Teilchen kannst du vernachlässigen. Die Dichte nimmt nach oben zu. Jemand erwartet deshalb ein negatives $\\beta$. Prüfe den Schluss, indem du die Drucksteigung aus dem Boltzmann-Faktor und aus dem Kräftegleichgewicht herleitest.",
+          "taskDemandEn": "A very dilute column of charged particles is at rest at uniform temperature. Each particle feels a weight $mg$ downward and an electric force $3mg$ upward. You can neglect forces between the particles. The density increases with height. Someone therefore expects a negative $\\beta$. Test that inference by deriving the pressure gradient from the Boltzmann factor and from force balance.",
+          "expectedPerformanceDe": "Die Nettokraft ist $2mg$ nach oben. Mit der Höhe $z$ sinkt daher die potenzielle Energie gemäß $U(z)-U(0)=-2mgz$. Aus $n(z)=n_0e^{2\\beta mgz}$ und $p=nk_BT$ folgt $dp/dz=2\\beta mg\\,nk_BT$. Die Druckkraft auf eine dünne Schicht gleicht die nach oben gerichtete Kraft aus. Das verlangt $dp/dz=2mgn$. Der Vergleich ergibt $\\beta=1/(k_BT)>0$. Die Dichte steigt, weil die potenzielle Energie nach oben sinkt.",
+          "expectedPerformanceEn": "The net force is $2mg$ upward. The potential energy therefore falls with height $z$ according to $U(z)-U(0)=-2mgz$. From $n(z)=n_0e^{2\\beta mgz}$ and $p=nk_BT$ you get $dp/dz=2\\beta mg\\,nk_BT$. The pressure force on a thin layer balances the upward force. This requires $dp/dz=2mgn$. Comparing the gradients gives $\\beta=1/(k_BT)>0$. The density increases because the potential energy falls with height.",
+          "understandingFocusDe": "Die Richtung der Nettokraft bestimmt das Vorzeichen beider Drucksteigungen.",
+          "understandingFocusEn": "The direction of the net force determines the sign of both pressure gradients."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-entropy-route",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person leitet das Häufigkeitsverhältnis aus der Entropieänderung her und erklärt den Unterschied zwischen einem kalten und einem heißen Speicher.",
+    "atomicity": "The temperature comparison and the inferred energy release both use the same conversion from a reservoir entropy change to a population ratio.",
+    "profile": {
+      "archetype": "proof",
+      "expectations": [
+        {
+          "id": "entropy-to-counts",
+          "essentialUnderstandingDe": "Bei einer Wärmeabgabe entspricht $\\Delta S=-\\Delta E/T$ derselben Änderung wie $k_B\\ln(\\Omega_2/\\Omega_1)$. Die verbleibenden Möglichkeiten bestimmen das Verhältnis der beiden Einzelzustände.",
+          "essentialUnderstandingEn": "For heat release $\\Delta S=-\\Delta E/T$ describes the same change as $k_B\\ln(\\Omega_2/\\Omega_1)$. The remaining ways determine the ratio of the two individual states.",
+          "observablePerformanceDe": "Die lernende Person leitet das Häufigkeitsverhältnis aus der Entropieänderung her und erklärt den Unterschied zwischen einem kalten und einem heißen Speicher.",
+          "observablePerformanceEn": "The learner derives the population ratio from the entropy change and explains the difference between a cold and a hot reservoir."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "entropy-to-counts"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "energy-or-fraction",
+          "textDe": "Verglichen werden eine feste Wärmemenge und ein fester verbleibender Anteil der Möglichkeiten.",
+          "textEn": "The comparison holds either the amount of heat or the remaining fraction of ways fixed."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "heat-return-to-block",
+          "taskDemandDe": "Ein kleines System im Gleichgewicht mit einem großen Kupferblock bei $360\\,\\mathrm K$ fällt vom oberen Zustand $2$ in den unteren Zustand $1$. Dabei nimmt der Block $9{,}0\\cdot10^{-21}\\,\\mathrm J$ als Wärme auf. Leite aus seinem Entropiegewinn den Faktor ab, um den die Zahl seiner Möglichkeiten wächst, und bestimme $P_2/P_1$. Wie ändert sich dieses Verhältnis bei einem kälteren Block?",
+          "taskDemandEn": "A small system in equilibrium with a large copper block at $360\\,\\mathrm K$ drops from the upper state $2$ to the lower state $1$. The block takes up $9.0\\cdot10^{-21}\\,\\mathrm J$ as heat. Use its entropy gain to derive the factor by which its number of ways grows and find $P_2/P_1$. How does this ratio change for a colder block?",
+          "expectedPerformanceDe": "Der Block gewinnt $\\Delta S=\\Delta E/T=2{,}5\\cdot10^{-23}\\,\\mathrm{J/K}$. Mit $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$ wächst die Zahl seiner Möglichkeiten um den Faktor $\\Omega_1/\\Omega_2=e^{\\Delta S/k_B}\\approx6{,}12$. Die Wahrscheinlichkeit jedes Systemzustands ist proportional zur Zahl der passenden Möglichkeiten des Blocks. Daher gilt $P_2/P_1=\\Omega_2/\\Omega_1=e^{-\\Delta E/(k_BT)}\\approx0{,}163$. Bei kleinerem $T$ bringt dieselbe Wärme dem Block mehr Entropie. Der obere Zustand wird im Vergleich zum unteren seltener.",
+          "expectedPerformanceEn": "The block gains $\\Delta S=\\Delta E/T=2.5\\cdot10^{-23}\\,\\mathrm{J/K}$. With $k_B=1.38\\cdot10^{-23}\\,\\mathrm{J/K}$ the number of its ways grows by a factor of $\\Omega_1/\\Omega_2=e^{\\Delta S/k_B}\\approx6.12$. The probability of each system state is proportional to the number of compatible ways for the block. Thus $P_2/P_1=\\Omega_2/\\Omega_1=e^{-\\Delta E/(k_BT)}\\approx0.163$. At a lower $T$ the same heat gives the block more entropy. The upper state becomes less frequent relative to the lower one.",
+          "understandingFocusDe": "Der Speicher gewinnt beim Abstieg des Systems Möglichkeiten. Für das Verhältnis oben zu unten zählt der Kehrwert.",
+          "understandingFocusEn": "The reservoir gains ways when the system drops. The upper-to-lower ratio uses the reciprocal."
+        },
+        {
+          "id": "equal-loss",
+          "taskDemandDe": "Zwei große Speicher aus Kupfer haben $240\\,\\mathrm K$ und $400\\,\\mathrm K$. Beide sollen durch eine Wärmeabgabe denselben Anteil $0{,}30$ ihrer Möglichkeiten behalten. Welcher muss mehr Energie abgeben und warum? Berechne beide abgegebenen Energien.",
+          "taskDemandEn": "Two large copper reservoirs are at $240\\,\\mathrm K$ and $400\\,\\mathrm K$. Both are to retain the same fraction $0.30$ of their ways after releasing heat. Which must release more energy and why? Calculate both released energies.",
+          "expectedPerformanceDe": "In beiden Speichern gilt $\\Delta S=k_B\\ln(0{,}30)$. Mit $\\Delta E=-T\\Delta S$ ergeben sich $3{,}99\\cdot10^{-21}\\,\\mathrm J$ und $6{,}65\\cdot10^{-21}\\,\\mathrm J$. Der heißere Speicher muss mehr abgeben, weil jede abgegebene Energieeinheit seine Entropie weniger senkt.",
+          "expectedPerformanceEn": "Both require $\\Delta S=k_B\\ln(0.30)$. Using $\\Delta E=-T\\Delta S$ gives $3.99\\cdot10^{-21}\\,\\mathrm J$ and $6.65\\cdot10^{-21}\\,\\mathrm J$. The hotter reservoir must release more because each unit of released energy reduces its entropy less.",
+          "understandingFocusDe": "Gleicher verbleibender Anteil bedeutet gleiche Entropieänderung.",
+          "understandingFocusEn": "The same surviving fraction implies the same entropy change."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-velocity-spread",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person begründet die Form der Komponentenverteilung und erschließt die Temperatur aus ihrer Breite und der Teilchenmasse.",
+    "atomicity": "The Gaussian exponent relates the measured component variance to temperature and mass in either direction.",
+    "profile": {
+      "archetype": "data",
+      "expectations": [
+        {
+          "id": "component-width",
+          "essentialUnderstandingDe": "Das quadratische Energiegesetz erzeugt eine symmetrische Glockenkurve für jede Geschwindigkeitskomponente mit der Varianz $k_BT/m$.",
+          "essentialUnderstandingEn": "The quadratic energy gives each velocity component a symmetric Gaussian distribution of variance $k_BT/m$.",
+          "observablePerformanceDe": "Die lernende Person begründet die Form der Komponentenverteilung und erschließt die Temperatur aus ihrer Breite und der Teilchenmasse.",
+          "observablePerformanceEn": "The learner explains the component distribution's shape and infers temperature from its width and the particle mass."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "component-width"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "measured-or-compared",
+          "textDe": "Gemessen wird eine einzelne Breite oder die Übereinstimmung der Breiten zweier Gase.",
+          "textEn": "The evidence is one measured width or the coincidence of widths in two gases."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "height-reveals-width",
+          "taskDemandDe": "In ruhendem Xenon mit $m=2{,}18\\cdot10^{-25}\\,\\mathrm{kg}$ ist die Häufigkeitsdichte bei $v_x=145\\,\\mathrm{m/s}$ das $e^{-1/2}$-Fache ihres Wertes bei null. Begründe die Glockenform mit dem Boltzmann-Faktor und bestimme Breite und Temperatur. Wie groß ist die Häufigkeitsdichte bei $v_x=-145\\,\\mathrm{m/s}$ im Vergleich zum Wert bei null?",
+          "taskDemandEn": "In xenon at rest with $m=2.18\\cdot10^{-25}\\,\\mathrm{kg}$ the probability density at $v_x=145\\,\\mathrm{m/s}$ is $e^{-1/2}$ times its value at zero. Use the Boltzmann factor to explain the bell shape and determine the width and temperature. What is the probability density at $v_x=-145\\,\\mathrm{m/s}$ relative to its value at zero?",
+          "expectedPerformanceDe": "Gleich schmale Intervalle von $v_x$ enthalten klassisch gleich viele Zustände, wenn du die anderen Komponenten festhältst. Die Summe über diese Komponenten liefert für jedes $v_x$ denselben Faktor. Die relative Höhe folgt daher aus der Energie $\\tfrac12mv_x^2$ und beträgt $e^{-mv_x^2/(2k_BT)}=e^{-v_x^2/(2\\sigma_x^2)}$. Der gemessene Exponent ergibt $\\sigma_x=145\\,\\mathrm{m/s}$ und $T=m\\sigma_x^2/k_B\\approx332\\,\\mathrm K$. Bei entgegengesetztem Vorzeichen bleibt das Quadrat gleich. Die relative Höhe ist wieder $e^{-1/2}$.",
+          "expectedPerformanceEn": "Classically, equally narrow intervals of $v_x$ contain equal numbers of states when you hold the other components fixed. Summing over those components gives the same factor for every $v_x$. The relative height therefore follows from the energy $\\tfrac12mv_x^2$ and equals $e^{-mv_x^2/(2k_BT)}=e^{-v_x^2/(2\\sigma_x^2)}$. The measured exponent gives $\\sigma_x=145\\,\\mathrm{m/s}$ and $T=m\\sigma_x^2/k_B\\approx332\\,\\mathrm K$. Reversing the sign leaves the square unchanged. The relative height is again $e^{-1/2}$.",
+          "understandingFocusDe": "Eine relative Höhe der Glockenkurve kann ihre Breite festlegen.",
+          "understandingFocusEn": "A relative height on the bell curve can determine its width."
+        },
+        {
+          "id": "equal-widths",
+          "taskDemandDe": "Die normierten Komponentenverteilungen von Neon mit $m=3{,}35\\cdot10^{-26}\\,\\mathrm{kg}$ und Krypton mit $m=1{,}39\\cdot10^{-25}\\,\\mathrm{kg}$ fallen zusammen. Neon hat $125\\,\\mathrm K$. Kann das Krypton ebenso kalt sein? Begründe und berechne die Temperatur des Kryptons.",
+          "taskDemandEn": "The normalized component distributions of neon with $m=3.35\\cdot10^{-26}\\,\\mathrm{kg}$ and krypton with $m=1.39\\cdot10^{-25}\\,\\mathrm{kg}$ coincide. Neon is at $125\\,\\mathrm K$. Could krypton be at the same temperature? Justify your answer and calculate the temperature of the krypton.",
+          "expectedPerformanceDe": "Gleiche Glockenkurven haben denselben Koeffizienten von $v_x^2$ im Boltzmann-Exponenten, also $m_{\\rm Kr}/T_{\\rm Kr}=m_{\\rm Ne}/T_{\\rm Ne}$. Es folgt $T_{\\rm Kr}\\approx519\\,\\mathrm K$. Das schwerere Gas muss heißer sein.",
+          "expectedPerformanceEn": "Coincident Gaussians have the same coefficient of $v_x^2$ in the Boltzmann exponent, so $m_{\\rm Kr}/T_{\\rm Kr}=m_{\\rm Ne}/T_{\\rm Ne}$. Therefore $T_{\\rm Kr}\\approx519\\,\\mathrm K$. The heavier gas must be hotter.",
+          "understandingFocusDe": "Bei festgehaltener Breite steigt die erforderliche Temperatur mit der Masse.",
+          "understandingFocusEn": "At fixed width the required temperature grows with mass."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-equipartition",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person ordnet den unabhängigen quadratischen Termen ihre mittlere Energie zu und erklärt, wie der Vorfaktor durch die Größe der Schwankung ausgeglichen wird.",
+    "atomicity": "Counting independent quadratic terms and predicting a variance use the same mean energy per term.",
+    "profile": {
+      "archetype": "concept",
+      "expectations": [
+        {
+          "id": "quadratic-terms",
+          "essentialUnderstandingDe": "Im klassischen Gleichgewicht trägt jede unabhängige, kontinuierliche quadratische Energiekomponente im Mittel $\\tfrac12k_BT$.",
+          "essentialUnderstandingEn": "In classical equilibrium each independent continuous quadratic energy term contributes $\\tfrac12k_BT$ on average.",
+          "observablePerformanceDe": "Die lernende Person ordnet den unabhängigen quadratischen Termen ihre mittlere Energie zu und erklärt, wie der Vorfaktor durch die Größe der Schwankung ausgeglichen wird.",
+          "observablePerformanceEn": "The learner assigns the mean energy to independent quadratic terms and explains how the fluctuations compensate for the coefficient."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "quadratic-terms"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "energy-or-fluctuation",
+          "textDe": "Einmal werden Beiträge addiert, einmal wird aus einem Beitrag auf die Schwankung geschlossen.",
+          "textEn": "Contributions are added in one case and a fluctuation is inferred from one term in the other."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "classical-rotor",
+          "taskDemandDe": "Ein Stickstoffmolekül bei $340\\,\\mathrm K$ werde als starrer Stab modelliert. Zwei unabhängige Drehbewegungen haben jeweils die Energie $\\tfrac12 I\\omega_i^2$ und sind klassisch angeregt. Gleich breite Intervalle von $\\omega_i$ enthalten gleich viele Zustände. Leite mit dem Boltzmann-Faktor die mittlere Energie je Drehbewegung und die gesamte mittlere Rotationsenergie her. Welche Rolle spielt das Trägheitsmoment $I$ im Ergebnis?",
+          "taskDemandEn": "Model a nitrogen molecule at $340\\,\\mathrm K$ as a rigid rod. Two independent rotations each have energy $\\tfrac12 I\\omega_i^2$ and are classically excited. Equal intervals of $\\omega_i$ contain equal numbers of states. Use the Boltzmann factor to derive the mean energy per rotation and the total mean rotational energy. What role does the moment of inertia $I$ play in the result?",
+          "expectedPerformanceDe": "Der Faktor $e^{-I\\omega_i^2/(2k_BT)}$ ergibt eine Glockenkurve um null mit $\\overline{\\omega_i^2}=k_BT/I$. Damit ist $\\tfrac12 I\\overline{\\omega_i^2}=\\tfrac12k_BT$ für jede Drehbewegung. Das Trägheitsmoment kürzt sich heraus. Zusammen tragen beide $k_BT\\approx4{,}69\\cdot10^{-21}\\,\\mathrm J$.",
+          "expectedPerformanceEn": "The factor $e^{-I\\omega_i^2/(2k_BT)}$ gives a bell curve centered on zero with $\\overline{\\omega_i^2}=k_BT/I$. Thus $\\tfrac12 I\\overline{\\omega_i^2}=\\tfrac12k_BT$ for each rotation. The moment of inertia cancels. Together they contribute $k_BT\\approx4.69\\cdot10^{-21}\\,\\mathrm J$.",
+          "understandingFocusDe": "Gezählt werden die unabhängigen quadratischen Beiträge zur gefragten Energie.",
+          "understandingFocusEn": "The count includes the independent quadratic contributions to the specified energy."
+        },
+        {
+          "id": "springs-on-one-body",
+          "taskDemandDe": "Ein Körper an einer Feder mit Federkonstante $D$ ist im klassischen Wärmegleichgewicht mit seiner Umgebung. Du befestigst eine zweite, neunmal so steife Feder parallel zur ersten. Die Temperatur bleibt gleich. Im neuen Gleichgewicht haben beide Federn dieselbe Auslenkung $x$. Vergleiche die mittlere Spannenergie beider Federn zusammen und die typische Auslenkung mit den Werten für die erste Feder allein. Begründe mit dem Boltzmann-Faktor.",
+          "taskDemandEn": "A body on a spring of stiffness $D$ is in classical thermal equilibrium with its surroundings. You attach a second spring, nine times as stiff, in parallel with the first. The temperature stays the same. In the new equilibrium both springs have the same displacement $x$. Compare their combined mean elastic energy and the typical displacement with the values for the first spring alone. Explain using the Boltzmann factor.",
+          "expectedPerformanceDe": "Die Spannenergien addieren sich zu $\\tfrac12(10D)x^2$. Für die gemeinsame Auslenkung gibt es nur einen quadratischen Term. Der Boltzmann-Faktor $e^{-10Dx^2/(2k_BT)}$ ergibt die Varianz $k_BT/(10D)$. Bei gleicher Temperatur sinkt die Standardabweichung auf das $1/\\sqrt{10}$-Fache. Die mittlere Spannenergie beider Federn zusammen bleibt $\\tfrac12k_BT$.",
+          "expectedPerformanceEn": "The elastic energies add up to $\\tfrac12(10D)x^2$. The shared displacement gives just one quadratic term. The Boltzmann factor $e^{-10Dx^2/(2k_BT)}$ gives the variance $k_BT/(10D)$. At the same temperature the standard deviation falls to $1/\\sqrt{10}$ of its original value. The combined mean elastic energy of the two springs stays at $\\tfrac12k_BT$.",
+          "understandingFocusDe": "Beide Federn teilen sich eine Auslenkung. Bei gleicher Temperatur gleicht die kleinere Varianz die größere Steifigkeit genau aus.",
+          "understandingFocusEn": "The two springs share one displacement. At the same temperature the smaller variance exactly offsets the greater stiffness."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-speed-distribution",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person setzt das Verhältnis zweier Bandhäufigkeiten aus Schalenvolumen und thermischem Gewicht zusammen.",
+    "atomicity": "Both comparisons build a speed-bin probability by weighting a shell of velocity vectors with its Boltzmann factor.",
+    "profile": {
+      "archetype": "representation",
+      "expectations": [
+        {
+          "id": "weighted-shells",
+          "essentialUnderstandingDe": "Für ein schmales Tempoband zählt das Volumen seiner Kugelschale im Geschwindigkeitsraum, gewichtet mit dem Boltzmann-Faktor der Bewegungsenergie.",
+          "essentialUnderstandingEn": "A narrow speed bin counts the volume of its shell in velocity space weighted by the kinetic-energy Boltzmann factor.",
+          "observablePerformanceDe": "Die lernende Person setzt das Verhältnis zweier Bandhäufigkeiten aus Schalenvolumen und thermischem Gewicht zusammen.",
+          "observablePerformanceEn": "The learner builds a speed-bin population ratio from shell volumes and thermal weights."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "weighted-shells"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "equal-or-unequal-width",
+          "textDe": "Verändert werden der erfasste Anteil der Richtungen oder die Breite eines Tempobands.",
+          "textEn": "Either the fraction of directions accepted or the width of a speed band changes."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "gas-snapshot-directions",
+          "taskDemandDe": "Du wertest dieselbe Momentaufnahme eines Gases im thermischen Gleichgewicht zweimal aus. Beide Auswertungen erfassen dasselbe Volumen im Ruhesystem des Gases. Im schmalen Tempoband um $v$ zählst du alle Richtungen. Im gleich breiten Band um $2v$ zählst du nur ein Viertel des gesamten Raumwinkels. Das Gewicht je Zustand ist dort ein Drittel so groß. Vergleiche die erwarteten Teilchenzahlen für diese Auswahl und für beide vollständigen Bänder. Begründe.",
+          "taskDemandEn": "You analyze the same snapshot of a gas in thermal equilibrium twice. Both analyses cover the same volume in the rest frame of the gas. In the narrow speed band around $v$ you count all directions. In the equally wide band around $2v$ you count only one quarter of the total solid angle. The weight per state there is one third as large. Compare the expected particle counts for this selection and for the two complete bands. Explain.",
+          "expectedPerformanceDe": "Bei doppeltem Tempo hat die Kugelschale die vierfache Oberfläche. Bei gleicher Bandbreite enthält sie viermal so viele Zustände. Mit einem Drittel des Gewichts je Zustand enthält das vollständige zweite Band $4/3$ so viele Teilchen wie das erste. Alle Richtungen sind gleich wahrscheinlich. Die Auswahl erfasst deshalb $(1/4)(4/3)=1/3$ der ersten Teilchenzahl.",
+          "expectedPerformanceEn": "At twice the speed the spherical shell has four times the surface area. At equal bandwidth it contains four times as many states. With one third of the weight per state, the complete second band contains $4/3$ as many particles as the first. All directions are equally probable. The selection therefore gives $(1/4)(4/3)=1/3$ of the first count.",
+          "understandingFocusDe": "Der erfasste Raumwinkel bestimmt, welcher Anteil der Zustände einer Schale in deine Zählung eingeht.",
+          "understandingFocusEn": "The accepted solid angle determines which fraction of the states in a shell enters your count."
+        },
+        {
+          "id": "width-compensation",
+          "taskDemandDe": "Du vergleichst zwei schmale Tempobänder eines Gases in drei Dimensionen. Das zweite Band liegt beim dreifachen Tempo des ersten. Sein Boltzmann-Gewicht je Zustand ist ein Sechstel so groß. Welche Breite braucht das zweite Band für dieselbe Teilchenzahl? Begründe mit der Kugelschale im Geschwindigkeitsraum, wie die Zahl der Zustände von Tempo und Bandbreite abhängt.",
+          "taskDemandEn": "You compare two narrow speed bands of a gas in three dimensions. The second band is centered at three times the speed of the first. Its Boltzmann weight per state is one sixth as large. How wide must the second band be to contain the same number of particles? Use the spherical shell in velocity space to explain how the state count depends on speed and bandwidth.",
+          "expectedPerformanceDe": "Die Zustandszahl ist proportional zum Schalenvolumen. Für ein schmales Band ist das ungefähr die Oberfläche $4\\pi v^2$ mal der Dicke $\\Delta v$. Beim dreifachen Tempo wächst die Oberfläche um den Faktor $3^2=9$. Mit dem kleineren Gewicht folgt $N_2/N_1=9(\\Delta v_2/\\Delta v_1)/6$. Gleiche Teilchenzahlen verlangen $\\Delta v_2/\\Delta v_1=2/3$.",
+          "expectedPerformanceEn": "The state count is proportional to the shell volume. For a narrow band this is approximately the surface area $4\\pi v^2$ times the thickness $\\Delta v$. At three times the speed the surface area grows by a factor of $3^2=9$. With the smaller weight this gives $N_2/N_1=9(\\Delta v_2/\\Delta v_1)/6$. Equal particle counts require $\\Delta v_2/\\Delta v_1=2/3$.",
+          "understandingFocusDe": "Die Bandbreite ist die Schalendicke. Sie bestimmt zusammen mit der Oberfläche, wie viele Zustände du erfasst.",
+          "understandingFocusEn": "Bandwidth is the shell thickness. Together with the surface area, it determines how many states you count."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-most-probable-speed",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person leitet das Maximum der Tempodichte her, prüft den Vorzeichenwechsel und erklärt die Lage mit beiden Faktoren.",
+    "atomicity": "Locating the stationary point and testing the sign of the slope establish the same maximum of the speed density.",
+    "profile": {
+      "archetype": "proof",
+      "expectations": [
+        {
+          "id": "positive-speed-maximum",
+          "essentialUnderstandingDe": "Die Zahl der Zustände wächst wie $v^2$, während ihr Gewicht mit dem Tempo sinkt. Am positiven Maximum wechselt die Steigung des Produkts von positiv zu negativ.",
+          "essentialUnderstandingEn": "The number of states grows as $v^2$ while their weight falls with speed. At the positive maximum the slope of their product changes from positive to negative.",
+          "observablePerformanceDe": "Die lernende Person leitet das Maximum der Tempodichte her, prüft den Vorzeichenwechsel und erklärt die Lage mit beiden Faktoren.",
+          "observablePerformanceEn": "The learner derives the maximum of the speed density, checks the change of sign and explains its location using both factors."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "positive-speed-maximum"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "predict-or-test",
+          "textDe": "Gesucht ist der Gipfel einer gegebenen Kurve oder eine Prüfung, ob eine markierte Stelle ihr Gipfel sein kann.",
+          "textEn": "The task asks for the peak of a given curve or for a test of whether a marked point can be its peak."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "peak-from-energy",
+          "taskDemandDe": "Für ein Gas im Raum sei $p(v)=Cv^2 e^{-(v/b)^2}$ mit $b=380\\,\\mathrm{m/s}$. Ein Gerät markiert das Tempo, bei dem das Gewicht je Zustand auf die Hälfte seines Werts bei null fällt. Leite her, wo der Gipfel liegt. Gib das häufigste Tempo auch durch Masse und Temperatur an. Berechne das markierte Tempo und erkläre mit der Zahl der Zustände und dem Boltzmann-Faktor, ob die Kurve dort steigt oder fällt.",
+          "taskDemandEn": "For a gas in three dimensions let $p(v)=Cv^2 e^{-(v/b)^2}$ with $b=380\\,\\mathrm{m/s}$. An instrument marks the speed where the weight per state falls to half its value at zero. Derive the location of the peak. Also express the most probable speed in terms of mass and temperature. Calculate the marked speed and use the state count and the Boltzmann factor to explain whether the curve is rising or falling there.",
+          "expectedPerformanceDe": "Für $v>0$ hat die Ableitung das Vorzeichen von $1-v^2/b^2$. Bei $v=b=380\\,\\mathrm{m/s}$ wechselt es von plus nach minus. Mit $1/b^2=m/(2k_BT)$ ergibt das allgemein $v_{\\rm p}=\\sqrt{2k_BT/m}$. Die Markierung liegt bei $b\\sqrt{\\ln 2}\\approx316\\,\\mathrm{m/s}$. Dort überwiegt der Zuwachs an Zuständen noch den Verlust durch den fallenden Boltzmann-Faktor. Die Kurve steigt also an der Markierung.",
+          "expectedPerformanceEn": "For $v>0$ the derivative has the sign of $1-v^2/b^2$. At $v=b=380\\,\\mathrm{m/s}$ it changes from positive to negative. With $1/b^2=m/(2k_BT)$ this gives the general result $v_{\\rm p}=\\sqrt{2k_BT/m}$. The mark is at $b\\sqrt{\\ln 2}\\approx316\\,\\mathrm{m/s}$. There the gain in states still outweighs the loss due to the falling Boltzmann factor. The curve is therefore rising at the mark.",
+          "understandingFocusDe": "Die Ableitung enthält für positives Tempo den positiven Faktor $2Cv e^{-(v/b)^2}$ und den Faktor $1-v^2/b^2$, der das Vorzeichen wechselt.",
+          "understandingFocusEn": "The derivative contains the positive factor $2Cv e^{-(v/b)^2}$ for positive speeds and the factor $1-v^2/b^2$ that changes sign."
+        },
+        {
+          "id": "peak-fixes-slope",
+          "taskDemandDe": "Die Tempokurve eines Gases in drei Dimensionen hat bei $v_0=600\\,\\mathrm{m/s}$ ihren Gipfel. Für den Faktor $e^{-\\alpha v^2}$ schlägt jemand $\\alpha=5{,}0\\cdot10^{-6}\\,\\mathrm{s^2/m^2}$ vor. Prüfe mit der Steigung, auf welcher Seite des vorgeschlagenen Gipfels der gemessene Gipfel liegt. Bestimme das passende $\\alpha$. Vergleiche bei $v_0$ für beide Werte den Zuwachs an Zuständen mit dem Verlust an Gewicht.",
+          "taskDemandEn": "The speed distribution of a gas in three dimensions peaks at $v_0=600\\,\\mathrm{m/s}$. For the factor $e^{-\\alpha v^2}$ someone proposes $\\alpha=5.0\\cdot10^{-6}\\,\\mathrm{s^2/m^2}$. Use the slope to decide on which side of the proposed peak the measured peak lies. Find the appropriate $\\alpha$. At $v_0$ compare the gain in states with the loss of weight for both values.",
+          "expectedPerformanceDe": "Für $v>0$ hat die Steigung von $Cv^2e^{-\\alpha v^2}$ das Vorzeichen von $1-\\alpha v^2$. Der vorgeschlagene Wert ergibt $\\alpha v_0^2=1{,}8$. Am gemessenen Gipfel würde die Kurve also schon fallen. Er liegt rechts vom vorgeschlagenen Gipfel. Für den Vorzeichenwechsel bei $v_0$ brauchst du $\\alpha=1/v_0^2\\approx2{,}78\\cdot10^{-6}\\,\\mathrm{s^2/m^2}$. Beim vorgeschlagenen Wert überwiegt dort der Gewichtsverlust. Beim passenden Wert gleichen sich beide Effekte aus.",
+          "expectedPerformanceEn": "For $v>0$ the slope of $Cv^2e^{-\\alpha v^2}$ has the sign of $1-\\alpha v^2$. The proposed value gives $\\alpha v_0^2=1.8$. The curve would therefore already be falling at the measured peak. That peak lies to the right of the proposed peak. For the sign change at $v_0$ you need $\\alpha=1/v_0^2\\approx2.78\\cdot10^{-6}\\,\\mathrm{s^2/m^2}$. With the proposed value the loss of weight dominates there. With the appropriate value the two effects balance.",
+          "understandingFocusDe": "Am Gipfel der Tempokurve gleicht der relative Verlust an Gewicht den relativen Gewinn an Zuständen genau aus.",
+          "understandingFocusEn": "At the peak of the speed distribution the relative loss of weight exactly offsets the relative gain in states."
+        }
+      ]
+    }
+  },
+  {
+    "shortKey": "planck-speed-scaling",
+    "reviewedAt": "2026-12-28T12:50:51Z",
+    "reason": "Die lernende Person ordnet Gipfel und Bandgrenzen einander zu und bestimmt die Änderung der Dichte aus der erhaltenen Fläche.",
+    "atomicity": "The shift in speed and the change in density are linked by preservation of probability in each corresponding interval.",
+    "profile": {
+      "archetype": "representation",
+      "expectations": [
+        {
+          "id": "stretch-normalized-speed",
+          "essentialUnderstandingDe": "Bei gleicher Teilchenmasse haben entsprechende Tempi denselben Wert von $v^2/T$. Die Fläche jedes mitverschobenen Bandes bleibt gleich.",
+          "essentialUnderstandingEn": "At fixed particle mass corresponding speeds have the same value of $v^2/T$. The area of each corresponding band stays the same.",
+          "observablePerformanceDe": "Die lernende Person ordnet Gipfel und Bandgrenzen einander zu und bestimmt die Änderung der Dichte aus der erhaltenen Fläche.",
+          "observablePerformanceEn": "The learner matches peaks and band edges and determines the change in density from the preserved area."
+        }
+      ],
+      "coverageExpectations": {
+        "requiredExpectationIds": [
+          "stretch-normalized-speed"
+        ],
+        "alternativeExpectationGroups": [],
+        "minimumIndependentDemonstrations": 2,
+        "freshVariationRequired": true,
+        "independentTransferRequired": true
+      },
+      "variationAxes": [
+        {
+          "id": "temperature-or-band",
+          "textDe": "Gegeben ist das Temperaturverhältnis oder die Verschiebung eines Bandes mit gleichem Anteil.",
+          "textEn": "Either the temperature ratio or the shift of a band enclosing the same fraction is given."
+        }
+      ],
+      "applicationCaseBriefs": [
+        {
+          "id": "cooling-a-band",
+          "taskDemandDe": "Ein Gas kühlt von $500$ auf $320\\,\\mathrm K$ ab. Vorher lagen rund $20{,}5\\,\\%$ der Teilchen im Tempoband von $350$ bis $450\\,\\mathrm{m/s}$. Der Gipfel lag bei $400\\,\\mathrm{m/s}$. Welches Tempoband entspricht bei $320\\,\\mathrm K$ durch Skalieren dem alten Band, und wo liegt der Gipfel? Wie ändern sich die Gipfelhöhe und die Fläche über diesem entsprechenden Band?",
+          "taskDemandEn": "A gas cools from $500$ to $320\\,\\mathrm K$. Initially about $20.5\\,\\%$ of the particles were in the speed band from $350$ to $450\\,\\mathrm{m/s}$. The peak was at $400\\,\\mathrm{m/s}$. Which speed band at $320\\,\\mathrm K$ corresponds to the old band by scaling, and where is the peak? How do the peak height and the area over this corresponding band change?",
+          "expectedPerformanceDe": "Der Faktor für jedes Tempo ist $a=\\sqrt{320/500}=0{,}8$. Das entsprechende Band reicht von $280$ bis $360\\,\\mathrm{m/s}$. Der Gipfel liegt bei $320\\,\\mathrm{m/s}$. Damit die Fläche gleich bleibt, wächst die Gipfelhöhe auf das $1/a=1{,}25$-Fache. Die Fläche über dem entsprechenden Band ändert sich nicht. Sie entspricht weiterhin rund $20{,}5\\,\\%$ der Teilchen.",
+          "expectedPerformanceEn": "The factor for every speed is $a=\\sqrt{320/500}=0.8$. The corresponding band extends from $280$ to $360\\,\\mathrm{m/s}$. The peak is at $320\\,\\mathrm{m/s}$. To preserve the area, the peak height increases to $1/a=1.25$ times its original value. The area over the corresponding band does not change. It still represents about $20.5\\,\\%$ of the particles.",
+          "understandingFocusDe": "Beide Bandgrenzen wandern mit dem Gipfel. In diesem Band bleibt der Anteil der Teilchen gleich.",
+          "understandingFocusEn": "Both band edges move with the peak. The fraction of particles in that band stays the same."
+        },
+        {
+          "id": "recover-scale-from-height",
+          "taskDemandDe": "Zwei normierte Tempokurven desselben Gases tragen keine Temperaturangaben. Der niedrigere Gipfel ist $60\\,\\%$ so hoch wie der andere. Welche Kurve gehört zum heißeren Gas? Der Gipfel der kälteren Kurve liegt bei $330\\,\\mathrm{m/s}$. Wo liegt sein Gegenstück auf der Kurve des heißeren Gases? Bestimme das Verhältnis der Temperaturen.",
+          "taskDemandEn": "Two normalized speed distributions for the same gas have no temperature labels. The lower peak is $60\\,\\%$ as high as the other. Which curve belongs to the hotter gas? The cooler gas has its peak at $330\\,\\mathrm{m/s}$. Where is the corresponding point on the hotter gas's curve? Find the temperature ratio.",
+          "expectedPerformanceDe": "Der niedrigere Gipfel gehört zur breiteren Kurve des heißeren Gases. Weil die Fläche eins bleibt, ist die Tempoachse um den Faktor $a=1/0{,}60=5/3$ gestreckt. Der Gipfel liegt daher bei $550\\,\\mathrm{m/s}$. An entsprechenden Stellen bleibt $v^2/T$ gleich. Das Verhältnis der höheren zur niedrigeren Temperatur beträgt daher $a^2=25/9$.",
+          "expectedPerformanceEn": "The lower peak belongs to the broader curve of the hotter gas. Since the area stays one, the speed axis is stretched by a factor of $a=1/0.60=5/3$. The peak is therefore at $550\\,\\mathrm{m/s}$. At corresponding points $v^2/T$ stays the same. The ratio of the higher to the lower temperature is therefore $a^2=25/9$.",
+          "understandingFocusDe": "Aus der Gipfelhöhe findest du über die Normierung die Streckung der Tempoachse und damit die Lage des anderen Gipfels.",
+          "understandingFocusEn": "From the peak height, normalization gives you the stretch of the speed axis and thus the location of the other peak."
+        }
+      ]
+    }
+  }
+]

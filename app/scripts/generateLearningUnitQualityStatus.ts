@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
@@ -17,13 +17,13 @@ import { schoolProjectionBinding } from './lib/schoolUnitReviewBinding'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
 import { reportUnderstanding } from './reportLinearAlgebraUnderstanding'
-import { buildM8PilotInventory, inventorySchoolUnits, readSchoolMaterialSources } from './reportM8PilotInventory'
+import { pilotSchoolOffering, inventorySchoolUnits, readSchoolMaterialSources } from './reportM8PilotInventory'
 import { listRepositorySchoolOfferings } from './reportMathPhysicsNativeInventory'
+
+import { reportingCourses, type UnitCourse } from './lib/unitCourses'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const output = join(root, 'docs/qa-ci/status/learning-unit-quality-status.json')
-const courseDirectory = 'curricula/US/MIT_OCW/18.06-aligned'
-const catalogPath = courseDirectory + '/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
 const rulesVersion = 'learning-unit-quality-v2'
 const read = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8'))
 
@@ -100,16 +100,22 @@ function schoolScope(physicsId: string) {
 }
 
 /** M8 "The map stands": the course meets M7 for its goals and all six conditions of the map. */
-async function courseRow() {
+async function courseRow(definition: UnitCourse) {
+  const courseDirectory = definition.directory
+  const catalogPath = join(courseDirectory, definition.catalog)
   const course: SkillLandscape & { courseQualityProfile: Pick<CourseQualityProfile, 'profileId' | 'scope' | 'levels'>
     & { schemaVersion: number; contentSha256: string } } = read(catalogPath)
   const profile = course.courseQualityProfile
   assert(profile, 'A published course baseline is required')
   const expected = expectedCourse(course)
-  const understanding = await reportUnderstanding()
-  assert.equal(understanding.landscapeId, expected.landscapeId)
+  const levels = profile.levels ?? []
+  const verifiedM7 = levels.some(level => level.level === 'M7' && level.status === 'verified')
+  const understandingIds = course.goals.filter(goal => goal.semanticKind === 'curricularAtomic').map(goal => goal.id)
+  const understanding = verifiedM7 ? await reportUnderstanding(definition)
+    : { expected: understandingIds.length, complete: [], open: understandingIds }
   const walks = ['manual', 'autopilot'].map(mode => {
-    const trace = read(courseDirectory + '/reviews/units/' + mode + '.json')
+    const path = courseDirectory + '/reviews/units/' + mode + '.json'
+    const trace = existsSync(join(root, path)) ? read(path) : {}
     return { mode, material: trace.courseContentSha256, verifiedCards: new Set<string>(trace.verifiedCards).size }
   })
   const currentM7 = hasVerifiedCourseBaseline(course, profile, walks.map(walk => walk.material))
@@ -119,7 +125,7 @@ async function courseRow() {
   const openConditions = [...new Set(map.open.map(finding => finding.condition))].sort()
   const row = { mode: 'standaloneCatalog', landscapeId: expected.landscapeId, offeringId: expected.offeringId,
     contentSha256: profile.contentSha256, projectionSha256: expected.projectionSha256, mapSha256: map.mapSha256,
-    baselineSha256: digest({ profileId: profile.profileId, scope: profile.scope, levels: profile.levels.slice(0, 7) }),
+    baselineSha256: digest({ profileId: profile.profileId, scope: profile.scope, levels: levels.slice(0, 7) }),
     awardedM8: currentM7 && !understanding.open.length && !map.open.length, unitIds, assessmentIds: map.assessmentIds,
     understandingGoalIds: [...understanding.complete, ...understanding.open].sort(),
     expectedUnits: unitIds.length, acceptedUnits: unitIds.length - openUnitIds.length,
@@ -127,17 +133,17 @@ async function courseRow() {
     expectedGoals: understanding.expected, verifiedGoals: understanding.complete.length,
     assessments: map.assessmentIds.length, hardCheckReadyAssessments: map.readyAssessmentIds.length,
     verifiedCardsPerWalk: Object.fromEntries(walks.map(walk => [walk.mode, walk.verifiedCards])),
-    openConditions, openUnitIds, inputs: courseMapAwardInputs(root, courseDirectory) }
+    openConditions, openUnitIds, inputs: courseMapAwardInputs(root, courseDirectory, currentM7 && !map.open.length) }
   return { ...row, evidenceSha256: digest({ rulesVersion, course: row }) }
 }
 
 export async function generateLearningUnitQualityStatus() {
-  const [physics] = buildM8PilotInventory().offerings
+  const { row: physics } = pilotSchoolOffering()
   // No school course is awarded: the central M7 of a subject is no award of its courses, and one offering is audited.
   const scopes = schoolScope(physics.landscapeId)
   const checkedSchool = evaluateOfferingCoverage(physics.landscapeId, scopes.map(s => s.expected), [physics])
   const openSchoolUnits = new Map(checkedSchool.openUnits.map(u => [u.offeringId, u.unitIds]))
-  return { schemaVersion: 1, rulesVersion, courses: [await courseRow()],
+  return { schemaVersion: 1, rulesVersion, courses: await Promise.all(reportingCourses(root).map(courseRow)),
     schoolControls: [{ landscapeId: physics.landscapeId, subjectMaturity: physics.subjectMaturity,
       expectedOfferings: scopes.length, fullyValidatedOfferings: checkedSchool.validatedOfferings.length,
       offerings: scopes.map(s => {

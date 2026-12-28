@@ -1,0 +1,1531 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "1ed5d1dd-5274-54ca-b7a3-6359c035192f",
+  "label": "oven-to-sun",
+  "title": "Vom Ofen zur Sonne",
+  "taskId": "16f194de-ca73-5223-b796-c697ef541c0d",
+  "contentSha256": "sha256:3904657d154fd162920ef92b8e7070520723c2d0f25476364177a6a9027cf2fe",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "02e4de7bf1bc3e1994fe771ee3f4e14cb15b016d",
+    "backendBuild": "02e4de7bf1bc3e1994fe771ee3f4e14cb15b016d",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:a2672b65fc57973d22e61c274c49345cbaeece49d4920e949c31e32c9e40e066",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+      "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+      "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "341d7ade-4d3a-56c9-b5b9-71263971bd01",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "52dcab3f-ea36-5201-9103-cbf161553836",
+      "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+      "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
+      "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+      "d215208f-6352-55ad-a038-5f918fe490d9",
+      "d6acf597-2b98-590a-808a-62e58ea94032",
+      "f67b2462-607f-50e1-939d-988b05d38a97",
+      "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+          "turn": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+          "turn": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "stoppedAtGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        17,
+        18
+      ],
+      "presentedInTurn": 17,
+      "taskCoverage": 0.959,
+      "handedInTurn": 18,
+      "evaluatedInTurn": 18,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        18
+      ],
+      "earnedPoints": 12,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 18,
+      "receipt": {
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:0153b0b11454749ead648e2bc26e11aa1b60d44d6e031e2e6a482d94b68777ad",
+        "rubricRevision": "sha256:20aa169c0f4c00343c715b52f9423b1cd47e0eda5ce5a9086eb7eea30217e8b7",
+        "fingerprint": "sha256:0fbe0c79374a9e8a7a6fbaf92a209a550d21fd51e52f9437622a98bba0e586b6",
+        "passedAt": "2026-12-28T15:29:42.894332Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        19
+      ],
+      "nextGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 3,
+      "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 7,
+      "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 12,
+      "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 16,
+      "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 19,
+      "goalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "focusGoalIds": [
+        "1ed5d1dd-5274-54ca-b7a3-6359c035192f"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": false,
+        "88229e29-7d6c-54c8-9d61-3a81b7344dcf": false,
+        "8e86e083-d118-571b-970c-ea77a61e0423": false,
+        "e0c6a403-d3fd-5731-9d42-48c1912dc3b9": false
+      },
+      "closingTask": {
+        "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+      "focusGoalIds": [
+        "1ed5d1dd-5274-54ca-b7a3-6359c035192f"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": true,
+        "88229e29-7d6c-54c8-9d61-3a81b7344dcf": true,
+        "8e86e083-d118-571b-970c-ea77a61e0423": false,
+        "e0c6a403-d3fd-5731-9d42-48c1912dc3b9": false
+      },
+      "closingTask": {
+        "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+      "focusGoalIds": [
+        "1ed5d1dd-5274-54ca-b7a3-6359c035192f"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": true,
+        "88229e29-7d6c-54c8-9d61-3a81b7344dcf": true,
+        "8e86e083-d118-571b-970c-ea77a61e0423": false,
+        "e0c6a403-d3fd-5731-9d42-48c1912dc3b9": false
+      },
+      "closingTask": {
+        "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "focusGoalIds": [
+        "448bc171-ae9f-5e63-9e3a-f2198821b8c2"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": true,
+        "88229e29-7d6c-54c8-9d61-3a81b7344dcf": true,
+        "8e86e083-d118-571b-970c-ea77a61e0423": true,
+        "e0c6a403-d3fd-5731-9d42-48c1912dc3b9": true
+      },
+      "closingTask": {
+        "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 12,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:0153b0b11454749ead648e2bc26e11aa1b60d44d6e031e2e6a482d94b68777ad",
+            "rubricRevision": "sha256:20aa169c0f4c00343c715b52f9423b1cd47e0eda5ce5a9086eb7eea30217e8b7",
+            "fingerprint": "sha256:0fbe0c79374a9e8a7a6fbaf92a209a550d21fd51e52f9437622a98bba0e586b6",
+            "passedAt": "2026-12-28T15:29:42.894332Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": "Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen",
+    "88229e29-7d6c-54c8-9d61-3a81b7344dcf": "Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen",
+    "8e86e083-d118-571b-970c-ea77a61e0423": "Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen",
+    "e0c6a403-d3fd-5731-9d42-48c1912dc3b9": "Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen",
+    "16f194de-ca73-5223-b796-c697ef541c0d": "Abschlussaufgabe · Vom Ofen zur Sonne",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
+    "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
+    "11da0a83-4ac4-53d7-bf5f-aa4796321f89": "Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "226962f7-d0bf-530a-a3d2-f4d118a971e2": "Die Moden eines schmalen Bandes mit einer Kugelschale zählen",
+    "2ed1e119-7e0f-592c-bc27-c886d2b161e2": "Das häufigste Tempo in einem Gas herleiten",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "341d7ade-4d3a-56c9-b5b9-71263971bd01": "Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "52dcab3f-ea36-5201-9103-cbf161553836": "Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+    "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": "Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten",
+    "b1e269bc-bf33-5e37-82da-2229a4fb81ec": "Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten",
+    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "bd5503aa-440a-5e63-8f0b-8db0b43429b7": "Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten",
+    "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea": "Die mittlere Photonenzahl $\\bar n=1/(e^{hf/(k_BT)}-1)$ herleiten",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
+    "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
+    "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II",
+    "64ed72f9-c40e-55b5-bdac-06ca0175c5ec": "Abschlussaufgabe · Was ein Spektrum zeigt",
+    "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Woran die klassische Physik scheitert",
+    "d1a0d030-9b88-5596-915a-f2539d973f93": "Abschlussaufgabe · Wie eine Mode besetzt ist",
+    "b74c0d3f-49e2-5dee-9122-47a992140fdb": "Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären",
+    "e31bcec5-6c39-5b12-ba92-b3102654cc56": "Die Herleitung auf andere Wellen und andere Räume übertragen",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 0.7564,
+    "learnerUsd": 0.2033,
+    "totalUsd": 0.9596
+  },
+  "durationSeconds": 300,
+  "startedAt": "2026-12-28T15:25:13.260Z",
+  "finishedAt": "2026-12-28T15:30:13.244Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "**Dein aktives Lernziel: Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen**\n\nDie Idee kennst du schon von der Tempoverteilung der Gasteilchen: Du veränderst zwei Größen gemeinsam so, dass das Entscheidende gleich bleibt. Kennst du dann die Planck-Kurve bei einer Temperatur, bekommst du die Kurven aller anderen Temperaturen, und daraus folgt, wie Gipfel, Gesamtenergie und abgestrahlte Leistung von $T$ abhängen.\n\nAusgangspunkt ist dein Strahlungsgesetz aus drei Faktoren (Moden je Hertz · Energie je Photon · Besetzung):\n\n$$u_f(f,T)=\\frac{8\\pi f^2}{c^3}\\cdot hf\\cdot\\frac{1}{e^{x}-1},\\qquad x=\\frac{hf}{k_BT}$$\n\n**Dein erster Schritt:** Du heizt den Ofen von $T$ auf $aT$, zum Beispiel auf die doppelte Temperatur.\n\n1. Bei welcher Frequenz musst du jetzt nachschauen, damit die Moden genauso stark besetzt sind wie vorher bei $f$?\n2. Was passiert dort mit jedem der drei Faktoren, und was folgt daraus für $u_f$?\n\nSchreib einfach deine Idee mit Begründung auf, sie muss noch nicht fertig sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 14
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "1. Die Besetzung hängt nur von $x=\\frac{hf}{k_BT}$ ab. Damit sie gleich bleibt, muss $x$ gleich bleiben:\n$$\\frac{hf'}{k_B\\,aT}=\\frac{hf}{k_BT}\\;\\Rightarrow\\; f'=af$$\nBei doppelter Temperatur muss ich also bei der doppelten Frequenz nachschauen.\n\n2. An der Stelle $af$ passiert Folgendes:\n- Moden je Hertz: $\\frac{8\\pi (af)^2}{c^3}$, also **mal $a^2$**\n- Energie je Photon: $h\\cdot af$, also **mal $a$**\n- Besetzung: $\\frac{1}{e^x-1}$, **bleibt gleich**\n\nZusammen ergibt das\n$$u_f(af,aT)=a^3\\,u_f(f,T)$$\n\nFür $a=2$ liegt jeder Punkt der neuen Kurve also doppelt so weit rechts und ist 8-mal so hoch.\n\nKurze Probe für kleine Frequenzen: Dort ist $u_f\\approx\\frac{8\\pi f^2}{c^3}k_BT$. Setze ich $af$ und $aT$ ein, kommt $a^2\\cdot a=a^3$ heraus, das passt.",
+      "coach": [
+        "Das ist vollständig richtig und sauber begründet. Aus der Forderung, dass $x$ gleich bleibt, folgt $f'=af$, und die Faktoren $a^2\\cdot a\\cdot 1$ ergeben $a^3$. Deine Probe bei kleinen Frequenzen ist eine gute unabhängige Kontrolle. Weil das für **jeden** Punkt gilt, haben alle Planck-Kurven dieselbe Form: nach rechts um $a$ gestreckt, nach oben um $a^3$.\n\n**Jetzt holst du aus dieser einen Gleichung die Folgen heraus.** Begründe jeweils kurz:\n\n1. **Gipfel:** Bei $1000\\,\\mathrm K$ liegt er bei $58{,}8\\,\\mathrm{THz}$. Wo liegt er bei $5800\\,\\mathrm K$, etwa der Temperatur der Sonnenoberfläche? Und warum darf man so rechnen?\n2. **Gesamtenergie:** Um welchen Faktor ändert sich die gesamte Strahlungsenergie je Kubikmeter, wenn $T$ auf $aT$ steigt?\n3. **Abgestrahlte Leistung:** Durch ein kleines Loch im Ofen tritt je Quadratmeter und je Hertz die Leistung $\\frac c4\\,u_f$ aus. Was folgt für die gesamte abgestrahlte Leistung eines schwarzen Körpers, wenn er auf $aT$ geheizt wird?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 6,
+        "learner": 6.2
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Gipfel**\nVon 1000 K auf 5800 K ist $a=5{,}8$. Also gilt\n$$f_{max}=5{,}8\\cdot 58{,}8\\,\\mathrm{THz}\\approx 341\\,\\mathrm{THz}$$\nMan darf so rechnen, weil jeder Punkt der alten Kurve bei $f$ zu einem Punkt der neuen bei $af$ wird und alle Höhen mit demselben Faktor $a^3$ malgenommen werden. Der höchste Punkt bleibt deshalb der höchste, und es gilt $f_{max}\\propto T$.\n\n**2. Gesamtenergie**\nDas ist die Fläche unter der Kurve:\n$$U(aT)=\\int_0^\\infty u_f(f,aT)\\,df$$\nIch setze $f=af'$, also $df=a\\,df'$:\n$$U(aT)=\\int_0^\\infty a^3u_f(f',T)\\,a\\,df'=a^4\\,U(T)$$\nDie Energie je Kubikmeter wächst also um den Faktor $a^4$: $a^3$ von der Höhe und $a$ von der Breite der Kurve.\n\n**3. Abgestrahlte Leistung**\nDer Faktor $\\frac c4$ hängt weder von $f$ noch von $T$ ab. Damit ist\n$$P(aT)=\\int_0^\\infty \\frac c4\\,u_f(f,aT)\\,df=a^4\\,P(T)$$\nDie abgestrahlte Leistung je Quadratmeter ist also proportional zu $T^4$. Bei doppelter Temperatur ist es das 16-Fache. Das müsste das Stefan-Boltzmann-Gesetz sein.",
+      "coach": [
+        "Alle drei Ergebnisse stimmen, und die Begründungen tragen:\n\n- **Gipfel:** Dein Argument ist der entscheidende Punkt: Alle Höhen bekommen denselben Faktor, deshalb bleibt der höchste Punkt der höchste. $f_{max}\\propto T$ ist das **Wiensche Verschiebungsgesetz**, und $341\\,\\mathrm{THz}$ ist richtig.\n- **Gesamtenergie:** Die Substitution $f=af'$ zeigt sauber $a^3\\cdot a=a^4$.\n- **Leistung:** Ja, das ist das **Stefan-Boltzmann-Gesetz**, $\\frac PA=\\sigma T^4$ mit $\\sigma=5{,}67\\cdot10^{-8}\\,\\mathrm{W/(m^2K^4)}$.\n\n**Eine letzte Übertragung**, um zu sehen, was an deiner Methode allgemein ist:\n\nStell dir eine erfundene „flache Welt“ mit einem zweidimensionalen Hohlraum vor. Dort wächst die Zahl der Moden je Hertz nur mit $f$ statt mit $f^2$. Energie je Photon und Besetzung bleiben wie bei uns.\n\nWie hängen dort **Kurvenhöhe an entsprechenden Stellen**, **Gipfelfrequenz** und **gesamte Strahlungsenergie** von der Temperatur ab? Ein bis zwei Zeilen Begründung je Punkt genügen."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8.9,
+        "learner": 6.8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Höhe an entsprechenden Stellen:** Damit die Besetzung gleich bleibt, muss wieder $x$ gleich bleiben, also $f'=af$. Die Moden je Hertz wachsen um $a$, die Energie je Photon um $a$, die Besetzung bleibt gleich:\n$$u_f(af,aT)=a^2\\,u_f(f,T)$$\n\n**Gipfelfrequenz:** Alle Höhen bekommen denselben Faktor $a^2$, also bleibt der höchste Punkt der höchste. Damit gilt weiter $f_{max}\\propto T$. Der Zahlenwert von $f_{max}$ bei gleicher Temperatur ist aber wohl ein anderer als bei uns (vermutlich kleiner), weil die Kurve mit $f\\cdot f$ statt $f^2\\cdot f$ eine andere Form hat.\n\n**Gesamtenergie:** Mit $f=af'$ und $df=a\\,df'$ ist\n$$U(aT)=\\int_0^\\infty a^2u_f(f',T)\\,a\\,df'=a^3\\,U(T)$$\nalso $U\\propto T^3$.\n\nKurz geprüft: In unserer Welt kam $T^4$ heraus, mit einer Raumdimension weniger ist es eine Potenz weniger. Allgemein hängt an der Methode also nur, dass die Besetzung allein von $f/T$ abhängt. Die Potenz kommt davon, wie die Moden mit $f$ wachsen.",
+      "coach": [
+        "**Auch das stimmt vollständig. Nach meiner Einschätzung beherrschst du das Lernziel, und es ist als erreicht gespeichert.**\n\nDu hast die gemeinsame Form der Kurven durch Skalieren gezeigt, daraus Wien ($f_{max}\\propto T$) und die $T^4$-Gesetze für Energie und Leistung hergeleitet und die Methode auf die flache Welt übertragen ($a^2$, $f_{max}\\propto T$, $U\\propto T^3$).\n\nZwei kleine Ergänzungen:\n\n- **Deine Vermutung zum Gipfel ist richtig:** In der flachen Welt liegt das Maximum von $\\frac{x^2}{e^x-1}$ bei $x\\approx1{,}59$ statt bei $2{,}82$, also bei kleinerer Frequenz.\n- **Zum Allgemeinen:** Neben „die Besetzung hängt nur von $f/T$ ab“ braucht es noch, dass der Vorfaktor eine **Potenz** von $f$ ist. Nur dann wächst er bei $af$ überall um denselben Faktor. Das hast du mit „wie die Moden mit $f$ wachsen“ schon stillschweigend benutzt.\n\nAls Nächstes ist **1 Lernkarte** dieses Bausteins fällig. Danach geht es darum, aus dem Gipfel eines Spektrums die Temperatur eines Körpers zu bestimmen, etwa die der Sonne.\n\n**Wollen wir so weitermachen, oder hast du noch Fragen zum Skalieren?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 7.9,
+        "learner": 6.2
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern weiter, zum Skalieren habe ich keine Fragen mehr. Danke auch für die Ergänzung mit der Potenz von $f$. Dann lass uns mit der Lernkarte anfangen.",
+      "coach": [
+        "**1 Lernkarte** dieses Bausteins ist fällig. Übe sie in der Kartenansicht und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib mir kurz. Dann geht es mit der Temperatur aus dem Gipfel eines Spektrums weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "1ed5d1dd-5274-54ca-b7a3-6359c035192f",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 3.6,
+        "learner": 3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Karte geübt und bewertet. Von mir aus können wir mit der Temperatur aus dem Gipfel eines Spektrums weitermachen.",
+      "coach": [
+        "**Dein aktives Lernziel: Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen**\n\nDu weißt jetzt, dass $f_{max}\\propto T$ ist. Damit wird der Gipfel zum Thermometer für Dinge, die man nicht anfassen kann. Bei der Sonne liegt das stärkste 10-THz-Band zwischen $320$ und $330\\,\\mathrm{THz}$. Spannend ist, wie sehr man so einem Wert trauen darf.\n\nWichtig vorab: Unser Verschiebungsgesetz gilt für den Gipfel **je Hertz**, also beim Vergleich gleich breiter Frequenzbänder. Den Gipfel einer über der Wellenlänge aufgetragenen Kurve darfst du nicht einfach mit $\\lambda=c/f$ umrechnen.\n\n**Dein Fall: ein ferner Stern**\n\n- Sein Spektrum je Hertz ist bei $240\\,\\mathrm{THz}$ am höchsten.\n- Bei $210$ und bei $275\\,\\mathrm{THz}$ ist es nur $2\\,\\%$ niedriger.\n- Die Höhen sind auf etwa $2\\,\\%$ genau gemessen. Weiter außen ist die Kurve deutlich niedriger.\n\nZur Erinnerung: $\\dfrac{f_{max}}{T}=5{,}88\\cdot10^{10}\\,\\dfrac{\\mathrm{Hz}}{\\mathrm K}$\n\n1. Welche Temperatur liest du ab?\n2. Wie genau ist sie? Begründe mit den Messwerten.\n3. Was muss für den Stern und für den Weg seines Lichts zu uns gelten, damit das Ergebnis stimmt?\n\nVersuch es einfach mit deiner ersten Idee. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+              "frontierGoalIds": [
+                "e0c6a403-d3fd-5731-9d42-48c1912dc3b9"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 15.1,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Temperatur**\n$$T=\\frac{f_{max}}{5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}}=\\frac{2{,}40\\cdot10^{14}}{5{,}88\\cdot10^{10}}\\,\\mathrm K\\approx 4080\\,\\mathrm K$$\n\n**2. Genauigkeit**\nDer Gipfel ist sehr flach. Bei 210 und 275 THz liegt die Kurve nur 2 % tiefer, und genau so groß ist die Messungenauigkeit. Aus den Höhen kann ich also kaum unterscheiden, wo zwischen etwa 210 und 275 THz das Maximum wirklich liegt. Umgerechnet:\n$$\\frac{210\\,\\mathrm{THz}}{5{,}88\\cdot10^{10}}\\approx3570\\,\\mathrm K,\\qquad\\frac{275\\,\\mathrm{THz}}{5{,}88\\cdot10^{10}}\\approx4680\\,\\mathrm K$$\n\nAlso $T\\approx4100\\,\\mathrm K$, ungefähr $-500$ / $+600\\,\\mathrm K$, das sind rund $\\pm14\\,\\%$. Die Angabe „4080 K“ täuscht also eine zu hohe Genauigkeit vor. Besser wäre es, die ganze Planck-Kurve an alle Messpunkte anzupassen, vor allem an die steileren Flanken, weil sich dort eine Temperaturänderung stärker bemerkbar macht.\n\n**3. Voraussetzungen**\n- Der Stern strahlt näherungsweise wie ein schwarzer Körper, und seine Oberfläche hat im Wesentlichen eine einheitliche Temperatur.\n- Auf dem Weg wird das Licht nicht je nach Frequenz verschieden stark geschwächt, etwa durch Staub oder die Erdatmosphäre. Sonst müsste man das herausrechnen. Staub schluckt, soweit ich weiß, hohe Frequenzen stärker, dann käme $T$ zu niedrig heraus.\n- Die Frequenzen sind nicht merklich durch den Doppler-Effekt verschoben, der Stern bewegt sich also im Vergleich zu $c$ nur langsam relativ zu uns.",
+      "coach": [
+        "Alle drei Antworten sind richtig. Besonders gut ist, dass du aus den $2\\,\\%$ Messungenauigkeit auf den ganzen Bereich $3570$ bis $4680\\,\\mathrm K$ schließt: Die Höhen sind auf $2\\,\\%$ genau, die Temperatur aber nur auf rund $\\pm14\\,\\%$. Auch beim Staub liegst du richtig, und an den Doppler-Effekt zu denken war ein guter Zusatz.\n\nBei einem Punkt möchte ich noch genauer nachfragen, nämlich bei „näherungsweise wie ein schwarzer Körper“. **Wie stark darf ein Körper davon abweichen, ohne dass das Thermometer täuscht?**\n\nZwei Körper haben **in Wirklichkeit dieselbe Temperatur** $T$:\n\n- **Körper A** strahlt bei jeder Frequenz nur $40\\,\\%$ dessen ab, was ein schwarzer Körper bei $T$ abstrahlt.\n- **Körper B** strahlt einen Bruchteil ab, der im Bereich des Gipfels mit der Frequenz ansteigt.\n\nDu kennst die Ursache nicht und wendest bei beiden einfach das Verschiebungsgesetz auf den gemessenen Gipfel an. Bekommst du jeweils die richtige Temperatur, eine zu hohe oder eine zu niedrige? Warum?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 7.4,
+        "learner": 9.8
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Körper A: richtige Temperatur.**\nSein Spektrum ist $u_A(f)=0{,}4\\cdot u_f(f,T)$. Alle Höhen werden mit demselben Faktor malgenommen, also bleibt der höchste Punkt bei derselben Frequenz. Das ist dasselbe Argument wie beim Skalieren. Der Gipfel liegt bei $f_{max}=5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}\\cdot T$, und ich lese $T$ richtig ab.\n\n**Körper B: zu hohe Temperatur.**\nSein Spektrum ist $\\varepsilon(f)\\cdot u_f(f,T)$, wobei $\\varepsilon$ mit $f$ ansteigt. Am alten Gipfel ist die Planck-Kurve waagerecht, der Faktor $\\varepsilon(f)$ wächst dort aber noch. Das Produkt steigt also weiter, und der neue Gipfel liegt bei höherer Frequenz. Daraus würde ich ein zu großes $T$ berechnen.\n\nProbe mit einem Beispiel: Für $\\varepsilon\\propto f$ muss man das Maximum von $\\frac{x^4}{e^x-1}$ suchen. Die Bedingung ist $x=4(1-e^{-x})$, also $x\\approx3{,}92$ statt $2{,}82$. Die abgelesene Temperatur wäre dann um den Faktor $3{,}92/2{,}82\\approx1{,}39$ zu hoch.\n\nDer Körper muss also gar nicht schwarz sein. Für das Gipfelthermometer reicht es, dass er im Bereich des Gipfels bei allen Frequenzen denselben Bruchteil abstrahlt. Meine Voraussetzung von vorhin war damit strenger als nötig. Bei der abgestrahlten Leistung wäre das aber anders, denn A gibt nur 40 % von $\\sigma T^4$ ab.",
+      "coach": [
+        "**Beides ist richtig. Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist gespeichert.**\n\n- **Ablesen und Genauigkeit:** Du hast $T\\approx4080\\,\\mathrm K$ bestimmt und wegen des flachen Gipfels auf den Bereich $3570$ bis $4680\\,\\mathrm K$ eingegrenzt.\n- **Voraussetzung:** Bei A bleibt der Gipfel liegen, bei B rückt er zu höheren Frequenzen. Dein Test mit $\\varepsilon\\propto f$ ($x\\approx3{,}92$, also $T$ um den Faktor $1{,}39$ zu hoch) belegt das auch mit Zahlen.\n\nDu hast deine frühere Bedingung selbst richtig abgeschwächt: Der Körper muss nicht schwarz sein. Streng genommen darf er nur auch abseits des Gipfels nicht so viel stärker strahlen, dass dort ein noch höherer Punkt entsteht.\n\nDeine Schlussbemerkung, dass A nur $40\\,\\%$ von $\\sigma T^4$ abgibt, führt direkt zum nächsten Thema: aus Strahlungsleistung und Oberfläche die **effektive Temperatur** bestimmen und daraus auf die Größe eines Sterns schließen. Vorher ist noch **1 Lernkarte** dieses Bausteins fällig.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Gipfelthermometer?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 8,
+        "learner": 7.9
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, dann machen wir hier Schluss. Deine beiden heute erreichten Lernziele sind gespeichert.\n\nWenn du ein anderes Mal weitermachst, starte einfach auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis dann!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.6
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "In dieser Einheit ist heute **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+              "frontierGoalIds": [
+                "e0c6a403-d3fd-5731-9d42-48c1912dc3b9"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "1ed5d1dd-5274-54ca-b7a3-6359c035192f",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "8e86e083-d118-571b-970c-ea77a61e0423",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.6
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen\n\nBeim letzten Ziel hat dir **eine Stelle** des Spektrums, der Gipfel, die Temperatur verraten. Jetzt geht es um die **gesamte** Leistung, die ein Körper abstrahlt. Für einen schwarzen Körper gilt:\n\n$$P=\\sigma A T^4,\\qquad \\sigma = 5{,}67\\cdot10^{-8}\\,\\mathrm{\\frac{W}{m^2K^4}}$$\n\nDabei ist $A$ die Oberfläche, bei einer Kugel $4\\pi R^2$. Die Temperatur, die ein schwarzer Körper gleicher Größe bräuchte, um dieselbe Leistung abzustrahlen, heißt **effektive Temperatur**.\n\n**Probier es selbst:** Der Stern Sirius A strahlt etwa $P = 9{,}7\\cdot10^{27}\\,\\mathrm W$ ab und hat einen Radius von etwa $R = 1{,}19\\cdot10^{9}\\,\\mathrm m$.\n\nWie groß ist seine effektive Temperatur? Schreib deinen Rechenweg kurz mit auf.\n\nWenn dir das noch zu neu ist, sag Bescheid. Dann rechne ich dir zuerst ein Beispiel vor."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+              "frontierGoalIds": [
+                "e0c6a403-d3fd-5731-9d42-48c1912dc3b9"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Umstellen:**\n$$T_{eff}=\\left(\\frac{P}{\\sigma\\cdot 4\\pi R^2}\\right)^{1/4}$$\n\n**Oberfläche:**\n$$A=4\\pi\\,(1{,}19\\cdot10^{9}\\,\\mathrm m)^2\\approx1{,}78\\cdot10^{19}\\,\\mathrm{m^2}$$\n\n**Einsetzen:**\n$$T^4=\\frac{9{,}7\\cdot10^{27}}{5{,}67\\cdot10^{-8}\\cdot1{,}78\\cdot10^{19}}\\,\\mathrm{K^4}\\approx9{,}61\\cdot10^{15}\\,\\mathrm{K^4}$$\n\nZweimal die Wurzel gezogen:\n$$T_{eff}\\approx 9900\\,\\mathrm K$$\n\n**Kurze Probe:** Die Sonne hat etwa $5800\\,\\mathrm K$, $R_\\odot\\approx7\\cdot10^8\\,\\mathrm m$ und $P_\\odot\\approx3{,}8\\cdot10^{26}\\,\\mathrm W$. Sirius A hat den $1{,}7$-fachen Radius und die rund $25$-fache Leistung. Damit ist $T/T_\\odot=(25/1{,}7^2)^{1/4}\\approx1{,}7$, also etwa $9900\\,\\mathrm K$. Das passt.",
+      "coach": [
+        "Das stimmt: **$T_{eff}\\approx 9900\\,\\mathrm K$**, sauber umgestellt und gerechnet. Deine Probe über die Verhältnisse zur Sonne ist besonders gut, weil sie ohne $\\sigma$ auskommt.\n\nJetzt die **umgekehrte Richtung**, mit einer kleinen Erweiterung.\n\nDer Stern Beteigeuze strahlt etwa $P = 4{,}6\\cdot10^{31}\\,\\mathrm W$ ab, seine Temperatur ist etwa $T = 3600\\,\\mathrm K$.\n\n1. Wie groß ist sein Radius, wenn du ihn als schwarzen Körper behandelst?\n2. Nimm nun an, $3600\\,\\mathrm K$ sei seine **wirkliche** Temperatur, er strahle aber bei jeder Frequenz nur $60\\,\\%$ so viel ab wie ein schwarzer Körper. Die gesamte Leistung bleibt gleich. Ist er dann größer oder kleiner als in Teil 1, und um welchen Faktor? Begründe kurz."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 7.8,
+        "learner": 6
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Radius als schwarzer Körper**\n\n$$R=\\sqrt{\\frac{P}{4\\pi\\sigma T^4}}$$\n\n- $T^4=(3600\\,\\mathrm K)^4\\approx1{,}68\\cdot10^{14}\\,\\mathrm{K^4}$\n- Leistung je Quadratmeter: $\\sigma T^4\\approx9{,}52\\cdot10^{6}\\,\\mathrm{W/m^2}$\n- Oberfläche: $A=\\dfrac{4{,}6\\cdot10^{31}}{9{,}52\\cdot10^{6}}\\,\\mathrm{m^2}\\approx4{,}83\\cdot10^{24}\\,\\mathrm{m^2}$\n- $R=\\sqrt{A/4\\pi}\\approx6{,}2\\cdot10^{11}\\,\\mathrm m$\n\nDas sind fast 900 Sonnenradien, also rund 4 Abstände Erde–Sonne.\n\nProbe über Sirius A: $R/R_{Sir}=\\sqrt{P/P_{Sir}}\\cdot(T_{Sir}/T)^2\\approx 68{,}9\\cdot7{,}56\\approx521$, und $521\\cdot1{,}19\\cdot10^9\\,\\mathrm m\\approx6{,}2\\cdot10^{11}\\,\\mathrm m$. Das passt.\n\n**2. Nur 60 % Abstrahlung**\n\nEr ist dann **größer**. Jeder Quadratmeter gibt nur $0{,}6\\,\\sigma T^4$ ab, weil der Faktor 0,6 bei allen Frequenzen gleich ist und deshalb auch für das Integral gilt. Für dieselbe Leistung braucht er $1/0{,}6\\approx1{,}67$-mal so viel Fläche. Da $A\\propto R^2$ ist, wächst der Radius um\n\n$$\\frac{1}{\\sqrt{0{,}6}}\\approx1{,}29,$$\n\nalso auf etwa $8{,}0\\cdot10^{11}\\,\\mathrm m$.",
+      "coach": [
+        "Richtig, beide Teile:\n\n- **Radius:** $R\\approx6{,}2\\cdot10^{11}\\,\\mathrm m$ stimmt, und deine Gegenprobe über Sirius A bestätigt es.\n- **60 % Abstrahlung:** Er ist größer, um den Faktor $1/\\sqrt{0{,}6}\\approx1{,}29$. Du hast auch den entscheidenden Punkt begründet: Weil der Faktor bei allen Frequenzen gleich ist, gilt er auch für die gesamte Leistung.\n\nDamit ist **„Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen“** aus meiner Sicht gemeistert und gespeichert.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme „Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen“. Wollen wir so weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.1,
+        "learner": 8.2
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern so weiter, zum bisherigen Thema habe ich keine Fragen. Dann mache ich jetzt die Lernkarte und gehe danach mit „Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen“ weiter.",
+      "coach": [
+        "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann starten wir mit dem Umrechnen des Spektrums."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "1ed5d1dd-5274-54ca-b7a3-6359c035192f",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 3.4,
+        "learner": 4.1
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen\n\nZum Einstieg ein scheinbarer Widerspruch. Wir nehmen die Sonne als schwarzen Körper mit $5800\\,\\mathrm K$:\n\n- Über der **Frequenz** aufgetragen liegt der Gipfel bei $341\\,\\mathrm{THz}$. Mit $\\lambda=c/f$ sind das etwa $880\\,\\mathrm{nm}$, also Infrarot.\n- Über der **Wellenlänge** aufgetragen liegt der Gipfel bei etwa $500\\,\\mathrm{nm}$, also im sichtbaren Licht.\n\nBeides ist richtig. Der Schlüssel ist: Ein schmales Band enthält **dieselbe Energie**, egal ob du seine Grenzen in Hertz oder in Metern angibst.\n\n$$u_\\lambda\\,\\Delta\\lambda\\approx u_f\\,\\Delta f$$\n\nDabei ist $u_f$ die Energie je Volumen und je Hertz, $u_\\lambda$ die Energie je Volumen und je Meter Wellenlänge.\n\n**Deine erste Aufgabe:**\n\n1. Wie kommst du damit von $u_f$ zu $u_\\lambda$? Leite den Umrechnungsfaktor aus $f=c/\\lambda$ her.\n2. Warum rückt der Gipfel dadurch an eine andere Stelle, und in welche Richtung?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 7.7,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Umrechnungsfaktor**\n\nAus $f=\\dfrac c\\lambda$ folgt durch Ableiten\n\n$$\\frac{df}{d\\lambda}=-\\frac{c}{\\lambda^2}\\quad\\Rightarrow\\quad\\Delta f\\approx\\frac{c}{\\lambda^2}\\,\\Delta\\lambda$$\n\nDas Minuszeichen sagt nur, dass $f$ sinkt, wenn $\\lambda$ steigt. Für die Bandbreite zählt der Betrag. In $u_\\lambda\\,\\Delta\\lambda=u_f\\,\\Delta f$ eingesetzt:\n\n$$u_\\lambda(\\lambda)=u_f\\!\\left(\\frac c\\lambda\\right)\\cdot\\frac{c}{\\lambda^2}$$\n\nEinheitenprobe: $\\dfrac{\\mathrm J}{\\mathrm{m^3\\,Hz}}\\cdot\\dfrac{\\mathrm{Hz}}{\\mathrm m}=\\dfrac{\\mathrm J}{\\mathrm{m^3\\,m}}$, das passt.\n\n**2. Warum der Gipfel wandert**\n\nGleich breite Wellenlängenbänder sind nicht gleich breite Frequenzbänder. Ein Band von 1 nm umfasst bei kurzen Wellenlängen viel mehr Hertz als bei langen. Deshalb wird $u_f$ nicht überall mit demselben Faktor malgenommen: $c/\\lambda^2$ wächst zu kleinen $\\lambda$ hin.\n\nAm alten Gipfel ($880\\,\\mathrm{nm}$) ist $u_f$ flach, der Faktor steigt aber noch in Richtung kürzerer Wellenlängen. Also rückt der Gipfel zu **kürzeren Wellenlängen**, das heißt zu höheren Frequenzen. Das passt zu den $500\\,\\mathrm{nm}$, denn das entspricht etwa $600\\,\\mathrm{THz}$ statt $341\\,\\mathrm{THz}$.\n\nEs ist eigentlich dasselbe Argument wie bei Körper B: Ein nicht konstanter Faktor verschiebt das Maximum.",
+      "coach": [
+        "Beides ist richtig:\n\n- **Umrechnung:** Du hast $u_\\lambda(\\lambda)=u_f(c/\\lambda)\\cdot c/\\lambda^2$ selbst hergeleitet, das Minuszeichen richtig gedeutet und die Einheiten geprüft.\n- **Gipfel:** Der Faktor $c/\\lambda^2$ ist nicht konstant. Am Maximum von $u_f$ ist die Kurve flach, der Faktor steigt aber zu kürzeren Wellenlängen hin. Deshalb liegt der Gipfel von $u_\\lambda$ bei kürzeren Wellenlängen.\n\nDamit ist **„Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen“** aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes ist wieder **1 Lernkarte** fällig. Danach käme die **„Abschlussaufgabe · Vom Ofen zur Sonne“**. Das ist eine Prüfung, die du ohne Hilfen bearbeitest und einmal vollständig abgibst. Wollen wir so weitermachen, oder hast du noch Fragen zum Umrechnen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "16f194de-ca73-5223-b796-c697ef541c0d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 10.3,
+        "learner": 7.5
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern so weiter, zum Umrechnen habe ich keine Fragen. Ich mache jetzt die Lernkarte und gehe danach an die Abschlussaufgabe „Vom Ofen zur Sonne“.",
+      "coach": [
+        "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann starten wir die Abschlussaufgabe „Vom Ofen zur Sonne“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "1ed5d1dd-5274-54ca-b7a3-6359c035192f",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 3.1,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Vom Ofen zur Sonne\n\n**Maximal 12 Punkte.** Du bearbeitest alles allein und gibst **einmal vollständig** ab. Vorher prüfe oder bespreche ich keinen Teil.\n\n---\n\nDie Konstante des Verschiebungsgesetzes über der Frequenz ist $5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}$.\n\n### 1. Roter Überriese\n\nDas Spektrum eines roten Überriesen wurde über der Frequenz gemessen. Jede Höhe ist auf etwa $2\\,\\%$ genau, der größte Wert ist gleich $1$ gesetzt.\n\n| Frequenz in $\\mathrm{THz}$ | $140$ | $160$ | $180$ | $205$ | $230$ | $250$ | $270$ |\n|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|\n| Höhe | $0{,}86$ | $0{,}93$ | $0{,}98$ | $1{,}00$ | $0{,}98$ | $0{,}95$ | $0{,}90$ |\n\n**a)** Bestimme aus dem Gipfel die Temperatur des Sterns. Zwischen welchen Werten liegt sie, wenn du nur die Lage des Gipfels benutzt und die Messgenauigkeit berücksichtigst? Warum brauchst du seine Entfernung nicht?\n\n**b)** Die gesamte Strahlungsleistung des Sterns ist $1{,}0\\cdot10^5$-mal so groß wie die der Sonne. Rechne für die Sonne mit $5800\\,\\mathrm K$ und behandle beide als schwarze Körper. Wievielmal so groß wie der Radius der Sonne ist sein Radius?\n\n### 2. Ofen\n\nIn einem Ofen mit der Temperatur dieses Sterns hat die Energiedichte $u_f$ bei $205\\,\\mathrm{THz}$ den Wert $340\\,\\mathrm{\\mu J/(m^3\\,THz)}$ und bei $361\\,\\mathrm{THz}$ den Wert $206\\,\\mathrm{\\mu J/(m^3\\,THz)}$.\n\n**a)** Rechne beide Werte in Energiedichten je Nanometer Wellenlänge um. Begründe deinen Rechenweg. An welcher der beiden Stellen ist die Kurve über der Wellenlänge höher?\n\n**b)** Jemand sagt: „Über der Frequenz liegt der Gipfel bei $205\\,\\mathrm{THz}$. Über der Wellenlänge liegt er bei $0{,}83\\,\\mathrm{\\mu m}$, und das sind $361\\,\\mathrm{THz}$. Eine der beiden Angaben muss falsch sein.“ Kläre den Widerspruch.\n\n### 3. Staubkörner\n\nWinzige Staubkörner im Weltall sind viel kleiner als die Wellenlänge ihrer Strahlung. Deshalb strahlen sie schwächer als ein schwarzer Körper. Nimm an, dass sie bei der Frequenz $f$ nur den Bruchteil $Kf$ dessen abgeben, was ein schwarzer Körper derselben Temperatur abgeben würde. $K$ ist eine Konstante, und $Kf$ ist bei allen wichtigen Frequenzen viel kleiner als $1$.\n\n**a)** Der Staub erwärmt sich von $20\\,\\mathrm K$ auf $40\\,\\mathrm K$. Bei welcher Frequenz und in welcher Höhe findest du einen Punkt seiner alten Strahlungskurve wieder? Auf das Wievielfache wächst die gesamte Strahlungsleistung? Begründe beides durch Skalieren.\n\n**b)** Jemand bestimmt die Temperatur des Staubs aus dem Gipfel, als wäre er ein schwarzer Körper. Ist das Ergebnis richtig, zu hoch oder zu niedrig? Begründe.\n\n### 4. Glühendes Metall\n\nEin glühendes Stück Metall hat eine Oberfläche von $40\\,\\mathrm{cm^2}$ und strahlt $140\\,\\mathrm W$ ab. Der Gipfel seines Spektrums liegt über der Frequenz bei $71\\,\\mathrm{THz}$. Das Metall gibt bei jeder Frequenz denselben Bruchteil dessen ab, was ein schwarzer Körper derselben Temperatur abgeben würde. Bestimme seine effektive Temperatur, seine wirkliche Temperatur und diesen Bruchteil. Es ist $\\sigma=5{,}67\\cdot10^{-8}\\,\\mathrm{\\frac{W}{m^2\\,K^4}}$.\n\n---\n\n**Hinweise zur Bearbeitung**\n- Schreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte.\n- Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung.\n- Rechne mit gerundeten Werten, wo es sich anbietet. Kleine Abweichungen durch Runden kosten nichts.\n- Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte.\n- Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\n**Konstanten, wo nötig:** $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 13.2,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abschlussaufgabe „Vom Ofen zur Sonne“\n\n## 1. Roter Überriese\n\n**a) Temperatur**\n\nDer größte Messwert liegt bei 205 THz:\n$$T=\\frac{205\\cdot10^{12}\\,\\mathrm{Hz}}{5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}}\\approx 3490\\,\\mathrm K$$\n\n**Genauigkeit:** Die Werte bei 180 und 230 THz (je 0,98) liegen nur 2 % unter dem größten Wert. Das ist so viel wie die Messungenauigkeit, also kann der Gipfel auch dort liegen. Bei 160 THz (0,93) und 250 THz (0,95) ist der Abstand größer als die Ungenauigkeit. Der Gipfel liegt also etwa zwischen 180 und 230 THz:\n$$T\\approx 3060\\,\\mathrm K \\text{ bis } 3910\\,\\mathrm K$$\n\nDas sind rund ±12 %.\n\n**Entfernung:** Sie schwächt das Licht bei allen Frequenzen um denselben Faktor. Die Höhen ändern sich, die Lage des Gipfels nicht. Vorausgesetzt ist, dass unterwegs nichts (z. B. Staub) frequenzabhängig schluckt.\n\n**b) Radius**\n\nAus $P=\\sigma\\,4\\pi R^2T^4$ folgt durch Teilen durch die Werte der Sonne:\n$$\\frac{R}{R_\\odot}=\\sqrt{\\frac{P}{P_\\odot}}\\left(\\frac{T_\\odot}{T}\\right)^2=\\sqrt{10^5}\\cdot\\left(\\frac{5800}{3490}\\right)^2\\approx 316\\cdot 2{,}77\\approx 875$$\n\nDer Radius ist also etwa 880-mal so groß wie der der Sonne. Mit der Temperaturspanne aus a) sind es etwa 700 bis 1140.\n\n## 2. Ofen\n\n**a) Umrechnung**\n\nEin schmales Band enthält dieselbe Energie, egal wie man seine Grenzen angibt: $u_\\lambda\\,\\Delta\\lambda=u_f\\,\\Delta f$. Aus $f=c/\\lambda$ folgt für den Betrag $\\Delta f=\\frac{c}{\\lambda^2}\\Delta\\lambda=\\frac{f^2}{c}\\Delta\\lambda$, also $u_\\lambda=u_f\\cdot\\frac{f^2}{c}$.\n\n| $f$ | $\\lambda=c/f$ | Breite eines 1-nm-Bandes | $u_\\lambda$ |\n|---|---|---|---|\n| 205 THz | 1463 nm | 0,140 THz | $340\\cdot0{,}140\\approx 47{,}6\\,\\mathrm{\\mu J/(m^3\\,nm)}$ |\n| 361 THz | 831 nm | 0,434 THz | $206\\cdot0{,}434\\approx 89{,}5\\,\\mathrm{\\mu J/(m^3\\,nm)}$ |\n\nÜber der Wellenlänge ist die Kurve **bei 361 THz (831 nm) höher**, etwa 1,9-mal so hoch, obwohl es über der Frequenz umgekehrt ist.\n\n**b) Widerspruch**\n\nBeide Angaben sind richtig. „Gipfel“ bedeutet: das Band mit der meisten Energie unter **gleich breiten** Bändern. Gleich breite Frequenzbänder und gleich breite Wellenlängenbänder sind aber verschiedene Vergleiche. Ein 1-nm-Band umfasst bei 361 THz etwa 3-mal so viele Hertz wie bei 205 THz. Der Faktor $c/\\lambda^2$ ist nicht konstant und verschiebt deshalb das Maximum zu kürzeren Wellenlängen. Den Gipfel darf man also nicht einfach mit $\\lambda=c/f$ umrechnen: 205 THz entsprechen 1,46 µm, dort liegt aber nicht der Gipfel von $u_\\lambda$.\n\n## 3. Staubkörner\n\n**a) Skalieren**\n\nDie Strahlungskurve ist proportional zu $g(f,T)=Kf\\cdot u_f(f,T)$. Damit die Besetzung gleich bleibt, muss $x=hf/k_BT$ gleich bleiben. Bei doppelter Temperatur schaut man also bei $2f$ nach:\n$$g(2f,40\\,\\mathrm K)=K\\cdot 2f\\cdot 2^3u_f(f,20\\,\\mathrm K)=16\\,g(f,20\\,\\mathrm K)$$\n\nJeder alte Punkt findet sich **bei doppelter Frequenz in 16-facher Höhe** wieder.\n\nDie Gesamtleistung ist die Fläche unter der Kurve. Sie ist 16-mal so hoch und 2-mal so breit, wächst also **auf das 32-Fache** ($P\\propto T^5$). Dabei bleiben Größe der Körner und $K$ gleich.\n\n**b) Temperatur aus dem Gipfel**\n\nDas Ergebnis ist **zu hoch**. Der Bruchteil $Kf$ steigt mit $f$. Am Gipfel der Planck-Kurve ist diese waagerecht, der Faktor wächst aber noch, also liegt das Maximum des Produkts bei höherer Frequenz.\n\nQuantitativ sucht man das Maximum von $\\frac{x^4}{e^x-1}$: Aus $x=4(1-e^{-x})$ folgt $x\\approx3{,}92$ statt $2{,}82$. Die abgelesene Temperatur ist also etwa 1,39-mal zu hoch.\n\n## 4. Glühendes Metall\n\n**Effektive Temperatur** (aus der gesamten Leistung, $A=4{,}0\\cdot10^{-3}\\,\\mathrm{m^2}$):\n$$T_{eff}=\\left(\\frac{P}{\\sigma A}\\right)^{1/4}=\\left(\\frac{140}{5{,}67\\cdot10^{-8}\\cdot4{,}0\\cdot10^{-3}}\\,\\mathrm{K^4}\\right)^{1/4}\\approx 886\\,\\mathrm K$$\n\n**Wirkliche Temperatur:** Ein bei allen Frequenzen gleicher Bruchteil verschiebt den Gipfel nicht, also gilt das Verschiebungsgesetz:\n$$T=\\frac{71\\cdot10^{12}}{5{,}88\\cdot10^{10}}\\,\\mathrm K\\approx 1207\\,\\mathrm K$$\n\n**Bruchteil:** Es ist $P=\\varepsilon\\,\\sigma AT^4$ und zugleich $P=\\sigma AT_{eff}^4$, also\n$$\\varepsilon=\\left(\\frac{T_{eff}}{T}\\right)^4=\\left(\\frac{886}{1207}\\right)^4\\approx 0{,}29$$\n\nProbe: Ein schwarzer Körper bei 1207 K gäbe auf dieser Fläche etwa 482 W ab, und $140/482\\approx0{,}29$.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Bestanden: 12 von 12 Punkten\n\n| Teil | Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|---|\n| 1a | Temperatur aus dem Gipfel | 2,25 / 2,25 | rund $3490\\,\\mathrm K$ |\n| 1a | Temperaturbereich | 0,5 / 0,5 | 180 bis 230 THz, also 3060 bis 3910 K, mit der Messgenauigkeit begründet |\n| 1a | Entfernung | 0,25 / 0,25 | gleicher Faktor bei allen Frequenzen |\n| 1b | Radius | 0,75 / 0,75 | rund 875-facher Sonnenradius |\n| 2a | Umrechnung | 2,25 / 2,25 | begründet, $47{,}6$ und $89{,}5\\,\\mathrm{\\mu J/(m^3\\,nm)}$, höher bei 831 nm |\n| 2b | Widerspruch | 0,5 / 0,5 | zwei verschiedene Vergleiche, ungleiche Bandbreiten |\n| 3a | Skalieren der Kurve | 2,25 / 2,25 | doppelte Frequenz, 16-fache Höhe |\n| 3a | Gesamtleistung | 0,5 / 0,5 | 32-fach |\n| 3b | Gipfel des Staubs | 0,5 / 0,5 | Temperatur zu hoch, richtig begründet |\n| 4 | Glühendes Metall | 2,25 / 2,25 | $886\\,\\mathrm K$, $1207\\,\\mathrm K$, Bruchteil $0{,}29$ |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern mit ihr überein. In 1b rechnet sie mit gerundeten $3500\\,\\mathrm K$ und erhält etwa 870, dein Wert liegt im Rahmen der Rundung. In 3b gehst du mit dem Faktor von etwa 1,39 über das Verlangte hinaus, und auch das stimmt.\n\nDie Abschlussaufgabe ist damit aus meiner Sicht gemeistert und gespeichert. Im aktuellen Lernbereich ist jetzt kein Ziel mehr offen. Die Überprüfung der Lernkarten dieser Einheit ist erst **morgen** möglich, weil du die Karten heute gelernt hast.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen? Wenn du zur Aufgabe noch Fragen hast, klären wir die vorher."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+            "expectedStateVersion": 11,
+            "earnedPoints": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 16.2,
+        "learner": 24.3
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung, zur Aufgabe habe ich keine Fragen. Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns den nächsten Lernbereich auswählen. Wenn du einen empfiehlst, nehme ich den.",
+      "coach": [
+        "Ich habe als Lernbereich den **gesamten Kurs „Das Plancksche Strahlungsgesetz“** eingestellt. Damit sind alle noch offenen Ziele erreichbar. Als Nächstes steht der **„Einstieg in Teil I“** an, der Boltzmann-Faktor.\n\nVorher sind **21 Lernkarten** fällig. In der Kartenansicht liegt jetzt der erste Stapel mit 10 Karten. Übe ihn und schreib mir danach „weiter“. Wenn du die Karten lieber später machen willst, sag es, dann starten wir direkt mit dem Einstieg."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "448bc171-ae9f-5e63-9e3a-f2198821b8c2"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "orientActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+              "frontierGoalIds": [
+                "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "87351059-d471-5fd3-a673-9cb832b9c456",
+                "d1a0d030-9b88-5596-915a-f2539d973f93",
+                "b74c0d3f-49e2-5dee-9122-47a992140fdb",
+                "e31bcec5-6c39-5b12-ba92-b3102654cc56"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 21,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "448bc171-ae9f-5e63-9e3a-f2198821b8c2",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 13,
+            "dueCards": 10
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 10,
+        "storedRatings": 10,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 23
+      },
+      "seconds": {
+        "coach": 16.6,
+        "learner": 3.8
+      }
+    }
+  ]
+}

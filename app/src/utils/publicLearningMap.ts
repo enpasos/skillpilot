@@ -8,7 +8,7 @@ import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
 type Language = 'de' | 'en'
 type Titles = Readonly<Record<Language, string>>
 /** How a course looks in the choice of courses (`CourseArt`). */
-export type CourseLook = 'biology' | 'chemistry' | 'mathematics' | 'physics' | 'linear-algebra'
+export type CourseLook = 'biology' | 'chemistry' | 'mathematics' | 'physics' | 'linear-algebra' | 'radiation'
 
 const SCHOOL_SUBJECTS: Readonly<Record<string, Titles & { look: CourseLook }>> = import.meta.env?.MODE === 'package-consumer' ? {} : {
   '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced': { de: 'Mathematik', en: 'Mathematics', look: 'mathematics' },
@@ -19,6 +19,7 @@ const SCHOOL_SUBJECTS: Readonly<Record<string, Titles & { look: CourseLook }>> =
 /** Courses outside the school, each with the school subject it belongs to. The package-consumer edition carries no repository curriculum, so its start page leads to the choice of curricula instead. */
 const UNIVERSITY_COURSES: readonly { landscapeId: string; subject: string; look: CourseLook; title: Titles }[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
   { landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b', subject: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', look: 'linear-algebra', title: { de: 'Lineare Algebra', en: 'Linear Algebra' } },
+  { landscapeId: 'aebed442-a0f3-593b-aaa4-8d8bd48c8218', subject: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', look: 'radiation', title: { de: 'Das Plancksche Strahlungsgesetz', en: 'Planck’s Radiation Law' } },
 ]
 /** The look of a subject or course, for a box of its map. A subject without one stays neutral. */
 export const courseLook = (landscapeId: string | undefined): CourseLook | undefined => landscapeId === undefined ? undefined

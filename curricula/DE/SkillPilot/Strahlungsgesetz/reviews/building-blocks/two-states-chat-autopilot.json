@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "aee28597-b45e-58d6-9a65-ecb0c91ea305",
+  "label": "two-states",
+  "title": "Zwei Zustände im Vergleich",
+  "taskId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+  "contentSha256": "sha256:7b5e9b77aa711b7cf6f23fbed548fa3ac03f5fc03299ea43bf9e69e7727bc79c",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 3 turn(s) (turn 0: ⁻ ² ³ ¹; turn 1: ⁻ ² ³ ¹ ⁹; turn 2: ⁻ ² ⁰ ¹)"
+  ],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "af7b480132295b1fc191f2aad764d24213ea17c6",
+    "backendBuild": "af7b480132295b1fc191f2aad764d24213ea17c6",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:903f4254fc47698ecd11b3d7cb8382ff0db72b2f398d5e808e15c964e2827345",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:743d598717b556467117a5b6814597159ccc6093cde7ae330144b22079b10ddd",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6f8513fc67a8bfe5e301e984587e995e76ed45aecd296f58ad77487bb75a800a",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        12,
+        13
+      ],
+      "presentedInTurn": 12,
+      "taskCoverage": 1,
+      "handedInTurn": 13,
+      "evaluatedInTurn": 13,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        13
+      ],
+      "earnedPoints": 12,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 13,
+      "receipt": {
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:0664d461b769056bcd87bd28bb2113f737fe33d3f1d76ff0a22314f8799dc51b",
+        "rubricRevision": "sha256:53d4b8a39c649188e81d77020c6fb5e5463a0514ca790d9bf76c390ed9dce70d",
+        "fingerprint": "sha256:76317ef94df02c1ae727ec9e4dd7eda0c0800901c6f35d86ab7db132a2a6b65c",
+        "passedAt": "2026-12-28T14:17:23.220837Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        14
+      ],
+      "nextGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 5,
+      "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 11,
+      "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 14,
+      "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "focusGoalIds": [
+        "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "8511d8ca-287d-51c2-9c09-47652aa7c9b1": false,
+        "81229b00-3f12-51e6-afd5-d42f48164dd0": false,
+        "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": false
+      },
+      "closingTask": {
+        "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "focusGoalIds": [
+        "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "8511d8ca-287d-51c2-9c09-47652aa7c9b1": true,
+        "81229b00-3f12-51e6-afd5-d42f48164dd0": true,
+        "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": false
+      },
+      "closingTask": {
+        "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "focusGoalIds": [
+        "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "8511d8ca-287d-51c2-9c09-47652aa7c9b1": true,
+        "81229b00-3f12-51e6-afd5-d42f48164dd0": true,
+        "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": false
+      },
+      "closingTask": {
+        "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+      "focusGoalIds": [
+        "40d08abe-e486-5b74-a4fa-b62bbe7a70fe"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "8511d8ca-287d-51c2-9c09-47652aa7c9b1": true,
+        "81229b00-3f12-51e6-afd5-d42f48164dd0": true,
+        "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": true
+      },
+      "closingTask": {
+        "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 12,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:0664d461b769056bcd87bd28bb2113f737fe33d3f1d76ff0a22314f8799dc51b",
+            "rubricRevision": "sha256:53d4b8a39c649188e81d77020c6fb5e5463a0514ca790d9bf76c390ed9dce70d",
+            "fingerprint": "sha256:76317ef94df02c1ae727ec9e4dd7eda0c0800901c6f35d86ab7db132a2a6b65c",
+            "passedAt": "2026-12-28T14:17:23.220837Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "5759a232-0b72-5bf3-af81-1eada8a44984": "Abschlussaufgabe · Zwei Zustände im Vergleich",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 0.5342,
+    "learnerUsd": 0.1028,
+    "totalUsd": 0.637
+  },
+  "durationSeconds": 199,
+  "startedAt": "2026-12-28T14:14:30.726Z",
+  "finishedAt": "2026-12-28T14:17:49.451Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "**Dein aktives Lernziel: Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind**\n\nStell dir ein Atom vor, das mit einer großen Umgebung fester Temperatur *T* Energie austauscht. Es springt immer wieder zwischen seinen Zuständen hin und her. Wie oft findest du es im höheren Zustand, verglichen mit dem tieferen?\n\nIm thermischen Gleichgewicht gilt für zwei einzelne Zustände mit dem Energieabstand ΔE:\n\n$$\\frac{P_\\text{oben}}{P_\\text{unten}} = e^{-\\Delta E/(k_BT)}$$\n\n- Die rechte Seite heißt **Boltzmann-Faktor**.\n- *k_B T* ist die **thermische Energie**, mit k_B = 1,38 · 10⁻²³ J/K und *T* in Kelvin.\n- Entscheidend ist, wie groß ΔE **im Vergleich zu** k_B T ist.\n\n**Beispiel:** Bei 300 K ist k_B T = 4,14 · 10⁻²¹ J. Bei ΔE = 2,87 · 10⁻²¹ J ist der Exponent etwa −0,693 und das Verhältnis 0,50. Auf eine Beobachtung oben kommen also zwei unten.\n\nWarum die Regel gilt, kommt in den nächsten Bausteinen. Jetzt geht es darum, was sie aussagt.\n\n**Deine erste Frage, gern erst aus dem Bauch heraus:** Wir bleiben beim Beispiel mit dem Verhältnis 0,50. Was passiert mit dem Verhältnis, wenn du den Energieabstand verdoppelst? Und was, wenn du stattdessen die Temperatur verdoppelst? Begründe deine Antworten über den Exponenten.\n\nWenn dir etwas unklar ist, frag einfach, dann erkläre ich es erst genauer."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 13.2
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Aus dem Bauch heraus: Bei doppeltem Abstand wird der obere Zustand seltener, bei doppelter Temperatur häufiger. Aber nicht einfach halb bzw. doppelt so häufig, weil beides im Exponenten steht.\n\nRechnung, ausgehend von x = ΔE/(k_B T) = 0,693 und Verhältnis e^(−x) = 0,50:\n\n- **ΔE verdoppelt:** Der Exponent wird −2 · 0,693 = −1,386. Das Verhältnis ist e^(−1,386) = (e^(−0,693))² = 0,50² = **0,25**. Oben zu unten ist also 1 : 4.\n- **T verdoppelt:** T steht im Nenner, der Exponent wird −0,693/2 = −0,347. Das Verhältnis ist e^(−0,347) = √0,50 ≈ **0,71**. Auf etwa 7 Beobachtungen oben kommen 10 unten.\n\nKurz geprüft: Verdopple ich ΔE und T gleichzeitig, bleibt ΔE/(k_B T) gleich und damit auch das Verhältnis 0,50. Das passt, weil es nur auf den Vergleich von ΔE mit k_B T ankommt.\n\nEine Frage habe ich noch: Wenn T immer größer wird, geht der Exponent gegen 0 und das Verhältnis gegen 1. Heißt das, der obere Zustand kann nie häufiger sein als der untere?",
+      "coach": [
+        "Ja, alles richtig, auch deine Gegenprobe. Du hast sauber über den Exponenten argumentiert: Verdoppeln von ΔE **quadriert** das Verhältnis, Verdoppeln von *T* zieht die **Wurzel**.\n\n**Zu deiner Frage:** Ja. Für zwei **einzelne** Zustände im thermischen Gleichgewicht mit ΔE > 0 ist der Exponent bei jeder Temperatur negativ, das Verhältnis also kleiner als 1. Beim Heizen nähert es sich der 1 von unten, überschreitet sie aber nie.\n\nDie beiden Einschränkungen sind wichtig:\n\n- **Einzelne Zustände:** Haben mehrere Zustände dieselbe höhere Energie, kann diese *Energie insgesamt* häufiger vorkommen als die tiefere, obwohl jeder einzelne Zustand darin seltener ist.\n- **Gleichgewicht:** Wird von außen Energie hineingepumpt, wie bei einem Laser, kann der obere Zustand häufiger besetzt sein. Dann gilt der Boltzmann-Faktor mit der Umgebungstemperatur aber nicht.\n\n**Jetzt andersherum und mit neuen Zahlen** (k_B = 1,38 · 10⁻²³ J/K):\n\n1. Bei 500 K beobachtest du den oberen Zustand eines Atoms 20-mal so selten wie den unteren. Wie groß ist der Energieabstand?\n2. Bei welcher Temperatur wäre derselbe obere Zustand nur noch 4-mal so selten wie der untere?\n3. Ein anderes Zustandspaar hat ΔE = 1,0 · 10⁻¹⁹ J. Wie groß ist das Verhältnis bei 300 K, und was bedeutet das anschaulich? Begründe es durch den Vergleich mit der thermischen Energie."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8.1,
+        "learner": 6
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Energieabstand bei 500 K**\n\n„20-mal so selten“ heißt P_oben/P_unten = 1/20.\n\ne^(−ΔE/(k_B T)) = 1/20 ⇒ ΔE = k_B T · ln 20\n\nk_B T = 1,38 · 10⁻²³ J/K · 500 K = 6,90 · 10⁻²¹ J\n\nΔE = 6,90 · 10⁻²¹ J · 3,00 ≈ **2,07 · 10⁻²⁰ J**\n\n**2. Temperatur für das Verhältnis 1/4**\n\nT = ΔE/(k_B · ln 4) = 500 K · ln 20 / ln 4 = 500 K · 3,00/1,386 ≈ **1080 K**\n\nProbe: Der obere Zustand soll häufiger sein als bei 500 K, also muss T höher sein. Das passt.\n\n**3. ΔE = 1,0 · 10⁻¹⁹ J bei 300 K**\n\nk_B T = 4,14 · 10⁻²¹ J\n\nΔE/(k_B T) ≈ 24,2\n\nP_oben/P_unten = e^(−24,2) ≈ **3 · 10⁻¹¹**\n\nAnschaulich: Auf rund 30 Milliarden Beobachtungen unten kommt nur etwa eine oben. Der Energieabstand ist etwa 24-mal so groß wie die thermische Energie. Die Umgebung liefert so viel Energie auf einmal also nur äußerst selten, und das Atom ist praktisch immer im unteren Zustand.",
+      "coach": [
+        "**Alle drei Aufgaben sind richtig. Das Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Energieabstand:** Du hast den Boltzmann-Faktor richtig nach ΔE aufgelöst: k_B T · ln 20 ≈ 2,07 · 10⁻²⁰ J.\n- **Temperatur:** Dein Weg über ln 20 / ln 4 ist elegant, weil k_B und ΔE gar nicht neu eingesetzt werden müssen. Genauer sind es etwa 1081 K, und deine Plausibilitätsprobe stimmt.\n- **Großer Abstand:** ≈ 3 · 10⁻¹¹ stimmt, und du hast es richtig am Verhältnis ΔE zu k_B T (etwa 24) gedeutet.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach geht es mit dem Thema „Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen“ weiter.\n\nIst es in Ordnung, wenn wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zum Boltzmann-Faktor bleiben?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 8.3,
+        "learner": 6.6
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns mit der Karte weitermachen.",
+      "coach": [
+        "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie im Kartenfenster und bewerte dich dort selbst.\n\nSchreib mir „weiter“, wenn du fertig bist, dann machen wir mit den Wahrscheinlichkeiten aller Zustände weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "aee28597-b45e-58d6-9a65-ecb0c91ea305",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 2.4
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "**Dein aktives Lernziel: Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen**\n\nDer Boltzmann-Faktor ist nur ein **Verhältnis**, noch keine Wahrscheinlichkeit. Aus „oben zu unten = 1/2“ folgt nicht, dass das Atom in der Hälfte der Fälle oben ist. Auf eine Beobachtung oben kommen zwei unten, also ist P_oben = 1/3 und P_unten = 2/3.\n\nAllgemein gehst du so vor:\n\n1. Der tiefste Zustand bekommt das **Gewicht** 1.\n2. Jeder andere Zustand bekommt als Gewicht seinen Boltzmann-Faktor gegenüber dem tiefsten.\n3. Jede Wahrscheinlichkeit ist das Gewicht geteilt durch die **Summe aller Gewichte**. Zusammen ergeben sie 1.\n\n**Jetzt du:**\n\n**a)** Ein System hat vier Zustände mit den Energien 0, ε, ε und 2ε. Zwei Zustände haben also dieselbe Energie. Die Temperatur ist so, dass der Boltzmann-Faktor für einen Schritt ε genau 0,4 beträgt. Berechne die Wahrscheinlichkeiten aller vier Zustände. Wie groß ist die Wahrscheinlichkeit, die Energie ε zu messen, und wie groß ist die mittlere Energie?\n\n**b)** Jetzt rückwärts: In einer großen Probe gleicher Teilchen mit genau drei Zuständen findest du im Gleichgewicht 60 % im tiefsten, 30 % im mittleren und 10 % im obersten. Wie groß sind die Boltzmann-Faktoren der beiden oberen Zustände gegenüber dem tiefsten?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Der Boltzmann-Faktor für ε ist 0,4, für 2ε ist er 0,4² = 0,16.\n\nGewichte: 1; 0,4; 0,4; 0,16. Die Summe ist 1,96.\n\n- P(0) = 1/1,96 ≈ **0,510**\n- P(erster Zustand mit ε) = 0,4/1,96 ≈ **0,204**\n- P(zweiter Zustand mit ε) = 0,4/1,96 ≈ **0,204**\n- P(2ε) = 0,16/1,96 ≈ **0,082**\n\nProbe: 0,510 + 0,204 + 0,204 + 0,082 = 1,000.\n\n**Energie ε messen:** Beide Zustände zählen, also P = 0,8/1,96 ≈ **0,408**.\n\n**Mittlere Energie:** ⟨E⟩ = 0 · 0,510 + ε · 0,408 + 2ε · 0,082 ≈ **0,57 ε**\n\n**b)** Die Boltzmann-Faktoren sind die Verhältnisse zum tiefsten Zustand, die Summe der Gewichte kürzt sich dabei heraus:\n\n- mittlerer Zustand: 30 % / 60 % = **0,5**\n- oberster Zustand: 10 % / 60 % = **1/6 ≈ 0,17**\n\nProbe: Die Gewichte 1; 0,5; 1/6 ergeben zusammen 5/3, und 1 geteilt durch 5/3 ist 0,6. Das passt.\n\nBei a) fällt mir auf: Die Energie ε insgesamt (0,408) ist seltener als die Energie 0 (0,510). Bei mehr Zuständen mit ε oder höherer Temperatur könnte sich das aber umdrehen, so wie du es vorhin erklärt hast.",
+      "coach": [
+        "**Beides ist vollständig richtig. Auch dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Wahrscheinlichkeiten:** Gewichte, Summe 1,96 und Normierungsprobe stimmen. Die beiden Zustände mit ε hast du erst einzeln geführt und dann für die Energie addiert.\n- **Mittlere Energie:** ≈ 0,57 ε ist richtig.\n- **Rückwärts:** Du hast durch den Anteil des tiefsten Zustands geteilt und nicht durch das Ganze. Das ist genau der Punkt.\n\nDeine Beobachtung am Schluss stimmt: Mit drei Zuständen bei ε wäre das Niveau bei gleichem Faktor schon 3 · 0,4 = 1,2-mal so häufig wie der Grundzustand. Genau darum geht es im nächsten Thema, „Zustände gleicher Energie richtig zusammenzählen“.\n\nDavor ist wieder **1 Lernkarte** dieser Einheit fällig. Ist es in Ordnung, wenn wir mit ihr weitermachen, oder hast du noch Fragen zu den Wahrscheinlichkeiten?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 8,
+        "learner": 6.8
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, dann machen wir hier Schluss. Deine beiden erreichten Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 2.3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit deinem aktuellen Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "aee28597-b45e-58d6-9a65-ecb0c91ea305",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 9.7
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Zustände gleicher Energie richtig zusammenzählen\n\nDu weißt schon: Der Boltzmann-Faktor vergleicht **einzelne Zustände**. Oft haben aber mehrere verschiedene Zustände dieselbe Energie. Zusammen bilden sie ein **Energieniveau**.\n\nStell dir ein System im thermischen Gleichgewicht vor:\n\n- Das untere Niveau besteht aus **einem** Zustand.\n- Das obere Niveau besteht aus **drei** Zuständen mit gleicher Energie.\n- Bei der gegebenen Temperatur ist der Boltzmann-Faktor \\(e^{-\\Delta E/(k_BT)} = 0{,}5\\).\n\n**Was meinst du: Wie oft hat das System die obere Energie im Vergleich zur unteren? Und warum?**\n\nEine erste Vermutung genügt. Wenn dir die Idee neu ist, erkläre ich sie dir auch gern zuerst an einem Beispiel."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich vermute, die obere Energie kommt **1,5-mal so oft** vor wie die untere: Jeder der drei oberen Zustände hat für sich das Gewicht 0,5, und weil sie verschiedene Möglichkeiten für dieselbe Energie sind, addiere ich sie zu 3 · 0,5 = 1,5 gegenüber 1 unten.",
+      "coach": [
+        "**Richtig, und die Begründung auch.** Jeder einzelne obere Zustand ist nur halb so wahrscheinlich wie der untere. Die drei zusammen machen die obere Energie trotzdem 1,5-mal so häufig. „Seltener je Zustand“ und „häufiger als Niveau“ passen also zusammen.\n\n**Jetzt andersherum.** In einem anderen System im thermischen Gleichgewicht gibt es nur zwei Energieniveaus:\n\n- unten **2 Zustände**,\n- oben **6 Zustände**.\n\nEine Messung zeigt: Das obere Niveau kommt **1,2-mal so oft** vor wie das untere.\n\n1. Jemand sagt: „Das kann nicht stimmen, die höhere Energie muss doch seltener sein.“ Was antwortest du? Rechne dazu aus, wie häufig *ein einzelner* oberer Zustand im Vergleich zu *einem einzelnen* unteren ist.\n2. Welcher Anteil der Teilchen ist im oberen Niveau?\n3. Bei welchem Boltzmann-Faktor wären beide Niveaus gleich häufig?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 6.7,
+        "learner": 4
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Ist 1,2-mal so oft möglich?**\n\nJa, denn „höhere Energie ist seltener“ gilt nur für **einzelne Zustände**, nicht für ganze Niveaus. Mit b als Boltzmann-Faktor gilt:\n\noben/unten = (6 · b)/(2 · 1) = 3b = 1,2 ⇒ **b = 0,4**\n\nEin einzelner oberer Zustand ist also nur 0,4-mal so häufig wie ein einzelner unterer. Weil es oben aber dreimal so viele Zustände gibt, ist das Niveau insgesamt 3 · 0,4 = 1,2-mal so häufig.\n\n**2. Anteil im oberen Niveau**\n\n1,2 bezieht sich auf „oben zu unten“, der Anteil auf das Ganze:\n\n1,2/(1 + 1,2) = 6/11 ≈ **0,545**, also etwa 55 %.\n\nProbe mit Gewichten: oben 6 · 0,4 = 2,4, unten 2, und 2,4/4,4 = 0,545. Das passt.\n\n**3. Beide Niveaus gleich häufig**\n\n6 · b = 2 ⇒ **b = 1/3**\n\nDas ist etwas kleiner als 0,4, die Temperatur wäre also etwas niedriger. Das passt, weil das obere Niveau dann weniger häufig ist als vorher.",
+      "coach": [
+        "**Alle drei Antworten stimmen.** Nach meiner Einschätzung beherrschst du „Zustände gleicher Energie richtig zusammenzählen“, und das ist gespeichert.\n\n- **Zustand und Niveau:** Du hast sauber getrennt. Je Zustand ist das Verhältnis 0,4, also unter 1, für die ganzen Niveaus 1,2.\n- **Anteil:** 6/11 ≈ 55 % ist richtig, weil du durch die Summe beider Gewichte geteilt hast.\n- **Gleichstand:** b = 1/3 stimmt, ebenso dein Schluss auf die niedrigere Temperatur, denn bei gleichem Energieabstand wird der Boltzmann-Faktor mit sinkender Temperatur kleiner.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt die „Abschlussaufgabe · Zwei Zustände im Vergleich“.\n\nIst es für dich in Ordnung, so weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "5759a232-0b72-5bf3-af81-1eada8a44984"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 7.9,
+        "learner": 6.3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, das ist in Ordnung, lass uns so weitermachen.",
+      "coach": [
+        "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann kommt die Abschlussaufgabe."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "aee28597-b45e-58d6-9a65-ecb0c91ea305",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 3.7,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Zwei Zustände im Vergleich\n\nDas läuft wie eine Klassenarbeit: Du bearbeitest alle Teile selbstständig und gibst sie **einmal vollständig** ab. Ausgewertet wird erst danach. Maximal sind **12 Punkte** erreichbar.\n\n---\n\n**1.** Kohlenstoffatome in kalten Gaswolken dienen als Thermometer. Nimm an, dass sie mit dem Gas im thermischen Gleichgewicht sind. Drei Energieniveaus spielen dabei eine Rolle. Das tiefste besteht aus einem einzigen Zustand. Das mittlere liegt um \\(3{,}26\\cdot10^{-22}\\,\\mathrm J\\) über dem tiefsten und besteht aus drei Zuständen. Das oberste liegt um \\(8{,}62\\cdot10^{-22}\\,\\mathrm J\\) über dem tiefsten und besteht aus fünf Zuständen.\n\na) Eine Wolke hat die Temperatur \\(40\\,\\mathrm K\\). Bestimme für einen einzelnen Zustand des mittleren Niveaus, wie häufig er im Vergleich zum tiefsten Zustand ist. Jemand schließt daraus: „Also kommt das mittlere Niveau nur gut halb so oft vor wie das tiefste.“ Beurteile diesen Schluss mit einer Rechnung.\n\nb) Welcher Anteil der Atome befindet sich bei \\(40\\,\\mathrm K\\) in jedem der drei Niveaus?\n\nc) In einer anderen Wolke kommen das tiefste und das mittlere Niveau genau gleich oft vor. Wie kalt ist diese Wolke?\n\n**2.** In einer Probe haben alle Teilchen genau zwei einzelne Zustände. Sie ist bei der Temperatur \\(T\\) im thermischen Gleichgewicht. Von \\(5000\\) Teilchen befinden sich \\(1000\\) im oberen Zustand. Jemand schreibt dazu: „Der Boltzmann-Faktor zwischen den beiden Zuständen ist \\(1000/5000=0{,}2\\).“\n\na) Finde den Fehler. Bestimme dann den Abstand der beiden Energien als Vielfaches von \\(k_BT\\).\n\nb) Die absolute Temperatur der Probe wird verdoppelt. Wie viele Teilchen erwartest du danach im oberen Zustand?\n\nc) Lässt sich durch weiteres Heizen erreichen, dass im Gleichgewicht ein Teilchen eher oben als unten zu finden ist? Begründe.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens \\(0{,}5\\) Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig, \\(k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\)."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nIch rechne mit Gewichten: Anzahl der Zustände mal Boltzmann-Faktor, das tiefste Niveau hat das Gewicht 1.\n\n**a)** k_B T = 1,38 · 10⁻²³ J/K · 40 K = 5,52 · 10⁻²² J\n\nEin einzelner mittlerer Zustand im Vergleich zum tiefsten:\nb₁ = e^(−3,26/5,52) = e^(−0,591) ≈ **0,554**\n\nDer Schluss ist **falsch**. Die 0,554 gelten nur für einen einzelnen Zustand. Das mittlere Niveau hat aber drei Zustände:\nNiveau Mitte / Niveau unten = 3 · 0,554 ≈ **1,66**\n\nDas mittlere Niveau kommt also etwa 1,7-mal so oft vor wie das tiefste, nicht nur gut halb so oft.\n\n**b)** Oberster Einzelzustand: b₂ = e^(−8,62/5,52) = e^(−1,562) ≈ 0,210\n\nGewichte der Niveaus:\n- unten: 1\n- Mitte: 3 · 0,554 = 1,662\n- oben: 5 · 0,210 = 1,049\n\nSumme: 3,711\n\nAnteile:\n- unten: 1/3,711 ≈ **26,9 %**\n- Mitte: 1,662/3,711 ≈ **44,8 %**\n- oben: 1,049/3,711 ≈ **28,3 %**\n\nProbe: Die Summe ist 100 %.\n\n**c)** Beide Niveaus sind gleich häufig, wenn 3 · e^(−ΔE₁/(k_B T)) = 1 ist. Daraus folgt ΔE₁/(k_B T) = ln 3.\n\nT = 3,26 · 10⁻²² J / (1,38 · 10⁻²³ J/K · 1,099) ≈ **21,5 K**\n\nProbe: Das ist kälter als 40 K, wo das mittlere Niveau noch häufiger war. Das passt.\n\n**Aufgabe 2**\n\n**a)** Der Fehler: 1000/5000 ist der **Anteil** der oberen Teilchen an allen. Der Boltzmann-Faktor ist das Verhältnis **oben zu unten**. Unten sind 5000 − 1000 = 4000 Teilchen.\n\nb = 1000/4000 = **0,25**\n\ne^(−ΔE/(k_B T)) = 0,25 ⇒ **ΔE = ln 4 · k_B T ≈ 1,39 k_B T**\n\n**b)** Bei 2T halbiert sich der Exponent, also ist b' = √0,25 = 0,5.\n\nAnteil oben: 0,5/(1 + 0,5) = 1/3\n\nAnzahl oben: 5000/3 ≈ **1667 Teilchen** (unten etwa 3333).\n\n**c)** **Nein.** Für ΔE > 0 ist der Exponent −ΔE/(k_B T) bei jeder Temperatur negativ, also gilt oben/unten < 1. Beim Heizen geht der Exponent gegen 0 und das Verhältnis von unten gegen 1. Der Anteil oben nähert sich damit 50 % (2500 Teilchen), übersteigt sie aber nie. Weil jedes Niveau hier nur aus einem Zustand besteht, kann auch die Zahl der Zustände daran nichts ändern.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung hast du die Abschlussaufgabe „Zwei Zustände im Vergleich“ gemeistert, und das ist gespeichert.\n\n| Teil | Bewertet | Punkte |\n|---|---|---|\n| 1a | Verhältnis je Zustand: Energieabstand mit k_B T verglichen, 0,554 | 2,25 / 2,25 |\n| 1a | Schluss widerlegt: drei Zustände, Niveau 1,66-mal so häufig | 2,25 / 2,25 |\n| 1b | Gewicht des obersten Niveaus, etwa 1,05 | 0,5 / 0,5 |\n| 1b | Anteile 27 %, 45 % und 28 % | 2,25 / 2,25 |\n| 1c | Ansatz mit den drei Zuständen, T ≈ 21,5 K | 1,25 / 1,25 |\n| 2a | Anteil und Verhältnis unterschieden, 1000/4000 | 0,75 / 0,75 |\n| 2a | ΔE = ln 4 · k_B T | 0,75 / 0,75 |\n| 2b | Exponent halbiert, neuer Faktor ½ | 0,75 / 0,75 |\n| 2b | Faktor in Anteil umgerechnet, etwa 1667 Teilchen | 0,75 / 0,75 |\n| 2c | Faktor bleibt unter 1, oben nie wahrscheinlicher als unten | 0,5 / 0,5 |\n\nDeine Lösung stimmt mit der Musterlösung in Weg und Ergebnissen überein. Besonders klar ist, dass du Anteil und Verhältnis in beiden Richtungen auseinandergehalten hast: In 1b teilst du durch die Summe, in 2a bildest du „oben zu unten“.\n\nDamit ist im aktuellen Lernbereich kein Ziel mehr offen. Die Überprüfung deiner Lernkarten aus dieser Einheit öffnet sich morgen. Weiter geht es, indem du hier im Chat den nächsten Lernbereich wählst.\n\nMöchtest du jetzt den nächsten Bereich aussuchen, oder hast du noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+            "expectedStateVersion": 9,
+            "earnedPoints": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 14.7,
+        "learner": 12
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Auswertung! Zur Aufgabe habe ich keine Fragen mehr. Ich habe heute noch Zeit und möchte gern weiterlernen. Welchen Lernbereich empfiehlst du als Nächstes? Den würde ich dann nehmen.",
+      "coach": [
+        "Ich empfehle **„Warum exponentiell?“**. Du hast bisher mit dem Boltzmann-Faktor gerechnet, und hier erfährst du, woher er kommt. Den Bereich habe ich für dich eingestellt.\n\nDein aktives Lernziel: Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen\n\n**Die Idee:** Nimmt ein Atom Energie auf, fehlt sie seiner Umgebung, dem „Speicher“. Bei einem winzigen Speicher kannst du abzählen, auf wie viele Arten sich die übrige Energie dort verteilen kann. Dabei gilt eine Annahme: Im Gleichgewicht ist jede genaue Verteilung der gesamten Energie **gleich wahrscheinlich**.\n\n**Probier es aus:**\n\n- Ein Atom hat drei Zustände mit den Energien \\(0\\), \\(\\varepsilon\\) und \\(2\\varepsilon\\).\n- Sein Speicher besteht aus **vier** weiteren Atomen A, B, C und D. Jedes kann höchstens eine Energieportion \\(\\varepsilon\\) halten.\n- Insgesamt gibt es **zwei** Portionen, und keine geht verloren.\n\n1. Wie wahrscheinlich ist jeder der drei Zustände des Atoms?\n2. Erkläre, warum der Zustand mit höherer Energie seltener ist, obwohl das Atom selbst keinen Zustand bevorzugt.\n\nVersuch es ruhig mit einer ersten Idee. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "40d08abe-e486-5b74-a4fa-b62bbe7a70fe"
+            ],
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 15.4,
+        "learner": 3.5
+      }
+    }
+  ]
+}
