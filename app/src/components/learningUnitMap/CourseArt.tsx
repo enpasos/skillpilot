@@ -31,6 +31,12 @@ const PICTURES: Readonly<Record<CourseLook, () => React.ReactNode>> = {
       <circle cx="46" cy="38" r="6.5" className="lum-art-solid" /><circle cx="155" cy="36" r="7.5" className="lum-art-solid" />
       <circle cx={RINGS[1][0].x} cy="17" r="5.4" className="lum-art-solid" />
     </g></>,
+  // A market: when more is wanted at every price, the point where supply and demand meet moves up along the supply.
+  economics: () => <>
+    <path d="M28 112V10M23 17l5-8 5 8M28 112H162M155 107l8 5-8 5" strokeWidth="1.8" opacity=".6" />
+    <path d="M44 96.4L146 25" strokeWidth="3.4" /><path d="M44 23.6L140 90.8" strokeWidth="3.4" opacity=".6" className="lum-art-demand" />
+    <circle cx="96" cy="60" r="6" className="lum-art-solid lum-art-equilibrium" />
+  </>,
   mathematics: () => <>
     <path d={`${range(16, 156, 20).map(x => `M${x} 0V120`).join('')}${range(18, 118, 20).map(y => `M0 ${y}H170`).join('')}`} strokeWidth="1" opacity=".28" />
     <path d="M36 118V4M31 11l5-8 5 8M0 98H164M157 93l8 5-8 5" strokeWidth="1.8" opacity=".6" />

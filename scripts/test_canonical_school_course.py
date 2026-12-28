@@ -132,6 +132,10 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                                 joint.append(group[0])
                         if len(joint) > 2:
                             self.assertEqual(path, tuple(joint))
+                        elif source.data.get('decksTogether') and len(path) == 3:
+                            section_id = path[-1]
+                            self.assertEqual(section_id, path[1] + '-decks')
+                            self.assertGreater(sum(place[-1] == section_id for _, place in entries.values()), 3)
                         else:
                             self.assertEqual(len(path), 2)
                         if goal in source.data.get('deckLabels', {}):
