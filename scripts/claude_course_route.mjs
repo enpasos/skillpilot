@@ -57,12 +57,10 @@ export function goalsOfAreas(view) {
 }
 
 /**
- * What a learner cannot finish in one go: a card deck, whose cards leave the box only in spaced Verified Recall, and an exam
- * with an experiment that needs a supervised laboratory. The run leaves both open and has to come past them.
+ * What a learner cannot finish in one go: a card deck, whose cards leave the box only in spaced Verified Recall. The run
+ * leaves it open and has to come past it.
  */
-export function leftOpenIds(goals, courseFile) {
-  return new Set([...[...goals.values()].filter(isDeck).map(goal => goal.id), ...(courseFile.supervisedPracticeIds ?? [])])
-}
+export const leftOpenIds = goals => new Set([...goals.values()].filter(isDeck).map(goal => goal.id))
 
 /**
  * What the coach does next with this context. `open` are the goals the learner leaves open.
@@ -151,7 +149,7 @@ export function readWholeCourse(subject, level, repositoryRoot = root) {
     return { unitId: id, title: block.title, term: courseFile.blocks.find(entry => entry.id === id).term, goalIds: block.goalIds, taskId: block.taskId }
   })
   return { subject, level, config, landscapeId: catalog.landscapeId, view, goals, blocks, mapSha256: whole.mapSha256,
-    targets: regularGoalIds(view), open: leftOpenIds(goals, courseFile) }
+    targets: regularGoalIds(view), open: leftOpenIds(goals) }
 }
 
 // --- The run -----------------------------------------------------------------------------------------------------
@@ -284,7 +282,7 @@ export function routeDocument({ course, mode, connector, backendCommit, run }) {
       preparationsPassed: run.steps.filter(step => !own.has(step.goalId)).length,
       // Only what no one finishes in one go; a goal the way never reached is a finding.
       stayedOpen: course.targets.filter(id => course.open.has(id) && !run.passed.has(id)).map(id => ({ goalId: id, title: titleOf(id),
-        reason: isDeck(course.goals.get(id)) ? 'cards leave the box only in spaced recall' : 'needs a supervised experiment' })),
+        reason: 'cards leave the box only in spaced recall' })),
       // How often the backend started or proposed a goal the learner cannot finish in one go, so that the coach went past it.
       passedOver: [...run.declined].map(([id, times]) => ({ goalId: id, title: titleOf(id), times })),
       areasChosen: run.areas.map(({ title, after }) => ({ title, afterStep: after })),
