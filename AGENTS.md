@@ -4035,6 +4035,10 @@ Interpretation rules:
   names one of its goals. The demanded goals are targets, the others are prepared, and the closing task of the block is
   a target. The evidence `course-block` is applicability evidence only, never source coverage. Reason: every target
   needs a task that closes it, and a block that a Land knows only in part would have none.
+- Card decks that belong to no single term stand at the end of their stage. When there are more than three of them, they
+  share one section „Lernkarten“ (`<stage id>-decks`), switched on with `decksTogether: true` in the same file (decision
+  for Economics, 28 December 2026). Side by side they would shrink the titles on the first level of the map. The section
+  has no result of its own, and every deck keeps its own.
 - The applicability compiler additionally supports an explicit
   `extendedData.assessmentApplicabilityBasis = { kind: "allOfGoalApplicability", goalRefs: [...] }`
   for those atomic endpoints. It evaluates the referenced goals freshly through
