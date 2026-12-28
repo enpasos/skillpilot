@@ -10,6 +10,8 @@ export interface LandingStoryState {
   /** Shows a scene. A running story goes on from there, a paused one stays. */
   show: (scene: number) => void
   toggle: () => void
+  /** Stands still while something else covers it, and goes on afterwards. */
+  rest: (resting: boolean) => void
 }
 
 /** The story runs by itself, except for visitors who asked their device for less motion. */
@@ -39,6 +41,10 @@ export function useLandingStory(language: LabelLanguage, { nextStep, bubble }: P
     else flight.current?.play()
     setPlaying(!playing)
   }, [playing])
-  const story: LandingStoryState = { scene, playing, show, toggle }
+  const rest = useCallback((resting: boolean) => {
+    if (resting) flight.current?.pause()
+    else if (playing) flight.current?.play()
+  }, [playing])
+  const story: LandingStoryState = { scene, playing, show, toggle, rest }
   return { story, stage, track }
 }
