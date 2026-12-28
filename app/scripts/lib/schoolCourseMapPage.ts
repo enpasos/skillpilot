@@ -78,7 +78,7 @@ export async function openSchoolCourseMaps() {
     await page.locator('.lum-canvas[aria-busy="false"] .react-flow__node').first().waitFor({ timeout: 120_000 })
     return { page, errors, requests }
   }
-  return { open, close: async () => {
+  return { open, landscapeId: (subject: string) => catalogs.get(subject)?.landscapeId, close: async () => {
     await browser.close()
     await server.close()
     await rm(cacheDir, { recursive: true, force: true })

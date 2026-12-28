@@ -28,12 +28,18 @@ type SchoolCourse = { landscapeId: string; course: keyof typeof SCHOOL_COURSES }
 
 /** The school courses whose map has M8. `testPublicSchoolMapUi.ts` compares the list with the published levels. */
 export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
+  { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'seki' },
+  { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'gk' },
+  { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'lk' },
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'seki' },
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'gk' },
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'lk' },
   { landscapeId: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', course: 'seki' },
   { landscapeId: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', course: 'gk' },
   { landscapeId: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', course: 'lk' },
+  { landscapeId: 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0', course: 'seki' },
+  { landscapeId: 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0', course: 'gk' },
+  { landscapeId: 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0', course: 'lk' },
 ]
 
 /**
@@ -52,6 +58,9 @@ export const goalPathExamples = (language: Language) => GOAL_PATH_EXAMPLES.map((
 
 /** Opens the learning map at once instead of the goal behind it. */
 const OPEN_MAP_PARAMETER = 'map'
+
+/** The learner's own Cockpit with its map opened at a goal. */
+export const learnerMapAddress = (goalId: string) => `/learner/${goalId}?${OPEN_MAP_PARAMETER}=1`
 
 /** The start page with the choice of all curricula. */
 export const CURRICULUM_CHOICE_PATH = '/?choose=explorer'

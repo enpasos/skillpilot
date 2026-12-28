@@ -761,7 +761,7 @@ const App: React.FC = () => {
             <Route path="/faq" element={<FaqView />} />
             <Route path="/faq/coach-setup" element={<CoachProviderMatrixView />} />
             <Route path="/plugins" element={<PluginCatalogView />} />
-            {GOAL_PATHS_AVAILABLE && ['/weg/:name', '/path/:name'].map(path => <Route key={path} path={path} element={<GoalPathView />} />)}
+            {GOAL_PATHS_AVAILABLE && ['/weg/:name', '/path/:name'].map(path => <Route key={path} path={path} element={<GoalPathView learnerId={role === 'learner' && hasActiveSession ? sanitizedSkillpilotId : ''} />} />)}
         <Route path="/legal" element={<LegalView />} />
             <Route path="/privacy" element={<PrivacyView />} />
             <Route path="/imprint" element={<ImprintView />} />

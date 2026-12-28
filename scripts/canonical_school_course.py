@@ -128,11 +128,6 @@ class Course:
                 if exam.get('reviewStatus') != 'released' or set(exam['coveredGoalIds']) != set(block['goalIds']):
                     raise ValueError(f'{bid}: task {task} is not a released exact match')
                 self.owner[task] = bid
-        # Practice exams that need a supervised laboratory follow the closing task, which every learner can take.
-        self.supervised = set(source.get('supervisedPracticeIds', ()))
-        unplaced = self.supervised - {t for b in self.blocks.values() for t in b.get('practiceIds', ())}
-        if unplaced:
-            raise ValueError(f'supervised practice outside every block: {sorted(unplaced)}')
         self.requires = {g: set(row.get('requires', ())) for g, row in goals.items()}
         for dependent, bid in self.owner.items():
             block = self.blocks[bid]
@@ -192,20 +187,15 @@ class Course:
             if not goals:
                 continue  # The first goal of this block has not been authored yet.
             keys, _ = ordered(goals, self.requires, bid)
-            supervised = []
             for task in block.get('practiceIds', ()):
                 # Insert each single-goal check after the last skill it uses.
                 demand = self.demand([task]) | set(self.goals[task]['examData'].get('coveredGoalIds', ()))
                 positions = [i for i, g in enumerate(keys) if g in demand]
                 if not positions:
                     raise ValueError(f'{bid}: unrelated practice {task}')
-                if task in self.supervised:
-                    supervised.append(task)
-                else:
-                    keys.insert(max(positions) + 1, task)
+                keys.insert(max(positions) + 1, task)
             if 'taskId' in block:
                 keys.append(block['taskId'])
-            keys += supervised
             children = list(map(target, keys))
             # The assessment, or an earlier edition kept for practice, has the block's name. Label its role in the view
             # so the parent and the closing entry are distinguishable (CPV-203).

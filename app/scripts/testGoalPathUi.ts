@@ -11,7 +11,7 @@ import { createServer } from 'vite'
 import type { GoalPathData } from '../src/utils/goalPath'
 
 // The whole path to a goal, on the real application: under its own address, over the learning map and from the explorer.
-// The browser remembers a learner, and nothing about this learner may be read or written.
+// Only the sent link reads the progress of a learner signed in to this browser. Nothing is ever written.
 const courseId = '3bdc6a37-9468-50ab-aee4-0a6180db477b', target = 'dc750adf-de41-529b-8eb0-cd96d85253dc'
 const course = JSON.parse(await readFile(new URL(
   '../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', import.meta.url), 'utf8')) as {
@@ -29,6 +29,12 @@ function pathTo(goalId: string, english: boolean): GoalPathData {
       return { id, title: english ? goal.titleEn : goal.title, description: english ? goal.descriptionEn : goal.description, subject: courseId, stage: 0, requires: goal.requires ?? [] } }) }
 }
 const leading = pathTo(target, false).goals.length - 1
+
+/** The learner signed in to this browser: a goal reached, one credited, one active, and one outside the own course. */
+const learnerId = 'SP-REMEMBERED-LEARNER', onPath = pathTo(target, false).goals.map(goal => goal.id).filter(id => id !== target)
+const [reached, active, foreign] = [onPath[0], onPath[1], onPath[2]]
+/** `none`: nobody is signed in. `gone`: the browser remembers an access that no longer exists. */
+type Session = 'none' | 'learner' | 'gone'
 
 const cacheDir = await mkdtemp(join(tmpdir(), 'skillpilot-goal-path-'))
 const app = fileURLToPath(new URL('../', import.meta.url))
@@ -49,15 +55,16 @@ assert.ok(address && typeof address !== 'string')
 const origin = `http://127.0.0.1:${address.port}`
 const browser = await chromium.launch({ headless: true })
 
-async function visit(width: number, run: (page: Page, requests: string[]) => Promise<void>) {
+async function visit(width: number, session: Session, run: (page: Page, requests: string[]) => Promise<void>, readsLearner = false) {
   const context = await browser.newContext({ viewport: { width, height: 860 }, hasTouch: width < 760, reducedMotion: 'reduce', serviceWorkers: 'block',
     permissions: ['clipboard-read', 'clipboard-write'] })
   await context.addInitScript('globalThis.__name = value => value')
-  await context.addInitScript(() => {
+  await context.addInitScript(id => {
     if (!localStorage.getItem('skillpilot_lang')) localStorage.setItem('skillpilot_lang', 'de')
+    if (!id) return
     localStorage.setItem('skillpilot_role', 'learner')
-    localStorage.setItem('skillpilot_id', 'SP-REMEMBERED-LEARNER')
-  })
+    localStorage.setItem('skillpilot_id', id)
+  }, session === 'none' ? '' : learnerId)
   const requests: string[] = [], errors: string[] = []
   await context.route('**/*', route => {
     const request = route.request(), url = new URL(request.url())
@@ -69,13 +76,17 @@ async function visit(width: number, run: (page: Page, requests: string[]) => Pro
     if (goal) return route.fulfill({ json: pathTo(goal.id, url.searchParams.get('lang') === 'en') })
     if (url.pathname.startsWith('/api/ui/goal-paths/')) return route.fulfill({ status: 204 })
     if (url.pathname === `/api/ui/landscapes/${courseId}/closure`) return route.fulfill({ json: [course] })
+    const about = session === 'learner' && url.pathname.startsWith(`/api/ui/learners/${learnerId}/`) && url.pathname.split('/').pop()
+    if (about === 'mastery') return route.fulfill({ json: { mastery: { [reached]: 1, [active]: 0 } } })
+    if (about === 'state') return route.fulfill({ json: { activeGoal: { id: active } } })
+    if (about === 'planning-scope') return route.fulfill({ json: { scopeAtomicGoalIds: [target, ...onPath.filter(id => id !== foreign)] } })
     return route.fulfill({ status: 404, json: {} })
   })
   const page = await context.newPage()
   page.on('pageerror', error => errors.push(error.message))
   await run(page, requests)
   assert.deepEqual(requests.filter(request => !request.startsWith('GET ')), [], 'nothing is written')
-  assert.deepEqual(requests.filter(request => /learners|updates/u.test(request)), [], 'nothing about the remembered learner is read')
+  if (!readsLearner) assert.deepEqual(requests.filter(request => /learners|updates/u.test(request)), [], 'nothing about a learner is read')
   assert.deepEqual(errors, [])
   await context.close()
 }
@@ -83,7 +94,15 @@ async function visit(width: number, run: (page: Page, requests: string[]) => Pro
 const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth
   && [...document.querySelectorAll('.gp-list *')].every(element => element.closest('.katex') || element.getBoundingClientRect().right <= innerWidth + 1))
 
-const ownAddress = (width: number) => visit(width, async (page, requests) => {
+/** What everyone gets: no progress, the way home, the public map and the start of learning. */
+async function seenByVisitor(page: Page) {
+  assert.equal(await page.locator('.gp-reached, .gp-dot--own').count(), 0, 'a visitor sees no progress')
+  assert.equal(await page.getByTestId('goal-path-home').getAttribute('href'), '/')
+  assert.equal(await page.getByTestId('goal-path-map').getAttribute('href'), `/explorer/${target}?l=${courseId}&map=1`)
+  assert.equal(await page.getByTestId('goal-path-start').count(), 1)
+}
+
+const ownAddress = (width: number) => visit(width, 'none', async (page, requests) => {
   const wide = width >= 900
   await page.goto(`${origin}/weg/dc750adf`)
   await page.getByTestId('goal-path').waitFor()
@@ -98,7 +117,7 @@ const ownAddress = (width: number) => visit(width, async (page, requests) => {
   await page.getByRole('button', { name: `Alle ${leading} Lernziele zeigen` }).click()
   assert.equal(await page.locator('[data-list-goal]').count(), leading + 1, 'on request the list holds every goal')
   assert.ok(await fits(page))
-  assert.equal(await page.locator('.gp-reached, .gp-dot--own').count(), 0, 'a visitor sees no progress')
+  await seenByVisitor(page)
 
   // A chosen goal opens in its place, and the picture lights what leads to it.
   const chosen = await page.locator('.gp-step > .gp-entry').nth(4).getAttribute('data-list-goal')
@@ -136,7 +155,39 @@ const ownAddress = (width: number) => visit(width, async (page, requests) => {
   assert.equal(await page.getByTestId('goal-path-missing').getByRole('link').count(), 3, 'an unknown address offers the examples')
 })
 
-const overTheMap = (width: number) => visit(width, async page => {
+// The link a learner sends or keeps leads them back to what they saw: their progress and their own map.
+const ownAddressSignedIn = (width: number) => visit(width, 'learner', async (page, requests) => {
+  await page.goto(`${origin}/weg/dc750adf`)
+  await page.getByText(new RegExp(`1 von ${leading}`, 'u')).waitFor()
+  assert.equal(page.url(), `${origin}/weg/${longSlug}`, 'the address says nothing about the learner')
+  const learner = `GET /api/ui/learners/${learnerId}`
+  assert.deepEqual([...new Set(requests)].sort(), ['GET /api/ui/goal-paths/dc750adf', `${learner}/mastery`, `${learner}/planning-scope`, `${learner}/state`],
+    'the progress comes without the catalogs')
+  assert.equal(await page.getByTestId('goal-path-home').getAttribute('href'), '/learner')
+  assert.equal(await page.getByTestId('goal-path-start').count(), 0, 'nobody who learns here is asked to start')
+  assert.equal(await page.getByTestId('goal-path-map').getAttribute('href'), `/learner/${target}?map=1`)
+  assert.ok(await fits(page))
+  await page.getByRole('button', { name: `Alle ${leading} Lernziele zeigen` }).click()
+  await page.locator(`[data-list-goal="${reached}"] .gp-dot--own`).first().waitFor()
+  await page.locator(`[data-list-goal="${active}"] .gp-dot--active`).first().waitFor()
+  // Only a goal of the own course opens in the own Cockpit.
+  const opens = page.getByTestId('goal-path-detail').getByRole('button', { name: 'Lernziel öffnen' })
+  await page.locator(`[data-list-goal="${foreign}"] .gp-entry-title`).first().click()
+  await page.locator(`[data-list-goal="${foreign}"].is-open`).waitFor()
+  assert.equal(await opens.count(), 0)
+  await page.locator(`[data-list-goal="${reached}"] .gp-entry-title`).first().click()
+  await page.locator(`[data-list-goal="${reached}"].is-open`).waitFor()
+  assert.equal(await opens.count(), 1)
+}, true)
+
+// An access that no longer exists leaves the page as everyone sees it.
+const ownAddressWithoutAccess = () => visit(1440, 'gone', async page => {
+  await page.goto(`${origin}/weg/dc750adf`)
+  await page.getByTestId('goal-path-start').waitFor()
+  await seenByVisitor(page)
+}, true)
+
+const overTheMap = (width: number) => visit(width, 'learner', async page => {
   const dialog = page.getByTestId('learner-learning-map-dialog'), chip = page.getByTestId('learning-map-goal-path')
   const isOpen = () => dialog.evaluate((element: HTMLDialogElement) => element.open)
   await page.goto(`${origin}/explorer?l=${courseId}&map=1`)
@@ -169,7 +220,7 @@ const overTheMap = (width: number) => visit(width, async page => {
   await page.waitForFunction(id => location.pathname === `/explorer/${id}`, next)
 })
 
-const fromStartPage = () => visit(1440, async page => {
+const fromStartPage = () => visit(1440, 'learner', async page => {
   await page.goto(`${origin}/`)
   assert.equal(await page.getByTestId('public-landing-action-goal-path').getAttribute('href'), '/weg/induktionsgesetz-und-lenzsche-regel-eb1ea150')
 })
@@ -178,6 +229,7 @@ try {
   await fromStartPage()
   // The pages stand on their own, so they run side by side.
   await Promise.all([ownAddress(1440), ownAddress(390), overTheMap(1440), overTheMap(390)])
+  await Promise.all([ownAddressSignedIn(1440), ownAddressSignedIn(390), ownAddressWithoutAccess()])
   console.log('Goal path UI: ok')
 } finally {
   await browser.close()
