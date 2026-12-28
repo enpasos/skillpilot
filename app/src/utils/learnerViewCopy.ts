@@ -38,7 +38,7 @@ export interface LearnerViewCopy {
   memoryVerificationBlockedStatus: string
   memoryVerificationCompleteStatus: string
   memoryVerificationWaitingStatus: string
-  /** No card of the box is testable, and none was tested today: the remaining cards are not released yet. */
+  /** No card of the box is testable, and none was tested or learned today: the remaining cards are not released yet. */
   memoryVerificationNotYetStatus: string
   memoryLockedCardsHint: (count: number) => string
   memoryPracticeBackAction: string

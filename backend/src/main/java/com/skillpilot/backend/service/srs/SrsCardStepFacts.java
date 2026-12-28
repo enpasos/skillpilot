@@ -18,11 +18,13 @@ import java.util.List;
  *        not yet verified card of the context was known in at least two successful practice reviews
  * @param practiceGoalId the deck goal whose due cards the step opens first (projection order), or {@code null}
  * @param checkGoalId the deck goal the unit check covers: the first one with released, not yet
- *        verified cards that were not tested today, or {@code null} when no unit check is available
+ *        verified cards that can be checked today, or {@code null} when no unit check is available
  * @param backendChooses whether the backend chooses the next step (Autopilot on): the coach opens the
  *        practice directly; otherwise the learner chooses and the cards are the first option
  * @param offerKey stable for one goal boundary (the latest completed goal, or the start when none),
  *        unit and opened deck goal; {@code null} when the step has nothing to offer
+ * @param checkFromTomorrow whether no unit check is available today only because the cards were learned
+ *        or tested today
  */
 public record SrsCardStepFacts(
         String practiceScopeId,
@@ -33,13 +35,21 @@ public record SrsCardStepFacts(
         String practiceGoalId,
         String checkGoalId,
         boolean backendChooses,
-        String offerKey) {
+        String offerKey,
+        boolean checkFromTomorrow) {
 
     private static final SrsCardStepFacts NONE =
             new SrsCardStepFacts(null, List.of(), 0, 0, false, null, null, false, null);
 
     public SrsCardStepFacts {
         deckGoalIds = deckGoalIds == null ? List.of() : List.copyOf(deckGoalIds);
+    }
+
+    public SrsCardStepFacts(String practiceScopeId, List<String> deckGoalIds, int dueCards, int boxCards,
+            boolean recallProposalReady, String practiceGoalId, String checkGoalId, boolean backendChooses,
+            String offerKey) {
+        this(practiceScopeId, deckGoalIds, dueCards, boxCards, recallProposalReady, practiceGoalId, checkGoalId,
+                backendChooses, offerKey, false);
     }
 
     /** No card context, or guided card work is not available in it. */

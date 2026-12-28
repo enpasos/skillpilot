@@ -47,6 +47,10 @@ Not accepted as findings:
 - The closing task of 'Die Bahn eines Pucks' uses a rolling ball instead of the puck named in the folder question.
 - The English texts mix 'nearsighted' with British spelling and use both 'potential energy' and 'gravitational potential energy' for Lageenergie.
 
-Map reviewed `sha256:7458d8d03d80b2842286ebe6ca0a8e799422fef1ca7a81518f49118cc535ae30`.
+## After this reading
+
+One prerequisite moved after this reading. The weight of a body was a prerequisite of the goal on buoyancy, and now it is one of the closing task "Fähre und Heißluftballon" ("Ferry and hot-air balloon") of the same building block, because the lesson on buoyancy introduces the weight itself. The text this reader received was generated again from the changed course and is the same, word for word. A fresh reader checked the path into the building block again on the same day and confirmed it.
+
+Map reviewed `sha256:68637e7cbfe7234d52fc977430034f28c1dbd7257241db1bd8f232fb0d8802f8`.
 
 Result: confirmed

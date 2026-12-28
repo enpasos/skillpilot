@@ -62,7 +62,10 @@ function checkEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: S
   assert.deepEqual(graph.kinds(key), ['assessment'])
   assert.deepEqual(graph.parentKeys(key), [graph.resolve(parentId, landscapeId)])
   assert(graph.isAtomic(key) && !graph.reach(key).has(key))
-  const coverage = 'block' in expected ? expected.block.goalIds : 'paper' in expected ? expected.coveredGoalIds : [expected.skillId]
+  const taught = 'block' in expected ? expected.block.goalIds : 'paper' in expected ? expected.coveredGoalIds : [expected.skillId]
+  // A former edition without an offer may examine less than its block teaches today.
+  const coverage = closed ? exam.coveredGoalIds ?? [] : taught
+  assert(coverage.every(target => taught.includes(target)), id)
   const notRequired = 'paper' in expected ? expected.outsideCourse : []
   assert(coverage.length && new Set(coverage).size === coverage.length, id)
   assert.deepEqual(exam.coveredGoalIds?.slice().sort(), [...coverage].sort(), id)

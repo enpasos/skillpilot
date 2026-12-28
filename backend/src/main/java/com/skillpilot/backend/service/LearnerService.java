@@ -2154,7 +2154,12 @@ public class LearnerService {
         return cardStateStore;
     }
 
-    private record SrsGoalSnapshot(boolean mastered, boolean recallAvailable) { }
+    /**
+     * @param recallAvailable whether a card of the deck can be checked today
+     * @param recallTomorrow whether a card can be checked only from tomorrow, because it was tested today or its
+     *        learning goal was passed today
+     */
+    private record SrsGoalSnapshot(boolean mastered, boolean recallAvailable, boolean recallTomorrow) { }
 
     /** The same batched read decides whether a deck is complete and which cards still need their origins. */
     private CompletionInputs completionInputs(String learnerId, Collection<LearningGoal> goals, GoalProjection projection,
@@ -2212,14 +2217,14 @@ public class LearnerService {
         Map<String, SrsGoalSnapshot> result = new LinkedHashMap<>();
         Set<String> countedOrigins = projection == null || (pending == null && projection.courseExcludedGoalIds().isEmpty())
                 ? Set.of() : countedCardOriginGoals(projection);
-        Instant now = Instant.now();
+        Instant now = verifiedRecallNow();
         for (LearningGoal goal : srsGoals.values()) {
             try {
                 String source = getVocabularySource(goal);
                 boolean noReference = source == null || source.isBlank();
                 Resource resource = noReference ? null : deckResourceService.resolveDeckResource(goal.getId(), source);
                 if (resource == null && unresolvableDeckNotPassed) {
-                    result.put(goal.getId(), new SrsGoalSnapshot(false, false));
+                    result.put(goal.getId(), new SrsGoalSnapshot(false, false, false));
                     continue;
                 }
                 if (noReference) throw new SrsStateUnavailableException("Memorization deck reference is missing");
@@ -2228,7 +2233,7 @@ public class LearnerService {
                 if (required.isEmpty()) throw new SrsStateUnavailableException("Required memorization deck is empty for this goal");
                 required = deckCardRelease(projection, goal, SrsCardRelease.all(), countedOrigins).countedCards(required);
                 if (required.isEmpty()) {
-                    result.put(goal.getId(), new SrsGoalSnapshot(false, false));
+                    result.put(goal.getId(), new SrsGoalSnapshot(false, false, false));
                     continue;
                 }
                 SrsCardStateStore.NodeSummary stored = storedByGoal.get(goal.getId());
@@ -2245,8 +2250,11 @@ public class LearnerService {
                     }
                     if (!origins.isEmpty()) pending.put(goal.getId(), Set.copyOf(origins));
                 }
+                boolean available = release != null && hasReleasedRecallCard(required, states, now, release);
+                boolean tomorrow = release != null && !available
+                        && hasRecallCardOfTomorrow(required, states, now, release);
                 result.put(goal.getId(), new SrsGoalSnapshot(SrsCardSelection.deckMastered(required, states),
-                        release != null && hasReleasedRecallCard(required, states, now, release)));
+                        available, tomorrow));
             } catch (RuntimeException error) {
                 if (strict) {
                     if (error instanceof SrsStateUnavailableException unavailable) throw unavailable;
@@ -2278,12 +2286,22 @@ public class LearnerService {
         SrsCardRelease resolved = null;
         for (SrsCard card : cards) {
             SrsCardStateSummary state = states.get(card.id());
-            // Only a card that is still open today needs the (lazily computed) release rule.
+            // Only a card that is still open and was not tested today needs the (lazily computed) release rule.
             if (state != null && (state.recallPassed() || state.testedOn(now, VERIFIED_RECALL_DAY_ZONE))) continue;
             if (resolved == null) resolved = release.get();
             if (SrsCardSelection.recallEligible(card, state, resolved, now, VERIFIED_RECALL_DAY_ZONE)) return true;
         }
         return false;
+    }
+
+    /** Only a card that is still open needs the (lazily computed) release rule. */
+    private boolean hasRecallCardOfTomorrow(List<SrsCard> cards, Map<String, SrsCardStateSummary> states,
+            Instant now, Supplier<SrsCardRelease> release) {
+        return cards.stream().filter(card -> {
+            SrsCardStateSummary state = states.get(card.id());
+            return state == null || !state.recallPassed();
+        }).anyMatch(card -> SrsCardSelection.recallEligibleTomorrow(
+                card, states.get(card.id()), release.get(), now, VERIFIED_RECALL_DAY_ZONE));
     }
 
     private boolean isVerifiedRecallPassed(Object value) {
@@ -2325,9 +2343,11 @@ public class LearnerService {
      * The release rule of issue #85 for this request: counted understanding
      * goals are the learner-facing targets and any extension goals still required
      * as preparations. Passed goals are stored mastery at the threshold plus
-     * unit planning credits.
+     * unit planning credits. The times of the goals passed lately travel with the
+     * release, because a card is checked at the earliest on the next calendar day.
      */
-    private SrsCardRelease cardRelease(GoalProjection projection, Map<String, Double> mastery, Set<String> credits) {
+    private SrsCardRelease cardRelease(String skillpilotId, GoalProjection projection, Map<String, Double> mastery,
+            Set<String> credits) {
         if (projection == null) {
             return SrsCardRelease.all();
         }
@@ -2337,7 +2357,24 @@ public class LearnerService {
                 if (goalId != null && value != null && value >= PLANNING_SCOPE_MASTERY_THRESHOLD) passed.add(goalId);
             });
         }
-        return new SrsCardRelease(countedCardOriginGoals(projection), passed);
+        return new SrsCardRelease(countedCardOriginGoals(projection), passed)
+                .passedAt(recentlyPassedGoals(skillpilotId));
+    }
+
+    /**
+     * When the goals passed today or yesterday were passed. A batch is answered within the learning session it was
+     * issued in, one day at most, so yesterday covers its issue instant. A result kept under a retired goal ID is
+     * older than that and makes no card wait.
+     */
+    private Map<String, Instant> recentlyPassedGoals(String skillpilotId) {
+        Instant since = verifiedRecallNow().atZone(VERIFIED_RECALL_DAY_ZONE).toLocalDate().minusDays(1)
+                .atStartOfDay(VERIFIED_RECALL_DAY_ZONE).toInstant();
+        Map<String, Instant> times = new HashMap<>();
+        for (MasteryRepository.PassedGoal passed : masteryRepository.findGoalsPassedSince(
+                skillpilotId, PLANNING_SCOPE_MASTERY_THRESHOLD, since)) {
+            if (passed.getPassedAt() != null) times.put(passed.getGoalId(), passed.getPassedAt());
+        }
+        return times;
     }
 
     private SrsCardScope reviewedCardScope(GoalProjection projection, String deck) {
@@ -2477,7 +2514,8 @@ public class LearnerService {
         if (learner == null || projection == null) {
             return SrsCardRelease.all();
         }
-        return cardRelease(projection, ordinaryGoalMastery(learner), unitEntryPlanningCredits(learner, projection));
+        return cardRelease(learner.getSkillpilotId(), projection, ordinaryGoalMastery(learner),
+                unitEntryPlanningCredits(learner, projection));
     }
 
     /**
@@ -2524,7 +2562,7 @@ public class LearnerService {
             return false;
         }
         return unavailableVerifiedRecallGoals(learner.getSkillpilotId(), List.of(goal),
-                () -> cardRelease(projection, mastery, projection == null ? Set.of()
+                () -> cardRelease(learner.getSkillpilotId(), projection, mastery, projection == null ? Set.of()
                         : unitEntryPlanningCredits(learner, projection)), projection).contains(goal.getId());
     }
 
@@ -2604,14 +2642,14 @@ public class LearnerService {
         SrsCardStateStore.NodeState stored = loadCardNode(skillpilotId, nodeId);
         DeckCardLocks locks = deckCardLocks(getLearner(skillpilotId), nodeId);
         return new ClientStateSnapshot(stored.updatedAt(), stored.readable(),
-                List.copyOf(locks.locked()), List.copyOf(locks.excluded()));
+                List.copyOf(locks.locked()), List.copyOf(locks.excluded()), List.copyOf(locks.learnedToday()));
     }
 
-    private record DeckCardLocks(Set<String> locked, Set<String> excluded) {
-        private static final DeckCardLocks NONE = new DeckCardLocks(Set.of(), Set.of());
+    private record DeckCardLocks(Set<String> locked, Set<String> excluded, Set<String> learnedToday) {
+        private static final DeckCardLocks NONE = new DeckCardLocks(Set.of(), Set.of(), Set.of());
     }
 
-    /** Locked and excluded cards, in deck order of the German and then the English deck. */
+    /** Locked and excluded cards and those learned today, in deck order of the German and then the English deck. */
     private DeckCardLocks deckCardLocks(Learner learner, String nodeId) {
         if (learner == null || nodeId == null || nodeId.isBlank()
                 || learner.getSelectedCurriculum() == null || learner.getSelectedCurriculum().isBlank()) {
@@ -2624,14 +2662,17 @@ public class LearnerService {
         SrsCardRelease release = deckCardRelease(projection, goal, cardRelease(learner, projection));
         Set<String> locked = new LinkedHashSet<>();
         Set<String> excluded = new LinkedHashSet<>();
+        Set<String> learnedToday = new LinkedHashSet<>();
+        Instant now = verifiedRecallNow();
         Map<Resource, SrsDeck> decks = new HashMap<>();
         for (String language : List.of("de", "en")) {
             for (SrsCard card : filterSrsCards(goal, srsDeck(goal, getVocabularySource(goal, language), decks), false)) {
                 if (!release.isReleased(card)) locked.add(card.id());
+                else if (release.waitsForNextDay(card, now, VERIFIED_RECALL_DAY_ZONE)) learnedToday.add(card.id());
                 if (!release.countsCard(card)) excluded.add(card.id());
             }
         }
-        return new DeckCardLocks(locked, excluded);
+        return new DeckCardLocks(locked, excluded, learnedToday);
     }
 
     @Transactional
@@ -3124,11 +3165,15 @@ public class LearnerService {
                 context.release(), Collections.unmodifiableMap(states));
     }
 
-    /** A locked card is never eligible for Verified Recall. */
+    /** A locked card is never eligible for Verified Recall, a card learned today not before tomorrow. */
     private void requireReleasedForVerifiedRecall(VerifiedRecallContext context, SrsCard card) {
         if (!context.release().isReleased(card)) {
             throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
                     "Card is not released for Verified Recall yet.");
+        }
+        if (context.release().waitsForNextDay(card, verifiedRecallNow(), VERIFIED_RECALL_DAY_ZONE)) {
+            throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
+                    "Card can be checked from tomorrow: its learning goal was passed today.");
         }
     }
 
@@ -3324,7 +3369,8 @@ public class LearnerService {
                         String sectionTitle = context.section().title();
                         String title = (isEnglish(language) ? "Flashcards · " : "Lernkarten · ") + sectionTitle;
                         return new MemoryPracticeContext(projection.visibleGoals().get(goalId), title, cards,
-                                cardRelease(projection, mastery, credits), readableCardStates(skillpilotId, goalId));
+                                cardRelease(skillpilotId, projection, mastery, credits),
+                                readableCardStates(skillpilotId, goalId));
                     }
                 }
             }
@@ -3522,7 +3568,7 @@ public class LearnerService {
         CardContext context = resolveCardContext(learner, projection, language, latestCompletion, inputs);
         if (context == null || requiredUnitOrientationGoalId(learner, projection,
                 context.section().focusId(), null, mastery, credits) != null) return null;
-        SrsCardRelease release = cardRelease(projection, mastery, credits);
+        SrsCardRelease release = cardRelease(learner.getSkillpilotId(), projection, mastery, credits);
         Map<String, SrsCardStateStore.NodeSummary> stored =
                 cardStateSummaries(learner.getSkillpilotId(), context.cardsByDeckGoal().keySet());
         Instant now = Instant.now();
@@ -3546,6 +3592,15 @@ public class LearnerService {
                     VERIFIED_RECALL_DAY_ZONE) > 0) return entry.getKey();
         }
         return null;
+    }
+
+    /** Whether a card of the context can be checked from tomorrow, because it was learned or tested today. */
+    private boolean unitCheckOpensTomorrow(UnitCardBox box, Instant now) {
+        return box.context().cardsByDeckGoal().entrySet().stream().anyMatch(entry -> {
+            Map<String, SrsCardStateSummary> states = box.states().get(entry.getKey());
+            return states != null && entry.getValue().stream().anyMatch(card -> SrsCardSelection.recallEligibleTomorrow(
+                    card, states.get(card.id()), box.release(), now, VERIFIED_RECALL_DAY_ZONE));
+        });
     }
 
     /**
@@ -3599,7 +3654,8 @@ public class LearnerService {
                     declaredUnit == null ? scopeId : declaredUnit.legacyScopeId(), practiceGoalId);
         }
         return new SrsCardStepFacts(scopeId, List.copyOf(deckGoalIds), dueCards, boxCards, proposal,
-                practiceGoalId, checkGoalId, Boolean.TRUE.equals(learner.getAutoPilot()), offerKey);
+                practiceGoalId, checkGoalId, Boolean.TRUE.equals(learner.getAutoPilot()), offerKey,
+                checkGoalId == null && unitCheckOpensTomorrow(box, verifiedRecallNow()));
     }
 
     /**
@@ -4185,10 +4241,10 @@ public class LearnerService {
     private String verifiedRecallWaitingInstruction(String language, VerifiedRecallDeckStatus status, boolean unitScope) {
         if (status.sameDayBlockedCards() > 0) {
             if (isEnglish(language)) {
-                return "No further flashcard exam item is available today. Explain mistakes if useful, but do not test today's failed cards again. Continue tomorrow for the remaining "
+                return "No further flashcard exam item is available today. Explain mistakes if useful, but test neither today's failed cards again nor cards whose learning goal was passed only today. They can be practised now. Continue tomorrow with "
                         + status.sameDayBlockedCards() + " card(s).";
             }
-            return "Heute ist keine weitere Kartenprüfung verfügbar. Erkläre Fehler bei Bedarf, aber prüfe heute falsch beantwortete Karten nicht noch einmal. Weiter geht es morgen mit den verbleibenden "
+            return "Heute ist keine weitere Kartenprüfung verfügbar. Erkläre Fehler bei Bedarf, aber prüfe weder heute falsch beantwortete Karten noch einmal noch Karten, deren Lernziel erst heute bestanden wurde. Üben geht schon jetzt. Weiter geht es morgen mit "
                     + status.sameDayBlockedCards() + " Karte(n).";
         }
         if (unitScope) {
@@ -9779,7 +9835,7 @@ public class LearnerService {
         // One batched snapshot; the release rule is computed only if a deck goal still has an open card.
         Set<String> unavailableRecall = unavailableVerifiedRecallGoals(skillpilotId,
                 frontier.stream().map(allGoals::get).toList(),
-                () -> cardRelease(projection, masteryMap, prerequisites.planningCredits()), projection);
+                () -> cardRelease(skillpilotId, projection, masteryMap, prerequisites.planningCredits()), projection);
         List<String> available = frontier.stream()
                 .filter(goalId -> !unavailableRecall.contains(goalId))
                 .toList();
@@ -9989,7 +10045,7 @@ public class LearnerService {
             }
         }
         frontier = new ArrayList<>(filterVerifiedRecallAvailableMemoryGoals(skillpilotId, frontier,
-                () -> cardRelease(projection, masteryMap, facts.prerequisites().get().planningCredits()), projection));
+                () -> cardRelease(skillpilotId, projection, masteryMap, facts.prerequisites().get().planningCredits()), projection));
         frontier = new ArrayList<>(orderFrontierByProjection(frontier, projection));
         Map<String, StudyGuidance> studyGuidance = requiredRecommendations || prospectiveFocusGoalIds != null
                 ? unitStudyGuidance(learner, projection, subjectContinuation ? List.of() : projectedFocusIds,
@@ -12248,7 +12304,8 @@ public class LearnerService {
         if (curriculumId != null && !completionOwnsNavigation && !personalizationRequired && activeGoal == null
                 && !exactFollowedScope && !plannedScopeIds.isEmpty()
                 && (scopeCompleted || frontierAtomic.isEmpty()
-                        && strictFocusWaitsOutside(learner, goalProjection, focusTargetAtoms, mastery, ordinary))) {
+                        && (strictFocusWaitsOutside(learner, goalProjection, focusTargetAtoms, mastery, ordinary)
+                                || focusWaitsForCardsOfTomorrow(learner, goalProjection, focusTargetAtoms, mastery, ordinary)))) {
             scopeExpansionOptions = buildBroaderFocusOptions(
                     goalProjection,
                     plannedIds,
@@ -13379,6 +13436,24 @@ public class LearnerService {
             if (prerequisites.stream().anyMatch(outside)) return true;
         }
         return false;
+    }
+
+    /**
+     * A focus with nothing to start whose open work is a deck goal with cards that can be checked only from tomorrow
+     * (27 December 2026). The learner gets the broader-focus choices and goes on learning today; the focus stays
+     * incomplete and the deck goal returns with the next day.
+     */
+    private boolean focusWaitsForCardsOfTomorrow(Learner learner, GoalProjection projection, Set<String> focusAtoms,
+            Map<String, Double> mastery, FrontierCompletion completion) {
+        if (projection == null || completion == null || focusAtoms.isEmpty()) return false;
+        List<LearningGoal> openDecks = focusAtoms.stream()
+                .filter(id -> !completion.waived().contains(id)
+                        && mastery.getOrDefault(id, 0.0) < PLANNING_SCOPE_MASTERY_THRESHOLD)
+                .map(projection.visibleGoals()::get).filter(Objects::nonNull).filter(this::isSrsGoal).toList();
+        if (openDecks.isEmpty()) return false;
+        return resolveSrsGoalSnapshots(learner.getSkillpilotId(), openDecks, false,
+                SingletonSupplier.of(() -> cardRelease(learner, projection)), projection).values().stream()
+                .anyMatch(SrsGoalSnapshot::recallTomorrow);
     }
 
     /**

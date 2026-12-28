@@ -6,10 +6,10 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
   BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, contextOffer, createEventCollector,
-  PLAN_BLOCK_LAST_DAY, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, portToStop, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig, withChosenPort,
+  PLAN_BLOCK_LAST_DAY, backendProperties, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, portToStop, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig, withChosenPort,
 } from './claude_plugin_e2e.mjs'
 import {
-  APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilReached, validateSuite,
+  APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilNextDay, untilReached, validateSuite,
 } from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -95,6 +95,18 @@ test('SKILLPILOT_E2E_PORT chooses the port, and only an own backend is stopped',
   assert.equal(portToStop({ port: 18082 }, config, listens), 18082)
   assert.throws(() => portToStop(null, config, listens), /did not start/u)
   assert.equal(portToStop(null, chosen, listens), 18082, 'nothing listens there, so nothing is stopped')
+})
+
+test('the test backend gets the chosen database, a schema and a port of its own and new secrets', () => {
+  let number = 0
+  const properties = backendProperties({ state: { port: 18082, schema: 'e2e_schema', archiveSigningSecret: 'archive', clientId: 'client', clientSecret: 'secret' },
+    database: { host: '127.0.0.1', port: '55433', database: 'skillpilot_physik' }, logFile: '/tmp/e2e.log', token: () => `token-${++number}` })
+  assert.equal(properties['spring.datasource.url'], 'jdbc:postgresql://127.0.0.1:55433/skillpilot_physik?currentSchema=e2e_schema')
+  assert.equal(properties['spring.liquibase.default-schema'], 'e2e_schema')
+  assert.equal(properties['server.port'], 18082)
+  assert.equal(properties['skillpilot.security.signing-secret'], 'archive')
+  assert.notEqual(properties['skillpilot.claude.connector.v1.signing-secret'], properties['skillpilot.claude.connector.v1.capability-secret'])
+  assert.ok(Object.values(properties).every(value => value !== undefined))
 })
 
 test('malformed suites are rejected', () => {
@@ -455,6 +467,19 @@ test('a card practice follows the turn in which the coach opened it, and its sto
   assert.equal(ratingsStoredBetween({}, {}), 0)
   assert.equal(storedCardRatings([{ type: 'component', storedRatings: 2 }, { type: 'component' }, { type: 'tool', storedRatings: 5 }, { type: 'component', storedRatings: 1 }]), 3)
 })
+test('a card check follows on the next day; a run that cannot pass the night ends before it', () => {
+  const cards = scenario('unit-choice-cards-recall')
+  const night = cards.turns.findIndex(turn => turn.nextDay)
+  assert.deepEqual(cards.turns.slice(night - 1).map(turn => turn.id), ['cards', 'check', 'recall'])
+  const today = untilNextDay(cards)
+  assert.equal(today.turns.at(-1).id, 'cards')
+  assert.ok(cards.expect.requiredTools.some(tool => tool.includes('verified_recall')) && !today.expect.requiredTools.some(tool => tool.includes('verified_recall')))
+  assert.deepEqual([today.expect.backend.recallPassedAtLeast, today.expect.backend.cardsReviewedAtLeast], [undefined, 1])
+  assert.equal(untilNextDay(scenario('direct-exam')), scenario('direct-exam'))
+  assert.deepEqual(validateSuite({ ...suite, scenarios: suite.scenarios.map(untilNextDay) }), [])
+  assert.match(validateSuite({ ...suite, scenarios: [{ ...cards, turns: [{ ...cards.turns[0], nextDay: true }, ...cards.turns.slice(1)] }] }).join(' '), /nextDay may only be true/u)
+})
+
 test('a STALE_STATE right after a card practice is expected when the coach reloads and repeats the call', () => {
   // The component's ratings raise the state version the model last read (run 2026-12-06T06-13-53.450Z).
   const evaluate = mutate => {

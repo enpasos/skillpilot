@@ -55,6 +55,10 @@ Notes, none of which keeps a learner from reading or following the map:
 - The title breaks inside the bracket, '(Sek' and 'I)', which leaves 'I)' alone on the second line.
 - The path at the top is shortened to 'Lower secon…' and 'Looking thro…', so the name of the parent unit cannot be read in full. The same happens on phone-40 with 'The path of …'.
 
-Map reviewed `sha256:7458d8d03d80b2842286ebe6ca0a8e799422fef1ca7a81518f49118cc535ae30`.
+## After this reading
+
+One prerequisite moved after this reading. The weight of a body was a prerequisite of the goal on buoyancy, and now it is one of the closing task "Fähre und Heißluftballon" ("Ferry and hot-air balloon") of the same building block, because the lesson on buoyancy introduces the weight itself. The map was measured again on the same day. It has the same levels, boxes and arrows, and in all 384 pictures the map is the same pixel for pixel. The two editions differ in a few pixels of the toolbar and of the logo above the map.
+
+Map reviewed `sha256:68637e7cbfe7234d52fc977430034f28c1dbd7257241db1bd8f232fb0d8802f8`.
 
 Result: confirmed

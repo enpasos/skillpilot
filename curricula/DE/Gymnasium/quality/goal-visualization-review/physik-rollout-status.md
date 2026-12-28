@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-27T12:27:36.517Z
+Generated: 2026-12-27T17:24:16.601Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1153 |
-| Atomare Ziele im Visualisierungs-Scope | 517 |
-| Ziele mit primaerem Visualisierungslink | 517 |
+| Alle Ziele in der Landschaft | 1178 |
+| Atomare Ziele im Visualisierungs-Scope | 526 |
+| Ziele mit primaerem Visualisierungslink | 526 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 517 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 526 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,15 +30,15 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 50 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 59 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 73 |
-| `pilot` | 444 |
+| `accepted` | 64 |
+| `pilot` | 462 |
 
 ## Ledger Decisions
 
@@ -154,8 +154,10 @@ Keine Eintraege.
 | `055136c8-3e9b-53d1-96c6-dcc6f2f1eeab` | Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken | `pilot` | - |
 | `677a192d-8bbe-57fc-bb7a-1c1ed5fba32b` | Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten | `pilot` | - |
 | `922f32ba-f214-5a82-be5c-1111aca51d4a` | Einen Audio-Licht-Übertragungsversuch funktional umsetzen | `accepted` | - |
+| `1e2cb879-2a35-56b7-8516-61a6a717bb77` | Einen Generator als Umkehrung des Elektromotors erklären | `pilot` | - |
 | `f505f039-3f07-5afe-88b8-f02532e9c2f0` | Einen Modellversuch zu optischem Multiplexing entwickeln | `accepted` | - |
 | `e19fccd7-6a35-5c9e-86e1-dcca76481e9c` | Elektrische Dipolfelder mit dem EKG verknüpfen | `pilot` | `deferred_provider_limitation` |
+| `42328777-a024-5979-9c84-b2a378dd891e` | Elektromagnetische Induktion qualitativ beschreiben | `pilot` | - |
 | `dd725435-fcd1-5649-b1b2-ab93f23e032f` | Erklären, warum Verschränkung allein keine Nachricht überträgt | `pilot` | - |
 | `49bb609a-bfb7-5391-9120-f5fc737efb9a` | Exoplanetenkandidaten mit der Transitmethode erklären | `pilot` | `deferred_provider_limitation` |
 | `6dca3b0a-c872-543b-808f-97e855f5fafd` | Exoplanetenkandidaten mit Stern-Radialbewegungen erklären | `pilot` | `deferred_provider_limitation` |
@@ -166,10 +168,8 @@ Keine Eintraege.
 | `d61ea362-f6c3-5eab-ac30-2d0e265ac0f6` | Geschwindigkeitspfeile aus einer Video-Bildfolge bestimmen und vergleichen | `accepted` | - |
 | `16b94a12-ecc5-5b5c-85b6-87b4290bebf8` | Halbwertszeit radioaktiver Stoffe deuten | `pilot` | `deferred_provider_limitation` |
 | `db3e27c7-6e8d-5fef-b6eb-e1d9ffe48b39` | Handlungsoptionen entwickeln und ihre Folgen abschätzen | `pilot` | - |
-| `25d91cc0-d84c-5522-86b5-fdff73264f08` | Ionisierende Strahlung mit geeigneten Detektoren nachweisen | `pilot` | `deferred_provider_limitation` |
-| `73d52175-f28e-5046-8193-9212da8d0ce9` | Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben | `pilot` | - |
 
-Weitere 20 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 29 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 

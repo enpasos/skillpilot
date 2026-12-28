@@ -429,8 +429,9 @@ test('directed quantity arrow own preparation never exposes K4', async () => {
 
 
 test('without a Land the closing task of the block examines the arrows, and K4 does not come back', async () => {
-  const {measurePhysicsArrowRoutes, k4Id} = await import('./physics_arrow_route_validation')
-  const closingTask = '1f8e6771-4ef7-5a52-b62f-fe47a695d4b9'
+  const {measurePhysicsArrowRoutes, arrowId, k4Id} = await import('./physics_arrow_route_validation')
+  const closingTask: string = readJson('scripts/config/canonical-course-physik.json').blocks
+    .find((block: {goalIds: string[]}) => block.goalIds.includes(arrowId)).taskId
   const viewFiles = ['de-de-gym-seki-physics.view.json']
   const missing = measurePhysicsArrowRoutes(root, {viewFiles, mutateView: view => {
     const remove = (nodes: any[]) => {

@@ -4,12 +4,14 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -17,6 +19,8 @@ from typing import Any, Callable
 BASE_URL = "http://127.0.0.1:18080"
 OUTPUT_ROOT = Path("/opt/runtime-output")
 EXPECTED_PATH = Path("/opt/skillpilot-runtime/expected.json")
+CONFIGURATION_PATH = Path("/opt/skillpilot-runtime/runtime-configuration.json")
+SIGNING_SECRET_ARGUMENT = "--skillpilot.security.signing-secret="
 CHECK_ORDER = (
     "app-shell.served",
     "catalog.package-discovery",
@@ -277,8 +281,37 @@ DISPLACEMENT_GOAL = "06194412-59dc-5768-96e0-71ca206b473c"
 DISPLACEMENT_CARD = "math_seki_displacement_composition"
 
 
-def complete_card_origin(learner_id: str, origin_id: str, memory_id: str, state: dict[str, Any]) -> dict[str, Any]:
-    """The orientation alone does not release a card. Use the same learner throughout."""
+def archive_signing_secret() -> bytes:
+    """The secret this run started the backend with; the import route accepts only a backup signed with it."""
+    arguments = json.loads(CONFIGURATION_PATH.read_text(encoding="utf-8"))["applicationArguments"]
+    secrets = [entry.removeprefix(SIGNING_SECRET_ARGUMENT) for entry in arguments if entry.startswith(SIGNING_SECRET_ARGUMENT)]
+    require(len(secrets) == 1 and bool(secrets[0]), "runtime configuration has no single signing secret")
+    return secrets[0].encode()
+
+
+def earlier_day() -> str:
+    """Two days ago: an earlier calendar day in Berlin at every hour, also on the day of 25 hours."""
+    return (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def redated_results_archive(goal_ids: list[str], passed_at: str, secret: bytes) -> dict[str, Any]:
+    """
+    A backup that holds only learning results, signed like one the backend exports: HMAC-SHA256 of its own
+    serialization of the data, with the fields in record order. The goals are sorted as the request body sorts them.
+    """
+    results = {goal_id: {"value": 1.0, "updatedAt": passed_at} for goal_id in sorted(goal_ids)}
+    data = {"learner": None, "mastery": results, "plannedGoals": None, "copySources": None}
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return {"data": data, "signature": hmac.new(secret, text.encode(), hashlib.sha256).hexdigest()}
+
+
+def complete_card_origin(
+    learner_id: str, orientation_id: str, origin_id: str, memory_id: str, state: dict[str, Any]
+) -> dict[str, Any]:
+    """
+    The orientation alone does not release a card, and a card is checked at the earliest on the day after its goal.
+    Use the same learner throughout: the backup route restores the same results with an earlier date.
+    """
     encoded = urllib.parse.quote(learner_id, safe="")
     require_fixture_frontier_state(state, origin_id, "fixture after orientation")
     blocked, _, blocked_body = json_response(
@@ -296,13 +329,33 @@ def complete_card_origin(learner_id: str, origin_id: str, memory_id: str, state:
     require(status == 200 and isinstance(completion, dict), f"card origin completion status is {status}")
     require(completion.get("saved") is True and completion.get("savedGoalId") == origin_id
             and completion.get("savedMastery") == 1.0, "card origin completion was not saved")
-    require_fixture_frontier_state(completion, memory_id, "fixture after card origin")
+    require(completion.get("activeGoal") is None, "fixture on the day of the card origin has an active goal")
+    require(
+        object_goal_ids(completion, "frontier", "fixture on the day of the card origin") == [],
+        "the card is offered on the day of its goal",
+    )
+    same_day, _, same_day_body = json_response(
+        f"/api/ui/learners/{encoded}/active-goal",
+        method="POST",
+        json_body={"goalId": memory_id, "redirect": False},
+    )
+    require(same_day == 409, f"memory activation on the day of the card origin returned {same_day}")
+    passed_at = earlier_day()
+    archive = redated_results_archive([orientation_id, origin_id], passed_at, archive_signing_secret())
+    restored, _headers, restored_body = request(
+        f"/api/ui/learners/{encoded}/import", method="POST", json_body=archive
+    )
+    require(restored == 200, f"backup with the earlier results returned {restored}: {restored_body[:500]!r}")
     return {
         "fixtureOriginGoalId": origin_id,
         "fixtureBeforeOriginMemoryActivationStatus": blocked,
         "fixtureBeforeOriginMemoryActivationResponseSha256": sha256(blocked_body),
         "fixtureOriginActivation": activation,
         "fixtureOriginCompletionResponseSha256": sha256(body),
+        "fixtureOriginDayMemoryActivationStatus": same_day,
+        "fixtureOriginDayMemoryActivationResponseSha256": sha256(same_day_body),
+        "fixtureOriginResultsRestoredWithDate": passed_at,
+        "fixtureOriginResultsRestoreStatus": restored,
     }
 
 
@@ -414,7 +467,7 @@ def prepare_verified_recall_fixture(
     require(completion.get("savedMastery") == 1.0, "orientation completion did not save marker 1.0")
     origin_evidence = {}
     if origin_id is not None:
-        origin_evidence = complete_card_origin(learner_id, origin_id, memory_id, completion)
+        origin_evidence = complete_card_origin(learner_id, orientation_id, origin_id, memory_id, completion)
     else:
         require_fixture_frontier_state(completion, memory_id, "fixture completion response")
 

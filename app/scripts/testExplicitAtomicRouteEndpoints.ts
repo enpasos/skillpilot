@@ -55,6 +55,12 @@ for (const { goalId } of assessments) {
     continue
   }
   const block = blocks.find(block => blockHoldsTask(block, goalId))!
+  // A former edition may examine less than its block teaches today. Without an offer it ends no route.
+  if (task.extendedData?.applicabilityProjection === 'excluded') {
+    assert(block.withdrawnPracticeIds?.includes(goalId), goalId)
+    assert(task.examData!.coveredGoalIds!.every(id => block.goalIds.includes(id)), goalId)
+    continue
+  }
   assert.deepEqual(new Set(task.examData!.coveredGoalIds), new Set(block.goalIds))
   additions[block.level === 'I' ? 'lower' : 'upper'].push(goalId)
 }

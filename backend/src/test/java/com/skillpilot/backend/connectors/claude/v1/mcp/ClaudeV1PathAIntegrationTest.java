@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -204,6 +205,7 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
         }
         var saved = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(prior.stream().map(pre -> new Mastery(saved, pre, 1.0)).toList());
+        letTheNextDayCome(jdbc, learnerId);
         var before = learnerService.getMastery(learnerId);
         for (String goal : order) assertThat(before.getOrDefault(goal, 0.0)).as(goal).isZero();
         assertThat(learnerService.getClientState(learnerId, id("616e5896")).lockedCardIds())

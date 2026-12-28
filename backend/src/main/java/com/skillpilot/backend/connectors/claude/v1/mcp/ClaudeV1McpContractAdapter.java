@@ -1561,8 +1561,14 @@ public class ClaudeV1McpContractAdapter {
             return new UiPayload(
                     localized(
                             communicationLocale,
-                            "Freigegebenes Lernzielbild bereitgestellt.",
-                            "Approved learning-goal image provided."),
+                            "Freigegebenes Lernzielbild bereitgestellt. Ob es zu sehen ist, ist nicht bekannt: "
+                                    + "Behaupte nicht, dass es im Chat steht. Nur im Voice Mode sag beim ersten Bild "
+                                    + "einmal kurz: Fehlt das Bild, hilft es, Voice Mode kurz auszuschalten und "
+                                    + "denselben Chat neu zu laden.",
+                            "Approved learning-goal image provided. Whether it is visible is not known: do not claim "
+                                    + "that it is in the chat. Only in voice mode, with the first image, say once and "
+                                    + "briefly: if the image is missing, it helps to turn voice mode off for a moment "
+                                    + "and reload the same chat."),
                     Map.of("goalVisualization", visualization),
                     Map.of());
         }).value();
@@ -2710,12 +2716,12 @@ public class ClaudeV1McpContractAdapter {
             case "waiting" -> sameDayBlocked
                     ? (german
                             ? "Derzeit ist keine Karte verfügbar. Es bleiben " + pendingCards
-                                    + " Karten offen; heute geprüfte Karten sind erst ab dem veröffentlichten nächsten "
-                                    + "Zeitpunkt wieder verfügbar. Erfinde keine Ersatzkarten. Das Lernkartenziel bleibt "
+                                    + " Karten offen; heute geprüfte Karten und Karten, deren Lernziel erst heute bestanden "
+                                    + "wurde, sind ab dem veröffentlichten nächsten Zeitpunkt verfügbar. Erfinde keine Ersatzkarten. Das Lernkartenziel bleibt "
                                     + "offen; melde es nicht als abgeschlossen."
                             : "No card is available now. " + pendingCards
-                                    + " cards remain pending; cards tested today become available again at the published "
-                                    + "next time. Do not invent replacement cards. The memory goal stays open; do not "
+                                    + " cards remain pending; cards tested today and cards whose learning goal was passed "
+                                    + "only today become available at the published next time. Do not invent replacement cards. The memory goal stays open; do not "
                                     + "report it as completed.")
                     : (german
                             ? "Alle derzeit freigegebenen Karten dieser Prüfung sind geprüft. Es bleiben " + pendingCards

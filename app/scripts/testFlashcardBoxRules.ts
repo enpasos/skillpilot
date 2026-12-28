@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {
   calculateCardBoxStats, cardBoxIdleState, cardBoxStatus, countedDeckCards, isCardDue, practiceSyncState,
   readExcludedCardIds, readLockedCardIds, selectDueCards,
+  readLearnedTodayCardIds,
 } from '../src/components/srs/cardBox'
 import { getFlashcardDrillCopy } from '../src/utils/flashcardDrillCopy'
 import { getLearnerViewCopy } from '../src/utils/learnerViewCopy'
@@ -76,6 +77,14 @@ assert.equal(legacy.box, 9)
 assert.equal(legacy.due, 5, 'the former due cards, minus the removed ones')
 assert.deepEqual(selectDueCards(cards, state, readLockedCardIds(undefined), now).map(card => card.id),
   ['locked-new', 'locked-practised', 'new', 'due', 'no-interval'])
+
+// A card learned today is practised at once and checked from tomorrow.
+const learnedToday = readLearnedTodayCardIds({ learnedTodayCardIds: ['new', 'checked-today', 'locked-new'] })
+const waiting = calculateCardBoxStats(cards, state, locked, now, learnedToday)
+assert.equal(waiting.due, stats.due, 'practice does not wait')
+assert.equal(waiting.verifiedBlockedToday, 2, 'new joins checked-today; a card counts once, a locked card never')
+assert.equal(waiting.verifiedEligible, stats.verifiedEligible - 1)
+assert.equal(readLearnedTodayCardIds(undefined).size, 0, 'an older backend names no such card')
 
 const allLocked = calculateCardBoxStats([{ id: 'locked-new' }], {}, locked, now)
 assert.equal(allLocked.due, 0)

@@ -677,6 +677,7 @@ export async function runScenario({ scenario, suite, config, candidate, cli, bac
       currentTurn = turn.id
       const problem = preconditionProblem(turn.precondition, { snapshots: outcome.snapshots, events: outcome.events })
       assert.ok(!problem, `Precondition of turn ${turn.id} not met (${problem}); the learner profile no longer leads to the state this scenario tests`)
+      if (turn.nextDay) letTheNextDayCome(backend.state.schema, learnerId)
       if (turn.kind === 'prepared-start') await say(preparedPrompt, turn.id)
       else if (turn.kind === CARD_PRACTICE) {
         const opened = cardPracticeOpening(scenario, turn.id, outcome.events)
@@ -753,27 +754,29 @@ function listenerPid(port) {
   return pid ? Number(pid) : null
 }
 
-async function backendStart(config) {
-  const backend = new BackendClient({ config, state: {} })
-  assert.ok(!(await backend.healthy()) && !listenerPid(config.backend.port), `Port ${config.backend.port} is already in use; run "backend status" or "backend stop" first`)
+function psql(statement, variables = {}) {
   const database = databaseSettings()
-  const schema = spawnSync('psql', ['-h', database.host, '-p', database.port, '-U', database.user, '-d', database.database, '-v', 'ON_ERROR_STOP=1', '-c', `create schema if not exists ${config.backend.schema}`],
-    { encoding: 'utf8', env: { ...childEnvironment(), PGPASSWORD: database.password }, timeout: 30_000 })
-  assert.equal(schema.status, 0, `Cannot create schema ${config.backend.schema} with psql: ${(schema.stderr ?? schema.error?.message ?? '').trim().split('\n').at(-1)}`)
-  const directory = resolve(root, BACKEND_STATE_DIR)
-  mkdirSync(directory, { recursive: true, mode: 0o700 })
-  const token = () => randomBytes(32).toString('base64url')
-  // The archive signing secret lets a test program sign a learner backup for the import route of the web app,
-  // as the block walkthrough (scripts/claude_block_walkthrough.mjs) does to restore earlier learning results.
-  const state = { port: config.backend.port, schema: config.backend.schema, clientId: OAUTH_CLIENT_ID, clientSecret: token(), archiveSigningSecret: token(), startedAt: new Date().toISOString() }
+  return spawnSync('psql', ['-h', database.host, '-p', database.port, '-U', database.user, '-d', database.database, '-v', 'ON_ERROR_STOP=1', ...Object.entries(variables).flatMap(([name, value]) => ['-v', `${name}=${value}`]), '-qtA'],
+    { encoding: 'utf8', env: { ...childEnvironment(), PGPASSWORD: database.password }, input: `${statement};\n`, timeout: 30_000 })
+}
+
+/** Moves the results of a test learner to the day before, in the schema of the test backend only. */
+function letTheNextDayCome(schema, learnerId) {
+  assert.match(schema ?? '', /^[a-z][a-z0-9_]*$/u, 'The test backend names no schema of its own')
+  assert.notEqual(schema, 'public', 'Results are moved only in a test schema')
+  const moved = psql(`with moved as (update ${schema}.mastery set updated_at = updated_at - interval '1 day' where skillpilot_id = :'learner' returning 1) select count(*) from moved`, { learner: learnerId })
+  assert.ok(moved.status === 0 && Number(moved.stdout.trim()) > 0, `No result was moved to the day before: ${(moved.stderr ?? moved.error?.message ?? '').trim().split('\n').at(-1)}`)
+}
+
+/** What the test backend gets beside its defaults: port, database and schema of its own, and secrets that are random per start. */
+export function backendProperties({ state, database, logFile, token }) {
   const prefix = 'skillpilot.claude.connector.v1'
-  // Random per start and handed over through the environment, not the command line.
-  const properties = {
-    'server.port': config.backend.port,
-    'spring.datasource.url': `jdbc:postgresql://${database.host}:${database.port}/${database.database}?currentSchema=${config.backend.schema}`,
-    'spring.liquibase.default-schema': config.backend.schema,
+  return {
+    'server.port': state.port,
+    'spring.datasource.url': `jdbc:postgresql://${database.host}:${database.port}/${database.database}?currentSchema=${state.schema}`,
+    'spring.liquibase.default-schema': state.schema,
     'skillpilot.security.signing-secret': state.archiveSigningSecret,
-    'logging.file.name': join(directory, 'skillpilot.log'),
+    'logging.file.name': logFile,
     [`${prefix}.enabled`]: true,
     [`${prefix}.signing-secret`]: token(),
     [`${prefix}.capability-secret`]: token(),
@@ -786,6 +789,21 @@ async function backendStart(config) {
     [`${prefix}.oauth.client-authentication-method`]: 'client_secret_basic',
     [`${prefix}.oauth.authorization-policy-version`]: 'e2e-local-v1',
   }
+}
+
+async function backendStart(config) {
+  const backend = new BackendClient({ config, state: {} })
+  assert.ok(!(await backend.healthy()) && !listenerPid(config.backend.port), `Port ${config.backend.port} is already in use; run "backend status" or "backend stop" first`)
+  const schema = psql(`create schema if not exists ${config.backend.schema}`)
+  assert.equal(schema.status, 0, `Cannot create schema ${config.backend.schema} with psql: ${(schema.stderr ?? schema.error?.message ?? '').trim().split('\n').at(-1)}`)
+  const directory = resolve(root, BACKEND_STATE_DIR)
+  mkdirSync(directory, { recursive: true, mode: 0o700 })
+  const token = () => randomBytes(32).toString('base64url')
+  // The archive signing secret lets a test program sign a learner backup for the import route of the web app,
+  // as the block walkthrough (scripts/claude_block_walkthrough.mjs) does to restore earlier learning results.
+  const state = { port: config.backend.port, schema: config.backend.schema, clientId: OAUTH_CLIENT_ID, clientSecret: token(), archiveSigningSecret: token(), startedAt: new Date().toISOString() }
+  // Handed over through the environment, not the command line.
+  const properties = backendProperties({ state, database: databaseSettings(), logFile: join(directory, 'skillpilot.log'), token })
   const log = openSync(join(directory, 'bootrun.log'), 'w', 0o600)
   const child = spawn('./gradlew', ['bootRun'], {
     cwd: resolve(root, 'backend'), detached: true, stdio: ['ignore', log, log],

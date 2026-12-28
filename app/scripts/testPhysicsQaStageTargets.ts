@@ -80,7 +80,7 @@ test('each new endpoint needs a released edition in the replay and one matching 
   const setup = () => {
     const input = fixture(root)
     const plan = input.files.get(resolve(root, PHYSICS_COURSE_PATH)) as { blocks: { level: string; goalIds: string[]; taskId?: string; withdrawnPracticeIds?: string[] }[] }
-    const replay = input.files.get(resolve(root, PHYSICS_ASSESSMENT_REPLAY_PATH)) as { assessments: { goalId: string }[] }
+    const replay = input.files.get(resolve(root, PHYSICS_ASSESSMENT_REPLAY_PATH)) as { assessments: { goalId: string; releasedSha256: string }[] }
     const profiles = () => createRouteProfiles(root, input).filter(p => p.terminalAutonomyGoalIds?.includes(input.task.id))
       .map(p => p.profileId)
     return { ...input, plan, replay, profiles }
@@ -97,6 +97,13 @@ test('each new endpoint needs a released edition in the replay and one matching 
   const growing = setup()
   grown(growing.plan.blocks[0], true, [growing.target.id, growing.support.id])
   assert.deepEqual(growing.profiles(), ['canonical-physics-sek1'])
+  // Once its offer is closed, a withdrawn edition ends no route. The valid task of a block needs an offer.
+  const close = ({ task, replay }: ReturnType<typeof setup>) => {
+    Object.assign(task, { extendedData: { applicabilityProjection: 'excluded' } })
+    replay.assessments[0].releasedSha256 = createHash('sha256').update(JSON.stringify(task, null, 2) + '\n').digest('hex')
+  }
+  close(growing)
+  assert.deepEqual(growing.profiles(), [])
   const mutations: ((input: ReturnType<typeof setup>) => void)[] = [
     input => { input.task.examData.reviewStatus = 'draft' },
     input => { input.task.title = 'Another edition' },
@@ -108,6 +115,7 @@ test('each new endpoint needs a released edition in the replay and one matching 
     input => { input.plan.blocks.push(input.plan.blocks[0]) },
     input => { input.replay.assessments.push(input.replay.assessments[0]) },
     input => { input.replay.assessments[0].goalId = input.support.id },
+    close,
   ]
   for (const change of mutations) {
     const input = setup()

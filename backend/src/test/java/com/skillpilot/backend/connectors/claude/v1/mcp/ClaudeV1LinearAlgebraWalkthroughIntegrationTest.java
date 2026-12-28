@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import static com.skillpilot.backend.service.srs.CardReleaseFixtures.letTheNextDayCome;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -53,6 +54,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.core.io.DefaultResourceLoader;
@@ -99,6 +101,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
     @Autowired LandscapeService landscapes;
     @Autowired DeckResourceService resources;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
     private Learner learner;
     private String session;
 
@@ -220,6 +223,13 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             if (takeOfferedCardStep(state, practiced, recalled)) {
                 state = context();
                 continue;
+            }
+            if (learned.size() == expected.size() && !state.path("activeGoal").isObject() && state.path("frontier").isEmpty()) {
+                // Everything was learned in one day. No waiting card ever stopped the learner; the checks follow tomorrow.
+                assertThat(recalled).as("no card is checked on the day its goal was passed").isEmpty();
+                assertThat(state.path("cardStep").path("instruction").asText()).contains("the check opens tomorrow");
+                letTheNextDayCome(jdbc, learner.getSkillpilotId());
+                state = context();
             }
             state = activateOfferedGoal(state, autoPilot);
             var active = state.path("activeGoal");
