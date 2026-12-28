@@ -36,14 +36,14 @@ def fixture():
                  "Chemie": {"level": "M9", "courses": [{"course": key, "level": "M9"} for key in ("seki", "gk", "lk")]}}
     course = {"id": "course", "title": "Eigener Kurs · angelehnt an eine Vorlesung"}
     return {
-        progress.SUBJECTS: {"curricula": [{"subject": name, "maturity": level, "atomicGoals": goals, **levels_of.get(name, {})}
+        progress.SUBJECTS: {"curricula": [{"landscapeId": name, "subject": name, "maturity": level, "atomicGoals": goals, **levels_of.get(name, {})}
                                           for name, level, goals in levels]},
         progress.SCHOOL: {"courses": [
-            {"subject": "physik", "awardedBlocks": 1, "buildingBlocks": physics, "wholeCourses": [
+            {"landscapeId": "Physik", "subject": "physik", "awardedBlocks": 1, "buildingBlocks": physics, "wholeCourses": [
                 whole("seki", 1, 0, folders=[{"code": "notConnected", "title": "Ordner", "items": ["Titel p2"]}]),
                 whole("gk", 2, 1, complete=[{"code": "noRequirements"}]),
                 whole("lk", 3, 1, walk=[{"code": "notWalked", "autoPilot": True, "items": ["route"]}])]},
-            {"subject": "chemie", "awardedBlocks": 1, "buildingBlocks": [row("c1", ALL, awarded=True)],
+            {"landscapeId": "Chemie", "subject": "chemie", "awardedBlocks": 1, "buildingBlocks": [row("c1", ALL, awarded=True)],
              "wholeCourses": [whole(course, 1, 1) for course in ("seki", "gk", "lk")]}]},
         "scripts/config/canonical-course-physik.json": {"blocks": [
             {"id": "p2", "term": "5", "level": "S", "question": "Warum?"}, {"id": "p1", "term": "E1", "level": "S", "question": "Wie?"},
@@ -72,6 +72,11 @@ class Subjects(unittest.TestCase):
             ("deutsch", "Deutsch", "M6"), ("politik-und-wirtschaft", "Politik und Wirtschaft", "M6"), ("musik", "Musik", "M0")])
         self.assertEqual([len(s["blocks"]) for s in subjects.values()], [4, 1, 2, 0, 0, 0])
         self.assertEqual([key for key, s in subjects.items() if not s["school"]], ["lineare-algebra"])
+
+    def test_the_course_file_may_have_a_shorter_name_than_the_subject(self):
+        files = fixture()
+        next(row for row in files[progress.SUBJECTS]["curricula"] if row["subject"] == "Chemie")["subject"] = "Chemie und Technik"
+        self.assertEqual({key: s["name"] for key, s in report(files).items() if "chemie" in key}, {"chemie": "Chemie und Technik"})
 
     def test_the_level_of_the_own_course_needs_both_awards(self):
         for map_stands, learning_holds, verified, level in ((True, True, 3, "M9"), (True, False, 3, "M8"),

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * M9 report for the building blocks of the canonical Mathematics, Physics, Chemistry and Biology courses.
+ * M9 report for the building blocks of the canonical Mathematics, Physics, Chemistry, Biology and Economics courses.
  * `--write` updates docs/qa-ci/status/school-building-block-quality-status.json, `--check` compares it.
  *
  * The report names no digests. It changes when the state of a block changes, not with every edit of a catalog.
@@ -31,6 +31,7 @@ export const schoolCourses = [
   { subject: 'physik', catalog: 'DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json', materials: 'physics' },
   { subject: 'chemie', catalog: 'DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json', materials: 'chemie' },
   { subject: 'biologie', catalog: 'DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json', materials: 'biologie' },
+  { subject: 'wirtschaft', catalog: 'DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json', materials: 'wirtschaft' },
 ].map(course => ({ ...course, directory: `${gymnasium}/quality/building-blocks/${course.subject}`,
   assessments: `${gymnasium}/assessments/${course.subject}` }))
 
@@ -40,8 +41,12 @@ const jsonFiles = (directory: string) => readdirSync(join(root, directory)).filt
 /** A course can be cut before its first exercise or lesson is written. */
 const materialFiles = (directory: string) => existsSync(join(root, directory)) ? jsonFiles(directory) : []
 
+/** A course is cut before its views without a Land follow the cut. Until then its map is empty and shows none of its blocks. */
+const cutWithoutViews: readonly string[] = ['wirtschaft']
+
 /** The view that shows one course alone: its stage, without a Land. */
 export function courseView(subject: string, key: WholeCourseKey): CompositionView {
+  if (cutWithoutViews.includes(subject)) return { viewId: '', scope: {}, rootNodes: [] } as unknown as CompositionView
   const directory = `${gymnasium}/composition-views/${subject}`
   const views = readdirSync(join(root, directory)).filter(name => name.startsWith('de-de-') && name.endsWith('.view.json'))
     .map(name => need<CompositionView>(`${directory}/${name}`)).filter(view => !view.scope.jurisdiction

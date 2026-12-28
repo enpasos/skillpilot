@@ -19,7 +19,9 @@ try {
   const laptop = { width: 1366, height: 860 }
   const isFinished = ({ subject, course }: { subject: string; course: string }) => finished.includes(`${maps.landscapeId(subject)} ${course}`)
   // A finished course on the laptop and an unfinished one on the phone, as long as the published state has both.
+  // A subject that is only cut has no map yet, so there is nothing to open.
   const all = schoolCourses.flatMap(({ subject }) => wholeCourseKeys.map(course => ({ subject, course })))
+    .filter(({ subject, course }) => courseView(subject, course).rootNodes.length > 0)
   const onLaptop = { subject: 'chemie', course: 'gk' } as const
   const onPhone = all.find(entry => isFinished(entry) !== isFinished(onLaptop)) ?? all[0]
   const [german, english] = await Promise.all([

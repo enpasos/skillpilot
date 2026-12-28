@@ -148,6 +148,26 @@ title, question, place, order or prerequisite needs both readings and the run ag
 intention of the organism, and tasks never ask about the learner's own body, health or family. After a change of Biology
 goals or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --subject biologie --goal <id> --write` in `app/`.
 
+## Work order of 28 December 2026 · Economics up to M9, then Politics and Economics
+
+The Product Owner wants Wirtschaftswissenschaften and Politik und Wirtschaft on M9 next. Economics takes the same way as
+Chemistry and is led by its own [working plan](docs/dev/m9-wirtschaft.md). The canonical course is cut in
+`scripts/config/canonical-course-wirtschaft.json`: 210 blocks with 371 goals, of which 73 are planned
+(`plannedGoalIds`) and not in the catalog yet. There are no KMK education standards for this subject. The KMK
+examination requirements (EPA) of 2006, the two KMK documents on economic and consumer education, the basic level of the
+Hessian core curriculum of 2024 and every topic that more than half of the Länder require decide grades 8 to 10 and the
+GK. The elevated level of the Hessian core curriculum and what at least four Länder expressly require decide the LK core.
+Everything else is an extension. Every requirement names its goals in
+`scripts/config/canonical-course-wirtschaft.requirements.json`. The views, the learning map and the plans follow the cut
+only with the package that brings the new goals, texts and prerequisites; until then `cutWithoutViews` in
+`generateSchoolBuildingBlockStatus.ts` gives the report an empty map. 19 goals will rest because another goal says the
+same or no curriculum asks for them, and 29 goals on politics and society belong to the course Politik und Wirtschaft,
+which shares the blocks on the economy.
+
+In this subject a judgement is scored by its reasons and criteria, never by the position. Real figures name source and
+date, invented ones are called Modelldaten, law and policy name their date. A task never asks about the learner's own
+money, family or employer, and no lesson recommends a real product.
+
 ## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
 
 M0 to M7 check the parts of a subject. M8 and M9 check the whole. The
