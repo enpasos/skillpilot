@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
   BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, contextOffer, createEventCollector,
-  PLAN_BLOCK_LAST_DAY, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, portToStop, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig, withChosenPort,
+  PLAN_BLOCK_LAST_DAY, backendProperties, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, portToStop, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig, withChosenPort,
 } from './claude_plugin_e2e.mjs'
 import {
   APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilNextDay, untilReached, validateSuite,
@@ -95,6 +95,18 @@ test('SKILLPILOT_E2E_PORT chooses the port, and only an own backend is stopped',
   assert.equal(portToStop({ port: 18082 }, config, listens), 18082)
   assert.throws(() => portToStop(null, config, listens), /did not start/u)
   assert.equal(portToStop(null, chosen, listens), 18082, 'nothing listens there, so nothing is stopped')
+})
+
+test('the test backend gets the chosen database, a schema and a port of its own and new secrets', () => {
+  let number = 0
+  const properties = backendProperties({ state: { port: 18082, schema: 'e2e_schema', archiveSigningSecret: 'archive', clientId: 'client', clientSecret: 'secret' },
+    database: { host: '127.0.0.1', port: '55433', database: 'skillpilot_physik' }, logFile: '/tmp/e2e.log', token: () => `token-${++number}` })
+  assert.equal(properties['spring.datasource.url'], 'jdbc:postgresql://127.0.0.1:55433/skillpilot_physik?currentSchema=e2e_schema')
+  assert.equal(properties['spring.liquibase.default-schema'], 'e2e_schema')
+  assert.equal(properties['server.port'], 18082)
+  assert.equal(properties['skillpilot.security.signing-secret'], 'archive')
+  assert.notEqual(properties['skillpilot.claude.connector.v1.signing-secret'], properties['skillpilot.claude.connector.v1.capability-secret'])
+  assert.ok(Object.values(properties).every(value => value !== undefined))
 })
 
 test('malformed suites are rejected', () => {
@@ -765,6 +777,23 @@ test('the test program rates the opened cards in the place of the component', as
   const ids = reviews.map(({ arguments: { clientRequestId } }) => clientRequestId)
   assert.ok(ids.every(id => UUID.test(id)) && new Set(ids).size === ids.length, 'Every review has a fresh clientRequestId')
   for (answer of ['text', 'error']) await assert.rejects(client.componentCardPractice('token', { opened, rating: 'known', maxCards: 1 }), /The component data of start_skillpilot_memory_practice is missing/u)
+})
+
+test('the component goes on with the next set until no card is due or the learner stops', async () => {
+  for (const [maxCards, rated, starts, completed] of [[200, 5, 3, true], [4, 4, 2, false], [2, 2, 1, false]]) {
+    const due = ['c1', 'c2', 'c3', 'c4', 'c5']
+    let version = 7
+    const { client, requests } = fakeBackend((method, path, body) => {
+      const start = body.params.name === 'start_skillpilot_memory_practice'
+      if (!start) { assert.equal(body.params.arguments.cardId, due.shift()); version++ }
+      const component = { goalId: 'deck', expectedStateVersion: version, completed: due.length === 0, progress: { due: due.length, total: 5 }, ...(start ? { cardBatch: { cards: due.slice(0, 2).map(id => ({ id, reviewCapability: `cap-${id}` })) } } : {}) }
+      return `event: message\ndata: ${JSON.stringify({ jsonrpc: '2.0', id: 1, result: { content: [], _meta: { skillpilotMemoryCard: component } } })}\n\n`
+    })
+    const opened = { learningSessionId: SESSION, goalId: 'deck', practiceScopeId: 'unit', expectedStateVersion: 7 }
+    assert.deepEqual(await client.componentCardPractice('token', { opened, rating: 'known', maxCards }), { cardsRated: rated, completed })
+    const opening = requests.map(({ body }) => body.params).filter(({ name }) => name === 'start_skillpilot_memory_practice')
+    assert.deepEqual(opening.map(call => call.arguments), [7, 9, 11].slice(0, starts).map(expectedStateVersion => ({ ...opened, expectedStateVersion })))
+  }
 })
 
 // Run 2026-12-06T09-39-03.801Z: the login of the CLI had expired, and its error text went to the

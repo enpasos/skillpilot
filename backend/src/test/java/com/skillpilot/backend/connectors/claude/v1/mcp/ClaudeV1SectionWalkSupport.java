@@ -50,7 +50,9 @@ import org.springframework.test.util.ReflectionTestUtils;
         ClaudeV1TestProperties.ENABLED,
         ClaudeV1TestProperties.SIGNING_SECRET,
         ClaudeV1TestProperties.CAPABILITY_SECRET,
-        ClaudeV1TestProperties.BETA_DISABLED
+        ClaudeV1TestProperties.BETA_DISABLED,
+        // A walk checks a whole deck without pauses. A learner never makes that many calls in one minute.
+        "skillpilot.claude.connector.v1.max-tool-calls-per-connection-per-minute=600"
 })
 @ActiveProfiles("test")
 abstract class ClaudeV1SectionWalkSupport {

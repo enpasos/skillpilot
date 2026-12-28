@@ -1,0 +1,1768 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "e6f9256b-ae35-5e08-8979-9d448fab6cf6",
+ "label": "current-and-voltage-in-series-and-parallel-circuits",
+ "title": "Strom und Spannung in Reihen- und Parallelschaltungen",
+ "taskId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+ "contentSha256": "sha256:ee14fc98bc7849e0fb2ea3295914943929086f76d1e254a30524e1bc628e9e26",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:829e9859f1089ee41851ed0e6497738947e0171fbb707f9e31c647f204a78e04"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 18,
+  "sequence": [
+   "energy-transfer-chains-and-efficiency",
+   "moving-charges-without-contact",
+   "how-a-metal-enclosure-protects-against-lightning",
+   "the-electrical-resistance-of-a-wire",
+   "electrical-power-and-saving-energy",
+   "current-as-charge-flowing-per-unit-time",
+   "charge-and-energy-in-a-rechargeable-battery",
+   "charge-separation-in-a-capacitor",
+   "measuring-image-distance-in-a-model-eye",
+   "conductors-insulators-and-semiconductors",
+   "resolving-weight-into-components-on-a-slope",
+   "current-and-voltage-in-series-and-parallel-circuits",
+   "solar-panels-in-partial-shade",
+   "telling-direct-and-alternating-voltage-apart",
+   "leakage-currents-and-residual-current-devices",
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes",
+   "doping-and-the-depletion-layer-in-a-diode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-9/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:04207ce02701d4c7a57e8590a4bfaf6ed954f4a1f49a91f858da90580b05bd03",
+   "sha256": "sha256:dfdc4aea511763a71c037ff50be908e95dddee9b13b2cda755d38e4186f1ca83",
+   "bytes": 693673,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 87,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 120,
+   "firstGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 119
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+     "completed": true,
+     "turn": 122,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+     "completed": true,
+     "turn": 127,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+     "completed": true,
+     "turn": 133,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+     "completed": true,
+     "turn": 137,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 130,
+   "conversation": 23,
+   "stoppedAtGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 131,
+   "newLearningSession": true,
+   "resumedAtGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e08ce7788d51e69d007e2a88b73a504315c6c8c33248d1d2a6b227b34e4fa296",
+    "rubricRevision": "sha256:2431ba2b06d087fd5c9557b75a16e422e64ab5a8d6b4ee0fb0773825594e8e7b",
+    "fingerprint": "sha256:8f069c28515e95fe78ab3304e89759bd2d546dc9f78d55b3e4d801b89d23faf7",
+    "passedAt": "2026-12-28T00:02:38.177120Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 139,
+   "taskCoverage": 1,
+   "handedInTurn": 140,
+   "evaluatedInTurn": 140,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 140,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 140,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e08ce7788d51e69d007e2a88b73a504315c6c8c33248d1d2a6b227b34e4fa296",
+    "rubricRevision": "sha256:2431ba2b06d087fd5c9557b75a16e422e64ab5a8d6b4ee0fb0773825594e8e7b",
+    "fingerprint": "sha256:8f069c28515e95fe78ab3304e89759bd2d546dc9f78d55b3e4d801b89d23faf7",
+    "passedAt": "2026-12-28T00:02:38.177120Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0dd1e39c-8557-5a4e-b467-caae964fff67",
+   "toTitle": "Solarmodule in Schaltungen experimentell untersuchen",
+   "to": {
+    "block": "solar-panels-in-partial-shade",
+    "unitId": "75620432-5616-57ab-9279-68eebd39cca9"
+   },
+   "turn": 142,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 119,
+   "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 124,
+   "goalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 129,
+   "goalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 135,
+   "goalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 139,
+   "goalId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 142,
+   "goalId": "0dd1e39c-8557-5a4e-b467-caae964fff67",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:28:42.439Z",
+   "endedAt": "2026-12-27T17:30:27.869Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "interrupted",
+   "startedAt": "2026-12-27T17:30:28.343Z",
+   "endedAt": "2026-12-27T17:31:48.329Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:01:56.535Z",
+   "endedAt": "2026-12-28T00:03:07.106Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "01bebdfc-5819-4610-a03e-ea5e794fc954": "Reihen- und Parallelschaltungen für eine Funktion planen",
+  "8a84de16-2fde-58ec-827a-f803e2ce8564": "Strombilanzen an Knoten mit Ladungserhaltung begründen",
+  "267170bd-f880-56a7-9719-ffb9751872c5": "Spannungsbilanzen in Maschen mit Energieerhaltung begründen",
+  "8f833b36-4126-52db-b210-79fb0023c7d9": "Widerstandswirkungen in Reihen- und Parallelschaltungen deuten",
+  "152e50b0-ea90-5714-9f56-9b183d89e410": "Licht im Schaukasten",
+  "0dd1e39c-8557-5a4e-b467-caae964fff67": "Solarmodule in Schaltungen experimentell untersuchen",
+  "4a42cddd-7827-5204-87e5-8d9eac7792f1": "Gleich- und Wechselspannungsversorgungen einordnen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 1.0427,
+  "learnerUsd": 0.1439,
+  "totalUsd": 1.1866
+ },
+ "startedAt": "2026-12-27T17:28:42.439Z",
+ "finishedAt": "2026-12-28T00:03:07.106Z",
+ "transcript": [
+  {
+   "index": 119,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reihen- und Parallelschaltungen für eine Funktion planen\n\nAm Balkongeländer soll eine Lichterkette mit drei Lampen an einer Batterie hängen. Sie soll zwei Dinge können:\n\n1. **Ein** Schalter schaltet alle Lampen.\n2. Fällt eine Lampe aus, leuchten die anderen weiter.\n\n**Wie würdest du die Lampen und den Schalter verbinden, und warum?** Überleg dabei, auf welchem Weg der Strom jeweils vom Pluspol durch eine Lampe zum Minuspol kommt.\n\nBeschreib es einfach in Worten, eine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a42cddd-7827-5204-87e5-8d9eac7792f1"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reihen- und Parallelschaltungen für eine Funktion planen\n\n**Die Frage für heute:** Am Balkongeländer soll eine Lichterkette mit drei Lampen L₁, L₂ und L₃ hängen, betrieben mit einer Batterie. Sie soll zwei Dinge können:\n\n1. Ein einziger Schalter S schaltet alle Lampen ein und aus.\n2. Fällt eine Lampe aus, leuchten die anderen weiter.\n\n**Wie würdest du die Schaltung aufbauen?** Beschreib einfach, was zwischen Pluspol und Minuspol in welcher Reihenfolge liegt und wo sich die Leitung eventuell verzweigt. Du kannst auch eine Skizze als Foto schicken. Begründe deine Wahl kurz mit den Stromwegen.\n\nEin erster Versuch reicht völlig. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a42cddd-7827-5204-87e5-8d9eac7792f1"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde so verbinden: Vom Pluspol geht es zuerst zum Schalter S, danach verzweigt sich die Leitung in drei Zweige mit je einer Lampe (L₁, L₂, L₃). Hinter den Lampen laufen die Zweige wieder zusammen und gehen zum Minuspol. Die Lampen sind also parallel, und der Schalter liegt in Reihe davor.\n\nBegründung mit den Stromwegen:\n- Jeder Weg vom Plus- zum Minuspol führt durch S. Ist S offen, ist kein Weg geschlossen und alle Lampen sind aus. Ist S zu, leuchten alle drei.\n- Jede Lampe hat ihren eigenen Weg: Plus → S → Lampe → Minus. Fällt z. B. L₂ aus, ist nur dieser eine Weg unterbrochen, die Wege über L₁ und L₃ bleiben geschlossen.\n\nKurz geprüft: In einer Reihenschaltung würden beim Ausfall einer Lampe alle ausgehen, das passt also nicht zur Bedingung 2.",
+   "coach": [
+    "Das ist richtig, und gut begründet. Beide Bedingungen sind erfüllt: S liegt auf jedem Stromweg, und jede Lampe hat ihren eigenen Zweig. Du hast auch gleich erklärt, warum die Reihenschaltung hier nicht passt.\n\nJetzt eine neue Situation, in der du das selbst anwendest.\n\n**Schaltplan einer Kabeltrommel**\n\nEine Kabeltrommel hat zwei Steckdosen, eine Kontrolllampe L und einen Thermoschalter T. Er öffnet sich von selbst, wenn die Trommel zu heiß wird. Die Zuleitung hat zwei Anschlüsse E und F. Verlangt ist:\n\n- Jede Steckdose versorgt ihr Gerät, auch wenn die andere leer ist.\n- Die Lampe leuchtet auch ohne Gerät, solange die Trommel nicht zu heiß ist.\n- Bei Hitze ist alles aus.\n\n**Deine Aufgaben:**\n\n1. Entwirf den Schaltplan und gib ihn als Tabelle an: Zu jedem Teil nennst du die zwei Punkte, zwischen denen es liegt.\n2. Begründe deine Wahl mit den Stromwegen.\n3. Toni legt T in den Zweig der Lampe. Was geschieht dann bei Hitze?\n\nHier geht es nur um den Plan. Öffne nie eine echte Kabeltrommel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schaltplan**\n\nIch nenne den Punkt direkt hinter dem Thermoschalter K.\n\n| Teil | liegt zwischen |\n|---|---|\n| Thermoschalter T | E und K |\n| Steckdose 1 | K und F |\n| Steckdose 2 | K und F |\n| Kontrolllampe L | K und F |\n\nT liegt also in Reihe in der gemeinsamen Zuleitung, und dahinter sind die beiden Steckdosen und die Lampe parallel.\n\n**2. Begründung mit den Stromwegen**\n\n- Steckdose 1: E → T → K → Gerät 1 → F\n- Steckdose 2: E → T → K → Gerät 2 → F\n- Lampe: E → T → K → L → F\n\nJedes Teil hat seinen eigenen Zweig. Ist eine Steckdose leer, ist nur ihr Zweig offen, und die andere wird trotzdem versorgt. Der Weg über L ist auch ohne Gerät geschlossen, also leuchtet die Lampe, solange T zu ist. Alle Wege führen durch T. Öffnet T bei Hitze, ist kein Weg mehr geschlossen und alles ist aus.\n\n**3. Tonis Fehler**\n\nBei Toni liegt E → T → L → F, die Steckdosen liegen direkt zwischen E und F. Bei Hitze öffnet T und nur die Lampe geht aus. Die Steckdosen werden weiter versorgt, die Geräte laufen weiter, und durch die Leitung auf der Trommel fließt weiter Strom. Sie kann also noch heißer werden. Der Thermoschalter schützt so nicht, im schlimmsten Fall schmort das Kabel oder es brennt.\n\nKurz geprüft: In meinem Plan sind alle drei Bedingungen erfüllt. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Reihen- und Parallelschaltungen für eine Funktion planen“ hast du gemeistert, und das ist gespeichert.**\n\n- **Plan:** T liegt in der gemeinsamen Zuleitung, die beiden Steckdosen und die Lampe liegen in eigenen parallelen Zweigen.\n- **Begründung:** Du hast für jede Forderung mit den Stromwegen argumentiert: Die Zweige sind voneinander unabhängig, und alle Wege führen durch T.\n- **Tonis Fehler:** Du hast erkannt, dass nur die Lampe ausgeht und die Geräte weiterlaufen. Damit schützt der Thermoschalter die Trommel nicht mehr.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach schlage ich „Strombilanzen an Knoten mit Ladungserhaltung begründen“ vor. Das passt gut, weil es darum geht, was mit dem Strom an solchen Verzweigungen wie in deinem Plan passiert.\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8a84de16-2fde-58ec-827a-f803e2ce8564"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Beantworte und bewerte sie direkt im Kartenfenster, ich zeige sie hier im Chat nicht.\n\nSchreib danach wieder „weiter“, dann geht es mit den Strombilanzen an Knoten weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j9",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 75,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strombilanzen an Knoten mit Ladungserhaltung begründen\n\nBei deiner Kabeltrommel hat sich die Leitung verzweigt. So einen Punkt, an dem mindestens drei Leitungen zusammentreffen, nennt man **Knoten**. Heute geht es darum, was dort mit dem Strom passiert.\n\n**Ein Beispiel:** Ein Ladekabel hat einen Stecker für das Netzteil und zwei Enden für zwei Handys. Irgendwo im Kabel ist der Knoten. Vom Netzteil fließen gleichbleibend 2,4 A zum Knoten, und zum ersten Handy fließen 1,5 A weiter.\n\n**Was vermutest du:** Wie groß ist der Strom zum zweiten Handy, und warum muss das so sein? Denk beim „Warum“ daran, was in einer Sekunde mit der Ladung am Knoten passiert.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8a84de16-2fde-58ec-827a-f803e2ce8564"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "267170bd-f880-56a7-9719-ffb9751872c5"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Zum zweiten Handy fließen 0,9 A, denn 2,4 A − 1,5 A = 0,9 A. Am Knoten geht keine Ladung verloren und es staut sich dort auch keine an, also muss in jeder Sekunde genauso viel abfließen (1,5 C + 0,9 C) wie ankommt (2,4 C).",
+   "coach": [
+    "Genau, 0,9 A stimmt, und deine Begründung trifft den Kern: In jeder Sekunde kommen 2,4 C an, und weil sich am Knoten nichts staut, müssen auch 2,4 C wieder abfließen. Das ist die **Knotenregel**: Zum Knoten fließt insgesamt so viel Strom hin wie von ihm weg.\n\nJetzt eine größere Aufgabe, in der du selbst bilanzierst.\n\n**Drei Lampenreihen im Klassenzimmer**\n\nIm Klassenzimmer hängen drei Lampenreihen an einem gemeinsamen Netzteil. Alle Ströme bleiben gleich. Eine Elektrikerin misst: Vom Netzteil fließen 1,9 A zum Knoten K. Dort zweigt die Fensterreihe mit 0,6 A ab. Der Rest fließt weiter zum Knoten N. Von dort gehen 0,5 A zur Türreihe und der Rest zur Mittelreihe.\n\n1. Lege für jeden Strom eine Richtung fest und stelle für beide Knoten eine Strombilanz auf.\n2. Bestimme die beiden fehlenden Stromstärken.\n3. Begründe die Bilanz am Knoten K mit der Ladung in einer Sekunde.\n4. Can sagt: „An jeder Verzweigung halbiert sich der Strom. Die Fensterreihe bekommt also 0,95 A.“ Was antwortest du?\n5. Für die gemeinsame Rückleitung aller drei Reihen steht im Protokoll 1,7 A. Kann das stimmen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Richtungen und Bilanzen**\n\nAlle Ströme zähle ich in Richtung vom Netzteil zu den Lampenreihen: vom Netzteil zu K, von K zur Fensterreihe, von K zu N, von N zur Türreihe und von N zur Mittelreihe.\n\n- Knoten K: 1,9 A = 0,6 A + I_KN\n- Knoten N: I_KN = 0,5 A + I_Mitte\n\n**2. Fehlende Ströme**\n\n- I_KN = 1,9 A − 0,6 A = **1,3 A**\n- I_Mitte = 1,3 A − 0,5 A = **0,8 A**\n\nProbe: 0,6 A + 0,5 A + 0,8 A = 1,9 A, passt.\n\n**3. Begründung am Knoten K**\n\nIn jeder Sekunde kommen 1,9 C bei K an. Ladung geht nicht verloren und entsteht nicht neu, und weil die Ströme gleich bleiben, sammelt sich am Knoten auch nichts an. Also müssen in jeder Sekunde 1,9 C abfließen: 0,6 C zur Fensterreihe und 1,3 C weiter zu N.\n\n**4. Zu Can**\n\nDas stimmt nicht. Die Knotenregel sagt nur, dass die abfließenden Ströme zusammen so groß sind wie der zufließende. Sie sagt nicht, dass jeder Zweig gleich viel bekommt. Wie sich der Strom aufteilt, hängt davon ab, was in den Zweigen angeschlossen ist. Hier wurden bei der Fensterreihe 0,6 A gemessen und nicht 0,95 A.\n\n**5. Rückleitung**\n\n1,7 A kann nicht stimmen, wenn der ganze Strom der drei Reihen durch diese Leitung zurückfließt. Am Sammelpunkt kommen 0,6 A + 0,5 A + 0,8 A = 1,9 A an, also müssen auch 1,9 A zurückfließen. Sonst würden sich dort in jeder Sekunde 0,2 C ansammeln. Vermutlich wurde falsch gemessen oder notiert, oder ein Teil des Stroms (0,2 A) nimmt noch einen anderen Weg, was man prüfen müsste.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, alle fünf Teile. Du hast die Richtungen festgelegt, beide Knoten sauber bilanziert, mit der Ladung argumentiert und Can widerlegt. Auch bei der Rückleitung hast du passend eingeschränkt: 1,7 A passt nicht, wenn der gesamte Strom dort zurückfließt.\n\nEin Fall fehlt noch: Bisher wusstest du bei jedem Strom, in welche Richtung er fließt. \n\n**Letzte kurze Aufgabe**\n\nAn einem Knoten in einer anderen Schaltung treffen sich drei Leitungen. Alle Ströme bleiben gleich.\n\n- Durch Leitung 1 fließen 0,8 A zum Knoten hin.\n- Durch Leitung 2 fließen 1,4 A vom Knoten weg.\n- Bei Leitung 3 kennst du die Richtung nicht.\n\nNimm für Leitung 3 die Richtung „vom Knoten weg“ an, stelle die Bilanz auf und berechne I₃. Was sagt dir dein Ergebnis darüber, wie der Strom in Leitung 3 wirklich fließt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 7
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Bilanz** (Annahme: I₃ fließt vom Knoten weg)\n\nHin zum Knoten = weg vom Knoten:\n\n0,8 A = 1,4 A + I₃\n\nI₃ = 0,8 A − 1,4 A = **−0,6 A**\n\n**Deutung:** Das Minus zeigt, dass meine angenommene Richtung falsch war. Durch Leitung 3 fließen in Wirklichkeit 0,6 A **zum Knoten hin**.\n\nKurz geprüft: Hin sind es 0,8 A + 0,6 A = 1,4 A, und weg sind es 1,4 A. Das passt, in jeder Sekunde kommen also 1,4 C an und 1,4 C fließen ab.",
+   "coach": [
+    "Richtig: I₃ = −0,6 A, also fließen in Wirklichkeit 0,6 A zum Knoten hin. Deine Probe bestätigt das.\n\n**Das Lernziel „Strombilanzen an Knoten mit Ladungserhaltung begründen“ hast du gemeistert, und das ist gespeichert.** Du kannst Richtungen festlegen oder annehmen, Bilanzen aufstellen, fehlende Ströme berechnen, Messwerte prüfen und die Knotenregel damit begründen, dass sich am Knoten keine Ladung ansammelt.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach wäre „Spannungsbilanzen in Maschen mit Energieerhaltung begründen“ dran, das Gegenstück für die Spannung.\n\nIst Weitermachen für dich okay, zuerst mit der Karte, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8a84de16-2fde-58ec-827a-f803e2ce8564",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "267170bd-f880-56a7-9719-ffb9751872c5"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Beantworte und bewerte sie direkt im Kartenfenster.\n\nSchreib danach wieder „weiter“, dann geht es mit den Spannungsbilanzen in Maschen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j9",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 78,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spannungsbilanzen in Maschen mit Energieerhaltung begründen\n\nBeim Knoten hast du die **Ladung** bilanziert, jetzt ist die **Energie** dran.\n\nSpannung kannst du als Energie für jedes Coulomb Ladung verstehen: Eine Quelle mit 4 V gibt jedem Coulomb, das durch sie fließt, 4 J mit. Ein Bauteil mit 1 V bekommt von jedem Coulomb 1 J. Ein geschlossener Umlauf in einer Schaltung heißt **Masche**.\n\n**Beispiel:** Ein kleines Solarmodul treibt einen Lüfter an. Im selben Ring liegt in Reihe eine Kontrolllampe. Das Modul liefert 4,0 V, an der Lampe misst man 1,5 V. Die Drähte vernachlässigen wir.\n\n**Was vermutest du:** Welche Spannung liegt am Lüfter? Begründe es, indem du ein Coulomb einmal ganz herum begleitest.\n\nEine erste Idee reicht. Wenn du lieber zuerst mehr Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "267170bd-f880-56a7-9719-ffb9751872c5"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0dd1e39c-8557-5a4e-b467-caae964fff67"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spannungsbilanzen in Maschen mit Energieerhaltung begründen\n\nEin kleines Solarmodul treibt einen Lüfter an. Im selben Ring, also in Reihe, liegt eine Kontrolllampe. Das Modul liefert 4,0 V, an der Lampe misst man 1,5 V.\n\n**Was meinst du: Wie viel Spannung bleibt für den Lüfter, und warum?**\n\nÜberlege dabei, was mit der Energie passiert, die ein Coulomb Ladung im Modul bekommt, während es einmal ganz herumwandert.\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0dd1e39c-8557-5a4e-b467-caae964fff67"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Für den Lüfter bleiben 4,0 V − 1,5 V = 2,5 V. Jedes Coulomb bekommt im Modul 4,0 J und muss diese Energie auf einer Runde wieder ganz abgeben, 1,5 J davon in der Lampe und den Rest, also 2,5 J, im Lüfter (wenn die Kabel praktisch nichts verbrauchen).",
+   "coach": [
+    "Genau richtig, und gut begründet: Du hast die Energie pro Ladung bilanziert und auch die Voraussetzung mit den Kabeln genannt. 👍\n\nJetzt drehen wir den Spieß um: Die Kabel verbrauchen diesmal doch etwas, und du schreibst die Bilanz mit Vorzeichen.\n\n**Was kommt am Handy an?**\n\nEin Netzteil liefert 5,2 V und lädt ein Handy. Das Ladekabel ist lang und dünn. An der Ader zum Handy hin misst man 0,3 V, an der Ader zurück ebenfalls 0,3 V.\n\n1. Wähle eine Umlaufrichtung, stelle die Spannungsbilanz mit Vorzeichen auf und bestimme die Spannung U am Handy.\n2. Erkläre die Bilanz mit der Energie, die ein Coulomb bekommt und abgibt.\n3. Schreibe die Bilanz auch für die andere Umlaufrichtung auf.\n4. Jo rechnet 5,2 V − 0,3 V = 4,9 V und sagt: „Auf dem Rückweg hat die Ladung keine Energie mehr, die zweite Ader zählt nicht.“ Was ist daran falsch?\n5. Wie viel Energie erhält das Handy, während 1200 C hindurchfließen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bilanz in Stromrichtung** (vom Pluspol über die Hinader, das Handy und die Rückader zurück zum Netzteil)\n\nDie Quelle zähle ich positiv, die Spannungen an den \"Verbrauchern\" (auch an den Adern) negativ:\n\n+5,2 V − 0,3 V − U − 0,3 V = 0\nU = 5,2 V − 0,6 V = **4,6 V**\n\n**2. Mit Energie**\n\nEin Coulomb bekommt im Netzteil 5,2 J. Davon gibt es 0,3 J in der Hinader ab (sie wird etwas warm), 4,6 J im Handy und 0,3 J in der Rückader. Zusammen sind das 0,3 J + 4,6 J + 0,3 J = 5,2 J. Nach einer Runde ist also alles abgegeben, und es geht keine Energie verloren oder entsteht neu.\n\n**3. Andere Umlaufrichtung**\n\nHier drehen sich alle Vorzeichen um:\n\n−5,2 V + 0,3 V + U + 0,3 V = 0\nU = **4,6 V**\n\nEs kommt dasselbe heraus, weil das nur die erste Gleichung mal (−1) ist.\n\n**4. Jos Fehler**\n\nDie Ladung hat nach dem Handy noch Energie, nämlich 5,2 J − 0,3 J − 4,6 J = 0,3 J pro Coulomb. Genau diese gibt sie in der Rückader ab. Durch beide Adern fließt derselbe Strom, und an der Rückader misst man ja auch 0,3 V. Sie gehört also zur Masche und muss mitgezählt werden. Mit Jos 4,9 V käme man auf 0,3 + 4,9 + 0,3 = 5,5 J, also mehr, als das Netzteil liefert.\n\n**5. Energie für das Handy**\n\nE = U · Q = 4,6 V · 1200 C = **5520 J** (etwa 5,5 kJ)\n\nKontrolle: Das Netzteil liefert 5,2 V · 1200 C = 6240 J, in den beiden Adern bleiben 0,6 V · 1200 C = 720 J, und 6240 J − 720 J = 5520 J.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark, alle fünf Teile stimmen.** Das Lernziel „Spannungsbilanzen in Maschen mit Energieerhaltung begründen“ ist damit gemeistert und gespeichert. ✅\n\n- **Bilanz:** Deine Vorzeichen stimmen in beide Richtungen, und U = 4,6 V ist richtig.\n- **Energie:** Du hast jede Spannung sauber als Energie pro Coulomb gedeutet, auch in den Adern.\n- **Jos Fehler:** Dein Gegencheck, dass 4,9 V auf 5,5 J und damit mehr als die gelieferte Energie führen würde, ist besonders überzeugend.\n- **Energie fürs Handy:** 5520 J stimmt, samt Kontrollrechnung.\n\nAls Nächstes sind **2 Lernkarten dieser Einheit fällig**. Danach wäre „Widerstandswirkungen in Reihen- und Parallelschaltungen deuten“ dran.\n\n**Magst du mit den 2 Karten weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "267170bd-f880-56a7-9719-ffb9751872c5",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8f833b36-4126-52db-b210-79fb0023c7d9"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 2 fälligen Lernkarten sind geöffnet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit „Widerstandswirkungen in Reihen- und Parallelschaltungen deuten“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j9",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 81,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Widerstandswirkungen in Reihen- und Parallelschaltungen deuten\n\nBisher hast du Spannungen in einer Masche bilanziert. Jetzt geht es darum vorherzusagen, was passiert, wenn man an einer Schaltung etwas **verändert**.\n\nEine Lampe L₁ leuchtet an einer Batterie, die fest 4,5 V liefert. Dann schaltest du eine gleiche Lampe L₂ dazu. Wir rechnen vereinfacht mit festen 15 Ω je Lampe.\n\n**Was vermutest du: Wird L₁ heller, dunkler oder bleibt sie gleich, wenn L₂**\n1. **in Reihe** dazukommt?\n2. **parallel** dazukommt?\n\nBegründe kurz, was dabei mit dem Gesamtwiderstand und der Stromstärke aus der Batterie passiert. Eine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8f833b36-4126-52db-b210-79fb0023c7d9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0dd1e39c-8557-5a4e-b467-caae964fff67"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: In Reihe wird L₁ dunkler, weil der Gesamtwiderstand auf 30 Ω steigt und die Stromstärke von 0,3 A auf 0,15 A sinkt. Parallel bleibt L₁ gleich hell, weil an ihr weiter 4,5 V liegen und 0,3 A fließen, nur die Batterie muss jetzt 0,6 A liefern (Gesamtwiderstand 7,5 Ω).",
+   "coach": [
+    "**Beide Vorhersagen stimmen, mit passenden Werten.** In Reihe halbiert sich der Strom durch L₁. Parallel merkt L₁ nichts, nur die Batterie muss doppelt so viel liefern.\n\nJetzt prüfen wir das andere Richtungen: etwas **herausnehmen** oder **ändern**, und die Vorhersage an einem **Grenzfall** testen.\n\n**A. Lichterkette in Reihe**\nAcht gleiche Lampen liegen in Reihe an fest 24 V, jede hat vereinfacht 25 Ω. Zwei Lampen sind durchgebrannt und werden durch je einen Draht überbrückt.\n\n1. Bestimme Gesamtwiderstand und Stromstärke mit acht Lampen und mit den sechs übrigen. Werden diese heller oder dunkler?\n2. Ravi sagt: „Das Netzteil liefert immer gleich viel Strom, also ändert sich nichts.“ Was antwortest du?\n3. Grenzfall: Was geschieht, wenn man immer mehr Lampen überbrückt?\n\n**B. Kette parallel**\nAcht gleiche Lampen liegen parallel an 24 V. Eine brennt durch. Was ändert sich für die anderen Lampen, für den Strom des Netzteils und für den Gesamtwiderstand? Begründe.\n\n**C. Ein Widerstand ändert sich**\nZwei Widerstände R₁ und R₂ liegen **parallel** an einer festen Spannung. Nun wird R₂ größer. Was passiert mit dem Strom durch R₁, dem Strom durch R₂, dem Gesamtstrom und dem Gesamtwiderstand? Prüfe deine Antwort am Grenzfall, dass R₂ riesig wird.\n\n*A ist nur ein Gedankenversuch: Überbrücke nie eine echte Lichterkette, sie kann in Brand geraten.*"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Lichterkette in Reihe**\n\n1. Mit 8 Lampen: R = 8 · 25 Ω = 200 Ω, I = 24 V / 200 Ω = **0,12 A**\nMit 6 Lampen: R = 6 · 25 Ω = 150 Ω, I = 24 V / 150 Ω = **0,16 A**\nDie übrigen Lampen werden **heller**. An jeder liegen jetzt 4 V statt 3 V (Kontrolle: 6 · 4 V = 24 V), und es fließt mehr Strom.\n\n2. Ravi irrt: Das Netzteil hält die **Spannung** fest, nicht den Strom. Wie viel Strom fließt, hängt vom Gesamtwiderstand ab. Der wird kleiner, also wird der Strom größer.\n\n3. Je mehr Lampen überbrückt sind, desto kleiner wird R und desto größer I. Bei nur noch einer Lampe liegen die ganzen 24 V an ihr, und es fließen 24 V / 25 Ω = 0,96 A. Wahrscheinlich brennt sie vorher schon durch. Überbrückt man alle, ist es ein Kurzschluss: R ist fast 0 und der Strom wird sehr groß, nur noch begrenzt durch Kabel und Netzteil.\n\n**B. Kette parallel**\n\nJede der anderen Lampen hat weiter 24 V und 25 Ω, also fließen durch jede weiter 0,96 A. Sie bleiben **gleich hell**.\nNetzteil: vorher 8 · 0,96 A = 7,68 A, nachher 7 · 0,96 A = **6,72 A**, also weniger.\nGesamtwiderstand: vorher 25 Ω / 8 ≈ 3,1 Ω, nachher 25 Ω / 7 ≈ **3,6 Ω**, also größer, weil ein Weg für den Strom wegfällt.\n(Kontrolle: 24 V / 6,72 A ≈ 3,6 Ω)\n\n**C. R₂ wird größer (parallel)**\n\n- I₁ = U / R₁ **bleibt gleich**, weil sich an R₁ weder U noch R₁ ändert.\n- I₂ = U / R₂ wird **kleiner**.\n- I = I₁ + I₂ wird **kleiner**.\n- R_ges = U / I wird **größer**.\n\nGrenzfall R₂ riesig: I₂ geht gegen 0, der Gesamtstrom gegen I₁ und R_ges gegen R₁. Das ist so, als wäre der zweite Zweig unterbrochen, und passt zu meiner Antwort.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Das Lernziel „Widerstandswirkungen in Reihen- und Parallelschaltungen deuten“ ist damit gemeistert und gespeichert. ✅\n\n- **Lichterkette:** 0,12 A und 0,16 A stimmen, ebenso 3 V gegenüber 4 V je Lampe. Ravi hast du richtig widerlegt: Fest ist die Spannung, nicht der Strom.\n- **Grenzfall:** Gut, dass du „eine Lampe bleibt“ und „alle überbrückt“ unterschieden hast. Letzteres ist ein Kurzschluss.\n- **Parallele Kette:** Die Lampen bleiben gleich hell, der Netzteilstrom sinkt auf 6,72 A und der Gesamtwiderstand steigt auf etwa 3,6 Ω.\n- **Größeres R₂:** Alle vier Größen sind richtig, und der Grenzfall passt dazu.\n\nAls Nächstes ist **1 Lernkarte dieser Einheit fällig**. Danach käme die Prüfungsaufgabe **„Licht im Schaukasten“**, die du allein und ohne Hilfen bearbeitest.\n\n**Magst du mit der Karte weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f833b36-4126-52db-b210-79fb0023c7d9",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "152e50b0-ea90-5714-9f56-9b183d89e410"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Schön, dass du weitermachst! In dieser Einheit ist gerade **1 Karteikarte fällig**. Du hast zwei Möglichkeiten:\n\n1. **Die fällige Karteikarte wiederholen**\n2. **Weiter mit „Licht im Schaukasten“**: Das ist eine Prüfungsaufgabe, die du allein bearbeitest. Du planst darin eine Beleuchtung und begründest sie mit Strom- und Spannungsbilanzen.\n\nWomit möchtest du anfangen? Wenn du lieber ein anderes Thema lernen willst, zeige ich dir die Auswahl."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "152e50b0-ea90-5714-9f56-9b183d89e410"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Licht im Schaukasten\n\nDas funktioniert wie eine Klassenarbeit: Du bearbeitest alles allein und gibst einmal komplett ab. Vor der Abgabe gibt es keine Hinweise oder Zwischenrückmeldungen. Maximal sind **12 Punkte** möglich.\n\n---\n\nEin Schaukasten im Schulflur bekommt Licht. Dafür liefert eine Batterie fest 4,5 V. Alle Ströme bleiben gleich, solange niemand schaltet oder etwas umbaut.\n\n**A.** Die Lampe L₁ soll leuchten, solange der Schalter S geschlossen ist. Die Lampe L₂ soll nur leuchten, wenn zusätzlich jemand den Taster T drückt. Ist S offen, bleibt alles dunkel. Entwirf einen Schaltplan. Gib zu jedem Teil die zwei Punkte an, zwischen denen es liegt, und begründe mit den Stromwegen.\n\n**B.** Im Sommer sind ein Solarmodul und ein Akku angeschlossen. An einem Knoten treffen sich vier Leitungen. Vom Modul fließen 0,30 A hin. Zu L₁ fließen 0,25 A weg, zu L₂ fließen 0,12 A weg. Die vierte Leitung führt zum Pluspol des Akkus. Im Protokoll steht: „Der Akku wird gerade geladen.“ Prüfe das mit einer Strombilanz und begründe sie mit der Ladung. Gib auch die Stromstärke in der vierten Leitung an.\n\n**C.** In einem zweiten Kasten liegen drei neue Batteriezellen zu je 1,5 V und zwei Lampen in einem einzigen Ring. Alle Kontakte sind gut. An den Lampen misst man nur 0,9 V und 0,6 V. Was stimmt bei den Zellen nicht? Belege es mit einer Spannungsbilanz mit Vorzeichen. Erkläre sie mit der Energie, die ein Coulomb bekommt und abgibt. Welche Spannung läge an beiden Lampen zusammen, wenn alles richtig wäre?\n\n**D.** An die Batterie mit festen 4,5 V ist nur L₁ angeschlossen, und es fließen 0,25 A. Dann baut jemand einen Widerstand X ein. Nun liefert die Batterie 0,40 A. Jana sagt: „L₁ muss den Strom jetzt mit X teilen und wird dunkler.“ Wie ist X angeschlossen? Begründe mit dem Gesamtwiderstand. Wie groß ist X? Hat Jana recht? Begründe auch das. Prüfe deine Antwort am Grenzfall: Wie viel Strom liefert die Batterie, wenn X riesig groß ist?\n\n---\n\nStichworte und Rechnungen genügen. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0dd1e39c-8557-5a4e-b467-caae964fff67"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schaltplan**\n\nPunkte: Pluspol (+), Minuspol (−), P und Q.\n\n- Batterie: zwischen + und −\n- Schalter S: zwischen + und P\n- Lampe L₁: zwischen P und −\n- Taster T: zwischen P und Q\n- Lampe L₂: zwischen Q und −\n\nStromwege:\n- Weg 1: + → S → P → L₁ → −. Er ist geschlossen, sobald S zu ist, also leuchtet L₁.\n- Weg 2: + → S → P → T → Q → L₂ → −. Er ist nur geschlossen, wenn S zu und T gedrückt ist.\n- S liegt vor der Verzweigung, deshalb bleibt bei offenem S alles dunkel, auch wenn man T drückt.\n\nL₁ und L₂ sind parallel, beide bekommen also die 4,5 V.\n\n**B. Strombilanz am Knoten**\n\n- Weg vom Knoten: 0,25 A + 0,12 A = 0,37 A\n- Vom Modul hin: 0,30 A\n- Es fehlen 0,37 A − 0,30 A = **0,07 A**, die über die vierte Leitung **zum Knoten hin** fließen müssen.\n\nBegründung: Im Knoten wird Ladung weder erzeugt noch vernichtet, und sie sammelt sich dort auch nicht an. In jeder Sekunde kommen 0,30 C + 0,07 C = 0,37 C an und 0,37 C fließen weg.\n\nDer Strom kommt also aus dem Pluspol des Akkus heraus. Damit wird der Akku **entladen**, und das Protokoll ist falsch. Das Modul allein reicht für die beiden Lampen nicht.\n\n**C. Zellen**\n\nAn beiden Lampen zusammen liegen 0,9 V + 0,6 V = 1,5 V. **Eine Zelle ist verkehrt herum eingebaut.**\n\nSpannungsbilanz im Ring:\n+1,5 V + 1,5 V − 1,5 V − 0,9 V − 0,6 V = 0\n\nEnergie: Ein Coulomb bekommt in den zwei richtigen Zellen je 1,5 J, zusammen 3,0 J. In der verdrehten Zelle gibt es 1,5 J wieder ab. In den Lampen gibt es 0,9 J und 0,6 J ab. Also 3,0 J bekommen und 3,0 J abgegeben.\n\nWenn alles richtig wäre, lägen an beiden Lampen zusammen 3 · 1,5 V = **4,5 V**.\n\n**D. Widerstand X**\n\n- Vorher: R = 4,5 V / 0,25 A = 18 Ω\n- Nachher: R_ges = 4,5 V / 0,40 A = 11,25 Ω\n\nDer Gesamtwiderstand ist kleiner geworden. In Reihe könnte er nur größer werden, also ist X **parallel** zu L₁ angeschlossen.\n\n- Strom durch X: 0,40 A − 0,25 A = 0,15 A (an L₁ liegen weiter 4,5 V, also fließen dort weiter 0,25 A)\n- X = 4,5 V / 0,15 A = **30 Ω**\n- Probe: 1/18 + 1/30 = 5/90 + 3/90 = 8/90, also R_ges = 90/8 Ω = 11,25 Ω ✓\n\nJana hat **nicht recht**. L₁ liegt weiter direkt an der Batterie mit festen 4,5 V, hat also dieselbe Spannung und denselben Strom und leuchtet gleich hell. Der Strom durch X kommt zusätzlich aus der Batterie, er wird L₁ nicht weggenommen.\n\nGrenzfall: Ist X riesig groß, geht der Strom durch X gegen 0 A. Die Batterie liefert dann nur noch die 0,25 A für L₁, so als wäre X gar nicht da. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden!** Damit ist „Licht im Schaukasten“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Schaltplan** | 3/3 | L₁ hat einen eigenen Zweig, T und L₂ liegen zusammen im anderen, und S liegt vor der Verzweigung. Für jedes Teil hast du beide Punkte genannt und mit den Stromwegen begründet. |\n| **B. Strombilanz** | 3/3 | 0,07 A fließen vom Akku zum Knoten, er wird also entladen. Du hast das mit der Ladungsbilanz pro Sekunde begründet. |\n| **C. Zellen** | 3/3 | Eine Zelle ist verkehrt herum eingebaut. Die Vorzeichen in der Bilanz, die Energie pro Coulomb und die 4,5 V im richtigen Fall stimmen. |\n| **D. Widerstand X** | 3/3 | X = 30 Ω ist parallel angeschlossen, und L₁ bleibt gleich hell. Auch der Grenzfall ist richtig geprüft. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen vier Teilen, nur die Punkte im Schaltplan heißen anders. Deine zusätzliche Probe über die Kehrwerte in D war nicht verlangt, sichert das Ergebnis aber gut ab.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Möchtest du sie jetzt wiederholen und danach mit „Solarmodule in Schaltungen experimentell untersuchen“ weitermachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+      "expectedStateVersion": 86,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "152e50b0-ea90-5714-9f56-9b183d89e410",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0dd1e39c-8557-5a4e-b467-caae964fff67"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Wiederholung ist gestartet: **1 Karte** ist fällig. Beantworte und bewerte sie in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Solarmodule in Schaltungen experimentell untersuchen“ los. Falls keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j9",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 87,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Solarmodule in Schaltungen experimentell untersuchen\n\nZwei gleiche Solarmodule liegen auf der Fensterbank in der Sonne. Dann fällt der Schatten einer Vase auf eines davon. Um wie viel sinkt der Strom?\n\nEin einzelnes Modul liefert bei diesem Versuch:\n\n| | in der Sonne | im Schatten |\n|---|---|---|\n| Spannung ohne Verbraucher | 2,1 V | nur wenig kleiner |\n| größter Strom | 0,20 A | 0,05 A |\n\n**Was vermutest du?** Gib für die **Reihenschaltung** und für die **Parallelschaltung** der beiden Module jeweils an:\n\n1. die Spannung in der Sonne,\n2. den größten Strom in der Sonne,\n3. den größten Strom, wenn ein Modul im Schatten liegt.\n\nSchreib kurz dazu, warum du das glaubst. Raten ist hier völlig in Ordnung. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0dd1e39c-8557-5a4e-b467-caae964fff67"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0dd1e39c-8557-5a4e-b467-caae964fff67",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0dd1e39c-8557-5a4e-b467-caae964fff67",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a42cddd-7827-5204-87e5-8d9eac7792f1"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0dd1e39c-8557-5a4e-b467-caae964fff67",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0dd1e39c-8557-5a4e-b467-caae964fff67",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.4
+   }
+  }
+ ]
+}

@@ -150,13 +150,18 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
       courseEndpoints[paper.course === 'seki' ? 'SekI' : 'SekII'].push(id)
       continue
     }
+    // A block can grow after its task: a withdrawn edition examines goals the block still teaches, the valid one all of them.
+    const complete = !(Array.isArray(block?.withdrawnPracticeIds) && block.withdrawnPracticeIds.includes(id))
     ensure(blocks.length === 1 && ['I', 'E', 'G', 'L', 'X'].includes(block.level)
       && covered.size === task.examData.coveredGoalIds.length
-      && Array.isArray(block.goalIds) && covered.size > 0 && covered.size === block.goalIds.length
-      && block.goalIds.every((goalId: string) => covered.has(goalId) && classified.has(goalId) && !assessed.has(goalId))
-      && new Set(block.goalIds).size === covered.size,
+      && Array.isArray(block.goalIds) && covered.size > 0 && new Set(block.goalIds).size === block.goalIds.length
+      && [...covered].every(goalId => block.goalIds.includes(goalId))
+      && block.goalIds.every((goalId: string) => (covered.has(goalId) || !complete) && classified.has(goalId) && !assessed.has(goalId)),
     'course assessment does not match exactly one block: ' + id)
-    courseEndpoints[block.level === 'I' ? 'SekI' : 'SekII'].push(id)
+    // A withdrawn edition whose offer is closed ends no route. The valid task of a block always ends one.
+    const closed = task.extendedData?.applicabilityProjection === 'excluded'
+    ensure(!closed || !complete, 'the closing task of a block has no offer: ' + id)
+    if (!closed) courseEndpoints[block.level === 'I' ? 'SekI' : 'SekII'].push(id)
   }
   const explicitTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])
   const allTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])

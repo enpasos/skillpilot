@@ -1,0 +1,885 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "d9d67ed7-261c-5c93-ab1e-e5b69ce9fdda",
+ "label": "telling-direct-and-alternating-voltage-apart",
+ "title": "Gleichspannung und Wechselspannung unterscheiden",
+ "taskId": "99a12dab-bb88-52f7-944b-71841541b28e",
+ "contentSha256": "sha256:91cef01a5da1924cb3d9bf7abaa55d6cae20353066a0ffff0b543c0601f038e2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:829e9859f1089ee41851ed0e6497738947e0171fbb707f9e31c647f204a78e04"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 18,
+  "sequence": [
+   "energy-transfer-chains-and-efficiency",
+   "moving-charges-without-contact",
+   "how-a-metal-enclosure-protects-against-lightning",
+   "the-electrical-resistance-of-a-wire",
+   "electrical-power-and-saving-energy",
+   "current-as-charge-flowing-per-unit-time",
+   "charge-and-energy-in-a-rechargeable-battery",
+   "charge-separation-in-a-capacitor",
+   "measuring-image-distance-in-a-model-eye",
+   "conductors-insulators-and-semiconductors",
+   "resolving-weight-into-components-on-a-slope",
+   "current-and-voltage-in-series-and-parallel-circuits",
+   "solar-panels-in-partial-shade",
+   "telling-direct-and-alternating-voltage-apart",
+   "leakage-currents-and-residual-current-devices",
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes",
+   "doping-and-the-depletion-layer-in-a-diode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-9/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:04207ce02701d4c7a57e8590a4bfaf6ed954f4a1f49a91f858da90580b05bd03",
+   "sha256": "sha256:dfdc4aea511763a71c037ff50be908e95dddee9b13b2cda755d38e4186f1ca83",
+   "bytes": 693673,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 87,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 152,
+   "firstGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 151
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+     "completed": true,
+     "turn": 158,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 154,
+   "conversation": 28,
+   "stoppedAtGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 29,
+   "turn": 155,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "99a12dab-bb88-52f7-944b-71841541b28e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b708b3cf179f83bba354c1c91ea0643b2deebbed522c859e0516bacbe19b471d",
+    "rubricRevision": "sha256:6db8cfc74e72f649f74363617b60be8842c4218df700397f04f2d82dc005516a",
+    "fingerprint": "sha256:da197f0be2d7c826a64b2c8e1542b28d852317580f0ffed417d141f8940f43fc",
+    "passedAt": "2026-12-28T00:06:34.375792Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 159,
+   "taskCoverage": 1,
+   "handedInTurn": 160,
+   "evaluatedInTurn": 160,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 160,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 160,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b708b3cf179f83bba354c1c91ea0643b2deebbed522c859e0516bacbe19b471d",
+    "rubricRevision": "sha256:6db8cfc74e72f649f74363617b60be8842c4218df700397f04f2d82dc005516a",
+    "fingerprint": "sha256:da197f0be2d7c826a64b2c8e1542b28d852317580f0ffed417d141f8940f43fc",
+    "passedAt": "2026-12-28T00:06:34.375792Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+   "toTitle": "Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen",
+   "to": {
+    "block": "leakage-currents-and-residual-current-devices",
+    "unitId": "bf6c473a-1008-54ed-9b1d-a9c3fba726cc"
+   },
+   "turn": 161,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 151,
+   "goalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 159,
+   "goalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 161,
+   "goalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 28,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:04:56.797Z",
+   "endedAt": "2026-12-28T00:05:19.762Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 29,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:05:20.318Z",
+   "endedAt": "2026-12-28T00:06:53.283Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4a42cddd-7827-5204-87e5-8d9eac7792f1": "Gleich- und Wechselspannungsversorgungen einordnen",
+  "99a12dab-bb88-52f7-944b-71841541b28e": "Netzteile im Reparaturtreff",
+  "5ddba212-9e0a-5dd4-8274-239ec51ab6a8": "Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen",
+  "3857891b-d328-585b-9936-85c7aff122ee": "Die Strom-Spannungs-Kennlinie einer Diode experimentell bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.482,
+  "learnerUsd": 0.0683,
+  "totalUsd": 0.5503
+ },
+ "startedAt": "2026-12-28T00:04:56.797Z",
+ "finishedAt": "2026-12-28T00:06:53.283Z",
+ "transcript": [
+  {
+   "index": 151,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gleich- und Wechselspannungsversorgungen einordnen\n\nDu hast es gerade mit Solarmodulen zu tun gehabt. Sie liefern eine andere Art von Spannung als die Steckdose. Ein gutes Beispiel für beide ist das Netzteil eines Laptops:\n\n- Beim **Eingang (230 V)** steht eine Welle: **∼**\n- Beim **Ausgang (20 V)** steht ein gerader Strich, meist mit drei kurzen Strichen darunter.\n\n**Was vermutest du: Worin unterscheidet sich die Spannung am Eingang von der am Ausgang? Überlege, was mit Plus- und Minuspol im Lauf der Zeit passiert.**\n\nEine erste Idee genügt. Wenn dir das neu ist, erkläre ich es dir zuerst mit Messwerten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5ddba212-9e0a-5dd4-8274-239ec51ab6a8"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 28,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gleich- und Wechselspannungsversorgungen einordnen\n\nSchau dir in Gedanken das Netzteil eines Laptops an. Auf dem Schild steht:\n\n- **Eingang:** 230 V, daneben eine Welle (∼)\n- **Ausgang:** 20 V, daneben ein gerader Strich (meist mit drei kurzen Strichen darunter)\n\n**Was glaubst du: Was verraten die beiden Zeichen darüber, wie sich die Spannung mit der Zeit verhält und wo der Pluspol liegt?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag einfach „Erklär's mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5ddba212-9e0a-5dd4-8274-239ec51ab6a8"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Die Welle bedeutet Wechselspannung, also ändert die Spannung ständig ihre Größe und Richtung, und Plus- und Minuspol tauschen sich immer wieder ab. Der gerade Strich bedeutet Gleichspannung, die gleich bleibt und bei der der Pluspol immer am selben Anschluss liegt.",
+   "coach": [
+    "Das passt sehr gut. Du hast beide Zeichen richtig gedeutet und mit der Polarität begründet.\n\nEine Sache ist genauer: Gleichspannung muss **nicht immer denselben Wert** haben. Sie darf auch schwanken. Entscheidend ist, dass der Pluspol am selben Anschluss bleibt.\n\n**Jetzt bist du dran: Dynamo und Rücklicht**\n\nEin Fahrrad steht auf dem Kopf, und Paul dreht ein Rad gleichmäßig. Er misst die Spannung zwischen zwei Kontakten, erst am Dynamo, dann am Akku des Rücklichts. Ein Pluszeichen heißt: Kontakt 1 ist der Pluspol.\n\n| Zeit in ms | Dynamo in V | Akku in V |\n|---:|---:|---:|\n| 0 | 0 | −3,7 |\n| 10 | +8,6 | −3,7 |\n| 20 | +5,3 | −3,7 |\n| 30 | −5,3 | −3,7 |\n| 40 | −8,6 | −3,7 |\n| 50 | 0 | −3,7 |\n\n1. Paul sagt: „Beim Akku steht überall ein Minus, also liefert er Wechselspannung.“ Beurteile das und begründe mit der Polarität.\n2. Welche Spannungsart liefert der Dynamo? Begründe auch das mit der Polarität.\n3. Nach 50 ms beginnt der Verlauf am Dynamo von vorn. Wie oft wechselt die Spannung dort je Sekunde hin und zurück?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 28,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hattest die Welle und den Strich schon richtig gedeutet.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Erzähl mir dann kurz, was du zu diesem Ziel schon bearbeitet hast. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 29,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gleich- und Wechselspannungsversorgungen einordnen\n\nAm Netzteil eines Laptops findest du zwei Angaben:\n\n- **Eingang:** 230 V, daneben eine Wellenlinie (∼)\n- **Ausgang:** 20 V, daneben ein gerader Strich, oft mit drei kurzen Strichen darunter\n\n**Was meinst du: Worin unterscheidet sich die Spannung am Eingang von der am Ausgang?** Denk zum Beispiel daran, was mit Plus- und Minuspol im Lauf der Zeit passiert.\n\nEine Vermutung reicht. Wenn dir das neu ist, erkläre ich es dir an einem Beispiel. Falls du an diesem Thema schon gearbeitet hast, schreib mir kurz, was du gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5ddba212-9e0a-5dd4-8274-239ec51ab6a8"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, am Eingang ist es Wechselspannung: Plus- und Minuspol tauschen ständig ihre Rollen, in Deutschland 50-mal pro Sekunde hin und her (50 Hz). Am Ausgang ist es Gleichspannung, da bleibt Plus immer Plus und Minus immer Minus.",
+   "coach": [
+    "Genau richtig. Du hast den entscheidenden Punkt genannt: Bei Wechselspannung tauscht der Pluspol ständig den Kontakt, bei Gleichspannung bleibt er am selben.\n\nJetzt wende das auf Messwerte an:\n\n**Dynamo und Rücklicht**\n\nEin Fahrrad steht auf dem Kopf, und Paul dreht ein Rad gleichmäßig. Er misst die Spannung zwischen zwei Kontakten, erst am Dynamo, dann am Akku des Rücklichts. Ein Pluszeichen heißt: Kontakt 1 ist der Pluspol.\n\n| Zeit in ms | Dynamo in V | Akku in V |\n|---:|---:|---:|\n| 0 | 0 | −3,7 |\n| 10 | +8,6 | −3,7 |\n| 20 | +5,3 | −3,7 |\n| 30 | −5,3 | −3,7 |\n| 40 | −8,6 | −3,7 |\n| 50 | 0 | −3,7 |\n\n1. Paul sagt: „Beim Akku steht überall ein Minus, also liefert er Wechselspannung.“ Beurteile das.\n2. Welche Spannungsart liefert der Dynamo?\n3. Nach 50 ms beginnt der Verlauf am Dynamo von vorn. Wie oft wechselt die Spannung dort je Sekunde hin und zurück?\n\nBegründe die Antworten zu 1 und 2 mit der Polarität."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Paul hat nicht recht, der Akku liefert **Gleichspannung**. Das Minus bedeutet nur, dass bei dieser Messung Kontakt 1 der Minuspol ist. Entscheidend ist, ob sich das Vorzeichen ändert, und hier steht immer −3,7 V. Die Polarität bleibt also gleich. Hätte Paul die Messkabel andersherum angeschlossen, stünde dort überall +3,7 V.\n\n**2.** Der Dynamo liefert **Wechselspannung**. Bei 10 ms und 20 ms ist Kontakt 1 der Pluspol (+8,6 V, +5,3 V), bei 30 ms und 40 ms der Minuspol (−5,3 V, −8,6 V). Die Polarität wechselt also.\n\n**3.** Ein Durchgang (einmal hin und zurück) dauert 50 ms = 0,05 s.\n1 s : 0,05 s = 20\n\nDie Spannung wechselt also **20-mal pro Sekunde** hin und zurück (20 Hz). Probe: 20 · 50 ms = 1000 ms = 1 s. Der Pluspol tauscht dabei 40-mal je Sekunde den Kontakt, weil er in jedem Durchgang zweimal wechselt.",
+   "coach": [
+    "Alle drei Antworten sind richtig und gut begründet. Du hast auch sauber getrennt: 20-mal hin und zurück heißt 40 Polwechsel je Sekunde.\n\nEs fehlt noch ein Schritt, nämlich typische Versorgungen aus dem Alltag einzuordnen.\n\n**Die Kiste im Keller**\n\nOrdne jeweils ein, ob **Gleich- oder Wechselspannung** geliefert wird:\n\n1. eine 9-V-Blockbatterie\n2. eine Steckdose in der Wohnung\n3. die USB-Buchse einer Powerbank\n4. eine Solarzelle in der Sonne\n5. ein Klingeltrafo, auf dem am Ausgang „8 V ∼“ steht\n\n**Und dann:** Ein kleines Gerät braucht laut Aufschrift 8 V Gleichspannung. Kannst du es direkt an den Klingeltrafo anschließen? Begründe kurz mit der Polarität."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 29,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Einordnung:**\n\n1. 9-V-Blockbatterie: **Gleichspannung**. Sie hat fest beschriftete Plus- und Minuspole.\n2. Steckdose: **Wechselspannung** (230 V, 50 Hz).\n3. USB-Buchse der Powerbank: **Gleichspannung** (etwa 5 V), weil sie aus einem Akku gespeist wird.\n4. Solarzelle in der Sonne: **Gleichspannung**. Plus bleibt immer auf derselben Seite, auch wenn sich bei Wolken die Höhe der Spannung ändert.\n5. Klingeltrafo mit „8 V ∼“: **Wechselspannung**.\n\n**Gerät am Klingeltrafo:** Nein, direkt anschließen kann ich es nicht. Die 8 V passen zwar als Zahl, aber die Spannungsart passt nicht. Das Gerät braucht an einem Anschluss immer Plus und am anderen immer Minus. Beim Trafo tauschen die Pole aber ständig, bei 50 Hz also 100-mal pro Sekunde. Die Hälfte der Zeit wäre das Gerät deshalb falsch herum gepolt. Es würde nicht richtig funktionieren und könnte kaputtgehen.\n\nMan bräuchte dazwischen einen Gleichrichter, der aus der Wechselspannung eine Gleichspannung macht.",
+   "coach": [
+    "Alles richtig: Du hast alle fünf Versorgungen korrekt eingeordnet und beim Klingeltrafo mit der wechselnden Polarität begründet, warum die passende Voltzahl allein nicht reicht. **Das Lernziel „Gleich- und Wechselspannungsversorgungen einordnen“ ist damit gemeistert und gespeichert.**\n\nVon den Lernkarten dieser Einheit sind jetzt **2 fällig**. Danach käme als Nächstes die Prüfungsaufgabe **„Netzteile im Reparaturtreff“**.\n\n**Magst du zuerst die 2 Karten wiederholen?** Wenn du noch Fragen zu Gleich- und Wechselspannung hast, klären wir die vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a42cddd-7827-5204-87e5-8d9eac7792f1",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "99a12dab-bb88-52f7-944b-71841541b28e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Netzteile im Reparaturtreff\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab. Vorher gibt es keine Hinweise und keine Rückmeldung.\n\n---\n\nIm Reparaturtreff sind an zwei Netzteilen die Schilder am Ausgang unleserlich. Elif misst dort die Spannung, ein Pluszeichen heißt: Kontakt 1 ist der Pluspol. Sie misst sehr oft. Die Tabelle zeigt einen typischen Ausschnitt ihrer Messwerte, auch alle anderen sehen so aus.\n\n| Zeit in ms | P in V | Q in V |\n|---:|---:|---:|\n| 2 | −6 | +10 |\n| 5 | −9 | +17 |\n| 8 | −7 | +10 |\n| 12 | −6 | −10 |\n\n**A.** Welche Spannungsart liefert P, welche Q? Begründe. Welches Zeichen gehört jeweils auf das Schild, und welcher Kontakt ist bei P der Pluspol?\n\n**B.** In einer Kurbellampe erzeugt ein Generator Wechselspannung. Jonas kurbelt gleichmäßig, dabei wechselt sie 25-mal je Sekunde hin und zurück. Ihr höchster Wert ist +4 V, und den erreicht sie bei jedem Hin und Her nur in einem einzigen Augenblick. Jonas misst fünfmal in gleichen Zeitabständen und liest jedes Mal genau +4 V ab. Wie groß war der Zeitabstand mindestens? Begründe. Wie kann eine weitere Messung zeigen, dass es keine Gleichspannung ist?\n\n**C.** Auf einem Lautsprecher stehen 15 V, 1,2 A und ein gerader Strich. Bei zwei Netzteilen passt der Stecker.\n\n| Netzteil | Eingang | Ausgang |\n|---|---|---|\n| S | 230 V, Welle | 15 V, Welle, 1,2 A |\n| T | 230 V, Welle | 15 V, Strich, 2 A |\n\nIda sagt: „Ich nehme S, da stimmen Volt und Ampere genau. Bei T sind 2 A zu viel.“ Beurteile ihre Wahl und ihr Argument gegen T.\n\n**D.** Auf einem Mixer stehen 230 V und eine Welle. Beim Schulfest gibt es keine Steckdose, nur eine Autobatterie mit 12 V. Dazwischen kommt ein Kasten, der die eine Spannung in die andere umwandelt. Welche Spannung und welches Zeichen müssen auf seinem Schild am Eingang stehen, welche am Ausgang? Begründe mit der Polarität.\n\nStichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ddba212-9e0a-5dd4-8274-239ec51ab6a8"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **P: Gleichspannung.** Alle Werte sind negativ (−6, −9, −7, −6 V). Die Höhe schwankt zwar, aber die Polarität wechselt nie. Aufs Schild gehört ein **gerader Strich**. Weil das Minus bedeutet, dass Kontakt 1 der Minuspol ist, ist **Kontakt 2 der Pluspol**.\n- **Q: Wechselspannung.** Die Werte sind erst positiv (+10, +17, +10 V), dann negativ (−10 V). Die Pole tauschen also. Aufs Schild gehört eine **Welle (∼)**.\n\n**B.**\n- Ein Hin und Her dauert 1 s : 25 = 0,04 s = **40 ms**.\n- +4 V gibt es in jedem Durchgang nur in einem Augenblick. Zwischen zwei Messungen mit +4 V muss also mindestens ein ganzer Durchgang liegen (oder 2, 3, … Durchgänge).\n- Der Zeitabstand war **mindestens 40 ms**. Jonas hat immer den gleichen Punkt erwischt, deshalb sieht es wie Gleichspannung aus.\n- Weitere Messung: zu einem anderen Zeitpunkt im Durchgang messen, z. B. 20 ms nach einer +4-V-Messung, oder in viel kürzeren Abständen (etwa alle 5 ms). Taucht dabei ein **negativer** Wert auf, hat die Polarität gewechselt, und es ist keine Gleichspannung. Nur ein anderer positiver Wert würde dafür nicht reichen.\n\n**C.**\n- Idas Wahl ist **falsch**. S liefert Wechselspannung (Welle), der Lautsprecher braucht Gleichspannung (Strich). Bei S würden Plus und Minus ständig tauschen, und das Gerät könnte kaputtgehen, obwohl Volt und Ampere passen.\n- Ihr Argument gegen T stimmt auch nicht. Die 2 A sind das, was das Netzteil **höchstens** liefern kann. Der Lautsprecher nimmt sich nur so viel, wie er braucht (1,2 A).\n- **T ist richtig:** 15 V stimmen, Gleichspannung stimmt, 2 A reichen. (Am Stecker sollten auch Plus und Minus richtig herum liegen.)\n\n**D.**\n- **Eingang: 12 V mit geradem Strich** (Gleichspannung). Die Autobatterie hat einen festen Pluspol und einen festen Minuspol.\n- **Ausgang: 230 V mit Welle** (Wechselspannung). Der Mixer ist für die Steckdose gebaut, bei der die Polarität ständig wechselt (50-mal je Sekunde hin und her). Der Kasten muss also aus der festen Polarität eine wechselnde machen und außerdem 12 V auf 230 V erhöhen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Netzteile im Reparaturtreff“ ist damit nach meiner Bewertung gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3/3 | P als Gleich- und Q als Wechselspannung am Vorzeichen begründet, beide Zeichen richtig, Kontakt 2 als Pluspol von P |\n| **B** | 3/3 | Mindestens 40 ms mit einem ganzen Durchgang begründet, passende Kontrollmessung mit negativem Wert |\n| **C** | 3/3 | S wegen der Wechselspannung abgelehnt und die 2 A als Höchstwert erklärt |\n| **D** | 3/3 | Eingang 12 V mit Strich, Ausgang 230 V mit Welle, mit der Polarität begründet |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösung stimmt inhaltlich mit ihr überein. Zu D zieht sie noch einen hilfreichen Vergleich: Der Kasten arbeitet **umgekehrt wie das Netzteil eines Laptops**. Das Netzteil macht aus 230 V Wechselspannung eine kleine Gleichspannung, der Kasten aus 12 V Gleichspannung 230 V Wechselspannung.\n\nJetzt sind **2 Lernkarten** dieser Einheit fällig. Danach ginge es mit **„Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen“** weiter.\n\n**Möchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+      "expectedStateVersion": 95,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5ddba212-9e0a-5dd4-8274-239ec51ab6a8"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen\n\nVorweg: An Steckdosen, Geräten und am Sicherungskasten wird nichts ausprobiert. Wir klären das nur auf dem Papier.\n\n**Die Situation:** Im Badezimmer läuft ein Heizlüfter mit **Metallgehäuse**. Im Inneren hat sich ein Draht gelöst: Der Außenleiter, also die Zuleitung mit etwa 230 V gegenüber der Erde, berührt jetzt das Gehäuse. Jemand steht auf dem feuchten Boden und fasst das Gerät an.\n\n**Was meinst du: Welchen Weg kann der Strom jetzt nehmen? Und was könnte die Person davor schützen?**\n\nEine Vermutung reicht. Wenn du lieber zuerst eine Erklärung zu Sicherung, Schutzleiter und FI-Schalter möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3857891b-d328-585b-9936-85c7aff122ee"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

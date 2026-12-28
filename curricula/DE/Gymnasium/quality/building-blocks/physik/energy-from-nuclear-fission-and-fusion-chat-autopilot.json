@@ -1,0 +1,963 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "bb0ae908-10b4-5075-8dd7-7a38205e7c52",
+ "label": "energy-from-nuclear-fission-and-fusion",
+ "title": "Energie aus Kernspaltung und Kernfusion",
+ "taskId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+ "contentSha256": "sha256:7f83081d66d299683b6940a50a49ac5628627ec6e4096fcbbda7d139e9b40559",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 181 the backend offered 50877233-7abf-54df-b347-6d3224678fc9 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "harness: the harness changed during the walk, from conversation 23 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e25d888b06bd2a18f0dcaa586d432828c900081d763bc4dcf14a205a3597d645"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 23,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 19,
+  "sequence": [
+   "lift-and-drag-on-a-wing",
+   "the-greenhouse-effect-and-earth-s-radiation-balance",
+   "the-spectrum-of-colours-produced-by-a-prism",
+   "mixing-colours-on-screen-and-on-paper",
+   "radiation-we-cannot-see",
+   "total-internal-reflection-in-an-optical-fibre",
+   "settling-a-question-and-informing-others",
+   "the-climate-impact-of-electricity-generation",
+   "planets-moons-and-comets-in-the-solar-system",
+   "switching-and-amplification-with-a-transistor",
+   "rotation-in-an-electric-motor",
+   "voltage-from-motion",
+   "identifying-types-of-radiation-using-shielding",
+   "random-decay-and-half-life",
+   "energy-from-nuclear-fission-and-fusion",
+   "radiation-protection-when-sterilising-dressings",
+   "from-atoms-to-quarks",
+   "reactor-control-and-safety-in-a-nuclear-power-station"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 257,
+  "conversations": 39,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-10/autopilot/walk-autopilot-transcript-257.json",
+   "finalSha256": "sha256:9005e79df60443276bfe71fe53e4685019b7256d7c8d62f3ae6a2aa65725c652",
+   "sha256": "sha256:1e6c622dc0e38a77b30d6d205258e4faa6ae6cefd576125f926baec2706d86a6",
+   "bytes": 861263,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 105,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 177,
+   "firstGoalId": "50877233-7abf-54df-b347-6d3224678fc9",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 181
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "50877233-7abf-54df-b347-6d3224678fc9",
+     "completed": true,
+     "turn": 183,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+     "completed": true,
+     "turn": 187,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 184,
+   "conversation": 31,
+   "stoppedAtGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 185,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c6abe482394faae59725d952ae0b73308ead2f0836ad36fc7b0d81e42690c86b",
+    "rubricRevision": "sha256:e4cd607fdfc3bed651071fa79f0c9ff45132c454e8271f408fc43d049d69231a",
+    "fingerprint": "sha256:aacf43a8dace35926ee7ac9f0ad22021db85cba15deca701ce7c9db21c59da2a",
+    "passedAt": "2026-12-28T00:15:37.921348Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 189,
+   "taskCoverage": 1,
+   "handedInTurn": 190,
+   "evaluatedInTurn": 190,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 190,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 190,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c6abe482394faae59725d952ae0b73308ead2f0836ad36fc7b0d81e42690c86b",
+    "rubricRevision": "sha256:e4cd607fdfc3bed651071fa79f0c9ff45132c454e8271f408fc43d049d69231a",
+    "fingerprint": "sha256:aacf43a8dace35926ee7ac9f0ad22021db85cba15deca701ce7c9db21c59da2a",
+    "passedAt": "2026-12-28T00:15:37.921348Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+   "toTitle": "Transistorstromverstärkung selbst experimentell untersuchen",
+   "to": {
+    "block": "investigating-a-transistor-yourself",
+    "unitId": "6c89c751-da3a-5226-8162-7e2fe8584f1a"
+   },
+   "turn": 190,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 181,
+   "goalId": "50877233-7abf-54df-b347-6d3224678fc9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 183,
+   "goalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 189,
+   "goalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 190,
+   "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:12:51.475Z",
+   "endedAt": "2026-12-28T00:14:14.264Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:14:14.771Z",
+   "endedAt": "2026-12-28T00:15:42.939Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "50877233-7abf-54df-b347-6d3224678fc9": "Kernspaltung und Kernfusion qualitativ beschreiben",
+  "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2": "Energiefreisetzung bei Kernreaktionen mit Masse-Energie-Äquivalenz erklären",
+  "cc40c350-8c87-514b-b62a-c155e86914ac": "Zwei Vorgänge ohne Namen",
+  "d8b2b349-b83a-5225-a180-1afe205750cd": "Transistorstromverstärkung selbst experimentell untersuchen",
+  "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61": "Elementare Bestandteile der Materie mit Strukturmodellen ordnen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5552,
+  "learnerUsd": 0.0692,
+  "totalUsd": 0.6244
+ },
+ "startedAt": "2026-12-28T00:12:51.475Z",
+ "finishedAt": "2026-12-28T00:15:42.939Z",
+ "transcript": [
+  {
+   "index": 177,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Transistorstromverstärkung selbst experimentell untersuchen**\n\nDen Transistor kennst du schon als Schalter. Jetzt geht es darum, was zwischen „aus“ und „voll an“ passiert: Wie stark steuert ein kleiner **Basisstrom** \\(I_B\\) den viel größeren **Kollektorstrom** \\(I_C\\)? Und bis wohin gilt dieser Zusammenhang?\n\nStell dir das Modell einer Straßenlaterne vor: Eine kleine Lampe (4,5 V, 60 mA) hängt am Kollektor eines npn-Transistors (BC337), versorgt von einer 4,5-V-Batterie. Du misst drei Größen:\n\n- \\(I_B\\) mit einem Amperemeter im Steuerkreis,\n- \\(I_C\\) mit einem Amperemeter im Lastkreis,\n- \\(U_{CE}\\) mit einem Voltmeter zwischen Kollektor und Emitter.\n\nDen Basisstrom veränderst du mit einem einstellbaren Widerstand. Ein fester Vorwiderstand davor schützt die Basis.\n\n**Deine erste Vermutung:** Du verdoppelst den Basisstrom immer wieder. Verdoppelt sich dann jedes Mal auch der Lampenstrom? Warum oder warum nicht? Raten ist erlaubt, und wenn du lieber erst eine Erklärung möchtest, sag es einfach.\n\n**Und zur Planung:** Bei diesem Ziel sollst du selbst aufbauen und messen. Hast du dafür die Bauteile, drei Messgeräte (oder Zugang im Schullabor) und eine Aufsichtsperson? Falls du schon daran gearbeitet oder gemessen hast, schreib mir kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kernspaltung und Kernfusion qualitativ beschreiben**\n\nDie Sonne und ein Kernkraftwerk holen beide Energie aus Atomkernen, aber auf entgegengesetzten Wegen:\n\n- **Kernspaltung:** Ein schwerer Kern, etwa Uran-235, wird von einem Neutron getroffen und zerbricht in zwei mittelschwere Kerne. Dabei werden weitere Neutronen frei.\n- **Kernfusion:** Zwei leichte Kerne, etwa Wasserstoffkerne, verschmelzen zu einem schwereren.\n\nDamit du Reaktionen selbst prüfen kannst, brauchst du eine Regel: Die Summe der **Massenzahlen** (Protonen plus Neutronen, oben) und die Summe der **Ladungen** (unten) sind vorher und nachher gleich. Ein Beispiel:\n\n\\[\n{}^{1}_{0}\\mathrm{n}+{}^{235}_{92}\\mathrm{U}\\to{}^{141}_{56}\\mathrm{Ba}+{}^{92}_{36}\\mathrm{Kr}+3\\,{}^{1}_{0}\\mathrm{n}\n\\]\n\nOben steht links \\(1+235=236\\) und rechts \\(141+92+3=236\\). Unten steht links \\(92\\) und rechts \\(56+36=92\\).\n\n**Deine Idee zuerst:** Für die Fusion braucht man viele Millionen Grad, für die Spaltung nicht. Woran könnte das liegen? Denk daran, welche Ladung die Kerne haben und welche ein Neutron hat.\n\nEine Vermutung genügt. Wenn du lieber erst die Erklärung möchtest oder Fragen hast, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "50877233-7abf-54df-b347-6d3224678fc9",
+      "expectedStateVersion": 90,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50877233-7abf-54df-b347-6d3224678fc9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "50877233-7abf-54df-b347-6d3224678fc9",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50877233-7abf-54df-b347-6d3224678fc9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es liegt an der Ladung: Beide Kerne bei der Fusion sind positiv und stoßen sich ab, deshalb müssen sie sehr schnell sein (also sehr heiß), um sich nahe genug zu kommen. Das Neutron ist ungeladen und wird nicht abgestoßen, darum kommt es auch langsam in den Urankern hinein.",
+   "coach": [
+    "Ja, genau. Es fehlt nur ein Glied: Die **Kernkraft**, die Kernteilchen zusammenhält, wirkt erst, wenn sich die Kerne fast berühren. So nah kommen sich positive Kerne nur, wenn sie trotz der Abstoßung sehr schnell aufeinander zufliegen.\n\n**Jetzt wendest du das an.** In zwei Anlagen laufen diese Reaktionen ab:\n\n**A:** \\({}^{2}_{1}\\mathrm{H}+{}^{3}_{2}\\mathrm{He}\\to{}^{4}_{2}\\mathrm{He}+\\;?\\)\n\n**B:** \\({}^{1}_{0}\\mathrm{n}+{}^{235}_{92}\\mathrm{U}\\to{}^{140}_{54}\\mathrm{Xe}+{}^{94}_{38}\\mathrm{Sr}+\\;?\\)\n\n1. Bestimme jeweils, was beim Fragezeichen fehlt (es kann auch mehr als ein Teilchen sein). Zeig deine Rechnung mit Massenzahlen und Ladungen.\n2. Vergleiche die beiden Vorgänge: Art der Reaktion, Kerne am Anfang, was am Ende herauskommt und welche Bedingung nötig ist.\n3. Welcher der beiden Vorgänge liefert die Energie in heutigen Kernkraftwerken, welcher in Sternen wie der Sonne? Begründe deine Zuordnung kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50877233-7abf-54df-b347-6d3224678fc9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was fehlt beim Fragezeichen?**\n\n**A:**\n- Massenzahlen: links 2 + 3 = 5, rechts 4 + ?, also ? = 1\n- Ladungen: links 1 + 2 = 3, rechts 2 + ?, also ? = 1\n\nEs fehlt ein **Proton** (¹₁H).\nProbe: 4 + 1 = 5 und 2 + 1 = 3 ✓\n\n**B:**\n- Massenzahlen: links 1 + 235 = 236, rechts 140 + 94 = 234, es fehlen 2\n- Ladungen: links 0 + 92 = 92, rechts 54 + 38 = 92, es fehlt 0\n\nEs fehlen **zwei Neutronen** (2 ¹₀n).\nProbe: 140 + 94 + 2 = 236 ✓\n\n**2. Vergleich**\n\n| | A | B |\n|---|---|---|\n| Art | Kernfusion | Kernspaltung |\n| Kerne am Anfang | zwei leichte (H-2 und He-3) | ein schwerer (U-235), dazu ein Neutron |\n| Am Ende | ein schwererer Kern (He-4) und ein Proton | zwei mittelschwere Kerne (Xe, Sr) und zwei Neutronen |\n| Bedingung | sehr hohe Temperatur, damit die positiven Kerne trotz Abstoßung nah genug kommen | ein Neutron muss den Urankern treffen, es darf auch langsam sein |\n\nBei beiden wird Energie frei.\n\n**3. Zuordnung**\n- **Kernkraftwerke: B (Spaltung).** Sie braucht keine Millionen Grad. Die frei werdenden Neutronen können weitere Urankerne spalten, sodass eine Kettenreaktion entsteht, die man im Kraftwerk steuert.\n- **Sonne: A (Fusion).** Im Inneren der Sonne ist es viele Millionen Grad heiß, und es gibt dort sehr viele leichte Kerne wie Wasserstoff und Helium. Uran als Brennstoff spielt dort keine Rolle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **Kernspaltung und Kernfusion qualitativ beschreiben** hast du damit nach meiner Einschätzung beherrscht, und das ist gespeichert.\n\n- **Fehlende Teilchen:** Du hast das Proton bei A und die zwei Neutronen bei B sauber aus Massenzahlen und Ladungen bestimmt.\n- **Vergleich:** Ausgangskerne, Produkte und Bedingungen stimmen. Auch dein früherer Gedanke zur Abstoßung und zum ungeladenen Neutron passt.\n- **Zuordnung:** Kraftwerk zur Spaltung und Sonne zur Fusion, gut begründet. Die Kettenreaktion hast du sogar von dir aus ergänzt.\n\nEin kleiner Zusatz: In der Sonne beginnt die Fusion vor allem mit gewöhnlichen Wasserstoffkernen und führt über mehrere Schritte zu Helium. Reaktion A steht hier also nur als Beispiel für eine Fusion.\n\nAls nächstes Thema kommt **Energiefreisetzung bei Kernreaktionen mit Masse-Energie-Äquivalenz erklären**. Dabei geht es darum, woher die Energie bei diesen Reaktionen eigentlich kommt.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Spaltung und Fusion?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50877233-7abf-54df-b347-6d3224678fc9",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50877233-7abf-54df-b347-6d3224678fc9",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du ein anderes Mal weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis dann und eine gute Zeit!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energiefreisetzung bei Kernreaktionen mit Masse-Energie-Äquivalenz erklären\n\nEin Stück Radium ist immer etwas wärmer als seine Umgebung, jahrelang und ohne Heizung. Seine Kerne zerfallen dabei und senden Alphateilchen aus:\n\n$$^{226}_{88}\\mathrm{Ra} \\to {}^{222}_{86}\\mathrm{Rn} + {}^{4}_{2}\\mathrm{He}$$\n\nOben geht die Rechnung auf: $226 = 222 + 4$. Es geht also kein Proton und kein Neutron verloren. Gemessen wurden aber diese Ruhemassen:\n\n| Teilchen | Masse in $10^{-27}\\,\\mathrm{kg}$ |\n|---|---|\n| Radiumkern | $375{,}2439$ |\n| Radonkern | $368{,}5905$ |\n| Alphateilchen | $6{,}6447$ |\n\n**Was glaubst du: Woher kommt die Energie, die das Radium wärmt?** Vergleiche dafür die Massen vor und nach dem Zerfall.\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag es einfach, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ich rechne die Massen nach. Nachher sind es 368,5905 + 6,6447 = 375,2352 (in 10⁻²⁷ kg), vorher 375,2439. Es fehlen also 0,0087 · 10⁻²⁷ kg, und ich glaube, diese fehlende Masse ist nach E = mc² zu Energie geworden, vor allem als Bewegungsenergie des Alphateilchens, die dann das Radium wärmt.",
+   "coach": [
+    "**Das stimmt.** Du hast die Summe nachher mit der Masse vorher verglichen und aus der Differenz richtig auf die frei werdende Energie geschlossen. Auch die Verteilung passt: Das leichte Alphateilchen bekommt den größten Teil der Bewegungsenergie, der Radonkern den kleinen Rest.\n\nJetzt kannst du die Idee auf eine andere Kernreaktion anwenden.\n\n**Uran wird gespalten**\n\nIm Reaktor trifft ein Neutron einen Urankern. Danach gibt es einen Bariumkern, einen Kryptonkern und drei freie Neutronen.\n\n| Teilchen | Masse in $10^{-27}\\,\\mathrm{kg}$ |\n|---|---|\n| Neutron | $1{,}6749$ |\n| Urankern | $390{,}2158$ |\n| Bariumkern | $233{,}9429$ |\n| Kryptonkern | $152{,}6142$ |\n\n1. Wird dabei Energie frei? Zeige es an den Massen und sag, was mit der Energie zuerst geschieht.\n2. Juna meint: „Dafür haben sich zwei Neutronen in Energie aufgelöst.“ Was sagst du dazu?\n3. Könnten sich die Teilchen am Ende von selbst wieder zu einem Urankern und einem Neutron verbinden? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wird Energie frei?**\n\n- Vorher (Neutron + Uran): 1,6749 + 390,2158 = 391,8907\n- Nachher (Barium + Krypton + 3 Neutronen): 233,9429 + 152,6142 + 3 · 1,6749 = 391,5818\n- Differenz: 391,8907 − 391,5818 = 0,3089 (in 10⁻²⁷ kg)\n\nNachher ist die Masse kleiner, also wird Energie frei:\nE = Δm · c² = 0,3089 · 10⁻²⁷ kg · (3 · 10⁸ m/s)² ≈ 2,8 · 10⁻¹¹ J\n\nZuerst wird daraus vor allem Bewegungsenergie des Barium- und des Kryptonkerns, ein Teil auch von den Neutronen (und ich glaube auch etwas Gammastrahlung). Durch Stöße mit den Nachbaratomen wird das dann zu Wärme.\n\n**2. Juna**\n\nDas stimmt nicht. Die zwei „zusätzlichen“ Neutronen waren vorher schon im Urankern, jetzt sind sie nur frei. Die Zahl der Protonen und Neutronen insgesamt bleibt gleich. Außerdem passt die Größe nicht: Zwei Neutronen hätten 3,3498 · 10⁻²⁷ kg, es fehlt aber nur 0,3089 · 10⁻²⁷ kg, also nicht einmal ein Zehntel davon. Ich denke, die Teilchen sind in den neuen Kernen fester gebunden als vorher im Uran, und deshalb haben die Kerne zusammen weniger Masse.\n\n**3. Zurück von selbst?**\n\nPraktisch nein. Die frei gewordene Energie verteilt sich durch die Stöße auf sehr viele Atome und sammelt sich nicht von allein wieder. Man müsste die 2,8 · 10⁻¹¹ J wieder hineinstecken, weil die fehlende Masse ja ersetzt werden muss. Dazu müssten noch Bariumkern, Kryptonkern und drei Neutronen gleichzeitig am selben Ort zusammentreffen, und die beiden positiven Kerne stoßen sich auch noch ab.",
+   "coach": [
+    "**Alles richtig, und das Lernziel ist jetzt als beherrscht gespeichert.** Du hast die Energiefreisetzung beim Alpha-Zerfall und bei der Uranspaltung selbst an den Massen erklärt.\n\n- **Massenvergleich:** Du hast alle drei Neutronen mitgezählt. Δm = 0,3089 · 10⁻²⁷ kg und E ≈ 2,8 · 10⁻¹¹ J stimmen. Auch der Weg der Energie passt: erst Bewegungsenergie (dazu etwas Gammastrahlung), dann Wärme.\n- **Juna:** Dein Größenvergleich ist ein starkes Argument, denn zwei Neutronen hätten rund elfmal so viel Masse, wie fehlt. Und die Teilchen sind in den neuen Kernen tatsächlich fester gebunden.\n- **Rückweg:** Du hast richtig begründet, dass man Energie zuführen müsste. Dass sich fünf passende Teilchen kaum gleichzeitig treffen und die Kerne sich abstoßen, ist ein guter zusätzlicher Punkt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du ein neues Thema wählen. Gut anschließen würde „Die Funktion eines thermischen Kernreaktors erklären“.\n\n**Wollen wir mit der Lernkarte weitermachen, oder hast du erst noch Fragen zur Kernspaltung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+      "savedMastery": 1,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Du kannst sie direkt in der Kartenansicht üben. Sag mir Bescheid, wenn du fertig bist, dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j10",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 93,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das nächste Ziel geladen, hier ist es. Statt des vorhin vorgeschlagenen Reaktorthemas ist jetzt eine Prüfung an der Reihe.\n\nDein aktives Lernziel: Zwei Vorgänge ohne Namen\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen einmal ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Bericht beschreibt zwei Vorgänge, verrät aber ihre Namen nicht.\n\n| Vorgang | vorher | nachher |\n|---|---|---|\n| X | ein Neutron trifft einen unbekannten Kern | ${}^{134}_{54}\\mathrm{Xe}$, ${}^{103}_{40}\\mathrm{Zr}$ und drei Neutronen |\n| Y | zwei Kerne ${}^{3}_{2}\\mathrm{He}$ treffen aufeinander | ein Kern ${}^{4}_{2}\\mathrm{He}$ und zwei einzelne Protonen |\n\n**A.** Welche Massenzahl und welche Protonenzahl hatte der unbekannte Kern in Vorgang X? Zeige deinen Weg.\n\n**B.** Im Brennstoff eines Kernkraftwerks sind es höchstens etwa $2000\\,^\\circ\\mathrm{C}$, in der Mitte der Sonne rund $15$ Millionen Grad Celsius. Welcher Vorgang läuft im Kernkraftwerk ab, welcher in der Sonne? Nenne die Fachwörter. Erkläre mit den Teilchen, die sich treffen, warum nur einer der beiden Vorgänge die große Hitze braucht.\n\n**C.** Weit weg von der Sonne hält eine dicht verschlossene Kapsel eine Raumsonde jahrelang warm. Darin ist Americium ${}^{241}_{95}\\mathrm{Am}$. Es sendet Alphateilchen aus. Enes sagt: „Aus der Kapsel kommt kein Teilchen heraus, nur Wärme. Also hat sie nach zehn Jahren genau dieselbe Masse wie am Anfang.“ Hat Enes recht? Erkläre am Zerfall eines einzelnen Kerns, woher die Wärme kommt.\n\n**D.** Für Vorgang Y sind die Massen in $10^{-27}\\,\\mathrm{kg}$ bekannt:\n\n| Teilchen | Masse |\n|---|---|\n| Kern ${}^{3}_{2}\\mathrm{He}$ | $5{,}0064$ |\n| Kern ${}^{4}_{2}\\mathrm{He}$ | $6{,}6447$ |\n| Proton | $1{,}6726$ |\n\nRomy sagt: „Wenn ein Kern auseinanderfliegt, wird Energie frei. Kommen Kerne zusammen, ist es umgekehrt, und es kostet Energie.“ Prüfe das an Vorgang Y. Was übersieht Romy?\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der unbekannte Kern**\n\nDie Massenzahl und die Protonenzahl bleiben insgesamt erhalten.\n\n- Massenzahl: 1 + A = 134 + 103 + 3 · 1 = 240, also A = 239\n- Protonenzahl: 0 + Z = 54 + 40 + 3 · 0 = 94, also Z = 94\n\nEs war ²³⁹₉₄Pu (Plutonium-239).\n\n**B. Kraftwerk und Sonne**\n\n- Im Kernkraftwerk läuft Vorgang X ab, die **Kernspaltung**.\n- In der Sonne läuft Vorgang Y ab, die **Kernfusion**.\n\nBei X trifft ein Neutron auf den Kern. Es ist ungeladen und wird nicht abgestoßen, deshalb kommt es auch langsam an den Kern heran. Eine große Hitze ist dafür nicht nötig.\n\nBei Y treffen zwei Heliumkerne aufeinander, die beide zweifach positiv geladen sind und sich abstoßen. Sie müssen sehr schnell sein, um sich so nahe zu kommen, dass die Kernkraft (sehr kurze Reichweite) sie zusammenhält. Schnelle Teilchen bedeuten eine sehr hohe Temperatur.\n\n**C. Enes und die Kapsel**\n\nEnes hat nicht recht.\n\nEin Kern zerfällt so: ²⁴¹₉₅Am → ²³⁷₉₃Np + ⁴₂He (Kontrolle: 241 = 237 + 4 und 95 = 93 + 2).\n\nNp und Alphateilchen haben zusammen etwas weniger Ruhemasse als der Americiumkern. Die fehlende Masse wird nach E = Δm · c² zu Energie, vor allem zu Bewegungsenergie des Alphateilchens. Es wird in der Kapsel abgebremst, und daraus wird Wärme.\n\nDie Teilchen bleiben zwar drin, und die Zahl der Protonen und Neutronen ändert sich nicht. Die Wärme geht aber aus der Kapsel an die Sonde, und mit der Energie geht auch Masse weg (Δm = E/c²). Nach zehn Jahren ist die Kapsel also ein kleines bisschen leichter, auch wenn man das kaum merkt. Nur wenn gar keine Energie herauskäme, bliebe die Masse gleich.\n\n**D. Romys Aussage**\n\n- Vorher: 2 · 5,0064 = 10,0128\n- Nachher: 6,6447 + 2 · 1,6726 = 9,9899\n- Δm = 10,0128 − 9,9899 = 0,0229 (in 10⁻²⁷ kg)\n\nE = 0,0229 · 10⁻²⁷ kg · (3 · 10⁸ m/s)² ≈ 2,1 · 10⁻¹² J\n\nDie Masse ist nachher kleiner, also wird Energie **frei**, obwohl hier Kerne zusammenkommen. Romy hat damit unrecht.\n\nSie übersieht, dass es nicht darauf ankommt, ob etwas zusammenkommt oder auseinanderfliegt. Entscheidend ist, ob die Teilchen nachher fester gebunden sind, also ob die Gesamtmasse kleiner ist. Bei leichten Kernen passiert das beim Verschmelzen, bei sehr schweren beim Spalten. Die große Hitze braucht man nur, um die Abstoßung am Anfang zu überwinden. Das heißt nicht, dass die Reaktion insgesamt Energie kostet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist damit als beherrscht gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Unbekannter Kern | 3 / 3 | Du hast die drei Neutronen mitgezählt, das auftreffende abgezogen und A = 239 und Z = 94 bestimmt. Dass es Plutonium-239 war, war eine Zugabe. |\n| **B** Kraftwerk und Sonne | 3 / 3 | Zuordnung und Fachwörter stimmen. Du hast die Abstoßung der beiden Heliumkerne und das ungeladene Neutron klar gegenübergestellt. |\n| **C** Kapsel | 3 / 3 | Du hast Enes mit dem Massenunterschied widerlegt, den Weg von der Bewegungsenergie zur Wärme beschrieben und erklärt, warum die Kapsel leichter wird. |\n| **D** Romys Regel | 3 / 3 | Beide Summen stimmen mit den richtigen Anzahlen, und du hast erkannt, dass allein der Massenvergleich entscheidet. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht dieselben Wege. Bei D ergänzt sie zwei Punkte:\n- Y ist nicht die Umkehrung von X, denn es sind ganz andere Kerne beteiligt.\n- Energie kosten würde erst die Umkehrung von Y selbst.\n\nAls Nächstes käme **„Transistorstromverstärkung selbst experimentell untersuchen“**. Dafür baust du unter Aufsicht eine Schaltung auf und misst selbst, du brauchst also die passenden Bauteile und Messgeräte.\n\n**Wollen wir damit weitermachen, oder hast du erst noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+      "expectedStateVersion": 95,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc40c350-8c87-514b-b62a-c155e86914ac",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 12
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+Verdict: confirmed
+Edition: sha256:a38d87a12e26359a3bee4a01fce1caae74cace5c5b5010fe3d0ac0ad1fec64e3
+Closing task: Electricity for the tent camp (599e0772-52ef-5389-9000-6c7c4477b465)
+Path:
+- Elektrische Geräte- und Akkuangaben physikalisch deuten: uses voltage in volts, nominal voltage and parallel connection (from 'Spannung in einfachen Stromkreisen messen'), current in A and mA as electrons per second (from 'Stromstärke in einfachen Stromkreisen messen'), power as energy per time with E = P·t (from 'Leistung als Energie pro Zeit bestimmen und deuten') and unit conversion and decimal multiplication and division (from the maths goals), while charge, Q = I·t, mean current, P = U·I (given for use), E = U·Q, Wh, mean discharge voltage, efficiency and the adding of parallel currents are introduced in the lesson itself.
+Closing task:
+- A: uses mAh as charge, conversion to Ah and E = U·Q with comparison to a required energy, all taught in the block's lesson with batteries A and B (36 Wh and 45 Wh recomputed).
+- B: uses Q = I·t with the mean current and U = E/Q as mean energy per unit of charge, both taught in the block's lesson (5.0 Ah and 10.8 V, that is 10.8 Wh per Ah, recomputed).
+- C: uses matching of voltages, I = P/U, adding the currents of parallel devices and comparison with the maximum current, all taught in the last section of the block's lesson (2.0 A and 3.2 A recomputed).
+- D: uses E = U·Q, efficiency as the share of energy reaching the output, the rule that printed ampere-hours hold only at the battery itself, and the remainder as heat, all taught in the block's lesson, plus t = E/P from the prior goal on power and exercise part b (32.4 Wh, 8.1 h and 3.6 Wh recomputed).
+Changed prior knowledge: In both changed goals only the competence statement at the top was reworded; the teaching texts below it are identical before and after. The block still gets what it needs from them: current in A and mA as a flow of electrons per second, and voltage as something between two terminals that is distinct from the current through a device. The new wording on which part of the current path a reading applies to fits the block's distinction between the current at the battery and at the converter output, and nothing in it contradicts the lesson. This check rests on the German texts and the picture description, because the English parts and the pictures themselves were not in the material I received.
+Must fix: none.

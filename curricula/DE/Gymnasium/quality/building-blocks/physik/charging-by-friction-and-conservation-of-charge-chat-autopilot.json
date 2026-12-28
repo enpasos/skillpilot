@@ -1,0 +1,1025 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "0ec5a6ec-91c2-5323-906f-34f42966e97f",
+ "label": "charging-by-friction-and-conservation-of-charge",
+ "title": "Reibungselektrizität und Ladungserhaltung",
+ "taskId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+ "contentSha256": "sha256:c2be4be2aebbb9027f0fb6550e1ec13cd01af59d401492db1d6426af22d29842",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 28 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 28,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:68d891ce0e0179a2b61411d78375f859d3d54a422a42f1fb0b83d146097e28fb",
+   "sha256": "sha256:70cbdbf7fccd79b556f93b5c9d07529979b63b12c4f2f73995fdd70c035457da",
+   "bytes": 601944,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 121,
+   "firstGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+   "chosenBy": "backend",
+   "startedInTurn": 120
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+     "completed": true,
+     "turn": 123,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+     "completed": true,
+     "turn": 128,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 124,
+   "conversation": 25,
+   "stoppedAtGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 125,
+   "newLearningSession": true,
+   "resumedAtGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:60357b12f9abbb26cf02c70e86ebf43820b02c76f5d5a2a6f22a4dba3522b5da",
+    "rubricRevision": "sha256:f8983e719664dfc9d2ee902cb69a487bb664010d46629c0b26f468a70d6e63f0",
+    "fingerprint": "sha256:2c53ee0c82c396c5f7febb646a5ae7e283607af9f9a2b5525610a55fcc6976fa",
+    "passedAt": "2026-12-27T17:31:25.313902Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 130,
+   "taskCoverage": 1,
+   "handedInTurn": 131,
+   "evaluatedInTurn": 131,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 131,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 131,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:60357b12f9abbb26cf02c70e86ebf43820b02c76f5d5a2a6f22a4dba3522b5da",
+    "rubricRevision": "sha256:f8983e719664dfc9d2ee902cb69a487bb664010d46629c0b26f468a70d6e63f0",
+    "fingerprint": "sha256:2c53ee0c82c396c5f7febb646a5ae7e283607af9f9a2b5525610a55fcc6976fa",
+    "passedAt": "2026-12-27T17:31:25.313902Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+   "toTitle": "Spannung in einfachen Stromkreisen messen",
+   "to": {
+    "block": "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+    "unitId": "26e454f3-064a-5eb7-9ef5-3562a38896ad"
+   },
+   "turn": 131,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 120,
+   "goalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 123,
+   "goalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 130,
+   "goalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 131,
+   "goalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:29:16.605Z",
+   "endedAt": "2026-12-27T17:30:01.554Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:30:02.054Z",
+   "endedAt": "2026-12-27T17:31:29.994Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a6e48b88-51ed-5942-bdb8-8d2192652e0d": "Ladungsphänomene und Reibungselektrizität",
+  "25998fed-ea4d-4c3e-b606-e965b5d7f290": "Ladungserhaltung erläutern",
+  "17a1dcb3-37a3-5e83-8ea3-144e56412e4e": "Tücher aus dem Trockner",
+  "28237994-9c24-5a06-82fe-be1f494768ba": "Spannung in einfachen Stromkreisen messen",
+  "e4750a73-86e6-56d4-9c99-36af448b959e": "Eis am Getränkestand",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5778,
+  "learnerUsd": 0.0809,
+  "totalUsd": 0.6587
+ },
+ "startedAt": "2026-12-27T17:29:16.605Z",
+ "finishedAt": "2026-12-27T17:31:29.994Z",
+ "transcript": [
+  {
+   "index": 120,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **„Das Eis hat Kälte abgegeben“** ist falsch. Kälte ist nichts, was übertragen wird. Energie geht als Wärme vom wärmeren Wasser (22 °C) zum kälteren Eis (0 °C). Das Eis nimmt also Energie auf, und das Wasser kühlt ab.\n- **„Seine innere Energie ist gleich geblieben“** ist auch falsch. Sie ist größer geworden. Die aufgenommene Energie erhöht beim Schmelzen nicht die Temperatur, sondern löst die Teilchen aus ihren festen Plätzen.\n- **Teilchen:** Im Eis sitzen sie auf festen Plätzen und zittern dort. Beim Schmelzen lösen sie sich davon und können sich aneinander vorbei bewegen. Sie bleiben dicht beieinander, und die Teilchen selbst ändern sich nicht.\n\n**B.**\n- Die 2400 J aus der warmen Luft sind **Wärme**, weil sie wegen des Temperaturunterschieds übergehen.\n- Die 500 J vom Rührer sind **mechanische Arbeit**, weil der Rührer sich dreht und gegen den Widerstand des Getränks Kraft ausübt.\n- **System:** das Getränk mit den Eisstücken. Luft, Rührer und Kühlung liegen außerhalb.\n- **Innere Energie:** Temperatur und Eismenge bleiben gleich, also ändert sich die innere Energie nicht. Was hineingeht, muss auch wieder hinaus: 2400 J + 500 J − E_Kühlung = 0, also **E_Kühlung = 2900 J**.\n\n**C.**\n- **Fehler:** Ein Tropfen ist nicht ein einzelnes Teilchen. Er besteht aus unvorstellbar vielen Wasserteilchen. Ein einzelnes Teilchen ist auch nicht „flüssig“.\n- **Skizze in Worten:**\n  - Vorher (Luft): `o        o           o      o`, also weit voneinander entfernt und schnell, dazwischen Luftteilchen.\n  - Nachher (Tropfen am Glas): `oooo` / `oooooo`, also dicht an dicht, ungeordnet und gegeneinander verschiebbar.\n- **Energie:** Beim Kondensieren (Tropfen entstehen) **gibt** das Wasser Energie ab, an das kalte Glas. Beim Verschwinden (Verdunsten) **nimmt** es Energie auf, vom warmen Glas und aus der Luft. Die Teilchen trennen sich dabei wieder voneinander. Das geht auch unter 100 °C.\n\n**D.**\n- **Was und wann:** Das Wasser ist **erstarrt** (gefroren). Die Anzeige stand bei 60, 120 und 180 Minuten auf 0 °C, also ungefähr von Minute 60 bis Minute 180. Weil nur jede Stunde abgelesen wurde, kann es etwas vor Minute 60 begonnen und etwas nach Minute 180 geendet haben, jedenfalls vor Minute 240.\n- **Energie:** Das Wasser hat **Energie abgegeben**, denn das Gefrierfach war mit −18 °C die ganze Zeit kälter.\n- **Teilchen:** Sie ordnen sich nacheinander auf festen Plätzen an. Dabei wird Energie frei, weil Teilchen, die sich anziehen, in eine festere Bindung kommen. Diese Energie ersetzt das, was an das Gefrierfach abgegeben wird. Deshalb werden die Teilchen im Mittel nicht langsamer, und die Temperatur bleibt bei 0 °C. Erst wenn alles gefroren ist, sinkt sie weiter (−9 °C).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Die Prüfung „Eis am Getränkestand“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Schmelzen | 3 / 3 | Keine „Kälte“ wird abgegeben. Das Eis nimmt Wärme aus dem Wasser auf, seine innere Energie wächst, und die Teilchen lösen sich von ihren Plätzen. |\n| **B** Energiebilanz | 3 / 3 | Du hast das System festgelegt, Wärme und Arbeit getrennt und richtig auf 2900 J bilanziert. |\n| **C** Tropfen | 3 / 3 | Ein Tropfen besteht aus sehr vielen Teilchen. Beim Kondensieren wird Energie abgegeben, beim Verschwinden aufgenommen. |\n| **D** Gefrierfach | 3 / 3 | Du hast das Erstarren erkannt, die Zeit richtig eingegrenzt und erklärt, warum die Temperatur bei 0 °C bleibt. |\n\n**Zum Vergleich mit der Musterlösung:** Inhaltlich stimmt alles überein. Stark war bei D dein Hinweis, dass das Gefrieren wegen der stündlichen Ablesung etwas früher begonnen und später geendet haben kann. Die Musterlösung nennt das Verschwinden der Tropfen „Verdampfen“. Dein „Verdunsten“ ist dafür genauer, weil es unterhalb von 100 °C an der Oberfläche passiert.\n\nAls Nächstes käme **Ladungsphänomene und Reibungselektrizität**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ladungsphänomene und Reibungselektrizität\n\nEs geht darum, was passiert, wenn man Dinge aneinander reibt, und welche Kräfte dann zwischen ihnen wirken.\n\n**Probier es am besten gleich aus.** Du brauchst einen aufgeblasenen Luftballon (oder ein Kunststofflineal) und ein paar kleine Papierschnipsel.\n\n1. Halte den Ballon **ungerieben** dicht über die Schnipsel.\n2. Reibe ihn an deinen Haaren oder einem Wollpullover.\n3. Halte ihn noch einmal dicht darüber.\n\nSchreib mir dann:\n\n- Was hast du bei Schritt 1 und bei Schritt 3 **wirklich gesehen**?\n- Wie **erklärst** du dir den Unterschied? Eine erste Vermutung reicht.\n\nWenn du gerade kein Material hast oder das Thema neu für dich ist, sag einfach Bescheid. Dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28237994-9c24-5a06-82fe-be1f494768ba"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich hab's mit einem Luftballon und kleinen Schnipseln vom Zeitungsrand ausprobiert.\n\n- **Schritt 1 (ungerieben):** Es ist nichts passiert, die Schnipsel sind liegen geblieben, auch als ich auf etwa 1 cm rangegangen bin.\n- **Schritt 3 (am Wollpulli gerieben):** Mehrere Schnipsel sind hochgesprungen und am Ballon kleben geblieben, schon bei ungefähr 2 bis 3 cm Abstand. Ein paar größere haben sich nur an einer Seite aufgestellt, und ein oder zwei sind nach kurzer Zeit wieder abgefallen.\n\n**Meine Vermutung:** Durch das Reiben wird der Ballon elektrisch aufgeladen. Ich glaube, dabei gehen Elektronen vom Pulli auf den Ballon über, und der geladene Ballon zieht dann die Schnipsel an.\n\nWas ich aber nicht verstehe: Die Schnipsel habe ich ja gar nicht gerieben. Warum werden sie trotzdem angezogen, wenn sie nicht geladen sind?",
+   "coach": [
+    "Sauber beobachtet, und du hast klar getrennt zwischen dem, was du gesehen hast, und dem, was du vermutest. Deine Vermutung stimmt: Beim Reiben gehen Elektronen vom Pulli auf den Ballon, er ist dann **negativ geladen**.\n\n**Warum werden die ungeriebenen Schnipsel angezogen?**\nEin Schnipsel ist neutral, enthält aber trotzdem positive und negative Ladungen, nur gleich viele. Kommt der negative Ballon in die Nähe, **verschieben sich die Ladungen im Papier ein kleines Stück**: Die negativen werden weggedrückt, die positiven zum Ballon hingezogen.\n\n```\nBallon (− − −)      [ +  Schnipsel  − ]\n                      nah           fern\n```\n\nDie positive Seite ist näher am Ballon, und bei kleinerem Abstand ist die Kraft stärker. Deshalb **gewinnt die Anziehung** gegen die Abstoßung, obwohl der Schnipsel insgesamt neutral bleibt. Dass sich größere Schnipsel nur an einer Seite aufgestellt haben, passt dazu: Für mehr hat die Kraft gegen ihr Gewicht nicht gereicht.\n\n**Jetzt bist du dran, mit zwei Ballons:**\nHäng beide an Fäden dicht nebeneinander und reib **beide** am selben Wollpulli. Sag zuerst voraus, was passiert, und probier es dann aus.\n\n1. Was siehst du, und was sagt dir das über die Ladungen der beiden Ballons?\n2. Welche Kraft wirkt auf den linken Ballon und welche auf den rechten, jeweils in welche Richtung?\n3. Was passiert, wenn du den Pulli neben einen der Ballons hältst, und warum?\n4. Wozu ist es gut, sich die Ballons auch **vor** dem Reiben anzuschauen?\n\nWenn du keinen zweiten Ballon hast, beschreib, was du erwartest, und begründe es."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorhersage:** Beide Ballons werden am selben Pulli gerieben, also sollten beide negativ geladen sein. Gleiche Ladungen stoßen sich ab, deshalb erwarte ich, dass sie auseinandergehen.\n\n**Versuch:** Ich habe zwei Ballons an etwa 50 cm langen Fäden an dieselbe Stelle am Türrahmen gehängt.\n\n1. **Beobachtung:** Vor dem Reiben hingen sie gerade herunter und haben sich berührt. Nach dem Reiben sind sie auseinandergegangen, mit ungefähr 8 cm Lücke, und die Fäden bildeten ein schmales V. Beim ersten Mal hat sich ein Ballon gedreht und ich habe kaum etwas gesehen. Erst als ich die geriebenen Seiten zueinander gedreht habe, war es deutlich. Daraus schließe ich, dass beide gleichartig geladen sind, nämlich beide negativ.\n\n2. **Kräfte:** Auf den linken Ballon wirkt eine Kraft nach links, vom rechten weg. Auf den rechten wirkt eine Kraft nach rechts, vom linken weg. Ich denke, beide sind gleich groß, weil das Wechselwirkungsgesetz gilt: Der linke stößt den rechten genauso stark ab wie umgekehrt.\n\n3. **Pulli daneben:** Der Ballon schwingt zum Pulli hin. Der Pulli hat beim Reiben Elektronen abgegeben, deshalb fehlen ihm negative Ladungen und er ist positiv. Ungleiche Ladungen ziehen sich an.\n\n4. **Vorher anschauen:** Das ist der Vergleich. Wenn die Ballons sich schon vor dem Reiben abgestoßen oder angezogen hätten, wüsste ich nicht, ob das Reiben die Ursache ist. So sehe ich, dass die Abstoßung erst durch die Aufladung entsteht.",
+   "coach": [
+    "**Das Lernziel „Ladungsphänomene und Reibungselektrizität“ ist nach meiner Einschätzung erreicht und als gemeistert gespeichert.**\n\n- **Vorhersage und Beobachtung:** Beides passt. Gut, dass du die geriebenen Seiten zueinander gedreht hast: Die Ladung bleibt beim Ballon dort, wo du gerieben hast.\n- **Kräfte:** Die Richtungen stimmen, und die Kräfte sind tatsächlich gleich groß (Wechselwirkungsgesetz).\n- **Pulli:** Richtig begründet. Der Ballon zieht dabei auch den Pulli an, nur sieht man das kaum, weil der Pulli schwerer ist und du ihn festhältst.\n- **Vergleich vorher:** Genau, so kannst du sicher sagen, dass das Reiben die Ursache ist.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach käme das Thema **„Ladungserhaltung erläutern“**. Ist es für dich okay, so weiterzumachen, oder hast du noch Fragen zum Ballonversuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28237994-9c24-5a06-82fe-be1f494768ba"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 58,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ladungserhaltung erläutern\n\nDu reibst einen Luftballon an deinen Haaren. Vorher war nichts zu merken, danach zieht der Ballon die Haare an, denn beide sind geladen.\n\n**Was meinst du: Ist die Ladung beim Reiben neu entstanden? Wie erklärst du dir, dass danach beide geladen sind?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28237994-9c24-5a06-82fe-be1f494768ba"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube nicht, dass die Ladung neu entsteht. Die Ladungen sind schon vorher in Ballon und Haaren, gleich viele positive und negative, und beim Reiben wandern Elektronen von den Haaren auf den Ballon. Dann ist der Ballon negativ und die Haare sind positiv geladen, deshalb ziehen sie sich an.",
+   "coach": [
+    "Genau richtig: Beim Reiben wird keine Ladung erzeugt, sondern Elektronen werden **umverteilt**. Weil Ballon und Haare danach entgegengesetzt geladen sind, ziehen sie sich an.\n\nJetzt ein neuer Fall, bei dem am Anfang schon etwas geladen ist:\n\nZwei Metallkugeln stehen auf isolierenden Ständern. Kugel A hat $+50\\,\\mathrm{nC}$, Kugel B hat $-20\\,\\mathrm{nC}$. Die Kugeln berühren sich kurz und werden wieder getrennt. Danach hat A noch $+10\\,\\mathrm{nC}$. Bis hierhin kommt von außen keine Ladung dazu, und keine geht weg.\n\n1. Welche Ladung hat B jetzt? Begründe.\n2. Welche Teilchen sind beim Berühren gewandert, und in welche Richtung?\n3. Dann berührt Mia, die vorher neutral war und isoliert steht, die Kugel B. Danach ist B neutral. Jemand sagt: „A und B haben zusammen jetzt weniger Ladung als vorher, also wurde Ladung vernichtet.“ Was antwortest du? Welche Ladung hat Mia?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Ladung von B:** Von außen kommt nichts dazu und nichts geht weg, also bleibt die Summe gleich. Vorher: +50 nC + (−20 nC) = +30 nC. Nachher: +10 nC + Q_B = +30 nC, also **Q_B = +20 nC**.\n\n2. **Teilchen:** Es sind **Elektronen von B nach A** gewandert, denn die positiven Ladungen sitzen fest im Metall. A ging von +50 auf +10 nC, hat also −40 nC dazubekommen. B hat diese −40 nC abgegeben: −20 nC − (−40 nC) = +20 nC. Das passt zu 1.\n\n3. **Zur Behauptung:** Die Ladung wurde nicht vernichtet, sondern ein Teil ist jetzt bei Mia. Man muss sie mitzählen, weil sie B berührt hat. B ging von +20 nC auf 0, also hat **Mia +20 nC**. Dabei sind Elektronen von Mia auf B gewandert.\nProbe: A + B + Mia = 10 nC + 0 + 20 nC = 30 nC, genauso viel wie am Anfang.",
+   "coach": [
+    "Das ist alles richtig, auch die Probe über alle drei beteiligten Körper.\n\n- **Ladung als Erhaltungsgröße:** Du hast aus der gleichbleibenden Summe von +30 nC die Ladung von B bestimmt, obwohl am Anfang schon etwas geladen war.\n- **Umverteilung:** Die Elektronen und ihre Richtung stimmen beide Male.\n- **Abgeschlossenes System:** Sobald Mia B berührt, muss sie mitgezählt werden. A und B allein sind dann nicht mehr abgeschlossen.\n\nDas Lernziel **„Ladungserhaltung erläutern“** ist damit aus meiner Sicht erreicht und als gemeistert gespeichert.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte** fällig. Danach kannst du zum Beispiel die Prüfungsaufgabe **„Tücher aus dem Trockner“** wählen, die zu diesem Thema passt, oder ein anderes Thema.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Ladungserhaltung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "17a1dcb3-37a3-5e83-8ea3-144e56412e4e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach wieder „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 60,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, eine Prüfung. Hier ist sie.\n\nDein aktives Lernziel: Tücher aus dem Trockner\n\nDu arbeitest allein und gibst alles **einmal zusammen** ab. Vorher prüfe oder bespreche ich nichts. Maximal sind **12 Punkte** möglich.\n\n---\n\nIm Wäschetrockner haben dünne Tücher aus verschiedenen Stoffen aneinander gerieben. Ron hängt fünf davon einzeln an Fäden und bringt immer zwei nah zusammen. Das rote Tuch ist sicher negativ geladen.\n\n| Tücher | Beobachtung |\n|---|---|\n| rot und blau | stoßen sich ab |\n| blau und gelb | ziehen sich an |\n| gelb und grün | stoßen sich ab |\n| rot und weiß | ziehen sich an |\n\n**A.** Welche Ladungsart trägt das grüne Tuch? Begründe Schritt für Schritt. Ist sicher, dass das weiße Tuch geladen ist? Begründe auch das.\n\n**B.** Ron hält das rote Tuch fest in der Hand und nähert es dem hängenden blauen Tuch. Nur das blaue bewegt sich. Er sagt: „Das rote Tuch übt eine Kraft aus, das blaue nicht.“ Beurteile das. Welche Kräfte wirken zwischen den Tüchern, und in welche Richtung?\n\n**C.** Nun reibt Ron eine Plastikfolie an einem Wollhandschuh. Die Folie war vorher neutral. Danach hat die Folie $-40\\,\\mathrm{nC}$ und der Handschuh $+25\\,\\mathrm{nC}$. Von außen kam keine Ladung dazu, und keine ging nach außen. Welche Ladung hatte der Handschuh vor dem Reiben? Zeige deinen Weg.\n\n**D.** Zwei gleich große Kugeln aus Alufolie hängen an Fäden. Die linke hat $+18\\,\\mathrm{nC}$, die rechte $-6\\,\\mathrm{nC}$. Sie berühren sich kurz. Danach hat jede $+6\\,\\mathrm{nC}$. Mila sagt: „Positive Teilchen sind von links nach rechts gewandert. Dabei ging Ladung verloren. Vorher waren es $18+6=24$, jetzt sind es nur noch $6+6=12$.“ Berichtige beides. Was ist wirklich geschehen?\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Weg erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "17a1dcb3-37a3-5e83-8ea3-144e56412e4e"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "17a1dcb3-37a3-5e83-8ea3-144e56412e4e"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28237994-9c24-5a06-82fe-be1f494768ba"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ladung des grünen Tuchs**\n1. Rot ist negativ (vorgegeben).\n2. Rot und Blau stoßen sich ab. Abstoßung gibt es nur zwischen gleichnamig geladenen Körpern, also ist **Blau negativ**.\n3. Gelb und Grün stoßen sich ab, also sind beide geladen, und zwar gleich.\n4. Blau und Gelb ziehen sich an. Gelb ist geladen (Schritt 3), also muss es entgegengesetzt zu Blau sein: **Gelb ist positiv**.\n5. Damit ist **Grün positiv**.\n\n**Weiß:** Es ist nicht sicher, dass Weiß geladen ist. Es kann positiv sein, aber auch neutral, weil ein geladener Körper auch einen neutralen anzieht (die Ladungen im neutralen Tuch verschieben sich ein wenig). Sicher ist nur, dass es nicht negativ ist, sonst würde Rot es abstoßen.\n\n**B. Kräfte zwischen Rot und Blau**\nRon hat nicht recht. Kräfte wirken immer wechselseitig: Das rote Tuch stößt das blaue von sich weg, und das blaue stößt das rote genauso stark in die Gegenrichtung weg. Beide Kräfte zeigen also vom jeweils anderen Tuch weg. Das rote bewegt sich nur deshalb nicht, weil Ron es festhält und seine Hand dagegenhält.\n\n**C. Handschuh vor dem Reiben**\nEs kommt nichts dazu und geht nichts weg, also ist die Summe vorher gleich der Summe nachher.\nNachher: −40 nC + 25 nC = −15 nC.\nVorher: 0 nC (Folie) + Q_H = −15 nC, also **Q_H = −15 nC**.\nProbe: Die Folie hat −40 nC bekommen (Elektronen). Der Handschuh hat sie abgegeben: −15 nC − (−40 nC) = +25 nC. Passt.\n\n**D. Berichtigung von Mila**\n1. Es sind keine positiven Teilchen gewandert, denn die sitzen im Metall fest. Es sind **Elektronen von der rechten zur linken Kugel** gewandert. Links ging von +18 auf +6 nC, hat also −12 nC bekommen. Rechts ging von −6 auf +6 nC, hat also −12 nC abgegeben.\n2. Es ging keine Ladung verloren. Mila hat das Minuszeichen weggelassen. Vorher waren es +18 nC + (−6 nC) = **+12 nC**, nachher +6 nC + 6 nC = **+12 nC**. Die Summe ist gleich geblieben. Ein Teil der positiven Ladung links wird nur durch die dazugekommenen Elektronen ausgeglichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Tücher aus dem Trockner“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Deine Schlusskette von Rot über Blau und Gelb zu Grün ist lückenlos. Du hast Gelb richtig erst wegen der Abstoßung als geladen eingestuft und erkannt, dass Weiß auch neutral sein kann. |\n| **B** | 3 / 3 | Auf beide Tücher wirkt eine Kraft, jeweils vom anderen weg. Du hast auch erklärt, warum sich das rote nicht bewegt. |\n| **C** | 3 / 3 | Aus der gleichbleibenden Summe folgt −15 nC für den Handschuh vor dem Reiben, mit passender Probe. |\n| **D** | 3 / 3 | Elektronen wandern von rechts nach links, und die Gesamtladung ist vorher wie nachher +12 nC. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt damit überein. Bei D erklärt sie noch ausdrücklich, warum die rechte Kugel am Ende positiv ist: Ihr fehlen nun Elektronen. In deiner Rechnung steckt das schon drin.\n\nAls Nächstes steht **„Spannung in einfachen Stromkreisen messen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+      "expectedStateVersion": 62,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17a1dcb3-37a3-5e83-8ea3-144e56412e4e",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 9.6
+   }
+  }
+ ]
+}

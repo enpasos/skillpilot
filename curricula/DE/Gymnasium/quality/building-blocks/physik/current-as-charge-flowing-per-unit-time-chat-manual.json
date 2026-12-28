@@ -1,0 +1,947 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "9513bb6b-86fa-55d5-98a3-f99397ff1f37",
+ "label": "current-as-charge-flowing-per-unit-time",
+ "title": "Stromstärke als Ladung pro Zeit",
+ "taskId": "857941ad-4dcb-55c9-876c-e1d035804632",
+ "contentSha256": "sha256:11fb342bb3fb4e3dd19fa368306d2027c64b0a813d34e5376ca034dcacd5890e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:829e9859f1089ee41851ed0e6497738947e0171fbb707f9e31c647f204a78e04"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 18,
+  "sequence": [
+   "energy-transfer-chains-and-efficiency",
+   "moving-charges-without-contact",
+   "how-a-metal-enclosure-protects-against-lightning",
+   "the-electrical-resistance-of-a-wire",
+   "electrical-power-and-saving-energy",
+   "current-as-charge-flowing-per-unit-time",
+   "charge-and-energy-in-a-rechargeable-battery",
+   "charge-separation-in-a-capacitor",
+   "measuring-image-distance-in-a-model-eye",
+   "conductors-insulators-and-semiconductors",
+   "resolving-weight-into-components-on-a-slope",
+   "current-and-voltage-in-series-and-parallel-circuits",
+   "solar-panels-in-partial-shade",
+   "telling-direct-and-alternating-voltage-apart",
+   "leakage-currents-and-residual-current-devices",
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes",
+   "doping-and-the-depletion-layer-in-a-diode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-9/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:04207ce02701d4c7a57e8590a4bfaf6ed954f4a1f49a91f858da90580b05bd03",
+   "sha256": "sha256:dfdc4aea511763a71c037ff50be908e95dddee9b13b2cda755d38e4186f1ca83",
+   "bytes": 693673,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 87,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 57,
+   "firstGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 56
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+     "completed": true,
+     "turn": 62,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 59,
+   "conversation": 11,
+   "stoppedAtGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 60,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "857941ad-4dcb-55c9-876c-e1d035804632",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9f6e16419270d20d098950b999011d53f6b8a568eef01152d178b6f15d931482",
+    "rubricRevision": "sha256:e4518395340ad3b98cc29585f8dcdeb3b9f8ce5dd994c9ba0567ed5b3823cedb",
+    "fingerprint": "sha256:0b0987ab78148f09d21e7209b34a9efb270996da194b7a30e12c884c998f1fa0",
+    "passedAt": "2026-12-27T17:17:20.065194Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 64,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9f6e16419270d20d098950b999011d53f6b8a568eef01152d178b6f15d931482",
+    "rubricRevision": "sha256:e4518395340ad3b98cc29585f8dcdeb3b9f8ce5dd994c9ba0567ed5b3823cedb",
+    "fingerprint": "sha256:0b0987ab78148f09d21e7209b34a9efb270996da194b7a30e12c884c998f1fa0",
+    "passedAt": "2026-12-27T17:17:20.065194Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+   "toTitle": "Elektrische Geräte- und Akkuangaben physikalisch deuten",
+   "to": {
+    "block": "charge-and-energy-in-a-rechargeable-battery",
+    "unitId": "965fd1f7-85ec-5865-8f75-afb8c49dc475"
+   },
+   "turn": 66,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 56,
+   "goalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "857941ad-4dcb-55c9-876c-e1d035804632",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:15:41.854Z",
+   "endedAt": "2026-12-27T17:16:04.810Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:16:05.274Z",
+   "endedAt": "2026-12-27T17:17:36.056Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bbee4c52-4e95-5529-990f-706aa99316a3": "Elektrische Stromstärke als Ladungsrate deuten",
+  "857941ad-4dcb-55c9-876c-e1d035804632": "Der Akku auf dem Balkon",
+  "27b90ce9-b650-5232-85fb-ce2cb69d59a3": "Elektrische Geräte- und Akkuangaben physikalisch deuten",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "80dd0a2b-1422-5b00-89ff-ec4d0faa047e": "Einen Kondensator als System getrennter Ladungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.5639,
+  "learnerUsd": 0.0597,
+  "totalUsd": 0.6236
+ },
+ "startedAt": "2026-12-27T17:15:41.854Z",
+ "finishedAt": "2026-12-27T17:17:36.056Z",
+ "transcript": [
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Stromstärke als Ladungsrate deuten\n\nBisher hast du mit Stromstärken gerechnet. Jetzt geht es darum, was die Ampere eigentlich zählen.\n\nDas Nötigste vorab: Ladung wird in **Coulomb (C)** gemessen. Stell dir an einer Stelle einen Schnitt quer durch das Kabel vor, das ist deine Zählstelle. Tritt dort in der Zeit Δt die Ladung ΔQ hindurch, ist die mittlere Stromstärke **I = ΔQ / Δt**.\n\n**Drei Lichterketten am Akku**\n\nZwei Lichterketten hängen an gleichen Akkus. Durch das Kabel der ersten treten in 40 min insgesamt 480 C. Bei der zweiten dauert es für dieselbe Ladung 100 min.\n\n1. Bestimme beide mittleren Stromstärken in Ampere. Erkläre dabei, wie Ampere und Coulomb zusammenhängen.\n2. Was sagt der erste Wert über die Ladung an einer Stelle des Kabels?\n3. Ida meint: „Durch beide Kabel ging gleich viel Ladung, also war der Strom gleich stark.“ Was antwortest du?\n4. Wie lange dauert es bei der zweiten Kette, bis 120 C hindurchgetreten sind?\n\nDer Akku einer dritten Kette wird mit einem kleinen Solarmodul geladen. Durch das Kabel am Akku treten in 10 min erst 90 C hinein und dann 120 C heraus. Zum Akku hin zählt positiv.\n\n5. Wie groß ist hier die mittlere Stromstärke? Was sagt das Vorzeichen?\n\nProbier es zuerst selbst. Wenn du vorher lieber ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27b90ce9-b650-5232-85fb-ce2cb69d59a3"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Stromstärke als Ladungsrate deuten\n\nDu kannst damit erklären, was die Angabe „Ampere“ eigentlich zählt. Das gehört zum Abschnitt „Wie lange ein Akku reicht“.\n\n**Unsere Einstiegsfrage:** Zwei Ladekabel haben je 4500 C (Coulomb, die Einheit der Ladung) in ein Handy übertragen. Das erste brauchte dafür 25 Minuten, das zweite 50 Minuten.\n\n**War der Strom in beiden Kabeln gleich stark?** Begründe kurz, was du denkst. Eine erste Vermutung reicht, und wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27b90ce9-b650-5232-85fb-ce2cb69d59a3"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, nein: Beide haben zwar gleich viel Ladung übertragen (4500 C), aber das erste in der halben Zeit, also floss dort pro Sekunde doppelt so viel und der Strom war stärker.",
+   "coach": [
+    "**Genau richtig.** Du hast nicht nur auf die Ladungsmenge geschaut, sondern auf die Ladung **pro Zeit**: gleiche Menge in halber Zeit bedeutet doppelt so starken Strom, im Mittel über die Ladezeit.\n\nDiese Größe heißt **mittlere Stromstärke**: I = ΔQ/Δt. Dabei ist ΔQ die Ladung, die in der Zeit Δt durch einen Querschnitt des Kabels tritt, also an einer gedachten „Zählstelle“. Gemessen wird sie in Ampere (A).\n\n**Jetzt bist du dran, mit einem neuen Fall:**\n\nZwei Lichterketten hängen an gleichen Akkus. Durch das Kabel der ersten treten in 40 min insgesamt 480 C. Bei der zweiten dauert es für dieselbe Ladung 100 min.\n\n1. Bestimme beide mittleren Stromstärken in Ampere.\n2. Was sagt der erste Wert über die Ladung an einer Stelle des Kabels? Erkläre dabei auch, wie Ampere, Coulomb und Sekunde zusammenhängen.\n3. Wie lange dauert es bei der zweiten Kette, bis 120 C hindurchgetreten sind?\n4. Der Akku einer dritten Kette wird mit einem kleinen Solarmodul geladen. Durch das Kabel am Akku treten in 10 min erst 90 C hinein und dann 120 C heraus. Zum Akku hin zählt positiv. Wie groß ist hier die mittlere Stromstärke, und was sagt das Vorzeichen?\n\nSchreib deinen Rechenweg gern kurz dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine Begründung mit den beiden Ladekabeln war richtig. Als gemeistert ist das Lernziel noch nicht gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls die Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Stromstärke als Ladungsrate deuten\n\nEs gehört zum Abschnitt „Wie lange ein Akku reicht“. Starten wir mit einer Frage dazu:\n\n**Zwei Ladekabel haben jeweils 4500 C (Coulomb, die Einheit der Ladung) in ein Handy übertragen. Das erste brauchte dafür 25 Minuten, das zweite 50 Minuten. War der Strom in beiden Kabeln gleich stark?**\n\nWas vermutest du, und warum? Eine erste Idee reicht. Wenn du magst, erkläre ich dir die Stromstärke auch zuerst.\n\nFalls du an diesem Ziel schon einmal gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27b90ce9-b650-5232-85fb-ce2cb69d59a3"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, der Strom war nicht gleich stark. Beide haben gleich viel Ladung übertragen, aber das erste Kabel in der halben Zeit, also floss dort pro Sekunde doppelt so viel Ladung und der Strom war doppelt so stark.",
+   "coach": [
+    "Richtig, und gut begründet: Du hast nicht nur die Ladungen verglichen, sondern die **Ladung pro Zeit**. Genau das beschreibt die mittlere Stromstärke: I = ΔQ / Δt. Dabei ist ΔQ die Ladung, die an einer Stelle quer durch das Kabel hindurchtritt, und Δt die Zeit dafür.\n\nProbier das jetzt an neuen Fällen aus:\n\n**Drei Lichterketten am Akku**\n\nZwei Lichterketten hängen an gleichen Akkus. Durch das Kabel der ersten treten in 40 min insgesamt 480 C. Bei der zweiten dauert es für dieselbe Ladung 100 min.\n\n1. Bestimme beide mittleren Stromstärken in Ampere. Erkläre dabei, wie Ampere und Coulomb zusammenhängen.\n2. Was sagt dein Wert für die erste Kette über die Ladung an einer Stelle des Kabels?\n3. Ida meint: „Durch beide Kabel ging gleich viel Ladung, also war der Strom gleich stark.“ Was antwortest du ihr?\n4. Wie lange dauert es bei der zweiten Kette, bis 120 C hindurchgetreten sind?\n5. Der Akku einer dritten Kette wird mit einem kleinen Solarmodul geladen. Durch das Kabel am Akku treten in 10 min erst 90 C hinein und dann 120 C heraus. Zum Akku hin zählt positiv. Wie groß ist die mittlere Stromstärke, und was bedeutet ihr Vorzeichen?\n\nSchreib deinen Rechenweg mit auf. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ampere heißt Coulomb pro Sekunde: 1 A = 1 C/s. Deshalb rechne ich die Minuten in Sekunden um.\n- Kette 1: 40 min = 2400 s, also I = 480 C / 2400 s = 0,2 A\n- Kette 2: 100 min = 6000 s, also I = 480 C / 6000 s = 0,08 A\n\n**2.** 0,2 A bedeutet, dass an einer Stelle des Kabels im Mittel in jeder Sekunde 0,2 C durch den Querschnitt treten. Probe: 0,2 C/s · 2400 s = 480 C.\n\n**3.** Ida hat nur die Ladung verglichen, nicht die Zeit. Die erste Kette braucht für die 480 C nur 40 min, die zweite 100 min. Bei der ersten fließt also pro Sekunde mehr Ladung, der Strom ist 2,5-mal so stark (0,2 A / 0,08 A = 2,5).\n\n**4.** Δt = ΔQ / I = 120 C / 0,08 A = 1500 s = 25 min. Probe: 120 C ist ein Viertel von 480 C, und 25 min ist ein Viertel von 100 min.\n\n**5.** Hinein zählt positiv, heraus negativ: ΔQ = +90 C − 120 C = −30 C. Die 10 min sind die gesamte Zeit, also 600 s.\nI = −30 C / 600 s = −0,05 A\n\nDas Minus bedeutet, dass insgesamt mehr Ladung vom Akku weg als zu ihm hin geflossen ist. Über die ganzen 10 min wurde er also trotz Solarmodul im Schnitt entladen. Zwischendurch wurde er aber geladen, das sieht man dem Mittelwert nicht an.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle fünf Teile sind richtig. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- Du hast sauber in Sekunden umgerechnet und 1 A = 1 C/s richtig angewendet.\n- Du hast 0,2 A als Ladung pro Sekunde an einer Stelle des Kabels gedeutet und Ida mit den verschiedenen Zeiten widerlegt.\n- Du hast die Formel nach der Dauer umgestellt und das Ergebnis mit einem Verhältnis geprüft.\n- Bei der dritten Kette hast du mit der Nettoladung gerechnet. Du hast auch erkannt, dass der Mittelwert das zwischenzeitliche Laden verdeckt.\n\nIn diesem Abschnitt sind **2 Lernkarten fällig**. Danach käme als nächster Schritt die Prüfungsaufgabe „Der Akku auf dem Balkon“.\n\nIst es für dich okay, mit den 2 Karten weiterzumachen, oder möchtest du noch bei Fragen zur Stromstärke bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bbee4c52-4e95-5529-990f-706aa99316a3",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "857941ad-4dcb-55c9-876c-e1d035804632"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind geöffnet. **2 Karten** sind fällig. Bearbeite sie direkt in der Kartenansicht: Überleg dir zuerst die Antwort, deck dann auf und bewerte dich ehrlich.\n\nWenn du fertig bist, schreib mir „weiter“. Danach geht es zur Prüfungsaufgabe „Der Akku auf dem Balkon“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j9",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Akku auf dem Balkon\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse. Stichworte und Rechnungen genügen.\n\n---\n\nAuf dem Balkon lädt ein Solarmodul einen Akku, der abends eine Lampe versorgt. Beim Laden und beim Entladen fließt der Strom durch die Stelle \\(S\\) im Kabel am Akku. **Zum Akku hin zählt positiv.**\n\n**A.** Am Montag treten \\(50\\,\\mathrm{min}\\) lang in jeder Minute \\(72\\,\\mathrm C\\) durch \\(S\\) zum Akku. Welche mittlere Stromstärke in Ampere ist das? Erkläre, was dieser Wert über die Stelle \\(S\\) sagt. Am Dienstag kommt insgesamt dieselbe Ladung mit \\(2{,}0\\,\\mathrm A\\) an. Wie lange dauert das?\n\n**B.** Am Mittwoch fließen zuerst \\(40\\,\\mathrm{min}\\) lang im Mittel \\(1{,}5\\,\\mathrm A\\) zum Akku. Dann kommen Wolken, und es sind \\(120\\,\\mathrm{min}\\) lang im Mittel nur \\(0{,}3\\,\\mathrm A\\). Ben sagt: „Genau zwischen \\(1{,}5\\) und \\(0{,}3\\) liegt \\(0{,}9\\). Im Mittel waren es insgesamt also \\(0{,}9\\,\\mathrm A\\).“ Prüfe das mit einer eigenen Rechnung. Erkläre, woher ein Unterschied kommt, falls es einen gibt.\n\n**C.** Am Donnerstagabend beträgt die mittlere Stromstärke bei \\(S\\) über \\(50\\,\\mathrm{min}\\) genau \\(-0{,}20\\,\\mathrm A\\). In dieser Zeit sind trotzdem noch \\(240\\,\\mathrm C\\) in den Akku hineingeflossen. Wie viel Ladung ist herausgeflossen? Erkläre auch das Minuszeichen.\n\n**D.** Am Freitag treten in der Stunde vor zwölf Uhr \\(5400\\,\\mathrm C\\) durch \\(S\\) zum Akku. Genau um zwölf Uhr zeigt ein Amperemeter dort \\(2{,}4\\,\\mathrm A\\). Nele sagt: „Eine der beiden Zahlen muss falsch sein.“ Können beide stimmen? Begründe mit einer Rechnung. Was folgt für die Stromstärke früher in dieser Stunde?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "857941ad-4dcb-55c9-876c-e1d035804632"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "857941ad-4dcb-55c9-876c-e1d035804632",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "857941ad-4dcb-55c9-876c-e1d035804632",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27b90ce9-b650-5232-85fb-ce2cb69d59a3"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "857941ad-4dcb-55c9-876c-e1d035804632",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- 72 C pro Minute sind 72 C / 60 s = **1,2 A**.\n- Das heißt: An der Stelle S tritt in jeder Sekunde im Mittel 1,2 C durch den Kabelquerschnitt, und zwar zum Akku hin (positives Vorzeichen).\n- Ladung am Montag: ΔQ = 50 · 72 C = 3600 C\n- Dauer am Dienstag: Δt = ΔQ / I = 3600 C / 2,0 A = 1800 s = **30 min**\n\n**B.**\n- Erste Phase: 40 min = 2400 s, ΔQ₁ = 1,5 A · 2400 s = 3600 C\n- Zweite Phase: 120 min = 7200 s, ΔQ₂ = 0,3 A · 7200 s = 2160 C\n- Zusammen: 5760 C in 9600 s, also I = 5760 C / 9600 s = **0,6 A**\n\nBen hat nicht recht. Er mittelt die beiden Stromstärken so, als hätten beide gleich lang gedauert. Die schwache Phase mit 0,3 A dauerte aber dreimal so lang wie die starke. Deshalb zählt sie mehr, und der Mittelwert liegt näher an 0,3 A. 0,9 A käme nur bei gleich langen Phasen heraus.\n\n**C.**\n- 50 min = 3000 s\n- Nettoladung: ΔQ = −0,20 A · 3000 s = −600 C\n- ΔQ = hinein − heraus, also −600 C = 240 C − heraus\n- heraus = **840 C**\n- Probe: (240 C − 840 C) / 3000 s = −0,20 A\n\nDas Minus bedeutet, dass insgesamt mehr Ladung vom Akku weg als zu ihm hin geflossen ist, netto 600 C. Der Akku wurde in dieser Zeit also im Ganzen entladen, obwohl zwischendurch auch Ladung hineinfloss.\n\n**D.**\n- Mittlere Stromstärke in der Stunde: I = 5400 C / 3600 s = **1,5 A**\n\nBeide Zahlen können stimmen. 1,5 A ist der Mittelwert über die ganze Stunde, 2,4 A ist der Wert genau in einem Moment um zwölf Uhr. Die Stromstärke kann sich ja ändern.\n\nFür früher folgt: Es können nicht die ganze Stunde 2,4 A gewesen sein, denn dann wären es 2,4 A · 3600 s = 8640 C gewesen. Die Stromstärke muss also zeitweise kleiner als 2,4 A gewesen sein. Wenn sie sich nicht sprunghaft geändert hat, lag sie kurz vor zwölf noch über 1,5 A. Dann muss sie zum Ausgleich zu anderen Zeiten unter 1,5 A gelegen haben. Wann das genau war und wie der Verlauf aussah, kann man aus den Zahlen nicht sagen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Der Akku auf dem Balkon“, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | 72 C pro Minute richtig in 1,2 A umgerechnet, als Ladung pro Sekunde an S gedeutet und 30 min für Dienstag bestimmt. |\n| **B** | 3 / 3 | Aus 5760 C in 9600 s die 0,6 A berechnet, Ben widersprochen und den Unterschied mit der längeren schwachen Phase erklärt. |\n| **C** | 3 / 3 | Netto −600 C bestimmt, die 240 C richtig berücksichtigt (840 C heraus) und das Minuszeichen gedeutet. |\n| **D** | 3 / 3 | Mittelwert (1,5 A) und Augenblickswert (2,4 A) klar getrennt und gefolgert, dass der Strom zeitweise kleiner gewesen sein muss. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. In C hast du zusätzlich eine Probe gemacht. In D hast du außerdem richtig festgehalten, dass sich der genaue Verlauf aus den Zahlen nicht ablesen lässt.\n\nAls Nächstes schlage ich **„Elektrische Geräte- und Akkuangaben physikalisch deuten“** vor. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "857941ad-4dcb-55c9-876c-e1d035804632",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "857941ad-4dcb-55c9-876c-e1d035804632",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "857941ad-4dcb-55c9-876c-e1d035804632",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27b90ce9-b650-5232-85fb-ce2cb69d59a3"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Geräte- und Akkuangaben physikalisch deuten\n\nDu weißt jetzt, was Stromstärke ist und wie man Ladungen berechnet. Nun geht es darum, was die Aufdrucke auf Akkus und Geräten bedeuten. Dazu eine Frage:\n\n**Für zwei Fahrradlampen liegen Akkus bereit. Auf Akku A steht 1,2 V und 2000 mAh, auf Akku B 3,6 V und 2000 mAh. An A hängt eine Lampe für 1,2 V, an B eine Lampe für 3,6 V. Liefern beide Akkus gleich viel Energie?**\n\nWas vermutest du, und was sagen dir die beiden Angaben auf den Akkus? Eine erste Idee reicht. Wenn dir etwas davon neu ist, erkläre ich es dir auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "80dd0a2b-1422-5b00-89ff-ec4d0faa047e"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

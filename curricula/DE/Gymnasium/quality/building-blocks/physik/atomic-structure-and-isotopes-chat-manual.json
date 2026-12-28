@@ -1,0 +1,1231 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "43388c53-a38d-5067-b2a8-3df1e60f3e59",
+ "label": "atomic-structure-and-isotopes",
+ "title": "Atombau und Isotope",
+ "taskId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+ "contentSha256": "sha256:85f1c47e5c16456626ddd62d02434ff8f866424167b16bf06c84222a617f1a78",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:67758d3e864f7847fc299409651069246721def7c7dd85d799d18e5e0809b6a5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7cece400",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 31,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-7cece400/manual/walk-manual-transcript-31.json",
+   "finalSha256": "sha256:e00de634292d04628bd5c948fc44cc90f0c09550e8672ad5356a84a366ca65ef",
+   "sha256": "sha256:a49a418c54f6f0f6ed6493dbe1e21ea630574d21306b342ad02b58db81b3d970",
+   "bytes": 93505,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+     "completed": true,
+     "turn": 18,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+     "completed": true,
+     "turn": 23,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 20,
+   "conversation": 3,
+   "stoppedAtGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 21,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5b38305e79d033fbd51d7df5650dd81c7297c5d4fc00ce11fc1e29f5e3d1949",
+    "rubricRevision": "sha256:30ae071b9a696a248d7216690ec5411881f04cde61d2691d523087876954e454",
+    "fingerprint": "sha256:c0150a0e13f526b6143c1280213c5fe77996b4a61f7deb6e0ee2a51f6c59111d",
+    "passedAt": "2026-12-28T00:25:43.350486Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 25,
+   "taskCoverage": 1,
+   "handedInTurn": 26,
+   "evaluatedInTurn": 26,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 26,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 26,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5b38305e79d033fbd51d7df5650dd81c7297c5d4fc00ce11fc1e29f5e3d1949",
+    "rubricRevision": "sha256:30ae071b9a696a248d7216690ec5411881f04cde61d2691d523087876954e454",
+    "fingerprint": "sha256:c0150a0e13f526b6143c1280213c5fe77996b4a61f7deb6e0ee2a51f6c59111d",
+    "passedAt": "2026-12-28T00:25:43.350486Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "30a936ec-e427-57fe-bf3e-4abd64b1f0c1",
+   "toTitle": "Energieversorgung mit Energieübertragungsketten beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 30,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 25,
+   "goalId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "30a936ec-e427-57fe-bf3e-4abd64b1f0c1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:23:35.302Z",
+   "endedAt": "2026-12-28T00:24:30.931Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T00:24:31.436Z",
+   "endedAt": "2026-12-28T00:26:28.534Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb": "Kern und Hülle des Atoms qualitativ beschreiben",
+  "f74c691b-0b76-54e0-8fd6-a22211994e0a": "Nuklidschreibweise deuten und Isotope unterscheiden",
+  "d5e9e904-bc50-5890-9efd-01b739ad3d80": "Steine, die ihr Alter verraten",
+  "30a936ec-e427-57fe-bf3e-4abd64b1f0c1": "Energieversorgung mit Energieübertragungsketten beschreiben",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "71d43fcc-d787-4874-ae4a-2336364e9c0a": "Grundaufgaben der Prozentrechnung lösen"
+ },
+ "cost": {
+  "coachUsd": 0.7166,
+  "learnerUsd": 0.0852,
+  "totalUsd": 0.8018
+ },
+ "startedAt": "2026-12-28T00:23:35.302Z",
+ "finishedAt": "2026-12-28T00:26:28.534Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kern und Hülle des Atoms qualitativ beschreiben\n\nEin neues Thema: Im Akku deines Handys steckt **Lithium**. Wie ist so ein Lithiumatom eigentlich gebaut?\n\nMan beschreibt das mit einem **Modell**, also einer vereinfachten Vorstellung. Es hat zwei Teile: den **Atomkern** in der Mitte und die **Hülle** darum herum.\n\n**Deine erste Idee:**\n\n1. Welche Teilchen kennst du schon, und wo sitzen sie (Kern oder Hülle)? Wie sind sie geladen?\n2. Schätze: Wie oft passt der Durchmesser des Kerns in den Durchmesser des ganzen Atoms? Eher 10-mal, 100-mal oder noch viel öfter?\n\nRaten ist völlig in Ordnung. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kern und Hülle des Atoms qualitativ beschreiben\n\nIm Akku deines Handys steckt Lithium. Wie sieht eigentlich ein einzelnes Lithiumatom aus, und wie viel Platz nimmt sein Kern darin ein?\n\n**Was stellst du dir darunter vor?** Beschreib einfach in eigenen Worten, aus welchen Teilen so ein Atom besteht und wo sie sitzen. Raten ist erlaubt, es wird nichts bewertet.\n\nWenn dir das Thema neu ist, sag „Erklär es mir“, dann fangen wir mit der Erklärung an. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich stelle mir vor, dass in der Mitte ein kleiner Kern aus Protonen und Neutronen sitzt und außen herum die Elektronen in der Hülle kreisen, bei Lithium 3 Stück. Der Kern nimmt wahrscheinlich nur sehr wenig Platz ein, vielleicht ein Tausendstel vom ganzen Atom, das ist aber geraten.",
+   "coach": [
+    "Dein Bild stimmt in den wichtigsten Punkten: In der Mitte sitzt der Kern aus Protonen und Neutronen, außen ist die Hülle, und bei einem neutralen Lithiumatom sind darin 3 Elektronen.\n\nZwei Dinge will ich genauer machen:\n\n- **„Kreisen“:** Stell dir die Elektronen nicht wie Planeten auf festen Bahnen vor. Die Hülle ist eher der Bereich, in dem sie sich aufhalten.\n- **Größe:** Deine Richtung stimmt, aber der Kern ist noch viel kleiner. Ein Atom hat einen Durchmesser von etwa \\(10^{-10}\\,\\mathrm{m}\\), sein Kern von etwa \\(10^{-14}\\,\\mathrm{m}\\). Der Atomdurchmesser ist also rund \\(10^{4} = 10\\,000\\)-mal so groß wie der Kerndurchmesser.\n\nProbier das jetzt an einem neuen Fall aus:\n\n**Ein Atom auf dem Schulhof**\n\nFür ein Schulfest soll auf dem Schulhof ein Modell eines Siliziumatoms entstehen. Der Kern dieses Atoms enthält \\(14\\) Protonen und \\(14\\) Neutronen.\n\n1. Welche Teilchen gehören in die Hülle, und wie viele sind es, wenn das Atom neutral sein soll? Beschreibe Ort und Ladung aller drei Teilchenarten.\n2. Ein Kreidekreis mit \\(60\\,\\mathrm{m}\\) Durchmesser ist der Rand der Hülle. Wie groß muss der Kern in der Mitte sein, damit der Maßstab stimmt? Nenne einen Gegenstand, der passt.\n3. Juna sagt: „Der Kern ist so klein, also ist er auch leicht. Fast die ganze Masse steckt in der großen Hülle.“ Was meinst du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** In die Hülle gehören Elektronen. Damit das Atom neutral ist, müssen es genauso viele sein wie Protonen, also **14**.\n- Protonen: im Kern, positiv geladen\n- Neutronen: im Kern, ohne Ladung\n- Elektronen: in der Hülle, negativ geladen\n\nKontrolle: 14 · (+1) + 14 · (−1) = 0, also neutral.\n\n**2.** Das Atom ist rund 10 000-mal so groß wie der Kern, also muss ich den Kreis durch 10 000 teilen:\n60 m : 10 000 = 0,006 m = **6 mm**\n\nDas passt zum Beispiel zu einer Erbse oder einer kleinen Perle. Probe: 6 mm · 10 000 = 60 000 mm = 60 m.\n\n**3.** Juna hat nicht recht. Klein heißt nicht automatisch leicht. Protonen und Neutronen sind viel schwerer als Elektronen, ungefähr 2000-mal so schwer. Im Kern sitzen 28 schwere Teilchen, in der Hülle nur 14 sehr leichte. Die 14 Elektronen wiegen zusammen nur etwa so viel wie 14/2000 = 0,007 Protonen. Also steckt **fast die ganze Masse im Kern**, und die große Hülle trägt kaum etwas bei.",
+   "coach": [
+    "Alle drei Antworten sind richtig:\n\n1. **Teilchen:** Du hast die 14 Elektronen mit der Neutralität begründet und allen drei Teilchenarten den richtigen Ort und die richtige Ladung zugeordnet.\n2. **Maßstab:** 6 mm stimmt, und eine Erbse oder kleine Perle passt gut. Deine Probe ist ein schöner Check.\n3. **Masse:** Du hast Juna gut widerlegt. Ein Proton oder Neutron hat etwa 1800-mal so viel Masse wie ein Elektron, deine „ungefähr 2000“ passt als Überschlag.\n\nDamit ist **„Kern und Hülle des Atoms qualitativ beschreiben“** geschafft und gespeichert.\n\nAus dieser Einheit ist noch **1 Karteikarte fällig**. Danach käme „Nuklidschreibweise deuten und Isotope unterscheiden“.\n\n**Möchtest du jetzt zuerst die Karte machen?** Du kannst auch direkt zum neuen Thema gehen oder noch Fragen zum Atom stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f74c691b-0b76-54e0-8fd6-a22211994e0a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nuklidschreibweise deuten und Isotope unterscheiden\n\nAuf dem Grund eines Sees liegt ein altes Holzboot. Wie alt es ist, verrät der Kohlenstoff im Holz. Darin gibt es Kohlenstoff-12 und, sehr selten, Kohlenstoff-14. Ihre Kerne schreibt man so:\n\n\\[\n{}^{12}_{6}\\mathrm{C} \\qquad {}^{14}_{6}\\mathrm{C}\n\\]\n\n- **Unten** steht die Protonenzahl \\(Z\\). Sie legt fest, um welches Element es sich handelt.\n- **Oben** steht die Massenzahl \\(A\\). Sie zählt Protonen und Neutronen **zusammen**.\n- Die **Neutronenzahl** ist deshalb \\(N = A - Z\\). Kohlenstoff-12 hat \\(12-6=6\\) Neutronen, Kohlenstoff-14 hat \\(14-6=8\\).\n\nBeide Kerne gehören zu Kohlenstoff, unterscheiden sich aber in der Neutronenzahl. Solche Kerne heißen **Isotope**.\n\nJetzt bist du dran:\n\n**Americium im Rauchmelder**\n\nIn manchen alten Rauchmeldern steckt eine winzige Menge des Elements Americium, Symbol \\(\\mathrm{Am}\\). Es ist das Nuklid \\({}^{241}_{95}\\mathrm{Am}\\). Im Labor kommt auch \\({}^{243}_{95}\\mathrm{Am}\\) vor. Aus dem Rauchmelder-Americium entsteht mit der Zeit Neptunium, \\({}^{237}_{93}\\mathrm{Np}\\).\n\n1. Bestimme für alle drei Kerne die Zahl der Protonen und der Neutronen. Welche beiden sind Isotope? Begründe.\n2. Ein weiteres Isotop von Americium hat \\(147\\) Neutronen. Schreibe es in der Nuklidschreibweise auf.\n3. Milan sagt: „\\({}^{243}_{95}\\mathrm{Am}\\) hat \\(243\\) Neutronen und \\(95\\) Protonen.“ Was antwortest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Bis zum nächsten Mal!\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nuklidschreibweise deuten und Isotope unterscheiden\n\nIn dieser Einheit ist **1 Lernkarte** fällig. Womit möchtest du anfangen?\n\n1. **Zuerst die Lernkarte** üben\n2. **Direkt mit dem Lernziel** weitermachen\n\nFalls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Auf dem Grund eines Sees liegt ein altes Holzboot. Wie alt es ist, verrät der Kohlenstoff im Holz: Er enthält Kohlenstoff-12 und, sehr selten, Kohlenstoff-14.\n\n**So liest du die Schreibweise** $^{14}_{6}\\mathrm{C}$:\n\n- **Unten** steht die Protonenzahl $Z = 6$. Sie legt das Element fest.\n- **Oben** steht die Massenzahl $A = 14$. Sie zählt Protonen und Neutronen **zusammen**.\n- Die Neutronenzahl ist also $N = A - Z = 14 - 6 = 8$.\n\n$^{12}_{6}\\mathrm{C}$ hat dagegen nur 6 Neutronen. Beide Kerne sind **Isotope**: Sie haben gleich viele Protonen, aber verschieden viele Neutronen.\n\n**Jetzt du: Americium im Rauchmelder**\n\nIn manchen alten Rauchmeldern steckt eine winzige Menge Americium, $^{241}_{95}\\mathrm{Am}$. Im Labor kommt auch $^{243}_{95}\\mathrm{Am}$ vor. Aus dem Rauchmelder-Americium entsteht mit der Zeit Neptunium, $^{237}_{93}\\mathrm{Np}$.\n\n1. Bestimme für alle drei Kerne die Zahl der Protonen und der Neutronen.\n2. Welche beiden sind Isotope? Begründe.\n3. Ein weiteres Isotop von Americium hat 147 Neutronen. Schreibe es in der Nuklidschreibweise auf.\n4. Milan sagt: „$^{243}_{95}\\mathrm{Am}$ hat 243 Neutronen und 95 Protonen.“ Was antwortest du?\n\nSchreib mir deine Lösungen mit kurzem Rechenweg. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Protonen und Neutronen** (Z steht unten, N = A − Z)\n\n- Am-241: 95 Protonen, N = 241 − 95 = **146 Neutronen**\n- Am-243: 95 Protonen, N = 243 − 95 = **148 Neutronen**\n- Np-237: 93 Protonen, N = 237 − 93 = **144 Neutronen**\n\n**2. Isotope**\n\n$^{241}_{95}\\mathrm{Am}$ und $^{243}_{95}\\mathrm{Am}$ sind Isotope, weil beide 95 Protonen haben (also dasselbe Element sind), aber verschieden viele Neutronen (146 und 148). Np gehört nicht dazu, weil es nur 93 Protonen hat und damit ein anderes Element ist.\n\n**3. Isotop mit 147 Neutronen**\n\nEs ist Americium, also Z = 95. A = 95 + 147 = 242, also $^{242}_{95}\\mathrm{Am}$.\n\n**4. Milan**\n\nDie 95 Protonen stimmen, aber 243 ist nicht die Neutronenzahl. Es ist die Massenzahl, also Protonen und Neutronen zusammen. Neutronen sind es 243 − 95 = 148. Probe: 95 + 148 = 243.",
+   "coach": [
+    "Alles richtig. Du hast die Neutronenzahlen als Differenz berechnet, die Isotope sauber begründet (mit Neptunium als Gegenfall) und aus 95 + 147 das Nuklid $^{242}_{95}\\mathrm{Am}$ aufgebaut. Auch bei Milan triffst du den Kern: 243 ist die Massenzahl, nicht die Neutronenzahl.\n\n**Aus meiner Sicht beherrschst du das Lernziel „Nuklidschreibweise deuten und Isotope unterscheiden“, und es ist gespeichert.**\n\nJetzt sind **3 Lernkarten** dieser Einheit fällig. Danach kann die Abschlussaufgabe „Steine, die ihr Alter verraten“ folgen.\n\nIst es okay, mit den Lernkarten weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f74c691b-0b76-54e0-8fd6-a22211994e0a",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d5e9e904-bc50-5890-9efd-01b739ad3d80"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Kartenübung zu „Atombau und Isotope“ mit deinen **3 fälligen Lernkarten** gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir **„weiter“**. Danach geht es zur Abschlussaufgabe „Steine, die ihr Alter verraten“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "43388c53-a38d-5067-b2a8-3df1e60f3e59",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Steine, die ihr Alter verraten\n\nDas ist die Abschlussaufgabe der Einheit, mit maximal **12 Punkten**. Bearbeite sie allein und gib **alle Teile A bis D zusammen** ab. Hinweise und Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\nEin Museum zeigt, wie man das Alter von Gesteinen bestimmt.\n\n**A.** In einem Atommodell ist ein Ball mit $30\\,\\mathrm{cm}$ Durchmesser der Kern, ein Lichtkreis um ihn mit $30\\,\\mathrm{m}$ Durchmesser der Rand der Hülle. Auf dem Schild steht: „Der Kern ist hundertmal kleiner als das Atom. Alles im richtigen Maßstab.“ Beurteile das Schild. Der Ball soll bleiben. Welchen Durchmesser müsste der Lichtkreis haben, damit der Maßstab stimmt? Wie weit wäre sein Rand dann vom Mittelpunkt des Balls entfernt?\n\n**B.** Im Gestein stecken Atome des Elements Rubidium, Symbol $\\mathrm{Rb}$. Ein neutrales Atom davon hat $37$ Elektronen. In seinem Kern sind $13$ Neutronen mehr als Protonen. Gib das Nuklid in der Nuklidschreibweise an. Erkläre, wie du beide Zahlen findest.\n\n**C.** Ein Messgerät für Atome meldet drei Kerne: $^{40}_{18}\\mathrm{Ar}$, $^{41}_{19}\\mathrm{K}$ und $^{39}_{19}\\mathrm{K}$. Dabei steht $\\mathrm{Ar}$ für Argon und $\\mathrm{K}$ für Kalium. Bela sagt: „Die ersten beiden haben gleich viele Neutronen. Also sind sie Isotope.“ Stimmt der erste Satz? Stimmt der Schluss? Welche der drei Kerne sind Isotope? Begründe.\n\n**D.** Beim Messen verliert ein neutrales Argonatom ein Elektron. Kian sagt: „Jetzt hat es nur noch $17$ Elektronen, genau wie ein Chloratom. Also ist es jetzt Chlor.“ Beurteile das. Was hat sich am Atom geändert und was nicht?\n\n---\n\nStatt der Nuklidschreibweise kannst du tippen, welche Zahl oben und welche unten steht. Du kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Gedanken erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d5e9e904-bc50-5890-9efd-01b739ad3d80"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schild im Museum**\n\n- Maßstab im Modell: 30 m = 3000 cm, und 3000 cm : 30 cm = 100. Der Lichtkreis ist also nur 100-mal so groß wie der Ball.\n- In Wirklichkeit ist das Atom etwa 10 000- bis 100 000-mal so groß wie der Kern (Atom ungefähr 10⁻¹⁰ m, Kern ungefähr 10⁻¹⁴ bis 10⁻¹⁵ m).\n- Das Schild ist also falsch: Der Kern ist viel mehr als hundertmal kleiner, und das Modell ist nicht maßstabsgerecht.\n- Ich rechne mit dem Faktor 10 000: 30 cm · 10 000 = 300 000 cm = 3000 m. Der Lichtkreis müsste **3 km Durchmesser** haben.\n- Sein Rand wäre vom Mittelpunkt des Balls um den Radius entfernt, also **1,5 km**.\n- Mit dem Faktor 100 000 wären es sogar 30 km Durchmesser und 15 km Abstand.\n\n**B. Rubidium**\n\n- Neutrales Atom: Protonen = Elektronen, also Z = 37.\n- Neutronen: N = 37 + 13 = 50.\n- Massenzahl: A = Z + N = 37 + 50 = 87.\n- Nuklid: $^{87}_{37}\\mathrm{Rb}$\n\n**C. Bela**\n\n- Ar-40: N = 40 − 18 = 22\n- K-41: N = 41 − 19 = 22\n- K-39: N = 39 − 19 = 20\n\nDer erste Satz stimmt, die ersten beiden haben je 22 Neutronen. Der Schluss ist aber falsch: Isotope brauchen **gleich viele Protonen** und verschieden viele Neutronen. Ar hat 18 Protonen und K hat 19, das sind also verschiedene Elemente.\nIsotope sind **K-41 und K-39**: beide haben 19 Protonen, aber 22 bzw. 20 Neutronen.\n\n**D. Kian**\n\n- Kian liegt falsch. Welches Element es ist, legt nur die Protonenzahl fest.\n- Geändert hat sich nur die Hülle: statt 18 jetzt 17 Elektronen. Das Atom ist nicht mehr neutral, sondern ein einfach positiv geladenes Ion, Ar⁺ (18 positive und 17 negative Ladungen).\n- Nicht geändert hat sich der Kern: weiterhin 18 Protonen und gleich viele Neutronen wie vorher. Es bleibt Argon.\n- Chlor hat 17 Protonen. Ein neutrales Chloratom hat zwar auch 17 Elektronen, aber einen anderen Kern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Aus meiner Sicht beherrschst du die Abschlussaufgabe „Steine, die ihr Alter verraten“, und sie ist gespeichert. Damit sind alle 11 Ziele in deinem aktuellen Lernbereich geschafft.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Modell** | 3/3 | Du hast dem Schild widersprochen, 3 km Durchmesser berechnet und für den Abstand den halben Wert genommen (1,5 km). |\n| **B. Rubidium** | 3/3 | Du hast von 37 Elektronen auf 37 Protonen geschlossen, A = 87 als Summe gebildet und $^{87}_{37}\\mathrm{Rb}$ richtig notiert. |\n| **C. Bela** | 3/3 | Du hast den richtigen ersten Satz vom falschen Schluss getrennt und die beiden Kaliumkerne als Isotope begründet. |\n| **D. Kian** | 3/3 | Die Protonenzahl legt das Element fest. Das Atom bleibt Argon und ist nun das Ion Ar⁺. |\n\n**Zur Musterlösung:** Sie geht denselben Weg wie du und rechnet in A mit dem Faktor 10 000. Deine Ergänzung mit dem Faktor 100 000 passt zu den Größenordnungen, die du genannt hast. Die Größe hängt vom jeweiligen Atom ab, deshalb ist eine Spanne sinnvoll.\n\nAls Nächstes kannst du einen neuen Lernbereich wählen. Sollen wir uns die Möglichkeiten ansehen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+      "expectedStateVersion": 25,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d5e9e904-bc50-5890-9efd-01b739ad3d80",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe keine Fragen mehr zur Aufgabe und würde gern mit dem nächsten Thema weiterlernen. Zeig mir bitte die Möglichkeiten.",
+   "coach": [
+    "Hier sind die Lernbereiche, die du jetzt wählen kannst:\n\n1. **Klasse 9:** Du bleibst in der Klassenstufe, zu der auch „Atombau und Isotope“ gehört. Das würde ich dir empfehlen.\n2. **Sekundarstufe I:** der breitere Bereich der gesamten Sekundarstufe I.\n3. **Physik:** das ganze Fach, ohne weitere Einschränkung.\n\nWelchen Bereich möchtest du nehmen? Danach zeige ich dir, mit welchem Thema es dort weitergehen kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Klasse 9**, so wie du es empfiehlst.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Klasse 9**. In diesem Bereich hast du schon 20 von 68 Zielen geschafft.\n\nIn dieser Einheit sind **2 Lernkarten** fällig, mit denen du anfangen kannst. Danach schlage ich dir dieses Thema vor: **Energieversorgung mit Energieübertragungsketten beschreiben**. Dabei geht es darum, wie Energie zum Beispiel von einem Wind- oder Wasserkraftwerk bis zur Nutzung gelangt.\n\nMöchtest du **zuerst die Lernkarten** üben oder **direkt mit dem neuen Thema** beginnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-physics:structure:physics-j9"
+      ],
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "30a936ec-e427-57fe-bf3e-4abd64b1f0c1"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich übe **zuerst die Lernkarten**. Danach möchte ich mit **„Energieversorgung mit Energieübertragungsketten beschreiben“** weitermachen.",
+   "coach": [
+    "Die Kartenübung für „Klasse 9“ mit deinen **2 fälligen Lernkarten** ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir **„weiter“**. Dann geht es mit **„Energieversorgung mit Energieübertragungsketten beschreiben“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j9",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energieversorgung mit Energieübertragungsketten beschreiben\n\nJemand fährt mit dem Aufzug in den zwölften Stock. Oben hat die Kabine mehr **Lageenergie** als unten. Woher kommt die? Wir verfolgen sie bis zu einem Kohlekraftwerk zurück:\n\n| Station | Energie kommt an als | Energie geht weiter als |\n|---|---|---|\n| Kessel | chemische Energie der Kohle | innere Energie des heißen Dampfs |\n| Turbine | innere Energie des Dampfs | Bewegungsenergie der Turbine |\n| Generator | Bewegungsenergie | elektrische Energie |\n| Leitung | elektrische Energie | elektrische Energie (nur übertragen) |\n| Aufzugmotor | elektrische Energie | Lageenergie der Kabine |\n\n- **Energieform und Energieträger sind zweierlei:** Ein Träger bringt die Energie zur nächsten Station, hier Kohle, Dampf, Welle und elektrischer Strom. Kohle ist also keine Energieform, sondern trägt chemische Energie.\n- **Nichts verschwindet:** An den Stationen geht ein Teil als Wärme an die Umgebung, etwa durch Abgas, Reibung oder warme Drähte. Diese verteilte Wärme lässt sich kaum noch nutzen. Das heißt **Energieentwertung**.\n- **Andere Anfänge:** Bei Wind ist es Bewegungsenergie, bei hoch gestautem Wasser Lageenergie. Beim Solarmodul bringt das Licht Strahlungsenergie, die ohne Generator direkt in elektrische Energie umgewandelt wird.\n\n---\n\n**Jetzt du: Wind für das obere Becken**\n\nEin Pumpspeicherwerk hat ein tiefes und ein hoch gelegenes Becken. In einer windigen Nacht treibt der Strom eines Windkraftwerks seine Pumpe an. Sie befördert Wasser nach oben.\n\n1. Beschreibe die Energieübertragungskette von der bewegten Luft bis zum Wasser im oberen Becken. Nenne jeweils Energieform und Energieträger und sage, an welcher Station sich die Form ändert.\n2. Beschreibe zwei Stellen, an denen Energie an die Umgebung geht.\n3. Ein Besucher sagt: „Die Pumpe hat die Energie verbraucht. Sie ist weg.“ Was antwortest du?\n4. Warum kann man den Teil der Energie, der an die Umgebung gegangen ist, kaum noch nutzen?\n5. Am nächsten Tag ist es windstill. Wozu dient jetzt das obere Becken?\n6. Energie misst man in Kilojoule, kurz $\\mathrm{kJ}$. Wenn das Wasser herunterfließt, kann der Generator noch $360\\,000\\,\\mathrm{kJ}$ elektrische Energie liefern. Das Dorf braucht im Mittel $100\\,\\mathrm{kJ}$ pro Sekunde. Wie lange reicht der Speicher?\n\nStichworte oder eine Kette mit Pfeilen reichen. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "30a936ec-e427-57fe-bf3e-4abd64b1f0c1"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "30a936ec-e427-57fe-bf3e-4abd64b1f0c1",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30a936ec-e427-57fe-bf3e-4abd64b1f0c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "71d43fcc-d787-4874-ae4a-2336364e9c0a"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30a936ec-e427-57fe-bf3e-4abd64b1f0c1",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "30a936ec-e427-57fe-bf3e-4abd64b1f0c1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.6
+   }
+  }
+ ]
+}

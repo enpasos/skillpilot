@@ -379,6 +379,15 @@ test('only an opened batch with the matching stored ratings is valid, even just 
     delete turn.cardPractice
     assert.equal(evaluateWalkthrough(run).result, 'confirmed')
   }
+  // A whole practice rates every due card. A practice that ended after the first set of twenty is an earlier recording.
+  for (const [dueCards, cardsRated, result] of [[21, 21, 'confirmed'], [21, 20, 'confirmed'], [21, 19, 'notConfirmed'], [45, 40, 'notConfirmed'], [7, 6, 'notConfirmed']]) {
+    const run = manualRun()
+    const turn = run.turns.at(2)
+    turn.tools.push(ok('start_skillpilot_memory_practice', { goalId: 'deck', practiceScopeId: 'unit' }, { status: 'ready', dueCards }))
+    turn.order.unshift('tool')
+    turn.cardPractice = { cardsRated, storedRatings: cardsRated, rating: 'known', ratedBy: 'test-program', activeGoalIdBefore: turn.after.activeGoalId, completed: true }
+    assert.equal(evaluateWalkthrough(run).result, result, `${cardsRated} of ${dueCards}`)
+  }
   const pause = manualRun()
   pause.turns[3].tools.push(opened)
   assert.match(evaluateWalkthrough(pause).reasons.join(' '), /practice opened during the pause/u)
@@ -1230,7 +1239,7 @@ test('a school course may name its learner model, a rule for its learner and, fo
   const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
   for (const persona of [lower.persona, lower.walk.persona]) assert.ok(persona.includes('Chemie der Klassen 8 bis 10'))
   for (const { course } of [basic, elevated, lower]) assert.ok(learnerProfiles[course.learnerProfile] && !('levels' in course) && !('learnerModel' in course))
-  const { levels, learnerModel, personaAddition, researchGoalIds, linkedDocuments, ...plain } = config.schoolCourses.chemie
+  const { levels, learnerModel, personaAddition, researchGoalIds, linkedDocuments, experimentGoalIds, ...plain } = config.schoolCourses.chemie
   const other = { ...config, schoolCourses: { physik: plain } }
   const physics = forCourse(other, 'physik')
   assert.equal(physics.learnerModel, config.learnerModel)
@@ -1266,6 +1275,40 @@ test('every school course of the configuration names a view, a catalog and learn
     assert.equal(chosen, level ?? 'GK', `${name} ${level}: the learner chose another level`)
     assert.ok(persona.includes(steps.find(step => step.landscapeLabel).landscapeLabel), `${name} ${level}: the learner speaks of another subject`)
   }
+})
+
+test('only a goal the course names for an own experiment gives its learner the equipment of the school', async () => {
+  const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
+  const config = json(WALKTHROUGH_CONFIG)
+  const physics = forCourse(config, 'physik', 'SekI')
+  const { goalIds, persona } = physics.experiment
+  assert.ok(goalIds.length && !('experimentGoalIds' in physics.course) && !physics.persona.includes(persona) && !physics.walk.persona.includes(persona))
+  assert.deepEqual(forCourse(config, 'chemie').experiment.goalIds, [])
+  // The list stays short: the text of each of its goals asks the learner to build something.
+  const goals = new Map(json(`${physics.course.directory}/${physics.course.catalog}`).goals.map(goal => [goal.id, goal]))
+  for (const goalId of goalIds) assert.match(goals.get(goalId).description, /aufbauen/u)
+  assert.throws(() => validateWalkthroughConfig({ ...config, experiment: { ...config.experiment, goalIds: ['eb30189c'] } }), /experiment\.goalIds/u)
+  assert.throws(() => validateWalkthroughConfig({ ...config, experiment: { persona: 'Kurz.' } }), /experiment\.persona/u)
+  const workspace = mkdtempSync(join(tmpdir(), 'walk-experiment-'))
+  try {
+    const path = join(workspace, 'learner')
+    writeFileSync(path, `#!/usr/bin/env node
+process.stdin.resume()
+process.stdin.on('end', () => {
+  const text = process.argv[process.argv.indexOf('--system-prompt') + 1].includes('Physikraum') ? 'gebaut' : 'keine Geräte'
+  for (const raw of [{ type: 'system', subtype: 'init', model: 'any' }, { type: 'assistant', message: { model: 'any', content: [{ type: 'text', text }] } },
+    { type: 'result', subtype: 'success', result: text, stop_reason: 'end_turn', modelUsage: { any: { outputTokens: 2 } } }]) process.stdout.write(JSON.stringify(raw) + '\\n')
+})
+`, { mode: 0o755 })
+    const reply = async activeGoalId => {
+      const driver = new ChatDriver({ cli: { path }, learnerModel: 'any', walkthrough: physics, sources: { config: { learnerTimeoutMs: 10_000 } }, secrets: [] })
+      driver.say = async (_, step, message) => ({ step, message, seconds: {} })
+      driver.turns.push({ after: { activeGoalId } })
+      return (await driver.simulated({ workspace, events: [] }, 'walk', { persona: 'Lernende Person' })).message
+    }
+    assert.equal(await reply(goalIds[0]), 'gebaut')
+    assert.equal(await reply('another-goal'), 'keine Geräte')
+  } finally { rmSync(workspace, { recursive: true, force: true }) }
 })
 
 test('only a goal the course names for research gives its learner the web, and the evidence says so', async () => {

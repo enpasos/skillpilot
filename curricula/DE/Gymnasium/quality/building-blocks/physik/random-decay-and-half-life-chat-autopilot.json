@@ -1,0 +1,963 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "b691fad9-46ce-5189-a028-26aa8c615491",
+ "label": "random-decay-and-half-life",
+ "title": "Zufälliger Zerfall und Halbwertszeit",
+ "taskId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+ "contentSha256": "sha256:01252218a6fd58728c60e16d1fdcfc5c61bdeb81284a5433e12f418631b01030",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 168 the backend offered 16b94a12-ecc5-5b5c-85b6-87b4290bebf8 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "harness: the harness changed during the walk, from conversation 23 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e25d888b06bd2a18f0dcaa586d432828c900081d763bc4dcf14a205a3597d645"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 23,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 19,
+  "sequence": [
+   "lift-and-drag-on-a-wing",
+   "the-greenhouse-effect-and-earth-s-radiation-balance",
+   "the-spectrum-of-colours-produced-by-a-prism",
+   "mixing-colours-on-screen-and-on-paper",
+   "radiation-we-cannot-see",
+   "total-internal-reflection-in-an-optical-fibre",
+   "settling-a-question-and-informing-others",
+   "the-climate-impact-of-electricity-generation",
+   "planets-moons-and-comets-in-the-solar-system",
+   "switching-and-amplification-with-a-transistor",
+   "rotation-in-an-electric-motor",
+   "voltage-from-motion",
+   "identifying-types-of-radiation-using-shielding",
+   "random-decay-and-half-life",
+   "energy-from-nuclear-fission-and-fusion",
+   "radiation-protection-when-sterilising-dressings",
+   "from-atoms-to-quarks",
+   "reactor-control-and-safety-in-a-nuclear-power-station"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 257,
+  "conversations": 39,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-10/autopilot/walk-autopilot-transcript-257.json",
+   "finalSha256": "sha256:9005e79df60443276bfe71fe53e4685019b7256d7c8d62f3ae6a2aa65725c652",
+   "sha256": "sha256:1e6c622dc0e38a77b30d6d205258e4faa6ae6cefd576125f926baec2706d86a6",
+   "bytes": 861263,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 105,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 163,
+   "firstGoalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 168
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+     "completed": true,
+     "turn": 170,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+     "completed": true,
+     "turn": 173,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 171,
+   "conversation": 29,
+   "stoppedAtGoalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 172,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:89683773ba84f2a07ac84d98e88c016557f913689fc05cddb575e899cdf25a48",
+    "rubricRevision": "sha256:1825b22a0652f1562a7a7a6ea30157fe8eb342317bc1504b2d734398725c185c",
+    "fingerprint": "sha256:3809e6489976a13576333294c30439cbf660f173d90f4b5f29a9e8a6e3daf211",
+    "passedAt": "2026-12-28T00:12:44.786744Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 175,
+   "taskCoverage": 1,
+   "handedInTurn": 176,
+   "evaluatedInTurn": 176,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 176,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 176,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:89683773ba84f2a07ac84d98e88c016557f913689fc05cddb575e899cdf25a48",
+    "rubricRevision": "sha256:1825b22a0652f1562a7a7a6ea30157fe8eb342317bc1504b2d734398725c185c",
+    "fingerprint": "sha256:3809e6489976a13576333294c30439cbf660f173d90f4b5f29a9e8a6e3daf211",
+    "passedAt": "2026-12-28T00:12:44.786744Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+   "toTitle": "Transistorstromverstärkung selbst experimentell untersuchen",
+   "to": {
+    "block": "investigating-a-transistor-yourself",
+    "unitId": "6c89c751-da3a-5226-8162-7e2fe8584f1a"
+   },
+   "turn": 176,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 168,
+   "goalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 170,
+   "goalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 175,
+   "goalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 10
+  },
+  {
+   "turn": 176,
+   "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:10:08.449Z",
+   "endedAt": "2026-12-28T00:11:32.874Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:11:33.446Z",
+   "endedAt": "2026-12-28T00:12:50.950Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "16b94a12-ecc5-5b5c-85b6-87b4290bebf8": "Halbwertszeit radioaktiver Stoffe deuten",
+  "a12fddce-0215-58d9-bd91-21be8a960d25": "Zerfallsgesetze anwenden",
+  "3525517c-9f1d-5d03-9d1f-52a530be6dfa": "Wie alt ist die Holzkohle?",
+  "d8b2b349-b83a-5225-a180-1afe205750cd": "Transistorstromverstärkung selbst experimentell untersuchen",
+  "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61": "Elementare Bestandteile der Materie mit Strukturmodellen ordnen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5444,
+  "learnerUsd": 0.0532,
+  "totalUsd": 0.5976
+ },
+ "startedAt": "2026-12-28T00:10:08.449Z",
+ "finishedAt": "2026-12-28T00:12:50.950Z",
+ "transcript": [
+  {
+   "index": 163,
+   "conversation": 29,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bei dir ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j10",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 83,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Halbwertszeit radioaktiver Stoffe deuten\n\nEin radioaktiver Kern sendet irgendwann Strahlung aus und verändert sich dabei: Er **zerfällt**. Wann das passiert, sehen wir uns mit einem Spiel an.\n\nIn einer Schachtel liegen **400 Plättchen** mit einer roten und einer weißen Seite. Nach jedem Schütteln werden alle herausgenommen, die Rot zeigen. Sie gelten als „zerfallen“. Übrig bleiben nacheinander **207, 99 und 52** Plättchen.\n\n**Was fällt dir auf?** Und was meinst du: Könnte man bei einem bestimmten Plättchen vorher sagen, in welcher Runde es herausfliegt?\n\nEine erste Vermutung reicht. Wenn dir das Thema ganz neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+      "redirect": true,
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mir fällt auf, dass nach jeder Runde ungefähr die Hälfte übrig bleibt (400 → 207 → 99 → 52). Bei einem bestimmten Plättchen kann man aber nicht vorhersagen, wann es herausfliegt, weil das Zufall ist. Es zeigt in jeder Runde mit 50 % Wahrscheinlichkeit Rot, und nur bei sehr vielen Plättchen lässt sich der Anteil gut vorhersagen.",
+   "coach": [
+    "**Genau richtig.** Die Anzahl halbiert sich ungefähr, aber nicht exakt. Beim einzelnen Plättchen entscheidet der Zufall.\n\nJetzt übertragen wir das auf Kerne: Was im Spiel eine Runde ist, ist beim radioaktiven Stoff eine feste Zeitspanne, die **Halbwertszeit**.\n\n**Ist die Quelle nach zehn Jahren leer?**\n\nEine Anlage macht Verbandspäckchen mit der Strahlung von Kobalt-60 keimfrei. Die Halbwertszeit beträgt rund 5 Jahre. Nuri sagt: „Nach 10 Jahren ist die Quelle leer.“\n\n1. Erkläre in eigenen Worten, was die Halbwertszeit von 5 Jahren bei diesen Kernen bedeutet.\n2. Welcher Anteil der Kerne ist nach 10 Jahren ungefähr noch da? Wo liegt Nuris Denkfehler?\n3. Ein bestimmter Kern hat die 10 Jahre überstanden. Zerfällt er in den nächsten 5 Jahren eher als ein Kern in einer neuen Quelle?\n4. Kann man vorhersagen, wann er zerfällt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bedeutung der Halbwertszeit**\nNach 5 Jahren ist im Mittel die Hälfte der Kobalt-60-Kerne zerfallen und die andere Hälfte noch unverändert da. Für jeden einzelnen Kern heißt das: Er zerfällt in diesen 5 Jahren mit 50 % Wahrscheinlichkeit.\n\n**2. Anteil nach 10 Jahren**\n10 Jahre : 5 Jahre = 2 Halbwertszeiten\n1 → 1/2 → 1/4\n\nEs sind also noch ungefähr **1/4 (25 %)** der Kerne da, die Quelle ist nicht leer. Nuri denkt wahrscheinlich, dass alle 5 Jahre die Hälfte der *ursprünglichen* Menge zerfällt (1/2 + 1/2 = alles). Es zerfällt aber immer nur die Hälfte von dem, was *noch übrig* ist.\n\n**3. Der Kern, der 10 Jahre überstanden hat**\nNein, er zerfällt nicht eher. Er \"altert\" nicht und merkt sich nicht, wie lange er schon da ist. Für die nächsten 5 Jahre ist seine Wahrscheinlichkeit wieder 50 %, genau wie bei einem Kern in einer neuen Quelle. Das ist wie beim Plättchen, das auch nach mehreren Runden Weiß wieder mit 50 % Rot zeigt.\n\n**4. Vorhersage**\nNein. Der Zerfall ist zufällig, man kann nur eine Wahrscheinlichkeit angeben. Erst bei sehr vielen Kernen lässt sich gut vorhersagen, welcher *Anteil* nach einer bestimmten Zeit noch da ist, aber nicht, *welche* Kerne das sind.",
+   "coach": [
+    "**Stark, das Lernziel „Halbwertszeit radioaktiver Stoffe deuten“ hast du gemeistert, und es ist gespeichert.**\n\n- **Bedeutung:** Du hast die Halbwertszeit für viele Kerne („im Mittel die Hälfte“) und für den einzelnen Kern (50 %) richtig gedeutet.\n- **Zwei Halbwertszeiten:** 25 % stimmt, und du hast Nuris Denkfehler genau benannt: Halbiert wird immer nur der Rest.\n- **Einzelner Kern:** Er altert nicht, und sein Zerfallszeitpunkt ist nicht vorhersagbar. Vorhersagen lässt sich nur der Anteil bei sehr vielen Kernen.\n\nAls Nächstes kommt **„Zerfallsgesetze anwenden“**. Dort rechnest du mit dem Zerfallsgesetz, wie stark ein radioaktiver Stoff nach einer bestimmten Zeit abgenommen hat.\n\n**Sollen wir damit weitermachen, oder hast du noch eine Frage zur Halbwertszeit?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16b94a12-ecc5-5b5c-85b6-87b4290bebf8",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel zur Halbwertszeit ist gespeichert.\n\nWenn du weiterlernen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zerfallsgesetze anwenden\n\nIn der letzten Zeit hast du dich schon mit der Halbwertszeit beschäftigt. Jetzt rechnest du damit: Wie viel Aktivität ist nach einer bestimmten Zeit noch da, und wie lange dauert es, bis ein Wert erreicht ist?\n\n**Wie lange muss das Jod lagern?**\n\nEine Klinik untersucht Schilddrüsen mit Jod-131. Seine Halbwertszeit beträgt $8$ Tage. Heute bleibt ein Rest mit der Aktivität $80\\,\\mathrm{MBq}$ übrig.\n\n1. Berechne mit dem Zerfallsgesetz seine Aktivität nach $16$ Tagen.\n2. Der Rest soll lagern, bis seine Aktivität auf $5\\,\\mathrm{MBq}$ gesunken ist. Wie viele Tage dauert das?\n3. Erkläre auch, was die $8$ Tage hier bedeuten.\n\nSchreib deinen Rechenweg mit auf, auch wenn du noch unsicher bist. Wenn dir das Zerfallsgesetz noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nach 16 Tagen sind 16 : 8 = 2 Halbwertszeiten vergangen.\nN(t) = N₀ · (1/2)^(t/T), also A(16) = 80 MBq · (1/2)² = 80 MBq · 1/4 = **20 MBq**.\n\n2. 5 = 80 · (1/2)^(t/8)\n(1/2)^(t/8) = 5/80 = 1/16 = (1/2)⁴\nAlso ist t/8 = 4 und damit **t = 32 Tage**.\nProbe durch Halbieren: 80 → 40 → 20 → 10 → 5, das sind 4 Schritte zu je 8 Tagen.\n\n3. Die 8 Tage sind die Halbwertszeit. Nach jeweils 8 Tagen ist die Aktivität nur noch halb so groß wie vorher, egal mit welchem Wert man anfängt. Es ist also nicht nach 16 Tagen alles weg, sondern noch ein Viertel da. Auch die Zahl der noch nicht zerfallenen Jod-131-Kerne halbiert sich in dieser Zeit.",
+   "coach": [
+    "**Alle drei Teile sind richtig.**\n\n- **Aktivität nach 16 Tagen:** Du hast aus Zeit und Halbwertszeit den Exponenten 2 gebildet und richtig 20 MBq berechnet.\n- **Lagerdauer:** Du hast die Gleichung über $\\frac{1}{16} = \\left(\\frac12\\right)^4$ gelöst und kommst auf 32 Tage. Deine Probe durch Halbieren bestätigt das.\n- **Bedeutung der 8 Tage:** Du hast klar erklärt, dass in gleichen Zeiten der Faktor gleich bleibt, nicht die Abnahme.\n\nDamit ist das Lernziel „Zerfallsgesetze anwenden“ nach meiner Einschätzung erreicht und gespeichert.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach suchen wir dein nächstes Thema aus. Wollen wir mit der Karte weitermachen, oder hast du vorher noch Fragen zum Zerfallsgesetz?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a12fddce-0215-58d9-bd91-21be8a960d25",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „fertig“, dann suchen wir dein nächstes Thema aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j10",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 87,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Deine Karten sind erledigt, als Nächstes kommt eine Prüfungsaufgabe, die ich dir jetzt vollständig stelle.\n\nDein aktives Lernziel: Wie alt ist die Holzkohle?\n\nDas läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile selbst und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Maximal sind **12 Punkte** möglich. Stichworte genügen.\n\n---\n\n**A.** In einer Höhle liegt Holzkohle von einem alten Feuer. Lebende Bäume nehmen ständig Kohlenstoff-14 auf, in totes Holz kommt keiner mehr hinein. Kohlenstoff-14 hat eine Halbwertszeit von $5730$ Jahren.\n\n| Probe | Masse | Zerfälle von Kohlenstoff-14 pro Minute |\n|---|---|---|\n| frische Holzkohle | $1\\,\\mathrm g$ | $13{,}6$ |\n| Kohle aus der Höhle | $5\\,\\mathrm g$ | $8{,}5$ |\n\nWie alt ist die Kohle aus der Höhle? Erkläre deinen Weg. Nimm an, dass frische Holzkohle damals genauso viel Kohlenstoff-14 enthielt wie heute.\n\n**B.** Weiter oben liegt andere Kohle. Von ihren Kohlenstoff-14-Kernen sind noch drei Viertel da. Mika rechnet: „In $5730$ Jahren zerfällt die Hälfte. Ein Viertel ist halb so viel, also ist die Kohle $2865$ Jahre alt.“ Ist sie in Wirklichkeit jünger, älter oder genauso alt? Begründe, ohne das Alter auszurechnen.\n\n**C.** Stell dir vor, man könnte vier einzelne Kohlenstoff-14-Kerne beobachten. Nach $5730$ Jahren sind noch drei davon da. Sanne sagt: „Dann stimmt die Halbwertszeit nicht. Und die drei müssen jetzt bald zerfallen.“ Beurteile beide Sätze und begründe.\n\n**D.** Für die Kohle aus Teil A schlägt jemand zwei andere radioaktive Stoffe vor. Stoff P hat eine Halbwertszeit von $270$ Jahren, Stoff Q von $1{,}25$ Milliarden Jahren. Nimm an, dass beide in frischem Holz vorkommen und man weiß, wie viel davon am Anfang im Holz war. Kann man mit P oder mit Q das Alter dieser Kohle bestimmen? Begründe für jeden Stoff. Welches Alter könnte man mit P gut bestimmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nIch muss beide Proben auf die gleiche Masse beziehen:\n- frisch: 13,6 Zerfälle pro Minute und Gramm\n- Höhle: 8,5 : 5 = 1,7 Zerfälle pro Minute und Gramm\n\nVerhältnis: 1,7 / 13,6 = 1/8 = (1/2)³. Es sind also 3 Halbwertszeiten vergangen: 3 · 5730 = **17 190 Jahre**.\n\nProbe: 13,6 → 6,8 → 3,4 → 1,7 ✓\n\nDas geht, weil nach dem Tod des Baums kein neues C-14 mehr dazukommt und die Aktivität pro Gramm sich alle 5730 Jahre halbiert. Vorausgesetzt ist, dass frisches Holz damals gleich viel C-14 enthielt wie heute.\n\n**B.**\nDie Kohle ist **jünger** als 2865 Jahre.\n\nDer Zerfall läuft nicht gleichmäßig. Am Anfang sind mehr Kerne da, deshalb zerfallen dann in gleicher Zeit auch mehr. In 5730 Jahren zerfällt die Hälfte aller Kerne, davon in den ersten 2865 Jahren mehr als in den zweiten 2865 Jahren. In den ersten 2865 Jahren zerfällt also schon mehr als ein Viertel. Der Stand „drei Viertel sind noch da“ ist deshalb schon früher erreicht.\n\n**C.**\n- „Dann stimmt die Halbwertszeit nicht“: **Falsch.** Die Halbwertszeit ist eine statistische Aussage für sehr viele Kerne. Jeder einzelne Kern zerfällt in 5730 Jahren mit der Wahrscheinlichkeit 1/2, aber der Zufall entscheidet. Bei nur 4 Kernen kann gut auch 3 übrig bleiben (oder 1, 0 oder 4).\n- „Die drei müssen jetzt bald zerfallen“: **Falsch.** Ein Kern altert nicht und „merkt“ sich nicht, wie lange er schon da ist. Jeder der drei hat für die nächsten 5730 Jahre wieder die Wahrscheinlichkeit 1/2. Er kann sofort zerfallen oder erst viel später.\n\n**D.**\n- **Stoff P (270 Jahre): nicht geeignet.** 17 190 : 270 ≈ 64 Halbwertszeiten. Übrig wäre nur noch etwa (1/2)⁶⁴, also praktisch nichts. Das kann man nicht mehr messen.\n- **Stoff Q (1,25 Milliarden Jahre): nicht geeignet.** 17 190 Jahre sind nur etwa 0,000014 Halbwertszeiten. Es ist fast noch alles da (nur ungefähr 0,001 % zerfallen). Den Unterschied zum Anfangswert kann man beim Messen nicht erkennen.\n- **Gut bestimmbar mit P:** Alter in der Größenordnung der Halbwertszeit, also ungefähr ein paar Jahrzehnte bis etwa 2000 Jahre, zum Beispiel Holz, das einige hundert Jahre alt ist. Dann ist schon deutlich etwas zerfallen, aber noch genug zum Messen da.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung „Wie alt ist die Holzkohle?“ ist damit nach meiner Einschätzung erreicht und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Alter der Kohle | 3 / 3 | Du hast zuerst auf 1 g umgerechnet, das Achtel als drei Halbwertszeiten erkannt und kommst auf 17 190 Jahre. |\n| **B** Mikas Rechnung | 3 / 3 | „Jünger“ ist richtig begründet: Am Anfang sind mehr Kerne da, also ist das erste Viertel schon vor 2865 Jahren zerfallen. |\n| **C** Sannes Sätze | 3 / 3 | Du hast beide Sätze widerlegt: Die Halbwertszeit gilt statistisch für viele Kerne, und Kerne altern nicht. |\n| **D** Stoffe P und Q | 3 / 3 | Bei P ist praktisch nichts mehr übrig, bei Q fast nichts zerfallen. Auch dein Altersbereich für P passt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Sie rechnet andersherum und bezieht die frische Kohle auf 5 g: 68 → 34 → 17 → 8,5 Zerfälle pro Minute. Dein Weg über 1 g ist genauso gut.\n- **D:** Für P nennt sie etwa hundert bis rund zweitausend Jahre. Deine Untergrenze von einigen Jahrzehnten liegt etwas tiefer. Dort ist erst wenig zerfallen, man müsste also genauer messen.\n\nAls Nächstes steht **„Transistorstromverstärkung selbst experimentell untersuchen“** an. Dafür baust du unter Aufsicht selbst eine Schaltung auf und misst, du brauchst also die Bauteile und Messgeräte. Wollen wir damit weitermachen, oder möchtest du noch bei der Holzkohle bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+      "expectedStateVersion": 89,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3525517c-9f1d-5d03-9d1f-52a530be6dfa",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 10.8
+   }
+  }
+ ]
+}

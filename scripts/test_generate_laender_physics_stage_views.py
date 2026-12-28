@@ -3260,10 +3260,11 @@ class PhysicsStageAuthoring(unittest.TestCase):
 
     def test_canonical_examination_uses_the_same_flat_atomic_collection_in_both_profiles(self):
         course = json.loads((authoring.ROOT / "scripts/config/canonical-course-physik.json").read_text())
-        # The tasks of a complete paper stand here too, though the catalog keeps them with the other tasks written for the course.
+        # The tasks of a complete Abitur paper stand here too, though the catalog keeps them with the other tasks written for
+        # the course. The final paper after grade 10 stands at the end of that grade instead.
         all_exams = (authoring.canonical_atoms("61684ca7-b725-534f-944b-c7645cea1792")
                      | authoring.canonical_atoms("79028c45-90ae-57eb-8016-f5a96af18fa2")
-                     | {task for paper in course.get("papers", []) for part in paper["parts"] for task in part["taskIds"]})
+                     | {task for paper in course.get("papers", []) if paper["course"] != "seki" for part in paper["parts"] for task in part["taskIds"]})
         for view in self.views.values():
             if view["scope"].get("jurisdiction", "DE") != "DE" or view["scope"]["stage"] == "SekI":
                 continue

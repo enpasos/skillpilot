@@ -19,8 +19,9 @@ Abituraufgabenpools der Länder.
 | KMK · [Eckpunkte für die curricularen Vorgaben der gymnasialen Oberstufe in den Fächern Biologie, Chemie, Physik](curriculare_vorgaben_2020.pdf) | 18.06.2020 | 16 | [Physik, Seiten 12–16](curriculare_vorgaben_2020.pdf#page=12) |
 | IQB · [Mathematik, Beschreibung der Struktur](iqb_M_struktur.pdf) | 19.06.2024 | 3 | Prüfungsteile, Arbeitszeit und Bewertung |
 | KMK · [Bildungsstandards für das Fach Mathematik für den Ersten und Mittleren Schulabschluss](msa_mathe_2022.pdf) | Fassung vom 23.06.2022 | 22 | Sekundarstufe I, mit [Korrektur vom 18.06.2026](msa_mathe_2022.pdf#page=16) |
+| KMK · [Weiterentwickelte Bildungsstandards im Fach Physik für den Mittleren Schulabschluss](physik_msa_2024.pdf) | 13.06.2024 | 17 | Sekundarstufe I: [Kompetenzbereiche](physik_msa_2024.pdf#page=8), [Inhalte](physik_msa_2024.pdf#page=15) |
 | KMK · [Politische Vorhaben zur Ländervereinbarung vom 15.10.2020, Bericht über die Umsetzung der Vorhaben](kmk_bericht_politische_vorhaben_2024.pdf) | 13.12.2024 | 44 | [Verzeichnis der Bildungsstandards, Seiten 41–42](kmk_bericht_politische_vorhaben_2024.pdf#page=41) |
 
 Die Links verwenden die Seitenzählung der PDF-Dateien. Die gedruckte Seitenzahl
-kann abweichen. Die acht archivierten Fassungen lassen sich in diesem Verzeichnis
+kann abweichen. Die neun archivierten Fassungen lassen sich in diesem Verzeichnis
 mit `sha256sum --check mathematik-physik.sha256` prüfen.

@@ -1,0 +1,895 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "4ce3cbf8-0a08-5c89-8b39-ae4e5d38cce0",
+ "label": "resolving-weight-into-components-on-a-slope",
+ "title": "Die Gewichtskraft am Hang zerlegen",
+ "taskId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+ "contentSha256": "sha256:41825621bd20312dd7c71f79832c6ab898f183b50005e4e840f80eada28fc548",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:829e9859f1089ee41851ed0e6497738947e0171fbb707f9e31c647f204a78e04"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 18,
+  "sequence": [
+   "energy-transfer-chains-and-efficiency",
+   "moving-charges-without-contact",
+   "how-a-metal-enclosure-protects-against-lightning",
+   "the-electrical-resistance-of-a-wire",
+   "electrical-power-and-saving-energy",
+   "current-as-charge-flowing-per-unit-time",
+   "charge-and-energy-in-a-rechargeable-battery",
+   "charge-separation-in-a-capacitor",
+   "measuring-image-distance-in-a-model-eye",
+   "conductors-insulators-and-semiconductors",
+   "resolving-weight-into-components-on-a-slope",
+   "current-and-voltage-in-series-and-parallel-circuits",
+   "solar-panels-in-partial-shade",
+   "telling-direct-and-alternating-voltage-apart",
+   "leakage-currents-and-residual-current-devices",
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes",
+   "doping-and-the-depletion-layer-in-a-diode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-9/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:04207ce02701d4c7a57e8590a4bfaf6ed954f4a1f49a91f858da90580b05bd03",
+   "sha256": "sha256:dfdc4aea511763a71c037ff50be908e95dddee9b13b2cda755d38e4186f1ca83",
+   "bytes": 693673,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 87,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 110,
+   "firstGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 109
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "77b44d13-4368-5950-a943-decb377c7302",
+     "completed": true,
+     "turn": 116,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 112,
+   "conversation": 21,
+   "stoppedAtGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 113,
+   "newLearningSession": true,
+   "resumedAtGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d02e5a2c3369caf8d9dd51ca13a6505c0295c2a84280a68cc44d3d011f5b07c3",
+    "rubricRevision": "sha256:7a340ed02105984ad8a942e3f8827d057b7c03205e95518fde38e3ae0f547851",
+    "fingerprint": "sha256:f75915bb8717ed7f5fb0e08255accbe0e5fce2fc69a51ab3c18b3a6456e39de1",
+    "passedAt": "2026-12-27T17:28:26.978690Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 117,
+   "taskCoverage": 0.985,
+   "handedInTurn": 118,
+   "evaluatedInTurn": 118,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 118,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 118,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d02e5a2c3369caf8d9dd51ca13a6505c0295c2a84280a68cc44d3d011f5b07c3",
+    "rubricRevision": "sha256:7a340ed02105984ad8a942e3f8827d057b7c03205e95518fde38e3ae0f547851",
+    "fingerprint": "sha256:f75915bb8717ed7f5fb0e08255accbe0e5fce2fc69a51ab3c18b3a6456e39de1",
+    "passedAt": "2026-12-27T17:28:26.978690Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+   "toTitle": "Reihen- und Parallelschaltungen für eine Funktion planen",
+   "to": {
+    "block": "current-and-voltage-in-series-and-parallel-circuits",
+    "unitId": "e6f9256b-ae35-5e08-8979-9d448fab6cf6"
+   },
+   "turn": 119,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 109,
+   "goalId": "77b44d13-4368-5950-a943-decb377c7302",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 119,
+   "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:26:37.717Z",
+   "endedAt": "2026-12-27T17:26:59.409Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:26:59.915Z",
+   "endedAt": "2026-12-27T17:28:41.949Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "77b44d13-4368-5950-a943-decb377c7302": "Die Gewichtskraft am Hang zeichnerisch zerlegen",
+  "aeb102fc-16a7-5dee-891f-47f71f18b570": "Der Projektor auf dem schrägen Dach",
+  "01bebdfc-5819-4610-a03e-ea5e794fc954": "Reihen- und Parallelschaltungen für eine Funktion planen",
+  "4a42cddd-7827-5204-87e5-8d9eac7792f1": "Gleich- und Wechselspannungsversorgungen einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.5115,
+  "learnerUsd": 0.0851,
+  "totalUsd": 0.5966
+ },
+ "startedAt": "2026-12-27T17:26:37.717Z",
+ "finishedAt": "2026-12-27T17:28:41.949Z",
+ "transcript": [
+  {
+   "index": 109,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Gewichtskraft am Hang zeichnerisch zerlegen\n\nEin Schlitten steht am Hang. Seine Gewichtskraft zeigt **gerade nach unten**, und trotzdem rutscht er **schräg** den Hang hinab. Warum?\n\n**Die Idee:** Man ersetzt die Gewichtskraft durch zwei **Komponenten**, die zusammen dasselbe bewirken:\n- **parallel zur Bahn** (sie zieht hangabwärts),\n- **senkrecht zur Bahn** (sie drückt den Körper auf die Unterlage).\n\n**So konstruierst du:**\n1. Zeichne am Körper den Gewichtskraftpfeil maßstäblich senkrecht nach unten.\n2. Zeichne durch den Körper eine Linie parallel zur Bahn und eine im rechten Winkel dazu.\n3. Zeichne durch die Pfeilspitze die Parallelen zu diesen beiden Linien. Wo sie die Linien treffen, enden die Komponenten.\n4. Miss die Pfeile und rechne die Längen mit dem Maßstab in Newton um.\n\n**Jetzt du: Still auf der Schräge** ✏️\n\nEine Skaterin steht mit ihrem Board auf einer schrägen Bahn und hält sich am Geländer fest. Die Gewichtskraft auf sie und das Board beträgt zusammen **650 N**. Die Bahn steigt nach rechts, **auf drei Kästchen um zwei**. Maßstab: **1 cm (zwei Kästchen) steht für 100 N**. Die Reibung kannst du weglassen.\n\n**a)** Zeichne die Gewichtskraft und ihre beiden Komponenten am Board. Gib die gemessenen Längen und die Beträge an.\n\n**b)** Beschreibe beide Komponenten mit Kästchen (wie viele nach links oder rechts, wie viele nach oben oder unten) und prüfe damit deine Zerlegung.\n\n**c)** Wie groß muss die Haltekraft parallel zur Bahn sein, damit die Skaterin stehen bleibt, und in welche Richtung muss sie wirken? Nun lässt sie das Geländer los. Welche Komponente setzt sie in Bewegung, und wohin?\n\nZeichne auf kariertes Papier und schick mir ein **Foto der Zeichnung**, dazu deine Antworten. Wenn beim Konstruieren etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "77b44d13-4368-5950-a943-decb377c7302",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "01bebdfc-5819-4610-a03e-ea5e794fc954"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77b44d13-4368-5950-a943-decb377c7302",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Gewichtskraft am Hang zeichnerisch zerlegen\n\nEin Kind sitzt auf seinem Schlitten am Hang. Die Gewichtskraft auf beide beträgt 500 N und zeigt **senkrecht nach unten**, also zum Erdmittelpunkt. Trotzdem gleitet der Schlitten **schräg den Hang entlang**. Wie viel von den 500 N zieht ihn dabei hangabwärts, wenn wir die Reibung weglassen? Das kannst du mit einer Zeichnung herausfinden.\n\n**Deine erste Idee:** In welche zwei Richtungen würdest du die Gewichtskraft zerlegen, und wie würdest du die beiden Teilpfeile zeichnen?\n\nEine grobe Vermutung reicht. Wenn dir das Zerlegen neu ist, sag einfach „Erklär es mir“, dann gehen wir es Schritt für Schritt an einem Beispiel durch. Wenn du es schon kannst, bekommst du direkt eine Zeichenaufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "01bebdfc-5819-4610-a03e-ea5e794fc954"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77b44d13-4368-5950-a943-decb377c7302",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Gewichtskraft in eine Richtung parallel zum Hang und eine senkrecht zum Hang zerlegen und daraus ein Rechteck zeichnen, bei dem die 500 N die Diagonale sind. Der Pfeil hangabwärts ist dann vermutlich kürzer als 500 N.",
+   "coach": [
+    "Das passt genau: Die 500 N sind die **Diagonale** des Rechtecks, die beiden Komponenten sind seine Seiten. Deine Vermutung stimmt auch, denn in einem Rechteck ist jede Seite kürzer als die Diagonale. Wie lang der Pfeil hangabwärts wird, hängt davon ab, wie steil der Hang ist.\n\nJetzt konstruierst du das selbst, am besten auf Kästchenpapier:\n\n**Still auf der Schräge**\n\nEine Skaterin steht mit ihrem Board auf einer schrägen Bahn und hält sich am Geländer fest. Die Gewichtskraft auf sie und das Board beträgt zusammen **650 N**. Die Bahn steigt nach rechts, auf drei Kästchen um zwei. In deiner Zeichnung steht 1 cm, also zwei Kästchen, für 100 N. Die Reibung kannst du weglassen.\n\n**a)** Zeichne die Gewichtskraft und ihre beiden Komponenten am Board. Gib die gemessenen Längen und die Beträge an.\n\n**b)** Beschreibe beide Komponenten mit Kästchen und prüfe so deine Zerlegung.\n\n**c)** Wie groß muss die Haltekraft parallel zur Bahn sein, damit die Skaterin stehen bleibt? In welche Richtung muss sie wirken? Die Skaterin lässt nun das Geländer los. Welche Komponente setzt sie in Bewegung, und wohin?\n\nSchick mir ein Foto deiner Zeichnung und dazu deine Antworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine Idee zum Zerlegen war richtig. Das Lernziel ist noch offen, weil die maßstäbliche Zeichnung noch fehlt.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Gewichtskraft am Hang zeichnerisch zerlegen\n\nEin Kind sitzt auf seinem Schlitten am Hang. Die Gewichtskraft auf beide beträgt 500 N und zeigt **gerade nach unten**. Trotzdem rutscht der Schlitten **schräg** den Hang hinunter.\n\n**Wie kann eine Kraft nach unten den Schlitten entlang des Hangs ziehen, und zieht sie dabei mit den ganzen 500 N?**\n\nSag einfach, was du vermutest. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "01bebdfc-5819-4610-a03e-ea5e794fc954"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77b44d13-4368-5950-a943-decb377c7302",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass nur ein Teil der 500 N den Schlitten den Hang entlang zieht, weil der andere Teil ihn gegen den Hang drückt. Man müsste die Kraft also in zwei Richtungen aufteilen, aber wie groß die Teile sind, weiß ich noch nicht. Erklärst du es mir an dem Beispiel?",
+   "coach": [
+    "Deine Vermutung stimmt: Nur ein Teil der 500 N zieht den Schlitten den Hang entlang, der andere drückt ihn auf die Bahn.\n\n**Die Idee**\n\nDer Schlitten kann sich nur entlang des Hangs bewegen, nicht in ihn hinein. Deshalb ersetzen wir die Gewichtskraft durch zwei Pfeile, die zusammen dasselbe bewirken. Sie heißen **Komponenten**:\n\n- F∥ zeigt parallel zum Hang nach unten.\n- F⊥ steht senkrecht zum Hang und zeigt in ihn hinein.\n\n**Die Zeichnung**\n\nDer Hang steigt nach rechts, auf 2 Kästchen um 1. Der Maßstab ist 1 cm (2 Kästchen) für 100 N.\n\n1. Zeichne vom Schlitten aus die Gewichtskraft 5 cm gerade nach unten.\n2. Zeichne durch den Schlitten eine Linie parallel zum Hang und eine senkrecht dazu.\n3. Zeichne durch die Spitze der Gewichtskraft die Parallelen zu diesen beiden Linien. So entsteht ein Rechteck.\n4. Wo die Parallelen die ersten Linien treffen, enden die Komponenten. Beide beginnen am Schlitten.\n\n**Ablesen**\n\n- F∥ ist etwa 2,2 cm lang, also rund **220 N**.\n- F⊥ ist etwa 4,5 cm lang, also rund **450 N**.\n\n**Prüfen**\n\nHänge die Pfeile aneinander: F∥ geht 4 Kästchen nach links und 2 nach unten, F⊥ danach 4 nach rechts und 8 nach unten. Zusammen sind das genau 10 Kästchen gerade nach unten, also die Gewichtskraft.\n\n220 N + 450 N ergibt zwar mehr als 500 N, es kommt aber keine Kraft dazu. Bei verschiedenen Richtungen darf man die Beträge nicht einfach addieren.\n\n**Jetzt du: Still auf der Schräge**\n\nEine Skaterin steht mit ihrem Board auf einer schrägen Bahn und hält sich am Geländer fest. Die Gewichtskraft auf sie und das Board beträgt zusammen 650 N. Die Bahn steigt nach rechts, auf 3 Kästchen um 2. In deiner Zeichnung steht 1 cm, also 2 Kästchen, für 100 N. Die Reibung kannst du weglassen.\n\n**a)** Zeichne die Gewichtskraft und ihre beiden Komponenten am Board. Gib die gemessenen Längen und die Beträge an.\n\n**b)** Beschreibe beide Komponenten mit Kästchen und prüfe so deine Zerlegung.\n\n**c)** Wie groß muss die Haltekraft parallel zur Bahn sein, damit die Skaterin stehen bleibt? In welche Richtung muss sie wirken? Die Skaterin lässt nun das Geländer los. Welche Komponente setzt sie in Bewegung, und wohin?\n\nZeichne auf Karopapier und schick mir ein Foto davon. Wenn beim Zeichnen etwas hakt, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich kann gerade kein Foto schicken, deshalb beschreibe ich meine Zeichnung.\n\n**a) Zeichnung**\n- Das Board ist der Punkt B. Die Bahn geht durch B, von dort 3 Kästchen nach rechts und 2 nach oben.\n- Gewichtskraft: 650 N sind 6,5 cm, also von B 13 Kästchen senkrecht nach unten bis zum Punkt G.\n- Durch B habe ich die Parallele zur Bahn und die Senkrechte dazu gezeichnet (2 nach rechts, 3 nach unten).\n- Durch G habe ich die Parallelen zu beiden Linien gezogen. So entsteht ein Rechteck.\n- F∥ geht von B bis zum Punkt 6 Kästchen links und 4 unten. Gemessen sind das etwa 3,6 cm, also **F∥ ≈ 360 N**.\n- F⊥ geht von B bis zum Punkt 6 Kästchen rechts und 9 unten. Gemessen sind das etwa 5,4 cm, also **F⊥ ≈ 540 N**.\n\n**b) Prüfen mit Kästchen**\n- F∥: 6 nach links, 4 nach unten\n- F⊥: 6 nach rechts, 9 nach unten\n- Zusammen: 6 links und 6 rechts heben sich auf, 4 + 9 = 13 nach unten.\n\nDas sind 13 Kästchen = 6,5 cm = 650 N gerade nach unten, also genau die Gewichtskraft.\n\n**c) Haltekraft**\nDie Haltekraft muss etwa **360 N** groß sein und parallel zur Bahn **nach oben** zeigen (nach rechts oben). Dann gleicht sie F∥ aus. F⊥ wird von der Bahn ausgeglichen, die von unten gegen das Board drückt.\n\nWenn die Skaterin loslässt, setzt **F∥** sie in Bewegung, und sie rollt die Bahn **hinunter** (nach links unten). F⊥ bewirkt keine Bewegung, weil es senkrecht zur Bahn steht und die Bahn dagegenhält.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Lösung ist vollständig richtig. Die Längen und Beträge passen, die Kästchenprobe ergibt genau die Gewichtskraft, und auch Haltekraft und Bewegungsrichtung stimmen. Diese Aufgabe ist damit erledigt.\n\nFür das Lernziel fehlt noch der umgekehrte Weg: von einer Komponente zurück zur Gewichtskraft.\n\n**Neue Aufgabe: Rückwärts**\n\nEin Junge steht mit seinem Roller auf einer Rampe. Die Rampe steigt nach rechts, auf 4 Kästchen um 3. Die Komponente der Gewichtskraft parallel zur Rampe beträgt **300 N** und zeigt die Rampe hinunter. Der Maßstab ist wieder 1 cm (2 Kästchen) für 100 N, die Reibung lässt du weg.\n\n**Bestimme zeichnerisch die Gewichtskraft auf den Jungen mit Roller und die Komponente senkrecht zur Rampe.**\n\nBeschreibe wieder, welche Linien du zeichnest, wo sie sich treffen und was du misst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 8
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Zeichnung**\n- B ist der Roller. Durch B zeichne ich die Parallele zur Rampe (4 Kästchen nach rechts, 3 nach oben) und die Senkrechte dazu (3 nach rechts, 4 nach unten).\n- Auf der Parallelen messe ich von B nach links unten 3 cm (300 N) ab. Das ist der Punkt P. Er liegt etwa 4,8 Kästchen links und 3,6 Kästchen unter B.\n- Außerdem zeichne ich durch B eine Linie senkrecht nach unten, denn dort muss die Gewichtskraft liegen.\n- Durch P zeichne ich eine Parallele zur Senkrechten der Rampe. Wo sie die Linie nach unten schneidet, liegt die Spitze G der Gewichtskraft.\n- Durch G zeichne ich eine Parallele zur Rampe. Wo sie die Senkrechte durch B schneidet, liegt Q, die Spitze von F⊥.\n\n**Messen**\n- BG ist 5 cm (10 Kästchen) lang, also ist die **Gewichtskraft ≈ 500 N**.\n- BQ ist 4 cm lang, also ist **F⊥ ≈ 400 N** (senkrecht in die Rampe hinein, nach rechts unten).\n\n**Prüfen mit Kästchen**\n- F∥: 4,8 nach links, 3,6 nach unten\n- F⊥: 4,8 nach rechts, 6,4 nach unten\n- Zusammen: 0 zur Seite und 10 nach unten. Das passt zur Gewichtskraft.",
+   "coach": [
+    "Auch die Rückwärtsaufgabe ist richtig: Die Gewichtskraft beträgt 500 N und F⊥ 400 N, und deine Kästchenprobe bestätigt das.\n\n**Nach meiner Einschätzung beherrschst du dieses Lernziel, und das ist gespeichert.** Du hast die Kraft bei neuen Neigungen und Zahlen zerlegt, die Beträge mit dem Maßstab bestimmt, die Vektorsumme geprüft und auch aus einer Komponente auf die Gewichtskraft zurückgeschlossen.\n\nAls Nächstes ist die Prüfungsaufgabe **„Der Projektor auf dem schrägen Dach“** vorgeschlagen, die diese Einheit abschließt. Dabei arbeitest du ohne Hilfen und gibst alles auf einmal ab. Für Zeichnungen brauchst du dort eine echte Zeichnung, etwa als Foto, eine Beschreibung reicht nicht. Starte sie also am besten erst, wenn du eines schicken kannst.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Kräftezerlegung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77b44d13-4368-5950-a943-decb377c7302",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77b44d13-4368-5950-a943-decb377c7302",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "aeb102fc-16a7-5dee-891f-47f71f18b570"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Projektor auf dem schrägen Dach\n\nIch muss mich korrigieren: Anders als vorhin gesagt, brauchst du hier **kein Foto**. Du kannst alles als Text abgeben.\n\nDas ist eine Prüfungsaufgabe mit **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nIn einem Bühnenbild hält ein Seil einen Wagen mit einem Projektor auf einem schrägen Dach. Das Seil verläuft parallel zum Dach, und die Reibung kannst du weglassen. Jedes Dach steigt nach rechts, und in deinen Zeichnungen steht 1 cm, also zwei Kästchen, für 50 N.\n\n**A.** Die Gewichtskraft auf Wagen und Projektor beträgt 300 N. Das Dach steigt auf fünf Kästchen um zwei. Wie stark muss das Seil ziehen, damit der Wagen stehen bleibt? Wie stark drückt der Wagen auf das Dach? Löse mit einer Zeichnung und gib die gemessenen Längen an.\n\n**B.** Ein anderes Dach ist steiler, es steigt auf fünf Kästchen um drei. Dort steht ein anderer Wagen am Seil still. Messgeräte in den Rädern zeigen, dass er mit 200 N auf das Dach drückt. Wie groß ist die Gewichtskraft auf diesen Wagen? Beschreibe kurz deine Zeichnung und gib die gemessene Länge an.\n\n**C.** Ein drittes Dach steigt auf drei Kästchen um eins. Kaan zeichnet den Gewichtskraftpfeil richtig, zehn Kästchen gerade nach unten. Seine erste Komponente führt drei Kästchen nach links und eins nach unten. Seine zweite führt zwei nach rechts und sechs nach unten. Er sagt: „Die erste zeigt am Dach entlang, die zweite im rechten Winkel dazu. Also ist alles richtig.“ Prüfe das. Verbessere seine Zeichnung, wenn es nötig ist.\n\n**D.** Lotte sucht ein Seil für das Dach aus Teil A: „Den Wagen zieht seine Gewichtskraft von 300 N. Dazu kommt noch die Komponente am Dach entlang. Das Seil muss beides zusammen halten.“ Was ist daran falsch? Und darf Lotte die Kraft auf das Dach finden, indem sie von 300 N die Kraft im Seil abzieht? Begründe.\n\n---\n\nStichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "01bebdfc-5819-4610-a03e-ea5e794fc954"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe zum Projektor auf dem schrägen Dach**\n\n**A. Zeichnung** (50 N = 1 cm)\n- Wagen = Punkt B. Dachparallele durch B (5 rechts, 2 hoch), Senkrechte dazu (2 rechts, 5 runter).\n- Gewichtskraft: 300 N = 6 cm, also 12 Kästchen senkrecht nach unten bis G.\n- Durch G die Parallelen zu beiden Linien, so entsteht ein Rechteck.\n- F∥: ca. 4,1 links und 1,7 runter, gemessen **2,2 cm ≈ 110 N**.\n- F⊥: ca. 4,1 rechts und 10,3 runter, gemessen **5,6 cm ≈ 280 N**.\n- Probe: links und rechts heben sich auf, 1,7 + 10,3 = 12 runter. Passt.\n- **Seilkraft ≈ 110 N**, parallel zum Dach nach oben (rechts oben). **Der Wagen drückt mit ≈ 280 N auf das Dach**, senkrecht ins Dach hinein.\n\n**B. Zeichnung**\n- Durch B die Dachparallele (5 rechts, 3 hoch), die Senkrechte dazu (3 rechts, 5 runter) und eine Linie senkrecht nach unten.\n- Auf der Senkrechten zum Dach 200 N = 4 cm abtragen, Endpunkt Q.\n- Durch Q eine Parallele zum Dach. Sie schneidet die Linie nach unten in G.\n- BG gemessen **4,7 cm (gut 9 Kästchen)**, also **Gewichtskraft ≈ 235 N**.\n\n**C.**\n- Die Richtungen stimmen: (3 links, 1 runter) liegt am Dach, (2 rechts, 6 runter) steht senkrecht dazu.\n- Trotzdem falsch: Zusammen ergeben sie 1 Kästchen nach links und 7 runter, nicht 10 gerade runter. Richtige Richtungen allein reichen nicht, auch die Längen müssen passen.\n- Verbesserung: Die erste Komponente bleibt. Die zweite muss **3 nach rechts und 9 nach unten** gehen.\n- Probe: 3 links + 3 rechts = 0, 1 + 9 = 10 runter.\n- Zeichnerisch: Durch die Spitze G die Parallelen zum Dach und zur Senkrechten ziehen. Die Schnittpunkte sind die Enden der Komponenten.\n\n**D.**\n- Die Komponente am Dach entlang kommt nicht zur Gewichtskraft dazu. Sie ist ein Teil von ihr. F∥ und F⊥ *ersetzen* zusammen die 300 N.\n- Das Seil muss also nur F∥ ≈ 110 N halten, nicht 300 N + 110 N.\n- Abziehen darf sie auch nicht: 300 N − 110 N = 190 N ist falsch. Die Kräfte haben verschiedene Richtungen, deshalb darf man die Beträge nicht einfach addieren oder subtrahieren. Man braucht das Rechteck, und daraus folgt F⊥ ≈ 280 N.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Nach meiner Einschätzung ist die Prüfungsaufgabe „Der Projektor auf dem schrägen Dach“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Richtig zerlegt: Seilkraft ≈ 110 N, Kraft auf das Dach ≈ 280 N, mit den Längen 2,2 cm und 5,6 cm. |\n| **B** | 3 / 3 | Richtig rückwärts konstruiert: Gewichtskraft ≈ 235 N bei 4,7 cm. |\n| **C** | 3 / 3 | Fehler nachgewiesen: Kaans Pfeile ergeben nur 1 nach links und 7 nach unten. Die zweite Komponente hast du auf 3 nach rechts und 9 nach unten verbessert. |\n| **D** | 3 / 3 | F∥ ist ein Teil der Gewichtskraft und kommt nicht dazu. Du hast auch begründet, warum Abziehen wegen der verschiedenen Richtungen nicht geht. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. Zu D nennt sie noch ein anschauliches Argument: 300 N − 110 N wären 190 N, gemessen sind es aber etwa 280 N.\n\nAls Nächstes ist **„Reihen- und Parallelschaltungen für eine Funktion planen“** vorgeschlagen. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+      "expectedStateVersion": 72,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aeb102fc-16a7-5dee-891f-47f71f18b570",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "01bebdfc-5819-4610-a03e-ea5e794fc954"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reihen- und Parallelschaltungen für eine Funktion planen\n\nAm Balkongeländer soll eine Lichterkette mit drei Lampen an einer Batterie hängen. Sie soll zwei Dinge können:\n\n1. **Ein** Schalter schaltet alle Lampen.\n2. Fällt eine Lampe aus, leuchten die anderen weiter.\n\n**Wie würdest du die Lampen und den Schalter verbinden, und warum?** Überleg dabei, auf welchem Weg der Strom jeweils vom Pluspol durch eine Lampe zum Minuspol kommt.\n\nBeschreib es einfach in Worten, eine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a42cddd-7827-5204-87e5-8d9eac7792f1"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01bebdfc-5819-4610-a03e-ea5e794fc954",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.7
+   }
+  }
+ ]
+}

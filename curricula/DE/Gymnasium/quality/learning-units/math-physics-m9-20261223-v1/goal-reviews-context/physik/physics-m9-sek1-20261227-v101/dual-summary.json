@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:8c254258d5516ba89a2190d62e91551a1e3a397ed471f478739000c347dbe879",
+  "reviewInputFingerprint": "sha256:ecab6e12716d6d9f6ee151f540e83a75ba4490776e1fadac6337e860b4a63b08",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physics-m9-sek1-20261227-v101-a",
+      "roundId": "physics-m9-sek1-20261227-v101-first-pass-a",
+      "independenceGroupId": "physics-m9-sek1-20261227-v101-independent-a",
+      "runIds": [
+        "physics-m9-sek1-20261227-v101-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic"
+      ],
+      "modelIdentities": [
+        "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physics-m9-sek1-20261227-v101-b",
+      "roundId": "physics-m9-sek1-20261227-v101-first-pass-b",
+      "independenceGroupId": "physics-m9-sek1-20261227-v101-independent-b",
+      "runIds": [
+        "physics-m9-sek1-20261227-v101-first-pass-b.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic"
+      ],
+      "modelIdentities": [
+        "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "Anthropic"
+    ],
+    "sharedModelIdentities": [
+      "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "8af5b369-c3fb-5526-8ae3-2cafcd83fad7",
+      "firstRecordId": "physics-m9-sek1-20261227-v101-first-pass-a.batch-001-claude-8af5b369-c3fb-5526-8ae3-2cafcd83fad7",
+      "secondRecordId": "physics-m9-sek1-20261227-v101-first-pass-b.batch-001-claude-8af5b369-c3fb-5526-8ae3-2cafcd83fad7",
+      "firstRunId": "physics-m9-sek1-20261227-v101-first-pass-a.batch-001-claude",
+      "secondRunId": "physics-m9-sek1-20261227-v101-first-pass-b.batch-001-claude",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

@@ -1,0 +1,938 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "8b8ab998-3e1a-5e70-9cea-f5c4dc8278e2",
+ "label": "pressure-in-liquids-and-gases-at-rest",
+ "title": "Druck in ruhenden Flüssigkeiten und Gasen",
+ "taskId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+ "contentSha256": "sha256:b457739a6c3c28e8ff5b5d57af69ad50c9adb3ee06037b5e1370e2cb85dd306b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:3cc59ef8abd00880b5d02ba21212e1a2fa0669f986578f3361e9afd4b70dcfec",
+   "sha256": "sha256:34d9f1abf4b0b4ded51bf0431ff40f7e57848e0309bca82e7a2a39ec6e0d1fbe",
+   "bytes": 688899,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 45,
+   "firstGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 44
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+     "completed": true,
+     "turn": 50,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 47,
+   "conversation": 9,
+   "stoppedAtGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 48,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:792d1e5fb342296a319bf024509926b379dc424c83defd232c4e4da62f9f93b4",
+    "rubricRevision": "sha256:6dad4e1e70d45aaae867c0682c00417722291931c7f42e312e9399d0d752e473",
+    "fingerprint": "sha256:735e95edc77ae3053ce44dc44b2e2d2dc56331b0016cabbd64247125f1e24537",
+    "passedAt": "2026-12-27T17:15:09.794469Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 52,
+   "taskCoverage": 0.982,
+   "handedInTurn": 53,
+   "evaluatedInTurn": 53,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 53,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 53,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:792d1e5fb342296a319bf024509926b379dc424c83defd232c4e4da62f9f93b4",
+    "rubricRevision": "sha256:6dad4e1e70d45aaae867c0682c00417722291931c7f42e312e9399d0d752e473",
+    "fingerprint": "sha256:735e95edc77ae3053ce44dc44b2e2d2dc56331b0016cabbd64247125f1e24537",
+    "passedAt": "2026-12-27T17:15:09.794469Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e11b2ee9-e528-4857-9ecd-59bd460fba81",
+   "toTitle": "Auftrieb mit dem archimedischen Prinzip erklären",
+   "to": {
+    "block": "upthrust-from-displaced-water-or-gas",
+    "unitId": "c581aead-4035-5c20-b5d1-54b1c409b92c"
+   },
+   "turn": 54,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 44,
+   "goalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "e11b2ee9-e528-4857-9ecd-59bd460fba81",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:13:36.777Z",
+   "endedAt": "2026-12-27T17:14:00.986Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:14:01.472Z",
+   "endedAt": "2026-12-27T17:15:25.969Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5308de76-79f0-44f4-8cb7-fc9de4772217": "Druck in Flüssigkeiten und Gasen qualitativ beschreiben",
+  "24dfb95a-5c1b-5d13-80c6-d8b517d6d553": "Ein Tauchroboter im See",
+  "e11b2ee9-e528-4857-9ecd-59bd460fba81": "Auftrieb mit dem archimedischen Prinzip erklären",
+  "da26294f-4316-5bd5-a37a-bd89397b3b8b": "Physikalische Aussagen empirisch überprüfen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5201,
+  "learnerUsd": 0.0498,
+  "totalUsd": 0.5699
+ },
+ "startedAt": "2026-12-27T17:13:36.777Z",
+ "finishedAt": "2026-12-27T17:15:25.969Z",
+ "transcript": [
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Druck in Flüssigkeiten und Gasen qualitativ beschreiben\n\n**Beim Abtauchen im See drückt es bald auf den Ohren. Warum?**\n\n**Druck ist Kraft pro Fläche.** Er sagt, welche Kraft auf jedes gleich große Stück einer Fläche kommt, zum Beispiel auf jeden Quadratzentimeter (cm²). Verteilen sich 12 N gleichmäßig auf 4 cm², kommen auf jeden 3 N, also 3 N/cm². Verteilen sie sich nur auf 2 cm², sind es 6 N/cm². Halbe Fläche bei gleicher Kraft bedeutet doppelten Druck.\n\n**Wasser und Luft:** Über jedem cm² im See steht eine Wassersäule und darüber die viel höhere Luftsäule. Beide zieht die Erde an.\n- Die Luft drückt mit etwa 10 N auf jeden cm². Das ist der **Luftdruck**.\n- Mit jedem Meter Tiefe kommen durch das Wasser etwa 1 N pro cm² dazu.\n\n| Tiefe | Kraft auf jeden cm² |\n|---|---|\n| 0 m | 10 N |\n| 2 m | 12 N |\n| 5 m | 15 N |\n\n**Deine Ohren:** Hinter dem Trommelfell ist Luft, die noch wie an der Oberfläche drückt. Von außen drückt in der Tiefe aber mehr. Deshalb wölbt sich das Trommelfell nach innen.\n\n**In alle Richtungen:** Wasser und Luft weichen aus, wohin sie können. Darum drücken sie nicht nur von oben, sondern auch von der Seite und von unten. In gleicher Tiefe ist der Druck in ruhendem Wasser überall gleich, egal wie breit oder eng das Gefäß ist.\n\n**Jetzt bist du dran:** Auf einem hohen Berg ist der Luftdruck kleiner als am Meer. Wie würdest du das erklären?\n\nWenn dir etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "da26294f-4316-5bd5-a37a-bd89397b3b8b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Druck in Flüssigkeiten und Gasen qualitativ beschreiben**\n\nWenn du im See abtauchst, drückt es bald auf den Ohren. Um das zu erklären, brauchen wir den Begriff **Druck**: Er sagt, welche Kraft auf jedes gleich große Stück einer Fläche kommt, zum Beispiel auf jeden Quadratzentimeter.\n\nEin kleines Beispiel: Verteilen sich 12 N gleichmäßig auf 4 cm², kommen auf jeden Quadratzentimeter 3 N. Der Druck ist dann 3 N/cm².\n\n**Was meinst du: Warum drückt es beim Abtauchen auf den Ohren, und warum wird das stärker, je tiefer du tauchst?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "da26294f-4316-5bd5-a37a-bd89397b3b8b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, es drückt, weil das Wasser über mir Gewicht hat und auf mein Trommelfell drückt. Je tiefer ich tauche, desto mehr Wasser ist über mir, also wird die Kraft auf jeden Quadratzentimeter größer.",
+   "coach": [
+    "Deine Idee stimmt im Kern: Je tiefer du tauchst, desto höher ist die Wassersäule über dir, und desto größer ist der Druck.\n\nZwei Dinge ergänzen das Bild:\n\n- Nicht nur das Wasser zählt: Über dem See steht auch noch die Luft, und sie hat ebenfalls Gewicht.\n- Hinter dem Trommelfell ist Luft, die ungefähr so drückt wie an der Oberfläche. Von außen drückt es beim Tauchen stärker als von innen, deshalb wölbt sich das Trommelfell nach innen.\n\n**Jetzt du:** Ein Tauchfahrzeug hat **an der Seite** ein senkrechtes Fenster mit 20 cm² Fläche. Es befindet sich 3 m tief im See (rechne mit dieser Tiefe für das ganze Fenster).\n\nNimm an: Der Luftdruck an der Oberfläche beträgt 10 N/cm², und mit jedem Meter Tiefe kommt 1 N/cm² dazu.\n\n1. Drückt das Wasser überhaupt auf ein seitliches Fenster, wo doch kein Wasser darauf „steht“? Begründe.\n2. Wie groß ist die Kraft, die von außen insgesamt auf das Fenster wirkt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine erste Erklärung zur Wassertiefe war schon ein guter Anfang. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Druck in Flüssigkeiten und Gasen qualitativ beschreiben\n\n**Beim Abtauchen im See drückt es bald auf den Ohren. Warum eigentlich?**\n\nDer Schlüsselbegriff dafür ist **Druck**, also Kraft pro Fläche. Er sagt, welche Kraft auf jedes gleich große Stück einer Fläche kommt, zum Beispiel auf jeden Quadratzentimeter.\n\nEin Beispiel: Verteilen sich 12 N gleichmäßig auf 4 cm², dann kommen auf jeden Quadratzentimeter 3 N. Der Druck ist also 3 N/cm².\n\n**Was vermutest du:** Warum wird der Druck auf deine Ohren größer, je tiefer du tauchst? Schreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "da26294f-4316-5bd5-a37a-bd89397b3b8b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, je tiefer ich tauche, desto mehr Wasser liegt über mir, und dessen Gewicht drückt auf meine Ohren. Deshalb kommt auf jeden Quadratzentimeter mehr Kraft, also steigt der Druck.",
+   "coach": [
+    "**Genau, das ist der Kern:** Je tiefer du bist, desto mehr Wasser liegt über dir, und dessen Gewicht sorgt für mehr Kraft auf jeden Quadratzentimeter.\n\nEine Ergänzung: Wasser drückt nicht nur von oben, sondern **in alle Richtungen**, weil es überallhin auszuweichen versucht. Deshalb spürst du den Druck auch an den Ohren, obwohl sie zur Seite zeigen. Hinter dem Trommelfell ist Luft, die nicht so stark dagegenhält wie das Wasser außen. So wölbt es sich nach innen.\n\n**Jetzt übertrage das auf die Luft:**\n\nLina kauft im Tal eine fest verschlossene Chipstüte und wandert damit auf einen hohen Berg. Oben ist die Tüte prall aufgebläht, obwohl sie nichts hineingetan hat und kein Loch drin ist.\n\n1. **Erkläre, warum sich die Tüte aufbläht.** Vergleiche dabei, was von innen und von außen auf die Tütenwand drückt.\n2. Unten im Tal drückt die Außenluft mit etwa 10 N auf jeden Quadratzentimeter, oben nur noch mit etwa 8 N. **Wie groß ist jeweils die gesamte Kraft von außen auf eine 50 cm² große Stelle der Tüte?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. In der Tüte ist Luft eingeschlossen, die im Tal verpackt wurde. Diese Luft drückt von innen gegen die Wand, und die Außenluft drückt von außen dagegen. Im Tal halten sich beide ungefähr die Waage.\nOben auf dem Berg liegt weniger Luft über einem, deshalb ist der Außendruck kleiner. In der Tüte ist aber noch dieselbe Luft, die erst einmal fast so stark drückt wie vorher. Von innen wird also stärker gedrückt als von außen, und die Wand wird nach außen geschoben. Dabei bekommt die Luft innen mehr Platz und drückt etwas schwächer, bis es wieder ungefähr passt oder die Folie spannt.\n\n2. Kraft = Druck · Fläche\nTal: 10 N/cm² · 50 cm² = 500 N\nBerg: 8 N/cm² · 50 cm² = 400 N\nOben drückt die Außenluft also mit 100 N weniger auf diese Stelle. Kurze Probe: 2 N/cm² Unterschied · 50 cm² = 100 N, das passt.",
+   "coach": [
+    "**Richtig gelöst. Das Lernziel „Druck in Flüssigkeiten und Gasen qualitativ beschreiben“ ist nach meiner Einschätzung erreicht und gespeichert.** 🎉\n\n- **Chipstüte:** Du hast Innen- und Außendruck sauber verglichen. Du hast auch bedacht, dass die Luft innen beim Ausdehnen schwächer drückt.\n- **Rechnung:** 500 N, 400 N und 100 N Unterschied stimmen, und deine Probe über den Druckunterschied war eine gute Idee.\n- **Wassertiefe:** Schon deine erste Vermutung traf den Grund: Mehr Wasser über dir bedeutet mehr Druck.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach käme als Nächstes die Prüfungsaufgabe **„Ein Tauchroboter im See“**.\n\nSollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zum Druck?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5308de76-79f0-44f4-8cb7-fc9de4772217",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "24dfb95a-5c1b-5d13-80c6-d8b517d6d553"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist gestartet: **1 Karte** ist heute fällig. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Danach geht es mit der Prüfungsaufgabe **„Ein Tauchroboter im See“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Tauchroboter im See\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen **in einer Nachricht** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Du kannst alles als Text schreiben, Stichworte genügen.\n\n---\n\nEin Team untersucht einen See mit einem Tauchroboter. Das Wasser im See steht still.\n\n**A.** Der Roboter hält in \\(6\\,\\mathrm m\\) Tiefe eine Lampe so, dass ihr Glas genau nach unten zeigt. Drückt das Wasser gegen dieses Glas? Begründe. Dann dreht er die Lampe um. Das Glas zeigt nun in derselben Tiefe nach oben. Wird es jetzt stärker gedrückt? Zuletzt sinkt der Roboter auf \\(8\\,\\mathrm m\\). Was ändert sich am Druck, und warum?\n\n**B.** An seiner Kamera sitzen nebeneinander ein kleines und ein großes Fenster aus gleich dickem Glas. Beide sind gleich tief. Das große Fenster reißt. Arif sagt: „Dort war der Druck größer.“ Hat er recht? Begründe. Erkläre auch, warum gerade das große Fenster reißt. Benutze die Wörter Druck, Kraft und Fläche.\n\n**C.** Am See trinkt Joris eine Plastikflasche leer, schraubt sie fest zu und nimmt sie mit nach Hause. Dort ist sie eingedellt, obwohl niemand sie gedrückt hat. Sie ist genauso warm wie am See, und das Wetter ist gleich geblieben. Was verrät die Flasche darüber, wie hoch Joris im Vergleich zum See wohnt? Begründe jeden Schritt deiner Überlegung.\n\n**D.** Der Roboter schwimmt in \\(9\\,\\mathrm m\\) Tiefe waagerecht in eine Höhle, die ganz mit Wasser gefüllt ist. Über ihm sind dort nur noch \\(1\\,\\mathrm m\\) Wasser und dann Fels. Tessa sagt: „Jetzt lastet viel weniger Wasser auf ihm. Der Druck wird kleiner.“ Stimmt das? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "24dfb95a-5c1b-5d13-80c6-d8b517d6d553"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e11b2ee9-e528-4857-9ecd-59bd460fba81"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zum Tauchroboter**\n\n**A.**\n- **Glas nach unten:** Ja, das Wasser drückt dagegen. Wasser drückt in alle Richtungen, hier also von unten nach oben gegen das Glas.\n- **Glas nach oben:** Es wird nicht stärker gedrückt. Die Tiefe ist dieselbe (6 m), also ist auch der Druck gleich. Die Richtung des Glases ändert daran nichts, und die paar Zentimeter Höhenunterschied durch das Drehen sind vernachlässigbar.\n- **8 m Tiefe:** Der Druck wird größer, weil 2 m mehr Wasser darüber liegen. Deren Gewicht kommt zusätzlich dazu.\n\n**B.**\n- Arif hat nicht recht. Beide Fenster sind gleich tief, also ist der **Druck** an beiden gleich.\n- Das große Fenster hat aber eine größere **Fläche**. Wegen Kraft = Druck · Fläche wirkt auf das große Fenster insgesamt eine größere **Kraft**. Bei doppelter Fläche wäre sie zum Beispiel doppelt so groß.\n- Das Glas ist gleich dick, und beim großen Fenster ist die Mitte weiter vom haltenden Rand entfernt. Es biegt sich unter der größeren Kraft also leichter durch und reißt eher.\n\n**C.**\n1. Joris schraubt die Flasche am See zu. Darin ist also Luft mit dem Luftdruck vom See, und es kommt keine Luft hinein oder heraus.\n2. Zu Hause ist sie eingedellt. Von außen wurde also stärker gedrückt als von innen. Beim Eindellen bekommt die Luft innen weniger Platz und drückt stärker, bis es wieder ungefähr passt.\n3. An der Temperatur liegt es nicht, weil die Flasche gleich warm ist. Am Wetter liegt es auch nicht, weil es gleich geblieben ist. Der größere Außendruck muss also an der Höhe liegen.\n4. Der Luftdruck ist größer, wenn mehr Luft über einem liegt, also weiter unten.\n\nJoris wohnt also **tiefer als der See**.\n\n**D.**\n- Tessa hat nicht recht. Der Druck bleibt so groß wie in 9 m Tiefe im offenen See.\n- Es kommt darauf an, wie tief der Roboter unter der Wasseroberfläche des Sees ist, nicht darauf, wie viel Wasser senkrecht über ihm steht.\n- Die Höhle ist mit dem See verbunden und das Wasser steht still. Wäre der Druck in der Höhle kleiner als draußen in gleicher Tiefe, würde das Wasser von draußen hineinströmen, bis der Unterschied weg ist.\n- Der Fels hält dabei dagegen: Er drückt von oben auf das Wasser in der Höhle, so wie sonst die 8 m Wasser darüber.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten – bestanden!** 🎉 Die Prüfungsaufgabe „Ein Tauchroboter im See“ ist nach meiner Einschätzung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Lampenglas | 3/3 | Wasser drückt in alle Richtungen, in gleicher Tiefe gleich stark. Den größeren Druck in 8 m hast du mit dem Gewicht des zusätzlichen Wassers begründet. |\n| **B** Fenster | 3/3 | Du hast Druck und Kraft sauber getrennt: gleiche Tiefe, also gleicher Druck, aber größere Fläche und damit größere Kraft. |\n| **C** Flasche | 3/3 | Lückenlose Kette: Delle, größerer Außendruck, mehr Luft darüber, also wohnt Joris tiefer. Temperatur und Wetter hast du ausdrücklich ausgeschlossen. |\n| **D** Höhle | 3/3 | Es zählt die Tiefe unter der Seeoberfläche, und sonst würde Wasser in die Höhle strömen. |\n\n**Zur Musterlösung:** Deine Antworten folgen demselben Gedankengang. Zwei Punkte gehen sogar darüber hinaus:\n- In B erklärst du zusätzlich, warum sich die Mitte eines großen Fensters weiter durchbiegt.\n- In D erklärst du, dass der Fels von oben auf das Wasser drückt und so die „fehlenden“ 8 m Wassersäule ersetzt.\n\nAls Nächstes ist **„Auftrieb mit dem archimedischen Prinzip erklären“** vorgeschlagen. Sollen wir damit weitermachen, oder möchtest du vorher noch Fragen zur Aufgabe besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+      "expectedStateVersion": 36,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "24dfb95a-5c1b-5d13-80c6-d8b517d6d553",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e11b2ee9-e528-4857-9ecd-59bd460fba81"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Auftrieb mit dem archimedischen Prinzip erklären\n\n**Ein kleiner Nagel aus Stahl geht unter, ein riesiges Schiff aus Stahl schwimmt. Wie kann das sein?**\n\nDu hast das Werkzeug dafür schon: Der Wasserdruck nimmt mit der Tiefe zu.\n\n**Stell dir einen Würfel vor, der ganz unter Wasser ist.** Was folgt daraus, dass der Druck mit der Tiefe wächst, für die Kräfte auf seine Oberseite und seine Unterseite? Und was passiert dadurch insgesamt mit dem Würfel?\n\nSchreib deine erste Idee auf. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e11b2ee9-e528-4857-9ecd-59bd460fba81",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e11b2ee9-e528-4857-9ecd-59bd460fba81",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "da26294f-4316-5bd5-a37a-bd89397b3b8b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e11b2ee9-e528-4857-9ecd-59bd460fba81",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e11b2ee9-e528-4857-9ecd-59bd460fba81",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

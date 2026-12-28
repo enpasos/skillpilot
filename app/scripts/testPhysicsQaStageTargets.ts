@@ -80,8 +80,8 @@ test('each new endpoint needs a released edition in the replay and one matching 
   const root = '/fixture/physics-course-assessments'
   const setup = () => {
     const input = fixture(root)
-    const plan = input.files.get(resolve(root, PHYSICS_COURSE_PATH)) as { blocks: { level: string; goalIds: string[] }[] }
-    const replay = input.files.get(resolve(root, PHYSICS_ASSESSMENT_REPLAY_PATH)) as { assessments: { goalId: string }[] }
+    const plan = input.files.get(resolve(root, PHYSICS_COURSE_PATH)) as { blocks: { level: string; goalIds: string[]; taskId?: string; withdrawnPracticeIds?: string[] }[] }
+    const replay = input.files.get(resolve(root, PHYSICS_ASSESSMENT_REPLAY_PATH)) as { assessments: { goalId: string; releasedSha256: string }[] }
     const profiles = () => createRouteProfiles(root, input).filter(p => p.terminalAutonomyGoalIds?.includes(input.task.id))
       .map(p => p.profileId)
     return { ...input, plan, replay, profiles }
@@ -90,14 +90,33 @@ test('each new endpoint needs a released edition in the replay and one matching 
   assert.deepEqual(control.profiles(), ['canonical-physics-sek1'])
   control.plan.blocks[0].level = 'X'
   assert.deepEqual(control.profiles(), ['canonical-physics-sek2'])
+  // A block that grew keeps its withdrawn edition, which examines the goals the block had then. The valid task examines all of them.
+  const grown = (block: { goalIds: string[]; taskId?: string; withdrawnPracticeIds?: string[] }, withdrawn: boolean, goalIds: string[]) => {
+    block.goalIds = goalIds
+    if (withdrawn) { block.withdrawnPracticeIds = [block.taskId!]; delete block.taskId }
+  }
+  const growing = setup()
+  grown(growing.plan.blocks[0], true, [growing.target.id, growing.support.id])
+  assert.deepEqual(growing.profiles(), ['canonical-physics-sek1'])
+  // Once its offer is closed, a withdrawn edition ends no route. The valid task of a block needs an offer.
+  const close = ({ task, replay }: ReturnType<typeof setup>) => {
+    Object.assign(task, { extendedData: { applicabilityProjection: 'excluded' } })
+    replay.assessments[0].releasedSha256 = createHash('sha256').update(JSON.stringify(task, null, 2) + '\n').digest('hex')
+  }
+  close(growing)
+  assert.deepEqual(growing.profiles(), [])
   const mutations: ((input: ReturnType<typeof setup>) => void)[] = [
     input => { input.task.examData.reviewStatus = 'draft' },
     input => { input.task.title = 'Another edition' },
     input => { input.plan.blocks[0].goalIds = [input.support.id] },
+    input => { grown(input.plan.blocks[0], false, [input.target.id, input.support.id]) },
+    input => { grown(input.plan.blocks[0], true, [input.support.id]) },
+    input => { grown(input.plan.blocks[0], true, [input.target.id, input.target.id]) },
     input => { input.plan.blocks[0].level = 'other' },
     input => { input.plan.blocks.push(input.plan.blocks[0]) },
     input => { input.replay.assessments.push(input.replay.assessments[0]) },
     input => { input.replay.assessments[0].goalId = input.support.id },
+    close,
   ]
   for (const change of mutations) {
     const input = setup()
@@ -171,7 +190,7 @@ test('both Physics profiles retain the reviewed positions and cover all subject 
   const ordinary = ledger.decisions.filter(row => row.semanticKind === 'curricularAtomic').map(row => row.goalId).sort()
   const selected = new Set<string>()
   for (const [scope, count, digest] of [
-    ['canonical-physics-sek1', 136, '1faa60792dc5d88cd0264c403cd39c4c81609e22139a1abca2cd3b2b1f9b1c53'],
+    ['canonical-physics-sek1', 145, '54aab15c1235ec88cf21fbb40b2ca114294f45d72eb5bae970c81193950ca069'],
     ['canonical-physics-sek2', 412, 'c4ab115ac9c65df7647899d522691809baafba78e076d37fdb2928b6baee3fff'],
   ] as const) {
     const profile = createRouteProfiles(root).find(item => item.profileId === scope)!
@@ -183,6 +202,6 @@ test('both Physics profiles retain the reviewed positions and cover all subject 
       selected.add(id)
     }
   }
-  assert.equal(ordinary.length, 517)
+  assert.equal(ordinary.length, 526)
   assert.deepEqual([...selected].sort(), ordinary)
 })

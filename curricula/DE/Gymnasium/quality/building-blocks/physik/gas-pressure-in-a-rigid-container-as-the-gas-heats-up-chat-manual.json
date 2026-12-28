@@ -1,0 +1,861 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "19cfa765-41b9-53b6-b764-80e342bb7b26",
+ "label": "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+ "title": "Gasdruck beim Erwärmen im starren Gefäß",
+ "taskId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+ "contentSha256": "sha256:32cfb293bb57113d30a2a1700bdbed34614f281df9b6b46039b1c71b0a52f85f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:3cc59ef8abd00880b5d02ba21212e1a2fa0669f986578f3361e9afd4b70dcfec",
+   "sha256": "sha256:34d9f1abf4b0b4ded51bf0431ff40f7e57848e0309bca82e7a2a39ec6e0d1fbe",
+   "bytes": 688899,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 116,
+   "firstGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 115
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+     "completed": true,
+     "turn": 121,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 118,
+   "conversation": 21,
+   "stoppedAtGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 119,
+   "newLearningSession": true,
+   "resumedAtGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:778caedd07c3c3f3404694bc2e8f842ee139bfa732ec160b29fb5ff18d318948",
+    "rubricRevision": "sha256:80c1f8a033ec0879dd78921e96f445b6973038ab82049d8f7104b5880603cb6c",
+    "fingerprint": "sha256:8b1039a8127f00fe6bec3a5f4d1d9a411bce0d66601e529314be47f1b90411ef",
+    "passedAt": "2026-12-27T17:28:57.710322Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 122,
+   "taskCoverage": 0.983,
+   "handedInTurn": 123,
+   "evaluatedInTurn": 123,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 123,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 123,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:778caedd07c3c3f3404694bc2e8f842ee139bfa732ec160b29fb5ff18d318948",
+    "rubricRevision": "sha256:80c1f8a033ec0879dd78921e96f445b6973038ab82049d8f7104b5880603cb6c",
+    "fingerprint": "sha256:8b1039a8127f00fe6bec3a5f4d1d9a411bce0d66601e529314be47f1b90411ef",
+    "passedAt": "2026-12-27T17:28:57.710322Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+   "toTitle": "Wärmeübertragung und Energiebilanzen qualitativ erklären",
+   "to": {
+    "block": "energy-in-melting-and-vaporisation",
+    "unitId": "2bbcfb9d-8a0c-5c2d-ad9b-aad6741ad049"
+   },
+   "turn": 124,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 115,
+   "goalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 122,
+   "goalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 124,
+   "goalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:27:41.102Z",
+   "endedAt": "2026-12-27T17:28:02.268Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:28:02.761Z",
+   "endedAt": "2026-12-27T17:29:12.435Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "310b4f62-e261-46be-bb1b-1f125fc1699a": "Druck-Temperatur-Zusammenhang bei konstantem Volumen qualitativ erklären",
+  "91b0f196-09fa-5c4f-9686-10101de3b177": "Zwei Reifen in der Sonne",
+  "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef": "Wärmeübertragung und Energiebilanzen qualitativ erklären",
+  "a6e48b88-51ed-5942-bdb8-8d2192652e0d": "Ladungsphänomene und Reibungselektrizität"
+ },
+ "cost": {
+  "coachUsd": 0.4487,
+  "learnerUsd": 0.0474,
+  "totalUsd": 0.4961
+ },
+ "startedAt": "2026-12-27T17:27:41.102Z",
+ "finishedAt": "2026-12-27T17:29:12.435Z",
+ "transcript": [
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Druck-Temperatur-Zusammenhang bei konstantem Volumen qualitativ erklären**\n\nAuf einer Spraydose steht, dass sie nie wärmer als 50 °C werden darf, auch wenn sie leer gesprüht ist. Flüssigkeit ist dann keine mehr drin, aber noch Gas. Die Dose ist dicht und starr.\n\n**Was meinst du:** Was passiert mit dem Druck in der Dose, wenn sie von 20 °C auf 50 °C erwärmt wird? Erkläre es mit den Gasteilchen. Was bleibt dabei gleich, und was ändert sich?\n\nEine erste Idee genügt. Wenn du unsicher bist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Druck-Temperatur-Zusammenhang bei konstantem Volumen qualitativ erklären\n\nAuf einer Spraydose steht, dass sie nie wärmer als 50 °C werden darf, auch wenn sie schon leer gesprüht ist. Flüssigkeit ist dann keine mehr darin, aber noch Gas.\n\n**Was meinst du: Warum kann Wärme selbst für eine „leere“ Dose gefährlich werden?** Versuch es mit den Gasteilchen zu erklären: Was machen sie, wenn die Dose von 20 °C auf 50 °C erwärmt wird, und was bleibt dabei gleich?\n\nEine erste Vermutung reicht. Wenn dir das Teilchenmodell noch unklar ist, erkläre ich es dir zuerst. Und falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast.\n\n(Bitte probiere das nicht aus: Eine Spraydose darf man nie erhitzen, sie kann platzen.)"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Beim Erwärmen von 20 °C auf 50 °C bewegen sich die Gasteilchen schneller und prallen öfter und heftiger gegen die Dosenwand, deshalb steigt der Druck, und irgendwann kann die Dose platzen. Gleich bleiben dabei das Volumen der Dose und die Anzahl der Teilchen, weil nichts raus oder rein kann.",
+   "coach": [
+    "Das stimmt, und du hast es vollständig begründet: Die Teilchen sind im Mittel schneller, stoßen **häufiger und heftiger** gegen die Wand, und der Druck steigt. Teilchenzahl und Volumen bleiben gleich.\n\nJetzt ein neuer Fall:\n\n**Die leere Flasche in der Kühltasche**\nEine Trinkflasche aus Metall ist leer getrunken, es ist nur noch Luft darin. Bei 25 °C wird sie dicht zugeschraubt und kommt in eine Kühltasche mit Eis. Bald hat die Luft in der Flasche nur noch 5 °C.\n\n1. Wie hat sich der Druck in der Flasche verändert? Erkläre es mit den Teilchen und sag, was gleich geblieben ist.\n2. Malik sagt: „Kalte Teilchen sind kleiner. Darum drücken sie weniger.“ Was antwortest du ihm?\n3. Später liegt die Flasche, noch immer zugeschraubt, in der Sonne. Irgendwann ist der Druck wieder genauso groß wie beim Zuschrauben. Welche Temperatur hat die Luft dann? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen, du kannst also beim nächsten Mal daran weitermachen. Starte dafür am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Druck-Temperatur-Zusammenhang bei konstantem Volumen qualitativ erklären\n\nEine Spraydose ist leer gesprüht. Trotzdem steht darauf, dass sie nie wärmer als 50 °C werden darf. Flüssigkeit ist keine mehr darin, aber noch Gas. Die Dose ist dicht und starr.\n\n**Was passiert deiner Meinung nach mit dem Gas, wenn die Dose von 20 °C auf 50 °C erwärmt wird, und warum?** Versuche, es mit den Teilchen zu erklären: Was bleibt gleich, und was ändert sich?\n\nEine erste Vermutung genügt. Wenn dir das Teilchenmodell dafür noch nicht klar ist, sag einfach Bescheid, dann erkläre ich es dir zuerst.\n\n⚠️ Bitte nicht ausprobieren: Spraydosen nie erhitzen oder ins Feuer werfen, sie können platzen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Anzahl der Teilchen und das Volumen bleiben gleich, weil die Dose dicht und starr ist. Beim Erwärmen bewegen sich die Teilchen aber schneller, stoßen öfter und heftiger gegen die Wände, und deshalb steigt der Druck, sodass die Dose irgendwann platzen kann.",
+   "coach": [
+    "Das stimmt, und die Begründung ist vollständig: Teilchenzahl und Volumen bleiben gleich, die Teilchen werden (im Mittel) schneller und stoßen häufiger und heftiger gegen die Wand. Deshalb steigt der Druck.\n\nJetzt ein neuer Fall:\n\n**Die leere Flasche in der Kühltasche**\n\nEine Trinkflasche aus Metall ist leer getrunken, jetzt ist nur noch Luft darin. Bei 25 °C wird sie dicht zugeschraubt und in eine Kühltasche mit Eis gelegt. Bald hat die Luft in der Flasche nur noch 5 °C. Die Flasche behält dabei ihre Form.\n\n1. Wie hat sich der Druck in der Flasche verändert? Erkläre es mit den Teilchen und sage, was gleich geblieben ist.\n2. Malik sagt: „Kalte Teilchen sind kleiner. Darum drücken sie weniger.“ Was antwortest du ihm?\n3. Später liegt die Flasche, noch immer zugeschraubt, in der Sonne. Irgendwann ist der Druck wieder genauso groß wie beim Zuschrauben. Welche Temperatur hat die Luft dann? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Druck:** Er ist gesunken. Gleich geblieben sind die Teilchenzahl (die Flasche ist zu) und das Volumen (sie behält ihre Form). Bei 5 °C bewegen sich die Teilchen im Mittel langsamer als bei 25 °C. Deshalb stoßen sie seltener und weniger heftig gegen die Wand, und der Druck nimmt ab.\n\n2. **Zu Malik:** Das stimmt nicht. Die Teilchen werden beim Abkühlen nicht kleiner, sie bleiben gleich groß. Nur ihre Bewegung wird langsamer, und darum ist der Druck kleiner.\n\n3. **Temperatur:** Die Luft hat dann wieder 25 °C. Teilchenzahl und Volumen sind ja immer noch gleich wie beim Zuschrauben, also hängt der Druck nur von der Temperatur ab. Gleicher Druck heißt deshalb auch gleiche Temperatur. Kurz geprüft: Unter 25 °C wäre der Druck noch kleiner als am Anfang, über 25 °C größer.",
+   "coach": [
+    "Alle drei Antworten stimmen. **In meiner Einschätzung beherrschst du das Lernziel zum Zusammenhang von Druck und Temperatur, und es ist als gemeistert gespeichert.** ✅\n\n- **Abkühlen:** Du hast richtig genannt, was gleich bleibt, und den sinkenden Druck mit selteneren und schwächeren Stößen erklärt.\n- **Malik:** Du hast klar getrennt: Die Teilchen ändern ihre Größe nicht, nur ihr Tempo.\n- **Rückwärts schließen:** Von gleichem Druck auf 25 °C zu schließen ist richtig, weil Teilchenzahl und Volumen gleich geblieben sind. Deine Gegenprobe mit „darunter“ und „darüber“ macht die Begründung besonders sauber.\n\nAls Nächstes ist die Prüfungsaufgabe **„Zwei Reifen in der Sonne“** vorgeschlagen. Darin erklärst du Druckwerte aus zwei Fahrradreifen mit dem Teilchenmodell. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "310b4f62-e261-46be-bb1b-1f125fc1699a",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "91b0f196-09fa-5c4f-9686-10101de3b177"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Reifen in der Sonne\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal zusammen** ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung. Du kannst alles als Text schreiben, Stichworte genügen.\n\n---\n\nAuf einer Radtour zeigt ein Sensor in jedem Reifen den Druck der Luft in bar an. Niemand pumpt nach, und das Volumen der Reifen bleibt praktisch gleich.\n\n| Uhrzeit | Luft in beiden Reifen | Druck vorn | Druck hinten |\n|---|---|---|---|\n| 8 Uhr | 15 °C | 3,0 bar | 3,0 bar |\n| 14 Uhr | 45 °C | 3,4 bar | 3,0 bar |\n\n**A.** Elif zeichnet die Teilchen im vorderen Reifen: für 8 Uhr zehn Punkte mit kurzen Strichen, für 14 Uhr fünfzehn Punkte mit genauso kurzen Strichen. Was ist an Elifs Bild für 14 Uhr falsch? Die Länge der Striche steht für das Tempo. Beschreibe ein richtiges Bild und erkläre damit, warum der Druck vorn gestiegen ist.\n\n**B.** In der Nacht zeigt der Sensor vorn um 22 Uhr 3,1 bar und um 5 Uhr 2,9 bar. Um 8 Uhr sind es bei 15 °C wieder 3,0 bar. Was verraten die beiden Werte aus der Nacht über die Temperatur der Luft im Reifen? Vergleiche mit 15 °C und begründe mit den Teilchen.\n\n**C.** Jonas schaut nur auf die beiden Werte hinten in der Tabelle und sagt: „Der Druck ist gleich geblieben. Also ist in diesem Reifen nichts passiert.“ Was sagst du dazu? Erkläre mit den Teilchen, wie der Druck trotz der Erwärmung gleich bleiben konnte.\n\n**D.** Thea plant eine Tour im Winter bei 0 °C. Sie sagt: „Null Grad heißt null Druck.“ Was stimmt daran, was nicht? Vergleiche den Druck bei 0 °C mit dem bei 15 °C. Begründe mit den Teilchen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Elifs Bild**\n\n- **Fehler:** Für 14 Uhr hat sie 15 Punkte statt 10 gezeichnet. Niemand pumpt nach, also bleibt die Teilchenzahl gleich. Außerdem sind die Striche gleich lang, obwohl die Luft wärmer ist.\n- **Richtiges Bild:** Um 14 Uhr wieder 10 Punkte im gleich großen Raum, aber mit längeren Strichen.\n- **Erklärung:** Die Teilchen sind bei 45 °C im Mittel schneller als bei 15 °C. Sie stoßen häufiger und heftiger gegen die Reifenwand, deshalb steigt der Druck von 3,0 auf 3,4 bar.\n\n**B. Die Nacht**\n\nTeilchenzahl und Volumen bleiben gleich (ich nehme an, dass vorn nichts entweicht). Dann hängt der Druck nur von der Temperatur ab.\n- **22 Uhr, 3,1 bar:** mehr als 3,0 bar, also ist die Luft wärmer als 15 °C. Die Teilchen sind schneller als bei 15 °C und stoßen öfter und heftiger.\n- **5 Uhr, 2,9 bar:** weniger als 3,0 bar, also ist die Luft kälter als 15 °C. Die Teilchen sind langsamer und stoßen seltener und schwächer.\n\n**C. Jonas**\n\nDas stimmt nicht. Die Luft wurde von 15 °C auf 45 °C warm, also sind die Teilchen schneller geworden. Bei gleich vielen Teilchen müsste der Druck steigen wie vorn. Weil er gleich geblieben ist und das Volumen auch, müssen jetzt weniger Teilchen im Reifen sein. Es ist also Luft entwichen, zum Beispiel durch ein undichtes Ventil oder ein kleines Loch.\n\nJedes Teilchen stößt nun heftiger, aber es sind weniger da, die gegen die Wand stoßen. Beides gleicht sich gerade aus, deshalb bleiben es 3,0 bar.\n\n**D. Thea**\n\n- **Richtig:** Bei 0 °C ist der Druck kleiner als bei 15 °C (bei gleicher Teilchenzahl und gleichem Volumen), weil die Teilchen langsamer sind und seltener und schwächer stoßen.\n- **Falsch:** Der Druck ist nicht null. Null Grad Celsius heißt nicht, dass die Teilchen stillstehen. 0 °C ist nur der Gefrierpunkt von Wasser. Die Luftteilchen bewegen sich noch und stoßen weiter gegen die Wand.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Einschätzung beherrschst du „Zwei Reifen in der Sonne“, und es ist als gemeistert gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Elifs Bild** | 3/3 | Du hast 10 statt 15 Teilchen und längere Striche verlangt. Den höheren Druck hast du mit häufigeren **und** heftigeren Stößen erklärt. |\n| **B. Die Nacht** | 3/3 | Für beide Uhrzeiten stimmt der Vergleich mit 15 °C, jeweils mit den Teilchen begründet. |\n| **C. Jonas** | 3/3 | Du hast geschlossen, dass Luft entwichen sein muss. Weniger, aber schnellere Teilchen ergeben zusammen denselben Druck. |\n| **D. Thea** | 3/3 | Der Druck ist kleiner als bei 15 °C, aber nicht null, weil sich die Teilchen weiter bewegen. |\n\n**Im Vergleich zur Musterlösung:** Deine Antworten folgen demselben Gedankengang. Bei B begründet sie zusätzlich, warum Teilchenzahl und Volumen gleich geblieben sind: Am Morgen zeigt der Sensor wieder 3,0 bar. Du hattest das als Annahme formuliert („vorn entweicht nichts“), und dieser Messwert stützt sie.\n\nAls Nächstes ist **„Wärmeübertragung und Energiebilanzen qualitativ erklären“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+      "expectedStateVersion": 73,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wärmeübertragung und Energiebilanzen qualitativ erklären\n\nDu hältst eine Luftpumpe vorn mit dem Daumen zu und schiebst den Griff schnell hinein. Die Luft darin wird wärmer als deine Hand, obwohl nichts so Warmes in der Nähe ist. Würdest du die Pumpe stattdessen in die Sonne legen, würde die Luft darin auch warm.\n\n**Was ist deine erste Idee: Auf welchem Weg bekommt die Luft in beiden Fällen Energie, und worin unterscheiden sich die zwei Wege?**\n\nEine Vermutung genügt. Wenn dir die Begriffe **Wärme**, **mechanische Arbeit** und **innere Energie** noch nicht klar sind, erkläre ich sie dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6e48b88-51ed-5942-bdb8-8d2192652e0d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

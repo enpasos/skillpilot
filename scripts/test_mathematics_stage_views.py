@@ -1641,8 +1641,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # There the closing tasks on standing waves and on the wave equation are
         # now the first use for two and eight witnesses (24 December 2026).
         # The reworked prerequisites of grades 5 to 10 change the paths once more (25 December 2026).
+        # In three views without a Land the block on work and simple machines now comes first in grade 8
+        # and uses the drawing of a displacement before the momentum of a ball does (27 December 2026).
         self.assertEqual(hashlib.sha256(json.dumps(sorted(live.items()), sort_keys=True).encode()).hexdigest(),
-                         'c4c0d70fc6b33a956600e99e42c463c6f18d98897b32cb4dc48fb3e5b8bfdc45')
+                         '89fd6ed86e2973164fd5379287c3e65a2d5d6a4cb663297854935ecb01d14c72')
 
     def test_planar_source_target_keeps_one_earlier_learning_place(self):
         policy = read(ROOT / 'app/scripts/config/math-planar-vector-placements.json')
