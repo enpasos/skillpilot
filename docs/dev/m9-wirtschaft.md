@@ -1,0 +1,274 @@
+# Wirtschaftswissenschaften bis M9
+
+*Arbeitsplan von Claude, 28. Dezember 2026. Das Ziel ist M9 für Wirtschaftswissenschaften und danach für Politik und Wirtschaft, wie in Mathematik, Physik, Chemie und Biologie.*
+
+Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleibt, steht im [Plan für Mathematik und Physik](m9-mathematik-physik.md) und gilt hier ebenso. Aufbau und Kursgrenzen folgen dem [kanonischen Kurs](kanonischer-kurs-konzept.md), die Bedingungen für M9 dem [QS-Konzept](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9). Den Weg haben [Chemie](m9-chemie.md) und [Biologie](m9-biologie.md) vorgemacht. Dieser Plan nennt nur, was für Wirtschaft eigen ist.
+
+## 1. Wo wir stehen
+
+Der Zuschnitt steht: 210 Bausteine mit 371 Lernzielen. 298 Lernziele gibt es schon, mit Bild und geprüfter Erklärung. 73 sind neu und noch zu schreiben. Lektionen und Übungen fehlen allen Bausteinen. 42 haben eine ältere Aufgabe zu genau ihren Lernzielen, aber noch keine Abschlussaufgabe nach den heutigen Regeln. Kein Baustein hat M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-wirtschaft.json`.
+
+| Kursteil | Bausteine | Lernziele | davon neu |
+| --- | ---: | ---: | ---: |
+| Klassen 8 bis 10 | 52 | 92 | 29 |
+| E1 und E2 | 31 | 58 | 10 |
+| Grundkurs, Q1 bis Q3 | 58 | 111 | 17 |
+| Leistungskurs-Kern, Q1 bis Q3 | 31 | 48 | 16 |
+| Erweiterungen | 38 | 62 | 1 |
+| **Summe** | **210** | **371** | **73** |
+
+**Für Lernende ändert der Zuschnitt noch nichts.** Lernkarte, Lernpläne und Aufgaben folgen ihm erst, wenn die neuen Lernziele geschrieben und geprüft sind. Bis dahin zeigt der Bericht für dieses Fach eine leere Lernkarte.
+
+## 2. Wie der Kurs aufgebaut ist
+
+Wirtschaft beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind für alle gleich. Ab Q1 wählt man Grundkurs oder Leistungskurs. Neuer Stoff endet in Q3, Q4 gehört der Wiederholung und den Abituraufgaben. Ein Ordner hat eine größere Frage, und sein letzter Baustein führt die anderen zusammen.
+
+### Klassen 8 bis 10, Einführungsphase und Grundkurs
+
+| Zeit | Ordner | Frage | Bausteine |
+| --- | --- | --- | ---: |
+| Klasse 8 | Mit Geld auskommen | Was kann sich ein Haushalt heute leisten, und was bedeutet das für die nächsten Monate? | 6 |
+| Klasse 8 | Klug und sicher einkaufen | Wie trifft man gute Kaufentscheidungen, und was hilft, wenn etwas schiefgeht? | 7 |
+| Klasse 9 | Märkte und Preise | Wer bestimmt, was ein Döner kostet? | 4 |
+| Klasse 9 | Von der Idee zum Unternehmen | Was braucht es, damit aus einer Idee ein Unternehmen wird? | 8 |
+| Klasse 9 | Arbeiten und Beruf | Welche Arbeit passt zu einem Menschen, und welche Regeln gelten dort? | 8 |
+| Klasse 10 | Die Wirtschaft als Ganzes | Wie hängen Haushalte, Unternehmen und Staat zusammen, und wann soll der Staat eingreifen? | 7 |
+| Klasse 10 | Wirtschaft in einer vernetzten Welt | Was hat mein Einkauf mit dem Rest der Welt zu tun? | 5 |
+| Klasse 10 | Recht im Alltag | Wie hilft das Recht, wenn etwas Unrechtes geschehen ist? | 4 |
+| E1 | Wie Menschen entscheiden | Kann man vorhersagen, was Menschen tun, die sich frei entscheiden? | 3 |
+| E1 | Märkte genauer betrachtet | Wann bringt ein Markt gute Ergebnisse und wann nicht? | 4 |
+| E1 | Ein Unternehmen aufbauen | Wie wird aus einer Idee ein Betrieb, der sich am Markt behauptet? | 7 |
+| E2 | Wachstum und Wohlstand | Was sagt die Größe einer Volkswirtschaft über das Leben der Menschen? | 3 |
+| E2 | Wenn Märkte versagen | Warum lösen Märkte manche Probleme nicht von allein? | 6 |
+| E2 | Wirtschaften in ökologischen Grenzen | Lassen sich Wachstum und Klimaschutz vereinen? | 4 |
+| Q1 | Eine Ordnung für die Wirtschaft | Wie viel Freiheit und wie viele Regeln braucht eine Marktwirtschaft? | 5 |
+| Q1 | Ein Unternehmen beurteilen | Woran erkennt man, ob ein Unternehmen gut dasteht? | 4 |
+| Q1 | Der Staat nimmt ein und gibt aus | Wer soll wie viel zahlen, und wofür? | 3 |
+| Q1 | Ungleichheit und Sozialstaat | Wie viel Ungleichheit verträgt eine Gesellschaft, und was soll der Staat tun? | 5 |
+| Q2 | Auf und Ab der Wirtschaft | Was kann der Staat gegen eine Wirtschaftskrise tun? | 8 |
+| Q2 | Stabiles Geld | Wer sorgt dafür, dass Geld seinen Wert behält? | 6 |
+| Q2 | Arbeit für alle | Warum finden nicht alle Arbeit, und was lässt sich dagegen tun? | 5 |
+| Q3 | Handel über Grenzen | Wem nützt der Welthandel? | 6 |
+| Q3 | Geld über Grenzen | Wie verbinden Währungen und Finanzmärkte die Länder, und warum brechen Krisen aus? | 7 |
+| Q3 | Europa als Wirtschaftsraum | Was gewinnt ein Land, wenn es Markt und Währung mit anderen teilt? | 3 |
+| Q3 | Verantwortung in der Weltwirtschaft | Wie lässt sich Wohlstand weltweit fair und verträglich erreichen? | 6 |
+
+Einzelne Bausteine: Klasse 8: „Wünsche und knappe Mittel“, „Was eine Entscheidung kostet“ · Klasse 10: „Ein eigenes Projekt“ · E1: „Ökonomisch fragen“, „Was eine Neuerung auslöst“ · E2: „Zahlen und Schlagzeilen prüfen“, „Eine eigene Frage untersuchen“
+
+### Zusätzlich im Leistungskurs
+
+| Zeit | Ordner | Frage | Bausteine |
+| --- | --- | --- | ---: |
+| Q2 (LK) | Politik mit Modellen | Wie weit tragen Modelle, wenn die Politik entscheiden muss? | 3 |
+| Q2 (LK) | Geld und Inflation im Modell | Wie genau kann eine Zentralbank die Preise steuern? | 4 |
+| Q3 (LK) | Europa weiterdenken | Wie weit soll die wirtschaftliche Einigung Europas gehen? | 5 |
+
+Einzelne Bausteine: Q1 (LK): „Denkschulen der Wirtschaftspolitik“, „Wen eine Steuer wirklich trifft“, „Wettbewerbspolitik der Europäischen Union“, „Neues verdrängt Altes“, „Eine Investition beurteilen“, „Eine Investition finanzieren“, „Mitbestimmung im Aufsichtsrat“ · Q2 (LK): „Lasten zwischen den Generationen“ · Q3 (LK): „Neuere Erklärungen des Handels“, „Anhaltende Überschüsse und Defizite“, „Währungssysteme und ihr Trilemma“, „Banken krisenfest machen“, „Wer Risiken bewertet“, „Regeln für die Weltwirtschaft“, „Warum manche Länder aufholen“, „Wenn Fachkräfte auswandern“, „Wann Entwicklungszusammenarbeit wirkt“, „Der ökologische Umbau der Wirtschaft“, „Die Wirtschaft von morgen“
+
+Dazu kommen 38 Erweiterungen: Kauf- und Strafrecht, Handelsregister und Insolvenz, Spieltheorie und Verhaltensökonomik, Preissetzung, Unternehmensstrategie, Personal und Fertigung, Geldanlage, Entwicklungsländer, Wirtschaft in Geschichte und Kultur sowie andere Wirtschaftsordnungen.
+
+### Was über Grundkurs und Leistungskurs entscheidet
+
+**Für Wirtschaft gibt es keine Bildungsstandards.** In Chemie und Biologie legen sie fest, was in den Grundkurs und was in den Leistungskurs gehört. Hier braucht es mehrere Quellen:
+
+- Die [Prüfungsanforderungen der Kultusministerkonferenz](https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1989/1989_12_01-EPA-Wirtschaft.pdf) (EPA, Fassung von 2006) nennen Kompetenzen, zehn Leitideen und drei Teilgebiete: Betriebswirtschaft, Volkswirtschaft und Rechnungswesen mit Controlling. Eine Liste der Inhalte enthalten sie nicht.
+- Für die Klassen bis 10 nennt der [KMK-Bericht zur wirtschaftlichen Bildung](https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/2001/2001_10_19-Wirtschaftliche-Bildung-allg-Schulen.pdf) typische Themen, ebenso die [KMK-Empfehlung zur Verbraucherbildung](https://www.kmk.org/fileadmin/Dateien/pdf/PresseUndAktuelles/2013/Verbraucherbildung.pdf).
+- Das [hessische Kerncurriculum von 2024](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/input/HE/upper-secondary/kerncurriculum_gymnasiale_oberstufe-wirtschaftswissenschaften.pdf) sagt bei jedem Themenfeld, was zum grundlegenden und was nur zum erhöhten Niveau gehört.
+- Die Lehrpläne aller Länder zeigen, was gemeinsam verlangt wird. Diese Zählung steht [weiter unten](#was-die-lander-gemeinsam-verlangen).
+
+| Kursteil | enthält |
+| --- | --- |
+| Klassen 8 bis 10 | die Themen der beiden KMK-Dokumente, alles, was mehr als die Hälfte der Länder verlangt, und als eigene Bausteine Themen einzelner Länder |
+| Grundkurs | die EPA, die KMK-Themen für die Oberstufe, das grundlegende Niveau des Kerncurriculums und alles, was mehr als die Hälfte der Länder verlangt |
+| Leistungskurs-Kern | das erhöhte Niveau des Kerncurriculums und jedes weitere Lernziel, das mindestens vier Länder ausdrücklich verlangen |
+| Erweiterungen | was in der Oberstufe nur einzelne Länder verlangen |
+
+**Zehn Lernziele der Klassen 8 bis 10 nennt keine gemeinsame Anforderung.** Für diese Klassen gibt es nur einen Weg, ohne Erweiterungen. Was nur einzelne Länder dort unterrichten, ist nach dem [kanonischen Kurs](kanonischer-kurs-konzept.md) ein eigener Baustein, den ein Land weglassen kann. So stehen sieben Lernziele im Ordner „Recht im Alltag“, die vor allem Bayern verlangt, und zwei zum Marketing, das sieben Länder verlangen. Das zehnte behandelt, was Digitalisierung für Käufer und Anbieter ändert. Auch das verlangen sieben Länder, und es ergänzt das Marktmodell.
+
+**Bilanz und Gewinnrechnung gehören zum Grundkurs.** Nur sieben Länder verlangen sie, aber die EPA nennen das Rechnungswesen als eines von drei Teilgebieten und verlangen, Kennzahlen zu deuten. Das kann nur, wer weiß, woher die Zahlen kommen.
+
+### Abgleich mit den Vorgaben
+
+Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-wirtschaft.requirements.json): 52 für die Klassen 8 bis 10, 183 auf grundlegendem und 41 auf erhöhtem Niveau. 32 davon lehrt der Kurs nicht, und die Liste sagt jeweils, warum. 28 gehören zu Politik und Wirtschaft, zum Beispiel Verfassung, Parteien, Sozialisation und die Gesetzgebung der EU. Drei gehören zur Ernährungs-, Gesundheits- und Medienbildung. Eine betrifft die persönliche Haltung, die nicht bewertet wird. Mit den Dokumenten vergleicht die Liste noch ein unbeteiligtes Modell, bevor die Kurse als Ganzes M8 bekommen.
+
+### Was die Länder gemeinsam verlangen
+
+Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Themen zugeordnet. Ein Thema zählt für ein Land, wenn mindestens eine Zeile es verlangt. Die Überschrift nennt das ganze Themenfeld, nicht jedes Land verlangt jeden Teil davon. Was gemeinsam ist, steht in der Anforderungsliste. Die Nummern sind dort die „Seite“ des Dokuments `laender-2026`. Eine zweite Lesung aller Zeilen folgt.
+
+**Klassen 8 bis 10.** Für 15 Länder liegen Lehrpläne vor, in Hessen beginnt das Fach erst in der Oberstufe. Gemeinsam ist, was mindestens acht verlangen.
+
+| Nr. | Thema | Länder |
+| ---: | --- | --- |
+| 1 | Bedürfnisse, Güter, Knappheit, ökonomisches Prinzip, Opportunitätskosten | 13: BB BE BW BY HB HH MV NW SH SL SN ST TH |
+| 2 | Geld: Funktionen, Geldformen, Zahlungsarten | 11: BB BE BW BY MV NW SH SL SN ST TH |
+| 3 | Haushaltsbudget, Sparen, Zeitbudget | 11: BB BE BW BY HB HH NI SH SN ST TH |
+| 4 | Kredit, Verschuldung, Überschuldung | 8: BW BY HH NW SH SN ST TH |
+| 5 | Konsumentscheidung, Werbung, Einflüsse auf Käufer | 15: BB BE BW BY HB HH MV NI NW RP SH SL SN ST TH |
+| 6 | Verbraucherschutz, Verbraucherrechte, Online-Kauf | 14: BB BE BW BY HB MV NI NW RP SH SL SN ST TH |
+| 7 | Vertrag, Kaufvertrag, Geschäftsfähigkeit | 10: BB BE BW BY NI NW RP SH ST TH |
+| 8 | Markt, Angebot, Nachfrage, Preisbildung | 15: BB BE BW BY HB HH MV NI NW RP SH SL SN ST TH |
+| 9 | Marktformen, Wettbewerb, Kartell | 10: BW HB HH MV NW SH SL SN ST TH |
+| 10 | Arbeitsteilung, Spezialisierung, Tausch | 9: BB BE BW BY HB NW SL SN TH |
+| 11 | Unternehmen: Ziele, Aufbau, Produktionsfaktoren, betriebliche Prozesse | 14: BB BE BW BY HB HH NI NW RP SH SL SN ST TH |
+| 12 | Gründung, Geschäftsmodell, Rechtsformen | 11: BB BE BW BY HH NW RP SH SN ST TH |
+| 13 | Arbeit und Arbeitswelt im Wandel, Digitalisierung der Arbeit | 15: BB BE BW BY HB HH MV NI NW RP SH SL SN ST TH |
+| 14 | Arbeitsvertrag, Arbeitsrecht, Jugendarbeitsschutz, Mitbestimmung, Tarif, Lohn | 13: BB BE BW HB HH MV NI NW RP SH SN ST TH |
+| 15 | Berufsorientierung, Bewerbung, Praktikum | 14: BB BE BW BY HB HH MV NI NW SH SL SN ST TH |
+| 16 | Wirtschaftskreislauf | 12: BB BE BW HB HH NI NW RP SH SN ST TH |
+| 17 | Wirtschaftsordnung, Soziale Marktwirtschaft | 12: BB BE BW HH MV NI NW RP SH SN ST TH |
+| 18 | Staat in der Wirtschaft: Steuern, Haushalt, öffentliche Güter | 11: BB BE BW BY MV NI NW RP SN ST TH |
+| 19 | Soziale Sicherung, Sozialversicherung, Gerechtigkeit, Armut | 8: BW HB MV NW RP SH SN ST |
+| 20 | Umwelt und Nachhaltigkeit in Konsum und Produktion | 14: BB BE BW HB HH MV NI NW RP SH SL SN ST TH |
+| 21 | Globalisierung, internationaler Handel, fairer Handel | 13: BB BE BW HB HH MV NI NW RP SH SN ST TH |
+| 22 | Europäische Union, Binnenmarkt, Euro, Europäische Zentralbank | 8: BW HH MV NI NW SN ST TH |
+| 23 | Konjunktur, Wachstum, Inflation, Arbeitslosigkeit | 11: BW BY HB HH MV NW RP SH SN ST TH |
+| 24 | Methoden: Statistiken, Medienbeiträge, Projekt, Präsentation, Modell | 10: BB BE BY HH MV SH SL SN ST TH |
+| 25 | Strukturwandel, regionale Wirtschaft, Standort | 12: BB BE BW HB MV NI NW RP SH SN ST TH |
+
+**Oberstufe.** Gemeinsam ist, was mindestens neun der 16 Länder verlangen. Nummer 50 gehört zu Politik und Wirtschaft.
+
+| Nr. | Thema | Länder |
+| ---: | --- | --- |
+| 26 | Preisbildung, Marktgleichgewicht, Elastizität, Renten, Staatseingriff im Markt | 13: BB BE BW BY HB HE MV NW SH SL SN ST TH |
+| 27 | Wirtschaftskreislauf, Volkswirtschaftliche Gesamtrechnung | 10: BE BY HH MV NI NW SH SL ST TH |
+| 28 | Bruttoinlandsprodukt, Wachstum, Wohlstandsindikatoren, Lebensqualität | 12: BB BE BY HE HH MV NW RP SH SN ST TH |
+| 29 | Marktformen, Unternehmenskonzentration, Preispolitik von Anbietern | 9: BB BE BW HB MV NW SH SL TH |
+| 30 | Marktversagen, externe Effekte, Güterarten, asymmetrische Information | 10: BB BW BY HE MV NI NW SH SL ST |
+| 31 | Umweltpolitik, Klimapolitik, Instrumente | 12: BB BE BW BY HE HH MV NI SH SL SN ST |
+| 32 | Konsumentscheidung, ökonomisches Verhaltensmodell, Verhaltensökonomik | 10: BB BE BW HH MV NW RP SH SL TH |
+| 33 | Wirtschaftsordnungen, Soziale Marktwirtschaft, Leitbilder, Denkschulen | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 34 | Konjunktur: Indikatoren, Zyklus, Prognose, Erklärungsmodelle | 11: BE BW HB HE HH MV NW SH SL ST TH |
+| 35 | Ziele der Wirtschaftspolitik, Stabilitätsgesetz, Zielkonflikte | 12: BW BY HB HH MV NI NW SH SL SN ST TH |
+| 36 | Nachfrageorientierung, Keynes, Fiskalpolitik, Multiplikator | 13: BE BY HB HE HH MV NI NW SH SL SN ST TH |
+| 37 | Angebotsorientierung, Neoklassik, Wachstumspolitik, Strukturpolitik | 14: BE BW BY HB HE HH MV NI NW RP SH SL SN TH |
+| 38 | Zentralbank, Geldpolitik, Transmission | 12: BW BY HB HE HH MV NW SH SL SN ST TH |
+| 39 | Euro, Währungsunion, Staatsschuldenkrise | 9: BW HE MV NW SH SL SN ST TH |
+| 40 | Arbeitsmarkt, Arbeitslosigkeit, Arbeitsmarktpolitik | 12: BE BW BY HE HH MV NI NW SH SL SN TH |
+| 41 | Einkommens- und Vermögensverteilung, Gerechtigkeit, Armut | 11: BE BY HB HE HH MV NI SH SL SN TH |
+| 42 | Globalisierung, Wertschöpfungsketten, internationale Unternehmen, Standortwettbewerb | 15: BB BE BW BY HB HE HH MV NI NW SH SL SN ST TH |
+| 43 | Handelspolitik, Protektionismus, Welthandelsorganisation, Abkommen | 14: BB BE BW BY HB HE HH MV NI NW SH SL SN TH |
+| 44 | Europäischer Binnenmarkt, wirtschaftliche Integration, Erweiterung | 10: BW BY HE MV NW RP SH SL SN TH |
+| 45 | Finanzmärkte, Finanzkrisen, Regulierung, Geldanlage | 13: BE BW BY HB HE HH MV NW SH SL SN ST TH |
+| 46 | Wirtschaftsethik, Unternehmensverantwortung, Lieferketten, Nachhaltigkeit im Unternehmen | 10: BB BW BY HH MV NW SH SL ST TH |
+| 47 | Unternehmensziele, Stakeholder, Strategie, Management | 11: BB BE BW BY HH NI NW SH SL ST TH |
+| 48 | Beschaffung, Produktion, Logistik, Qualität, Innovation | 9: BB BE BW BY NI NW SL ST TH |
+| 49 | Wissenschaftliches Arbeiten: Modelle, Hypothesen, Statistiken, Medienbeiträge, Projekte | 11: BB BE BW BY HB MV NI NW SH ST TH |
+| 50 | Demokratie, Verfassung, Parteien, Interessenverbände, Institutionen der Europäischen Union | 11: BE BY HB HE HH MV NI NW RP SH SN |
+
+**Zusätzlich im Leistungskurs.** Diese Lernziele nennt das Kerncurriculum nicht, aber mindestens vier Länder verlangen sie ausdrücklich.
+
+| Nr. | Thema | Länder |
+| ---: | --- | --- |
+| 51 | Volkswirtschaftliche Denkschulen und ihre Annahmen vergleichen | 5: BE HB MV SN ST |
+| 52 | Abschätzen, wie eine Steuer Verteilung, Preise und Verhalten verändert | 6: BB HB HE MV NW SH |
+| 53 | Investitionen mit Rechenverfahren vergleichen und eine Entscheidung begründen | 4: BB BE BY HH |
+| 54 | Möglichkeiten vergleichen, eine Investition zu finanzieren | 6: BB BE BW BY HH TH |
+| 55 | Die Mitbestimmung der Beschäftigten im Aufsichtsrat erklären und beurteilen | 4: BB BE NW RP |
+| 56 | Wirkungen und Hemmnisse der Geldpolitik erklären und beurteilen | 5: HB NW SL ST TH |
+| 57 | Erklären, was gemeinsame Regeln im europäischen Binnenmarkt erschwert, und Lösungen beurteilen | 5: BE MV NW RP SN |
+| 58 | Die Gestaltung der Weltwirtschaft an Zielen und Werten messen | 4: NW RP SL SN |
+| 59 | Für ein aktuelles gesamtwirtschaftliches Problem Lösungen entwickeln und erörtern | 5: BB BW BY ST TH |
+
+## 3. Was sich an den Lernzielen ändert
+
+Diese Änderungen kommen mit dem nächsten Paket. Bis dahin steht der Katalog unverändert.
+
+- **73 neue Lernziele.** Vieles, worauf andere Lernziele aufbauen, fehlte: das ökonomische Prinzip, Opportunitätskosten, wie ein Preis entsteht, Umsatz und Gewinn, das Bruttoinlandsprodukt, die Inflationsrate, die Sozialversicherung, komparative Kostenvorteile und die Zahlungsbilanz.
+- **Voraussetzungen.** Ein Lernziel verlangt künftig nur, was der nächste Schritt wirklich braucht, im Mittel ein bis zwei andere. Bisher bauten 81 Lernziele nur auf dem Einstieg des Fachs auf. 256 der 298 bestehenden bekommen andere Voraussetzungen. Aus einem anderen Fach wird nichts vorausgesetzt. Die Mathematik, die man braucht, wiederholt die Lektion.
+- **Texte.** Viele Lernziele waren schwer zu verstehen oder nicht prüfbar. 292 der 298 sind neu formuliert, und die englischen Fassungen sind neu.
+- **19 Lernziele ruhen.** Die meisten sagen dasselbe wie ein anderes.
+- **29 Lernziele zu Politik und Gesellschaft** bekommen ihren Platz im Kurs Politik und Wirtschaft. Sie behalten Kennung, Bild und Nachweise. In Hessen verlangt das Kerncurriculum einen Teil davon auch in diesem Fach, dort bleiben sie im Lernweg.
+
+Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte Ergebnisse und Lernpläne bleiben gültig.
+
+### Diese 19 Lernziele ruhen
+
+| Lernziel | Kennung | Warum es ruht | Ersatz |
+| --- | --- | --- | --- |
+| Verhaltensökonomische Aspekte des Konsums | `84955a75` | Das Ersatzziel sagt dasselbe genauer. | Entscheidungsfehler beim Konsum erkennen |
+| Wettbewerbspolitische Eingriffe einordnen | `21dc877b` | Dieselbe Leistung: Kartellverbot und Fusionskontrolle begründen. | Instrumente des Wettbewerbsschutzes begründen |
+| Kartell- und Fusionskontrolle | `1c92b15e` | Dieselbe Leistung: eine Fusion beurteilen. | Wettbewerbspolitische Maßnahmen beurteilen |
+| Wechselkursregime vergleichen | `b456e539` | Zwei Lernziele mit gleichem Titel und gleicher Leistung. | Wechselkursregime vergleichen |
+| Wechselkursmanagement instrumentieren | `84f7321d` | Dieselbe Leistung: Eingriffe und Zinsschritte einer Zentralbank. | Eingriffe am Devisenmarkt bewerten |
+| Währungspolitische Strategien | `cc57df5b` | Dieselbe Leistung, und keine amtliche Zeile nennt sie gesondert. | Eingriffe am Devisenmarkt bewerten |
+| Handelsabkommen beurteilen | `bc1ebc6a` | Dieselbe Leistung unter anderem Titel. | Handelsabkommen bewerten |
+| Konfliktlösungsansätze in der Wirtschaftsethik | `645e6ff8` | Nicht prüfbar formuliert, und keine amtliche Zeile nennt es. | Selbstverpflichtungen von Unternehmen beurteilen |
+| Medienbeiträge zur internationalen Verflechtung beurteilen | `7f1d5e9f` | Dieselbe Leistung an einem anderen Thema. | Wirtschaftspolitische Medienbeiträge beurteilen |
+| Spieltheoretische Modellvorhersagen mit Versuchsdaten vergleichen | `5a72a72a` | Keine amtliche Zeile nennt es, und kein anderes Lernziel baut darauf auf. | Spieltheoretische Grundmodelle auf Entscheidungssituationen anwenden |
+| Mentale Buchführung erklären | `2d933a56` | Keine amtliche Zeile nennt es, und kein anderes Lernziel baut darauf auf. | Begrenzte Rationalität in Entscheidungen erklären |
+| Gerichtszweige anhand von Zuständigkeitsregeln unterscheiden | `772b6d9f` | Keine amtliche Zeile nennt es, und kein anderes Lernziel baut darauf auf. | Eine Regelung auf Verhältnismäßigkeit prüfen |
+| NAIRU und Stabilisierungspolitik | `45430f89` | Nur eine Zeile streift es. Was die Schwelle für die Politik bedeutet, erklärt die Lektion des Ersatzziels. | NAIRU als unsichere Modellschwelle deuten |
+| Erwartungsbildung und Politikglaubwürdigkeit | `ff58f126` | Keine amtliche Zeile nennt es. Welche Rolle Erwartungen spielen, erklärt die Lektion des Ersatzziels. | Den Zielkonflikt der Phillips-Kurve erklären |
+| Währungskrisen analysieren | `f7034be8` | Dieselbe Leistung: Ursachen einer Währungskrise und Reaktionen darauf. | Eine Währungskrise erklären |
+| Ökonomische Zukunft verantwortungsbewusst mitgestalten | `fd913fec` | „Verantwortungsbewusst mitwirken“ lässt sich nicht prüfen. | Zukunftsszenarien und Handlungsmöglichkeiten entwickeln und beurteilen |
+| Unternehmen in dynamischen Märkten | `5ccb466f` | Dieselbe Leistung: auf Veränderungen am Markt reagieren. | Eine Anpassung des Angebots begründen |
+| Umwelt- und Lebensqualitätsindikatoren | `8b28e36b` | Teil des Ersatzziels. | Wohlstandsindikatoren vergleichen |
+| Umweltpolitische Debatten | `b7633a54` | Dieselbe Leistung: Konflikte um eine Umweltmaßnahme untersuchen. | Konflikte in der Umweltpolitik herausarbeiten |
+
+### Diese 29 Lernziele gehören zu Politik und Wirtschaft
+
+| Lernziel | Kennung |
+| --- | --- |
+| Leben und Arbeiten analysieren | `8768186a` |
+| Sozialer Wandel und Politik | `77edbcf9` |
+| Politische Sozialisation | `d7332142` |
+| Gesellschaftsdiagnosen | `7aef0e2f` |
+| Migration als Veränderungsfaktor | `7a3f0ae8` |
+| Familien- und Bildungsstrukturen analysieren | `c4c5bae8` |
+| Sozialstaatliche Reaktionen bewerten | `af772e72` |
+| Kulturelle Dimension des Wandels verstehen | `3bf3a322` |
+| Lebenswelten vergleichen | `f79decb1` |
+| Familien- und Bildungspolitik vergleichen | `0eaf70cd` |
+| Geschlechterrollen und Gleichstellung | `3ac589b5` |
+| Netzwerke und Sozialkapital | `bf851227` |
+| Grundrechte und Checks and Balances | `49a28d4c` |
+| Politische Beteiligung und Legitimation | `76a33679` |
+| EU-Institutionen und Entscheidungsprozesse | `8c4d53d1` |
+| Verfassungs- und Rechtsstaatkonflikte | `85cb48e1` |
+| Parteien- und Wahlsysteme vergleichen | `a1e0e2fc` |
+| Mehrebenen-Governance in der EU | `79edbe3a` |
+| Grundrechte in Fallbeispielen anwenden | `04cccbe4` |
+| Interessenvermittlung im Parteiensystem | `fc1d5252` |
+| Beteiligung und Legitimation in der EU | `ab556d14` |
+| Rechtsstaatliche Prinzipien prüfen | `6f96056d` |
+| Medien und Öffentlichkeit | `ffe6ed04` |
+| EU-Politikfelder untersuchen | `96c2c114` |
+| Verfassungsorgane und Verfahren | `8f0fde77` |
+| Populismus und Demokratieresilienz | `9483b637` |
+| Interessenvertretung auf EU-Ebene | `1c0d950c` |
+| Sanktionen und Handel | `7d0c69c6` |
+| Rechtsstaatsbezogene EU-Haushaltsmaßnahmen prüfen | `5aaf5abf` |
+
+## 4. Reihenfolge
+
+1. **Der Zuschnitt.** Dieses Paket: Bausteine, Ordner, Anforderungsliste und Bericht.
+2. **Das Fundament.** Neue Lernziele, Texte und Voraussetzungen kommen in den Katalog, jeweils mit geprüfter Erklärung und Bild. Dazu kommen Lektionen, Übungen und Abschlussaufgaben für alle 210 Bausteine. Die Ansichten ohne Land und die der Länder folgen dem Zuschnitt, und gespeicherte Lernpläne bleiben gültig. Das geht nur zusammen: Ein neues Lernziel ohne Abschlussaufgabe hätte keinen Nachweis, und das Fach fiele unter M7.
+3. **Lesungen und Durchlauf im Chat** für jeden Baustein: zuerst die 83 Bausteine der Klassen 8 bis 10 und der Einführungsphase, dann die 89 von Grundkurs und Leistungskurs, dann die 38 Erweiterungen.
+4. **Die Lehrpläne der Länder.** Jede amtliche Zeile wird ein zweites Mal gelesen und den neuen Lernzielen zugeordnet.
+5. **Die drei Kurse als Ganzes** mit je einer vollständigen Arbeit. Was dafür nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+6. **Politik und Wirtschaft** nach demselben Muster. Der Kurs nutzt die Bausteine zur Wirtschaft mit und ergänzt Politik und Gesellschaft.
+
+Die 293 älteren Aufgaben bleiben im Katalog. Welche davon den Kurs ohne Land verlassen, sobald neue Abschlussaufgaben da sind, sagt vorher eine vollständige Liste.
+
+### Regeln für die Texte
+
+Zu den Regeln aus [Chemie](m9-chemie.md#was-wir-beim-schreiben-gelernt-haben) kommen für Wirtschaft diese dazu:
+
+- **Ein Urteil wird nach seinen Gründen bewertet, nie nach der Position.** Eine Aufgabe lässt jede Meinung zu, die mit passenden Kriterien und Angaben begründet ist. Lektionen stellen strittige Fragen aus mehreren Sichtweisen dar.
+- **Zahlen haben eine Herkunft.** Echte Daten nennen Quelle und Stand. Erfundene heißen Modelldaten.
+- **Recht und Politik nennen ihren Stand.** Gesetze, Steuersätze und Leitzinsen ändern sich. Wo eine Aufgabe sie braucht, stehen sie in der Aufgabe.
+- **Keine Fragen nach dem eigenen Geld.** Aufgaben fragen nie nach Einkommen, Schulden, Familie oder Arbeitgeber der Lernenden. Sie arbeiten mit erfundenen Personen und Betrieben.
+- **Ein Modell ist keine Vorhersage.** Jede Lektion mit einem Modell sagt, was es annimmt und was es weglässt.
+- **Keine Empfehlung für echte Produkte.** Geldanlagen, Versicherungen und Kredite werden nach Kriterien verglichen, ohne Anbieter zu nennen.
+
+### Ein Paket einbauen
+
+Die Schritte stehen im [Plan für Mathematik und Physik](m9-mathematik-physik.md#ein-paket-einbauen). Bis die Ansichten dem Zuschnitt folgen, prüft ihn ein eigener Test: `python3 -m unittest test_canonical_school_course` in `scripts/`. Er stellt auch sicher, dass die beiden Listen oben vollständig sind.
+
+## 5. Womit wir das Niveau vergleichen
+
+Kriterium 3 verlangt den Vergleich mit echten Abituraufgaben. Einen Aufgabenpool der Länder wie in Mathematik oder Biologie gibt es für Wirtschaft nicht. Wir verweisen auf diese Quellen und übernehmen keine Texte:
+
+- Die [EPA](https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1989/1989_12_01-EPA-Wirtschaft.pdf#page=24) enthalten ab Seite 24 sechs schriftliche Prüfungsaufgaben samt erwarteten Leistungen, zwei auf grundlegendem und vier auf erhöhtem Niveau, dazu fünf mündliche.
+- Hessen legt mit den Abiturerlassen für [2027](https://kultus.hessen.de/sites/kultus.hessen.de/files/2026-08/abiturerlass_la_2027.pdf) und [2028](https://kultus.hessen.de/sites/kultus.hessen.de/files/2026-11/abiturerlass_la28.pdf) fest, welche Themenfelder geprüft werden.
+- Baden-Württemberg veröffentlicht [Musteraufgaben](https://www.schule-bw.de/faecher-und-schularten/berufliche-schularten/berufliches-gymnasium-oberstufe/bg_wg/volks-und-betriebswirtschaftslehre/musterpruefungen/H07-38%20Musteraufgaben%20WG%20V5%20Endfassung%20klein.pdf) für Volks- und Betriebswirtschaftslehre am beruflichen Gymnasium.

@@ -27,16 +27,15 @@ line here only when nearly every task depends on it, and this file stays at abou
 | champions and trials with learners | §7.5 |
 | how agents work here (CI, backend tests, evidence size, the machine) | §9 |
 
-## Current work (since 26 December 2026)
+## Current work (since 28 December 2026)
 
-Mathematics, Physics, Chemistry and Biology go to **M9 as whole courses**: grades 5 to 10 (Chemistry 8 to 10), GK
-and LK, each without a Land. The orders are the GitHub issues #668 (Chemistry), #669 (Biology), #670 (Mathematics)
-and #671 (Physics). Read the issue of your subject completely, then its working plan:
-[Chemistry](docs/dev/m9-chemie.md), [Biology](docs/dev/m9-biologie.md),
-[Mathematics and Physics](docs/dev/m9-mathematik-physik.md). In Mathematics and Physics all three courses have M8
-and M9 (28 December 2026).
+**Wirtschaftswissenschaften** and then **Politik und Wirtschaft** go to **M9 as whole courses**: grades 8 to 10, GK and
+LK, each without a Land. The Product Owner ordered it on 28 December 2026. Read the
+[working plan](docs/dev/m9-wirtschaft.md) first, and one of the four finished subjects as a pattern.
 
-**Finished as whole courses:** Chemistry (27 December 2026) and Biology (27 December 2026). A change of a title,
+**Finished with M8 and M9:** Chemistry, Biology (27 December 2026), Mathematics and Physics (28 December 2026), each with
+its order (GitHub issues #668 to #671) and its working plan: [Chemistry](docs/dev/m9-chemie.md),
+[Biology](docs/dev/m9-biologie.md), [Mathematics and Physics](docs/dev/m9-mathematik-physik.md). A change of a title,
 question, place, order or prerequisite there takes M8 and M9 back. Renew both readings and the run through the
 course before the merge, as the working plan of the subject says.
 

@@ -245,6 +245,30 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                         self.assertIn(folder['closingBlockId'], folder['children'])
                         self.assertGreaterEqual(len(folder['children']), 2)
 
+    def test_the_economics_cut_names_every_goal_it_leaves_out(self):
+        """This cut stands before its new goals, its tasks and its views. Until they follow, it is checked by itself,
+        and the working plan names every goal that has no place in it."""
+        data = read(CONFIG / 'canonical-course-wirtschaft.json')
+        goals = {g['id']: {**g, 'requires': []} for g in read(CATALOG / 'DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json')['goals']}
+        source = Course(data, goals)
+        placed = {g for b in data['blocks'] for g in b['goalIds']}
+        rollout = read(CATALOG.parent / 'quality/deep-understanding-rollout/de-gymnasium-math-physics.config.json')
+        ledger = next(s['semanticKindLedgerPath'] for s in rollout['subjects'] if s['subject'] == 'wirtschaftswissenschaften')
+        curricular = {row['goalId'] for row in read(CATALOG.parents[3] / ledger)['decisions'] if row['semanticKind'] == 'curricularAtomic'}
+        self.assertLessEqual(placed - {g for b in data['blocks'] for g in b.get('plannedGoalIds', [])}, curricular)
+        plan = (CATALOG.parents[3] / 'docs/dev/m9-wirtschaft.md').read_text(encoding='utf-8')
+        self.assertEqual([goals[g]['title'] for g in sorted(curricular - placed) if f'`{g[:8]}`' not in plan], [])
+        for name, folders in data['folders'].items():
+            for folder in folders:
+                with self.subTest(profile=name, folder=folder['title']):
+                    self.assertIn(folder['closingBlockId'], folder['children'])
+                    self.assertGreaterEqual(len(folder['children']), 2)
+                    self.assertLessEqual(set(folder['children']), source.blocks.keys() | {f['id'] for f in folders})
+        for row in read(CONFIG / 'canonical-course-wirtschaft.requirements.json')['requirements']:
+            with self.subTest(requirement=row['id']):
+                self.assertTrue(row['goalIds'] or row.get('reason'))
+                self.assertLessEqual(set(row['goalIds']), placed)
+
     def test_a_task_needs_goals_of_other_blocks_only_where_it_closes_their_folder(self):
         source = course('mathematik')
         def blocks(folder):

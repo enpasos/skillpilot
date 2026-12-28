@@ -104,12 +104,11 @@ def outlook(done, before, total, today):
 def report(read, earlier, today):
     """Every subject once: first those cut into building blocks, then the others by level and name."""
     # The frame above the subjects holds no goal of its own and is no subject.
-    levels = {row["subject"].casefold().replace(" ", "-"): row
-              for row in read(SUBJECTS)["curricula"] if row["atomicGoals"]}
+    levels = {row["landscapeId"]: row for row in read(SUBJECTS)["curricula"] if row["atomicGoals"]}
     before = awarded(earlier)
     courses = []
     for row in read(SCHOOL)["courses"]:
-        subject, blocks = levels.pop(row["subject"]), school_blocks(row, read)
+        subject, blocks = levels.pop(row["landscapeId"]), school_blocks(row, read)
         courses.append((row["subject"], subject["subject"], subject["level"], blocks, school_courses(row, subject, blocks)))
     courses.append((COURSE_KEY, *own_course(read)))
     result = []
@@ -117,6 +116,6 @@ def report(read, earlier, today):
         done = sum(b["state"] == M9 for b in blocks)
         result.append(dict(key=key, name=name, level=level, school=key != COURSE_KEY, blocks=blocks, courses=whole,
                            **outlook(done, before.get(key, 0), len(blocks), today)))
-    others = sorted(levels.items(), key=lambda item: (-int(item[1]["maturity"][1:]), item[0]))
-    return result + [dict(key=key, name=row["subject"], level=row["maturity"], school=True, blocks=[], courses=[])
-                     for key, row in others]
+    others = sorted(levels.values(), key=lambda row: (-int(row["maturity"][1:]), row["subject"].casefold()))
+    return result + [dict(key=row["subject"].casefold().replace(" ", "-"), name=row["subject"], level=row["maturity"],
+                          school=True, blocks=[], courses=[]) for row in others]
