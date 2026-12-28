@@ -2,6 +2,7 @@ package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -1453,6 +1454,46 @@ class LearningPlanNationalCourseIntegrationTest {
         var packaged = new CompositionViewService(state);
         assertThat(packaged.resolveStructureReference(move.section(move.firstUnit()))).isNotNull();
         assertThat(packaged.resolveStructureReference(move.section(move.formerSection()))).isNull();
+    }
+
+    /**
+     * A package brings the course of a Land without its history. A plan from before the common course of Economics then
+     * reads as it is stored, with its older tasks and its earlier section, and is outdated as a whole.
+     */
+    @Test
+    void aPackageReadsAnEarlierPlanOfALandAsStored() throws Exception {
+        String id = createLearner(ECONOMICS, false);
+        selectCourse(id, config("DE-HE", ECONOMICS, "CrossStage", "GK"));
+        String view = economicsView(views, "DE-HE", "CrossStage", "GK");
+        String section = "composition:" + view + ":structure:economics-e-phase-he-gk";
+        String goal = "a60e0541-80e1-5f94-86fd-073f5a00bee8";
+        String task = "64276b0c-cc52-5482-bbf8-2412a3f6cde3";
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        Function<List<String>, LearnerLearningPlanApi.Block> block = atoms -> new LearnerLearningPlanApi.Block("lernen",
+                "learning", section, "Lernen", day.minusDays(6), day, null, atoms, List.of(section), true);
+        storeRow(id, List.of(block.apply(List.of(goal, task))));
+
+        var state = mock(PackageCompositionViewState.class);
+        var offering = new PackageCompositionViewState.Offering("paket", "hessen-gk", ECONOMICS,
+                Map.of("schoolForm", "Gymnasium", "jurisdiction", "DE-HE", "stage", "CrossStage", "courseProfile", "GK"),
+                "single", null, List.of(view));
+        when(state.isManagedLandscape(anyString())).thenReturn(true);
+        when(state.offeringsByLandscapeId()).thenReturn(Map.of(ECONOMICS, List.of(offering)));
+        when(state.resolveOfferingDocument("hessen-gk")).thenReturn(views.findViewById(view));
+        when(state.findViewDocumentById(view)).thenReturn(views.findViewById(view));
+        var packaged = new LearnerService(owners, clientState, masteries, focus, catalog, mapping, decks,
+                new CompositionViewService(state), json, event -> {}, transactions, storedPlans);
+        var packagedPlans = new LearnerLearningPlanService(storedPlans, packaged, json, event -> {}, catalog);
+        new TransactionTemplate(transactions).executeWithoutResult(status -> {
+            assertThat(packaged.getPlanningScope(id, ECONOMICS).scopeAtomicGoalIds()).contains(goal).doesNotContain(task);
+            var stored = packagedPlans.getPlan(id, ECONOMICS, day);
+            assertThat(stored.stale()).isTrue();
+            assertThat(stored.blocks()).containsExactly(block.apply(List.of(goal, task)));
+        });
+        // The repository has the history: the section still names its goals, and the task has left the plan.
+        var read = plans.getPlan(id, ECONOMICS, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).containsExactly(block.apply(List.of(goal)));
     }
 
     // Before the cut the statistics deck required elementary derivatives and thereby the mean rate.

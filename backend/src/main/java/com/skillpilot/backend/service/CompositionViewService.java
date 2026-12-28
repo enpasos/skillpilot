@@ -330,11 +330,12 @@ public class CompositionViewService {
 
     /**
      * Whether the older tasks have left this view ({@link NationalPlanHistory#withdrawnTasks}): the course without a Land,
-     * and every view of a Land that took over the common course. Like the course itself, a package may supply it.
+     * which a package may supply, and every view of a Land that took over the common course. A package has no history of
+     * a Land, so the plan there keeps the tasks as long as its earlier sections cannot be read.
      */
     boolean leftOlderTasks(String viewId, String landscapeId) {
         return isNationalCourse(viewId, () -> landscapeId)
-                || ECONOMICS.equals(landscapeId) && PREVIOUS_LAND_COURSES.contains(viewId);
+                || ECONOMICS.equals(landscapeId) && hasLandCourseHistory(viewId);
     }
 
     /** A goal the view of a Land planned before the common course and plans no more. */
