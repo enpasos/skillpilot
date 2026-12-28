@@ -2730,6 +2730,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Im Schnitt 2 m/s, auf der Anzeige 3 m/s: Sekante gegen Tangente",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/sekante-und-tangente",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-01-sekante-tangente.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-01-sekante-tangente.de.thumb.webp"
+      },
+      "en": {
+        "title": "2 m/s on Average, 3 m/s Right Now: Secant vs. Tangent",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/sekante-und-tangente/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-01-sekante-tangente.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-01-sekante-tangente.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zurück am Nullpunkt, aber 14 m gerollt: Fläche im t-v-Diagramm",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/ort-und-strecke-nach-umkehr",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-02-ort-strecke-flaeche.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-02-ort-strecke-flaeche.de.thumb.webp"
+      },
+      "en": {
+        "title": "At Position 0 m After Rolling 14 m: Signed Area on a t-v Graph",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/ort-und-strecke-nach-umkehr/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-02-ort-strecke-flaeche.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-02-ort-strecke-flaeche.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Temposchritte, wachsende Wege: 1 m, 3 m, 5 m bei konstantem a",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/gleichmaessige-beschleunigung",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-03-gleichmaessig-beschleunigt.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-03-gleichmaessig-beschleunigt.de.thumb.webp"
+      },
+      "en": {
+        "title": "Equal Speed Steps, Growing Distances: 1 m, 3 m, 5 m at Constant a",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/gleichmaessige-beschleunigung/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-03-gleichmaessig-beschleunigt.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-03-gleichmaessig-beschleunigt.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fährt nach rechts, aber Kraft nach links? $\\sum F_{\\mathrm{ext}} = m \\cdot a$ statt Tempo-Mythos",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/kraeftebilanz-und-beschleunigung",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-04-grundgleichung-kraeftebilanz.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-04-grundgleichung-kraeftebilanz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Moving Right While Net Force Points Left? $\\sum F_{\\mathrm{ext}} = m \\cdot a$ vs. the Speed Myth",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/kraeftebilanz-und-beschleunigung/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-04-grundgleichung-kraeftebilanz.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-04-grundgleichung-kraeftebilanz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e918b31f-6f39-5dee-ade6-3617080fb24f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Konstantes Tempo, trotzdem beschleunigt: Warum $F_{\\mathrm{z}} = m v^2 / r$ nach innen zieht",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/zentripetalkraft-kreisbahn",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-05-zentripetalkraft-kreisbahn.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-05-zentripetalkraft-kreisbahn.de.thumb.webp"
+      },
+      "en": {
+        "title": "Constant Speed, Still Accelerating: Why $F_{\\mathrm{c}} = m v^2 / r$ Pulls Inward",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/zentripetalkraft-kreisbahn/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-05-zentripetalkraft-kreisbahn.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-05-zentripetalkraft-kreisbahn.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleichzeitig am Boden! Warum Vorwärtstempo die Fallzeit nicht verlängert",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/waagerechter-wurf-ueberlagerung",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.de.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Landing Instant! Why Forward Speed Never Adds Flight Time",
+        "path": "/comics/physik/e1-bewegung-und-kraefte/waagerechter-wurf-ueberlagerung/en",
+        "pdfPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.en.oer.pdf",
+        "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3068,6 +3176,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "coursePaths": {
       "de": "/comics/mathematik",
       "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "physics-e1",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/e1-bewegung-und-kraefte",
+      "en": "/comics/physik/e1-bewegung-und-kraefte/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
     }
   }
 ]
