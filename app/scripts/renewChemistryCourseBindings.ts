@@ -4,9 +4,10 @@
  * ledger and the current offer receipt of the Physics arrow check, which lists every catalog. It changes no decision and
  * no text.
  *
- *   npx tsx scripts/renewChemistryCourseBindings.ts [--subject biologie] --goal <goalId> [--goal <goalId> ...] [--write]
+ *   npx tsx scripts/renewChemistryCourseBindings.ts [--subject biologie] [--goal <goalId> ...] [--write]
  *
  * Name every goal whose catalog entry changed. An entry that was not named stays as it is, and the graph check reports it.
+ * Without a goal it renews the receipt only, which also names the bytes of the Physics catalog.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -26,9 +27,8 @@ while (args.length) {
   if (arg === '--write') write = true
   else if (arg === '--goal' && args[0]) named.push(args.shift()!)
   else if (arg === '--subject' && ['chemie', 'biologie'].includes(args[0])) subject = args.shift()!
-  else throw new Error('Usage: renewChemistryCourseBindings.ts [--subject biologie] --goal <goalId> [--goal <goalId> ...] [--write]')
+  else throw new Error('Usage: renewChemistryCourseBindings.ts [--subject biologie] [--goal <goalId> ...] [--write]')
 }
-if (!named.length) throw new Error('Name the changed goals')
 
 const catalog: SkillLandscape = read(gymnasium + `canonical/DE_DEU_S_GYM_CANONICAL_${subject.toUpperCase()}.de.json`)
 const goals = new Map(catalog.goals.map(goal => [goal.id, goal]))

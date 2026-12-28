@@ -1,8 +1,10 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { PublicFilmPlayer } from '../components/PublicFilmPlayer'
 import { getPublicVideo, type VideoRoute } from '../config/publicVideos'
 import { useLanguage } from '../contexts/LanguageContext'
+
+const CoachFilmPage = lazy(() => import('../components/coachFilm/CoachFilmPage'))
 
 export function PublicVideoView({ route }: { route: VideoRoute }) {
   const { language, setLanguage } = useLanguage()
@@ -17,5 +19,8 @@ export function PublicVideoView({ route }: { route: VideoRoute }) {
 
   if (lang !== activeLanguage) return <Navigate to={`${route}/${activeLanguage}`} replace />
 
-  return <PublicFilmPlayer key={video.url} route={route} language={activeLanguage} video={video} />
+  if (!video.file) {
+    return <Suspense fallback={null}><CoachFilmPage key={activeLanguage} route={route} language={activeLanguage} title={video.title} description={video.description} /></Suspense>
+  }
+  return <PublicFilmPlayer key={video.file.url} route={route} language={activeLanguage} title={video.title} file={video.file} />
 }

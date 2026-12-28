@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from generate_mathematics_foreign_acquisition_policy import authored_places, earliest_consumer
 from generate_mathematics_seki_excerpts import POLICY as SEKI_POLICY, build_excerpt
+from goals_before_english_images import goals_before_english_images
 from math_course_predecessor import Q3_ASSESSMENT_EDITIONS
 from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR, encode, parent_index, read, structure
 
@@ -83,7 +84,7 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         change = replay['q3Assessments']
         self.assertEqual(change['previousCatalogSha256WithoutLearningUnits'],
                          'b45e491ab1ba053983c88a1792cd6a21968e5cf4aa9ce8e842f84fa0f81c2902')
-        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        catalog = goals_before_english_images(read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), ROOT)
         _remove_course_tasks(catalog, replay['courseTasks'])
         _restore_goal_editions(catalog, replay['goalEditions'])
         _remove_course_goals(catalog, replay['courseGoals'])
@@ -111,7 +112,7 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         from math_course_predecessor import (_remove_course_goals, _remove_course_tasks, _restore_assessment_editions,
                                              _restore_goal_editions, _sha256)
         replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
-        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        catalog = goals_before_english_images(read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), ROOT)
         _remove_course_tasks(catalog, replay['courseTasks'])
         _restore_goal_editions(catalog, replay['goalEditions'])
         _remove_course_goals(catalog, replay['courseGoals'])
@@ -161,7 +162,7 @@ class MathematicsPathBReplayTest(unittest.TestCase):
     def test_course_tasks_leave_the_calendar_only_as_they_were_released(self):
         from math_course_predecessor import _remove_course_tasks, _sha256
         layer = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['courseTasks']
-        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        catalog = goals_before_english_images(read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), ROOT)
         listed = read(ROOT / 'scripts/config/mathematics-course-tasks.json')['tasks']
         self.assertEqual([task['goalId'] for task in listed], [task['goalId'] for task in layer['tasks']])
         _remove_course_tasks(copy.deepcopy(catalog), layer)

@@ -90,8 +90,8 @@ export function planningGoalDefinition(goal: LearningGoal): string {
     ...('examples' in goal && { examples: goal.examples }) })
 }
 
-// The English texts of a link translate a picture that was reviewed with its German texts. They were
-// added later, name no performance and are read with the picture in the reading of the block.
+// The English edition of a link translates a picture that was reviewed with its German texts. It was added
+// later, names no performance and has a review of its own (scripts/goal_image_editions.mjs).
 export function withoutEnglishLinkTexts(goal: LearningGoal): LearningGoal {
   if (!goal.resourceLinks) return goal
   return { ...goal, resourceLinks: goal.resourceLinks.map(link => {
@@ -99,6 +99,8 @@ export function withoutEnglishLinkTexts(goal: LearningGoal): LearningGoal {
     delete reviewed.titleEn
     delete reviewed.descriptionEn
     delete reviewed.altTextEn
+    delete reviewed.urlEn
+    delete reviewed.reviewStatusEn
     return reviewed
   }) }
 }
