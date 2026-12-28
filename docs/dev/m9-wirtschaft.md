@@ -6,7 +6,7 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-**Der Kurs ist gebaut.** Er hat 217 Bausteine mit 380 Lernzielen. Jeder Baustein hat eine Lektion, eine Übung und eine Abschlussaufgabe, alles auf Deutsch und Englisch. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und zehn Kartenstapel mit 67 Karten.
+**Der Kurs ist gebaut.** Er hat 217 Bausteine mit 380 Lernzielen. Jeder Baustein hat eine Lektion, eine Übung und eine Abschlussaufgabe, alles auf Deutsch und Englisch. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und elf Kartenstapel mit 130 Karten.
 
 **M9 hat noch kein Baustein.** Zwei Leser eines anderen Modells haben jeden Text beim Schreiben geprüft, aber das zählt nicht als Abnahme. Es fehlen für jeden Baustein eine Lesung mit eigener Lösung durch jemanden, der nicht mitgeschrieben hat, und der Durchlauf im Chat. Danach folgen die Belege für die drei Kurse als Ganzes. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
 
@@ -95,7 +95,7 @@ Die drei Dokumente der Kultusministerkonferenz liegen auch [im Repository](https
 
 **Ein Land nimmt einen Baustein ganz, sobald sein Lehrplan ein Lernziel daraus nennt.** Was der Lehrplan nennt, ist dort Ziel. Die übrigen Lernziele des Bausteins sind Vorbereitung. So bleibt sein Gedanke zusammen, und dieselbe Abschlussaufgabe passt in jedem Land.
 
-Aus dieser Regel schreibt `scripts/land_school_course.py` 45 Ansichten, für jedes Land fünf: die Mittelstufe, die Oberstufe und den ganzen Weg, die beiden letzten je als Grundkurs und als Leistungskurs. Reihenfolge, Ordner und Titel sind überall gleich. In Hessen enthält die Mittelstufe nur, was der Lehrplan der Oberstufe an Grundlagen verlangt. Was ein Land über den gemeinsamen Kurs hinaus verlangt, steht am Ende unter „Weitere Themen dieses Landes“. Ältere Aufgaben, die in einem Land gelten, stehen dort als weitere Aufgaben im passenden Halbjahr.
+Aus dieser Regel schreibt `scripts/land_school_course.py` 80 Ansichten, für jedes Land fünf: die Mittelstufe, die Oberstufe und den ganzen Weg, die beiden letzten je als Grundkurs und als Leistungskurs. Reihenfolge, Ordner und Titel sind überall gleich. In Hessen enthält die Mittelstufe nur, was der Lehrplan der Oberstufe an Grundlagen verlangt. Was ein Land über den gemeinsamen Kurs hinaus verlangt, steht am Ende unter „Weitere Themen dieses Landes“. Ältere Aufgaben, die in einem Land gelten, stehen dort als weitere Aufgaben im passenden Halbjahr.
 
 ### Abgleich mit den Vorgaben
 
