@@ -6,7 +6,9 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-Der Zuschnitt steht: 210 Bausteine mit 371 Lernzielen. 298 Lernziele gibt es schon, mit Bild und geprüfter Erklärung. 73 sind neu und noch zu schreiben. Lektionen und Übungen fehlen allen Bausteinen. 42 haben eine ältere Aufgabe zu genau ihren Lernzielen, aber noch keine Abschlussaufgabe nach den heutigen Regeln. Kein Baustein hat M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-wirtschaft.json`.
+**Der Kurs ist gebaut.** Er hat 217 Bausteine mit 379 Lernzielen. Jeder Baustein hat eine Lektion, eine Übung und eine Abschlussaufgabe, alles auf Deutsch und Englisch. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und zehn Kartenstapel mit 67 Karten.
+
+**M9 hat noch kein Baustein.** Zwei Leser eines anderen Modells haben jeden Text beim Schreiben geprüft, aber das zählt nicht als Abnahme. Es fehlen für jeden Baustein eine Lesung mit eigener Lösung durch jemanden, der nicht mitgeschrieben hat, und der Durchlauf im Chat. Danach folgen die Belege für die drei Kurse als Ganzes. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
 
 | Kursteil | Bausteine | Lernziele | davon neu |
 | --- | ---: | ---: | ---: |
@@ -17,7 +19,7 @@ Der Zuschnitt steht: 210 Bausteine mit 371 Lernzielen. 298 Lernziele gibt es sch
 | Erweiterungen | 39 | 63 | 1 |
 | **Summe** | **217** | **379** | **80** |
 
-**Für Lernende ändert der Zuschnitt noch nichts.** Lernkarte, Lernpläne und Aufgaben folgen ihm erst, wenn die neuen Lernziele geschrieben und geprüft sind. Bis dahin zeigt der Bericht für dieses Fach eine leere Lernkarte.
+**Das ändert sich für Lernende.** Lernkarte, Vorschläge und Aufgaben folgen jetzt dem Kurs, ohne Land und in allen 16 Ländern. Gespeicherte Ergebnisse, Lernpläne und Kartenstände bleiben gültig.
 
 ## 2. Wie der Kurs aufgebaut ist
 
@@ -65,7 +67,7 @@ Einzelne Bausteine: Klasse 8: „Wünsche und knappe Mittel“, „Was eine Ents
 
 Einzelne Bausteine: Q1 (LK): „Denkschulen der Wirtschaftspolitik“, „Wen eine Steuer wirklich trifft“, „Wettbewerbspolitik der Europäischen Union“, „Wie viel Macht Käufer haben“, „Neues verdrängt Altes“, „Eine Investition beurteilen“, „Eine Investition finanzieren“, „Mitbestimmung im Aufsichtsrat“ · Q2 (LK): „Lasten zwischen den Generationen“, „Grenzen des Wachstums“ · Q3 (LK): „Neuere Erklärungen des Handels“, „Anhaltende Überschüsse und Defizite“, „Währungssysteme und ihr Trilemma“, „Banken krisenfest machen“, „Wer Risiken bewertet“, „Regeln für die Weltwirtschaft“, „Mitreden, ohne gewählt zu sein“, „Was ein Staat noch allein entscheidet“, „Warum manche Länder aufholen“, „Wenn Fachkräfte auswandern“, „Wann Entwicklungszusammenarbeit wirkt“, „Der ökologische Umbau der Wirtschaft“, „Die Wirtschaft von morgen“
 
-Dazu kommen 38 Erweiterungen: Kauf- und Strafrecht, Handelsregister und Insolvenz, Spieltheorie und Verhaltensökonomik, Preissetzung, Unternehmensstrategie, Personal und Fertigung, Geldanlage, Entwicklungsländer, Wirtschaft in Geschichte und Kultur sowie andere Wirtschaftsordnungen.
+Dazu kommen 39 Erweiterungen: Kauf- und Strafrecht, Handelsregister und Insolvenz, Spieltheorie und Verhaltensökonomik, Preissetzung, Unternehmensstrategie, Personal und Fertigung, Geldanlage, Entwicklungsländer, Wirtschaft in Geschichte und Kultur sowie andere Wirtschaftsordnungen.
 
 ### Was über Grundkurs und Leistungskurs entscheidet
 
@@ -75,6 +77,8 @@ Dazu kommen 38 Erweiterungen: Kauf- und Strafrecht, Handelsregister und Insolven
 - Für die Klassen bis 10 nennt der [KMK-Bericht zur wirtschaftlichen Bildung](https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/2001/2001_10_19-Wirtschaftliche-Bildung-allg-Schulen.pdf) typische Themen, ebenso die [KMK-Empfehlung zur Verbraucherbildung](https://www.kmk.org/fileadmin/Dateien/pdf/PresseUndAktuelles/2013/Verbraucherbildung.pdf).
 - Das [hessische Kerncurriculum von 2024](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/input/HE/upper-secondary/kerncurriculum_gymnasiale_oberstufe-wirtschaftswissenschaften.pdf) sagt bei jedem Themenfeld, was zum grundlegenden und was nur zum erhöhten Niveau gehört.
 - Die Lehrpläne aller Länder zeigen, was gemeinsam verlangt wird. Diese Zählung steht [weiter unten](#was-die-lander-gemeinsam-verlangen).
+
+Die drei Dokumente der Kultusministerkonferenz liegen auch [im Repository](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/input/KMK/README.md).
 
 | Kursteil | enthält |
 | --- | --- |
@@ -87,13 +91,19 @@ Dazu kommen 38 Erweiterungen: Kauf- und Strafrecht, Handelsregister und Insolven
 
 **Bilanz und Gewinnrechnung gehören zum Grundkurs.** Nur sieben Länder verlangen sie, aber die EPA nennen das Rechnungswesen als eines von drei Teilgebieten und verlangen, Kennzahlen zu deuten. Das kann nur, wer weiß, woher die Zahlen kommen.
 
+### Wie ein Land aus dem Kurs auswählt
+
+**Ein Land nimmt einen Baustein ganz, sobald sein Lehrplan ein Lernziel daraus nennt.** Was der Lehrplan nennt, ist dort Ziel. Die übrigen Lernziele des Bausteins sind Vorbereitung. So bleibt sein Gedanke zusammen, und dieselbe Abschlussaufgabe passt in jedem Land.
+
+Aus dieser Regel schreibt `scripts/land_school_course.py` 45 Ansichten, für jedes Land fünf: die Mittelstufe, die Oberstufe und den ganzen Weg, die beiden letzten je als Grundkurs und als Leistungskurs. Reihenfolge, Ordner und Titel sind überall gleich. Was ein Land über den gemeinsamen Kurs hinaus verlangt, steht am Ende unter „Weitere Themen dieses Landes“. Ältere Aufgaben, die in einem Land gelten, stehen dort als weitere Aufgaben im passenden Halbjahr.
+
 ### Abgleich mit den Vorgaben
 
-Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-wirtschaft.requirements.json): 52 für die Klassen 8 bis 10, 183 auf grundlegendem und 41 auf erhöhtem Niveau. 32 davon lehrt der Kurs nicht, und die Liste sagt jeweils, warum. 28 gehören zu Politik und Wirtschaft, zum Beispiel Verfassung, Parteien, Sozialisation und die Gesetzgebung der EU. Drei gehören zur Ernährungs-, Gesundheits- und Medienbildung. Eine betrifft die persönliche Haltung, die nicht bewertet wird. Mit den Dokumenten vergleicht die Liste noch ein unbeteiligtes Modell, bevor die Kurse als Ganzes M8 bekommen.
+Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-wirtschaft.requirements.json): 52 für die Klassen 8 bis 10, 183 auf grundlegendem und 47 auf erhöhtem Niveau. 32 davon lehrt der Kurs nicht, und die Liste sagt jeweils, warum. 28 gehören zu Politik und Wirtschaft, zum Beispiel Verfassung, Parteien, Sozialisation und die Gesetzgebung der EU. Drei gehören zur Ernährungs-, Gesundheits- und Medienbildung. Eine betrifft die persönliche Haltung, die nicht bewertet wird. Mit den Dokumenten vergleicht die Liste noch ein unbeteiligtes Modell, bevor die Kurse als Ganzes M8 bekommen.
 
 ### Was die Länder gemeinsam verlangen
 
-Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Themen zugeordnet. Ein Thema zählt für ein Land, wenn mindestens eine Zeile es verlangt. Die Überschrift nennt das ganze Themenfeld, nicht jedes Land verlangt jeden Teil davon. Was gemeinsam ist, steht in der Anforderungsliste. Die Nummern sind dort die „Seite“ des Dokuments `laender-2026`. Eine zweite Lesung aller Zeilen folgt.
+Ein Modell hat jeder der 2164 amtlichen Zeilen aus 16 Ländern ihre Themen zugeordnet. Ein Thema zählt für ein Land, wenn mindestens eine Zeile es verlangt. Die Überschrift nennt das ganze Themenfeld, nicht jedes Land verlangt jeden Teil davon. Was gemeinsam ist, steht in der Anforderungsliste. Die Nummern sind dort die „Seite“ des Dokuments `laender-2026`.
 
 **Klassen 8 bis 10.** Für 15 Länder liegen Lehrpläne vor, in Hessen beginnt das Fach erst in der Oberstufe. Gemeinsam ist, was mindestens acht verlangen.
 
@@ -130,7 +140,7 @@ Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Theme
 | Nr. | Thema | Länder |
 | ---: | --- | --- |
 | 26 | Preisbildung, Marktgleichgewicht, Elastizität, Renten, Staatseingriff im Markt | 13: BB BE BW BY HB HE MV NW SH SL SN ST TH |
-| 27 | Wirtschaftskreislauf, Volkswirtschaftliche Gesamtrechnung | 10: BE BY HH MV NI NW SH SL ST TH |
+| 27 | Wirtschaftskreislauf, Volkswirtschaftliche Gesamtrechnung | 11: BB BE BY HH MV NI NW SH SL ST TH |
 | 28 | Bruttoinlandsprodukt, Wachstum, Wohlstandsindikatoren, Lebensqualität | 12: BB BE BY HE HH MV NW RP SH SN ST TH |
 | 29 | Marktformen, Unternehmenskonzentration, Preispolitik von Anbietern | 9: BB BE BW HB MV NW SH SL TH |
 | 30 | Marktversagen, externe Effekte, Güterarten, asymmetrische Information | 10: BB BW BY HE MV NI NW SH SL ST |
@@ -146,16 +156,16 @@ Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Theme
 | 40 | Arbeitsmarkt, Arbeitslosigkeit, Arbeitsmarktpolitik | 12: BE BW BY HE HH MV NI NW SH SL SN TH |
 | 41 | Einkommens- und Vermögensverteilung, Gerechtigkeit, Armut | 11: BE BY HB HE HH MV NI SH SL SN TH |
 | 42 | Globalisierung, Wertschöpfungsketten, internationale Unternehmen, Standortwettbewerb | 15: BB BE BW BY HB HE HH MV NI NW SH SL SN ST TH |
-| 43 | Handelspolitik, Protektionismus, Welthandelsorganisation, Abkommen | 14: BB BE BW BY HB HE HH MV NI NW SH SL SN TH |
+| 43 | Handelspolitik, Protektionismus, Welthandelsorganisation, Abkommen | 13: BE BW BY HB HE HH MV NI NW SH SL SN TH |
 | 44 | Europäischer Binnenmarkt, wirtschaftliche Integration, Erweiterung | 10: BW BY HE MV NW RP SH SL SN TH |
 | 45 | Finanzmärkte, Finanzkrisen, Regulierung, Geldanlage | 13: BE BW BY HB HE HH MV NW SH SL SN ST TH |
-| 46 | Wirtschaftsethik, Unternehmensverantwortung, Lieferketten, Nachhaltigkeit im Unternehmen | 10: BB BW BY HH MV NW SH SL ST TH |
+| 46 | Wirtschaftsethik, Unternehmensverantwortung, Lieferketten, Nachhaltigkeit im Unternehmen | 9: BW BY HH MV NW SH SL ST TH |
 | 47 | Unternehmensziele, Stakeholder, Strategie, Management | 11: BB BE BW BY HH NI NW SH SL ST TH |
 | 48 | Beschaffung, Produktion, Logistik, Qualität, Innovation | 9: BB BE BW BY NI NW SL ST TH |
-| 49 | Wissenschaftliches Arbeiten: Modelle, Hypothesen, Statistiken, Medienbeiträge, Projekte | 11: BB BE BW BY HB MV NI NW SH ST TH |
+| 49 | Wissenschaftliches Arbeiten: Modelle, Hypothesen, Statistiken, Medienbeiträge, Projekte | 10: BE BW BY HB MV NI NW SH ST TH |
 | 50 | Demokratie, Verfassung, Parteien, Interessenverbände, Institutionen der Europäischen Union | 11: BE BY HB HE HH MV NI NW RP SH SN |
 
-**Zusätzlich im Leistungskurs.** Diese Lernziele nennt das Kerncurriculum nicht, aber mindestens vier Länder verlangen sie ausdrücklich.
+**Zusätzlich im Leistungskurs.** Diese Lernziele verlangen mindestens vier Länder ausdrücklich.
 
 | Nr. | Thema | Länder |
 | ---: | --- | --- |
@@ -175,19 +185,44 @@ Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Theme
 | 64 | Beurteilen, welchen Spielraum die nationale Wirtschafts- und Sozialpolitik bei internationaler Verflechtung behält | 5: BB HE NW SH SN |
 | 65 | Den Einfluss von Nichtregierungsorganisationen auf die Regeln der Weltwirtschaft beurteilen | 5: BW HH NW SH SN |
 
-## 3. Was sich an den Lernzielen ändert
+### Was die Länder darüber hinaus verlangen
 
-Diese Änderungen kommen mit dem nächsten Paket. Bis dahin steht der Katalog unverändert.
+Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zugeordnet, und wo sie sich unterschieden, hat ein dritter entschieden. 1234 Zeilen deckt der Kurs ganz, bei 930 bleibt ein Teil offen. Meist ist das eine Einzelheit, die nur ein oder zwei Länder nennen, oder es gehört in ein anderes Fach. Diese Themen verlangen je drei Länder in der Oberstufe, und noch behandelt sie kein Lernziel:
 
-- **73 neue Lernziele.** Vieles, worauf andere Lernziele aufbauen, fehlte: das ökonomische Prinzip, Opportunitätskosten, wie ein Preis entsteht, Umsatz und Gewinn, das Bruttoinlandsprodukt, die Inflationsrate, die Sozialversicherung, komparative Kostenvorteile und die Zahlungsbilanz.
-- **Voraussetzungen.** Ein Lernziel verlangt künftig nur, was der nächste Schritt wirklich braucht, im Mittel ein bis zwei andere. Bisher bauten 81 Lernziele nur auf dem Einstieg des Fachs auf. 256 der 298 bestehenden bekommen andere Voraussetzungen. Aus einem anderen Fach wird nichts vorausgesetzt. Die Mathematik, die man braucht, wiederholt die Lektion.
-- **Texte.** Viele Lernziele waren schwer zu verstehen oder nicht prüfbar. 292 der 298 sind neu formuliert, und die englischen Fassungen sind neu.
-- **19 Lernziele ruhen.** Die meisten sagen dasselbe wie ein anderes.
+| Bereich | Thema | Länder |
+| --- | --- | --- |
+| Wirtschaftsordnung | Entstehung der Sozialen Marktwirtschaft | BB HE MV |
+| | wirtschaftliche Freiheitsrechte | HH MV SN |
+| | Sozialstaatsgebot des Grundgesetzes | MV NW SN |
+| | ökosoziale Marktwirtschaft | BY SH SN |
+| | Marxismus | MV SN ST |
+| Wirtschaftspolitik | wer in Deutschland Wirtschaftspolitik macht | BB NW ST |
+| | Aufbau des Europäischen Systems der Zentralbanken | BB ST TH |
+| | Vermögenspolitik | MV NI TH |
+| | Politik in einer konkreten Krise | HH SN ST |
+| | Umbau der Energieversorgung | HH RP SH |
+| | Märkte für Rohstoffe | BB MV SH |
+| Unternehmen | Finanzierung von innen und außen | BB BE BW |
+| | eine eigene Marktforschung | BB BE MV |
+| | Kundendaten im Marketing | BB BW ST |
+| | Aufbau eines Unternehmens nach Stellen und Abteilungen | BE HE ST |
+| | eine betriebliche Entscheidung vorbereiten | BB BE SH |
+| | Nachhaltigkeit als Geschäftsstrategie | HH NW ST |
+
+**Ein Auszug war lückenhaft.** Für die Oberstufe in Brandenburg umschrieb unser älterer Auszug das amtliche Dokument nur und ließ verbindliche Inhalte aus. Er ist Wort für Wort neu gelesen und hat jetzt 157 statt 100 Zeilen. Ob die Auszüge der anderen Länder vollständig sind, prüfen wir in Schritt 4.
+
+## 3. Was sich an den Lernzielen geändert hat
+
+- **80 neue Lernziele.** Vieles, worauf andere Lernziele aufbauen, fehlte: das ökonomische Prinzip, Opportunitätskosten, wie ein Preis entsteht, Umsatz und Gewinn, das Bruttoinlandsprodukt, die Inflationsrate, die Sozialversicherung, komparative Kostenvorteile und die Zahlungsbilanz.
+- **Voraussetzungen.** Ein Lernziel verlangt nur, was der nächste Schritt wirklich braucht, im Mittel 1,5 andere. Zuvor bauten 81 Lernziele nur auf dem Einstieg des Fachs auf. 256 der 299 schon vorhandenen haben jetzt andere Voraussetzungen. Aus einem anderen Fach wird nichts vorausgesetzt. Die Mathematik, die man braucht, wiederholt die Lektion.
+- **Texte.** Viele Lernziele waren schwer zu verstehen oder nicht prüfbar. 295 der 299 sind neu formuliert, und die englischen Fassungen sind neu. Jeden Text haben zwei unabhängige Leser geprüft.
+- **18 Lernziele ruhen.** Die meisten sagen dasselbe wie ein anderes.
 - **29 Lernziele zu Politik und Gesellschaft** bekommen ihren Platz im Kurs Politik und Wirtschaft. Sie behalten Kennung, Bild und Nachweise. In Hessen verlangt das Kerncurriculum einen Teil davon auch in diesem Fach, dort bleiben sie im Lernweg.
+- **26 ältere Aufgaben ruhen,** weil sie ein ruhendes Lernziel prüfen.
 
 Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte Ergebnisse und Lernpläne bleiben gültig.
 
-### Diese 19 Lernziele ruhen
+### Diese 18 Lernziele ruhen
 
 | Lernziel | Kennung | Warum es ruht | Ersatz |
 | --- | --- | --- | --- |
@@ -246,14 +281,14 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 
 ## 4. Reihenfolge
 
-1. **Der Zuschnitt.** Dieses Paket: Bausteine, Ordner, Anforderungsliste und Bericht.
-2. **Das Fundament.** Neue Lernziele, Texte und Voraussetzungen kommen in den Katalog, jeweils mit geprüfter Erklärung und Bild. Dazu kommen Lektionen, Übungen und Abschlussaufgaben für alle 210 Bausteine. Die Ansichten ohne Land und die der Länder folgen dem Zuschnitt, und gespeicherte Lernpläne bleiben gültig. Das geht nur zusammen: Ein neues Lernziel ohne Abschlussaufgabe hätte keinen Nachweis, und das Fach fiele unter M7.
-3. **Lesungen und Durchlauf im Chat** für jeden Baustein: zuerst die 83 Bausteine der Klassen 8 bis 10 und der Einführungsphase, dann die 89 von Grundkurs und Leistungskurs, dann die 38 Erweiterungen.
-4. **Die Lehrpläne der Länder.** Jede amtliche Zeile wird ein zweites Mal gelesen und den neuen Lernzielen zugeordnet.
+1. **Der Zuschnitt.** Fertig seit dem 28. Dezember 2026: Bausteine, Ordner, Anforderungsliste und Bericht.
+2. **Das Fundament.** Dieses Paket: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land. Es ist so groß, weil nichts davon allein bestehen kann. Ein neues Lernziel ohne Abschlussaufgabe hätte keinen Nachweis, und das Fach fiele unter M7.
+3. **Lesungen und Durchlauf im Chat** für jeden Baustein: zuerst die 83 Bausteine der Klassen 8 bis 10 und der Einführungsphase, dann die 95 von Grundkurs und Leistungskurs, dann die 39 Erweiterungen.
+4. **Die Lehrpläne der Länder.** Die amtlichen Auszüge werden mit den Dokumenten verglichen, und offene Themen bekommen ein Lernziel oder einen Grund.
 5. **Die drei Kurse als Ganzes** mit je einer vollständigen Arbeit. Was dafür nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
 6. **Politik und Wirtschaft** nach demselben Muster. Der Kurs nutzt die Bausteine zur Wirtschaft mit und ergänzt Politik und Gesellschaft.
 
-Die 293 älteren Aufgaben bleiben im Katalog. Welche davon den Kurs ohne Land verlassen, sobald neue Abschlussaufgaben da sind, sagt vorher eine vollständige Liste.
+Die älteren Aufgaben stehen nicht im Kurs ohne Land. Im Katalog, in den Ländern und als gespeicherte Ergebnisse bleiben sie.
 
 ### Regeln für die Texte
 
@@ -265,10 +300,16 @@ Zu den Regeln aus [Chemie](m9-chemie.md#was-wir-beim-schreiben-gelernt-haben) ko
 - **Keine Fragen nach dem eigenen Geld.** Aufgaben fragen nie nach Einkommen, Schulden, Familie oder Arbeitgeber der Lernenden. Sie arbeiten mit erfundenen Personen und Betrieben.
 - **Ein Modell ist keine Vorhersage.** Jede Lektion mit einem Modell sagt, was es annimmt und was es weglässt.
 - **Keine Empfehlung für echte Produkte.** Geldanlagen, Versicherungen und Kredite werden nach Kriterien verglichen, ohne Anbieter zu nennen.
+- **Eine Karte nur für das, was man auswendig wissen muss.** Das sind Begriffe, Formeln und feste Regeln. Wer etwas aus dem Zusammenhang erklären kann, braucht dafür keine Karte.
 
 ### Ein Paket einbauen
 
-Die Schritte stehen im [Plan für Mathematik und Physik](m9-mathematik-physik.md#ein-paket-einbauen). Bis die Ansichten dem Zuschnitt folgen, prüft ihn ein eigener Test: `python3 -m unittest test_canonical_school_course` in `scripts/`. Er stellt auch sicher, dass die beiden Listen oben vollständig sind.
+Die Schritte stehen im [Plan für Mathematik und Physik](m9-mathematik-physik.md#ein-paket-einbauen). In Wirtschaft kommen zwei dazu:
+
+1. Nach `scripts/canonical_school_course.py` schreibt `python3 scripts/land_school_course.py wirtschaft` die Ansichten der Länder. Sie werden nie von Hand geändert.
+2. Danach berechnet `npm --prefix app run apply:applicability` neu, in welchen Ländern ein Lernziel gilt. Vorher `APPLICABILITY_APPLY_SCOPE=605bdaf6-32d5-56fd-8d92-5a80c2fd2901` setzen, sonst schreibt der Befehl in alle Fächer.
+
+Die Bindungen eines geänderten Lernziels erneuert `npx tsx scripts/renewChemistryCourseBindings.ts --subject wirtschaft --goal <id> --write` in `app/`. Zuschnitt und Ansichten prüfen `python3 -m unittest test_canonical_school_course` und `python3 -m unittest test_land_school_course` in `scripts/`.
 
 ## 5. Womit wir das Niveau vergleichen
 
@@ -277,3 +318,5 @@ Kriterium 3 verlangt den Vergleich mit echten Abituraufgaben. Einen Aufgabenpool
 - Die [EPA](https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1989/1989_12_01-EPA-Wirtschaft.pdf#page=24) enthalten ab Seite 24 sechs schriftliche Prüfungsaufgaben samt erwarteten Leistungen, zwei auf grundlegendem und vier auf erhöhtem Niveau, dazu fünf mündliche.
 - Hessen legt mit den Abiturerlassen für [2027](https://kultus.hessen.de/sites/kultus.hessen.de/files/2026-08/abiturerlass_la_2027.pdf) und [2028](https://kultus.hessen.de/sites/kultus.hessen.de/files/2026-11/abiturerlass_la28.pdf) fest, welche Themenfelder geprüft werden.
 - Baden-Württemberg veröffentlicht [Musteraufgaben](https://www.schule-bw.de/faecher-und-schularten/berufliche-schularten/berufliches-gymnasium-oberstufe/bg_wg/volks-und-betriebswirtschaftslehre/musterpruefungen/H07-38%20Musteraufgaben%20WG%20V5%20Endfassung%20klein.pdf) für Volks- und Betriebswirtschaftslehre am beruflichen Gymnasium.
+
+**Die drei Arbeiten folgen den EPA.** Im Abitur stehen je drei Aufgaben mit je 50 Punkten zur Wahl, zwei davon werden bearbeitet: im Grundkurs in 240 Minuten, im Leistungskurs in 300. Bestanden ist mit 45 Prozent. Die Arbeit nach Klasse 10 hat vier Pflichtaufgaben mit je 15 Punkten und dauert 180 Minuten. Sie ist mit der Hälfte der Punkte bestanden.
