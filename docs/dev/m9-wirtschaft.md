@@ -93,7 +93,7 @@ Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](
 
 ### Was die Länder gemeinsam verlangen
 
-Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Themen zugeordnet. Ein Thema zählt für ein Land, wenn mindestens eine Zeile es verlangt. Die Überschrift nennt das ganze Themenfeld, nicht jedes Land verlangt jeden Teil davon. Was gemeinsam ist, steht in der Anforderungsliste. Die Nummern sind dort die „Seite“ des Dokuments `laender-2026`. Eine zweite Lesung aller Zeilen folgt mit dem nächsten Paket.
+Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Themen zugeordnet. Ein Thema zählt für ein Land, wenn mindestens eine Zeile es verlangt. Die Überschrift nennt das ganze Themenfeld, nicht jedes Land verlangt jeden Teil davon. Was gemeinsam ist, steht in der Anforderungsliste. Die Nummern sind dort die „Seite“ des Dokuments `laender-2026`. Eine zweite Lesung aller Zeilen folgt.
 
 **Klassen 8 bis 10.** Für 15 Länder liegen Lehrpläne vor, in Hessen beginnt das Fach erst in der Oberstufe. Gemeinsam ist, was mindestens acht verlangen.
 
@@ -174,7 +174,7 @@ Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Theme
 Diese Änderungen kommen mit dem nächsten Paket. Bis dahin steht der Katalog unverändert.
 
 - **73 neue Lernziele.** Vieles, worauf andere Lernziele aufbauen, fehlte: das ökonomische Prinzip, Opportunitätskosten, wie ein Preis entsteht, Umsatz und Gewinn, das Bruttoinlandsprodukt, die Inflationsrate, die Sozialversicherung, komparative Kostenvorteile und die Zahlungsbilanz.
-- **Voraussetzungen.** Ein Lernziel verlangt künftig nur, was der nächste Schritt wirklich braucht, im Mittel ein bis zwei andere. Bisher bauten 81 Lernziele nur auf dem Einstieg des Fachs auf. 255 der 298 bestehenden bekommen andere Voraussetzungen. Aus einem anderen Fach wird nichts vorausgesetzt. Die Mathematik, die man braucht, wiederholt die Lektion.
+- **Voraussetzungen.** Ein Lernziel verlangt künftig nur, was der nächste Schritt wirklich braucht, im Mittel ein bis zwei andere. Bisher bauten 81 Lernziele nur auf dem Einstieg des Fachs auf. 256 der 298 bestehenden bekommen andere Voraussetzungen. Aus einem anderen Fach wird nichts vorausgesetzt. Die Mathematik, die man braucht, wiederholt die Lektion.
 - **Texte.** Viele Lernziele waren schwer zu verstehen oder nicht prüfbar. 292 der 298 sind neu formuliert, und die englischen Fassungen sind neu.
 - **19 Lernziele ruhen.** Die meisten sagen dasselbe wie ein anderes.
 - **29 Lernziele zu Politik und Gesellschaft** bekommen ihren Platz im Kurs Politik und Wirtschaft. Sie behalten Kennung, Bild und Nachweise. In Hessen verlangt das Kerncurriculum einen Teil davon auch in diesem Fach, dort bleiben sie im Lernweg.
@@ -242,12 +242,11 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 ## 4. Reihenfolge
 
 1. **Der Zuschnitt.** Dieses Paket: Bausteine, Ordner, Anforderungsliste und Bericht.
-2. **Lernziele und Ansichten.** Neue Lernziele, Texte und Voraussetzungen kommen in den Katalog, jeweils mit geprüfter Erklärung und Bild. Die Lehrpläne der Länder werden ein zweites Mal gelesen. Danach folgen die Ansichten ohne Land und die der Länder dem Zuschnitt. Gespeicherte Lernpläne bleiben gültig.
-3. **Klassen 8 bis 10 und Einführungsphase**, 83 Bausteine: Lektionen, Übungen, Abschlussaufgaben, Lesungen und der Durchlauf im Chat.
-4. **Grundkurs und Leistungskurs**, 89 Bausteine.
-5. **Erweiterungen**, 38 Bausteine.
-6. **Die drei Kurse als Ganzes** mit je einer vollständigen Arbeit. Was dafür nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
-7. **Politik und Wirtschaft** nach demselben Muster. Der Kurs nutzt die Bausteine zur Wirtschaft mit und ergänzt Politik und Gesellschaft.
+2. **Das Fundament.** Neue Lernziele, Texte und Voraussetzungen kommen in den Katalog, jeweils mit geprüfter Erklärung und Bild. Dazu kommen Lektionen, Übungen und Abschlussaufgaben für alle 210 Bausteine. Die Ansichten ohne Land und die der Länder folgen dem Zuschnitt, und gespeicherte Lernpläne bleiben gültig. Das geht nur zusammen: Ein neues Lernziel ohne Abschlussaufgabe hätte keinen Nachweis, und das Fach fiele unter M7.
+3. **Lesungen und Durchlauf im Chat** für jeden Baustein: zuerst die 83 Bausteine der Klassen 8 bis 10 und der Einführungsphase, dann die 89 von Grundkurs und Leistungskurs, dann die 38 Erweiterungen.
+4. **Die Lehrpläne der Länder.** Jede amtliche Zeile wird ein zweites Mal gelesen und den neuen Lernzielen zugeordnet.
+5. **Die drei Kurse als Ganzes** mit je einer vollständigen Arbeit. Was dafür nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+6. **Politik und Wirtschaft** nach demselben Muster. Der Kurs nutzt die Bausteine zur Wirtschaft mit und ergänzt Politik und Gesellschaft.
 
 Die 293 älteren Aufgaben bleiben im Katalog. Welche davon den Kurs ohne Land verlassen, sobald neue Abschlussaufgaben da sind, sagt vorher eine vollständige Liste.
 
