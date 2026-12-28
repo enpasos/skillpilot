@@ -26,7 +26,7 @@ An AI is good at explaining. But in a plain chat it is up to you to know what to
 
 *Excerpt from a recorded test session in our Linear Algebra course. Claude is the coach, and the learner is simulated. The layout is ours, and waiting time is cut.*
 
-**Real sessions are livelier.** We show a text chat here because it is easy to follow on a page. With Claude, for example, you can talk freely with your coach in voice mode. You can also upload a photo of your handwritten solution, and the coach checks it right away. [This video](https://skillpilot.com/coaching/en) gives you an impression.
+**Real sessions are livelier.** We show a text chat here because it is easy to follow on a page. With Claude, for example, you can talk freely with your coach in voice mode. You can also upload a photo of your handwritten solution, and the coach checks it right away. [This short film](https://skillpilot.com/coaching/en) gives you an impression.
 
 Zoomed out, the first part of that course looks like this. Each building block groups a few learning goals around one idea and ends with its own task. The arrows show what builds on what. [Open the map](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) and look around:
 
