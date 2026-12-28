@@ -36,7 +36,9 @@ jobs:
         with:
           fetch-depth: 2
           sparse-checkout-cone-mode: false
-          sparse-checkout: /scripts/ci_route.py
+          sparse-checkout: |
+            /scripts/ci_route.py
+            /scripts/config/unit-courses.json
       - name: Select affected jobs, falling back to the full run
         if: github.event_name == 'pull_request' && steps.checkout.outcome == 'success'
         id: paths

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { courseBookConfig, reportingCourses } from './lib/unitCourses'
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -47,14 +48,16 @@ try {
   const proof = await loadVerifiedPrerequisiteReductionContext({ repositoryRoot: root })
   await checkHessianViews('mathematik', 'math', scratch, proof)
   await checkHessianViews('physik', 'physics', scratch, proof)
-  const { config, model } = await loadGoalBookUnitChaptersBuildInputs(`${configs}/us-linear-algebra-mit-1806-aligned.json`, root)
-  const serialized = JSON.stringify(model)
-  parseAndValidateGoalBookUnitChaptersModel(serialized)
-  assert.equal(parseGoalBookRuntimeModel(JSON.parse(serialized)).pages.length, model.pages.length)
-  const visualizations = await loadGoalBookUnitVisualizations(model, await json(config.goalVisualizationQaPath), root)
-  const html = renderGoalBookUnitHtml(model, { feedbackBaseUrl, visualizations })
-  assert.ok(html.includes(model.pages[0].anchor))
-  console.log(`Linear Algebra: ${model.pages.length} rendered goal pages and ${visualizations.size} distinct figures.`)
+  for (const course of reportingCourses(root)) {
+    const { config, model } = await loadGoalBookUnitChaptersBuildInputs(courseBookConfig(course, 'en'), root)
+    const serialized = JSON.stringify(model)
+    parseAndValidateGoalBookUnitChaptersModel(serialized)
+    assert.equal(parseGoalBookRuntimeModel(JSON.parse(serialized)).pages.length, model.pages.length)
+    const visualizations = await loadGoalBookUnitVisualizations(model, await json(config.goalVisualizationQaPath), root)
+    const html = renderGoalBookUnitHtml(model, { feedbackBaseUrl, visualizations })
+    assert.ok(html.includes(model.pages[0].anchor))
+    console.log(`${course.title}: ${model.pages.length} rendered goal pages and ${visualizations.size} distinct figures.`)
+  }
 } finally {
   await rm(scratch, { recursive: true, force: true })
 }

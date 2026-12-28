@@ -14,11 +14,10 @@ import { validateSemanticAtomicityRecordShape } from './lib/semanticAtomicityRec
 import { hasCompletedDeepUnderstandingVisualizationReview, intersectStrictGoalGates } from './reportDeepUnderstandingRollout'
 import { hasCompletedPositiveEvidenceReview, type PositiveGoalEvidenceReviewRecord } from './positiveGoalEvidenceProfileModel'
 
+import { courseBookConfig, unitCourse, type UnitCourse } from './lib/unitCourses'
+
 const atomicityRule = 'semantic-atomicity-v1'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-const courseDir = resolve(root, 'curricula/US/MIT_OCW/18.06-aligned')
-const reviewDir = resolve(courseDir, 'reviews/understanding')
-const courseFile = resolve(courseDir, 'json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json')
 const sha = (data: string | Buffer) => 'sha256:' + createHash('sha256').update(data).digest('hex')
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'))
 const unique = (ids: string[]) => new Set(ids)
@@ -36,7 +35,7 @@ interface Review {
   profiles: Evidence
   atomicity: Evidence
 }
-type Course = SkillLandscape & { courseQualityProfile: { levels: { level: string; status: string }[] } }
+type Course = SkillLandscape & { courseQualityProfile?: { levels: { level: string; status: string }[] } }
 type Visual = Parameters<typeof hasCompletedDeepUnderstandingVisualizationReview>[0]
   & { goalId: string; landscapeId: string; imageUrl: string; publicAssetPath: string }
 interface Atomicity {
@@ -44,7 +43,7 @@ interface Atomicity {
   fingerprint: string
   status: string
 }
-function checkedFile(reference: Evidence) {
+function checkedFile(reviewDir: string, reference: Evidence) {
   assert.match(reference.file, /^[a-z0-9][a-z0-9.-]*$/, 'a review file must be in the course evidence folder')
   const bytes = readFileSync(resolve(reviewDir, reference.file))
   assert.equal(sha(bytes), reference.sha256, 'changed review: ' + reference.file)
@@ -54,15 +53,19 @@ function records<T>(text: string): T[] {
   return text.trim().split(/\r?\n/).map(line => JSON.parse(line))
 }
 
-export const reviewContext = (goals: Map<string, LearningGoal>, goalIds: readonly string[]) =>
-  understandingReviewContext(goals, goalIds, courseDir)
+export const reviewContext = (goals: Map<string, LearningGoal>, goalIds: readonly string[], definition = unitCourse()) =>
+  understandingReviewContext(goals, goalIds, resolve(root, definition.directory))
 
-export async function reportUnderstanding(indexPath = resolve(reviewDir, 'review-index.json')) {
+export async function reportUnderstanding(definition: UnitCourse = unitCourse(), indexPath?: string) {
+  const courseDir = resolve(root, definition.directory)
+  const reviewDir = resolve(courseDir, 'reviews/understanding')
+  const courseFile = resolve(courseDir, definition.catalog)
   const course: Course = read(courseFile)
+  assert.equal(course.landscapeId, definition.landscapeId)
   const index: { schemaVersion: number; landscapeId: string; reviews: Review[]
     /** Later independent readings of goals whose text changed, in order, each bound to the texts it confirmed.
      * A later round binds a goal anew; an earlier round keeps the text it read. */
-    followUp: { reading: Evidence; goals: Record<string, string> }[] } = read(indexPath)
+    followUp: { reading: Evidence; goals: Record<string, string> }[] } = read(indexPath ?? resolve(reviewDir, 'review-index.json'))
   assert.equal(index.schemaVersion, 2)
   assert.equal(index.landscapeId, course.landscapeId)
   const goals = new Map(course.goals.map(goal => [goal.id, goal]))
@@ -80,19 +83,19 @@ export async function reportUnderstanding(indexPath = resolve(reviewDir, 'review
   const recall: { decisions: { id: string }[] } = read(resolve(courseDir, 'reviews/recall/decisions.json'))
   const gates = { D: new Set<string>(), P: new Set<string>(), A: new Set<string>(), M: unique(recall.decisions.map(d => d.id)), V: new Set<string>() }
   const editions = await Promise.all(['-de', ''].map(async suffix => {
-    const configPath = 'app/scripts/config/goal-books/us-linear-algebra-mit-1806-aligned' + suffix + '.json'
+    const configPath = courseBookConfig(definition, suffix ? 'de' : 'en')
     const { config, model } = await loadGoalBookUnitChaptersBuildInputs(configPath, root)
     assert.equal(config.language, suffix ? 'de' : 'en', 'incorrect book language')
-    assert.equal(config.bookId, 'us-linear-algebra-mit-1806-aligned' + suffix)
+    assert.equal(config.bookId, definition.bookId + suffix)
     assert.equal(resolve(root, config.landscapePath), courseFile, 'book must use the served catalog')
     assert.equal(resolve(root, config.goalVisualizationQaPath), resolve(courseDir, 'goal-visualization-qa.json'))
     return { paths: config.evidenceReviewPaths.map(path => resolve(root, path)),
       pages: new Map(model.pages.map(page => [page.goalId, page.evidenceReview])) }
   }))
-  assert.ok(Array.isArray(index.followUp) && index.followUp.length > 0, 'follow-up readings must be a list of rounds')
+  assert.ok(Array.isArray(index.followUp), 'follow-up readings must be a list of rounds')
   const followUps = new Map<string, string>()
   for (const round of index.followUp) {
-    checkedFile(round.reading)
+    checkedFile(reviewDir, round.reading)
     for (const [id, fingerprint] of Object.entries(round.goals)) followUps.set(id, fingerprint)
   }
   for (const [id, fingerprint] of followUps) {
@@ -107,26 +110,26 @@ export async function reportUnderstanding(indexPath = resolve(reviewDir, 'review
   for (const review of index.reviews) {
     const expected = [...review.goalIds].sort()
     assert.ok(expected.length > 0, 'understanding review has no goals')
-    assert.equal(reviewContext(goals, expected), review.contextSha256, 'stale review context: ' + review.batch)
+    assert.equal(reviewContext(goals, expected, definition), review.contextSha256, 'stale review context: ' + review.batch)
     for (const [source, ending] of [[review.readerA, '-review-a.md'], [review.readerB, '-review-b.md'],
       [review.synthesis, '-synthesis.md'], [review.visuals, '-visuals.md'], [review.profiles, '.jsonl'],
       [review.atomicity, '-atomicity.jsonl']] as const) {
       assert.equal(source.file, review.batch + ending, 'review artifact belongs to another batch or role')
     }
     assert.notEqual(review.readerA.sha256, review.readerB.sha256, 'two distinct independent readings required')
-    for (const evidence of [review.readerA, review.readerB, review.synthesis, review.visuals]) checkedFile(evidence)
+    for (const evidence of [review.readerA, review.readerB, review.synthesis, review.visuals]) checkedFile(reviewDir, evidence)
     assert.equal(unique(review.resolvedDescriptions).size, review.resolvedDescriptions.length)
     for (const id of review.resolvedDescriptions) {
       assert.ok(expected.includes(id), 'description synthesis assigned to the wrong review')
       gates.D.add(id)
     }
-    const profiles = records<PositiveGoalEvidenceReviewRecord>(checkedFile(review.profiles))
-    const decisions = records<Atomicity>(checkedFile(review.atomicity))
+    const profiles = records<PositiveGoalEvidenceReviewRecord>(checkedFile(reviewDir, review.profiles))
+    const decisions = records<Atomicity>(checkedFile(reviewDir, review.atomicity))
     assert.deepEqual(profiles.map(p => p.goalId).sort(), expected, 'wrong profile coverage')
     assert.deepEqual(decisions.map(a => a.goalId).sort(), expected, 'wrong atomicity coverage')
     for (const decision of decisions) {
       const goal = goals.get(decision.goalId)!
-      const config = { landscapeId: course.landscapeId, reviewId: 'linear-algebra-atomicity', ruleVersion: atomicityRule }
+      const config = { landscapeId: course.landscapeId, reviewId: definition.shortKeyPrefix + 'atomicity', ruleVersion: atomicityRule }
       assert.deepEqual(validateSemanticAtomicityRecordShape(decision, config), [])
       assert.equal(decision.fingerprint, fingerprintGoal(goal, config.ruleVersion))
       if (decision.status === 'atomic') gates.A.add(goal.id)
@@ -160,7 +163,7 @@ export async function reportUnderstanding(indexPath = resolve(reviewDir, 'review
     }
   }
   const complete = intersectStrictGoalGates(scope, Object.values(gates))
-  const levels = course.courseQualityProfile.levels
+  const levels = course.courseQualityProfile?.levels ?? []
   if (levels.some(level => level.level === 'M7' && level.status === 'verified')) {
     assert.ok(levels.slice(0, 6).every(level => level.status === 'verified') && complete.length === scope.size,
       'M7 requires M6 and current decisions at all five gates for every understanding goal')
@@ -176,8 +179,11 @@ export async function reportUnderstanding(indexPath = resolve(reviewDir, 'review
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const report = await reportUnderstanding()
+  const at = process.argv.indexOf('--course')
+  assert(at < 0 || process.argv[at + 1], '--course requires a key or landscape ID')
+  const definition = unitCourse(at < 0 ? undefined : process.argv[at + 1])
+  const report = await reportUnderstanding(definition)
   console.log(process.argv.includes('--json') ? JSON.stringify(report, null, 2)
-    : 'Linear Algebra understanding goals: ' + report.complete.length + '/' + report.expected
+    : definition.title + ' understanding goals: ' + report.complete.length + '/' + report.expected
       + ' with all five checks; ' + JSON.stringify(report.gates))
 }

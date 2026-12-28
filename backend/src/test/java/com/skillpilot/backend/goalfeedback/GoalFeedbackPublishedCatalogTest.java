@@ -40,7 +40,9 @@ class GoalFeedbackPublishedCatalogTest {
                 "lernzielbuch/de-gym-biologie-bundesweit.book-model.json",
                 "lernzielbuch/de-gym-wirtschaftswissenschaften-bundesweit.book-model.json",
                 "lernzielbuch/us-linear-algebra-mit-1806-aligned.book-model.json",
-                "lernzielbuch/us-linear-algebra-mit-1806-aligned-de.book-model.json"));
+                "lernzielbuch/us-linear-algebra-mit-1806-aligned-de.book-model.json",
+                "lernzielbuch/planck-radiation-law-de.book-model.json",
+                "lernzielbuch/planck-radiation-law.book-model.json"));
         JsonNode economicsBook = mapper.readTree(Files.readAllBytes(publicRoot.resolve(
                 "lernzielbuch/de-gym-wirtschaftswissenschaften-bundesweit.book-model.json"))).path("book");
         assertThat(economicsBook.path("id").asText()).isEqualTo("de-gym-wirtschaftswissenschaften-bundesweit");

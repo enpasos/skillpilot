@@ -1,6 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import unitCourses from './config/unit-courses.json'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -200,8 +202,17 @@ function deployDecks() {
   }
 
   let copied = 0
-  for (const fileName of CURRICULUM_DECK_FILES) {
-    const sourcePath = path.join(SOURCE_DIR, fileName)
+  const sources = CURRICULUM_DECK_FILES.map(name => path.join(SOURCE_DIR, name))
+  for (const course of unitCourses) {
+    const catalog = path.join(ROOT_DIR, course.directory, course.catalog)
+    if (!fs.existsSync(catalog)) continue
+    const directory = path.dirname(catalog)
+    for (const name of fs.readdirSync(directory).sort()) {
+      if (/_deck\.(de|en)\.json$/u.test(name)) sources.push(path.join(directory, name))
+    }
+  }
+  for (const sourcePath of sources) {
+    const fileName = path.basename(sourcePath)
 
     if (!fs.existsSync(sourcePath)) {
       console.error(`Missing source deck file: ${sourcePath}`)

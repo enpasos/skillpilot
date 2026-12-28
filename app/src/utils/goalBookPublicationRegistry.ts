@@ -34,6 +34,14 @@ const LINEAR_ALGEBRA_COURSE = {
   }),
 } as const
 
+const PLANCK_COURSE = {
+  landscapeId: 'aebed442-a0f3-593b-aaa4-8d8bd48c8218',
+  edition: 'unit-chapters-v1',
+  subject: 'physics',
+  label: Object.freeze({ de: 'Das Plancksche Strahlungsgesetz', en: "Planck's Radiation Law" }),
+  subtitle: Object.freeze({ de: 'Bonuskurs nach der Schulphysik', en: 'Bonus course after school physics' }),
+} as const
+
 export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
   Object.freeze({
     bookId: 'de-gym-mathematik-bundesweit',
@@ -94,6 +102,11 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
     artifactStem: 'us-linear-algebra-mit-1806-aligned-de',
     configPath: 'scripts/config/goal-books/us-linear-algebra-mit-1806-aligned-de.json',
     language: 'de',
+  }),
+  ...(['de', 'en'] as const).map(language => {
+    const bookId = language === 'de' ? 'planck-radiation-law-de' : 'planck-radiation-law'
+    return Object.freeze({ ...PLANCK_COURSE, bookId, artifactStem: bookId, language,
+      configPath: `scripts/config/goal-books/${bookId}.json` })
   }),
 ]) satisfies readonly GoalBookPublicationDefinition[]
 

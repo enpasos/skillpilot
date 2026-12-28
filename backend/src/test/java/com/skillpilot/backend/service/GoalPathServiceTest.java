@@ -29,6 +29,8 @@ class GoalPathServiceTest {
     private static final String INDUCTION = "44444444-0000-4000-8000-000000000001";
     private static final String BESIDE = "55555555-0000-4000-8000-000000000001";
     private static final String VECTOR = "66666666-0000-4000-8000-000000000001";
+    private static final String PLANCK = "aebed442-a0f3-593b-aaa4-8d8bd48c8218";
+    private static final String RADIATION = "88888888-0000-4000-8000-000000000001";
     private static final String SUM = "77777777-0000-4000-8000-000000000001";
 
     private final ObjectMapper json = new ObjectMapper();
@@ -51,14 +53,20 @@ class GoalPathServiceTest {
                           {"id":"%s","title":"Induktionsgesetz $U_i$ und Lenz’sche Größe","titleEn":"Law of induction","description":"Induktion","requires":["%s","%s"]}]}
                         """.formatted(PHYSICS, WHY, INDUCTION, FRACTIONS, WHY)),
                 catalog("""
-                        {"landscapeId":"%s","title":"Lineare Algebra · angelehnt an MIT","titleEn":"Linear Algebra · aligned with MIT","goals":[
+                        {"landscapeId":"%s","learningUnitCoverage":"complete","title":"Lineare Algebra · angelehnt an MIT","titleEn":"Linear Algebra · aligned with MIT","goals":[
                           {"id":"course","title":"Lineare Algebra","contains":["part-a","part-b"]},
                           {"id":"part-a","title":"Auffrischung","titleEn":"Refresher","contains":["%s"]},
                           {"id":"part-b","title":"Teil I","titleEn":"Part I","contains":["block"]},
                           {"id":"block","title":"Summen","titleEn":"Sums","contains":["%s"]},
                           {"id":"%s","title":"Vektor","description":"Vektor"},
                           {"id":"%s","title":"Summe","description":"Summe","requires":["%s"]}]}
-                        """.formatted(LINEAR_ALGEBRA, VECTOR, SUM, VECTOR, SUM, VECTOR)));
+                        """.formatted(LINEAR_ALGEBRA, VECTOR, SUM, VECTOR, SUM, VECTOR)),
+                catalog("""
+                        {"landscapeId":"%s","learningUnitCoverage":"complete","title":"Strahlungsgesetz","goals":[
+                          {"id":"planck-root","contains":["planck-part"]},
+                          {"id":"planck-part","title":"Wärmestrahlung","contains":["%s"]},
+                          {"id":"%s","title":"Spektrum"}]}
+                        """.formatted(PLANCK, RADIATION, RADIATION)));
         LandscapeService landscapes = mock(LandscapeService.class);
         when(landscapes.getAll()).thenReturn(catalogs);
         when(landscapes.getLandscapeIdForGoal(any())).thenAnswer(call -> catalogs.stream()
@@ -134,6 +142,14 @@ class GoalPathServiceTest {
         assertThat(path.subjects()).containsExactly(new Named(LINEAR_ALGEBRA, "Lineare Algebra"));
         assertThat(path.goal().unit()).isEqualTo("Summen");
         assertThat(path.mapAddress()).isEqualTo("/explorer/" + SUM + "?l=" + LINEAR_ALGEBRA + "&map=1");
+    }
+
+    @Test
+    void anotherUnitCourseLinksToItsOwnMapAndPart() {
+        GoalPath path = paths.path(RADIATION, false).orElseThrow();
+
+        assertThat(path.mapAddress()).isEqualTo("/explorer/" + RADIATION + "?l=" + PLANCK + "&map=1");
+        assertThat(path.stages()).extracting(Named::title).containsExactly("Wärmestrahlung");
     }
 
     private static Map<String, String> course(String profile) {
