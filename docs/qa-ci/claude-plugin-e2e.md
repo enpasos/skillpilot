@@ -369,7 +369,12 @@ Every evidence file states that layer and
   its readings, also when it is part of an exam. The same holds in every
   course for a free program in the browser, such as a molecular modeller,
   geometry software or a spreadsheet. The learner model imagines these
-  readings; the evidence shows its words. After a passed closing task
+  readings; the evidence shows its words. Some goals ask for an own set-up with
+  equipment of the school, such as an electric motor or a transistor circuit.
+  The course names them under `experimentGoalIds`, and only while one of them is
+  active does the learner report a set-up it built with a teacher present
+  (`experiment.persona`). The evidence states that no such experiment was carried
+  out. After a passed closing task
   the learner asks for a new topic when the coach offers only repetition.
   `--model` and `--learner-model` choose the
   models of a walk. A host may answer single messages with another model than

@@ -16,11 +16,11 @@ Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen f
 
 Ein Baustein des Grundkurses, den auch der Leistungskurs lehrt, zählt in beiden. Zusammen sind es 292 verschiedene, alle mit M9.
 
-**In der Physik hat der Grundkurs M8 und M9** (27. Dezember 2026). Die Klassen 5 bis 10 und der Leistungskurs folgen.
+**In der Physik haben die Klassen 5 bis 10 und der Grundkurs M8 und M9** (28. Dezember 2026). Der Leistungskurs folgt.
 
 | Kurs der Physik | Bausteine | mit M9 | Ordner | Was noch fehlt |
 | --- | ---: | ---: | ---: | --- |
-| Klassen 5 bis 10 | 73 | 19 | 8 | die Klassen 8 bis 10 und zwei Bausteine aus Klasse 7 im Chat, die Abschlussarbeit und der Weg durch den ganzen Kurs |
+| Klassen 5 bis 10 | 76 | 76 | 8 | nichts. Er endet mit einer Abschlussarbeit nach Klasse 10: vier Aufgaben, 60 Punkte |
 | Grundkurs, E1 bis Q4 | 57 | 57 | 4 | nichts. Er endet mit einer Abiturarbeit: vier Aufgaben, drei davon gewählt, 90 Punkte |
 | Leistungskurs, E1 bis Q4 mit 61 Erweiterungen | 147 | 86 | 28 | die Erweiterungen, die Abiturarbeit und der Weg durch den ganzen Kurs |
 
@@ -30,11 +30,11 @@ Das lokale Dashboard zeigt für jedes Fach die Stufe und für jeden Baustein, ob
 
 | Kursteil | Bausteine | Lernziele | mit eigener Abschlussaufgabe |
 | --- | ---: | ---: | ---: |
-| Sek I | 191 | 460 | 191 |
+| Sek I | 194 | 469 | 194 |
 | Sek II bis zum Grundkurs (E und GK) | 149 | 431 | 149 |
 | Leistungskurs-Kern | 63 | 133 | 63 |
 | Erweiterungen | 109 | 318 | 78 |
-| **Summe** | **512** | **1.342** | **481** |
+| **Summe** | **515** | **1.351** | **484** |
 
 **Der größte Abstand lag in den Lerntexten.** Vor dieser Arbeit stand in beiden Fächern meist nur, was man können soll, im Mittel rund 200 Zeichen je Ziel. In der Linearen Algebra waren es 3.075 Zeichen mit einem durchgerechneten Beispiel. Der Coach erklärte aus eigenem Wissen, und niemand konnte prüfen, ob der Weg gangbar ist. Bei den Erweiterungen der Physik ist das noch so.
 
@@ -210,7 +210,7 @@ Erreicht ein Kurs M8, kommt er in `courseFloors` in `app/scripts/config/curricul
 
 ## 6. Offen
 
-- **Der Durchlauf im Chat** für 54 Bausteine der Physik: die Klassen 8 bis 10 und zwei Bausteine aus Klasse 7 (Reflexionsgesetz und Brechung). Er läuft je Schuljahr als ein durchgehender Lernweg, einmal mit und einmal ohne AutoPilot. Die älteren Prüfungen, an denen AutoPilot in der Physik hängen blieb, stehen seit dem 26. Dezember nicht mehr im Kurs ohne Land.
-- **Länder für neue Ziele.** Der Kurs brauchte acht Ziele, die im Katalog fehlten, sieben in der Qualifikationsphase und den Luftwiderstand in Klasse 8. Aus den Bildungsstandards für den Mittleren Schulabschluss kamen in der Mathematik zehn weitere dazu, etwa zu Tabellenblättern, Zugfiguren, Simulationen und Umfragen, aus denen für die Allgemeine Hochschulreife in der Physik sieben zu Recherche, Argumentation und Bewertung. Sie stehen im Kurs ohne Landesbezug. In die Ansichten der Länder kommen sie in einem eigenen Schritt, jeweils mit der amtlichen Fundstelle. Bis dahin sehen Lernende mit einem Land sie nicht.
+- **Der Leistungskurs der Physik:** die 61 Erweiterungen, die Abiturarbeit und der Weg durch den ganzen Kurs. Die Arbeit liegt in einem eigenen Zweig und kommt mit dem nächsten Pull Request.
+- **Länder für neue Ziele.** Der Kurs brauchte acht Ziele, die im Katalog fehlten, sieben in der Qualifikationsphase und den Luftwiderstand in Klasse 8. Aus den Bildungsstandards für den Mittleren Schulabschluss kamen in der Mathematik zehn weitere dazu, etwa zu Tabellenblättern, Zugfiguren, Simulationen und Umfragen, aus denen für die Allgemeine Hochschulreife in der Physik sieben zu Recherche, Argumentation und Bewertung und aus denen für den Mittleren Schulabschluss neun in Klasse 10: Induktion, Generator, elektromagnetisches Spektrum, Sensoren für Licht und Wärmestrahlung, Rückstrahlvermögen, Kippelemente und drei zu Quellen und Präsentation. Sie stehen im Kurs ohne Landesbezug. In die Ansichten der Länder kommen sie in einem eigenen Schritt, jeweils mit der amtlichen Fundstelle. Bis dahin sehen Lernende mit einem Land sie nicht.
 - **Länder für die neuen Abschlussaufgaben.** Auch sie stehen zuerst in den Ansichten ohne Land. Dort prüft der Qualitätsstatus jede Abschlussaufgabe des Kurses. Eine Landesansicht muss eine Aufgabe erst dann vollständig tragen, wenn sie sie aufnimmt.
 - **Zwei Abschlussaufgaben der Erweiterungen** in der Physik verlangen mehr als 85 Prozent der Punkte. Sie werden beim Bau ersetzt. Von Klasse 5 bis Q3 liegt keine mehr darüber.
