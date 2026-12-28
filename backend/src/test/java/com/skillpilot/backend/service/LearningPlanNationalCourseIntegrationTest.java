@@ -942,10 +942,16 @@ class LearningPlanNationalCourseIntegrationTest {
         var request = new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(topic));
         var goals = new TransactionTemplate(transactions).execute(status -> {
             var selected = new LinkedHashSet<>(before.getLearningPlanFocusAtomicGoalIds(id, subject, List.of(section)));
-            // Tasks that left the course leave the topic as well. 0 where the catalog of the subject is still growing.
+            // Tasks that left the course leave the topic as well.
             selected.removeAll(NationalPlanHistory.withdrawnTasks(subject));
-            if (size == 0) assertThat(selected).isNotEmpty();
-            else assertThat(selected).hasSize(size);
+            if (size > 0) {
+                assertThat(selected).hasSize(size);
+            } else {
+                // The catalog of this subject is still growing. A task that is new since then was never in the topic.
+                selected.retainAll(NationalPlanHistory.formerTargets("SekII".equals(stage)
+                        ? move.view().replace("-gym-", "-gym-sekii-") : move.view()));
+                assertThat(selected).isNotEmpty();
+            }
             assertThat(oldPlans.upsert(id, subject, request, day).stale()).isFalse();
             beforeMigration(id, subject);
             return selected;
