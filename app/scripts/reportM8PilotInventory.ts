@@ -9,6 +9,7 @@ import { collectCompositionProjectionRoleGoalIds, type CompositionView } from '.
 import { compareLearnerCompositionScopeMatches, scoreLearnerCompositionScope } from '../src/utils/learnerCompositionScopeMatching'
 import { atomicGoalKind } from '../src/utils/taskUnitPlacement'
 import { fingerprintCurrentCurriculumDocument as digest, loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
+import { goalBeforeEnglishImage } from './lib/goalsBeforeEnglishImages'
 import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
@@ -95,7 +96,9 @@ export function inventoryUnits(units: ProjectedViewUnit[], allGoals: ReadonlyMap
       openingGoalId: unit.openingGoalId ?? null, after: unit.after ?? [], ownGoalIds: unit.ownGoalIds,
       directRequires: Object.fromEntries(unit.ownGoalIds.map(id => [id, goal(id).requires ?? []])),
       preparationGoalIds, ...(closingTaskIds && { projectedClosingTaskIds: closingTaskIds }), assessments: ownedAssessments }
-    return { ...row, contentBinding: digest({ row, goals: [...unit.ownGoalIds, ...preparationGoalIds].map(goal) }),
+    // The recorded English edition of a goal image has a reading of its own. Without this, every package of English images
+    // in Mathematics or Physics would change the digest of the audited route, and two open pull requests would collide.
+    return { ...row, contentBinding: digest({ row, goals: [...unit.ownGoalIds, ...preparationGoalIds].map(id => goalBeforeEnglishImage(goal(id))) }),
       didacticReview: 'unverified' as const }
   })
   const allAssessments = [...rows.flatMap(row => row.assessments), ...assessmentsOf(outsideUnitIds)]
