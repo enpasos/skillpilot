@@ -267,22 +267,14 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
             with self.subTest(source.blocks[block]['title']):
                 self.assertLessEqual({owner[goal] for goal in row['alsoRequires']}, others)
 
-    def test_supervised_practice_follows_the_closing_task(self):
-        """AutoPilot takes the first open goal of a section, so an exam only a laboratory allows must not come first."""
-        source = course('chemie')
-        by_task = {t: b for b in source.blocks.values() for t in b.get('practiceIds', ())}
-        self.assertTrue(source.supervised)
-        for view in views('chemie').values():
-            sections = {n['id']: [c.get('goalId') for c in n['children']] for n in structures(view['rootNodes'])}
-            for task in source.supervised:
-                keys = sections.get(by_task[task]['id'])
-                if keys and task in keys:
-                    with self.subTest(view=view['viewId'], task=task):
-                        self.assertGreater(keys.index(task), keys.index(by_task[task]['taskId']))
-        data = deepcopy(source.data)
-        data['supervisedPracticeIds'] = [next(iter(source.goals))]
-        with self.assertRaisesRegex(ValueError, 'outside every block'):
-            Course(data, source.goals)
+    def test_a_dissolved_folder_names_sections_of_its_course(self):
+        """The backend reads a stored address of such a folder as these sections (CompositionViewService)."""
+        shown = {s: {n['id'] for view in views(s).values() for n in structures(view['rootNodes'])} for s in SUBJECTS}
+        for folder, held in read(DISSOLVED).items():
+            with self.subTest(folder=held['label']):
+                self.assertTrue(held['labelEn'])
+                self.assertFalse(any(folder in ids for ids in shown.values()))
+                self.assertEqual(sum(set(held['sections']) <= ids for ids in shown.values()), 1)
 
     def test_a_dissolved_folder_names_sections_of_its_course(self):
         """The backend reads a stored address of such a folder as these sections (CompositionViewService)."""

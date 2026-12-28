@@ -191,12 +191,16 @@ class CourseTaskScopeIntegrationTest {
 
     @Test
     void theNationalAdvancedChemistryCourseOffersTheClosingTaskOfTheFilmBlock() throws Exception {
-        // Fixing a film belongs to the basic course in Saxony and to the national advanced course.
+        // Fixing a film belongs to the basic course in Saxony and to the national advanced course. The older task on the
+        // same goal left the national course, whose block closes with its own task, and stays in Saxony.
+        String goal = "f4f7f028-10db-53f9-bdae-456e0c6d0896";
+        String closingTask = "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b";
+        String olderTask = "61c1d898-07b3-53a0-b8a0-a7c49006eff9";
         for (String stage : List.of("SekII", "CrossStage")) {
-            assertThat(targets(learner(CHEMISTRY, null, stage, null, "LK"))).as(stage).contains(
-                    "f4f7f028-10db-53f9-bdae-456e0c6d0896", "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
-                    "61c1d898-07b3-53a0-b8a0-a7c49006eff9");
+            assertThat(targets(learner(CHEMISTRY, null, stage, null, "LK"))).as(stage)
+                    .contains(goal, closingTask).doesNotContain(olderTask);
         }
+        assertThat(targets(learner(CHEMISTRY, "DE-SN", "CrossStage", null, "GK"))).contains(goal, closingTask, olderTask);
     }
 
     @ParameterizedTest

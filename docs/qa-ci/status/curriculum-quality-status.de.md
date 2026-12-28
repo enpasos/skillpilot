@@ -62,7 +62,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Fach | Bis Klasse 10 | Grundkurs | Leistungskurs |
 | --- | --- | --- | --- |
 | Biologie | M7 | M7 | M7 |
-| Chemie | M7 | M7 | M7 |
+| Chemie | M9 | M9 | M9 |
 | Mathematik | M9 | M9 | M9 |
 | Physik | M7 | M9 | M7 |
 

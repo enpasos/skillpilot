@@ -101,16 +101,17 @@ already holds such a goal keeps it (`former-preparations-20261217.json`). A clus
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. The first 247 blocks
 are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
 the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
-in both languages. The walk in chat has confirmed every block, so all 247 of them have M9 since 25 December 2026. An exam that
-needs a supervised experiment stands behind the closing task of its block
-(`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
-goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
+in both languages. The walk in chat has confirmed every block, so all 247 of them have M9 since 25 December 2026. When a learning
+area has no goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
 further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions). On 26 December 2026
 ten more followed for requirements of the KMK standards the course did not teach yet. All 273 have M9. Every requirement
 of the standards of 2020 and 2024 names its goals in
 `scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. Each of the three
 courses ends with a complete paper (`papers` in the course file), checked as a whole for every permitted selection, and the
-transitions between its grades or half-years are played in chat. A Land requires such a goal
+transitions between its grades or half-years are played in chat. Since 27 December 2026 all three courses have M8 and M9 as a whole: the older
+tasks and nine folders left the views without a Land, both readings of map and course are confirmed, and a free run completes
+each course with and without AutoPilot. `courseFloors` in `curriculum-maturity-floor-policy.json` holds the M8, so a change of a
+title, question, place, order or prerequisite needs both readings and the run again before the merge. A Land requires such a goal
 only where its official row names it. All 6186 official rows of the Länder have been read
 again since then (`*.row-reading-20261225.review.json`). A mapping file with `replacesEarlierMappings: true` replaces the
 earlier entries of exactly the rows it decides. This settles what is compulsory. The Länder a goal applies in still

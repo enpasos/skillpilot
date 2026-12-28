@@ -543,6 +543,12 @@ class LearningPlanNationalCourseIntegrationTest {
 
     static Stream<OlderTask> olderTasks() {
         return Stream.of(
+                new OlderTask("chemie", CHEMISTRY, "de-de-gym-chemistry-gk", "chemistry-e2", "chemistry-e2-practice",
+                        "ddb76915-4d63-5375-901d-4e659f5e9b09", "c91350bc-7d2e-523c-bd50-0324bccfcf98",
+                        "2339b9b1-39c8-59f1-9108-c46966ecf1fd"),
+                new OlderTask("chemie", CHEMISTRY, "de-de-gym-chemistry-gk", "chemistry-q3", "chemistry-q3-practice",
+                        "07879ea2-b6a1-5eb3-b548-15d45bbcb227", "23fc54ce-3519-5292-af90-71bc869f4ff1",
+                        "c31fa777-89c0-52f5-a6d9-d054027aabf5"),
                 new OlderTask("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
                         "j9", "j9-practice", "3a69dab2-3fe8-5076-a980-5b7ac1bd1127",
                         "e086671c-9f55-5d8b-8467-b6390dc6a879", "8a360e18-c40f-5e77-a445-1311a8f8430e"),
@@ -682,7 +688,13 @@ class LearningPlanNationalCourseIntegrationTest {
                         "54541d08-61cc-5a6d-b6d9-d0270a7d1949", "7bb3c312-f714-55e6-a31f-f31605a93760", derivedAndIntegrated),
                 new DissolvedFolder("mathematik", mathematics, "de-de-gym-math-lk", "LK", "6d7f1579-aded-5890-a54b-3da0c900baa4",
                         List.of("19f43636-5559-5292-af65-90e4677c8f19", "7b01c59e-4a89-5ba0-bb10-22d80e06f906"),
-                        "e7350739-c89f-5c7b-b4d1-717d6a767298", "164921f6-3bf7-5efc-a438-ea4759dca9ef", derivedAndIntegrated));
+                        "e7350739-c89f-5c7b-b4d1-717d6a767298", "164921f6-3bf7-5efc-a438-ea4759dca9ef", derivedAndIntegrated),
+                // The Nernst equation, Faraday's laws and the overpotential do not need one another.
+                new DissolvedFolder("chemie", CHEMISTRY, "de-de-gym-chemistry-lk", "LK",
+                        "af3a2fef-fc3b-582a-acce-83a042349567", List.of("d28efb4f-1176-5464-ac8a-3cf26e003e7c",
+                                "dded57ab-9641-5d87-82d2-c209930facdb", "78d0d286-27a4-5e80-89ba-224ec9cae32f"),
+                        "b781745a-256e-52b2-8d86-c1072845ccdd", "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+                        "1dc15fa2-fca4-56b0-b5c1-4d215613dde0"));
     }
 
     /** A folder goes, its sections stay: a plan, a date, a focus and a backup that name the folder read it as them. */
