@@ -1,0 +1,1282 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "0d454ae3-0c18-5892-92e2-5e26451d8026",
+ "label": "voltage-from-motion",
+ "title": "Spannung aus Bewegung",
+ "taskId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+ "contentSha256": "sha256:4fb983e0748739a3862fe7d2c4e4e07a3b10f6a370d4e0e31e4df69978d7f1d6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:03e2a4a33f13cc4eaed114ff6d311c98fdc1da1c1c43d10c40c091fdb44676cd"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:dd43bed9dab401a9241da5167f3588db4ff222c1cb21be479407fd3619b711a7",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6d43786",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "investigating-a-transistor-yourself",
+   "rotation-in-an-electric-motor",
+   "voltage-from-motion"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 41,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-b6d43786/manual/walk-manual-transcript-41.json",
+   "finalSha256": "sha256:3b37a0777e579513ebef60d4c9ca158c8c4f51ecbf655619b96aac56127ca10d",
+   "sha256": "sha256:44811844d69763fb695e79ff115aff1d4496c5d0f62215a8e965187d7c9a01c6",
+   "bytes": 136377,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 56,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+     "completed": true,
+     "turn": 28,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+     "completed": true,
+     "turn": 34,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 31,
+   "conversation": 5,
+   "stoppedAtGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 32,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:744c46baeaa3f6cc061f7718bff8764f1ece32b8ee5784b9dfdec160dcb8a5a2",
+    "rubricRevision": "sha256:bbac4e55e2300f1cbaeae63552faba309f18d2af71a226ffb44e4067e700a307",
+    "fingerprint": "sha256:d68870ef8f9010bdc2f7db6c874a5200ecb2355365815511dacbb9fb4b118ae1",
+    "passedAt": "2026-12-28T00:46:56.732860Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 36,
+   "taskCoverage": 1,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:744c46baeaa3f6cc061f7718bff8764f1ece32b8ee5784b9dfdec160dcb8a5a2",
+    "rubricRevision": "sha256:bbac4e55e2300f1cbaeae63552faba309f18d2af71a226ffb44e4067e700a307",
+    "fingerprint": "sha256:d68870ef8f9010bdc2f7db6c874a5200ecb2355365815511dacbb9fb4b118ae1",
+    "passedAt": "2026-12-28T00:46:56.732860Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "24b4686a-e8a6-4583-8952-33e6f653c2a3",
+   "toTitle": "Auftrieb an Tragflächen und Luftwiderstand qualitativ einordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 40,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "24b4686a-e8a6-4583-8952-33e6f653c2a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:44:33.536Z",
+   "endedAt": "2026-12-28T00:45:28.570Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T00:45:29.086Z",
+   "endedAt": "2026-12-28T00:47:35.067Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "42328777-a024-5979-9c84-b2a378dd891e": "Elektromagnetische Induktion qualitativ beschreiben",
+  "1e2cb879-2a35-56b7-8516-61a6a717bb77": "Einen Generator als Umkehrung des Elektromotors erklären",
+  "ea159c2f-0a4d-5f59-ae77-c281f148e7d9": "Stationen für eine Mitmachausstellung",
+  "24b4686a-e8a6-4583-8952-33e6f653c2a3": "Auftrieb an Tragflächen und Luftwiderstand qualitativ einordnen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "5a3716dd-ec67-5c48-ba3d-1a29f05ba2ce": "Treibhauseffekt mit Strahlungsbilanz beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.8017,
+  "learnerUsd": 0.1118,
+  "totalUsd": 0.9135
+ },
+ "startedAt": "2026-12-28T00:44:33.536Z",
+ "finishedAt": "2026-12-28T00:47:35.067Z",
+ "transcript": [
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektromagnetische Induktion qualitativ beschreiben\n\nDie Leitfrage: **Kann ein Spannungsmesser ohne jede Batterie etwas anzeigen?**\n\n**Der Versuch:** An den Enden einer Spule hängt nur ein Spannungsmesser mit dem Nullpunkt in der Mitte. Du steckst einen Stabmagneten mit dem Nordpol voran hinein, und der Zeiger schlägt kurz auf **+40 mV** aus.\n\n**Was vermutest du?**\n1. Was zeigt das Gerät, wenn der Magnet ruhig tief in der Spule liegt?\n2. Was zeigt es, wenn du ihn ebenso schnell wieder herausziehst?\n3. Was muss also passieren, damit überhaupt eine Spannung entsteht?\n\nSchreib zu jeder Vermutung kurz, warum. Sie muss noch nicht stimmen. Wenn dir das Thema ganz neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektromagnetische Induktion qualitativ beschreiben\n\nStell dir eine Spule aus Draht vor. An ihren beiden Enden hängt nur ein Spannungsmesser mit dem Nullpunkt in der Mitte, **keine Batterie**. Daneben liegt ein Stabmagnet.\n\n**Was, glaubst du, zeigt das Gerät in diesen drei Momenten?**\n\n1. Du schiebst den Magneten mit dem Nordpol voran in die Spule.\n2. Der Magnet ruht tief in der Spule.\n3. Du ziehst ihn wieder heraus.\n\nSag jeweils, ob es ausschlägt, und wenn ja, in welche Richtung im Vergleich zu den anderen Momenten. Und warum vermutest du das?\n\nRaten ist völlig in Ordnung. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, beim Reinschieben schlägt der Zeiger zu einer Seite aus, beim Ruhen bleibt er auf null und beim Rausziehen geht er zur anderen Seite. Ich glaube, es kommt darauf an, dass sich das Magnetfeld in der Spule ändert, und beim Rausziehen passiert die Änderung genau andersherum.",
+   "coach": [
+    "Genau richtig, auch deine Begründung: Es kommt darauf an, dass sich das Feld in der Spule **ändert**. Wird es stärker, schlägt der Zeiger zur einen Seite aus. Wird es schwächer, zur anderen. Bleibt es gleich, steht er auf null, auch wenn der Magnet tief in der Spule steckt. Diese Spannung aus einer Feldänderung heißt **elektromagnetische Induktion**.\n\nJetzt eine neue Situation:\n\nHinten in einem Schrank ist eine Spule befestigt, ihre Enden sind mit einem Spannungsmesser verbunden. An der Rückwand einer Schublade sitzt ein Stabmagnet. Ist die Schublade zu, steckt der Magnet in der Spule. Ist sie offen, ist er weit weg. **Beim Schließen zeigt das Gerät eine positive Spannung.**\n\n- **a)** Du möchtest, dass der Ausschlag beim Schließen **größer** wird. Was kannst du ändern? Nenne möglichst verschiedene Möglichkeiten.\n- **b)** Jemand dreht den Magneten um, sodass jetzt der andere Pol zur Spule zeigt. Was zeigt das Gerät beim Schließen, und was beim Öffnen? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Ausschlag wird größer, wenn sich das Magnetfeld in der Spule stärker oder schneller ändert, oder wenn die Spule mehr davon \"nutzt\":\n\n1. Die Schublade schneller zuschieben. Dann passiert dieselbe Änderung in kürzerer Zeit.\n2. Einen stärkeren Magneten nehmen oder zwei gleich herum aneinanderlegen (Nordpol in dieselbe Richtung). Dann ändert sich das Feld um mehr.\n3. Eine Spule mit mehr Windungen einbauen. In jeder Windung entsteht Spannung, und die addieren sich.\n\nBei einem Eisenkern in der Spule bin ich unsicher. Er würde das Feld wohl verstärken, aber dann muss der Magnet noch Platz haben.\n\n**b)** Mit umgedrehtem Magneten zeigt das Gerät beim Schließen eine **negative** Spannung und beim Öffnen eine **positive**.\n\nBegründung: Vorher gab Schließen plus, also gab Öffnen minus, weil das Feld da schwächer statt stärker wird. Wenn man den Magneten umdreht, zeigt das Feld in die andere Richtung. Dadurch ist auch die Änderung jeweils andersherum, und beide Vorzeichen tauschen sich.",
+   "coach": [
+    "**Sehr gut gelöst.** Ich bewerte das Lernziel „Elektromagnetische Induktion qualitativ beschreiben“ als erreicht und habe es gespeichert. ✅\n\n- **Größe:** Schneller schieben, ein stärkerer Magnet und mehr Windungen sind genau die richtigen Möglichkeiten.\n- **Polung:** Mit dem anderen Pol voran tauschen beide Vorzeichen. Du hast das richtig damit begründet, dass das Feld nun andersherum zeigt.\n- **Eisenkern:** Deine Überlegung stimmt. Er verstärkt die Feldänderung in der Spule und damit den Ausschlag, sofern der Magnet noch nah genug herankommt. Allerdings zieht der Magnet dann auch am Eisen.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach käme „Einen Generator als Umkehrung des Elektromotors erklären“.\n\n**Möchtest du mit der Karteikarte weitermachen, oder hast du erst noch Fragen zur Induktion?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1e2cb879-2a35-56b7-8516-61a6a717bb77"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikartenübung zu „Spannung aus Bewegung“ ist gestartet, mit **1 fälligen Karte**. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nSchreib danach wieder **„weiter“**, dann geht es mit dem Generator weiter. Falls dir keine Kartenansicht angezeigt wird, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "0d454ae3-0c18-5892-92e2-5e26451d8026",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Generator als Umkehrung des Elektromotors erklären\n\nDu fährst Fahrrad und schaltest das Licht ein, **ohne Batterie**. Am Reifen läuft die kleine Rolle eines Dynamos mit. Im Dynamo sitzt an dieser Rolle ein Magnet mit Nord- und Südpol. Er dreht sich vor einer **feststehenden Spule**.\n\nMit dem, was du über Induktion weißt:\n\n1. **Was passiert mit der Spannung an der Spule, während sich der Magnet einmal ganz herumdreht?** Denk daran, welcher Pol gerade zur Spule zeigt und wie sich das Feld dabei ändert.\n2. **Was haben Dynamo und Elektromotor gemeinsam, und was läuft umgekehrt?** Überlege, welche Energie jeweils hineingeht und welche herauskommt.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1e2cb879-2a35-56b7-8516-61a6a717bb77"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Induktion ist als erreicht gespeichert, der Generator ist noch offen.\n\nWenn du später weitermachst und deine Lernsitzung abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) einfach wieder mit „Lernen starten“. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Generator als Umkehrung des Elektromotors erklären\n\nDen Elektromotor kennst du schon: Er bekommt elektrische Energie und macht daraus Bewegung. Jetzt drehen wir das um.\n\n**Stell dir vor:** Du fährst Rad und schaltest das Licht ein. Eine Batterie gibt es nicht. Am Reifen läuft die Rolle eines Dynamos mit. In unserem einfachen Modell dreht sie einen Magneten mit Nord- und Südpol vor einer festen Spule.\n\n**Was meinst du: Warum entsteht dabei in der Spule eine Spannung, und was passiert mit ihr während einer vollen Umdrehung des Magneten?**\n\nDenk dabei an die Induktion. Eine erste Vermutung reicht völlig, sie muss noch nicht stimmen. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wenn sich der Magnet dreht, ändert sich das Magnetfeld durch die Spule ständig, und deshalb wird eine Spannung induziert. Bei einer ganzen Umdrehung kommt erst der Nordpol und dann der Südpol an der Spule vorbei, also wechselt die Spannung wahrscheinlich einmal die Richtung, erst plus und dann minus.",
+   "coach": [
+    "Deine Vermutung stimmt. Das sich **ändernde** Magnetfeld in der Spule ist der entscheidende Punkt, und pro Umdrehung ist die Spannung einmal positiv und einmal negativ. So eine Spannung heißt **Wechselspannung**, und die Maschine heißt **Generator**.\n\nEine Feinheit dazu: Die Spannung springt nicht zwischen plus und minus, sondern steigt und fällt allmählich. Steht ein Pol genau vor der Spule, ändert sich das Feld gerade nicht, und die Spannung ist null. Steht der Magnet quer, ändert es sich am schnellsten, und die Spannung ist am größten.\n\n**Jetzt der Vergleich mit dem Motor, an einem neuen Beispiel:**\n\nDu hast einen Tischventilator und eine Kurbeltaschenlampe ohne Batterie und ohne Akku. In beiden stecken ein Magnet und eine Spule. Jemand behauptet:\n\n> „In der Taschenlampe liefert der Magnet die Energie für das Licht. Irgendwann ist er leer.“\n\n1. Welches der beiden Geräte arbeitet als Motor und welches als Generator? Welche Energie bekommt jedes, und welche gibt es weiter?\n2. Was ist an der Behauptung falsch? Begründe auch, was du beim Kurbeln davon merkst, wenn die Lampe leuchtet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Tischventilator = Motor:** Er bekommt elektrische Energie aus der Steckdose und gibt Bewegungsenergie weiter (Flügel und Luft). Ein bisschen wird dabei auch zu Wärme.\n**Kurbeltaschenlampe = Generator:** Sie bekommt Bewegungsenergie von meiner Hand beim Kurbeln und gibt elektrische Energie weiter. Die wird in der Lampe zu Licht und etwas Wärme.\n\n2. Falsch ist, dass der Magnet die Energie liefert. Er sorgt nur für das Magnetfeld, das sich beim Drehen in der Spule ändert, und wird dabei nicht „leer“. Die Energie kommt von mir beim Kurbeln. Wenn ich aufhöre, ändert sich das Feld nicht mehr, und die Lampe geht aus, obwohl der Magnet noch genauso da ist (ich nehme an, sie hat ja keinen Speicher).\n\nBeim Kurbeln müsste ich merken, dass es **schwerer geht, wenn die Lampe leuchtet**, als wenn zum Beispiel der Stromkreis unterbrochen ist. Denn für das Licht braucht man Energie, und die muss ich zusätzlich aufbringen. Ich glaube, das liegt daran, dass der Strom in der Spule selbst ein Magnetfeld macht, das die Drehung bremst (Lenz-Regel). Ohne geschlossenen Stromkreis fließt kein Strom, also gibt es diese Bremsung nicht, nur die normale Reibung.",
+   "coach": [
+    "Sehr gut gelöst. **Aus meiner Sicht beherrschst du das Lernziel, und es ist als gemeistert gespeichert.**\n\n- **Motor und Generator:** Du hast beide richtig zugeordnet: Der Motor macht aus elektrischer Energie Bewegungsenergie, der Generator macht es umgekehrt. Auch an die Wärme hast du gedacht.\n- **Behauptung:** Der Magnet liefert nur das Feld. Die Energie kommt von deiner Hand.\n- **Kurbeln:** Deine Begründung stimmt. Bei geschlossenem Stromkreis fließt Strom, dessen Magnetfeld die Drehung bremst (Lenz-Regel). Deshalb geht das Kurbeln schwerer.\n\nIn dieser Einheit ist gerade **1 Lernkarte fällig**. Danach käme als Nächstes die Abschlussaufgabe **„Stationen für eine Mitmachausstellung“**.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zum Generator?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e2cb879-2a35-56b7-8516-61a6a717bb77",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ea159c2f-0a4d-5f59-ae77-c281f148e7d9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte zu „Spannung aus Bewegung“ liegt in der Kartenansicht bereit. Versuch die Antwort erst selbst, bevor du sie aufdeckst, und bewerte dich dann ehrlich.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es zur Abschlussaufgabe **„Stationen für eine Mitmachausstellung“**. Falls keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "0d454ae3-0c18-5892-92e2-5e26451d8026",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stationen für eine Mitmachausstellung\n\nDas ist eine Abschlussaufgabe und läuft wie eine schriftliche Prüfung: Du bearbeitest alle Teile **A bis D** allein und gibst sie **in einer Abgabe** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Maximal sind **12 Punkte** möglich.\n\n---\n\nEine Schule baut Stationen mit Magneten und Spulen. Du prüfst sie vor der Eröffnung. Alle Messwerte sind für diese Aufgabe erfunden. Das schwache Magnetfeld der Erde lässt du überall außer Acht.\n\n### A. Das Fallrohr\n\nEin Kunststoffrohr steht senkrecht. Um seine Mitte ist eine Spule gewickelt. Ihre Enden sind nur mit einem Gerät verbunden, das die Spannung aufzeichnet. Oberhalb der Spule wird ein Stabmagnet losgelassen. Er fällt der Länge nach durch das Rohr und durch die ganze Spule, ohne zu kippen. Auf diesem Weg macht ihn seine Gewichtskraft immer schneller. Eine Bremswirkung lässt du außer Acht. Vor dem zweiten Lauf wurde genau eine Sache geändert. Die Tabelle enthält für jeden Lauf auch den größten Ausschlag nach beiden Seiten.\n\n| Zeit | erster Lauf | zweiter Lauf |\n|---|---|---|\n| 0 ms | 0 V | 0 V |\n| 10 ms | +0,20 V | −0,20 V |\n| 20 ms | +0,60 V | −0,60 V |\n| 30 ms | +0,40 V | −0,40 V |\n| 40 ms | 0 V | 0 V |\n| 50 ms | −0,45 V | +0,45 V |\n| 60 ms | −0,75 V | +0,75 V |\n| 70 ms | 0 V | 0 V |\n\nErkläre mit dem Magnetfeld in der Spule und der Bewegung des Magneten zwei Dinge am ersten Lauf: Warum wechselt die Spannung ihr Vorzeichen? Warum ist der größte Ausschlag nach dem Wechsel größer als der davor? Nenne außerdem eine Änderung, die zum zweiten Lauf passt.\n\n### B. Die Kurbel\n\nZwei Magnete stehen fest. Zwischen ihnen zeigt das Magnetfeld von links nach rechts. Mit einer Kurbel dreht man dort eine flache Spule. Ihre Achse steht senkrecht zum Feld und liegt in der Ebene der Windungen. Am Anfang läuft das Feld gerade durch die Öffnung der Spule. Das Messgerät bleibt über Metallringe immer mit denselben Drahtenden verbunden. Einen Stromwender gibt es nicht. Die Kurbel dreht sich gleichmäßig. Eine Umdrehung dauert 0,8 s.\n\n| Zeit | Spannung |\n|---|---|\n| 0 s | 0 V |\n| 0,2 s | +1,5 V |\n| 0,4 s | 0 V |\n| 0,6 s | −1,5 V |\n| 0,8 s | 0 V |\n\nBeschreibe für eine ganze Umdrehung, wie sich das Magnetfeld ändert, das durch die Öffnung der Spule geht. Achte darauf, wie viel Feld hindurchgeht und von welcher Seite der Spule es kommt. Erkläre damit, warum eine Wechselspannung entsteht. Danach kurbelt jemand schneller, aber wieder gleichmäßig. Eine Umdrehung dauert nun nur halb so lange. Gib an, wie lange ein voller Verlauf der Spannung nun dauert und ob ihr größter Wert kleiner wird, gleich bleibt oder größer wird.\n\n### C. Das Maschinenpaar\n\nZwei gleiche Maschinen enthalten je eine drehbare Spule mit Stromwender und feste Magnete. Zwei Kabel verbinden sie zu einem geschlossenen Stromkreis. Eine Batterie gibt es nicht. An der Kurbelmaschine sitzt eine Kurbel. An der Seilmaschine sitzt eine Rolle mit einer Schnur, an der ein Gewichtsstück hängt.\n\n- **Erster Fall:** Jemand dreht die Kurbel, und das Gewichtsstück steigt.\n- **Zweiter Fall:** Niemand berührt die Kurbel. Das Gewichtsstück sinkt und dreht dabei die Rolle. Die Kurbel beginnt sich zu drehen. Kurz danach bewegt sich alles mit gleichbleibender Geschwindigkeit.\n\nGib für beide Fälle und für jede der beiden Maschinen an, ob sie als Generator oder als Motor arbeitet. Nenne jedes Mal, welche Energieform sie bekommt und welche sie weitergibt. Betrachte dann im zweiten Fall nur die Zeit, in der die Geschwindigkeit gleich bleibt. An der Kurbel kommt weniger Energie an, als das Gewichtsstück abgibt. Gib an, wo der Rest bleibt.\n\n### D. Der Vorschlag\n\nJemand möchte die Station mit der Kurbel aus Teil B umbauen. „Wir nehmen die festen Magnete weg. Dafür kleben wir viel stärkere Magnete direkt an die Spule, sodass sie sich mit ihr drehen. Dann ist das Feld in der Spule immer stark, und alles bewegt sich. Also bekommen wir eine größere Spannung.“\n\nBeurteile den Vorschlag. Gib an, welche Spannung das Messgerät beim Kurbeln anzeigt, und begründe es mit dem Magnetfeld in der Spule. Nenne dann eine Änderung am Vorschlag, durch die beim Kurbeln mit den starken Magneten doch eine Spannung entsteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ea159c2f-0a4d-5f59-ae77-c281f148e7d9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Das Fallrohr**\n\n- **Vorzeichenwechsel:** Solange der Magnet sich der Spule nähert, wird das Magnetfeld in der Spule stärker. Wenn er sich nach unten entfernt, wird es schwächer. Die Richtung des Feldes bleibt dabei gleich, weil der Magnet nicht kippt, aber die Änderung kehrt sich um (erst Zunahme, dann Abnahme). Deshalb wechselt die Spannung ihr Vorzeichen. Bei 40 ms ist der Magnet etwa in der Spulenmitte. Das Feld ist dort am stärksten, ändert sich aber gerade nicht, also 0 V.\n- **Größerer Ausschlag danach:** Der Magnet fällt immer schneller. Beim Verlassen ist er schneller als beim Eintreten, das Feld ändert sich also schneller und die Spannung wird größer (0,75 V statt 0,60 V). Dazu passt, dass der positive Teil etwa 40 ms dauert und der negative nur etwa 30 ms.\n- **Änderung im zweiten Lauf:** Der Magnet wurde umgedreht, sodass der andere Pol vorangeht. Alle Werte haben das umgekehrte Vorzeichen, Beträge und Zeiten sind gleich. (Vertauschte Anschlüsse am Messgerät würden auch passen.)\n\n**B. Die Kurbel**\n\nIch nenne die Spulenseite, die am Anfang nach links zu dem Magneten zeigt, von dem das Feld kommt, Seite 1, die andere Seite 2.\n\n| Zeit | Feld durch die Öffnung | Spannung |\n|---|---|---|\n| 0 s | am meisten, von Seite 1 | 0 V (ändert sich gerade nicht) |\n| 0 bis 0,2 s | wird weniger, von Seite 1 | steigt |\n| 0,2 s | keines (Spule liegt längs zum Feld) | +1,5 V (schnellste Änderung) |\n| 0,2 bis 0,4 s | nimmt zu, jetzt von Seite 2 | sinkt |\n| 0,4 s | am meisten, von Seite 2 | 0 V |\n| 0,4 bis 0,6 s | wird weniger, von Seite 2 | wird negativ |\n| 0,6 s | keines | −1,5 V |\n| 0,6 bis 0,8 s | nimmt zu, wieder von Seite 1 | geht auf 0 V zurück |\n\nIn der ersten halben Umdrehung ändert sich das Feld in die eine Richtung (von „viel von Seite 1“ zu „viel von Seite 2“), in der zweiten Hälfte wieder zurück. Deshalb ist die Spannung erst positiv und dann negativ, also eine Wechselspannung. Weil kein Stromwender da ist, kommt dieser Wechsel auch am Messgerät an.\n\n**Schneller kurbeln:** Ein voller Verlauf dauert dann 0,4 s. Der größte Wert wird größer (ich schätze etwa doppelt so groß, also rund 3 V), weil sich das Feld doppelt so schnell ändert.\n\n**C. Das Maschinenpaar**\n\n| Fall | Maschine | arbeitet als | bekommt | gibt weiter |\n|---|---|---|---|---|\n| 1 | Kurbelmaschine | Generator | Bewegungsenergie (von der Hand) | elektrische Energie |\n| 1 | Seilmaschine | Motor | elektrische Energie | Bewegungsenergie, die beim Gewichtsstück zu Lageenergie wird |\n| 2 | Seilmaschine | Generator | Bewegungsenergie (aus der Lageenergie des Gewichtsstücks) | elektrische Energie |\n| 2 | Kurbelmaschine | Motor | elektrische Energie | Bewegungsenergie der Kurbel |\n\n**Rest im zweiten Fall:** Er wird zu thermischer Energie. Der Strom erwärmt die Spulen und Kabel, und durch Reibung werden die Lager, die Stromwender mit ihren Schleifkontakten und die Rolle warm. Ein kleiner Teil geht an die Luft und als Geräusch weg. Weil die Geschwindigkeit gleich bleibt, wird nichts davon zum Schnellerwerden gebraucht.\n\n**D. Der Vorschlag**\n\nDer Vorschlag funktioniert nicht. Das Messgerät zeigt beim Kurbeln **0 V**. Die Magnete drehen sich zusammen mit der Spule, also bewegen sie sich gegenüber der Spule gar nicht. Durch die Öffnung geht immer gleich viel Feld von derselben Seite. Es ist zwar stark, ändert sich aber nicht, und ohne Änderung wird keine Spannung induziert. Dass sich „alles bewegt“, hilft nicht.\n\n**Änderung:** Die starken Magnete nicht an die Spule kleben, sondern fest am Gestell anbringen, links und rechts von der Spule. Dann dreht sich die Spule in ihrem Feld, und es entsteht eine Wechselspannung, bei gleichem Kurbeltempo sogar eine größere als vorher. (Andersherum ginge es auch: Spule festhalten und nur die Magnete drehen.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Abschlussaufgabe ist aus meiner Sicht gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Fallrohr** | 3 / 3 | Du hast den Vorzeichenwechsel mit dem zunehmenden und dann abnehmenden Feld erklärt, den größeren Ausschlag mit der höheren Geschwindigkeit und eine passende Änderung genannt. |\n| **B. Kurbel** | 3 / 3 | Du hast verfolgt, wie viel Feld von welcher Seite durch die Spule geht und dass die Änderung in der zweiten Hälfte rückwärts läuft. 0,4 s und der größere Wert stimmen. |\n| **C. Maschinenpaar** | 3 / 3 | Alle vier Zuordnungen und Energieformen sind richtig, und der Rest wird zu Wärme. |\n| **D. Vorschlag** | 3 / 3 | Du hast erkannt, dass 0 V angezeigt werden, weil sich das Feld in der Spule nicht ändert, und einen passenden Umbau genannt. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Besonders gut ist in A dein zusätzlicher Beleg aus den Zeiten: Der negative Teil ist kürzer als der positive, der Magnet war beim Herausfallen also schneller. In D gilt der Kern auch allgemein: Ein starkes Feld und Bewegung allein genügen nicht, das Feld in der Spule muss sich **ändern**.\n\nDamit ist in deinem aktuellen Lernbereich nichts mehr offen. **Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+      "expectedStateVersion": 29,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ea159c2f-0a4d-5f59-ae77-c281f148e7d9",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 18
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Ich habe keine Fragen mehr zur Aufgabe und möchte gern mit dem nächsten Lernbereich weiterlernen. Zeig mir bitte, was zur Auswahl steht, oder nimm den, den du als nächsten Schritt empfiehlst.",
+   "coach": [
+    "Ich habe **Klasse 10** als nächsten Lernbereich eingestellt, weil du damit auf deiner Stufe weiterarbeitest. Falls du lieber breiter lernen möchtest, stehen auch **Sekundarstufe I** und **Physik** insgesamt zur Wahl.\n\nZum Einstieg sind **2 Lernkarten fällig**. Danach schlage ich als nächstes Lernziel vor: **„Auftrieb an Tragflächen und Luftwiderstand qualitativ einordnen“**. Dabei geht es darum, in welche Richtungen diese Kräfte beim Fliegen wirken.\n\n**Möchtest du zuerst die Lernkarten machen oder direkt mit dem Auftrieb anfangen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-physics:structure:physics-j10"
+      ],
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "24b4686a-e8a6-4583-8952-33e6f653c2a3"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich mache zuerst die 2 Lernkarten, dann starten wir mit dem Auftrieb.",
+   "coach": [
+    "Deine **2 fälligen Lernkarten** liegen in der Kartenansicht bereit. Überlege dir die Antwort jeweils selbst, bevor du sie aufdeckst, und bewerte dich ehrlich.\n\nWenn du fertig bist, schreib **„weiter“**, dann starten wir mit dem **Auftrieb**. Falls keine Karten erscheinen, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j10",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 31,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Auftrieb an Tragflächen und Luftwiderstand qualitativ einordnen\n\nEin Segelflugzeug hat keinen Motor, und trotzdem trägt die Luft es. Wie das geht, kannst du im Kleinen selbst spüren.\n\n**Stell dir vor:** Du sitzt in einem Auto, das bei Windstille **nach rechts** fährt. Du hältst als Beifahrer (mit sicherem Abstand zu allem draußen) deine flache Hand aus dem Fenster, die **vordere Kante etwas höher** als die hintere, wie bei einem Flügel.\n\n**Was vermutest du:**\n\n1. In welche Richtungen drückt die Luft deine Hand?\n2. Warum passiert das wohl? Was macht die Hand mit der Luft?\n\nEine erste Idee reicht völlig. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "24b4686a-e8a6-4583-8952-33e6f653c2a3"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "24b4686a-e8a6-4583-8952-33e6f653c2a3",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "24b4686a-e8a6-4583-8952-33e6f653c2a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5a3716dd-ec67-5c48-ba3d-1a29f05ba2ce"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "24b4686a-e8a6-4583-8952-33e6f653c2a3",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "24b4686a-e8a6-4583-8952-33e6f653c2a3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.7
+   }
+  }
+ ]
+}

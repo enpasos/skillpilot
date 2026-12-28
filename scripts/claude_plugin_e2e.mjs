@@ -578,14 +578,21 @@ export class BackendClient {
       return component
     }
     let component = await call('start_skillpilot_memory_practice', opened)
-    const cards = (component.cardBatch?.cards ?? []).slice(0, maxCards)
-    for (const card of cards) {
-      component = await call(APP_ONLY_TOOLS[0], {
-        learningSessionId: opened.learningSessionId, goalId: component.goalId, cardId: card.id, reviewCapability: card.reviewCapability, rating,
-        expectedStateVersion: component.expectedStateVersion, clientRequestId: randomUUID(), ...(opened.language ? { language: opened.language } : {}),
-      })
+    let cardsRated = 0
+    for (;;) {
+      const cards = (component.cardBatch?.cards ?? []).slice(0, maxCards - cardsRated)
+      for (const card of cards) {
+        component = await call(APP_ONLY_TOOLS[0], {
+          learningSessionId: opened.learningSessionId, goalId: component.goalId, cardId: card.id, reviewCapability: card.reviewCapability, rating,
+          expectedStateVersion: component.expectedStateVersion, clientRequestId: randomUUID(), ...(opened.language ? { language: opened.language } : {}),
+        })
+      }
+      cardsRated += cards.length
+      if (!cards.length || cardsRated >= maxCards || !(component.progress?.due > 0)) break
+      // The window holds at most twenty cards and then offers the next set.
+      component = await call('start_skillpilot_memory_practice', { ...opened, expectedStateVersion: component.expectedStateVersion })
     }
-    return { cardsRated: cards.length, completed: component.completed === true }
+    return { cardsRated, completed: component.completed === true }
   }
 }
 

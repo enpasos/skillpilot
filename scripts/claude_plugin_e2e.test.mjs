@@ -754,6 +754,23 @@ test('the test program rates the opened cards in the place of the component', as
   for (answer of ['text', 'error']) await assert.rejects(client.componentCardPractice('token', { opened, rating: 'known', maxCards: 1 }), /The component data of start_skillpilot_memory_practice is missing/u)
 })
 
+test('the component goes on with the next set until no card is due or the learner stops', async () => {
+  for (const [maxCards, rated, starts, completed] of [[200, 5, 3, true], [4, 4, 2, false], [2, 2, 1, false]]) {
+    const due = ['c1', 'c2', 'c3', 'c4', 'c5']
+    let version = 7
+    const { client, requests } = fakeBackend((method, path, body) => {
+      const start = body.params.name === 'start_skillpilot_memory_practice'
+      if (!start) { assert.equal(body.params.arguments.cardId, due.shift()); version++ }
+      const component = { goalId: 'deck', expectedStateVersion: version, completed: due.length === 0, progress: { due: due.length, total: 5 }, ...(start ? { cardBatch: { cards: due.slice(0, 2).map(id => ({ id, reviewCapability: `cap-${id}` })) } } : {}) }
+      return `event: message\ndata: ${JSON.stringify({ jsonrpc: '2.0', id: 1, result: { content: [], _meta: { skillpilotMemoryCard: component } } })}\n\n`
+    })
+    const opened = { learningSessionId: SESSION, goalId: 'deck', practiceScopeId: 'unit', expectedStateVersion: 7 }
+    assert.deepEqual(await client.componentCardPractice('token', { opened, rating: 'known', maxCards }), { cardsRated: rated, completed })
+    const opening = requests.map(({ body }) => body.params).filter(({ name }) => name === 'start_skillpilot_memory_practice')
+    assert.deepEqual(opening.map(call => call.arguments), [7, 9, 11].slice(0, starts).map(expectedStateVersion => ({ ...opened, expectedStateVersion })))
+  }
+})
+
 // Run 2026-12-06T09-39-03.801Z: the login of the CLI had expired, and its error text went to the
 // coach as the learner's message.
 test('an error of the CLI is never a message of the simulated learner', async () => {

@@ -1,0 +1,846 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "bdbcb4ef-f798-5946-85ce-5294849d67a8",
+ "label": "the-turning-effect-of-a-force",
+ "title": "Die Drehwirkung einer Kraft",
+ "taskId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+ "contentSha256": "sha256:3900438d8ed3d05b6535a8f1b2066e3c6185d1dc46aeb1fd2172298728766179",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment the-turning-effect-of-a-force: 2 learner message(s) before the hand-in",
+  "pause Die Drehwirkung einer Kraft: it fell at the closing task, because the goal was stored before the pause could fall",
+  "harness: the harness changed during the walk, from conversation 28 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 28,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:68d891ce0e0179a2b61411d78375f859d3d54a422a42f1fb0b83d146097e28fb",
+   "sha256": "sha256:70cbdbf7fccd79b556f93b5c9d07529979b63b12c4f2f73995fdd70c035457da",
+   "bytes": 601944,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 84,
+   "firstGoalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+   "chosenBy": "backend",
+   "startedInTurn": 83
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+     "completed": true,
+     "turn": 86,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 89,
+   "conversation": 17,
+   "stoppedAtGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 90,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:56965f5299ae50e4a8b3699f81521a90793815f2ea34136b984c40ef7599f5d8",
+    "rubricRevision": "sha256:c761a1b451463589e66cedac9b4abfb699513f28e4f6179b0263e6f0f106bffe",
+    "fingerprint": "sha256:acce4a375ddafca98145a8f79050317f8793d477f9d519af3d3587bf8670e964",
+    "passedAt": "2026-12-27T17:23:45.807992Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 88,
+   "taskCoverage": 1,
+   "handedInTurn": 91,
+   "evaluatedInTurn": 91,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 91,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 91,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:56965f5299ae50e4a8b3699f81521a90793815f2ea34136b984c40ef7599f5d8",
+    "rubricRevision": "sha256:c761a1b451463589e66cedac9b4abfb699513f28e4f6179b0263e6f0f106bffe",
+    "fingerprint": "sha256:acce4a375ddafca98145a8f79050317f8793d477f9d519af3d3587bf8670e964",
+    "passedAt": "2026-12-27T17:23:45.807992Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "327302e3-5b36-46f8-9c16-73f24583b0eb",
+   "toTitle": "Arbeit und einfache Maschinen qualitativ deuten",
+   "to": {
+    "block": "force-and-distance-in-levers-and-pulley-systems",
+    "unitId": "c8dc80ac-c136-5e43-8eaa-9278965bb360"
+   },
+   "turn": 91,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 83,
+   "goalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 88,
+   "goalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 91,
+   "goalId": "327302e3-5b36-46f8-9c16-73f24583b0eb",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:22:04.921Z",
+   "endedAt": "2026-12-27T17:23:08.543Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:23:09.079Z",
+   "endedAt": "2026-12-27T17:23:50.740Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390": "Angriffspunkt, Wirkungslinie und Schwerpunkt deuten",
+  "7405416d-9d01-513a-9dfa-0c8d772710f4": "Ein neuer Spielplatz",
+  "327302e3-5b36-46f8-9c16-73f24583b0eb": "Arbeit und einfache Maschinen qualitativ deuten",
+  "55ab24ec-06a1-591c-8ca1-c5f6b7a66bc2": "Herbstwind auf dem Radweg",
+  "310b4f62-e261-46be-bb1b-1f125fc1699a": "Druck-Temperatur-Zusammenhang bei konstantem Volumen qualitativ erklären",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.4801,
+  "learnerUsd": 0.0687,
+  "totalUsd": 0.5488
+ },
+ "startedAt": "2026-12-27T17:22:04.921Z",
+ "finishedAt": "2026-12-27T17:23:50.740Z",
+ "transcript": [
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Die Reibung auf das Hinterrad wirkt **nach vorn**, in Fahrtrichtung.\n- Der durchdrehende Reifen bewegt sich unten am Boden nach hinten und schleudert die Blätter nach hinten. Er schiebt also Laub und Boden nach hinten, und der Boden wirkt nach vorn auf den Reifen zurück.\n- „Reibung wirkt immer gegen die Fahrt“ ist falsch, denn hier treibt sie Kira an.\n- „Ohne Reibung käme sie am schnellsten los“ ist auch falsch. Ohne Reibung würde das Rad nur durchdrehen und sie käme gar nicht los. Auf nassem Laub ist die Reibung klein, deshalb klappt das Losfahren dort schlecht.\n\n**B.** Die Reibung auf das Buch wirkte **nach vorn**, in Fahrtrichtung.\n- Das Buch rutscht gegenüber dem Kistenboden nach hinten, und die Reibung wirkt gegen dieses Rutschen.\n- Das Fahrrad ist in dieser Zeit **schneller geworden**, und zwar so stark, dass die Reibung das Buch nicht mitnehmen konnte. Das Buch wurde zwar auch schneller, aber weniger als das Fahrrad, und blieb deshalb in der Kiste zurück.\n\n**C.** Erster Tag:\n- 25 N gehören laut Tabelle zu 8 m/s relativ zur Luft.\n- Kira fährt nur 2 m/s, und die Luft bremst sie. Also kommt der Wind **von vorn** (Gegenwind).\n- Windtempo: 8 m/s − 2 m/s = **6 m/s**.\n- Kontrolle: Käme er von hinten mit 10 m/s, wäre der Unterschied auch 8 m/s, aber dann würde die Luft sie schieben und nicht bremsen.\n\nRückweg:\n- Der Wind kommt jetzt von hinten mit 6 m/s, und Kira fährt 9 m/s.\n- Relativ zur Luft: 9 m/s − 6 m/s = 3 m/s.\n- Luftwiderstand: **4 N**, gegen die Fahrtrichtung, weil sie schneller als der Wind ist.\n\n**D.** Kiras Aussage stimmt so nicht.\n- Ganz langsam spielt die Luft fast keine Rolle, da misst man praktisch nur den Boden. Aufrecht und gebückt sind es beide Male 5 N. Der Boden bremst gebückt also nicht weniger.\n- Kira und das Fahrrad wiegen gebückt genauso viel wie aufrecht.\n- Dass bei 7 m/s weniger gemessen wird (19 N statt 26 N), liegt an der Luft.\n- Luftwiderstand in Messung 2: 19 N − 5 N = **14 N**.\n\n**E.** Der Luftwiderstand bei 7 m/s ist in Messung 1: 21 N, in Messung 2: 14 N, in Messung 3: 12 N.\n- **1 → 2:** Gebückt ist die Fläche, die sich der Luft entgegenstellt, kleiner. Wahrscheinlich strömt die Luft auch etwas besser über den Rücken. Deshalb sind es 7 N weniger.\n- **2 → 3:** Die Fläche von vorn ist gleich, aber der runde Korb hat die günstigere Form. Die Luft strömt leichter um ihn herum, deshalb sind es 2 N weniger.\n- Dass es nicht nur auf die Größe der Fläche ankommt, zeigt der **Vergleich von 2 und 3**, denn dort ändert sich nur die Form.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten. Du hast die Prüfungsaufgabe „Herbstwind auf dem Radweg“ aus meiner Sicht bestanden, und das ist gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Hinterrad | 3 / 3 | Reibung nach vorn, mit den Blättern begründet, und beide Teile von Jonas’ Satz widerlegt |\n| **B** Buch in der Kiste | 3 / 3 | Reibung gegen das Rutschen, also nach vorn, und das Fahrrad wurde schneller |\n| **C** Wind | 3 / 3 | Aus 25 N auf 8 m/s relativ zur Luft geschlossen, 6 m/s Gegenwind bestimmt, auf dem Rückweg 4 N |\n| **D** Boden oder Luft | 3 / 3 | Mit der Spalte „ganz langsam“ Kiras Aussage widerlegt, 14 N Luftwiderstand |\n| **E** Fläche und Form | 3 / 3 | Beide Unterschiede richtig erklärt und den passenden Vergleich (2 und 3) genannt |\n\nDeine Lösungen entsprechen inhaltlich der Musterlösung. Stark war deine Kontrolle in C: Du hast geprüft, ob auch Rückenwind passen könnte, und ihn mit der Kraftrichtung ausgeschlossen.\n\nEine Ergänzung zu B: Dass das Buch zurückbleibt, liegt an seiner **Trägheit**. Es will sein Tempo beibehalten, und die Reibung reicht nicht, um es so schnell zu beschleunigen wie das Fahrrad.\n\nAls Nächstes käme **„Angriffspunkt, Wirkungslinie und Schwerpunkt deuten“**. Da geht es darum, wann eine Kraft etwas dreht oder kippt. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "55ab24ec-06a1-591c-8ca1-c5f6b7a66bc2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "55ab24ec-06a1-591c-8ca1-c5f6b7a66bc2",
+      "expectedStateVersion": 40,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "55ab24ec-06a1-591c-8ca1-c5f6b7a66bc2",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 12
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Angriffspunkt, Wirkungslinie und Schwerpunkt deuten\n\nEs geht darum, warum es für die Drehwirkung nicht nur darauf ankommt, **wie stark** du drückst, sondern auch, **wo** und **in welche Richtung**.\n\nStell dir vor, du drückst gegen einen hohen Schrank. Er rutscht nicht, sondern kippt über seine untere Kante auf der anderen Seite. Du drückst einmal weit oben und einmal auf halber Höhe, beide Male waagerecht.\n\n**Wo kommst du mit weniger Kraft aus, und warum, glaubst du?**\n\nEine Vermutung in deinen eigenen Worten reicht. Wenn dir Begriffe wie *Wirkungslinie* oder *Schwerpunkt* noch nichts sagen, erkläre ich sie dir zuerst am Schrank. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du dabei bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "310b4f62-e261-46be-bb1b-1f125fc1699a"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, oben brauche ich weniger Kraft, weil die Stelle weiter von der Kippkante entfernt ist. Das ist wie bei einem langen Schraubenschlüssel, der längere Hebel macht es leichter.",
+   "coach": [
+    "**Genau, du liegst richtig.** Oben ist deine Hand weiter von der Kippkante, dem Drehpunkt, entfernt. Der Hebel ist länger, also reicht weniger Kraft. Der Vergleich mit dem Schraubenschlüssel passt gut.\n\nZwei Begriffe machen deine Idee noch genauer:\n\n- **Angriffspunkt:** die Stelle, an der die Kraft wirkt, beim Schrank also deine Hand.\n- **Wirkungslinie:** die gerade Linie durch den Angriffspunkt in Richtung der Kraft, nach beiden Seiten verlängert.\n\nFür die Drehwirkung zählt der **Hebelarm**. Das ist der kürzeste Abstand vom Drehpunkt zur *Wirkungslinie*, nicht einfach zur Hand. Bei doppeltem Hebelarm genügt die halbe Kraft.\n\nAußerdem hat jeder Körper einen **Schwerpunkt**. Dort darfst du dir die ganze Gewichtskraft angreifend denken. Bei einem gleichmäßig gebauten Körper liegt er in der Mitte.\n\n**Jetzt du: Tür und Buch**\n\nVon oben gesehen ist eine Tür ein Strich. Sie dreht sich um die Türangel.\n\n**a)** Du drückst quer zur Tür, zuerst am Griff, 75 cm von der Angel entfernt, dann nur 15 cm von der Angel entfernt. Wo liegt jeweils der Angriffspunkt, und wie verläuft die Wirkungslinie? Wo brauchst du mehr Kraft, und wie viel mehr?\n\n**b)** Nun ziehst du am Griff genau von der Angel weg, also in Richtung des Strichs. Warum dreht sich die Tür nicht?\n\n**c)** Ein gleichmäßig gebautes Buch ist 24 cm breit. Du schiebst es langsam über die Tischkante hinaus. Wann kippt es? Erkläre es mit dem Schwerpunkt und probiere es gern aus."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Angriffspunkt ist jeweils die Stelle, wo meine Hand drückt, also einmal 75 cm und einmal 15 cm von der Angel entfernt. Die Wirkungslinie geht durch diesen Punkt und steht senkrecht auf dem Türstrich. Deshalb ist der Hebelarm genau 75 cm bzw. 15 cm.\n75 cm : 15 cm = 5. Bei 15 cm brauche ich also **5-mal so viel Kraft** wie am Griff. Probe: Wenn ich am Griff 10 N brauche, sind es innen 50 N, und 10 N · 75 cm = 50 N · 15 cm = 750 Ncm.\n\n**b)** Wenn ich in Richtung des Strichs von der Angel weg ziehe, läuft die Wirkungslinie genau durch die Angel. Der kürzeste Abstand vom Drehpunkt zur Wirkungslinie ist dann 0 cm. Ohne Hebelarm gibt es keine Drehwirkung, egal wie fest ich ziehe.\n\n**c)** Der Schwerpunkt liegt in der Mitte, also 24 cm : 2 = 12 cm von jedem Rand. Solange er noch über dem Tisch ist, bleibt das Buch liegen. Ragt es mehr als 12 cm hinaus, liegt der Schwerpunkt neben dem Tisch. Die Gewichtskraft dreht das Buch dann um die Tischkante, und es kippt.\nIch habe es mit einem Buch ausprobiert und langsam geschoben. Beim ersten Mal habe ich zu schnell geschoben, und es ist schon bei ungefähr 11 cm gekippt. Beim zweiten Mal hat es bei 11,5 cm noch gehalten und kurz nach 12 cm ist es gekippt. Das passt.",
+   "coach": [
+    "**Alles richtig, und du hast es selbstständig begründet.** Das Lernziel „Angriffspunkt, Wirkungslinie und Schwerpunkt deuten“ ist damit gemeistert und gespeichert.\n\n- **a)** Angriffspunkte, Wirkungslinien und Hebelarme stimmen, auch die fünffache Kraft. Deine Probe mit 750 Ncm sichert das Ergebnis gut ab.\n- **b)** Genau: Die Wirkungslinie geht durch den Drehpunkt, also ist der Hebelarm null.\n- **c)** Richtig mit dem Schwerpunkt erklärt: Das Buch kippt, sobald er über die Tischkante hinaus ist, hier nach mehr als 12 cm. Dass es beim schnellen Schieben früher kippte, liegt vermutlich am Schwung oder an einem Ruck. Langsam zu schieben war die richtige Kontrolle.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach kannst du ein neues Thema wählen.\n\n**Ist es okay, wenn wir mit den Karten weitermachen, oder hast du noch Fragen zu den Drehwirkungen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7405416d-9d01-513a-9dfa-0c8d772710f4"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe als nächsten Schritt eine Prüfung gestartet, hier ist sie.\n\nDein aktives Lernziel: Ein neuer Spielplatz\n\nDas ist eine Prüfung wie eine Klassenarbeit, mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal zusammen** ab. Deine Zeichnung zu A kannst du als gut lesbares Foto schicken.\n\n---\n\nAuf einem Schulhof entsteht ein Spielplatz.\n\n**A.** Ein Mast steht senkrecht und kann sich nur um seinen Fuß drehen. Zwei Seile führen straff vom Mast schräg nach rechts zum Boden. Für eine Zeichnung von der Seite gelten diese Maße. Der Mast ist dort 12 cm hoch.\n\n| Seil | am Mast fest in Höhe | am Boden rechts vom Fuß |\n|---|---|---|\n| *P* | 12 cm | 3 cm |\n| *Q* | 6 cm | 8 cm |\n\nBeide Seile ziehen gleich stark am Mast. Ylva sagt: „*P* dreht ihn stärker, denn es ist höher fest.“ Zeichne die Anordnung und prüfe das. Nenne für beide Kräfte den Angriffspunkt und die Längen, die du für den Vergleich misst.\n\n**B.** Ein gleichmäßig gebautes Brett ist 300 cm lang. An einer unbekannten Stelle steckt darin ein schweres Metallstück. Auf einer schmalen Stütze ist das Brett nur dann im Gleichgewicht, wenn sie 110 cm vom linken Ende entfernt steht. Wo liegt der Schwerpunkt des ganzen Bretts? In welchem Teil des Bretts muss das Metallstück stecken? Begründe.\n\n**C.** Zwei hohe Kisten sind außen gleich. In beiden sind ein schwerer Stein und leichte Bälle fest verpackt. In Kiste *R* ist der Stein unten in der Mitte, in Kiste *S* oben in der Mitte. Beide werden gleich weit schräg gekippt und losgelassen. Eine fällt zurück, die andere kippt um. Welche kippt um? Begründe mit Schwerpunkt und Kippkante für beide Kisten.\n\n**D.** Das Brett der Wippe ist ohne Kinder im Gleichgewicht. Nun sitzen Mika und Ole auf verschiedenen Seiten. Auf Mika wirkt die Gewichtskraft 300 N, auf Ole 420 N. Trotzdem sinkt Mikas Seite. Rosa sagt: „Das geht nicht. Die größere Kraft gewinnt immer.“ Was sagst du dazu? Was kann Ole tun, damit seine Seite sinkt?\n\nDu kannst alles als Text abgeben. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7405416d-9d01-513a-9dfa-0c8d772710f4"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7405416d-9d01-513a-9dfa-0c8d772710f4"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "327302e3-5b36-46f8-9c16-73f24583b0eb"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Prüfung „Ein neuer Spielplatz“ ist nicht abgegeben und nicht bewertet.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein neuer Spielplatz\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen **einmal** ab. Rückmeldung bekommst du erst nach der vollständigen Abgabe.\n\n---\n\nAuf einem Schulhof entsteht ein Spielplatz.\n\n**A.** Ein Mast steht senkrecht und kann sich nur um seinen Fuß drehen. Zwei Seile führen straff vom Mast schräg nach rechts zum Boden. Für eine Zeichnung von der Seite gelten diese Maße. Der Mast ist dort 12 cm hoch.\n\n| Seil | am Mast fest in Höhe | am Boden rechts vom Fuß |\n|---|---|---|\n| P | 12 cm | 3 cm |\n| Q | 6 cm | 8 cm |\n\nBeide Seile ziehen gleich stark am Mast. Ylva sagt: „P dreht ihn stärker, denn es ist höher fest.“ Zeichne die Anordnung und prüfe das. Nenne für beide Kräfte den Angriffspunkt und die Längen, die du für den Vergleich misst.\n\n**B.** Ein gleichmäßig gebautes Brett ist 300 cm lang. An einer unbekannten Stelle steckt darin ein schweres Metallstück. Auf einer schmalen Stütze ist das Brett nur dann im Gleichgewicht, wenn sie 110 cm vom linken Ende entfernt steht. Wo liegt der Schwerpunkt des ganzen Bretts? In welchem Teil des Bretts muss das Metallstück stecken? Begründe.\n\n**C.** Zwei hohe Kisten sind außen gleich. In beiden sind ein schwerer Stein und leichte Bälle fest verpackt. In Kiste R ist der Stein unten in der Mitte, in Kiste S oben in der Mitte. Beide werden gleich weit schräg gekippt und losgelassen. Eine fällt zurück, die andere kippt um. Welche kippt um? Begründe mit Schwerpunkt und Kippkante für beide Kisten.\n\n**D.** Das Brett der Wippe ist ohne Kinder im Gleichgewicht. Nun sitzen Mika und Ole auf verschiedenen Seiten. Auf Mika wirkt die Gewichtskraft 300 N, auf Ole 420 N. Trotzdem sinkt Mikas Seite. Rosa sagt: „Das geht nicht. Die größere Kraft gewinnt immer.“ Was sagst du dazu? Was kann Ole tun, damit seine Seite sinkt?\n\nDu kannst alles als Text abgeben. Stichworte genügen.\n\n---\n\nZu Teil A gehört eine Zeichnung. Schick davon am besten ein gut lesbares Foto mit."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "327302e3-5b36-46f8-9c16-73f24583b0eb"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Seile am Mast**\n\n*Zeichnung (Kästchenpapier, Maße in cm):* Fuß F bei (0|0), Mast senkrecht nach oben bis (0|12).\n- Seil P: von A (0|12) zum Bodenpunkt B (3|0).\n- Seil Q: von C (0|6) zum Bodenpunkt D (8|0).\n- Von F habe ich mit dem Geodreieck auf jedes Seil das Lot gezeichnet (rechter Winkel zum Seil).\n\nEin Foto schicke ich nicht mit, deshalb die Beschreibung.\n\n*Kräfte:* Der Angriffspunkt von P ist A, der von Q ist C. Beide Kräfte zeigen entlang ihres Seils schräg nach rechts unten und sind gleich groß. Beide drehen den Mast im Uhrzeigersinn.\n\n*Zum Vergleich messe ich die Hebelarme*, also den senkrechten Abstand vom Drehpunkt F zur Seillinie (nicht die Höhe am Mast):\n- P: etwa 2,9 cm\n- Q: etwa 4,8 cm\n\n*Kontrolle durch Rechnen* (Dreiecksfläche auf zwei Arten):\n- Seillänge P = √(3² + 12²) ≈ 12,4 cm, Hebelarm = 3 · 12 / 12,4 ≈ 2,9 cm\n- Seillänge Q = √(8² + 6²) = 10 cm, Hebelarm = 8 · 6 / 10 = 4,8 cm\n\n**Ylva hat nicht recht.** Q dreht stärker, obwohl es tiefer befestigt ist, weil es bei gleicher Kraft den größeren Hebelarm hat.\n\n**B. Brett mit Metallstück**\n\nDer Schwerpunkt des ganzen Bretts liegt 110 cm vom linken Ende (über der Stütze), denn nur dort ist es im Gleichgewicht.\n\nOhne Metall läge er in der Mitte bei 150 cm. Er ist also nach links verschoben. Der gemeinsame Schwerpunkt liegt zwischen dem Schwerpunkt des Holzes (150 cm) und dem des Metalls. Deshalb muss das Metallstück **links von der Stütze** stecken, also im Bereich 0 cm bis 110 cm. Genauer kann man es ohne die Massen nicht sagen.\n\n**C. Kisten**\n\n**Kiste S kippt um.** Die Kippkante ist bei beiden die untere Kante auf der Seite, zu der gekippt wird.\n- **S:** Der Stein ist oben, also liegt der Schwerpunkt hoch. Beim Schrägstellen wandert er weit zur Seite. Das Lot vom Schwerpunkt trifft den Boden außerhalb der Standfläche, jenseits der Kippkante. Die Gewichtskraft dreht die Kiste weiter um.\n- **R:** Der Stein ist unten, also liegt der Schwerpunkt tief. Bei gleicher Neigung liegt das Lot noch auf der Seite der Standfläche, vor der Kippkante. Die Gewichtskraft dreht die Kiste zurück.\n\n**D. Wippe**\n\nRosa hat nicht recht. Es kommt nicht nur auf die Kraft an, sondern auf Kraft mal Hebelarm (Abstand vom Drehpunkt). Mikas Seite sinkt, wenn 300 N · Mikas Abstand größer ist als 420 N · Oles Abstand. Mika sitzt also viel weiter außen als Ole.\n\nOle kann weiter nach außen rutschen. Sein Abstand muss größer sein als 300/420 = 5/7 von Mikas Abstand.\n\nBeispiel: Sitzt Mika 2,1 m vom Drehpunkt (300 N · 2,1 m = 630 Nm), muss Ole weiter als 1,5 m weg sitzen (420 N · 1,5 m = 630 Nm). Bei genau 1,5 m wäre die Wippe im Gleichgewicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden, mit 12 von 12 Punkten**. „Ein neuer Spielplatz“ ist nach meiner Bewertung gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Seile am Mast** | 3 / 3 | Angriffspunkte am Mast genannt, Hebelarme als senkrechte Abstände zum Fuß bestimmt (2,9 cm und 4,8 cm) und daraus richtig geschlossen, dass Q stärker dreht. Deine Beschreibung der Zeichnung war eindeutig, und die Aufgabe ließ Text ausdrücklich zu. |\n| **B. Brett** | 3 / 3 | Schwerpunkt bei 110 cm über der Stütze, Metallstück links davon, mit dem Vergleich zur Brettmitte bei 150 cm begründet. |\n| **C. Kisten** | 3 / 3 | S kippt um. Du hast beide Kisten mit der Lage des Schwerpunkts zur Kippkante erklärt. |\n| **D. Wippe** | 3 / 3 | Rosa mit Kraft mal Hebelarm widerlegt und gezeigt, dass Ole weiter nach außen rutschen kann. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt damit überein. Zwei Dinge gehen sogar darüber hinaus: die rechnerische Kontrolle der Hebelarme in A und das Zahlenbeispiel in D.\n\n**Ein Gedanke zu A:** Das steile Seil P zieht fast auf den Drehpunkt zu. Deshalb ist sein Hebelarm klein, obwohl es ganz oben am Mast befestigt ist.\n\nAls Nächstes käme „Arbeit und einfache Maschinen qualitativ deuten“. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7405416d-9d01-513a-9dfa-0c8d772710f4",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "327302e3-5b36-46f8-9c16-73f24583b0eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "327302e3-5b36-46f8-9c16-73f24583b0eb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 12.9
+   }
+  }
+ ]
+}

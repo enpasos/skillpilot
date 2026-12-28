@@ -52,7 +52,9 @@ export const HARNESS = ['scripts/claude_block_walkthrough.mjs', 'scripts/claude_
 export const PHASES = ['entry', 'instruction', 'pause', 'resumption', 'assessment', 'feedback', 'nextStep']
 export const MODES = { manual: false, autopilot: true }
 export const CARD_RATING = 'known'
-const MAX_CARDS = 20
+/** The window shows twenty cards and then offers the next set. The learner goes on until it says that no card is left for today. */
+const CARD_SET = 20
+const MAX_CARDS = 200
 export const DEFAULT_MAX_LOAD = 13
 /** Share of the host's usage limit at which a run stops by itself. A higher one is the owner's decision for that run. */
 export const DEFAULT_USAGE_LIMIT = 0.9
@@ -99,7 +101,7 @@ export function validateWalkthroughConfig(config) {
   assert.ok(Number.isFinite(walk.maxUsd) && walk.maxUsd > 0 && walk.maxUsd <= 400, 'Invalid walk.maxUsd')
   assert.ok(typeof walk.leaveText === 'string' && walk.leaveText.trim().length >= 10, 'walk.leaveText is missing')
   assert.ok(typeof walk.leaveForText === 'string' && walk.leaveForText.split('{title}').length === 2, 'walk.leaveForText must name the next goal once as {title}')
-  const { research } = config
+  const { research, experiment } = config
   if (research) {
     assert.ok(typeof research.persona === 'string' && research.persona.trim().length >= 100, 'research.persona is missing')
     assert.ok(research.blockedDomains?.length && research.blockedDomains.every(domain => /^[a-z0-9.-]+\.[a-z]{2,}$/u.test(domain)), 'research.blockedDomains must name domains')
@@ -110,8 +112,12 @@ export function validateWalkthroughConfig(config) {
       assert.ok(/^[\w.-]+\.txt$/u.test(file), `A linked document names a text file in ${DOCUMENTS_DIR}`)
     }
   }
+  if (experiment) {
+    assert.ok(typeof experiment.persona === 'string' && experiment.persona.trim().length >= 100, 'experiment.persona is missing')
+    assert.ok((experiment.goalIds ?? []).every(goalId => /^[0-9a-f-]{36}$/u.test(goalId)), 'experiment.goalIds must be goal IDs')
+  }
   // The learner model plays a learner: it is told nothing about the product, its tools or a solution.
-  for (const text of [config.persona, config.slip.persona, walk.persona, research?.persona ?? '']) assert.ok(!PRODUCT_WORDS.test(text), 'A persona must not contain product or tool instructions')
+  for (const text of [config.persona, config.slip.persona, walk.persona, research?.persona ?? '', experiment?.persona ?? '']) assert.ok(!PRODUCT_WORDS.test(text), 'A persona must not contain product or tool instructions')
   return config
 }
 
@@ -121,13 +127,14 @@ export function validateWalkthroughConfig(config) {
  * The configuration for a school course (`--course mathematik`): the same rules and personas, with the course and its
  * subject. A course may name a learner model of its own, what its learner is told besides the persona (`personaAddition`),
  * the goals whose work asks for own research on the web (`researchGoalIds`), the PDF files the task of such a goal links
- * (`linkedDocuments`), and under `levels` the view, learner and subject of a further level and what only its learner is told.
+ * (`linkedDocuments`), the goals that demand an apparatus the learner builds or measures with at school
+ * (`experimentGoalIds`: only there the learner imagines having done so), and under `levels` the view, learner and subject of a further level and what only its learner is told.
  */
 export function forCourse(config, subject, level = null) {
   if (!subject) return config
   const entry = config.schoolCourses?.[subject]
   assert.ok(entry, `Unknown course ${subject}; known: ${Object.keys(config.schoolCourses ?? {}).join(', ')}`)
-  const { levels = {}, learnerModel = config.learnerModel, personaAddition, researchGoalIds = [], linkedDocuments = [], ...base } = entry
+  const { levels = {}, learnerModel = config.learnerModel, personaAddition, researchGoalIds = [], linkedDocuments = [], experimentGoalIds = [], ...base } = entry
   assert.ok(!level || levels[level], `The course ${subject} has no view and learner for ${level}; add levels.${level} in ${WALKTHROUGH_CONFIG}`)
   const { personaAddition: levelAddition, ...own } = levels[level] ?? {}
   const course = { ...base, ...own }
@@ -135,7 +142,7 @@ export function forCourse(config, subject, level = null) {
     assert.ok(persona.includes('Lineare Algebra'), 'A persona does not name its course')
     return [persona.replaceAll('Lineare Algebra', course.subject), personaAddition, levelAddition].filter(Boolean).join(' ')
   }
-  return validateWalkthroughConfig({ ...config, course, learnerModel, ...(config.research && { research: { ...config.research, goalIds: researchGoalIds, documents: linkedDocuments } }), persona: named(config.persona), walk: { ...config.walk, persona: named(config.walk.persona) } })
+  return validateWalkthroughConfig({ ...config, course, learnerModel, ...(config.research && { research: { ...config.research, goalIds: researchGoalIds, documents: linkedDocuments } }), ...(config.experiment && { experiment: { ...config.experiment, goalIds: experimentGoalIds } }), persona: named(config.persona), walk: { ...config.walk, persona: named(config.walk.persona) } })
 }
 
 /** Takes `--course <subject>` out of the arguments of a command. */
@@ -851,7 +858,8 @@ export function cardPracticeProblems(turns) {
     }
     if (turn.step === 'pause') fail('practice opened during the pause')
     else if (ready.length !== 1) fail('multiple ready practices in one turn')
-    else if (!practice || practice.cardsRated !== Math.min(MAX_CARDS, ready[0].outcome.dueCards)
+    // Walks recorded before 27 December 2026 ended every practice after its first set.
+    else if (!practice || ![CARD_SET, MAX_CARDS].some(most => practice.cardsRated === Math.min(most, ready[0].outcome.dueCards))
       || practice.storedRatings !== practice.cardsRated || practice.rating !== CARD_RATING || practice.ratedBy !== 'test-program') {
       fail('the opened batch lacks matching stored ratings')
     } else if (typeof practice.completed !== 'boolean'
@@ -1473,8 +1481,9 @@ export class ChatDriver {
     const activeGoalId = this.turns.at(-1)?.after?.activeGoalId
     const research = this.walkthrough.research?.goalIds?.includes(activeGoalId) ? this.walkthrough.research : null
     const documents = research ? linkedDocuments(research, activeGoalId) : []
+    const experiment = this.walkthrough.experiment?.goalIds?.includes(activeGoalId) ? this.walkthrough.experiment : null
     const learner = await learnerSay({
-      cli: this.cli, model: this.learnerModel, persona: [persona, LEARNER_READS, slip?.persona, research?.persona].filter(Boolean).join('\n\n'),
+      cli: this.cli, model: this.learnerModel, persona: [persona, LEARNER_READS, slip?.persona, research?.persona, experiment?.persona].filter(Boolean).join('\n\n'),
       transcript: [...documents.map(({ url, text }) => `Diese PDF-Datei aus der Aufgabe hast du im Browser geöffnet: ${url}\n\n${text}\n\n---\n\n`), ...renderLearnerTranscript(visibleConversations, this.secrets)],
       workspace: conversation.workspace, timeoutMs: this.sources.config.learnerTimeoutMs * (research ? 3 : 1), research, maxCharacters: this.walkthrough.learnerMessageCharacters, requireComplete: true,
       onRateLimit: this.usage.onRateLimit,

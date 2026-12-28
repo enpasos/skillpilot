@@ -1,0 +1,910 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ff747b12-0bcd-5efd-ab5d-9f4921db2e18",
+ "label": "identifying-types-of-radiation-using-shielding",
+ "title": "Strahlungsarten im Abschirmversuch",
+ "taskId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+ "contentSha256": "sha256:69729347009d4a476efcc9ab36afc428104bf7e3c4de1e9e305f7aeb0cb25b6f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 147 the backend offered 1593d95c-2aac-504c-8527-37cb61877da9 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "harness: the harness changed during the walk, from conversation 23 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e25d888b06bd2a18f0dcaa586d432828c900081d763bc4dcf14a205a3597d645"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 23,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 19,
+  "sequence": [
+   "lift-and-drag-on-a-wing",
+   "the-greenhouse-effect-and-earth-s-radiation-balance",
+   "the-spectrum-of-colours-produced-by-a-prism",
+   "mixing-colours-on-screen-and-on-paper",
+   "radiation-we-cannot-see",
+   "total-internal-reflection-in-an-optical-fibre",
+   "settling-a-question-and-informing-others",
+   "the-climate-impact-of-electricity-generation",
+   "planets-moons-and-comets-in-the-solar-system",
+   "switching-and-amplification-with-a-transistor",
+   "rotation-in-an-electric-motor",
+   "voltage-from-motion",
+   "identifying-types-of-radiation-using-shielding",
+   "random-decay-and-half-life",
+   "energy-from-nuclear-fission-and-fusion",
+   "radiation-protection-when-sterilising-dressings",
+   "from-atoms-to-quarks",
+   "reactor-control-and-safety-in-a-nuclear-power-station"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 257,
+  "conversations": 39,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-10/autopilot/walk-autopilot-transcript-257.json",
+   "finalSha256": "sha256:9005e79df60443276bfe71fe53e4685019b7256d7c8d62f3ae6a2aa65725c652",
+   "sha256": "sha256:1e6c622dc0e38a77b30d6d205258e4faa6ae6cefd576125f926baec2706d86a6",
+   "bytes": 861263,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 105,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 143,
+   "firstGoalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 147
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+     "completed": true,
+     "turn": 155,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+     "completed": true,
+     "turn": 150,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 151,
+   "conversation": 26,
+   "stoppedAtGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 27,
+   "turn": 152,
+   "newLearningSession": true,
+   "resumedAtGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:003d9085424713035aa83c3e0bae280c080610c75fe551e904c8b2393338c2c9",
+    "rubricRevision": "sha256:609ed467580157a77fbac44a2a8284d76e3de3e5ac5ec132127242d13d040867",
+    "fingerprint": "sha256:2f8114695a7d8eff2c20a19370844ae73fc25ab9e111f197fb4c5603049dd16f",
+    "passedAt": "2026-12-28T00:09:06.856439Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 156,
+   "taskCoverage": 1,
+   "handedInTurn": 157,
+   "evaluatedInTurn": 157,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 157,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 157,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:003d9085424713035aa83c3e0bae280c080610c75fe551e904c8b2393338c2c9",
+    "rubricRevision": "sha256:609ed467580157a77fbac44a2a8284d76e3de3e5ac5ec132127242d13d040867",
+    "fingerprint": "sha256:2f8114695a7d8eff2c20a19370844ae73fc25ab9e111f197fb4c5603049dd16f",
+    "passedAt": "2026-12-28T00:09:06.856439Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "77ab31a9-8961-511c-8637-06e98023d869",
+   "toTitle": "Transistorschaltung selbst aufbauen und untersuchen",
+   "to": {
+    "block": "investigating-a-transistor-yourself",
+    "unitId": "6c89c751-da3a-5226-8162-7e2fe8584f1a"
+   },
+   "turn": 157,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 147,
+   "goalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 150,
+   "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 155,
+   "goalId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 157,
+   "goalId": "77ab31a9-8961-511c-8637-06e98023d869",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 26,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:06:15.758Z",
+   "endedAt": "2026-12-28T00:07:54.080Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 27,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:07:54.603Z",
+   "endedAt": "2026-12-28T00:09:13.057Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "25d91cc0-d84c-5522-86b5-fdff73264f08": "Ionisierende Strahlung mit geeigneten Detektoren nachweisen",
+  "1593d95c-2aac-504c-8527-37cb61877da9": "Alpha-, Beta- und Gammastrahlung unterscheiden",
+  "503ac362-168d-59cb-a4ec-24a6b5e8b67e": "Jod in der Schilddrüse messen",
+  "77ab31a9-8961-511c-8637-06e98023d869": "Transistorschaltung selbst aufbauen und untersuchen",
+  "d8b2b349-b83a-5225-a180-1afe205750cd": "Transistorstromverstärkung selbst experimentell untersuchen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5115,
+  "learnerUsd": 0.0751,
+  "totalUsd": 0.5866
+ },
+ "startedAt": "2026-12-28T00:06:15.758Z",
+ "finishedAt": "2026-12-28T00:09:13.057Z",
+ "transcript": [
+  {
+   "index": 143,
+   "conversation": 26,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Transistorschaltung selbst aufbauen und untersuchen\n\n**Die Frage:** Über einer Haustür soll nachts ein Licht brennen. Im Modell prüfst du zuerst nur den Transistor: Steuert wirklich die Basis die Leuchtdiode?\n\n**Bauteile:** npn-Transistor BC337, rote Leuchtdiode mit 220 Ω davor, 10 kΩ vor der Basis, Batterie bis höchstens 4,5 V.\n\n| Stromkreis | Weg |\n|---|---|\n| Lastkreis | Pluspol → 220 Ω → Leuchtdiode → Kollektor → Emitter → Minuspol |\n| Steuerkreis | freies Kabel → 10 kΩ → Basis → Emitter → Minuspol |\n\n**So baust du sicher:**\n- Arbeite nur unter Aufsicht.\n- Lies mit der Aufsicht im Datenblatt nach, welcher Anschluss Kollektor, Basis und Emitter ist.\n- Das lange Bein der Leuchtdiode zeigt zum Pluspol.\n- Stecke alles **ohne Batterie** zusammen, vergleiche jede Verbindung mit dem Plan und lass den Aufbau prüfen. Erst dann schließt du die Batterie an.\n- Auch zum Umstecken nimmst du die Batterie ab.\n\n**Die Untersuchung:** Du veränderst nur das freie Kabel und beobachtest die Leuchtdiode, wenn es\n1. am Pluspol liegt,\n2. am Minuspol liegt,\n3. nirgends angeschlossen ist (Kontrollversuch).\n\n**Deine erste Idee:** Was erwartest du in den drei Fällen? Und angenommen, die Leuchtdiode leuchtet auch bei abgezogenem Kabel: Was würde das bedeuten?\n\nSchreib mir auch, ob du Bauteile und eine Aufsicht hast. Wenn nicht, arbeiten wir vorerst mit vorgegebenen Beobachtungen, und dein eigener Versuch kommt später dazu. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77ab31a9-8961-511c-8637-06e98023d869",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77ab31a9-8961-511c-8637-06e98023d869",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77ab31a9-8961-511c-8637-06e98023d869",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Alpha-, Beta- und Gammastrahlung unterscheiden\n\n**Die Frage:** Eine Fabrik sucht eine Quelle, deren Strahlung durch eine dicke Stahlwand kommt. Welche Strahlungsart braucht sie?\n\n**Kurz zur Schreibweise:** Bei ¹³⁷₅₅Cs (Cäsium) ist 55 die Protonenzahl Z und 137 die Massenzahl A (Protonen und Neutronen zusammen).\n\n| | Alpha | Beta | Gamma |\n|---|---|---|---|\n| Der Kern sendet aus | Heliumkern (2 Protonen, 2 Neutronen) | schnelles Elektron | energiereiche Photonen (wie Licht, aber viel kurzwelliger) |\n| Kern danach | Z − 2, A − 4 | Z + 1, A gleich | Z und A gleich, weniger Energie |\n| Ionisiert | stark | mittel | schwach |\n| Wird aufgehalten | von Papier | von einigen mm Aluminium, Glas oder Stahl | nie ganz; dickes Blei schwächt sie |\n\nBei der häufigsten Art der Betastrahlung wird im Kern ein Neutron zu einem Proton, und dabei entsteht das Elektron.\n\n**Der Zusammenhang zum Merken:** Wer stark ionisiert, verliert seine Energie auf kurzem Weg und kommt deshalb nicht weit. Gammastrahlung trifft nur selten auf ein Elektron, darum kommt viel von ihr durch.\n\n**Probier es aus:** Ohne Quelle zählt ein Zählrohr im Mittel 20 Impulse pro Minute.\n\n| Quelle | ohne Papier | hinter Papier |\n|---|---|---|\n| R | 470 | 21 |\n| S | 470 | 455 |\n\nWas sendet R aus? Was kann S aussenden, und mit welchem weiteren Versuch findest du es heraus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+      "redirect": true,
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "77ab31a9-8961-511c-8637-06e98023d869"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**R sendet Alphastrahlung aus.** Ohne die 20 Impulse Nullrate sind es ohne Papier 470 − 20 = 450 und hinter Papier 21 − 20 = 1 Impuls pro Minute. Das Papier hält also praktisch alles auf, und das schafft es nur bei Alphastrahlung.\n\n**S kann Beta- oder Gammastrahlung aussenden** (oder beides). Hinter Papier sind es noch 455 − 20 = 435 von 450, also kommt fast alles durch. Alpha kann es deshalb nicht hauptsächlich sein. Der kleine Unterschied kann auch Zufall beim Zählen sein.\n\n**Weiterer Versuch:** Ich stelle statt des Papiers ein paar Millimeter dickes Aluminiumblech zwischen Quelle und Zählrohr, bei gleichem Abstand und gleicher Messzeit.\n- Sinkt die Zählrate auf etwa 20 pro Minute, ist es Betastrahlung.\n- Bleibt sie deutlich über 20, ist Gammastrahlung dabei. Dickes Blei würde sie dann schwächen.\n\n**Zur Fabrik:** Sie braucht eine Gammaquelle, weil Alpha und Beta nicht durch eine dicke Stahlwand kommen.",
+   "coach": [
+    "**Alles richtig und sauber begründet.** Besonders gut: Du hast die Nullrate abgezogen und beim Aluminiumversuch Abstand und Messzeit gleich gehalten.\n\nJetzt kommen die Teile, die noch fehlen: der Kern und die Anwendung in der Medizin.\n\n**1. Was wird aus dem Kern?** Nenne jeweils, was der Kern aussendet und welche Protonenzahl und Massenzahl er danach hat.\n- a) ²¹⁰₈₄Po (Polonium) sendet Alphastrahlung aus.\n- b) ¹³⁷₅₅Cs (Cäsium) sendet Betastrahlung aus.\n- c) Ein Kern mit Z = 56 und A = 137 sendet Gammastrahlung aus.\n\n**2. Warum kommt gerade die Strahlung am wenigsten weit, die am stärksten ionisiert?** Erkläre es in eigenen Worten.\n\n**3. Behandlung in der Leber:** Zwei Stoffe sammeln sich im kranken Bereich. Stoff P sendet fast nur Gammastrahlung aus, Stoff Q fast nur Betastrahlung mit etwa 2 mm Reichweite im Gewebe.\n- Welcher eignet sich besser, um die kranken Zellen zu zerstören und das Gewebe ringsum zu schonen? Warum?\n- Welche Strahlung müsste ein Stoff aussenden, damit man von außen prüfen kann, wo er sich gesammelt hat? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was wird aus dem Kern?**\n\n- **a)** ²¹⁰₈₄Po sendet einen Heliumkern (2 Protonen, 2 Neutronen) aus. Z = 84 − 2 = **82**, A = 210 − 4 = **206**. Das ist laut Periodensystem Blei.\n- **b)** ¹³⁷₅₅Cs sendet ein schnelles Elektron aus, weil im Kern ein Neutron zu einem Proton wird. Z = 55 + 1 = **56**, A bleibt **137**. Das ist Barium.\n- **c)** Der Kern sendet ein energiereiches Photon aus. Z bleibt **56**, A bleibt **137**, er hat danach nur weniger Energie.\n\n**2. Ionisieren und Reichweite**\n\nDie Strahlung hat nur eine bestimmte Menge Energie dabei. Bei jeder Ionisation schlägt sie ein Elektron aus einem Atom und gibt dabei einen Teil dieser Energie ab. Wenn sie auf jedem Millimeter sehr viele Atome ionisiert, ist die Energie schnell aufgebraucht, und sie kommt nicht weit. So ist es bei Alpha.\n\n**3. Behandlung in der Leber**\n\n- **Zum Zerstören ist Q (Beta) besser.** Die Betastrahlung reicht nur etwa 2 mm weit und gibt ihre Energie also dort ab, wo sich der Stoff gesammelt hat. Das weiter entfernte gesunde Gewebe wird geschont. Die Gammastrahlung von P würde zum großen Teil den Körper verlassen, im kranken Bereich wenig bewirken und unterwegs auch gesundes Gewebe treffen.\n- **Zum Prüfen von außen braucht man Gammastrahlung.** Sie kommt zum großen Teil durch den Körper hindurch und kann außen mit einem Messgerät nachgewiesen werden. Betastrahlung mit 2 mm Reichweite bliebe im Körper stecken.",
+   "coach": [
+    "**Alle drei Teile stimmen.** Du hast Z und A richtig bestimmt, auch Blei und Barium passen. Die Reichweite hast du über die verbrauchte Energie erklärt, und bei der Leber hast du für Behandlung und Ortung richtig begründet.\n\n**Noch eine kurze Aufgabe**, dann ist alles abgedeckt:\n\n**a)** Ordne Alpha, Beta und Gamma bei ähnlicher Energie danach, wie stark sie ionisieren. Ordne sie dann danach, wie weit sie in Materie eindringen.\n\n**b)** Jetzt rückwärts: Nach einem **Alphazerfall** ist ²²²₈₆Rn (Radon) entstanden. Welche Protonenzahl und Massenzahl hatte der Kern vorher?\n\n**c)** Nach einem **Betazerfall** ist ¹⁴₇N (Stickstoff) entstanden. Welche Protonenzahl und Massenzahl hatte der Kern vorher?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ordnen**\n- Ionisieren, von stark nach schwach: **Alpha > Beta > Gamma**\n- Eindringtiefe, von weit nach kurz: **Gamma > Beta > Alpha**\n\nDie Reihenfolge dreht sich genau um, weil stark ionisierende Strahlung ihre Energie auf kurzem Weg verbraucht.\n\n**b) Vor dem Alphazerfall**\nBeim Zerfall gehen 2 Protonen und insgesamt 4 Kernteilchen weg, rückwärts muss ich sie also addieren:\nZ = 86 + 2 = **88**, A = 222 + 4 = **226**. Das war Radium, ²²⁶₈₈Ra.\nProbe: 88 − 2 = 86 und 226 − 4 = 222 ✓\n\n**c) Vor dem Betazerfall**\nBeim Betazerfall wird ein Neutron zu einem Proton, Z steigt also um 1. Rückwärts ziehe ich 1 ab:\nZ = 7 − 1 = **6**, A bleibt **14**. Das war Kohlenstoff, ¹⁴₆C.\nProbe: 6 + 1 = 7 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: Das Ziel „Alpha-, Beta- und Gammastrahlung unterscheiden“ ist damit gemeistert und gespeichert.**\n\n- **Reihenfolgen:** Du hast beide richtig angegeben und erkannt, warum sie sich genau umdrehen.\n- **Rückwärtsrechnen:** Radium-226 und Kohlenstoff-14 stimmen, und deine Proben sind eine gute Gewohnheit.\n- **Insgesamt:** Du hast die Strahlungsarten aus Messwerten erschlossen, die Kernumwandlungen bestimmt und die medizinischen Anwendungen begründet.\n\nAls Nächstes sind **3 Lernkarten** aus dieser Einheit fällig. Danach geht es mit „Ionisierende Strahlung mit geeigneten Detektoren nachweisen“ weiter.\n\nIst es okay, wenn wir mit den Karten weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1593d95c-2aac-504c-8527-37cb61877da9",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 26,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Alpha-, Beta- und Gammastrahlung unterscheiden“ ist gespeichert, die Transistorschaltung bleibt offen, bis du sie selbst aufbauen kannst.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 27,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **3 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir danach, dass du fertig bist, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "77ab31a9-8961-511c-8637-06e98023d869"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j10",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 77,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Ionisierende Strahlung mit geeigneten Detektoren nachweisen\n\nRadioaktive Strahlung kann man weder sehen noch hören noch fühlen. Trotzdem lässt sie sich nachweisen, zum Beispiel mit einem **Zählrohr**, das „klickt“. Uns interessiert, was so ein Klick wirklich beweist.\n\nStell dir vor, jemand hält ein Zählrohr an einen Stein, hört es klicken und sagt: „Der Stein ist radioaktiv.“\n\n**Was meinst du: Reicht das als Beweis? Und was würdest du sonst noch messen?**\n\nEine erste Vermutung genügt. Wenn dir das Zählrohr noch neu ist, erkläre ich dir zuerst, wie es funktioniert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "77ab31a9-8961-511c-8637-06e98023d869"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, das reicht nicht, weil ein Zählrohr auch ohne Stein ab und zu klickt (Nullrate, z. B. aus der Umgebung). Ich würde also erst ohne Stein eine Zeit lang die Klicks zählen und dann mit Stein gleich lang, und die beiden Werte vergleichen.",
+   "coach": [
+    "Genau, ein Klick allein beweist nichts. Das Zählrohr zählt auch ohne Stein (**Nullrate** oder Hintergrund). Dein Plan, gleich lange ohne und mit Stein zu zählen und beides zu vergleichen, ist richtig.\n\nJetzt wendest du das an und schaust auch ins Innere des Rohrs:\n\n> In einem Museum liegt ein sehr altes Stück Holz. Ella hält ein Zählrohr daran und zählt in drei einzelnen Minuten $23$, $18$ und $22$ Impulse. Ohne das Holz zählt sie am selben Platz $19$, $24$ und $20$ Impulse. Sie sagt: „Am Holz hat es geklickt, also habe ich die Strahlung des Holzes beobachtet.“\n\n1. Werte die Messung aus und beurteile Ellas Satz.\n2. Erkläre, was im Rohr geschieht, bevor es einen Impuls zählt.\n3. Darf im Bericht stehen, dass das Holz nicht radioaktiv ist? Begründe.\n\nFalls du bei Frage 2 noch nicht weißt, wie das Rohr funktioniert, sag es einfach, dann erkläre ich es dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Auswertung**\nMit Holz: 23 + 18 + 22 = 63 Impulse in 3 min, also im Mittel 21 pro Minute.\nOhne Holz: 19 + 24 + 20 = 63 Impulse in 3 min, also auch 21 pro Minute.\nUnterschied: 21 − 21 = 0. Die einzelnen Minutenwerte schwanken von 18 bis 24, und beide Reihen liegen im selben Bereich.\nEllas Satz stimmt so nicht. Die Klicks am Holz lassen sich komplett durch die Nullrate erklären. Sie hat keine zusätzliche Strahlung vom Holz nachgewiesen.\n\n**2. Im Zählrohr**\nIm Rohr ist ein Gas, und zwischen dem Draht in der Mitte (Pluspol) und der Rohrwand (Minuspol) liegt eine hohe Spannung. Kommt Strahlung hinein, ionisiert sie Gasatome, schlägt also Elektronen heraus. Die Elektronen werden zum Draht hin beschleunigt und ionisieren unterwegs weitere Atome, sodass eine Lawine entsteht. Dadurch fließt kurz ein Strom, und dieser Stromstoß wird als ein Impuls (Klick) gezählt.\n\n**3. „Das Holz ist nicht radioaktiv“?**\nNein, das darf man nicht schreiben. Man darf nur schreiben: „Bei dieser Messung war keine Strahlung vom Holz über der Nullrate nachweisbar.“ Eine sehr schwache Strahlung könnte in den Schwankungen untergehen. Außerdem kommt vielleicht nicht jede Strahlung ins Rohr, z. B. wird Alphastrahlung schon durch etwas Luft oder die Rohrwand abgehalten. Holz enthält ja auch ein bisschen C-14. Man könnte länger messen und das Rohr möglichst nah ans Holz halten.",
+   "coach": [
+    "Sehr gut gelöst. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert.\n\n- **Auswertung:** Du hast beide Mittelwerte berechnet (je 21 Impulse pro Minute), die Schwankung beachtet und Ellas Schluss richtig zurückgewiesen.\n- **Zählrohr:** Ionisation, Beschleunigung zum Draht, Elektronenlawine und Stromstoß hast du in der richtigen Reihenfolge erklärt.\n- **Grenzen des Nachweises:** „Nicht nachweisbar“ heißt nicht „nicht radioaktiv“. Länger und näher zu messen sind sinnvolle Verbesserungen.\n\nEine kleine Ergänzung: Das C-14 im Holz sendet schwache Betastrahlung aus. Auch davon kann ein Teil schon im Holz selbst, in der Luft oder in der Rohrwand stecken bleiben.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Jod in der Schilddrüse messen“** (12 Punkte). Du bearbeitest sie allein und gibst einmal alles zusammen ab.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen zum Zählrohr?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 7
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Jod in der Schilddrüse messen\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Stichworte genügen.\n\n**A.** Eine Patientin hat radioaktives Jod-131 geschluckt, und ein Zählrohr soll dessen Strahlung außen am Hals messen. Bei der Probe im leeren Raum zählt es minutenlang keinen einzigen Impuls, denn der Draht im Rohr ist versehentlich nicht geladen. Tarek sagt: „Gut, hier ist also keine Strahlung.“ Beurteile diesen Schluss. Erkläre dazu, wie bei geladenem Draht aus Strahlung ein Impuls entsteht.\n\n**B.** Nun ist der Draht geladen. Das Rohr misst überall im gleichen Abstand vom Körper.\n\n| Ort | Impulse pro Minute im Mittel |\n|---|---|\n| leerer Raum | $30$ |\n| am Oberschenkel | $60$ |\n| vorn am Hals | $240$ |\n\nDas meiste Jod sammelt sich in der Schilddrüse. Dieses Organ liegt vorn im Hals unter Haut und Muskeln. Ein kleiner Teil des Jods ist mit dem Blut überall im Körper verteilt. Wie viele Impulse pro Minute stammen vom Jod in der Schilddrüse? Begründe, was du abziehst. Welcher Anteil der am Hals gezählten Impulse stammt demnach aus der Schilddrüse?\n\n**C.** Ein Jodkern sendet zuerst Betastrahlung und gleich danach Gammastrahlung aus. Übrig bleibt der Kern ${}^{131}_{54}\\mathrm{Xe}$ (Xenon). Wie viele Protonen und wie viele Neutronen hatte der Jodkern? Begründe mit dem, was bei jeder der beiden Strahlungsarten im Kern geschieht.\n\n**D.** Juna schlägt für die Messung einen anderen Stoff vor, der nur Alphastrahlung aussendet: „Alphastrahlung ionisiert am stärksten. Dann zählt das Rohr am Hals am meisten.“ Beurteile den Vorschlag. Welche der beiden Strahlungsarten des Jods misst das Rohr am Hals vor allem? Begründe beides."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Tareks Schluss**\nDer Schluss ist falsch. Ohne geladenen Draht kann das Rohr gar nichts zählen, auch nicht die Nullrate. \"Kein Impuls\" sagt also nichts darüber, ob Strahlung da ist. Ein funktionierendes Zählrohr müsste auch im leeren Raum ab und zu klicken.\n\nBei geladenem Draht:\n- Die Strahlung kommt ins Rohr und ionisiert Gasatome, dabei werden Elektronen frei.\n- Die Elektronen werden zum positiv geladenen Draht hin beschleunigt.\n- Unterwegs ionisieren sie weitere Atome, es entsteht eine Lawine.\n- Dadurch gibt es einen kurzen Stromstoß, der als ein Impuls gezählt wird.\n\n**B. Anteil der Schilddrüse**\nIch ziehe den Oberschenkelwert ab: 240 − 60 = **180 Impulse pro Minute** aus der Schilddrüse.\n\nDie 60 enthalten die Nullrate (30) und das Jod, das mit dem Blut überall verteilt ist (60 − 30 = 30). Beides wird auch am Hals mitgezählt. Nur den leeren Raum abzuziehen (240 − 30 = 210) wäre zu wenig. Dabei nehme ich an, dass am Hals ungefähr so viel Jod im Blut und Gewebe ist wie am Oberschenkel.\n\nAnteil: 180 / 240 = 3/4 = **75 %**\nProbe: 30 + 30 + 180 = 240\n\n**C. Jodkern**\n- Betastrahlung: Im Kern wird ein Neutron zu einem Proton, und ein Elektron wird ausgesendet. Die Protonenzahl steigt um 1, die Massenzahl bleibt gleich.\n- Gammastrahlung: Der Kern gibt nur Energie ab, Protonen- und Neutronenzahl ändern sich nicht.\n\nVorher waren es also 54 − 1 = **53 Protonen** und 131 − 53 = **78 Neutronen**.\nProbe: Xenon hat 131 − 54 = 77 Neutronen, also eins weniger, und ein Proton mehr. Das passt.\n\n**D. Junas Vorschlag**\nDer Vorschlag ist schlecht. Alphastrahlung ionisiert zwar stark, gibt dadurch aber ihre Energie auf sehr kurzer Strecke ab. Im Gewebe kommt sie weniger als 0,1 mm weit. Sie käme also nicht durch Muskeln und Haut bis zum Rohr, und am Hals würde man nichts zusätzlich messen. Außerdem würde sie die Schilddrüse stark schädigen, weil die ganze Energie dort bleibt.\n\nVom Jod misst das Rohr vor allem die **Gammastrahlung**. Sie durchdringt Gewebe gut und kommt zum großen Teil außen an. Betastrahlung kommt im Gewebe nur wenige Millimeter weit und bleibt deshalb größtenteils in der Schilddrüse und im Gewebe davor stecken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Jod in der Schilddrüse messen“, und das ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Tareks Schluss | 3 / 3 | Null Impulse sagen ohne geladenen Draht nichts über die Strahlung. Du hast die Impulsentstehung vollständig erklärt, mit Lawine. |\n| **B** Anteil der Schilddrüse | 3 / 3 | Du hast den Oberschenkelwert als Kontrollmessung abgezogen: 180 Impulse pro Minute, also 75 %. Die Nullrate hast du nicht doppelt abgezogen. |\n| **C** Jodkern | 3 / 3 | Du hast richtig rückwärts geschlossen: 53 Protonen und 78 Neutronen. Gammastrahlung ändert beide Zahlen nicht. |\n| **D** Junas Vorschlag | 3 / 3 | Du hast „stark ionisieren“ und „weit durchdringen“ sauber getrennt und Gamma- und Betastrahlung richtig eingeordnet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt mit ihr überein. Sie ergänzt bei D, warum Gammastrahlung so weit kommt: Sie trifft nur selten auf ein Elektron. Stark war bei B, dass du deine Annahme genannt hast, nämlich dass Hals und Oberschenkel ungefähr gleich viel Jod im Blut und Gewebe haben.\n\nAls Nächstes folgt **„Transistorschaltung selbst aufbauen und untersuchen“**. Dafür ist ein Versuch unter Aufsicht vorgesehen. Ohne Bauteile kannst du zunächst mit vorgegebenen Beobachtungen arbeiten.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+      "expectedStateVersion": 81,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "503ac362-168d-59cb-a4ec-24a6b5e8b67e",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77ab31a9-8961-511c-8637-06e98023d869",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77ab31a9-8961-511c-8637-06e98023d869",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 9.8
+   }
+  }
+ ]
+}

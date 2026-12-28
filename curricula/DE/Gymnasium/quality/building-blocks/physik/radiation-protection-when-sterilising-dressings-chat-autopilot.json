@@ -1,0 +1,992 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "16ec7bb4-3dd8-525a-872a-fc9b19a43564",
+ "label": "radiation-protection-when-sterilising-dressings",
+ "title": "Strahlenschutz beim Keimfreimachen von Verbandsmaterial",
+ "taskId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+ "contentSha256": "sha256:1bccb0a4061558dcc47f93196990f180f255eb9d32d687751e8d0197b4bbfc00",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 23 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e25d888b06bd2a18f0dcaa586d432828c900081d763bc4dcf14a205a3597d645"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 23,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 19,
+  "sequence": [
+   "lift-and-drag-on-a-wing",
+   "the-greenhouse-effect-and-earth-s-radiation-balance",
+   "the-spectrum-of-colours-produced-by-a-prism",
+   "mixing-colours-on-screen-and-on-paper",
+   "radiation-we-cannot-see",
+   "total-internal-reflection-in-an-optical-fibre",
+   "settling-a-question-and-informing-others",
+   "the-climate-impact-of-electricity-generation",
+   "planets-moons-and-comets-in-the-solar-system",
+   "switching-and-amplification-with-a-transistor",
+   "rotation-in-an-electric-motor",
+   "voltage-from-motion",
+   "identifying-types-of-radiation-using-shielding",
+   "random-decay-and-half-life",
+   "energy-from-nuclear-fission-and-fusion",
+   "radiation-protection-when-sterilising-dressings",
+   "from-atoms-to-quarks",
+   "reactor-control-and-safety-in-a-nuclear-power-station"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 257,
+  "conversations": 39,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-10/autopilot/walk-autopilot-transcript-257.json",
+   "finalSha256": "sha256:9005e79df60443276bfe71fe53e4685019b7256d7c8d62f3ae6a2aa65725c652",
+   "sha256": "sha256:1e6c622dc0e38a77b30d6d205258e4faa6ae6cefd576125f926baec2706d86a6",
+   "bytes": 861263,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 105,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 191,
+   "firstGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+   "chosenBy": "backend",
+   "startedInTurn": 196
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+     "completed": true,
+     "turn": 199,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+     "completed": true,
+     "turn": 203,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+     "completed": true,
+     "turn": 206,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 200,
+   "conversation": 33,
+   "stoppedAtGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 201,
+   "newLearningSession": true,
+   "resumedAtGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dff1d3cc7fb5081369a0615ce2eb1f47947ec33d34d87c6aab98e3462b063179",
+    "rubricRevision": "sha256:8574e63d31a2dbb1ca4d07d811abb2ca0f7c0d0e9b0c9df7f3b1d642be1949a0",
+    "fingerprint": "sha256:f2d890a71b174c95d23b4c37189af2982f2e70dc690c8b5db62767a387dd57ae",
+    "passedAt": "2026-12-28T00:19:16.340972Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 207,
+   "taskCoverage": 1,
+   "handedInTurn": 208,
+   "evaluatedInTurn": 208,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 208,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 208,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dff1d3cc7fb5081369a0615ce2eb1f47947ec33d34d87c6aab98e3462b063179",
+    "rubricRevision": "sha256:8574e63d31a2dbb1ca4d07d811abb2ca0f7c0d0e9b0c9df7f3b1d642be1949a0",
+    "fingerprint": "sha256:f2d890a71b174c95d23b4c37189af2982f2e70dc690c8b5db62767a387dd57ae",
+    "passedAt": "2026-12-28T00:19:16.340972Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+   "toTitle": "Transistorstromverstärkung selbst experimentell untersuchen",
+   "to": {
+    "block": "investigating-a-transistor-yourself",
+    "unitId": "6c89c751-da3a-5226-8162-7e2fe8584f1a"
+   },
+   "turn": 208,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 196,
+   "goalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 199,
+   "goalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 203,
+   "goalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 206,
+   "goalId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 208,
+   "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:15:43.454Z",
+   "endedAt": "2026-12-28T00:17:30.757Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:17:31.265Z",
+   "endedAt": "2026-12-28T00:19:22.886Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd": "Biologische Wirkungen ionisierender Strahlung einordnen",
+  "979e0d0d-8933-4ace-814f-f28060ad280f": "Anwendungen und Risiken ionisierender Strahlung beurteilen",
+  "af1c3116-5b55-55f5-86da-8c2cfe2c550c": "Gesundheitsrisiken physikalischer Technologien beurteilen",
+  "9738c60c-1ffd-5bcb-91c2-6494ac4806fb": "Arbeiten neben der Gammaquelle",
+  "d8b2b349-b83a-5225-a180-1afe205750cd": "Transistorstromverstärkung selbst experimentell untersuchen",
+  "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61": "Elementare Bestandteile der Materie mit Strukturmodellen ordnen",
+  "68034218-8f3e-5f7f-ae4e-ed057dd4e44e": "Die Funktion eines thermischen Kernreaktors erklären",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5694,
+  "learnerUsd": 0.1068,
+  "totalUsd": 0.6762
+ },
+ "startedAt": "2026-12-28T00:15:43.454Z",
+ "finishedAt": "2026-12-28T00:19:22.886Z",
+ "transcript": [
+  {
+   "index": 191,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Transistorstromverstärkung selbst experimentell untersuchen\n\n**Worum geht es?** Im Modell einer Straßenlaterne steuert ein kleiner Basisstrom I_B den größeren Lampenstrom I_C. Du findest durch eigene Messungen heraus, wievielmal so groß I_C ist (**Stromverstärkung B = I_C : I_B**) und in welchem Bereich dieser Wert gilt.\n\n**Du brauchst**\n- einen npn-Transistor BC337\n- eine Lampe (4,5 V / 60 mA) und eine 4,5-V-Batterie\n- einen festen Widerstand mit 4,7 kΩ und einen einstellbaren bis 50 kΩ\n- zwei Amperemeter, ein Voltmeter und Kabel\n- eine Person, die dich beaufsichtigt\n\n**Aufbau (noch ohne Batterie)**\n\n| Teil | Weg |\n|---|---|\n| Lastkreis | Pluspol → Lampe → Amperemeter für I_C → Kollektor → Emitter → Minuspol |\n| Steuerkreis | Pluspol → 4,7 kΩ → einstellbarer Widerstand → Amperemeter für I_B → Basis → Emitter → Minuspol |\n| Spannungsmessung | Voltmeter zwischen Kollektor und Emitter (U_CE) |\n\n**Vor dem Einschalten**\n- Messbereiche einstellen: Voltmeter mindestens 5 V, I_C mindestens 100 mA, I_B mindestens 1 mA.\n- Die Anschlüsse C, B und E im Datenblatt deines Transistors nachsehen.\n- Den einstellbaren Widerstand auf den größten Wert drehen, damit du mit dem kleinsten Basisstrom beginnst.\n- Den festen 4,7-kΩ-Widerstand nie überbrücken, er schützt die Basis.\n- Die Aufsicht den Aufbau prüfen lassen und erst dann die Batterie anschließen.\n\n**Messen**\n\nStelle nacheinander mindestens drei verschiedene Basisströme ein, zum Beispiel etwa 100, 200 und 400 µA. Notiere jedes Mal I_B, I_C und U_CE. Wiederhole am Ende eine Messung zur Kontrolle.\n\n**Kannst du den Versuch gerade wirklich aufbauen, mit Material und Aufsicht?** Wenn ja, schick mir deine Messwerte, gern mit einem Foto des Aufbaus, und sag mir, was du selbst gemacht hast. Wenn nicht, können wir die Auswertung vorab mit vorgegebenen Werten üben. Das Lernziel ist damit aber noch nicht erreicht, denn dafür musst du selbst messen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Moderator und Kühlmittel**\n- **Moderator** ist der Graphit, weil er die schnellen Neutronen abbremst. Nur so spalten sie Uran-235 gut.\n- **Kühlmittel** ist das Kohlenstoffdioxid, weil es durch die Kanäle strömt und die Wärme fortträgt. Anders als beim Wasserreaktor sind das hier also zwei verschiedene Stoffe.\n\n**2. Neutronen für die Steuerstäbe**\n\nDamit die Zahl der Spaltungen gleich bleibt, müssen die 400 Spaltungen wieder genau 400 neue auslösen. Ich nehme an, dass jedes dafür übrige Neutron einen Kern spaltet.\n\n- Nach den Verlusten bleiben 1000 − 480 = 520 Neutronen.\n- Gebraucht werden 400.\n- Die Stäbe müssen also 520 − 400 = **120 Neutronen** schlucken.\n\nProbe: 480 + 120 + 400 = 1000. Je Spaltung löst dann im Mittel genau 400 : 400 = 1 Neutron die nächste aus.\n\n**3. Gebläse fällt aus**\n- **Warum nötig:** Ohne Gebläse strömt das Gas kaum noch und trägt viel weniger Wärme fort. Liefe die Kettenreaktion weiter, würde fast die volle Wärme im Reaktor bleiben und er würde überhitzen. Die Stäbe schlucken so viele Neutronen, dass die Kettenreaktion abbricht.\n- **Warum nicht genug:** Die Bruchstücke der gespaltenen Kerne sind radioaktiv und zerfallen weiter. Diese Nachzerfallswärme kann man mit den Steuerstäben nicht abschalten. Deshalb muss weiter gekühlt werden, zum Beispiel mit einem Ersatzgebläse mit Notstrom, sonst können der Brennstoff und die Hüllen mit der Zeit zu heiß werden und beschädigt werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alles richtig!** Nach meiner Einschätzung beherrschst du das Lernziel **„Die Funktion eines thermischen Kernreaktors erklären“**, und es ist als erreicht gespeichert.\n\n- **Moderator und Kühlmittel:** Du hast beide nach ihrer Aufgabe zugeordnet und den Unterschied zum Wasserreaktor erkannt.\n- **Neutronenbilanz:** 120 stimmt. Du hast deine Annahme genannt und mit einer Probe geprüft.\n- **Gebläseausfall:** Du hast das Ende der Kettenreaktion klar von der Nachzerfallswärme getrennt, und genau darauf kommt es an.\n\nAls Nächstes ist in diesem Lernabschnitt **1 Lernkarte fällig**. Danach würde es mit **„Biologische Wirkungen ionisierender Strahlung einordnen“** weitergehen.\n\n**Ist es okay, so weiterzumachen, oder hast du noch Fragen zum Reaktor?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+      "savedMastery": 1,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In diesem Lernabschnitt ist **1 Lernkarte fällig**. Übe sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit dem nächsten Thema zur biologischen Wirkung von Strahlung los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j10",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 98,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biologische Wirkungen ionisierender Strahlung einordnen\n\n**Worum geht es?** Eine Anlage macht Verbandspäckchen mit Gammastrahlung keimfrei. Warum tötet das Keime, und wie schützen sich die Menschen, die dort arbeiten?\n\n**Wie Strahlung schadet:** Ionisierende Strahlung schlägt Elektronen aus Atomen. Diese **Ionisation** kann Moleküle verändern, auch das Erbgut. Eine Zelle kann den Schaden reparieren, absterben oder mit verändertem Erbgut weiterleben. Daraus kann Jahre später Krebs entstehen. Je größer die **Dosis** (aufgenommene Strahlungsenergie je Kilogramm Gewebe), desto größer das Risiko.\n\n**Drei Schutzmaßnahmen gegen Strahlung von außen:**\n- **Zeit:** Halbe Zeit bedeutet halbe Dosis.\n- **Abstand:** Bei einer kleinen Quelle verteilt sich die Strahlung nach allen Seiten. Im doppelten Abstand verteilt sie sich auf die vierfache Fläche, also kommt nur ein Viertel an.\n- **Abschirmung:** Blei oder Beton lassen nur einen Teil der Strahlung durch.\n\n**Jetzt du: Zeit, Abstand oder Blei?**\n\nIm Schullabor steht eine kleine Gammaquelle. Wer 0,5 m entfernt ist, bekommt in 6 Minuten eine Dosis von 48 Einheiten.\n\n1. Frau Berger bleibt 1 m entfernt und ist nach 3 Minuten fertig. Welche Dosis bekommt sie? Begründe beide Einflüsse.\n2. Ein anderer Versuch geht nur in 0,5 m Abstand und dauert 6 Minuten. Welchen Teil der Strahlung darf eine Bleiplatte dann höchstens durchlassen, damit die Dosis nicht größer ist als vorher bei Frau Berger?\n3. Erkläre, wie diese Strahlung den Zellen schaden kann.\n\nVersuch es selbst. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Dosis von Frau Berger** (Ausgangswert: 48 Einheiten bei 0,5 m und 6 min)\n- **Abstand:** 1 m ist doppelt so weit. Die Strahlung der kleinen Quelle verteilt sich dann auf die vierfache Fläche, also kommt nur ¼ an: 48 : 4 = 12 Einheiten.\n- **Zeit:** 3 min ist die halbe Zeit, also auch die halbe Dosis: 12 : 2 = **6 Einheiten**.\n\n**2. Bleiplatte**\n\nBei 0,5 m und 6 min wären es ohne Blei 48 Einheiten. Erlaubt sind höchstens 6 Einheiten.\n\n6 : 48 = 1/8 = 0,125\n\nDie Platte darf also höchstens **1/8 (12,5 %)** der Strahlung durchlassen, muss also mindestens 87,5 % zurückhalten.\nProbe: 48 · 1/8 = 6.\n\n**3. Schaden an den Zellen**\n\nDie Gammastrahlung ist ionisierend, sie schlägt also Elektronen aus Atomen im Gewebe. Dadurch können sich Moleküle verändern, vor allem auch das Erbgut. Die Zelle kann den Schaden dann\n- reparieren,\n- nicht reparieren und absterben, oder\n- mit verändertem Erbgut weiterleben und sich teilen. Daraus kann Jahre später Krebs entstehen.\n\nJe größer die Dosis ist, desto größer ist das Risiko. Deshalb sollte man die Dosis auch dann klein halten, wenn man von der Strahlung nichts merkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, stark gemacht!** Nach meiner Einschätzung beherrschst du das Lernziel **„Biologische Wirkungen ionisierender Strahlung einordnen“**, und es ist als erreicht gespeichert.\n\n- **Frau Berger:** 6 Einheiten stimmt. Du hast Abstand (¼) und Zeit (½) getrennt begründet.\n- **Bleiplatte:** Du hast von der erlaubten Dosis zurückgerechnet. Höchstens 1/8 darf durchkommen.\n- **Zellschaden:** Die Kette von Ionisation über veränderte Moleküle und Erbgut bis zu den möglichen Folgen ist klar erklärt.\n\nAls Nächstes käme **„Anwendungen und Risiken ionisierender Strahlung beurteilen“**. Dort wägst du an einem konkreten Einsatz Nutzen, Risiko und Schutz gegeneinander ab.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+      "savedMastery": 1,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Pause. Du hast heute gut gearbeitet.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Anwendungen und Risiken ionisierender Strahlung beurteilen\n\nHier ein konkreter Fall dazu:\n\n> Eine Patientin hat einen Knoten in der Schilddrüse. Der Ultraschall zeigt, wie groß er ist, aber nicht, ob er arbeitet. Das kann eine Untersuchung mit einem radioaktiven Stoff klären: Er wird gespritzt, sammelt sich in arbeitendem Gewebe und sendet Gammastrahlung aus. Eine Kamera außerhalb des Körpers macht daraus ein Bild.\n\n**Sollte die Patientin zustimmen? Was spricht dafür, was dagegen, und was hat das mit den Eigenschaften der Gammastrahlung zu tun?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht vollständig sein. Wenn du lieber erst eine kurze Erklärung möchtest, wie man so etwas abwägt, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Sie sollte zustimmen, weil die Untersuchung zeigt, ob der Knoten arbeitet, was der Ultraschall nicht kann, und dagegen spricht, dass ionisierende Strahlung Zellen und DNA schädigen und so das Krebsrisiko etwas erhöhen kann. Gammastrahlung ist sehr durchdringend, deshalb kommt sie aus dem Körper heraus bis zur Kamera und gibt im Körper weniger Energie ab als Alpha- oder Betastrahlung.",
+   "coach": [
+    "Das ist ein guter Anfang. Du nennst Nutzen und Risiko, und beide erklärst du richtig. Gerade weil Gammastrahlung so durchdringend ist, erreicht sie die Kamera. Unterwegs ionisiert sie trotzdem einen Teil des Gewebes, deshalb ist das Risiko klein, aber nicht null.\n\nZu einem vollständigen Urteil gehören noch ein passender Schutz, ein Abwägen (was wiegt schwerer und warum?) und die Bedingung, unter der du anders entscheiden würdest. Zeig das am besten gleich an einem neuen Fall:\n\n**Darf man den Fund durchleuchten?**\nBei einer Grabung wurde ein altes, fest verschlossenes Holzkästchen gefunden. Aufsägen würde es zerstören. Ein Team möchte es deshalb durchleuchten: Auf die eine Seite kommt eine Gammaquelle, auf die andere eine Kamera für Gammastrahlung. Nach 10 Minuten wäre ein Bild vom Inhalt fertig.\n\n**Ist dieser Einsatz vertretbar?** Nenne Nutzen, Risiko und passenden Schutz, wäge ab und sage, unter welcher Bedingung du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich halte den Einsatz für vertretbar.\n\n**Nutzen:** Man sieht, was im Kästchen ist, ohne es zu zerstören. Gammastrahlung eignet sich dafür, weil sie Holz gut durchdringt. Dichte Teile wie Metall schwächen sie stärker ab und heben sich deshalb im Bild ab.\n\n**Risiko:** Gammastrahlung ionisiert. Wer während der 10 Minuten in der Nähe steht, kann Zellschäden bekommen und hat ein etwas höheres Krebsrisiko. Die Quelle strahlt auch dann weiter, wenn man gerade kein Bild macht. Das Kästchen selbst wird durch die Bestrahlung nicht radioaktiv.\n\n**Schutz:**\n- Abstand halten und den Bereich absperren, denn weiter weg kommt weniger Strahlung an.\n- Abschirmen mit dickem Blei oder Beton, vor allem hinter der Kamera.\n- Die Zeit kurz halten: niemand bleibt während der 10 Minuten daneben.\n- Die Quelle danach sofort wieder in ihren Bleibehälter bringen, und nur ausgebildete Leute damit arbeiten lassen.\n\n**Abwägen:** Der Nutzen wiegt für mich schwerer. Das Kästchen bleibt erhalten, und das Risiko lässt sich mit diesem Schutz sehr klein machen, weil während der Aufnahme niemand in der Nähe sein muss. Anders als bei der Patientin soll ja gar kein Mensch bestrahlt werden.\n\n**Anders entscheiden würde ich,** wenn man den Bereich nicht sicher absperren oder abschirmen könnte, zum Beispiel in einem Zelt, neben dem Leute arbeiten. Dann würde ich warten, bis man das Kästchen an einen geeigneten Ort gebracht hat. Ich würde auch anders entscheiden, wenn drinnen etwas Strahlungsempfindliches sein könnte, etwa ein alter Film, oder wenn es eine harmlosere Methode gibt, die genauso viel zeigt.",
+   "coach": [
+    "Das ist ein vollständiges, gut begründetes Urteil. **Das Lernziel „Anwendungen und Risiken ionisierender Strahlung beurteilen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **Nutzen und Risiko:** Du hast beide genau auf diesen Einsatz bezogen und mit den Eigenschaften der Gammastrahlung erklärt. Richtig ist auch, dass das Kästchen durch die Bestrahlung nicht radioaktiv wird.\n- **Schutz:** Du hast Maßnahmen gewählt, die hier wirklich möglich sind, und erkannt, dass während der Aufnahme niemand daneben stehen muss.\n- **Abwägen:** Du hast klar gesagt, was schwerer wiegt, und Bedingungen genannt, unter denen dein Urteil kippt. Der Vergleich mit der Patientin zeigt, dass du den Schutz an den Einsatz anpasst.\n\nWollen wir mit dem nächsten Thema weitermachen, oder hast du noch Fragen zu diesem?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+      "savedMastery": 1,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesundheitsrisiken physikalischer Technologien beurteilen\n\nHier geht es auch um digitale Technik. Eine App kann richtig rechnen und trotzdem nicht das anzeigen, was für die Gesundheit zählt. Probier das an diesem Fall aus:\n\n**Was verdeckt die Summe?**\nIn einem Lernspiel steht jeder Punkt für einen Beitrag zur Strahlenbelastung einer Figur. Mit mehr Punkten steigt im Spiel die Gefahr von Zellschäden. Die Klasse möchte die am stärksten belastete Figur schützen.\n\nFür zwei Figuren zeigt die App in Runde Rot und in Runde Blau jeweils 8 Punkte für das Team an. In Rot erhielt die erste Figur 7 Punkte, in Blau 4.\n\nDie App meldet: „Beide Runden sind für die am stärksten belastete Figur gleich gut.“\n\n**Prüfe das Urteil. Was sollte die App für die Entscheidung anzeigen?**\n\nWenn du lieber erst eine kurze Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das Urteil stimmt nicht. Die Summe verschweigt, wie die Punkte auf die beiden Figuren verteilt sind.\n\n- Rot: erste Figur 7, zweite 8 − 7 = 1 Punkt. Am stärksten belastet ist eine Figur mit **7 Punkten**.\n- Blau: erste Figur 4, zweite 8 − 4 = 4 Punkte. Das Maximum ist **4 Punkte**.\n- Probe: 7 + 1 = 8 und 4 + 4 = 8.\n\nFür die am stärksten belastete Figur ist also Blau besser, weil ihr Höchstwert um 3 Punkte kleiner ist.\n\nDie App sollte für jede Figur den Wert einzeln anzeigen und den höchsten hervorheben. Die Teamsumme kann zusätzlich dastehen, weil sie zeigt, dass beide Runden insgesamt gleich viel Belastung haben. Für diese Entscheidung reicht sie aber nicht.\n\nBei echter Strahlung würde ich Blau trotzdem nicht \"ungefährlich\" nennen, denn auch 4 Punkte sind eine Belastung. Besser wäre, wenn man sie für beide noch senken könnte, etwa durch mehr Abstand, Abschirmung oder kürzere Zeit.",
+   "coach": [
+    "Richtig. Du hast die Werte hinter der Summe aufgedeckt, mit dem Höchstwert für die richtige Figur entschieden und eine passende Anzeige vorgeschlagen. Gut ist auch, dass du Blau nicht einfach „ungefährlich“ nennst.\n\nJetzt noch eine andere Technik, damit du zeigen kannst, dass du das übertragen kannst:\n\n**Alles im grünen Bereich?**\nLea hört die Woche über leise Musik mit Kopfhörern. Am Samstag hat sie aber drei Stunden lang sehr laut gehört, danach pfiff es in ihren Ohren. Am Sonntag meldet ihre App: „Lautstärke im Wochenmittel in Ordnung.“ Lea sagt: „Dann war der Samstag kein Problem.“\n\n**Hat sie recht?** Begründe, welcher Schaden hier drohen kann und was die Anzeige darüber aussagt. Was sollte Lea jetzt und in Zukunft tun, und was sollte die App besser melden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, Lea hat nicht recht.\n\n**Möglicher Schaden:** Sehr lauter Schall kann die Haarzellen im Innenohr überlasten oder zerstören. Zerstörte Haarzellen wachsen nicht nach, dann können ein dauerhafter Hörverlust oder ein Tinnitus bleiben. Das Pfeifen ist ein Warnzeichen, dass das Ohr am Samstag überlastet war, auch wenn es wieder weggeht.\n\n**Was die Anzeige aussagt:** Das Wochenmittel verrechnet die drei lauten Stunden mit den vielen leisen und verdeckt so den Samstag. Das ist wie bei der Teamsumme, nur diesmal über die Zeit verteilt statt auf zwei Figuren. Für das Ohr zählen, wie laut und wie lange es war, und die leisen Tage machen eine Überlastung nicht sicher rückgängig. \"In Ordnung\" heißt also nicht, dass der Samstag harmlos war.\n\nEin Rechenbeispiel mit angenommenen Werten: Nach meinem Schulwissen bedeutet 3 dB mehr die doppelte Schallenergie, und etwa 85 dB sind 40 Stunden pro Woche gerade noch vertretbar. Bei 100 dB wären das 15 dB mehr, also 5 Verdopplungen und damit die 32-fache Energie. Dann bleiben nur 40 h : 32 = 1,25 h pro Woche. Drei Stunden wären mehr als das Doppelte.\n\n**Jetzt:** Ruhe für die Ohren, keine Kopfhörer und keinen Lärm. Wenn das Pfeifen am Sonntag noch da ist oder sie schlechter oder dumpf hört, sollte sie schnell zur Ärztin oder zum HNO-Arzt und nicht tagelang warten.\n\n**In Zukunft:** Leiser hören, kürzer hören, Pausen machen und die Lautstärke in der App begrenzen. Geräuschunterdrückende Kopfhörer helfen, damit man draußen nicht lauter stellen muss. Bei Konzerten Gehörschutz tragen.\n\n**Die App sollte melden:** die Lautstärke und Dauer für jeden Tag, die höchsten Werte und die gesamte Schalldosis der Woche (nicht nur die mittlere Lautstärke). Bei Überschreitung sollte sie deutlich warnen, z. B. \"Samstag: 3 Stunden sehr laut, Gehör gefährdet\". Sie sollte auch sagen, dass sie nur misst, was über die App läuft, und nicht prüfen kann, ob das Ohr schon geschädigt ist.",
+   "coach": [
+    "Sehr gut begründet. **Das Lernziel „Gesundheitsrisiken physikalischer Technologien beurteilen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **Schaden:** Du hast erklärt, was im Innenohr passieren kann und warum das Pfeifen ein Warnzeichen ist.\n- **Anzeige:** Du hast erkannt, dass das Wochenmittel den Samstag verdeckt, und das richtig auf die Teamsumme zurückbezogen.\n- **Handeln:** Du nennst, was Lea sofort und künftig tun sollte, was die App melden sollte und wo ihre Grenzen liegen.\n\n**Eine Ergänzung zu deinem Rechenbeispiel:** Du hast richtig gerechnet. Die 85 dB stammen aber eher aus dem Arbeitsschutz. Für das Musikhören empfiehlt die WHO Erwachsenen höchstens etwa 80 dB für 40 Stunden pro Woche. Bei 100 dB blieben dann nur rund 24 Minuten pro Woche. Drei Stunden wären also ungefähr das Siebeneinhalbfache, und dein Urteil gilt erst recht.\n\nIst es für dich in Ordnung weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arbeiten neben der Gammaquelle\n\nDas ist jetzt eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab. Stichworte genügen. Hinweise und Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\n**A.** An einem Stahlbehälter in einer Fabrik sitzt eine kleine Gammaquelle. Seit $12$ Jahren geht ihre Strahlung durch die Stahlwand zu einem Messgerät, das so den Füllstand bestimmt. Jonna sagt: „Nach so langer Zeit strahlt der Stahl selbst, auch wenn man die Quelle abbaut.“ Beurteile das. Erkläre dazu, was die Strahlung mit den Atomen im Stahl macht und was sie in den Zellen eines Menschen anrichten kann.\n\n**B.** Eine lange Leitung führt an der Quelle vorbei. Bei der letzten Arbeit an der Leitung war eine Person $1{,}5\\,\\mathrm{m}$ von der Quelle entfernt und nach $15$ Minuten fertig. Jetzt soll ein Ventil hinein, und das dauert $60$ Minuten. Die Dosis soll nicht größer sein als beim letzten Mal. Abschirmen ist nicht möglich. Wie weit von der Quelle entfernt muss die Person mindestens arbeiten? Begründe.\n\n**C.** Für den Füllstand in einem zweiten Behälter stehen zwei Messgeräte zur Wahl. Das Gerät mit Gammaquelle misst immer richtig. Das Gerät mit Ultraschall kommt ohne ionisierende Strahlung aus, misst aber falsch, wenn der Inhalt schäumt. Das geschieht an etwa $10$ Tagen im Jahr. Läuft der Behälter über, steht heißes Wasser in der Halle. Wofür entscheidest du dich? Nenne für die Gammaquelle den Nutzen, das Risiko und eine passende Schutzmaßnahme und wäge ab. Unter welcher Bedingung würdest du anders entscheiden?\n\n**D.** Alle tragen ein digitales Warngerät. Es piept, sobald mehr als $100$ Einheiten pro Stunde ankommen. Rui arbeitet $3$ Stunden an einer Stelle mit $80$ Einheiten pro Stunde. Ines arbeitet $12$ Minuten an einer Stelle mit $350$ Einheiten pro Stunde. In der Auswertung steht: „Kein Alarm bei Rui, Alarm bei Ines. Nur Ines war gefährdet.“ Beurteile diesen Satz und belege dein Urteil mit Zahlen. Was sollte die Fabrik am Gerät oder an der Arbeit ändern?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Strahlt der Stahl selbst?**\n\nJonna hat nicht recht.\n- Gammastrahlung **ionisiert** Atome im Stahl, schlägt also Elektronen aus der Hülle. Die Atomkerne werden bei einer solchen Quelle dadurch nicht radioaktiv.\n- Baut man die Quelle ab, geht vom Stahl keine Strahlung aus, auch nach 12 Jahren nicht. Bestrahlt sein ist nicht dasselbe wie radioaktiv sein. Anders wäre es, wenn radioaktives Material aus einer undichten Quelle am Stahl haftet.\n- In **Zellen** kann die Ionisation die DNA direkt schädigen oder über reaktive Teilchen (Radikale), die im Zellwasser entstehen. Die Zelle kann den Schaden reparieren, absterben oder sich verändert weiter teilen. Daraus kann Krebs entstehen. Bei sehr hoher Dosis sterben so viele Zellen, dass man strahlenkrank wird.\n\n**B. Mindestabstand**\n\nIch nehme an, dass die Quelle wie eine Punktquelle wirkt und die Luft kaum etwas verschluckt. Dann gilt das Abstandsquadratgesetz: Dosis ~ Zeit / Abstand².\n\n- Die Zeit ist 60 min : 15 min = 4-mal so lang.\n- Deshalb darf pro Minute nur ¼ ankommen.\n- ¼ = (½)², also braucht man den doppelten Abstand: 2 · 1,5 m = **3,0 m**.\n\nProbe: 15 / 1,5² = 6,67 und 60 / 3² = 6,67. Die Person muss also mindestens 3,0 m entfernt arbeiten, während der ganzen 60 Minuten.\n\n**C. Welches Messgerät?**\n\nIch wähle das **Gerät mit Gammaquelle**.\n- **Nutzen:** Es misst auch bei Schaum richtig. So läuft kein heißes Wasser über, und niemand wird verbrüht.\n- **Risiko:** Die Strahlung ionisiert. Wer oft oder lange nahe an der Quelle arbeitet, hat ein erhöhtes Krebsrisiko. Die Quelle strahlt ständig.\n- **Schutz:** Die Quelle sitzt in einem Bleibehälter, der nur in Richtung Messgerät offen ist. Der Bereich wird gekennzeichnet und abgesperrt, und vor Arbeiten am Behälter wird der Verschluss der Quelle geschlossen.\n- **Abwägen:** 10 Schaumtage im Jahr mit möglicher Verbrühung wiegen für mich schwerer als das Strahlenrisiko, das man mit diesem Schutz sehr klein halten kann.\n- **Anders entscheiden** würde ich, wenn Leute dauernd dicht daneben arbeiten müssten und man nicht ausreichend abschirmen kann. Ebenso, wenn man den Ultraschall sicher ergänzen kann, etwa mit einem unabhängigen Überlaufschutz, der auch bei Schaum zuverlässig abschaltet. Dann nähme ich den Ultraschall.\n\n**D. Nur Ines gefährdet?**\n\nDer Satz ist falsch.\n- Rui: 80 Einheiten/h · 3 h = **240 Einheiten**\n- Ines: 12 min = 0,2 h, also 350 Einheiten/h · 0,2 h = **70 Einheiten**\n\nRui hat etwa 3,4-mal so viel abbekommen wie Ines, obwohl es bei ihm nicht gepiept hat. Das Gerät prüft nur, wie viel **pro Stunde** ankommt, nicht, wie viel sich insgesamt ansammelt. Kein Alarm heißt also nicht ungefährlich. Ines war trotzdem an einer Stelle mit hoher Dosisleistung, ihr Alarm ist also berechtigt. Aus den Zahlen allein kann man nicht sagen, wie groß die Gefahr für die beiden ist.\n\n**Ändern:**\n- Das Gerät soll zusätzlich die Gesamtdosis zusammenzählen, anzeigen und bei einer Grenze dafür warnen. Den Alarm pro Stunde behält man.\n- Bei der Arbeit: Ruis Zeit an der Stelle verkürzen, den Abstand vergrößern, abschirmen oder die Quelle während der Arbeit schließen. Sich abzuwechseln senkt die Dosis für eine einzelne Person, aber nicht für alle zusammen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Arbeiten neben der Gammaquelle“ ist aus meiner Sicht gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Strahlt der Stahl? | 3 / 3 | Elektronen werden aus der Hülle geschlagen, die Kerne werden nicht radioaktiv, also strahlt der Stahl nicht. Dazu die Folgen für Zellen über DNA-Schäden. |\n| **B** Abstand | 3 / 3 | Vierfache Zeit, also nur ein Viertel pro Minute erlaubt: doppelter Abstand, mindestens 3,0 m. Deine Annahmen und die Probe sind ein Plus. |\n| **C** Messgerät | 3 / 3 | Nutzen, Risiko und Schutz abgewogen, klar entschieden und Bedingungen für das Gegenteil genannt. |\n| **D** Warngerät | 3 / 3 | 240 gegen 70 Einheiten: Entscheidend ist die aufsummierte Dosis, nicht der Alarm. Deine Änderungen passen dazu. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A, B und D** stimmen in den Kernaussagen mit deinen überein.\n- **C:** Die Musterlösung wählt als eine Möglichkeit den Ultraschall und lässt den Behälter an den Schaumtagen zusätzlich beobachten. Deine Wahl der Gammaquelle ist genauso richtig, weil du sie begründet abgewogen hast.\n- **D:** Die Musterlösung schlägt vor, lange Arbeiten auf mehrere Personen zu verteilen. Du hast treffend ergänzt, dass das die Dosis der einzelnen Person senkt, aber nicht die Summe aller.\n\nIst es für dich in Ordnung weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+      "expectedStateVersion": 102,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+      "savedMastery": 1,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 14.6
+   }
+  }
+ ]
+}

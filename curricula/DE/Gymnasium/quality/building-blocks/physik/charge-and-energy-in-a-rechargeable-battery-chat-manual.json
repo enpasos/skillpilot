@@ -1,0 +1,960 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "965fd1f7-85ec-5865-8f75-afb8c49dc475",
+ "label": "charge-and-energy-in-a-rechargeable-battery",
+ "title": "Ladung und Energie eines Akkus",
+ "taskId": "599e0772-52ef-5389-9000-6c7c4477b465",
+ "contentSha256": "sha256:a38d87a12e26359a3bee4a01fce1caae74cace5c5b5010fe3d0ac0ad1fec64e3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:829e9859f1089ee41851ed0e6497738947e0171fbb707f9e31c647f204a78e04"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 18,
+  "sequence": [
+   "energy-transfer-chains-and-efficiency",
+   "moving-charges-without-contact",
+   "how-a-metal-enclosure-protects-against-lightning",
+   "the-electrical-resistance-of-a-wire",
+   "electrical-power-and-saving-energy",
+   "current-as-charge-flowing-per-unit-time",
+   "charge-and-energy-in-a-rechargeable-battery",
+   "charge-separation-in-a-capacitor",
+   "measuring-image-distance-in-a-model-eye",
+   "conductors-insulators-and-semiconductors",
+   "resolving-weight-into-components-on-a-slope",
+   "current-and-voltage-in-series-and-parallel-circuits",
+   "solar-panels-in-partial-shade",
+   "telling-direct-and-alternating-voltage-apart",
+   "leakage-currents-and-residual-current-devices",
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes",
+   "doping-and-the-depletion-layer-in-a-diode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-9/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:04207ce02701d4c7a57e8590a4bfaf6ed954f4a1f49a91f858da90580b05bd03",
+   "sha256": "sha256:dfdc4aea511763a71c037ff50be908e95dddee9b13b2cda755d38e4186f1ca83",
+   "bytes": 693673,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 87,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+     "completed": true,
+     "turn": 73,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 69,
+   "conversation": 13,
+   "stoppedAtGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 70,
+   "newLearningSession": true,
+   "resumedAtGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "599e0772-52ef-5389-9000-6c7c4477b465",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:143e21b7d294823291c9272615ddbd53a766d082f0cf127a3cbef92365207223",
+    "rubricRevision": "sha256:a93a5e34f37d5e1148d93bf749874d81e865aa1188081809e6ed3bf4279a2414",
+    "fingerprint": "sha256:356e62675d24aedacc4e58fc8f05f418163b197ac04d1dad568de24da1fd5af5",
+    "passedAt": "2026-12-27T17:19:23.208853Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 75,
+   "taskCoverage": 1,
+   "handedInTurn": 76,
+   "evaluatedInTurn": 76,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 76,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 76,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:143e21b7d294823291c9272615ddbd53a766d082f0cf127a3cbef92365207223",
+    "rubricRevision": "sha256:a93a5e34f37d5e1148d93bf749874d81e865aa1188081809e6ed3bf4279a2414",
+    "fingerprint": "sha256:356e62675d24aedacc4e58fc8f05f418163b197ac04d1dad568de24da1fd5af5",
+    "passedAt": "2026-12-27T17:19:23.208853Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "80dd0a2b-1422-5b00-89ff-ec4d0faa047e",
+   "toTitle": "Einen Kondensator als System getrennter Ladungen deuten",
+   "to": {
+    "block": "charge-separation-in-a-capacitor",
+    "unitId": "f8c736a8-b291-55a8-b6cd-1bb06ac2214f"
+   },
+   "turn": 77,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 75,
+   "goalId": "599e0772-52ef-5389-9000-6c7c4477b465",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 77,
+   "goalId": "80dd0a2b-1422-5b00-89ff-ec4d0faa047e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:17:36.532Z",
+   "endedAt": "2026-12-27T17:18:02.091Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:18:02.545Z",
+   "endedAt": "2026-12-27T17:19:38.184Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "27b90ce9-b650-5232-85fb-ce2cb69d59a3": "Elektrische Geräte- und Akkuangaben physikalisch deuten",
+  "599e0772-52ef-5389-9000-6c7c4477b465": "Strom fürs Zeltlager",
+  "80dd0a2b-1422-5b00-89ff-ec4d0faa047e": "Einen Kondensator als System getrennter Ladungen deuten",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "84ddb244-e560-592f-9d43-e84c801fe5b4": "Linsenauge mit geometrischer Optik modellieren"
+ },
+ "cost": {
+  "coachUsd": 0.5734,
+  "learnerUsd": 0.073,
+  "totalUsd": 0.6464
+ },
+ "startedAt": "2026-12-27T17:17:36.532Z",
+ "finishedAt": "2026-12-27T17:19:38.184Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Geräte- und Akkuangaben physikalisch deuten\n\nDu weißt jetzt, was Stromstärke ist und wie man Ladungen berechnet. Nun geht es darum, was die Aufdrucke auf Akkus und Geräten bedeuten. Dazu eine Frage:\n\n**Für zwei Fahrradlampen liegen Akkus bereit. Auf Akku A steht 1,2 V und 2000 mAh, auf Akku B 3,6 V und 2000 mAh. An A hängt eine Lampe für 1,2 V, an B eine Lampe für 3,6 V. Liefern beide Akkus gleich viel Energie?**\n\nWas vermutest du, und was sagen dir die beiden Angaben auf den Akkus? Eine erste Idee reicht. Wenn dir etwas davon neu ist, erkläre ich es dir auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "80dd0a2b-1422-5b00-89ff-ec4d0faa047e"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Geräte- und Akkuangaben physikalisch deuten\n\nEs geht darum, was die Aufschriften auf einem Akku darüber verraten, wie viel er liefert und wozu er passt. Starten wir mit einem Beispiel:\n\nDu hast zwei Fahrradlampen und zwei volle Akkus:\n\n| | Aufschrift | angeschlossene Lampe |\n|---|---|---|\n| **Akku A** | 1,2 V, 2000 mAh | gebaut für 1,2 V |\n| **Akku B** | 3,6 V, 2000 mAh | gebaut für 3,6 V |\n\n**Liefern beide Akkus gleich viel Energie?** Was vermutest du, und warum? Überlege dabei auch, was die Angaben „V“ und „mAh“ jeweils bedeuten.\n\nEine erste Idee reicht, sie muss noch nicht stimmen. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst. Und falls du schon an diesem Ziel gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "80dd0a2b-1422-5b00-89ff-ec4d0faa047e"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Akku B mehr Energie liefert, obwohl beide 2000 mAh haben: mAh sagt, wie viel Ladung bzw. wie lange ein Strom fließen kann, und V, wie viel Energie jede Ladungsportion mitbekommt. Bei 3,6 V statt 1,2 V müsste es also dreimal so viel Energie sein.",
+   "coach": [
+    "**Das stimmt, und gut begründet.** Volt sagt, wie viel Energie jede Ladungseinheit mitbringt, und mAh gibt die Ladung an. Bei gleicher Ladung und dreifacher Spannung liefert B also dreimal so viel Energie.\n\nEine kleine Präzisierung: „Wie lange“ der Akku reicht, steht nicht allein in den mAh. Das hängt auch davon ab, wie stark der Strom ist, den das Gerät zieht.\n\nDamit sind wir bei Strom und Leistung. Probier das an einer neuen Situation:\n\n**Werkstatt:** Eine Arbeitsleuchte trägt die Aufschrift **12 V, 18 W**. Ein Lüfter trägt **12 V, 0,8 A**.\n\n1. Die Leuchte läuft an einem vollen Akku mit **12 V, 4,0 Ah**. Welcher Strom fließt, und wie lange leuchtet sie höchstens? (Nimm an, dass die Spannung bei 12 V bleibt und die ganze Ladung nutzbar ist.)\n2. Auf einem Netzteil steht **12 V, höchstens 2,0 A**. Was bedeutet das „höchstens“, wenn nur der Lüfter angeschlossen ist?\n3. Kann dieses Netzteil Leuchte und Lüfter gleichzeitig versorgen, wenn beide parallel angeschlossen sind?\n4. Dürfte man den Lüfter stattdessen an ein Netzteil mit **24 V** anschließen?\n\nSchreib jeweils kurz deinen Rechenweg oder deine Begründung dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, starte auf skillpilot.com wieder über „Lernen starten“. Deine Antworten aus diesem Chat sehe ich dann in einem neuen Gespräch nicht. Sag mir deshalb kurz, was du schon geklärt hattest, nämlich warum Akku B mehr Energie liefert.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Geräte- und Akkuangaben physikalisch deuten\n\nEs geht darum, was Aufschriften wie V, A, W und mAh bedeuten, wie lange ein Akku damit reicht und was zu welchem Gerät passt. Starten wir mit einer Frage:\n\n**Für zwei Fahrradlampen liegen Akkus bereit:**\n\n| | Spannung | Ladung | passende Lampe |\n|---|---|---|---|\n| Akku A | 1,2 V | 2000 mAh | für 1,2 V gebaut |\n| Akku B | 3,6 V | 2000 mAh | für 3,6 V gebaut |\n\nJede Lampe wird an ihren passenden Akku angeschlossen. **Liefern beide Akkus gleich viel Energie? Was vermutest du, und warum?**\n\nEine erste Idee reicht, sie muss nicht stimmen. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du dabei bereits selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "80dd0a2b-1422-5b00-89ff-ec4d0faa047e"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute nein. Akku B hat die dreifache Spannung bei gleicher Ladung (2000 mAh), also müsste in ihm auch ungefähr dreimal so viel Energie stecken, weil die Spannung sagt, wie viel Energie jede Portion Ladung mitbringt.",
+   "coach": [
+    "**Richtig, und gut begründet.** Die Spannung gibt an, wie viel Energie jede Ladungseinheit mitbringt. Bei gleicher Ladung und dreifacher Spannung liefert B also dreimal so viel Energie, wenn die aufgedruckten Werte als Mittelwerte beim Entladen gelten.\n\nJetzt wendest du das selbst auf einen neuen Fall an.\n\n**Zwei Akkus im Fahrradladen**\n\nEin Laden verkauft zwei Akkus für E-Bikes. Auf Akku P steht **36 V, 14 Ah**, auf Akku Q **48 V, 14 Ah**. Nimm an, dass die aufgedruckte Spannung die mittlere Spannung beim Entladen ist und die ganze Ladung nutzbar ist.\n\n**a)** Was geben die Angaben in V und Ah jeweils an? Berechne die Energie beider Akkus.\n\n**b)** Ein Motor ist für 36 V gebaut und nimmt beim Fahren im Mittel 126 W auf. Welcher Akku passt zu ihm? Wie lange reicht dieser höchstens, wenn er voll ist?\n\n**c)** Beim Fahren schwankt die Stromstärke. Wie groß ist sie im Mittel, wenn die 14 Ah genau in der Zeit aus b) fließen? Prüfe dein Ergebnis mit der Leistung und der Spannung des Motors.\n\n**d)** Ein Netzteil in der Werkstatt liefert bei 12 V höchstens 1,5 A. Eine Arbeitsleuchte (12 V, 0,8 A) und ein Lüfter (12 V, 0,4 A) werden parallel angeschlossen. Kann das Netzteil beide gleichzeitig versorgen? Begründe.\n\nSchreib deine Rechenwege mit Einheiten dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Angabe in V ist die Spannung. Sie sagt, wie viel Energie jede Portion Ladung mitbringt (1 V = 1 J pro Coulomb). Die Angabe in Ah ist die Ladung, also wie viel insgesamt fließen kann, z. B. 14 A eine Stunde lang.\n\nE = U · Q\n- Akku P: 36 V · 14 Ah = 504 Wh\n- Akku Q: 48 V · 14 Ah = 672 Wh\n\n**b)** Zum 36-V-Motor passt Akku P, weil die Spannung übereinstimmen muss. Mit 48 V bekäme der Motor zu viel Spannung und könnte kaputtgehen.\n\nt = E / P = 504 Wh / 126 W = 4 h\n\nDer volle Akku reicht also höchstens 4 Stunden.\n\n**c)** I = Q / t = 14 Ah / 4 h = 3,5 A\n\nProbe: P = U · I = 36 V · 3,5 A = 126 W. Das passt zur Motorleistung.\n\n**d)** Bei Parallelschaltung liegen an beiden Geräten 12 V an, und die Stromstärken addieren sich:\nI = 0,8 A + 0,4 A = 1,2 A\n\nDas ist weniger als 1,5 A, und die Spannung passt auch. Das Netzteil kann also beide gleichzeitig versorgen. Zur Kontrolle mit der Leistung: 12 V · 1,2 A = 14,4 W, möglich sind höchstens 12 V · 1,5 A = 18 W.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig.**\n- Du hast die Größen mit Einheiten gedeutet und beide Energien korrekt berechnet.\n- Den Akku hast du nach der Spannung ausgewählt und die Laufzeit über Energie und Leistung bestimmt.\n- Deine Probe mit P = U · I zeigt, dass die mittlere Stromstärke passt.\n- Beim Netzteil hast du sowohl die Spannung als auch die Summe der Stromstärken geprüft.\n\nEin Fall fehlt noch, den ich in meiner Aufgabe ausgelassen hatte: was passiert, wenn eine Schaltung die Spannung ändert.\n\n**Die Schaltung am Akku**\n\nEine Schaltung macht aus den **48 V** von Akku Q **36 V**. Bis der volle Akku Q (48 V, 14 Ah) leer ist, liefert die Schaltung an ihrem Ausgang **16,8 Ah**.\n\n1. Welcher Anteil der Energie von Akku Q kommt am Ausgang an?\n2. Am Ausgang fließen mehr als 14 Ah, obwohl die Schaltung keine Energie dazugibt. Wie ist das möglich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Anteil der Energie**\n\n- Im Akku Q: E = 48 V · 14 Ah = 672 Wh\n- Am Ausgang: E = 36 V · 16,8 Ah = 604,8 Wh\n- Anteil: 604,8 Wh / 672 Wh = 0,9, also **90 %**\n\nDie restlichen 10 % (67,2 Wh) werden vermutlich in der Schaltung zu Wärme.\n\n**2. Warum mehr als 14 Ah?**\n\nErhalten bleibt die Energie, die Ah müssen am Eingang und am Ausgang nicht gleich sein. Am Ausgang bringt jede Portion Ladung nur 36 V statt 48 V mit, also weniger Energie. Deshalb kann die Schaltung mit derselben Energie mehr Ladung durch das Gerät treiben.\n\nOhne Verluste wären es 14 Ah · 48/36 ≈ 18,7 Ah. Mit 90 % davon kommt man auf 16,8 Ah, das passt.\n\nIch stelle mir das so vor, dass die Schaltung keine neue Ladung erzeugt, sondern am Ausgang in einem eigenen Stromkreis die Ladung öfter bzw. mit größerer Stromstärke herumschickt. Wie sie das innen macht, weiß ich aber nicht. Muss ich das für dieses Ziel wissen?",
+   "coach": [
+    "**Beides ist richtig:** 90 % der Energie kommen am Ausgang an. Und erhalten bleibt die Energie, nicht die Zahl der Amperestunden. Dein Vergleich mit 18,7 Ah ohne Verluste ist eine gute Kontrolle.\n\n**Nein, das Innere der Schaltung musst du für dieses Ziel nicht kennen.** Es reicht, was du schon gesagt hast: Die Schaltung gibt keine Energie dazu, und am Akku und am Ausgang können verschieden starke Ströme fließen. Deshalb gelten die aufgedruckten Ah nur am Akku selbst, und für den Ausgang rechnest du mit der Energie. Deine Vorstellung von der Ladung, die im Ausgangskreis „öfter herumgeschickt“ wird, passt dazu.\n\n**„Elektrische Geräte- und Akkuangaben physikalisch deuten“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.**\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach folgt die Abschlussaufgabe **„Strom fürs Zeltlager“**.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27b90ce9-b650-5232-85fb-ce2cb69d59a3",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "599e0772-52ef-5389-9000-6c7c4477b465"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind gestartet: **2 Karten** sind fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit **„Strom fürs Zeltlager“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j9",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 49,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strom fürs Zeltlager\n\nDas ist eine Abschlussaufgabe mit **höchstens 12 Punkten**, wie ein schriftlicher Test. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Nachricht** ab. Hinweise oder Zwischenkontrollen gibt es erst nach der Bewertung. Du kannst alles als Text abgeben, Stichworte genügen.\n\n---\n\nFür ein Zeltlager ohne Steckdose liegen zwei volle Akkus bereit. In der Powerbank macht eine Schaltung aus den 3,6 V des Akkus am Ausgang 5,0 V. Der Ausgang liefert höchstens 3,0 A.\n\n| Akku | Aufschrift |\n|---|---|\n| in der Powerbank | 3,6 V, 10 000 mAh |\n| für ein Werkzeug | 18 V, 2500 mAh |\n\nNimm bei diesen beiden Akkus die aufgedruckte Spannung als mittlere Spannung beim Entladen. Nimm auch an, dass sie die ganze aufgedruckte Ladung abgeben.\n\n**A.** Die Lagerleitung braucht einen Akku, der selbst mindestens 40 Wh abgeben kann. Ines schlägt den Akku in der Powerbank vor: „Auf ihm stehen viel mehr Milliamperestunden.“ Berechne für beide Akkus die Energie und entscheide, welcher Akku geeignet ist. Beurteile den Vorschlag von Ines. Erkläre dabei, welche Größe die Milliamperestunden angeben.\n\n**B.** Auf einem dritten Akku sind nur noch 54 Wh lesbar. Er war leer und wurde in 2,5 h ganz aufgeladen. Die mittlere Stromstärke beim Laden war 2,0 A. Nimm an, dass der volle Akku beim Entladen 54 Wh abgibt und genauso viel Ladung, wie beim Laden geflossen ist. Welche Ladung ist beim Laden geflossen? Wie groß ist die mittlere Spannung beim Entladen? Wie viel Energie liefert der Akku also im Mittel pro Amperestunde?\n\n**C.** An den Ausgang der Powerbank sollen Geräte angeschlossen werden. Auf dem Funkgerät steht 5,0 V und 1,2 A, auf der Lampe 5,0 V und 10 W, auf der Kühlbox 12 V und 1,5 A. Welche Geräte kannst du einzeln anschließen? Welche kannst du gleichzeitig parallel am Ausgang betreiben? Begründe mit den Aufschriften.\n\n**D.** Nachts hängt am Ausgang der vollen Powerbank nur eine andere, kleinere Lampe. Auf ihr steht 5,0 V und 4,0 W. Die Schaltung in der Powerbank hat den Wirkungsgrad 0,90. Den Rest der Energie gibt sie als Wärme ab. Nico rechnet: „Durch die Lampe fließen 800 mA. 10 000 mAh geteilt durch 800 mA sind 12,5 h. So lange leuchtet sie.“ Beurteile die Rechnung und begründe, was Nico übersehen hat. Berechne, wie lange die Powerbank die Lampe höchstens versorgen kann. Wie viel Energie gibt die Schaltung in dieser Zeit als Wärme ab?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "599e0772-52ef-5389-9000-6c7c4477b465"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "599e0772-52ef-5389-9000-6c7c4477b465",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "599e0772-52ef-5389-9000-6c7c4477b465",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80dd0a2b-1422-5b00-89ff-ec4d0faa047e"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "599e0772-52ef-5389-9000-6c7c4477b465",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welcher Akku ist geeignet?**\n\nE = U · Q\n- Powerbank-Akku: 3,6 V · 10 Ah = **36 Wh**\n- Werkzeug-Akku: 18 V · 2,5 Ah = **45 Wh**\n\nGeeignet ist nur der **Werkzeug-Akku**, weil er mindestens 40 Wh abgeben kann.\n\nInes liegt falsch. Milliamperestunden geben die **Ladung** an, nicht die Energie. Für die Energie braucht man auch die Spannung. Der Werkzeug-Akku hat nur ein Viertel der Ladung, aber die fünffache Spannung.\n\n**B. Der dritte Akku**\n\n- Ladung: Q = I · t = 2,0 A · 2,5 h = **5,0 Ah** (5000 mAh)\n- Mittlere Spannung: U = E / Q = 54 Wh / 5,0 Ah = **10,8 V**\n- Energie pro Amperestunde: 54 Wh / 5,0 Ah = **10,8 Wh pro Ah**\n\nProbe: 10,8 V · 5,0 Ah = 54 Wh.\n\n**C. Welche Geräte passen?**\n\n- **Funkgerät** (5,0 V, 1,2 A): Die Spannung passt und 1,2 A < 3,0 A, also **einzeln möglich**.\n- **Lampe** (5,0 V, 10 W): I = P / U = 10 W / 5,0 V = 2,0 A. Das ist weniger als 3,0 A, also **einzeln möglich**.\n- **Kühlbox** (12 V, 1,5 A): **nicht möglich**, weil sie 12 V braucht und der Ausgang nur 5,0 V liefert. Dass die Stromstärke klein genug wäre, hilft nicht.\n\nFunkgerät und Lampe **gleichzeitig** geht nicht: Parallel addieren sich die Stromstärken zu 1,2 A + 2,0 A = 3,2 A. Das ist mehr als die höchstens 3,0 A.\n\n**D. Nicos Rechnung**\n\nDie 800 mA stimmen (4,0 W / 5,0 V = 0,80 A). Die 12,5 h sind aber falsch. Die 10 000 mAh gelten für den Akku bei 3,6 V, die 800 mA fließen dagegen am Ausgang bei 5,0 V. Die Schaltung ändert die Spannung, deshalb darf man die beiden Werte nicht einfach teilen. Außerdem hat Nico die Verluste nicht beachtet. Man muss mit der Energie rechnen.\n\n- Am Ausgang nutzbar: 0,90 · 36 Wh = 32,4 Wh\n- Zeit: t = E / P = 32,4 Wh / 4,0 W = **8,1 h** (8 h 6 min), höchstens\n- Wärme: 36 Wh − 32,4 Wh = **3,6 Wh**\n\nProbe: 32,4 Wh / 5,0 V = 6,48 Ah am Ausgang, und 6,48 Ah / 0,80 A = 8,1 h.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. **„Strom fürs Zeltlager“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Akkuwahl | 3 / 3 | Du hast 36 Wh und 45 Wh berechnet, den Werkzeug-Akku gewählt und Ines mit dem Unterschied zwischen Ladung und Energie widerlegt. |\n| **B** Dritter Akku | 3 / 3 | Ladung 5,0 Ah, mittlere Spannung 10,8 V und 10,8 Wh pro Amperestunde sind richtig. |\n| **C** Geräte | 3 / 3 | Du hast Spannung und Stromstärke geprüft: Die Kühlbox passt nicht, Funkgerät und Lampe gehen nur einzeln (zusammen 3,2 A). |\n| **D** Nicos Rechnung | 3 / 3 | Du hast den Fehler erklärt (3,6 V am Akku, 5,0 V am Ausgang, dazu Verluste) und 8,1 h sowie 3,6 Wh Wärme berechnet. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In D ergänzt sie den Grund noch etwas genauer: Bei 5,0 V gehört zu jeder Amperestunde mehr Energie als bei 3,6 V, deshalb kommen am Ausgang weniger Amperestunden an. Deine Probe mit 6,48 Ah zeigt genau das.\n\nAls Nächstes käme **„Einen Kondensator als System getrennter Ladungen deuten“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "599e0772-52ef-5389-9000-6c7c4477b465",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "599e0772-52ef-5389-9000-6c7c4477b465",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "599e0772-52ef-5389-9000-6c7c4477b465",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "80dd0a2b-1422-5b00-89ff-ec4d0faa047e"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Kondensator als System getrennter Ladungen deuten\n\nIm Alltag sagt man: „Der Kondensator ist geladen.“ Hier geht es darum, was dabei mit den Ladungen wirklich passiert.\n\n**Stell dir vor:** Du legst zwei Stücke Alufolie aufeinander, mit einem Blatt Backpapier dazwischen. Die obere Folie verbindest du mit dem Pluspol einer Batterie, die untere mit dem Minuspol. Metall leitet, Backpapier nicht.\n\n**Was passiert dabei mit den Elektronen? Und ist in dem „geladenen“ Kondensator danach insgesamt mehr Ladung als vorher?**\n\nSag einfach, was du vermutest. Wenn dir das neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "80dd0a2b-1422-5b00-89ff-ec4d0faa047e",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80dd0a2b-1422-5b00-89ff-ec4d0faa047e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "84ddb244-e560-592f-9d43-e84c801fe5b4"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "80dd0a2b-1422-5b00-89ff-ec4d0faa047e",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80dd0a2b-1422-5b00-89ff-ec4d0faa047e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}
