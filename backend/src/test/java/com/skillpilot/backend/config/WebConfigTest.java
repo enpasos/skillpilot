@@ -53,6 +53,9 @@ class WebConfigTest {
         mockMvc.perform(get(VISUALIZATION))
                 .andExpect(status().isOk())
                 .andExpect(header().string(HttpHeaders.CACHE_CONTROL, containsString("no-cache")));
+        mockMvc.perform(get("/assets/map-pictures/test-goal/test-goal.txt"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, containsString("no-cache")));
     }
 
     @Test

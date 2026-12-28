@@ -13,6 +13,7 @@ import { learnerMapSubjectFilter, learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAP
   UNIT_MAP_PREVIEW_SUBJECT_IDS } from '../../utils/learnerNavigation/learnerUnitMapPreview'
 import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerUnitFixture'
 import type { LearningEntryProgress, LearningMapFixture } from './types'
+import { goalMapPicture } from '../../utils/goalMapPicture'
 import { opensCourseChoice, publicMapStart } from '../../utils/publicLearningMap'
 import { CourseChoice } from './CourseChoice'
 import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
@@ -138,6 +139,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
   // Decks also follow their card goals on the unit boards that offer their cards, so the placement comes first.
   const placedFixture = useMemo(() => orderDecksByCardOrigins(placeUnitLearningResources(progressFixture, JSON.parse(placementKey)), cardOrigins),
     [progressFixture, placementKey, cardOrigins])
+  const getGoalPicture = useCallback((id: string) => goalMapPicture(goalIndexAll.get(id)?.resourceLinks, language), [goalIndexAll, language])
   const start = props.guest ? publicMapStart(location.search, language) : undefined
   const courseTitle = start?.courses.find(({ here }) => here)?.title
   const fixture = useMemo(() => belowCourseChoice(placedFixture, courseTitle), [placedFixture, courseTitle])
@@ -250,7 +252,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
       command={command} assessmentContext={props.assessmentContext}
       toolbar={toolbar} locationBarContainer={pathGoalId && props.locationBarContainer ? null : props.locationBarContainer}
       renderGoalAction={GOAL_PATHS_AVAILABLE ? goalId => <GoalPathChip goalId={goalId} goals={catalogGoals} language={language} onOpen={openPath} focusRef={leavesPath} /> : undefined}
-      getGoalAction={getGoalAction} materialScopes={materialScopes}
+      getGoalPicture={getGoalPicture} getGoalAction={getGoalAction} materialScopes={materialScopes}
       onEntrySelect={(goalId) => {
         const goal = goalIndexAll.get(goalId)
         if (goal && !goal.personalCurriculumProjection?.presentationOnly) props.onSelectGoal(goalId)

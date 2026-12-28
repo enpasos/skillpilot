@@ -9,6 +9,8 @@
   --lum-edge-backward: #d4553a; --lum-edge-backward-highlight: #b42318;
   --lum-minimap-node: #d5e1ec; --lum-minimap-stroke: #9db2c4; --lum-minimap-mask: rgba(245, 247, 249, .75);
   width: 100%; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+  /* The colours of the subjects. Biology is green as in school; on the path to a goal (goalPath.css) green says „reached“, so biology and chemistry differ there. */
+  --blue: #1f6fb2; --violet: #7a4fd0; --orange: #c2570c; --green: #2a7f38; --glow: 10%; --on-look: #fff;
   color: var(--lum-ink); background: var(--lum-bg); font: 13px/1.4 'Segoe UI', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -21,6 +23,7 @@
   --lum-tag-bg: #3a2f1a; --lum-tag-line: #7a5f2c; --lum-tag-ink: #f3d39b; --lum-backward-ink: #f6866d;
   --lum-dots: #343a43; --lum-edge: #6f7b8a; --lum-edge-declared: #93a3b3; --lum-edge-highlight: #6cb4ec;
   --lum-edge-backward: #ef7b60; --lum-edge-backward-highlight: #ff9a80;
+  --blue: #57b1f7; --violet: #b79fff; --orange: #ffa05c; --green: #6fd98a; --glow: 13%; --on-look: #101a26;
   --lum-minimap-node: #3d4a58; --lum-minimap-stroke: #61758a; --lum-minimap-mask: rgba(31, 33, 37, .75);
 }
 .lum-app *, .lum-app *::before, .lum-app *::after { box-sizing: border-box; }
@@ -88,6 +91,7 @@
 .lum-workspace { flex: 1; min-height: 0; display: flex; }
 /* Stable gesture ownership prevents native browser pinch during a scope change. */
 .lum-canvas { flex: 1; min-width: 0; min-height: 0; position: relative; display: flex; flex-direction: column; touch-action: none; background: var(--lum-bg); }
+.lum-canvas[data-look] { background: radial-gradient(52% 58% at 2% 0%, color-mix(in srgb, var(--look) var(--glow), transparent), transparent), radial-gradient(52% 58% at 98% 100%, color-mix(in srgb, var(--look) var(--glow), transparent), transparent), var(--lum-bg); }
 .lum-map-summary { height: 49px; flex-shrink: 0; display: flex; align-items: center; gap: 15px; padding: 0 24px; }
 .lum-map-summary h1 { font-size: 13px; font-weight: 600; letter-spacing: -.1px; margin: 0; }
 .lum-map-summary > span { color: var(--lum-faint); font-size: 10px; }
@@ -123,6 +127,7 @@
 .lum-node-copy > strong, .lum-rail-copy > strong { padding-top: 3px; margin-top: -3px; }
 .lum-node-copy > strong { font-size: 12px; line-height: 1.3; font-weight: 550; display: -webkit-box; -webkit-line-clamp: var(--lum-title-lines, 3); -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 13 5 6; }
 .lum-node-meta { flex-shrink: 0; font-size: 9px; line-height: 1.35; color: var(--lum-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lum-node-topics { flex-shrink: 0; font-size: 10px; line-height: 1.35; color: var(--lum-meta); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lum-node-comic { display: inline-block; vertical-align: -2px; margin-right: 4px; color: var(--lum-meta); }
 .lum-node-open { flex-shrink: 0; align-self: center; display: grid; place-items: center; width: 21px; height: 40px; border: 0; background: none; color: var(--lum-faint) !important; border-radius: 3px; padding: 0; }
 .lum-node-open:hover { color: var(--lum-edge-highlight) !important; background: var(--lum-hover); }
@@ -130,6 +135,21 @@
 .lum-node--assessment { border-left-color: #9285b6; }
 .lum-node--memory { border-left-color: #77a79a; }
 .lum-node[data-focus-region="outside"]:not(.is-focused):not(.is-related):not(:hover) { border-left-color: var(--lum-node-line); }
+/* A box wears the colour of its subject and shows a picture from its inside. The kind keeps its sign, the result its green. */
+.lum-node[data-look] { border-color: color-mix(in srgb, var(--look) 32%, var(--lum-node-line)); border-radius: 10px; }
+.lum-node[data-look]:is(.lum-node--unit, .lum-node--cluster, .lum-node--goal):not([data-unit-entry], [data-focus-region="outside"]) { border-left-color: var(--look); }
+.lum-node[data-look]:hover { border-color: var(--look); }
+.lum-node[data-look].is-focused { border-color: var(--lum-node-focus); }
+.lum-node[data-look] > .lum-node-progress { border-radius: 0 0 9px 7px; }
+.lum-node-picture { position: absolute; inset: 0 0 0 auto; width: 96px; height: 100%; object-fit: cover; border-radius: 0 9px 9px 0; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 58%); mask-image: linear-gradient(90deg, transparent 8%, #000 58%); transition: width 240ms ease; }
+.lum-node:hover > .lum-node-picture { width: 112px; }
+.lum-node[data-focus-region="outside"] > .lum-node-picture { filter: grayscale(.8); opacity: .5; }
+.dark .lum-node-picture { filter: brightness(.86); }
+.lum-node[data-pictured] > .lum-node-main { position: relative; padding-right: 64px; }
+.lum-node[data-pictured] > .lum-node-open { position: absolute; right: 5px; bottom: 7px; width: 24px; height: 24px; border-radius: 50%; background: var(--lum-surface); color: var(--lum-heading) !important; box-shadow: 0 1px 4px #0003; }
+.lum-node > .lum-course-art { z-index: 0; border-radius: 0 9px 9px 0; }
+.lum-node > .lum-course-art ~ .lum-node-main { position: relative; }
+.lum-node:hover > .lum-course-art { opacity: .78; }
 /* Unit map: preparation goals and the order legend. */
 .lum-node-tag { position: absolute; top: -8px; right: 8px; padding: 0 5px; border: 1px solid var(--lum-tag-line); border-radius: 3px; background: var(--lum-tag-bg); color: var(--lum-tag-ink); font-size: 9px; line-height: 14px; white-space: nowrap; }
 .lum-location-bar--toolbar { flex-wrap: wrap; }
@@ -187,16 +207,15 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-other-maps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 6px; font-size: 14px; }
 .lum-other-maps a { color: var(--lum-blue); text-decoration: underline; text-underline-offset: 3px; }
 /* The choice of courses stands in place of the top level, in a list that scrolls. It may shine: the maps behind it are plain.
-   Biology is green as in school. On the path to a goal (goalPath.css) green says „reached“, so biology and chemistry differ there. */
-.lum-courses { --blue: #1f6fb2; --violet: #7a4fd0; --orange: #c2570c; --green: #2a7f38; --glow: 10%; --look: var(--lum-node-focus); --on-look: #fff;
+*/
+.lum-courses { --look: var(--lum-node-focus);
   position: absolute; z-index: 5; inset: 0; overflow-y: auto; padding: 8px 24px 32px; touch-action: pan-y; background:
   radial-gradient(46% 42% at 6% 0%, color-mix(in srgb, var(--green) var(--glow), transparent), transparent), radial-gradient(44% 46% at 96% 4%, color-mix(in srgb, var(--violet) var(--glow), transparent), transparent),
   radial-gradient(50% 44% at 90% 100%, color-mix(in srgb, var(--blue) var(--glow), transparent), transparent), radial-gradient(46% 40% at 4% 100%, color-mix(in srgb, var(--orange) var(--glow), transparent), transparent), var(--lum-bg); }
-.dark .lum-courses { --blue: #57b1f7; --violet: #b79fff; --orange: #ffa05c; --green: #6fd98a; --glow: 13%; --on-look: #101a26; }
-.lum-courses [data-look="mathematics"], .lum-courses [data-look="linear-algebra"] { --look: var(--blue); }
-.lum-courses [data-look="physics"] { --look: var(--violet); }
-.lum-courses [data-look="chemistry"] { --look: var(--orange); }
-.lum-courses [data-look="biology"] { --look: var(--green); }
+.lum-app [data-look="mathematics"], .lum-app [data-look="linear-algebra"] { --look: var(--blue); }
+.lum-app [data-look="physics"] { --look: var(--violet); }
+.lum-app [data-look="chemistry"] { --look: var(--orange); }
+.lum-app [data-look="biology"] { --look: var(--green); }
 .lum-course-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; margin: 12px 0 24px; }
 .lum-course-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
 .lum-course-filter > span { margin-right: 4px; color: var(--lum-meta); }

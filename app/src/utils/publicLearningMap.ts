@@ -20,6 +20,10 @@ const SCHOOL_SUBJECTS: Readonly<Record<string, Titles & { look: CourseLook }>> =
 const UNIVERSITY_COURSES: readonly { landscapeId: string; subject: string; look: CourseLook; title: Titles }[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
   { landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b', subject: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', look: 'linear-algebra', title: { de: 'Lineare Algebra', en: 'Linear Algebra' } },
 ]
+/** The look of a subject or course, for a box of its map. A subject without one stays neutral. */
+export const courseLook = (landscapeId: string | undefined): CourseLook | undefined => landscapeId === undefined ? undefined
+  : SCHOOL_SUBJECTS[landscapeId]?.look ?? UNIVERSITY_COURSES.find(course => course.landscapeId === landscapeId)?.look
+
 /** A school subject has three courses without a Land. The address names one as `course`. */
 const SCHOOL_COURSES = {
   seki: { stage: 'SekI', filterId: undefined, title: { de: 'Bis Klasse 10', en: 'Up to grade 10' } },

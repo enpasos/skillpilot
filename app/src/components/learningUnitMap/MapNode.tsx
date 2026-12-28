@@ -3,6 +3,9 @@ import { ArrowDownRight, BookOpen } from 'lucide-react'
 import { Handle, Position, useUpdateNodeInternals, type Node, type NodeProps } from '@xyflow/react'
 import type { LearningEntryProgress, LearningMapEntry } from './types'
 import type { LayoutPort } from './layoutLearningScope'
+import type { BoxContent } from './boxContents'
+import type { CourseLook } from '../../utils/publicLearningMap'
+import { CourseArt } from './CourseArt'
 import { entryMark, getEntryKindLabel, plainMapTitle } from './presentation'
 import { GoalMark } from '../GoalMark'
 import { focusRegionLabel, type FocusRegion } from '../goalKindMarks'
@@ -16,6 +19,10 @@ export type MapNodeData = {
   childCount: number
   /** What lies in the box, named where the map shows no learning results. */
   contentLabel?: string
+  /** The inside of the box, on a board that is read at a glance. */
+  content?: BoxContent
+  /** The subject of the box, where it has only one. */
+  look?: CourseLook
   ports: LayoutPort[]
   /** The title lines every box of this board has room for. */
   titleLines: number
@@ -73,7 +80,9 @@ function entryPresentation(entry: LearningMapEntry, childCount: number, contentL
 
 export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningFlowNode>) {
   const { entry, childCount, ports, active, related, muted, progress, activeLearningGoal, focusRegion,
-    goalAction, onSelect, onOpen } = data
+    goalAction, onSelect, onOpen, content, look } = data
+  const [failedPicture, setFailedPicture] = React.useState<string>()
+  const picture = content?.picture === failedPicture ? undefined : content?.picture
   const updateNodeInternals = useUpdateNodeInternals()
   React.useLayoutEffect(() => {
     // A new ELK layout can change the handles while the card dimensions stay fixed.
@@ -83,14 +92,18 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
     preparationLabel, preparationTitle } = entryPresentation(entry, childCount, data.contentLabel, progress, activeLearningGoal, data.language, focusRegion)
   const source = entry.sourceSections?.map(section => section.title).join(' › ')
   const role = data.unitEntry ? (english ? 'Introduction' : 'Einstieg') : meta
-  const detail = goalAction?.context ?? [role, source].filter(Boolean).join(' · ')
+  const topics = goalAction ? '' : content?.topics.join('\u00a0· ') ?? ''
+  // The names of what lies in the box replace its number. A learner's box keeps the count of the results.
+  const detail = goalAction?.context ?? [topics && !progress ? '' : role, source].filter(Boolean).join(' · ')
   return <article className={`lum-node lum-node--${entry.kind}${active ? ' is-focused' : ''}${related ? ' is-related' : ''}${muted ? ' is-muted' : ''}`}
-    data-entry-id={entry.id} data-entry-kind={entry.kind} data-active-goal={activeLearningGoal || undefined} data-focus-region={focusRegion}
+    data-entry-id={entry.id} data-look={look} data-pictured={!!picture || undefined} data-entry-kind={entry.kind} data-active-goal={activeLearningGoal || undefined} data-focus-region={focusRegion}
     data-preparation={entry.preparation || undefined} data-unit-entry={data.unitEntry || undefined}
     style={{ '--lum-title-lines': data.titleLines } as React.CSSProperties}>
     {ports.map(port => <Handle key={port.id} id={port.id}
       type={port.side === 'WEST' || port.side === 'NORTH' ? 'target' : 'source'}
       position={sides[port.side]} isConnectable={false} style={{ left: port.x, top: port.y }} />)}
+    {picture ? <img className="lum-node-picture" src={picture} alt="" decoding="async" draggable={false} onError={() => setFailedPicture(picture)} />
+      : content && look && entry.kind === 'motivation' && <CourseArt look={look} />}
     <button type="button" className="lum-node-main nodrag" title={plainMapTitle(goalAction?.title ?? entry.title)}
       onClick={event => { event.stopPropagation(); if (goalAction) goalAction.open(); else onSelect(entry.id) }}
       onKeyDown={event => {
@@ -104,6 +117,7 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
       <GoalMark mark={mark} size={18} className="lum-node-icon" testId={marker}
         title={mark.evidence === 'credited' && progress?.waiverLabel ? `${mark.label}. ${progress.waiverLabel}` : undefined} />
       <span className="lum-node-copy"><strong><MathText text={goalAction?.title ?? entry.title} /></strong>
+        {topics && <span className="lum-node-topics" title={plainMapTitle(topics)}><MathText text={topics} /></span>}
         <span className="lum-node-meta" title={detail}>{data.hasComic && <BookOpen size={11} strokeWidth={1.9} className="lum-node-comic"
           data-testid="learning-map-comic-mark" aria-hidden="true" />}{detail}</span>
       </span>
