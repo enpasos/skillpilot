@@ -51,6 +51,7 @@ import {
 } from './positiveGoalEvidenceProfileModel'
 import { validateGoalBookEvidenceReviewRecordSemantics } from './goalBookEvidenceReviewLoader'
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
+import { goalImageRegisters, goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 
 type Goal = Record<string, unknown> & { id: string; requires: string[]; contains: string[] }
 type Document = { landscapeId: string; title: string; goals: Goal[] }
@@ -542,6 +543,7 @@ async function goalScopedFixture(cachePresent = true) {
   const f = basisBoundFixture(cachePresent), frozenParentFile = resolve(f.directory, goalScopedParentPath)
   const frozenParentBytes = readFileSync(resolve(f.directory, 'proof.json')), parentDigest = rawDigest(frozenParentBytes)
   writeFileSync(frozenParentFile, frozenParentBytes)
+  writeGoalImageRegisters(f.directory)
   const derive = () => deriveGoalScopedPrerequisiteReductionRegistry({
     repositoryRoot: f.directory, parentRegistryPath: goalScopedParentPath, catalogPath: 'canonical' })
   if (!goalScopedDerivations.has(parentDigest)) goalScopedDerivations.set(parentDigest, JSON.stringify((await derive()).registry))
@@ -561,6 +563,13 @@ async function goalScopedFixture(cachePresent = true) {
     repositoryRoot: f.directory, registryPath: goalScopedParentPath, catalogPath: 'canonical' })
   save()
   return { ...f, frozen, frozenParentFile, frozenParentBytes, transfer, derive, save, loadParent }
+}
+// The registers of the English goal images (scripts/goal_image_editions.mjs): what the image link of a goal said before.
+function writeGoalImageRegisters(directory: string, images: { goalId: string; formerTexts: Record<string, string | null> }[] = []) {
+  goalImageRegisters.forEach((path, index) => {
+    mkdirSync(resolve(directory, dirname(path)), { recursive: true })
+    writeFileSync(resolve(directory, path), JSON.stringify({ images: index === 0 ? images : [] }))
+  })
 }
 type GoalScopedFixture = Awaited<ReturnType<typeof goalScopedFixture>>
 // The documents the verifier loads from a catalog directory, by the rule of `catalogFiles` in
@@ -669,6 +678,22 @@ async function runGoalScopedFixtureRegressions() {
   await release('a changed title', f.source, (documentGoals, index) => { documentGoals[index].title = 'Changed after the freeze' })
   await release('changed requires', local('q'), (documentGoals, index) => { documentGoals[index].requires = ['p', 's'] })
   await release('a removed goal', targetKey('u'), (documentGoals, index) => { documentGoals.splice(index, 1) })
+
+  // The English edition of an image has a reading of its own: with its register entry the goal stays the frozen goal
+  // and is reviewed as it was before. Without the entry, or with any other change of the link, it is a changed goal.
+  for (const source of [local('q'), targetKey('w')]) {
+    const g = await goalScopedFixture(), edited = g.get(source), image = (edited.resourceLinks as Record<string, unknown>[])[0]
+    Object.assign(image, { titleEn: 'New', altTextEn: 'New', urlEn: '/asset.en.png', reviewStatusEn: 'pilot' }); g.save()
+    const others = sources.filter(entry => entry !== source)
+    assertGoalScopedReview(await g.load(), g.directory, reviewed, others, `an unregistered English edition is a change of ${source}`)
+    writeGoalImageRegisters(g.directory, [{ goalId: edited.id, formerTexts: { titleEn: null, altTextEn: null } }])
+    const context = await g.load()
+    assert.deepEqual(verifiedPrerequisiteReductionSummary(context)!.affectedGoalIds, sources, `an English edition keeps every transfer: ${source}`)
+    assert.deepEqual(reviewBindingGoal(context, source, edited), reviewed.get(source), `the reviews never saw the English edition: ${source}`)
+    image.altText = 'Changed after the freeze'; g.save()
+    assert.deepEqual(verifiedPrerequisiteReductionSummary(await g.load())!.affectedGoalIds, others, `a German text is still bound: ${source}`)
+    accepted += 3
+  }
 
   const tampered = async (mutate: (g: GoalScopedFixture) => void, expected: RegExp, cachePresent = true) => {
     const g = await goalScopedFixture(cachePresent); mutate(g); g.save()
@@ -1153,14 +1178,16 @@ async function verifyActualFrozenRegistry() {
   assert.equal(summary.proofContract, GOAL_SCOPED_PREREQUISITE_REDUCTION_CONTRACT, 'the active live registry is the frozen goal-scoped registry')
   assert.equal(summary.registryDigest, rawDigest(registryBytes), 'the context verified the pinned registry bytes')
   const documents = catalogDocuments(resolve(root, 'curricula/DE/Gymnasium/canonical')), goals = goalsOf(documents)
-  // A transfer is active while its goal still is the frozen goal; any other transfer is released.
+  const bound = goalsOf(documents.map(document => goalsBeforeEnglishImages(document)))
+  // A transfer is active while its goal, read without the English edition of its image, still is the frozen goal;
+  // any other transfer is released.
   const active = new Map(frozen.transfers.filter(({ source, frozenGoalDigest }) => {
-    const goal = goals.get(source)
+    const goal = bound.get(source)
     return goal !== undefined && fingerprintPrerequisiteReductionRecord(goal) === frozenGoalDigest
   }).map(transfer => [transfer.source, transfer]))
   assert.deepEqual(summary.affectedGoalIds, [...active.keys()].sort(), 'exactly the transfers whose goal is unchanged since the freeze are active')
-  for (const [source, goal] of goals) {
-    const reviewed = reviewBindingGoal(context, source, goal), transfer = active.get(source)
+  for (const [source, currentGoal] of goals) {
+    const reviewed = reviewBindingGoal(context, source, currentGoal), transfer = active.get(source), goal = bound.get(source)!
     if (!transfer) {
       assert.deepEqual(reviewed, goal, `a goal without an active transfer is reviewed with its current value: ${source}`)
       continue

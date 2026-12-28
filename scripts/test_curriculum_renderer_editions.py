@@ -1,6 +1,8 @@
 """Exercise a registered English drawing without modifying the course or its historic manifests."""
 from __future__ import annotations
 
+import importlib.util
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -16,6 +18,8 @@ import curriculum_package_pillow_provenance as pillow
 GOAL = "3b6fa042-af1e-5c48-a9d0-798a2ab876d0"  # Magnitude of a planar vector
 RESOURCE = f"goal-resource:{GOAL}:0:en"
 MANIFEST = "proof/english-vector/manifest.json"
+ENGLISH_DRAWINGS = Path(__file__).resolve().parents[1] / (
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-english-drawings-20261228-renderer-v1/replay.py")
 DRIVER = '''from argparse import ArgumentParser
 from PIL import Image, ImageDraw
 
@@ -150,6 +154,29 @@ class RendererEditionsTest(unittest.TestCase):
                         {"mathematik": {MANIFEST: renderer.sha256(path.read_bytes())}}):
             with self.assertRaisesRegex(ValueError, "command"):
                 renderer.load_records(self.root, english=True)
+
+
+class EnglishDrawingsTest(unittest.TestCase):
+    def test_an_area_is_filled_with_a_colour_or_with_a_piece_of_the_german_drawing(self):
+        from PIL import Image
+
+        spec = importlib.util.spec_from_file_location("english_drawings", ENGLISH_DRAWINGS)
+        program = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(program)
+        expected = Image.new("RGB", (12, 8), "white")  # dotted paper
+        for x in range(0, 12, 3):
+            expected.putpixel((x, 4), (200, 150, 0))
+        german = expected.copy()
+        german.paste("navy", (4, 2, 9, 6))  # a label that hides a dot
+        expected.paste("red", (10, 0, 12, 1))
+        with tempfile.TemporaryDirectory() as directory, patch.object(program, "ROOT", Path(directory)):
+            drawing = Path(directory) / "app/public/drawing.png"
+            drawing.parent.mkdir(parents=True)
+            german.save(drawing)
+            plan = {"goalId": GOAL, "original": {"path": drawing.name, "sha256": program.sha256(drawing.read_bytes())},
+                    "cover": [[3, 2, 10, 6, [0, 2, 3, 6]], [10, 0, 12, 1, "#ff0000"]], "labels": []}
+            drawn = Image.open(io.BytesIO(program.draw(plan)))
+        self.assertEqual(drawn.tobytes(), expected.tobytes())
 
 
 if __name__ == "__main__":

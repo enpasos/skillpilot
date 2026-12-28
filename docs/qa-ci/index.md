@@ -65,6 +65,8 @@ These pages describe durable manual or semi-automated review processes. Their le
   Operational checklist for running the audit, reading the queue, and writing ledger decisions.
 - [Goal Source Rationales Runbook](goal-source-rationales-runbook.md)
   Operational checklist for generating and reviewing human-readable source rationales.
+- [English Editions of the Goal Images](goal-image-editions.md)
+  What is recorded for the English file of a goal image, how a package of images is entered, and the special cases.
 - [Goal Feedback: Production-to-Codex Intake](goal-feedback-codex-intake.md)
   Default-off production inbox, digest-bound local custody transfer, online deletion, and candidate-only critical triage.
 

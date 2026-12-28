@@ -25,6 +25,7 @@ import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { loadCanonicalCatalog } from './deriveKnowledgeContext'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { acceptedExerciseSha256 } from './lib/correctedExercise'
+import { goalBeforeEnglishImage } from './lib/goalsBeforeEnglishImages'
 import { KnowledgeContextIndex } from './lib/knowledgeContext'
 import type { UnitGraph } from './lib/learningUnitContracts'
 import { checkViewLearningUnits, inProfileMergeOrder, projectSourceViewUnits, repositoryUnitMaterials } from './lib/viewLearningUnits'
@@ -279,7 +280,7 @@ function checkReceipt(root: string, catalog: SkillLandscape[], graph: UnitGraph,
     const row = graph.goal(id)
     const owner = catalog.find(c => c.landscapeId === graph.landscapeId(id))!
     const bindings = owner.landscapeId === landscapeId ? goals : (foreignGoals[owner.subject!.toLowerCase()] ??= {})
-    bindings[row.id] = sha(JSON.stringify(row))
+    bindings[row.id] = sha(JSON.stringify(goalBeforeEnglishImage(row)))
   }
 
   const read = (file: string) => readFileSync(resolve(root, file), 'utf8')
