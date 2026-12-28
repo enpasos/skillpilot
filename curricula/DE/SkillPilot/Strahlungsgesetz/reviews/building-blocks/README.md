@@ -67,4 +67,14 @@ After each change the block was read, walked and approved again. The first three
 
 ## The walk through the whole course
 
-The walks follow in the next commit.
+`scripts/claude_course_walk.mjs --course planck` walked the course in chat from an empty learner record to its last goal, once [without AutoPilot](walk-manual.json) and once [with AutoPilot](walk-autopilot.json). Both walks reached all 54 goals and took the blocks in the order of the course.
+
+| | Without AutoPilot | With AutoPilot |
+|---|---|---|
+| Chat turns | 168 | 162 |
+| Conversations | 15 | 15 |
+| Closing tasks passed, both part exams included | 13 of 13 | 13 of 13 |
+| Refused calls of the coach | 0 | 0 |
+
+- **Finding that remains.** The coach stored the three openings after a plain request to continue. An opening is an orientation and asks for no performance, so this is accepted.
+- **What the walks do not show.** The learner model earned full marks in every closing task. The walks therefore show that the way through the course holds, and they say nothing about how hard it is for a person.
