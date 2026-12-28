@@ -99,7 +99,7 @@ Aus dieser Regel schreibt `scripts/land_school_course.py` 80 Ansichten, für jed
 
 ### Abgleich mit den Vorgaben
 
-Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-wirtschaft.requirements.json): 52 für die Klassen 8 bis 10, 183 auf grundlegendem und 47 auf erhöhtem Niveau. 32 davon lehrt der Kurs nicht, und die Liste sagt jeweils, warum. 28 gehören zu Politik und Wirtschaft, zum Beispiel Verfassung, Parteien, Sozialisation und die Gesetzgebung der EU. Drei gehören zur Ernährungs-, Gesundheits- und Medienbildung. Eine betrifft die persönliche Haltung, die nicht bewertet wird. Mit den Dokumenten vergleicht die Liste noch ein unbeteiligtes Modell, bevor die Kurse als Ganzes M8 bekommen.
+Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-wirtschaft.requirements.json): 54 für die Klassen 8 bis 10, 190 auf grundlegendem und 49 auf erhöhtem Niveau. 29 davon lehrt der Kurs nicht, und die Liste sagt jeweils, warum. 27 gehören zu Politik und Wirtschaft, zum Beispiel Verfassung, Parteien, Sozialisation und die Gesetzgebung der EU. Zwei gehören zur Gesundheits- und zur Medienbildung. Mit den Dokumenten vergleicht die Liste noch ein unbeteiligtes Modell, bevor die Kurse als Ganzes M8 bekommen.
 
 ### Was die Länder gemeinsam verlangen
 
@@ -170,20 +170,20 @@ Ein Modell hat jeder der 2164 amtlichen Zeilen aus 16 Ländern ihre Themen zugeo
 | Nr. | Thema | Länder |
 | ---: | --- | --- |
 | 51 | Volkswirtschaftliche Denkschulen und ihre Annahmen vergleichen | 5: BE HB MV SN ST |
-| 52 | Abschätzen, wie eine Steuer Verteilung, Preise und Verhalten verändert | 6: BB HB HE MV NW SH |
-| 53 | Investitionen mit Rechenverfahren vergleichen und eine Entscheidung begründen | 4: BB BE BY HH |
-| 54 | Möglichkeiten vergleichen, eine Investition zu finanzieren | 6: BB BE BW BY HH TH |
-| 55 | Die Mitbestimmung der Beschäftigten im Aufsichtsrat erklären und beurteilen | 4: BB BE NW RP |
-| 56 | Wirkungen und Hemmnisse der Geldpolitik erklären und beurteilen | 5: HB NW SL ST TH |
-| 57 | Erklären, was gemeinsame Regeln im europäischen Binnenmarkt erschwert, und Lösungen beurteilen | 5: BE MV NW RP SN |
-| 58 | Die Gestaltung der Weltwirtschaft an Zielen und Werten messen | 4: NW RP SL SN |
-| 59 | Für ein aktuelles gesamtwirtschaftliches Problem Lösungen entwickeln und erörtern | 5: BB BW BY ST TH |
-| 60 | Das Leitbild der Konsumentensouveränität erklären und prüfen, wie weit Käufer das Angebot bestimmen | 4: BW MV NW SH |
-| 61 | Für eine Konjunkturlage eine geldpolitische Maßnahme wählen und ihre Wirkung auf Wachstum, Beschäftigung und Preise beurteilen | 4: HB SH ST TH |
+| 52 | Wirkungen von Steuern als Mittel der Wirtschaftspolitik untersuchen | 5: BB HE MV NW SH |
+| 53 | Investitionsentscheidungen eines Unternehmens untersuchen und begründen | 4: BB BE BY HH |
+| 54 | Möglichkeiten vergleichen, eine Investition zu finanzieren | 5: BB BE BW BY TH |
+| 55 | Die Mitbestimmung der Beschäftigten in Betrieben und Unternehmen erklären und beurteilen | 4: BB BE NW RP |
+| 56 | Wirkungen und Hemmnisse der Geldpolitik erklären und beurteilen | 4: BB NW ST TH |
+| 57 | An wirtschaftlichen Entscheidungen der Europäischen Union nationale und gemeinsame Interessen untersuchen und Lösungen für Konflikte beurteilen | 5: BE MV NW SN ST (MV in Klasse 8, ST in Klasse 10) |
+| 58 | Konzepte zur Gestaltung der Weltwirtschaft erläutern und beurteilen | 4: NW RP SL SN |
+| 59 | Für ein aktuelles gesamtwirtschaftliches Problem Lösungen entwickeln und erörtern | 4: BW BY ST TH |
+| 60 | Die Stellung und die Einflussmöglichkeiten der Konsumenten im Markt untersuchen und beurteilen | 4: BW MV NW SH |
+| 61 | Die Wirksamkeit geldpolitischer Maßnahmen und mögliche Zielkonflikte in verschiedenen wirtschaftlichen Lagen beurteilen | 4: HB SH ST TH |
 | 62 | Grenzen des Wachstums untersuchen und andere Vorstellungen von Wachstum beurteilen, etwa grünes Wachstum und Postwachstum | 7: BB HH MV NW RP SH SN |
 | 63 | Die wirtschaftliche Einigung Europas an ihren geschichtlichen Schritten erklären | 4: BE SH SN TH |
 | 64 | Beurteilen, welchen Spielraum die nationale Wirtschafts- und Sozialpolitik bei internationaler Verflechtung behält | 5: BB HE NW SH SN |
-| 65 | Den Einfluss von Nichtregierungsorganisationen auf die Regeln der Weltwirtschaft beurteilen | 5: BW HH NW SH SN |
+| 65 | Die Rolle und die Einflussmöglichkeiten von Nichtregierungsorganisationen bei der Gestaltung der Weltwirtschaft untersuchen | 5: BW HH NW SH SN |
 
 ### Was die Länder darüber hinaus verlangen
 
