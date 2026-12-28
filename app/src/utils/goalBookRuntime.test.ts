@@ -421,8 +421,10 @@ const publicationIndexFixture = {
     ['de-gym-wirtschaftswissenschaften-bundesweit', 'Wirtschaftswissenschaften'],
     ['us-linear-algebra-mit-1806-aligned', 'Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)'],
     ['us-linear-algebra-mit-1806-aligned-de', 'Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)'],
+    ['planck-radiation-law-de', 'Das Plancksche Strahlungsgesetz'],
+    ['planck-radiation-law', "Planck's Radiation Law"],
   ].map(([bookId, title]) => ({
-    bookId, title, locale: bookId.startsWith('us-') && !bookId.endsWith('-de') ? 'en-US' : 'de-DE', publicationMode: 'review', pageCount: 2,
+    bookId, title, locale: (bookId.startsWith('us-') || bookId.startsWith('planck-')) && !bookId.endsWith('-de') ? 'en-US' : 'de-DE', publicationMode: 'review', pageCount: 2,
     model: { url: `/lernzielbuch/${bookId}.book-model.json`, sha256: sha, modelDigest: sha },
     pdf: { url: `/lernzielbuch/${bookId}.pdf`, sha256: sha,
       renderManifestUrl: `/lernzielbuch/${bookId}.pdf.render-manifest.json`, renderManifestSha256: sha },
@@ -433,6 +435,7 @@ for (const [bookId, landscapeId] of [
   ['de-gym-chemie-bundesweit', 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0'],
   ['de-gym-biologie-bundesweit', '08a43a1b-d97e-522c-9dfa-c950a493364e'],
   ['de-gym-wirtschaftswissenschaften-bundesweit', '605bdaf6-32d5-56fd-8d92-5a80c2fd2901'],
+  ['planck-radiation-law-de', 'aebed442-a0f3-593b-aaa4-8d8bd48c8218'],
   ['us-linear-algebra-mit-1806-aligned', '3bdc6a37-9468-50ab-aee4-0a6180db477b'],
 ]) {
   assert.equal(selectGoalBookPublication(publicationIndex, `?book=${bookId}`).bookId, bookId)
@@ -459,6 +462,7 @@ for (const language of ['de', 'en'] as const) {
     ['de-gym-chemie-bundesweit', 'de-gym-chemie-bundesweit'], ['de-gym-biologie-bundesweit', 'de-gym-biologie-bundesweit'],
     ['de-gym-wirtschaftswissenschaften-bundesweit', 'de-gym-wirtschaftswissenschaften-bundesweit'],
     ['us-linear-algebra-mit-1806-aligned', edition],
+    ['planck-radiation-law-de', language === 'de' ? 'planck-radiation-law-de' : 'planck-radiation-law'],
   ], 'one tab per course, named by its first edition')
 }
 const registry: readonly GoalBookPublicationDefinition[] = GOAL_BOOK_PUBLICATION_REGISTRY
@@ -468,10 +472,10 @@ const unlistedRegistry: GoalBookPublicationDefinition[] = registry.map((definiti
   definition.bookId === 'us-linear-algebra-mit-1806-aligned-de' ? { ...definition, listed: false as const } : definition))
 for (const language of ['de', 'en'] as const) {
   assert.equal(goalBookEditionForLanguage(unlistedRegistry, LINEAR_ALGEBRA_LANDSCAPE_ID, language)?.bookId, 'us-linear-algebra-mit-1806-aligned')
-  assert.deepEqual(goalBookCourseTabs(language, unlistedRegistry).slice(-1).map(({ course, edition }) => [course.bookId, edition.bookId]),
+  assert.deepEqual(goalBookCourseTabs(language, unlistedRegistry).filter(({ course }) => course.landscapeId === LINEAR_ALGEBRA_LANDSCAPE_ID).map(({ course, edition }) => [course.bookId, edition.bookId]),
     [['us-linear-algebra-mit-1806-aligned', 'us-linear-algebra-mit-1806-aligned']], 'an unlisted edition gets no tab')
 }
-assert.equal(goalBookCourseTabs('en').length, 6)
+assert.equal(goalBookCourseTabs('en').length, 7)
 assert.equal(goalBookEditionForLanguage(registry, 'unknown-landscape', 'de'), undefined)
 const publication = selectGoalBookPublication(publicationIndex, '')
 assertGoalBookPublicationBinding(publication, model)

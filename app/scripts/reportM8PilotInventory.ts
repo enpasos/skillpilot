@@ -9,17 +9,18 @@ import { collectCompositionProjectionRoleGoalIds, type CompositionView } from '.
 import { compareLearnerCompositionScopeMatches, scoreLearnerCompositionScope } from '../src/utils/learnerCompositionScopeMatching'
 import { atomicGoalKind } from '../src/utils/taskUnitPlacement'
 import { fingerprintCurrentCurriculumDocument as digest, loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
+import { goalBeforeEnglishImage } from './lib/goalsBeforeEnglishImages'
 import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
+import { unitCourse } from './lib/unitCourses'
 import { evaluateM8PilotControls } from './lib/m8PilotControls'
 import { listRepositorySchoolOfferings } from './reportMathPhysicsNativeInventory'
 
 import { schoolProjectionBinding, type SchoolMaterialSource } from './lib/schoolUnitReviewBinding'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-const algebraDirectory = 'curricula/US/MIT_OCW/18.06-aligned'
 const schoolDirectory = 'curricula/DE/Gymnasium'
 const physicsId = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const scope = { schoolForm: 'Gymnasium', jurisdiction: 'DE-HE', stage: 'SekII', courseProfile: 'GK' }
@@ -95,7 +96,9 @@ export function inventoryUnits(units: ProjectedViewUnit[], allGoals: ReadonlyMap
       openingGoalId: unit.openingGoalId ?? null, after: unit.after ?? [], ownGoalIds: unit.ownGoalIds,
       directRequires: Object.fromEntries(unit.ownGoalIds.map(id => [id, goal(id).requires ?? []])),
       preparationGoalIds, ...(closingTaskIds && { projectedClosingTaskIds: closingTaskIds }), assessments: ownedAssessments }
-    return { ...row, contentBinding: digest({ row, goals: [...unit.ownGoalIds, ...preparationGoalIds].map(goal) }),
+    // The recorded English edition of a goal image has a reading of its own. Without this, every package of English images
+    // in Mathematics or Physics would change the digest of the audited route, and two open pull requests would collide.
+    return { ...row, contentBinding: digest({ row, goals: [...unit.ownGoalIds, ...preparationGoalIds].map(id => goalBeforeEnglishImage(goal(id))) }),
       didacticReview: 'unverified' as const }
   })
   const allAssessments = [...rows.flatMap(row => row.assessments), ...assessmentsOf(outsideUnitIds)]
@@ -188,9 +191,7 @@ function schoolAssessmentRoutes(viewId: string, offered: ReadonlySet<string>, go
   return { materials, routes }
 }
 
-export function buildM8PilotInventory() {
-  const algebra = read(`${algebraDirectory}/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json`) as SkillLandscape
-  const algebraOffered = new Set(algebra.goals.filter(g => g.type === 'atomic').map(g => g.id))
+export function pilotSchoolOffering() {
   const schools = loadCurrentCurriculumCatalog(liveVerificationInputs).entries
   const school = unique(schools.filter(s => s.landscape.landscapeId === physicsId), 'current Physics catalog')
   const physics = school.landscape as unknown as SkillLandscape
@@ -208,14 +209,21 @@ export function buildM8PilotInventory() {
   const schoolStatus = unique((read(statusPath).curricula as { landscapeId: string; maturity: string }[])
     .filter(row => row.landscapeId === physicsId), 'school subject maturity')
   assert(schoolStatus.maturity, 'Missing school maturity')
-  return { schemaVersion: 1, scope: 'pilot', m8Award: null,
-    offerings: [
-      { offeringId: offering.key, mode: 'repositorySchoolOffering', landscapeId: physicsId, scope: offering.scope,
-        projectionSha256: schoolProjectionBinding(offering.scope, view, schoolProjection, physicsInventory, materialSources),
-        catalog: school.path, selectedViewId: view.viewId, selectedView: viewPath, subjectMaturity: schoolStatus.maturity,
-        binding: digest({ offering, view, unitMaterials, assessmentRoutes, catalog: physics, unitBindings: physicsInventory.units.map(u => u.contentBinding) }),
-        authoredPrerequisiteOnlyGoalIds: [...roles.prerequisiteOnlyGoalIds].sort(), unitMaterials, assessmentRoutes, ...physicsInventory },
-    ], controls: evaluateM8PilotControls(physics, algebra, physicsOffered, algebraOffered) }
+  const row = { offeringId: offering.key, mode: 'repositorySchoolOffering', landscapeId: physicsId, scope: offering.scope,
+    projectionSha256: schoolProjectionBinding(offering.scope, view, schoolProjection, physicsInventory, materialSources),
+    catalog: school.path, selectedViewId: view.viewId, selectedView: viewPath, subjectMaturity: schoolStatus.maturity,
+    binding: digest({ offering, view, unitMaterials, assessmentRoutes, catalog: physics, unitBindings: physicsInventory.units.map(u => u.contentBinding) }),
+    authoredPrerequisiteOnlyGoalIds: [...roles.prerequisiteOnlyGoalIds].sort(), unitMaterials, assessmentRoutes, ...physicsInventory }
+  return { row, physics, physicsOffered }
+}
+
+export function buildM8PilotInventory() {
+  const { row, physics, physicsOffered } = pilotSchoolOffering()
+  const control = unitCourse('lineare-algebra')
+  const algebra = read(join(control.directory, control.catalog)) as SkillLandscape
+  const algebraOffered = new Set(algebra.goals.filter(g => g.type === 'atomic').map(g => g.id))
+  return { schemaVersion: 1, scope: 'pilot', m8Award: null, offerings: [row],
+    controls: evaluateM8PilotControls(physics, algebra, physicsOffered, algebraOffered) }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

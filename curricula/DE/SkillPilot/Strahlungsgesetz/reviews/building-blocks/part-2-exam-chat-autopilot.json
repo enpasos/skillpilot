@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "23871615-35b1-5e18-b4b3-301e35f1f788",
+  "label": "part-2-exam",
+  "title": "Das ganze Gesetz",
+  "taskId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+  "contentSha256": "sha256:05822c91f685b4ba8393eeb95187743a7e9785621f2e464d8ca87b8d4de29b45",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 2 turn(s) (turn 1: ²; turn 2: ²)"
+  ],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "603b426e0258d172a3936e36a0da87833128660b",
+    "backendBuild": "603b426e0258d172a3936e36a0da87833128660b",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:53cd6eb57d6f0fb5cb4bc97909828806d820739bf4d8b67e23c4a7cbf35120eb",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+      "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+      "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+      "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+      "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "341d7ade-4d3a-56c9-b5b9-71263971bd01",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "52dcab3f-ea36-5201-9103-cbf161553836",
+      "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+      "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "8e86e083-d118-571b-970c-ea77a61e0423",
+      "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+      "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "b74c0d3f-49e2-5dee-9122-47a992140fdb",
+      "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
+      "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+      "d215208f-6352-55ad-a038-5f918fe490d9",
+      "d6acf597-2b98-590a-808a-62e58ea94032",
+      "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+      "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "f67b2462-607f-50e1-939d-988b05d38a97",
+      "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+      "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        3
+      ],
+      "stoppedAtGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        7,
+        8
+      ],
+      "presentedInTurn": 7,
+      "taskCoverage": 1,
+      "handedInTurn": 8,
+      "evaluatedInTurn": 8,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 8,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:4d0c89688cb67bcf9c84bf87fe10a75114a0d13b1993c342c1a186575b85c258",
+        "rubricRevision": "sha256:3636f9e3404eab62989478b56f798beea24d31eefbce03c5d19a7fa01cc7ba76",
+        "fingerprint": "sha256:f35382713a222548ad665872f8b0ec9919cd1db92fe76bb116c4e9dc1f9d1a93",
+        "passedAt": "2026-12-28T15:21:26.440317Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "nextGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 9,
+      "goalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+      "focusGoalIds": [
+        "23871615-35b1-5e18-b4b3-301e35f1f788"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "e31bcec5-6c39-5b12-ba92-b3102654cc56": false,
+        "47eb7a41-ff9b-51d1-a000-a90e703d1f76": false
+      },
+      "closingTask": {
+        "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+      "focusGoalIds": [
+        "23871615-35b1-5e18-b4b3-301e35f1f788"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "e31bcec5-6c39-5b12-ba92-b3102654cc56": true,
+        "47eb7a41-ff9b-51d1-a000-a90e703d1f76": false
+      },
+      "closingTask": {
+        "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+      "focusGoalIds": [
+        "23871615-35b1-5e18-b4b3-301e35f1f788"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "e31bcec5-6c39-5b12-ba92-b3102654cc56": true,
+        "47eb7a41-ff9b-51d1-a000-a90e703d1f76": false
+      },
+      "closingTask": {
+        "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "focusGoalIds": [
+        "e7222915-5ff2-56e9-acb7-09a3f752ce17"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "e31bcec5-6c39-5b12-ba92-b3102654cc56": true,
+        "47eb7a41-ff9b-51d1-a000-a90e703d1f76": true
+      },
+      "closingTask": {
+        "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:4d0c89688cb67bcf9c84bf87fe10a75114a0d13b1993c342c1a186575b85c258",
+            "rubricRevision": "sha256:3636f9e3404eab62989478b56f798beea24d31eefbce03c5d19a7fa01cc7ba76",
+            "fingerprint": "sha256:f35382713a222548ad665872f8b0ec9919cd1db92fe76bb116c4e9dc1f9d1a93",
+            "passedAt": "2026-12-28T15:21:26.440317Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "e31bcec5-6c39-5b12-ba92-b3102654cc56": "Die Herleitung auf andere Wellen und andere Räume übertragen",
+    "47eb7a41-ff9b-51d1-a000-a90e703d1f76": "Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden",
+    "52458e62-9699-52dd-944b-3698e1ac42e0": "Prüfung zu Teil II",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
+    "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
+    "11da0a83-4ac4-53d7-bf5f-aa4796321f89": "Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": "Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben",
+    "226962f7-d0bf-530a-a3d2-f4d118a971e2": "Die Moden eines schmalen Bandes mit einer Kugelschale zählen",
+    "2ed1e119-7e0f-592c-bc27-c886d2b161e2": "Das häufigste Tempo in einem Gas herleiten",
+    "329c723c-e8be-588a-b41c-b5503e7b3c0f": "Begründen, wann Licht beim Durchgang durch Atome stärker wird",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "341d7ade-4d3a-56c9-b5b9-71263971bd01": "Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "52dcab3f-ea36-5201-9103-cbf161553836": "Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "88229e29-7d6c-54c8-9d61-3a81b7344dcf": "Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen",
+    "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+    "8e86e083-d118-571b-970c-ea77a61e0423": "Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen",
+    "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": "Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten",
+    "b1e269bc-bf33-5e37-82da-2229a4fb81ec": "Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten",
+    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "b74c0d3f-49e2-5dee-9122-47a992140fdb": "Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären",
+    "bd5503aa-440a-5e63-8f0b-8db0b43429b7": "Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten",
+    "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea": "Die mittlere Photonenzahl $\\bar n=1/(e^{hf/(k_BT)}-1)$ herleiten",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
+    "e0c6a403-d3fd-5731-9d42-48c1912dc3b9": "Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen",
+    "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": "Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen",
+    "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
+    "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": "Aus der Bilanz das Plancksche Gesetz gewinnen",
+    "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I"
+  },
+  "cost": {
+    "coachUsd": 0.4457,
+    "learnerUsd": 0.1541,
+    "totalUsd": 0.5999
+  },
+  "durationSeconds": 202,
+  "startedAt": "2026-12-28T15:18:27.838Z",
+  "finishedAt": "2026-12-28T15:21:49.625Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die Herleitung auf andere Wellen und andere Räume übertragen\n\nHier baust du die Herleitung des Strahlungsgesetzes um. Das Gesetz besteht aus drei Faktoren:\n\n**Energiedichte je Bandbreite = Modendichte × mittlere Besetzung × Energie je Teilchen**\n\nBei jeder Änderung fragst du zuerst, welchen Faktor sie trifft. Dann zählst oder rechnest du nur dort neu.\n\n**Probier es an einer „Linienwelt“:** Licht kann sich nur entlang einer Strecke der Länge L hin und her bewegen. Es hat nur eine Schwingungsrichtung. Die Photonen entstehen und verschwinden wie gewohnt frei, jedes hat die Energie hf, und in eine Mode passen beliebig viele.\n\n1. Welche der drei Faktoren ändern sich gegenüber dem Licht im Raum, und welche bleiben gleich?\n2. Wie viele Moden liegen in einem Frequenzintervall Δf? Wie lautet damit das Strahlungsgesetz, also die Energie je Länge und je Bandbreite?\n3. Wie hängt die gesamte Energie von der Temperatur T ab? Begründe das.\n\nSchreib deinen Rechenweg oder auch nur eine erste Idee. Wenn du lieber erst ein erklärtes Beispiel möchtest, etwa Licht in einer flachen Welt, sag es einfach. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst? Dann setze ich dort an."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+              "frontierGoalIds": [
+                "47eb7a41-ff9b-51d1-a000-a90e703d1f76"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 14.6
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Welche Faktoren ändern sich?**\nNur die Modendichte ändert sich, weil sie von der Geometrie abhängt (Linie statt Raum, eine statt zwei Schwingungsrichtungen). Die mittlere Besetzung 1/(e^(hf/kT) − 1) und die Energie je Photon hf bleiben gleich.\n\n**2. Moden und Strahlungsgesetz**\nAuf der Strecke gibt es stehende Wellen mit L = n·λ/2, also f_n = n·c/(2L) mit n = 1, 2, 3, …\nDie Moden haben den Abstand c/(2L). In Δf liegen also 2L·Δf/c Moden (für L ≫ λ). Je Länge und Bandbreite sind das 2/c, unabhängig von f.\n\nDamit:\nu(f) = (2/c) · hf / (e^(hf/kT) − 1)\n\nKontrolle: Die Einheit ist (s/m)·J = J/(m·Hz), das passt. Für hf ≪ kT wird u ≈ 2kT/c, also kT je Mode.\n\n**3. Gesamte Energie**\nU/L = ∫₀^∞ u(f) df. Ich substituiere x = hf/(kT), also f = x·kT/h und df = (kT/h) dx:\n\nU/L = (2/c) · (kT)²/h · ∫₀^∞ x/(e^x − 1) dx\n\nDas Integral ist eine reine Zahl ohne T, also gilt **U/L ∝ T²**. Der Wert ist, soweit ich weiß, π²/6 (nachgeschlagen aus dem Gedächtnis, nicht selbst berechnet). Dann wäre U/L = π²k²T²/(3hc).\n\nAnschaulich: Die angeregten Frequenzen reichen bis etwa kT/h, ihre Zahl wächst also mit T, und jede trägt eine Energie der Größenordnung kT. Zusammen gibt das T². Im Raum wächst die Modenzahl dagegen mit T³, deshalb kommt dort T⁴ heraus.",
+      "coach": [
+        "**Alles richtig.**\n\n- **Faktoren:** Nur die Modendichte ändert sich. Besetzung und Photonenenergie bleiben.\n- **Moden:** Deine Zählung stimmt, 2/c je Länge und Bandbreite. Damit stimmen auch das Gesetz und der Grenzfall kT je Mode.\n- **Gesamtenergie:** T² ist richtig und durch deine Substitution sauber begründet. Auch π²/6 stimmt. Für die T-Abhängigkeit brauchst du nur, dass das Integral endlich und von T unabhängig ist.\n\nEine Sache fehlt noch. Bisher war die Wellengeschwindigkeit fest. Was passiert, wenn sie von der Wellenlänge abhängt?\n\n**Neue Aufgabe: Kräuselwellen**\nAuf einer quadratischen Wasserfläche mit der Seitenlänge L laufen sehr kurze Wellen, bei denen vor allem die Oberflächenspannung wirkt. Für sie gilt\n\n**λ = K / f^(2/3)** mit einer Konstanten K.\n\nNimm an:\n- Die stehenden Wellen haben nur eine Schwingungsrichtung.\n- Sie nehmen Energie in Portionen hf auf.\n- Diese Teilchen entstehen und verschwinden frei, und beliebig viele passen in eine Mode.\n- Die Formel für λ gilt im ganzen betrachteten Bereich.\n\nBestimme die Modendichte je Fläche, das Strahlungsgesetz für die Energie je Fläche und Bandbreite und die Abhängigkeit der gesamten Energie von T."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 9.3,
+        "learner": 8.1
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Welche Faktoren ändern sich?** Wieder nur die Modendichte. Besetzung und Energie hf bleiben wie vorher. Weil c jetzt nicht mehr fest ist, darf ich aber nicht einfach c in eine alte Formel einsetzen. Ich zähle über die Wellenlänge.\n\n**1. Modendichte**\nStehende Wellen im Quadrat haben k_x = n_x·π/L und k_y = n_y·π/L mit n_x, n_y = 1, 2, …\nDie Moden bis zum Betrag k füllen im Gitter einen Viertelkreis mit dem Radius kL/π:\n\nN = (1/4)·π·(kL/π)² = L²k²/(4π)\n\nMit k = 2π/λ ist N/L² = π/λ². Jetzt setze ich λ = K/f^(2/3) ein:\n\nN/L² = π·f^(4/3)/K²\n\nAbleiten nach f ergibt die Modendichte je Fläche und Bandbreite:\n\n**g(f) = (4π/(3K²))·f^(1/3)**\n\n**2. Strahlungsgesetz**\n\n**u(f) = (4π/(3K²))·f^(1/3) · hf/(e^(hf/kT) − 1) = (4πh/(3K²)) · f^(4/3)/(e^(hf/kT) − 1)**\n\n**3. Gesamte Energie**\nMit x = hf/(kT):\n\nU/L² = (4πh/(3K²)) · (kT/h)^(7/3) · ∫₀^∞ x^(4/3)/(e^x − 1) dx\n\nDas Integral ist endlich, denn bei 0 verhält sich der Integrand wie x^(1/3), und für große x fällt er exponentiell. Es ist eine reine Zahl, also gilt **U/L² ∝ T^(7/3)**.\n\n**Kontrolle:** K hat die Einheit m·s^(−2/3). Damit hat g die Einheit s/m², und u ist J/(m²·Hz). Das passt. Auch die Abzählung der Potenzen passt: Die Modenzahl bis kT/h wächst wie T^(4/3), mal kT je Mode ergibt T^(7/3).",
+      "coach": [
+        "**Richtig, und das Lernziel ist jetzt als gemeistert gespeichert.**\n\n- **Ansatz:** Du hast erkannt, dass man keine feste Geschwindigkeit in die alte Formel einsetzen darf, und über die Wellenlänge gezählt.\n- **Modendichte und Gesetz:** g(f) = 4πf^(1/3)/(3K²) und das daraus folgende u(f) stimmen, auch die Einheiten.\n- **Gesamtenergie:** T^(7/3) ist richtig. Du hast zusätzlich begründet, warum das Integral endlich ist.\n\nAls Nächstes käme **„Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden“**. Dort bekommst du fertige Formeln und spürst mit Einheiten, Grenzfällen und Skalierung den falschen Schritt auf.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Wellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 6.5,
+        "learner": 9
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar. Dein Lernziel zum Übertragen der Herleitung ist gespeichert, du musst nichts weiter tun.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die jetzige Lernsitzung gilt nur 24 Stunden. Bis dann!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 1.8
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden\n\nEine lange Herleitung musst du nicht sofort Zeile für Zeile durchgehen. Prüfe zuerst das Ergebnis, denn die Art des Fehlers zeigt oft, wo du suchen musst. Dafür hast du vier Werkzeuge, mit $x = \\dfrac{hf}{k_BT}$:\n\n1. **Einheiten:** Kommt Energie je Volumen und je Frequenz heraus?\n2. **Kleines $x$:** Ergibt sich das klassische Gesetz $\\dfrac{8\\pi f^2}{c^3}\\,k_BT$?\n3. **Großes $x$:** Ergibt sich $\\dfrac{8\\pi h f^3}{c^3}\\,e^{-x}$?\n4. **Skalierung:** Wird die Höhe bei $a$-facher Frequenz und Temperatur $a^3$-mal so groß?\n\n**Deine Aufgabe:** Jemand leitet das Strahlungsgesetz so her (Hohlraum ist ein Würfel mit Kantenlänge $L$):\n\n1. Zu einer Frequenz $f$ gehört im Gitter der Moden der Radius $r = \\dfrac{2Lf}{c}$.\n2. Die Zahl der Moden bis $f$ ist ein Achtel der Kugel, mal 2 Polarisationen:\n$$N(f) = 2\\cdot\\frac18\\cdot\\frac{4\\pi}{3}r^3 = \\frac{8\\pi L^3 f^3}{3c^3}$$\n3. Die Modendichte je Volumen und Frequenz ist\n$$g(f) = \\frac{N(f)}{L^3\\, f} = \\frac{8\\pi f^2}{3c^3}$$\n4. Die mittlere Energie je Mode ist $\\dfrac{hf}{e^{x}-1}$.\n5. Also gilt\n$$u_f = \\frac{8\\pi h f^3}{3c^3}\\cdot\\frac{1}{e^{x}-1}$$\n\nPrüfe das **Ergebnis** mit allen vier Werkzeugen. Bestimme dann den **fehlerhaften Schritt**, begründe, warum er falsch ist, und **berichtige** ihn.\n\nSchreib ruhig auch halbfertige Gedanken auf. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag Bescheid. Falls du an diesem Ziel schon früher gearbeitet hast: Was davon hast du bereits selbst gelöst?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 19.3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe an diesem Ziel noch nicht gearbeitet und prüfe zuerst das Ergebnis.\n\n**1. Einheiten:** h·f³/c³ hat die Einheit J·s · s⁻³ / (m³·s⁻³) = J·s/m³ = J/(m³·Hz). Der Bruch mit der e-Funktion hat keine Einheit. **Bestanden.**\n\n**2. Kleines x:** Mit eˣ − 1 ≈ x = hf/(k_BT) wird\nu_f ≈ (8πhf³/(3c³)) · k_BT/(hf) = 8πf²k_BT/(3c³).\nDas ist nur ein Drittel des klassischen Gesetzes. **Nicht bestanden.**\n\n**3. Großes x:** Mit 1/(eˣ − 1) ≈ e^(−x) wird u_f ≈ (8πhf³/(3c³)) · e^(−x). Auch hier fehlt der Faktor 3. **Nicht bestanden.**\n\n**4. Skalierung:** Bei f → af und T → aT bleibt x gleich, und f³ liefert a³. **Bestanden.**\n\n**Fehlersuche:** Das Ergebnis ist bei allen Frequenzen um denselben Faktor 1/3 zu klein. Einheiten und Skalierung merken einen reinen Zahlenfaktor nicht. Der Faktor 3 sieht nach der Potenz f³ aus, also liegt der Fehler in **Schritt 3**.\n\nN(f) zählt alle Moden von 0 bis f. N(f)/f ist deshalb nur die *durchschnittliche* Dichte in diesem Bereich. Gebraucht wird aber die Zahl der Moden in einem schmalen Intervall von f bis f + Δf, also die Ableitung. Weil die Dichte mit f² wächst, liegt sie bei f dreimal so hoch wie der Durchschnitt.\n\n**Berichtigung:**\ng(f) = (1/L³) · dN/df = (1/L³) · 3 · 8πL³f²/(3c³) = **8πf²/c³**\n\nu_f = g(f) · hf/(eˣ − 1) = **(8πhf³/c³) · 1/(eˣ − 1)**\n\n**Kontrolle:** Jetzt ergibt sich für kleines x genau 8πf²k_BT/c³ und für großes x genau (8πhf³/c³)·e^(−x). Die Schritte 1, 2 und 4 stimmen.",
+      "coach": [
+        "**Alles richtig.** Du hast die vier Prüfungen sauber durchgeführt und richtig gedeutet, dass Einheiten und Skalierung einen reinen Zahlenfaktor nicht sehen. Auch deine Begründung zu Schritt 3 trifft den Kern: $N(f)/L^3f$ ist ein Durchschnitt über alle Frequenzen bis $f$, gebraucht wird aber die Ableitung.\n\nDein Fehler war ein reiner Zahlenfaktor. Zum Abschluss fehlen noch andere Fehlerarten, deshalb kommen hier zwei neue Vorschläge.\n\n**Vorschlag A**\n$$u_f = \\frac{8\\pi f^3}{c^3}\\cdot\\frac{k_BT}{e^{x}-1}$$\n\n1. Prüfe ihn mit **Einheiten und Skalierung**. Was ist vermutlich schiefgegangen, und wie lautet die Berichtigung?\n\n**Vorschlag B**\n$$u_f = \\frac{8\\pi h f^3}{c^3}\\cdot e^{-x}$$\n\nJemand sagt: „Die Einheiten stimmen, die Skalierung stimmt, und für großes $x$ passt es auch. Also ist das Gesetz bewiesen.“\n\n2. Was hältst du von diesem Schluss? Prüfe, was noch fehlt.\n3. Darf man die Formel trotzdem irgendwo benutzen?\n4. Ein Ofen hat $1000\\,\\mathrm K$, du misst auf $5\\,\\%$ genau. Bei $1\\,\\mathrm{THz}$ ist $x = 0{,}048$, bei $100\\,\\mathrm{THz}$ ist $x = 4{,}8$. Bei welcher der beiden Frequenzen entlarvt deine Messung Formel B? Begründe mit einer Abschätzung."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 13.1,
+        "learner": 8.5
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Vorschlag A**\n\n*Einheiten:* f³/c³ hat die Einheit 1/m³, und k_BT ist eine Energie. Zusammen ergibt das J/m³. Verlangt ist J/(m³·Hz) = J·s/m³, es fehlt also eine Sekunde. **Nicht bestanden.**\n\n*Skalierung:* Bei f → af und T → aT bleibt x gleich, aber f³·T wächst wie a⁴ statt a³. **Nicht bestanden.**\n\n*Fehler:* Vermutlich wurde als Energie k_BT statt hf in den Zähler geschrieben, also klassische Energie und Quantenbesetzung vermischt. Die mittlere Energie je Mode ist hf/(eˣ − 1). Mit der Modendichte 8πf²/c³ folgt:\n\n**u_f = (8πhf³/c³) · 1/(eˣ − 1)**\n\nDamit stimmen Einheit (h bringt J·s) und Skalierung (a³).\n\n**2. Ist Formel B bewiesen?**\nNein. Die Prüfungen können eine Formel nur widerlegen, nicht beweisen. Außerdem fehlt der Test für kleines x. Dort ist e^(−x) ≈ 1, also u_f ≈ 8πhf³/c³. Klassisch müsste 8πf²k_BT/c³ herauskommen. Das Verhältnis der beiden ist hf/(k_BT) = x und geht gegen 0 statt gegen 1. **B fällt durch.**\n\n**3. Darf man B trotzdem benutzen?**\nJa, als Näherung für großes x (das ist, glaube ich, das Wiensche Gesetz). Im Vergleich zu Planck gilt\n\nB / Planck = e^(−x)·(eˣ − 1) = 1 − e^(−x).\n\nDie relative Abweichung ist also e^(−x). Für 5 % Genauigkeit braucht man e^(−x) < 0,05, also x > ln 20 ≈ 3.\n\n**4. Welche Messung entlarvt B?**\n- **1 THz (x = 0,048):** B/Planck = 1 − e^(−0,048) ≈ 0,047. B liefert nur etwa 5 % des richtigen Werts, liegt also rund 95 % zu tief. Das fällt **sofort auf**.\n- **100 THz (x = 4,8):** e^(−4,8) ≈ 0,008. B liegt nur 0,8 % zu tief, das ist kleiner als die Messgenauigkeit von 5 %. Das **fällt nicht auf**.\n\nDie Messung bei **1 THz** entlarvt also Formel B.",
+      "coach": [
+        "**Sehr gut, alle vier Antworten stimmen.** Das Ziel **„Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden“** ist damit nach meiner Einschätzung erreicht und gespeichert.\n\n- **Formel A:** Einheiten und Skalierung zeigen den Fehler unabhängig voneinander, und deine Berichtigung behebt beide.\n- **Formel B:** Du hast richtig getrennt, dass bestandene Prüfungen nichts beweisen und eine Näherung in ihrem Bereich trotzdem brauchbar ist.\n- **Messung:** Deine Abschätzung ist korrekt. Die Wien-Näherung verrät sich bei kleinem $x$, beim klassischen Gesetz wäre es genau umgekehrt.\n\nAls Nächstes steht die **Prüfung zu Teil II** an (20 Punkte, ohne Zeitvorgabe). Du bearbeitest sie allein und gibst einmal vollständig ab, und erst danach bespreche ich die Lösungen mit dir.\n\nIst es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+            "savedMastery": 1,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 7.3,
+        "learner": 12.3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns mit der Prüfung zu Teil II weitermachen. Ich habe vorher keine Fragen mehr.",
+      "coach": [
+        "Dein aktives Lernziel: Prüfung zu Teil II\n\n**Maximal 20 Punkte, ohne Zeitvorgabe.** Du bearbeitest alles allein und gibst einmal vollständig ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise.\n\n---\n\n### 1. Eine Schicht, die flattert\n\nEine quadratische Schicht mit der Kantenlänge $L$ ist nur ein Atom dick. Ihre Atome können senkrecht zu ihrer Ebene schwingen. Die Wellen laufen in der Ebene der Schicht, und es gibt nur diese eine Schwingungsrichtung. Am Rand ist die Auslenkung null. Kurze Wellen sind hier schneller als lange. Es gilt $f=\\beta/\\lambda^2$ mit $\\beta=3{,}0\\cdot10^{-6}\\,\\mathrm{m^2/s}$. Eine Mode der Frequenz $f$ nimmt Energie nur in Portionen $hf$ auf, davon beliebig viele.\n\n**a)** Leite her, wie viel Schwingungsenergie bei der Temperatur $T$ je Fläche und je Bandbreite in der Schicht steckt. Zähle die Moden selbst. Nenne für jeden der drei Faktoren des Planckschen Gesetzes, ob und warum er sich ändert.\n\n**b)** Die Schicht hat $10\\,\\mathrm K$. Berechne die Schwingungsenergie je Quadratmeter im Band von $0{,}95$ bis $1{,}05\\,\\mathrm{THz}$.\n\n**c)** Auf das Wievielfache wächst die gesamte Schwingungsenergie, wenn die Temperatur von $10\\,\\mathrm K$ auf $20\\,\\mathrm K$ steigt? Rechne so, als gäbe es keine höchste Frequenz, und begründe es ohne Integral. Vergleiche mit Licht im Raum und nenne den Grund für den Unterschied.\n\n**d)** In Wirklichkeit können die Wellen nicht kürzer werden als etwa der doppelte Abstand der Atome. Wie hängt die gesamte Schwingungsenergie bei sehr hoher Temperatur von $T$ ab? Droht hier eine Katastrophe wie beim klassischen Licht? Begründe beides.\n\n### 2. Licht aus der Frühzeit\n\nDas Weltall ist von Strahlung erfüllt, deren Spektrum sehr genau eine Planck-Kurve ist. Ihr Gipfel liegt, über der Frequenz aufgetragen, bei $160\\,\\mathrm{GHz}$. Die Konstante des Verschiebungsgesetzes ist $5{,}88\\cdot10^{10}\\,\\mathrm{Hz/K}$.\n\n**a)** Welche Temperatur hat sie?\n\n**b)** Seit einer frühen Zeit hat sich das Weltall ausgedehnt, und alle Wellenlängen sind auf das $1100$-Fache gewachsen. Nimm an, dass dabei jede Mode ihre Photonen behalten hat. Zeige, dass die Strahlung damals ebenfalls ein Planck-Spektrum hatte, und bestimme ihre Temperatur.\n\n### 3. Eine Herleitung mit Fehlern\n\nJemand schreibt:\n\n> (1) Für stehende Wellen im Würfel ist $r=2Lf/c$.\n>\n> (2) Bei großem $r$ liegen zwischen $r$ und $r+\\Delta r$ näherungsweise $4\\pi r^2\\,\\Delta r$ Gitterpunkte.\n>\n> (3) Zu jedem gehören zwei Polarisationen, also gibt es je Volumen und Bandbreite $64\\pi f^2/c^3$ Moden.\n>\n> (4) Jedes Photon kostet $hf$. Mit $q=e^{-hf/(k_BT)}$ hat eine Mode also genau $n$ Photonen mit der Wahrscheinlichkeit $q^n$.\n>\n> (5) Die mittlere Photonenzahl ist $1\\cdot q+2\\cdot q^2+3\\cdot q^3+\\ldots=\\dfrac q{(1-q)^2}$.\n>\n> (6) Jedes Photon trägt $hf$. Ergebnis: $u_f=\\dfrac{64\\pi hf^3}{c^3}\\cdot\\dfrac{e^{-hf/(k_BT)}}{\\left(1-e^{-hf/(k_BT)}\\right)^2}$.\n\nDie Summe in (5) ist richtig ausgerechnet.\n\n**a)** Prüfe zuerst nur das Ergebnis (6), ohne die Schritte zu benutzen: Einheiten, sehr kleine Frequenzen, sehr große Frequenzen. Was verrät jede der drei Prüfungen?\n\n**b)** In welchen Schritten wird ein Fehler gemacht, in welchen wird er nur weitergerechnet? Erkläre jeden Denkfehler und berichtige ihn. Leite die richtige mittlere Photonenzahl her und gib das richtige Gesetz an.\n\n**c)** Ein Ofen hat $1500\\,\\mathrm K$. Sein Spektrum lässt sich bei $3$, bei $30$ und bei $200\\,\\mathrm{THz}$ messen, jeweils auf $2\\,\\%$ genau. Bisher gibt es nur den Wert bei $200\\,\\mathrm{THz}$. Welche Fehler aus b) verrät er, welche nicht? Welche Messung würdest du als nächste machen, und warum?\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 13,
+        "learner": 4.2
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Meine Abgabe zur Prüfung zu Teil II**\n\n## Aufgabe 1: Die flatternde Schicht\n\n**a) Strahlungsgesetz**\n\n*Moden zählen:* Stehende Wellen mit Auslenkung null am Rand haben k_x = n_x·π/L und k_y = n_y·π/L mit n_x, n_y = 1, 2, …\nDie Moden bis zum Betrag k füllen einen Viertelkreis mit dem Radius kL/π:\nN = (π/4)·(kL/π)² = L²k²/(4π).\nMit k = 2π/λ folgt N/L² = π/λ². Mit λ² = β/f ist N/L² = πf/β.\nAbleiten ergibt **g(f) = π/β**, unabhängig von f.\n\n*Die drei Faktoren:*\n- **Modendichte:** ändert sich, weil es eine Fläche statt eines Raums ist, nur eine Schwingungsrichtung gibt und f = β/λ² statt f = c/λ gilt.\n- **Mittlere Besetzung:** bleibt 1/(e^x − 1) mit x = hf/(k_BT). Jede Mode nimmt beliebig viele Portionen hf auf, und deren Zahl ist nicht festgelegt, sie entstehen und verschwinden durch den Energieaustausch.\n- **Energie je Portion:** bleibt hf, so ist es vorgegeben.\n\n**u(f) = (π/β)·hf/(e^(hf/(k_BT)) − 1)**\n\nEinheit: s/m² · J = J/(m²·Hz), passt.\n\n**b) Energie im Band**\n\nBei f = 1 THz: x = 6,626·10⁻²² J / 1,38·10⁻²² J = 4,80, also e^x − 1 ≈ 120,7.\nπ/β = 1,047·10⁶ s/m².\nu = 1,047·10⁶ · 6,626·10⁻²² / 120,7 = 5,75·10⁻¹⁸ J/(m²·Hz).\nMit Δf = 1·10¹¹ Hz:\n**U/L² ≈ 5,8·10⁻⁷ J/m²**\n\nDas Band ist schmal, deshalb habe ich u in der Bandmitte genommen (Fehler unter 1 %).\n\n**c) Von 10 K auf 20 K**\n\nBei doppelter Temperatur gehört zu jedem alten Band bei f ein neues bei 2f mit demselben x, also derselben Besetzung. Das neue Band ist doppelt so breit, und wegen g = const. enthält es doppelt so viele Moden. Jede Portion hf ist doppelt so groß. Zusammen ist das **das 4-Fache** (U ∝ T²).\n\nBeim Licht im Raum ist g ∝ f². Das doppelt so breite Band bei 2f enthält 8-mal so viele Moden, mal doppelte Energie gibt das 16 (T⁴). Der Unterschied liegt allein in der Modenzahl: Bis zur Frequenz f wächst sie hier wie f (zwei Dimensionen und f ∝ 1/λ²), beim Licht wie f³.\n\n**d) Sehr hohe Temperatur**\n\nMit λ_min ≈ 2a (a = Atomabstand) gibt es eine höchste Frequenz f_max = β/(4a²) und damit nur **endlich viele Moden**, etwa eine je Atom. (Im Gitter mit n_x, n_y bis L/a sind es (L/a)².)\nFür k_BT ≫ h·f_max ist jede Mode klassisch angeregt und trägt k_BT. Also ist U ≈ (Zahl der Moden)·k_BT, und damit **U ∝ T**.\nEine Katastrophe droht nicht: Beim klassischen Licht divergiert die Energie, weil unendlich viele Moden je k_BT bekommen. Hier ist die Modenzahl begrenzt, also bleibt U bei jeder Temperatur endlich.\n\n## Aufgabe 2: Licht aus der Frühzeit\n\n**a)** T = 160·10⁹ Hz / (5,88·10¹⁰ Hz/K) = **2,72 K**\n\n**b)** Heute hat eine Mode die Frequenz f. Damals war ihre Wellenlänge 1100-mal kleiner, ihre Frequenz also f' = a·f mit a = 1100. Die Photonenzahl ist gleich geblieben:\n\nn = 1/(e^(hf/(k_BT)) − 1) = 1/(e^(hf'/(k_B·aT)) − 1).\n\nDas ist die Planck-Besetzung zur Temperatur T' = aT, und zwar für jede Mode mit derselben Temperatur.\nDie Modendichte war auch damals 8πf'²/c³ je Volumen (gleich viele Moden, Volumen a³-mal kleiner, Band a-mal breiter: a²). Die Photonenenergie ist hf'. Also\nu'(f') = (8πhf'³/c³)·1/(e^(hf'/(k_BT')) − 1),\nein Planck-Spektrum mit **T' = 1100 · 2,72 K ≈ 2990 K, also rund 3000 K**.\n\n## Aufgabe 3: Herleitung mit Fehlern\n\n**a) Nur das Ergebnis prüfen** (q = e^(−x))\n\n- **Einheiten:** hf³/c³ ergibt J·s/m³ = J/(m³·Hz), der Rest hat keine Einheit. Bestanden. Das sagt aber nichts über Zahlenfaktoren oder die Form der Funktion von x.\n- **Kleine f:** q/(1−q)² ≈ 1/x². Damit ist u ≈ 64πf·(k_BT)²/(hc³). Klassisch gilt 8πf²k_BT/c³. Das Verhältnis ist 8/x und wächst über alle Grenzen. Durchgefallen: Die Potenzen von f und T sind falsch, und h fällt nicht heraus. Also stimmt die Abhängigkeit von x nicht.\n- **Große f:** u ≈ (64πhf³/c³)·e^(−x). Das ist 8-mal so groß wie das Wiensche Gesetz. Es steckt also ein Zahlenfaktor 8 darin.\n\n**b) Die Schritte**\n\n- **(1)** ist richtig.\n- **(2) Fehler:** 4πr²Δr ist die ganze Kugelschale. Bei stehenden Wellen sind n_x, n_y, n_z positiv (negative Werte geben dieselbe Welle). Es zählt nur ein Achtel: (1/8)·4πr²Δr.\n- **(3)** rechnet den Fehler nur weiter. Richtig ist: 2·(1/8)·4π·(2Lf/c)²·(2LΔf/c) = 8πL³f²Δf/c³, also **g = 8πf²/c³**.\n- **(4) Fehler:** q^n ist nur das relative Gewicht, keine Wahrscheinlichkeit. Die Summe aller q^n (ab n = 0) ist 1/(1−q) und nicht 1. Richtig ist **p_n = (1−q)·q^n**.\n- **(5)** rechnet diesen Fehler weiter (die Summe selbst stimmt). Richtig ist:\n⟨n⟩ = Σ n·p_n = (1−q)·q/(1−q)² = q/(1−q) = **1/(e^x − 1)**.\n- **(6)** rechnet nur weiter.\n\nRichtiges Gesetz: **u_f = (8πhf³/c³)·1/(e^(hf/(k_BT)) − 1)**\n\n**c) Messungen bei 1500 K**\n\nh/(k_BT) = 3,20·10⁻¹⁴ s. Falsch geteilt durch richtig ist 8 · 1/(1−q): die 8 aus Schritt (2), der Faktor 1/(1−q) aus Schritt (4).\n\n| f | x | 1/(1−q) | falsch/richtig |\n|---|---|---|---|\n| 3 THz | 0,096 | 10,9 | 87 |\n| 30 THz | 0,96 | 1,62 | 13 |\n| 200 THz | 6,4 | 1,0017 | 8,01 |\n\nDer Wert bei 200 THz **verrät den Fehler aus (2)**, weil er 8-mal zu groß vorhergesagt wird. Den **Fehler aus (4) verrät er nicht**, denn dieser macht nur 0,17 % aus, weniger als die 2 % Messgenauigkeit.\n\nAls Nächstes würde ich bei **3 THz** messen. Dort macht der Normierungsfehler etwa den Faktor 11 aus, am meisten von allen drei Stellen. Außerdem prüft die Messung den klassischen Bereich. 30 THz würde den Fehler auch zeigen (62 % Unterschied), aber weniger deutlich.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Bestanden mit 20 von 20 Punkten\n\nDie **Prüfung zu Teil II** ist damit nach meiner Bewertung erreicht und gespeichert. Glückwunsch!\n\n| Teil | Kriterium | Punkte | Was überzeugt hat |\n|---|---|---|---|\n| 1a | Moden zählen, Gesetz der Schicht | 3,25 / 3,25 | Viertelkreis, $g=\\pi/\\beta$ und Gesetz richtig |\n| 1a | Die drei Faktoren | 1 / 1 | alle Änderungen und Nicht-Änderungen begründet |\n| 1b | Energie im Band | 1 / 1 | $5{,}8\\cdot10^{-7}\\,\\mathrm{J/m^2}$ |\n| 1c | Skalierung der Gesamtenergie | 1,75 / 1,75 | Faktor 4 über Höhe und Breite, Vergleich mit 16 |\n| 1d | Hohe Temperatur | 1,25 / 1,25 | endlich viele Moden, $U\\propto T$, keine Katastrophe |\n| 2a | Temperatur heute | 0,5 / 0,5 | 2,72 K |\n| 2b | Temperatur damals | 2 / 2 | Besetzung sauber übertragen, rund 3000 K |\n| 3a | Einheiten | 0,5 / 0,5 | richtig: hier zeigt sich kein Fehler |\n| 3a | Grenzfälle | 3,25 / 3,25 | falsche Potenzen bei kleinem $f$, Faktor 8 bei großem |\n| 3b | Berichtigung | 3,25 / 3,25 | Achtel und Normierung gefunden, $\\langle n\\rangle$ hergeleitet |\n| 3c | Wahl der Messung | 2,25 / 2,25 | 3 THz mit Zahlen begründet |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **1c:** Du hast die Modenzahl in entsprechenden Bändern verglichen. Die Musterlösung spricht von „doppelt so hoch und doppelt so breit“. Beides ist dasselbe Argument.\n- **3b:** Neben deinem Weg über $p_n=(1-q)\\,q^n$ gibt es eine Abkürzung: $\\bar n = q\\,(1+\\bar n)$. Daraus folgt sofort $\\bar n = q/(1-q)$.\n- **3c:** Deine Tabelle trennt die beiden Fehler sehr klar. Bei 200 THz bleibt nur die 8 sichtbar, die fehlende Normierung versteckt sich in der Messungenauigkeit.\n\nIm aktuellen Lernbereich sind damit alle Ziele geschafft. Im gesamten Curriculum sind noch Ziele und Prüfungen offen.\n\nMöchtest du jetzt den **nächsten Lernbereich aussuchen**, oder hast du zuerst noch Fragen zur Prüfung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+            "expectedStateVersion": 5,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 21.4,
+        "learner": 35.1
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung, das freut mich. Zur Prüfung habe ich keine Fragen, und ich möchte gern weiterlernen. Lass uns den nächsten Lernbereich angehen: Nimm den, den du empfiehlst, und wenn du keinen bestimmten empfiehlst, den ersten in der Liste.",
+      "coach": [
+        "Ich empfehle **Teil I · Der Boltzmann-Faktor** und habe ihn als Lernbereich eingestellt. Teil II, der erste Eintrag der Liste, ist schon abgeschlossen. In Teil I sind noch Ziele offen.\n\nDein aktives Lernziel: Einstieg in Teil I\n\nHier geht es nur um den Überblick, abgefragt wird nichts.\n\n**Die Leitfrage:** Wie oft nimmt ein kleines System bei der Temperatur $T$ einen Zustand mit höherer Energie ein?\n\n**Der Weg:**\n1. Du beginnst mit zwei Zuständen und einer Regel, dem **Boltzmann-Faktor**.\n2. Dann leitest du die Regel her: Du zählst, wie viele Möglichkeiten die **Umgebung** behält, und klärst, was die **Temperatur** damit zu tun hat.\n3. Danach wendest du die Regel auf die Bewegung der Teilchen in einem **Gas** an.\n4. Am Ende entsteht aus Zählen und Boltzmann-Faktor eine **Kurve mit einem Gipfel**. Teil I schließt mit einer Prüfung.\n\n**Die Verbindung zu dem, was du gerade gemacht hast:** Du hast mit $q=e^{-hf/(k_BT)}$ gearbeitet und daraus die Besetzung einer Mode hergeleitet. Teil I fragt, woher ein solcher exponentieller Faktor überhaupt kommt. Und die Kurve mit Gipfel am Ende ist genauso gebaut wie das Spektrum des Sonnenlichts: erst zählen, dann gewichten.\n\nWas davon reizt dich am meisten, oder was möchtest du dabei gern verstehen? Du kannst auch einfach sagen, dass du direkt loslegen willst."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "e7222915-5ff2-56e9-acb7-09a3f752ce17"
+            ],
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "orientActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 12,
+        "learner": 3.1
+      }
+    }
+  ]
+}

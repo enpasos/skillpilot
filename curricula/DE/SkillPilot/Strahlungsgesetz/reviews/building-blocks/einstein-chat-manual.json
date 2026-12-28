@@ -1,0 +1,1596 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "a2600f1b-3e19-5d71-9b68-2b54c901574c",
+  "label": "einstein",
+  "title": "Einsteins Weg zum selben Gesetz",
+  "taskId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+  "contentSha256": "sha256:705a688c804a5bdd0e2ae2e049d7e7f84791d55a752c54eef4fc000c39cbc4aa",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
+    "backendBuild": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:3f1193b5b18dc3dcbe55340e6cd49e615d6ffe00f3acfbe9ba16e0e83d00488d",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+      "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "52dcab3f-ea36-5201-9103-cbf161553836",
+      "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+      "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "b74c0d3f-49e2-5dee-9122-47a992140fdb",
+      "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
+      "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+      "d215208f-6352-55ad-a038-5f918fe490d9",
+      "d6acf597-2b98-590a-808a-62e58ea94032",
+      "f67b2462-607f-50e1-939d-988b05d38a97",
+      "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+          "turn": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+          "turn": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        5
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        6,
+        7,
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        11,
+        12
+      ],
+      "presentedInTurn": 11,
+      "taskCoverage": 1,
+      "handedInTurn": 12,
+      "evaluatedInTurn": 12,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        12
+      ],
+      "earnedPoints": 11.5,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 12,
+      "receipt": {
+        "earnedPoints": 11.5,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:bb593df3a20171a78605482f29861e31a262a6a8df883089eb86f91314e44842",
+        "rubricRevision": "sha256:edf6b6e0218af30739b2a00bed04ed392854b5aa538dd6a155425c9d93c68c5c",
+        "fingerprint": "sha256:af5e43356ba716b9509e3c60625f5db4e250f16f7d02b2ea63c5460523fdbab5",
+        "passedAt": "2026-12-28T14:55:59.531484Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "In 4a ist der Nettoverlust falsch (57,7 statt richtig 56,7 Photonen je 100 Absorptionen).",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        13,
+        14,
+        15
+      ],
+      "nextGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 3,
+      "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 8,
+      "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 11,
+      "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 15,
+      "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 5,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "a2600f1b-3e19-5d71-9b68-2b54c901574c"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": false,
+        "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": false,
+        "329c723c-e8be-588a-b41c-b5503e7b3c0f": false
+      },
+      "closingTask": {
+        "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "a2600f1b-3e19-5d71-9b68-2b54c901574c"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": true,
+        "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": true,
+        "329c723c-e8be-588a-b41c-b5503e7b3c0f": false
+      },
+      "closingTask": {
+        "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "a2600f1b-3e19-5d71-9b68-2b54c901574c"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": true,
+        "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": true,
+        "329c723c-e8be-588a-b41c-b5503e7b3c0f": false
+      },
+      "closingTask": {
+        "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "focusGoalIds": [
+        "05cd34d8-4115-500a-853a-05e8cd31bf7b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": true,
+        "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": true,
+        "329c723c-e8be-588a-b41c-b5503e7b3c0f": true
+      },
+      "closingTask": {
+        "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11.5,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:bb593df3a20171a78605482f29861e31a262a6a8df883089eb86f91314e44842",
+            "rubricRevision": "sha256:edf6b6e0218af30739b2a00bed04ed392854b5aa538dd6a155425c9d93c68c5c",
+            "fingerprint": "sha256:af5e43356ba716b9509e3c60625f5db4e250f16f7d02b2ea63c5460523fdbab5",
+            "passedAt": "2026-12-28T14:55:59.531484Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": "Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben",
+    "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": "Aus der Bilanz das Plancksche Gesetz gewinnen",
+    "329c723c-e8be-588a-b41c-b5503e7b3c0f": "Begründen, wann Licht beim Durchgang durch Atome stärker wird",
+    "2ff11a26-f937-5dcc-b588-9376b9c023ff": "Abschlussaufgabe · Einsteins Weg zum selben Gesetz",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
+    "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "226962f7-d0bf-530a-a3d2-f4d118a971e2": "Die Moden eines schmalen Bandes mit einer Kugelschale zählen",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "52dcab3f-ea36-5201-9103-cbf161553836": "Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+    "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": "Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten",
+    "b1e269bc-bf33-5e37-82da-2229a4fb81ec": "Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten",
+    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "b74c0d3f-49e2-5dee-9122-47a992140fdb": "Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären",
+    "bd5503aa-440a-5e63-8f0b-8db0b43429b7": "Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten",
+    "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea": "Die mittlere Photonenzahl $\\bar n=1/(e^{hf/(k_BT)}-1)$ herleiten",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
+    "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
+    "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II",
+    "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Woran die klassische Physik scheitert",
+    "d1a0d030-9b88-5596-915a-f2539d973f93": "Abschlussaufgabe · Wie eine Mode besetzt ist",
+    "341d7ade-4d3a-56c9-b5b9-71263971bd01": "Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen"
+  },
+  "cost": {
+    "coachUsd": 0.7173,
+    "learnerUsd": 0.1523,
+    "totalUsd": 0.8697
+  },
+  "durationSeconds": 241,
+  "startedAt": "2026-12-28T14:52:44.210Z",
+  "finishedAt": "2026-12-28T14:56:45.327Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben\n\nBisher hast du Wellen gezählt. Einstein fragte 1916 stattdessen: **Was müssen Atome tun, damit sie mit der Strahlung im Gleichgewicht sein können?**\n\n**Die Atome.** Jedes hat einen unteren Zustand 1 und einen oberen Zustand 2 mit $E_2-E_1=hf$. Unten sind $N_1$ Atome, oben $N_2$. Im Gleichgewicht bei der Temperatur $T$ gilt:\n\n$$\\frac{N_2}{N_1}=e^{-hf/(k_BT)}$$\n\n**Zwei Vorgänge, die naheliegen:**\n\n| Vorgang | Was passiert | Anzahl je Sekunde |\n|---|---|---|\n| **Absorption** | Ein Atom unten nimmt ein Photon auf und geht nach oben. | $B_{12}\\,u_f\\,N_1$ |\n| **Spontane Emission** | Ein Atom oben gibt von selbst ein Photon ab und geht nach unten. | $A\\,N_2$ |\n\n$u_f$ ist die Energiedichte der Strahlung bei der Frequenz $f$. $A$ und $B_{12}$ sind Konstanten des Atoms und hängen nicht von $T$ ab.\n\n**Jetzt du:** Nimm einmal an, es gäbe **nur** diese beiden Vorgänge.\n\n1. Welche Bedingung muss im Gleichgewicht gelten? Begründe sie und löse nach $u_f$ auf.\n2. Mach den Ofen immer heißer ($T\\to\\infty$, $f$ bleibt fest). Was macht dein $u_f$, und passt das zum Planckschen Gesetz?\n\nSchreib auch eine erste Vermutung oder einen Teilschritt. Wenn du lieber erst ein Zahlenbeispiel zur Bilanz möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1e8d1158-0918-52ea-b416-7f01a8c4d5e9"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 18.8
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Bedingung:** Im Gleichgewicht bleiben $N_1$ und $N_2$ zeitlich gleich. Es müssen also je Sekunde genauso viele Atome nach oben gehen wie nach unten:\n\n$$B_{12}\\,u_f\\,N_1 = A\\,N_2$$\n\nNach $u_f$ aufgelöst und mit dem Verhältnis $N_2/N_1$:\n\n$$u_f=\\frac{A}{B_{12}}\\cdot\\frac{N_2}{N_1}=\\frac{A}{B_{12}}\\,e^{-hf/(k_BT)}$$\n\n**2. Grenzfall $T\\to\\infty$:** Der Exponent $-hf/(k_BT)$ geht gegen 0, die e-Funktion also gegen 1. Damit geht $u_f \\to A/B_{12}$, also gegen einen festen Höchstwert.\n\nDas passt nicht zu Planck:\n\n$$u_f=\\frac{8\\pi hf^3}{c^3}\\cdot\\frac{1}{e^{hf/(k_BT)}-1}$$\n\nFür großes $T$ ist $e^{hf/(k_BT)}-1\\approx hf/(k_BT)$, also $u_f\\approx \\frac{8\\pi f^2}{c^3}k_BT$. Das wächst unbegrenzt mit $T$.\n\n**Kurze Prüfung:** Bei kleinem $T$ ist die $-1$ bei Planck vernachlässigbar. Dann hat Planck dieselbe Form wie mein Ergebnis, wenn $A/B_{12}=8\\pi hf^3/c^3$ ist. Nur bei hohen Temperaturen geht es schief.\n\n**Meine Vermutung:** Es fehlt ein dritter Vorgang, der bei starker Strahlung zusätzlich Atome nach unten bringt. Vielleicht kann die Strahlung selbst ein oberes Atom zur Abgabe eines Photons anstoßen, also proportional zu $u_f N_2$?",
+      "coach": [
+        "**Sehr gut gelöst.** Meiner Einschätzung nach beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **Bilanz:** Du hast die Gleichgewichtsbedingung richtig begründet und mit dem Boltzmann-Faktor nach $u_f$ aufgelöst.\n- **Widerspruch:** Dein $u_f$ bleibt für $T\\to\\infty$ unter $A/B_{12}$, während Plancks $u_f$ proportional zu $T$ unbegrenzt wächst. Damit hast du gezeigt, dass die spontane Emission allein nicht reicht.\n- **Kontrolle:** Stark war auch dein Blick auf kleine $T$. Dort passt deine Form, mit $A/B_{12}=8\\pi hf^3/c^3$.\n\nDeine Vermutung trifft genau Einsteins Idee: Sie heißt **stimulierte Emission**, und ihre Rate ist $B_{21}\\,u_f\\,N_2$.\n\nIn dieser Lerneinheit ist außerdem **1 Karteikarte fällig**. Die würde ich zuerst wiederholen. Danach folgt „Aus der Bilanz das Plancksche Gesetz gewinnen“, wo du deine Vermutung zu Ende rechnen kannst.\n\n**Ist es für dich in Ordnung, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?**"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.4,
+        "learner": 7
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, das ist in Ordnung. Ich habe gerade keine Fragen mehr dazu, also machen wir mit der Karte weiter.",
+      "coach": [
+        "Deine fällige Karte liegt jetzt in der Kartenansicht bereit. Sieh dir die Frage an, überlege dir die Antwort, decke sie dann auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib mir einfach „weiter“. Dann geht es mit der Herleitung des Planckschen Gesetzes weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "a2600f1b-3e19-5d71-9b68-2b54c901574c",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 3.5,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Aus der Bilanz das Plancksche Gesetz gewinnen\n\nJetzt kannst du deine Vermutung zu Ende rechnen. Mit der stimulierten Emission lautet Einsteins vollständige Bilanz:\n\n$$B_{12}\\,u_f\\,N_1 = A\\,N_2 + B_{21}\\,u_f\\,N_2$$\n\nWeiterhin gilt $N_2/N_1=e^{-hf/(k_BT)}$, wobei zu jeder Energie genau ein Zustand gehört. $A$, $B_{12}$ und $B_{21}$ hängen nicht von $T$ ab.\n\n**Deine Aufgabe:**\n\n1. Löse die Bilanz nach $u_f$ auf.\n2. Was muss für $B_{12}$ und $B_{21}$ gelten, damit sich $u_f$ bei sehr hohen Temperaturen richtig verhält? Begründe.\n3. Bestimme das Verhältnis von $A$ zu $B$ so, dass auch der Vorfaktor stimmt, und schreib das fertige Gesetz hin.\n4. Woher kommt die $-1$ im Nenner? Was ergäbe sich ohne den zugehörigen Vorgang?\n\nDu kannst alles auf einmal oder Schritt für Schritt schicken. Bei Teil 3 hilft dir dein Wissen über das Verhalten bei hohen Temperaturen von vorhin."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Nach $u_f$ auflösen**\n\n$$B_{12}u_fN_1 - B_{21}u_fN_2 = A N_2 \\quad\\Rightarrow\\quad u_f=\\frac{A N_2}{B_{12}N_1-B_{21}N_2}$$\n\nMit $N_1/N_2=e^{hf/(k_BT)}$:\n\n$$u_f=\\frac{A}{B_{12}\\,e^{hf/(k_BT)}-B_{21}}$$\n\n**2. Hohe Temperaturen**\n\nFür $T\\to\\infty$ geht die e-Funktion gegen 1, also $u_f\\to A/(B_{12}-B_{21})$. Nach Planck muss $u_f$ aber unbegrenzt wachsen. Das geht nur, wenn der Nenner gegen null geht, also\n\n$$B_{12}=B_{21}=B$$\n\nEin Atom wird durch die Strahlung also genauso leicht nach oben wie nach unten gebracht.\n\n**3. Vorfaktor**\n\n$$u_f=\\frac{A}{B}\\cdot\\frac{1}{e^{hf/(k_BT)}-1}$$\n\nFür großes $T$ ist $e^{hf/(k_BT)}-1\\approx hf/(k_BT)$, also $u_f\\approx\\frac{A}{B}\\cdot\\frac{k_BT}{hf}$.\n\nDas muss gleich dem klassischen Ergebnis $\\frac{8\\pi f^2}{c^3}k_BT$ sein. Daraus folgt\n\n$$\\frac{A}{B}=\\frac{8\\pi hf^3}{c^3}$$\n\n$$u_f=\\frac{8\\pi hf^3}{c^3}\\cdot\\frac{1}{e^{hf/(k_BT)}-1}$$\n\n**4. Die $-1$**\n\nSie kommt von der stimulierten Emission, denn im Nenner stand dort $-B_{21}$. Ohne diesen Vorgang ($B_{21}=0$) ergäbe sich\n\n$$u_f=\\frac{A}{B_{12}}\\,e^{-hf/(k_BT)}$$\n\nwie in meiner Rechnung vorhin. Mit demselben Vorfaktor ist das nur bei $hf\\gg k_BT$ eine gute Näherung. Bei hohen Temperaturen bleibt es dagegen beschränkt.\n\n**Kurze Prüfung:** Bei kleinem $T$ ist die e-Funktion riesig, die $-1$ spielt keine Rolle, und beide Formen stimmen überein. Das passt.",
+      "coach": [
+        "**Die Herleitung ist vollständig und richtig.** Meiner Einschätzung nach beherrschst du auch dieses Lernziel, und es ist gespeichert.\n\n- **Form:** Du hast die Bilanz sauber nach $u_f$ aufgelöst.\n- **Koeffizienten:** $B_{12}=B_{21}$ und $A/B=8\\pi hf^3/c^3$ hast du beide aus Grenzfällen begründet.\n- **Die $-1$:** Du hast sie auf die stimulierte Emission zurückgeführt und gezeigt, dass ohne sie nur die Wiensche Form bleibt.\n\n**Eine Feinheit zu Teil 2:** Dass $u_f$ unbegrenzt wachsen muss, solltest du auf das klassische Gesetz für hohe Temperaturen stützen statt auf Planck. Planck willst du ja gerade erst herleiten. In Teil 3 hast du genau dieses klassische Ergebnis verwendet, die Herleitung trägt also ohne Zirkelschluss.\n\nJetzt ist wieder **1 Karteikarte dieser Lerneinheit fällig**. Danach folgt „Begründen, wann Licht beim Durchgang durch Atome stärker wird“.\n\n**Ist es für dich in Ordnung, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Herleitung bleiben?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "329c723c-e8be-588a-b41c-b5503e7b3c0f"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 7,
+        "learner": 9
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, dann machen wir hier Schluss. Deine beiden Lernziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, vor allem wenn mehr als 24 Stunden vergangen sind. Bis bald!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 1.8
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! In dieser Einheit ist **1 Karteikarte** fällig.\n\nWomit möchtest du weitermachen?\n\n1. **Karteikarte wiederholen** (kurzer Einstieg)\n2. **Direkt zum nächsten Lernziel:** „Begründen, wann Licht beim Durchgang durch Atome stärker wird“. Dabei geht es darum, warum Verstärkung eine Besetzungsumkehr braucht und warum Heizen dafür nie genügt."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "329c723c-e8be-588a-b41c-b5503e7b3c0f"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 8.6
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich nehme **„Karteikarte wiederholen“**, als kurzen Einstieg. Danach würde ich gern mit „Begründen, wann Licht beim Durchgang durch Atome stärker wird“ weitermachen.",
+      "coach": [
+        "Die Karteikarte ist gestartet. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und bewerten.\n\nSchreib mir danach einfach **„fertig“**. Dann machen wir mit **„Begründen, wann Licht beim Durchgang durch Atome stärker wird“** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "a2600f1b-3e19-5d71-9b68-2b54c901574c",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 3.9,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "fertig",
+      "coach": [
+        "Dein aktives Lernziel: Begründen, wann Licht beim Durchgang durch Atome stärker wird\n\nDie Frage dahinter: **Ein Lichtstrahl läuft durch sehr viele Atome. Kommt er schwächer oder stärker heraus?**\n\n**Ausgangslage**\n- Jedes Atom hat für unsere Frequenz \\(f\\) einen unteren und einen oberen Zustand, mit \\(E_2 - E_1 = hf\\).\n- \\(N_1\\) Atome sind unten, \\(N_2\\) Atome oben.\n- Der Strahl ist hell. Die spontane Emission kannst du deshalb vernachlässigen, denn sie verteilt ihre Photonen in alle Richtungen.\n\n**Deine erste Idee:** Welche Vorgänge nehmen dem Strahl Photonen weg oder fügen welche hinzu? Und was muss dann für \\(N_1\\) und \\(N_2\\) gelten, damit der Strahl **stärker** wird? Begründe mit den Raten, die du aus der Bilanz kennst.\n\nDu darfst ruhig unsicher sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "329c723c-e8be-588a-b41c-b5503e7b3c0f"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Meine Idee:** Für den Strahl zählen zwei Vorgänge, mit \\(B_{12}=B_{21}=B\\) aus der Herleitung:\n\n- **Absorption** nimmt dem Strahl Photonen weg: je Sekunde \\(B\\,u_f\\,N_1\\).\n- **Stimulierte Emission** fügt Photonen hinzu: je Sekunde \\(B\\,u_f\\,N_2\\). Ich nehme an, dass diese Photonen in dieselbe Richtung laufen wie der Strahl, sonst würden sie ihn nicht verstärken.\n\nDie spontane Emission lasse ich wie vorgegeben weg. Netto ändert sich die Zahl der Photonen im Strahl je Sekunde um\n\n$$B\\,u_f\\,(N_2-N_1)$$\n\nWeil \\(B\\) und \\(u_f\\) positiv sind, wird der Strahl nur **stärker, wenn \\(N_2>N_1\\)** ist, also mehr Atome oben als unten sind. Bei \\(N_2<N_1\\) wird er schwächer, bei \\(N_2=N_1\\) bleibt er gleich.\n\n**Reicht Heizen?** Im thermischen Gleichgewicht gilt \\(N_2/N_1=e^{-hf/(k_BT)}\\). Der Exponent ist für jedes endliche \\(T>0\\) negativ, also ist \\(N_2/N_1<1\\). Für \\(T\\to\\infty\\) nähert sich das Verhältnis nur der 1. Selbst dann würde der Strahl also höchstens fast ungeschwächt durchkommen, aber nie verstärkt werden.\n\n**Kurze Prüfung:** Bei kaltem Gas ist \\(N_2\\approx 0\\). Dann gibt es fast nur Absorption und der Strahl wird schwächer, das passt.\n\nMan müsste die Atome also auf einem anderen Weg als durch Heizen nach oben bringen. Wie das geht, weiß ich noch nicht genau.",
+      "coach": [
+        "**Sehr gut begründet. Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- Du hast Absorption und stimulierte Emission richtig gegeneinander bilanziert und daraus die Bedingung \\(N_2>N_1\\) für Verstärkung gewonnen.\n- Du hast mit dem Boltzmann-Faktor gezeigt, dass Heizen nie genügt, auch nicht im Grenzfall \\(T\\to\\infty\\).\n\n**Zwei Ergänzungen:**\n- **Gleiche Richtung:** Deine Annahme stimmt. Das stimuliert emittierte Photon landet in derselben Mode, also mit gleicher Frequenz, Richtung und Polarisation. Das folgt nicht aus der Bilanz, sondern aus der Quantentheorie.\n- **Deine offene Frage:** Man bringt die Atome durch **Pumpen** nach oben, etwa mit einer Lampe oder elektrischem Strom. Dabei nutzt man meist einen Umweg über einen dritten Zustand: Die Atome werden hochgehoben, fallen schnell in den oberen Laserzustand und sammeln sich dort. Das ist die Grundlage des Lasers.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach folgt die „Abschlussaufgabe · Einsteins Weg zum selben Gesetz“.\n\nIst es für dich okay, mit der Karteikarte weiterzumachen, oder möchtest du noch bei Fragen zum Laser oder Pumpen bleiben?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "2ff11a26-f937-5dcc-b588-9376b9c023ff"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 12.9,
+        "learner": 7.2
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, das ist okay. Zum Pumpen habe ich gerade keine Fragen, also machen wir mit der Karteikarte weiter.",
+      "coach": [
+        "Die Karteikarte ist gestartet. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und bewerten.\n\nSchreib mir danach **„fertig“**. Dann geht es zur „Abschlussaufgabe · Einsteins Weg zum selben Gesetz“. Sie läuft wie eine kleine Prüfung: Du bearbeitest sie allein und gibst sie vollständig auf einmal ab."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "a2600f1b-3e19-5d71-9b68-2b54c901574c",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 12,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 3.6,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "fertig",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Einsteins Weg zum selben Gesetz\n\n**Maximal 12 Punkte.** Du arbeitest allein und gibst alle Teile zusammen in einem Mal ab. Vor der Abgabe gibt es keine Hinweise oder Zwischenkontrollen.\n\n---\n\n**1.** In einem Ofen ist für eine bestimmte Frequenz die mittlere Photonenzahl je Mode \\(\\bar n=0{,}25\\). Die Atome der Wand haben zwei Zustände, die zu dieser Frequenz passen, und sind im Gleichgewicht mit der Strahlung. In jeder Sekunde gibt es im Mittel \\(8000\\) spontane Emissionen.\n\n- **a)** Wie viele stimulierte Emissionen und wie viele Absorptionen gibt es je Sekunde? Begründe.\n- **b)** Welcher Bruchteil dieser Atome ist im oberen Zustand?\n\n**2.** Stell dir eine Welt vor, in der Atome mit zwei Zuständen Licht nur aufnehmen und spontan abgeben. Stimulierte Emission gibt es dort nicht.\n\n- **a)** Leite das Strahlungsgesetz her, das aus der Bilanz der Übergänge folgt. Ein Ofen ist schon so heiß, dass \\(hf=0{,}10\\,k_BT\\) ist. Nun wird seine Temperatur verdoppelt. Auf das Wievielfache wächst \\(u_f\\) dort? Und wie geht es weiter, wenn man immer stärker heizt?\n- **b)** Auf das Wievielfache wächst \\(u_f\\) in unserer Welt bei derselben Verdopplung? Erkläre mit der Bilanz, was bei uns anders ist und welcher Vorgang für die \\(-1\\) im Nenner des Planckschen Gesetzes sorgt.\n\n**3.** Bei einem anderen Atom gehören zur unteren Energie ein Zustand und zur oberen Energie **drei** gleichwertige Zustände. \\(N_1\\) und \\(N_2\\) sind die Zahlen der Atome mit unterer und mit oberer Energie. Alle drei Vorgänge kommen vor.\n\n- **a)** Löse die Bilanz im Gleichgewicht nach \\(u_f\\) auf. Leite dann aus dem Verhalten bei sehr hoher Temperatur her, wie sich \\(B_{12}\\) und \\(B_{21}\\) zueinander verhalten müssen.\n- **b)** Bestimme auch \\(A/B_{21}\\), und zwar aus dem klassischen Gesetz \\(\\dfrac{8\\pi f^2}{c^3}\\,k_BT\\) für kleine Frequenzen. Gib dann das ganze Strahlungsgesetz an.\n- **c)** Warum muss für dieses Atom dasselbe Gesetz herauskommen wie für ein Atom mit nur einem oberen Zustand?\n\n**4.** Ein heller Lichtstrahl läuft nacheinander durch drei Gase, deren Atome alle zu seiner Frequenz passen. Wenn du die Photonen im Strahl zählst, darfst du die spontane Emission weglassen.\n\n- **a)** Gas C besteht aus den Atomen von Aufgabe 3. Ein elektrischer Strom hebt sie über einen Umweg in die oberen Zustände. Auf \\(100\\) Atome mit unterer Energie kommen \\(130\\) mit oberer. Stelle Gewinn und Verlust an Photonen im Strahl gegenüber. Wie viele gewinnt oder verliert er auf je \\(100\\) Absorptionen? Ab welchem Verhältnis \\(N_2/N_1\\) würde dieses Gas ihn verstärken?\n- **b)** Gas A besteht aus Atomen mit einem unteren und einem oberen Zustand. Es ist im thermischen Gleichgewicht und schwächt den Strahl. Jemand will es immer weiter heizen, bis es ihn verstärkt. Beurteile das mit einer Begründung.\n- **c)** Gas B besteht aus denselben Atomen wie Gas A. Es wird schon lange mit sehr hellem gewöhnlichem Licht genau dieser Frequenz beleuchtet, und nur damit. Kann es den Strahl verstärken? Begründe.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens \\(0{,}5\\) Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: \\(h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}\\), \\(k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\), \\(c=3{,}00\\cdot10^8\\,\\mathrm{m/s}\\)."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "2ff11a26-f937-5dcc-b588-9376b9c023ff"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 17.4,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n**a)** Bei \\(B_{12}=B_{21}=B\\) gilt \\(u_f=\\frac{A}{B}\\bar n\\), denn \\(\\bar n=\\frac{1}{e^{hf/(k_BT)}-1}\\) und \\(\\frac{A}{B}=\\frac{8\\pi hf^3}{c^3}\\). Damit ist\n\n\\[\\frac{\\text{stimuliert}}{\\text{spontan}}=\\frac{B\\,u_fN_2}{A\\,N_2}=\\bar n=0{,}25\\]\n\n- Stimulierte Emissionen: \\(0{,}25\\cdot 8000=2000\\) je Sekunde.\n- Absorptionen: Im Gleichgewicht gehen so viele Atome hoch wie runter, also \\(8000+2000=10000\\) je Sekunde.\n\n**b)** \\(\\frac{N_2}{N_1}=\\frac{B u_f N_2}{B u_f N_1}=\\frac{2000}{10000}=0{,}2\\). Der Bruchteil oben ist \\(\\frac{N_2}{N_1+N_2}=\\frac{0{,}2}{1{,}2}=\\frac16\\approx 0{,}167\\).\n\n**Aufgabe 2**\n\n**a)** Die Bilanz ist \\(B_{12}u_fN_1=AN_2\\), also\n\n\\[u_f=\\frac{A}{B_{12}}e^{-hf/(k_BT)}\\]\n\nBei Verdopplung von \\(T\\) geht \\(x=hf/(k_BT)\\) von 0,10 auf 0,05:\n\n\\[\\frac{u_f(2T)}{u_f(T)}=\\frac{e^{-0{,}05}}{e^{-0{,}10}}=e^{0{,}05}\\approx 1{,}05\\]\n\nBei immer stärkerem Heizen geht \\(u_f\\to A/B_{12}\\). Es sättigt also und wächst gegenüber dem Ausgangswert höchstens auf das \\(e^{0{,}10}\\approx1{,}11\\)-Fache.\n\n**b)** Nach Planck:\n\n\\[\\frac{u_f(2T)}{u_f(T)}=\\frac{e^{0{,}10}-1}{e^{0{,}05}-1}=\\frac{0{,}10517}{0{,}05127}\\approx 2{,}05\\]\n\nBei uns gibt es zusätzlich die stimulierte Emission: \\(B_{12}u_fN_1=AN_2+B_{21}u_fN_2\\). Sie hebt bei hohen Temperaturen den größten Teil der Absorption auf. Netto muss die spontane Emission nur \\(Bu_f(N_1-N_2)\\) ausgleichen, und \\(N_1-N_2\\) wird immer kleiner. Deshalb kann \\(u_f\\) unbegrenzt wachsen. Die stimulierte Emission sorgt für die \\(-1\\) im Nenner.\n\n**Aufgabe 3**\n\n**a)** Drei obere Zustände bedeuten \\(\\frac{N_2}{N_1}=3e^{-hf/(k_BT)}\\). Aus \\(B_{12}u_fN_1=AN_2+B_{21}u_fN_2\\) folgt\n\n\\[u_f=\\frac{A}{B_{12}\\frac{N_1}{N_2}-B_{21}}=\\frac{A}{\\frac{B_{12}}{3}e^{hf/(k_BT)}-B_{21}}\\]\n\nFür \\(T\\to\\infty\\) geht die e-Funktion gegen 1. Nach dem klassischen Gesetz muss \\(u_f\\) unbegrenzt wachsen, also muss der Nenner gegen null gehen:\n\n\\[B_{12}=3B_{21}\\]\n\n**b)** Damit ist \\(u_f=\\frac{A}{B_{21}}\\cdot\\frac{1}{e^{hf/(k_BT)}-1}\\). Für \\(hf\\ll k_BT\\) gilt \\(u_f\\approx\\frac{A}{B_{21}}\\frac{k_BT}{hf}\\). Gleichsetzen mit \\(\\frac{8\\pi f^2}{c^3}k_BT\\) ergibt\n\n\\[\\frac{A}{B_{21}}=\\frac{8\\pi hf^3}{c^3},\\qquad u_f=\\frac{8\\pi hf^3}{c^3}\\cdot\\frac{1}{e^{hf/(k_BT)}-1}\\]\n\n**c)** Die Strahlung im Gleichgewicht hängt nur von \\(f\\) und \\(T\\) ab, nicht vom Material des Ofens. Sonst könnte man zwei gleich heiße Öfen mit verschiedenen Atomen durch ein Loch mit Filter für \\(f\\) verbinden, und es würde netto Energie von einem zum anderen fließen. Ohne Temperaturunterschied widerspräche das dem zweiten Hauptsatz. Die Entartung steckt deshalb nur in den Koeffizienten (\\(B_{12}=3B_{21}\\)) und kürzt sich im Gesetz heraus.\n\n**Aufgabe 4**\n\n**a)** Gewinn ist \\(B_{21}u_fN_2\\), Verlust ist \\(B_{12}u_fN_1=3B_{21}u_fN_1\\). Mit \\(N_1=100\\) und \\(N_2=130\\):\n\n\\[\\frac{\\text{Gewinn}}{\\text{Verlust}}=\\frac{130}{3\\cdot100}\\approx 0{,}433\\]\n\nAuf je 100 Absorptionen kommen also etwa 43,3 stimulierte Emissionen. Der Strahl **verliert** netto etwa **57,7 Photonen**, obwohl mehr Atome oben als unten sind.\n\nVerstärkung gibt es erst bei \\(N_2>3N_1\\), also \\(N_2/N_1>3\\). Entscheidend ist die Besetzung je Zustand.\n\n**b)** Das klappt nicht. Im Gleichgewicht ist \\(N_2/N_1=e^{-hf/(k_BT)}<1\\) für jede Temperatur. Netto ändert sich der Strahl um \\(Bu_f(N_2-N_1)<0\\). Heizen macht die Schwächung immer kleiner, im Grenzfall \\(T\\to\\infty\\) geht sie gegen null, aber es wird nie eine Verstärkung.\n\n**c)** Nein. Nach langer Beleuchtung ist der Zustand stationär (\\(u_f\\) ist hier die Energiedichte des Lampenlichts):\n\n\\[Bu_fN_1=AN_2+Bu_fN_2\\quad\\Rightarrow\\quad\\frac{N_2}{N_1}=\\frac{Bu_f}{A+Bu_f}<1\\]\n\nAuch bei sehr hellem Licht nähert sich das Verhältnis nur der 1, weil \\(A>0\\) ist. Das Gas schwächt den Strahl also weiterhin, wenn auch nur noch wenig. Für eine Besetzungsumkehr braucht man zum Beispiel den Umweg über einen dritten Zustand.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "**Bestanden: 11,5 von 12 Punkten.** Die Abschlussaufgabe ist nach meiner Einschätzung erreicht und gespeichert. Das war eine sehr starke Arbeit.\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| 1a | 2000 stimulierte Emissionen und 10 000 Absorptionen begründet | 0,75 / 0,75 |\n| 1b | Ein Sechstel im oberen Zustand | 0,5 / 0,5 |\n| 2a | Gesetz ohne stimulierte Emission, Faktor 1,05, feste Obergrenze | 2,25 / 2,25 |\n| 2b | Faktor 2,05 und Rolle der stimulierten Emission für die \\(-1\\) | 0,75 / 0,75 |\n| 3a | Faktor 3 angesetzt, \\(B_{12}=3B_{21}\\) hergeleitet | 2,25 / 2,25 |\n| 3b | \\(A/B_{21}\\) aus dem klassischen Grenzfall und ganzes Gesetz | 1,25 / 1,25 |\n| 3c | Gleichgewichtsstrahlung hängt nicht vom Material ab | 0,5 / 0,5 |\n| 4a | Gewinn gegen Verlust, Schwelle \\(N_2>3N_1\\) | 2,25 / 2,25 |\n| 4a | Nettozahl der Photonen | 0 / 0,5 |\n| 4b | Heizen führt nie zur Verstärkung | 0,5 / 0,5 |\n| 4c | Helles Licht führt nie zur Verstärkung | 0,5 / 0,5 |\n\n**Der einzige Abzug** ist ein Subtraktionsfehler in 4a. Du hast richtig 43,3 stimulierte Emissionen je 100 Absorptionen berechnet. Dann ist der Nettoverlust aber \\(100-43{,}3=\\mathbf{56{,}7}\\), also rund 57 Photonen, nicht 57,7. Deine Physik dahinter stimmt.\n\n**Besonders gelungen:**\n- In 4a hast du erkannt, dass trotz \\(N_2>N_1\\) keine Verstärkung entsteht, weil es auf die Besetzung **je Zustand** ankommt. Die Regel \\(N_2>N_1\\) von vorhin gilt nur bei gleich vielen Zuständen oben und unten.\n- In 3c ist dein Argument mit den zwei gleich heißen Öfen und dem Filter vollständig. Die Musterlösung argumentiert genauso.\n\nDamit sind alle 4 Ziele im aktuellen Lernbereich geschafft. Möchtest du den **nächsten Lernbereich auswählen**, oder erst noch bei Fragen zur Aufgabe bleiben?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+            "expectedStateVersion": 14,
+            "earnedPoints": 11.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+            "savedMastery": 1,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "learnerNote": "In 4a ist der Nettoverlust falsch (57,7 statt richtig 56,7 Photonen je 100 Absorptionen).",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 22.9,
+        "learner": 21.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke! Den Abzug sehe ich ein: \\(100-43{,}3=56{,}7\\), da habe ich mich beim Subtrahieren vertan.\n\nFragen zur Aufgabe habe ich keine mehr. Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns den nächsten Lernbereich auswählen. Ich nehme den, den du empfiehlst.",
+      "coach": [
+        "Ich empfehle **„Teil II · Das Plancksche Strahlungsgesetz“** und habe diesen Lernbereich für dich eingestellt. Er schließt direkt an das an, was du gerade gemacht hast. Du hast dort schon 18 von 34 Zielen erreicht.\n\nZuerst sind **11 Karteikarten** fällig.\n\nDanach schlage ich dieses Lernziel vor: **„Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist“**.\n\nMöchtest du mit den Karteikarten beginnen oder direkt zum Lernziel gehen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "05cd34d8-4115-500a-853a-05e8cd31bf7b"
+            ],
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "87351059-d471-5fd3-a673-9cb832b9c456",
+                "d1a0d030-9b88-5596-915a-f2539d973f93",
+                "341d7ade-4d3a-56c9-b5b9-71263971bd01"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 11,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich beginne mit den **11 fälligen Karteikarten**. Danach würde ich gern mit **„Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist“** weitermachen.",
+      "coach": [
+        "Deine **11 Karteikarten** sind gestartet. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und ehrlich bewerten.\n\nSchreib mir danach **„fertig“**. Dann geht es mit **„Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist“** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 16,
+            "dueCards": 11
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 11,
+        "storedRatings": 11,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 27
+      },
+      "seconds": {
+        "coach": 3.4,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "fertig",
+      "coach": [
+        "Dein aktives Lernziel: Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist\n\nEin **schwarzer Körper** verschluckt alles Licht, das auf ihn trifft. Erstaunlich ist: Ein winziges Loch in einem Ofen kommt dem sehr nahe, selbst wenn die Wände innen recht blank sind.\n\n**Ausgangslage:** Die Innenwand verschluckt bei jedem Auftreffen nur **10 %** des Lichts und wirft den Rest in verschiedene Richtungen zurück. Ein Lichtstrahl fällt von außen durch das kleine Loch hinein.\n\n**Deine erste Idee:**\n1. Was passiert mit dem Strahl im Inneren, und warum kommt am Ende fast nichts davon wieder heraus?\n2. Was ändert sich, wenn man das Loch deutlich größer macht? Begründe.\n\nEine grobe Rechnung darfst du gern dazunehmen, mit einer Zahl von Reflexionen, die du selbst annimmst. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 27,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "87351059-d471-5fd3-a673-9cb832b9c456",
+                "d1a0d030-9b88-5596-915a-f2539d973f93",
+                "341d7ade-4d3a-56c9-b5b9-71263971bd01"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+            "expectedStateVersion": 27,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 28
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 28,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+              "frontierGoalIds": [
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "87351059-d471-5fd3-a673-9cb832b9c456",
+                "d1a0d030-9b88-5596-915a-f2539d973f93",
+                "341d7ade-4d3a-56c9-b5b9-71263971bd01"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+            "expectedStateVersion": 28,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 28
+      },
+      "seconds": {
+        "coach": 11.5,
+        "learner": 2.7
+      }
+    }
+  ]
+}

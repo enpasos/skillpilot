@@ -45,7 +45,8 @@ const testVisualizationLanguages = async () => {
     altText: 'Roter Kreis', lang: index === 2 ? 'de-1996' : 'de', license: 'CC BY', reviewStatus: 'reviewed',
   })
   const english = { titleEn: 'Circle', descriptionEn: 'A circle', altTextEn: 'Red circle' }
-  const goals = [english, {}, { altTextEn: 'Only alt text' }].map((translation, index) => {
+  const englishEdition = { ...english, urlEn: '/assets/goal-3.en.png', reviewStatusEn: 'pilot' }
+  const goals = [english, {}, { altTextEn: 'Only alt text' }, englishEdition].map((translation, index) => {
     const id = `goal-${index}`
     const image = {
       type: 'goal-visualization', resourceType: 'image', skillpilotId: id,
@@ -82,16 +83,18 @@ const testVisualizationLanguages = async () => {
   writeLandscapeSemantics(write, archiveRoot, entries, emptyCounts(), semantics.goalClassifications)
   writeGoalVisualizationSemantics(write, archiveRoot, readGoalVisualizationAssets(archiveRoot, entries), emptyCounts(), semantics)
   const rdfPath = join(directory, archiveRoot, 'images.nt')
-  const checkImages = async (triples: string[], expected: boolean) => {
+  const checkImages = async (triples: string[], expected: boolean, referenceExpected = expected) => {
     await writeFile(rdfPath, triples.join(''))
     const { model, sha256 } = await readRdfModel(rdfPath)
     const reconstruction = reconstructSemantic(model)
     const { checks } = validateSemanticReconstruction({
       zipPath, rdfPath, outDir: directory, model, reconstruction, initialRdfSha256: sha256, initialZipSha256,
     })
-    for (const id of ['semantic-goal-fields-match', 'semantic-goal-visualization-metadata-match']) {
+    for (const [id, passes] of [
+      ['semantic-goal-fields-match', expected], ['semantic-goal-visualization-metadata-match', referenceExpected],
+    ] as const) {
       const check = checks.find((result) => result.id === id)
-      assert.equal(check?.passed, expected, `${id}: ${check?.details}`)
+      assert.equal(check?.passed, passes, `${id}: ${check?.details}`)
     }
     assert.ok(checks.find((result) => result.id === 'semantic-goal-visualization-resource-index-match')?.passed)
     if (expected) {
@@ -107,6 +110,13 @@ const testVisualizationLanguages = async () => {
   await checkImages(lines.map((line) => line.replace(/"(Circle|A circle)"@en/u,
     (_, value) => value === 'Circle' ? '"A circle"@en' : '"Circle"@en')), false)
   await checkImages(lines.map((line) => line.replace('"A circle"@en', '"A square"@en')), false)
+  // The reference does not carry the English edition of a picture, so a lost or changed one shows in the fields of the goal.
+  for (const [carried, changed] of [
+    ['/assets/goal-3.en.png', '/assets/goal-3.other.png'], ['\\"reviewStatusEn\\":\\"pilot\\"', '\\"reviewStatusEn\\":\\"approved\\"'],
+  ]) {
+    assert.ok(lines.some((line) => line.includes(carried)), carried)
+    await checkImages(lines.map((line) => line.replace(carried, changed)), false, true)
+  }
 }
 
 try {

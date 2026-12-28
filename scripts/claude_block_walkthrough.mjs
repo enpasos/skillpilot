@@ -36,6 +36,8 @@ import {
 } from './claude_plugin_e2e_assertions.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const unitCourses = JSON.parse(readFileSync(new URL('./config/unit-courses.json', import.meta.url), 'utf8'))
+export const findUnitCourse = key => unitCourses.find(course => course.key === key || course.landscapeId === key)
 export const WALKTHROUGH_CONFIG = 'scripts/config/claude-block-walkthrough.json'
 const RUNS_DIR = 'tmp/claude-block-walkthrough/runs'
 const BATCHES_DIR = 'tmp/claude-block-walkthrough/batches'
@@ -50,7 +52,7 @@ export const EXAM_EVALUATION = 'get_skillpilot_exam_evaluation'
 const NAMES_A_TOTAL = /gesamt|summe|ergebnis|(?<!aus)wertung|punktzahl|punktestand|endstand|(?<!\p{L})(?:(?:abschluss)?prüfung\s*$|note|total|score|result|sum|overall|grade)(?!\p{L})/iu
 /** The files a block run executes or reads; a run is bound to their digests. The whole walk adds its own script. */
 export const HARNESS = ['scripts/claude_block_walkthrough.mjs', 'scripts/claude_plugin_e2e.mjs', 'scripts/claude_plugin_e2e_assertions.mjs',
-  WALKTHROUGH_CONFIG, 'scripts/config/claude-plugin-e2e.json', 'ai/claude/plugin-e2e/scenarios.json', 'app/scripts/printBuildingBlocks.ts']
+  WALKTHROUGH_CONFIG, 'scripts/config/unit-courses.json', 'scripts/config/claude-plugin-e2e.json', 'ai/claude/plugin-e2e/scenarios.json', 'app/scripts/printBuildingBlocks.ts']
 export const PHASES = ['entry', 'instruction', 'pause', 'resumption', 'assessment', 'feedback', 'nextStep']
 export const MODES = { manual: false, autopilot: true }
 export const CARD_RATING = 'known'
@@ -64,7 +66,7 @@ const MAX_PARALLEL = 6
 const USAGE = 'Usage: node scripts/claude_block_walkthrough.mjs check [--block ID|LABEL]'
   + ' | run --block ID|LABEL [--mode manual|autopilot|both] [--model ID] [--learner-model ID] [--claude-bin PATH] [--out-dir tmp/PATH] [--no-evidence]'
   + ' | batch [--blocks all|LABEL,...] [--modes manual,autopilot] [--parallel 1-6] [--max-load N] [--batch-dir tmp/PATH] [--detach] [--manage-backend] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
-  + ' | batch-status --batch-dir tmp/PATH; check, run and batch take --course mathematik for a school course'
+  + ' | batch-status --batch-dir tmp/PATH; check, run and batch take --course mathematik for a school course or --course planck for the radiation law course'
 const PRODUCT_WORDS = /skillpilot|learningsessionid|lernen starten|set_skillpilot|musterlösung:/iu
 /**
  * Every .json below curricula/ outside quality/ is a pinned runtime input of the backend (CompletionProfileCatalog): when
@@ -81,6 +83,11 @@ export const mastered = snapshot => new Set(snapshot?.mastered ?? [])
 
 export function validateWalkthroughConfig(config) {
   assert.ok(isObject(config) && config.schemaVersion === 1, 'Unsupported walkthrough configuration schemaVersion')
+  if (config.course?.unitCourse) {
+    const definition = findUnitCourse(config.course.unitCourse)
+    assert.ok(definition, 'Unknown unit course ' + config.course.unitCourse)
+    config = { ...config, course: { ...config.course, ...definition } }
+  }
   const course = config.course
   assert.ok(isObject(course) && ['directory', 'catalog', 'evidenceDirectory'].every(key => typeof course[key] === 'string' && course[key]), 'The course needs directory, catalog and evidenceDirectory')
   assert.ok(['de', 'en'].includes(course.locale), 'course.locale must be de or en')
@@ -134,7 +141,11 @@ export function validateWalkthroughConfig(config) {
  */
 export function forCourse(config, subject, level = null) {
   if (!subject) return config
-  const entry = config.schoolCourses?.[subject]
+  const standalone = findUnitCourse(subject)
+  const entry = standalone ? {
+    ...config.course, unitCourse: standalone.key, learnerProfile: standalone.key,
+    subject: config.unitCourseSubjects[standalone.key],
+  } : config.schoolCourses?.[subject]
   assert.ok(entry, `Unknown course ${subject}; known: ${Object.keys(config.schoolCourses ?? {}).join(', ')}`)
   const { levels = {}, learnerModel = config.learnerModel, personaAddition, researchGoalIds = [], linkedDocuments = [], experimentGoalIds = [], ...base } = entry
   assert.ok(!level || levels[level], `The course ${subject} has no view and learner for ${level}; add levels.${level} in ${WALKTHROUGH_CONFIG}`)
@@ -158,10 +169,10 @@ export function takeCourse(args) {
 /** The label of a school block, from its English title. */
 export const schoolLabel = title => String(title).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '')
 
-/** The label of a block, from the short key of its closing task, as scripts/progress_linear_algebra.py derives it. */
-export function blockLabel(shortKey) {
+/** The label of a block, from the short key of its closing task, without the course prefix. */
+export function blockLabel(shortKey, prefix = unitCourses[0].shortKeyPrefix) {
   const key = String(shortKey ?? '')
-  return (key.startsWith('linear-algebra-') ? key.slice('linear-algebra-'.length) : key).replaceAll('-closing-task', '')
+  return (key.startsWith(prefix) ? key.slice(prefix.length) : key).replaceAll('-closing-task', '')
 }
 
 /** One evidence file per block and mode, named as the evaluator accepts it (^[a-z0-9][a-z0-9.-]*\.(?:md|json)$). */
@@ -172,8 +183,8 @@ export function evidenceFileName(label, autoPilot) {
 }
 
 /** The building blocks as the central M9 report computes them from the current files (app/scripts/printBuildingBlocks.ts). */
-export function readBlocks(repositoryRoot = root, school = false) {
-  const result = spawnSync('npx', ['tsx', 'scripts/printBuildingBlocks.ts', ...(school ? ['--school'] : [])], { cwd: resolve(repositoryRoot, 'app'), encoding: 'utf8', env: childEnvironment(), maxBuffer: 64 * 1024 * 1024, timeout: 120_000 })
+export function readBlocks(repositoryRoot = root, school = false, landscapeId) {
+  const result = spawnSync('npx', ['tsx', 'scripts/printBuildingBlocks.ts', ...(school ? ['--school'] : landscapeId ? ['--course', landscapeId] : [])], { cwd: resolve(repositoryRoot, 'app'), encoding: 'utf8', env: childEnvironment(), maxBuffer: 64 * 1024 * 1024, timeout: 120_000 })
   assert.equal(result.status, 0, `Cannot compute the building blocks: ${(result.stderr ?? '').trim().split('\n').at(-1)}`)
   return JSON.parse(result.stdout).courses
 }
@@ -187,7 +198,7 @@ export function courseFrom(catalog, report) {
   for (const goal of catalog.goals) for (const child of goal.contains ?? []) if (!parents.has(child)) parents.set(child, goal.id)
   const roots = catalog.goals.filter(goal => goal.learningUnit && !parents.has(goal.id))
   assert.equal(roots.length, 1, 'The course needs exactly one root unit')
-  const blocks = report.buildingBlocks.map(block => ({ ...block, label: blockLabel(goals.get(block.taskId)?.shortKey) }))
+  const blocks = report.buildingBlocks.map(block => ({ ...block, label: blockLabel(goals.get(block.taskId)?.shortKey, findUnitCourse(catalog.landscapeId)?.shortKeyPrefix) }))
   assert.equal(unique(blocks.map(block => block.label)).length, blocks.length, 'Two building blocks share a label')
   return { landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals, parents, rootUnitId: roots[0].id, blocks }
 }
@@ -206,8 +217,9 @@ export function withForeignGoals(goals, catalogFile) {
 export function readCourse(config, repositoryRoot = root) {
   const catalogFile = resolve(repositoryRoot, config.course.directory, config.course.catalog)
   const catalog = readJson(catalogFile)
-  const school = Boolean(config.course.subject)
-  const report = readBlocks(repositoryRoot, school).find(entry => entry.landscapeId === catalog.landscapeId)
+  const school = Boolean(config.course.viewId)
+  if (config.course.unitCourse) assert.equal(catalog.landscapeId, config.course.landscapeId)
+  const report = readBlocks(repositoryRoot, school, catalog.landscapeId).find(entry => entry.landscapeId === catalog.landscapeId)
   assert.ok(report, `The central report computes no building blocks for ${catalog.landscapeId}`)
   // A school block is a section of the learner's view, not a cluster of the catalog, and the course has no root unit.
   if (school) return { school, landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals: withForeignGoals(new Map(catalog.goals.map(goal => [goal.id, goal])), catalogFile), parents: new Map(), rootUnitId: null, wholeCourses: report.wholeCourses ?? [], blocks: report.buildingBlocks.map(block => ({ ...block, label: schoolLabel(block.titleEn), focusId: `composition:${config.course.viewId}:structure:${block.unitId}` })) }
@@ -1568,10 +1580,12 @@ export function examSnippets(course, taskId, locale) {
   const task = course.goals.get(taskId)
   const text = field => (locale === 'en' ? task?.examData?.[`${field}En`] : undefined) ?? task?.examData?.[field]
   const taskSnippets = mathSnippets(text('taskContent'))
-  const shown = course.school ? lettersOnly(text('taskContent')) : null
+  // The coach may write a short formula with Unicode signs instead of TeX; a task of sentences is recognised by its words.
+  const useWords = course.school || findUnitCourse(course.landscapeId)?.closingTasksInWords || taskSnippets.length < 2
+  const shown = useWords ? lettersOnly(text('taskContent')) : null
   return {
     taskSnippets, solutionSnippets: mathSnippets(text('solutionContent')).filter(snippet => !taskSnippets.includes(snippet)),
-    ...(course.school ? { words: { task: wordGroups(withoutPassMark(text('taskContent'))), solution: unique(wordGroups(text('solutionContent')).flat()).filter(group => !shown.includes(group)) } } : {}),
+    ...(useWords ? { words: { task: wordGroups(withoutPassMark(text('taskContent'))), solution: unique(wordGroups(text('solutionContent')).flat()).filter(group => !shown.includes(group)) } } : {}),
   }
 }
 
