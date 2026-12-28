@@ -129,3 +129,12 @@ export function nameSprite(text: string, tone: string) {
     context.font = font; context.fillStyle = faint(tone, .62); context.textBaseline = 'middle'; context.fillText(text, 30, 110)
   })
 }
+
+/** The folded sheet of paper in the colours of the sign of SkillPilot. It flies to the right. */
+export function paperPlane(context: CanvasRenderingContext2D) {
+  for (const [tone, ...points] of [['#b45309', 40, 0, -17, -2, -24, 15, -10, 5], ['#fde08a', 40, 0, -32, -25, -17, -2], ['#f59e0b', 40, 0, -10, 5, -30, 21], ['#fff3c9', 40, 0, -32, -25, -27, -18]] as [string, ...number[]][]) {
+    context.fillStyle = tone; context.beginPath()
+    for (let index = 0; index < points.length; index += 2) context.lineTo(points[index], points[index + 1])
+    context.closePath(); context.fill()
+  }
+}
