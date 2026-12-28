@@ -275,9 +275,9 @@ public class CompositionViewService {
     }
 
     /**
-     * The course without a Land leaves out what single Länder require. Few Länder have a Biology view of their own for
-     * these stages and courses yet, and none has one of Economics for the upper stage alone, so a learner of any other
-     * Land keeps the catalog as the structure (Biology on 25 December, Economics on 28 December 2026).
+     * The course without a Land leaves out what single Länder require. A learner of a Land without a view of its own for
+     * one of these stages and courses keeps the catalog as the structure (Biology on 25 December, Economics on 28 December
+     * 2026).
      */
     private static final Set<String> COURSES_ONLY_WITHOUT_A_LAND = Set.of(
             "de-de-gym-biology-lk", "de-de-gym-sekii-biology-gk", "de-de-gym-sekii-biology-lk",

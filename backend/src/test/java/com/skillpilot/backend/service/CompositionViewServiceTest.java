@@ -703,9 +703,9 @@ class CompositionViewServiceTest {
     }
 
     /**
-     * Economics without a Land has views for the upper stage alone since 28 December 2026. No Land has one. Its learners
-     * read the catalog there as the Land applies it, and in both stages together their own view, all as before. A Land
-     * without a view for the lower stage reads the course without a Land there, also as before.
+     * Economics without a Land has views for the upper stage alone since 28 December 2026. They never serve a Land: one
+     * without such a view of its own keeps the catalog as the structure. A Land without a view for the lower stage reads
+     * the course without a Land there. Both are as before.
      */
     @Test
     void findLearnerScopeView_servesTheUpperStageOfEconomicsOnlyToLearnersWithoutALand() {
@@ -724,8 +724,9 @@ class CompositionViewServiceTest {
                         scope.put("jurisdiction", land);
                         scope.put("durationModel", duration);
                         Map<String, Object> match = service.findLearnerScopeView(CANONICAL_ECONOMICS_ID, scope);
-                        if ("SekII".equals(stage)) {
-                            assertThat(match).as(scope.toString()).isNull();
+                        if (match == null) {
+                            // Without a view of its own the Land keeps the catalog as the structure.
+                            assertThat(stage).as(scope.toString()).isEqualTo("SekII");
                             continue;
                         }
                         List<?> sources = match.get("mergedFromViewIds") instanceof List<?> ids ? ids : List.of(match.get("viewId"));
