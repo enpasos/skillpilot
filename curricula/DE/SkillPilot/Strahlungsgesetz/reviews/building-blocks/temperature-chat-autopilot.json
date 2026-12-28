@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72",
+  "label": "temperature",
+  "title": "Woher die Temperatur kommt",
+  "taskId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+  "contentSha256": "sha256:181a18b04307d2750bafb97a17d97fd4eb246d9d0726ccea87a70dcb191454ea",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendBuild": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:34eb407bce9863d8752863018d56e1d22e9992b69ad6c3e6d677fbf2af94a8e7",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "d215208f-6352-55ad-a038-5f918fe490d9"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+          "turn": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        5
+      ],
+      "stoppedAtGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        11,
+        12
+      ],
+      "presentedInTurn": 11,
+      "taskCoverage": 1,
+      "handedInTurn": 12,
+      "evaluatedInTurn": 12,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        12
+      ],
+      "earnedPoints": 12,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 12,
+      "receipt": {
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:60f03ff2d290ba9166e5134f0d20bff536d046929610eacb8be869c2f0ee0489",
+        "rubricRevision": "sha256:83f9e7fafd2e5ed372d8bbdc4994b91e803e55da6758d3a103af239bf0fde2bd",
+        "fingerprint": "sha256:36e3c713678e3d007e254b23dea1bf1b433e553920b74501f66bbb990b39eb5f",
+        "passedAt": "2026-12-28T14:33:13.448249Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        13
+      ],
+      "nextGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 4,
+      "goalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 10,
+      "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 13,
+      "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "focusGoalIds": [
+        "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4012f1a6-3415-5b4b-9065-90e8f0a5be01": false,
+        "32a618cf-a1c5-588c-9913-128f3f7d7ef3": false,
+        "18d3f608-e729-507a-b6ca-ecf191be436e": false
+      },
+      "closingTask": {
+        "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+      "focusGoalIds": [
+        "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4012f1a6-3415-5b4b-9065-90e8f0a5be01": true,
+        "32a618cf-a1c5-588c-9913-128f3f7d7ef3": true,
+        "18d3f608-e729-507a-b6ca-ecf191be436e": false
+      },
+      "closingTask": {
+        "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+      "focusGoalIds": [
+        "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4012f1a6-3415-5b4b-9065-90e8f0a5be01": true,
+        "32a618cf-a1c5-588c-9913-128f3f7d7ef3": true,
+        "18d3f608-e729-507a-b6ca-ecf191be436e": false
+      },
+      "closingTask": {
+        "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "focusGoalIds": [
+        "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4012f1a6-3415-5b4b-9065-90e8f0a5be01": true,
+        "32a618cf-a1c5-588c-9913-128f3f7d7ef3": true,
+        "18d3f608-e729-507a-b6ca-ecf191be436e": true
+      },
+      "closingTask": {
+        "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 12,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:60f03ff2d290ba9166e5134f0d20bff536d046929610eacb8be869c2f0ee0489",
+            "rubricRevision": "sha256:83f9e7fafd2e5ed372d8bbdc4994b91e803e55da6758d3a103af239bf0fde2bd",
+            "fingerprint": "sha256:36e3c713678e3d007e254b23dea1bf1b433e553920b74501f66bbb990b39eb5f",
+            "passedAt": "2026-12-28T14:33:13.448249Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "18d3f608-e729-507a-b6ca-ecf191be436e": "Den Boltzmann-Faktor aus der Entropie des Speichers herleiten",
+    "8758ee7b-24dc-5c76-8e7c-c01a4f31a602": "Abschlussaufgabe · Woher die Temperatur kommt",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 0.5077,
+    "learnerUsd": 0.1167,
+    "totalUsd": 0.6245
+  },
+  "durationSeconds": 188,
+  "startedAt": "2026-12-28T14:30:31.322Z",
+  "finishedAt": "2026-12-28T14:33:39.357Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "**Dein aktives Lernziel: Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt**\n\nDu weißt schon, dass zum Speicher der Anteil $w(E)=e^{-\\beta E}$ gehört. Offen ist noch, wie groß $\\beta$ ist. Eine Gassäule hilft, das zu messen.\n\n**Die Situation:** Eine hohe Säule aus idealem Gas hat überall dieselbe Temperatur. Stell dir zwei gleich große Kästchen vor, eines am Boden und eines in der Höhe $z$. Ein Teilchen der Masse $m$ hat oben um $mgz$ mehr Lageenergie als unten.\n\n**Deine erste Idee ist gefragt:** Wie verhält sich die Wahrscheinlichkeit, ein bestimmtes Teilchen im oberen Kästchen zu finden, zu der für das untere? Und warum? Denk dabei auch daran, dass das Teilchen verschiedene Geschwindigkeiten haben kann.\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+              "frontierGoalIds": [
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 11.7
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich vermute, das Verhältnis ist $e^{-\\beta mgz}$, also ist das Teilchen oben seltener, weil jeder Zustand dort um $mgz$ mehr Energie hat. Die Geschwindigkeiten sollten sich dabei herauskürzen, weil es oben und unten dieselben möglichen Geschwindigkeiten gibt und der Faktor $e^{-\\beta mv^2/2}$ in beiden Fällen gleich ist.",
+      "coach": [
+        "Das stimmt, und die Begründung trägt. Zu jedem Zustand unten gibt es einen oben mit derselben Geschwindigkeit, und jedes dieser Paare hat das Verhältnis $e^{-\\beta mgz}$. Weil der Faktor für alle Paare gleich ist, gilt er auch für die Summe über alle Geschwindigkeiten, also für die ganzen Kästchen.\n\n**Jetzt misst du $\\beta$ selbst.** In einer Säule aus Sauerstoff mit überall gleicher Temperatur stellt man fest, dass sich die Teilchendichte je $5{,}5\\,\\mathrm{km}$ Höhe halbiert.\n\n- Masse eines Sauerstoffmoleküls: $m = 5{,}31\\cdot 10^{-26}\\,\\mathrm{kg}$\n- Fallbeschleunigung: $g = 9{,}81\\,\\mathrm{m/s^2}$\n\n1. Was folgt aus deinem Ergebnis für die Teilchendichte $n(z)$, und warum darfst du von einem einzelnen Teilchen auf die Dichte schließen?\n2. Bestimme $\\beta$ aus der Messung, mit Rechenweg und Einheit.\n3. Welcher Anteil der Bodendichte bleibt in $16{,}5\\,\\mathrm{km}$ Höhe übrig?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 6.4,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "1. **Teilchendichte:** n(z) = n(0)·e^(−βmgz).\nDie Teilchen in einem idealen Gas beeinflussen sich nicht, deshalb hat jedes dieselbe Wahrscheinlichkeit, in einem Kästchen zu sein. Bei N Teilchen sind im Kästchen im Mittel N·p Teilchen. Die Kästchen sind gleich groß, also verhalten sich die Dichten wie die Wahrscheinlichkeiten für ein einzelnes Teilchen. Bei sehr vielen Teilchen sind die Schwankungen um diesen Mittelwert winzig.\n\n2. **β bestimmen:** Mit h = 5500 m gilt n(h)/n(0) = 1/2, also e^(−βmgh) = 1/2 und damit β = ln 2/(mgh).\nmgh = 5,31·10⁻²⁶ kg · 9,81 m/s² · 5500 m ≈ 2,87·10⁻²¹ J\nβ = 0,693 / 2,87·10⁻²¹ J ≈ **2,42·10²⁰ J⁻¹**\nProbe: βmgh muss einheitenlos sein, und J⁻¹ · J passt.\n\n3. **In 16,5 km Höhe:** 16,5 km sind genau 3 · 5,5 km. Die Dichte halbiert sich also dreimal, es bleiben (1/2)³ = **1/8 = 12,5 %** der Bodendichte.",
+      "coach": [
+        "**Alles richtig, und das Lernziel ist als gemeistert gespeichert.**\n\n- **Dichte:** Du hast sauber vom einzelnen Teilchen auf die Dichte geschlossen: Die Teilchen sind unabhängig, im Mittel sind es $N\\cdot p$ im Kästchen, und die Kästchen sind gleich groß.\n- **$\\beta$:** Ansatz, Zahlenwert ($2{,}42\\cdot10^{20}\\,\\mathrm J^{-1}$) und Einheit stimmen.\n- **16,5 km:** Du hast die drei Halbierungen direkt erkannt, so bleibt $1/8$ übrig.\n\nAls Nächstes geht es darum, **was hinter $\\beta$ steckt**: Aus dem Kräftegleichgewicht einer Gassäule leitest du her, wie $\\beta$ mit der Temperatur zusammenhängt.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Gassäule bleiben?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 7.5,
+        "learner": 5.8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, lass uns weitermachen.",
+      "coach": [
+        "**Dein aktives Lernziel: Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten**\n\nDu hast $\\beta$ bisher aus einer Messung bestimmt. Jetzt zeigt die Mechanik, wovon es abhängt. Der Trick: Du berechnest die Steigung des Drucks $p'(z)$ **auf zwei unabhängigen Wegen** und vergleichst.\n\n**Was du verwenden darfst:**\n- deine Dichte $n(z)=n(0)\\,e^{-\\beta mgz}$\n- die Gasgleichung $pV=Nk_BT$ bei überall gleicher Temperatur $T$\n\n**Weg 1, über die Gasgleichung:** Drücke $p$ durch die Teilchendichte aus und leite nach $z$ ab.\n\n**Weg 2, über die Kräfte:** Schneide in Gedanken eine dünne, waagerechte Gasschicht mit der Fläche $A$ und der Dicke $\\Delta z$ heraus. Sie schwebt an ihrem Platz, fällt also nicht. Welche Kräfte wirken senkrecht auf sie, und was folgt daraus für $p'(z)$?\n\nProbier beide Wege und schau, was beim Vergleich für $\\beta$ herauskommt. Wenn du bei der Schicht nicht weiterkommst, schick mir deinen Ansatz oder frag nach einem Tipp."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 6.9,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Weg 1 (Gasgleichung):**\nAus pV = N·k_B·T folgt mit n = N/V: p(z) = n(z)·k_B·T.\nT ist überall gleich, also wird nur n abgeleitet. Mit n(z) = n(0)·e^(−βmgz) ist n'(z) = −βmg·n(z), also\n**p'(z) = −βmg·k_B·T·n(z)**\n\n**Weg 2 (Kräfte auf die Schicht):**\n- von unten drückt das Gas nach oben: p(z)·A\n- von oben drückt das Gas nach unten: p(z+Δz)·A\n- Gewichtskraft nach unten: (Teilchenzahl)·m·g = n(z)·A·Δz·m·g\n\nDie Drücke auf die Seitenflächen wirken waagerecht und zählen hier nicht. Die Schicht fällt nicht, also gilt:\np(z)·A − p(z+Δz)·A − n(z)·A·Δz·m·g = 0\n\nDurch A·Δz geteilt: (p(z+Δz) − p(z))/Δz = −n(z)·m·g.\nFür Δz → 0 folgt **p'(z) = −m·g·n(z)**. Dass sich n innerhalb der dünnen Schicht etwas ändert, spielt im Grenzwert keine Rolle.\n\n**Vergleich:**\n−βmg·k_B·T·n(z) = −mg·n(z)\nm, g und n(z) kürzen sich, es bleibt β·k_B·T = 1, also **β = 1/(k_B·T)**.\n\n**Kontrolle:** k_B·T ist eine Energie, also hat β die Einheit J⁻¹, das passt. Mit meinem Messwert wäre T = 1/(k_B·β) = 1/(1,38·10⁻²³ J/K · 2,42·10²⁰ J⁻¹) ≈ 300 K, also etwa Zimmertemperatur. Das klingt vernünftig.",
+      "coach": [
+        "**Vollständig richtig, und das Lernziel ist als gemeistert gespeichert.**\n\n- **Zwei Wege:** Du hast $p'(z)$ einmal aus der Gasgleichung und einmal aus dem Kräftegleichgewicht sauber hergeleitet, mit richtigen Vorzeichen.\n- **Vergleich:** Daraus folgt $\\beta = 1/(k_BT)$.\n- **Kontrolle:** Die rund 300 K aus deinem Messwert sind eine gute Plausibilitätsprobe.\n\nDamit weißt du jetzt: $w(\\Delta E)=e^{-\\Delta E/(k_BT)}$. Masse und Fallbeschleunigung sind herausgefallen, das Gas war nur das Messgerät.\n\nAls Nächstes ist **1 Lernkarte** aus diesem Abschnitt fällig. Danach folgt ein zweiter Weg zum selben Gesetz: den Boltzmann-Faktor aus der Entropie des Speichers herleiten.\n\nIst es okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Gassäule bleiben?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+            "savedMastery": 1,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 6.2,
+        "learner": 7.2
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar. Beide Lernziele von heute, das zur Höhenabnahme der Gasdichte und das zu $\\beta=1/(k_BT)$, sind gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“, denn die jetzige Lernsitzung läuft nach 24 Stunden ab. Bis dann!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 2.1
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Aus dieser Lerneinheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach, dann machen wir weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 5,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "18d3f608-e729-507a-b6ca-ecf191be436e",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Wir können weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Den Boltzmann-Faktor aus der Entropie des Speichers herleiten\n\nDu weißt schon, dass sich die Wahrscheinlichkeiten zweier Zustände eines kleinen Systems wie die Anzahlen der Möglichkeiten des Speichers verhalten:\n\n$$\\frac{P_2}{P_1}=\\frac{\\Omega_2}{\\Omega_1}$$\n\nJetzt kommst du über die Wärmelehre zu einer Formel dafür. Du brauchst zwei Beziehungen für die Entropie $S$:\n\n1. **Entropie zählt Möglichkeiten:** $S=k_B\\ln\\Omega$\n2. **Entropie hängt an der Temperatur:** Gibt ein großer Speicher bei fester Temperatur $T$ die Energie $\\Delta E$ als Wärme ab, sinkt seine Entropie um $\\Delta E/T$.\n\n**Die Situation:** Ein kleines System geht in einen um $\\Delta E$ höheren Zustand über. Diese Energie kommt aus dem Speicher, dessen Möglichkeiten dabei von $\\Omega_1$ auf $\\Omega_2$ sinken.\n\n**Deine Aufgabe:** Leite daraus her, wie $P_2/P_1$ von $\\Delta E$ und $T$ abhängt, und schreib deine Schritte auf.\n\nDu darfst auch nur mit dem ersten Schritt anfangen. Wenn dir das noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11,
+        "learner": 2.5
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Mein Rechenweg:**\n\n1. S = k_B·ln Ω nach Ω auflösen: Ω = e^(S/k_B).\n2. Damit ist P₂/P₁ = Ω₂/Ω₁ = e^((S₂ − S₁)/k_B).\n3. Der Speicher gibt ΔE als Wärme ab, also sinkt seine Entropie: S₂ − S₁ = −ΔE/T.\n4. Eingesetzt: **P₂/P₁ = e^(−ΔE/(k_B·T))**\n\n**Kontrolle:** ΔE und k_B·T sind beides Energien, der Exponent ist also einheitenlos. Für ΔE > 0 ist der höhere Zustand seltener, und bei großem T geht das Verhältnis gegen 1. Es passt auch zu β = 1/(k_B·T) aus der Gassäule.\n\nDass T dabei konstant bleibt, liegt daran, dass der Speicher sehr groß ist und die Abgabe von ΔE seine Temperatur praktisch nicht ändert.",
+      "coach": [
+        "**Deine Herleitung stimmt.** Du hast beide Entropiebeziehungen sauber verbunden. Auch dein Hinweis, warum $T$ konstant bleibt, trifft den entscheidenden Punkt: Der Speicher ist sehr groß.\n\nJetzt fehlt noch, was die Formel über kalte und heiße Speicher sagt.\n\n**Aufgabe:** Zwei große Speicher mit $200\\,\\mathrm K$ und $600\\,\\mathrm K$ geben jeweils $\\Delta E=4{,}0\\cdot10^{-21}\\,\\mathrm J$ als Wärme ab. Es ist $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$.\n\n1. Welchen Anteil seiner Möglichkeiten **verliert** jeder der beiden?\n2. Erkläre in eigenen Worten mit der Entropie, **warum** der eine einen größeren Anteil verliert als der andere."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 6.2,
+        "learner": 5
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Verlorener Anteil**\n\nEs bleibt der Anteil Ω₂/Ω₁ = e^(−ΔE/(k_B·T)), verloren geht also 1 − Ω₂/Ω₁.\n\n- **200 K:** k_B·T = 1,38·10⁻²³ J/K · 200 K = 2,76·10⁻²¹ J. Der Exponent ist 4,0/2,76 ≈ 1,45. Es bleibt e^(−1,45) ≈ 0,235, **verloren gehen also etwa 76,5 %**.\n- **600 K:** k_B·T = 8,28·10⁻²¹ J. Der Exponent ist 4,0/8,28 ≈ 0,483. Es bleibt e^(−0,483) ≈ 0,617, **verloren gehen also etwa 38,3 %**.\n\nKurze Probe: Die dreifache Temperatur bedeutet ein Drittel des Exponenten, und 0,617³ ≈ 0,235 passt.\n\n**2. Warum verliert der kalte Speicher mehr?**\n\nBeide geben gleich viel Energie ab, aber die Entropie sinkt um ΔE/T. Beim kalten Speicher ist T kleiner, also sinkt seine Entropie dreimal so stark wie beim heißen. Wegen S = k_B·ln Ω bedeutet ein größerer Entropieverlust, dass Ω mit einem kleineren Faktor multipliziert wird. Er verliert also einen größeren Anteil seiner Möglichkeiten.\n\nAnschaulich: Der kalte Speicher hat wenig Energie „übrig“, deshalb trifft ihn die Abgabe härter. Deswegen ist bei 200 K auch der höhere Zustand des kleinen Systems seltener.",
+      "coach": [
+        "**Beides ist richtig:** etwa 76,5 % Verlust bei 200 K und 38,3 % bei 600 K. Deine Begründung trägt auch: Derselbe Energiebetrag kostet den kalten Speicher dreimal so viel Entropie, und damit bleibt ihm ein kleinerer Faktor von $\\Omega$. Deine Probe mit $0{,}617^3\\approx0{,}235$ ist ein schöner Zusatz.\n\nNur beim anschaulichen Satz wäre ich vorsichtig: „Wenig Energie übrig“ ist ein Bild. Das eigentliche Argument ist dein $\\Delta E/T$.\n\n**Das Lernziel ist damit gemeistert und gespeichert.**\n\nJetzt ist **1 Lernkarte** dieser Lerneinheit fällig. Danach folgt die „Abschlussaufgabe · Woher die Temperatur kommt“.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder hast du noch eine Frage zur Herleitung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8758ee7b-24dc-5c76-8e7c-c01a4f31a602"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 7,
+        "learner": 6.6
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, lass uns mit der Karte weitermachen. Zur Herleitung habe ich keine Frage mehr.",
+      "coach": [
+        "Die fällige **1 Lernkarte** ist in der Kartenansicht bereit. Übe und bewerte sie dort und schreib mir danach. Dann geht es mit der Abschlussaufgabe weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 3.2,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Karte geübt und bewertet. Wir können mit der Abschlussaufgabe weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Woher die Temperatur kommt\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**1.** Winzige Harzkügelchen schweben in Wasser von $293\\,\\mathrm K$. Sie verhalten sich wie die Teilchen eines sehr schweren Gases. Auf jedes wirkt nach Abzug des Auftriebs noch die Gewichtskraft $9{,}4\\cdot10^{-17}\\,\\mathrm N$ nach unten. Unter dem Mikroskop zählt man in gleich dicken Schichten:\n\n| Höhe | $0\\,\\mathrm{\\mu m}$ | $30\\,\\mathrm{\\mu m}$ | $60\\,\\mathrm{\\mu m}$ | $90\\,\\mathrm{\\mu m}$ |\n|:---|:---:|:---:|:---:|:---:|\n| Kügelchen | $200$ | $101$ | $49$ | $25$ |\n\na) Begründe mit Zuständen gleicher Geschwindigkeit, warum die mittleren Zahlen einem Exponentialgesetz folgen müssen, und prüfe, ob die Messung dazu passt.\n\nb) Bestimme aus den gezählten Werten $\\beta$ und daraus die Boltzmann-Konstante. Benutze dabei nicht ihren Tabellenwert.\n\nc) Jemand meint: „Oben sind weniger Kügelchen, also sind sie dort auch langsamer.“ Nimm Stellung.\n\n**2.** Ein ideales Gas ist in einer Falle eingeschlossen. Die potentielle Energie eines Teilchens hängt nur von seiner Koordinate $x$ ab und beträgt $\\tfrac12Dx^2$. Es wird deshalb mit der Kraft $Dx$ zur Ebene $x=0$ gezogen. Überall herrscht die Temperatur $T$. Schwerkraft spielt keine Rolle. Benutze nicht, was du über $\\beta$ schon weißt. Leite für dieses Gas auf zwei Wegen einen Ausdruck für $p'(x)$ her und zeige damit, dass auch hier $\\beta=1/(k_BT)$ gilt. Betrachte dafür eine dünne Schicht bei $x>0$, die senkrecht zur $x$-Richtung liegt.\n\n**3.** Ein großer Speicher mit der Temperatur $T$ gibt die Energie $\\Delta E$ als Wärme an ein kleines System ab, das dadurch von einem Zustand $1$ in einen Zustand $2$ gelangt.\n\na) Leite aus der Änderung der Entropie des Speichers her, in welchem Verhältnis die Wahrscheinlichkeiten der beiden Zustände stehen. Den Boltzmann-Faktor darfst du dabei nicht voraussetzen.\n\nb) In einem Fall ist $\\Delta E=5{,}0\\cdot10^{-21}\\,\\mathrm J$, und die Entropie des Speichers sinkt um $2{,}0\\cdot10^{-23}\\,\\mathrm{J/K}$. Welcher Bruchteil seiner Möglichkeiten bleibt ihm, und welche Temperatur hat er?\n\nc) Ein zweiter Speicher ist doppelt so heiß und gibt dieselbe Energie ab. Welcher Bruchteil bleibt ihm? Jemand sagt: „Ein heißer Speicher hat mehr Entropie, also verliert er beim Abgeben auch einen größeren Bruchteil seiner Möglichkeiten.“ Beurteile die Aussage.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.5,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n**a) Warum exponentiell?**\nDie Kügelchen sind weit voneinander entfernt und beeinflussen sich praktisch nicht. Zu jedem Zustand unten (Geschwindigkeit v) gibt es in der Höhe z einen Zustand mit derselben Geschwindigkeit, dessen Energie um F·z größer ist (F = 9,4·10⁻¹⁷ N). Mit w(E) = e^(−βE) hat jedes Paar das Verhältnis\n\ne^(−β(E_kin + Fz)) / e^(−βE_kin) = e^(−βFz).\n\nDer Faktor ist für alle Geschwindigkeiten gleich, gilt also auch für die Summe über alle Zustände einer Schicht. Die mittlere Zahl ist N·p und die Schichten sind gleich dick, also N(z) = N(0)·e^(−βFz). Gleiche Höhenschritte müssen daher gleiche Faktoren liefern.\n\n**Prüfung:** 101/200 = 0,505; 49/101 = 0,485; 25/49 = 0,510. Alle liegen nahe 0,5. Die kleinen Abweichungen sind bei so kleinen Zahlen normale Schwankungen (etwa √N). Die Messung passt also.\n\n**b) β und k_B**\nVon 0 auf 90 µm sinkt die Zahl von 200 auf 25, also auf 1/8. Das sind drei Halbierungen, die Halbwertshöhe ist h = 30 µm.\n\nβ = ln 2/(F·h) = 0,693/(9,4·10⁻¹⁷ N · 3,0·10⁻⁵ m) = 0,693/(2,82·10⁻²¹ J) ≈ **2,46·10²⁰ J⁻¹**\n\nMit β = 1/(k_B·T):\nk_B = 1/(β·T) = 1/(2,46·10²⁰ J⁻¹ · 293 K) ≈ **1,39·10⁻²³ J/K**\n\n**c) Sind die Kügelchen oben langsamer?**\nNein. Die Wahrscheinlichkeit für Höhe z und Geschwindigkeit v ist proportional zu e^(−βFz)·e^(−βmv²/2). Sie zerfällt in einen Höhenfaktor und einen Geschwindigkeitsfaktor. In jeder Höhe ist die Geschwindigkeitsverteilung deshalb dieselbe, auch die mittlere kinetische Energie. Oben sind nur *weniger* Kügelchen. Anschaulich werden Kügelchen beim Aufsteigen zwar gebremst, aber die langsamen kommen gar nicht erst so hoch.\n\n**Aufgabe 2**\n\nDie Dichte mit noch unbekanntem β: Zustände gleicher Geschwindigkeit bei x und bei 0 unterscheiden sich um ½Dx². Wie in 1a folgt n(x) = n(0)·e^(−βDx²/2).\n\n**Weg 1 (Gasgleichung):** p = n(x)·k_B·T, T ist überall gleich. Mit der Kettenregel ist n'(x) = −βDx·n(x), also\n**p'(x) = −βDx·n(x)·k_B·T**\n\n**Weg 2 (Kräfte):** Schicht mit Fläche A und Dicke Δx bei x > 0, positive Richtung ist die x-Richtung:\n- Druck von der Innenseite: +p(x)·A\n- Druck von der Außenseite: −p(x+Δx)·A\n- Fallenkraft zur Ebene x = 0: −(n·A·Δx)·Dx\n\nDie Schicht ruht, also p(x)A − p(x+Δx)A − n·A·Δx·Dx = 0. Durch AΔx teilen und Δx → 0:\n**p'(x) = −n(x)·Dx**\n\n**Vergleich:** −βDx·n·k_B·T = −n·Dx. Für x > 0 darf man durch Dx·n kürzen: βk_BT = 1, also **β = 1/(k_B·T)**.\n\n**Aufgabe 3**\n\n**a)** Im Gesamtsystem aus Speicher und kleinem System ist jeder Mikrozustand gleich wahrscheinlich. Die Wahrscheinlichkeit eines Zustands des kleinen Systems ist deshalb proportional zur Zahl Ω der Möglichkeiten des Speichers: P₂/P₁ = Ω₂/Ω₁.\nAus S = k_B·ln Ω folgt Ω = e^(S/k_B), also P₂/P₁ = e^((S₂−S₁)/k_B).\nDer Speicher gibt ΔE als Wärme bei festem T ab: S₂ − S₁ = −ΔE/T.\nDamit ist **P₂/P₁ = e^(−ΔE/(k_B·T))**.\n\n**b)**\n(S₂−S₁)/k_B = −2,0·10⁻²³/1,38·10⁻²³ = −1,449\nΩ₂/Ω₁ = e^(−1,449) ≈ **0,235**\nT = ΔE/|ΔS| = 5,0·10⁻²¹ J / 2,0·10⁻²³ J/K = **250 K**\n\n**c)** T = 500 K: ΔS = −ΔE/T = −1,0·10⁻²³ J/K, ΔS/k_B = −0,725.\nΩ₂/Ω₁ = e^(−0,725) ≈ **0,485** (Probe: 0,485² ≈ 0,235).\n\n**Die Aussage ist falsch.** Der heiße Speicher behält 48,5 % und verliert 51,5 %. Der kältere verliert 76,5 %. Der Bruchteil hängt nicht davon ab, wie viel Entropie der Speicher insgesamt hat, sondern nur von der *Änderung* ΔS, denn Ω₂/Ω₁ = e^(ΔS/k_B). Diese Änderung ist −ΔE/T und beim doppelt so heißen Speicher nur halb so groß.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "**12 von 12 Punkten, bestanden** (nötig waren 10). Die Abschlussaufgabe ist damit gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|:---|:---:|:---|\n| 1a: Zustandspaare und gemeinsamer Faktor | 2,25 / 2,25 | gleiche Geschwindigkeit, Energieunterschied $Fz$, Übertragung auf die Anzahlen |\n| 1a/b: Messung prüfen, $\\beta$ bestimmen | 0,75 / 0,75 | alle Verhältnisse nahe $\\tfrac12$, $\\beta\\approx2{,}46\\cdot10^{20}\\,\\mathrm J^{-1}$ |\n| 1b: Boltzmann-Konstante | 0,5 / 0,5 | $k_B\\approx1{,}39\\cdot10^{-23}\\,\\mathrm{J/K}$ aus der Messung |\n| 1c: „oben langsamer?“ | 0,5 / 0,5 | Höhen- und Geschwindigkeitsfaktor getrennt |\n| 2: Dichte und Ableitung | 0,5 / 0,5 | $n(x)$ angesetzt und richtig abgeleitet |\n| 2: Weg über die Gasgleichung | 0,25 / 0,25 | $p'(x)=-\\beta Dx\\,n\\,k_BT$ |\n| 2: Weg über das Kräftegleichgewicht | 1 / 1 | $p'(x)=-Dx\\,n(x)$ mit richtigen Vorzeichen |\n| 2: Vergleich | 2,25 / 2,25 | $\\beta=1/(k_BT)$ |\n| 3a: Faktor aus der Entropie | 2,25 / 2,25 | vollständige Herleitung |\n| 3b: Bruchteil und Temperatur | 0,75 / 0,75 | $0{,}235$ und $250\\,\\mathrm K$ |\n| 3c: heißerer Speicher | 1 / 1 | $0{,}485$, Aussage widerlegt |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern mit ihr überein. Stark ist in 3c, dass du den Bestand an Entropie klar von ihrer Änderung trennst. Darauf beruht die Widerlegung.\n\nDie Prüfung deiner Lernkarten aus dieser Einheit öffnet erst morgen, weil du sie heute gelernt hast.\n\nIn deinem aktuellen Fokus ist kein Lernziel mehr offen. Möchtest du den nächsten Lernbereich auswählen, oder hast du erst noch Fragen zur Prüfung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+            "expectedStateVersion": 8,
+            "earnedPoints": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 15.7,
+        "learner": 22.5
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Zur Prüfung habe ich keine Fragen mehr. Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns den nächsten Lernbereich auswählen. Nimm den, den du empfiehlst. Welcher wäre das?",
+      "coach": [
+        "Ich empfehle **„Zwei Zustände im Vergleich“** und habe den Bereich für dich ausgewählt. Er gehört noch zu Teil I und knüpft an den Boltzmann-Faktor an, den du gerade sicher angewendet hast.\n\nZuerst sind **2 Lernkarten** dieser Einheit fällig. Übe und bewerte sie in der Kartenansicht und schreib mir danach, dann beginnen wir mit dem ersten Lernziel."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "aee28597-b45e-58d6-9a65-ecb0c91ea305"
+            ],
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "aee28597-b45e-58d6-9a65-ecb0c91ea305",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 15.2,
+        "learner": 2.8
+      }
+    }
+  ]
+}

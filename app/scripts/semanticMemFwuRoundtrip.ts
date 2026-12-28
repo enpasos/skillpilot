@@ -2385,6 +2385,12 @@ const isGoalVisualizationLink = (value: JsonValue) => {
   return value.type === 'goal-visualization' && value.resourceType === 'image'
 }
 
+/** The English edition of a picture is no part of its reified reference. The complete JSON of the link carries it, and `semantic-goal-fields-match` compares that. */
+const ENGLISH_EDITION_FIELDS = new Set(['urlEn', 'reviewStatusEn'])
+
+const withoutEnglishEdition = (link: JsonValue): JsonValue => Object.fromEntries(
+  Object.entries(jsonObject(link, 'goal visualization link')).filter(([field]) => !ENGLISH_EDITION_FIELDS.has(field)))
+
 const visualizationLinkFromRecord = (record: GoalVisualizationRecord): JsonValue => stableValue({
   type: 'goal-visualization',
   resourceType: 'image',
@@ -2794,7 +2800,7 @@ export const validateSemanticReconstruction = (params: {
   const canonicalMetadataIssues = canonicalVisualizations.flatMap((entry) => {
     const reconstructed = rdfByKey.get(visualizationKey(entry.goalId, entry.order))
     if (!reconstructed) return [`missing RDF reference ${visualizationKey(entry.goalId, entry.order)}`]
-    return normalize(entry.link) === normalize(visualizationLinkFromRecord(reconstructed))
+    return normalize(withoutEnglishEdition(entry.link)) === normalize(visualizationLinkFromRecord(reconstructed))
       ? []
       : [`changed RDF metadata ${visualizationKey(entry.goalId, entry.order)}`]
   })

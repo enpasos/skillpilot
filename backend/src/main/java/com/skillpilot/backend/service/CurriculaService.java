@@ -590,7 +590,7 @@ public class CurriculaService {
      * gates of CI (unit validator, course formulas, unit contracts). It is the machine QA of a
      * curriculum the maturity ladder does not cover (Product Owner, 3 December 2026).
      */
-    private static boolean heldByUnitGates(SkillLandscape landscape) {
+    static boolean heldByUnitGates(SkillLandscape landscape) {
         return landscape != null && "complete".equals(landscape.getLearningUnitCoverage());
     }
 

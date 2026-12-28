@@ -4,7 +4,11 @@ import json
 import re
 import subprocess
 import sys
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
+
+UNIT_COURSE_REGISTRY = "scripts/config/unit-courses.json"
+UNIT_COURSE_DIRS = tuple(course["directory"] + "/" for course in
+                         json.loads((Path(__file__).resolve().parents[1] / UNIT_COURSE_REGISTRY).read_text()))
 
 BOOK = {"goal-book-publication", "goal-book-contracts"}
 CURRICULUM = BOOK | {
@@ -72,7 +76,7 @@ def jobs_for(path):
         return {AWARD_PROOF}
     if path in FOCUS_PLATFORM or FOCUS_VIEW.fullmatch(path):
         return set()
-    if path.startswith("curricula/US/MIT_OCW/18.06-aligned/"):
+    if path.startswith(UNIT_COURSE_DIRS):
         return set()
     lower = path.lower()
     if path.startswith("curricula/"):
@@ -137,6 +141,11 @@ def registered_award_inputs(merge):
     # The route checkout is sparse. Read the registers from the actual tested merge.
     # A branch predating a register has no inputs in it; a deletion still changes the report itself.
     paths = set()
+    registry = UNIT_COURSE_REGISTRY
+    if git("ls-tree", "-z", merge, "--", registry):
+        # A first catalog with an authored profile must trigger the report before it appears in its inputs.
+        courses = json.loads(git("show", merge + ":" + registry))
+        paths.update(f"{course['directory']}/{course['catalog']}" for course in courses)
     for report in AWARD_REPORTS:
         if not git("ls-tree", "-z", merge, "--", report):
             continue

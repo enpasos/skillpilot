@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:88a4ee6432400077bf6fd3a5db50f36adf36db6c2d7c55d5d58c7c82d7ecd7fd
+Closing task: Which plane belongs to the display cabinet? (29382983-4b45-526b-8d40-a8473d4f14a4)
+Read with its idea comics: q2-geo-04-normalen-koordinatenform
+The texts of the block are unchanged since the former reading (the-normal-to-a-plane-and-the-equation-of-the-plane-acceptance-2026-12-25.md); the comics are new or changed.
+
+Idea comics: For $P(2\mid1\mid3)$ and $\vec n=(2;-1;3)$ I get $d=4-1+9=12$, so $2(x-2)-1(y-1)+3(z-3)=0$ expands to $2x-y+3z=12$, as both pictures and both sheet texts state. For $A(3\mid-2\mid1)$ and $\vec n_1=(1;4;-2)$ I get $d=3-8-2=-7$, so $E_1: x+4y-2z=-7$. $E_2: 3x-5z=15$ gives $\vec n_2=(3;0;-5)$, contains $(5\mid0\mid0)$ and $(0\mid0\mid-3)$ and is parallel to the $y$-axis, as the printed answer says. In panel 3 of both pictures the red arrow $n$ and all three green arrows start at $P$, the three points $X$ lie inside the drawn plane, the arrow tips end at their points, and the $90^\circ$ mark sits between $n$ and an arrow $x-p$. The pictures have no coordinate axes, so the upright $n$ is a schematic drawing and contradicts no scale. The only drawing irregularity is in the German panel 3: the lower left point $X$ is blue-grey while the other two are green.
+
+Acceptance: Part A: $30-2b+c=0$ and $10+3b-4c=0$ give $b=26$, $c=22$, so the arrow is $(10;26;22)$. Part B: the midpoint is $M(6\mid4\mid12)$ and the normal is $(12;-6;8)$; starting at $K$ gives the parallel plane with right-hand side $266$ instead of $144$. Part C: $U(13\mid10\mid24)$ and $7x-4y=91-40=51$, with $z$ unrestricted and the wall vertical. Part D: $36+7y-6=58$ gives $y=4$, the normal is $(-8;-14;6)$, and expanding gives $-8x-14y+6z=-116$, which is $-2$ times the plan equation. The comic shows expansion and reading off with other numbers and does not treat a normal from two directions, a midpoint, a displaced wall point or a rescaled normal, so it hands over no performance. A learner who omits one performance and earns everything else reaches $3\cdot3=9$ points and stays below $10$. A learner who shows only the four cores reaches $4\cdot2.5=10$ points and just passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic, de and en, panel 2 bubble and core idea of the sheet: Jonas refers to the 'Parameterform' / 'parametric form'. This term is not among the six prior goals and the lessons of the block do not use it; goal 1 only introduces spanning vectors and $s\vec u+t\vec v$.
+- Comic, de, panel 3 bubble: 'Senkrecht zum Lot n bleibt im Raum genau eine Ebene frei!' does not name the point. Perpendicular to $\vec n$ there are infinitely many parallel planes; only $P$ selects one, as goal 4 says.
+- Comic sheet, de and en, summary compared with the closing question: The summary uses $n_1, n_2, n_3$ for the components of one normal vector, while the closing question uses $\vec n_1$ and $\vec n_2$ for two different vectors, printed in the German picture as $n_1$ and $n_2$ without arrows. The lesson beside it writes $ax+by+cz=d$.
+- Comic, en, sheet text of panel 1 and point notation: The sheet says 'Support point' where the English lessons say 'base point', and the comic writes $P(2, 1, 3)$ where the English lessons write points as $P(4\mid-2\mid7)$.
+- Comic, de, picture, panel 3, lower left point X: The point at the lower left arrow tip is blue-grey, the other two points $X(x\mid y\mid z)$ are green, although all three have the same role.

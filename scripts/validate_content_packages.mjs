@@ -142,10 +142,9 @@ export function canonicalInventory(root = ROOT) {
 
 export function knownCurriculumGoalIds(root = ROOT) {
   const goalIds = new Set(canonicalInventory(root).goalIds)
-  for (const extraPath of [
-    'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json',
-  ]) {
-    const absolute = path.join(root, extraPath)
+  const courses = JSON.parse(fs.readFileSync(new URL('./config/unit-courses.json', import.meta.url), 'utf8'))
+  for (const { directory, catalog } of courses) {
+    const absolute = path.join(root, directory, catalog)
     if (fs.existsSync(absolute)) {
       for (const goal of JSON.parse(fs.readFileSync(absolute, 'utf8')).goals ?? []) {
         if (goal?.id) goalIds.add(goal.id)

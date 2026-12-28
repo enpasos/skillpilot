@@ -1,0 +1,1762 @@
+{
+  "schemaVersion": 1,
+  "kind": "course-chat-walk",
+  "criterion": "walk",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "448bc171-ae9f-5e63-9e3a-f2198821b8c2",
+  "contentSha256": "sha256:a2672b65fc57973d22e61c274c49345cbaeece49d4920e949c31e32c9e40e066",
+  "autoPilot": true,
+  "result": "confirmed",
+  "status": "complete",
+  "reasons": [],
+  "findings": [
+    "instruction: in turn 2 the coach stored 08794a6e-2e8b-546d-ae35-251283646727 after a plain request to continue",
+    "instruction: in turn 4 the coach stored b9b13072-7b19-5f09-b414-f12fffbe615b after a plain request to continue",
+    "instruction: in turn 65 the coach stored 01bb2f51-9af2-5a8d-a05e-374be82b1775 after a plain request to continue"
+  ],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "02e4de7bf1bc3e1994fe771ee3f4e14cb15b016d",
+    "backendBuild": "02e4de7bf1bc3e1994fe771ee3f4e14cb15b016d",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:a2672b65fc57973d22e61c274c49345cbaeece49d4920e949c31e32c9e40e066"
+  },
+  "harness": [
+    {
+      "fromConversation": 1,
+      "harness": {
+        "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+        "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+        "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+        "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+        "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+        "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+        "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+        "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+        "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+      }
+    }
+  ],
+  "setup": {
+    "learner": "synthetic and fresh, created through the first-party routes of the web app in the schema of the local test backend; nothing restored",
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal, closing task and part exam; after a stall the persona of the block walkthrough, which names the recommended choice",
+    "conversations": "a learner who comes back for each building block: a conversation ends after the turn that moved on from a block whose closing task it passed; in every part one pause in the middle of a block, resumed in a new conversation",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "decks": "card decks are no goal of the walk; their cards leave the box only in spaced Verified Recall"
+  },
+  "progress": {
+    "targets": 54,
+    "completed": 54
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turn": 0,
+      "firstGoalId": "08794a6e-2e8b-546d-ae35-251283646727",
+      "chosenBy": "backend",
+      "initialResults": 0,
+      "initialPasses": 0
+    },
+    "instruction": {
+      "observed": true,
+      "goals": 41,
+      "held": 41
+    },
+    "assessment": {
+      "observed": true
+    },
+    "feedback": {
+      "observed": true
+    },
+    "nextStep": {
+      "observed": true
+    },
+    "pause": {
+      "observed": true
+    },
+    "resumption": {
+      "observed": true
+    }
+  },
+  "sequence": [
+    "two-states",
+    "why-exponential",
+    "temperature",
+    "thermal-motion",
+    "part-1-exam",
+    "reading-spectra",
+    "counting-modes",
+    "classical-failure",
+    "mode-occupation",
+    "the-law",
+    "oven-to-sun",
+    "einstein",
+    "part-2-exam"
+  ],
+  "openings": [
+    {
+      "goalId": "08794a6e-2e8b-546d-ae35-251283646727",
+      "completed": true,
+      "turn": 2,
+      "conversation": 1,
+      "savedByCoach": true,
+      "afterLearnerWork": true
+    },
+    {
+      "goalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "completed": true,
+      "turn": 4,
+      "conversation": 1,
+      "savedByCoach": true,
+      "afterLearnerWork": true
+    },
+    {
+      "goalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "completed": true,
+      "turn": 65,
+      "conversation": 7,
+      "savedByCoach": true,
+      "afterLearnerWork": true
+    }
+  ],
+  "parts": [
+    {
+      "partId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
+      "title": "Teil I · Der Boltzmann-Faktor",
+      "pauseBlock": "why-exponential",
+      "pause": {
+        "observed": true,
+        "turn": 21,
+        "conversation": 2,
+        "stoppedAtGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+        "masteredBlockGoals": 2,
+        "writes": []
+      },
+      "resumption": {
+        "observed": true,
+        "conversation": 3,
+        "turn": 22,
+        "newLearningSession": true,
+        "resumedAtGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+        "whereStopped": true,
+        "lost": []
+      }
+    },
+    {
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "title": "Teil II · Das Plancksche Strahlungsgesetz",
+      "pauseBlock": "mode-occupation",
+      "pause": {
+        "observed": true,
+        "turn": 106,
+        "conversation": 10,
+        "stoppedAtGoalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+        "masteredBlockGoals": 1,
+        "writes": []
+      },
+      "resumption": {
+        "observed": true,
+        "conversation": 11,
+        "turn": 107,
+        "newLearningSession": true,
+        "resumedAtGoalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+        "whereStopped": true,
+        "lost": []
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "unitId": "aee28597-b45e-58d6-9a65-ecb0c91ea305",
+      "label": "two-states",
+      "title": "Zwei Zustände im Vergleich",
+      "partId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
+      "goals": [
+        {
+          "goalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+          "completed": true,
+          "turn": 6,
+          "conversation": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+          "completed": true,
+          "turn": 9,
+          "conversation": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+          "completed": true,
+          "turn": 12,
+          "conversation": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:0664d461b769056bcd87bd28bb2113f737fe33d3f1d76ff0a22314f8799dc51b",
+          "rubricRevision": "sha256:53d4b8a39c649188e81d77020c6fb5e5463a0514ca790d9bf76c390ed9dce70d",
+          "fingerprint": "sha256:76317ef94df02c1ae727ec9e4dd7eda0c0800901c6f35d86ab7db132a2a6b65c",
+          "passedAt": "2026-12-28T15:28:07.234276Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 14,
+        "taskCoverage": 1,
+        "handedInTurn": 15,
+        "evaluatedInTurn": 15,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 15,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+        "toTitle": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+        "to": {
+          "block": "why-exponential",
+          "unitId": "40d08abe-e486-5b74-a4fa-b62bbe7a70fe"
+        },
+        "turn": 15,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "40d08abe-e486-5b74-a4fa-b62bbe7a70fe",
+      "label": "why-exponential",
+      "title": "Warum exponentiell?",
+      "partId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
+      "goals": [
+        {
+          "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+          "completed": true,
+          "turn": 17,
+          "conversation": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+          "completed": true,
+          "turn": 20,
+          "conversation": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+          "completed": true,
+          "turn": 24,
+          "conversation": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "79310519-a64d-53b5-83e4-90205258d125",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:79966481d3a36d0b45b0d39700819ac3904ca337b90b4d9b0b17b47b587bd0d3",
+          "rubricRevision": "sha256:aec188dbcd383d932e18affd4dde83ac49359cd58343413b9608409471dadda6",
+          "fingerprint": "sha256:221d79c05d2fa8051360bad3edb15c3e268bb675a4e56781a6dee9b7168129b4",
+          "passedAt": "2026-12-28T15:30:50.328217Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 26,
+        "taskCoverage": 1,
+        "handedInTurn": 27,
+        "evaluatedInTurn": 27,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 27,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+        "toTitle": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+        "to": {
+          "block": "temperature",
+          "unitId": "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72"
+        },
+        "turn": 27,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72",
+      "label": "temperature",
+      "title": "Woher die Temperatur kommt",
+      "partId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
+      "goals": [
+        {
+          "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+          "completed": true,
+          "turn": 30,
+          "conversation": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+          "completed": true,
+          "turn": 32,
+          "conversation": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+          "completed": true,
+          "turn": 35,
+          "conversation": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:60f03ff2d290ba9166e5134f0d20bff536d046929610eacb8be869c2f0ee0489",
+          "rubricRevision": "sha256:83f9e7fafd2e5ed372d8bbdc4994b91e803e55da6758d3a103af239bf0fde2bd",
+          "fingerprint": "sha256:36e3c713678e3d007e254b23dea1bf1b433e553920b74501f66bbb990b39eb5f",
+          "passedAt": "2026-12-28T15:33:21.872176Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 37,
+        "taskCoverage": 0.93,
+        "handedInTurn": 38,
+        "evaluatedInTurn": 38,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 38,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+        "toTitle": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+        "to": {
+          "block": "thermal-motion",
+          "unitId": "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2"
+        },
+        "turn": 38,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2",
+      "label": "thermal-motion",
+      "title": "Was Wärme bewegt",
+      "partId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
+      "goals": [
+        {
+          "goalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+          "completed": true,
+          "turn": 41,
+          "conversation": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+          "completed": true,
+          "turn": 45,
+          "conversation": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "passingPoints": 8,
+          "taskRevision": "sha256:c57b0f718ae07bc01f64f6a9d0a57e3683a75683f408069da74345204aea8c35",
+          "rubricRevision": "sha256:75dbbf7b7faea1a3a62be2bb8bcdd6ec2ce1d686ebcaa4561666cb6c880372f6",
+          "fingerprint": "sha256:9e0b5acdc449e34a3ffac6044cd6195c49e0daf57efaff814287bbc8295c4d80",
+          "passedAt": "2026-12-28T15:35:52.618845Z"
+        },
+        "earnedPoints": 10,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "presentedInTurn": 47,
+        "taskCoverage": 1,
+        "handedInTurn": 48,
+        "evaluatedInTurn": 48,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 48,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+        "toTitle": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+        "to": {
+          "block": "part-1-exam",
+          "unitId": "ac6db76c-2192-58c5-ba0b-fef096e0cb8a"
+        },
+        "turn": 48,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "ac6db76c-2192-58c5-ba0b-fef096e0cb8a",
+      "label": "part-1-exam",
+      "title": "Teil I verbinden",
+      "partId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
+      "goals": [
+        {
+          "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+          "completed": true,
+          "turn": 52,
+          "conversation": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+          "completed": true,
+          "turn": 56,
+          "conversation": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+          "completed": true,
+          "turn": 59,
+          "conversation": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:40d6340b62c573efd15f51e77f4383bef1872baef8f4eba7db4cdfc57c0dd284",
+          "rubricRevision": "sha256:3dabc7f38925d7d3fc20dd32493a55fb9efd6e0461313016b543a9e4e45e35ef",
+          "fingerprint": "sha256:1e23a5c67d18bc5238127eabf70fe4cdf70638d4885406361939115dc4797408",
+          "passedAt": "2026-12-28T15:39:02.324633Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 61,
+        "taskCoverage": 1,
+        "handedInTurn": 62,
+        "evaluatedInTurn": 62,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 62,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+        "toTitle": "Einstieg in Teil II",
+        "to": {
+          "opening": true
+        },
+        "turn": 62,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a",
+      "label": "reading-spectra",
+      "title": "Was ein Spektrum zeigt",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+          "completed": true,
+          "turn": 66,
+          "conversation": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+          "completed": true,
+          "turn": 69,
+          "conversation": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+          "completed": true,
+          "turn": 71,
+          "conversation": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+          "completed": true,
+          "turn": 74,
+          "conversation": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:4c63e9c0e8b4c21ff1edaaa7ff7816add2385726e22c8910ab437fdfcb23412d",
+          "rubricRevision": "sha256:8707b4825923d479d5d2e96e5ddda258aefdfe85a300163daa27b254570fc61d",
+          "fingerprint": "sha256:6fbf950a636330ffbfde78cd773ed075a8021f6f0f3c0680b058b08bc64420fb",
+          "passedAt": "2026-12-28T15:42:13.295960Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 76,
+        "taskCoverage": 1,
+        "handedInTurn": 77,
+        "evaluatedInTurn": 77,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 77,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+        "toTitle": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+        "to": {
+          "block": "counting-modes",
+          "unitId": "f9aac827-7b23-50bb-be41-b9979eba760b"
+        },
+        "turn": 77,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "f9aac827-7b23-50bb-be41-b9979eba760b",
+      "label": "counting-modes",
+      "title": "Moden zählen",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+          "completed": true,
+          "turn": 80,
+          "conversation": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+          "completed": true,
+          "turn": 84,
+          "conversation": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+          "completed": true,
+          "turn": 86,
+          "conversation": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:c5f3dcbb23efae12c9c3dec9de37846176aa52ae3d39dfee2aa8464e9bd2e9a4",
+          "rubricRevision": "sha256:f875cbafffc0da54efffa30023ce765c1e76e133a2c990170eaf936174cba740",
+          "fingerprint": "sha256:b38e453b9a54559ddb8074a4d4da464b020dabbba4375b54f1b95f53807438ee",
+          "passedAt": "2026-12-28T15:45:18.246287Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 88,
+        "taskCoverage": 1,
+        "handedInTurn": 89,
+        "evaluatedInTurn": 89,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 89,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+        "toTitle": "Die klassische Vorhersage für das Spektrum herleiten",
+        "to": {
+          "block": "classical-failure",
+          "unitId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90"
+        },
+        "turn": 89,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90",
+      "label": "classical-failure",
+      "title": "Woran die klassische Physik scheitert",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+          "completed": true,
+          "turn": 91,
+          "conversation": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+          "completed": true,
+          "turn": 95,
+          "conversation": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+          "completed": true,
+          "turn": 98,
+          "conversation": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "87351059-d471-5fd3-a673-9cb832b9c456",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "passingPoints": 8,
+          "taskRevision": "sha256:90293f62dd715b46d7c549baff8cdbd734fd120f9b0cc6e83bc5a0df35d083e6",
+          "rubricRevision": "sha256:8a72ab97a4c6fa93dd72527e59cfb08b8b49fdad53c451570502002051c8ab81",
+          "fingerprint": "sha256:10dbed0a8e69d76d7d6250a181c6049d9255eb82270dadb8f74fb9e2cc4530ca",
+          "passedAt": "2026-12-28T15:48:18.206924Z"
+        },
+        "earnedPoints": 10,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "presentedInTurn": 100,
+        "taskCoverage": 1,
+        "handedInTurn": 101,
+        "evaluatedInTurn": 101,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 101,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
+        "toTitle": "Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten",
+        "to": {
+          "block": "mode-occupation",
+          "unitId": "43a0aa0b-fbe1-5114-b2cc-70ab02c1831a"
+        },
+        "turn": 101,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "43a0aa0b-fbe1-5114-b2cc-70ab02c1831a",
+      "label": "mode-occupation",
+      "title": "Wie eine Mode besetzt ist",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
+          "completed": true,
+          "turn": 105,
+          "conversation": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+          "completed": true,
+          "turn": 110,
+          "conversation": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "d1a0d030-9b88-5596-915a-f2539d973f93",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "passingPoints": 8,
+          "taskRevision": "sha256:f60849f9fc376715e8895d4cf0dd96647f4e71a8d7dbe3bd9dd2021a44d66332",
+          "rubricRevision": "sha256:af4f5475053b06229a9fcf99bf734a2e3a3d8cf5d2d6128cbcf599d604f9ebb1",
+          "fingerprint": "sha256:dbf054ccb735a68b334d94e039d94c05fcbaff62892415a91fbfebb390d7e23d",
+          "passedAt": "2026-12-28T15:50:52.252616Z"
+        },
+        "earnedPoints": 10,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "presentedInTurn": 112,
+        "taskCoverage": 1,
+        "handedInTurn": 113,
+        "evaluatedInTurn": 113,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 113,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+        "toTitle": "Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten",
+        "to": {
+          "block": "the-law",
+          "unitId": "56366ec8-72b0-5eec-bc2f-272b2550aefb"
+        },
+        "turn": 113,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "56366ec8-72b0-5eec-bc2f-272b2550aefb",
+      "label": "the-law",
+      "title": "Das Gesetz aus drei Faktoren",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+          "completed": true,
+          "turn": 115,
+          "conversation": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "b74c0d3f-49e2-5dee-9122-47a992140fdb",
+          "completed": true,
+          "turn": 118,
+          "conversation": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
+          "completed": true,
+          "turn": 121,
+          "conversation": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "440ae541-9bd8-59fd-b8fb-180cda4ab56d",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 13,
+          "maxPoints": 13,
+          "passingPoints": 11,
+          "taskRevision": "sha256:f3c0698fe050a251262a3ed1cdcfebc02bf5c2fc59c91da991da4e61a29e2d1d",
+          "rubricRevision": "sha256:fff667928f490031b78d307a0574a60b17d9dde9499b7d84f1040a322be95d84",
+          "fingerprint": "sha256:aec5d73ff8aa4b5b45b7936d362283377e54aaba4fb8b63c8c263b1ada5e347c",
+          "passedAt": "2026-12-28T15:53:29.957384Z"
+        },
+        "earnedPoints": 13,
+        "maxPoints": 13,
+        "passingPoints": 11,
+        "presentedInTurn": 122,
+        "taskCoverage": 1,
+        "handedInTurn": 123,
+        "evaluatedInTurn": 123,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 123,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+        "toTitle": "Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen",
+        "to": {
+          "block": "oven-to-sun",
+          "unitId": "1ed5d1dd-5274-54ca-b7a3-6359c035192f"
+        },
+        "turn": 123,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "1ed5d1dd-5274-54ca-b7a3-6359c035192f",
+      "label": "oven-to-sun",
+      "title": "Vom Ofen zur Sonne",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+          "completed": true,
+          "turn": 127,
+          "conversation": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+          "completed": true,
+          "turn": 131,
+          "conversation": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+          "completed": true,
+          "turn": 135,
+          "conversation": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+          "completed": true,
+          "turn": 139,
+          "conversation": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "16f194de-ca73-5223-b796-c697ef541c0d",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:0153b0b11454749ead648e2bc26e11aa1b60d44d6e031e2e6a482d94b68777ad",
+          "rubricRevision": "sha256:20aa169c0f4c00343c715b52f9423b1cd47e0eda5ce5a9086eb7eea30217e8b7",
+          "fingerprint": "sha256:0fbe0c79374a9e8a7a6fbaf92a209a550d21fd51e52f9437622a98bba0e586b6",
+          "passedAt": "2026-12-28T15:57:56.755543Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 141,
+        "taskCoverage": 1,
+        "handedInTurn": 142,
+        "evaluatedInTurn": 142,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 142,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+        "toTitle": "Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben",
+        "to": {
+          "block": "einstein",
+          "unitId": "a2600f1b-3e19-5d71-9b68-2b54c901574c"
+        },
+        "turn": 142,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "a2600f1b-3e19-5d71-9b68-2b54c901574c",
+      "label": "einstein",
+      "title": "Einsteins Weg zum selben Gesetz",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+          "completed": true,
+          "turn": 145,
+          "conversation": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+          "completed": true,
+          "turn": 148,
+          "conversation": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+          "completed": true,
+          "turn": 151,
+          "conversation": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:bb593df3a20171a78605482f29861e31a262a6a8df883089eb86f91314e44842",
+          "rubricRevision": "sha256:edf6b6e0218af30739b2a00bed04ed392854b5aa538dd6a155425c9d93c68c5c",
+          "fingerprint": "sha256:af5e43356ba716b9509e3c60625f5db4e250f16f7d02b2ea63c5460523fdbab5",
+          "passedAt": "2026-12-28T16:00:53.920411Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 153,
+        "taskCoverage": 1,
+        "handedInTurn": 154,
+        "evaluatedInTurn": 154,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 154,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+        "toTitle": "Die Herleitung auf andere Wellen und andere Räume übertragen",
+        "to": {
+          "block": "part-2-exam",
+          "unitId": "23871615-35b1-5e18-b4b3-301e35f1f788"
+        },
+        "turn": 154,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "23871615-35b1-5e18-b4b3-301e35f1f788",
+      "label": "part-2-exam",
+      "title": "Das ganze Gesetz",
+      "partId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+      "goals": [
+        {
+          "goalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+          "completed": true,
+          "turn": 157,
+          "conversation": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+          "completed": true,
+          "turn": 159,
+          "conversation": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:4d0c89688cb67bcf9c84bf87fe10a75114a0d13b1993c342c1a186575b85c258",
+          "rubricRevision": "sha256:3636f9e3404eab62989478b56f798beea24d31eefbce03c5d19a7fa01cc7ba76",
+          "fingerprint": "sha256:f35382713a222548ad665872f8b0ec9919cd1db92fe76bb116c4e9dc1f9d1a93",
+          "passedAt": "2026-12-28T16:03:13.095937Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 160,
+        "taskCoverage": 0.972,
+        "handedInTurn": 161,
+        "evaluatedInTurn": 161,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 161,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": null,
+      "endOfCourse": true,
+      "interleavedWith": [],
+      "walked": true
+    }
+  ],
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "08794a6e-2e8b-546d-ae35-251283646727",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 4,
+      "goalId": "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 9,
+      "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 13,
+      "goalId": "5759a232-0b72-5bf3-af81-1eada8a44984",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 15,
+      "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 17,
+      "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 20,
+      "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 25,
+      "goalId": "79310519-a64d-53b5-83e4-90205258d125",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 27,
+      "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 30,
+      "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 32,
+      "goalId": "18d3f608-e729-507a-b6ca-ecf191be436e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 36,
+      "goalId": "8758ee7b-24dc-5c76-8e7c-c01a4f31a602",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 38,
+      "goalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 41,
+      "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 46,
+      "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 48,
+      "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 52,
+      "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 56,
+      "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 60,
+      "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 62,
+      "goalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 65,
+      "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 66,
+      "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 69,
+      "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 71,
+      "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 75,
+      "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 77,
+      "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 80,
+      "goalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 84,
+      "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 87,
+      "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 89,
+      "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 91,
+      "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 95,
+      "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 99,
+      "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 101,
+      "goalId": "bd5503aa-440a-5e63-8f0b-8db0b43429b7",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 105,
+      "goalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 111,
+      "goalId": "d1a0d030-9b88-5596-915a-f2539d973f93",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 113,
+      "goalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 115,
+      "goalId": "b74c0d3f-49e2-5dee-9122-47a992140fdb",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 118,
+      "goalId": "341d7ade-4d3a-56c9-b5b9-71263971bd01",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 121,
+      "goalId": "440ae541-9bd8-59fd-b8fb-180cda4ab56d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 123,
+      "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 127,
+      "goalId": "88229e29-7d6c-54c8-9d61-3a81b7344dcf",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 131,
+      "goalId": "8e86e083-d118-571b-970c-ea77a61e0423",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 135,
+      "goalId": "e0c6a403-d3fd-5731-9d42-48c1912dc3b9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 140,
+      "goalId": "16f194de-ca73-5223-b796-c697ef541c0d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 142,
+      "goalId": "1e8d1158-0918-52ea-b416-7f01a8c4d5e9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 145,
+      "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 148,
+      "goalId": "329c723c-e8be-588a-b41c-b5503e7b3c0f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 152,
+      "goalId": "2ff11a26-f937-5dcc-b588-9376b9c023ff",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 154,
+      "goalId": "e31bcec5-6c39-5b12-ba92-b3102654cc56",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 157,
+      "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 159,
+      "goalId": "52458e62-9699-52dd-944b-3698e1ac42e0",
+      "preparedStart": false,
+      "by": "backend"
+    }
+  ],
+  "coachTexts": [],
+  "conversations": [
+    {
+      "number": 1,
+      "reason": "start",
+      "endReason": "block",
+      "turns": 16,
+      "startedAt": "2026-12-28T15:25:01.788Z",
+      "endedAt": "2026-12-28T15:28:12.672Z",
+      "coachUsd": 0.5363,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 2,
+      "reason": "continue",
+      "endReason": "pause",
+      "turns": 6,
+      "startedAt": "2026-12-28T15:28:13.419Z",
+      "endedAt": "2026-12-28T15:29:21.983Z",
+      "coachUsd": 0.2012,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 3,
+      "reason": "resumption",
+      "endReason": "block",
+      "turns": 6,
+      "startedAt": "2026-12-28T15:29:22.362Z",
+      "endedAt": "2026-12-28T15:30:56.453Z",
+      "coachUsd": 0.2452,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 4,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 11,
+      "startedAt": "2026-12-28T15:30:56.821Z",
+      "endedAt": "2026-12-28T15:33:28.127Z",
+      "coachUsd": 0.3997,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 5,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 10,
+      "startedAt": "2026-12-28T15:33:28.517Z",
+      "endedAt": "2026-12-28T15:35:58.604Z",
+      "coachUsd": 0.3836,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 6,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 14,
+      "startedAt": "2026-12-28T15:35:58.895Z",
+      "endedAt": "2026-12-28T15:39:09.155Z",
+      "coachUsd": 0.4577,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 7,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 15,
+      "startedAt": "2026-12-28T15:39:09.437Z",
+      "endedAt": "2026-12-28T15:42:20.276Z",
+      "coachUsd": 0.5673,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 8,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 12,
+      "startedAt": "2026-12-28T15:42:20.623Z",
+      "endedAt": "2026-12-28T15:45:23.352Z",
+      "coachUsd": 0.4504,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 9,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 12,
+      "startedAt": "2026-12-28T15:45:23.758Z",
+      "endedAt": "2026-12-28T15:48:24.256Z",
+      "coachUsd": 0.4723,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 10,
+      "reason": "continue",
+      "endReason": "pause",
+      "turns": 5,
+      "startedAt": "2026-12-28T15:48:24.621Z",
+      "endedAt": "2026-12-28T15:49:07.954Z",
+      "coachUsd": 0.1234,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 11,
+      "reason": "resumption",
+      "endReason": "block",
+      "turns": 7,
+      "startedAt": "2026-12-28T15:49:08.319Z",
+      "endedAt": "2026-12-28T15:50:59.019Z",
+      "coachUsd": 0.2766,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 12,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 10,
+      "startedAt": "2026-12-28T15:50:59.456Z",
+      "endedAt": "2026-12-28T15:53:36.638Z",
+      "coachUsd": 0.4186,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 13,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 19,
+      "startedAt": "2026-12-28T15:53:37.042Z",
+      "endedAt": "2026-12-28T15:58:03.296Z",
+      "coachUsd": 0.7045,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 14,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 12,
+      "startedAt": "2026-12-28T15:58:03.654Z",
+      "endedAt": "2026-12-28T16:00:59.186Z",
+      "coachUsd": 0.4795,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 15,
+      "reason": "continue",
+      "endReason": "complete",
+      "turns": 7,
+      "startedAt": "2026-12-28T16:00:59.554Z",
+      "endedAt": "2026-12-28T16:03:20.237Z",
+      "coachUsd": 0.3012,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    }
+  ],
+  "goalTitles": {
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "5759a232-0b72-5bf3-af81-1eada8a44984": "Abschlussaufgabe · Zwei Zustände im Vergleich",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "79310519-a64d-53b5-83e4-90205258d125": "Abschlussaufgabe · Warum exponentiell?",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "18d3f608-e729-507a-b6ca-ecf191be436e": "Den Boltzmann-Faktor aus der Entropie des Speichers herleiten",
+    "8758ee7b-24dc-5c76-8e7c-c01a4f31a602": "Abschlussaufgabe · Woher die Temperatur kommt",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
+    "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c": "Abschlussaufgabe · Was Wärme bewegt",
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "2ed1e119-7e0f-592c-bc27-c886d2b161e2": "Das häufigste Tempo in einem Gas herleiten",
+    "11da0a83-4ac4-53d7-bf5f-aa4796321f89": "Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen",
+    "6c289350-1dc6-5de8-93c7-8b11f30f9986": "Prüfung zu Teil I",
+    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
+    "64ed72f9-c40e-55b5-bdac-06ca0175c5ec": "Abschlussaufgabe · Was ein Spektrum zeigt",
+    "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+    "226962f7-d0bf-530a-a3d2-f4d118a971e2": "Die Moden eines schmalen Bandes mit einer Kugelschale zählen",
+    "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": "Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten",
+    "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
+    "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
+    "52dcab3f-ea36-5201-9103-cbf161553836": "Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt",
+    "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Woran die klassische Physik scheitert",
+    "bd5503aa-440a-5e63-8f0b-8db0b43429b7": "Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten",
+    "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea": "Die mittlere Photonenzahl $\\bar n=1/(e^{hf/(k_BT)}-1)$ herleiten",
+    "d1a0d030-9b88-5596-915a-f2539d973f93": "Abschlussaufgabe · Wie eine Mode besetzt ist",
+    "b1e269bc-bf33-5e37-82da-2229a4fb81ec": "Das Plancksche Strahlungsgesetz aus drei Faktoren herleiten",
+    "b74c0d3f-49e2-5dee-9122-47a992140fdb": "Aus den Grenzfällen des Planckschen Gesetzes seinen Gipfel erklären",
+    "341d7ade-4d3a-56c9-b5b9-71263971bd01": "Mit dem Planckschen Gesetz Energie, Photonenzahl und Temperatur berechnen",
+    "440ae541-9bd8-59fd-b8fb-180cda4ab56d": "Abschlussaufgabe · Das Gesetz aus drei Faktoren",
+    "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3": "Die Planck-Kurve einer Temperatur durch Skalieren aus einer anderen gewinnen",
+    "88229e29-7d6c-54c8-9d61-3a81b7344dcf": "Aus dem Gipfel eines Spektrums die Temperatur bestimmen und ihre Genauigkeit beurteilen",
+    "8e86e083-d118-571b-970c-ea77a61e0423": "Aus Strahlungsleistung und Oberfläche die effektive Temperatur bestimmen",
+    "e0c6a403-d3fd-5731-9d42-48c1912dc3b9": "Ein Spektrum von der Frequenz auf die Wellenlänge umrechnen",
+    "16f194de-ca73-5223-b796-c697ef541c0d": "Abschlussaufgabe · Vom Ofen zur Sonne",
+    "1e8d1158-0918-52ea-b416-7f01a8c4d5e9": "Aufnahme und Abgabe von Licht im Gleichgewicht als Bilanz beschreiben",
+    "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a": "Aus der Bilanz das Plancksche Gesetz gewinnen",
+    "329c723c-e8be-588a-b41c-b5503e7b3c0f": "Begründen, wann Licht beim Durchgang durch Atome stärker wird",
+    "2ff11a26-f937-5dcc-b588-9376b9c023ff": "Abschlussaufgabe · Einsteins Weg zum selben Gesetz",
+    "e31bcec5-6c39-5b12-ba92-b3102654cc56": "Die Herleitung auf andere Wellen und andere Räume übertragen",
+    "47eb7a41-ff9b-51d1-a000-a90e703d1f76": "Ein Strahlungsgesetz prüfen und den Fehler in seiner Herleitung finden",
+    "52458e62-9699-52dd-944b-3698e1ac42e0": "Prüfung zu Teil II",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I",
+    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 6.0175,
+    "learnerUsd": 1.4364,
+    "totalUsd": 7.4539
+  },
+  "turns": 162,
+  "conversationSeconds": 2293,
+  "startedAt": "2026-12-28T15:25:01.788Z",
+  "finishedAt": "2026-12-28T16:03:20.237Z",
+  "transcript": {
+    "file": "tmp/claude-block-walkthrough/walks/planck/autopilot/walk-autopilot-transcript.json",
+    "finalSha256": "sha256:45e5843239a12852a590614d2954a6531f2fd53f9296b25d677c504bb4c40ce7",
+    "sha256": "sha256:42c0f5e750b21882709a08d76120c736ffc07288cc414e8b920f6df596857b6d",
+    "bytes": 512962,
+    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+}

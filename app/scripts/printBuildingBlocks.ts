@@ -12,7 +12,8 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { ExamData, SkillLandscape } from '../src/landscapeTypes'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
-import { courses as sources, generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
+import { generateBuildingBlockQualityStatus, reviewCourseBuildingBlocks } from './generateBuildingBlockQualityStatus'
+import { unitCourse } from './lib/unitCourses'
 import { courseView, evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
 import { wholeCourseLevels, type SchoolCourseMap } from './lib/schoolCourseQuality'
 
@@ -58,20 +59,21 @@ function schoolBlocks() {
   })
 }
 
-const unitCourses = () => generateBuildingBlockQualityStatus().courses.map((course, index) => {
-  const { directory, catalog } = sources[index]
+const unitBlocks = (id?: string) => (id ? [reviewCourseBuildingBlocks(unitCourse(id))] : generateBuildingBlockQualityStatus().courses).map(course => {
+  const { directory, catalog } = unitCourse(course.landscapeId)
   const landscape = readLandscape(`${directory}/${catalog}`)
   assert.equal(landscape.landscapeId, course.landscapeId)
   const buildingBlocks = course.buildingBlocks.map(block => {
     const exam = landscape.goals.find(goal => goal.id === block.taskId)?.examData
-    assert(exam, 'Missing exam for ' + block.unitId)
     return {
       unitId: block.unitId, title: block.title, titleEn: block.titleEn, partId: block.partId, taskId: block.taskId,
-      goalIds: block.goalIds, maxPoints: block.maxPoints, passingPoints: block.passingPoints, material: materialOf(exam),
+      goalIds: block.goalIds, maxPoints: block.maxPoints, passingPoints: block.passingPoints, material: exam ? materialOf(exam) : null,
       contentSha256: block.contentSha256, priorKnowledgeSha256: block.priorKnowledgeSha256,
     }
   })
   return { landscapeId: course.landscapeId, courseSha256: course.courseSha256, buildingBlocks }
 })
-const courses = process.argv.includes('--school') ? schoolBlocks() : unitCourses()
+const at = process.argv.indexOf('--course')
+assert(at < 0 || process.argv[at + 1], '--course requires a key or landscape ID')
+const courses = process.argv.includes('--school') ? schoolBlocks() : unitBlocks(at < 0 ? undefined : unitCourse(process.argv[at + 1]).landscapeId)
 process.stdout.write(JSON.stringify({ courses }) + '\n')
