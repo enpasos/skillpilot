@@ -1,0 +1,1668 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a",
+  "label": "reading-spectra",
+  "title": "Was ein Spektrum zeigt",
+  "taskId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+  "contentSha256": "sha256:7ab2be39ac3593f607d0c16c05ed06d24082704ba5345eaecff51b27dae695f0",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 6 turn(s) (turn 2: ³; turn 8: ¹ ⁰ ⁵; turn 12: ³ ¹ ⁵ ⁻ ² ⁰; turn 13: ¹ ⁴; turn 16: ¹ ⁰ ³; turn 17: ³)"
+  ],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
+    "backendBuild": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:3f1193b5b18dc3dcbe55340e6cd49e615d6ffe00f3acfbe9ba16e0e83d00488d",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "d215208f-6352-55ad-a038-5f918fe490d9"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+          "turn": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        15,
+        16
+      ],
+      "presentedInTurn": 15,
+      "taskCoverage": 1,
+      "handedInTurn": 16,
+      "evaluatedInTurn": 16,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        16
+      ],
+      "earnedPoints": 11.5,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 16,
+      "receipt": {
+        "earnedPoints": 11.5,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:4c63e9c0e8b4c21ff1edaaa7ff7816add2385726e22c8910ab437fdfcb23412d",
+        "rubricRevision": "sha256:8707b4825923d479d5d2e96e5ddda258aefdfe85a300163daa27b254570fc61d",
+        "fingerprint": "sha256:6fbf950a636330ffbfde78cd773ed075a8021f6f0f3c0680b058b08bc64420fb",
+        "passedAt": "2026-12-28T15:06:20.921657Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "1a falsch: 503 statt richtig 513 µJ/m³ (Additionsfehler).",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        17
+      ],
+      "nextGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 4,
+      "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 7,
+      "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 11,
+      "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 15,
+      "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 17,
+      "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": false,
+        "d6acf597-2b98-590a-808a-62e58ea94032": false,
+        "715e5c17-9ee8-517e-9bab-2aceefc02c65": false,
+        "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": false
+      },
+      "closingTask": {
+        "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": true,
+        "d6acf597-2b98-590a-808a-62e58ea94032": true,
+        "715e5c17-9ee8-517e-9bab-2aceefc02c65": false,
+        "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": false
+      },
+      "closingTask": {
+        "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": true,
+        "d6acf597-2b98-590a-808a-62e58ea94032": true,
+        "715e5c17-9ee8-517e-9bab-2aceefc02c65": false,
+        "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": false
+      },
+      "closingTask": {
+        "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "focusGoalIds": [
+        "f9aac827-7b23-50bb-be41-b9979eba760b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": true,
+        "d6acf597-2b98-590a-808a-62e58ea94032": true,
+        "715e5c17-9ee8-517e-9bab-2aceefc02c65": true,
+        "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": true
+      },
+      "closingTask": {
+        "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11.5,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:4c63e9c0e8b4c21ff1edaaa7ff7816add2385726e22c8910ab437fdfcb23412d",
+            "rubricRevision": "sha256:8707b4825923d479d5d2e96e5ddda258aefdfe85a300163daa27b254570fc61d",
+            "fingerprint": "sha256:6fbf950a636330ffbfde78cd773ed075a8021f6f0f3c0680b058b08bc64420fb",
+            "passedAt": "2026-12-28T15:06:20.921657Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
+    "64ed72f9-c40e-55b5-bdac-06ca0175c5ec": "Abschlussaufgabe · Was ein Spektrum zeigt",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 0.8012,
+    "learnerUsd": 0.1652,
+    "totalUsd": 0.9664
+  },
+  "durationSeconds": 258,
+  "startedAt": "2026-12-28T15:02:33.504Z",
+  "finishedAt": "2026-12-28T15:06:51.801Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "**Dein aktives Lernziel: Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen**\n\nAuch der „leere“ Raum in einem heißen Ofen ist voller Licht, meist unsichtbarem Infrarot. Das **Spektrum** zeigt, wie sich dessen Energie auf die Frequenzen verteilt.\n\n**Die Idee** kennst du von der Tempoverteilung der Gasteilchen: Die Höhe der Kurve ist eine *Dichte*, erst die *Fläche* über einem Band ist eine Menge. Hier heißt die Höhe **spektrale Energiedichte** \\(u_f\\), und für ein schmales Band gilt\n\n\\[\\text{Energie pro Volumen} \\approx u_f \\cdot \\Delta f\\]\n\n**Ein Beispiel:** Bei \\(1000\\,\\mathrm K\\) ist die Kurve zwischen 50 und 60 THz ungefähr \\(7{,}9\\,\\mathrm{\\mu J/(m^3\\,THz)}\\) hoch. In diesem 10 THz breiten Band stecken also rund \\(79\\,\\mathrm{\\mu J}\\) je Kubikmeter.\n\n**Jetzt du:** Jemand sagt: *„Bei genau 55 THz stecken also \\(7{,}9\\,\\mathrm{\\mu J}\\) in jedem Kubikmeter.“*\n\nStimmt das? Begründe deine Vermutung kurz, zum Beispiel damit, was passiert, wenn du das Band immer schmaler machst.\n\nEin erster Gedanke reicht. Wenn du lieber erst mehr Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "confirm_skillpilot_completion_contract",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "confirmed": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 18.7
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Nein, ich glaube nicht, dass das stimmt. Die 7,9 µJ/(m³·THz) sind ja nur eine Dichte, also Energie *pro* Frequenzbreite. Macht man das Band um 55 THz immer schmaler, etwa 1 THz → 7,9 µJ/m³ und 0,1 THz → 0,79 µJ/m³, dann geht die Energie gegen null. Bei „genau 55 THz“ mit Breite null steckt also keine Energie, erst ein Band mit einer Breite hat eine.",
+      "coach": [
+        "**Richtig, und gut begründet.** Halbierst oder zehntelst du die Breite, schrumpft die Energie mit, bei Breite null bleibt nichts übrig. Die 7,9 ist nur die Angabe, wie dicht die Energie dort liegt.\n\n**Jetzt ein breites Band, an einer neuen Kurve.** Sie zeigt die spektrale Energiedichte eines Ofens bei \\(1400\\,\\mathrm K\\):\n\n- **Waagrechte Achse:** Frequenz \\(f\\) von 0 bis 140 THz\n- **Senkrechte Achse:** \\(u_f\\) in \\(\\mathrm{\\mu J/(m^3\\,THz)}\\), von 0 bis etwa 25\n- **Verlauf:** Sie beginnt bei null, steigt bis zu einem Gipfel bei etwa 82 THz und fällt danach langsam ab.\n\nDiese Punkte liegen auf der Kurve:\n\n| \\(f\\) in THz | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 | 130 | 140 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| \\(u_f\\) | 5,0 | 9,3 | 13,4 | 17,0 | 19,6 | 21,2 | 21,8 | 21,6 | 20,7 | 19,4 | 17,7 | 15,9 | 14,1 |\n\n**Deine Aufgabe:**\n\n1. Wie viel Energie pro Kubikmeter steckt ungefähr im Band von **40 bis 120 THz**? Zeig, wie du vorgehst, und sag kurz, warum.\n2. Jemand behauptet: *„Das Band von 75 bis 85 THz enthält mehr Energie als das von 110 bis 140 THz, denn dort liegt ja der Gipfel.“* Was sagst du dazu?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 17,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Band von 40 bis 120 THz**\n\nDie Energie ist die Fläche unter der Kurve. Weil sich die Höhe im Band stark ändert, reicht „eine Höhe mal Breite“ nicht. Ich zerlege das Band deshalb in 8 Streifen zu je 10 THz und nehme pro Streifen den Mittelwert der beiden Randhöhen (Trapeze).\n\n- Alle Werte von 40 bis 120 THz addiert: 13,4 + 17,0 + 19,6 + 21,2 + 21,8 + 21,6 + 20,7 + 19,4 + 17,7 = 172,4\n- Die beiden Randwerte zählen nur halb: 172,4 − (13,4 + 17,7)/2 = 156,85\n- Mal 10 THz: **ca. 1570 µJ/m³ ≈ 1,6 mJ/m³**\n\nKontrolle: 80 THz Breite mal eine mittlere Höhe von knapp 20 gibt knapp 1600. Das passt.\n\n**2. Die Behauptung stimmt nicht**\n\n- 75 bis 85 THz: etwa 21,8 · 10 = **218 µJ/m³**\n- 110 bis 140 THz: (19,4/2 + 17,7 + 15,9 + 14,1/2) · 10 ≈ **504 µJ/m³**\n\nDas Band von 110 bis 140 THz enthält also mehr als doppelt so viel Energie. Die Kurve ist dort zwar niedriger, aber das Band ist dreimal so breit. Es kommt auf die Fläche an, nicht nur auf die Höhe. Der Gipfel sagt nur, wo die Energie am dichtesten liegt.",
+      "coach": [
+        "**Beides ist richtig, und dieses Lernziel hast du aus meiner Sicht erreicht. Es ist als beherrscht gespeichert.**\n\n- **Breites Band:** Du hast selbst erkannt, dass eine einzige Höhe nicht reicht, und das Band in Trapeze zerlegt. Deine rund 1570 µJ/m³ passen, und die Überschlagskontrolle stützt das Ergebnis.\n- **Vergleich:** 218 gegen etwa 504 µJ/m³ widerlegt die Behauptung. Der Gipfel zeigt, wo die Energie am dichtesten liegt, die Menge ergibt sich erst aus der Fläche.\n- **Einzelne Frequenz:** Du hast sauber begründet, warum bei Bandbreite null keine Energie übrig bleibt.\n\nZu diesem Abschnitt ist gerade **1 Lernkarte fällig**. Danach wäre als Nächstes dran: **„Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt“**.\n\nMöchtest du mit der Lernkarte weitermachen? Du kannst auch direkt zum neuen Thema gehen oder erst noch Fragen stellen."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d6acf597-2b98-590a-808a-62e58ea94032",
+                "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.7,
+        "learner": 7.7
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich mache erst die fällige Lernkarte.",
+      "coach": [
+        "Die Lernkarte ist in der Lernkarten-Ansicht bereit (**Lernkarten · Was ein Spektrum zeigt**, 1 fällig). Beantworte und bewerte sie dort, die Karte selbst zeige ich hier im Chat nicht.\n\nWenn du fertig bist, schreib einfach „weiter“, dann machen wir mit dem nächsten Schritt weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 3.5,
+        "learner": 2.5
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "**Dein aktives Lernziel: Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt**\n\nDie Wände eines Ofens nehmen Licht auf und senden Licht aus, bis sich beides ausgleicht. Dann steht die Strahlung mit den Wänden im thermischen Gleichgewicht. Die Frage ist: Könnte ihr Spektrum trotzdem davon abhängen, *woraus* der Ofen besteht oder *wie* er geformt ist?\n\nDas lässt sich ohne Messung mit einem **Gedankenversuch** prüfen:\n\n- Du hast zwei Öfen mit **derselben Temperatur**: einen runden aus Keramik und einen eckigen aus rauem Metall.\n- Ein Rohr verbindet sie.\n- Im Rohr sitzt ein **Filter**, der nur das Band von 50 bis 60 THz durchlässt und alles andere zurückwirft.\n\n**Nimm nun an**, im Keramikofen wäre die Energiedichte in diesem Band *größer* als im Metallofen.\n\nWas würde dann nach und nach passieren, und warum kann das nicht sein? Was folgt daraus für das Spektrum?\n\nVersuch es ruhig mit einer ersten Vermutung. Wenn dir ein Anfang fehlt, erkläre ich dir den ersten Schritt."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d6acf597-2b98-590a-808a-62e58ea94032",
+                "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+              "frontierGoalIds": [
+                "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 2.5
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Wenn im Keramikofen im Band von 50 bis 60 THz mehr Energie pro Volumen steckt, dann fliegt von dort auch mehr Strahlung dieses Bandes durch das Rohr zum Metallofen als umgekehrt. Alles andere wirft der Filter zurück, also gibt es keinen Ausgleich über andere Frequenzen.\n\nNetto wandert dann Energie von der Keramik zum Metall. Der Metallofen würde wärmer und der Keramikofen kälter, obwohl beide am Anfang gleich warm waren. Von selbst entstünde also ein Temperaturunterschied, mit dem man sogar eine Wärmekraftmaschine antreiben könnte. Das widerspricht dem 2. Hauptsatz, deshalb kann es nicht sein. Andersherum (Metall mehr als Keramik) gilt dasselbe, also müssen beide in diesem Band gleich sein.\n\nFür das Spektrum folgt: Den Filter kann man auf jedes beliebige schmale Band einstellen, und das Argument bleibt gleich. Also ist u_f bei jeder Frequenz für beide Öfen gleich. Die Kurve hängt nur von Frequenz und Temperatur ab, nicht vom Material oder der Form.",
+      "coach": [
+        "**Dein Gedankenversuch ist vollständig und schlüssig. Dieses Lernziel hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\n- **Filter:** Du hast erkannt, warum er wichtig ist: Die anderen Frequenzen können den Überschuss nicht ausgleichen.\n- **Widerspruch:** Mehr Energiedichte führt zu einem Nettofluss und damit von selbst zu einem Temperaturunterschied. Das verbietet der 2. Hauptsatz.\n- **Schluss:** Du hast auch den umgekehrten Fall ausgeschlossen und auf beliebige schmale Bänder verallgemeinert. Deshalb ist \\(u_f\\) nur eine Funktion von \\(f\\) und \\(T\\).\n\nEine kleine Ergänzung: Dass mehr Energiedichte auch mehr Durchfluss bedeutet, liegt daran, dass die Strahlung in beiden Öfen in alle Richtungen gleich stark läuft.\n\nAls Nächstes käme: **„Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Gedankenversuch?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d6acf597-2b98-590a-808a-62e58ea94032",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+                "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 7.8,
+        "learner": 6.1
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, hier machen wir Schluss. Heute hast du **zwei Lernziele** geschafft, und beide sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“**. Bis dann!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist\n\nZuletzt ging es darum, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt. Untersuchen kann man dieses Licht durch ein winziges Loch in der Ofenwand. Dieses Loch ist erstaunlicherweise fast ein **schwarzer Körper**, also etwas, das alles auftreffende Licht verschluckt.\n\nÜberlege zuerst selbst:\n\n**Ein Lichtstrahl fällt von außen durch das kleine Loch in den Ofen. Die Wände innen sind blank und verschlucken bei jedem Auftreffen nur 10 % des Lichts. Was passiert mit dem Strahl, und warum kommt trotzdem fast nichts wieder heraus?**\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es zusammen an einem Beispiel durch."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+                "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+              "frontierGoalIds": [
+                "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 15.1
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung: Der Strahl wird im Inneren sehr oft an den Wänden hin und her reflektiert, weil er das kleine Loch kaum wiederfindet. Bei jedem Auftreffen gehen 10 % verloren, es bleiben also nach n Treffern 0,9ⁿ übrig.\n\nKurz gerechnet: nach 10 Treffern sind es noch etwa 35 %, nach 50 Treffern nur noch etwa 0,5 %. Bis der Strahl zufällig wieder durch das Loch geht, ist also fast alles verschluckt. Von außen wirkt das Loch deshalb schwarz, obwohl die Wände selbst blank sind.",
+      "coach": [
+        "Das ist richtig und sauber begründet. Du hast den entscheidenden Punkt erfasst: Die einzelne Wand schluckt wenig, aber durch die **vielen Reflexionen** bleibt fast nichts übrig. Deine Werte stimmen auch (0,9¹⁰ ≈ 35 %, 0,9⁵⁰ ≈ 0,5 %).\n\nNun noch eine neue Situation, in der du die Idee anwenden kannst:\n\n**Der Ofen wird auf 1200 K geheizt, und das Loch glüht hell orange. Außerdem vergrößert jemand das Loch so weit, dass eine ganze Seitenwand des Ofens fehlt.**\n\n1. Eine Mitschülerin sagt: „Ein Loch, das orange leuchtet, kann kein schwarzer Körper mehr sein.“ Hat sie recht?\n2. Ist die große Öffnung noch genauso gut ein schwarzer Körper wie das kleine Loch? Begründe."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 5.7,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Nein, sie hat nicht recht.** „Schwarz“ heißt nur, dass alles *auftreffende* Licht verschluckt wird. Es heißt nicht, dass von dort kein Licht kommt. Das orange Leuchten ist kein zurückgeworfenes Licht, sondern die Wärmestrahlung aus dem Ofen selbst, die durch das Loch herauskommt. Bei Raumtemperatur liegt diese Strahlung fast ganz im Infraroten, deshalb sieht das Loch dann schwarz aus. Bei 1200 K liegt ein Teil davon im Sichtbaren. Das Loch verschluckt aber immer noch fast alles, was von außen hineinfällt.\n\n**2. Nein, die große Öffnung ist viel schlechter.** Fehlt eine ganze Wand, findet ein Strahl schon nach ein oder wenigen Reflexionen wieder hinaus. Nach einem Treffer sind noch 90 % übrig, nach drei Treffern noch 0,9³ ≈ 73 %. Es kommt also der größte Teil zurück, statt verschluckt zu werden. Schwarz wird das Loch erst durch die vielen Reflexionen, und dafür muss die Öffnung klein gegenüber der Innenfläche sein.\n\nIch vermute, dass die offene Seite dann auch schwächer leuchtet als ein schwarzer Körper bei 1200 K, weil blanke Wände, die wenig verschlucken, auch wenig aussenden. Außerdem stellt sich bei so einer großen Öffnung wohl kein richtiges Gleichgewicht mehr ein, weil viel Strahlung entweicht.",
+      "coach": [
+        "Beide Antworten stimmen. **Das Lernziel ist aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Schwarz und hell:** Du trennst sauber zwischen Verschlucken und Aussenden. „Schwarz“ beschreibt, was mit auftreffendem Licht passiert, und das orange Glühen ist die eigene Wärmestrahlung des Ofens.\n- **Große Öffnung:** Du hast richtig erkannt, dass es auf die vielen Reflexionen ankommt und deshalb die Öffnung klein gegenüber der Innenfläche sein muss.\n- **Deine Vermutung zum Leuchten:** Sie trifft zu. Was bei einer Frequenz wenig verschluckt, sendet dort auch wenig Wärmestrahlung aus. Die offene Seite mit blanken Wänden leuchtet also schwächer als ein schwarzer Körper gleicher Temperatur.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach käme als nächstes Thema „Die Energie in einem Band als Produkt aus drei Faktoren beschreiben“.\n\n**Möchtest du jetzt die Karte machen und damit weitergehen, oder hast du noch Fragen zum schwarzen Körper?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 7.1,
+        "learner": 6.9
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich mache erst die fällige Lernkarte.",
+      "coach": [
+        "Die Lernkarte ist bereit. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und ehrlich bewerten. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid.\n\nSchreib mir danach „weiter“, dann machen wir mit dem nächsten Thema weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 11,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Die Energie in einem Band als Produkt aus drei Faktoren beschreiben\n\nDu kannst schon an der Spektralkurve ablesen, wie viel Energie in einem Frequenzband steckt. Jetzt geht es darum, woraus diese Energie **zusammengesetzt** ist. Dafür brauchst du zwei Begriffe:\n\n- **Mode:** Wie auf eine Saite nur bestimmte stehende Wellen passen, gibt es auch im Ofen nur bestimmte Schwingungsmuster des Lichts. Jedes unabhängige Muster heißt Mode.\n- **Photonen:** Das sind die Lichtteilchen. Eine Mode kann keines, eines oder viele davon enthalten.\n\nProbier es zuerst selbst an einem kleinen Spielbeispiel:\n\n**In einem schmalen Frequenzband gibt es 5 Moden. Sie enthalten gerade 0, 0, 1, 2 und 7 Photonen. Jedes Photon trägt in diesem Band (näherungsweise) die gleiche Energie E.**\n\n1. Wie viel Energie steckt insgesamt in dem Band?\n2. Schreib diese Energie als Produkt aus **drei Faktoren** und sag zu jedem in eigenen Worten, was er bedeutet.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 2.4
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Gesamtenergie:** Zusammen sind es 0 + 0 + 1 + 2 + 7 = 10 Photonen, also steckt **10 E** in dem Band.\n\n**2. Als Produkt aus drei Faktoren:**\n\nEnergie = 5 · 2 · E = 10 E\n\n- **5 = Anzahl der Moden** im Band, also wie viele unabhängige Schwingungsmuster es dort gibt.\n- **2 = mittlere Zahl der Photonen pro Mode** (10 Photonen auf 5 Moden). Keine der Moden enthält hier genau 2 Photonen außer einer, und die anderen haben 0, 0, 1 und 7. Es ist eben nur der Durchschnitt.\n- **E = Energie eines Photons** in diesem Band.\n\nAllgemein also: Energie im Band = Zahl der Moden · mittlere Photonenzahl pro Mode · Energie pro Photon.",
+      "coach": [
+        "Richtig: 10 E, und du hast die drei Faktoren sauber auseinandergehalten. Wichtig ist auch dein Hinweis, dass die 2 nur ein **Durchschnitt** ist und nichts darüber sagt, wie viele Photonen in einer einzelnen Mode stecken.\n\nJetzt mit realistischen Größen und in neuer Richtung:\n\n**In einem Frequenzband liegen in 1 m³ Ofenraum 4,0 · 10¹⁵ Moden. Die Energie der Strahlung in diesem Band beträgt dort 40 µJ, und jedes Photon trägt 5,0 · 10⁻²⁰ J.**\n\n1. Wie groß ist die mittlere Besetzung?\n2. Ein Mitschüler sagt: „Dann sind also genau so viel Prozent der Moden mit einem Photon besetzt und der Rest ist leer.“ Stimmt das?\n3. Nun wird der Ofen heißer. Band und Volumen bleiben gleich. Welche der drei Faktoren ändern sich, welche nicht, und warum?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 6.4,
+        "learner": 4.5
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Mittlere Besetzung**\n\n- Zahl der Photonen: Energie im Band / Energie pro Photon = 40 · 10⁻⁶ J / 5,0 · 10⁻²⁰ J = 8,0 · 10¹⁴\n- Pro Mode: 8,0 · 10¹⁴ / 4,0 · 10¹⁵ = **0,20**\n\nKontrolle: 4,0 · 10¹⁵ · 0,20 · 5,0 · 10⁻²⁰ J = 4,0 · 10⁻⁵ J = 40 µJ. Passt.\n\n**2. Nein, das folgt nicht.** 0,20 ist nur der Durchschnitt. Eine Mode kann auch 2, 3 oder mehr Photonen enthalten. Zum Beispiel könnten von 10 Moden 9 leer sein und eine 2 Photonen haben. Der Schnitt wäre auch 0,2, aber nur 10 % der Moden wären besetzt. Genau 20 % mit je einem Photon wäre nur ein Sonderfall. Besetzt sein können höchstens 20 % der Moden, und wenn manche mehrere Photonen haben, sind es weniger.\n\n**3. Heißerer Ofen**\n\n- **Zahl der Moden: bleibt gleich.** Sie hängt davon ab, welche stehenden Wellen in das Volumen passen und im Frequenzband liegen, nicht von der Temperatur.\n- **Energie pro Photon: bleibt gleich.** Sie ist E = h·f, und das Band ist dasselbe.\n- **Mittlere Besetzung: wird größer.** Bei höherer Temperatur steht mehr thermische Energie zur Verfügung, um die Moden anzuregen, es sind also im Schnitt mehr Photonen pro Mode da.\n\nDie Energie im Band steigt also nur, weil die Moden im Mittel stärker besetzt sind.",
+      "coach": [
+        "Alles richtig. **Damit ist das Lernziel aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Mittlere Besetzung:** Du hast rückwärts gerechnet (8,0 · 10¹⁴ Photonen, also 0,20 je Mode) und das Ergebnis selbst kontrolliert.\n- **Durchschnitt und Anteil:** Dein Gegenbeispiel trifft es genau. Auch die Folgerung stimmt: Bei einem Mittelwert von 0,2 können höchstens 20 % der Moden besetzt sein.\n- **Heißerer Ofen:** Nur die mittlere Besetzung ändert sich. Die Zahl der Moden und die Energie je Photon bleiben gleich, weil Volumen und Band gleich bleiben.\n\nIn dieser Einheit ist wieder **1 Lernkarte fällig**. Danach käme die **„Abschlussaufgabe · Was ein Spektrum zeigt“**. Das ist eine Prüfungsaufgabe, die du ohne Hilfe bearbeitest und als Ganzes abgibst.\n\n**Möchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen zu den drei Faktoren?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+            "savedMastery": 1,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "64ed72f9-c40e-55b5-bdac-06ca0175c5ec"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 6,
+        "learner": 7.5
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich mache erst die fällige Lernkarte.",
+      "coach": [
+        "Die Karte ist bereit. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und ehrlich bewerten.\n\nSchreib danach „weiter“, dann geht es mit der Abschlussaufgabe los. Nimm dir dafür etwas Zeit und halte bei Bedarf Stift, Papier und Taschenrechner bereit."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "c014ef0b-2ce4-5ac4-93ef-3d8acc97418a",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 14,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 3.5,
+        "learner": 2.3
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Was ein Spektrum zeigt\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alles allein und gib **einmal vollständig** ab. Vorher prüfe oder bespreche ich keinen Teil. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder ohne Bewertung aussteigen.\n\n---\n\n**1.** Für einen Ofen mit \\(1200\\,\\mathrm K\\) wurden diese Höhen der Spektralkurve abgelesen.\n\n| Frequenz in \\(\\mathrm{THz}\\) | \\(45\\) | \\(55\\) | \\(65\\) | \\(75\\) |\n|:---|:---:|:---:|:---:|:---:|\n| \\(u_f\\) in \\(\\mathrm{\\mu J/(m^3\\,THz)}\\) | \\(11{,}2\\) | \\(12{,}8\\) | \\(13{,}6\\) | \\(13{,}7\\) |\n\na) Schätze die Energie pro Kubikmeter zwischen \\(40\\) und \\(80\\,\\mathrm{THz}\\) mit vier gleich breiten Streifen ab.\n\nb) Jemand sagt: „Bei genau \\(65\\,\\mathrm{THz}\\) enthält jeder Kubikmeter \\(13{,}6\\,\\mathrm{\\mu J}\\).“ Was ist daran falsch, und was bedeutet der Wert \\(13{,}6\\) wirklich?\n\n**2.** Zwei Öfen haben beide \\(1200\\,\\mathrm K\\). Der eine hat rußgeschwärzte Wände, der andere blanke Metallwände, die das meiste Licht zurückwerfen.\n\na) Durch gleich große Löcher tritt aus beiden Öfen insgesamt gleich viel Strahlung aus. Jemand meint: „Im geschwärzten Ofen könnte trotzdem mehr Infrarot stecken und dafür weniger sichtbares Licht. In der Summe gleicht sich das aus.“ Widerlege das mit einem Gedankenexperiment, das bis zu einem Widerspruch führt.\n\nb) Die Wände des blanken Ofens verschlucken bei jedem Auftreffen nur \\(5\\,\\%\\) des Lichts. Nimm vereinfacht an, dass alles Licht, das durch ein winziges Loch hineinfällt, genau hundertmal auf eine Wand trifft, bevor es wieder zum Loch gelangt. Berechne, welcher Anteil davon wieder herauskommt, und erkläre, warum das Loch bei Zimmertemperatur schwarz aussieht, obwohl die Wände glänzen.\n\nc) Bei \\(1200\\,\\mathrm K\\) glüht dasselbe Loch hell. Jemand sagt: „Dann ist es jetzt kein schwarzer Körper mehr.“ Nimm Stellung.\n\n**3.** In einem schmalen Band eines anderen Ofens stecken je Kubikmeter \\(6{,}0\\,\\mathrm{\\mu J}\\). Ein Photon aus der Mitte dieses Bandes trägt \\(2{,}0\\cdot10^{-20}\\,\\mathrm J\\). Es gibt dort \\(1{,}0\\cdot10^{15}\\) Moden je Kubikmeter.\n\na) Schreibe die Energie je Kubikmeter als Produkt aus drei Faktoren, sag, was jeder Faktor bedeutet, und bestimme den fehlenden.\n\nb) Jemand folgert: „Dein Ergebnis ist der Anteil der Moden, in denen Photonen sind.“ Zeige mit einem Beispiel aus zehn Moden, dass das nicht folgt.\n\nc) Der Ofen wird geheizt, und die Energie im Band verdoppelt sich. Welcher der drei Faktoren hat sich wie geändert, und warum die beiden anderen nicht?\n\n---\n\nSchreib deinen **Rechenweg und deine Begründungen** auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens \\(0{,}5\\) Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "64ed72f9-c40e-55b5-bdac-06ca0175c5ec"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 14.2,
+        "learner": 2.4
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**1a) Energie zwischen 40 und 80 THz**\n\nDie Energie ist die Fläche unter der Kurve. Ich nehme vier Streifen zu je 10 THz. Die abgelesenen Werte bei 45, 55, 65 und 75 THz liegen jeweils in der Streifenmitte, also ist jede Fläche ungefähr Höhe mal 10 THz.\n\n(11,2 + 12,8 + 13,6 + 13,7) · 10 = **503 µJ/m³**\n\nKontrolle: 40 THz Breite mal eine Höhe von rund 13 ergibt etwa 500. Das passt.\n\n**1b)** 13,6 ist keine Energie, sondern eine Energiedichte pro Frequenzbreite, nämlich 13,6 µJ/(m³·THz). Bei genau 65 THz ist die Bandbreite null, also auch die Energie. Der Wert bedeutet: In einem schmalen Band um 65 THz steckt je Kubikmeter ungefähr 13,6 µJ pro THz Breite, bei 0,1 THz also etwa 1,36 µJ.\n\n**2a) Gedankenexperiment**\n\nIch verbinde die beiden 1200-K-Öfen durch ein Rohr mit einem Filter, der nur ein schmales Infrarotband durchlässt und alles andere zurückwirft. Angenommen, der geschwärzte Ofen hätte in diesem Band eine höhere Energiedichte. Dann ginge mehr Strahlung vom geschwärzten zum blanken Ofen als umgekehrt. Der Filter verhindert, dass das über das sichtbare Licht ausgeglichen wird. Also würde netto Energie fließen: Der blanke Ofen würde wärmer und der geschwärzte kälter, obwohl beide gleich warm waren. Von selbst entstünde ein Temperaturunterschied, mit dem man eine Wärmekraftmaschine betreiben könnte. Das widerspricht dem 2. Hauptsatz.\n\nUmgekehrt (blanker Ofen hat mehr) gilt dasselbe. Also sind die Dichten in diesem Band gleich, und da man das Band beliebig wählen kann, sind die ganzen Spektren gleich. Die gleiche Gesamtsumme mit anderer Verteilung geht also nicht.\n\n**2b)** Nach jedem Treffer bleiben 95 % übrig, nach 100 Treffern 0,95¹⁰⁰ ≈ 0,0059. Es kommen also nur etwa **0,6 %** wieder heraus, rund 99,4 % werden verschluckt.\n\nSchwarz sieht das Loch aus, weil das einfallende Licht durch die vielen Treffer fast ganz verschluckt wird, auch wenn jede einzelne Wandstelle glänzt und wenig schluckt. Außerdem liegt die eigene Wärmestrahlung des Ofens bei Zimmertemperatur praktisch ganz im Infraroten. Sichtbar kommt aus dem Loch also so gut wie nichts.\n\n**2c)** Das stimmt nicht. Ein schwarzer Körper ist dadurch festgelegt, dass er auftreffendes Licht (fast) vollständig verschluckt, nicht dadurch, dass er dunkel ist. Das Loch verschluckt auch bei 1200 K noch alles von außen. Das Glühen ist kein reflektiertes Licht, sondern die eigene Wärmestrahlung, von der bei dieser Temperatur ein Teil sichtbar ist.\n\n**3a)** Energie je m³ = Zahl der Moden je m³ · mittlere Photonenzahl pro Mode · Energie je Photon\n\n- Moden: die unabhängigen Schwingungsmuster (stehenden Wellen) im Band, 1,0 · 10¹⁵ je m³\n- mittlere Besetzung: wie viele Photonen im Durchschnitt auf eine Mode kommen (gesucht)\n- Energie je Photon: 2,0 · 10⁻²⁰ J\n\nMittlere Besetzung = 6,0 · 10⁻⁶ J / (1,0 · 10¹⁵ · 2,0 · 10⁻²⁰ J) = 6,0 · 10⁻⁶ / (2,0 · 10⁻⁵) = **0,30**\n\n**3b)** Von zehn Moden enthält eine 3 Photonen und neun sind leer. Der Mittelwert ist 3/10 = 0,3, aber nur 10 % der Moden sind besetzt, nicht 30 %. Der Mittelwert sagt also nicht, wie sich die Photonen auf die Moden verteilen.\n\n**3c)** Die **mittlere Besetzung hat sich verdoppelt**, von 0,30 auf 0,60. Die Zahl der Moden bleibt gleich, weil sie davon abhängt, welche stehenden Wellen bei diesem Volumen und in diesem Band passen, nicht von der Temperatur. Die Energie je Photon bleibt gleich, weil E = h·f nur von der Frequenz abhängt und das Band dasselbe ist.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Bestanden mit 11,5 von 12 Punkten 🎉\n\nDie Abschlussaufgabe ist aus meiner Sicht geschafft und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Kriterium | Punkte |\n|:---|:---|:---:|\n| 1a | Streifenflächen und Ergebnis | **1,75 / 2,25** |\n| 1b | Dichte statt Energie | 0,5 / 0,5 |\n| 2a | Gedankenexperiment mit zwei Öfen | 2,25 / 2,25 |\n| 2b | Anteil 0,95¹⁰⁰ und wiederholte Verluste | 2,25 / 2,25 |\n| 2b/c | Zimmertemperatur und glühendes Loch | 0,5 / 0,5 |\n| 3a | Drei Faktoren benannt | 0,75 / 0,75 |\n| 3a | Mittlere Besetzung 0,30 | 2,25 / 2,25 |\n| 3b | Mittelwert ist nicht Anteil | 0,5 / 0,5 |\n| 3c | Geänderter Faktor mit Begründung | 0,75 / 0,75 |\n\n**Der einzige Abzug (1a):** Dein Weg stimmt, aber du hast dich beim Addieren vertan:\n\n11,2 + 12,8 + 13,6 + 13,7 = **51,3**, nicht 50,3.\n\nDamit sind es **513 µJ/m³**, also rund 510 µJ/m³. Deine Überschlagskontrolle („etwa 500“) war eine gute Idee, aber zu grob, um einen Unterschied von 10 zu bemerken.\n\n**Besonders stark:**\n- In 2a hast du mit dem Filter genau den entscheidenden Schritt gemacht, den Widerspruch zum 2. Hauptsatz gezeigt und auch den umgekehrten Fall bedacht.\n- In 3b reicht dein Beispiel (eine Mode mit 3 Photonen, neun leer) völlig aus. Die Musterlösung stellt ihm noch den Fall „drei Moden mit je einem Photon“ (30 %) gegenüber. Daran sieht man, dass der Mittelwert den Anteil nicht festlegt.\n\nIm aktuellen Lernbereich sind damit alle Ziele erledigt. Der Kartencheck zu dieser Einheit ist ab morgen möglich.\n\n**Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Aufgabe?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+            "expectedStateVersion": 16,
+            "earnedPoints": 11.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "64ed72f9-c40e-55b5-bdac-06ca0175c5ec",
+            "savedMastery": 1,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "learnerNote": "1a falsch: 503 statt richtig 513 µJ/m³ (Additionsfehler).",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 16.5,
+        "learner": 16.3
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Stimmt, ich habe mich beim Addieren vertan: 11,2 + 12,8 + 13,6 + 13,7 = 51,3, also 513 µJ/m³.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Ja, lass uns den nächsten Lernbereich auswählen. Ich nehme den, den du als nächsten Schritt empfiehlst.",
+      "coach": [
+        "Genau, 51,3 und damit 513 µJ/m³. Ich empfehle als Nächstes **„Moden zählen“**: Dort erfährst du, woher der erste der drei Faktoren kommt, nämlich die Zahl der Moden.\n\nDein aktives Lernziel: Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben\n\n**Eine Richtung:** Auf eine Saite der Länge L mit festen Enden passt nur eine ganze Zahl m von Halbwellen, also L = m · λ/2.\n\n**Drei Richtungen:** Der Ofen ist jetzt ein leerer Würfel der Kantenlänge L mit spiegelnden, leitenden Wänden. Eine stehende Lichtwelle braucht darin **drei** Zahlen (mₓ, m_y, m_z). Jede gibt an, wie viele Halbwellen man entlang der jeweiligen Kante zählt.\n\nDer Haken: Die Teilwellen, aus denen das Muster besteht, laufen **schräg** durch den Würfel.\n\nÜberlege zuerst an der flachen Version, einem Quadrat:\n\n**Eine Teilwelle läuft unter dem Winkel α zur x-Kante. Entlang der x-Kante zählst du mₓ Halbwellen, entlang der y-Kante m_y.**\n\nWie hängen L, α und λ mit mₓ und m_y zusammen? Und was ergibt sich daraus für λ, wenn du den Winkel loswerden willst?\n\nEine Skizze oder Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „Erklär es mir“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "f9aac827-7b23-50bb-be41-b9979eba760b"
+            ],
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 18
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8da24f2a-4f45-5934-8cd9-f44f2a2474aa"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 19
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 19,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+            "expectedStateVersion": 19,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 19
+      },
+      "seconds": {
+        "coach": 18.9,
+        "learner": 3.8
+      }
+    }
+  ]
+}
