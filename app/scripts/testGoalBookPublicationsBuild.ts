@@ -65,14 +65,14 @@ try {
   }), /font preflight failed.*fc-match unavailable.*fontconfig/u)
 
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ subject }) => subject), [
-    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics', 'mathematics',
+    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics', 'mathematics', 'physics', 'physics',
   ])
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ edition }) => edition), [
-    ...Array(5).fill('curricular-atomic-v1'), 'unit-chapters-v1', 'unit-chapters-v1',
-  ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book, in two editions')
-  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ language }) => language), ['de', 'de', 'de', 'de', 'de', 'en', 'de'])
+    ...Array(5).fill('curricular-atomic-v1'), ...Array(4).fill('unit-chapters-v1'),
+  ], 'the five Gymnasium books keep their edition; the two standalone courses are unit-chapters books, each in two editions')
+  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ language }) => language), ['de', 'de', 'de', 'de', 'de', 'en', 'de', 'de', 'en'])
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.filter((definition: GoalBookPublicationDefinition) => definition.listed === false).map(({ bookId }) => bookId),
-    [], 'both course editions are listed since the course\'s locale is German')
+    [], 'both editions of a course are listed')
   const names = GOAL_BOOK_PUBLICATION_REGISTRY.flatMap(goalBookBuildArtifactNames)
   assert.equal(names.length, GOAL_BOOK_PUBLICATION_REGISTRY.length * 4,
     'every registered book has model, original sources, PDF and render manifest')
