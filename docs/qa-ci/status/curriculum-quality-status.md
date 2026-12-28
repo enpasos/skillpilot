@@ -64,7 +64,7 @@ Course coverage is still being established. M8 remains open.
 | Biologie | M7 | M7 | M7 |
 | Chemie | M7 | M7 | M7 |
 | Mathematik | M9 | M9 | M9 |
-| Physik | M8 | M9 | M7 |
+| Physik | M9 | M9 | M7 |
 
 ## Mapping Pipeline
 

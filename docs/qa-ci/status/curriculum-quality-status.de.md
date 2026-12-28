@@ -64,7 +64,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Biologie | M7 | M7 | M7 |
 | Chemie | M7 | M7 | M7 |
 | Mathematik | M9 | M9 | M9 |
-| Physik | M8 | M9 | M7 |
+| Physik | M9 | M9 | M7 |
 
 ## Mapping-Pipeline
 
