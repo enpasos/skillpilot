@@ -3,6 +3,9 @@ export const NODE_WIDTH = 220
 export const NODE_HEIGHT = 88
 /** A board with more boxes is explored by moving over it, not read at a glance. */
 export const OVERVIEW_BOX_LIMIT = 16
+/** The part of a box that a picture from its inside takes from the title, and the width of a box that shows one. */
+export const PICTURE_WIDTH = 58
+export const PICTURED_NODE_WIDTH = 260
 /** On a phone the boxes of the single column use the width of the screen. */
 export const NARROW_NODE_SIZE = { width: 272, height: 78 }
 

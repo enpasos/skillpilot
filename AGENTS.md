@@ -191,6 +191,19 @@ criteria stand in the
   music. A foreign language has letters as its sign, for example "En" (Product
   Owner, 28 December 2026). "Andere Curricula" leads to the choice of all
   other curricula.
+- **What a box of the map shows.** A box tells about its inside. A box that
+  holds further units names them instead of only counting them. A goal shows
+  its own picture, a unit the picture of one of its goals, and no two boxes
+  of a board show the same picture while another one is there. All boxes of a
+  course have the colour of its subject. An entry into a course, a card deck
+  and an exam keep their sign. A board with more than 16 boxes stays plain.
+  The English map shows a picture only when it has a reviewed English
+  edition. The small pictures lie under `app/public/assets/map-pictures/` and
+  belong to the bytes of their goal picture: after a new or replaced goal
+  picture run `python3 scripts/make_map_pictures.py`
+  (`check:goal-visualization-assets` compares them). Whatever is added to a
+  page of SkillPilot for its looks carries information about the subject
+  (Product Owner, 28 December 2026).
 - **One way to use the map**, in the Cockpit and without signing in. The
   first click on a box shows its connections, the second one opens it. The
   button in the corner leads back to the level above. The wheel moves the

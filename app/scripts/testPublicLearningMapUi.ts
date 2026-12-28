@@ -9,6 +9,7 @@ import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { OVERVIEW_BOX_LIMIT } from '../src/components/learningUnitMap/layoutTypes'
 import { comicPageForGoal } from '../src/utils/comicLinks'
+import { plainMathText } from '../src/utils/plainMathText'
 
 // „Lernkarte erkunden“: the Cockpit without signing in, on the real application and the real course. The browser
 // remembers a learner, and nothing about this learner may be read or written.
@@ -115,7 +116,7 @@ try {
     await page.getByRole('button', { name: 'Zurück zu: Kurse', exact: true }).click()
     await dialog.locator('.lum-canvas[aria-busy="false"]').waitFor()
     await openCourse()
-    assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`^Teil · ${units(part).length} Bausteine`), 'a box says what it holds')
+    assert.deepEqual((await box(part).locator('.lum-node-topics').getAttribute('title'))!.split('\u00a0· '), units(part).map(id => plainMathText(byId.get(id)!.title)), 'a box names what it holds')
     const question = page.getByTestId('learning-map-question'), questionSwitch = page.getByTestId('learning-map-question-switch')
     assert.equal(await question.count() + await questionSwitch.count(), 0, 'the course states what it offers, not a question')
 

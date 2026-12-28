@@ -33,6 +33,12 @@ public class WebConfig implements WebMvcConfigurer {
                 .addResourceLocations("classpath:/static/assets/goal-visualizations/")
                 .setCacheControl(CacheControl.noCache().cachePublic());
 
+        // The small version of a goal picture in the learning map changes with it
+        // under the same name.
+        registry.addResourceHandler("/assets/map-pictures/**")
+                .addResourceLocations("classpath:/static/assets/map-pictures/")
+                .setCacheControl(CacheControl.noCache().cachePublic());
+
         // Generated frontend assets carry content hashes and can be cached for a year.
         registry.addResourceHandler("/assets/**")
                 .addResourceLocations("classpath:/static/assets/")
