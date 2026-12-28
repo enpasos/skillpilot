@@ -2838,6 +2838,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/physik/e1-bewegung-und-kraefte/e1-mech-06-waagerechter-wurf.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Doppeltes Tempo, vierfache Energie! Warum $E_{\\mathrm{kin}} = \\frac{1}{2} m v^2$ mit $v^2$ wächst",
+        "path": "/comics/physik/e2-energie-impuls-waerme/kinetische-energie-quadrat",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-01-kinetische-energie-quadrat.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-01-kinetische-energie-quadrat.de.thumb.webp"
+      },
+      "en": {
+        "title": "Double Speed, Fourfold Energy! Why $E_{\\mathrm{kin}} = \\frac{1}{2} m v^2$ Scales with $v^2$",
+        "path": "/comics/physik/e2-energie-impuls-waerme/kinetische-energie-quadrat/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-01-kinetische-energie-quadrat.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-01-kinetische-energie-quadrat.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Schwerer Wagen, gleicher Gipfel! Energieerhaltung $E_{\\mathrm{pot}} + E_{\\mathrm{kin}}$ auf der Bahn",
+        "path": "/comics/physik/e2-energie-impuls-waerme/energieerhaltung-achterbahn",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-02-energieerhaltung-achterbahn.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-02-energieerhaltung-achterbahn.de.thumb.webp"
+      },
+      "en": {
+        "title": "Heavier Cart, Same Peak! Energy Conservation $E_{\\mathrm{pot}} + E_{\\mathrm{kin}}$ on the Coaster",
+        "path": "/comics/physik/e2-energie-impuls-waerme/energieerhaltung-achterbahn/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-02-energieerhaltung-achterbahn.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-02-energieerhaltung-achterbahn.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Schub minus Bremse: Kraftstoß $J = \\Delta p$ als Fläche im $t$-$F$-Diagramm",
+        "path": "/comics/physik/e2-energie-impuls-waerme/kraftstoss-kraft-zeit-flaeche",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-03-kraftstoss-flaeche.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-03-kraftstoss-flaeche.de.thumb.webp"
+      },
+      "en": {
+        "title": "Push Minus Brake: Impulse $J = \\Delta p$ as Signed Area on a $t$-$F$ Graph",
+        "path": "/comics/physik/e2-energie-impuls-waerme/kraftstoss-kraft-zeit-flaeche/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-03-kraftstoss-flaeche.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-03-kraftstoss-flaeche.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Dreimal gleicher Gesamtimpuls! Wie $E_{\\mathrm{kin}}$ elastische und unelastische Stöße trennt",
+        "path": "/comics/physik/e2-energie-impuls-waerme/elastische-unelastische-stoesse",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-04-stoesse-impuls-energie.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-04-stoesse-impuls-energie.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Momentum Three Ways! How $E_{\\mathrm{kin}}$ Separates Elastic and Inelastic Collisions",
+        "path": "/comics/physik/e2-energie-impuls-waerme/elastische-unelastische-stoesse/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-04-stoesse-impuls-energie.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-04-stoesse-impuls-energie.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "In Höhe $R_E$ ohne Erdanziehung? Warum $F_G = G \\frac{M m}{r^2}$ ab dem Erdmittelpunkt zählt",
+        "path": "/comics/physik/e2-energie-impuls-waerme/gravitationsgesetz-und-abstand",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-05-gravitationsgesetz-abstand.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-05-gravitationsgesetz-abstand.de.thumb.webp"
+      },
+      "en": {
+        "title": "Zero Gravity at Altitude $R_E$? Why $F_G = G \\frac{M m}{r^2}$ Counts from Earth's Center",
+        "path": "/comics/physik/e2-energie-impuls-waerme/gravitationsgesetz-und-abstand/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-05-gravitationsgesetz-abstand.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-05-gravitationsgesetz-abstand.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warm trotz Wärmeabgabe! Der erste Hauptsatz $\\Delta U = Q + W$ an der Luftpumpe",
+        "path": "/comics/physik/e2-energie-impuls-waerme/erster-hauptsatz-innere-energie",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.de.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.de.thumb.webp"
+      },
+      "en": {
+        "title": "Warming Up While Losing Heat! The First Law $\\Delta U = Q + W$ in an Air Pump",
+        "path": "/comics/physik/e2-energie-impuls-waerme/erster-hauptsatz-innere-energie/en",
+        "pdfPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.en.oer.pdf",
+        "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3186,6 +3294,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/physik/e1-bewegung-und-kraefte",
       "en": "/comics/physik/e1-bewegung-und-kraefte/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "physics-e2",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/e2-energie-impuls-waerme",
+      "en": "/comics/physik/e2-energie-impuls-waerme/en"
     },
     "coursePaths": {
       "de": "/comics/physik",
