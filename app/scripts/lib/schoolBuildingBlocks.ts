@@ -13,6 +13,7 @@ import {
   type BlockGoal, type BuildingBlockResult, type Deck, type EvidenceRegister, type IndispensablePerformances,
 } from './buildingBlockQuality'
 import type { BlockComics } from './buildingBlockResources'
+import { goalBeforeEnglishImage, type FormerEnglishTexts } from './goalsBeforeEnglishImages'
 import type { KnowledgeContextIndex } from './knowledgeContext'
 
 export interface SchoolBlock {
@@ -63,8 +64,11 @@ export function evaluateSchoolCourse(course: SchoolCourse, catalog: SkillLandsca
   lessons: GoalLesson[]
   comics: BlockComics
   readEvidence: (file: string) => Buffer | null
+  /** Instead of the registers of the repository, in a test. */
+  formerEnglishTexts?: FormerEnglishTexts
 }) {
-  const goals = new Map((catalog.goals as ExamGoal[]).map(goal => [goal.id, goal]))
+  // The English edition of a goal image has a reading of its own, so a block keeps its evidence when an image gets one.
+  const goals = new Map((catalog.goals as ExamGoal[]).map(goal => [goal.id, goalBeforeEnglishImage(goal, input.formerEnglishTexts)]))
   const own = <T extends { schemaVersion: number; landscapeId: string }>(file: T | null) =>
     file?.schemaVersion === 1 && file.landscapeId === catalog.landscapeId ? file : null
   const named = own(input.performances)?.assessments ?? {}

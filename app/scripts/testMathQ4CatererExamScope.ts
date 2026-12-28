@@ -10,6 +10,7 @@ import {
 } from '../src/utils/authoring/compositionViewAuthoring'
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { goalBeforeEnglishImage, goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 import {
   fingerprintPrerequisiteReductionRecord,
@@ -49,7 +50,7 @@ assert.deepEqual(exam.coveredStrands, ['L1', 'L4'])
 // Keep the literal witnesses for tail cuts 855–857 in the published catalog.
 // In the new course, discussing model limitations directly needs both the
 // interpretation and the model equations. The four assessed skills stay the same.
-const published = replayMathCoursePrerequisites(projectOutLearningUnits(rawLandscape),
+const published = replayMathCoursePrerequisites(goalsBeforeEnglishImages(projectOutLearningUnits(rawLandscape)),
   readJson('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
 const publishedById = new Map(published.goals.map(goal => [goal.id, goal]))
 const [equations, calculation, interpretation, limits] = coveredIds
@@ -106,7 +107,7 @@ assert.notEqual(fingerprintSemanticKindSourceGoal(former), formerFingerprint)
 assert.throws(() => reviewBindingGoal(prerequisiteReductionContext, qualified, former), /snapshot/u)
 const current = goalById.get(interpretation)! as unknown as Record<string, unknown>
 assert.notEqual(fingerprintSemanticKindSourceGoal(current), formerFingerprint)
-assert.deepEqual(reviewBindingGoal(prerequisiteReductionContext, qualified, current), current)
+assert.deepEqual(reviewBindingGoal(prerequisiteReductionContext, qualified, current), goalBeforeEnglishImage(current))
 
 // The unchanged assessment itself still needs its verified reduction.
 const rawExam = examGoal as unknown as Record<string, unknown>

@@ -134,6 +134,18 @@ def semantics():
     return value
 
 
+def add_english_images(build):
+    """Count the English image files, which the 1.3 predecessor does not know. Each is an embedded resource of its own."""
+    catalog = json.loads((ROOT / build["canonicalLandscape"]["sourcePath"]).read_bytes())
+    urls = [language.english_image_edition(goal["id"], link) for goal in catalog["goals"]
+            for link in goal.get("resourceLinks", []) if link["type"] == "goal-visualization"]
+    files = [ROOT / build["resources"]["publicAssetRoot"] / url.lstrip("/") for url in urls if url]
+    counts = build["expectedCounts"]
+    counts["resourceLinks"] += len(files)
+    counts["embeddedImages"] += len(files)
+    counts["embeddedImageBytes"] += sum(file.stat().st_size for file in files)
+
+
 def generated():
     schemas = runtime_components()
     profile = load("v1.3", "profiles/" + language.predecessor.PROFILE_ID + ".profile.json")
@@ -156,6 +168,7 @@ def generated():
     build_schema["properties"]["profileId"] = {"const": language.BUILD_PROFILE_ID}
     build = load("v1.3", "profiles/" + language.predecessor.BUILD_PROFILE_ID + ".profile.json")
     build.update({"$schema": language.BUILD_PROFILE_SCHEMA_ID, "profileId": language.BUILD_PROFILE_ID})
+    add_english_images(build)
     build["contracts"]["fieldSemanticsRegistryPath"] = str(
         (DESTINATION / "profiles" / language.FIELD_REGISTRY_NAME).relative_to(ROOT))
     rights = successor("v1.3", "package-redistribution-review-v2.schema.json")

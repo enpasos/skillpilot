@@ -138,6 +138,8 @@ Die Schritte stehen im [Plan für Mathematik und Physik](m9-mathematik-physik.md
 | Bindungen der Lernziele und Aufgaben erneuern | `app/scripts/renewChemistryCourseBindings.ts --subject biologie --goal <id> --write` |
 | Quellen des Lernzielbuchs erneuern | `app/scripts/buildGoalBookSourceAtlasInputs.ts --config app/scripts/config/goal-books/de-gym-biology-national-atlas.inputs.json` |
 
+**Jedes neue oder geänderte Lernzielbild bringt seine englische Fassung mit** (Product Owner, 28. Dezember 2026). Wie sie entsteht, von wem sie geprüft und wie sie eingetragen wird, steht unter [English editions of the goal images](../qa-ci/goal-image-editions.md).
+
 ## 5. Womit wir das Niveau vergleichen
 
 Kriterium 3 verlangt den Vergleich mit echten Abituraufgaben. Das IQB veröffentlicht die [Poolaufgaben der Länder](https://www.iqb.hu-berlin.de/de/schule/aufgaben/sekii/abiturpr%C3%BCfungsaufgaben-biologie/) samt Erwartungshorizont. Für 2025 und 2026 sind das 55 Aufgaben auf beiden Niveaus. Wir verweisen auf sie und übernehmen keine Texte.

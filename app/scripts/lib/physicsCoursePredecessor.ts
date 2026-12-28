@@ -6,6 +6,7 @@ import { resolve } from 'node:path'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import { projectOutLearningUnits } from '../learningUnitLayerProjection'
 import { removeCourseGoals, type CourseGoalPin } from './courseGoalAdditions'
+import { formerEnglishTexts, goalsBeforeEnglishImages } from './goalsBeforeEnglishImages'
 
 /** The texts a goal image had in an earlier edition; one it did not have is given as null. */
 export type ImageTextsByGoalId = Record<string, Record<string, string | null>>
@@ -79,7 +80,8 @@ export function physicsBeforeCourse(repoRoot: string, live: SkillLandscape) {
   const read = (file: string) => JSON.parse(readFileSync(resolve(repoRoot, file), 'utf8'))
   const additions: Additions = read('scripts/config/physics-course-assessment-replay-20261217.json')
   const delta: CourseDelta = read('app/scripts/config/physics-course-prerequisite-replay-20261217.json')
-  const prior = physicsBeforeAssessments(live, additions, delta.currentCatalogSha256WithoutLearningUnits)
+  const prior = physicsBeforeAssessments(goalsBeforeEnglishImages(live, formerEnglishTexts(repoRoot)), additions,
+    delta.currentCatalogSha256WithoutLearningUnits)
   const goals = new Map(prior.goals.map(goal => [goal.id, goal]))
   for (const [id, requires] of Object.entries(delta.revisedRequiresByGoalId ?? {})) {
     const goal = goals.get(id)
