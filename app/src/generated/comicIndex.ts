@@ -2192,6 +2192,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
     }
   },
   {
+    "goalId": "4ac925cf-3862-4810-be2a-d92efff7d735",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Doppelt gezählt beim „Oder“? Additionsregel und Vierfeldertafel",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/additionsregel-vierfeldertafel",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-01-additionsregel-vierfeldertafel.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-01-additionsregel-vierfeldertafel.de.thumb.webp"
+      },
+      "en": {
+        "title": "Counted Twice in “Or”? The Addition Rule and Two-Way Tables",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/additionsregel-vierfeldertafel/en",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-01-additionsregel-vierfeldertafel.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-01-additionsregel-vierfeldertafel.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Malnehmen oder Addieren? Die zwei Pfadregeln am Baumdiagramm",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/baumdiagramm-und-pfadregeln",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-02-baumdiagramm-pfadregeln.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-02-baumdiagramm-pfadregeln.de.thumb.webp"
+      },
+      "en": {
+        "title": "Multiply or Add? The Two Path Rules on a Tree Diagram",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/baumdiagramm-und-pfadregeln/en",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-02-baumdiagramm-pfadregeln.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-02-baumdiagramm-pfadregeln.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zufall mit Ziffern testen: Wie Monte-Carlo-Simulationen schätzen",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/simulation-und-monte-carlo",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-03-simulation-monte-carlo.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-03-simulation-monte-carlo.de.thumb.webp"
+      },
+      "en": {
+        "title": "Testing Chance with Digits: How Monte Carlo Simulations Estimate",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/simulation-und-monte-carlo/en",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-03-simulation-monte-carlo.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-03-simulation-monte-carlo.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c2831918-26f1-421e-90fb-ce707689594e",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "90 % Erkennung – trotzdem nur 60 % echt? Bedingte Wahrscheinlichkeit verstehen",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/bedingte-wahrscheinlichkeit",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-04-bedingte-wahrscheinlichkeit.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-04-bedingte-wahrscheinlichkeit.de.thumb.webp"
+      },
+      "en": {
+        "title": "90% Detection—Yet Only 60% Real? Understanding Conditional Probability",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/bedingte-wahrscheinlichkeit/en",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-04-bedingte-wahrscheinlichkeit.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-04-bedingte-wahrscheinlichkeit.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Mehr Treffer, aber gleiche Quote? Stochastische Unabhängigkeit prüfen",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/stochastische-unabhaengigkeit",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-05-stochastische-unabhaengigkeit.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-05-stochastische-unabhaengigkeit.de.thumb.webp"
+      },
+      "en": {
+        "title": "More Hits, Yet the Same Rate? Testing Stochastic Independence",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/stochastische-unabhaengigkeit/en",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-05-stochastische-unabhaengigkeit.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-05-stochastische-unabhaengigkeit.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Podium oder Team? Warum man beim Binomialkoeffizienten durch $k!$ teilt",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/auswahl-binomialkoeffizient",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-06-reihenfolge-binomialkoeffizient.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-06-reihenfolge-binomialkoeffizient.de.thumb.webp"
+      },
+      "en": {
+        "title": "Podium or Team? Why the Binomial Coefficient Divides by $k!$",
+        "path": "/comics/mathematik/q1-mehrstufiger-zufall/auswahl-binomialkoeffizient/en",
+        "pdfPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-06-reihenfolge-binomialkoeffizient.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-06-reihenfolge-binomialkoeffizient.en.thumb.webp"
+      }
+    }
+  },
+  {
     "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
     "firstLanguage": "de",
     "pages": {
@@ -2562,6 +2670,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/mathematik/q1-vektoren-geraden",
       "en": "/comics/mathematik/q1-vektoren-geraden/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "246b1a38-c9e3-50b7-a42a-24334ce7b559",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q1-mehrstufiger-zufall",
+      "en": "/comics/mathematik/q1-mehrstufiger-zufall/en"
     },
     "coursePaths": {
       "de": "/comics/mathematik",

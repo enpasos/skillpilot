@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "mathematik",
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "unitSlug": "q1-mehrstufiger-zufall",
+  "unitId": "246b1a38-c9e3-50b7-a42a-24334ce7b559",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Mathematik (Gymnasium)",
+    "en": "Mathematics (Gymnasium)"
+  },
+  "courseNote": {
+    "de": "Gymnasiale Oberstufe und Sekundarstufe I",
+    "en": "German Upper and Lower Secondary (Gymnasium)"
+  },
+  "unitTitle": {
+    "de": "Zufall in mehreren Schritten",
+    "en": "Multi-stage probability experiments"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Mathematik (Gymnasium) · Qualifikationsphase Q1 (mit Grundlagen der Sek I) · Themenpaket „Zufall in mehreren Schritten“ (Additionsregel & Vierfeldertafel, Baumdiagramme & Pfadregeln, Monte-Carlo-Simulation, bedingte Wahrscheinlichkeit & Baumumkehr, stochastische Unabhängigkeit, Zählprinzip & Binomialkoeffizient)",
+    "en": "SkillPilot Course: Mathematics (Gymnasium) · Qualification Phase Q1 (building on lower secondary) · Topic “Multi-stage probability experiments” (addition rule & two-way tables, tree diagrams & path rules, Monte Carlo simulation, conditional probability & tree reversal, stochastic independence, counting & binomial coefficients)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-28",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-28",
+  "educationalLevel": {
+    "de": "Gymnasiale Oberstufe (Qualifikationsphase Q1) und späte Sekundarstufe I",
+    "en": "Upper secondary (Gymnasium qualification phase Q1) and upper lower secondary"
+  },
+  "about": {
+    "de": [
+      "Mehrstufige Zufallsexperimente und Stochastik in der gymnasialen Oberstufe",
+      "Verknüpfte Ereignisse, Vierfeldertafeln und Additionsregel P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+      "Baumdiagramme, erste Pfadregel (Pfadmultiplikation) und zweite Pfadregel (Pfadaddition)",
+      "Stochastische Simulationen mit Zufallsziffern und Monte-Carlo-Schätzungen deuten",
+      "Bedingte und gemeinsame Wahrscheinlichkeiten unterscheiden sowie Baumdiagramme umkehren",
+      "Stochastische Unabhängigkeit prüfen und Auswahlen ohne Reihenfolge mit dem Binomialkoeffizienten zählen"
+    ],
+    "en": [
+      "Multi-stage random experiments and upper-secondary probability",
+      "Combined events, two-way contingency tables, and the addition rule P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+      "Tree diagrams, first path rule (path multiplication), and second path rule (path addition)",
+      "Interpreting stochastic simulations with random digits and Monte Carlo estimates",
+      "Distinguishing conditional and joint probabilities and reversing tree diagrams",
+      "Testing stochastic independence and counting unordered selections with binomial coefficients"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "additionsregel-vierfeldertafel",
+      "assetSlug": "q1-stoch-01-additionsregel-vierfeldertafel",
+      "goalId": "4ac925cf-3862-4810-be2a-d92efff7d735",
+      "learner": "Maja",
+      "de": {
+        "title": "Doppelt gezählt beim „Oder“? Additionsregel und Vierfeldertafel",
+        "goalTitle": "Wahrscheinlichkeiten verknüpfter Ereignisse berechnen",
+        "summary": "Das mathematische „Oder“ ($A \\cup B$) meint „mindestens eines von beiden“: Weil die Schnittmenge $A \\cap B$ sowohl in $P(A)$ als auch in $P(B)$ steckt, zieht die Additionsregel $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ den doppelt gezählten Überlappungsanteil genau einmal wieder ab!",
+        "coreIdea": "Von $40$ Jugendlichen einer Projektwoche (eine Person wird gleichwahrscheinlich ausgelost) nutzen $18$ den 3D-Druck ($D$) und $22$ die Robotik ($R$), wobei $10$ beides belegen ($D \\cap R$). Rechnet man naiv $18 + 22 = 40$, sieht es so aus, als machte jede Person mit – obwohl $10$ Jugendliche keines von beidem gewählt haben! Mengendiagramm und Vierfeldertafel machen sichtbar, warum: Die $10$ Jugendlichen im Schnitt $D \\cap R$ stecken sowohl in den $18$ von $D$ (neben $8$ „nur $D$“) als auch in den $22$ von $R$ (neben $12$ „nur $R$“). Zum mathematischen „Oder“ $D \\cup R$ („mindestens eines“) gehören genau diese drei disjunkten Felder $8 + 10 + 12 = 30$. Teilt man durch $40$, folgt die Additionsregel $P(D \\cup R) = P(D) + P(R) - P(D \\cap R) = \\frac{18}{40} + \\frac{22}{40} - \\frac{10}{40} = \\frac{30}{40} = 0{,}75$. Für „keines von beidem“ bleibt $P(\\overline D \\cap \\overline R) = 1 - P(D \\cup R) = 0{,}25$ ($10$ von $40$). Einfach $P(A) + P(B)$ addieren darf man nur, wenn niemand beides erfüllt ($P(A \\cap B) = 0$).",
+        "stumblingBlock": "„$18$ beim 3D-Druck plus $22$ bei Robotik sind doch schon alle $40$! Wie können dann noch Leute keines von beidem gewählt haben – und zählt ‚beides‘ beim mathematischen Oder überhaupt mit?“",
+        "openQuestion": "Beim Schulkino-Abend gilt für ein zufällig gezogenes Ticket $P(F) = 0{,}55$ (Logenplatz), $P(G) = 0{,}65$ (Getränkebon) und $P(F \\cup G) = 0{,}90$ (mindestens eines). Warum zeigt schon $0{,}55 + 0{,}65 = 1{,}20 > 1$, dass es Tickets mit beiden Extras geben muss – und wie groß sind $P(F \\cap G)$ sowie $P(\\overline F \\cap \\overline G)$?",
+        "openQuestionAnswer": "Eine Wahrscheinlichkeit kann höchstens $1$ sein; weil $P(F) + P(G) = 0{,}55 + 0{,}65 = 1{,}20 > 1$ ist, wurde ein positiver Schnittanteil doppelt gezählt. Umstellen von $P(F \\cup G) = P(F) + P(G) - P(F \\cap G)$ liefert $P(F \\cap G) = 0{,}55 + 0{,}65 - 0{,}90 = 0{,}30$: $30\\,\\%$ aller Tickets enthalten beide Extras. Weder Logenplatz noch Getränkebon haben alle übrigen Tickets außerhalb von $F \\cup G$, also $P(\\overline F \\cap \\overline G) = 1 - P(F \\cup G) = 1 - 0{,}90 = 0{,}10$ ($10\\,\\%$).",
+        "prerequisites": "Anteile und Brüche in Dezimalzahlen oder Prozent umrechnen sowie Ereignisse als Teilmengen ($A \\cap B$, $A \\cup B$, $\\overline A$) lesen.",
+        "learningPath": {
+          "before": "Ereignisse mit Mengen- und Vierfelderdarstellungen strukturieren",
+          "current": "Klasse 9 · Baustein „Ereignisse und Anteile in der Vierfeldertafel“ · Additionsregel $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ verstehen und anwenden",
+          "next": "Comic „Malnehmen oder Addieren? Die zwei Pfadregeln am Baumdiagramm“"
+        },
+        "curriculumAnchor": "Gymnasium Sek I und Sek II, alle 16 Bundesländer (in allen 16 Ländern im Lernpfad verankert; im kanonischen SkillPilot-Kurs ohne Land in Klasse 9 im Baustein „Ereignisse und Anteile in der Vierfeldertafel“: Wahrscheinlichkeiten verknüpfter Ereignisse mit Vierfeldertafel und Additionsregel berechnen, als Grundlage für Q1)",
+        "keywords": [
+          "Additionsregel Wahrscheinlichkeit erklären",
+          "Vierfeldertafel Mengendiagramm Oder Vereinigung",
+          "P(A vereinigt B) Schnittmenge abziehen",
+          "Stochastik Oberstufe Gymnasium",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zur Additionsregel und Vierfeldertafel: Schülerin Maja wundert sich bei 40 Jugendlichen mit 18 im 3D-Druck D, 22 in Robotik R und 10 in beidem, warum trotz 18 plus 22 gleich 40 noch 10 Jugendliche keines von beidem nutzen; Mengendiagramm und Vierfeldertafel zeigen 8 nur D, 10 beides, 12 nur R und 10 weder noch, sodass die Additionsregel 18/40 plus 22/40 minus 10/40 gleich 30/40 gleich 0,75 liefert.",
+        "panels": [
+          "Panel 1 – Umfrage mit Überlappung: Unter $40$ Jugendlichen gelten $|D| = 18$, $|R| = 22$ und $|D \\cap R| = 10$; gesucht ist $P(D \\cup R)$.",
+          "Panel 2 – Majas Frage: $18 + 22$ ergibt schon $40$ – wie bleiben dann $10$ ohne AG übrig, und schließt „Oder“ in Mathe „beides“ ein?",
+          "Panel 3 – Mengenbild, Vierfeldertafel & Additionsregel: Mathematisches „Oder“ heißt mindestens eines ($8 + 10 + 12 = 30$); $P(D \\cup R) = \\frac{18}{40} + \\frac{22}{40} - \\frac{10}{40} = 0{,}75$, für $\\overline D \\cap \\overline R$ bleibt $0{,}25$.",
+          "Panel 4 – Schlussfrage zum Schulkino mit $P(F) = 0{,}55$, $P(G) = 0{,}65$ und $P(F \\cup G) = 0{,}90$."
+        ]
+      },
+      "en": {
+        "title": "Counted Twice in “Or”? The Addition Rule and Two-Way Tables",
+        "goalTitle": "Calculate probabilities of combined events",
+        "summary": "In mathematics, “$A$ or $B$” ($A \\cup B$) means “at least one of the two”: because the overlap $A \\cap B$ sits inside both $P(A)$ and $P(B)$, the addition rule $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ subtracts that double-counted intersection once!",
+        "coreIdea": "Out of $40$ pupils in a project week (one drawn uniformly at random), $18$ use 3D printing ($D$) and $22$ use robotics ($R$), while $10$ do both ($D \\cap R$). Adding $18 + 22 = 40$ naively makes it look as if everyone participates—even though $10$ pupils chose neither! A Venn diagram and a two-way contingency table show why: the $10$ pupils in $D \\cap R$ are included in the $18$ of $D$ (alongside $8$ “only $D$”) and again in the $22$ of $R$ (alongside $12$ “only $R$”). Mathematical “or” $D \\cup R$ (“at least one”) combines those three disjoint cells $8 + 10 + 12 = 30$. Dividing by $40$ gives the addition rule $P(D \\cup R) = P(D) + P(R) - P(D \\cap R) = \\frac{18}{40} + \\frac{22}{40} - \\frac{10}{40} = \\frac{30}{40} = 0.75$. Those doing neither make up $P(\\overline D \\cap \\overline R) = 1 - P(D \\cup R) = 0.25$ ($10$ of $40$). You may add $P(A) + P(B)$ directly only when nobody does both ($P(A \\cap B) = 0$).",
+        "stumblingBlock": "“$18$ in 3D printing plus $22$ in robotics already makes $40$! How can anyone do neither—and does ‘or’ in math actually include doing both?”",
+        "openQuestion": "At a school film night, a randomly drawn ticket has $P(F) = 0.55$ (front seat), $P(G) = 0.65$ (drink voucher), and $P(F \\cup G) = 0.90$ (at least one perk). Why does $0.55 + 0.65 = 1.20 > 1$ already prove an overlap—and what are $P(F \\cap G)$ and $P(\\overline F \\cap \\overline G)$?",
+        "openQuestionAnswer": "No probability can exceed $1$; since $P(F) + P(G) = 0.55 + 0.65 = 1.20 > 1$, a positive intersection must have been counted twice. Rearranging $P(F \\cup G) = P(F) + P(G) - P(F \\cap G)$ gives $P(F \\cap G) = 0.55 + 0.65 - 0.90 = 0.30$: $30\\,\\%$ of tickets carry both perks. Tickets with neither perk lie outside $F \\cup G$, giving $P(\\overline F \\cap \\overline G) = 1 - P(F \\cup G) = 1 - 0.90 = 0.10$ ($10\\,\\%$).",
+        "prerequisites": "Converting fractions to decimals or percentages and reading event set notation ($A \\cap B$, $A \\cup B$, $\\overline A$).",
+        "learningPath": {
+          "before": "Structuring combined events with sets and two-way tables",
+          "current": "Grade 9 · Building block “Events and proportions in a two-by-two table” · Understanding and applying $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$",
+          "next": "Comic “Multiply or Add? The Two Path Rules on a Tree Diagram”"
+        },
+        "curriculumAnchor": "German Gymnasium Lower and Upper Secondary across all 16 federal states (anchored across all 16 states; in the canonical SkillPilot course without a state in Grade 9, building block “Events and proportions in a two-by-two table”: calculating probabilities of combined events with two-way tables and the addition rule, serving as foundation for Q1)",
+        "keywords": [
+          "addition rule of probability two-way table",
+          "Venn diagram union intersection double counting",
+          "P(A union B) at least one probability",
+          "high school probability worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on the addition rule and two-way tables: pupil Maja looks at 40 pupils with 18 in 3D printing D, 22 in robotics R, and 10 in both, asking how anyone can do neither when 18 plus 22 is 40; the Venn diagram and two-way table show 8 only D, 10 both, 12 only R, and 10 neither, so the addition rule gives 18/40 plus 22/40 minus 10/40 equals 30/40 equals 0.75.",
+        "panels": [
+          "Panel 1 – Overlapping survey: Among $40$ pupils, $|D| = 18$, $|R| = 22$, and $|D \\cap R| = 10$; find $P(D \\cup R)$.",
+          "Panel 2 – Maja's question: $18 + 22$ is already $40$—how can $10$ do neither, and does mathematical “or” include “both”?",
+          "Panel 3 – Venn diagram, two-way table & addition rule: “Or” means at least one ($8 + 10 + 12 = 30$); $P(D \\cup R) = \\frac{18}{40} + \\frac{22}{40} - \\frac{10}{40} = 0.75$, leaving $0.25$ for $\\overline D \\cap \\overline R$.",
+          "Panel 4 – Closing question on film night with $P(F) = 0.55$, $P(G) = 0.65$, and $P(F \\cup G) = 0.90$."
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "baumdiagramm-und-pfadregeln",
+      "assetSlug": "q1-stoch-02-baumdiagramm-pfadregeln",
+      "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+      "learner": "Finn",
+      "de": {
+        "title": "Malnehmen oder Addieren? Die zwei Pfadregeln am Baumdiagramm",
+        "goalTitle": "Baumdiagramme und Pfadregeln für zusammengesetzte Experimente nutzen",
+        "summary": "Im Baumdiagramm nimmt man entlang eines einzelnen Pfades die Astwahrscheinlichkeiten mal („Anteil vom Anteil“, erste Pfadregel) – und erst am Ende addiert man die Wahrscheinlichkeiten verschiedener Pfade, die zum gesuchten Ereignis gehören (zweite Pfadregel)!",
+        "coreIdea": "Eine Mini-Drohne fliegt nacheinander durch zwei unabhängige Tore: Tor $1$ gelingt mit $\\frac{3}{4}$ ($T_1$, Fehler $F_1$ mit $\\frac{1}{4}$), Tor $2$ mit $\\frac{2}{3}$ ($T_2$, Fehler $F_2$ mit $\\frac{1}{3}$). Würde man für beide Treffer $\\frac{3}{4} + \\frac{2}{3} = \\frac{17}{12} > 1$ addieren, käme eine unmögliche Zahl über $1$ heraus! Tatsächlich schaffen auf lange Sicht drei Viertel aller Flüge Tor $1$, und *davon* packen zwei Drittel auch Tor $2$: Einen Anteil von einem Anteil berechnet die erste Pfadregel (Pfadmultiplikation) zu $P(T_1 \\cap T_2) = \\frac{3}{4}\\cdot \\frac{2}{3} = \\frac{6}{12} = \\frac{1}{2}$. Genauso liefern die übrigen drei Pfade $P(T_1 F_2) = \\frac{3}{4}\\cdot \\frac{1}{3} = \\frac{3}{12}$, $P(F_1 T_2) = \\frac{1}{4}\\cdot \\frac{2}{3} = \\frac{2}{12}$ und $P(F_1 F_2) = \\frac{1}{4}\\cdot \\frac{1}{3} = \\frac{1}{12}$ (Summe $\\frac{12}{12} = 1$). Gehören mehrere Pfade zum selben Ereignis – etwa „genau ein Tor geschafft“ –, können sie im selben Durchgang nicht gleichzeitig eintreten; deshalb addiert die zweite Pfadregel (Pfadaddition) ihre Pfadwerte zu $\\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}$.",
+        "stumblingBlock": "„Für Tor $1$ habe ich $\\frac{3}{4}$ Chance und für Tor $2$ nochmal $\\frac{2}{3}$ – warum darf ich für beide Treffer nicht einfach addieren, und an welcher Stelle im Baumdiagramm wird überhaupt plus gerechnet?“",
+        "openQuestion": "Beim Bogenschießen trifft Finn Scheibe $1$ mit Wahrscheinlichkeit $\\frac{4}{5}$ und die kleinere Scheibe $2$ unabhängig davon mit $\\frac{1}{2}$. Wie wahrscheinlich erzielt er 1) **beide** Treffer und 2) **genau einen** Treffer?",
+        "openQuestionAnswer": "1) Für beide Treffer führt genau ein Pfad über $\\frac{4}{5}$ und $\\frac{1}{2}$; mit der ersten Pfadregel folgt $P(T_1 \\cap T_2) = \\frac{4}{5}\\cdot \\frac{1}{2} = \\frac{4}{10} = \\frac{2}{5} = 0{,}4$. 2) Zu „genau ein Treffer“ gehören die beiden sich ausschließenden Pfade $T_1 F_2$ und $F_1 T_2$ mit $P(T_1 F_2) = \\frac{4}{5}\\cdot \\frac{1}{2} = \\frac{4}{10}$ und $P(F_1 T_2) = \\frac{1}{5}\\cdot \\frac{1}{2} = \\frac{1}{10}$. Mit der zweiten Pfadregel addiert man beide zu $\\frac{4}{10} + \\frac{1}{10} = \\frac{5}{10} = \\frac{1}{2} = 0{,}5$ (Probe mit $P(F_1 F_2) = \\frac{1}{10}$: $\\frac{4 + 5 + 1}{10} = 1$).",
+        "prerequisites": "Bruchmultiplikation und Bruchaddition sowie Grundbegriffe einstufiger Zufallsversuche.",
+        "learningPath": {
+          "before": "Comic „Doppelt gezählt beim ‚Oder‘? Additionsregel und Vierfeldertafel“",
+          "current": "Baustein „Ereignisse als Mengen und Pfade“ · Erste und zweite Pfadregel am mehrstufigen Baumdiagramm sicher trennen",
+          "next": "Comic „Zufall mit Ziffern testen: Wie Monte-Carlo-Simulationen schätzen“"
+        },
+        "curriculumAnchor": "Gymnasium Sek I und Sek II, alle 16 Bundesländer (in allen 16 Ländern sowohl in Sek I als auch im gesamten Sek-II-Lernpfad von Grundkurs und Leistungskurs verankert; im kanonischen SkillPilot-Kurs Q1: Baumdiagramme und Pfadregeln für zusammengesetzte Experimente nutzen)",
+        "keywords": [
+          "Baumdiagramm Pfadregeln erklären",
+          "erste und zweite Pfadregel Multiplikation Addition",
+          "mehrstufige Zufallsexperimente Baumdiagramm",
+          "Stochastik Oberstufe Gymnasium",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu Baumdiagramm und Pfadregeln: Schüler Finn fragt bei einem zweistufigen Drohnen-Parcours mit Trefferchancen 3/4 an Tor 1 und 2/3 an Tor 2, warum man für beide Tore nicht addiert; das Baumdiagramm zeigt die vier Pfade T1T2 mit 6/12 gleich 1/2, T1F2 mit 3/12, F1T2 mit 2/12 und F1F2 mit 1/12 und erklärt die Multiplikation längs eines Pfades sowie die Addition 3/12 plus 2/12 gleich 5/12 für genau ein Tor.",
+        "panels": [
+          "Panel 1 – Zweistufiger Drohnen-Parcours: Tor $1$ gelingt mit $\\frac{3}{4}$ ($F_1$: $\\frac{1}{4}$), Tor $2$ unabhängig mit $\\frac{2}{3}$ ($F_2$: $\\frac{1}{3}$).",
+          "Panel 2 – Finns Frage: Warum rechnet man für beide Tore nicht $\\frac{3}{4} + \\frac{2}{3}$, und wo wird im Baum addiert?",
+          "Panel 3 – Beide Pfadregeln am Baum: Längs eines Pfades malnehmen ($P(T_1 \\cap T_2) = \\frac{3}{4}\\cdot \\frac{2}{3} = \\frac{1}{2}$), verschiedene passende Pfade am Ende addieren ($P(\\text{genau 1 Tor}) = \\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}$).",
+          "Panel 4 – Schlussfrage zum Bogenschießen mit Trefferchancen $\\frac{4}{5}$ und $\\frac{1}{2}$."
+        ]
+      },
+      "en": {
+        "title": "Multiply or Add? The Two Path Rules on a Tree Diagram",
+        "goalTitle": "Use tree diagrams and path rules for compound experiments",
+        "summary": "On a tree diagram, multiply branch probabilities along a single path (“a fraction of a fraction”, first path rule)—and add the probabilities of distinct paths at the tips when several paths belong to your event (second path rule)!",
+        "coreIdea": "A mini-drone flies through two independent gates in sequence: Gate $1$ succeeds with probability $\\frac{3}{4}$ ($T_1$, miss $F_1$ with $\\frac{1}{4}$) and Gate $2$ with $\\frac{2}{3}$ ($T_2$, miss $F_2$ with $\\frac{1}{3}$). Adding $\\frac{3}{4} + \\frac{2}{3} = \\frac{17}{12} > 1$ for clearing both gates produces an impossible number greater than $1$! In the long run, three quarters of all flights clear Gate $1$, and *of those*, two thirds also clear Gate $2$: taking a fraction of a fraction is multiplication, giving the first path rule $P(T_1 \\cap T_2) = \\frac{3}{4}\\cdot \\frac{2}{3} = \\frac{6}{12} = \\frac{1}{2}$. Likewise the other three paths carry $P(T_1 F_2) = \\frac{3}{4}\\cdot \\frac{1}{3} = \\frac{3}{12}$, $P(F_1 T_2) = \\frac{1}{4}\\cdot \\frac{2}{3} = \\frac{2}{12}$, and $P(F_1 F_2) = \\frac{1}{4}\\cdot \\frac{1}{3} = \\frac{1}{12}$ (total $\\frac{12}{12} = 1$). When several paths satisfy an event—such as “clearing exactly one gate”—they cannot happen in the same run, so the second path rule adds their path probabilities: $\\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}$.",
+        "stumblingBlock": "“I have a $\\frac{3}{4}$ chance at Gate $1$ and $\\frac{2}{3}$ at Gate $2$—why can't I add them for clearing both, and where do we ever add on a tree diagram?”",
+        "openQuestion": "In archery, Finn hits Target $1$ with probability $\\frac{4}{5}$ and smaller Target $2$ independently with probability $\\frac{1}{2}$. What are the probabilities of 1) hitting **both** targets and 2) hitting **exactly one** target?",
+        "openQuestionAnswer": "1) Hitting both targets follows the single path $\\frac{4}{5}$ then $\\frac{1}{2}$, so the first path rule gives $P(T_1 \\cap T_2) = \\frac{4}{5}\\cdot \\frac{1}{2} = \\frac{4}{10} = \\frac{2}{5} = 0.4$. 2) “Exactly one hit” comprises the two mutually exclusive paths $T_1 F_2$ and $F_1 T_2$ with $P(T_1 F_2) = \\frac{4}{5}\\cdot \\frac{1}{2} = \\frac{4}{10}$ and $P(F_1 T_2) = \\frac{1}{5}\\cdot \\frac{1}{2} = \\frac{1}{10}$. By the second path rule, adding them gives $\\frac{4}{10} + \\frac{1}{10} = \\frac{5}{10} = \\frac{1}{2} = 0.5$ (check with $P(F_1 F_2) = \\frac{1}{10}$: $\\frac{4 + 5 + 1}{10} = 1$).",
+        "prerequisites": "Multiplying and adding fractions plus basic single-stage probability.",
+        "learningPath": {
+          "before": "Comic “Counted Twice in ‘Or’? The Addition Rule and Two-Way Tables”",
+          "current": "Building block “Events as sets and paths” · Separating path multiplication and path addition on multi-stage trees",
+          "next": "Comic “Testing Chance with Digits: How Monte Carlo Simulations Estimate”"
+        },
+        "curriculumAnchor": "German Gymnasium Lower and Upper Secondary across all 16 federal states (anchored across all 16 states in both lower secondary and the full GK/LK upper-secondary routes; canonical SkillPilot course Q1: using tree diagrams and path rules for compound experiments)",
+        "keywords": [
+          "tree diagram path rules multiply add",
+          "first and second path rule probability",
+          "multi-stage probability tree high school",
+          "compound events tree diagram worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on tree diagrams and path rules: pupil Finn looks at a two-gate drone course with hit probabilities 3/4 at Gate 1 and 2/3 at Gate 2 and asks why we do not add for clearing both; the tree diagram displays the four paths T1T2 at 6/12 equals 1/2, T1F2 at 3/12, F1T2 at 2/12, and F1F2 at 1/12, contrasting multiplication along one path with adding 3/12 plus 2/12 equals 5/12 across paths for exactly one gate.",
+        "panels": [
+          "Panel 1 – Two-gate drone course: Gate $1$ clears with $\\frac{3}{4}$ ($F_1$: $\\frac{1}{4}$), Gate $2$ independently with $\\frac{2}{3}$ ($F_2$: $\\frac{1}{3}$).",
+          "Panel 2 – Finn's question: Why not add $\\frac{3}{4} + \\frac{2}{3}$ for clearing both, and where do we add on a tree?",
+          "Panel 3 – Both path rules on the tree: Multiply along one path ($P(T_1 \\cap T_2) = \\frac{3}{4}\\cdot \\frac{2}{3} = \\frac{1}{2}$), add matching path tips ($P(\\text{exactly 1 gate}) = \\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}$).",
+          "Panel 4 – Closing question on archery shots with hit probabilities $\\frac{4}{5}$ and $\\frac{1}{2}$."
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "simulation-und-monte-carlo",
+      "assetSlug": "q1-stoch-03-simulation-monte-carlo",
+      "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+      "learner": "Jonas",
+      "de": {
+        "title": "Zufall mit Ziffern testen: Wie Monte-Carlo-Simulationen schätzen",
+        "goalTitle": "Stochastische Simulationen und Monte-Carlo-Verfahren deuten",
+        "summary": "Beim Monte-Carlo-Verfahren übersetzt eine vorab festgelegte, faire Ziffernregel jeden unabhängigen Einzelschritt in eine frische Zufallsziffer; jeder ganze Durchgang zählt einmal als $1$ oder $0$, und die relative Trefferhäufigkeit $h_n$ schwankt bei kleinem $n$, pendelt sich aber bei großen Laufzahlen nahe dem Modellwert $p$ ein!",
+        "coreIdea": "Wie schätzt man ohne echtes Glücksrad die Chance, bei $3$ unabhängigen Drehungen eines $30\\,\\%$-Rads ($p = 0{,}3$) mindestens $2$ Treffer zu erzielen? Unter den zehn gleichwahrscheinlichen Zufallsziffern $0$ bis $9$ ordnet man vorab genau drei Ziffern einem Treffer zu, etwa $\\{0, 1, 2\\} \\mapsto T$ ($\\frac{3}{10} = 0{,}3$) und $\\{3, \\dots, 9\\} \\mapsto N$ ($\\frac{7}{10} = 0{,}7$). Jede Drehung bekommt ihre eigene frische Ziffer, drei Ziffern bilden eine Runde, und jede Runde wird nur einmal mit $1$ (ab zwei Treffern) oder $0$ markiert – selbst `112` mit drei Treffern ist genau eine gewonnene Runde! In zehn Blöcken (`410` ✓, `875` ✗, `209` ✓, `634` ✗, `112` ✓, `593` ✗, `748` ✗, `326` ✗, `954` ✗, `087` ✗) liefern $3$ gewonnene Runden den Schätzwert $h_{10} = \\frac{3}{10} = 0{,}30$. Das beweist nicht $p = 0{,}30$: Kleine Stichproben schwanken spürbar; bei $n = 1000$ Läufen (z. B. $h_{1000} = \\frac{219}{1000} = 0{,}219$) stabilisiert sich der Anteil dicht am exakten Pfadwert $p = 3\\cdot 0{,}3^2\\cdot 0{,}7 + 0{,}3^3 = 0{,}216$ (viermal so viele unabhängige Läufe halbieren etwa die typische Schwankung).",
+        "stumblingBlock": "„Wie bilde ich ein $30\\,\\%$-Glücksrad mit einfachen Zufallsziffern $0$ bis $9$ fair ab – und wenn $3$ meiner $10$ Testrunden gewinnen, ist die wahre Wahrscheinlichkeit dann $0{,}30$?“",
+        "openQuestion": "Jonas simuliert zwei unabhängige Freiwürfe mit je $p = 0{,}4$ Trefferchance für das Ereignis „beide Würfe treffen“. Welche Ziffern aus $0$ bis $9$ ordnest du einem Treffer zu, welchen Schätzwert $h_5$ liefern damit die fünf Zweierblöcke `31 | 70 | 22 | 85 | 03` – und wie groß ist der genaue Modellwert $p$?",
+        "openQuestionAnswer": "Für $p = 0{,}4 = \\frac{4}{10}$ wählt man vorab vier der zehn Ziffern als Treffer, standardmäßig $\\{0, 1, 2, 3\\} \\mapsto T$ und $\\{4, 5, 6, 7, 8, 9\\} \\mapsto N$. Auswertung der fünf Zweierblöcke auf „beide treffen“ ($TT$): `31` ($TT$ ✓), `70` ($NT$ ✗), `22` ($TT$ ✓), `85` ($NN$ ✗), `03` ($TT$ ✓) – es gewinnen $3$ von $5$ Durchgängen, also $h_5 = \\frac{3}{5} = 0{,}60$. Nach der ersten Pfadregel beträgt der exakte Modellwert dagegen $p = 0{,}4 \\cdot 0{,}4 = 0{,}16$: Fünf Durchgänge allein können durch Zufall noch stark vom wahren Wert abweichen.",
+        "prerequisites": "Relative Häufigkeiten $h_n = k/n$ berechnen sowie Pfadmultiplikation bei unabhängigen Schritten.",
+        "learningPath": {
+          "before": "Comic „Malnehmen oder Addieren? Die zwei Pfadregeln am Baumdiagramm“",
+          "current": "Baustein „Eine Wahrscheinlichkeit mit einer Simulation schätzen“ · Zufallsziffern-Modelle und Monte-Carlo-Schwankung deuten",
+          "next": "Comic „90 % Erkennung – trotzdem nur 60 % echt? Bedingte Wahrscheinlichkeit verstehen“"
+        },
+        "curriculumAnchor": "Gymnasium Sek I und Sek II, alle 16 Bundesländer (in allen 16 Ländern im durchgehenden Gymnasium-Lernpfad von Grundkurs und Leistungskurs verankert; im kanonischen SkillPilot-Kurs Q1: stochastische Simulationen entwerfen und Monte-Carlo-Schätzwerte deuten)",
+        "keywords": [
+          "Monte Carlo Simulation Schule Zufallsziffern",
+          "stochastische Simulation relative Häufigkeit Gesetz der großen Zahlen",
+          "Wahrscheinlichkeit schätzen Simulation Mathematik",
+          "Stochastik Oberstufe Gymnasium",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zur Monte-Carlo-Simulation mit Zufallsziffern: Schüler Jonas will drei Drehungen eines 30-Prozent-Glücksrads auf mindestens zwei Treffer simulieren; mit der Zuordnung 0, 1, 2 gleich Treffer und 3 bis 9 gleich Niete liefern zehn Dreierblöcke 3/10 gleich 0,30, während das Verlaufsdiagramm bis n gleich 1000 Runden zeigt, wie sich die relative Häufigkeit bei 219/1000 gleich 0,219 nahe dem wahren Modellwert p gleich 0,216 einpendelt.",
+        "panels": [
+          "Panel 1 – Simulationsauftrag: Mindestens $2$ Treffer bei $3$ unabhängigen Drehungen eines $30\\,\\%$-Rads ($p = 0{,}3$) per Zufallsziffern $0\\text{–}9$ schätzen.",
+          "Panel 2 – Jonas' Frage: Wie übersetzt man $30\\,\\%$ in Ziffern $0\\text{–}9$, und beweist $\\frac{3}{10} = 0{,}30$ schon den wahren Wert?",
+          "Panel 3 – Ziffernblöcke & Stabilisierung: $\\{0,1,2\\} = T$, frische Ziffer je Schritt, $1/0$ je Runde; $h_{10} = 0{,}30$ schwankt noch, $h_{1000} = 0{,}219$ liegt dicht an $p = 0{,}216$.",
+          "Panel 4 – Schlussfrage zu zwei $40\\,\\%$-Freiwürfen auf den fünf Zweierblöcken `31 | 70 | 22 | 85 | 03`."
+        ]
+      },
+      "en": {
+        "title": "Testing Chance with Digits: How Monte Carlo Simulations Estimate",
+        "goalTitle": "Interpret stochastic simulations and Monte Carlo methods",
+        "summary": "In a Monte Carlo simulation, a fair pre-set digit rule maps each independent step to its own fresh random digit; each full round is scored once as $1$ or $0$, and while relative frequency $h_n$ swings at small $n$, large run counts settle close to the true model probability $p$!",
+        "coreIdea": "How can you estimate—without a physical wheel—the chance of getting at least $2$ hits in $3$ independent spins of a $30\\,\\%$ wheel ($p = 0.3$)? Among the ten equally likely random digits $0$ to $9$, assign three digits to a hit beforehand: $\\{0, 1, 2\\} \\mapsto T$ ($\\frac{3}{10} = 0.3$) and $\\{3, \\dots, 9\\} \\mapsto N$ ($\\frac{7}{10} = 0.7$). Every spin gets its own fresh digit, three digits form one round, and each round is marked once as $1$ ($\\ge 2$ hits) or $0$—even `112` with three hits counts as just one winning round! Across ten blocks (`410` ✓, `875` ✗, `209` ✓, `634` ✗, `112` ✓, `593` ✗, `748` ✗, `326` ✗, `954` ✗, `087` ✗), $3$ winning rounds give $h_{10} = \\frac{3}{10} = 0.30$. That does not prove $p = 0.30$: small samples fluctuate noticeably, whereas across $n = 1000$ rounds (e.g. $h_{1000} = \\frac{219}{1000} = 0.219$) the proportion settles near the exact path probability $p = 3\\cdot 0.3^2\\cdot 0.7 + 0.3^3 = 0.216$ (quadrupling independent trials roughly halves typical fluctuation).",
+        "stumblingBlock": "“How do I model a $30\\,\\%$ wheel fairly with random digits $0$ to $9$—and if $3$ of my $10$ test rounds win, does that mean the true probability is $0.30$?”",
+        "openQuestion": "Jonas simulates two independent free throws with $p = 0.4$ hit probability each for the event “both shots score”. Which digits from $0$ to $9$ should represent a hit, what estimate $h_5$ do the five two-digit blocks `31 | 70 | 22 | 85 | 03` produce with that rule—and what is the exact model probability $p$?",
+        "openQuestionAnswer": "For $p = 0.4 = \\frac{4}{10}$, assign four of the ten digits to a hit beforehand, naturally $\\{0, 1, 2, 3\\} \\mapsto T$ and $\\{4, 5, 6, 7, 8, 9\\} \\mapsto N$. Scoring the five pairs for “both score” ($TT$): `31` ($TT$ ✓), `70` ($NT$ ✗), `22` ($TT$ ✓), `85` ($NN$ ✗), `03` ($TT$ ✓)—$3$ of the $5$ trials succeed, giving $h_5 = \\frac{3}{5} = 0.60$. By the first path rule, the exact model probability is $p = 0.4 \\cdot 0.4 = 0.16$: five trials alone can still swing far from the true probability.",
+        "prerequisites": "Computing relative frequencies $h_n = k/n$ and multiplying probabilities of independent steps.",
+        "learningPath": {
+          "before": "Comic “Multiply or Add? The Two Path Rules on a Tree Diagram”",
+          "current": "Building block “Estimating a probability by simulation” · Designing random-digit simulations and interpreting Monte Carlo fluctuation",
+          "next": "Comic “90% Detection—Yet Only 60% Real? Understanding Conditional Probability”"
+        },
+        "curriculumAnchor": "German Gymnasium Lower and Upper Secondary across all 16 federal states (anchored in the full GK and LK learning paths across all 16 states; canonical SkillPilot course Q1: designing stochastic simulations and interpreting Monte Carlo estimates)",
+        "keywords": [
+          "Monte Carlo simulation random digits high school",
+          "estimating probability relative frequency long run",
+          "stochastic simulation math worksheet",
+          "high school probability simulation",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on Monte Carlo simulation with random digits: pupil Jonas simulates three spins of a 30 percent wheel for at least two hits; mapping 0, 1, 2 to hit and 3 through 9 to miss gives 3/10 equals 0.30 on ten 3-digit blocks, while the convergence chart out to n equals 1000 rounds shows relative frequency settling at 219/1000 equals 0.219 beside the true model value p equals 0.216.",
+        "panels": [
+          "Panel 1 – Simulation setup: Estimate “at least $2$ hits in $3$ spins” on a $30\\,\\%$ wheel ($p = 0.3$) using random digits $0\\text{–}9$.",
+          "Panel 2 – Jonas's question: How do digits $0\\text{–}9$ model $30\\,\\%$, and does $\\frac{3}{10} = 0.30$ prove the exact probability?",
+          "Panel 3 – Digit blocks & stabilization: $\\{0,1,2\\} = T$, fresh digit per spin, $1/0$ per round; $h_{10} = 0.30$ swings, while $h_{1000} = 0.219$ nears $p = 0.216$.",
+          "Panel 4 – Closing question on two $40\\,\\%$ free throws across the five pairs `31 | 70 | 22 | 85 | 03`."
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "bedingte-wahrscheinlichkeit",
+      "assetSlug": "q1-stoch-04-bedingte-wahrscheinlichkeit",
+      "goalId": "c2831918-26f1-421e-90fb-ce707689594e",
+      "learner": "Lena",
+      "de": {
+        "title": "90 % Erkennung – trotzdem nur 60 % echt? Bedingte Wahrscheinlichkeit verstehen",
+        "goalTitle": "Bedingte und gemeinsame Wahrscheinlichkeiten im Kontext unterscheiden",
+        "summary": "Dieselbe Schnittanzahl liefert drei völlig verschiedene Wahrscheinlichkeiten, je nachdem, auf welche Bezugsgruppe (Nenner) man sich bezieht: $P(A \\cap W)$ teilt durch alle Fälle, $P_A(W)$ nur durch die Gruppe $A$ und $P_W(A)$ im umgekehrten Baum durch alle Fälle mit $W$!",
+        "coreIdea": "Unter $100$ geprüften Leih-Akkus sind $20$ wirklich schwach ($A$) und $80$ fit ($\\overline A$). Ein Schnelltester warnt bei $18$ der $20$ schwachen Akkus rot ($A \\cap W = 18$, $A \\cap \\overline W = 2$), löst aber auch bei $12$ der $80$ fitten Akkus Fehlalarm aus ($\\overline A \\cap W = 12$, $\\overline A \\cap \\overline W = 68$). Alle drei gesuchten Brüche haben im Zähler dieselben $18$ Akkus, aber die Bedingung unten im Index wechselt das Ganze (den Nenner): 1) Unter **allen $100$** Akkus sind $P(A \\cap W) = \\frac{18}{100} = 18\\,\\%$ zugleich schwach *und* rot markiert (gemeinsame Wahrscheinlichkeit). 2) Unter den **$20$ schwachen** Akkus erkennt der Tester $P_A(W) = \\frac{18}{20} = 90\\,\\%$ (gleichbedeutend geschrieben $P(W \\mid A)$). 3) Leuchtet jedoch die rote Warnung, bezieht sich die Frage auf **alle $18 + 12 = 30$ Warnungen**: Im umgekehrten Baum (zuerst $P(W) = \\frac{30}{100}$) gilt $P_W(A) = \\frac{P(A \\cap W)}{P(W)} = \\frac{18}{30} = \\frac{3}{5} = 60\\,\\%$ – wegen der $12$ Fehlalarme aus der viel größeren fitten Gruppe sind nur $60\\,\\%$ der Warnungen wirklich schwach!",
+        "stumblingBlock": "„Der Tester erkennt doch $18$ von $20$ schwachen Akkus, also $90\\,\\%$! Wenn mein Akku jetzt rot blinkt, ist er dann nicht auch zu $90\\,\\%$ schwach – oder verwechsle ich $P_A(W)$, $P(A \\cap W)$ und $P_W(A)$?“",
+        "openQuestion": "In einer Schulbibliothek sind von $80$ Rückgaben $20$ verspätet ($V$); eine Erinnerungs-App hatte vorab $25$ Ausleihen markiert ($M$), darunter $15$ tatsächlich verspätete Bücher ($V \\cap M = 15$). Wie lauten $P(V \\cap M)$, $P_V(M)$ und $P_M(V)$ – und welcher der drei Werte beschreibt, wie verlässlich eine App-Markierung ist?",
+        "openQuestionAnswer": "Alle drei Brüche haben den Zähler $|V \\cap M| = 15$, aber unterschiedliche Bezugsgruppen: 1) Gemeinsamer Anteil unter allen $80$ Rückgaben: $P(V \\cap M) = \\frac{15}{80} = \\frac{3}{16} = 0{,}1875$ ($18{,}75\\,\\%$). 2) Erkennungsquote unter den $20$ Verspätungen: $P_V(M) = \\frac{15}{20} = \\frac{3}{4} = 0{,}75$ ($75\\,\\%$). 3) Anteil echter Verspätungen unter allen $25$ App-Markierungen: $P_M(V) = \\frac{15}{25} = \\frac{3}{5} = 0{,}60$ ($60\\,\\%$). Genau $P_M(V) = 60\\,\\%$ misst die Verlässlichkeit einer vorliegenden Markierung (die übrigen $10$ der $25$ Markierungen waren pünktlich).",
+        "prerequisites": "Vierfeldertafeln aus Anzahlen aufstellen sowie Pfadregeln in zweistufigen Baumdiagrammen.",
+        "learningPath": {
+          "before": "Comic „Zufall mit Ziffern testen: Wie Monte-Carlo-Simulationen schätzen“",
+          "current": "Baustein „Bedingte Wahrscheinlichkeit und Unabhängigkeit“ · $P(A \\cap B)$, $P_A(B)$ und $P_B(A)$ über ihre Bezugsgruppe trennen",
+          "next": "Comic „Mehr Treffer, aber gleiche Quote? Stochastische Unabhängigkeit prüfen“"
+        },
+        "curriculumAnchor": "Gymnasium Sek I und Sek II, alle 16 Bundesländer (in allen 16 Ländern im vollständigen Gymnasium-Lernpfad von Grundkurs und Leistungskurs verankert; im kanonischen SkillPilot-Kurs Q1: bedingte und gemeinsame Wahrscheinlichkeiten im Kontext unterscheiden und Bäume umkehren)",
+        "keywords": [
+          "bedingte Wahrscheinlichkeit Vierfeldertafel Baum umkehren",
+          "P_A(B) und P_B(A) unterscheiden Fehlalarm",
+          "bedingte vs gemeinsame Wahrscheinlichkeit erklären",
+          "Stochastik Oberstufe Gymnasium",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu bedingter und gemeinsamer Wahrscheinlichkeit: Schülerin Lena fragt bei 100 Leih-Akkus mit 20 schwachen A (davon 18 rote Warnungen W) und 80 fitten (davon 12 Fehlalarme W), warum eine rote Warnung nicht zu 90 Prozent schwach bedeutet; Vierfeldertafel und umgekehrter Baum zeigen denselben Zähler 18 über drei verschiedenen Nennern: P(A geschnitten W) gleich 18/100 gleich 18 Prozent, P_A(W) gleich 18/20 gleich 90 Prozent und P_W(A) gleich 18/30 gleich 60 Prozent.",
+        "panels": [
+          "Panel 1 – Akku-Schnelltest an $100$ Akkus: $20$ schwach ($18\\times W$, $2\\times \\overline W$), $80$ fit ($12\\times W$, $68\\times \\overline W$).",
+          "Panel 2 – Lenas Frage: $18$ von $20$ sind $90\\,\\%$ – warum ist ein rot warnender Akku dann nicht zu $90\\,\\%$ schwach?",
+          "Panel 3 – Drei Bezugsgruppen in Tafel & umgekehrtem Baum: $P(A \\cap W) = \\frac{18}{100} = 18\\,\\%$, $P_A(W) = \\frac{18}{20} = 90\\,\\%$, aber unter allen $30$ Warnungen gilt $P_W(A) = \\frac{18}{30} = 60\\,\\%$.",
+          "Panel 4 – Schlussfrage zu $80$ Bibliotheks-Rückgaben ($20$ verspätet, $25$ markiert, $15$ beides)."
+        ]
+      },
+      "en": {
+        "title": "90% Detection—Yet Only 60% Real? Understanding Conditional Probability",
+        "goalTitle": "Distinguish conditional and joint probabilities in context",
+        "summary": "The exact same overlap count yields three completely different probabilities depending on which reference group sits in the denominator: $P(A \\cap W)$ divides by everyone, $P_A(W)$ divides by group $A$, and $P_W(A)$ on the reversed tree divides by everyone with $W$!",
+        "coreIdea": "Among $100$ tested rental batteries, $20$ are truly weak ($A$) and $80$ are healthy ($\\overline A$). A quick-tester flashes red ($W$) on $18$ of the $20$ weak batteries ($A \\cap W = 18$, $A \\cap \\overline W = 2$), yet also triggers $12$ false alarms among the $80$ healthy ones ($\\overline A \\cap W = 12$, $\\overline A \\cap \\overline W = 68$). All three fractions share numerator $18$, while the subscript condition swaps the reference group (denominator): 1) Across **all $100$** batteries, $P(A \\cap W) = \\frac{18}{100} = 18\\,\\%$ are both weak *and* flashing red (joint probability). 2) Among the **$20$ weak** batteries, the tester catches $P_A(W) = \\frac{18}{20} = 90\\,\\%$ (equivalently written $P(W \\mid A)$). 3) Once the red light flashes, however, the reference group is **all $18 + 12 = 30$ red warnings**: on the reversed tree (starting with $P(W) = \\frac{30}{100}$), $P_W(A) = \\frac{P(A \\cap W)}{P(W)} = \\frac{18}{30} = \\frac{3}{5} = 60\\,\\%$—the $12$ false alarms from the large healthy group bring the reliability of a warning down to $60\\,\\%$!",
+        "stumblingBlock": "“The tester catches $18$ out of $20$ weak batteries—that's $90\\,\\%$! When my battery flashes red, isn't it $90\\,\\%$ likely to be weak too, or am I swapping $P_A(W)$, $P(A \\cap W)$, and $P_W(A)$?”",
+        "openQuestion": "Out of $80$ school-library returns, $20$ are late ($V$); a reminder app had flagged $25$ loans ($M$), including $15$ books that actually came back late ($V \\cap M = 15$). Find $P(V \\cap M)$, $P_V(M)$, and $P_M(V)$—which of the three measures how reliable an app flag is?",
+        "openQuestionAnswer": "All three fractions share numerator $|V \\cap M| = 15$ over distinct reference groups: 1) Joint share among all $80$ returns: $P(V \\cap M) = \\frac{15}{80} = \\frac{3}{16} = 0.1875$ ($18.75\\,\\%$). 2) Detection rate among the $20$ late books: $P_V(M) = \\frac{15}{20} = \\frac{3}{4} = 0.75$ ($75\\,\\%$). 3) True-late rate among all $25$ flagged loans: $P_M(V) = \\frac{15}{25} = \\frac{3}{5} = 0.60$ ($60\\,\\%$). $P_M(V) = 60\\,\\%$ measures how reliable a given flag is (the other $10$ of the $25$ flagged loans were returned on time).",
+        "prerequisites": "Building two-way contingency tables from counts and applying path rules on two-stage trees.",
+        "learningPath": {
+          "before": "Comic “Testing Chance with Digits: How Monte Carlo Simulations Estimate”",
+          "current": "Building block “Conditional probability and independence” · Separating $P(A \\cap B)$, $P_A(B)$, and $P_B(A)$ via their reference groups",
+          "next": "Comic “More Hits, Yet the Same Rate? Testing Stochastic Independence”"
+        },
+        "curriculumAnchor": "German Gymnasium Lower and Upper Secondary across all 16 federal states (anchored in the full GK and LK routes across all 16 states; canonical SkillPilot course Q1: distinguishing conditional and joint probabilities in context and reversing tree diagrams)",
+        "keywords": [
+          "conditional vs joint probability false positive",
+          "reverse tree diagram two-way table Bayes intuition",
+          "P(A|B) vs P(B|A) base rate fallacy high school",
+          "high school conditional probability worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on conditional versus joint probability: pupil Lena looks at 100 rental batteries with 20 weak A (18 red warnings W) and 80 healthy (12 false alarms W), asking why a red warning is not 90 percent likely to be weak; the two-way table and reversed tree show the same numerator 18 over three different denominators: P(A intersection W) equals 18/100 equals 18 percent, P_A(W) equals 18/20 equals 90 percent, and P_W(A) equals 18/30 equals 60 percent.",
+        "panels": [
+          "Panel 1 – Quick-tester on $100$ batteries: $20$ weak ($18\\times W$, $2\\times \\overline W$), $80$ healthy ($12\\times W$, $68\\times \\overline W$).",
+          "Panel 2 – Lena's question: $18$ of $20$ is $90\\,\\%$—why isn't a red-flashing battery $90\\,\\%$ likely to be weak?",
+          "Panel 3 – Three denominators in table & reversed tree: $P(A \\cap W) = \\frac{18}{100} = 18\\,\\%$, $P_A(W) = \\frac{18}{20} = 90\\,\\%$, yet across all $30$ warnings $P_W(A) = \\frac{18}{30} = 60\\,\\%$.",
+          "Panel 4 – Closing question on $80$ library returns ($20$ late, $25$ flagged, $15$ both)."
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "stochastische-unabhaengigkeit",
+      "assetSlug": "q1-stoch-05-stochastische-unabhaengigkeit",
+      "goalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+      "learner": "Maja",
+      "de": {
+        "title": "Mehr Treffer, aber gleiche Quote? Stochastische Unabhängigkeit prüfen",
+        "goalTitle": "Stochastische Unabhängigkeit an Baumdiagrammen und Vierfeldertafeln prüfen",
+        "summary": "Zwei Ereignisse $A$ und $B$ sind genau dann stochastisch unabhängig, wenn die Bedingung die Wahrscheinlichkeit nicht verändert ($P_A(B) = P(B)$ für $P(A) > 0$) – gleichwertig gilt das Produktkriterium $P(A \\cap B) = P(A) \\cdot P(B)$!",
+        "coreIdea": "Von $60$ gleichwahrscheinlichen Vokabelkarten tragen $20$ eine Skizze ($A$) und $40$ keine ($\\overline A$). Sofort gewusst ($B$) wurden $12$ Karten mit Skizze und $24$ Karten ohne Skizze (insgesamt $36$ gewusst). Wer nur die absoluten Anzahlen $24$ und $12$ vergleicht, hält Karten ohne Skizze für überlegen – doch diese Gruppe war einfach doppelt so groß! Vergleicht man die Anteile in ihrer jeweiligen Gruppe, zeigt sich überall dieselbe Erfolgsquote: $P_A(B) = \\frac{12}{20} = \\frac{3}{5} = 0{,}60$, $P_{\\overline A}(B) = \\frac{24}{40} = \\frac{3}{5} = 0{,}60$ und insgesamt $P(B) = \\frac{36}{60} = \\frac{3}{5} = 0{,}60$. Im Baumdiagramm stehen hinter $A$ und $\\overline A$ dieselben Astwahrscheinlichkeiten. Ebenso bestätigt das Produktkriterium $P(A \\cap B) = \\frac{12}{60} = \\frac{1}{5} = P(A) \\cdot P(B) = \\frac{20}{60} \\cdot \\frac{36}{60} = \\frac{1}{3}\\cdot \\frac{3}{5}$: $A$ und $B$ sind stochastisch unabhängig! (Vorsicht: „Unabhängig“ heißt nicht „unvereinbar“ – schließen sich $A$ und $B$ mit $P(A), P(B) > 0$ gegenseitig aus, ist $P(A \\cap B) = 0 \\ne P(A)\\cdot P(B)$, sie sind dann gerade abhängig!)",
+        "stumblingBlock": "„Ohne Skizze wurden $24$ Karten gewusst und mit Skizze nur $12$ – beweist doppelt so viele Treffer nicht sofort, dass die Ereignisse voneinander abhängen?“",
+        "openQuestion": "Bei einer Schulfest-Tombola mit $50$ Losen sind $20$ rot ($R$) und $30$ blau ($\\overline R$); unter insgesamt $15$ Gewinnlosen ($G$) sind $9$ rote ($R \\cap G = 9$). Sind „rotes Los“ ($R$) und „Gewinn“ ($G$) stochastisch unabhängig? Prüfe sowohl über $P_R(G)$ im Vergleich zu $P(G)$ als auch mit dem Produktkriterium $P(R)\\cdot P(G)$!",
+        "openQuestionAnswer": "1) Quotenvergleich: Unter den roten Losen gewinnen $P_R(G) = \\frac{9}{20} = 0{,}45$ ($45\\,\\%$), unter allen $50$ Losen aber nur $P(G) = \\frac{15}{50} = 0{,}30$ ($30\\,\\%$, und unter den blauen Losen $P_{\\overline R}(G) = \\frac{6}{30} = 0{,}20$). Wegen $0{,}45 \\ne 0{,}30$ erhöht ein rotes Los die Gewinnchance. 2) Produktkriterium: $P(R \\cap G) = \\frac{9}{50} = 0{,}18$, während $P(R)\\cdot P(G) = \\frac{20}{50}\\cdot \\frac{15}{50} = 0{,}40 \\cdot 0{,}30 = 0{,}12$ ergibt. Wegen $0{,}18 \\ne 0{,}12$ sind $R$ und $G$ stochastisch **abhängig**.",
+        "prerequisites": "Bedingte Wahrscheinlichkeiten $P_A(B)$ aus Vierfeldertafeln und Baumdiagrammen ablesen.",
+        "learningPath": {
+          "before": "Comic „90 % Erkennung – trotzdem nur 60 % echt? Bedingte Wahrscheinlichkeit verstehen“",
+          "current": "Baustein „Bedingte Wahrscheinlichkeit und Unabhängigkeit“ · Stochastische Unabhängigkeit per Quotenvergleich und Produktkriterium prüfen",
+          "next": "Comic „Podium oder Team? Warum man beim Binomialkoeffizienten durch $k!$ teilt“"
+        },
+        "curriculumAnchor": "Gymnasium Sek I und Sek II, alle 16 Bundesländer (in allen 16 Ländern im vollständigen Gymnasium-Lernpfad von Grundkurs und Leistungskurs verankert; im kanonischen SkillPilot-Kurs Q1: stochastische Unabhängigkeit an Baumdiagrammen und Vierfeldertafeln prüfen)",
+        "keywords": [
+          "stochastische Unabhängigkeit prüfen Vierfeldertafel",
+          "Produktkriterium P(A geschnitten B) = P(A)*P(B)",
+          "unabhängig vs unvereinbar Stochastik",
+          "Stochastik Oberstufe Gymnasium",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zur stochastischen Unabhängigkeit: Schülerin Maja vergleicht 60 Vokabelkarten, von denen 12 von 20 mit Skizze A und 24 von 40 ohne Skizze gewusst wurden B, und fragt, ob doppelt so viele Treffer Abhängigkeit bedeuten; Baumdiagramm und Vierfeldertafel zeigen identische Quoten 12/20 gleich 24/40 gleich 36/60 gleich 3/5 sowie das erfüllte Produktkriterium 12/60 gleich 1/3 mal 3/5 gleich 1/5.",
+        "panels": [
+          "Panel 1 – $60$ Vokabelkarten: Mit Skizze $A$ ($12$ von $20$ gewusst), ohne Skizze $\\overline A$ ($24$ von $40$ gewusst).",
+          "Panel 2 – Majas Frage: Beweisen $24$ gegen $12$ Treffer nicht sofort einen Zusammenhang?",
+          "Panel 3 – Gleiche Quote & Produktkriterium: $P_A(B) = P_{\\overline A}(B) = P(B) = \\frac{3}{5} = 0{,}60$ und $P(A \\cap B) = \\frac{12}{60} = \\frac{1}{3}\\cdot \\frac{3}{5} = \\frac{1}{5} \\to$ unabhängig!",
+          "Panel 4 – Schlussfrage zur Tombola mit $50$ Losen ($20$ rot, $15$ Gewinne, $9$ rote Gewinne)."
+        ]
+      },
+      "en": {
+        "title": "More Hits, Yet the Same Rate? Testing Stochastic Independence",
+        "goalTitle": "Check stochastic independence using tree diagrams and contingency tables",
+        "summary": "Two events $A$ and $B$ are stochastically independent if and only if knowing $A$ leaves the probability of $B$ unchanged ($P_A(B) = P(B)$ for $P(A) > 0$)—equivalently, the product test $P(A \\cap B) = P(A) \\cdot P(B)$ holds!",
+        "coreIdea": "Out of $60$ equally likely vocabulary flashcards, $20$ carry a sketch ($A$) and $40$ do not ($\\overline A$). Pupils immediately recall ($B$) $12$ cards with a sketch and $24$ cards without one ($36$ recalled overall). Comparing the raw hit counts $24$ versus $12$ makes plain cards look superior—yet that group was simply twice as large! Matching each count to its own group reveals identical recall rates everywhere: $P_A(B) = \\frac{12}{20} = \\frac{3}{5} = 0.60$, $P_{\\overline A}(B) = \\frac{24}{40} = \\frac{3}{5} = 0.60$, and overall $P(B) = \\frac{36}{60} = \\frac{3}{5} = 0.60$. On the tree diagram, both second-stage branches carry $\\frac{3}{5}$. The product test confirms $P(A \\cap B) = \\frac{12}{60} = \\frac{1}{5} = P(A) \\cdot P(B) = \\frac{20}{60} \\cdot \\frac{36}{60} = \\frac{1}{3}\\cdot \\frac{3}{5}$: $A$ and $B$ are stochastically independent! (Watch out: “independent” never means “mutually exclusive”—if $A$ and $B$ with $P(A), P(B) > 0$ cannot happen together, $P(A \\cap B) = 0 \\ne P(A)\\cdot P(B)$, making them dependent!)",
+        "stumblingBlock": "“$24$ cards without a sketch were recalled versus only $12$ with one—doesn't twice as many hits prove right away that the two events are linked?”",
+        "openQuestion": "In a school raffle with $50$ tickets, $20$ are red ($R$) and $30$ are blue ($\\overline R$); out of $15$ winning tickets ($G$) overall, $9$ are red ($R \\cap G = 9$). Are “red ticket” ($R$) and “winning” ($G$) stochastically independent? Check both $P_R(G)$ vs. $P(G)$ and the product test $P(R)\\cdot P(G)$!",
+        "openQuestionAnswer": "1) Rate comparison: Among red tickets, $P_R(G) = \\frac{9}{20} = 0.45$ ($45\\,\\%$) win, whereas overall only $P(G) = \\frac{15}{50} = 0.30$ ($30\\,\\%$) win (and among blue tickets $P_{\\overline R}(G) = \\frac{6}{30} = 0.20$). Since $0.45 \\ne 0.30$, drawing red changes the chance of winning. 2) Product test: $P(R \\cap G) = \\frac{9}{50} = 0.18$, whereas $P(R)\\cdot P(G) = \\frac{20}{50}\\cdot \\frac{15}{50} = 0.40 \\cdot 0.30 = 0.12$. Because $0.18 \\ne 0.12$, $R$ and $G$ are stochastically **dependent**.",
+        "prerequisites": "Reading conditional probabilities $P_A(B)$ from two-way tables and tree diagrams.",
+        "learningPath": {
+          "before": "Comic “90% Detection—Yet Only 60% Real? Understanding Conditional Probability”",
+          "current": "Building block “Conditional probability and independence” · Testing independence via rate comparison and $P(A \\cap B) = P(A)\\cdot P(B)$",
+          "next": "Comic “Podium or Team? Why the Binomial Coefficient Divides by $k!$”"
+        },
+        "curriculumAnchor": "German Gymnasium Lower and Upper Secondary across all 16 federal states (anchored in the full GK and LK routes across all 16 states; canonical SkillPilot course Q1: testing stochastic independence using tree diagrams and two-way tables)",
+        "keywords": [
+          "test stochastic independence two-way table",
+          "product rule independence P(A and B) = P(A)P(B)",
+          "independent vs mutually exclusive probability",
+          "high school probability independence worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on testing stochastic independence: pupil Maja compares 60 flashcards where 12 of 20 with sketch A and 24 of 40 without sketch were recalled B, asking whether twice as many hits proves dependence; the tree diagram and two-way table show identical 3/5 rates (12/20 equals 24/40 equals 36/60 equals 0.60) and confirm the product test 12/60 equals 1/3 times 3/5 equals 1/5.",
+        "panels": [
+          "Panel 1 – $60$ flashcards: With sketch $A$ ($12$ of $20$ recalled), without sketch $\\overline A$ ($24$ of $40$ recalled).",
+          "Panel 2 – Maja's question: Doesn't $24$ hits versus $12$ prove right away that the events are linked?",
+          "Panel 3 – Matching rates & product test: $P_A(B) = P_{\\overline A}(B) = P(B) = \\frac{3}{5} = 0.60$ and $P(A \\cap B) = \\frac{12}{60} = \\frac{1}{3}\\cdot \\frac{3}{5} = \\frac{1}{5} \\to$ independent!",
+          "Panel 4 – Closing question on a $50$-ticket raffle ($20$ red, $15$ winners, $9$ red winners)."
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "auswahl-binomialkoeffizient",
+      "assetSlug": "q1-stoch-06-reihenfolge-binomialkoeffizient",
+      "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+      "learner": "Finn",
+      "de": {
+        "title": "Podium oder Team? Warum man beim Binomialkoeffizienten durch $k!$ teilt",
+        "goalTitle": "Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen",
+        "summary": "Zieht man $k$ verschiedene Elemente aus $n$ mit Beachtung der Reihenfolge, gibt es $n\\cdot (n-1)\\cdots (n-k+1)$ Möglichkeiten; zählt dagegen nur, wer im Team ist, bündelt der Binomialkoeffizient $\\binom{n}{k} = \\frac{n!}{(n-k)!\\cdot k!}$ („$n$ über $k$“, kein Bruch!) jeweils die $k!$ Vertauschungen derselben Gruppe zu einer einzigen Auswahl!",
+        "coreIdea": "Aus $5$ Finalistinnen und Finalisten $\\{A, B, C, D, E\\}$ sollen $3$ ausgewählt werden. Vergibt man Platz $1$, Platz $2$ und Platz $3$ (mit Reihenfolge), liefert die Produktregel des Zählens $5 \\cdot 4 \\cdot 3 = 60$ verschiedene Medaillen-Podien. Sucht man dagegen ein gleichberechtigtes Dreierteam ohne Ränge, steckt jedes feste Team wie $\\{A, B, C\\}$ genau $3! = 3\\cdot 2\\cdot 1 = 6$-mal in den $60$ Podien (`ABC`, `ACB`, `BAC`, `BCA`, `CAB`, `CBA`). Teilt man diese $3!$ inneren Umstellungen heraus, bleiben $\\binom{5}{3} = \\frac{5\\cdot 4\\cdot 3}{3\\cdot 2\\cdot 1} = \\frac{60}{6} = 10$ Teams – allgemein $\\binom{n}{k} = \\frac{n!}{(n-k)!\\cdot k!}$, gesprochen „$n$ über $k$“ (ohne Bruchstrich, denn $5$ durch $3$ wäre keine Anzahl!). Genauso leuchtet die Symmetrie $\\binom{n}{k} = \\binom{n}{n-k}$ sofort ein: Jede Auswahl von $3$ Teammitgliedern legt eindeutig die $2$ Personen fest, die draußen bleiben, also $\\binom{5}{3} = \\binom{5}{2} = \\frac{5\\cdot 4}{2\\cdot 1} = 10$ (und für Randwerte gilt $\\binom{n}{0} = \\binom{n}{n} = 1$ sowie $\\binom{n}{1} = n$).",
+        "stumblingBlock": "„Für $3$ Plätze aus $5$ Leuten rechne ich $5 \\cdot 4 \\cdot 3 = 60$. Warum schrumpft die Zahl beim Dreierteam plötzlich auf $10$ – und wieso steht in $\\binom{5}{3}$ gar kein Bruchstrich?“",
+        "openQuestion": "Aus $8$ qualifizierten Schulteams ziehen $3$ ohne Platzierung ins Landesfinale ein. 1) Wie viele verschiedene Final-Trios $\\binom{8}{3}$ gibt es – und welchem $\\binom{8}{k}$ für die ausgeschiedenen Teams entspricht das? 2) Wie viele geordnete Medaillen-Podien (Platz $1$, $2$, $3$) wären es mit Reihenfolge?",
+        "openQuestionAnswer": "1) Ohne Reihenfolge gibt es $\\binom{8}{3} = \\frac{8\\cdot 7\\cdot 6}{3\\cdot 2\\cdot 1} = \\frac{336}{6} = 56$ verschiedene Final-Trios. Weil jede Auswahl von $3$ Finalteams zugleich festlegt, welche $8 - 3 = 5$ Teams ausscheiden, gilt symmetrisch $\\binom{8}{3} = \\binom{8}{5} = 56$. 2) Mit Reihenfolge (Platz $1$, $2$, $3$) gibt es $8 \\cdot 7 \\cdot 6 = 336$ geordnete Podien – genau $3! = 6$-mal so viele wie ungeordnete Dreiergruppen.",
+        "prerequisites": "Produktregel des Zählens bei mehrstufigen Auswahlen sowie die Fakultätsschreibweise $k! = k\\cdot (k-1)\\cdots 1$ mit $0! = 1$.",
+        "learningPath": {
+          "before": "Comic „Mehr Treffer, aber gleiche Quote? Stochastische Unabhängigkeit prüfen“",
+          "current": "Baustein „Teams, Ämter und der Binomialkoeffizient“ · $\\binom{n}{k}$ über das Herausteilen von $k!$ und die Symmetrie $\\binom{n}{k} = \\binom{n}{n-k}$ verstehen",
+          "next": "Abschlussaufgaben zu „Zufall in mehreren Schritten“ sowie weiter zu Zufallsgrößen und Binomialverteilung in Q2 im SkillPilot-Coach"
+        },
+        "curriculumAnchor": "Gymnasium Sek I und Sek II, alle 16 Bundesländer (in allen 16 Ländern im vollständigen Gymnasium-Lernpfad von Grundkurs und Leistungskurs als Grundlage der Binomialverteilung verankert; im kanonischen SkillPilot-Kurs Q1: Binomialkoeffizienten kombinatorisch deuten und Auswahlen mit und ohne Reihenfolge unterscheiden)",
+        "keywords": [
+          "Binomialkoeffizient n über k erklären",
+          "Kombination ohne Zurücklegen mit ohne Reihenfolge",
+          "warum durch k Fakultät teilen Kombinatorik",
+          "Stochastik Oberstufe Binomialverteilung Vorbereitung",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu Reihenfolge, Fakultät und Binomialkoeffizient: Schüler Finn fragt bei 3 aus 5 Finalisten, warum aus 5 mal 4 mal 3 gleich 60 Podien nur 10 Dreierteams werden und warum 5 über 3 keinen Bruchstrich hat; das Diagramm bündelt die 3 Fakultät gleich 6 Reihenfolgen ABC, ACB, BAC, BCA, CAB, CBA durch Teilen durch 6 zu einem einzigen Team {A, B, C}, sodass 60 geteilt durch 6 gleich 10 Teams ergibt, ergänzt um die Symmetrie 5 über 3 gleich 5 über 2 gleich 10.",
+        "panels": [
+          "Panel 1 – Podium vs. Team aus $5$ Personen: Mit Rängen $5\\cdot 4\\cdot 3 = 60$, ohne Ränge $\\binom{5}{3} =\\ ?$",
+          "Panel 2 – Finns Frage: Warum bleiben beim Team nur $10$ Möglichkeiten – und warum ist $\\binom{5}{3}$ kein Bruch?",
+          "Panel 3 – Durch $3! = 6$ teilen & Symmetrie: Je $6$ Podiums-Reihenfolgen (`ABC` bis `CBA`) bilden $1$ Team $\\Rightarrow \\binom{5}{3} = \\frac{60}{6} = 10 = \\binom{5}{2}$ ($3$ drin $= 2$ draußen).",
+          "Panel 4 – Schlussfrage zu $3$ aus $8$ Schulteams ohne Ränge $\\binom{8}{3}$ im Vergleich zu Platz $1$, $2$, $3$."
+        ]
+      },
+      "en": {
+        "title": "Podium or Team? Why the Binomial Coefficient Divides by $k!$",
+        "goalTitle": "Interpret binomial coefficients combinatorially and calculate them in simple cases",
+        "summary": "Picking $k$ distinct items from $n$ when order matters gives $n\\cdot (n-1)\\cdots (n-k+1)$ arrangements; when only team membership matters, the binomial coefficient $\\binom{n}{k} = \\frac{n!}{(n-k)!\\cdot k!}$ (“$n$ choose $k$”, not a fraction!) collapses the $k!$ rearrangements of each group into one single selection!",
+        "coreIdea": "Three pupils are to be chosen from $5$ finalists $\\{A, B, C, D, E\\}$. Awarding 1st, 2nd, and 3rd place (order matters) gives $5 \\cdot 4 \\cdot 3 = 60$ distinct medal podiums by the product rule for counting. Forming an unranked 3-person team, however, means any fixed trio like $\\{A, B, C\\}$ appears $3! = 3\\cdot 2\\cdot 1 = 6$ times among those $60$ podiums (`ABC`, `ACB`, `BAC`, `BCA`, `CAB`, `CBA`). Dividing out those $3!$ internal rearrangements leaves $\\binom{5}{3} = \\frac{5\\cdot 4\\cdot 3}{3\\cdot 2\\cdot 1} = \\frac{60}{6} = 10$ teams—in general $\\binom{n}{k} = \\frac{n!}{(n-k)!\\cdot k!}$, read “$n$ choose $k$” (never draw a fraction bar, since $5$ divided by $3$ would not count sets!). Symmetry $\\binom{n}{k} = \\binom{n}{n-k}$ is just as transparent: picking $3$ members for the team uniquely specifies the $2$ left out, so $\\binom{5}{3} = \\binom{5}{2} = \\frac{5\\cdot 4}{2\\cdot 1} = 10$ (and at the extremes $\\binom{n}{0} = \\binom{n}{n} = 1$ and $\\binom{n}{1} = n$).",
+        "stumblingBlock": "“For $3$ places out of $5$ people I multiply $5 \\cdot 4 \\cdot 3 = 60$. Why does a 3-person team drop to just $10$ ways—and why is there no fraction bar inside $\\binom{5}{3}$?”",
+        "openQuestion": "Out of $8$ qualifying school teams, $3$ advance unranked to the state final. 1) How many distinct 3-team sets $\\binom{8}{3}$ exist—and which $\\binom{8}{k}$ for the eliminated teams equals it? 2) How many ordered medal podiums (1st, 2nd, 3rd place) would there be if order mattered?",
+        "openQuestionAnswer": "1) Without order there are $\\binom{8}{3} = \\frac{8\\cdot 7\\cdot 6}{3\\cdot 2\\cdot 1} = \\frac{336}{6} = 56$ distinct 3-team sets. Because choosing $3$ advancing teams uniquely determines which $8 - 3 = 5$ teams stay home, symmetry gives $\\binom{8}{3} = \\binom{8}{5} = 56$. 2) With order (1st, 2nd, 3rd place), there are $8 \\cdot 7 \\cdot 6 = 336$ ordered podiums—exactly $3! = 6$ times as many as unordered trios.",
+        "prerequisites": "Product rule for multi-step counting and factorial notation $k! = k\\cdot (k-1)\\cdots 1$ with $0! = 1$.",
+        "learningPath": {
+          "before": "Comic “More Hits, Yet the Same Rate? Testing Stochastic Independence”",
+          "current": "Building block “Teams, roles and the binomial coefficient” · Understanding $\\binom{n}{k}$ via dividing by $k!$ and symmetry $\\binom{n}{k} = \\binom{n}{n-k}$",
+          "next": "Closing tasks on “Multi-stage probability experiments” and onward to random variables and the binomial distribution in Q2 in the SkillPilot Coach"
+        },
+        "curriculumAnchor": "German Gymnasium Lower and Upper Secondary across all 16 federal states (anchored in the full GK and LK learning paths across all 16 states as the foundation for the binomial distribution; canonical SkillPilot course Q1: interpreting binomial coefficients combinatorially and distinguishing ordered from unordered selections)",
+        "keywords": [
+          "binomial coefficient n choose k divide by k factorial",
+          "permutations vs combinations high school",
+          "symmetry n choose k equals n choose n minus k",
+          "combinatorics probability worksheet high school",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on order, factorials, and the binomial coefficient: pupil Finn looks at choosing 3 from 5 finalists and asks why 5 times 4 times 3 equals 60 podiums drop to 10 teams and why 5 choose 3 has no fraction bar; the diagram groups the 3 factorial equals 6 orderings ABC, ACB, BAC, BCA, CAB, CBA via dividing by 6 into one single team {A, B, C} so 60 divided by 6 gives 10 teams, paired with symmetry 5 choose 3 equals 5 choose 2 equals 10.",
+        "panels": [
+          "Panel 1 – Podium vs. team from $5$ finalists: Ranked $5\\cdot 4\\cdot 3 = 60$, unranked $\\binom{5}{3} =\\ ?$",
+          "Panel 2 – Finn's question: Why do only $10$ teams remain—and why isn't $\\binom{5}{3}$ written with a fraction bar?",
+          "Panel 3 – Dividing by $3! = 6$ & symmetry: Every $6$ podium orderings (`ABC` to `CBA`) form $1$ team $\\Rightarrow \\binom{5}{3} = \\frac{60}{6} = 10 = \\binom{5}{2}$ ($3$ in $= 2$ out).",
+          "Panel 4 – Closing question on $3$ advancing teams out of $8$ schools $\\binom{8}{3}$ versus 1st/2nd/3rd podiums."
+        ]
+      }
+    }
+  ]
+}

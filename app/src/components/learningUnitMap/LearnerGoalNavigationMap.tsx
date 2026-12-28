@@ -13,8 +13,9 @@ import { learnerMapSubjectFilter, learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAP
   UNIT_MAP_PREVIEW_SUBJECT_IDS } from '../../utils/learnerNavigation/learnerUnitMapPreview'
 import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerUnitFixture'
 import type { LearningEntryProgress, LearningMapFixture } from './types'
-import { courseClassification } from '../../utils/curriculumCategory'
-import { publicMapNote } from '../../utils/publicLearningMap'
+import { goalMapPicture } from '../../utils/goalMapPicture'
+import { opensCourseChoice, publicMapStart } from '../../utils/publicLearningMap'
+import { CourseChoice } from './CourseChoice'
 import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
 import { GoalPathChip } from '../goalPath/GoalPathChip'
 import { MapGoalPath } from '../goalPath/MapGoalPath'
@@ -28,24 +29,17 @@ const subjectLabel = (landscapeId: string, english: boolean, courseTitles: Reado
     : landscapeId === PHYSICS_LANDSCAPE_ID ? english ? 'Physics' : 'Physik'
       : courseTitles.get(landscapeId) ?? (english ? 'Course' : 'Kurs')
 
-/** Lazy product adapter; the original GoalCard remains the only goal detail view. */
-/** The course boxes on the top level name their subject and kind of course in place of the bare word „Kurs“. */
-function withCourseClassification(fixture: LearningMapFixture, sources: LearnerGoalNavigationMapProps['canonicalGoalSources'],
-  language: 'de' | 'en'): LearningMapFixture {
-  const metas = new Map((sources ?? []).flatMap(({ meta }) => meta?.landscapeId ? [[meta.landscapeId, meta] as const] : []))
-  const entries = { ...fixture.entries }
-  let changed = false
-  for (const id of fixture.entries[fixture.rootId]?.children ?? []) {
-    const entry = entries[id]
-    const meta = entry?.subjects?.length === 1 ? metas.get(entry.subjects[0]) : undefined
-    const classification = meta && courseClassification(meta, language)
-    if (!entry || !classification) continue
-    entries[id] = { ...entry, eyebrow: classification }
-    changed = true
-  }
-  return changed ? { ...fixture, entries } : fixture
+/**
+ * A visitor's course is the one box of its top level. The choice of courses stands there instead, so the map opens one
+ * level below and names the course as the choice does.
+ */
+function belowCourseChoice(fixture: LearningMapFixture, title: string | undefined): LearningMapFixture {
+  const [id, ...others] = fixture.entries[fixture.rootId]?.children ?? []
+  if (!title || others.length || !fixture.entries[id]?.children?.length) return fixture
+  return { ...fixture, startScopeId: id, entries: { ...fixture.entries, [id]: { ...fixture.entries[id], title } } }
 }
 
+/** Lazy product adapter; the original GoalCard remains the only goal detail view. */
 export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMapProps) {
   const { goalIndexAll, visibleGoalIds,
     getMastery, completionWaivers, onPracticeFlashcards, getFlashcardSource, onOpenGoal, onRequestUnitStudy } = props
@@ -145,9 +139,11 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
   // Decks also follow their card goals on the unit boards that offer their cards, so the placement comes first.
   const placedFixture = useMemo(() => orderDecksByCardOrigins(placeUnitLearningResources(progressFixture, JSON.parse(placementKey)), cardOrigins),
     [progressFixture, placementKey, cardOrigins])
-  // A visitor who has chosen nothing yet sees where each course belongs: subject and school, university or other.
-  const fixture = useMemo(() => props.guest ? withCourseClassification(placedFixture, props.canonicalGoalSources, english ? 'en' : 'de')
-    : placedFixture, [placedFixture, props.guest, props.canonicalGoalSources, english])
+  const getGoalPicture = useCallback((id: string) => goalMapPicture(goalIndexAll.get(id)?.resourceLinks, language), [goalIndexAll, language])
+  const start = props.guest ? publicMapStart(location.search, language) : undefined
+  const courseTitle = start?.courses.find(({ here }) => here)?.title
+  const fixture = useMemo(() => belowCourseChoice(placedFixture, courseTitle), [placedFixture, courseTitle])
+  const [startsWithChoice] = useState(() => start && (start.unfinished || opensCourseChoice(location.search)))
   const requestStudy = useCallback(async (scopeId: string, goalId: string) => {
     return !onRequestUnitStudy || await onRequestUnitStudy(unitStudyScopeGoalId(progressFixture, scopeId, goalId, goalIndexAll))
   }, [progressFixture, goalIndexAll, onRequestUnitStudy])
@@ -206,16 +202,15 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     const regions = buildFocusRegions([fixture.rootId], children, seeds)
     return (id: string) => focusRegionOf(regions.has(id) ? regions : treeRegions, id)
   }, [fixture, treeRegions])
-  // „Lernkarte erkunden“ starts above the course: there the selected course is its box, which has no goal ID of its own.
+  // With only the course itself selected, the map opens on the course's own level, or a visitor's on the choice of courses.
   const { startScopeId } = fixture
-  const selectedEntryId = props.guest && startScopeId && !fixture.entries[props.selectedGoalId]
-    && (!props.selectedGoalId || fixture.entryPaths?.[props.selectedGoalId]?.at(-2) === startScopeId) ? startScopeId : props.selectedGoalId
-  // With only the course itself selected, the map of a learner opens on its own level.
-  const command = useMemo(() => (!selectedEntryId || (!props.guest && selectedEntryId === startScopeId)) && !props.revealRequest ? null : ({ entryId: selectedEntryId,
+  const courseItself = !props.selectedGoalId || props.selectedGoalId === startScopeId || (!!start && !!startScopeId
+    && !fixture.entries[props.selectedGoalId] && fixture.entryPaths?.[props.selectedGoalId]?.at(-2) === startScopeId)
+  const command = useMemo(() => courseItself && !props.revealRequest ? null : ({ entryId: props.selectedGoalId,
     // This is the global reveal sequence, independent of ordinary selection.
     nonce: props.revealRequest?.nonce ?? 0,
     revealEntryId: props.revealRequest?.entryId,
-  }), [props.guest, selectedEntryId, props.revealRequest, startScopeId])
+  }), [courseItself, props.selectedGoalId, props.revealRequest])
 
   if (!baseFixture.entries[baseFixture.rootId].children?.length) return <div className="learner-map-status" role="status" data-testid="learner-map-empty">
     <p>{english ? 'No learning goals are visible in this curriculum view.' : 'In dieser Lehrplanansicht sind keine Lernziele sichtbar.'}</p>
@@ -245,21 +240,19 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     })}
   </div> : undefined
 
-  const mapNote = props.guest ? publicMapNote(location.search, language) : undefined
   return <div className="learner-native-goal-map" data-testid="native-cockpit-map" data-map-view="units"
     data-selected-goal-id={props.selectedGoalId} data-map-active={props.active}>
     <div className="learner-goal-map-below" inert={!!pathGoalId}>
     <LearningUnitMap fixture={fixture} embedded active={props.active && !pathGoalId} headingMode="context"
-      rootLabel={props.guest ? english ? 'Learning goals' : 'Lernziele' : english ? 'My learning goals' : 'Meine Lernziele'}
-      // Looking around without signing in shows only courses whose map is finished; the visitor learns why there are few.
-      rootNote={mapNote}
+      rootLabel={start ? english ? 'Courses' : 'Kurse' : english ? 'My learning goals' : 'Meine Lernziele'}
+      rootBoard={start && startScopeId ? openCourse => <CourseChoice start={start} language={language} onOpenHere={() => openCourse(startScopeId)} /> : undefined}
       language={props.language} learnerProgress={props.guest ? undefined : progress} activeGoalId={props.activeGoalId}
       getFocusRegion={getFocusRegion}
-      initialScopeId={props.guest ? fixture.rootId : undefined}
+      initialScopeId={startsWithChoice ? fixture.rootId : undefined}
       command={command} assessmentContext={props.assessmentContext}
       toolbar={toolbar} locationBarContainer={pathGoalId && props.locationBarContainer ? null : props.locationBarContainer}
       renderGoalAction={GOAL_PATHS_AVAILABLE ? goalId => <GoalPathChip goalId={goalId} goals={catalogGoals} language={language} onOpen={openPath} focusRef={leavesPath} /> : undefined}
-      getGoalAction={getGoalAction} materialScopes={materialScopes}
+      getGoalPicture={getGoalPicture} getGoalAction={getGoalAction} materialScopes={materialScopes}
       onEntrySelect={(goalId) => {
         const goal = goalIndexAll.get(goalId)
         if (goal && !goal.personalCurriculumProjection?.presentationOnly) props.onSelectGoal(goalId)
@@ -268,7 +261,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
       onReturnToTree={props.onReturnToTree} onEscape={props.onEscape} />
     </div>
     {pathGoalId && <MapGoalPath goalId={pathGoalId} language={language} active={props.active} barContainer={props.locationBarContainer}
-      note={mapNote?.unfinished ? mapNote.text : undefined} getState={props.guest ? undefined : getPathState}
+      note={start?.unfinished ? start.text : undefined} getState={start ? undefined : getPathState}
       canOpenGoal={goalId => visibleGoalIds.has(goalId)} onShowPath={openPath} onClose={closePath}
       onOpenGoal={onOpenGoal && (goalId => { setOpenedPath(null); onOpenGoal(goalId) })} />}
   </div>

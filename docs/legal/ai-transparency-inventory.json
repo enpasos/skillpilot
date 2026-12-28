@@ -1630,73 +1630,68 @@
       "countingRule": "Source collections are counted by semantic collection; language and file-format variants remain separate physical files.",
       "collections": [
         {
-          "id": "homepage-learning-moment",
-          "sourceDir": "app/public/images",
-          "namePattern": "^skillpilot-learning-moment\\.png$",
+          "id": "homepage-story",
+          "sourceDir": "app/public/images/story",
           "sourceFiles": [
-            "skillpilot-learning-moment.png"
+            "cards-path.webp",
+            "cards-small.webp",
+            "cards-surroundings.webp",
+            "coach-small.webp",
+            "coach.webp",
+            "paper-small.webp",
+            "paper.webp"
           ],
-          "sourceDigestSha256": "0064564642ff737ef167c23d0162550f64438fa1abaf7620910cac950e8603f4",
+          "sourceDigestSha256": "18dd87250b4aaadddcb45bee7ac6adc80bcc8afa8f6b94b4fda0007ae4a2981d",
           "runtimeFiles": [
-            "app/public/images/skillpilot-learning-moment.png"
+            "app/public/images/story/cards-path.webp",
+            "app/public/images/story/cards-small.webp",
+            "app/public/images/story/cards-surroundings.webp",
+            "app/public/images/story/coach-small.webp",
+            "app/public/images/story/coach.webp",
+            "app/public/images/story/paper-small.webp",
+            "app/public/images/story/paper.webp"
           ],
-          "runtimeDigestSha256": "0064564642ff737ef167c23d0162550f64438fa1abaf7620910cac950e8603f4",
-          "classification": "Photorealistic AI-generated illustration of learning with a phone and notebook; a symbolic scene, not documentary evidence of a learner or the product interface.",
+          "runtimeDigestSha256": "18dd87250b4aaadddcb45bee7ac6adc80bcc8afa8f6b94b4fda0007ae4a2981d",
+          "classification": "AI-generated pictures of the story on the start page: two photorealistic scenes of learning (notebook and phone; learner, phone and a fictional robot) and sheets with wordless parts of reviewed goal pictures. Symbolic scenes, not documentary evidence of a learner or the product interface.",
           "provenance": {
-            "recordedOn": "2026-09-13",
-            "source": "User-supplied replacement writing image for the authorized local homepage image-switcher proposal",
-            "suppliedFileName": "ChatGPT Image 13. Sept. 2026, 07_25_01.png",
-            "providerAttribution": "The supplied filename identifies a ChatGPT export; no exact model, prompt or generation record has been independently established.",
-            "bytes": 1685008,
-            "width": 1448,
-            "height": 1086,
-            "sha256": "4d6563fa3a1ce6d08fb9e40b7ef6e094478559a129b791b79002985fac79f2e5",
-            "preservation": "Byte-identical import with original PNG metadata retained. The public asset is also the versioned source; Vite copies it into the frontend build without image transformation.",
-            "c2paContainerMarkerDetected": true,
-            "c2paCryptographicallyValidated": false
+            "recordedOn": "2026-12-28",
+            "photos": [
+              {
+                "pictures": [
+                  "paper.webp",
+                  "paper-small.webp"
+                ],
+                "originalFile": "app/public/images/skillpilot-learning-moment.png",
+                "suppliedFileName": "ChatGPT Image 13. Sept. 2026, 07_25_01.png",
+                "providerAttribution": "The supplied filename identifies a ChatGPT export; no exact model, prompt or generation record has been independently established.",
+                "width": 1448,
+                "height": 1086,
+                "sha256": "4d6563fa3a1ce6d08fb9e40b7ef6e094478559a129b791b79002985fac79f2e5",
+                "c2paContainerMarkerDetected": true
+              },
+              {
+                "pictures": [
+                  "coach.webp",
+                  "coach-small.webp"
+                ],
+                "originalFile": "app/public/images/skillpilot-voice-moment.png",
+                "suppliedFileName": "ChatGPT Image 13. Sept. 2026, 07_21_33.png",
+                "providerAttribution": "The supplied filename identifies a ChatGPT export; no exact model, prompt or generation record has been independently established.",
+                "width": 1672,
+                "height": 941,
+                "sha256": "0cc08faec23cbe42a34484f54f9d3e6f3276249ad2582c77a31e2277e7a0d76a",
+                "c2paContainerMarkerDetected": true
+              }
+            ],
+            "photoPreservation": "Scaled WebP editions without the container markers of the originals. The original PNG files left the public assets on 2026-12-28 by decision of the product owner; they stay in the Git history (last in commit 66d01165d2).",
+            "cards": "scripts/make_landing_story_pictures.py cuts them from the goal pictures named in scripts/config/landing-story-pictures.json; their providers are listed under goalVisualizations."
           },
           "contextualReview": {
-            "reviewedOn": "2026-09-13",
-            "reviewerRole": "AI-assisted repository visual review; the product owner supplied the image and requested a local proposal",
-            "decision": "Show an explicit AI-image notice at first exposure because the scene looks photographic. Do not treat the phone display as an actual screenshot, the depicted learner as a customer testimonial, or incidental brand marks as endorsements.",
+            "reviewedOn": "2026-12-28",
+            "reviewerRole": "AI-assisted repository visual review; the product owner looked at the story and ordered its pull request",
+            "decision": "The AI-image notice stays visible on the stage during the whole story. The robot, the speech bubble and the phone displays are illustrative, not a verbatim coach response or an actual screenshot. The depicted learners are no customer testimonial and incidental brand marks no endorsement.",
             "disclosureDe": "KI-generiert",
-            "disclosureEn": "AI-generated",
-            "publicationStatus": "Local proposal; production deployment and final layout acceptance are not established by this record."
-          }
-        },
-        {
-          "id": "homepage-voice-moment",
-          "sourceDir": "app/public/images",
-          "namePattern": "^skillpilot-voice-moment\\.png$",
-          "sourceFiles": [
-            "skillpilot-voice-moment.png"
-          ],
-          "sourceDigestSha256": "d638b108fcdc362b10ee5183aa258621271413e5cbe266b489665f52489f90a6",
-          "runtimeFiles": [
-            "app/public/images/skillpilot-voice-moment.png"
-          ],
-          "runtimeDigestSha256": "d638b108fcdc362b10ee5183aa258621271413e5cbe266b489665f52489f90a6",
-          "classification": "AI-generated illustration combining a photographic-looking learner and phone with a fictional robot and speech bubble to symbolize learning in conversation; not documentary evidence of a learner or the product interface.",
-          "provenance": {
-            "recordedOn": "2026-09-13",
-            "source": "User-supplied replacement voice image for the authorized local homepage image-switcher proposal",
-            "suppliedFileName": "ChatGPT Image 13. Sept. 2026, 07_21_33.png",
-            "providerAttribution": "The supplied filename identifies a ChatGPT export; no exact model, prompt or generation record has been independently established.",
-            "bytes": 2026695,
-            "width": 1672,
-            "height": 941,
-            "sha256": "0cc08faec23cbe42a34484f54f9d3e6f3276249ad2582c77a31e2277e7a0d76a",
-            "preservation": "Byte-identical import with original PNG metadata retained. The public asset is also the versioned source; Vite copies it into the frontend build without image transformation.",
-            "c2paContainerMarkerDetected": true,
-            "c2paCryptographicallyValidated": false
-          },
-          "contextualReview": {
-            "reviewedOn": "2026-09-13",
-            "reviewerRole": "AI-assisted repository visual review; the product owner supplied the image and authorized the local image-switcher proposal",
-            "decision": "Keep the contextual AI-image notice visible when this motif is selected. The robot, speech bubble and phone display are illustrative, not a promised product character, verbatim coach response or actual screenshot. Do not present the depicted learner as a customer testimonial or incidental brand marks as endorsements.",
-            "disclosureDe": "KI-generiert",
-            "disclosureEn": "AI-generated",
-            "publicationStatus": "Local proposal; production deployment and final layout acceptance are not established by this record."
+            "disclosureEn": "AI-generated"
           }
         },
         {
@@ -3277,6 +3272,85 @@
             "e2-kurv-06-tangente-normale.en.thumb.webp"
           ],
           "sourceDigestSha256": "577ca4e0cadddfb3731acc6f8d67d1d372175b4d5fff4d19d3104afd6f38d4db",
+          "runtimeFiles": [],
+          "runtimeDigestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "mathematik-q1-mehrstufiger-zufall-comics",
+          "sourceDir": "curricula/DE/Gymnasium/comics/mathematik/q1-mehrstufiger-zufall",
+          "sourceFiles": [
+            "q1-stoch-01-additionsregel-vierfeldertafel.de.png",
+            "q1-stoch-01-additionsregel-vierfeldertafel.en.png",
+            "q1-stoch-02-baumdiagramm-pfadregeln.de.png",
+            "q1-stoch-02-baumdiagramm-pfadregeln.en.png",
+            "q1-stoch-03-simulation-monte-carlo.de.png",
+            "q1-stoch-03-simulation-monte-carlo.en.png",
+            "q1-stoch-04-bedingte-wahrscheinlichkeit.de.png",
+            "q1-stoch-04-bedingte-wahrscheinlichkeit.en.png",
+            "q1-stoch-05-stochastische-unabhaengigkeit.de.png",
+            "q1-stoch-05-stochastische-unabhaengigkeit.en.png",
+            "q1-stoch-06-reihenfolge-binomialkoeffizient.de.png",
+            "q1-stoch-06-reihenfolge-binomialkoeffizient.en.png"
+          ],
+          "sourceDigestSha256": "0091a814dd3cba99bb7b37b32ced92df431c0f32860930bdecbb1962fc242bae",
+          "runtimeFiles": [
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-01-additionsregel-vierfeldertafel.de.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-01-additionsregel-vierfeldertafel.en.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-02-baumdiagramm-pfadregeln.de.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-02-baumdiagramm-pfadregeln.en.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-03-simulation-monte-carlo.de.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-03-simulation-monte-carlo.en.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-04-bedingte-wahrscheinlichkeit.de.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-04-bedingte-wahrscheinlichkeit.en.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-05-stochastische-unabhaengigkeit.de.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-05-stochastische-unabhaengigkeit.en.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-06-reihenfolge-binomialkoeffizient.de.png",
+            "app/public/comics/mathematik/q1-mehrstufiger-zufall/q1-stoch-06-reihenfolge-binomialkoeffizient.en.png"
+          ],
+          "runtimeDigestSha256": "4b60609e74b66ed173c7fee8b59d316dc1c20400d7254460978b39254a454895"
+        },
+        {
+          "id": "mathematik-q1-mehrstufiger-zufall-comics-web",
+          "sourceDir": "curricula/DE/Gymnasium/comics/mathematik/q1-mehrstufiger-zufall/web",
+          "sourceFiles": [
+            "q1-stoch-01-additionsregel-vierfeldertafel.de.og.jpg",
+            "q1-stoch-01-additionsregel-vierfeldertafel.de.page.webp",
+            "q1-stoch-01-additionsregel-vierfeldertafel.de.thumb.webp",
+            "q1-stoch-01-additionsregel-vierfeldertafel.en.og.jpg",
+            "q1-stoch-01-additionsregel-vierfeldertafel.en.page.webp",
+            "q1-stoch-01-additionsregel-vierfeldertafel.en.thumb.webp",
+            "q1-stoch-02-baumdiagramm-pfadregeln.de.og.jpg",
+            "q1-stoch-02-baumdiagramm-pfadregeln.de.page.webp",
+            "q1-stoch-02-baumdiagramm-pfadregeln.de.thumb.webp",
+            "q1-stoch-02-baumdiagramm-pfadregeln.en.og.jpg",
+            "q1-stoch-02-baumdiagramm-pfadregeln.en.page.webp",
+            "q1-stoch-02-baumdiagramm-pfadregeln.en.thumb.webp",
+            "q1-stoch-03-simulation-monte-carlo.de.og.jpg",
+            "q1-stoch-03-simulation-monte-carlo.de.page.webp",
+            "q1-stoch-03-simulation-monte-carlo.de.thumb.webp",
+            "q1-stoch-03-simulation-monte-carlo.en.og.jpg",
+            "q1-stoch-03-simulation-monte-carlo.en.page.webp",
+            "q1-stoch-03-simulation-monte-carlo.en.thumb.webp",
+            "q1-stoch-04-bedingte-wahrscheinlichkeit.de.og.jpg",
+            "q1-stoch-04-bedingte-wahrscheinlichkeit.de.page.webp",
+            "q1-stoch-04-bedingte-wahrscheinlichkeit.de.thumb.webp",
+            "q1-stoch-04-bedingte-wahrscheinlichkeit.en.og.jpg",
+            "q1-stoch-04-bedingte-wahrscheinlichkeit.en.page.webp",
+            "q1-stoch-04-bedingte-wahrscheinlichkeit.en.thumb.webp",
+            "q1-stoch-05-stochastische-unabhaengigkeit.de.og.jpg",
+            "q1-stoch-05-stochastische-unabhaengigkeit.de.page.webp",
+            "q1-stoch-05-stochastische-unabhaengigkeit.de.thumb.webp",
+            "q1-stoch-05-stochastische-unabhaengigkeit.en.og.jpg",
+            "q1-stoch-05-stochastische-unabhaengigkeit.en.page.webp",
+            "q1-stoch-05-stochastische-unabhaengigkeit.en.thumb.webp",
+            "q1-stoch-06-reihenfolge-binomialkoeffizient.de.og.jpg",
+            "q1-stoch-06-reihenfolge-binomialkoeffizient.de.page.webp",
+            "q1-stoch-06-reihenfolge-binomialkoeffizient.de.thumb.webp",
+            "q1-stoch-06-reihenfolge-binomialkoeffizient.en.og.jpg",
+            "q1-stoch-06-reihenfolge-binomialkoeffizient.en.page.webp",
+            "q1-stoch-06-reihenfolge-binomialkoeffizient.en.thumb.webp"
+          ],
+          "sourceDigestSha256": "172ae42577fdb02359b5b0969d32847afe3a753c8c8181bbe4efd11435ed323b",
           "runtimeFiles": [],
           "runtimeDigestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
