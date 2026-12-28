@@ -197,7 +197,8 @@ class LandCourses:
             fixed = list(zip([node['id'] for node in terms[1:]], [node['id'] for node in terms]))
             first = [target(goal_id) for goal_id in sorted(self.opening)] if i == 0 else []
             sections.append(section(self.slug + key, label, english, [*first, *terms], fixed))
-        root = next((node['id'] for node in view.get('rootNodes', ()) if node['kind'] == 'structure'), f'{self.slug}-root')
+        root = next((node['id'] for node in view.get('rootNodes', ()) if node['kind'] == 'structure'),
+                    self.slug + ('-seki-root' if stage == 'SekI' else '-root'))
         top = section(root, *self.names, sections, [(sections[1]['id'], sections[0]['id'])] if len(sections) == 2 else [])
 
         targets = set(members(top))

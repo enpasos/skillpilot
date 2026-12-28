@@ -22,8 +22,8 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 
 | Metric | Value |
 | --- | --- |
-| ordinary atomic goals reviewed | 409 |
-| goals without memory need | 285 |
+| ordinary atomic goals reviewed | 427 |
+| goals without memory need | 303 |
 | goals with intentional memory support | 124 |
 | goals needing developer review | 0 |
 | primary cards in scope | 130 |
