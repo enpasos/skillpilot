@@ -1,0 +1,1263 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "01e1c628-b947-5e94-9c2a-e97979438ff3",
+ "label": "blood-flow-through-a-narrowed-vessel",
+ "title": "Blutströmung an einer Engstelle",
+ "taskId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+ "contentSha256": "sha256:0060dae747cda859c5593f45de068c04276dabbecce31763032eeade0400ac0b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:38b26718cccd6a8183d58413886e2e07b0ffe50ec15fe141a2f4bc5129a4f7c0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6072ab2",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "measuring-earth-s-magnetic-field-with-a-compass-needle",
+   "blood-flow-through-a-narrowed-vessel",
+   "the-age-of-the-expanding-universe",
+   "electrons-at-narrow-potential-barriers"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 80,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-b6072ab2/manual/walk-manual-transcript-80.json",
+   "finalSha256": "sha256:3e8409b90774ecb4c8aec50c7373c078e83c9c97608ec4648b63a97795efbd56",
+   "sha256": "sha256:90ef0e170b1a371c8113ac2afca0d7bed26c46c1487f4562d711087fe6de6f65",
+   "bytes": 295609,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 126,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 18,
+   "firstGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 17
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+     "completed": true,
+     "turn": 21,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+     "completed": true,
+     "turn": 27,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+     "completed": true,
+     "turn": 30,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 3,
+   "stoppedAtGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f115d7938a3414e133992749f3d22d852cb5f56c72cf00c68d23c86901daabd5",
+    "rubricRevision": "sha256:d4b2749ddadc4fbdc7ff8acf5b51bc36917b7f188513dff3da13147e87f9e121",
+    "fingerprint": "sha256:8955b4d529f315ec878625ae16b4eacb484edbf91c03a821fa00ebfa24535cfa",
+    "passedAt": "2026-12-28T02:30:09.551681Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 1,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f115d7938a3414e133992749f3d22d852cb5f56c72cf00c68d23c86901daabd5",
+    "rubricRevision": "sha256:d4b2749ddadc4fbdc7ff8acf5b51bc36917b7f188513dff3da13147e87f9e121",
+    "fingerprint": "sha256:8955b4d529f315ec878625ae16b4eacb484edbf91c03a821fa00ebfa24535cfa",
+    "passedAt": "2026-12-28T02:30:09.551681Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+   "toTitle": "Galaxienentfernungen bestimmen und Verfahren beurteilen",
+   "to": {
+    "block": "the-age-of-the-expanding-universe",
+    "unitId": "d2753f19-099e-572f-9047-b35205d37fc7"
+   },
+   "turn": 33,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 17,
+   "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 33,
+   "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:26:37.055Z",
+   "endedAt": "2026-12-28T02:27:53.116Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:27:54.012Z",
+   "endedAt": "2026-12-28T02:30:32.830Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "333ca92b-a92c-46a9-86be-dea8ddbd43e0": "Strömungsbeispiele mit passenden Modellen erklären",
+  "f47a7fa0-b929-5264-b038-b83fd682967f": "Ultraschall in Medizin und Technik",
+  "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29": "Doppler-Effekt in der Medizin",
+  "439edd09-0115-5479-9bc2-9c20b48e31c8": "Ein Prüfkörper mit verborgener Engstelle",
+  "206a7d3d-9b11-56be-89ff-73898445c4f5": "Galaxienentfernungen bestimmen und Verfahren beurteilen",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2",
+  "c52d55c3-b687-586c-b0f9-8ffcd1069424": "Urknallmodell anhand kosmologischer Beobachtungen erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.9194,
+  "learnerUsd": 0.1644,
+  "totalUsd": 1.0838
+ },
+ "startedAt": "2026-12-28T02:26:37.055Z",
+ "finishedAt": "2026-12-28T02:30:32.830Z",
+ "transcript": [
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strömungsbeispiele mit passenden Modellen erklären\n\nHier beginnt eine neue Einheit, **Blutströmung an einer Engstelle**. Wir fangen mit dem einfacheren Fall an: Wasser in einem starren Rohr.\n\n**Die Frage:** Durch ein waagerechtes, volles Rohr fließen in jeder Sekunde 120 cm³ Wasser. Zuerst hat das Rohr eine Querschnittsfläche von 6,0 cm², dann wird es auf 2,0 cm² enger.\n\n**Was vermutest du?**\n1. Fließt das Wasser in der Engstelle schneller oder langsamer, und warum?\n2. Ist der Druck dort größer oder kleiner als im weiten Teil? Wie begründest du das?\n3. Welche Bedingungen müssten erfüllt sein, damit deine Begründungen gelten?\n\nEine erste Idee reicht. Wenn du lieber zuerst die Erklärung mit den Gesetzen dahinter sehen möchtest (Kontinuität, Bernoulli, Reynolds-Zahl, Stokes), sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f47a7fa0-b929-5264-b038-b83fd682967f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Strömungsbeispiele mit passenden Modellen erklären\n\nDas gehört zum Thema „Blutströmung an einer Engstelle“. Wir starten mit dem einfacheren Fall: Wasser in einem Rohr.\n\n**Die Situation:** Durch ein waagerechtes, volles, starres Rohr ohne Abzweig fließen in jeder Sekunde 120 cm³ Wasser. Die Querschnittsfläche ist zuerst 6,0 cm² groß und verengt sich dann auf 2,0 cm².\n\n**Was vermutest du?**\n1. Wo fließt das Wasser schneller, und wie schnell ungefähr in beiden Abschnitten?\n2. Wo ist der Druck größer, und warum?\n\nEine erste Idee reicht, auch wenn du unsicher bist. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann gehe ich das Beispiel mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f47a7fa0-b929-5264-b038-b83fd682967f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "In der Engstelle fließt das Wasser schneller: erst 120/6,0 = 20 cm/s, dann 120/2,0 = 60 cm/s, weil überall pro Sekunde gleich viel durchmuss. Der Druck müsste im weiten Teil größer sein, weil das Wasser ja beschleunigt werden muss und dafür von hinten stärker geschoben werden muss als von vorne, auch wenn sich das für mich erst komisch anfühlt.",
+   "coach": [
+    "Richtig, und deine Begründung trägt: Aus dem gleichen Volumen pro Sekunde folgen 20 cm/s und 60 cm/s. Die Wasserportion wird beim Übergang nur schneller, wenn der Druck hinter ihr größer ist als vor ihr. Dass es sich komisch anfühlt, ist normal, denn man verwechselt leicht „eng“ mit „gestaut und unter hohem Druck“.\n\nDie beiden Gesetze dahinter heißen:\n- **Kontinuitätsgleichung:** A₁v₁ = A₂v₂, also Querschnittsfläche mal mittlere Geschwindigkeit bleibt gleich.\n- **Bernoulli-Gleichung** (bei gleicher Höhe): p + ½ρv² bleibt gleich, mit dem Druck p und der Dichte ρ. Wo v größer ist, ist p kleiner.\n\nBeide gelten nur unter bestimmten Voraussetzungen. Dazu ein neuer Fall:\n\n**Öl fließt gleichmäßig durch eine lange, dünne, waagerechte Leitung.** Sie ist überall gleich weit, voll und dicht und hat keinen Abzweig. Am Ende misst man einen deutlich kleineren Druck als am Anfang.\n\n1. Was sagt die Kontinuitätsgleichung hier über die Geschwindigkeit am Anfang und am Ende?\n2. Was würde die Bernoulli-Gleichung dann für den Druck vorhersagen?\n3. Wie erklärst du den Widerspruch zur Messung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Leitung ist überall gleich weit, also A₁ = A₂. Aus A₁v₁ = A₂v₂ folgt v₁ = v₂: Das Öl ist am Ende genauso schnell wie am Anfang.\n\n2. Bernoulli bei gleicher Höhe: p₁ + ½ρv₁² = p₂ + ½ρv₂². Wegen v₁ = v₂ fallen die Geschwindigkeitsterme weg, also müsste p₁ = p₂ sein, ohne Druckabfall.\n\n3. Gemessen ist aber p₂ deutlich kleiner als p₁. Ich denke, das liegt an der Reibung: Öl ist zäh, es reibt an der Wand und auch in sich. Bernoulli gilt nur ohne Reibung, weil er so etwas wie Energieerhaltung ist, und hier geht ein Teil der Energie in Wärme. Der Druckunterschied schiebt also nicht, um das Öl schneller zu machen, sondern nur, um gegen die Reibung anzukommen. Die Kontinuitätsgleichung stimmt trotzdem, weil kein Öl verloren geht.",
+   "coach": [
+    "Alle drei Antworten stimmen. Du hast auch sauber getrennt: Die Reibung verletzt eine Voraussetzung von Bernoulli, die Kontinuitätsgleichung gilt trotzdem weiter.\n\nJetzt fehlen noch zwei Werkzeuge, bei denen Reibung eine Rolle spielt.\n\n**Stokes-Gesetz:** Bewegt sich eine kleine Kugel langsam durch eine Flüssigkeit, wird sie mit der Kraft F = 6πηrv gebremst. Dabei ist η die Zähigkeit, r der Radius und v die Geschwindigkeit. Es setzt eine ruhige, wirbelfreie Umströmung fern von Wänden voraus.\n\n**Reynolds-Zahl:** Re = ρvd/η vergleicht Trägheit mit Reibung; d ist der Durchmesser.\n- Bei einer **Kugel** passt Stokes nur, wenn Re viel kleiner als 1 ist.\n- In einem **geraden, runden Rohr** ist die Strömung unter etwa 2000 meist geordnet, weit darüber meist verwirbelt.\n\n**Deine Aufgabe** (Wasser: ρ = 1000 kg/m³, η = 1,0 · 10⁻³ Pa·s):\n\nIn einem tiefen Teich mit ruhigem Wasser sinken weit weg von Ufer und Grund:\n- ein kugeliges Lehmteilchen, Durchmesser 10 µm, mit 0,050 mm/s,\n- ein runder Kiesel, Durchmesser 2,0 cm, mit 1,0 m/s.\n\n1. Für welchen der beiden passt das Stokes-Gesetz? Belege es mit Re.\n2. Was passiert beim passenden Körper mit der Bremskraft, wenn er doppelt so schnell ist?\n3. Durch ein gerades, rundes Rohr mit 2,0 cm Durchmesser fließt Wasser mit im Mittel 1,0 m/s. Welche Art von Strömung erwartest du, und was bedeutet das für die Anwendung von Bernoulli?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stokes passt nur beim Lehmteilchen.**\nRe = ρvd/η, alles in SI-Einheiten:\n- Lehm: d = 1,0·10⁻⁵ m, v = 5,0·10⁻⁵ m/s, also Re = 1000 · 5,0·10⁻⁵ · 1,0·10⁻⁵ / 1,0·10⁻³ = 5,0·10⁻⁴. Das ist viel kleiner als 1, also passt Stokes.\n- Kiesel: d = 0,020 m, v = 1,0 m/s, also Re = 1000 · 1,0 · 0,020 / 1,0·10⁻³ = 2,0·10⁴. Das ist viel größer als 1, also passt Stokes nicht.\n\n**2. Doppelte Geschwindigkeit beim Lehmteilchen:**\nF = 6πηrv ist proportional zu v, also verdoppelt sich die Bremskraft. Mit r = 5,0·10⁻⁶ m (halber Durchmesser) wird aus etwa 4,7·10⁻¹² N dann 9,4·10⁻¹² N. Re wäre dann 1,0·10⁻³, also immer noch viel kleiner als 1, und Stokes darf man weiter benutzen.\n\n**3. Rohr:**\nRe = 1000 · 1,0 · 0,020 / 1,0·10⁻³ = 2,0·10⁴. Das liegt weit über 2000, also erwarte ich eine verwirbelte (turbulente) Strömung. In den Wirbeln geht Bewegungsenergie durch Reibung in Wärme über, deshalb fällt der Druck entlang des Rohrs auch bei gleicher Weite ab. Die einfache Bernoulli-Gleichung darf man dann nicht ohne Weiteres anwenden, höchstens als grobe Näherung über eine kurze Strecke. Die Kontinuitätsgleichung gilt für die mittlere Geschwindigkeit trotzdem.\n\nKurze Kontrolle: Kiesel und Rohr haben zufällig dieselbe Zahl, weil d und v gleich sind. Die Grenze ist aber verschieden (Kugel: viel kleiner als 1, Rohr: etwa 2000).",
+   "coach": [
+    "Alles richtig. **„Strömungsbeispiele mit passenden Modellen erklären“ ist aus meiner Sicht gemeistert und gespeichert.**\n\nGezeigt hast du:\n- **Kontinuität und Bernoulli:** Geschwindigkeiten berechnet, den Druckunterschied richtig begründet und bei der Ölleitung die Reibung als verletzte Voraussetzung erkannt.\n- **Stokes und Reynolds:** beide Körper richtig entschieden und die Proportionalität F ∼ v genutzt.\n- **Grenzwerte:** Deine Kontrolle am Schluss ist wichtig. Dieselbe Zahl Re = 2,0 · 10⁴ wird bei Kugel und Rohr an verschiedenen Grenzen gemessen.\n\nAls Nächstes sind **3 Lernkarten dieser Einheit fällig**. Danach würde „Ultraschall in Medizin und Technik“ folgen.\n\nMöchtest du jetzt die Karten üben, oder hast du vorher noch eine Frage zu den Strömungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f47a7fa0-b929-5264-b038-b83fd682967f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung mit den **3 fälligen Lernkarten** zur Blutströmung an einer Engstelle gestartet. Decke im Kartenfenster jede Karte auf und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Ultraschall in Medizin und Technik“ weiter. Falls du die Karten lieber überspringen willst oder kein Kartenfenster siehst, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "01e1c628-b947-5e94-9c2a-e97979438ff3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ultraschall in Medizin und Technik\n\nBisher ging es darum, wie Blut durch eine Engstelle strömt. Jetzt geht es darum, wie man mit Schall unter die Haut „schauen“ kann.\n\n**Die Situation:** Ein Schallkopf sitzt auf der Haut über einem Blutgefäß und schickt einen kurzen Ultraschallpuls senkrecht nach unten. Nach 26,0 µs kommt ein erstes Echo zurück, nach 33,8 µs ein zweites. Sie stammen von der vorderen und der hinteren Gefäßwand. Im Gewebe ist der Schall etwa 1540 m/s schnell.\n\n**Was meinst du?**\n1. Warum kommt an den Gefäßwänden überhaupt ein Echo zurück?\n2. Wie tief liegt die vordere Wand, und wie weit sind die beiden Wände voneinander entfernt?\n\nProbier es mit deiner ersten Idee. Wenn du lieber zuerst eine Erklärung möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f47a7fa0-b929-5264-b038-b83fd682967f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ eine neue Sitzung, falls diese dann abgelaufen ist (sie gilt 24 Stunden). Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ultraschall in Medizin und Technik\n\nEs gehört zum Abschnitt „Blutströmung an einer Engstelle“. Bevor man untersucht, wie Blut strömt, muss man das Gefäß erst einmal finden.\n\n**Die Situation:** Ein Schallkopf sitzt auf der Haut über einem Blutgefäß und sendet einen kurzen Ultraschallpuls senkrecht nach unten. Nach $26{,}0\\,\\mathrm{\\mu s}$ kommt ein Echo zurück, nach $33{,}8\\,\\mathrm{\\mu s}$ ein zweites. Sie stammen von der vorderen und der hinteren Gefäßwand. Im Gewebe ist der Schall etwa $c = 1540\\,\\mathrm{m/s}$ schnell.\n\n**Was meinst du:** Wie tief liegt das Gefäß, wie weit liegen die beiden Wände auseinander, und warum entsteht an einer Wand überhaupt ein Echo?\n\nEine erste Idee reicht, auch wenn du unsicher bist. Wenn das Thema neu für dich ist, sag einfach „erklär es mir“, dann gehen wir es zusammen am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, der Schall läuft hin und zurück, also liegt die vordere Wand bei $1540 \\cdot 26{,}0\\cdot10^{-6}/2 \\approx 2{,}0\\,\\mathrm{cm}$ und die hintere bei ca. $2{,}6\\,\\mathrm{cm}$, die Wände sind also etwa $6\\,\\mathrm{mm}$ auseinander. Ein Echo entsteht vermutlich, weil die Wand ein anderes Material als die Umgebung ist (andere Dichte bzw. Schallgeschwindigkeit) und an der Grenze ein Teil der Welle reflektiert wird.",
+   "coach": [
+    "Richtig, und ohne Hilfe: $s = \\frac{c\\,t}{2}$ ergibt etwa $20\\,\\mathrm{mm}$ und $26\\,\\mathrm{mm}$, die Wände liegen also rund $6\\,\\mathrm{mm}$ auseinander. Auch deine Erklärung des Echos stimmt. Die entscheidende Größe heißt **Schallimpedanz**, also Dichte mal Schallgeschwindigkeit. Je stärker sie sich an der Grenze ändert, desto stärker ist das Echo.\n\nBisher hast du entlang *einer* Linie Abstände geortet. Jetzt geht es um das Bild und darum, wie fein es ist:\n\n1. **Vom Echo zum Bild:** Wie könnte aus solchen Echos ein zweidimensionales Schnittbild des Gefäßes entstehen? Was legt die Position eines Bildpunkts fest und was seine Helligkeit?\n\n2. **Feine Details:** Eine Ärztin kann mit $3\\,\\mathrm{MHz}$ oder $10\\,\\mathrm{MHz}$ schallen. Mit welcher Frequenz kann sie zwei dicht beieinanderliegende Strukturen eher getrennt erkennen, und warum? Gilt das nur hintereinander (in Strahlrichtung) oder auch nebeneinander? Und wann würde sie trotzdem die andere Frequenz wählen?\n\nRechnen musst du hier nicht, eine Begründung in Worten genügt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vom Echo zum Bild:** Man schallt nicht nur entlang einer Linie, sondern entlang vieler Linien nebeneinander, indem man den Schallkopf verschiebt oder viele kleine Sender in einer Reihe nacheinander nutzt. Die Position eines Bildpunkts ergibt sich seitlich daraus, welche Linie gerade gesendet hat, und in der Tiefe aus der Laufzeit ($s = \\frac{ct}{2}$). Die Helligkeit zeigt, wie stark das Echo ist, also wie sehr sich dort die Schallimpedanz ändert.\n\n**2. Feine Details:** Mit $10\\,\\mathrm{MHz}$ geht es besser, weil die Wellenlänge kleiner ist:\n- $\\lambda = \\frac{c}{f} = \\frac{1540}{10\\cdot10^6}\\,\\mathrm{m} \\approx 0{,}15\\,\\mathrm{mm}$\n- bei $3\\,\\mathrm{MHz}$ dagegen etwa $0{,}51\\,\\mathrm{mm}$\n\n**Hintereinander:** Ein Puls besteht aus ein paar Schwingungen. Bei kleinerem $\\lambda$ ist er räumlich kürzer, sodass sich die Echos von zwei nahen Grenzflächen nicht so leicht überlappen.\n\n**Nebeneinander:** Ich denke, das gilt auch hier. Wegen der Beugung läuft der Strahl bei gleich großem Schallkopf mit kleinerem $\\lambda$ weniger auseinander und lässt sich schmaler bündeln. Zwei Strukturen nebeneinander werden dann nicht so leicht vom selben Strahl getroffen.\n\n**Wann trotzdem $3\\,\\mathrm{MHz}$:** wenn die Struktur tief liegt. Soweit ich weiß, wird hohe Frequenz im Gewebe stärker absorbiert, sodass von weit unten kaum noch ein Echo zurückkommt. Warum das so ist, kann ich aber nicht genau begründen.",
+   "coach": [
+    "Sehr gut, **„Ultraschall in Medizin und Technik“ ist damit gemeistert und gespeichert.**\n\n- **Bild:** Die Linie legt die seitliche Position fest, die Laufzeit die Tiefe und die Echostärke die Helligkeit.\n- **Auflösung in Strahlrichtung:** Ein kürzerer Puls trennt die Echos besser.\n- **Auflösung quer dazu:** Ein schmaleres Bündel trennt Strukturen nebeneinander. Deine Einschränkung „bei gleich großem Schallkopf“ ist dabei wichtig.\n- **Kompromiss:** Hohe Frequenz gibt feinere Details, niedrige reicht tiefer.\n\nZu deinem offenen „Warum“: Bei jeder Schwingung wird das Gewebe verformt, und wegen innerer Reibung und verzögerter Rückstellung geht dabei ein kleiner Teil der Schallenergie in Wärme über. Bei höherer Frequenz passen mehr Schwingungen auf dieselbe Strecke, also ist der Verlust pro Zentimeter größer. Das Echo muss diesen Weg außerdem hin und zurück durchlaufen.\n\nAls Nächstes würde der **Doppler-Effekt in der Medizin** passen: Damit misst man, wie schnell das Blut in dem Gefäß strömt, das du gerade geortet hast. Wollen wir damit weitermachen, oder hast du noch Fragen zum Ultraschall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Doppler-Effekt in der Medizin\n\nDen Ort und die Ränder eines Gefäßes findest du jetzt mit Laufzeiten. Nun soll derselbe Schallkopf messen, **wie schnell** das Blut darin strömt.\n\n**Die Situation:** Blut strömt schräg auf einen ruhenden Schallkopf zu. Zwischen der Strömungsrichtung und der Richtung vom Blut zum Schallkopf liegt ein Winkel von $60^\\circ$. Gesendet wird mit $f_0 = 5{,}0\\,\\mathrm{MHz}$. Das Echo der roten Blutkörperchen hat eine um $974\\,\\mathrm{Hz}$ höhere Frequenz. Im Blut gilt $c = 1540\\,\\mathrm{m/s}$.\n\n**Was meinst du:**\n1. Warum kommt das Echo mit einer anderen Frequenz zurück?\n2. Welche Rolle spielt der Winkel?\n3. Wie schnell strömt das Blut?\n\nEine Vermutung oder ein Teil davon reicht für den Anfang. Wenn du den Doppler-Effekt noch nicht kennst oder nicht weiterkommst, sag „erklär es mir“, dann erkläre ich ihn am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "206a7d3d-9b11-56be-89ff-73898445c4f5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum andere Frequenz:** Die Blutkörperchen bewegen sich auf den Schallkopf zu. Erst sind sie ein bewegter Empfänger und treffen pro Sekunde mehr Wellenberge als im Ruhezustand. Dann werfen sie den Schall als bewegter Sender zurück, wodurch die Wellenberge in Richtung Schallkopf noch enger zusammenrücken. Die Verschiebung entsteht also zweimal.\n\n**2. Winkel:** Für den Doppler-Effekt zählt nur der Geschwindigkeitsanteil in Richtung zum Schallkopf, also $v\\cos\\alpha$. Bei $90^\\circ$ würde man nichts messen.\n\n**3. Geschwindigkeit:** Weil $v$ viel kleiner als $c$ ist, gilt näherungsweise\n\n$$\\Delta f \\approx \\frac{2 f_0\\, v\\cos\\alpha}{c} \\quad\\Rightarrow\\quad v = \\frac{\\Delta f\\, c}{2 f_0 \\cos\\alpha}$$\n\n$$v = \\frac{974 \\cdot 1540}{2\\cdot 5{,}0\\cdot10^6\\cdot 0{,}5}\\,\\mathrm{m/s} \\approx 0{,}30\\,\\mathrm{m/s}$$\n\n**Probe:** $\\frac{2\\cdot 5{,}0\\cdot10^6\\cdot 0{,}30\\cdot 0{,}5}{1540}\\,\\mathrm{Hz} \\approx 974\\,\\mathrm{Hz}$, das passt.",
+   "coach": [
+    "Alles richtig: die doppelte Verschiebung, der Anteil $v\\cos\\alpha$, der Sonderfall $90^\\circ$ und das Ergebnis $v \\approx 0{,}30\\,\\mathrm{m/s}$ samt Probe.\n\nDie Abbildung zum Lernziel rechnet allerdings genau dieses Beispiel schon vor. Deshalb noch eine neue Messung, bevor ich das Ziel abhake:\n\nEin Schallkopf sendet mit $f_0 = 4{,}0\\,\\mathrm{MHz}$ in eine Arterie. Das Echo aus dem Blut hat eine um $1{,}80\\,\\mathrm{kHz}$ **niedrigere** Frequenz. Die Strahlachse bildet mit dem Gefäß einen spitzen Winkel von $45^\\circ$. Im Blut gilt wieder $c = 1540\\,\\mathrm{m/s}$.\n\n1. Wie schnell strömt das Blut, und in welche Richtung relativ zum Schallkopf? Erkläre, was das Vorzeichen mit dem Winkel zu tun hat.\n2. Angenommen, der Winkel ist in Wirklichkeit $50^\\circ$ statt $45^\\circ$. Ist die wahre Geschwindigkeit dann größer oder kleiner als dein Wert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Geschwindigkeit und Richtung**\n\nDie Frequenz ist niedriger, also strömt das Blut **vom Schallkopf weg**.\n\nDer spitze Winkel von $45^\\circ$ liegt zwischen Strahlachse und Gefäß. Zwischen der Strömungsrichtung und der Richtung vom Blut zum Schallkopf sind es dann $\\alpha = 180^\\circ - 45^\\circ = 135^\\circ$. Wegen $\\cos 135^\\circ \\approx -0{,}707$ wird $\\Delta f$ negativ:\n\n$$\\Delta f = \\frac{2 f_0\\, v\\cos\\alpha}{c} \\quad\\Rightarrow\\quad v = \\frac{\\Delta f\\, c}{2 f_0\\cos\\alpha}$$\n\n$$v = \\frac{(-1800)\\cdot 1540}{2\\cdot 4{,}0\\cdot10^6\\cdot(-0{,}707)}\\,\\mathrm{m/s} \\approx 0{,}49\\,\\mathrm{m/s}$$\n\nProbe: $\\frac{2\\cdot 4{,}0\\cdot 10^6\\cdot 0{,}49\\cdot 0{,}707}{1540}\\,\\mathrm{Hz} \\approx 1800\\,\\mathrm{Hz}$, passt.\n\nDas Vorzeichen von $\\Delta f$ kommt also vom Vorzeichen des Kosinus: unter $90^\\circ$ strömt das Blut auf den Schallkopf zu (Frequenz höher), über $90^\\circ$ von ihm weg (Frequenz niedriger).\n\n**2. Winkel $50^\\circ$ statt $45^\\circ$**\n\nDie wahre Geschwindigkeit ist **größer**. $\\cos 50^\\circ \\approx 0{,}643$ ist kleiner als $\\cos 45^\\circ$, also liegt ein kleinerer Teil von $v$ in Strahlrichtung. Für dieselbe gemessene Verschiebung muss das Blut deshalb schneller sein:\n\n$$v \\approx \\frac{1800\\cdot1540}{2\\cdot4{,}0\\cdot10^6\\cdot0{,}643}\\,\\mathrm{m/s} \\approx 0{,}54\\,\\mathrm{m/s}$$\n\nDas sind etwa $10\\,\\%$ mehr, obwohl der Winkel nur um $5^\\circ$ abweicht.",
+   "coach": [
+    "Alles richtig, **„Doppler-Effekt in der Medizin“ ist gemeistert und gespeichert.**\n\n- **Betrag und Richtung:** $v \\approx 0{,}49\\,\\mathrm{m/s}$, vom Schallkopf weg. Dass du aus dem spitzen Winkel selbst $135^\\circ$ gemacht hast, erklärt das negative Vorzeichen sauber.\n- **Winkelfehler:** $0{,}54\\,\\mathrm{m/s}$ statt $0{,}49\\,\\mathrm{m/s}$, also rund $10\\,\\%$ mehr. Je näher der Winkel an $90^\\circ$ liegt, desto stärker wirkt ein solcher Fehler. Deshalb vermeidet man in der Praxis sehr steile Einschallwinkel.\n\nIn diesem Abschnitt ist **1 Lernkarte fällig**. Danach käme die Prüfungsaufgabe „Ein Prüfkörper mit verborgener Engstelle“. Darin suchst du in einem nachgebildeten Blutgefäß die engste Stelle und bearbeitest die Aufgabe selbstständig, ohne Hilfen.\n\nMöchtest du zuerst die Lernkarte wiederholen? Du kannst auch direkt zur Prüfung gehen oder noch Fragen zum Doppler-Effekt stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "439edd09-0115-5479-9bc2-9c20b48e31c8"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Prüfkörper mit verborgener Engstelle\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie gesammelt ab. Vor der Abgabe prüfe oder bespreche ich nichts.\n\n---\n\nFür die Ausbildung an Ultraschall und MRT gibt es einen Prüfkörper aus festem Gel. Darin liegt ein gerades, waagerechtes Rohr mit rundem Querschnitt. Es bildet ein verengtes Blutgefäß nach. Das Rohr ist starr, unverzweigt und ganz mit einer Testflüssigkeit gefüllt. In ihr schweben winzige Teilchen, die Schall streuen. Eine Pumpe hält den Volumenstrom zeitlich konstant.\n\nEine $z$-Skala verläuft parallel zum Rohr. Die Flüssigkeit strömt in Richtung wachsender $z$-Werte. Ein Schallkopf sitzt nacheinander an vier Orten $z_S$ auf der Oberfläche des Gels. Sein schmaler Strahl trifft schräg die Rohrachse. Die Trefferstellen im Rohr heißen Stationen P, Q, R und S. Die Sendefrequenz ist $f_0=4{,}0\\,\\mathrm{MHz}$. Überall beträgt die Schallgeschwindigkeit $c=1540\\,\\mathrm{m/s}$, der Strahl wird nicht gebrochen.\n\nDer Winkel $\\theta$ liegt zwischen der Strömungsrichtung und der Richtung von der Station zum Schallkopf. Die Frequenzverschiebung $\\Delta f$ ist Echofrequenz minus Sendefrequenz. Angegeben ist ihr Mittelwert über den ganzen Rohrquerschnitt. Dafür wurde an jeder Station an vielen Stellen des Querschnitts gemessen. Die Zeit $t$ gehört nur zur Messung auf der Rohrachse. Sie vergeht vom Aussenden des Pulses bis zum Empfang des Echos. Alle Daten sind für diese Aufgabe erfunden.\n\n| Station | $z_S$ in $\\mathrm{mm}$ | $\\theta$ | $\\Delta f$ in $\\mathrm{Hz}$ | $t$ in $\\mathrm{\\mu s}$ |\n|---|---|---|---|---|\n| P | $-30$ | $45^\\circ$ | $+918$ | $55{,}1$ |\n| Q | $+33$ | $35^\\circ$ | $+1915$ | $67{,}9$ |\n| R | $+57$ | $60^\\circ$ | $+1623$ | $45{,}0$ |\n| S | $+73$ | $120^\\circ$ | $-649$ | $45{,}0$ |\n\n### A.\n- Ermittle, an welcher der vier Stationen das Rohr am engsten ist.\n- Begründe deine Wahl mit Rechnung und mit einem Strömungsgesetz.\n- Erkläre dabei mit der Bewegung der Teilchen, welchen Einfluss der Winkel $\\theta$ auf die Frequenzverschiebung hat.\n- Gib außerdem an, welchen Anteil die Querschnittsfläche an der engsten Station an der Querschnittsfläche in Station P hat.\n\n### B.\nEin MRT soll die Schicht quer zum Rohr abbilden, in der die engste Station aus A liegt. Es benutzt dieselbe $z$-Skala. Bei $z=0$ hat das Magnetfeld die Stärke $B=1{,}500\\,\\mathrm{T}$. Während des Pulses wächst $B$ in Richtung wachsender $z$-Werte gleichmäßig um $25\\,\\mathrm{mT/m}$. Für Wasserstoffkerne gilt $f=k\\,B$ mit $k=42{,}58\\,\\mathrm{MHz/T}$.\n\n- Bestimme aus den Ultraschalldaten, an welchem Ort $z$ diese Station liegt, und begründe deinen Weg.\n- Berechne dann die Frequenz des Pulses in $\\mathrm{MHz}$ auf drei Nachkommastellen.\n\n### C.\nAuf der hinteren Wand der Engstelle liegt eine $0{,}20\\,\\mathrm{mm}$ dicke Ablagerung. Ihre Vorderseite ist $3{,}2\\,\\mathrm{cm}$ von der Oberfläche des Gels entfernt. Der Schallkopf strahlt jetzt senkrecht darauf. Vorderseite und Rückseite der Ablagerung liefern je ein Echo. Die Echos gelten als getrennt, wenn sie sich zeitlich nicht überlappen. Jeder Puls besteht aus drei vollen Schwingungen. Vier Frequenzen stehen zur Wahl. Die Reichweite ist die größte Tiefe, aus der noch ein brauchbares Echo kommt.\n\n| Frequenz in $\\mathrm{MHz}$ | Reichweite in $\\mathrm{cm}$ |\n|---|---|\n| $5{,}0$ | $12$ |\n| $10$ | $6{,}0$ |\n| $15$ | $4{,}0$ |\n| $20$ | $3{,}0$ |\n\nMit der gewählten Frequenz zeichnet das Gerät beide Echos als Punkte auf dieselbe Bildlinie. Das Echo der Rückseite ist schwächer als das Echo der Vorderseite.\n\n- Wähle die geeignete Frequenz.\n- Begründe, warum die drei anderen ausscheiden.\n- Beschreibe, wie sich die beiden Punkte in ihrem Ort und in ihrer Helligkeit unterscheiden, und begründe beides.\n\n### D.\nSensoren in der Rohrwand messen auf gleicher Höhe den Druck. Die Tabelle nennt den Unterschied zum Druck am ersten Messort. Am ersten und am dritten Messort verteilt sich die Geschwindigkeit auf dieselbe Weise über den Querschnitt.\n\n| Messort | Druckunterschied in $\\mathrm{Pa}$ |\n|---|---|\n| erster: vor der Engstelle, weites Rohr | $0$ |\n| zweiter: in der Engstelle | $-210$ |\n| dritter: hinter der Engstelle, Querschnitt wie am ersten Messort | $-130$ |\n\nIn einem Protokoll steht: „Vom zweiten zum dritten Messort steigt der Druck um $80\\,\\mathrm{Pa}$. Ein höherer Druck schiebt die Flüssigkeit stärker an. Also fließt sie am dritten Messort schneller als in der Engstelle.“\n\n- Beurteile diese Behauptung.\n- Erkläre dazu, wie sich die mittlere Geschwindigkeit der Flüssigkeit vom zweiten zum dritten Messort ändert.\n- Betrachte dann eine kleine Flüssigkeitsportion an einer Stelle, an der der Druck in Strömungsrichtung steigt.\n- Erkläre, welche Kräfte die Flüssigkeit vor und hinter ihr auf sie ausübt und wie diese Kräfte zusammen auf ihre Bewegung wirken.\n- Gib außerdem an, welchen Druck die Bernoulli-Gleichung am dritten Messort im Vergleich zum ersten erwarten lässt.\n- Erkläre die Abweichung der Messwerte anhand einer Voraussetzung der Gleichung, die hier verletzt sein könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "206a7d3d-9b11-56be-89ff-73898445c4f5"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe Prüfkörper\n\n## A. Engste Stelle\n\n**Winkel:** Die Frequenz ändert sich nur, wenn sich der Abstand zwischen Teilchen und Schallkopf ändert. Dafür zählt nur die Geschwindigkeitskomponente in Strahlrichtung, $v\\cos\\theta$. Die Bewegung quer zum Strahl trägt nichts bei. Die Verschiebung entsteht zweimal (Teilchen als Empfänger und als Sender):\n\n$$\\Delta f=\\frac{2f_0\\,v\\cos\\theta}{c}\\quad\\Rightarrow\\quad v=\\frac{\\Delta f\\,c}{2f_0\\cos\\theta}$$\n\nWeil $\\Delta f$ proportional zu $v$ ist, liefert der Mittelwert von $\\Delta f$ die mittlere Geschwindigkeit $\\bar v$ im Querschnitt.\n\n| Station | Rechnung | $\\bar v$ in m/s |\n|---|---|---|\n| P | $918\\cdot1540/(8{,}0\\cdot10^6\\cdot\\cos45^\\circ)$ | $0{,}250$ |\n| Q | $1915\\cdot1540/(8{,}0\\cdot10^6\\cdot\\cos35^\\circ)$ | $0{,}450$ |\n| R | $1623\\cdot1540/(8{,}0\\cdot10^6\\cdot\\cos60^\\circ)$ | $0{,}625$ |\n| S | $(-649)\\cdot1540/(8{,}0\\cdot10^6\\cdot\\cos120^\\circ)$ | $0{,}250$ |\n\n**Strömungsgesetz:** Die Flüssigkeit ist praktisch inkompressibel, das Rohr starr und unverzweigt, der Volumenstrom konstant. Also gilt die Kontinuitätsgleichung $A\\,\\bar v=\\text{const}$. Der kleinste Querschnitt liegt dort, wo $\\bar v$ am größten ist: **Station R**.\n\nQ hat zwar das größte $\\Delta f$, aber nur wegen des kleineren Winkels.\n\n$$\\frac{A_R}{A_P}=\\frac{\\bar v_P}{\\bar v_R}=\\frac{0{,}250}{0{,}625}=0{,}40$$\n\nDer Querschnitt in R beträgt also **40 %** von dem in P.\n\n## B. MRT-Schicht\n\n$z_S=57\\,\\mathrm{mm}$ ist nur der Ort des Schallkopfs, der Strahl läuft schräg. Der Weg bis zur Rohrachse ist\n\n$$d=\\frac{ct}{2}=\\frac{1540\\cdot45{,}0\\cdot10^{-6}}{2}\\,\\mathrm m=34{,}65\\,\\mathrm{mm}$$\n\nWegen $\\theta=60^\\circ<90^\\circ$ zeigt die Richtung von R zum Schallkopf teilweise in $+z$. Die Station liegt also bei kleinerem $z$ als der Schallkopf:\n\n$$z_R=57\\,\\mathrm{mm}-34{,}65\\,\\mathrm{mm}\\cdot\\cos60^\\circ\\approx39{,}7\\,\\mathrm{mm}$$\n\nProbe: Die Tiefe ist $d\\sin60^\\circ\\approx30{,}0\\,\\mathrm{mm}$. Für P erhalte ich aus seinen Daten auch etwa $30\\,\\mathrm{mm}$, das passt zum waagerechten Rohr.\n\n$$B=1{,}500\\,\\mathrm T+0{,}025\\,\\tfrac{\\mathrm T}{\\mathrm m}\\cdot0{,}039675\\,\\mathrm m=1{,}500992\\,\\mathrm T$$\n\n$$f=kB=42{,}58\\cdot1{,}500992\\,\\mathrm{MHz}\\approx\\mathbf{63{,}912\\,MHz}$$\n\n## C. Ablagerung\n\nIch nehme an, dass auch in der Ablagerung etwa $c=1540\\,\\mathrm{m/s}$ gilt. Das Echo der Rückseite kommt um\n\n$$\\Delta t=\\frac{2\\cdot0{,}20\\,\\mathrm{mm}}{c}\\approx0{,}26\\,\\mathrm{\\mu s}$$\n\nspäter. Damit sich die Echos nicht überlappen, muss die Pulsdauer $3/f\\le\\Delta t$ sein, also $f\\ge11{,}6\\,\\mathrm{MHz}$.\n\n| $f$ | Pulsdauer | getrennt? | reicht bis 3,2 cm? |\n|---|---|---|---|\n| 5 MHz | $0{,}60\\,\\mu s$ | nein | ja |\n| 10 MHz | $0{,}30\\,\\mu s$ | nein | ja |\n| **15 MHz** | $0{,}20\\,\\mu s$ | **ja** | **ja (4,0 cm)** |\n| 20 MHz | $0{,}15\\,\\mu s$ | ja | nein (3,0 cm) |\n\nIch wähle **15 MHz**. 5 und 10 MHz scheiden wegen der Überlappung aus, 20 MHz wegen der zu kleinen Reichweite.\n\n**Ort:** Beide Punkte liegen auf derselben Bildlinie. Der Punkt der Rückseite liegt $0{,}20\\,\\mathrm{mm}$ tiefer, weil sein Echo später kommt.\n\n**Helligkeit:** Der Punkt der Rückseite ist dunkler, weil die Helligkeit die Echostärke zeigt. Sein Echo ist schwächer, weil schon an der Vorderseite ein Teil des Schalls reflektiert wird. Auf dem Rückweg geht dort nochmals ein Teil verloren. Dazu kommt etwas Absorption auf den zusätzlichen $0{,}40\\,\\mathrm{mm}$. Auch der Impedanzsprung an der Rückseite kann anders groß sein.\n\n## D. Druck\n\n**Die Behauptung ist falsch.** Der dritte Messort hat wieder den weiten Querschnitt. Wegen $A\\bar v=\\text{const}$ ist die mittlere Geschwindigkeit dort **kleiner** als in der Engstelle und genauso groß wie am ersten Messort. Liegt der zweite Messort an der engsten Stelle R, sinkt sie auf 40 %.\n\n**Flüssigkeitsportion:** Die Flüssigkeit hinter ihr (stromaufwärts) drückt sie mit $p_\\text{hinten}A$ nach vorn. Die Flüssigkeit vor ihr (stromabwärts) drückt sie mit $p_\\text{vorne}A$ nach hinten. Steigt der Druck in Strömungsrichtung, ist $p_\\text{vorne}>p_\\text{hinten}$. Die resultierende Kraft zeigt also gegen die Strömung und **bremst** die Portion. Für die Beschleunigung zählt der Druckunterschied und seine Richtung, nicht ein \"höherer Druck\" an sich.\n\n**Bernoulli:** Auf gleicher Höhe gilt $p+\\tfrac12\\rho v^2=\\text{const}$. Mit $v_3=v_1$ folgt $p_3=p_1$, erwartet wird also ein Unterschied von $0\\,\\mathrm{Pa}$.\n\n**Abweichung:** Gemessen werden $-130\\,\\mathrm{Pa}$. Verletzt ist vermutlich die Voraussetzung **reibungsfrei**. Durch die innere Reibung, und vermutlich auch durch Wirbel hinter der Engstelle, wird ein Teil der mechanischen Energie in Wärme umgewandelt. Da die Geschwindigkeitsverteilung am ersten und dritten Ort gleich ist, ist auch die kinetische Energie gleich. Der Verlust zeigt sich deshalb ganz im Druck.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\n**Die Prüfung „Ein Prüfkörper mit verborgener Engstelle“ ist gespeichert.** Bestanden hat man ab 10 Punkten.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Engste Stelle | 3 / 3 | Alle vier Geschwindigkeiten stimmen. Du hast Station R mit der Kontinuitätsgleichung begründet, den Winkeleinfluss erklärt und 40 % angegeben. |\n| **B** MRT-Schicht | 3 / 3 | Du hast den halben Laufweg auf die Rohrrichtung projiziert und auf der richtigen Seite abgezogen: $z \\approx 39{,}7\\,\\mathrm{mm}$, $f \\approx 63{,}912\\,\\mathrm{MHz}$. |\n| **C** Ablagerung | 3 / 3 | Du hast 15 MHz mit beiden Bedingungen (Trennung und Reichweite) begründet. Ort und Helligkeit der Bildpunkte stimmen. |\n| **D** Druck | 3 / 3 | Du hast die Behauptung widerlegt, die bremsende Kraft erklärt, $p_3 = p_1$ erwartet und die Abweichung mit Reibung begründet. |\n\n**Besonders gut:**\n- Du hast erkannt, dass Station Q die größte Verschiebung nur wegen des kleineren Winkels hat.\n- Deine Tiefenprobe mit Station P war eine eigene Kontrolle, die niemand verlangt hatte.\n\n**Zum Vergleich mit der Musterlösung:**\n- **C:** Die Annahme über $c$ in der Ablagerung war nicht nötig, denn laut Aufgabe gilt $1540\\,\\mathrm{m/s}$ überall. Ob du Pulsdauer und Zeitabstand vergleichst oder Pulslänge und Umweg $0{,}40\\,\\mathrm{mm}$, ist gleichwertig.\n- **D:** Wirbel können den Druck auch örtlich schwanken lassen. Dann ist der Bernoulli-Vergleich für eine zeitlich gleichbleibende Strömung dort nicht anwendbar.\n- **Zusammenhang:** Doppler findet die engste Messstelle, Laufzeit und Winkel liefern ihren Ort, und das MRT bildet genau diese Schicht ab.\n\nIn diesem Abschnitt ist jetzt **1 Lernkarte fällig**. Danach wäre als Nächstes „Galaxienentfernungen bestimmen und Verfahren beurteilen“ vorgeschlagen.\n\nMöchtest du zuerst die Lernkarte wiederholen? Du kannst auch direkt weitergehen oder noch Fragen zur Prüfung stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+      "expectedStateVersion": 33,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "206a7d3d-9b11-56be-89ff-73898445c4f5"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 26.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Galaxienentfernungen bestimmen und Verfahren beurteilen\n\nMit Laufzeiten hast du Millimeter im Gewebe gemessen. Zu einer Galaxie kann man keinen Puls schicken und auf das Echo warten. Man muss die Entfernung aus dem Licht erschließen, das ankommt.\n\n### Ein Stern mit falschem Etikett\n\nIn einer erfundenen Galaxie wird ein Cepheid beobachtet. Das ist ein Stern, der regelmäßig heller und dunkler wird. Aus seiner Periode schließt man auf $L = 5000\\,L_\\odot$. Bei uns kommt im Mittel $F = 2{,}5\\cdot10^{-16}\\,\\mathrm{W/m^2}$ an. Es gelten $1\\,L_\\odot = 3{,}83\\cdot10^{26}\\,\\mathrm W$ und $1\\,\\mathrm{Mpc} = 3{,}086\\cdot10^{22}\\,\\mathrm m$. Staub stört nicht.\n\n**a)** Berechne die Entfernung der Galaxie in Megaparsec.\n\n**b)** Die Leuchtkraft kann um bis zu $10\\,\\%$ nach oben oder unten abweichen. In welchem Bereich liegt dann die Entfernung?\n\n**c)** Später zeigt sich: Der Stern gehört zu einer anderen Sorte. Seine Leuchtkraft ist nur ein Viertel so groß. Jemand sagt: „Dann ist auch die Entfernung nur ein Viertel so groß.“ Finde den Fehler und gib die richtige Entfernung an.\n\n**d)** In unserer Milchstraße steht ein Cepheid, der wirklich zur selben Sorte gehört wie der ferne Stern. Er hat auch dieselbe Periode und ist rund $250\\,\\mathrm{pc}$ von uns entfernt. Mit welchem Verfahren würdest du seine Entfernung genau messen? Auch sein mittleres $F$ lässt sich messen. Erkläre, wie du mit beiden Messungen prüfst, ob die anfangs angenommenen $5000\\,L_\\odot$ zu dieser Sorte und Periode passen.\n\nWenn dir die Methode neu ist, sag „erklär es mir“, dann gehen wir sie zuerst an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c52d55c3-b687-586c-b0f9-8ffcd1069424"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.4
+   }
+  }
+ ]
+}

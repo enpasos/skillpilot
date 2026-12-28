@@ -1,0 +1,1332 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "01456621-bb7c-59c9-ade5-f9776c01ffc3",
+ "label": "maximum-power-output-of-a-solar-cell",
+ "title": "Die größte Leistung einer Solarzelle",
+ "taskId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+ "contentSha256": "sha256:653b74ac6259d113158ba964bc48e654c79479cb892c7e36188d1d0fb9c7f580",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6f693d901d239d75a8b1172c2ab411e550085f92f8cc228f2d03c720c1e3e515"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-077bf2fd",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "dispersion-and-light-pulses",
+   "energy-balance-in-alpha-decay",
+   "maximum-power-output-of-a-solar-cell"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 57,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-077bf2fd/autopilot/walk-autopilot-transcript-57.json",
+   "finalSha256": "sha256:459cd59bdcc182f9d6a2f2d100c8f4da57add7d197e99932ae756d5894c171c7",
+   "sha256": "sha256:97ca8d8258fb463c130810f1311b5d7108ae896bc7bc8786d2dd0ea66ce048ea",
+   "bytes": 192430,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 156,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+   "chosenBy": "backend",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+     "completed": true,
+     "turn": 43,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+     "completed": true,
+     "turn": 48,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+     "completed": true,
+     "turn": 52,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 5,
+   "stoppedAtGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4c2bfe82601c1c7334cf76fd273573c1d0227ffea70e30113c3e6b7ec1d08c50",
+    "rubricRevision": "sha256:a5cd2441aca5e994343bc1c55e814d1d5849b651872fe69745bd7567169b635e",
+    "fingerprint": "sha256:d58d7b25c250816b5742341ffb9e000b43ed35fc4c5b6f0d0a870db1879b4175",
+    "passedAt": "2026-12-28T02:34:55.894942Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 54,
+   "taskCoverage": 1,
+   "handedInTurn": 55,
+   "evaluatedInTurn": 55,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 55,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 55,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4c2bfe82601c1c7334cf76fd273573c1d0227ffea70e30113c3e6b7ec1d08c50",
+    "rubricRevision": "sha256:a5cd2441aca5e994343bc1c55e814d1d5849b651872fe69745bd7567169b635e",
+    "fingerprint": "sha256:d58d7b25c250816b5742341ffb9e000b43ed35fc4c5b6f0d0a870db1879b4175",
+    "passedAt": "2026-12-28T02:34:55.894942Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+   "toTitle": "Ionisierende Strahlung mit geeigneten Detektoren nachweisen",
+   "to": {
+    "outside": true
+   },
+   "turn": 56,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 43,
+   "goalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 56,
+   "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:31:14.257Z",
+   "endedAt": "2026-12-28T02:32:08.020Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T02:32:08.754Z",
+   "endedAt": "2026-12-28T02:35:18.966Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6": "Wie funktionieren Solarzellen und Lichtsensoren?",
+  "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e": "Photovoltaische Kennlinien und Maximum-Power-Point untersuchen",
+  "92076a27-46cd-5c33-b3d8-aa68329af7c4": "Photovoltaikanlagen als technische Systeme erklären",
+  "55bc8667-2b9d-568c-a755-f440384a54c1": "Das Solarfeld auf dem Baggersee",
+  "25d91cc0-d84c-5522-86b5-fdff73264f08": "Ionisierende Strahlung mit geeigneten Detektoren nachweisen",
+  "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c": "Energiebilanz beim Alphazerfall",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd": "Biologische Wirkungen ionisierender Strahlung einordnen"
+ },
+ "cost": {
+  "coachUsd": 1.039,
+  "learnerUsd": 0.2095,
+  "totalUsd": 1.2485
+ },
+ "startedAt": "2026-12-28T02:31:14.257Z",
+ "finishedAt": "2026-12-28T02:35:18.966Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1. Die verlorene Spur**\n\nIch gehe vom Endfeld $(Z=81,\\ N=124)$ rückwärts.\n- **Vor dem β⁻-Zerfall:** Beim β⁻-Zerfall wird ein Neutron zum Proton ($Z+1$, $N-1$). Der Zwischenkern liegt also bei $Z=80$, $N=125$, Anzeige **90 s**.\n- **Vor dem Alphazerfall:** Das Alphateilchen nimmt 2 Protonen und 2 Neutronen mit. Der Startkern liegt also bei $Z=82$, $N=127$, Anzeige **24 min**.\n\n**Kommentar:** Die 45 s sind falsch. Sie gehören zum Feld $Z=80$, $N=124$, das ein Neutron weniger hat. Für den Zwischenkern gilt 90 s.\n\n| Schritt | $Z$ | $N$ | $A=Z+N$ |\n|---|---|---|---|\n| Start $X$ | 82 | 127 | 209 |\n| Zwischenkern $Y$ | 80 | 125 | 205 |\n| Ende | 81 | 124 | 205 |\n\n**Gleichungen:**\n$${}^{209}_{82}X\\to{}^{205}_{80}Y+{}^{4}_{2}\\mathrm{He}$$\n$${}^{205}_{80}Y\\to{}^{205}_{81}W+{}^{0}_{-1}e+\\bar\\nu_e$$\n\n**Bilanzen:**\n- Alpha: Nukleonen $209=205+4$, Ladung $82=80+2$\n- β⁻: Nukleonen $205=205+0$, Ladung $80=81+(-1)$\n\n**A2. Zwei Zahlen für dieselbe Szene**\n\n**Mittlere Bindungsenergie pro Nukleon:**\n- $\\Delta m=201{,}6200\\,\\mathrm{u}-199{,}9600\\,\\mathrm{u}=1{,}6600\\,\\mathrm{u}$\n- $B=1{,}6600\\cdot 931{,}5\\,\\mathrm{MeV}\\approx 1546\\,\\mathrm{MeV}$\n- $B/A=1546\\,\\mathrm{MeV}/200\\approx 7{,}73\\,\\mathrm{MeV}$\n\n**Q-Wert:**\n- $\\Delta m=199{,}9600\\,\\mathrm{u}-(195{,}9525+4{,}0015)\\,\\mathrm{u}=0{,}0060\\,\\mathrm{u}$\n- $Q=0{,}0060\\cdot 931{,}5\\,\\mathrm{MeV}\\approx +5{,}59\\,\\mathrm{MeV}$\n\n**Bedeutung:** Der Massendefekt gibt an, um wie viel der Kern leichter ist als seine einzelnen, freien Nukleonen zusammen. $\\Delta m\\,c^2$ ist die Energie, die man mindestens braucht, um ihn ganz zu zerlegen. $B/A$ ist diese Energie gleichmäßig auf alle Nukleonen verteilt. Es ist ein Durchschnitt und nicht unbedingt die Energie, die man für ein bestimmtes Nukleon braucht.\n\n**Warum verschiedene Energien?** Die Rechnungen vergleichen verschiedene Zustände. Bei $B$ geht es vom Mutterkern zu 200 freien Nukleonen. Bei $Q$ geht es vom Mutterkern zu Tochterkern und Alphateilchen, deren Nukleonen weiterhin gebunden sind.\n\n**Vorzeichen:** $Q>0$ heißt, dass Energie frei wird, als Bewegungsenergie von Alphateilchen und Tochterkern. Der Zerfall ist also energetisch von selbst möglich. Wie schnell er abläuft, sagt $Q$ allein nicht.\n\n**A3. Ein unerwarteter Treffer**\n\n**Klassisch unmöglich:** In der Barriere wäre bei $U=18\\,\\mathrm{MeV}$ die Bewegungsenergie $E_\\text{kin}=E-U=4-18=-14\\,\\mathrm{MeV}$. Das geht klassisch nicht, das Teilchen würde zurückprallen.\n\n**Quantenmechanisch möglich (Tunneleffekt):** Die Wellenfunktion bricht an der Barriere nicht ab, sondern fällt in ihr exponentiell ab. Weil die Barriere endlich breit ist, bleibt dahinter ein kleiner Rest. Deshalb ist die Wahrscheinlichkeit, das Teilchen draußen zu finden, klein, aber nicht null. Das passt dazu, dass es nur bei einigen Durchläufen gemeldet wird.\n\n**Detektor:** $U$ hängt nicht von der Zeit ab und es gibt keinen Energieaustausch, also bleibt $E=4\\,\\mathrm{MeV}$. Weit draußen ist $U=0$, und der Kern bleibt ortsfest. Damit gilt $E_\\text{kin}=E-U=\\mathbf{4\\,MeV}$.\n\n**B. Die Beschriftung**\n\n**Deutung:** $9-(-27)=36\\,\\mathrm{MeV}$ ist der Abstand vom Topfboden bis zur Schwelle, also die **Topftiefe**.\n\n**Beschriftung:** Sie ist falsch. Die Bindungsenergie reicht vom besetzten Niveau bis zur Schwelle:\n$$E_B=9\\,\\mathrm{MeV}-3\\,\\mathrm{MeV}=6\\,\\mathrm{MeV}$$\n\n**Mindestenergie:** Das Neutron muss mindestens **6 MeV** aufnehmen. Es liegt nicht am Boden, sondern hat schon $3-(-27)=30\\,\\mathrm{MeV}$ Bewegungsenergie, und $30+6=36\\,\\mathrm{MeV}$. Dass das Niveau bei $+3\\,\\mathrm{MeV}$ positiv ist, heißt nicht, dass das Neutron frei ist. Der Nullpunkt ist hier frei gewählt, und entscheidend ist, dass das Niveau unter der Schwelle von $9\\,\\mathrm{MeV}$ liegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 20 von 20 Punkten\n\nZum Bestehen waren 17 Punkte nötig. **„Energiebilanz beim Alphazerfall“ ist als gemeistert gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Zerfallsreihe | 5/5 | Beide Vorgängerfelder mit 24 min und 90 s bestimmt, die 45 s begründet verworfen, alle Kernzahlen und die Alphagleichung angegeben und beide Schritte bilanziert. |\n| **A2** Energiebilanz | 5/5 | $B/A\\approx7{,}73\\,\\mathrm{MeV}$ und $Q\\approx+5{,}59\\,\\mathrm{MeV}$ berechnet, beide Größen gedeutet und die verschiedenen Vergleichszustände klar unterschieden. |\n| **A3** Tunneleffekt | 5/5 | Den klassischen Ausschluss mit Energien begründet, das Tunneln über die Wellenfunktion erklärt und $4\\,\\mathrm{MeV}$ am Detektor vorhergesagt. |\n| **B** Potenzialtopf | 5/5 | $36\\,\\mathrm{MeV}$ als Topftiefe erkannt und $6\\,\\mathrm{MeV}$ als Mindestenergie begründet. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. In A2 ergänzt sie einen Gedanken: $Q>0$ bedeutet auch, dass Tochterkern und Alphateilchen **zusammen stärker gebunden** sind als der Mutterkern. Das ist die Kehrseite der kleineren Ruhemasse, die du berechnet hast.\n\nAls Nächstes geht es mit **„Wie funktionieren Solarzellen und Lichtsensoren?“** weiter. Wollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+      "expectedStateVersion": 38,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wie funktionieren Solarzellen und Lichtsensoren?\n\nStarten wir mit einem Rätsel. Eine Fernbedienung sendet unsichtbares Licht mit 940 nm, und ein Sensor aus Silizium bemerkt es. Licht mit 1550 nm aus einer Glasfaser bemerkt derselbe Sensor praktisch nicht.\n\n**Was vermutest du: Woran liegt das?** Du kennst schon den Fotoeffekt, daran kannst du anknüpfen. Eine halbfertige Idee reicht völlig.\n\nWenn dir das Thema noch neu ist, sag einfach „Erklär es mir“. Falls du schon einmal an diesem Ziel gearbeitet hast, schreib mir kurz, was du dabei bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass es an der Energie der Photonen liegt: Wie beim Fotoeffekt braucht ein Elektron im Silizium eine Mindestenergie, um frei beweglich zu werden. Bei 1550 nm ist die Wellenlänge größer, also die Photonenenergie kleiner, und sie reicht wahrscheinlich nicht mehr aus, auch wenn man die Lichtstärke erhöht.",
+   "coach": [
+    "Ja, deine Vermutung trifft den Kern, auch das mit der Lichtstärke: Mehr Licht bedeutet mehr Photonen, aber nicht mehr Energie pro Photon.\n\nMit Zahlen: Silizium hat eine **Bandlücke** von etwa 1,12 eV. So viel Energie braucht ein gebundenes Elektron mindestens, um beweglich zu werden. Mit E = hc/λ und hc ≈ 1240 eV·nm gilt:\n\n- 940 nm: etwa 1,32 eV, das **reicht**.\n- 1550 nm: etwa 0,80 eV, das **reicht nicht**.\n\nEin Unterschied zum Fotoeffekt, wie du ihn kennst: Das Elektron verlässt das Silizium hier **nicht**. Es wird nur im Kristall beweglich und lässt einen freien Platz zurück, ein **Loch**, das wie eine bewegliche positive Ladung wirkt.\n\nEin bewegliches Elektron ist aber noch kein Strom. Ohne Hilfe finden Elektron und Loch bald wieder zusammen, und meist bleibt nur Wärme.\n\n**Was müsste in der Solarzelle passieren, damit daraus ein Strom durch ein angeschlossenes Gerät wird?** Rate ruhig. Oder ich erkläre dir, wie die Zelle innen aufgebaut ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rate: Es braucht in der Zelle ein elektrisches Feld, das Elektron und Loch in entgegengesetzte Richtungen zieht, bevor sie wieder zusammenfinden, vielleicht durch zwei unterschiedlich dotierte Schichten. Kannst du mir erklären, wie dieses Feld ohne angelegte Spannung entsteht?",
+   "coach": [
+    "Richtig geraten: Es sind zwei unterschiedlich dotierte Schichten. Das Feld entsteht so:\n\n1. **Vor dem Kontakt:** Die **n-Seite** hat durch eingebaute Fremdatome zusätzliche bewegliche Elektronen, die **p-Seite** zusätzliche bewegliche Löcher. Beide Seiten sind trotzdem elektrisch neutral.\n2. **An der Grenze:** Wo viele Elektronen neben wenigen liegen, verteilen sie sich durch ihre ungeordnete Bewegung (**Diffusion**). Elektronen wandern von der n- zur p-Seite und füllen dort Löcher.\n3. **Was zurückbleibt:** Die Fremdatome sitzen fest im Kristall. Auf der n-Seite bleiben dadurch positive Ladungen zurück, auf der p-Seite entstehen negative.\n4. **Das Feld:** Zwischen diesen festen Ladungen herrscht ein elektrisches Feld, das weitere Elektronen zurückhält. Es wächst, bis es der Diffusion die Waage hält.\n\nOhne Licht fließt deshalb außen kein Strom. Das Feld ist kein Energievorrat, der sich anzapfen lässt. Die Energie kommt erst mit den Photonen.\n\nJetzt kannst du das an einem neuen Fall selbst zusammensetzen. Frag aber gern vorher nach, falls etwas unklar ist.\n\n**Die Gartenleuchte, die den Abend bemerkt**\n\nEine Gartenleuchte hat ein kleines Solarmodul aus Silizium. Tagsüber lädt es den Akku. Abends meldet dasselbe Modul der Elektronik, dass es dunkel wird. Dann geht die Lampe an. Rechne mit hc ≈ 1240 eV·nm und der Bandlücke 1,12 eV für Silizium.\n\n**a)** Beschreibe, was das Licht im Silizium bewirkt und wie daraus ein Strom wird. Erkläre dann, wie sich die beiden Nutzungen am Tag und am Abend unterscheiden.\n\n**b)** Berechne die Energie eines Photons bei 870 nm und bei 1300 nm. Welches Photon kann im Silizium ein Elektron beweglich machen?\n\n**c)** Ein anderer Sensor soll Licht mit 1300 nm noch bemerken. Wie groß darf die Bandlücke seines Materials höchstens sein?\n\n**d)** Jemand sagt: „Jedes Photon holt ein Elektron aus der Zelle. Nach einigen Jahren sind die Elektronen verbraucht.“ Finde den Fehler. Formuliere danach eine offene Frage zur Gartenleuchte, die ein Versuch beantworten kann. Nenne die Größe, die du änderst, und die Größe, die du misst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vom Licht zum Strom**\nEin Photon mit mindestens 1,12 eV wird im Silizium absorbiert und macht ein gebundenes Elektron beweglich, dabei bleibt ein Loch zurück. Das Feld an der Grenze zwischen n- und p-Schicht trennt die beiden: Das Elektron wird zur n-Seite gezogen, das Loch zur p-Seite. Ist außen etwas angeschlossen, fließen die Elektronen von der n-Seite durch den äußeren Stromkreis zur p-Seite und treffen dort wieder auf Löcher.\n\n- **Am Tag** wird das Modul als Energiequelle genutzt: Es soll möglichst viel Energie liefern, um den Akku zu laden.\n- **Am Abend** wird es als Sensor genutzt: Es kommen weniger Photonen an, also werden weniger Elektron-Loch-Paare erzeugt und der Strom sinkt. Die Elektronik wertet dieses Signal aus (Strom bzw. Spannung des Moduls) und schaltet unter einem Schwellenwert die Lampe ein. Hier kommt es auf die Information an, nicht auf die Energie.\n\n**b) Photonenenergien** mit E = hc/λ\n- 870 nm: E = 1240 eV·nm / 870 nm ≈ 1,43 eV > 1,12 eV, reicht\n- 1300 nm: E = 1240 eV·nm / 1300 nm ≈ 0,95 eV < 1,12 eV, reicht nicht\n\nNur das 870-nm-Photon kann im Silizium ein Elektron beweglich machen.\nProbe: Die Grenzwellenlänge ist 1240/1,12 ≈ 1107 nm. 870 nm liegt darunter, 1300 nm darüber, das passt.\n\n**c) Größte Bandlücke**\nDie Photonenenergie muss mindestens so groß wie die Bandlücke sein. Also darf die Bandlücke höchstens 1240/1300 eV ≈ 0,95 eV betragen.\n\n**d) Fehler**\nDie Elektronen verlassen die Zelle nicht für immer. Es ist ein geschlossener Stromkreis: Für jedes Elektron, das auf der n-Seite hinausfließt, kommt auf der p-Seite eines zurück. Verbraucht werden also keine Elektronen. Die Energie kommt vom Licht. (Außerdem führt nicht jedes Photon zu einem Elektron im Stromkreis: Manche haben zu wenig Energie, werden reflektiert, oder Elektron und Loch finden sich vorher wieder.)\n\n**Offene Frage:** Wie hängt die Spannung des Solarmoduls von seinem Abstand zu einer Lampe ab, und ab welchem Abstand schaltet die Gartenleuchte ein?\n- Ich ändere: den Abstand zwischen Lampe und Modul (bei sonst dunklem Raum, gleiche Lampe, gleicher Winkel).\n- Ich messe: die Spannung am Modul mit einem Multimeter und notiere, ob die LED an ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Du hast die Kette vollständig erklärt, vom absorbierten Photon über die Trennung im Feld bis zum äußeren Stromkreis. Auch Energiequelle und Signal hast du klar unterschieden.\n- **b) und c)** Die Werte und Schlussfolgerungen stimmen, und die Probe über die Grenzwellenlänge ist ein guter Zusatz.\n- **d)** Der geschlossene Stromkreis widerlegt den Irrtum, und deine Versuchsfrage nennt geänderte und gemessene Größe.\n\nEin Tipp für deinen Versuch: Miss möglichst den **Kurzschlussstrom** statt der Spannung. Er ist ungefähr proportional zur Bestrahlungsstärke, während sich die Leerlaufspannung mit der Helligkeit nur schwach ändert.\n\nJetzt sind **2 Lernkarten** dieser Einheit fällig. Danach käme „Photovoltaische Kennlinien und Maximum-Power-Point untersuchen“.\n\n**Wollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Solarzelle?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Lernziel zu Solarzellen und Lichtsensoren ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Für diese Lerneinheit sind **2 Lernkarten fällig**. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "01456621-bb7c-59c9-ade5-f9776c01ffc3",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Photovoltaische Kennlinien und Maximum-Power-Point untersuchen\n\nDie Frage dahinter: **Wie muss man eine Solarzelle belasten, damit sie möglichst viel Leistung abgibt, und was ändert sich bei schwächerem Licht?**\n\nStell dir eine kleine Solarzelle unter einer Lampe vor, angeschlossen an einen einstellbaren Widerstand:\n\n- Bei **0 V** (Kurzschluss) liefert sie den größten Strom, hier 200 mA.\n- Mit wachsender Spannung sinkt der Strom erst nur wenig, dann steil.\n- Bei **0,60 V** fließt kein Strom mehr.\n\n**Was vermutest du: Wo auf dieser Kennlinie gibt die Zelle die größte Leistung ab, und warum?**\n\nEine grobe Idee reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die größte Leistung liegt irgendwo im Knick der Kennlinie, vielleicht bei etwa 0,5 V. Wegen P = U · I ist die Leistung bei Kurzschluss (U = 0) und im Leerlauf (I = 0) null, und im Knick sind Spannung und Strom beide noch ziemlich groß.",
+   "coach": [
+    "Deine Vermutung stimmt, und die Begründung trägt: An beiden Enden ist ein Faktor null, dazwischen ist das Produkt \\(U\\cdot I\\) positiv, also muss es dort ein Maximum geben. Anschaulich ist \\(P\\) die Fläche des Rechtecks vom Ursprung bis zum Punkt auf der Kennlinie, und im Knick wird diese Fläche groß. Wo genau das Maximum liegt, zeigen erst die Produkte.\n\nJetzt bist du dran, mit neuen Werten:\n\n**Welche Spannung braucht das Solarboot?**\n\nEin Spielzeugboot fährt mit einem Solarmodul. Ein Simulator liefert für zwei Lichtstufen diese Werte:\n\n| \\(U\\) in V | \\(I\\) bei Sonne in mA | \\(I\\) bei Wolken in mA |\n|---|---|---|\n| 2,0 | 148 | 58 |\n| 2,4 | 142 | 52 |\n| 2,6 | 134 | 44 |\n| 2,8 | 118 | 28 |\n| 3,0 | 88 | 0 |\n\n**a)** Du willst solche Werte mit einem echten Modul und einer Lampe selbst messen. Beschreibe die Schaltung mit beiden Messgeräten und dein Vorgehen. Nenne zwei Größen, die während einer Messreihe gleich bleiben müssen.\n\n**b)** Berechne alle Leistungen. Bestimme für jede Lichtstufe den besten Messpunkt mit Spannung, Stromstärke und Leistung. Die simulierte Leistungskurve hat bei Sonne nur einen Gipfel. Zwischen welchen Spannungen der Tabelle liegt dieser MPP?\n\nDanach folgen noch zwei kurze Teile."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Schaltung: Das Modul, ein Amperemeter und ein einstellbarer Widerstand sind in Reihe geschaltet. Das Voltmeter liegt parallel zum Modul.\n\nVorgehen: Ich stelle die Lampe fest auf und verändere den Widerstand schrittweise von klein nach groß. Bei jeder Einstellung lese ich U und I gleichzeitig ab, im Knick mit kleineren Schritten. Zusätzlich messe ich den Kurzschlussstrom (Widerstand 0) und die Leerlaufspannung (Widerstand abgeklemmt).\n\nGleich bleiben müssen die Beleuchtung (gleiche Lampe mit gleichem Abstand und Winkel) und die Temperatur des Moduls. Deshalb würde ich zügig messen, damit die Lampe das Modul nicht zu sehr aufheizt.\n\n**b)** Mit P = U · I (V · mA = mW):\n\n| U in V | P Sonne in mW | P Wolken in mW |\n|---|---|---|\n| 2,0 | 296,0 | 116,0 |\n| 2,4 | 340,8 | **124,8** |\n| 2,6 | **348,4** | 114,4 |\n| 2,8 | 330,4 | 78,4 |\n| 3,0 | 264,0 | 0 |\n\n- Sonne: Der beste Messpunkt ist U = 2,6 V, I = 134 mA, P ≈ 348 mW.\n- Wolken: Der beste Messpunkt ist U = 2,4 V, I = 52 mA, P ≈ 125 mW.\n\nDer MPP bei Sonne liegt **zwischen 2,4 V und 2,8 V**. Die Kurve hat nur einen Gipfel, und der Wert bei 2,6 V ist größer als beide Nachbarwerte. Der Gipfel muss aber nicht genau bei 2,6 V liegen, weil dazwischen nicht gemessen wurde.",
+   "coach": [
+    "**Dieses Lernziel ist nach meiner Einschätzung gemeistert und gespeichert.** Die beiden restlichen Teile der Aufgabe brauchst du dafür nicht mehr.\n\n- **Messung:** Die Schaltung stimmt, du veränderst den Widerstand und hältst Beleuchtung und Temperatur konstant. Im Knick feiner zu messen ist eine gute Idee.\n- **Auswertung:** Alle Leistungen und beide besten Messpunkte sind richtig.\n- **Deutung:** Du unterscheidest sauber zwischen dem besten Messpunkt (2,6 V) und dem tatsächlichen MPP, der irgendwo zwischen 2,4 V und 2,8 V liegen kann.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach folgt als nächstes Thema „Photovoltaikanlagen als technische Systeme erklären“.\n\n**Ist es okay, mit der Karte und dann dem neuen Thema weiterzumachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann starten wir mit dem neuen Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "01456621-bb7c-59c9-ade5-f9776c01ffc3",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Photovoltaikanlagen als technische Systeme erklären\n\nBisher ging es darum, wie viel Leistung eine Solarzelle abgeben kann. Jetzt folgt die Frage: **Wie kommt diese Energie vom Dach bis zur Steckdose oder ins Netz, und was geht unterwegs verloren?**\n\nStell dir ein Hausdach mit Solarmodulen vor. Mittags scheint die Sonne kräftig, im Haus läuft die Waschmaschine, und was übrig bleibt, soll ins öffentliche Netz fließen.\n\n**Beschreibe in deinen Worten den Weg der Energie vom Sonnenlicht bis zur Waschmaschine und ins Netz: Welche Bauteile liegen dazwischen, und was macht jedes davon?**\n\nEine erste Skizze in Stichworten reicht. Wenn du lieber erst eine Erklärung möchtest, etwa zum Wechselrichter, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Skizze:\n\n1. **Solarmodule:** Sie wandeln Licht in elektrische Energie um (Gleichstrom). Ein großer Teil des Lichts geht als Wärme oder Reflexion verloren. Mehrere Module sind in Reihe geschaltet, damit die Spannung höher wird.\n2. **Gleichstromleitungen:** Sie führen vom Dach zum Wechselrichter. Durch den Leitungswiderstand geht etwas Energie als Wärme verloren (P = I² · R).\n3. **Wechselrichter:** Er hält die Module möglichst im MPP (MPP-Tracker) und macht aus Gleichstrom Wechselstrom mit 230 V und 50 Hz, passend zum Netz. Dabei wird er warm, also gibt es auch hier Verluste.\n4. **Hausverteilung:** Von dort fließt die Energie zur Waschmaschine. Was das Haus gerade nicht braucht, geht automatisch ins Netz.\n5. **Zähler:** Er misst, wie viel Energie ins Netz eingespeist und wie viel daraus bezogen wird.\n\nAbends oder bei Wolken kommt der fehlende Teil aus dem Netz. Mit einem Batteriespeicher könnte man den Mittagsüberschuss auch aufheben, aber beim Laden und Entladen geht wieder etwas verloren.",
+   "coach": [
+    "Das ist eine starke erste Skizze. Der Weg stimmt vom Licht bis ins Netz, und du hast die Aufgaben von Modulen, Wechselrichter und Zähler richtig beschrieben, samt den Stellen, an denen Verluste entstehen.\n\nJetzt prüfe, ob du das auf eine andere Anlage übertragen kannst:\n\n**Strom für eine Berghütte ohne Netz**\n\nEine Berghütte hat keinen Netzanschluss. Tagsüber laden Solarmodule einen Akku. Zwischen Modulen und Akku sitzt ein Laderegler. Er hält die Module am MPP und passt die Spannung an den Akku an. Nachts versorgt der Akku über einen Wechselrichter einen Kühlschrank und Lampen, die Wechselstrom brauchen.\n\nDer Laderegler gibt 95 % der aufgenommenen Energie weiter. Von der elektrischen Energie, die beim Laden am Akku ankommt, gibt er später 80 % wieder als elektrische Energie ab. Der Wechselrichter gibt 90 % weiter.\n\n**a)** Beschreibe den Weg der Energie vom Licht bis zum Kühlschrank. Nenne für Module, Laderegler, Akku und Wechselrichter jeweils die Aufgabe und sage, wo Wärme entsteht.\n\n**d)** In einer Nacht brauchen die Geräte 1,08 kWh, und der Akku ist am Morgen leer. Lea rechnet: „Es gehen 5 % + 20 % + 10 % = 35 % verloren. Also müssen die Module 1,08 kWh / 0,65 ≈ 1,66 kWh abgeben.“ Finde ihren Fehler und berechne den richtigen Wert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Weg der Energie**\n\nLicht → Solarmodule → Laderegler → Akku (tagsüber laden, nachts entladen) → Wechselrichter → Kühlschrank und Lampen\n\n- **Module:** Sie wandeln Licht in elektrische Energie (Gleichstrom) um. Der größte Teil des Lichts, der nicht reflektiert wird, aber auch nicht genutzt werden kann, erwärmt das Modul.\n- **Laderegler:** Er hält die Module am MPP und passt die Spannung an den Akku an. In seiner Elektronik entsteht Wärme (5 % Verlust).\n- **Akku:** Er speichert die Energie chemisch und gibt sie nachts wieder als Gleichstrom ab. Beim Laden und Entladen wird er warm (zusammen 20 % Verlust).\n- **Wechselrichter:** Er macht aus dem Gleichstrom des Akkus Wechselstrom für die Geräte. Auch er wird warm (10 % Verlust).\n\nAuch in den Leitungen entsteht etwas Wärme.\n\n**d) Leas Fehler**\n\nSie addiert die Prozentsätze, obwohl sich jeder auf eine andere Energiemenge bezieht. Die 20 % gehen nur von dem ab, was nach dem Laderegler noch da ist, und die 10 % nur von dem, was aus dem Akku kommt. Deshalb muss man die Wirkungsgrade multiplizieren:\n\nη = 0,95 · 0,80 · 0,90 = 0,684\n\nE_Module = 1,08 kWh / 0,684 ≈ **1,58 kWh**\n\nProbe rückwärts gerechnet: 1,579 kWh · 0,95 = 1,50 kWh, davon 80 % sind 1,20 kWh, davon 90 % sind 1,08 kWh. Das passt.\n\nInsgesamt gehen also nur 31,6 % verloren und nicht 35 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Auch dieses Lernziel ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **a):** Du hast die Kette auf die Hütte übertragen und für alle vier Bauteile die Aufgabe und die Wärmeverluste genannt.\n- **d):** Du hast Leas Fehler genau erkannt: Jeder Prozentsatz bezieht sich auf eine andere Energiemenge. Mit η = 0,684 ergeben sich rund 1,58 kWh, und deine Probe bestätigt das.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach steht die Prüfungsaufgabe „Das Solarfeld auf dem Baggersee“ an, die du allein und ohne Hilfen bearbeitest.\n\n**Ist es okay, mit der Karte weiterzumachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "92076a27-46cd-5c33-b3d8-aa68329af7c4",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "55bc8667-2b9d-568c-a755-f440384a54c1"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann kommt die Prüfungsaufgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "01456621-bb7c-59c9-ade5-f9776c01ffc3",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, ich habe die Prüfung gestartet und lege dir jetzt die ganze Aufgabe vor.\n\nDein aktives Lernziel: Das Solarfeld auf dem Baggersee\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alles allein und gib es in einer Abgabe zurück. Vorher bewerte ich nichts und gebe keine Hinweise.\n\n---\n\nAuf einem Baggersee soll eine schwimmende Solaranlage Energie ins Netz liefern. Alle Messwerte sind für diese Aufgabe ausgedacht. Behandle sie als genau.\n\n### A\n\nIm Labor liegt eine Siliziumscheibe. Sie ist überall gleich und nur schwach mit Phosphor dotiert. Auf Vorderseite und Rückseite sitzen zwei gleich gebaute Kontakte. An einer Batterie fließen im Dunkeln \\(2{,}0\\,\\mathrm{mA}\\) durch die Scheibe. Fällt sichtbares Licht darauf, sind es an derselben Batterie \\(2{,}6\\,\\mathrm{mA}\\). Die Temperatur bleibt dabei gleich. Nun wird die Batterie entfernt. Ein Voltmeter zwischen den Kontakten zeigt trotz Licht praktisch \\(0\\,\\mathrm V\\).\n\n- Erkläre beide Beobachtungen im Licht mit dem Bändermodell.\n- Leite daraus ab, wie die Scheibe dotiert sein müsste, damit sie im Licht auch ohne Batterie einen Strom durch ein angeschlossenes Gerät treibt.\n- Begründe, welche Seite dann der Minuspol ist.\n\nMit Batterie soll die vorhandene Scheibe als Lichtsensor dienen.\n\n- Formuliere dazu eine offene Frage, die ein Versuch beantworten kann.\n- Nenne die Größe, die du änderst, und die Größe, die du misst.\n\n### B\n\nFür ein Modul der Anlage wurden bei zwei Lichtstufen und gleicher Temperatur diese Werte aufgenommen:\n\n| \\(U\\) in \\(\\mathrm V\\) | \\(I\\) bei starkem Licht in \\(\\mathrm A\\) | \\(I\\) bei schwachem Licht in \\(\\mathrm A\\) |\n|---|---|---|\n| \\(0\\) | \\(13{,}0\\) | \\(2{,}60\\) |\n| \\(26\\) | \\(12{,}9\\) | \\(2{,}55\\) |\n| \\(28\\) | \\(12{,}8\\) | \\(2{,}45\\) |\n| \\(30\\) | \\(12{,}6\\) | \\(2{,}25\\) |\n| \\(32\\) | \\(12{,}0\\) | \\(1{,}65\\) |\n| \\(34\\) | \\(10{,}3\\) | \\(0\\) |\n\nAn einem Modelltag gibt es \\(3{,}0\\,\\mathrm h\\) starkes und \\(5{,}0\\,\\mathrm h\\) schwaches Licht. Sonst ist es dunkel. Der Regler der Anlage kennt zwei Betriebsarten. Im angepassten Betrieb stellt er bei jeder Lichtstufe die günstigste Spannung aus der Tabelle ein. Im festen Betrieb hält er bei beiden Lichtstufen dieselbe Spannung aus der Tabelle. Im Dunkeln ist das Modul in beiden Betriebsarten von der Anlage getrennt.\n\n- Bestimme die feste Spannung, mit der das Modul an diesem Tag die meiste Energie abgibt.\n- Berechne, um wie viel Prozent diese Energie kleiner ist als im angepassten Betrieb.\n\nDie Leistungskurve hat bei starkem Licht nur einen Gipfel.\n\n- Gib an, zwischen welchen Spannungen der Tabelle der wahre MPP bei starkem Licht liegt.\n\n### C\n\nEin Team schreibt ein neues Programm für den Regler. Er startet bei gleichbleibendem starkem Licht mit \\(30\\,\\mathrm V\\) und misst die Stromstärke. Dann erhöht er die Spannung um \\(1\\,\\mathrm V\\) und misst wieder. Ist die Stromstärke kleiner geworden, kehrt er die Richtung um. Sonst geht er in derselben Richtung um \\(1\\,\\mathrm V\\) weiter. Das wiederholt er ständig. Würde ein Schritt unter \\(0\\,\\mathrm V\\) führen, bleibt er bei \\(0\\,\\mathrm V\\). Für das Modul gilt im ganzen Bereich: Steigt die Spannung, sinkt die Stromstärke, auch zwischen den Werten der Tabelle. Das Team sagt: „Viel Strom heißt viel Leistung. So findet der Regler den MPP.“\n\n- Beurteile das Programm.\n- Beschreibe dazu, wohin es die Spannung führt und was dort mit der Leistung geschieht.\n- Begründe mit der Kennlinie aus Teil B.\n- Ändere die Regel so, dass der Regler in die Nähe des MPP gelangt und dort bleibt.\n\nZur Kontrolle sollen die Kennlinien des Moduls bei beiden Lichtstufen neu gemessen werden, diesmal im Labor vor einer großen Lampenwand.\n\n- Plane diese Messung.\n- Beschreibe, wie du beide Messgeräte anschließt, was du während einer Messreihe veränderst und wie du danach die zweite Lichtstufe einstellst.\n\nDas Modul, seine Temperatur, das Lichtspektrum und die Gleichmäßigkeit der Beleuchtung sind wie in Teil B.\n\n- Beschreibe, wie du vor jeder Messreihe prüfst, ob die Lichtstufe mit der entsprechenden Lichtstufe aus Teil B übereinstimmt.\n- Nenne die Vergleichswerte.\n- Nenne zwei Größen, die während einer Messreihe gleich bleiben müssen.\n\n### D\n\nMittags treffen auf jeden Quadratmeter der \\(750\\,\\mathrm{m^2}\\) großen Modulfläche \\(1000\\,\\mathrm W\\). Die Module speisen einen Wechselrichter. Er gibt \\(96\\,\\%\\) der aufgenommenen Leistung als Wechselstrom an einen Transformator weiter. Dessen Primärspule hat \\(60\\) Windungen, die Sekundärspule hat \\(3000\\) Windungen. An der Sekundärspule liegen \\(20\\,\\mathrm{kV}\\), und von dort fließen \\(7{,}2\\,\\mathrm A\\) ins Netz.\n\nVereinfacht hat der Transformator nur diese beiden Spulen. Behandle ihn als ideal. Alle Angaben zum Wechselstrom sind Effektivwerte. Auf jeder Seite des Transformators wechseln Spannung und Stromstärke im Gleichtakt. Die Leitungen sind verlustfrei. Alle Angaben gehören zum selben Zeitpunkt.\n\n- Berechne, welche Leistung die Module an den Wechselrichter abgeben.\n\nAuf einer Infotafel steht: „Der Transformator macht aus jedem Kilowatt fünfzig Kilowatt. Den Wechselrichter könnte man sparen und die Module direkt an den Transformator anschließen.“\n\n- Beurteile beide Sätze und begründe dein Urteil.\n- Gib für die Module und für den Wechselrichter an, wie viel Leistung sie jeweils aufnehmen, aber nicht weitergeben.\n- Zähle bei den Modulen das ganze auftreffende Licht als aufgenommen.\n- Sage auch, wo diese Energie bleibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "55bc8667-2b9d-568c-a755-f440384a54c1"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "55bc8667-2b9d-568c-a755-f440384a54c1"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Siliziumscheibe**\n\n*Mehr Strom im Licht:* Ein Photon des sichtbaren Lichts hat etwa 1,6 bis 3,3 eV, also mehr als die Bandlücke von Silizium (ca. 1,1 eV). Es kann deshalb ein Elektron aus dem Valenzband ins Leitungsband heben, wobei ein Loch zurückbleibt. Zusätzlich zu den Elektronen aus der Phosphordotierung gibt es dann mehr bewegliche Ladungsträger. Die Leitfähigkeit steigt, und bei gleicher Batteriespannung fließen 2,6 statt 2,0 mA.\n\n*Keine Spannung ohne Batterie:* Die Scheibe ist überall gleich, also gibt es innen kein elektrisches Feld, das Elektronen und Löcher in verschiedene Richtungen trennt. Sie verteilen sich ohne Vorzugsrichtung und rekombinieren wieder. Die beiden Kontakte sind gleich gebaut, deshalb heben sich mögliche Effekte dort auf.\n\n*Nötige Dotierung:* Man braucht einen pn-Übergang. Eine Seite, z. B. eine dünne Schicht vorn, wird zusätzlich mit Bor dotiert, und zwar stärker als mit Phosphor, sodass sie p-leitend wird. Die andere Seite bleibt n-leitend. Am Übergang entsteht eine Raumladungszone mit elektrischem Feld. Das Licht muss bis dorthin kommen.\n\n*Minuspol:* Das Feld treibt die Elektronen auf die n-Seite und die Löcher auf die p-Seite. Die n-Seite (nur Phosphor) ist also der Minuspol.\n\n*Lichtsensor:* Frage: „Wie hängt die Stromstärke durch die Scheibe bei fester Batteriespannung von der Beleuchtungsstärke ab?“ Ich ändere die Beleuchtungsstärke (z. B. über den Lampenabstand) und messe die Stromstärke. Spannung, Temperatur und Lampe bleiben gleich.\n\n**B: Modul** (P = U · I)\n\nDie Energie bei fester Spannung ist E = 3 h · P_stark + 5 h · P_schwach.\n\n| U in V | P stark in W | P schwach in W | E in Wh |\n|---|---|---|---|\n| 0 | 0 | 0 | 0 |\n| 26 | 335,4 | 66,3 | 1337,7 |\n| 28 | 358,4 | **68,6** | 1418,2 |\n| 30 | 378,0 | 67,5 | **1471,5** |\n| 32 | **384,0** | 52,8 | 1416,0 |\n| 34 | 350,2 | 0 | 1050,6 |\n\n- Die beste feste Spannung ist **30 V** mit 1471,5 Wh.\n- Angepasst (32 V und 28 V): E = 3 · 384 + 5 · 68,6 = 1495 Wh.\n- Unterschied: 23,5 Wh / 1495 Wh ≈ **1,6 %** weniger.\n- Der wahre MPP bei starkem Licht liegt **zwischen 30 V und 34 V**, weil 32 V der beste Messpunkt ist und es nur einen Gipfel gibt.\n\n**C: Regler**\n\n*Urteil:* Das Programm findet den MPP nicht. Viel Strom heißt nicht viel Leistung, weil P = U · I auch von der Spannung abhängt.\n\n*Ablauf:* Von 30 V geht es auf 31 V. Der Strom sinkt, also kehrt der Regler um. Bei 30 V ist der Strom wieder größer, also geht es weiter nach unten: 29 V, 28 V usw. Da der Strom bei sinkender Spannung immer steigt, läuft der Regler bis 0 V. Dort bleibt er, denn der Strom wird nicht kleiner. Die Leistung geht dabei auf **null**. Nach der Kennlinie ist der Strom bei 0 V mit 13,0 A am größten, aber P = 0 V · 13,0 A = 0 W.\n\n*Neue Regel:* Nach jedem Schritt U und I messen und **P = U · I** berechnen. Ist P kleiner geworden, die Richtung umkehren, sonst so weitergehen. Dann steigt der Regler zum Gipfel und pendelt dort in 1-V-Schritten um den MPP. Die 0-V-Grenze bleibt.\n\n*Messung im Labor:*\n- Schaltung: Das Modul, ein Amperemeter und eine einstellbare Last (Schiebewiderstand oder elektronische Last, ausgelegt für etwa 13 A und 400 W) sind in Reihe. Das Voltmeter liegt parallel zum Modul.\n- Messreihe: Ich verändere nur den Lastwiderstand, stelle damit die Spannungen ein (nahe 0 V, 26, 28, 30, 32, 34 V) und lese jeweils I ab.\n- Zweite Lichtstufe: Ich rücke die Lampenwand weiter weg oder setze ein gleichmäßiges graues Gitter davor. Nicht einfach dimmen, weil sich dabei das Spektrum ändern kann. Die Ausleuchtung muss gleichmäßig bleiben.\n- Prüfung vor jeder Reihe: Ich schließe das Modul nur über das Amperemeter kurz und messe den Kurzschlussstrom. Er ist etwa proportional zur Beleuchtungsstärke. Vergleichswerte: **13,0 A** (stark) und **2,60 A** (schwach). Wenn er nicht passt, verstelle ich den Abstand.\n- Gleich bleiben müssen die Beleuchtung (Lampenleistung, Abstand, Ausrichtung) und die Modultemperatur, die ich mit einem Fühler kontrolliere.\n\n**D: Anlage**\n\n*Leistung der Module:*\n- Ins Netz: P = 20 000 V · 7,2 A = 144 kW\n- Der Trafo ist ideal, also nimmt er auch 144 kW auf.\n- Module an den Wechselrichter: 144 kW / 0,96 = **150 kW**\n\n*Erster Satz:* Er ist falsch. Das Verhältnis 3000 / 60 = 50 gilt für die Spannung (400 V zu 20 kV). Die Stromstärke sinkt dafür auf ein Fünfzigstel (360 A zu 7,2 A). Es bleibt bei 144 kW, ein Trafo kann keine Energie erzeugen.\n\n*Zweiter Satz:* Er ist auch falsch. Die Module liefern Gleichstrom. Ein Trafo braucht ein sich änderndes Magnetfeld, damit in der Sekundärspule eine Spannung induziert wird. Bei Gleichstrom ändert sich der magnetische Fluss nicht, es käme also nichts an, und die Primärspule würde sich nur erwärmen bzw. fast wie ein Kurzschluss wirken. Außerdem würde die MPP-Regelung fehlen, falls sie im Wechselrichter sitzt.\n\n*Nicht weitergegebene Leistung:*\n- Module: Sie nehmen 1000 W/m² · 750 m² = 750 kW auf und geben 150 kW ab, also werden **600 kW** nicht weitergegeben. Ein Teil des Lichts wird reflektiert und geht in die Umgebung. Der größte Teil erwärmt die Module, weil überschüssige Photonenenergie und Rekombination zu Wärme führen. Diese Wärme geht an Luft und Wasser. Sehr energiearme Photonen werden im Silizium nicht genutzt und erwärmen z. B. die Rückseite oder gehen hindurch.\n- Wechselrichter: 150 kW − 144 kW = **6 kW**. Sie werden in der Elektronik zu Wärme und gehen an die Umgebung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Siliziumscheibe | 3 / 3 | Ladungsträger durch Photonen, kein trennendes Feld bei gleichmäßiger Dotierung, pn-Übergang, n-Seite als Minuspol, prüfbare Sensorfrage |\n| **B** Feste Spannung | 3 / 3 | 30 V, 1471,5 Wh gegenüber 1495 Wh (≈ 1,6 % weniger), MPP zwischen 30 V und 34 V |\n| **C** Regler | 3 / 3 | Lauf bis 0 V mit Leistung null, Regel auf P = U · I umgestellt, vollständige Messplanung mit 13,0 A und 2,60 A |\n| **D** Anlage | 3 / 3 | 150 kW, beide Sätze widerlegt, 600 kW und 6 kW mit Verbleib |\n\n**Zwei Ergänzungen aus der Musterlösung, ohne Punktabzug:**\n- **B:** 30 V ist bei keiner der beiden Lichtstufen der beste Punkt, aber über den ganzen Tag der beste Kompromiss.\n- **D:** Ein direkt angeschlossener Trafo würde beim Einschalten oder bei Stromänderungen kurz eine Spannung liefern. Erst bei konstantem Gleichstrom kommt sekundär nichts mehr an.\n\nDamit hast du im aktuellen Lernbereich alle 37 Ziele geschafft. Den Kartencheck dieser Einheit kannst du ab morgen machen, weil die Karten erst heute gelernt wurden.\n\n**Möchtest du jetzt den nächsten Lernbereich aussuchen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "55bc8667-2b9d-568c-a755-f440384a54c1",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 29.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Ich habe noch Zeit und würde gern mit dem nächsten Lernbereich weiterlernen. Wenn du einen empfiehlst, nehme ich den, sonst den ersten in der Liste.",
+   "coach": [
+    "Gern. Ich empfehle **Kernphysik und Strahlenschutz**, den ersten Bereich der Liste, und habe ihn für dich eingestellt. Eine der beiden Pflichtprüfungen dort, „Energiebilanz beim Alphazerfall“, hast du schon bestanden.\n\nDein aktives Lernziel: Ionisierende Strahlung mit geeigneten Detektoren nachweisen\n\nDie Leitfrage lautet: **Strahlung sieht und hört man nicht. Woher wissen wir dann, dass sie da ist, und wann ist dieser Schluss sicher?**\n\nStell dir vor, du hältst ein Zählrohr an einen Stein aus einer Sammlung, und es klickt.\n\n**Reicht das als Nachweis, dass der Stein radioaktiv ist? Wie würdest du vorgehen, und was passiert deiner Meinung nach im Rohr, bevor es klickt?**\n\nEine erste Idee genügt. Wenn dir das Zählrohr noch nichts sagt, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:42252247-1a93-5249-b342-3c200fe6490b",
+       "composition:de-de-gym-sekii-physics-lk:structure:01456621-bb7c-59c9-ade5-f9776c01ffc3",
+       "composition:de-de-gym-sekii-physics-lk:structure:47938dae-3f17-5a28-bfae-01151e6b4f3d"
+      ],
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.5
+   }
+  }
+ ]
+}

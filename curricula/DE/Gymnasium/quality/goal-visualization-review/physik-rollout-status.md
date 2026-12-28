@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-27T17:24:16.601Z
+Generated: 2026-12-28T03:02:05.506Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -16,7 +16,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1178 |
+| Alle Ziele in der Landschaft | 1234 |
 | Atomare Ziele im Visualisierungs-Scope | 526 |
 | Ziele mit primaerem Visualisierungslink | 526 |
 | Coverage | 100.0% |
@@ -37,8 +37,8 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 64 |
-| `pilot` | 462 |
+| `accepted` | 40 |
+| `pilot` | 486 |
 
 ## Ledger Decisions
 
@@ -153,7 +153,7 @@ Keine Eintraege.
 | `bf8517a9-142b-5789-826a-767f3b277998` | Durchschnitts- und Momentangeschwindigkeit unterscheiden | `pilot` | `deferred_provider_limitation` |
 | `055136c8-3e9b-53d1-96c6-dcc6f2f1eeab` | Eine physikalische Argumentation prüfen und den eigenen Standpunkt überdenken | `pilot` | - |
 | `677a192d-8bbe-57fc-bb7a-1c1ed5fba32b` | Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten | `pilot` | - |
-| `922f32ba-f214-5a82-be5c-1111aca51d4a` | Einen Audio-Licht-Übertragungsversuch funktional umsetzen | `accepted` | - |
+| `922f32ba-f214-5a82-be5c-1111aca51d4a` | Einen Audio-Licht-Übertragungsversuch funktional umsetzen | `pilot` | - |
 | `1e2cb879-2a35-56b7-8516-61a6a717bb77` | Einen Generator als Umkehrung des Elektromotors erklären | `pilot` | - |
 | `f505f039-3f07-5afe-88b8-f02532e9c2f0` | Einen Modellversuch zu optischem Multiplexing entwickeln | `accepted` | - |
 | `e19fccd7-6a35-5c9e-86e1-dcca76481e9c` | Elektrische Dipolfelder mit dem EKG verknüpfen | `pilot` | `deferred_provider_limitation` |

@@ -1,0 +1,1755 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "d2753f19-099e-572f-9047-b35205d37fc7",
+ "label": "the-age-of-the-expanding-universe",
+ "title": "Das Alter des expandierenden Universums",
+ "taskId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+ "contentSha256": "sha256:82b0aef5875be5be8cd3653808d67c4634908a1a881e6d84cd664161b6a731f6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:38b26718cccd6a8183d58413886e2e07b0ffe50ec15fe141a2f4bc5129a4f7c0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6072ab2",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "measuring-earth-s-magnetic-field-with-a-compass-needle",
+   "blood-flow-through-a-narrowed-vessel",
+   "the-age-of-the-expanding-universe",
+   "electrons-at-narrow-potential-barriers"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 76,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-b6072ab2/autopilot/walk-autopilot-transcript-76.json",
+   "finalSha256": "sha256:942c720471f67f51c1a3cf1bd9abc94e02b9eae2a6ee52b1d8ecb5a0f7762f9e",
+   "sha256": "sha256:cd997ffdceb3d3444c5267e1189cc9ae93b5d67eaed645c78121f39629aaafd1",
+   "bytes": 264772,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 126,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 31,
+   "firstGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+   "chosenBy": "backend",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+     "completed": true,
+     "turn": 34,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+     "completed": true,
+     "turn": 37,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "db0394ca-297c-5892-b414-525ec186f928",
+     "completed": true,
+     "turn": 40,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+     "completed": true,
+     "turn": 45,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+     "completed": true,
+     "turn": 50,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+     "completed": true,
+     "turn": 54,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+     "completed": true,
+     "turn": 58,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 41,
+   "conversation": 5,
+   "stoppedAtGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 42,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 24,
+    "maxPoints": 24,
+    "passingPoints": 20,
+    "taskRevision": "sha256:25843853ed7a3279043da573e6a01db209be4c514f7ed4e45bb53d6c11f93753",
+    "rubricRevision": "sha256:6d807beeae3e8767f77189e79f76460d2485e4a55ba6b2e854647cadafdd2ae2",
+    "fingerprint": "sha256:41adde205b190ec09d26c0aad8d5d4aca5c1b67e48f84eae3fa37c9161c3d6e1",
+    "passedAt": "2026-12-28T02:36:13.167123Z"
+   },
+   "earnedPoints": 24,
+   "maxPoints": 24,
+   "passingPoints": 20,
+   "presentedInTurn": 59,
+   "taskCoverage": 0.902,
+   "handedInTurn": 60,
+   "evaluatedInTurn": 60,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 60,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 24,
+   "savedInTurn": 60,
+   "receipt": {
+    "earnedPoints": 24,
+    "maxPoints": 24,
+    "passingPoints": 20,
+    "taskRevision": "sha256:25843853ed7a3279043da573e6a01db209be4c514f7ed4e45bb53d6c11f93753",
+    "rubricRevision": "sha256:6d807beeae3e8767f77189e79f76460d2485e4a55ba6b2e854647cadafdd2ae2",
+    "fingerprint": "sha256:41adde205b190ec09d26c0aad8d5d4aca5c1b67e48f84eae3fa37c9161c3d6e1",
+    "passedAt": "2026-12-28T02:36:13.167123Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+   "toTitle": "Tunneleffekt und Rastertunnelmikroskop",
+   "to": {
+    "block": "electrons-at-narrow-potential-barriers",
+    "unitId": "2ce3f877-a443-5972-b64e-575d64f247c5"
+   },
+   "turn": 60,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "db0394ca-297c-5892-b414-525ec186f928",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 60,
+   "goalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:29:37.170Z",
+   "endedAt": "2026-12-28T02:32:05.143Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:32:05.923Z",
+   "endedAt": "2026-12-28T02:36:19.317Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "206a7d3d-9b11-56be-89ff-73898445c4f5": "Galaxienentfernungen bestimmen und Verfahren beurteilen",
+  "c52d55c3-b687-586c-b0f9-8ffcd1069424": "Urknallmodell anhand kosmologischer Beobachtungen erläutern",
+  "db0394ca-297c-5892-b414-525ec186f928": "Größe und Alter des Universums qualitativ einordnen",
+  "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745": "Kosmologische Rotverschiebung berechnen und deuten",
+  "44f0eefa-2d93-5954-879f-f6c49e5cebc7": "Universumsalter mit der Hubble-Beziehung abschätzen",
+  "b4772b06-b10c-52dd-841b-a96ffb7c7e28": "Dunkle Energie qualitativ einordnen",
+  "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162": "Offene kosmologische Fragen quellenkritisch einordnen",
+  "3f0468b5-1dd2-5cbb-97c0-8e229296e041": "Das Alter des expandierenden Universums",
+  "2ec48368-ac5b-55f9-a396-5a5fe4e1e874": "Tunneleffekt und Rastertunnelmikroskop",
+  "439edd09-0115-5479-9bc2-9c20b48e31c8": "Ein Prüfkörper mit verborgener Engstelle",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 1.3775,
+  "learnerUsd": 0.365,
+  "totalUsd": 1.7425
+ },
+ "startedAt": "2026-12-28T02:29:37.170Z",
+ "finishedAt": "2026-12-28T02:36:19.317Z",
+ "transcript": [
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Prüfkörper mit verborgener Engstelle\n\n## A: Engste Station\n\n**Einfluss von θ:** Ein Teilchen mit der Geschwindigkeit $v$ ändert seinen Abstand zum Schallkopf nur mit dem Anteil $v\\cos\\theta$ entlang des Strahls. Nur dieser Anteil verschiebt die Frequenz, und zwar zweimal: beim Empfangen und beim Zurücksenden.\n- $\\theta<90^\\circ$: Das Teilchen nähert sich, also $\\Delta f>0$.\n- $\\theta>90^\\circ$: Es entfernt sich, also $\\Delta f<0$.\n\nGleiche $\\Delta f$ bedeuten bei verschiedenen Winkeln also nicht gleiche Geschwindigkeiten. Man muss durch $\\cos\\theta$ teilen:\n\n$$\\bar v=\\frac{\\Delta f\\, c}{2 f_0\\cos\\theta}$$\n\n($v\\ll c$; weil $\\Delta f$ proportional zu $v$ ist, gehört zum Mittelwert von $\\Delta f$ die mittlere Geschwindigkeit.)\n\n| Station | Rechnung | $\\bar v$ |\n|---|---|---|\n| P | $918\\cdot1540/(8{,}0\\cdot10^6\\cdot\\cos45^\\circ)$ | $0{,}250\\,\\mathrm{m/s}$ |\n| Q | $1915\\cdot1540/(8{,}0\\cdot10^6\\cdot\\cos35^\\circ)$ | $0{,}450\\,\\mathrm{m/s}$ |\n| R | $1623\\cdot1540/(8{,}0\\cdot10^6\\cdot\\cos60^\\circ)$ | $0{,}625\\,\\mathrm{m/s}$ |\n| S | $(-649)\\cdot1540/(8{,}0\\cdot10^6\\cdot\\cos120^\\circ)$ | $0{,}250\\,\\mathrm{m/s}$ |\n\n**Kontinuitätsgleichung:** Die Flüssigkeit ist inkompressibel, das Rohr starr und unverzweigt, also ist $\\dot V=A\\,\\bar v$ überall gleich. Die größte mittlere Geschwindigkeit gehört zum kleinsten Querschnitt. **R ist die engste Station.**\n\n$$\\frac{A_R}{A_P}=\\frac{\\bar v_P}{\\bar v_R}=\\frac{0{,}250}{0{,}625}=0{,}40$$\n\n## B: Ort und MRT-Frequenz\n\nDer Puls läuft schräg hin und zurück, der Abstand Schallkopf–Rohrachse ist also\n$s=ct/2=1540\\cdot45{,}0\\cdot10^{-6}/2\\,\\mathrm{m}=34{,}65\\,\\mathrm{mm}$.\n\n$\\theta$ wird von der $+z$-Richtung zur Richtung Station → Schallkopf gemessen. Daher ist $z_S=z+s\\cos\\theta$, also\n\n$$z=57\\,\\mathrm{mm}-34{,}65\\,\\mathrm{mm}\\cdot\\cos60^\\circ\\approx39{,}7\\,\\mathrm{mm}$$\n\nKontrolle: Die Tiefe $s\\sin\\theta$ ist bei R $30{,}0\\,\\mathrm{mm}$, bei P ebenfalls ($42{,}4\\,\\mathrm{mm}\\cdot\\sin45^\\circ$). Das passt zum waagerechten Rohr.\n\n$$B=1{,}500\\,\\mathrm T+0{,}025\\,\\mathrm{T/m}\\cdot0{,}039675\\,\\mathrm m=1{,}500992\\,\\mathrm T$$\n$$f=42{,}58\\,\\mathrm{MHz/T}\\cdot1{,}500992\\,\\mathrm T\\approx\\mathbf{63{,}912\\,MHz}$$\n\n## C: Ablagerung\n\nZeitversatz der Echos: $\\Delta t=2d/c=0{,}40\\,\\mathrm{mm}/1540\\,\\mathrm{m/s}\\approx0{,}26\\,\\mathrm{\\mu s}$.\nDie Pulsdauer $3/f$ darf höchstens so groß sein, also $f\\ge 11{,}6\\,\\mathrm{MHz}$. Außerdem muss die Reichweite mindestens $3{,}22\\,\\mathrm{cm}$ betragen.\n\n**Wahl: 15 MHz** (Pulsdauer $0{,}20\\,\\mathrm{\\mu s}$, Reichweite $4{,}0\\,\\mathrm{cm}$).\n\n- 5 MHz: Pulsdauer $0{,}60\\,\\mathrm{\\mu s}>0{,}26\\,\\mathrm{\\mu s}$, die Echos überlappen.\n- 10 MHz: Pulsdauer $0{,}30\\,\\mathrm{\\mu s}>0{,}26\\,\\mathrm{\\mu s}$, sie überlappen noch.\n- 20 MHz: zeitlich getrennt ($0{,}15\\,\\mathrm{\\mu s}$), aber die Reichweite von $3{,}0\\,\\mathrm{cm}$ ist kleiner als $3{,}2\\,\\mathrm{cm}$.\n\n**Die Bildpunkte:**\n- **Ort:** Beide liegen auf derselben Linie. Der Punkt der Rückseite liegt $0{,}20\\,\\mathrm{mm}$ tiefer (bei $32{,}2$ statt $32{,}0\\,\\mathrm{mm}$), weil sein Echo $0{,}26\\,\\mathrm{\\mu s}$ später ankommt und das Gerät daraus mit $ct/2$ die Tiefe bestimmt.\n- **Helligkeit:** Der Punkt der Rückseite ist dunkler, weil die Helligkeit die Echostärke wiedergibt. Ein Teil der Welle wird schon an der Vorderseite reflektiert, und auf dem zusätzlichen Weg wird sie etwas gedämpft. Auch beim Rückweg geht an der Vorderseite ein Teil verloren. Außerdem hängt die Stärke vom Impedanzsprung an der jeweiligen Grenze ab.\n\n## D: Druck\n\n**Die Behauptung ist falsch.** Am dritten Messort ist der Querschnitt wieder so groß wie vor der Engstelle und damit größer als in der Engstelle. Wegen $A\\bar v=$ konstant **sinkt** die mittlere Geschwindigkeit. Liegt der zweite Messort an der engsten Stelle, sinkt sie von $0{,}625$ auf $0{,}250\\,\\mathrm{m/s}$, also auf das $0{,}40$-Fache. Für die Beschleunigung zählt nicht, wie hoch der Druck ist, sondern wie er sich örtlich ändert.\n\n**Kräfte auf eine Flüssigkeitsportion:**\n- Die Flüssigkeit hinter ihr (stromaufwärts) drückt sie in Strömungsrichtung vorwärts.\n- Die Flüssigkeit vor ihr (stromabwärts) drückt sie entgegen der Strömung zurück.\n- Weil der Druck vorne höher ist, ist die rückwärts gerichtete Kraft größer. Die resultierende Druckkraft zeigt gegen die Bewegung und **bremst** die Portion.\n\n**Bernoulli:** Das Rohr ist waagerecht und $v_3=v_1$, also erwartet man $p_3=p_1$, Druckunterschied $0\\,\\mathrm{Pa}$. Gemessen sind aber $-130\\,\\mathrm{Pa}$.\n\n**Abweichung:** Die Gleichung setzt eine reibungsfreie Strömung voraus. Die reale Flüssigkeit hat innere Reibung, und hinter der Engstelle können außerdem Wirbel entstehen. Dabei wird ein Teil der mechanischen Energie in Wärme umgewandelt. Da die Geschwindigkeitsverteilung an beiden Orten gleich ist, ist die kinetische Energie gleich, und der Verlust zeigt sich als Druckabfall von $130\\,\\mathrm{Pa}$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nEine starke, vollständige Arbeit. **„Ein Prüfkörper mit verborgener Engstelle“ ist damit nach meiner Einschätzung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Engste Station | 3 / 3 | Alle vier Geschwindigkeiten stimmen. Du hast den Winkeleinfluss erklärt, mit der Kontinuitätsgleichung auf R geschlossen und $A_R/A_P = 0{,}40$ angegeben. |\n| **B** Ort und MRT-Frequenz | 3 / 3 | Halber Laufweg, Projektion mit $\\cos\\theta$ und richtige Seite: $z \\approx 39{,}7\\,\\mathrm{mm}$ und $f \\approx 63{,}912\\,\\mathrm{MHz}$. |\n| **C** Ablagerung | 3 / 3 | 15 MHz, begründet mit Pulsdauer **und** Reichweite. Ort und Helligkeit der Bildpunkte sind richtig erklärt. |\n| **D** Druck | 3 / 3 | Behauptung widerlegt, bremsende Druckkraft erklärt, $p_3 = p_1$ nach Bernoulli erwartet und die Abweichung mit Reibung begründet. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Die Falle war Station Q. Dort ist $\\Delta f$ am größten, aber nur wegen des kleineren Winkels. Du hast richtig erst durch $\\cos\\theta$ geteilt.\n- **B:** Deine Kontrolle über die gleiche Tiefe bei P und R ging über das Verlangte hinaus.\n- **D:** Die Musterlösung führt die Wirbel noch etwas weiter aus. Sie lassen Geschwindigkeit und Druck örtlich schwanken, und ihre Energie wird durch Reibung in innere Energie umgewandelt. Deine Erklärung mit der Reibung reicht vollständig.\n\nAls Nächstes käme **„Galaxienentfernungen bestimmen und Verfahren beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "439edd09-0115-5479-9bc2-9c20b48e31c8",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 27.4
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Galaxienentfernungen bestimmen und Verfahren beurteilen\n\nDie Leitfrage: **Wie misst man die Entfernung zu etwas, zu dem man nie hinkommt?**\n\nDer Grundgedanke ist: Wenn du weißt, wie stark eine Quelle wirklich leuchtet (Leuchtkraft $L$), und misst, wie viel bei dir ankommt ($F$, Leistung pro Fläche), dann kennst du den Abstand. Das Licht verteilt sich nämlich auf eine immer größere Kugelfläche:\n\n$$F=\\frac{L}{4\\pi d^2}$$\n\nBei **Cepheiden**, Sternen, die regelmäßig heller und dunkler werden, verrät die Periode die Leuchtkraft: Je länger die Periode ist, desto heller ist der Stern (innerhalb derselben Sorte).\n\nFalls du an diesem Ziel schon gearbeitet hast: **Was hast du dabei bereits selbst gelöst?**\n\nFalls nicht, wähle, wie du einsteigen möchtest:\n- **Erst erklären:** Ich rechne mit dir ein Beispiel durch und vergleiche die Cepheiden mit anderen Verfahren.\n- **Gleich probieren:** Du bekommst eine Aufgabe zu einem „Stern mit falschem Etikett“.\n\nZum Aufwärmen kannst du auch schätzen: Eine gleich helle Quelle steht **doppelt so weit** weg. Wie viel Licht pro Quadratmeter kommt dann noch bei dir an, und warum?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c52d55c3-b687-586c-b0f9-8ffcd1069424"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich schätze, es kommt nur noch ein Viertel pro Quadratmeter an, weil sich dieselbe Leistung bei doppeltem Abstand auf eine viermal so große Kugelfläche verteilt. Selbst gelöst habe ich dazu noch nichts, also bitte erst erklären mit dem Beispiel.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Gleiche Leistung auf vierfacher Fläche ergibt ein Viertel pro Quadratmeter. Jetzt drehen wir das um und schließen vom ankommenden Licht auf den Abstand.\n\n## Beispiel: Ein Cepheid in einer fernen Galaxie\n\nSeine Periode ist 20 Tage.\n\n**1. Leuchtkraft aus der Periode.** Aus dem Helligkeitsverlauf bestimmt man die Sorte des Cepheiden. Für unsere Sorte gehört in diesem Beispiel zu 20 Tagen:\n$$L = 1{,}0\\cdot10^4\\,L_\\odot = 3{,}83\\cdot10^{30}\\,\\mathrm W$$\n\n**2. Licht messen.** Über eine ganze Periode gemittelt kommt bei uns an:\n$$F = 3{,}2\\cdot10^{-16}\\,\\mathrm{W/m^2}$$\n\n**3. Nach dem Abstand auflösen.**\n$$d=\\sqrt{\\frac{L}{4\\pi F}}=\\sqrt{\\frac{3{,}83\\cdot10^{30}\\,\\mathrm W}{4\\pi\\cdot 3{,}2\\cdot10^{-16}\\,\\mathrm{W/m^2}}}\\approx 3{,}09\\cdot10^{22}\\,\\mathrm m$$\n\nDas ist rund 1 Mpc (Megaparsec, eine Million Parsec).\n\n## Wie sicher ist das?\n\nWeil $d$ unter einer **Wurzel** steht, wirken sich Fehler abgeschwächt aus. Ist $F$ in Wahrheit 10 % größer, schrumpft $d$ nur um etwa 5 %.\n\nGrenzen gibt es trotzdem:\n- **Staub** schwächt das Licht. Bemerkt man ihn nicht, hält man die Galaxie für zu weit entfernt.\n- Eine **falsche Eichung** der Leuchtkraft verfälscht das Ergebnis.\n- Bei **sehr fernen Galaxien** muss man die Expansion des Universums berücksichtigen.\n\n## Andere Verfahren\n\n| Verfahren | gemessen wird | geeignet für |\n|---|---|---|\n| Parallaxe (scheinbare Verschiebung im Jahreslauf) | Winkel | Sterne der Milchstraße |\n| Cepheiden | Periode und $F$ | nahe Galaxien |\n| Supernovae Ia (explodierende Sterne) | größtes $F$ | auch ferne Galaxien |\n\nDie Verfahren bauen aufeinander auf: Die Parallaxe braucht keine Leuchtkraft und eicht deshalb die nahen Cepheiden. Cepheiden wiederum eichen die Supernovae in Galaxien, in denen man beides sieht.\n\n## Jetzt du: Ein Stern mit falschem Etikett\n\nIn einer erfundenen Galaxie wird ein Cepheid beobachtet. Aus seiner Periode schließt man auf $L=5000\\,L_\\odot$. Bei uns kommt im Mittel $F=2{,}5\\cdot10^{-16}\\,\\mathrm{W/m^2}$ an. Es gelten $1\\,L_\\odot=3{,}83\\cdot10^{26}\\,\\mathrm W$ und $1\\,\\mathrm{Mpc}=3{,}086\\cdot10^{22}\\,\\mathrm m$. Staub stört nicht.\n\n**a)** Berechne die Entfernung der Galaxie in Megaparsec.\n\n**b)** Die Leuchtkraft kann um bis zu 10 % nach oben oder unten abweichen. In welchem Bereich liegt dann die Entfernung?\n\n**c)** Später zeigt sich: Der Stern gehört zu einer anderen Sorte. Seine Leuchtkraft ist nur ein Viertel so groß. Jemand sagt: „Dann ist auch die Entfernung nur ein Viertel so groß.“ Finde den Fehler und gib die richtige Entfernung an.\n\n**d)** In unserer Milchstraße steht ein Cepheid, der wirklich zur selben Sorte gehört wie der ferne Stern. Er hat auch dieselbe Periode. Er ist rund 250 pc von uns entfernt. Mit welchem Verfahren würdest du seine Entfernung genau messen? Auch sein mittleres $F$ lässt sich messen. Erkläre, wie du mit beiden Messungen prüfst, ob die anfangs angenommenen $5000\\,L_\\odot$ zu dieser Sorte und Periode passen.\n\nSchick mir deinen Rechenweg, gern Teil für Teil. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Entfernung**\n\nL = 5000 · 3,83·10²⁶ W = 1,915·10³⁰ W\n\nd = √(L / (4πF)) = √(1,915·10³⁰ W / (4π · 2,5·10⁻¹⁶ W/m²)) = √(6,10·10⁴⁴ m²) ≈ 2,47·10²² m\n\nd = 2,47·10²² / 3,086·10²² Mpc ≈ **0,80 Mpc**\n\n**b) Leuchtkraft ±10 %**\n\nBei festem F ist d proportional zu √L.\n- unten: 0,80 · √0,9 ≈ 0,76 Mpc\n- oben: 0,80 · √1,1 ≈ 0,84 Mpc\n\nDie Entfernung liegt also zwischen **0,76 und 0,84 Mpc**, das sind nur etwa ±5 %.\n\n**c) Falsches Etikett**\n\nDer Fehler ist, dass d nicht proportional zu L ist, sondern zu √L. Ein Viertel der Leuchtkraft ergibt √(1/4) = 1/2 der Entfernung, also **d ≈ 0,40 Mpc**.\n\nProbe: Halber Abstand bedeutet viermal so viel Licht pro Fläche, das gleicht das Viertel an Leuchtkraft genau aus, und F bleibt gleich.\n\n**d) Prüfen mit dem nahen Cepheiden**\n\nDie Entfernung messe ich mit der **Parallaxe**, weil man dafür keine Leuchtkraft annehmen muss. Bei 250 pc ist der Parallaxenwinkel p = 1/250 Bogensekunden = 0,004″.\n\nDann messe ich das mittlere F über eine ganze Periode und rechne L = 4πd²F.\n\nZum Vergleich: d = 250 pc = 7,72·10¹⁸ m. Wenn 5000 L☉ stimmen, müsste F = L/(4πd²) ≈ 2,6·10⁻⁹ W/m² ankommen. Kommt nur etwa ein Viertel davon an (ca. 6,4·10⁻¹⁰ W/m²), hat der Stern nur 1250 L☉, und die 5000 L☉ passen nicht zu dieser Sorte und Periode.\n\nDabei sollte man die Messunsicherheiten beachten und auch, ob Staub in der Milchstraße das Licht schwächt. Sonst käme L zu klein heraus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Besonders stark ist deine Probe in c): Halber Abstand gleicht ein Viertel der Leuchtkraft genau aus. In d) hast du sauber begründet, warum gerade die Parallaxe zum Prüfen taugt, und auch an den Staub gedacht.\n\nZum Abschluss des Ziels fehlt noch der Vergleich der Verfahren über große Entfernungen und wo sie an ihre Grenzen kommen.\n\n## Eine Stufe weiter\n\nIn **Galaxie A** sieht man Cepheiden und auch eine Supernova Ia. Die Cepheiden ergeben eine Entfernung von 20 Mpc.\n\nIn der viel ferneren **Galaxie B** leuchtet ebenfalls eine Supernova Ia auf. Ihr größtes $F$ ist nur **ein Hundertstel** so groß wie das der Supernova in A. Nimm an, dass beide nach den Korrekturen dieselbe größte Leuchtkraft haben und Staub nicht stört.\n\n**a)** Wie weit ist Galaxie B entfernt?\n\n**b)** Warum kommst du bei B mit Parallaxe oder Cepheiden nicht weiter, mit der Supernova aber schon? Nenne auch einen Nachteil des Supernova-Verfahrens.\n\n**c)** Später stellt sich heraus, dass Galaxie A in Wahrheit 10 % weiter entfernt ist als gedacht. Was bedeutet das für die Entfernung von B? Begründe.\n\n**d)** Warum darf man bei sehr fernen Galaxien nicht mehr ohne Weiteres mit $F=L/(4\\pi d^2)$ rechnen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Entfernung von B**\n\nBei gleichem L gilt d ∼ 1/√F, also d_B/d_A = √(F_A/F_B) = √100 = 10.\nd_B = 10 · 20 Mpc = **200 Mpc**\n\nProbe: Bei zehnfachem Abstand verteilt sich das Licht auf die 100-fache Fläche, das passt.\n\n**b) Warum nur die Supernova?**\n\n- **Parallaxe:** Bei 200 Mpc wäre p = 1/(2·10⁸) Bogensekunden = 5·10⁻⁹″. So einen winzigen Winkel kann man nicht messen.\n- **Cepheiden:** Sie sind zwar helle Sterne, aber in dieser Entfernung zu lichtschwach und nicht mehr einzeln von ihren Nachbarsternen zu trennen.\n- **Supernova Ia:** Sie leuchtet im Maximum milliardenfach heller als die Sonne, ungefähr so hell wie eine ganze Galaxie, und ist deshalb noch zu sehen.\n- **Nachteil:** Supernovae sind selten und nicht vorhersagbar, und sie sind nur einige Wochen hell. Man kann sich also nicht aussuchen, welche Galaxie man misst. Außerdem muss ihre Leuchtkraft erst über Galaxien mit Cepheiden geeicht werden.\n\n**c) A ist 10 % weiter entfernt**\n\nDann ist B auch 10 % weiter: d_A = 22 Mpc, also **d_B = 220 Mpc**.\n\nBegründung: Das Verhältnis 10 folgt nur aus den gemessenen F-Werten und ändert sich nicht. Die aus A bestimmte Leuchtkraft der Supernova ist um den Faktor 1,1² = 1,21 größer, und d_B ∼ √L wird damit um den Faktor 1,1 größer. Ein Eichfehler wandert also die ganze Leiter nach oben mit, hier ohne Abschwächung bei der Entfernung.\n\n**d) Sehr ferne Galaxien**\n\nDas Universum dehnt sich aus, während das Licht unterwegs ist. Dadurch wird es rotverschoben, jedes Photon kommt also mit weniger Energie an. Außerdem kommen die Photonen in größeren Zeitabständen an. F ist deshalb kleiner als in einem ruhenden Universum, und wenn man das ignoriert, hält man die Galaxie für weiter weg, als die Kugelfläche allein hergibt. Dazu kommt, dass „die Entfernung“ dann nicht mehr eindeutig ist, weil sie beim Aussenden und beim Empfang verschieden ist. Man muss also sagen, welche man meint, und mit einem Modell der Expansion rechnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Ziel „Galaxienentfernungen bestimmen und Verfahren beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Der Faktor 10 aus $\\sqrt{100}$ und damit 200 Mpc stimmen.\n- **b)** Du hast alle drei Verfahren passend eingeordnet und echte Nachteile der Supernovae genannt.\n- **c)** Sehr sauber: Das Verhältnis der Entfernungen kommt allein aus den Messwerten, der Eichfehler überträgt sich deshalb voll auf B. Die Wurzel-Abschwächung gilt für Fehler in $F$ oder $L$. Hier war der Fehler aber schon in der Entfernung von A.\n- **d)** Rotverschiebung, seltener eintreffende Photonen und die nicht mehr eindeutige Entfernung sind genau die richtigen Punkte.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach geht es mit „Urknallmodell anhand kosmologischer Beobachtungen erläutern“ weiter, wo deine Überlegungen aus d) gleich nützlich werden.\n\n**Ist es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zu den Entfernungen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht. Wenn du fertig bist, schreib mir „weiter“, dann geht es mit dem Urknallmodell los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "d2753f19-099e-572f-9047-b35205d37fc7",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Urknallmodell anhand kosmologischer Beobachtungen erläutern\n\n1965 fiel zwei Forschern in ihrer Antenne ein Rauschen auf, das aus **jeder Himmelsrichtung fast gleich stark** kam und zu etwa 3 K passte, also knapp über dem absoluten Nullpunkt. Woher kommt das?\n\n## Das Modell\n\nFrüher war das Universum **sehr dicht und heiß**. Seitdem dehnt sich der Raum aus, und Materie und Strahlung kühlen ab.\n- Anfangs gab es ein heißes Gas aus geladenen Teilchen. Licht wurde darin ständig abgelenkt.\n- Bei rund 3000 K entstanden neutrale Atome, und das Licht hatte **freie Bahn**.\n- Viel später bildeten sich Sterne und Galaxien.\n\n## Beleg 1: gedehntes Licht\n\nWächst der Raum auf das Doppelte, während das Licht unterwegs ist, verdoppelt sich auch dessen Wellenlänge. Das ist die **kosmologische Rotverschiebung**. Licht fernerer Galaxien war länger unterwegs und ist stärker gedehnt. Genau das beobachtet man.\n\n## Beleg 2: das Restlicht\n\nDas Licht, das damals freikam, ist noch unterwegs. Seitdem sind die Abstände rund 1100-mal so groß geworden. Für solche Wärmestrahlung gilt: **doppelte Wellenlänge, halbe Temperatur**. Aus 3000 K werden also $3000\\,\\mathrm K/1100\\approx 2{,}7\\,\\mathrm K$. Das ist die **kosmische Hintergrundstrahlung**.\n\n**Vorsicht:** Der Urknall war keine Explosion an einem Ort. Der Raum selbst wächst, jede Galaxie sieht die fernen anderen wegrücken, und keine ist die Mitte.\n\n## Jetzt du: Belege auf dem Prüfstand\n\n**a)** Eine ferne Gaswolke sandte Licht mit $121{,}6\\,\\mathrm{nm}$ aus. Seitdem haben sich die kosmischen Abstände verdreifacht. Mit welcher Wellenlänge kommt das Licht bei uns an? Welche Temperatur hatte die Hintergrundstrahlung damals, wenn sie heute $2{,}7\\,\\mathrm K$ beträgt?\n\n**b)** Jemand vermutet: „Die Mikrowellen stammen von den Sternen unserer Milchstraße.“ Die Milchstraße ist eine flache Scheibe, und wir befinden uns innerhalb dieser Scheibe. Welche Verteilung am Himmel müsste man dann erwarten? Vergleiche mit der Beobachtung.\n\n**c)** Die Linien der nahen Andromedagalaxie sind leicht zu kürzeren Wellenlängen verschoben. Jemand folgert: „Also dehnt sich das Universum nicht aus.“ Finde den Fehler.\n\n**d)** Stell dir ein Universum vor, das schrumpft. Ferne Galaxien senden während des Schrumpfens Licht aus. Es kommt an, während das Universum noch immer schrumpft. Was würdest du bei diesem Licht und bei der Temperatur der Hintergrundstrahlung erwarten?\n\n**e)** Erkläre zum Schluss in eigenen Worten und ohne nachzuschauen, was das heiße Urknallmodell besagt und warum Rotverschiebung und Hintergrundstrahlung dafür sprechen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ec48368-ac5b-55f9-a396-5a5fe4e1e874"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gaswolke**\n\nDie Abstände haben sich verdreifacht, also auch die Wellenlänge:\nλ = 3 · 121,6 nm = **364,8 nm** (aus dem UV fast bis an den Rand des Sichtbaren).\n\nDamals waren die Abstände ein Drittel so groß. Halbe Wellenlänge heißt doppelte Temperatur, also hier:\nT = 3 · 2,7 K = **8,1 K**\n\n**b) Sterne der Milchstraße als Quelle?**\n\nDa wir in der flachen Scheibe sitzen, sehen wir entlang der Scheibe viel mehr Sterne als senkrecht dazu. Die Mikrowellen müssten dann in einem Band am Himmel viel stärker sein, so wie beim sichtbaren Milchstraßenband. Beobachtet wird aber aus jeder Richtung fast die gleiche Stärke. Das passt nicht zur Vermutung.\n\n**c) Andromeda**\n\nDer Fehler ist, von einer einzelnen nahen Galaxie auf das ganze Universum zu schließen. Andromeda und die Milchstraße ziehen sich durch die Gravitation an und bewegen sich aufeinander zu. Diese Eigenbewegung (Doppler-Effekt) ist auf so kurze Entfernung größer als der Anteil der Expansion. Die Expansion zeigt sich erst bei fernen Galaxien, und die sind rotverschoben.\n\n**d) Schrumpfendes Universum**\n\nWährend das Licht unterwegs ist, werden die Abstände kleiner, also auch die Wellenlänge. Das Licht ferner Galaxien käme **blauverschoben** an, und zwar umso stärker, je länger es während des Schrumpfens unterwegs war. Die Hintergrundstrahlung würde mit der Zeit **wärmer** werden. Zum Beispiel: Bei halb so großen Abständen wie heute hätte sie 5,4 K.\n\n**e) Das heiße Urknallmodell**\n\nDas Universum war früher sehr dicht und heiß. Seitdem dehnt sich der Raum selbst aus, ohne Mittelpunkt, und Materie und Strahlung kühlen ab. Anfangs gab es geladene Teilchen, an denen das Licht ständig abgelenkt wurde. Bei etwa 3000 K bildeten sich neutrale Atome, und das Licht konnte frei laufen. Sterne und Galaxien entstanden viel später.\n\n- **Rotverschiebung:** Fernere Galaxien zeigen stärker zu längeren Wellenlängen verschobene Linien. Das passt dazu, dass der Raum gewachsen ist, während ihr Licht unterwegs war.\n- **Hintergrundstrahlung:** Wenn es früher heiß war, muss das damals freigesetzte Licht noch da sein, aus allen Richtungen und inzwischen auf das etwa 1100-Fache gedehnt. Das ergibt 3000 K / 1100 ≈ 2,7 K, und genau so eine Strahlung wird gemessen.\n\nDie Rotverschiebung zeigt also vor allem, dass sich das Universum ausdehnt. Die Hintergrundstrahlung zeigt zusätzlich, dass es früher heiß und dicht war.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. „Urknallmodell anhand kosmologischer Beobachtungen erläutern“ ist gemeistert und gespeichert.**\n\n- **a)** 364,8 nm und 8,1 K stimmen. Wellenlänge und Temperatur ändern sich genau gegenläufig.\n- **b)** Du hast aus der Scheibenform eine klare Vorhersage abgeleitet und sie an der Beobachtung scheitern lassen.\n- **c)** Richtig erkannt: Bei nahen Galaxien überwiegt die Eigenbewegung durch die Gravitation, der Trend zeigt sich erst bei vielen fernen.\n- **d)** Blauverschiebung und wärmere Hintergrundstrahlung passen, mit 5,4 K als gutem Zahlenbeispiel.\n- **e)** Besonders gut ist dein Schlusssatz: Die Rotverschiebung zeigt die Ausdehnung, die Hintergrundstrahlung zusätzlich die heiße, dichte Vergangenheit.\n\nAls Nächstes kommt „Größe und Alter des Universums qualitativ einordnen“.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zum Urknallmodell stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db0394ca-297c-5892-b414-525ec186f928",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db0394ca-297c-5892-b414-525ec186f928",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Größe und Alter des Universums qualitativ einordnen\n\nEine Ameise läuft auf einem Gummiband 10 cm. Dann wird das ganze Band auf die doppelte Länge gedehnt, und sie läuft in derselben Richtung noch einmal 10 cm. **Wie weit ist ihr Startpunkt entfernt?** Nicht 20 cm, sondern 30 cm: Das erste Stück ist mitgewachsen ($2\\cdot10\\,\\mathrm{cm}+10\\,\\mathrm{cm}$). Bei Licht in einem wachsenden Raum ist es genauso.\n\n## Die Kernideen\n\n- **Alter ist eine Zeit:** seit der frühen heißen Phase rund 13,8 Milliarden Jahre. Das ist ein Wert aus kosmologischen Modellen, nicht direkt abgelesen.\n- **Ausdehnung ist eine Länge**, zum Beispiel in Lichtjahren.\n- **Beobachtbares Universum:** alles, von wo uns bis heute ein Signal erreicht haben kann. Licht ist endlich schnell und hatte nur begrenzt Zeit. Was außerhalb liegt, gehört zum **gesamten** Universum, aber wir sehen es nicht.\n- **Kein Mittelpunkt:** Dass wir in alle Richtungen gleich weit sehen, heißt nur, dass jeder in der Mitte seines *eigenen* Sichtbereichs steht.\n- **Entfernungen brauchen einen Zeitpunkt:** beim Aussenden des Lichts oder heute? In einem wachsenden Raum sind das verschiedene Zahlen.\n\nDas Gummiband ist nur ein Bild: Es hat Enden, daraus folgt aber kein Rand des Universums.\n\n## Jetzt du: Zeit, Länge und Sicht\n\n**a)** Welche Aussage nennt eine Zeit, welche eine Länge? Eine Aussage ist falsch formuliert. Finde und verbessere sie.\n\n| Nummer | Aussage |\n|---|---|\n| eins | „Unsere Milchstraße misst grob 100 000 Lichtjahre.“ |\n| zwei | „Das Licht dieser Galaxie war 8 Milliarden Jahre unterwegs.“ |\n| drei | „Dieser Stern entstand vor 5 Milliarden Lichtjahren.“ |\n\n**b)** Eine Ameise läuft auf einem Gummiband 6 cm. Dann wird das Band gleichmäßig auf das 1,5-Fache gedehnt. Danach läuft sie in derselben Richtung weitere 6 cm. Vergleiche ihren Weg mit dem Abstand zum Startpunkt. Auf das Wievielfache müsste man das Band dehnen, damit der Startpunkt am Ende 21 cm entfernt ist?\n\n**c)** Auf einer langen Linie mit nummerierten Marken steht Cem bei Marke 0 und Dana bei Marke 40. Jeder kann in beide Richtungen genau 100 Markenabstände weit sehen. An jeder Marke, die sie sehen, steht eine Lampe. Welche Marken sieht nur Dana? Wie viele Markenabstände lang ist die Reihe der Lampen mindestens? Können die beiden auch sagen, wie lang sie höchstens ist?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "db0394ca-297c-5892-b414-525ec186f928",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db0394ca-297c-5892-b414-525ec186f928",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zeit oder Länge**\n\n- **eins:** eine Länge (Lichtjahre messen eine Strecke).\n- **zwei:** eine Zeit (8 Milliarden Jahre).\n- **drei:** falsch formuliert, weil dort eine Zeit gemeint ist, aber eine Längeneinheit steht. Richtig: „Dieser Stern entstand vor 5 Milliarden **Jahren**.“\n\n**b) Ameise**\n\n- Gelaufener Weg: 6 cm + 6 cm = **12 cm**\n- Abstand zum Start: 1,5 · 6 cm + 6 cm = **15 cm**\n\nDer Abstand ist 3 cm größer als der Weg, weil das erste Stück mitgewachsen ist.\n\nFür 21 cm: k · 6 cm + 6 cm = 21 cm, also k = 15/6 = **2,5**.\nProbe: 2,5 · 6 + 6 = 21 ✓\n\n**c) Cem und Dana**\n\n- Cem sieht die Marken von −100 bis 100.\n- Dana sieht die Marken von 40 − 100 = −60 bis 40 + 100 = 140.\n- **Nur Dana** sieht die Marken **101 bis 140**.\n- Zusammen wissen sie von Lampen von −100 bis 140. Die Reihe ist also **mindestens 240 Markenabstände** lang.\n- **Höchstens:** Das können sie nicht sagen. Hinter den Marken −100 und 140 sieht keiner von beiden etwas. Die Reihe könnte dort bald enden, noch sehr lange weitergehen oder sogar unendlich sein.\n\nÜbertragen heißt das: Jeder hat seinen eigenen Sichtbereich mit sich selbst in der Mitte, und aus dessen Größe folgt nicht, wie groß das gesamte Universum ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig und klar begründet.** In b) hast du Weg und Abstand sauber getrennt (12 cm gegen 15 cm) und k = 2,5 richtig bestimmt. In c) ist der entscheidende Punkt die offene Höchstlänge, und den hast du auf das Universum übertragen.\n\nEines fehlt noch: Bisher ging es um Modelle und einzelne Objekte. Wende das jetzt auf eine Aussage über **das Universum selbst** an.\n\nIn einem Forum schreibt jemand:\n\n> „Das Universum ist 13,8 Milliarden Jahre alt. Also kann nichts, was wir sehen, heute weiter als 13,8 Milliarden Lichtjahre entfernt sein. Damit ist das ganze Universum eine Kugel mit diesem Radius, und die Zahl 13,8 Milliarden Jahre hat man direkt am Himmel abgelesen.“\n\n**Was davon ist haltbar und was nicht?** Begründe kurz jeden Punkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db0394ca-297c-5892-b414-525ec186f928",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Haltbar ist nur das Alter:** Rund 13,8 Milliarden Jahre seit der frühen heißen Phase ist eine Zeitangabe und passt zum Modell. Die drei anderen Behauptungen stimmen nicht.\n\n**1. „Nichts, was wir sehen, ist heute weiter als 13,8 Milliarden Lichtjahre entfernt“: falsch.**\nDas würde nur in einem Raum gelten, der sich nicht ausdehnt. Während das Licht unterwegs ist, wächst auch die schon zurückgelegte Strecke, und die Quelle rückt weiter weg. Das ist wie bei der Ameise: 6 cm + 6 cm gelaufen, aber 15 cm vom Start entfernt. Was wir sehr weit zurück sehen, kann deshalb heute viel weiter als 13,8 Milliarden Lichtjahre entfernt sein. Soweit ich weiß, reicht das beobachtbare Universum heute etwa 46 Milliarden Lichtjahre weit.\n\n**2. „Das ganze Universum ist eine Kugel mit diesem Radius“: falsch.**\nDie Kugel um uns beschreibt nur das **beobachtbare** Universum, also das, von wo uns bisher ein Signal erreichen konnte, und ihr Radius ist wegen Punkt 1 auch größer. Das gesamte Universum kann weit darüber hinausgehen, vielleicht ist es unendlich. Dass wir in der Mitte der Kugel sitzen, liegt nur daran, dass es unser eigener Sichtbereich ist, wie bei Cem und Dana.\n\n**3. „13,8 Milliarden Jahre hat man direkt am Himmel abgelesen“: falsch.**\nGemessen werden zum Beispiel Rotverschiebungen, Helligkeiten (daraus Entfernungen) und die Hintergrundstrahlung. Das Alter berechnet man erst daraus mit einem Modell, wie sich die Ausdehnung im Lauf der Zeit entwickelt hat. Ändern sich die Messwerte oder das Modell, kann sich auch die Zahl etwas ändern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. „Größe und Alter des Universums qualitativ einordnen“ ist gemeistert und gespeichert.**\n\n- **Alter:** Du hast es korrekt als Zeitangabe eines Modells stehen gelassen.\n- **Entfernung heute:** Du hast richtig erklärt, warum sie 13,8 Milliarden Lichtjahre übersteigen kann. Deine rund 46 Milliarden Lichtjahre für den Radius des beobachtbaren Universums stimmen.\n- **Gesamtes Universum:** Du hast es sauber vom beobachtbaren Teil getrennt, auch beim Mittelpunkt.\n- **„Direkt abgelesen“:** Du hast klar zwischen Messgrößen und dem daraus berechneten Alter unterschieden.\n\nAls Nächstes kommt „Kosmologische Rotverschiebung berechnen und deuten“. Dabei wird aus deinen qualitativen Argumenten eine Rechnung.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu Größe und Alter?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "db0394ca-297c-5892-b414-525ec186f928",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "db0394ca-297c-5892-b414-525ec186f928",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, hier machen wir Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und einen schönen Abend!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kosmologische Rotverschiebung berechnen und deuten\n\nLicht einer fernen Galaxie verrät, wie stark sich der Raum ausgedehnt hat, während es unterwegs war. In ihrem Spektrum liegen zwei dunkle Wasserstofflinien nicht dort, wo sie im Labor liegen:\n\n| Linie | Labor λₑ | Galaxie λ_b | Verschiebung |\n|---|---:|---:|---:|\n| blaugrün | 486,1 nm | 500,7 nm | 14,6 nm |\n| rot | 656,3 nm | 676,0 nm | 19,7 nm |\n\nDie rote Linie ist stärker verschoben als die blaugrüne. **Wie passt das dazu, dass beide Lichtwellen denselben Weg durch denselben expandierenden Raum genommen haben?** Rechne ruhig etwas nach und beschreibe deine Vermutung. Sie muss noch nicht richtig sein.\n\nWenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es zusammen am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b4772b06-b10c-52dd-841b-a96ffb7c7e28"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Raum streckt jede Wellenlänge um denselben Faktor, deshalb wird die längere rote Welle um mehr Nanometer verschoben: 14,6/486,1 ≈ 0,0300 und 19,7/656,3 ≈ 0,0300, also beide um etwa 3 %.",
+   "coach": [
+    "Genau richtig, und deine Rechnung belegt es: Beide Linien haben dieselbe relative Verschiebung **z = (λ_b − λₑ)/λₑ ≈ 0,030**. Jede Wellenlänge wurde also um denselben Faktor 1 + z ≈ 1,030 gedehnt. Dieses z heißt **Rotverschiebung**.\n\nJetzt geht es darum, was z über das Universum sagt. Dafür bekommst du zwei einfache Modelle:\n\n- **Skalenfaktor a:** kosmischer Abstand damals geteilt durch den Abstand heute. Er wächst im selben Verhältnis wie die Wellenlänge: 1 + z = 1/a.\n- **Für kleine z:** Die Fluchtgeschwindigkeit ist v ≈ c·z, und nach Hubble gilt v = H₀·d.\n\n**Neuer Fall** (erfundene Daten): Eine Natriumlinie liegt im Labor bei 589,0 nm, im Licht der Galaxie P bei 597,8 nm. Die Verschiebung ist rein kosmologisch. Nimm H₀ = 70 km/(s·Mpc) und c = 3,00·10⁵ km/s.\n\n1. Um wie viel Prozent sind die kosmischen Abstände gewachsen, während das Licht unterwegs war?\n2. Wie weit ist P ungefähr entfernt?\n3. Warum darf man hier v ≈ c·z verwenden, bei z = 2 aber nicht mehr?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. z = (597,8 − 589,0)/589,0 = 8,8/589,0 ≈ 0,0149.\nWegen 1 + z = 1/a ist a = 1/1,0149 ≈ 0,985. Abstand heute durch Abstand damals ist also 1/a = 1,0149, die Abstände sind **um etwa 1,5 %** gewachsen.\n\n2. v ≈ c·z = 3,00·10⁵ km/s · 0,0149 ≈ 4480 km/s\nd = v/H₀ = 4480/70 Mpc ≈ **64 Mpc** (ungefähr 210 Millionen Lichtjahre).\nKontrolle: 70 · 64 = 4480 ✓\n\n3. Bei z ≈ 0,015 war das Licht im Vergleich zum Alter des Universums nur kurz unterwegs. In der Zeit hat sich die Expansionsrate kaum geändert, und a hat sich nur wenig geändert. Deshalb reicht die lineare Näherung.\nBei z = 2 waren die Abstände damals nur ein Drittel so groß wie heute (a = 1/3). Das Licht war sehr lange unterwegs, und die Expansionsrate war in dieser Zeit nicht konstant. v ≈ c·z ergäbe 2c, aber das ist dann keine brauchbare Näherung mehr. Um eine Entfernung zu bekommen, bräuchte man ein Modell, wie sich a mit der Zeit entwickelt hat.",
+   "coach": [
+    "Alle drei Antworten stimmen, einschließlich der Begründung zu z = 2: Du trennst sauber zwischen 1 + z = 1/a, das für jede kosmologische Verschiebung gilt, und v ≈ c·z, das nur für kleine z taugt.\n\nEine Näherung fehlt noch. Bisher haben wir so getan, als würden Galaxien nur der Expansion folgen. Tatsächlich ziehen sie sich auch gegenseitig an und haben deshalb oft eine zusätzliche Eigenbewegung von einigen hundert km/s, die **Pekuliargeschwindigkeit**.\n\n**Letzte Aufgabe:** Galaxie Q ist in Wirklichkeit 10 Mpc entfernt. Zusätzlich zur Expansion bewegt sie sich mit 300 km/s direkt auf uns zu (H₀ wie oben).\n\n1. Welche Entfernung würde jemand aus ihrer gemessenen Verschiebung berechnen, wenn er die Eigenbewegung nicht kennt?\n2. Angenommen, auch Galaxie P hätte eine solche Eigenbewegung von 300 km/s. Wäre der Fehler dort genauso schlimm? Begründe mit Zahlen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Expansion allein ergäbe v = H₀·d = 70 · 10 = 700 km/s. Die Eigenbewegung zeigt auf uns zu und verkleinert die Verschiebung:\n\nv_gemessen = 700 − 300 = 400 km/s (z ≈ 400/300 000 ≈ 0,0013)\n\nd = 400/70 ≈ **5,7 Mpc** statt 10 Mpc. Das sind 4,3 Mpc bzw. **43 % zu wenig**.\n\n**2.** Ich nehme an, dass P wirklich etwa 64 Mpc entfernt ist und sich auch auf uns zu bewegt. Dann wäre die Expansionsgeschwindigkeit 4480 km/s und die gemessene 4180 km/s:\n\nd = 4180/70 ≈ 59,7 Mpc\n\nDer Fehler ist wieder 300/70 ≈ 4,3 Mpc, aber relativ nur 300/4480 ≈ **6,7 %**. Er ist also längst nicht so schlimm. In Mpc ist er gleich groß, aber im Verhältnis zur Entfernung viel kleiner, weil die Expansionsgeschwindigkeit mit d wächst und die Eigenbewegung nicht.\n\nWenn man dagegen die gemessenen 4480 km/s von P festhält, wäre die wahre Entfernung (4480 + 300)/70 ≈ 68 Mpc. Auch das weicht nur um etwa 6 % ab.",
+   "coach": [
+    "**Das Lernziel „Kosmologische Rotverschiebung berechnen und deuten“ ist geschafft und gespeichert.**\n\n- **Q:** 400 km/s ergeben 5,7 Mpc statt 10 Mpc, also 43 % zu wenig. Das ist richtig.\n- **P:** Der absolute Fehler ist mit etwa 4,3 Mpc gleich groß, relativ sind es aber nur 6,7 %. Deine Begründung trifft den Kern: Die Expansionsgeschwindigkeit wächst mit d, die Eigenbewegung nicht.\n- **Deine Zusatzüberlegung** mit den 68 Mpc stimmt auch. Sie entspricht eher der echten Beobachtungssituation, denn man kennt die gemessene Verschiebung und nicht die wahre Entfernung.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach folgt „Universumsalter mit der Hubble-Beziehung abschätzen“.\n\nIst es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zur Rotverschiebung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir „fertig“, wenn du durch bist. Dann geht es mit dem Universumsalter weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "d2753f19-099e-572f-9047-b35205d37fc7",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Universumsalter mit der Hubble-Beziehung abschätzen\n\nWenn sich heute alle Galaxien voneinander entfernen, waren sie früher näher beieinander. Aus ihren heutigen Werten lässt sich abschätzen, wann das begonnen hat. Hier sind drei Modellgalaxien, die Entfernung d in Millionen Lichtjahren (Mio. Lj) und die Fluchtgeschwindigkeit v in Mio. Lj pro Milliarde Jahre:\n\n| Galaxie | d | v |\n|---|---:|---:|\n| 1 | 140 | 10 |\n| 2 | 280 | 20 |\n| 3 | 420 | 30 |\n\n**Deine erste Idee:** Vor wie langer Zeit war jede dieser Galaxien „ganz nah“ bei uns? Was fällt dir beim Vergleich auf, und was musst du dafür über die Vergangenheit annehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b4772b06-b10c-52dd-841b-a96ffb7c7e28"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Zeit ist jeweils t = d/v:\n\n- Galaxie 1: 140/10 = 14 Milliarden Jahre\n- Galaxie 2: 280/20 = 14 Milliarden Jahre\n- Galaxie 3: 420/30 = 14 Milliarden Jahre\n\nAlle waren zur selben Zeit „ganz nah“, weil eine doppelt so weit entfernte Galaxie auch doppelt so schnell ist (v = H₀·d, also t = 1/H₀). Dafür muss ich annehmen, dass jede Galaxie immer mit derselben Geschwindigkeit wie heute unterwegs war, die Expansion also weder gebremst noch beschleunigt wurde.",
+   "coach": [
+    "Alles richtig. Die Entfernung kürzt sich heraus, deshalb liefert jede Galaxie dieselbe Zeit **t_H = 1/H₀**, das **Hubble-Alter**. Die Annahme dahinter hast du klar benannt.\n\nJetzt in der üblichen Einheit, und dann an die Annahme selbst:\n\n**Gegeben:** H₀ = 75 km/(s·Mpc), 1 Mpc ≈ 3,09·10¹⁹ km, 1 Jahr ≈ 3,16·10⁷ s\n\n1. Berechne das Hubble-Alter in Milliarden Jahren.\n2. Jemand sagt: „Das Hubble-Alter setzt voraus, dass die Hubble-Konstante schon immer denselben Wert hatte.“ Stimmt das? Begründe.\n3. Angenommen, die Expansion wurde die ganze Zeit durch die Anziehung der Materie gebremst. Ist das Universum dann älter oder jünger als dein Wert aus 1? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich rechne die Mpc in km um, damit sich die km herauskürzen:\n\nH₀ = 75 / (3,09·10¹⁹) s⁻¹ ≈ 2,43·10⁻¹⁸ s⁻¹\nt_H = 1/H₀ = 3,09·10¹⁹ / 75 s = 4,12·10¹⁷ s\nt_H = 4,12·10¹⁷ / 3,16·10⁷ Jahre ≈ 1,30·10¹⁰ Jahre, also **etwa 13,0 Milliarden Jahre**.\n\nKontrolle: Bei 75 statt etwa 70 km/(s·Mpc) sollte etwas weniger als 14 Milliarden Jahre herauskommen, das passt.\n\n**2.** Das stimmt **nicht**. Angenommen wird, dass jede Galaxie ihre *Geschwindigkeit* v behält, nicht dass H gleich bleibt. Dann ist d = v·t und damit H = v/d = 1/t. H war früher also größer und nimmt mit der Zeit ab, weil die Abstände wachsen, während v gleich bleibt. Zum Beispiel wäre nach der halben Zeit d halb so groß bei gleichem v, also H doppelt so groß. \"Konstant\" ist H₀ nur in dem Sinn, dass es heute für alle Galaxien denselben Wert hat.\n\n**3.** Dann ist das Universum **jünger** als 13,0 Milliarden Jahre. Bei gebremster Expansion waren die Galaxien früher schneller als heute. Für denselben Weg bis zum heutigen Abstand haben sie deshalb weniger Zeit gebraucht, als wenn man mit der langsameren heutigen Geschwindigkeit zurückrechnet. 1/H₀ ist in diesem Fall also eine Obergrenze für das Alter.",
+   "coach": [
+    "Alle drei Antworten stimmen:\n\n1. **13,0 Milliarden Jahre**, sauber mit Einheiten gerechnet.\n2. Richtig widerlegt: Konstant angenommen wird v, während H = 1/t mit der Zeit sinkt.\n3. Bei durchgehender Bremsung ist 1/H₀ eine **Obergrenze** für das Alter.\n\nEine Frage noch, denn die wirkliche Expansionsgeschichte ist verwickelter als „nur gebremst“:\n\n**Heutige Modelle** mit H₀ ≈ 70 km/(s·Mpc) ergeben ein Alter von rund 13,8 Milliarden Jahren, also fast genau das Hubble-Alter von 14 Milliarden Jahren. Jemand folgert daraus: „Dann ist das Universum offenbar immer gleichmäßig expandiert.“\n\n**Ist dieser Schluss zwingend?** Beschreibe eine andere Expansionsgeschichte, die zum selben Ergebnis führen kann, und erkläre, wie sich ihre einzelnen Phasen auf das Alter auswirken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, der Schluss ist nicht zwingend. Das Alter hängt nur davon ab, wie lange die Abstände insgesamt gebraucht haben, um von null auf den heutigen Wert zu wachsen. Verschiedene Geschichten können dieselbe Gesamtzeit ergeben.\n\n**Andere Geschichte:** erst gebremst, später beschleunigt.\n\n- **Früh:** Die Materie ist dicht und bremst. Die Geschwindigkeiten sind viel größer als heute, deshalb wird die Strecke schnell zurückgelegt. Das macht das Universum **jünger** als 1/H₀.\n- **Mittlere Zeit:** Durch das Bremsen wird die Expansion zeitweise langsamer als heute. Für diese Strecke braucht es mehr Zeit, das macht es **älter**.\n- **Spät:** Die Expansion beschleunigt (Dunkle Energie) und steigt wieder auf den heutigen Wert. Auch hier war v kleiner als heute, das zählt also ebenfalls in Richtung **älter**.\n\nEntscheidend ist also nicht, ob gerade gebremst oder beschleunigt wird, sondern ob die Geschwindigkeit damals größer oder kleiner als heute war. Heben sich beide Effekte fast auf, kommt ungefähr 1/H₀ heraus.\n\n**Grobes Zahlenbeispiel** (vereinfacht in zwei Abschnitten, v₀ = heutige Geschwindigkeit, 1/H₀ = 14 Mrd. Jahre):\n\n- erste Hälfte des heutigen Abstands im Mittel mit 1,5·v₀: 0,5/1,5 · 14 ≈ 4,7 Mrd. Jahre\n- zweite Hälfte im Mittel mit 0,77·v₀: 0,5/0,77 · 14 ≈ 9,1 Mrd. Jahre\n\nZusammen sind das 13,8 Mrd. Jahre, obwohl die Expansion nie gleichmäßig war. Aus dem Alter allein kann man den Verlauf also nicht ablesen. Dafür braucht man zusätzlich Messungen von Entfernung und Rotverschiebung bei verschieden weit entfernten Objekten.",
+   "coach": [
+    "**„Universumsalter mit der Hubble-Beziehung abschätzen“ ist geschafft und gespeichert.**\n\nDeine Erklärung trifft den Kern: Für das Alter zählt, ob die Abstände früher schneller oder langsamer gewachsen sind als heute, und entgegengesetzte Phasen können sich fast ausgleichen. Dein Zahlenbeispiel mit 4,7 + 9,1 = 13,8 Milliarden Jahren zeigt das gut. Dass das Alter allein den Verlauf nicht verrät, hast du richtig geschlossen.\n\nJetzt ist **1 Lernkarte** fällig. Danach folgt „Dunkle Energie qualitativ einordnen“, was gut an deine gebremst-dann-beschleunigt-Geschichte anschließt.\n\nIst es okay, weiterzumachen, oder hast du noch Fragen zum Hubble-Alter?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir „fertig“, wenn du durch bist. Dann geht es mit der Dunklen Energie weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "d2753f19-099e-572f-9047-b35205d37fc7",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 37,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Dunkle Energie qualitativ einordnen\n\nDu hattest eben schon eine Geschichte skizziert, in der die Expansion erst gebremst und später beschleunigt wird. Jetzt geht es darum, woran man das erkennt und was der Begriff „Dunkle Energie“ dabei leistet.\n\nDie Werte stammen aus einem Modell, das an Beobachtungen angepasst ist. Die Zeit zählt ab der frühen heißen Phase, a ist der Skalenfaktor:\n\n| Zeit in Mrd. Jahren | a |\n|---:|---:|\n| 1,8 | 0,222 |\n| 5,8 | 0,496 |\n| 9,8 | 0,740 |\n| 13,8 | 1,000 |\n\n**Deine erste Idee:** Wie hat sich das Tempo der Expansion laut diesen Werten verändert? Und warum reicht Materie allein nicht aus, um das zu erklären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Pro 4 Mrd. Jahre wächst a erst um 0,274, dann um 0,244 und dann um 0,260, das Tempo ist also zuerst gesunken und zuletzt wieder gestiegen. Materie allein zieht sich nur an und kann deshalb nur bremsen, für das Schnellerwerden braucht es also etwas Zusätzliches mit abstoßender Wirkung, was man Dunkle Energie nennt.",
+   "coach": [
+    "Genau. Du hast die Zuwächse bei **gleich langen Zeitabschnitten** verglichen: erst gebremst, dann beschleunigt. Materie zieht an und kann nur bremsen. **Dunkle Energie** ist der Bestandteil, den man dem Modell hinzufügt, um die späte Beschleunigung zu beschreiben.\n\nNun zwei Prüfsteine dafür, was man damit behaupten darf:\n\n**1.** Jemand sagt: „In Spiralgalaxien laufen die äußeren Sterne schneller, als die sichtbare Masse erwarten lässt. Das ist die Dunkle Energie. Seit man sie entdeckt hat, weiß man also, was da schiebt.“\nWas stimmt an diesen Aussagen nicht?\n\n**2.** Angenommen, in der Tabelle wäre der Wert bei 9,8 Mrd. Jahren unsicher und könnte irgendwo **zwischen 0,73 und 0,76** liegen. Die anderen Werte sind exakt. Ist die Beschleunigung im letzten Abschnitt durch diese Daten dann noch gesichert? Begründe mit Zahlen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Daran stimmen zwei Dinge nicht:\n\n- Die zu schnellen äußeren Sterne sind ein Hinweis auf **Dunkle Materie**, nicht auf Dunkle Energie. Dort braucht man zusätzliche *Anziehung*, die die Sterne auf ihren Bahnen hält, also nichts, was \"schiebt\". Auf die Dunkle Energie schließt man aus der beschleunigten Expansion, also aus Entfernungen und Rotverschiebungen sehr ferner Objekte.\n- Man weiß auch **nicht**, was da schiebt. \"Dunkle Energie\" ist der Name für den Bestandteil im Modell, mit dem die Beschleunigung beschrieben wird. Ihre Natur ist ungeklärt.\n\n**2.** Ich nenne den unsicheren Wert x. Beide Abschnitte sind 4 Mrd. Jahre lang, also kann ich die Zuwächse vergleichen:\n\n- mittlerer Abschnitt: x − 0,496\n- letzter Abschnitt: 1,000 − x\n\nBeschleunigung heißt 1 − x > x − 0,496, also x < 0,748.\n\n- x = 0,73: erst 0,234, dann 0,270, also beschleunigt\n- x = 0,76: erst 0,264, dann 0,240, also gebremst\n\nDie Beschleunigung ist damit **nicht mehr gesichert**, denn für x zwischen 0,748 und 0,76 wäre sie weg. Das heißt aber nicht, dass sie widerlegt ist. Die Daten lassen dann einfach beides zu.\n\nDie Bremsung am Anfang bleibt dagegen sicher: Der erste Zuwachs ist 0,496 − 0,222 = 0,274, der mittlere höchstens 0,264.",
+   "coach": [
+    "**„Dunkle Energie qualitativ einordnen“ ist geschafft und gespeichert.**\n\n- **Dunkle Materie und Dunkle Energie** hast du sauber getrennt: zusätzliche Anziehung auf der einen Seite, ein Modellname für die Ursache der Beschleunigung mit ungeklärter Natur auf der anderen.\n- **Unsicherheit:** Die Grenze x < 0,748 ist genau der richtige Weg. „Nicht gesichert“ ist etwas anderes als „widerlegt“. Auch dass die anfängliche Bremsung im ganzen Bereich sicher bleibt, stimmt.\n\nJetzt ist wieder **1 Lernkarte** fällig. Danach folgt „Offene kosmologische Fragen quellenkritisch einordnen“.\n\nIst es okay, weiterzumachen, oder hast du noch Fragen zur Dunklen Energie?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir „fertig“, wenn du durch bist. Dann geht es mit den offenen kosmologischen Fragen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "d2753f19-099e-572f-9047-b35205d37fc7",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 39,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Offene kosmologische Fragen quellenkritisch einordnen\n\nIn der Kosmologie ist noch längst nicht alles geklärt, und Schlagzeilen machen daraus gern eine Sensation. Ein Beispiel (die Schlagzeile ist erfunden):\n\n> „Urknall widerlegt! Forscher messen zwei verschiedene Werte.“\n\nDahinter stehen zwei echte, veröffentlichte Ergebnisse für H₀ in km/(s·Mpc). Die ± Angaben nennen eine typische Unsicherheit.\n\n| Verfahren | Quelle | H₀ |\n|---|---|---:|\n| Hintergrundstrahlung mit kosmologischem Modell | Planck-Kollaboration, 2018 | 67,4 ± 0,5 |\n| Cepheiden und Supernovae | Riess u. a., 2022 (*Astrophys. J. Letters* 934) | 73,0 ± 1,0 |\n\n**Deine erste Einschätzung:** Was ist hier tatsächlich offen, und was an der Schlagzeile trägt nicht? Begründe mit den Zahlen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ec48368-ac5b-55f9-a396-5a5fe4e1e874"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Offen ist, warum sich die Werte um 5,6 km/(s·Mpc) unterscheiden, also um etwa das Fünffache der kombinierten Unsicherheit √(0,5² + 1,0²) ≈ 1,1: Das ist kaum Zufall, es könnte an einem unerkannten Messfehler oder an einer Lücke im kosmologischen Modell liegen. „Urknall widerlegt“ folgt daraus aber nicht, denn beide Verfahren finden eine Expansion und liegen nur rund 8 % auseinander, strittig ist also ihr genaues Tempo und nicht, dass das Universum früher dicht und heiß war.",
+   "coach": [
+    "Stark: Du beschreibst das offene Problem, gewichtest den Unterschied an der Unsicherheit (die quadratische Addition ist sogar die genauere Variante) und begrenzt die Folgerung richtig.\n\nJetzt zu zwei Dingen, die noch fehlen: **Quellen bewerten** und selbst **eine prüfbare Frage** stellen. Beide Texte sind für diese Übung erfunden.\n\n**Video, Kanal ohne Namensangabe:**\n> „Dunkle Energie verschwindet! Eine Studie beweist, dass sie schwächer wird. Deshalb wird das Universum wieder in sich zusammenstürzen.“\n\n**Mitteilung einer Forschungskollaboration, mit Ansprechpersonen:**\n> „Unsere Vermessung der Verteilung von Galaxien, kombiniert mit Supernovadaten, deutet darauf hin, dass sich die Wirkung der Dunklen Energie mit der Zeit ändern könnte. Eine so große Abweichung von einer konstanten Dunklen Energie entstünde durch Zufall nur in etwa 3 von 1000 Fällen. Für einen Nachweis reicht uns das noch nicht. Daten und Auswertung sind öffentlich, die Begutachtung läuft noch.“\n\n1. Bewerte beide Darstellungen: Wie steht es jeweils um Quelle, Evidenz, Unsicherheit und die Reichweite der Folgerung?\n2. Leite aus dem, was hier offen ist, **eine prüfbare Frage** ab. Nenne die messbare Größe, das Verfahren und was die möglichen Ergebnisse jeweils bedeuten würden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Video**\n\n- **Quelle:** Der Kanal hat keinen Namen und nennt die \"Studie\" nicht. Man kann also nichts nachprüfen.\n- **Evidenz:** Es werden weder Daten noch ein Verfahren genannt, nur \"eine Studie beweist\".\n- **Unsicherheit:** Sie fehlt völlig.\n- **Reichweite:** Die Folgerung geht viel zu weit. Selbst wenn die Dunkle Energie schwächer wird, folgt daraus kein Zusammensturz. Das Universum dehnt sich zurzeit aus, und eine schwächere Beschleunigung oder auch eine Bremsung heißt noch nicht, dass es sich wieder zusammenzieht. Was in ferner Zukunft passiert, hängt davon ab, wie sich die Dunkle Energie weiter verhält, und das weiß man aus diesen Angaben nicht.\n\n**Mitteilung der Kollaboration**\n\n- **Quelle:** Es gibt Ansprechpersonen, und Daten und Auswertung sind öffentlich, also nachprüfbar. Die Begutachtung ist aber noch nicht abgeschlossen.\n- **Evidenz:** Galaxienverteilung und Supernovae werden kombiniert.\n- **Unsicherheit:** Sie wird offen genannt. \"3 von 1000\" heißt: *Wenn* die Dunkle Energie konstant ist, käme eine so große Abweichung durch Zufall nur in 0,3 % der Fälle vor. Es heißt nicht, dass sie mit 99,7 % Wahrscheinlichkeit veränderlich ist. Unerkannte Messfehler sind in dieser Zahl vermutlich auch nicht erfasst.\n- **Reichweite:** Sie ist vorsichtig formuliert (\"könnte\", \"noch kein Nachweis\") und passt zu den Daten.\n\n**2. Prüfbare Frage:** Ist die Dichte der Dunklen Energie zeitlich konstant, oder ändert sie sich?\n\n- **Messgröße:** der Verlauf der Expansion, also Entfernungen bei vielen verschiedenen Rotverschiebungen z (und damit verschiedenen Skalenfaktoren a = 1/(1+z)).\n- **Verfahren:** eine neue, unabhängige und größere Stichprobe von Supernovae und Galaxien, möglichst mit anderen Teleskopen. Die gemessenen Entfernungen vergleicht man bei jedem z mit der Vorhersage des Modells mit konstanter Dunkler Energie. Die Auswertung sollte man vorher festlegen.\n- **Mögliche Ergebnisse:**\n  - Die Abweichung bleibt und wird bei kleinerer Unsicherheit deutlicher (etwa weniger als 1 Zufallsfall in 1 Million): Das spricht stark für eine veränderliche Dunkle Energie. Was sie ist, weiß man damit noch nicht.\n  - Die Abweichung verschwindet: Die Daten passen zur konstanten Dunklen Energie, der Hinweis war dann wohl Zufall oder ein Messfehler. Völlig bewiesen ist die Konstanz damit nicht, nur kleinere Änderungen als die Messgenauigkeit bleiben möglich.\n  - Die Verfahren widersprechen sich: Dann muss man zuerst nach systematischen Fehlern suchen, zum Beispiel ob ferne Supernovae wirklich gleich hell sind wie nahe.",
+   "coach": [
+    "**„Offene kosmologische Fragen quellenkritisch einordnen“ ist geschafft und gespeichert.**\n\n- **Quellenbewertung:** Du hast beide Texte entlang von Quelle, Evidenz, Unsicherheit und Reichweite geprüft. Besonders gut ist die Lesart von „3 von 1000“: Das ist nicht die Wahrscheinlichkeit, dass die Dunkle Energie veränderlich ist.\n- **Prüfbare Frage:** Sie nennt Messgröße und Verfahren und lässt verschiedene Ausgänge mit klarer Bedeutung zu.\n\nAls Nächstes kommt die **Prüfung „Das Alter des expandierenden Universums“** mit 24 Punkten. Sie läuft wie eine Klausur: Du bekommst alle Aufgaben auf einmal, bearbeitest sie ohne Hilfe und gibst einmal vollständig ab. Nimm dir dafür etwas Zeit.\n\nMöchtest du die Prüfung jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 10
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Alter des expandierenden Universums\n\n## Prüfung · 24 Punkte\n\nEin Wissenschaftsradio prüft vier unabhängige Beiträge. Die Daten und Quellen sind für diese Aufgabe erfunden. Begründe deine Urteile und zeige deine Rechnungen mit Einheiten.\n\n**Bewertung:** Jeder Beitrag zählt sechs Punkte, fünf davon für den Kern und einen für eine Einzelheit.\n- **Kern in A:** die Entfernung, die Prüfung der Messunsicherheit und der Staubanteil.\n- **Kern in B:** die Berechnung und Deutung der Rotverschiebung, die Hubble-Konstante und die Altersschätzung mit ihrer Grenze.\n- **Kern in C:** die Deutung von cT, das Urteil über den heute beobachtbaren Bereich und über das gesamte Universum und die Erklärung beider Belege für das Urknallmodell.\n- **Kern in D:** der Vergleich der Abstandszuwächse auch für die erlaubten Abweichungen. Dazu gehören die Einordnung der Dunklen Energie, der Vergleich beider Beobachtungen und Modelle bei Dunkler Materie und Dunkler Energie sowie das Urteil über die Meldung und beide Quellen.\n\nFehlt ein Teil des Kerns, zählt der Beitrag höchstens einen Punkt. Zum Bestehen brauchst du 20 von 24 Punkten. Ein Versehen beim Rechnen, bei einer Einheit oder beim Abschreiben kostet bei richtigem Vorgehen einen halben Punkt. Wer mit dem fehlerhaften Ergebnis richtig weiterrechnet, verliert dafür keine weiteren Punkte. Wer in allen vier Beiträgen den Kern zeigt, besteht trotz solcher Versehen.\n\n---\n\n### A · Verblasstes Licht\n\nZwei Supernovae haben dieselbe maximale Leuchtkraft. Jede strahlt gleichmäßig in alle Richtungen. Die erste steht in einer Galaxie in 30 Mpc Entfernung. Auf dem Weg zu uns schwächt kein Staub ihr Licht. Vergleichen wir die beiden Maxima, so messen wir bei der zweiten pro Fläche nur ein Neuntel der Strahlungsleistung der ersten. Der tatsächliche Wert dieses Verhältnisses kann höchstens um fünf Prozent vom Messwert abweichen. Rechne mit kugelförmiger Ausbreitung im ruhenden Raum. Vernachlässige die Tiefe der Galaxien.\n\n1. Wie weit ist die zweite Galaxie nach dem Messwert entfernt, wenn auch auf diesem Weg kein Staub stört?\n2. Vergleiche die Eignung dieses Verfahrens und der jährlichen Parallaxe für diese Entfernung.\n3. Warum muss die Redaktion vorab ausschließen, dass der Lichtausbruch von einem Stern unserer Milchstraße vor der zweiten Galaxie stammt?\n\nEin unabhängiges Verfahren liefert für die zweite Galaxie genau 72 Mpc.\n\n4. Kann die Messunsicherheit allein den Unterschied erklären?\n5. Welchen Anteil des Lichts müsste Staub auf dem zweiten Weg abfangen, damit der Messwert bei dieser Entfernung stimmt?\n\n### B · Die Uhr im Spektrum\n\nIm Licht einer Galaxie in 80 Mpc Entfernung liegt eine im Labor bei 600 nm gemessene Linie bei 612 nm. Die gesamte Verschiebung ist kosmologisch. Nutze das lineare Hubble-Modell für kleine Rotverschiebungen. Es gelten c = 300 000 km/s, 1 Mpc = 3,09·10¹⁹ km und 1 a = 3,16·10⁷ s.\n\n1. Ermittle die Rotverschiebung und die heutige Hubble-Konstante.\n2. Leite daraus eine Altersschätzung in Milliarden Jahren ab.\n3. Erkläre die Verschiebung des Lichts, begründe die verwendeten Näherungen und erläutere, wie die Expansionsgeschichte die Altersdeutung einschränkt.\n\n### C · Der Rand der Welt\n\nIm Entwurf steht: „Seit der frühen heißen Phase ist in unserem Modell die Zeit *T* vergangen. Mit der Lichtgeschwindigkeit *c* erhalten wir *R* = *cT*. In der Entfernung *R* von uns endet heute das gesamte Universum.“\n\n1. Deute die Rechnung.\n2. Beurteile die Schlussfolgerung sowohl für den beobachtbaren Bereich als auch für das Universum insgesamt.\n3. Beschreibe kurz, wie sich das frühe Universum im heißen Urknallmodell entwickelt.\n4. Erkläre, wie die systematische Rotverschiebung ferner Galaxien und eine fast überall am Himmel gleichartige thermische Mikrowellenstrahlung jeweils das heiße Urknallmodell stützen.\n\n### D · Ein Fund im Archiv\n\nEin Forschungsbericht legt Daten, Rechenweg und Fehlergrenzen offen. Für drei gleich weit auseinanderliegende Zeitpunkte von früher bis heute rekonstruiert er den relativen Abstand zweier Galaxien, die der Expansion folgen. Die Werte sind 0,60, 0,78 und heute per Definition 1. Die ersten beiden Werte dürfen unabhängig voneinander um bis zu 0,02 nach oben oder unten abweichen. Ein anonymer Kanal zeigt nur die drei Zentralwerte und meldet: „Damit ist die Dunkle Energie als neuer Stoff nachgewiesen.“\n\n1. Prüfe rechnerisch, was die Zentralwerte über die Expansion und ihre mögliche Beschleunigung aussagen und was davon bei allen erlaubten Abweichungen gilt.\n2. Ordne Dunkle Energie physikalisch ein.\n3. Vergleiche mit der Dunklen Materie: Welche Beobachtung führte zur Annahme Dunkler Materie, welche zur Annahme Dunkler Energie? Welches einfachere Modell passt jeweils nicht dazu, und wie wirkt der ergänzte Bestandteil?\n4. Würde eine unabhängig bestätigte Beschleunigung der Expansion beweisen, dass Dunkle Energie ein neuer Stoff ist, und wie begründest du dein Urteil?\n5. Beurteile die Meldung und die Qualität beider Quellen.\n6. Beschreibe eine offene Frage, die sich hier stellt, und leite daraus eine mit Beobachtungen prüfbare Frage ab.\n\n---\n\nGib alles in einer vollständigen Abgabe ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A · Verblasstes Licht\n\n**1.** Bei gleicher Leuchtkraft und ohne Staub gilt S = L/(4πd²), also S₂/S₁ = (d₁/d₂)².\n1/9 = (30 Mpc/d₂)², daraus folgt **d₂ = 3 · 30 Mpc = 90 Mpc**.\n\n**2.** Die Parallaxe wäre p = 1″/(d in pc) = 1″/9·10⁷ ≈ 1,1·10⁻⁸″, also etwa 11 Milliardstel Bogensekunden. Das ist rund tausendmal kleiner, als selbst sehr gute Satellitenmessungen (etwa 10⁻⁵″) auflösen. Die Parallaxe ist hier also ungeeignet. Das Helligkeitsverfahren funktioniert, weil Supernovae extrem hell sind. Dafür muss man die Leuchtkraft kennen und Staub berücksichtigen.\n\n**3.** Ein Stern der Milchstraße wäre viel näher und hätte nicht die Leuchtkraft der Supernova. Die Voraussetzung \"gleiche Leuchtkraft\" wäre verletzt, und die berechnete Entfernung hätte nichts mit der zweiten Galaxie zu tun.\n\n**4.** Das Verhältnis liegt zwischen 0,95/9 = 0,1056 und 1,05/9 = 0,1167. Mit d₂ = 30 Mpc/√(S₂/S₁) ergibt das **d₂ zwischen 87,8 und 92,3 Mpc**. 72 Mpc liegt weit außerhalb. Bei 72 Mpc müsste das Verhältnis ohne Staub (30/72)² = 0,174 sein, also etwa 56 % über dem Messwert. **Die Messunsicherheit allein erklärt das nicht.**\n\n**5.** Ankommender Anteil: 0,111/0,174 = 0,64. **Der Staub müsste also 36 % abfangen** (mit der 5-%-Toleranz etwa 33 % bis 39 %).\n\n## B · Die Uhr im Spektrum\n\n**1.** z = (612 − 600)/600 = **0,020**\nv ≈ c·z = 6000 km/s\nH₀ = v/d = 6000 km/s / 80 Mpc = **75 km/(s·Mpc)**\n\n**2.** t ≈ 1/H₀ = 3,09·10¹⁹ km / (75 km/s) = 4,12·10¹⁷ s\n4,12·10¹⁷ s / (3,16·10⁷ s/a) = 1,30·10¹⁰ a, also **etwa 13,0 Milliarden Jahre**\n\n**3.**\n- **Verschiebung:** Während das Licht unterwegs ist, dehnt sich der Raum, und die Wellenlänge wird im selben Verhältnis gestreckt: 1 + z = 1/a = 1,02. Die Abstände sind seit der Aussendung um 2 % gewachsen.\n- **Näherungen:** z = 0,02 ist klein. Die Lichtlaufzeit (80 Mpc sind etwa 260 Millionen Lichtjahre) ist kurz gegen das Weltalter. In dieser Zeit haben sich Expansionsrate und Abstand nur wenig geändert, deshalb darf man v ≈ c·z und v = H₀·d verwenden.\n- **Grenze der Altersangabe:** 1/H₀ ist nur dann das Alter, wenn die Abstände immer gleich schnell gewachsen sind. War die Expansion früher schneller (Bremsung), ist das Universum jünger. War sie früher langsamer (Beschleunigung), macht das diese Phase länger und das Universum im Vergleich älter. Bei beiden Phasen hängt das Ergebnis davon ab, was überwiegt. Aus einer Galaxie bei kleinem z erfährt man den früheren Verlauf nicht.\n\n## C · Der Rand der Welt\n\n**1.** c·T ist die Strecke, die Licht in der Zeit T in einem ruhenden Raum zurücklegen würde. Man kann es als Lichtlaufstrecke lesen. Es ist aber nicht der heutige Abstand zur Quelle, weil der Raum während der Laufzeit gewachsen ist.\n\n**2.**\n- **Beobachtbarer Bereich:** Er hat eine Grenze, weil das Licht nur endlich lange unterwegs sein konnte. Sein heutiger Radius ist aber wegen der Expansion **größer als c·T** (bei T ≈ 13,8 Mrd. Jahren etwa 46 statt 13,8 Mrd. Lichtjahre).\n- **Gesamtes Universum:** Dass es bei R endet, folgt nicht. Die Grenze ist nur unser Horizont, mit uns als Mittelpunkt, weil wir die Beobachter sind. Andere Beobachter haben ihren eigenen. Das Universum kann viel größer oder unendlich sein, das ist offen.\n\n**3.** Am Anfang der beschriebenen Phase war das Universum überall sehr heiß und dicht. Es dehnte sich aus und kühlte dabei ab. Aus Quarks entstanden Protonen und Neutronen, in den ersten Minuten dann vor allem Heliumkerne (neben übrigem Wasserstoff und Spuren von Lithium). Nach etwa 380 000 Jahren bildeten sich neutrale Atome, und das Universum wurde durchsichtig. Später entstanden durch die Gravitation Sterne und Galaxien. Es war keine Explosion von einem Punkt aus in einen leeren Raum.\n\n**4.**\n- **Rotverschiebung:** Ferne Galaxien sind systematisch rotverschoben, und zwar umso stärker, je weiter sie entfernt sind. Das passt dazu, dass die Abstände überall wachsen. Zurückgerechnet war das Universum also früher dichter.\n- **Mikrowellenstrahlung:** Sie ist fast überall gleich und hat ein thermisches Spektrum (etwa 2,7 K). Das Modell erklärt sie als Rest der Strahlung aus der heißen, dichten Phase, die bei der Bildung der Atome frei wurde und seither durch die Expansion zu längeren Wellenlängen gedehnt und abgekühlt ist. Einzelne Quellen in einem unveränderlichen Universum könnten das schwer erklären.\n\n## D · Ein Fund im Archiv\n\n**1.** Die Zeitabschnitte sind gleich lang, also vergleiche ich die Zuwächse.\n- **Zentralwerte:** 0,78 − 0,60 = 0,18 und 1 − 0,78 = 0,22. Die Abstände wachsen, und im zweiten Abschnitt schneller: Das spricht für Beschleunigung.\n- **Mit Abweichungen:** x liegt in [0,58; 0,62], y in [0,76; 0,80].\n  - Erster Zuwachs y − x: mindestens 0,76 − 0,62 = 0,14 > 0\n  - Zweiter Zuwachs 1 − y: mindestens 0,20 > 0\n  - **Die Expansion ist also in jedem Fall gesichert.**\n- **Beschleunigung:** Sie verlangt 1 − y > y − x, also 1 + x − 2y > 0. Im ungünstigsten Fall (x = 0,58, y = 0,80) ist 1,58 − 1,60 = −0,02 < 0. Die Zuwächse sind dann 0,22 und 0,20, also gebremst. **Die Beschleunigung ist nicht gesichert.**\n\n**2.** Dunkle Energie ist der Bestandteil im kosmologischen Modell, der die beschleunigte Expansion beschreibt. Sie hat einen negativen Druck und wirkt dadurch abstoßend auf die Expansion. Im einfachsten Fall (kosmologische Konstante) bleibt ihre Energiedichte beim Ausdehnen gleich. Sie macht im Standardmodell rund 70 % des Energieinhalts aus. Ihre Natur ist ungeklärt.\n\n**3.**\n\n| | Dunkle Materie | Dunkle Energie |\n|---|---|---|\n| Beobachtung | Außenbereiche von Galaxien rotieren zu schnell | ferne Supernovae erscheinen schwächer als erwartet, also beschleunigte Expansion |\n| Unpassendes einfacheres Modell | nur sichtbare Masse mit dem üblichen Gravitationsgesetz | Expansion nur mit Materie, also immer gebremst |\n| Wirkung des Zusatzes | zusätzliche Anziehung, hält Sterne auf ihren Bahnen | beschleunigt die Expansion |\n\n**4.** **Nein.** Eine bestätigte Beschleunigung zeigt, *wie* sich die Abstände ändern, aber nicht, *wodurch*. Möglich wären eine kosmologische Konstante, ein zeitlich veränderliches Feld oder eine abgeänderte Gravitationstheorie. Um zu unterscheiden, braucht man weitere Beobachtungen, bei denen diese Erklärungen Verschiedenes vorhersagen.\n\n**5.**\n- **Meldung:** Sie ist nicht haltbar. Sie lässt die Fehlergrenzen weg, obwohl damit nicht einmal die Beschleunigung gesichert ist. Und selbst eine sichere Beschleunigung würde keinen \"neuen Stoff\" nachweisen.\n- **Anonymer Kanal:** geringe Qualität. Der Urheber ist unbekannt, es gibt nur ausgewählte Zahlen ohne Unsicherheit und Verfahren und eine überzogene Folgerung.\n- **Forschungsbericht:** deutlich besser, weil Daten, Rechenweg und Fehlergrenzen offen und damit nachprüfbar sind. Das garantiert aber nicht, dass er stimmt. Ob er begutachtet oder unabhängig bestätigt ist, ist nicht angegeben.\n\n**6.**\n- **Offene Frage:** Hat sich die Expansion in diesem Zeitraum wirklich beschleunigt, und wenn ja, wodurch?\n- **Prüfbare Frage:** Ist der Zuwachs des relativen Abstands im zweiten Abschnitt größer als im ersten?\n- **Messung:** Mit einer neuen, unabhängigen Stichprobe von Supernovae (Helligkeit liefert die Entfernung, das Spektrum z und damit a = 1/(1+z)) bestimmt man x und y genauer, zum Beispiel auf ±0,01.\n- **Deutung:** Bleiben die Zentralwerte, ist selbst im ungünstigsten Fall 1,59 − 2·0,79 = +0,01 > 0, die Beschleunigung wäre also gesichert. Ergibt sich 1 + x − 2y < 0 auch innerhalb der Fehler, wurde die Expansion gebremst. Schließt der Fehlerbereich die Null ein, bleibt es offen. Für die Ursache müsste man zusätzlich bei vielen Rotverschiebungen prüfen, ob der Verlauf zu einer konstanten Dunklen Energie passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 24 von 24 Punkten\n\nDie Prüfung **„Das Alter des expandierenden Universums“** ist nach meiner Bewertung bestanden und gespeichert.\n\n| Beitrag | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A · Verblasstes Licht** | 6/6 | 90 Mpc aus dem Abstandsquadratgesetz. Den Unterschied zu 72 Mpc hast du mit den Fehlergrenzen geprüft und 36 % Staubanteil hergeleitet. Die Parallaxe und die nötige Zugehörigkeit zur Galaxie sind begründet. |\n| **B · Uhr im Spektrum** | 6/6 | z = 0,020, H₀ = 75 km/(s·Mpc) und rund 13 Mrd. Jahre. Die lineare Näherung und die Grenze der Altersdeutung sind erklärt. |\n| **C · Rand der Welt** | 6/6 | cT hast du vom heutigen Abstand unterschieden und den Horizont von der Ausdehnung des ganzen Universums getrennt. Beide Belege und die Frühgeschichte sind stimmig. |\n| **D · Fund im Archiv** | 6/6 | Wachstum ist sicher, Beschleunigung nicht, mit passendem Gegenbeispiel. Dunkle Materie und Dunkle Energie sind sauber verglichen, Meldung und Quellen beurteilt, die prüfbare Frage ist konkret. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt auf dieselben Ergebnisse. Du bist an einigen Stellen weiter gegangen, etwa mit dem Entfernungsintervall von 87,8 bis 92,3 Mpc und dem ungünstigsten Fall für die vorgeschlagene genauere Messung.\n\nEine Feinheit zu A3: Die Musterlösung ergänzt, dass auch die Entfernung eines Vordergrundsterns nur dann aus der Helligkeit folgen würde, wenn man die Leuchtkraft seines Ausbruchs und den Staub richtig kennt. Das kostet dich keinen Punkt.\n\nAls Nächstes folgt **„Tunneleffekt und Rastertunnelmikroskop“**, ein Wechsel von der Kosmologie zur Quantenphysik.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+      "expectedStateVersion": 41,
+      "earnedPoints": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 36.4
+   }
+  }
+ ]
+}

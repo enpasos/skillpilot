@@ -1,0 +1,950 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "9ddfc166-cdb8-50a1-a168-26cb8021e321",
+ "label": "contrast-perception-and-neural-networks",
+ "title": "Kontrastsehen und neuronale Netze",
+ "taskId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+ "contentSha256": "sha256:00707eb58800c7ee4d7b124c61b8856a909f4f31b1072ccfe2bd372fd5b2e081",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:511bea4db2c253245b79606d73628e2e97c5cfd12d9153cae2fd6a649506d6ee"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-980bd9bc",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "amplification-and-frequency-selection-in-a-laser",
+   "finding-your-way-around-the-sky-with-a-star-chart",
+   "frequency-selection-in-an-ac-circuit",
+   "contrast-perception-and-neural-networks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 70,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-980bd9bc/autopilot/walk-autopilot-transcript-70.json",
+   "finalSha256": "sha256:77ae69f2f7510424e39e3e4d124cb62d7ab5ab35d89cb867ca35371078100a4e",
+   "sha256": "sha256:b2a00c4fe12a94c8d09bc53fefb545379e393d83e939c491cc17c1e3db790903",
+   "bytes": 247227,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 205,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 59,
+   "firstGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+   "chosenBy": "backend",
+   "startedInTurn": 58
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+     "completed": true,
+     "turn": 65,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 61,
+   "conversation": 7,
+   "stoppedAtGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 62,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ca412b8476cee3251a31f6fc9618d994f27da8316e25c78b65fae3e8d6280d95",
+    "rubricRevision": "sha256:c97a442e15ed01d3e76ed906ac38b3b20e83355fc7f31b1bcf89f4026e6da8ce",
+    "fingerprint": "sha256:65540cbd9022096dff7c393b4e1b8d9ea028c1660e7ab6c51dea029824c61a5d",
+    "passedAt": "2026-12-28T02:38:45.658870Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 67,
+   "taskCoverage": 1,
+   "handedInTurn": 68,
+   "evaluatedInTurn": 68,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 68,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 68,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ca412b8476cee3251a31f6fc9618d994f27da8316e25c78b65fae3e8d6280d95",
+    "rubricRevision": "sha256:c97a442e15ed01d3e76ed906ac38b3b20e83355fc7f31b1bcf89f4026e6da8ce",
+    "fingerprint": "sha256:65540cbd9022096dff7c393b4e1b8d9ea028c1660e7ab6c51dea029824c61a5d",
+    "passedAt": "2026-12-28T02:38:45.658870Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+   "toTitle": "Ein geheimes Zeichen im Vogelpark",
+   "to": {
+    "outside": true
+   },
+   "turn": 69,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 58,
+   "goalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 69,
+   "goalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:36:12.708Z",
+   "endedAt": "2026-12-28T02:36:40.218Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T02:36:41.006Z",
+   "endedAt": "2026-12-28T02:39:22.977Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0b08aed8-3c0f-5b38-844c-1bb363abbf68": "Biologische und künstliche neuronale Verschaltungen mit einem gemeinsamen Modell vergleichen",
+  "039f6b42-6309-5724-8a7a-997d52ba834a": "Die Ausstellung „Fast gleich“",
+  "05f8a5a0-a423-515a-8b73-faf39d9b000a": "Ein geheimes Zeichen im Vogelpark",
+  "3f1ba15e-a03f-5a93-9976-2141ef371f0b": "Wie lässt sich ein einzelner Ton einer Telefontastatur heraushören?",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2",
+  "8cdef591-6ddb-5151-8c74-a80be0271079": "Membran- und Axialwiderstand im passiven Axonmodell untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.7989,
+  "learnerUsd": 0.1771,
+  "totalUsd": 0.976
+ },
+ "startedAt": "2026-12-28T02:36:12.708Z",
+ "finishedAt": "2026-12-28T02:39:22.977Z",
+ "transcript": [
+  {
+   "index": 58,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Rotes und blaues Bauteil**\n\n*Herleitung*\n- Kondensator: Mit u = Û·sin(ωt) folgt i = C·du/dt = ωC·Û·cos(ωt). Also ist **Û/Î = 1/(ωC)**, und **der Strom eilt der Spannung um 90° voraus**.\n- Spule: Mit i = Î·sin(ωt) folgt u = L·di/dt = ωL·Î·cos(ωt). Also ist **Û/Î = ωL**, und **der Strom hinkt der Spannung um 90° nach**.\n\n*Zuordnung*\nIm ersten Augenblick ist der Strom maximal, sein Zeiger zeigt also nach oben. Eine Viertelperiode später sind alle Zeiger um 90° gegen den Uhrzeigersinn weitergedreht.\n- Rot zeigt dann nach unten (−6 V), zeigte vorher also nach **links**.\n- Blau zeigt dann nach oben (+2 V), zeigte vorher also nach **rechts**.\n\nDer Strom (oben) ist dem roten Zeiger (links) um 90° hinterher. Deshalb ist **Rot die Spule** und Blau der Kondensator.\n\n*Zeigerdiagramm im ersten Augenblick*\n| Zeiger | Richtung | Länge |\n|---|---|---|\n| Strom | oben | 20 mA |\n| U_R | oben | 3,0 V |\n| U_L (rot) | links | 6,0 V |\n| U_C (blau) | rechts | 2,0 V |\n\n*Quellenspannung*\nU_L und U_C sind entgegengesetzt, es bleiben 4,0 V nach links. Senkrecht dazu stehen 3,0 V nach oben.\nÛ = √(3² + 4²) V = **5,0 V**\n\n**B) Zweiter Tonwähler**\n\nDie Energie bleibt im freien Kreis erhalten:\n½·C·Û² = ½·C·u² + ½·L·i²\nL = C·(Û² − u²)/i² = 0,62 µF · (25 − 9) V² / (0,012 A)² ≈ 68,9 mH\n\nf₀ = 1/(2π·√(LC)) = 1/(2π·√(0,0689 H · 0,62·10⁻⁶ F)) ≈ **770 Hz**\n\nEr lässt also den Zeilenton **770 Hz** am stärksten durch.\n\nBegründung: Bei f₀ ist X_L = X_C. Weil durch beide derselbe Strom fließt, sind U_L und U_C gleich groß und gegenphasig. Sie heben sich in jedem Augenblick auf. Die ganze Quellenspannung liegt dann am Widerstand, und der Strom ist maximal. Bei anderen Frequenzen bleibt ein Rest U_L − U_C übrig, der für den Ausgang fehlt.\n\n**C) Dritter Tonwähler**\n\n*Kapazität*\nC = 1/((2π·852 Hz)²·0,070 H) ≈ **0,499 µF**\n\n*Widerstandsgrenze*\nMit X = X_L − X_C muss gelten: R/√(R² + X²) ≤ 0,30, also R ≤ 0,30/√0,91 · |X| ≈ 0,3145·|X|.\n\n| f | \\|X\\| |\n|---|---|\n| 697 Hz | 151,5 Ω |\n| 770 Hz | 76,0 Ω |\n| 941 Hz | 74,6 Ω |\n\nAm strengsten ist der kleinste Wert, also 941 Hz: **R ≤ 23,46 Ω**. Gerundet sind das rund 23 Ω. Ich runde ab, weil 23,5 Ω schon knapp zu groß wäre.\n\n*Warum das für alle drei Töne gilt:* Das Verhältnis wird umso kleiner, je größer |X| ist. 941 Hz hat das kleinste |X|. Bei 770 Hz und 697 Hz ist |X| größer, das Verhältnis also unter 30 %.\n\n*Skizze in Worten (R = 23,46 Ω)*\n- Achsen: waagerecht f in Hz, senkrecht Û_R/Û von 0 bis 1.\n- Gipfel bei **852 Hz mit Höhe 1**.\n- Bei **770 Hz etwa 0,295**, bei **941 Hz 0,30**.\n- Zusätzlich bei 697 Hz etwa 0,15.\n- Für sehr kleine f geht der Graph gegen 0, weil X_C sehr groß ist.\n- Er steigt bis 852 Hz, erst flach, dann steil, und fällt danach, erst steil, dann immer flacher.\n- Für sehr große f geht er gegen 0, weil X_L sehr groß ist.\n- Die Bandbreite ist R/(2πL) ≈ 53 Hz, der Gipfel also schmal.\n\n**D) Vierter Tonwähler**\n\n*Der Wert 0,5:* Bei 941 Hz ist Î = Û/R. Bei gleicher Eingangsspannung und halbem Strom gilt deshalb **R_grün = 2·R_gelb**.\n\n*Breite:* Gelb hat 961 − 921 = 40 Hz, Grün 982 − 902 = 80 Hz. Grün ist also **doppelt so breit**, nicht halb so breit. Die 0,5 vergleicht die Höhen, nicht die Breiten. Das passt zu Δf = R/(2πL).\n\n*Störspannung bei 852 Hz:* Es zählt U = R·Î.\n- Gelb: R·12,5 mA\n- Grün: 2R·11,8 mA = R·23,6 mA\n\nBei Grün ist die Störspannung also etwa **1,9-mal so groß**, obwohl etwas weniger Strom fließt. Die Folgerung ist falsch.\n\n*Trennung:* Bezogen auf den Gipfel (dort kommt bei beiden die volle Eingangsspannung an):\n- Gelb: 12,5/60 ≈ 0,21\n- Grün: 11,8/30 ≈ 0,39\n\n**Gelb trennt besser.**\n\n*Vorteil von Grün:* Der Tonwähler **schwingt schneller ein und aus**.\n\n*Begründung:* In Spule und Kondensator ist Energie gespeichert. Nach einem Tastenwechsel klingt die alte Schwingung nicht sofort ab, und die neue braucht Zeit, bis sie ihre volle Amplitude hat. Der Widerstand entzieht die Energie. Die Amplitude klingt mit e^(−t/τ) ab, wobei τ = 2L/R ist. Doppeltes R halbiert also τ. Mit τ = 1/(π·Δf) sind das etwa 8 ms bei Gelb und 4 ms bei Grün. Bei schnellen Tastenfolgen überlappt der Nachklang des alten Tons deshalb weniger mit dem neuen, und kurze Töne werden eher erkannt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 12 von 12 Punkten\n\nNach meiner Einschätzung ist die Prüfung damit gemeistert, und das ist **gespeichert**.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | Beide Herleitungen durch Ableiten, Rot als Spule begründet, alle Zeiger richtig, Û = 5,0 V |\n| **B** | 3 / 3 | f₀ ≈ 770 Hz über die Energie, Zeilenton genannt, Auslöschung von U_L und U_C erklärt |\n| **C** | 3 / 3 | Kapazität, R ≤ 23,46 Ω mit 941 Hz als strengstem Fall, Skizze mit Gipfel, Nachbarwerten und Grenzverhalten |\n| **D** | 3 / 3 | 0,5 als doppelten Widerstand gedeutet, alle drei Folgerungen mit Zahlen widerlegt, Vorteil begründet |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Die Musterlösung rechnet über $i=C\\,\\mathrm{d}u/\\mathrm{d}t$ und Pythagoras. Dein Energieweg ist gleichwertig. Genau genommen ist f₀ ≈ 770,1 Hz, bei 770 Hz heben sich die Spannungen also nur *fast* vollständig auf.\n- **C:** Die Kapazität ist genauer 0,498 µF statt 0,499 µF. Das ist nur eine Rundungskleinigkeit ohne Abzug. Gut war dein Hinweis, die Widerstandsgrenze nicht nach oben zu runden.\n- **D:** Mit der Abklingzeit τ = 2L/R und den Werten 8 ms und 4 ms bist du über das Verlangte hinausgegangen.\n\nAls Nächstes käme „Biologische und künstliche neuronale Verschaltungen mit einem gemeinsamen Modell vergleichen“. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+      "expectedStateVersion": 42,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 27.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biologische und künstliche neuronale Verschaltungen mit einem gemeinsamen Modell vergleichen\n\n**Die Frage für heute:** Zwei graue Streifen senden gleich viel Licht aus. Trotzdem wirkt der Streifen vor dunklem Hintergrund heller als der vor hellem. Wie kommt das?\n\n**Die Idee dahinter:** Eine Nervenzelle bekommt Signale von anderen Zellen.\n- **Erregende** Verbindungen treiben sie zum Feuern an.\n- **Hemmende** Verbindungen bremsen sie.\n\nIm Modell bekommt jede Verbindung ein **Gewicht**: plus heißt erregend, minus hemmend, und der Betrag gibt die Stärke an. Die Ausgabe ist die Summe aus „Gewicht mal Eingangswert“:\n\n$$y = w_1x_1 + w_2x_2 + w_3x_3$$\n\nIst die Summe negativ, ist die Ausgabe $0$, denn weniger als keine Impulse gibt es nicht.\n\n**Jetzt du.** Eine Zelle $S$ schaut auf einen Streifen $M$ und auf die Felder $L$ und $R$ links und rechts daneben:\n\n$$L\\xrightarrow{-0{,}25}S \\qquad M\\xrightarrow{+1}S \\qquad R\\xrightarrow{-0{,}25}S$$\n\nDer Streifen hat in beiden Fällen den Lichtwert $10$. Der dunkle Hintergrund ($L$ und $R$) hat den Wert $4$, der helle den Wert $12$.\n\n1. Berechne die Ausgabe für beide Fälle.\n2. Erkläre damit, warum ein Streifen heller wirken könnte. Welche Annahme über die Ausgabe brauchst du dafür?\n\nSchreib ruhig auch nur eine erste Vermutung. Wenn dir etwas unklar ist, rechne ich dir ein Beispiel vor. Falls du an diesem Ziel schon gearbeitet hast, sag mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung** mit y = 1·M − 0,25·L − 0,25·R:\n\n- Dunkler Hintergrund: y = 10 − 0,25·4 − 0,25·4 = 10 − 1 − 1 = **8**\n- Heller Hintergrund: y = 10 − 0,25·12 − 0,25·12 = 10 − 3 − 3 = **4**\n\nBeide Werte sind positiv, die Regel „negativ wird 0“ greift also nicht.\n\n**2. Erklärung:** Der Streifen sendet in beiden Fällen gleich viel Licht aus (10), aber die Nachbarfelder hemmen die Zelle S. Ein heller Hintergrund hemmt stärker als ein dunkler, deshalb kommt bei ihm weniger aus der Zelle heraus (4 statt 8).\n\nDafür muss ich annehmen, dass eine größere Ausgabe von S auch als „heller“ wahrgenommen wird. Das Gehirn würde dann also nicht direkt die Lichtmenge des Streifens auswerten, sondern das Signal nach der Verrechnung mit der Umgebung. Ob eine einzelne Zelle das wirklich so entscheidet, zeigt die Rechnung aber nicht, es ist nur ein Modell.",
+   "coach": [
+    "Richtig gerechnet und gut erklärt. Besonders wichtig ist dein letzter Punkt: Die Rechnung zeigt, wie die Täuschung entstehen *könnte*, sie beweist aber nicht, dass eine einzelne Zelle das entscheidet.\n\nJetzt übertragen wir das Modell auf ein künstliches Netz.\n\n### Welcher Anschluss ist ausgefallen?\n\nEin Robotergreifer hat drei Drucksensoren $U$, $V$ und $W$ nebeneinander. Ihre Werte sind Modellzahlen ohne Einheit. Sie gehen in einen künstlichen Knoten $K$. Er bildet die gewichtete Summe. Ist sie negativ, gibt er $0$ aus.\n\n$$U\\xrightarrow{-1}K\\qquad V\\xrightarrow{+3}K\\qquad W\\xrightarrow{-2}K$$\n\n**a)** Die Sensoren melden $U=4$, $V=6$ und $W=3$. Gib für jede Verbindung an, ob sie erregt oder hemmt. Berechne die Ausgabe.\n\n**b)** Bei denselben Druckwerten fällt ein Anschluss aus. Sein Beitrag wird null. Die Ausgabe steigt auf $14$. Bestimme den ausgefallenen Anschluss und erkläre, warum die Ausgabe steigt.\n\n**c)** Ein zweiter Knoten $N$ soll nur auf Druckunterschiede antworten. Drückt etwas auf alle drei Sensoren gleich stark, soll seine Summe null sein. $V$ hat das Gewicht $+4$. $U$ und $W$ haben beide dasselbe Gewicht $w$. Bestimme $w$. Zeige, dass es auf die Stärke des gleichmäßigen Drucks nicht ankommt.\n\n**d)** Der Knoten $K$ ist repariert. Jemand sagt: „Gibt $K$ zweimal denselben Wert aus, war der Druck auf $V$ beide Male gleich. Eine Nervenzelle im Gehirn, die Signale vom Tastsinn bekommt, arbeitet genau wie unser Knoten.“\n- Finde Druckwerte mit $V=4$, die dieselbe Ausgabe liefern wie in Teil a). Beurteile damit den ersten Satz.\n- Nenne zum zweiten Satz eine Gemeinsamkeit und eine Grenze des Vergleichs."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch nicht als gemeistert gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biologische und künstliche neuronale Verschaltungen mit einem gemeinsamen Modell vergleichen\n\nWir starten mit einer optischen Täuschung: Zwei graue Streifen senden **gleich viel Licht** aus. Der eine liegt vor einem dunklen Hintergrund, der andere vor einem hellen. Trotzdem wirkt der Streifen vor dem dunklen Hintergrund **heller**.\n\nDie Idee dahinter: Eine Nervenzelle „sieht“ nicht nur den Streifen, sondern bekommt auch Signale aus seiner Umgebung.\n\n- Eine **erregende** Verbindung treibt die Ausgabe der Zelle nach oben.\n- Eine **hemmende** Verbindung drückt sie nach unten.\n\n**Was vermutest du:** Welche Verbindung sollte vom Streifen zur Zelle führen und welche von der Umgebung? Und wie erklärt das den Helligkeitsunterschied?\n\nEine grobe Vermutung reicht. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann rechnen wir zuerst gemeinsam ein Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Vom Streifen geht eine erregende Verbindung zur Zelle, von der Umgebung eine hemmende. Ein heller Hintergrund hemmt dann stärker, die Ausgabe ist kleiner und der Streifen wirkt dunkler, obwohl er gleich viel Licht aussendet wie der vor dem dunklen Hintergrund.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Der Streifen erregt die Zelle in beiden Fällen gleich stark, die hellere Umgebung hemmt aber stärker. Wenn wir annehmen, dass eine kleinere Ausgabe einem dunkleren Eindruck entspricht, erklärt das die Täuschung.\n\nJetzt wendest du das Modell mit Zahlen auf einen neuen Fall an.\n\n### Welcher Anschluss ist ausgefallen?\n\nEin Robotergreifer hat drei Drucksensoren $U$, $V$ und $W$ nebeneinander. Ihre Werte sind Modellzahlen ohne Einheit. Sie gehen in einen künstlichen Knoten $K$. Er bildet die gewichtete Summe. Ist sie negativ, gibt er $0$ aus.\n\n$$U\\xrightarrow{-1}K\\qquad V\\xrightarrow{+3}K\\qquad W\\xrightarrow{-2}K$$\n\n**a)** Die Sensoren melden $U=4$, $V=6$ und $W=3$. Gib für jede Verbindung an, ob sie erregt oder hemmt. Berechne die Ausgabe.\n\n**b)** Bei denselben Druckwerten fällt ein Anschluss aus. Sein Beitrag wird null. Die Ausgabe steigt auf $14$. Bestimme den ausgefallenen Anschluss und erkläre, warum die Ausgabe steigt.\n\n**c)** Ein zweiter Knoten $N$ soll nur auf Druckunterschiede antworten. Drückt etwas auf alle drei Sensoren gleich stark, soll seine Summe null sein. $V$ hat das Gewicht $+4$. $U$ und $W$ haben beide dasselbe Gewicht $w$. Bestimme $w$. Zeige, dass es auf die Stärke des gleichmäßigen Drucks nicht ankommt.\n\n**d)** Der Knoten $K$ ist repariert. Jemand sagt: „Gibt $K$ zweimal denselben Wert aus, war der Druck auf $V$ beide Male gleich. Eine Nervenzelle im Gehirn, die Signale vom Tastsinn bekommt, arbeitet genau wie unser Knoten.“\nFinde Druckwerte mit $V=4$, die dieselbe Ausgabe liefern wie in Teil a). Beurteile damit den ersten Satz. Nenne zum zweiten Satz eine Gemeinsamkeit und eine Grenze des Vergleichs.\n\nSchreib deinen Rechenweg kurz mit dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- U → K: Gewicht −1, **hemmt**, Beitrag −1·4 = −4\n- V → K: Gewicht +3, **erregt**, Beitrag 3·6 = 18\n- W → K: Gewicht −2, **hemmt**, Beitrag −2·3 = −6\n\nSumme: −4 + 18 − 6 = 8. Sie ist nicht negativ, also ist die **Ausgabe 8**.\n\n**b)** Die Ausgabe steigt von 8 auf 14, also um 6. Weggefallen ist demnach ein Beitrag von −6, das ist der **Anschluss W**. Die Ausgabe steigt, weil eine Hemmung fehlt, die vorher 6 abgezogen hat.\nProbe: −4 + 18 = 14. ✓ (Ohne U käme nur 12 heraus, ohne V wäre die Summe negativ und die Ausgabe 0.)\n\n**c)** Bei gleichem Druck p auf alle Sensoren soll gelten:\nw·p + 4·p + w·p = (2w + 4)·p = 0\nFür p ≠ 0 folgt **w = −2**.\nDann ist die Summe −2p + 4p − 2p = 0 für jedes p, die Stärke des gleichmäßigen Drucks spielt also keine Rolle.\n\n**d)** Mit V = 4 soll wieder 8 herauskommen:\n−U + 12 − 2W = 8, also U + 2W = 4.\nDas geht zum Beispiel mit **U = 4, W = 0** oder **U = 2, W = 1**.\nProbe: −4 + 12 − 0 = 8 ✓ und −2 + 12 − 2 = 8 ✓\n\nDer erste Satz ist damit **falsch**: In a) war V = 6, hier ist V = 4, und die Ausgabe ist trotzdem gleich. Aus der Ausgabe allein kann man nicht auf V zurückschließen, weil nur die Summe weitergegeben wird.\n\nZum zweiten Satz:\n- **Gemeinsamkeit:** Auch eine Nervenzelle verrechnet erregende und hemmende Eingänge zu einer Ausgabe.\n- **Grenze:** „Genau wie“ stimmt nicht. Eine Nervenzelle gibt keine einfache Zahl aus, sondern Aktionspotentiale, und das erst ab einer Schwelle. Außerdem kommt es darauf an, wann die Signale eintreffen. Unser Knoten hat keinen zeitlichen Verlauf.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, a) bis d). Besonders gut ist, dass du in b) die anderen Anschlüsse ausgeschlossen und in d) ein echtes Gegenbeispiel gefunden hast. Eine kleine Ergänzung zur Grenze: Unsere Zahl kann man als „Impulse pro Sekunde“ lesen. Verloren geht dabei, **wann** die einzelnen Impulse ankommen, und das hast du genannt.\n\nZum Abschluss fehlt noch eines: ein kleines **Netz**, in dem Knoten hintereinandergeschaltet sind, angewendet auf eine neue Täuschung.\n\n### Eine Kante aus zwei grauen Flächen\n\nSechs nebeneinanderliegende Felder haben diese Lichtwerte:\n\n| Feld | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| Licht | 4 | 4 | 4 | 8 | 8 | 8 |\n\nLinks liegt also eine gleichmäßig dunklere Fläche, rechts eine gleichmäßig hellere.\n\n**Erste Schicht:** Zu jedem der Felder 2 bis 5 gehört ein Knoten $y_2$ bis $y_5$. Er bekommt sein eigenes Feld mit Gewicht $+1$ und die beiden Nachbarfelder mit je $-0{,}25$.\n\n**Zweite Schicht:** Ein Knoten $Z$ bekommt $y_4$ mit Gewicht $+1$ und $y_3$ mit Gewicht $-1$.\n\nNegative Summen ergeben wie bisher die Ausgabe $0$.\n\n**a)** Berechne $y_2$ bis $y_5$.\n\n**b)** Eine größere Ausgabe soll wieder „wirkt heller“ bedeuten. Was müsste ein Mensch dann beiderseits der Grenze zwischen Feld 3 und 4 sehen, verglichen mit dem Rest der jeweiligen Fläche? Erkläre das mit den hemmenden Beiträgen.\n\n**c)** Berechne $Z$. Welchen Wert hätte $Z$, wenn alle sechs Felder gleich hell wären? Was meldet $Z$ also?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)** Jeder Knoten rechnet: eigenes Feld − 0,25 · (linker + rechter Nachbar).\n\n- y₂ = 4 − 0,25 · (4 + 4) = 4 − 2 = **2**\n- y₃ = 4 − 0,25 · (4 + 8) = 4 − 3 = **1**\n- y₄ = 8 − 0,25 · (4 + 8) = 8 − 3 = **5**\n- y₅ = 8 − 0,25 · (8 + 8) = 8 − 4 = **4**\n\nKeine Summe ist negativ, also sind das direkt die Ausgaben.\n\n**b)** Verglichen wird jeweils innerhalb derselben Fläche:\n\n- **Links:** Feld 3 (Ausgabe 1) wirkt dunkler als Feld 2 (Ausgabe 2), obwohl beide den Lichtwert 4 haben. Feld 3 hat mit Feld 4 einen hellen Nachbarn, der stärker hemmt (Abzug 3 statt 2).\n- **Rechts:** Feld 4 (Ausgabe 5) wirkt heller als Feld 5 (Ausgabe 4), obwohl beide den Lichtwert 8 haben. Feld 4 hat mit Feld 3 einen dunklen Nachbarn, der schwächer hemmt (Abzug 3 statt 4).\n\nAn der Grenze müsste man also links einen dunkleren und rechts einen helleren Streifen sehen. Die Kante wirkt dadurch stärker, als sie ist.\n\n**c)** Z = y₄ − y₃ = 5 − 1 = **4**\n\nSind alle Felder gleich hell (Lichtwert L), dann ist jedes y = L − 0,25 · 2L = 0,5L. Damit ist Z = 0,5L − 0,5L = **0**, egal wie hell es ist.\n\nZ meldet also eine **Kante** zwischen Feld 3 und 4, und zwar eine, bei der es rechts heller ist als links. Wäre es umgekehrt (links 8, rechts 4), wäre y₃ = 5 und y₄ = 1. Die Summe wäre −4 und Z würde 0 ausgeben. Für diese Richtung bräuchte man einen zweiten Knoten mit vertauschten Vorzeichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **Du beherrschst dieses Lernziel, und es ist gespeichert.** 🎉\n\n- **Gewichtete Beiträge:** Du hast die Knoten sicher berechnet und erregende und hemmende Verbindungen richtig gedeutet.\n- **Täuschung:** Deine Vorhersage links dunkler, rechts heller entspricht den **Mach-Bändern**. Du hast sie mit der unterschiedlich starken Hemmung erklärt.\n- **Netz:** $Z$ meldet die Kante, bei gleichmäßiger Helligkeit nichts. Von dir selbst kam, dass dieses $Z$ nur eine Richtung der Kante erkennt.\n- **Grenzen der Analogie:** Du hast eine Gemeinsamkeit und eine Grenze genannt, vor allem den fehlenden zeitlichen Verlauf.\n\nAls Nächstes sind **2 Karteikarten** aus dieser Einheit fällig. Danach kannst du mit der Prüfungsaufgabe **„Die Ausstellung ‚Fast gleich‘“** weitermachen.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "039f6b42-6309-5724-8a7a-997d52ba834a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **2 fälligen Karteikarten** zu „Kontrastsehen und neuronale Netze“ sind bereit. Übe sie in der Kartenansicht und schreib mir danach „fertig“, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "9ddfc166-cdb8-50a1-a168-26cb8021e321",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die Karten sind erledigt, und ich habe die nächste Aufgabe gestartet. Hier ist sie.\n\nDein aktives Lernziel: Die Ausstellung „Fast gleich“\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen **in einer Abgabe** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Ausstellung zeigt an vier Stationen, wie Sinne mit fast gleichen Signalen umgehen. Alle Zahlen ohne Einheit sind erfundene Modellwerte. Jede Zelle und jeder Knoten bildet die gewichtete Summe der Eingänge. Ist die Summe negativ, ist die Ausgabe $0$. Die vier Stationen sind voneinander unabhängig. Jeder Teil zählt $3$ Punkte und du darfst einen Taschenrechner benutzen.\n\n### A.\n\nEine Wand besteht aus schmalen, senkrechten Feldern. Die linke Hälfte ist gleichmäßig dunkel, die rechte gleichmäßig hell. Die Tabelle zeigt die sechs Felder um die Grenze herum. Nach links und rechts geht es mit denselben Werten weiter.\n\n| Feld | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |\n|---|---|---|---|---|---|---|\n| Lichtwert | $40$ | $40$ | $40$ | $80$ | $80$ | $80$ |\n\nIm Modell der Sehbahn gehört zu jedem Feld eine Zelle. Das eigene Feld wirkt auf sie mit dem Gewicht $+1$. Jedes der beiden direkten Nachbarfelder wirkt mit dem Gewicht $-0{,}2$. Eine größere Ausgabe steht für einen helleren Eindruck.\n\nBerechne die Ausgaben der sechs Zellen. Sage damit voraus, welche Felder im Modell anders wirken als die übrigen Felder derselben Hälfte, und ob sie heller oder dunkler wirken. Erkläre mit den Verbindungen, wie dieser Eindruck entsteht. Gib außerdem an, was mit ihm geschieht, wenn man die Gewichte aller Nachbarfelder auf $0$ setzt.\n\n### B.\n\nZwei Lampen leuchten fast im gleichen Gelb. Jede sendet nur eine Wellenlänge aus. Die Tabelle zeigt vereinfachte Empfindlichkeiten der Zapfen M und L. Zapfen S antwortet auf beide Lampen nicht.\n\n| Lampe | Wellenlänge | M | L |\n|---|---|---|---|\n| eins | $570\\,\\mathrm{nm}$ | $0{,}80$ | $1{,}00$ |\n| zwei | $575\\,\\mathrm{nm}$ | $0{,}75$ | $1{,}00$ |\n\nDie Antwort eines Zapfens ist die Stärke $p$ der Lampe mal seine Empfindlichkeit. Eine Zelle $F$ wird vom Zapfen L mit dem Gewicht $w_\\mathrm{L}$ erregt und vom Zapfen M mit dem Gewicht $w_\\mathrm{M}$ gehemmt. Sie soll zwei Forderungen erfüllen. Erstens soll bei Lampe eins schon die gewichtete Summe null sein, und zwar für jede Stärke $p$. Zweitens soll die Ausgabe bei Lampe zwei mit $p=40$ den Wert $5$ haben.\n\nBestimme beide Gewichte mit Vorzeichen. Begründe, warum die gefundenen Gewichte die erste Forderung für jede Stärke $p$ erfüllen.\n\n### C.\n\nEin künstlicher Kopf soll Schallquellen orten. Statt der Ohren hat er zwei Mikrofone im Abstand von $18\\,\\mathrm{cm}$. Jedes Mikrofon liefert eine einzige Zahl für die Stärke des Tons, links $l$ und rechts $r$. Nur diese beiden Zahlen gehen in ein künstliches Netz mit zwei Knoten $K_\\mathrm{l}$ und $K_\\mathrm{r}$.\n\n$$l\\xrightarrow{+2}K_\\mathrm{l}\\xleftarrow{-2}r\\qquad r\\xrightarrow{+2}K_\\mathrm{r}\\xleftarrow{-2}l$$\n\nDas Netz sagt die Seite an, deren Knoten die größere Ausgabe hat. Sind beide Ausgaben gleich, sagt es „Mitte“. Alle Quellen sind weit weg, liegen auf Ohrhöhe und senden einen Dauerton.\n\n| Ton | Richtung der Quelle | $l$ | $r$ |\n|---|---|---|---|\n| $6000\\,\\mathrm{Hz}$ | $30^\\circ$ rechts von vorn | $20$ | $50$ |\n| $300\\,\\mathrm{Hz}$ | $30^\\circ$ rechts von vorn | $50$ | $50$ |\n| $300\\,\\mathrm{Hz}$ | genau vorn | $50$ | $50$ |\n\nAuf der Tafel steht: „Beim hohen Ton stimmt die Ansage. Für die tiefen Töne müssen wir nur bessere Gewichte trainieren. Dann ortet unser Netz sie wie ein Mensch.“\n\nBeurteile, ob besseres Training bei den tiefen Tönen helfen kann. Begründe das am Netz und an den Eingängen. Nenne den Hinweis, den ein Mensch beim tiefen Ton von rechts nutzen kann und der diesem Netz fehlt. Berechne die Größe dieses Hinweises für die Quelle $30^\\circ$ rechts von vorn. Rechne mit geradlinigem Schall, $343\\,\\mathrm{m/s}$ und dem Ohrabstand $18\\,\\mathrm{cm}$.\n\n### D.\n\nZwei Bildfelder sind fast gleich hell. Bei mittlerer Beleuchtung hat das erste den Lichtwert $a=101$, das zweite $b=100$. Ziehende Wolken ändern die Beleuchtung. In jedem Augenblick werden beide Lichtwerte mit demselben Faktor multipliziert. Er liegt irgendwo zwischen $0{,}90$ und $1{,}10$.\n\nEs gibt zwei Vorschläge, um das hellere Feld zu erkennen. Zelle $E$ bekommt nur einen Eingang mit dem Gewicht $+1$. Sie meldet zuerst das erste Feld und einige Zeit später das zweite. Dazwischen kann sich der Faktor ändern. Zelle $V$ bekommt beide Felder gleichzeitig:\n\n$$a\\xrightarrow{+20}V\\xleftarrow{-20}b$$\n\nAuf der Tafel steht: „Unser Nervensystem erkennt kleine Unterschiede, weil jede Zelle ein einzelnes Signal sehr genau meldet. Vergleicht man beliebige Paare von Lichtwerten, bedeutet eine größere Ausgabe von $V$ deshalb immer, dass die Summe der beiden Lichtwerte größer ist.“\n\n- Vergleiche mit einer Rechnung, wie zuverlässig man mit $E$ und wie zuverlässig man mit $V$ erkennt, dass das erste Feld heller ist.\n- Gib dazu an, zwischen welchen Werten die Meldungen von $E$ für jedes der beiden Felder und die Ausgabe von $V$ liegen können.\n- Beurteile mit deinem Vergleich den ersten Satz der Tafel.\n- Beantworte dann im Rahmen des Modells die Frage: Wie erkennt unser Nervensystem Unterschiede zwischen zwei fast gleichen Signalen?\n- Wähle für $V$ zwei Paare von Lichtwerten unabhängig von den Vorgaben zur Beleuchtung der beiden Bildfelder. Widerlege damit den zweiten Satz der Tafel.\n\n---\n\nSchreib deine Rechenwege mit auf. Deine Abgabe kannst du tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "039f6b42-6309-5724-8a7a-997d52ba834a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "039f6b42-6309-5724-8a7a-997d52ba834a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Jede Zelle rechnet: eigenes Feld − 0,2 · (linker + rechter Nachbar). Links von Feld 1 steht wieder 40, rechts von Feld 6 wieder 80.\n\n| Feld | Rechnung | Ausgabe |\n|---|---|---|\n| 1 | 40 − 0,2 · (40 + 40) | 24 |\n| 2 | 40 − 0,2 · (40 + 40) | 24 |\n| 3 | 40 − 0,2 · (40 + 80) | 16 |\n| 4 | 80 − 0,2 · (40 + 80) | 56 |\n| 5 | 80 − 0,2 · (80 + 80) | 48 |\n| 6 | 80 − 0,2 · (80 + 80) | 48 |\n\n- **Vorhersage:** Feld 3 wirkt dunkler als die übrige linke Hälfte, Feld 4 heller als die übrige rechte Hälfte.\n- **Erklärung:** Das eigene Feld erregt die Zelle, die Nachbarn hemmen sie. Zelle 3 hat einen hellen Nachbarn und wird stärker gehemmt (24 statt 16 Abzug). Zelle 4 hat einen dunklen Nachbarn und wird schwächer gehemmt (24 statt 32 Abzug).\n- **Nachbargewichte 0:** Die Ausgaben sind 40, 40, 40, 80, 80, 80. Jede Hälfte wirkt gleichmäßig, der Effekt an der Kante verschwindet.\n\n**B.**\n- Lampe eins: p · (1,00 · w_L + 0,80 · w_M) = 0, also w_L = −0,8 · w_M\n- Lampe zwei: 40 · (w_L + 0,75 · w_M) = 5, also w_L + 0,75 · w_M = 0,125\n- Einsetzen: −0,05 · w_M = 0,125, also **w_M = −2,5** (hemmend) und **w_L = +2** (erregend)\n\nProbe: 40 · (2 − 1,875) = 5 ✓\n\nFür Lampe eins ist die Summe p · (2 · 1,00 − 2,5 · 0,80) = p · 0 = 0. Die Stärke p steht nur als gemeinsamer Faktor vor der Klammer, und die Klammer ist null. Deshalb gilt das für jedes p.\n\n**C.** K_l = 2l − 2r und K_r = 2r − 2l, negative Werte werden 0.\n\n| Fall | K_l | K_r | Ansage |\n|---|---|---|---|\n| 6000 Hz, rechts | 0 | 60 | rechts |\n| 300 Hz, rechts | 0 | 0 | Mitte |\n| 300 Hz, vorn | 0 | 0 | Mitte |\n\n**Besseres Training hilft nicht.** Beim tiefen Ton bekommt das Netz von rechts und von vorn genau dieselben Eingänge (50 und 50). Gleiche Eingänge ergeben bei beliebigen Gewichten gleiche Ausgaben. Würde man die Gewichte so ändern, dass bei (50, 50) „rechts“ herauskommt, wäre die Ansage für vorn falsch. Die Information fehlt schon in den Eingängen.\n\n**Fehlender Hinweis:** der Laufzeitunterschied zwischen den Ohren. Der Ton kommt rechts früher an als links. Bei einem Dauerton zeigt sich das als Phasenverschiebung.\n\n- Wegunterschied: Δs = 18 cm · sin 30° = 9 cm\n- Zeitunterschied: Δt = 0,09 m / 343 m/s ≈ **0,26 ms**\n\nDas ist viel kürzer als die Periode bei 300 Hz (3,3 ms), also ist klar, welches Ohr vorausläuft. Das Netz bekommt aber nur Stärken und keine Zeitinformation.\n\n**D.**\n\n*E (nacheinander):*\n- Erstes Feld: 101 · 0,90 bis 101 · 1,10, also **90,9 bis 111,1**\n- Zweites Feld: 100 · 0,90 bis 100 · 1,10, also **90 bis 110**\n\nDie Bereiche überlappen fast ganz. Ist der Faktor beim ersten Feld 0,90 und beim zweiten 1,10, meldet E 90,9 und dann 110. Das zweite Feld scheint dann heller, was falsch ist. E ist also **nicht zuverlässig**.\n\n*V (gleichzeitig):* mit dem gemeinsamen Faktor k gilt V = 20 · 101k − 20 · 100k = 20k. Die Ausgabe liegt also **zwischen 18 und 22**. Sie ist immer positiv, daher erkennt V **immer**, dass das erste Feld heller ist.\n\n**Erster Satz:** Die Begründung trägt nicht. E meldet im Modell sein Signal exakt und irrt sich trotzdem, weil sich die Beleuchtung zwischen den beiden Meldungen ändern kann. Der Erfolg von V kommt vom Vergleich, nicht von der Genauigkeit einer einzelnen Meldung.\n\n**Wie erkennt das Nervensystem den Unterschied (im Modell)?** Eine Zelle bekommt beide Signale gleichzeitig, eines erregend und eines hemmend, und verrechnet sie. Die gemeinsame Schwankung hebt sich dabei weitgehend auf (sie ändert nur noch den kleinen Unterschied um höchstens 10 %), und der Unterschied wird mit 20 verstärkt.\n\n**Zweiter Satz:**\n- Paar 1: a = 101, b = 100. V = 20, Summe 201\n- Paar 2: a = 50, b = 40. V = 200, Summe 90\n\nPaar 2 hat die größere Ausgabe, aber die kleinere Summe. Der Satz ist also **falsch**. V hängt nur vom Unterschied a − b ab (und ist 0, wenn a kleiner als b ist), nicht von der Summe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden 🎉\n\n**Das Prüfungsziel ist gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle sechs Ausgaben stimmen. Du hast den dunklen und den hellen Streifen mit der ungleichen Hemmung erklärt und gesehen, dass beide ohne Nachbargewichte verschwinden. |\n| **B** | 3 / 3 | Du hast beide Forderungen richtig aufgestellt, $w_\\mathrm{L}=+2$ und $w_\\mathrm{M}=-2{,}5$ bestimmt und die Unabhängigkeit von $p$ begründet. |\n| **C** | 3 / 3 | Du hast klar begründet, warum bei gleichen Eingängen kein Gewicht helfen kann, und den Laufzeitunterschied von etwa $0{,}26\\,\\mathrm{ms}$ richtig berechnet. |\n| **D** | 3 / 3 | Du hast die drei Bereiche angegeben, die Unzuverlässigkeit von $E$ gezeigt, den gleichzeitigen Vergleich erklärt und den zweiten Satz mit einem Gegenbeispiel widerlegt. |\n\n**Zwei Ergänzungen aus der Musterlösung:**\n- **Zu C:** Die $0{,}26\\,\\mathrm{ms}$ sind eine Abschätzung, weil der Schall in Wirklichkeit um den Kopf herumlaufen muss.\n- **Zu D:** $V$ antwortet nur, wenn das erste Feld heller ist. Für den umgekehrten Fall braucht es eine zweite Zelle mit vertauschten Gewichten, ähnlich wie bei deinem Hinweis zu $Z$ vorhin.\n\nDamit ist in deinem aktuellen Lernbereich alles geschafft. Die Überprüfung deiner Karteikarten öffnet erst morgen.\n\n**Möchtest du jetzt den nächsten Lernbereich aussuchen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "039f6b42-6309-5724-8a7a-997d52ba834a",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 19.2
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die beiden Ergänzungen! Zur Prüfung habe ich keine Fragen mehr, ich habe heute noch Zeit und möchte gern weiterlernen.\n\nLass uns den nächsten Lernbereich aussuchen. Wenn du einen empfiehlst, nehme ich den, sonst den ersten auf deiner Liste.",
+   "coach": [
+    "Ich empfehle **Reize und Sinneseindrücke**, weil der Bereich direkt an Sehen, Hören und Nervensignale anschließt. Er ist jetzt eingestellt. Als Erstes steht dort eine Prüfung an. Wenn du lieber mit einer Lerneinheit beginnst, etwa „Hörvorgang im Ohr qualitativ erklären“, sag Bescheid.\n\nDein aktives Lernziel: Ein geheimes Zeichen im Vogelpark\n\nMaximal **12 Punkte**. Bearbeite alle Teile selbstständig und gib sie zusammen **in einer Abgabe** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Vogelpark plant eine Leuchttafel mit einem Zeichen. Für Besucher soll die Tafel überall gleich aussehen. Die Vögel sollen das Zeichen erkennen. Die Fläche rund um das Zeichen heißt Grund.\n\nDer Grund leuchtet mit zwei LEDs bei $520\\,\\mathrm{nm}$ und $600\\,\\mathrm{nm}$. Das Zeichen leuchtet mit zwei LEDs bei $560\\,\\mathrm{nm}$ und $640\\,\\mathrm{nm}$. Rechne so, als sende jede LED nur Licht dieser einen Wellenlänge. Die Lichter der beiden LEDs einer Fläche überlagern sich dort überall gleichmäßig.\n\nStärken $p$ und Empfindlichkeiten $s$ haben keine Einheit. Eine LED trägt $p\\cdot s$ zur Antwort eines Zapfens bei. Die Beiträge addieren sich. Im Modell kann ein Auge zwei Flächen unterscheiden, sobald sich die Antwort wenigstens eines Zapfentyps unterscheidet. Umgebung und Gewöhnung des Auges sind immer gleich.\n\nDie Tabelle nennt Punkte aus Empfindlichkeitskurven. Die Werte sind für diese Aufgabe vereinfacht und keine Messwerte. Weitere Zapfentypen der Vögel antworten auf diese Wellenlängen nicht.\n\n| Zapfentyp | $520\\,\\mathrm{nm}$ | $560\\,\\mathrm{nm}$ | $600\\,\\mathrm{nm}$ | $640\\,\\mathrm{nm}$ |\n|---|---|---|---|---|\n| Mensch, S | $0$ | $0$ | $0$ | $0$ |\n| Mensch, M | $0{,}80$ | $0{,}90$ | $0{,}45$ | $0{,}10$ |\n| Mensch, L | $0{,}50$ | $0{,}95$ | $0{,}90$ | $0{,}30$ |\n| Vogelart $1$, Typ P | $0{,}80$ | $0{,}60$ | $0{,}20$ | $0$ |\n| Vogelart $1$, Typ Q | $0{,}20$ | $0{,}45$ | $1{,}00$ | $0{,}40$ |\n| Vogelart $2$, Typ P | $0{,}90$ | $0{,}70$ | $0{,}20$ | $0$ |\n| Vogelart $2$, Typ Q | $0{,}10$ | $0{,}30$ | $0{,}90$ | $0{,}80$ |\n\n### A.\n\nIm Grund ist die LED bei $600\\,\\mathrm{nm}$ immer doppelt so stark wie die LED bei $520\\,\\mathrm{nm}$. Die LED bei $640\\,\\mathrm{nm}$ schafft höchstens die Stärke $0{,}65$, jede andere LED höchstens $1{,}00$. Stell die Bedingungen dafür auf, dass Besucher das Zeichen nicht vom Grund unterscheiden können. Berechne daraus die Stärken aller vier LEDs für die hellste mögliche Einstellung. Begründe, warum Besucher dann keinen Unterschied sehen, obwohl beide Flächen verschiedene Wellenlängen aussenden.\n\n### B.\n\nBenutze deine Einstellung aus A. Der Grund lässt sich nun regeln: Seine beiden Stärken werden mit demselben Faktor $k$ multipliziert, mit $0<k\\leq2$. Das Zeichen bleibt, wie es ist. Untersuche für jede der beiden Vogelarten, ob sie das Zeichen bei jedem dieser Faktoren vom Grund unterscheiden kann. Begründe mit den Antworten der Zapfen. Gibt es für eine Art einen Faktor, bei dem das Zeichen verschwindet, dann gib ihn an.\n\n### C.\n\nDieser Teil handelt von echten Messdaten. Um $1930$ ließen W. D. Wright und J. Guild zusammen $17$ Personen Farben abgleichen. Die Internationale Beleuchtungskommission, kurz CIE, veröffentlichte $1931$ daraus gewonnene Mittelwerte, umgerechnet auf gemeinsame Mischlichter. Die Tabelle oben und die Grenzen der LEDs aus A brauchst du hier nicht.\n\nIn jedem Durchgang leuchtet im ersten Feld das Prüflicht mit nur einer Wellenlänge. Seine Strahlungsleistung bleibt von Durchgang zu Durchgang gleich. Im zweiten Feld stellen die Personen die Mischlichter so ein, dass beide Felder gleich aussehen. Zu den Mischlichtern gehören ein rotes Licht bei $700\\,\\mathrm{nm}$ und ein grünes Licht bei $546\\,\\mathrm{nm}$.\n\nDas Diagramm zeigt für jedes Prüflicht zwei Einstellungen aus dem Angleichversuch. R steht für die Stärke des roten Mischlichts und G für die Stärke des grünen Mischlichts. Jede Stärke ist in Prozent der eigenen Vergleichsstärke angegeben. Jede Zeile ist ein Schritt, und alle Schritte sind gleich groß. Jeder Punkt ist auf die nächste Zeile gerundet. Der Beitrag des blauen Mischlichts war in diesem Bereich fast null. Für die Vergleiche in C setzen wir ihn gleich null. In diesem vereinfachten Modell gilt die Angleichung mit Rot und Grün als genau.\n\n```\nStärke in %\n 40 +\n    |\n    |\n    |                  R   R\n    |\n 30 +              R           R\n    |\n    |\n    |          R\n    |                              R\n 20 +  G\n    |      G\n    |      R                           R\n    |          G\n    |\n 10 +  R           G\n    |\n    |                  G\n    |                      G\n    |                          G\n  0 +--+---+---+---+---+---+---+---G---G--\n      560             600             640\n      Wellenlänge des Prüflichts in nm\n```\n\nNimm an, dass jedes der beiden Mischlichter sowohl M- als auch L-Zapfen anregt. S-Zapfen spielen hier keine Rolle. Die Beiträge addieren sich wie in den anderen Teilen.\n\nLies für die Prüflichter bei $580\\,\\mathrm{nm}$, $600\\,\\mathrm{nm}$ und $620\\,\\mathrm{nm}$ jeweils beide Stärken ab. Erkläre am Prüflicht bei $600\\,\\mathrm{nm}$, was die beiden Werte im Versuch bedeuten. Vergleiche dann zwei Paare von Prüflichtern: erst $580\\,\\mathrm{nm}$ mit $600\\,\\mathrm{nm}$, danach $600\\,\\mathrm{nm}$ mit $620\\,\\mathrm{nm}$. Entscheide für jedes Paar, ob allein aus den abgelesenen Stärken folgt, dass eines der beiden Prüflichter sowohl die M- als auch die L-Zapfen schwächer anregt als das andere. Begründe beide Entscheidungen. Prüfe zuletzt mit Zahlen, ob das Runden der Punkte deine Entscheidung für das Paar $600\\,\\mathrm{nm}$ und $620\\,\\mathrm{nm}$ ändern kann.\n\n### D.\n\nZurück zur Tafel mit deiner Einstellung aus A, ohne Regelung des Grundes. Vor die ganze Tafel kommt eine Folie. Sie absorbiert alles Licht oberhalb von $620\\,\\mathrm{nm}$. Das übrige Licht lässt sie unverändert durch. Ein Techniker sagt: „Zeichen und Grund haben für Besucher dieselbe Farbe. Also ist es dasselbe Licht, und die Folie verändert beide Flächen gleich. Besucher sehen das Zeichen auch jetzt nicht.“ Beurteile diese Aussage. Berechne dazu für beide Flächen die Antworten der M- und L-Zapfen hinter der Folie und nenne den Denkfehler. Gib außerdem an, ob es sich um additive oder subtraktive Farbmischung handelt, erstens beim Zusammenwirken der beiden LEDs im Grund und zweitens bei der Wirkung der Folie."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:6e6aebc2-5922-50ec-9640-01c7e3855ba0",
+       "composition:de-de-gym-sekii-physics-lk:structure:89cf4eb2-164b-5568-ba82-6ec02b63ae56",
+       "composition:de-de-gym-sekii-physics-lk:structure:4b7c8b60-bb85-549e-b252-2d210ee60fd4",
+       "composition:de-de-gym-sekii-physics-lk:structure:58b44197-fab4-5857-be4e-69f34272b6b5"
+      ],
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8cdef591-6ddb-5151-8c74-a80be0271079"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 27.7,
+    "learner": 2.3
+   }
+  }
+ ]
+}

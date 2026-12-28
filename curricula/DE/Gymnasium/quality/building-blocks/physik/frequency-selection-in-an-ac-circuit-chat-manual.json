@@ -1,0 +1,1652 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "58b44197-fab4-5857-be4e-69f34272b6b5",
+ "label": "frequency-selection-in-an-ac-circuit",
+ "title": "Frequenzwahl im Wechselstromkreis",
+ "taskId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+ "contentSha256": "sha256:00d447805a18e17fa204d969eb56c9fa2046b8edd89d378ad9db2a9fa5fdd6ec",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:511bea4db2c253245b79606d73628e2e97c5cfd12d9153cae2fd6a649506d6ee"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-980bd9bc",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "amplification-and-frequency-selection-in-a-laser",
+   "finding-your-way-around-the-sky-with-a-star-chart",
+   "frequency-selection-in-an-ac-circuit",
+   "contrast-perception-and-neural-networks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 70,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-980bd9bc/manual/walk-manual-transcript-70.json",
+   "finalSha256": "sha256:9d104e8df99ddc13d139146f55830e34bbb083d987d7aefe28e3ba69877c458d",
+   "sha256": "sha256:763388e95da2c97899cc7974aebc682fcafe82ce760a8b46eb4a7a9c102610d2",
+   "bytes": 266500,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 205,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 39,
+   "firstGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 38
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+     "completed": true,
+     "turn": 41,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+     "completed": true,
+     "turn": 45,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+     "completed": true,
+     "turn": 51,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+     "completed": true,
+     "turn": 55,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 48,
+   "conversation": 5,
+   "stoppedAtGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 49,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8aa697fd448921ea1b0c3bddd26b71c0ae4dc006948e993fcc0211e692a326e3",
+    "rubricRevision": "sha256:4a709aff660f9be33a77e0595a8812268cd04292039e7dc4745ac9c21458a4c6",
+    "fingerprint": "sha256:38c423fb5477f2a8b2ab9d89963a063a13bf9f3fed937b077d597d10565bef20",
+    "passedAt": "2026-12-28T02:37:16.456136Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 57,
+   "taskCoverage": 0.994,
+   "handedInTurn": 58,
+   "evaluatedInTurn": 58,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 58,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 58,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8aa697fd448921ea1b0c3bddd26b71c0ae4dc006948e993fcc0211e692a326e3",
+    "rubricRevision": "sha256:4a709aff660f9be33a77e0595a8812268cd04292039e7dc4745ac9c21458a4c6",
+    "fingerprint": "sha256:38c423fb5477f2a8b2ab9d89963a063a13bf9f3fed937b077d597d10565bef20",
+    "passedAt": "2026-12-28T02:37:16.456136Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+   "toTitle": "Biologische und künstliche neuronale Verschaltungen mit einem gemeinsamen Modell vergleichen",
+   "to": {
+    "block": "contrast-perception-and-neural-networks",
+    "unitId": "9ddfc166-cdb8-50a1-a168-26cb8021e321"
+   },
+   "turn": 59,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 38,
+   "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 6
+  },
+  {
+   "turn": 43,
+   "goalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 47,
+   "goalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:32:26.942Z",
+   "endedAt": "2026-12-28T02:34:25.205Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:34:25.927Z",
+   "endedAt": "2026-12-28T02:37:36.213Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5f97952e-5ac9-5749-94d0-d1dc50dda358": "Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben",
+  "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a": "Kondensator und Spule im Wechselstromkreis analysieren",
+  "e413a352-33c4-53ae-b54a-30e52c3e65ae": "Frequenzabhängige Schaltungen und Filter untersuchen",
+  "c0205f47-185c-5e27-b89c-c3ff8809b1d1": "Resonanzkurven analysieren",
+  "3f1ba15e-a03f-5a93-9976-2141ef371f0b": "Wie lässt sich ein einzelner Ton einer Telefontastatur heraushören?",
+  "0b08aed8-3c0f-5b38-844c-1bb363abbf68": "Biologische und künstliche neuronale Verschaltungen mit einem gemeinsamen Modell vergleichen",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2"
+ },
+ "cost": {
+  "coachUsd": 1.2644,
+  "learnerUsd": 0.2057,
+  "totalUsd": 1.4701
+ },
+ "startedAt": "2026-12-28T02:32:26.942Z",
+ "finishedAt": "2026-12-28T02:37:36.213Z",
+ "transcript": [
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben\n\nDie Frage: **Ein Widerstand hängt an einer Wechselspannung. Wann ist der Strom am größten, und wie zeichnet man das?**\n\n**Das Wichtigste in Kürze:**\n- **Ohmscher Widerstand:** In jedem Augenblick gilt i(t) = u(t)/R mit konstantem R.\n- **Zeiger:** ein Pfeil, der sich mit ω = 2πf gegen den Uhrzeigersinn dreht. Seine Länge ist die Amplitude, sein Winkel (ab der Richtung nach rechts) ist ωt, und seine senkrechte Koordinate ist der Augenblickswert.\n- **Phasenverschiebung:** der Winkel zwischen Spannungs- und Stromzeiger. Ist er null, sind beide „in Phase“. Spannung und Strom haben je einen eigenen Maßstab.\n\n**Kurzes Beispiel:** Bei 3,0 V Amplitude und 50 Ω ist die Stromamplitude 60 mA.\n\nJetzt du:\n\n### Der Heizdraht und die zwei Messspuren\n\nIn einer Simulation liegt ein Heizdraht mit konstantem Widerstand an einer sinusförmigen Spannung. Ihre Amplitude beträgt 6,0 V, ihre Frequenz 50 Hz. Die Stromamplitude ist 0,15 A. Bei t = 0 geht die Spannung steigend durch null.\n\n**a)** Berechne den Widerstand. Gib i(t) an und beschreibe das Zeigerdiagramm zur Zeit t = 0.\n\n**b)** In einem Augenblick der ersten Periode beträgt die Spannung 3,0 V und sie fällt gerade. Bestimme den Winkel des Spannungszeigers, den Zeitpunkt und die Stromstärke.\n\n**c)** Jemand sagt: „Der Stromzeiger ist im Diagramm kürzer gezeichnet. Also hinkt der Strom hinterher.“ Beurteile die Aussage. Erkläre mit i(t) = u(t)/R, was beim Heizdraht an den Maxima und Nulldurchgängen der Spannung mit der Stromstärke geschieht.\n\n**d)** An einer anderen Schaltung mit derselben Frequenz liegt ein Spannungsmaximum bei 5,0 ms. Das nächste Strommaximum liegt bei 6,0 ms. Bestimme die Phasenverschiebung in Grad. Kann diese Schaltung nur aus einem ohmschen Widerstand bestehen? Beide Spuren sind genau gleichzeitig aufgezeichnet.\n\nWenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben**\n\nEs gehört zum Abschnitt „Frequenzwahl im Wechselstromkreis“. Wir beginnen mit dem einfachsten Fall, einem einzelnen Widerstand.\n\n**Die Situation:** Ein Sinusgenerator liefert eine Wechselspannung mit der Amplitude \\(\\hat U = 3{,}0\\,\\mathrm{V}\\) und der Frequenz \\(f = 250\\,\\mathrm{Hz}\\). Angeschlossen ist nur ein ohmscher Widerstand mit \\(R = 50\\,\\Omega\\). Bei \\(t=0\\) geht die Spannung steigend durch null.\n\n**Die Idee des Zeigers:** Ein Pfeil dreht sich gegen den Uhrzeigersinn um den Ursprung.\n- Seine **Länge** ist die Amplitude.\n- Sein **Winkel** zur positiven waagerechten Achse ist \\(\\omega t\\), mit \\(\\omega = 2\\pi f\\).\n- Seine **senkrechte Koordinate** ist der Augenblickswert.\n\nSpannung und Stromstärke bekommen jeweils einen eigenen Zeiger.\n\n**Deine erste Überlegung:**\n1. Wann ist der Strom zum ersten Mal am größten, und wie groß ist er dann?\n2. In welche Richtungen zeigen Spannungs- und Stromzeiger in diesem Augenblick? Warum?\n\nEine Vermutung mit kurzer Begründung genügt. Wenn dir Zeigerdiagramme noch neu sind, sag einfach „erklär es mir“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Strom ist erstmals nach einer Viertelperiode bei t = T/4 = 1,0 ms am größten, mit Î = 3,0 V / 50 Ω = 60 mA. Dann zeigen beide Zeiger senkrecht nach oben (90°), weil beim ohmschen Widerstand I = U/R in jedem Moment gilt und Strom und Spannung deshalb in Phase sind.",
+   "coach": [
+    "**Das stimmt alles:** Zeitpunkt, Stromamplitude, die Richtung beider Zeiger und die Begründung. Da \\(i(t) = u(t)/R\\) in jedem Augenblick gilt und \\(R\\) konstant und positiv ist, erreichen beide Größen gleichzeitig ihr Maximum. Zum Zeigerbild gehört noch die Länge: Der Spannungszeiger steht für \\(3{,}0\\,\\mathrm{V}\\), der Stromzeiger für \\(60\\,\\mathrm{mA}\\), jeweils in seinem eigenen Maßstab.\n\nJetzt prüfe, ob du das auch auf eine neue Situation übertragen kannst.\n\n**Der Heizdraht und die zwei Messspuren**\n\nIn einer Simulation liegt ein Heizdraht mit konstantem Widerstand an einer sinusförmigen Spannung. Ihre Amplitude beträgt \\(6{,}0\\,\\mathrm{V}\\), ihre Frequenz \\(50\\,\\mathrm{Hz}\\). Die Stromamplitude ist \\(0{,}15\\,\\mathrm{A}\\). Bei \\(t=0\\) geht die Spannung steigend durch null.\n\n**a)** Berechne den Widerstand. Gib \\(i(t)\\) an und beschreibe das Zeigerdiagramm zur Zeit \\(t=0\\).\n\n**b)** In einem Augenblick der ersten Periode beträgt die Spannung \\(3{,}0\\,\\mathrm{V}\\), und sie fällt gerade. Bestimme den Winkel des Spannungszeigers, den Zeitpunkt und die Stromstärke.\n\n**c)** Jemand sagt: „Der Stromzeiger ist im Diagramm kürzer gezeichnet. Also hinkt der Strom hinterher.“ Beurteile die Aussage. Erkläre mit \\(i(t)=u(t)/R\\), was beim Heizdraht an den Maxima und Nulldurchgängen der Spannung mit der Stromstärke geschieht.\n\n**d)** An einer anderen Schaltung mit derselben Frequenz liegt ein Spannungsmaximum bei \\(5{,}0\\,\\mathrm{ms}\\). Das nächste Strommaximum liegt bei \\(6{,}0\\,\\mathrm{ms}\\). Bestimme die Phasenverschiebung in Grad. Kann diese Schaltung nur aus einem ohmschen Widerstand bestehen? Beide Spuren sind genau gleichzeitig aufgezeichnet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nR = Û/Î = 6,0 V / 0,15 A = **40 Ω**\nω = 2π · 50 Hz ≈ 314 s⁻¹, also **i(t) = 0,15 A · sin(314 s⁻¹ · t)**\nBei t = 0 ist der Winkel 0°: Beide Zeiger zeigen waagerecht nach rechts und drehen sich gegen den Uhrzeigersinn. Der Spannungszeiger steht für 6,0 V, der Stromzeiger für 0,15 A, jeweils in seinem eigenen Maßstab. Die senkrechte Koordinate ist bei beiden null.\n\n**b)**\nsin φ = 3,0 V / 6,0 V = 0,5, also φ = 30° oder 150°. Weil die Spannung fällt, gilt **φ = 150°** (bei 30° steigt sie noch).\nT = 1/50 Hz = 20 ms, also t = 150°/360° · 20 ms ≈ **8,3 ms**\ni = 3,0 V / 40 Ω = **0,075 A = 75 mA**, ebenfalls fallend.\nProbe: 0,15 A · sin 150° = 0,075 A, passt.\n\n**c)**\nDie Aussage ist falsch. Die Länge eines Zeigers gibt nur die Amplitude an, und V und A kann man gar nicht direkt vergleichen, weil die Maßstäbe frei gewählt sind. Ob der Strom hinterherhinkt, sieht man am Winkel zwischen den Zeigern, und der ist hier 0°.\nWegen i(t) = u(t)/R mit konstantem R = 40 Ω gilt:\n- Hat u ein Maximum (+6,0 V), hat i auch eins (+0,15 A).\n- Hat u ein Minimum (−6,0 V), ist i = −0,15 A.\n- Geht u durch null, geht i im selben Moment durch null, und zwar in dieselbe Richtung.\n\n**d)**\nΔt = 6,0 ms − 5,0 ms = 1,0 ms\nΔφ = 1,0 ms / 20 ms · 360° = **18°**\nDer Strom erreicht sein Maximum später, er hinkt der Spannung also um 18° nach.\nEin rein ohmscher Widerstand kann das nicht sein, weil dort die Phasenverschiebung 0° ist. Da beide Spuren gleichzeitig aufgezeichnet sind, liegt es auch nicht an der Messung. Ich vermute, dass zusätzlich eine Spule in der Schaltung ist, z. B. in Reihe mit einem Widerstand.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig.** Damit ist das Lernziel aus meiner Sicht gemeistert, und es ist gespeichert.\n\n- **a)** Widerstand, \\(i(t)\\) und das Zeigerbild bei \\(t=0\\) stimmen, auch die getrennten Maßstäbe.\n- **b)** Du hast richtig 150° statt 30° gewählt, weil die Spannung fällt.\n- **c)** Du hast sauber getrennt: Die Länge steht für die Amplitude, der Winkel zwischen den Zeigern für die Phasenverschiebung.\n- **d)** 18° Nacheilen ist richtig. Auch deine Vermutung passt: Eine ideale Spule allein ergäbe 90°, eine Spule in Reihe mit einem Widerstand kann dagegen 18° liefern.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Danach käme als nächstes Thema **„Kondensator und Spule im Wechselstromkreis analysieren“**. Dort leitest du her, was du bei d) vermutet hast.\n\nWollen wir mit der Karteikarte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte ist geöffnet. Deck die Antwort erst auf, nachdem du sie dir selbst überlegt hast, und bewerte dich dann ehrlich.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit **Kondensator und Spule im Wechselstromkreis** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "58b44197-fab4-5857-be4e-69f34272b6b5",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 33,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kondensator und Spule im Wechselstromkreis analysieren**\n\nBeim Widerstand hingen Strom und Spannung direkt zusammen. Bei Kondensator und Spule kommt eine **Änderungsrate** ins Spiel:\n\n- **Kondensator:** \\(i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}\\). Der Strom hängt davon ab, wie schnell sich die Spannung ändert.\n- **Spule:** \\(u = L\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}\\). Die Spannung hängt davon ab, wie schnell sich der Strom ändert.\n\n**Wir beginnen mit dem Kondensator.** Er hat \\(C = 2{,}0\\,\\mu\\mathrm{F}\\) und liegt an \\(u(t)=\\hat U\\sin(\\omega t)\\) mit \\(\\hat U = 4{,}0\\,\\mathrm{V}\\) und \\(f = 1{,}0\\,\\mathrm{kHz}\\). Er ist ideal.\n\n1. Leite \\(i(t)\\) durch Ableiten her.\n2. Bestimme das Verhältnis \\(\\hat U/\\hat I\\), allgemein und als Zahlenwert, und daraus \\(\\hat I\\).\n3. Um welchen Winkel ist der Strom gegenüber der Spannung verschoben? Eilt er voraus oder läuft er nach?\n4. Beschreibe das Zeigerdiagramm in dem Augenblick, in dem die Spannung steigend durch null geht.\n\nDie Spule kommt danach. Ein Tipp zum Start: Denk beim Ableiten an die Kettenregel. Wenn du lieber erst eine Erklärung möchtest, warum hier überhaupt eine Verschiebung entsteht, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Mit der Kettenregel:\n\ni(t) = C · du/dt = C · Û · ω · cos(ωt)\n\nAlso ist Î = ω · C · Û.\n\n**2.** Û/Î = Û/(ω · C · Û) = **1/(ωC)**\n\nω = 2π · 1000 Hz ≈ 6283 s⁻¹\nω · C = 6283 s⁻¹ · 2,0 · 10⁻⁶ F ≈ 0,01257 A/V\nÛ/Î = 1/0,01257 A/V ≈ **79,6 Ω**\nÎ = 4,0 V / 79,6 Ω ≈ **50 mA**\n\nEinheitenprobe: F/s = (As/V)/s = A/V, also ist 1/(ωC) in Ω. Passt.\n\n**3.** cos(ωt) = sin(ωt + 90°). Der Strom **eilt** der Spannung also um **90° voraus**. Das ist eine Viertelperiode, hier 0,25 ms.\n\n**4.** Die Spannung geht bei t = 0 steigend durch null. Der Spannungszeiger (4,0 V) zeigt waagerecht nach rechts, der Stromzeiger (50 mA) senkrecht nach oben. Beide drehen sich gegen den Uhrzeigersinn, der Stromzeiger immer 90° voraus.\n\nKurz geprüft: Bei t = 0 ändert sich die Spannung am schnellsten, deshalb ist der Strom dort maximal. Im Spannungsmaximum ändert sie sich gerade nicht, also ist i = 0.",
+   "coach": [
+    "**Der Kondensator ist vollständig richtig.** Herleitung, Blindwiderstand, Richtung der Verschiebung und Zeigerdiagramm stimmen (genauer: \\(\\hat I \\approx 50{,}3\\,\\mathrm{mA}\\)). Deine Schlussprobe erklärt auch anschaulich, woher die Viertelperiode kommt.\n\n**Jetzt zur Spule.** Sie ist ideal, hat \\(L = 20\\,\\mathrm{mH}\\) und liegt an derselben Sinusspannung mit \\(\\hat U = 4{,}0\\,\\mathrm{V}\\) und \\(f = 1{,}0\\,\\mathrm{kHz}\\). Diesmal gehst du vom Strom aus: \\(i(t)=\\hat I\\sin(\\omega t)\\).\n\n1. Leite \\(u(t)\\) durch Ableiten her.\n2. Bestimme \\(\\hat U/\\hat I\\), allgemein und als Zahlenwert, und daraus \\(\\hat I\\).\n3. Um welchen Winkel ist der **Strom gegenüber der Spannung** verschoben, und in welche Richtung?\n4. Beschreibe das Zeigerdiagramm in dem Augenblick, in dem die **Spannung** steigend durch null geht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Mit der Kettenregel:\n\nu(t) = L · di/dt = L · Î · ω · cos(ωt) = ω · L · Î · sin(ωt + 90°)\n\nAlso ist Û = ω · L · Î.\n\n**2.** Û/Î = **ω · L**\n\nω · L = 6283 s⁻¹ · 0,020 H ≈ **125,7 Ω**\nÎ = 4,0 V / 125,7 Ω ≈ **31,8 mA**\n\nEinheitenprobe: H = Vs/A, also H/s = V/A = Ω. Passt.\n\n**3.** Die Spannung hat den Winkel ωt + 90°, der Strom nur ωt. Der Strom **läuft** der Spannung also um **90° nach** (0,25 ms).\n\n**4.** Wenn die Spannung steigend durch null geht, zeigt der Spannungszeiger (4,0 V) waagerecht nach rechts. Der Stromzeiger (31,8 mA) liegt 90° dahinter und zeigt **senkrecht nach unten**. Der Strom ist dort also i = −31,8 mA. Beide drehen sich gegen den Uhrzeigersinn.\n\nAufpassen musste ich, weil hier der Strom bei t = 0 durch null geht und nicht die Spannung. Der beschriebene Augenblick ist ωt = 270°, also t = 0,75 ms.\n\nKurz geprüft: Dort hat der Strom sein Minimum und ändert sich gerade nicht, also ist u = 0. Danach steigt i wieder, di/dt ist positiv und u wird positiv. Passt.",
+   "coach": [
+    "**Auch die Spule stimmt komplett.** Damit ist „Kondensator und Spule im Wechselstromkreis analysieren“ aus meiner Sicht gemeistert, und es ist gespeichert.\n\n- **Herleitungen:** Du hast beide Bauteile sauber abgeleitet, mit \\(X_C = 1/(\\omega C)\\) und \\(X_L = \\omega L\\).\n- **Phasen:** Beim Kondensator eilt der Strom um 90° voraus, bei der Spule läuft er um 90° nach.\n- **Zeigerdiagramme:** Du hast auch bei der Spule den richtigen Augenblick getroffen. Die Spannung geht bei \\(t = 0{,}75\\,\\mathrm{ms}\\) steigend durch null, und dort ist \\(i = -31{,}8\\,\\mathrm{mA}\\).\n\nIn dieser Einheit sind **4 Karteikarten fällig**. Danach käme **„Frequenzabhängige Schaltungen und Filter untersuchen“**. Da \\(X_C\\) und \\(X_L\\) unterschiedlich von der Frequenz abhängen, lassen sich damit Töne herausfiltern.\n\nWollen wir mit den Karten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e413a352-33c4-53ae-b54a-30e52c3e65ae"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 4 Karteikarten sind geöffnet. Überlege dir jede Antwort zuerst selbst, deck sie dann auf und bewerte dich ehrlich.\n\nWenn du fertig bist, schreib wieder „weiter“. Dann geht es mit **Frequenzabhängige Schaltungen und Filter** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "58b44197-fab4-5857-be4e-69f34272b6b5",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Frequenzabhängige Schaltungen und Filter untersuchen**\n\nHier geht es darum, wie eine Schaltung manche Töne durchlässt und andere schwächt. Neu ist, dass zwei Bauteile **in Reihe** liegen. Durch beide fließt derselbe Strom, ihre Spannungen sind aber nicht unbedingt in Phase. Dein Wissen über Zeiger hilft dir hier weiter. Wenn du zuerst ein durchgerechnetes Beispiel möchtest, sag Bescheid. Sonst probier es direkt:\n\n**Welcher Anschluss unterdrückt tiefe Töne?**\n\nIn einer Schulsimulation liegen ein ohmscher Widerstand mit \\(R=300\\,\\Omega\\) und ein idealer Kondensator in Reihe. Bei einem Sinuston von \\(600\\,\\mathrm{Hz}\\) beträgt die Spannungsamplitude am Widerstand \\(3{,}0\\,\\mathrm{V}\\) und am Kondensator \\(4{,}0\\,\\mathrm{V}\\).\n\n**a)** Bestimme die Amplitude der Quellenspannung.\n\n**b)** An welchem Bauteil greifst du die Spannung ab, um bei gleicher Eingangsamplitude sehr tiefe Töne zu unterdrücken? Begründe.\n\n**c)** Berechne für diesen Abgriff das Verhältnis von Ausgangs- zu Eingangsamplitude bei \\(150\\,\\mathrm{Hz}\\), \\(600\\,\\mathrm{Hz}\\) und \\(2400\\,\\mathrm{Hz}\\). Bestimme auch die Grenzfrequenz. Skizziere den Graphen über der Frequenz auf Papier. Beschreibe deine Skizze danach mit Achsen, Punkten und Verlauf.\n\n**d)** Von einer zweiten Schaltung liegt eine erfundene Messreihe vor. Jedes Verhältnis ist um höchstens \\(0{,}02\\) unsicher.\n\n| \\(f\\) in \\(\\mathrm{Hz}\\) | \\(100\\) | \\(200\\) | \\(400\\) | \\(800\\) | \\(1600\\) |\n|---|---:|---:|---:|---:|---:|\n| Verhältnis | \\(0{,}12\\) | \\(0{,}26\\) | \\(0{,}99\\) | \\(0{,}28\\) | \\(0{,}11\\) |\n\nWelche Art von Filter passt dazu? Jemand sagt: „Das Maximum liegt genau bei \\(400\\,\\mathrm{Hz}\\).“ Beurteile das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e413a352-33c4-53ae-b54a-30e52c3e65ae"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) einfach wieder über „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Frequenzabhängige Schaltungen und Filter untersuchen\n\nEs geht darum, wie eine Schaltung manche Töne durchlässt und andere abschwächt.\n\n**Zum Einstieg:** Ein Widerstand (R = 200 Ω) und ein Kondensator (C = 1,0 µF) liegen in Reihe an einer Sinusspannung mit der Amplitude 5,0 V. Du probierst zwei Töne aus, einen mit 200 Hz und einen mit 3200 Hz.\n\n**Bei welchem der beiden Töne liegt am Widerstand die größere Spannungsamplitude, und wie ist es am Kondensator? Warum?**\n\nEine erste Vermutung reicht, rechnen musst du noch nicht. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir an diesem Beispiel. Falls du schon daran gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, bei 3200 Hz liegt am Widerstand die größere Amplitude und am Kondensator bei 200 Hz, weil der Kondensator bei hohen Frequenzen schneller umgeladen wird und dem Wechselstrom weniger Widerstand entgegensetzt. Dann fließt mehr Strom durch R, und am Kondensator bleibt weniger Spannung übrig.",
+   "coach": [
+    "Deine Vermutung stimmt, und die Begründung trägt: Bei hoher Frequenz ist der Blindwiderstand des Kondensators, X_C = 1/(2πfC), klein. Der Strom ist dann größer, am Widerstand fällt mehr Spannung ab und am Kondensator weniger. Bei 200 Hz ist es umgekehrt.\n\nJetzt wird aus dem „mehr oder weniger“ eine Kurve. Probier das an neuen Werten selbst:\n\n**Welcher Anschluss unterdrückt tiefe Töne?**\n\nIn einer Schulsimulation liegen ein ohmscher Widerstand mit R = 300 Ω und ein idealer Kondensator in Reihe. Bei einem Sinuston von 600 Hz beträgt die Spannungsamplitude am Widerstand 3,0 V und am Kondensator 4,0 V.\n\n- **a)** Bestimme die Amplitude der Quellenspannung.\n- **b)** An welchem Bauteil greifst du die Spannung ab, um bei gleicher Eingangsamplitude sehr tiefe Töne zu unterdrücken? Begründe.\n- **c)** Berechne für diesen Abgriff das Verhältnis von Ausgangs- zu Eingangsamplitude bei 150 Hz, 600 Hz und 2400 Hz. Bestimme auch die Grenzfrequenz. Skizziere den Graphen über der Frequenz auf Papier.\n\nSchick mir deine Rechnung und dazu ein Foto der Skizze, oder beschreibe sie mit Achsen, Punkten und Verlauf. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Quellenspannung**\nU_R und U_C sind um 90° phasenverschoben (am Kondensator hinkt die Spannung dem Strom nach). Deshalb darf ich sie nicht einfach zu 7 V addieren, sondern muss geometrisch addieren:\nU₀ = √(3,0² + 4,0²) V = **5,0 V**\n\n**b) Abgriff**\nAm **Widerstand**. Bei tiefen Frequenzen ist X_C = 1/(2πfC) sehr groß. Dadurch fließt nur wenig Strom, und U_R = R·I wird klein. Fast die ganze Spannung liegt dann am Kondensator. Das ist also ein Hochpass.\n\n**c) Verhältnisse**\nBei 600 Hz haben R und C denselben Strom, also gilt X_C/R = 4,0/3,0 und damit X_C = 400 Ω. (Daraus folgt C = 1/(2π·600 Hz·400 Ω) ≈ 0,66 µF.)\nX_C ist proportional zu 1/f, und es gilt U_R/U₀ = R/√(R² + X_C²).\n\n- 150 Hz: X_C = 1600 Ω, also 300/√(300² + 1600²) = 300/1628 ≈ **0,18**\n- 600 Hz: X_C = 400 Ω, also 300/500 = **0,60** (passt zu 3,0 V/5,0 V)\n- 2400 Hz: X_C = 100 Ω, also 300/√(300² + 100²) = 300/316 ≈ **0,95**\n\nGrenzfrequenz: X_C = R = 300 Ω, also f_g = 600 Hz · 400/300 = **800 Hz**. Dort ist U_R/U₀ = 1/√2 ≈ 0,71.\n\n**Skizze (beschrieben)**\nDie x-Achse ist f von 0 bis 2500 Hz, die y-Achse U_R/U₀ von 0 bis 1. Eingezeichnet sind die Punkte (150 | 0,18), (600 | 0,60), (800 | 0,71) und (2400 | 0,95). Die Kurve startet bei (0 | 0), steigt am Anfang steil und fast geradlinig, wird dann immer flacher und nähert sich von unten der 1, ohne sie zu erreichen. Bei 800 Hz habe ich gestrichelte Hilfslinien für die Grenzfrequenz eingezeichnet.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.\n\n- **a)** Du hast die Spannungen wegen der 90° Phasenverschiebung geometrisch addiert und kommst auf 5,0 V.\n- **b)** Hochpass am Widerstand, sauber über X_C und den Strom begründet.\n- **c)** Alle drei Verhältnisse und die Grenzfrequenz von 800 Hz stimmen. Deinen Weg über X_C bei 600 Hz fand ich geschickt, denn die Kapazität brauchst du dafür gar nicht. Auch der beschriebene Verlauf passt: Start bei null, erst fast linear, dann flacher bis knapp unter 1.\n\nAls Nächstes ist **1 Lernkarte dieser Einheit fällig**. Danach würde es mit **„Resonanzkurven analysieren“** weitergehen.\n\n**Ist es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch bei den Filtern bleiben und etwas fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist bereit. Bearbeite sie im Lernkartenfenster: erst selbst überlegen, dann umdrehen und dich ehrlich bewerten.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit den Resonanzkurven weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "58b44197-fab4-5857-be4e-69f34272b6b5",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Resonanzkurven analysieren\n\nBeim Filter ging es darum, welche Frequenzen durchkommen. Jetzt geht es darum, wie **scharf** eine Schaltung eine Frequenz herausgreift.\n\n**Zum Einstieg:** Ein Widerstand R, eine ideale Spule und ein Kondensator liegen in Reihe an einer Wechselspannung mit fester Amplitude. Du veränderst die Frequenz und trägst die Stromamplitude über der Frequenz auf. Es entsteht eine Kurve mit einem Gipfel bei der Eigenfrequenz f₀.\n\n**Was passiert mit diesem Gipfel, wenn du R vergrößerst? Überlege dir dazu seine Höhe, seine Breite und seine Lage, und begründe, so weit du kannst.**\n\nEine Vermutung reicht wieder. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0b08aed8-3c0f-5b38-844c-1bb363abbf68"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der Gipfel bei größerem R **niedriger und breiter** wird, seine Lage bei f₀ aber **gleich bleibt**: Bei f₀ ist X_L = X_C, beide heben sich auf, sodass Î = Û/R gilt, und weil f₀ = 1/(2π√(LC)) nicht von R abhängt, verschiebt sich nichts. Breiter wird er vermutlich, weil bei großem R die Abweichung X_L − X_C neben f₀ im Vergleich zu R erst später ins Gewicht fällt.",
+   "coach": [
+    "Das stimmt in allen drei Punkten: Der Gipfel der Stromamplitude wird **niedriger und breiter** und **bleibt bei f₀**. Die Lage hast du sauber begründet, und auch dein Gedanke zur Breite trägt.\n\nDen kann man messbar machen: Die **Bandbreite Δf** ist der Abstand der beiden Frequenzen, bei denen die Amplitude auf das 1/√2-Fache des Gipfels gesunken ist. Beim Strom im Reihenkreis ist dort gerade |X_L − X_C| = R. Daraus folgt Δf = R/(2πL), wobei R der gesamte Widerstand im Kreis ist.\n\nJetzt quantitativ:\n\n**Das Turmmodell auf dem Rütteltisch**\n\nEin Turmmodell wird von einer sinusförmigen Kraft mit fester Amplitude angetrieben. Gemessen wird die Amplitude der Turmspitze nach dem Einschwingen. Zwischen den Läufen wird nur der Dämpfer verstellt. Die Werte sind für diese Übung berechnet.\n\n| f in Hz | 4,60 | 4,75 | 4,90 | 5,00 | 5,10 | 5,25 | 5,40 |\n|---|---|---|---|---|---|---|---|\n| Lauf eins, Amplitude in mm | 2,5 | 3,8 | 7,2 | 10,0 | 7,0 | 3,6 | 2,3 |\n| Lauf zwei, Amplitude in mm | 2,2 | 2,9 | 3,8 | 4,0 | 3,7 | 2,7 | 2,0 |\n\n**a)** Bestimme für jeden Lauf näherungsweise die Bandbreite. Nimm den größten Tabellenwert als Höhe des Gipfels. Auch hier endet das Band, wo die Amplitude auf das 1/√2-Fache gesunken ist. Welcher Lauf ist stärker gedämpft?\n\n**b)** Um wie viel Prozent ist die Amplitude in Lauf zwei kleiner als in Lauf eins, einmal bei 5,00 Hz und einmal bei 5,40 Hz? Deute den Unterschied.\n\n**c)** Der Turm soll als Anzeiger dienen, der auf den Takt 5,00 Hz stark und auf 5,10 Hz schwach reagiert. Jemand sagt: „In Lauf zwei sind es bei 5,10 Hz nur 3,7 mm statt 7,0 mm. Lauf zwei trennt also besser.“ Beurteile das mit einer Rechnung.\n\n**d)** Ein elektrischer Reihenkreis soll eine Bandbreite von 50 Hz haben. Seine Spule hat L = 30 mH und einen Drahtwiderstand von 3,0 Ω. Mit einem idealen Kondensator ist der Kreis auf 1000 Hz abgestimmt. Der Ausgang liegt am zusätzlichen Widerstand.\n- Welchen Widerstand musst du zusätzlich in Reihe schalten?\n- Berechne für den Nachbarton bei 1100 Hz das Verhältnis von Ausgangs- zu Eingangsamplitude."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Bandbreiten** (zwischen den Tabellenwerten linear interpoliert)\n\n- Lauf eins: Die Grenze liegt bei 10,0 mm/√2 = 7,07 mm.\n  - links: 4,90 Hz − 0,15 · (7,2 − 7,07)/(7,2 − 3,8) Hz ≈ 4,89 Hz\n  - rechts: 5,00 Hz + 0,10 · (10,0 − 7,07)/(10,0 − 7,0) Hz ≈ 5,10 Hz\n  - **Δf ≈ 0,20 Hz**\n- Lauf zwei: Die Grenze liegt bei 4,0 mm/√2 = 2,83 mm.\n  - links: 4,60 Hz + 0,15 · (2,83 − 2,2)/(2,9 − 2,2) Hz ≈ 4,74 Hz\n  - rechts: 5,10 Hz + 0,15 · (3,7 − 2,83)/(3,7 − 2,7) Hz ≈ 5,23 Hz\n  - **Δf ≈ 0,50 Hz**\n\n**Lauf zwei ist stärker gedämpft**, denn das Band ist breiter und der Gipfel niedriger.\n\n**b) Vergleich**\n- 5,00 Hz: (10,0 − 4,0)/10,0 = **60 % kleiner**\n- 5,40 Hz: (2,3 − 2,0)/2,3 ≈ **13 % kleiner**\n\nDie Dämpfung wirkt vor allem nahe der Resonanz, weil sie dort die Amplitude begrenzt. Weit daneben bestimmen eher die Trägheit und die Rückstellkraft die Amplitude, so wie im Stromkreis X_L − X_C gegenüber R.\n\n**c) Beurteilung**\nDie Aussage ist falsch. Es kommt nicht auf den Wert bei 5,10 Hz allein an, sondern auf das Verhältnis zum Wert bei 5,00 Hz:\n- Lauf eins: 7,0/10,0 = 0,70, also 30 % schwächer\n- Lauf zwei: 3,7/4,0 ≈ 0,93, also nur etwa 7 % schwächer\n\n**Lauf eins trennt besser.** Lauf zwei reagiert einfach auf beide Frequenzen schwächer.\n\n**d) Reihenkreis**\nR_ges = 2π · L · Δf = 2π · 0,030 H · 50 Hz = 9,42 Ω\nR_zus = 9,42 Ω − 3,0 Ω ≈ **6,4 Ω**\n\nBei 1100 Hz:\n- X_L = 2π · 1100 Hz · 0,030 H = 207,3 Ω\n- Bei 1000 Hz ist X_C = X_L = 188,5 Ω, bei 1100 Hz also X_C = 188,5 Ω/1,1 = 171,4 Ω.\n- X_L − X_C = 36,0 Ω\n- Z = √(9,42² + 36,0²) Ω = 37,2 Ω\n\nU_aus/U_ein = R_zus/Z = 6,4/37,2 ≈ **0,17**\n\nZur Kontrolle: Bei 1000 Hz ist das Verhältnis 6,4/9,4 ≈ 0,68. Es ist nicht 1, weil ein Teil der Spannung am Drahtwiderstand abfällt. Der Nachbarton kommt also nur mit etwa einem Viertel der Resonanzamplitude durch.",
+   "coach": [
+    "**Sehr gut, alle Teile stimmen.** Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist als gemeistert gespeichert.\n\n- **a)** Beide Bandbreiten (0,20 Hz und 0,50 Hz) sind sauber interpoliert, und Lauf zwei ist richtig als stärker gedämpft erkannt.\n- **b)** 60 % gegen 13 %, mit der richtigen Deutung. Genauer gesagt bestimmt weit unterhalb der Resonanz vor allem die Rückstellkraft die Amplitude und weit oberhalb die Trägheit.\n- **c)** Du vergleichst die Anteile statt der absoluten Werte. Genau darauf kommt es an.\n- **d)** 6,4 Ω und 0,17 sind richtig. Auch dein Zusatz stimmt, dass wegen des Drahtwiderstands schon bei Resonanz nur etwa 0,68 ankommen.\n\nJetzt sind **2 Lernkarten dieser Einheit fällig**. Danach käme die Prüfungsaufgabe **„Wie lässt sich ein einzelner Ton einer Telefontastatur heraushören?“**.\n\n**Ist es okay, wenn wir mit den Karten weitermachen, oder möchtest du noch bei den Resonanzkurven bleiben und etwas fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3f1ba15e-a03f-5a93-9976-2141ef371f0b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 2 Karten sind im Lernkartenfenster bereit.\n\nWenn du fertig bist, schreib **„weiter“**. Dann kommt die Prüfungsaufgabe zur Telefontastatur. Die bearbeitest du allein und gibst sie einmal vollständig ab, also nimm dir dafür etwas Zeit am Stück."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "58b44197-fab4-5857-be4e-69f34272b6b5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie lässt sich ein einzelner Ton einer Telefontastatur heraushören?\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile A bis D allein und gib sie einmal gesammelt ab.\n\n---\n\nDrückst du eine Taste eines Telefons, sendet es einen Ton für die Zeile und einen für die Spalte. Die vier Zeilentöne haben die Frequenzen 697 Hz, 770 Hz, 852 Hz und 941 Hz. Eine Klasse simuliert „Tonwähler“. In jedem Tonwähler liegen eine Spule, ein Kondensator und ein Widerstand in Reihe an einer sinusförmigen Quellenspannung. Der Ausgang ist die Spannung am Widerstand. Am Ausgang fließt kein Strom ab. Spulen und Kondensatoren sind ideal. Betrachte bei einem vollständigen Tonwähler immer einen einzelnen Ton nach dem Einschwingen. Die einzige Ausnahme steht am Ende von D: Dort geht es um den Wechsel von einer Taste zur nächsten. Alle Teilspannungen zählen in der positiven Stromrichtung. Es gilt also u = R·i am Widerstand, u = L·di/dt an der Spule und i = C·du/dt am Kondensator.\n\n### A\nBei einem Tonwähler sind Spule und Kondensator nicht beschriftet. Sie heißen hier „rotes Bauteil“ und „blaues Bauteil“. Ein Testton erzeugt sinusförmige Spannungen und einen sinusförmigen Strom. Die Tabelle zeigt zwei Augenblicke. Im ersten ist der Strom gerade maximal. Der zweite liegt eine Viertelperiode später.\n\n| | Strom | Spannung am Widerstand | Spannung am roten Bauteil | Spannung am blauen Bauteil |\n|---|---:|---:|---:|---:|\n| erster Augenblick | 20 mA | 3,0 V | 0 V | 0 V |\n| zweiter Augenblick | 0 mA | 0 V | −6,0 V | 2,0 V |\n\nDie Zeiger drehen sich gegen den Uhrzeigersinn, und die senkrechte Koordinate ist der Augenblickswert.\n\n- Leite für die Spule und für den Kondensator durch Ableiten in der jeweiligen Bauteilgleichung zwei Dinge her: das Verhältnis von Spannungs- zu Stromamplitude sowie Betrag und Richtung der Phasenverschiebung des Stroms gegenüber der Spannung.\n- Entscheide damit, welches Bauteil die Spule ist.\n- Beschreibe das Zeigerdiagramm im ersten Augenblick: Gib für den Strom und die drei Teilspannungen Richtung und Länge des Zeigers an.\n- Bestimme aus den Zeigern die Amplitude der Quellenspannung und zeige deinen Rechenweg.\n\n### B\nBei einem zweiten Tonwähler ist nur die Kapazität C = 0,62 µF bekannt. Die Klasse trennt Spule und Kondensator von Quelle und Widerstand und verbindet nur diese beiden miteinander. Der Kreis schwingt nun frei und ungedämpft. Zur Zeit t = 0 beträgt die Spannung am Kondensator 3,0 V, und zugleich fließt ein Strom mit dem Betrag 12,0 mA. Die größte Spannung, die im weiteren Verlauf am Kondensator auftritt, beträgt 5,0 V.\n\n- Bestimme aus diesen Angaben die Eigenfrequenz und gib an, welchen Zeilenton der vollständige Tonwähler am stärksten durchlässt.\n- Erkläre auch mit den Spannungen an Spule und Kondensator, warum er gerade diesen Ton am stärksten durchlässt.\n\n### C\nEin dritter Tonwähler soll den Ton 852 Hz auswählen. Seine Spule hat L = 70 mH. Bei 852 Hz soll die Ausgangsamplitude ihr Maximum haben. Die Eingangsamplitude ist für alle Töne gleich. Jeder andere Zeilenton soll am Ausgang höchstens 30 % der Eingangsamplitude erreichen.\n\n- Bestimme die nötige Kapazität.\n- Gib die berechnete Obergrenze für den Widerstand gerundet an.\n- Begründe, warum diese Grenze für alle drei anderen Zeilentöne gilt.\n- Skizziere für den Widerstand an dieser Grenze den Graphen des Verhältnisses von Ausgangs- zu Eingangsamplitude über der Frequenz.\n- Gib die Skizze in Worten ab: Nenne die Achsen, die Lage und Höhe des Gipfels und die Werte bei 770 Hz und 941 Hz.\n- Beschreibe auch, wo der Graph steigt, wo er fällt und wie er sich bei sehr kleinen und sehr großen Frequenzen verhält.\n\n### D\nEin vierter Tonwähler ist auf 941 Hz abgestimmt. Zwischen der gelben und der grünen Messreihe hat die Klasse nur den Widerstand geändert. Die Werte der beiden Widerstände stehen nicht im Protokoll. Die Eingangsamplitude ist immer gleich. Als Grenzen gelten die Frequenzen, bei denen die Stromamplitude auf das 1/√2-Fache ihres jeweiligen Maximums gesunken ist.\n\n| | gelb | grün |\n|---|---:|---:|\n| Stromamplitude bei 941 Hz | 60 mA | 30 mA |\n| Stromamplitude bei 852 Hz | 12,5 mA | 11,8 mA |\n| untere und obere Grenze | 921 Hz und 961 Hz | 902 Hz und 982 Hz |\n\nEine Gruppe schreibt: „30 mA/(60 mA) = 0,5. Der Durchlassbereich ist bei Grün also nur halb so breit. Beim Nachbarton 852 Hz fließt bei Grün weniger Strom. Also ist auch seine störende Spannung am Ausgang kleiner. Grün trennt die Töne besser.“\n\n- Erkläre, was der Wert 0,5 über die beiden Widerstände aussagt.\n- Beurteile mit Rechnungen die drei Folgerungen der Gruppe: zur Breite, zur Spannung des Nachbartons am Ausgang und zur Trennung.\n- Nenne einen Vorteil, den die grüne Einstellung haben kann, wenn Tasten sehr schnell nacheinander gedrückt werden.\n- Begründe, warum er gerade bei schnellen Tastenfolgen hilft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f1ba15e-a03f-5a93-9976-2141ef371f0b"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0b08aed8-3c0f-5b38-844c-1bb363abbf68"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A\n\n**Bauteilgleichungen**\n\n- **Spule:** Mit i = Î·sin(ωt) folgt u = L·di/dt = ωL·Î·cos(ωt). Also ist **Û/Î = ωL**. Der Strom **läuft der Spannung um 90° nach**.\n- **Kondensator:** Mit u = Û·sin(ωt) folgt i = C·du/dt = ωC·Û·cos(ωt). Also ist **Û/Î = 1/(ωC)**. Der Strom **läuft der Spannung um 90° voraus**.\n\n**Welches Bauteil ist die Spule?**\nIm ersten Augenblick ist der Strom maximal, sein Zeiger zeigt also nach oben. Rot und Blau haben dort den Wert 0 und liegen waagerecht. Eine Vierteldrehung später ist ein Zeiger, der nach links zeigte, unten (negativ). Einer, der nach rechts zeigte, ist oben (positiv). Rot (−6 V) zeigte also nach links und eilt dem Strom um 90° voraus. **Rot ist die Spule**, Blau der Kondensator.\n\n**Zeigerdiagramm im ersten Augenblick**\n\n| Zeiger | Richtung | Länge |\n|---|---|---|\n| Strom | oben | 20 mA |\n| U_R | oben | 3,0 V |\n| U_L (rot) | links | 6,0 V |\n| U_C (blau) | rechts | 2,0 V |\n\n**Quellenspannung**\nWaagerecht bleiben 6,0 V − 2,0 V = 4,0 V nach links, senkrecht 3,0 V nach oben.\nÛ = √(3,0² + 4,0²) V = **5,0 V**. Sie eilt dem Strom um arctan(4/3) ≈ 53° voraus.\n\n## B\n\nIm freien, idealen Kreis bleibt die Energie erhalten:\n½C·(5,0 V)² = ½C·(3,0 V)² + ½L·(12 mA)²\n\nDaraus folgt L = C·(25 − 9) V²/(0,012 A)² = 0,62 µF · 16 V²/(1,44·10⁻⁴ A²) ≈ 68,9 mH.\n\nf₀ = 1/(2π√(LC)) = 1/(2π·√(0,0689 H · 0,62·10⁻⁶ F)) ≈ **770 Hz**\n\nDer Tonwähler lässt also den Zeilenton **770 Hz** am stärksten durch.\n\n**Warum?** U_L und U_C sind gegenphasig und haben die Amplituden Î·ωL und Î/(ωC). Bei f₀ sind beide gleich groß und heben sich in jedem Augenblick auf. Die ganze Quellenspannung liegt dann am Widerstand, und der Strom ist mit Û/R maximal. Bei anderen Frequenzen bleibt ein Rest X = ωL − 1/(ωC), und es ist U_R/U = R/√(R² + X²) < 1.\n\n## C\n\n**Kapazität**\nC = 1/((2π·852 Hz)²·0,070 H) ≈ **0,499 µF**\n\n**Obergrenze für R**\nR/√(R² + X²) ≤ 0,30 ergibt R ≤ (0,30/√0,91)·|X| = 0,3145·|X|.\n\nMit X = 2πf₀L·(f/f₀ − f₀/f) und 2πf₀L = 374,7 Ω:\n\n| f | \\|X\\| | erlaubtes R |\n|---|---|---|\n| 697 Hz | 151,5 Ω | ≤ 47,6 Ω |\n| 770 Hz | 76,0 Ω | ≤ 23,9 Ω |\n| 941 Hz | 74,6 Ω | ≤ 23,46 Ω |\n\nDie strengste Bedingung kommt von 941 Hz: **R ≤ 23,4 Ω** (abgerundet, damit die 30 % sicher eingehalten werden).\n\n**Warum gilt sie für alle drei?** X wächst mit f streng monoton und ist bei f₀ null. |X| nimmt also nach beiden Seiten mit dem Abstand zu, und das Verhältnis fällt. 697 Hz liegt noch weiter weg als 770 Hz und ist damit unkritisch. Von den beiden Nachbarn ist 941 Hz der strengere.\n\n**Skizze in Worten (R = 23,46 Ω)**\n\n- **Achsen:** x-Achse f von 0 bis 2000 Hz, y-Achse Û_aus/Û_ein von 0 bis 1.\n- **Gipfel:** bei 852 Hz mit der Höhe 1.\n- **Werte:** 770 Hz: **0,295**; 941 Hz: **0,300**; zusätzlich 697 Hz: 0,15.\n- **Breite:** Δf = R/(2πL) ≈ 53 Hz, der Wert 0,71 liegt bei etwa 826 Hz und 879 Hz.\n- **Verlauf:** Der Graph steigt von 0 Hz bis 852 Hz und fällt danach. Er ist ein schmaler, spitzer Gipfel.\n- **Sehr kleine f:** Er geht gegen 0 (etwa 2πf·RC, also anfangs linear), weil der Kondensator fast sperrt.\n- **Sehr große f:** Er geht gegen 0 (etwa R/(2πfL)), weil die Spule fast sperrt.\n\n## D\n\n**Bedeutung von 0,5**\nBei 941 Hz (Resonanz) ist Î = Û/R. Bei gleicher Eingangsamplitude und halbem Strom ist also **R_grün = 2·R_gelb**. Über die Breite sagt 0,5 direkt nicht „halb so breit“.\n\n**Breite: falsch**\n- Gelb: 961 Hz − 921 Hz = 40 Hz\n- Grün: 982 Hz − 902 Hz = 80 Hz\n\nGrün ist **doppelt so breit**. Das passt zu Δf = R/(2πL).\n\n**Spannung des Nachbartons am Ausgang: falsch**\nAm Ausgang zählt U = R·I:\nU_grün/U_gelb = (2R·11,8 mA)/(R·12,5 mA) ≈ **1,89**\nDie störende Spannung ist bei Grün fast doppelt so groß, obwohl etwas weniger Strom fließt.\n\n**Trennung: falsch**\nBei 941 Hz kommt bei beiden die volle Eingangsspannung an. Der Nachbarton erreicht davon:\n- Gelb: 12,5/60 ≈ 0,21\n- Grün: 11,8/30 ≈ 0,39\n\n**Gelb trennt besser.**\n\n**Vorteil von Grün**\nGrün **schwingt schneller ein und aus**. Bei schnellen Tastenfolgen folgt der Ausgang dem Wechsel rascher.\n\n**Begründung**\nNach dem Tastenwechsel steckt noch Energie vom alten Ton in Spule und Kondensator, und der neue muss sich erst aufbauen. Der Widerstand entzieht diese Energie. Die Eigenschwingung klingt mit e^(−t/τ) und τ = 2L/R = 1/(π·Δf) ab:\n- Gelb: τ ≈ 8,0 ms\n- Grün: τ ≈ 4,0 ms\n\nBei Grün ist der Rest des alten Tons also doppelt so schnell verschwunden, und die Töne überlappen weniger. Der Preis dafür ist die schlechtere Trennung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist dieses Lernziel gemeistert, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** | 3/3 | Beide Bauteile sauber durch Ableiten hergeleitet, die Spule aus den Vorzeichen erkannt, Zeiger und 5,0 V richtig. |\n| **B** | 3/3 | Eleganter Weg über die Energie zu 770 Hz und das Aufheben von U_L und U_C erklärt. |\n| **C** | 3/3 | Kapazität richtig, 941 Hz als schärfste Bedingung erkannt, Graph vollständig beschrieben. |\n| **D** | 3/3 | Alle drei Folgerungen mit Zahlen widerlegt und den Vorteil von Grün gut begründet. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Sie rechnet hauptsächlich über die Spannungsschwingung mit Pythagoras und nennt deinen Energieweg als Alternative. Genau genommen ist f₀ ≈ 770,1 Hz. Beim Zeilenton 770 Hz heben sich U_L und U_C also nur *fast* vollständig auf.\n- **C:** Die ungerundete Grenze ist 23,4563 Ω. Deine 23,4 Ω halten sie ein, die 23,46 Ω aus deiner Skizze liegen minimal darüber. Die Musterlösung nennt als sicheren Einstellwert zum Beispiel 23,45 Ω. Das kostet keine Punkte.\n- **D:** Deine Zeitkonstanten (8 ms und 4 ms) gehen über das Verlangte hinaus.\n\nAls Nächstes käme **„Biologische und künstliche neuronale Verschaltungen mit einem gemeinsamen Modell vergleichen“**.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei der Prüfungsaufgabe bleiben und etwas fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+      "expectedStateVersion": 48,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3f1ba15e-a03f-5a93-9976-2141ef371f0b",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0b08aed8-3c0f-5b38-844c-1bb363abbf68"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 33.3
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biologische und künstliche neuronale Verschaltungen mit einem gemeinsamen Modell vergleichen\n\nJetzt geht es vom Filtern von Tönen zum Verrechnen von Signalen in Nervenzellen und künstlichen Netzen.\n\n**Zum Einstieg:** Zwei graue Streifen senden gleich viel Licht aus. Einer liegt vor einem dunklen Hintergrund, der andere vor einem hellen. Trotzdem wirkt der Streifen vor dem dunklen Hintergrund **heller**.\n\n**Wie könnte das durch die Verschaltung von Nervenzellen zustande kommen?** Stell dir eine Zelle vor, die Signale vom Streifen selbst und von seiner Umgebung bekommt. Welche dieser Verbindungen würdest du erregend wählen, welche hemmend, und warum?\n\nEine erste Idee reicht. Wenn dir das neu ist, erkläre ich es dir gern an einem Zahlenbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b08aed8-3c0f-5b38-844c-1bb363abbf68",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.6
+   }
+  }
+ ]
+}

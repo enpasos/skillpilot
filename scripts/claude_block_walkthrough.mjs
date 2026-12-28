@@ -491,6 +491,8 @@ function reportedScores(text, maxPoints) {
         line = line.slice(0, award.index)
       }
     }
+    // "A2. Drei Punkte: 5/5" is the mark of a part whose name ends with the word. "D. Gesamtpunkte: 11/12" stays the mark of the exam.
+    line = line.replace(/^(\s*(?:[-+•]\s+|#+\s+)?[A-H]\s?\d{0,2})\.(?=\s+(?!(?:Gesamt|Insgesamt|Ergebnis|Endergebnis|Punkt|Total|Score|Result))\p{Lu})/u, '$1:')
     // "So bleiben 3 Sterne, 2 Kreuze und 4 Punkte" counts the signs of a picture: the points close a list of other counted things.
     line = line.replace(/(?<![\p{L}\d.,])(\d+\s+(?!(?:Punkt|Teil|Schritt|Aufgabe)\p{L}*)\p{Lu}\p{L}+(?:\s*,)?\s+(?:und\s+)?)\d+\s+Punkte?(?!\p{L})/gu, '$1')
     // "Du hast das mit 1/32 und 5/32 ausgerechnet" lists fractions on another scale; what follows the last one decides for all of them.

@@ -1,0 +1,924 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "91d69801-252c-5b99-a7fd-f23d4a689a31",
+ "label": "electrical-signals-at-the-surface-of-the-body",
+ "title": "Elektrische Signale an der Körperoberfläche",
+ "taskId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+ "contentSha256": "sha256:57d88c259d3660a63219da22c1be8ec9f34e936dcebe99c1d81ec18820dd80b9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:29c291579bb17da584bbbc6d32a2ea44f728ae35106ed2aaaa6c2a0c2e725e95"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0404e8c4",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-detector-counts-to-radiation-dose",
+   "gravitational-waves-from-two-black-holes",
+   "galaxy-rotation-and-dark-matter",
+   "electrical-signals-at-the-surface-of-the-body"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 63,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-0404e8c4/autopilot/walk-autopilot-transcript-63.json",
+   "finalSha256": "sha256:3eb776bf92aeac07bb16f52eb17fe8994b1d8592044aabba48d4163874a8d679",
+   "sha256": "sha256:5ebd4950050f3c3efebf634c33208bad60f1e12e4b5492db40dc3802edc60607",
+   "bytes": 236167,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 172,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+   "chosenBy": "backend",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+     "completed": true,
+     "turn": 54,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2825b528-00ee-52d0-870e-686890cb1195",
+     "completed": true,
+     "turn": 59,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 7,
+   "stoppedAtGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c83ac8b6158f6687437664776c51eb971a9cdaced3c59fe4174a71103a95638d",
+    "rubricRevision": "sha256:03457a9cfcf7ed3522029ad9b406b3a317008cb541a4bd28b43e0086205c16e5",
+    "fingerprint": "sha256:bc7ed9e19ff98c7e5cd08f999f86eb0876addfc0c30dfeee2c601857217fdb2b",
+    "passedAt": "2026-12-28T02:38:44.139108Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 0.98,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c83ac8b6158f6687437664776c51eb971a9cdaced3c59fe4174a71103a95638d",
+    "rubricRevision": "sha256:03457a9cfcf7ed3522029ad9b406b3a317008cb541a4bd28b43e0086205c16e5",
+    "fingerprint": "sha256:bc7ed9e19ff98c7e5cd08f999f86eb0876addfc0c30dfeee2c601857217fdb2b",
+    "passedAt": "2026-12-28T02:38:44.139108Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+   "toTitle": "Galaxienentfernungen bestimmen und Verfahren beurteilen",
+   "to": {
+    "outside": true
+   },
+   "turn": 62,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "2825b528-00ee-52d0-870e-686890cb1195",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 62,
+   "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:35:43.547Z",
+   "endedAt": "2026-12-28T02:36:41.244Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T02:36:41.965Z",
+   "endedAt": "2026-12-28T02:39:11.505Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e19fccd7-6a35-5c9e-86e1-dcca76481e9c": "Elektrische Dipolfelder mit dem EKG verknüpfen",
+  "2825b528-00ee-52d0-870e-686890cb1195": "Nervenleitungs-Messverfahren physikalisch beurteilen",
+  "a4b9640e-d810-5b4f-9c46-d7109a050322": "Ein Messgerät am Kunstkörper",
+  "206a7d3d-9b11-56be-89ff-73898445c4f5": "Galaxienentfernungen bestimmen und Verfahren beurteilen",
+  "284c3a56-91e3-5700-9bc0-8ae7ce54eee4": "Galaxienrotation und dunkle Materie",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "c52d55c3-b687-586c-b0f9-8ffcd1069424": "Urknallmodell anhand kosmologischer Beobachtungen erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.7509,
+  "learnerUsd": 0.2023,
+  "totalUsd": 0.9532
+ },
+ "startedAt": "2026-12-28T02:35:43.547Z",
+ "finishedAt": "2026-12-28T02:39:11.505Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1**\n\n**Ansatz:** Die Gravitation der Masse innerhalb der Bahn ist die Zentripetalkraft. Bei kugelsymmetrischer Verteilung wirkt die innere Masse wie im Zentrum vereint, die Schalen außerhalb heben sich auf.\n\nG·M·m/r² = m·v²/r, also M = v²·r/G und v = √(G·M/r)\n\n**Benötigte Masse:**\n- 8,6 kpc: M = 200² · 8,6 / 4,30·10⁻⁶ M☉ = **8,0·10¹⁰ M☉**\n- 17,2 kpc: M = 200² · 17,2 / 4,30·10⁻⁶ M☉ = **1,6·10¹¹ M☉**\n\n**Tempo allein aus der bekannten Masse:**\n- 8,6 kpc: v = √(4,30·10⁻⁶ · 7,2·10¹⁰ / 8,6) km/s = √36000 km/s ≈ **190 km/s**\n- 17,2 kpc: v = √(4,30·10⁻⁶ · 8,0·10¹⁰ / 17,2) km/s = √20000 km/s ≈ **141 km/s**\n\n**Vergleich:** Die beobachtete Kurve bleibt bei 200 km/s. Die aus der bekannten Masse erwartete fällt von 190 auf 141 km/s, also um etwa 25 %.\n\n**A2**\n\nNicht sichtbar sind innen 8,0 − 7,2 = 0,8·10¹⁰ M☉ (10 %) und außen 16 − 8,0 = 8,0·10¹⁰ M☉ (50 %).\n\n**Ein Objekt im Zentrum** läge innerhalb beider Bahnen und würde beiden dieselbe Masse hinzufügen. Gebraucht werden aber verschiedene Beträge.\n- Mit 0,8·10¹⁰ M☉ passt die innere Bahn, außen ergäbe sich aber nur √(4,30·10⁻⁶ · 8,8·10¹⁰ / 17,2) ≈ 148 km/s statt 200 km/s.\n- Mit 8,0·10¹⁰ M☉ passt die äußere Bahn, innen ergäbe sich aber √(4,30·10⁻⁶ · 15,2·10¹⁰ / 8,6) ≈ 276 km/s statt 200 km/s.\n\nAlso **nein**.\n\n**Dunkle Materie:** Eine ausgedehnte Verteilung, z. B. ein Halo, kann das erklären. Zwischen 8,6 und 17,2 kpc müssen 8,0·10¹⁰ M☉ dazukommen, davon sind nur 0,8·10¹⁰ M☉ bekannt, es fehlen dort also 7,2·10¹⁰ M☉. Über ihre Natur sagen die Daten allein nur, dass sie Gravitation ausübt und in der Bestandsaufnahme der gewöhnlichen Materie nicht auftaucht. Woraus sie besteht, folgt daraus nicht.\n\n**Annahme:** Das newtonsche Gravitationsgesetz gilt auch auf diesen Abständen. Wäre die Gravitation dort in Wirklichkeit stärker als nach Newton, würde dieselbe bekannte Masse höhere Tempi ermöglichen. Die berechneten Massen wären dann zu groß, und man bräuchte weniger oder gar keine dunkle Materie.\n\n**B**\n\nr = G·M/v² = 4,30·10⁻⁶ · 2,0·10⁹ / 100² kpc = **0,86 kpc**\n\n**Bedingung:** Das Schwarze Loch muss fast die ganze Masse innerhalb der Bahn ausmachen, Sterne, Gas und dunkle Materie darin müssten also vernachlässigbar sein.\n\n**Reicht der Eintrag?** Nein. Er gibt nur die Gesamtmasse innerhalb von 0,86 kpc, also 860 pc. In einem so großen Gebiet um ein Galaxienzentrum liegen sehr viele Sterne und Gas. Man bräuchte Bahnen viel näher am Zentrum, bei denen M(r) trotz kleiner werdendem r gleich bleibt, und eine unabhängige Erfassung der übrigen Masse.\n\n**C**\n\n**Verhältnisse:** Im Sichtbaren werden in Z nur 0,2-mal so viele Sterne *nachgewiesen* wie in V, im nahen Infrarot dagegen doppelt so viele.\n\n**Bildunterschrift:** Sie ist so nicht haltbar. Sie setzt die nachgewiesenen Sterne mit den vorhandenen gleich. Die Infrarotzählung zeigt in Richtung Zentrum sogar mehr Sterne. Auch der Faktor 2 ist nicht unbedingt das wahre Verhältnis, weil auch im Infraroten Sterne fehlen können (zu schwach oder teilweise verdeckt). Richtig wäre: „Im sichtbaren Licht werden in Richtung Zentrum nur ein Fünftel so viele Sterne nachgewiesen.“\n\n**Warum die Unterschiede:** Staub absorbiert und streut sichtbares Licht viel stärker als Infrarotlicht. Im Infraroten sieht man deshalb weiter in die staubreiche Richtung hinein. Das Radioteleskop sieht keine Sterne, sondern neutralen Wasserstoff. Seine 21-cm-Strahlung geht fast ungehindert durch den Staub.\n\n**Bild der Milchstraße:** Sie ist eine flache Scheibe mit einer dünnen Schicht aus Gas und Staub, in der auch die Sonne liegt. Zum Zentrum hin stehen mehr Sterne, die im Sichtbaren großenteils vom Staub verdeckt sind. Die Lücke ist also keine echte Lücke.\n\n**Vorwissen:** Unser Sonnensystem besteht aus *einem* Stern, der Sonne, mit Planeten und kleineren Körpern und ist nur Lichtstunden bis etwa ein Lichtjahr groß (je nachdem, wo man die Grenze zieht). Die Milchstraße enthält einige hundert Milliarden Sterne samt Gas, Staub und dunkler Materie, und ihre Scheibe hat rund 100 000 Lichtjahre Durchmesser. Die Sonne liegt etwa 8 kpc (rund 26 000 Lichtjahre) vom Zentrum entfernt, nahe der Scheibenebene, in einem Nebenarm der Spiralstruktur (Orionarm).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 20 von 20 Punkten\n\nDie Prüfungsaufgabe **„Galaxienrotation und dunkle Materie“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was gezeigt ist |\n|---|---|---|\n| **A1** | 5/5 | Ansatz physikalisch begründet, inklusive Kugelschalen. Alle vier Werte mit Einheit stimmen: 8,0·10¹⁰ M☉, 1,6·10¹¹ M☉, 190 km/s und 141 km/s. Gleichbleibende Messung und fallende Vorhersage sind verglichen. |\n| **A2** | 5/5 | Das zentrale Objekt ist in beide Richtungen mit Zahlen widerlegt (148 bzw. 276 km/s statt 200 km/s). Rolle und offene Natur der Dunklen Materie sind benannt, ebenso eine Annahme mit ihrer Wirkung. |\n| **B** | 5/5 | r = 0,86 kpc ist richtig. Du begründest, warum eine einzelne Bahn kein Schwarzes Loch belegt. |\n| **C** | 5/5 | Die Verhältnisse sind als *Nachweise* gedeutet, die Bildunterschrift ist zurückgewiesen. Staubwirkung, Gesamtbild und die Lage des Sonnensystems stimmen. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Als Grenze des Schlusses nennt sie ein anderes Beispiel: Wäre etwa die Gasmasse unterschätzt, bräuchte man entsprechend weniger zusätzliche Masse. Dein Argument mit einem anderen Gravitationsgesetz ist genauso gültig. Sie weist außerdem darauf hin, dass der Verlauf der Kurve *zwischen* den beiden Messpunkten offen bleibt.\n\nAls Nächstes folgt **„Elektrische Dipolfelder mit dem EKG verknüpfen“**, ein neues Thema aus dem Bereich der elektrischen Körpersignale.\n\nWollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+      "expectedStateVersion": 36,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 20.1
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Dipolfelder mit dem EKG verknüpfen\n\n**Die Frage für heute:** Auf einem Modellkörper mit künstlichem Herzen kleben zwei Elektroden, eine links und eine rechts. Das Gerät zeigt erst 2,0 mV und kurz darauf null. **Ist das Herzsignal weg?**\n\nAm Ende sollst du das erklären können, und auch, was ein EKG über das Herz verraten kann und was nicht.\n\n**Das Modell dazu:** Das Herz wird als elektrischer Dipol vereinfacht, also als eine positive und eine negative Quelle, die gleich stark sind und dicht nebeneinander liegen.\n\n- Die positive Quelle liegt zuerst in Richtung der linken Elektrode, die negative in Richtung der rechten.\n- Beide Elektroden sind gleich weit von der Mitte entfernt.\n- Gemessen wird die Potenzialdifferenz U = φ(links) − φ(rechts).\n\n**Deine erste Idee:** Was könnte mit dem Dipol passiert sein, wenn die Anzeige auf null geht, obwohl beide Quellen noch genauso stark sind? Begründe mit den Potenzialen an den beiden Elektroden.\n\nEine Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag es einfach. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2825b528-00ee-52d0-870e-686890cb1195"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Dipol hat sich um 90° gedreht, sodass er jetzt senkrecht zur Verbindungslinie der Elektroden steht. Dann ist jede Elektrode gleich weit von der positiven und der negativen Quelle entfernt, also ist φ(links) = φ(rechts) = 0 und damit U = 0, obwohl das Signal nicht weg ist.",
+   "coach": [
+    "**Richtig, und gut begründet.** Nach einer Drehung um 90° hat jede Elektrode zu beiden Quellen den gleichen Abstand. Die Beiträge heben sich auf, deshalb ist U = 0. Der Dipol ist noch da, nur dieses Elektrodenpaar „sieht“ ihn nicht. Ein zweites Paar, oben und unten, würde ihn anzeigen.\n\nJetzt prüfen wir das an neuen Messwerten.\n\n### Ein Stab im Wasserbecken\n\nIn einem großen, tiefen Wasserbecken steckt ein Stab mit zwei kleinen Metallkugeln. Eine Batterie hält die eine positiv und die andere negativ. Die Stabmitte liegt bei x = 0, y = 0, die positive Kugel bei x = 2 cm, die negative bei x = −2 cm. Eine Sonde misst in einer Ebene durch den Stab das Potenzial gegenüber der Stabmitte. Die Werte sind für die Übung erfunden und in mV angegeben.\n\n| | x = 0 | x = 2 cm | x = 4 cm | x = 6 cm | x = 8 cm |\n|---|---|---|---|---|---|\n| **y = 6 cm** | 0 | 34 | 48 | 46 | 39 |\n| **y = 4 cm** | 0 | 88 | 102 | 78 | 55 |\n| **y = 2 cm** | 0 | 332 | 235 | 123 | 72 |\n| **y = 0** | 0 | Kugel | 400 | 150 | 80 |\n\n**a)** Bestimme für x = 2 cm, 4 cm und 6 cm die Höhe y, in der das Potenzial 80 mV beträgt. Nimm an, dass es sich zwischen zwei Nachbarpunkten gleichmäßig ändert. Beschreibe dann den Verlauf der ganzen Äquipotenziallinie.\n\n**b)** Zwei feste Elektroden sitzen bei y = 0, P bei x = 8 cm und Q bei x = −8 cm. Der Stab dreht sich gleichmäßig in der Messebene um seine Mitte, eine Umdrehung in 2,0 s. Bei t = 0 zeigt die positive Kugel zu P. Gib U_PQ = φ_P − φ_Q für t = 0, 0,5 s, 1,0 s und 1,5 s an. Was hat dieser Versuch mit einem EKG gemeinsam?\n\n**c)** Zwei weitere Elektroden sitzen auf der y-Achse, S bei y = 8 cm und T bei y = −8 cm. In einem Moment misst man U_PQ = 87 mV und U_ST = φ_S − φ_T = 121 mV. In welche Richtung zeigt der Dipolpfeil (von minus nach plus) ungefähr?\n\n**d)** Jemand legt einen zweiten, gleichen Stab dicht neben den ersten, aber mit vertauschten Polen. Alle vier Elektroden zeigen fast null. Er notiert: „In diesem Becken gibt es keine Quellen.“ Finde den Fehler. Was folgt daraus für die Deutung eines EKGs?\n\n**e)** Nenne zwei Gründe, warum das Dipolmodell im Becken besser passt als im menschlichen Körper.\n\nDu kannst auch schrittweise antworten, zum Beispiel zuerst a)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wo liegen 80 mV?** (zwischen Nachbarpunkten linear interpoliert)\n\n- x = 2 cm: zwischen y = 4 cm (88) und y = 6 cm (34): y = 4 cm + 2 cm · 8/54 ≈ **4,3 cm**\n- x = 4 cm: zwischen y = 4 cm (102) und y = 6 cm (48): y = 4 cm + 2 cm · 22/54 ≈ **4,8 cm**\n- x = 6 cm: zwischen y = 2 cm (123) und y = 4 cm (78): y = 2 cm + 2 cm · 43/45 ≈ **3,9 cm**\n\n**Verlauf:** Die Linie geht weiter durch (8 cm | 0), denn dort stehen genau 80 mV. Nach unten ist sie spiegelbildlich. Links bleibt sie rechts von der y-Achse, weil dort überall 0 mV sind. Bei y = 2 cm liegt sie etwa bei x = 2 cm · 80/332 ≈ 0,5 cm. Es ist also eine geschlossene Kurve um die positive Kugel.\n\n**b) Drehender Stab**\n\nBei x = 8 cm sind es 80 mV, bei x = −8 cm aus Symmetrie −80 mV.\n\n| t | Lage der positiven Kugel | U_PQ |\n|---|---|---|\n| 0 | zu P | +160 mV |\n| 0,5 s | quer | 0 |\n| 1,0 s | zu Q | −160 mV |\n| 1,5 s | quer | 0 |\n\nGemeinsam mit dem EKG: Feste Elektroden messen die Spannung eines sich ändernden Dipols. Das Signal ändert sich hier allein durch die Richtung, obwohl die Quelle gleich stark bleibt.\n\n**c) Richtung**\n\nBeide Paare sind gleich weit von der Mitte entfernt. Deshalb misst U_PQ näherungsweise den x-Anteil und U_ST den y-Anteil des Dipolpfeils.\n\ntan α = 121/87 ≈ 1,39, also **α ≈ 54°**, gemessen von der Richtung zu P hin nach S (schräg nach oben rechts).\n\nKontrolle: √(87² + 121²) mV ≈ 149 mV. Das liegt nahe an den 160 mV aus b), passt also ungefähr.\n\n**d) Fehler in der Notiz**\n\nDie Quellen sind noch da. Die Potenziale der beiden Dipole haben an jedem Ort entgegengesetzte Vorzeichen und heben sich bei dichtem Abstand fast auf. „Fast null an den Elektroden“ heißt also nicht „keine Quellen“. Nahe an den Stäben könnte die Sonde noch etwas messen.\n\nFür das EKG: Es zeigt nur die Summe aller Dipole. Erregungen in entgegengesetzte Richtungen können sich aufheben. Eine Nulllinie in einem Abschnitt beweist deshalb nicht, dass im Herzen nichts passiert, und aus dem Signal kann man nicht eindeutig auf die Quellen zurückschließen.\n\n**e) Warum das Modell im Becken besser passt**\n\n1. Das Wasser leitet überall gleich. Im Körper leiten Blut, Lunge, Fett und Knochen verschieden gut, und der Körper ist klein und unregelmäßig begrenzt.\n2. Im Becken gibt es genau zwei feste Quellen. Im Herzen wandert eine ausgedehnte Erregungsfront, deren Stärke, Richtung und Lage sich ändern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark, alle Teile stimmen. Aus meiner Sicht beherrschst du das Lernziel „Elektrische Dipolfelder mit dem EKG verknüpfen“, und das ist gespeichert.**\n\n- **a)** Die drei Höhen sind richtig interpoliert. Die geschlossene Linie um die positive Kugel hast du mit den Achsenpunkten gut begründet.\n- **b)** Vorzeichen, Werte und der Bezug zum EKG passen. Wichtig ist deine Beobachtung, dass sich das Signal allein durch die Richtung ändert.\n- **c)** 54° von P in Richtung S ist richtig.\n- **d)** Du hast die Auslöschung erklärt und gefolgert, dass man aus dem EKG nicht eindeutig auf die Quellen schließen kann.\n- **e)** Beide Gründe treffen zu. Ergänzen könntest du, dass das Herz im Vergleich zum Elektrodenabstand nicht klein ist. Auch darauf beruht die Näherung.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach käme das Thema **„Nervenleitungs-Messverfahren physikalisch beurteilen“**.\n\nSollen wir mit den Karten weitermachen, oder hast du noch Fragen zum Dipol und zum EKG?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 19.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Gute Arbeit heute!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "91d69801-252c-5b99-a7fd-f23d4a689a31",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "2825b528-00ee-52d0-870e-686890cb1195",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nervenleitungs-Messverfahren physikalisch beurteilen\n\n**Die Situation:** Ein Reiz löst in einem Nerv einen Impuls aus. Auf der Haut darüber kleben nacheinander zwei Elektrodenpaare, 0,20 m voneinander entfernt. Das erste meldet den Impuls nach 3,0 ms, das zweite nach 7,0 ms. Daraus folgt:\n\n$$v=\\frac{\\Delta x}{\\Delta t}=\\frac{0{,}20\\,\\text{m}}{0{,}0040\\,\\text{s}}=50\\,\\frac{\\text{m}}{\\text{s}}$$\n\nDer Haken: Das Gerät misst nur eine Spannung. Es weiß nicht, ob sie wirklich vom Nerv kommt. Und das Körpersignal ist winzig, höchstens etwa 20 µV.\n\nIn der Nähe liegt ein Kabel, in dem sich der Strom plötzlich ändert.\n\n**Was meinst du:** Wie könnte dieses Kabel eine Meldung vortäuschen, obwohl es die Messleitungen nicht berührt? Und was würde das mit der berechneten Geschwindigkeit machen?\n\nEine erste Vermutung genügt. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2825b528-00ee-52d0-870e-686890cb1195",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wenn sich der Strom im Kabel plötzlich ändert, ändert sich auch sein Magnetfeld, und das induziert in der Schleife aus Messleitungen und Körper eine Spannung, die das Gerät für das Nervensignal halten könnte. Dann wäre Δt falsch und damit auch v, zum Beispiel viel zu groß, wenn die Störung beide Paare fast gleichzeitig erreicht und so Δt nahe null wird.",
+   "coach": [
+    "Deine Vermutung stimmt: Ändert sich der Strom, ändert sich das Magnetfeld und damit der magnetische Fluss durch die Schleife. Das induziert eine Spannung, die sich zum Körpersignal addiert.\n\nEine Präzisierung: Δt muss dafür nicht nahe null werden. Schon eine falsche Meldung an nur *einer* Messstelle verfälscht die Geschwindigkeit. Ob die Störung dafür groß genug ist und zur passenden Zeit kommt, kannst du abschätzen.\n\n**Deine Aufgabe**\n\n**Aufbau:**\n- Die Messstellen liegen Δx = 0,24 m auseinander. Die Elektroden eines Paars haben den Abstand d = 3,0 cm.\n- Das Körpersignal erreicht höchstens 30 µV. Das Gerät meldet, sobald der Betrag der Spannung 15 µV erreicht.\n- Paar 1 meldet korrekt bei t = 2,0 ms.\n- Ohne Störung beginnt das Körpersignal an Paar 2 bei 5,0 ms und erreicht die Schwelle bei 6,0 ms.\n\n**Störung (nur an Paar 2):**\n- Die Messleitungen bilden mit dem Körper eine Schleife mit einer Windung und 150 cm² Fläche.\n- In der Schleifenebene verläuft ein langes gerades Kabel, 0,30 m von der Schleifenmitte entfernt. Die Rückleitung ist weit weg.\n- Ab t = 3,5 ms steigt der Strom in 0,50 ms gleichmäßig von 0 auf 3,0 A und bleibt dann konstant.\n- Das Feld darf in der Schleife als überall gleich angenommen werden, mit μ₀ = 4π·10⁻⁷ T·m/A.\n\n**Fragen:**\n1. Wie groß ist ungefähr die elektrische Feldstärke zwischen den Elektroden beim Signalmaximum?\n2. Wie groß ist die induzierte Spannung, und in welchem Zeitraum tritt sie auf?\n3. Ist das Verfahren so geeignet? Welche Geschwindigkeit würde das Gerät anzeigen?\n4. Wie würdest du den Aufbau ändern, mit einer Zahlenangabe? Und mit welchem Test prüfst du, ob eine Meldung wirklich vom Nerv stammt?\n\nSchick mir deinen Rechenweg, gern auch Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Feldstärke zwischen den Elektroden**\n\nIch nehme das Feld zwischen den Elektroden näherungsweise als gleichmäßig an:\nE = U/d = 30·10⁻⁶ V / 0,030 m = **1,0·10⁻³ V/m** (1 mV/m)\n\n**2. Induzierte Spannung**\n\n- Feld des Kabels: B = μ₀I/(2πr) = (4π·10⁻⁷ · 3,0)/(2π · 0,30) T = 2,0·10⁻⁶ T\n- Fläche: 150 cm² = 0,015 m²\n- Flussänderung: ΔΦ = B·A = 3,0·10⁻⁸ Wb\n- Spannung: |U| = N·ΔΦ/Δt = 3,0·10⁻⁸ Wb / 0,50·10⁻³ s = **60 µV**\n\nSie tritt nur während des Stromanstiegs auf, also **von 3,5 ms bis 4,0 ms**. Danach ist der Strom konstant und es wird nichts mehr induziert.\n\n**3. Eignung**\n\nSo ist das Verfahren **nicht geeignet**. 60 µV liegen über der Schwelle von 15 µV und sind sogar doppelt so groß wie das größte Körpersignal. Paar 2 meldet deshalb schon bei 3,5 ms, obwohl das Nervensignal dort erst bei 5,0 ms beginnt.\n\n- angezeigt: v = 0,24 m / (3,5 ms − 2,0 ms) = 0,24 m / 0,0015 s = **160 m/s**\n- richtig: v = 0,24 m / (6,0 ms − 2,0 ms) = **60 m/s**\n\n**4. Änderung und Test**\n\nIch würde die Messleitungen verdrillen bzw. dicht zusammen führen, damit die Schleife kleiner wird. U ist proportional zu A, für U < 15 µV braucht man also A < 150 cm² · 15/60 ≈ 38 cm². Mit etwas Reserve würde ich höchstens **10 cm²** nehmen, das gibt nur noch 4 µV.\n\nAlternativ kann man das Kabel weiter weglegen. Wegen U ~ 1/r müsste es mehr als 1,2 m entfernt sein.\n\n**Test:** Ohne Reiz messen und dabei den Kabelstrom genauso schalten. Kommt trotzdem eine Meldung, stammt sie nicht vom Nerv. Umgekehrt sollte bei ausgeschaltetem Kabelstrom und mit Reiz die Meldung an Paar 2 bei etwa 6,0 ms kommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, und das Lernziel ist gemeistert und gespeichert.**\n\n- **Felder und Spannung:** Die Feldstärke von 1 mV/m stimmt, ebenso das Kabelfeld von 2,0 µT und die 60 µV während des Stromanstiegs.\n- **Eignung:** Du hast klar begründet, warum die Störung eine Meldung auslöst, und 160 m/s den richtigen 60 m/s gegenübergestellt.\n- **Abhilfe und Test:** Kleinere Schleife oder mehr Abstand helfen beide. Die Messung ohne Reiz bei gleich geschaltetem Kabelstrom ist genau der passende Kontrolllauf.\n\n**Eine Feinheit:** Die Grenze für die Fläche ist genau 37,5 cm². Aufgerundet auf 38 cm² wären es 15,2 µV, und das Gerät würde schon melden. Auch genau 37,5 cm² reichen nicht, weil es ab 15 µV meldet. Die Fläche muss also **kleiner als 37,5 cm²** sein. Bei Grenzwerten solltest du deshalb in die sichere Richtung runden. Deine Wahl von 10 cm² ist auf der sicheren Seite.\n\nAls Nächstes käme die Prüfungsaufgabe **„Ein Messgerät am Kunstkörper“** (12 Punkte). Du bearbeitest sie allein und gibst einmal vollständig ab, die Rückmeldung kommt danach.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Nervenleitung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2825b528-00ee-52d0-870e-686890cb1195",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2825b528-00ee-52d0-870e-686890cb1195",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Messgerät am Kunstkörper\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib einmal vollständig ab. Rückmeldung gibt es erst danach.\n\n---\n\nEin Hersteller prüft ein Messgerät an einem Kunstkörper aus leitfähigem Gel. Ein Programm erzeugt darin Signale wie von einem Herzen oder von einem Nerv. Alle Messwerte sind für diese Aufgabe erfunden.\n\n## A\n\nZuerst läuft das Herzprogramm. Vier Elektroden sitzen in einer senkrechten Ebene, alle gleich weit von der Herzmitte entfernt. Von vorn gesehen liegt L rechts, R links, H oben und F unten. In derselben Ebene liegt der Dipol des Herzmodells. Er ist klein gegen den Abstand der Elektroden, und das Gel leitet überall gleich gut. Der Einfluss der Körperoberfläche ist für alle vier Elektroden gleich. Rechne deshalb mit der Näherung für weit entfernte Elektroden. Das Gerät zeigt $U_{LR}=\\varphi_L-\\varphi_R$ und $U_{FH}=\\varphi_F-\\varphi_H$.\n\n| | $U_{LR}$ in mV | $U_{FH}$ in mV |\n|---|---|---|\n| erster Moment | 0,80 | 0,15 |\n| zweiter Moment | 0,50 | 1,20 |\n\nJemand sagt: „Die Spannung zwischen L und R ist gesunken. Also ist der Herzdipol schwächer geworden.“ Bestimme für beide Momente näherungsweise die Richtung und die Stärke des Dipolpfeils. Gib die Stärke als die Spannung an, die ein Elektrodenpaar längs des Pfeils zeigen würde. Beurteile damit die Aussage.\n\nBei einem weiteren Start des Programms sind zwei Bereiche nahe der Herzmitte gleichzeitig aktiv. Der Pfeil des einen zeigt zu L, der des anderen zu F. Das Gerät zeigt dieselben Werte wie im zweiten Moment. Erkläre, wie das möglich ist, und nenne eine Information über das Herz, die das Gerät deshalb nicht liefert.\n\n## B\n\nNun bildet das Programm eine gesunde Nervenfaser mit Myelinhülle und Schnürringen nach. Ein einzelner Impuls läuft durch die Faser. Das Modell enthält nur die Front der Erregung, nicht ihr Ende. Von außen wirkt die Front wie ein Dipol aus zwei Quellen mit den Potenzialen $+K/r$ und $-K/r$. Dabei ist $r$ der Abstand zur jeweiligen Quelle, und $K$ gibt die Stärke der Front an. Die positive Quelle läuft 12 mm vor der negativen.\n\nZwei Elektroden M und N sitzen hintereinander auf der Haut, genau über der Faser. In der Umgebung jeder Elektrode verläuft die Faser gerade und parallel zur Haut. Zwischen den beiden Messorten kann sich ihre Tiefe ändern. Der Einfluss der Hautgrenze ist in $K$ schon enthalten. Gemessen wird das Potenzial jeder Elektrode gegenüber einer weit entfernten Elektrode mit dem Potenzial null.\n\n- An M sind es 32 µV, wenn die positive Quelle senkrecht unter M liegt. Die Faser liegt dort 9,0 mm tief.\n- An N sind es in einem bestimmten Moment 9,0 µV. Wie tief die Faser dort liegt und wo die Front in diesem Moment war, wurde nicht notiert.\n\nJemand sagt: „Die Spannung an der Haut ist auf weniger als ein Drittel gefallen. Das beweist, dass der Impuls unterwegs mehr als zwei Drittel seiner Stärke verloren hat.“\n\nBestimme $K$ aus der Messung an M. Nimm dann an, dass $K$ an N genauso groß ist. Bestimme zwei Punkte oberhalb der Faser, die auf der Äquipotenziallinie zu 9,0 µV liegen. Der eine liegt senkrecht über der positiven Quelle. Der andere liegt senkrecht über der Stelle der Faser, die in Laufrichtung 24 mm vor der positiven Quelle ist. Gib für beide Punkte die Höhe über der Faser auf zwei geltende Ziffern an. Zeige für jede Höhe, wie du das Potenzial von 9,0 µV überprüft hast. Du kannst dafür eine Tabellenkalkulation verwenden. Beurteile damit die Behauptung. Nenne die Angabe, die noch fehlt, damit bei bekanntem $K$ die Tiefe unter N eindeutig feststeht. Erkläre außerdem, was mit der Membranspannung unter der Hülle und am nächsten Schnürring geschieht und welche Ionenkanäle sie dort zur vollen Spitze ansteigen lassen.\n\n## C\n\nAn N stört jetzt zusätzlich ein Magnetfeld. Sein Fluss durch die Schleife der Messleitung ändert sich in der Zeit von 1,5 ms bis 3,5 ms gleichmäßig. Das Programm startet zweimal denselben Impuls mit derselben Störung zur selben Zeit. Im zweiten Lauf ist die Schleife umgeklappt, sodass das Magnetfeld sie von der anderen Seite durchsetzt. Ihre Fläche, die Elektroden und ihre Anschlüsse am Gerät sind in beiden Läufen gleich. Die Tabelle zeigt die Anzeige $U$ für N.\n\n| $t$ in ms | 2,16 | 2,28 | 2,40 | 2,52 | 2,64 |\n|---|---|---|---|---|---|\n| erster Lauf, $U$ in µV | 24,2 | 21,0 | 12,0 | 3,0 | −0,2 |\n| zweiter Lauf, $U$ in µV | 0,2 | −3,0 | −12,0 | −21,0 | −24,2 |\n\nBestimme für alle fünf Zeitpunkte die Spannung, die von der Faser stammt, und die Induktionsspannung im ersten Lauf. Begründe, warum dein Verfahren die beiden Anteile trennt.\n\nAn M gibt es keine Störung. Dort wechselt die Spannung bei $t=0{,}40$ ms von positiv zu negativ. Entlang der Faser sind es von M bis N 100 mm. Berechne die Geschwindigkeit der Front. Begründe, warum der Vorzeichenwechsel der Faserspannung an M und N dieselbe Lage der Front anzeigt, auch wenn die Faser dort verschieden tief liegt.\n\n## D\n\nFür den späteren Einsatz muss neben der Messleitung von N ein langes, gerades Stromkabel liegen. Die Schleife der Messleitung hat eine Windung und die Fläche 30 cm². Kabel und Schleife ruhen und liegen in einer Ebene. Rechne in der ganzen Schleife mit dem Feld im Abstand 0,30 m vom Kabel. Die Rückleitung ist weit entfernt, andere Störungen gibt es nicht. Verwende $\\mu_0=4\\pi\\cdot10^{-7}$ T·m/A.\n\nAusgewertet wird die Anzeige nur von $t=2{,}0$ ms bis $t=3{,}0$ ms, während die Front an N vorbeiläuft. In dieser Zeit darf der Betrag der Induktionsspannung auf den Abschnitten mit gleichbleibender Änderungsrate des Stroms höchstens 1,0 µV betragen, wobei die einzelnen Umschaltzeitpunkte nicht mitzählen. Zwei Betriebsarten P und Q stehen zur Wahl. Die Tabelle gibt den Strom im Kabel an. Zwischen zwei benachbarten Zeitpunkten ändert er sich gleichmäßig.\n\n| $t$ in ms | 0 | 1,0 | 2,0 | 2,5 | 3,0 | 4,0 |\n|---|---|---|---|---|---|---|\n| Betrieb P, $I$ in A | 0 | 4,0 | 4,0 | 4,0 | 4,0 | 4,0 |\n| Betrieb Q, $I$ in A | 0 | 0,9 | 1,8 | 1,9 | 2,2 | 4,0 |\n\nJemand sagt: „In Betrieb P ändert sich der Strom am schnellsten, und während der Auswertung ist sein Magnetfeld das stärkere. Also eignet sich nur Betrieb Q.“ Bestimme im Zeitabschnitt von 2,0 bis 3,0 ms für jede Betriebsart die größte magnetische Flussdichte des Kabels und den größten Betrag der Induktionsspannung. Beurteile damit die Aussage und entscheide für jede Betriebsart, ob sie sich eignet. Begründe, welche Zeitabschnitte dafür zählen.\n\nIn einer dritten Betriebsart soll der Strom gleichmäßig von null auf 4,0 A steigen, auch während der ganzen Auswertung. Wie lange muss dieser Anstieg mindestens dauern?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Herzmodell**\n\nBei weit entfernten, gleich weit liegenden Elektroden zeigt jedes Paar eine Spannung proportional zur Komponente des Dipols längs seiner Achse. U_LR gibt also die Komponente nach L, U_FH die nach F (unten). Die Stärke ist U = √(U_LR² + U_FH²), der Winkel zur Waagerechten tan α = U_FH/U_LR.\n\n| Moment | Stärke | Richtung |\n|---|---|---|\n| 1 | √(0,80² + 0,15²) mV = **0,81 mV** | **11°** unter der Waagerechten Richtung L |\n| 2 | √(0,50² + 1,20²) mV = **1,30 mV** | **67°** unter der Waagerechten Richtung L |\n\n**Die Aussage ist falsch.** U_LR sinkt, aber der Dipol wird um den Faktor 1,6 stärker. Er hat sich nur nach unten gedreht.\n\n**Zwei Bereiche:** Ihre Pfeile addieren sich vektoriell, weil sich die Potenziale addieren. Ein Bereich mit 0,50 mV Richtung L und einer mit 1,20 mV Richtung F ergeben genau die Werte des zweiten Moments. Das Gerät liefert also nicht, wie viele Bereiche gerade aktiv sind (und auch nicht, wo sie liegen oder wie stark jeder einzelne ist).\n\n**B) Nervenfaser**\n\n**K aus M:** Die positive Quelle ist 9,0 mm entfernt, die negative 12 mm dahinter, also √(9² + 12²) mm = 15 mm.\n32 µV = K·(1/9 − 1/15)/mm = K·0,04444/mm\n**K = 720 µV·mm = 7,2·10⁻⁷ Vm**\n\n**Punkte mit 9,0 µV** (Höhe h mit Tabellenkalkulation durch Probieren gesucht, Abstände in mm):\n\nPunkt 1, über der positiven Quelle: φ = 720·(1/h − 1/√(h² + 12²))\n- h = 15: 10,5 µV\n- h = 18: 6,7 µV\n- h = 16: 720·(1/16 − 1/20) = 9,0 µV ✓\n\n**h₁ = 16 mm**\n\nPunkt 2, 24 mm vor der positiven Quelle (also 36 mm vor der negativen): φ = 720·(1/√(h² + 24²) − 1/√(h² + 36²))\n- h = 7,0: 9,17 µV\n- h = 8,0: 8,94 µV\n- h = 7,7: 720·(1/25,20 − 1/36,81) = 9,01 µV ✓\n\n**h₂ = 7,7 mm**\n\n**Beurteilung:** Die Behauptung ist nicht bewiesen. Bei unverändertem K entstehen 9,0 µV zum Beispiel in 16 mm Tiefe mit der Front unter N, oder in 7,7 mm Tiefe mit der positiven Quelle noch 24 mm vor N. Ein kleinerer Wert kann also von größerer Tiefe oder anderer Lage der Front kommen.\n\n**Fehlende Angabe:** die Lage der Front relativ zu N im Messmoment. Dann fällt φ mit wachsender Tiefe eindeutig ab, und es passt nur eine Tiefe.\n\n**Membranspannung:** Unter der Hülle breitet sich die Spannungsänderung passiv aus, durch Ströme im Inneren des Axons. Die Membran wird dort depolarisiert, die Änderung wird mit der Entfernung etwas kleiner, und es entsteht kein neues Aktionspotenzial. Am nächsten Schnürring wird die Schwelle überschritten. Dort öffnen spannungsgesteuerte Na⁺-Kanäle, Na⁺ strömt ein, und die Spannung steigt wieder zur vollen Spitze.\n\n**C) Störung an N**\n\nBeim Umklappen wechselt nur die Induktionsspannung ihr Vorzeichen, die Faserspannung bleibt gleich:\nU₁ = U_F + U_i und U₂ = U_F − U_i\nDaraus folgt U_F = (U₁ + U₂)/2 und U_i = (U₁ − U₂)/2.\n\n| t in ms | 2,16 | 2,28 | 2,40 | 2,52 | 2,64 |\n|---|---|---|---|---|---|\n| U_F in µV | 12,2 | 9,0 | 0 | −9,0 | −12,2 |\n| U_i (1. Lauf) in µV | 12,0 | 12,0 | 12,0 | 12,0 | 12,0 |\n\nKontrolle: U_i ist konstant, das passt zur gleichmäßigen Flussänderung.\n\n**Geschwindigkeit:** Der Vorzeichenwechsel liegt an N bei 2,40 ms.\nv = 0,100 m / (2,40 ms − 0,40 ms) = **50 m/s**\n\n**Begründung:** φ = K/r₊ − K/r₋ ist genau dann null, wenn r₊ = r₋ ist. Bei gerader, hautparalleler Faser ist r = √(x² + h²). Gleiche Abstände heißt also |x₊| = |x₋|: Die Elektrode liegt genau über der Mitte zwischen den beiden Quellen. Die Tiefe h fällt dabei heraus.\n\n**D) Stromkabel**\n\nB = μ₀I/(2πr) = 6,67·10⁻⁷ T/A · I\n|U_i| = A·ΔB/Δt = 3,0·10⁻³ m² · 6,67·10⁻⁷ T/A · |ΔI/Δt| = 2,0·10⁻⁹ Vs/A · |ΔI/Δt|\n\n| 2,0 bis 3,0 ms | größtes B | größtes \\|U_i\\| | geeignet? |\n|---|---|---|---|\n| P | 2,7 µT (4,0 A) | 0 | **ja** |\n| Q | 1,5 µT (2,2 A, bei 3,0 ms) | 1,2 µV (2,5 bis 3,0 ms: 600 A/s; davor 0,4 µV) | **nein** |\n\n**Die Aussage ist falsch.** Für die Induktion zählt nicht die Stärke des Feldes, sondern seine Änderung. Es zählen nur die Abschnitte von 2,0 bis 3,0 ms, weil nur dann ausgewertet wird und eine Induktionsspannung nur während der Flussänderung auftritt. Der schnelle Anstieg bei P (0 bis 1,0 ms, 8 µV) ist dann längst vorbei.\n\n**Dritte Betriebsart:**\n2,0·10⁻⁹ Vs/A · 4,0 A / T ≤ 1,0·10⁻⁶ V\n**T ≥ 8,0 ms**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Ein Messgerät am Kunstkörper“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was dafür gezählt hat |\n|---|---|---|\n| **A Herzmodell** | 3 / 3 | Beide Pfeile mit Stärke und Richtung, die Aussage widerlegt, die Vektorsumme erklärt und eine fehlende Information genannt. |\n| **B Nervenfaser** | 3 / 3 | K = 720 µV·mm, beide Höhen (16 mm und 7,7 mm) mit Probe, die fehlende Lage der Front und die Na⁺-Kanäle am Schnürring. |\n| **C Störung** | 3 / 3 | Die Anteile sauber getrennt und begründet, v = 50 m/s, und gezeigt, dass die Tiefe beim Nulldurchgang herausfällt. |\n| **D Stromkabel** | 3 / 3 | P geeignet und Q nicht, abschnittsweise beurteilt, Mindestdauer 8,0 ms. |\n\n**Zum Vergleich mit der Musterlösung** (ohne Einfluss auf die Punkte):\n- **Teil B:** Auch ein schwächerer Impuls könnte 9,0 µV erzeugen. Die Messung schließt einen Verlust also nicht aus, sie beweist ihn nur nicht. Deine Formulierung „nicht bewiesen“ trifft das genau.\n- **Teil D:** Bei Q läge der Mittelwert über die ganze Auswertung nur bei 0,8 µV und damit unter der Grenze. Du hast richtig jeden Abschnitt einzeln geprüft und so die 1,2 µV gefunden.\n\nDamit sind im aktuellen Schwerpunkt alle 20 Lernziele geschafft. Die Lernkarten sind für heute erledigt; die Prüfung dieser Karten öffnet morgen, weil du sie erst heute geübt hast.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+      "expectedStateVersion": 41,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a4b9640e-d810-5b4f-9c46-d7109a050322",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 32.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung! Zur Prüfung habe ich keine Fragen mehr, und ich habe heute noch Zeit. Ich würde gern weiterlernen und den nächsten Lernbereich nehmen, den du empfiehlst. Wenn du keinen bestimmten empfiehlst, nehme ich den ersten in deiner Liste.",
+   "coach": [
+    "Ich habe den ersten Bereich der Liste genommen, **Galaxien und Kosmologie**, da SkillPilot keinen bestimmten empfiehlt.\n\nDein aktives Lernziel: Galaxienentfernungen bestimmen und Verfahren beurteilen\n\n**Die Frage:** Wie misst man, wie weit eine Galaxie entfernt ist, wenn man nie hinreisen kann?\n\n**Ein Ansatz:** In einer fernen Galaxie findet man einen **Cepheiden**, also einen Stern, der regelmäßig heller und dunkler wird. Seine Periode beträgt 20 Tage. Von Cepheiden mit bekannter Entfernung weiß man: Je länger die Periode, desto größer die Leuchtkraft (die gesamte abgestrahlte Leistung). Auf der Erde messen wir nur den winzigen Teil davon, der pro Quadratmeter ankommt.\n\n**Was meinst du:** Wie könnte man aus der Leuchtkraft und dem, was bei uns ankommt, auf die Entfernung schließen? Überlege zum Beispiel, was mit dem ankommenden Licht passiert, wenn der Stern doppelt so weit weg ist.\n\nEine erste Idee genügt. Wenn dir Entfernungsbestimmung in der Astronomie noch neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:a906ebc1-1cae-56d1-97a7-68af7e34a21d",
+       "composition:de-de-gym-sekii-physics-lk:structure:91d69801-252c-5b99-a7fd-f23d4a689a31",
+       "composition:de-de-gym-sekii-physics-lk:structure:2dfd86d6-a864-561d-aac4-c44a4ae303f5",
+       "composition:de-de-gym-sekii-physics-lk:structure:b756986e-fa12-51ca-831d-b4ac4b739e65"
+      ],
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c52d55c3-b687-586c-b0f9-8ffcd1069424"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "206a7d3d-9b11-56be-89ff-73898445c4f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 2.6
+   }
+  }
+ ]
+}

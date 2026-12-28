@@ -1,0 +1,1573 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "800c3dd5-c89f-5bc4-a7a9-3afb142ceb76",
+ "label": "entropy-in-the-particle-model",
+ "title": "Entropie im Teilchenmodell",
+ "taskId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+ "contentSha256": "sha256:ade48635a9483d3659f8c9dbc5f0e72af8c5be1f29608d53b5ac1f7b61cecc4b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:882931dea937354d64ee3a631472fabe8617a1738401bfa75fc1bc3341bf4a01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-29e1811b",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "entropy-in-the-particle-model",
+   "the-carnot-efficiency-limit-for-a-heat-engine",
+   "sunspots-and-space-weather",
+   "gravity-and-satellite-clocks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-29e1811b/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:ac1beb22c73b0d7ce2740b9dc8fd4e0efa4255a64d7ee928a07ae97419e7e053",
+   "sha256": "sha256:b978fbe2bbd3725170538b742d16b2fba24137c598259cb3cdedf8ed14746749",
+   "bytes": 248728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 152,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+     "completed": true,
+     "turn": 6,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 9,
+   "conversation": 1,
+   "stoppedAtGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 10,
+   "newLearningSession": true,
+   "resumedAtGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9ae54935ad219646b584022d715de7827fb2e186d042d619ac03bf8d95572c6a",
+    "rubricRevision": "sha256:c7616bd9c47ed2ee86ecbeaab2358c0ac0ee28afd6ac384dbd49a36bfb02de82",
+    "fingerprint": "sha256:43cf0f792db7e85af4dbbf2bab746044a4a9c2b396b8591be20ecfb356eb20d0",
+    "passedAt": "2026-12-28T02:26:28.581719Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 17,
+   "taskCoverage": 1,
+   "handedInTurn": 18,
+   "evaluatedInTurn": 18,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 18,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 18,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9ae54935ad219646b584022d715de7827fb2e186d042d619ac03bf8d95572c6a",
+    "rubricRevision": "sha256:c7616bd9c47ed2ee86ecbeaab2358c0ac0ee28afd6ac384dbd49a36bfb02de82",
+    "fingerprint": "sha256:43cf0f792db7e85af4dbbf2bab746044a4a9c2b396b8591be20ecfb356eb20d0",
+    "passedAt": "2026-12-28T02:26:28.581719Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+   "toTitle": "Clausius-Ungleichung für Kreisprozesse deuten",
+   "to": {
+    "block": "the-carnot-efficiency-limit-for-a-heat-engine",
+    "unitId": "3a0eafe5-0e54-5744-8b89-d011c34f4c17"
+   },
+   "turn": 19,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 17,
+   "goalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "81a45dec-37be-529b-89ce-2f3101237293",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:22:15.141Z",
+   "endedAt": "2026-12-28T02:24:05.723Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:24:06.444Z",
+   "endedAt": "2026-12-28T02:26:51.413Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b61d233a-1902-526b-a9b5-6b3d553f4013": "Makrozustand und Mikrozustände unterscheiden",
+  "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8": "Boltzmann-Formel und Zählmodelle anwenden",
+  "77604656-7ffe-516c-8af3-7cbe7de2f2a4": "Mikroskopische und makroskopische Entropie verbinden",
+  "161502b8-e52d-58d0-8f01-9f777b56d392": "Entropieaussagen mit Systemgrenzen und Mikrozuständen prüfen",
+  "0fc73c22-db0f-503a-84a7-49ad8dbc1c84": "Ein Speicher für Argon",
+  "81a45dec-37be-529b-89ce-2f3101237293": "Clausius-Ungleichung für Kreisprozesse deuten",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "bebc3738-0be6-52cf-83db-f8b948f7cf7b": "Sonnenradius aus Beobachtungsdaten abschätzen"
+ },
+ "cost": {
+  "coachUsd": 1.1755,
+  "learnerUsd": 0.1573,
+  "totalUsd": 1.3328
+ },
+ "startedAt": "2026-12-28T02:22:15.141Z",
+ "finishedAt": "2026-12-28T02:26:51.413Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe das vorgeschlagene nächste Lernziel „Makrozustand und Mikrozustände unterscheiden“ aktiviert und lade jetzt die Inhalte dazu.",
+    "Dein aktives Lernziel: Makrozustand und Mikrozustände unterscheiden\n\nHeute geht es darum, warum ein Gas von außen völlig unverändert aussehen kann, obwohl in seinem Inneren ständig etwas passiert.\n\n**Die Ausgangsfrage:** In einem geschlossenen Behälter ist Helium. Die Messgeräte zeigen\n\n$$p = 1{,}0\\cdot10^5\\,\\mathrm{Pa},\\quad V = 1{,}0\\cdot10^{-3}\\,\\mathrm{m^3},\\quad T = 290\\,\\mathrm{K}$$\n\nEine Minute später zeigen sie genau dasselbe.\n\n**Ist im Gas in dieser Minute also nichts passiert?** Was meinst du und warum? Denk dabei an die einzelnen Heliumatome.\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es an einem kleinen Modell mit vier Atomen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b61d233a-1902-526b-a9b5-6b3d553f4013"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b61d233a-1902-526b-a9b5-6b3d553f4013"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81a45dec-37be-529b-89ce-2f3101237293"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, es ist sehr wohl etwas passiert: Die Heliumatome fliegen die ganze Zeit herum, stoßen zusammen und ändern dabei Ort und Geschwindigkeit. Von außen merkt man das nicht, weil p, V und T nur Durchschnittswerte über sehr viele Atome sind, die ungefähr gleich bleiben.",
+   "coach": [
+    "Genau, das trifft den Kern. Die Atome ändern ständig Ort und Geschwindigkeit, während die Messwerte für das Gas als Ganzes gleich bleiben.\n\nEine kleine Präzisierung: Druck und Temperatur entstehen aus dem gemittelten Verhalten sehr vieler Atome. Das Volumen ist dagegen kein Durchschnittswert, sondern hier durch den Behälter vorgegeben.\n\nDafür gibt es zwei Fachbegriffe:\n- **Makrozustand:** beschreibt das Gas als Ganzes, etwa durch p, V und T.\n- **Mikrozustand:** gibt für jedes einzelne Teilchen an, wo es ist und wie es sich bewegt.\n\nJetzt wendest du das selbst an.\n\n### Drei Argonatome in einem Glasrohr\nEin senkrechtes Glasrohr enthält Argon.\n\n**a)** Ordne jede Angabe dem Makrozustand oder dem Mikrozustand zu: der Druck im Rohr, das Volumen des Rohrs, eine Liste mit Ort und Geschwindigkeit jedes Atoms.\n\n**b)** Ein Modell hat nur drei Atome A, B und C. Ein Mikrozustand nennt in diesem Modell für jedes Atom nur die Hälfte und die kinetische Energie. Der Makrozustand ist durch zwei Größen festgelegt: die Zahl der Atome in der oberen Hälfte und die gesamte kinetische Energie. Die Tabelle nennt für jedes Atom die Hälfte und die Energie in $10^{-21}\\,\\mathrm{J}$. Welche Zustände gehören zum selben Makrozustand?\n\n| Zustand | A | B | C |\n|---|---|---|---|\n| 1 | oben, 4 | unten, 6 | unten, 8 |\n| 2 | unten, 8 | oben, 4 | unten, 6 |\n| 3 | oben, 4 | unten, 6 | unten, 10 |\n| 4 | unten, 6 | unten, 5 | oben, 7 |\n\n**c)** Jetzt ist im selben Modell nur der Makrozustand bekannt: Zwei Atome sind oben, die gesamte Energie ist $12\\cdot10^{-21}\\,\\mathrm{J}$. Gib zwei verschiedene Mikrozustände an, die dazu passen. Lässt sich die Energie von Atom A bestimmen? Begründe.\n\n**d)** Am großen Rohr zeigt das Manometer nach einer Stunde wieder denselben Druck. Auch Volumen und Temperatur sind gleich. Jemand folgert: „Dann sind alle Atome wieder an ihren alten Plätzen.“ Finde den Fehler.\n\nSchreib zu b) und c) kurz dazu, wie du darauf kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Makrozustand: Druck im Rohr und Volumen des Rohrs, weil sie das Gas als Ganzes bzw. seine äußeren Bedingungen beschreiben.\n- Mikrozustand: die Liste mit Ort und Geschwindigkeit jedes Atoms.\n\n**b)** Ich zähle für jeden Zustand die Atome oben und addiere die Energien (in 10⁻²¹ J):\n\n| Zustand | oben | Gesamtenergie |\n|---|---|---|\n| 1 | 1 (A) | 4 + 6 + 8 = 18 |\n| 2 | 1 (B) | 8 + 4 + 6 = 18 |\n| 3 | 1 (A) | 4 + 6 + 10 = 20 |\n| 4 | 1 (C) | 6 + 5 + 7 = 18 |\n\nDie Zustände **1, 2 und 4** gehören zum selben Makrozustand (1 Atom oben, 18·10⁻²¹ J). Zustand 3 hat zwar auch ein Atom oben, aber eine andere Gesamtenergie. Welches Atom oben ist, spielt für den Makrozustand keine Rolle.\n\n**c)** Ich brauche genau zwei Atome oben und Energien, die zusammen 12·10⁻²¹ J ergeben.\n- Mikrozustand I: A oben 2, B oben 4, C unten 6 (Summe 12)\n- Mikrozustand II: A oben 5, B unten 3, C oben 4 (Summe 12)\n\nDie Energie von A lässt sich **nicht** bestimmen. Beide Mikrozustände passen zum Makrozustand, aber A hat einmal 2 und einmal 5. Der Makrozustand legt nur die Summe fest, nicht ihre Verteilung auf die Atome.\n\n**d)** Der Fehler ist, aus dem gleichen Makrozustand auf den gleichen Mikrozustand zu schließen. Zu denselben Werten von p, V und T passen sehr viele verschiedene Anordnungen und Geschwindigkeiten der Atome. Die Atome haben sich in der Stunde weiterbewegt und sind fast sicher nicht wieder alle an ihren alten Plätzen.",
+   "coach": [
+    "Sehr gut gelöst, alle vier Teile stimmen. **„Makrozustand und Mikrozustände unterscheiden“ beherrschst du nach meiner Einschätzung, und das ist gespeichert.**\n\n- **a)** Die Zuordnung stimmt.\n- **b)** Du hast bei jedem Zustand beide Größen geprüft. So fällt Zustand 3 richtig heraus, obwohl auch dort nur ein Atom oben ist.\n- **c)** Deine zwei Mikrozustände passen, und die Begründung trifft es: Festgelegt ist die Summe, nicht die Verteilung auf die Atome.\n- **d)** Richtig erkannt: Gleicher Makrozustand heißt nicht gleicher Mikrozustand.\n\nAls Nächstes sind **2 Lernkarten dieser Einheit fällig**. Danach käme „Boltzmann-Formel und Zählmodelle anwenden“: Damit berechnest du, warum manche Makrozustände viel häufiger vorkommen als andere.\n\nMöchtest du jetzt mit den 2 Karten weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b61d233a-1902-526b-a9b5-6b3d553f4013",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 2 Lernkarten zur Einheit „Entropie im Teilchenmodell“ sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit „Boltzmann-Formel und Zählmodelle anwenden“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "800c3dd5-c89f-5bc4-a7a9-3afb142ceb76",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Boltzmann-Formel und Zählmodelle anwenden\n\nBisher hast du Mikrozustände einzeln angegeben. Jetzt **zählst** du sie und siehst daran, warum manche Makrozustände viel häufiger vorkommen als andere.\n\n**Die Ausgangsfrage:** Vier Atome A, B, C und D fliegen in einem Kasten mit zwei gleich großen Hälften. Jedes ist unabhängig von den anderen gleich wahrscheinlich links oder rechts.\n\n**Was kommt häufiger vor: alle vier links oder zwei auf jeder Seite? Und kannst du abschätzen, um wie viel häufiger?**\n\nProbier es ruhig selbst, zum Beispiel indem du die möglichen Verteilungen zählst. Oder schreib „Erklär es mir“, dann zeige ich dir das Zählen und Boltzmanns Formel $S = k_\\mathrm{B}\\ln\\Omega$."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81a45dec-37be-529b-89ce-2f3101237293"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich zähle alle Möglichkeiten: Jedes der 4 Atome kann links oder rechts sein, also gibt es 2·2·2·2 = 16 Verteilungen, die alle gleich wahrscheinlich sind.\n\n- Alle vier links: nur 1 Möglichkeit (LLLL), also 1/16.\n- Zwei links und zwei rechts: Die linken Atome können AB, AC, AD, BC, BD oder CD sein, also 6 Möglichkeiten und damit 6/16.\n\n„Zwei auf jeder Seite“ kommt also etwa **6-mal so häufig** vor wie „alle vier links“. Zur Kontrolle: 1 + 4 + 6 + 4 + 1 = 16.",
+   "coach": [
+    "Richtig, sauber gezählt, auch mit der Kontrolle über die Summe 16. Genau genommen ist „zwei und zwei“ exakt 6-mal so wahrscheinlich wie „alle links“.\n\nDazu kommen jetzt zwei Werkzeuge:\n\n- **Abkürzung beim Zählen:** Die Zahl der Mikrozustände heißt $\\Omega$. Wählst du aus $N$ Teilchen $n$ aus, ist $\\Omega = \\binom{N}{n}$ (Taschenrechnertaste nCr). Bei dir war das $\\binom{4}{2}=6$.\n- **Entropie:** Boltzmanns Formel lautet $S = k_\\mathrm{B}\\ln\\Omega$. Durch den Logarithmus addieren sich die Entropien unabhängiger Systeme, während sich ihre $\\Omega$ multiplizieren.\n\n### Sechs kleine Magnete\nIn einem Kristallmodell sitzen sechs winzige Magnete auf festen, nummerierten Plätzen. Jeder zeigt entweder nach oben oder nach unten. Beides ist gleich wahrscheinlich, und die Magnete beeinflussen sich nicht. Der Makrozustand ist die Zahl $n$ der Magnete, die nach oben zeigen. Verwende $k_\\mathrm{B}=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$.\n\n**a)** Berechne $\\Omega$ für $n=0$, $n=1$ und $n=3$. Berechne die Entropien für $n=1$ und $n=3$ und vergleiche sie.\n\n**b)** Wie groß ist der Anteil aller Mikrozustände, bei denen zwei, drei oder vier Magnete nach oben zeigen? Vergleiche ihn mit dem Anteil für „alle sechs nach oben“.\n\n**c)** Ein Makrozustand hat die Entropie $3{,}74\\cdot10^{-23}\\,\\mathrm{J/K}$. Wie viele Magnete können nach oben zeigen?\n\n**d)** Jemand sagt: „Alle sechs nach oben ist seltener als die Folge oben, unten, unten, oben, unten, oben. Die zweite Folge ist nämlich unordentlicher.“ Finde den Fehler. Erkläre auch, warum bei sehr vielen Magneten trotzdem fast immer ungefähr die Hälfte nach oben zeigt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ω = (6 über n)\n- n = 0: Ω = 1\n- n = 1: Ω = 6\n- n = 3: Ω = 20\n\nEntropien mit S = k_B · ln Ω:\n- S(1) = 1,38·10⁻²³ J/K · ln 6 = 1,38·10⁻²³ · 1,792 ≈ **2,47·10⁻²³ J/K**\n- S(3) = 1,38·10⁻²³ J/K · ln 20 = 1,38·10⁻²³ · 2,996 ≈ **4,13·10⁻²³ J/K**\n\nS(3) ist größer, aber nur etwa 1,7-mal so groß, obwohl Ω mehr als 3-mal so groß ist. Das liegt am Logarithmus.\n\n**b)** Insgesamt gibt es 2⁶ = 64 Mikrozustände.\n- n = 2, 3, 4: 15 + 20 + 15 = 50, also 50/64 ≈ **78 %**\n- n = 6: 1/64 ≈ **1,6 %**\n\nDer erste Anteil ist 50-mal so groß.\n\n**c)** ln Ω = S/k_B = 3,74 / 1,38 = 2,710, also Ω = e^2,710 ≈ 15.\n(6 über n) = 15 gilt für **n = 2 oder n = 4**. Aus der Entropie allein kann man das nicht unterscheiden.\n\n**d)** Der Fehler: Hier wird eine einzelne Folge mit einem ganzen Makrozustand verwechselt. „Alle oben“ und „oben, unten, unten, oben, unten, oben“ sind beide genau ein Mikrozustand und haben beide die Wahrscheinlichkeit 1/64. Keine ist seltener, egal wie unordentlich sie aussieht. Häufiger ist nur der Makrozustand n = 3, weil 20 verschiedene Folgen dazu gehören.\n\nBei sehr vielen Magneten gehören fast alle Mikrozustände zu Makrozuständen mit ungefähr der Hälfte nach oben, weil es dafür gewaltig viele Verteilungsmöglichkeiten gibt und für „fast alle oben“ nur sehr wenige. Da jeder Mikrozustand gleich wahrscheinlich ist, landet man also fast immer in der Nähe der Hälfte. „Ungefähr“ heißt dabei: der Anteil liegt nahe 50 %, nicht dass es exakt N/2 sein müssen.",
+   "coach": [
+    "Alle vier Teile sind richtig. **„Boltzmann-Formel und Zählmodelle anwenden“ beherrschst du nach meiner Einschätzung, und das ist gespeichert.**\n\n- **a)** Ω und die Entropien stimmen, und du hast richtig gesehen, dass der Logarithmus den Unterschied staucht.\n- **b)** 50/64 gegenüber 1/64 ist korrekt.\n- **c)** Du hast beide Lösungen gefunden, n = 2 und n = 4. Gerade die zweite wird leicht übersehen.\n- **d)** Die Unterscheidung zwischen einzelner Folge und Makrozustand sitzt, auch die Erklärung für viele Magnete einschließlich der Bedeutung von „ungefähr“.\n\nJetzt ist **1 Lernkarte dieser Einheit fällig**. Danach käme „Mikroskopische und makroskopische Entropie verbinden“: Dort führt dich dein Abzählen zu einer Formel für die Entropieänderung eines Gases, das sich ausdehnt.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "77604656-7ffe-516c-8af3-7cbe7de2f2a4"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit „Mikroskopische und makroskopische Entropie verbinden“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "800c3dd5-c89f-5bc4-a7a9-3afb142ceb76",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mikroskopische und makroskopische Entropie verbinden\n\nDu kannst Entropieänderungen idealer Gase schon makroskopisch berechnen und mit $S = k_\\mathrm{B}\\ln\\Omega$ Mikrozustände zählen. Jetzt prüfst du, ob beide Wege zusammenpassen.\n\n**Die Ausgangsfrage:** $0{,}100\\,\\mathrm{mol}$ eines idealen Gases verdoppeln bei gleicher Temperatur ihr Volumen. Aus der makroskopischen Rechnung folgt $\\Delta S \\approx 0{,}576\\,\\mathrm{J/K}$. **Liefert das Zählen von Mikrozuständen denselben Wert?**\n\nFang klein an: Teile den Raum in Gedanken in gleich große Zellen, vorher **drei**, nachher **sechs**.\n\n**Wie viele Möglichkeiten für die Orte gibt es vorher und nachher bei einem Atom und bei zwei Atomen? Und um welchen Faktor wächst die Zahl wohl bei $N$ Atomen?**\n\nVersuch es einmal, oder schreib „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "77604656-7ffe-516c-8af3-7cbe7de2f2a4"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81a45dec-37be-529b-89ce-2f3101237293"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du wiederkommst, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mikroskopische und makroskopische Entropie verbinden\n\nDu kennst vermutlich den Versuch mit den zwei Flaschen: 0,100 mol Gas verdoppeln bei gleicher Temperatur ihr Volumen. Aus Wärme und Temperatur folgt ΔS ≈ 0,576 J/K. **Kommt man auf denselben Wert, wenn man nur Mikrozustände zählt?** Das finden wir jetzt heraus.\n\nWir fangen klein an. Stell dir den Raum in gleich große Zellen geteilt vor: **vorher 3 Zellen, nachher 6**. Die Atome bewegen sich unabhängig voneinander, und mehrere dürfen in derselben Zelle sein.\n\n**Wie viele Möglichkeiten für die Orte gibt es vorher und nachher bei einem Atom und bei zwei Atomen? Und um welchen Faktor wächst die Zahl wohl bei N Atomen?**\n\nSchreib einfach deine Idee mit kurzer Begründung, auch wenn du unsicher bist. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon weiter warst, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81a45dec-37be-529b-89ce-2f3101237293"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vorher gibt es bei einem Atom 3 Möglichkeiten und nachher 6. Bei zwei Atomen sind es vorher 3·3 = 9 und nachher 6·6 = 36, weil jedes Atom unabhängig vom anderen in jeder Zelle sein kann. Bei N Atomen sind es also 3^N und 6^N, der Faktor wäre 6^N/3^N = 2^N (Probe für N = 2: 36/9 = 4 = 2²).",
+   "coach": [
+    "Richtig, und sauber begründet: Jedes unabhängige Atom bringt seinen eigenen Faktor 2 mit, deshalb steht N im Exponenten.\n\nBisher hast du nur die **Orte** gezählt, und zwar für eine Verdopplung. Jetzt verallgemeinern wir das und schlagen die Brücke zur Entropie.\n\nEin ideales Gas mit N Atomen dehnt sich von V₁ auf V₂ aus. Am Anfang und am Ende ist es im Gleichgewicht und hat dieselbe Temperatur.\n\n1. Zu einem Mikrozustand gehören neben den Orten auch die **Geschwindigkeiten**. Warum darfst du sie beim Verhältnis Ω₂/Ω₁ trotzdem weglassen? Wie lautet dann Ω₂/Ω₁?\n2. Leite daraus mit der Boltzmann-Formel die Entropieänderung ΔS her, zuerst mit der Teilchenzahl N und dann mit der Stoffmenge n.\n\nSchreib deine Rechenschritte mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Geschwindigkeiten darf ich weglassen, weil die Temperatur am Anfang und am Ende gleich ist. Beim idealen Gas heißt das gleiche Bewegungsenergie, also stehen den Atomen vorher und nachher gleich viele Geschwindigkeitsverteilungen zur Verfügung. Da Orte und Geschwindigkeiten unabhängig voneinander sind, gilt Ω = Ω_Ort · Ω_Geschw, und Ω_Geschw kürzt sich im Verhältnis.\n\nFür die Orte gilt: Die Zahl der Zellen ist proportional zum Volumen. Jedes Atom hat also V₂/V₁-mal so viele Möglichkeiten wie vorher, und damit ist Ω₂/Ω₁ = (V₂/V₁)^N.\n\n2. Mit S = k_B · ln Ω:\n\nΔS = S₂ − S₁ = k_B · ln Ω₂ − k_B · ln Ω₁ = k_B · ln(Ω₂/Ω₁)\n= k_B · ln((V₂/V₁)^N) = N · k_B · ln(V₂/V₁)\n\nMit N = n · N_A und N_A · k_B = R folgt:\n\nΔS = n · R · ln(V₂/V₁)\n\nProbe mit den Flaschen: 0,100 mol · 8,314 J/(mol·K) · ln 2 = 0,8314 J/K · 0,6931 ≈ 0,576 J/K. Das ist derselbe Wert wie aus Wärme und Temperatur.",
+   "coach": [
+    "**Richtig, und das Lernziel ist jetzt als gemeistert gespeichert.**\n\n- **Geschwindigkeiten:** Gleiche Temperatur bedeutet beim idealen Gas bei festem N die gleiche Bewegungsenergie. Deshalb kürzt sich Ω_Geschw heraus.\n- **Orte:** Aus „Zellenzahl proportional zum Volumen“ und unabhängigen Atomen folgt (V₂/V₁)^N.\n- **Entropie:** Deine Herleitung bis n·R·ln(V₂/V₁) ist vollständig, und die Probe mit 0,576 J/K stimmt.\n\nDamit hast du gezeigt, dass das Zählen von Mikrozuständen und die Rechnung mit Wärme und Temperatur hier dasselbe ΔS liefern.\n\nAus dieser Einheit ist **1 Lernkarte fällig**. Danach ginge es mit **„Entropieaussagen mit Systemgrenzen und Mikrozuständen prüfen“** weiter.\n\nMöchtest du jetzt die Karte wiederholen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "161502b8-e52d-58d0-8f01-9f777b56d392"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entropieaussagen mit Systemgrenzen und Mikrozuständen prüfen\n\nJetzt wird es etwas kniffliger. Draußen sind es −10 °C, und eine Schale Wasser gefriert von selbst. Aus beweglichen Molekülen wird ein regelmäßiger Kristall, seine Entropie **sinkt**. Jemand behauptet: **„Damit ist der zweite Hauptsatz verletzt.“**\n\nPrüfe das mit diesen Werten:\n\n- 18 g Wasser gefrieren bei konstant 273 K und geben dabei 6000 J Wärme ab.\n- Die umgebende Luft nimmt diese Wärme bei 263 K auf und erwärmt sich dabei praktisch nicht.\n\n1. Wo legst du die **Systemgrenze**, damit du den zweiten Hauptsatz anwenden darfst?\n2. Wie groß sind die Entropieänderungen, und was folgt für die Behauptung?\n3. Was passiert dabei mit der Zahl der **Mikrozustände** beim Wasser und bei der Luft?\n\nProbier es mit deiner eigenen Idee. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81a45dec-37be-529b-89ce-2f3101237293"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Systemgrenze:** Das Wasser allein ist kein abgeschlossenes System, weil es Wärme abgibt. Der zweite Hauptsatz (ΔS ≥ 0) gilt aber für abgeschlossene Systeme. Ich ziehe die Grenze also um Wasser **und** die umgebende Luft und nehme an, dass über diese Grenze keine Wärme mehr geht.\n\n2. **Entropieänderungen** (mit ΔS = Q/T, weil beide Temperaturen konstant sind):\n- Wasser: ΔS_W = −6000 J / 273 K ≈ −21,98 J/K\n- Luft: ΔS_L = +6000 J / 263 K ≈ +22,81 J/K\n- Gesamt: ΔS ≈ +0,84 J/K > 0\n\nDie Behauptung ist also falsch. Die Entropie des Wassers darf sinken, weil die der Luft stärker zunimmt. Das liegt daran, dass dieselbe Wärme bei der tieferen Temperatur mehr Entropie bringt.\n\n3. **Mikrozustände:** Aus S = k_B · ln Ω folgt ln(Ω_nachher/Ω_vorher) = ΔS/k_B, mit k_B = 1,38·10⁻²³ J/K.\n- Wasser: ln-Verhältnis ≈ −21,98 / 1,38·10⁻²³ ≈ −1,59·10²⁴. Ω wird viel kleiner, weil die Moleküle im Kristall feste Plätze haben.\n- Luft: ln-Verhältnis ≈ +1,65·10²⁴. Ω wird viel größer, weil die Luft mehr Energie auf ihre Moleküle verteilen kann.\n- Gesamt: Die Zahlen werden multipliziert, Ω_ges = Ω_W · Ω_L, also addieren sich die Logarithmen: ≈ +0,84 / 1,38·10⁻²³ ≈ +6,1·10²². Ω_ges wächst um den Faktor e^(6,1·10²²).\n\nKurze Probe: Das Vorzeichen passt, denn bei −10 °C gefriert Wasser ja wirklich von selbst.",
+   "coach": [
+    "Das ist vollständig richtig: Die Systemgrenze passt, alle drei Entropiewerte stimmen, und die Mikrozustände hast du sauber über die Logarithmen verknüpft. Die lokale Abnahme ist mit dem zweiten Hauptsatz vereinbar, weil die Gesamtentropie steigt.\n\nEine Frage fehlt noch. Beim Gefrieren passten „sieht ordentlicher aus“ und „hat weniger Entropie“ zusammen. **Kann man sich darauf verlassen?**\n\n**a)** Vier unterscheidbare Atome verteilen sich auf die linke (L) und rechte (R) Hälfte eines Kastens. Der Makrozustand ist „zwei links, zwei rechts“. Jemand sagt: *„Die Verteilung LLRR (Atome 1 bis 4) ist ordentlicher als LRRL, also hat sie weniger Entropie.“* Stimmt das?\n\n**b)** Jemand vergleicht 18 g **zerstoßenes Eis** mit 18 g **klarem, ruhigem Wasser**, beide bei 273 K: *„Der Eishaufen sieht viel unordentlicher aus, also hat er mehr Entropie als das Wasser.“* Prüfe das.\n\nBegründe jeweils kurz, und sag am Ende in einem Satz, worauf es bei der Entropie statt auf das Aussehen ankommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Nein, das stimmt nicht. LLRR und LRRL sind zwei einzelne **Mikrozustände** desselben Makrozustands „zwei links, zwei rechts“. Entropie gehört zum Makrozustand: S = k_B · ln Ω, wobei Ω alle passenden Mikrozustände zählt.\n\nΩ = 4!/(2!·2!) = 6 (LLRR, LRLR, LRRL, RLLR, RLRL, RRLL)\n\nBeide Verteilungen gehören also zu S = k_B · ln 6. Dass LLRR ordentlicher aussieht, ändert daran nichts.\n\n**b)** Auch das stimmt nicht, das ruhige Wasser hat mehr Entropie. Um das Eis bei 273 K zu schmelzen, muss man ihm 6000 J zuführen:\n\nΔS = +6000 J / 273 K ≈ +22 J/K\n\nIm Eis sitzen die Moleküle auch in den kleinen Stücken auf festen Gitterplätzen, im Wasser können sie ihre Plätze und Ausrichtungen wechseln. Deshalb hat das Wasser viel mehr Mikrozustände.\n\nDie durcheinanderliegenden Stücke bringen zwar ein paar Anordnungen dazu, aber das ist winzig. Grob abgeschätzt bei 1000 vertauschbaren Stücken: k_B · ln(1000!) ≈ 1,38·10⁻²³ J/K · 5900 ≈ 8·10⁻²⁰ J/K, also nichts gegen 22 J/K.\n\n**Fazit:** Es kommt nicht darauf an, wie unordentlich etwas aussieht, sondern wie viele Mikrozustände mit dem Makrozustand (z. B. Energie, Volumen, Teilchenzahl) vereinbar sind.",
+   "coach": [
+    "**Alles richtig, das Lernziel ist jetzt als gemeistert gespeichert.**\n\n- **LLRR und LRRL:** Beides sind Mikrozustände desselben Makrozustands mit Ω = 6, also gehört zu beiden dieselbe Entropie.\n- **Eis und Wasser:** Du hast mit 22 J/K argumentiert und zusätzlich abgeschätzt, dass die Anordnung der Bruchstücke dagegen verschwindend wenig ausmacht. Dieser Größenvergleich ist sehr überzeugend.\n\nAus dieser Einheit ist **1 Lernkarte fällig**. Danach käme die **Prüfungsaufgabe „Ein Speicher für Argon“**. Dort arbeitest du allein und gibst deine Lösung einmal komplett ab, Hinweise gibt es vorher nicht.\n\nMöchtest du so weitermachen, oder hast du noch Fragen zum letzten Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "161502b8-e52d-58d0-8f01-9f777b56d392",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0fc73c22-db0f-503a-84a7-49ad8dbc1c84"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann zuerst die Karte: Ich habe die Wiederholung für deine **1 fällige Lernkarte** gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib mir danach **„fertig“**, dann geht es mit der Prüfungsaufgabe **„Ein Speicher für Argon“** weiter. Wenn die Kartenansicht bei dir nicht erscheint, sag Bescheid, dann machen wir ohne sie weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "800c3dd5-c89f-5bc4-a7a9-3afb142ceb76",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Ein Speicher für Argon\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib deine Lösung einmal vollständig ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Labor plant einen Speicher für das Edelgas Argon. Im Speicher liegt poröse Kohle. An ihrer Oberfläche können sich Argonatome festsetzen. Alle Zahlen sind für diese Aufgabe erdachte Modellwerte. Verwende k_B = 1,38·10⁻²³ J/K, N_A = 6,02·10²³ mol⁻¹ und R = 8,31 J/(mol·K).\n\n## A\n\nEin Modell der Oberfläche hat zwölf Plätze in einer Reihe, nummeriert von eins bis zwölf. Auf jeden Platz passt höchstens ein Atom. Ein Bild zeigt genau, welche Plätze besetzt sind. Welches Atom auf welchem Platz sitzt, zählt nicht. Ein Messgerät meldet nur, wie viele Plätze besetzt sind. Es meldet sechs. Alle Bilder mit sechs besetzten Plätzen sind gleich wahrscheinlich.\n\n| | besetzte Plätze |\n|---|---|\n| Bild 1 | 1, 3, 5, 7, 9, 11 |\n| Bild 2 | 1, 2, 5, 8, 9, 12 |\n\nJemand behauptet: „Bild 1 ist ordentlicher als Bild 2. Also ist die Entropie bei Bild 1 kleiner.“\n\n- Gib an, was hier der Makrozustand und was ein Mikrozustand ist.\n- Berechne, wie viele Mikrozustände zur Meldung des Messgeräts passen.\n- Beurteile damit die Behauptung.\n\nDanach meldet ein zweites Messgerät zusätzlich, dass auf den Plätzen eins bis sechs genau drei Atome sitzen.\n\n- Berechne, wie viele Bilder zu beiden Meldungen passen.\n- Erkläre, ob die Entropie des genauer beschriebenen Makrozustands größer oder kleiner ist als bei der ersten Meldung allein.\n\n## B\n\nEine Simulation verteilt 20 nummerierte Atome auf zwei gleich große, verbundene Kammern. Jede einzelne Zuordnung der Atome zu den Kammern ist gleich wahrscheinlich. In einem sehr langen Lauf kommt die Verteilung mit zehn Atomen in jeder Kammer rund 162-mal so oft vor wie eine andere Verteilung. Bei dieser anderen Verteilung sind in der ersten Kammer weniger Atome als in der zweiten.\n\n- Bestimme, wie viele Atome dort in der ersten Kammer sind.\n- Gib an, welche der beiden Verteilungen die größere Entropie hat, und berechne den Unterschied der Entropien.\n\nDann läuft die Simulation mit 2000 statt mit 20 Atomen.\n\n- Erkläre, warum man nun fast nur noch annähernd gleichmäßige Verteilungen sieht, obwohl jede einzelne Zuordnung gleich wahrscheinlich bleibt.\n\n## C\n\nEin starrer Behälter ohne Kohle hat das Volumen V₁ = 3,00·10⁻³ m³. Er enthält 0,250 mol Argon mit der Temperatur 300 K. Das Argon verhält sich wie ein klassisches ideales Gas. Ein Ventil öffnet den Weg in einen leeren, starren Zusatzbehälter. Danach füllt das Gas das Gesamtvolumen V₂ beider Behälter und kommt ins Gleichgewicht. Der Versuch läuft zweimal und beginnt beide Male im selben Zustand. Für jeden Lauf gibt es einen eigenen Zusatzbehälter. In Lauf 2 wird das Gas nach dem Öffnen außerdem erwärmt. Im Protokoll fehlen die Volumen der Zusatzbehälter.\n\n| | Temperatur am Ende | Entropiezunahme des Gases |\n|---|---|---|\n| Lauf 1 | 300 K | 2,88 J/K |\n| Lauf 2 | 330 K | 2,88 J/K |\n\nJemand schließt daraus: „Die Entropie ist in beiden Läufen gleich stark gestiegen. Also sind beide Zusatzbehälter gleich groß.“\n\n- Leite mit dem Teilchenmodell ein Verhältnis der Zahlen der Mikrozustände her, das nur von der Teilchenzahl und den Volumen V₁ und V₂ abhängt.\n- Leite daraus eine Formel für ΔS mit der Stoffmenge her.\n- Entscheide mit Begründung, für welchen Lauf diese Formel allein genügt, um das Volumen des Zusatzbehälters zu bestimmen.\n- Berechne es für diesen Lauf.\n- Beurteile dann den Schluss: Ist der Zusatzbehälter im anderen Lauf gleich groß, größer oder kleiner? Begründe. Eine Rechnung ist dafür nicht nötig.\n\n## D\n\nNun wird der Speicher mit Kohle benutzt. Er ist starr und verschlossen und steht in einem großen Kältebad mit 150 K. Gasförmiges Argon setzt sich darin von selbst auf der Kohle fest. Vorher und nachher hat der Speicher die Temperatur des Bades. Die Entropie des Speichers mit seinem gesamten Inhalt sinkt dabei um 4,00 J/K. Er gibt 750 J Wärme an das Bad ab. Sonst ändert sich nichts. Jemand sagt: „Hier nimmt die Entropie von selbst ab. Das widerspricht dem zweiten Hauptsatz.“\n\n- Lege geeignete Systemgrenzen fest und beurteile die Aussage mit einer Rechnung.\n- Gib auch an, wie sich die Zahl der Mikrozustände des Gesamtsystems ändert.\n- Bestimme außerdem, bis zu welcher Badtemperatur derselbe Vorgang mit dem zweiten Hauptsatz vereinbar wäre. Nimm dafür an, dass die 4,00 J/K und die 750 J gleich bleiben und der Speicher wieder vorher und nachher die Temperatur des Bades hat.\n\n---\n\nDu kannst deine Lösung als Text oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fc73c22-db0f-503a-84a7-49ad8dbc1c84"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81a45dec-37be-529b-89ce-2f3101237293"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A\n\n**Makrozustand:** Von den 12 Plätzen sind 6 besetzt (die Meldung des Messgeräts).\n**Mikrozustand:** ein bestimmtes Bild, also welche Plätze genau besetzt sind.\n\n**Anzahl:** 6 aus 12 Plätzen auswählen, die Atome sind nicht unterschieden:\nΩ = 12!/(6!·6!) = 924\n\n**Behauptung:** Sie ist falsch. Bild 1 und Bild 2 sind zwei Mikrozustände desselben Makrozustands und gleich wahrscheinlich. Die Entropie gehört zum Makrozustand, S = k_B · ln 924 ≈ 9,42·10⁻²³ J/K, nicht zu einem einzelnen Bild. Wie ordentlich ein Bild aussieht, spielt keine Rolle.\n\n**Zweite Meldung:** 3 Atome auf den Plätzen 1 bis 6, also auch 3 auf den Plätzen 7 bis 12:\nΩ' = (6 über 3) · (6 über 3) = 20 · 20 = 400\n\nDie Entropie ist **kleiner**: S' = k_B · ln 400 ≈ 8,27·10⁻²³ J/K. Durch die zusätzliche Information passen weniger Mikrozustände zum Makrozustand.\n\n## B\n\nΩ(10) = (20 über 10) = 184756\nGesucht ist Ω(n) ≈ 184756/162 ≈ 1140. Da (20 über 3) = 1140 ist und in der ersten Kammer weniger Atome sein sollen, gilt **n = 3** (also 3 und 17).\n\n**Größere Entropie:** die Verteilung 10/10.\nΔS = k_B · ln(184756/1140) = k_B · ln 162,1 = 1,38·10⁻²³ J/K · 5,09 ≈ **7,02·10⁻²³ J/K**\n\n**2000 Atome:** Jede einzelne Zuordnung bleibt gleich wahrscheinlich (1/2²⁰⁰⁰). Zu Verteilungen nahe 1000/1000 gehören aber ungeheuer viel mehr Zuordnungen als zu deutlich ungleichen. Zum Vergleich mit demselben Anteil wie oben (300 zu 1700): Mit der Stirling-Näherung ist ln(Ω(1000)/Ω(300)) ≈ 541, das Verhältnis also etwa 10²³⁵ statt 162. Die typische Schwankung wächst nur mit √N (√N/2 ≈ 22 Atome, rund 1 % von N, bei 20 Atomen waren es rund 11 %). Deshalb sieht man fast nur annähernd gleichmäßige Verteilungen.\n\n## C\n\n**Mikrozustände:** Bei gleicher Temperatur am Anfang und am Ende ist die Bewegungsenergie gleich, der Geschwindigkeitsanteil kürzt sich. Jedes der unabhängigen Atome hat Ortsmöglichkeiten proportional zum Volumen:\nΩ₂/Ω₁ = (V₂/V₁)^N\n\n**Formel:** ΔS = k_B · ln(Ω₂/Ω₁) = N · k_B · ln(V₂/V₁), und mit N = n·N_A und N_A·k_B = R:\nΔS = n · R · ln(V₂/V₁)\n\n**Welcher Lauf:** Nur **Lauf 1**, weil dort die Temperatur gleich bleibt. In Lauf 2 ändert sich auch der Geschwindigkeitsanteil, den die Formel nicht enthält.\n\n**Rechnung für Lauf 1:**\nln(V₂/V₁) = 2,88 J/K / (0,250 mol · 8,31 J/(mol·K)) = 2,88/2,0775 = 1,386\nV₂/V₁ = e^1,386 = 4,00\nV₂ = 1,20·10⁻² m³\nV_Zusatz = V₂ − V₁ = **9,00·10⁻³ m³**\n\n**Lauf 2:** Der Zusatzbehälter ist **kleiner**, der Schluss ist also falsch. Durch die Erwärmung stehen den Atomen mehr Geschwindigkeiten zur Verfügung, das liefert schon einen positiven Teil der Entropiezunahme. Da die Summe wieder nur 2,88 J/K ist, bleibt für den Volumenanteil weniger übrig. Also ist V₂ kleiner als in Lauf 1.\n\n## D\n\n**Systemgrenze:** Der Speicher allein gibt Wärme ab und ist nicht abgeschlossen. Ich nehme Speicher und Kältebad zusammen und betrachte das als abgeschlossen. Das Bad ist so groß, dass es bei 150 K bleibt.\n\nΔS_Speicher = −4,00 J/K\nΔS_Bad = +750 J / 150 K = +5,00 J/K\nΔS_ges = **+1,00 J/K > 0**\n\nDie Aussage ist falsch. Nur die Entropie eines Teilsystems nimmt ab, die Gesamtentropie nimmt zu.\n\n**Mikrozustände:** ln(Ω_nachher/Ω_vorher) = ΔS_ges/k_B = 1,00/1,38·10⁻²³ ≈ 7,25·10²². Die Zahl der Mikrozustände des Gesamtsystems wächst also um den Faktor e^(7,25·10²²).\n\n**Höchste Badtemperatur:**\n750 J/T − 4,00 J/K ≥ 0, also **T ≤ 187,5 K**\n\nBei 187,5 K wäre ΔS_ges = 0 (umkehrbarer Grenzfall). Darüber wäre ΔS_ges negativ, der Vorgang liefe dann so nicht von selbst ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Ein Speicher für Argon“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Plätze auf der Oberfläche | 3 / 3 | Makro- und Mikrozustand sauber getrennt, Ω = 924, Behauptung über den gemeinsamen Makrozustand widerlegt. 400 < 924 begründet die kleinere Entropie. |\n| **B** Zwei Kammern | 3 / 3 | n = 3 und ΔS ≈ 7,02·10⁻²³ J/K stimmen. Bei 2000 Atomen hast du richtig mit der Zahl der Zuordnungen argumentiert, nicht mit einem „Streben nach Ausgleich“. |\n| **C** Ventil | 3 / 3 | Potenz aus unabhängigen Atomen begründet, Formel hergeleitet, nur auf Lauf 1 angewandt (9,00·10⁻³ m³) und für Lauf 2 richtig auf „kleiner“ geschlossen. |\n| **D** Kältebad | 3 / 3 | Systemgrenze passend, +1,00 J/K, Ω des Gesamtsystems wächst, Grenztemperatur 187,5 K. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen mit ihr überein. Stark war bei B die zusätzliche Abschätzung mit Stirling und der √N-Schwankung. Die Musterlösung argumentiert dort anschaulicher: Jedes Atom, das in die leerere Kammer wechselt, vergrößert Ω um einen Faktor größer als 1, und bei vielen Atomen multiplizieren sich sehr viele solche Faktoren.\n\n**Zum Weiterdenken (nicht gefragt):** Auch Lauf 2 lässt sich berechnen, wenn man den Temperaturanteil abzieht. n · (3/2)R · ln(330/300) ≈ 0,30 J/K, für das Volumen bleiben also etwa 2,58 J/K. Daraus folgt ein Zusatzbehälter von rund 7,4·10⁻³ m³.\n\nAls Nächstes käme **„Clausius-Ungleichung für Kreisprozesse deuten“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "81a45dec-37be-529b-89ce-2f3101237293"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 20.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Clausius-Ungleichung für Kreisprozesse deuten\n\nBisher hast du Entropiebilanzen für einzelne Vorgänge aufgestellt. Jetzt geht es um Maschinen, die immer wieder denselben Umlauf durchlaufen. Dafür gibt es eine kompakte Regel, die **Clausius-Ungleichung**:\n\n$$\\oint \\frac{\\delta Q}{T} \\le 0$$\n\n- δQ ist eine Wärmeportion und zählt **positiv, wenn sie in die Maschine fließt**.\n- T ist die absolute Temperatur des Reservoirs, mit dem sie ausgetauscht wird.\n- ∮ bedeutet: Über einen ganzen Umlauf wird alles addiert.\n\n**Probier sie aus:** Eine Maschine nimmt pro Umlauf 900 J aus einem Reservoir mit 450 K auf, gibt 750 J an ein Reservoir mit 300 K ab und liefert 150 J Arbeit.\n\n1. Berechne die Summe. Ist die Maschine erlaubt?\n2. **Was bedeutet diese Summe?** Erkläre ihr Vorzeichen und ihren Betrag mit den Entropien der Reservoire und der Maschine.\n\nVersuch es mit deinen eigenen Überlegungen, oder frag mich, wenn du zuerst eine Erklärung möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "81a45dec-37be-529b-89ce-2f3101237293",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "81a45dec-37be-529b-89ce-2f3101237293",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.7
+   }
+  }
+ ]
+}

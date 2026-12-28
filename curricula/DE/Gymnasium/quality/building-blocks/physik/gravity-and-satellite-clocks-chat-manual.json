@@ -1,0 +1,1210 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ea604eb0-9a20-5330-a5d2-1425dfb6b252",
+ "label": "gravity-and-satellite-clocks",
+ "title": "Gravitation und Satellitenuhren",
+ "taskId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+ "contentSha256": "sha256:58277943503a16e9a8dc0eade4be4a213d05f8561a2397e6811bdda6a2169fda",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:882931dea937354d64ee3a631472fabe8617a1738401bfa75fc1bc3341bf4a01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-29e1811b",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "entropy-in-the-particle-model",
+   "the-carnot-efficiency-limit-for-a-heat-engine",
+   "sunspots-and-space-weather",
+   "gravity-and-satellite-clocks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-29e1811b/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:ac1beb22c73b0d7ce2740b9dc8fd4e0efa4255a64d7ee928a07ae97419e7e053",
+   "sha256": "sha256:b978fbe2bbd3725170538b742d16b2fba24137c598259cb3cdedf8ed14746749",
+   "bytes": 248728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 152,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 57,
+   "firstGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 56
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+     "completed": true,
+     "turn": 59,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+     "completed": true,
+     "turn": 66,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 62,
+   "conversation": 7,
+   "stoppedAtGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 63,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0e5cbb3f671d7b20fdb0ee14542dc8439ddb0d8f6219efd427ca0cf1e4a06308",
+    "rubricRevision": "sha256:1fabc3b6a735d09228412546eecddc8d1bca7446f81cdecb053f74b75382aca4",
+    "fingerprint": "sha256:4b993821d53f585caff554f7d18d627a4ecaf18d977cb672fc99fabd7be7ae41",
+    "passedAt": "2026-12-28T02:38:45.028098Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 68,
+   "taskCoverage": 1,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 69,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 69,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0e5cbb3f671d7b20fdb0ee14542dc8439ddb0d8f6219efd427ca0cf1e4a06308",
+    "rubricRevision": "sha256:1fabc3b6a735d09228412546eecddc8d1bca7446f81cdecb053f74b75382aca4",
+    "fingerprint": "sha256:4b993821d53f585caff554f7d18d627a4ecaf18d977cb672fc99fabd7be7ae41",
+    "passedAt": "2026-12-28T02:38:45.028098Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+   "toTitle": "Gravitationswellen und elektromagnetische Wellen vergleichen",
+   "to": {
+    "outside": true
+   },
+   "turn": 70,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 56,
+   "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 68,
+   "goalId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 70,
+   "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:35:26.346Z",
+   "endedAt": "2026-12-28T02:36:40.128Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T02:36:40.924Z",
+   "endedAt": "2026-12-28T02:39:15.226Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "14d99a65-8d58-5647-88ab-02137b96d55b": "Gravitation als Geometrie der Raumzeit erläutern",
+  "a9169a74-de19-54a9-a8ac-a2ce43c7342e": "GPS und Relativitätstheorie",
+  "0a9cbadf-d66b-5ec3-a915-39cd704ad970": "Faktencheck für einen Weltraumfilm",
+  "ba16948b-5e07-54af-b77b-776e677c6906": "Gravitationswellen und elektromagnetische Wellen vergleichen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.8678,
+  "learnerUsd": 0.1602,
+  "totalUsd": 1.028
+ },
+ "startedAt": "2026-12-28T02:35:26.346Z",
+ "finishedAt": "2026-12-28T02:39:15.226Z",
+ "transcript": [
+  {
+   "index": 56,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gravitation als Geometrie der Raumzeit erläutern\n\nVon der Sonne geht es jetzt zu der Frage, was Schwerkraft eigentlich ist.\n\n**Zum Einstieg ein Vergleich:** Zwei Schiffe starten am Äquator, 100 km voneinander entfernt. Beide fahren genau nach Norden, und keines lenkt. Trotzdem kommen sie sich immer näher.\n\nEtwas Ähnliches passiert, wenn du zwei Steine weit über der Erde nebeneinander loslässt (ohne Luft und Erddrehung): Beim Fallen rücken sie zusammen.\n\n**Warum nähern sich die Schiffe, obwohl keine Kraft sie zueinander zieht? Und was könnte das mit den beiden Steinen und der Schwerkraft zu tun haben?**\n\nEine erste Idee reicht. Wenn dir das neu ist, erkläre ich dir zuerst, was mit „Raumzeit“ gemeint ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a9169a74-de19-54a9-a8ac-a2ce43c7342e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gravitation als Geometrie der Raumzeit erläutern\n\n**Warum kommen sich zwei fallende Steine näher?**\n\nZwei Steine starten 400 km über dem Boden aus der Ruhe, 100 m nebeneinander. Luft und Erddrehung lassen wir weg. Beide fallen in Richtung Erdmittelpunkt. Unten angekommen, sind sie nur noch etwa 94 m voneinander entfernt.\n\nNewton erklärt das so: Die Erde zieht jeden Stein zu ihrem Mittelpunkt. Einstein beschreibt es anders, und ein Vergleich hilft dabei:\n\nZwei Schiffe starten am Äquator, 100 km voneinander entfernt. Beide fahren genau nach Norden, keines lenkt. Bei 60° nördlicher Breite trennen sie nur noch 50 km.\n\n**Was meinst du:** Warum nähern sich die Schiffe einander, obwohl keine Kraft sie zusammenzieht? Und was könnte das mit den beiden Steinen zu tun haben?\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a9169a74-de19-54a9-a8ac-a2ce43c7342e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Auf der gekrümmten Kugel laufen die beiden Schiffe auf Großkreisen, also „geradeaus“, und diese Geraden treffen sich am Nordpol, obwohl sie am Äquator parallel starten. Bei den Steinen könnte es ähnlich sein: Die Erdmasse krümmt die Raumzeit, und die Steine folgen kräftefrei den geradesten Wegen darin, die dadurch aufeinander zulaufen.",
+   "coach": [
+    "**Deine Vermutung trifft den Kern.** Die Schiffe fahren so geradeaus, wie es auf der Kugel möglich ist, und nähern sich trotzdem, weil die Fläche gekrümmt ist. Genauso folgen die frei fallenden Steine den geradesten Bahnen in der von der Erdmasse gekrümmten Raumzeit.\n\nEine Ergänzung: Entscheidend ist, dass es um die *Raumzeit* geht. Die Steine ruhen am Anfang im Raum, bewegen sich aber in der Zeit weiter. Deshalb haben auch sie eine „Startrichtung“, der sie geradeaus folgen können.\n\n**Der nächste Schritt: Schwarze Löcher**\n\nLiegt eine Masse M vollständig innerhalb des Radius r_S = 2GM/c², entsteht dort ein **Ereignishorizont**. Er ist keine feste Oberfläche, sondern eine Grenze in der Raumzeit: Innerhalb führt jede Bahn, auch die des Lichts, weiter nach innen. Deshalb dringt kein Signal hinaus. Die Formel gilt für Schwarze Löcher ohne Rotation und elektrische Ladung.\n\n**Jetzt du: Ein Stern in der Nähe eines Schwarzen Lochs**\n\nIm Zentrum der Milchstraße liegt ein Schwarzes Loch mit rund 4,3 · 10⁶ Sonnenmassen. Der Stern S2 umläuft es. Er kommt ihm dabei bis auf etwa 1,8 · 10¹⁰ km nahe. Rechne ohne Rotation und ohne elektrische Ladung des Schwarzen Lochs. Für eine Sonnenmasse ist GM = 1,327 · 10²⁰ m³/s². Das Lichttempo ist c = 2,998 · 10⁸ m/s.\n\n**a)** Berechne den Radius des Ereignishorizonts in Kilometern. Vergleiche ihn mit dem Abstand des Merkur von der Sonne, rund 5,8 · 10⁷ km.\n\n**b)** S2 hat keinen Antrieb und fliegt trotzdem eine Kurve. Erkläre das mit der Geometrie der Raumzeit. Würde ein kleiner Gesteinsbrocken mit gleichem Startort und gleicher Startgeschwindigkeit eine andere Bahn nehmen? Begründe.\n\n**c)** Jemand sagt: „S2 kommt dem Schwarzen Loch so nahe, dass es ihn einsaugen muss.“ Finde den Fehler und belege deine Antwort mit einem Zahlenvergleich.\n\n**d)** Der Ereignishorizont eines anderen Schwarzen Lochs, das ebenfalls nicht rotiert und ungeladen ist, hat einen Durchmesser von 118 km. Wie viele Sonnenmassen hat es?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Radius des Ereignishorizonts**\n\nGM = 4,3 · 10⁶ · 1,327 · 10²⁰ m³/s² ≈ 5,71 · 10²⁶ m³/s²\n\nr_S = 2GM/c² = 1,141 · 10²⁷ / (2,998 · 10⁸)² m ≈ 1,27 · 10¹⁰ m = **1,27 · 10⁷ km**\n\nVergleich: 1,27 · 10⁷ / 5,8 · 10⁷ ≈ 0,22. Der Horizont ist also nur gut ein Fünftel so groß wie der Abstand Merkur–Sonne. Er würde weit innerhalb der Merkurbahn liegen.\n\n**b) Warum fliegt S2 eine Kurve?**\n\nDie Masse des Schwarzen Lochs krümmt die Raumzeit. S2 hat keinen Antrieb, ist also im freien Fall und folgt dem geradesten möglichen Weg in dieser Raumzeit (einer Geodäte). Dass wir im Raum eine Kurve um das Schwarze Loch sehen, liegt an der Krümmung und nicht daran, dass etwas den Stern „von der Geraden wegzieht“.\n\nDer Gesteinsbrocken würde **dieselbe Bahn** nehmen. Die Geodäte ist durch Startort und Startgeschwindigkeit festgelegt, die Masse des fallenden Körpers kommt darin nicht vor. Das gilt, solange der Körper viel leichter als das Schwarze Loch ist, sodass er die Raumzeit selbst kaum verändert, und nichts anderes auf ihn wirkt (z. B. Reibung an Gas). Bei Newton entspricht das dem Kürzen der Masse in m·a = G·M·m/r².\n\n**c) „S2 muss eingesaugt werden“**\n\nDer Fehler ist die Vorstellung, ein Schwarzes Loch sauge alles in seiner Nähe ein. Weit außen wirkt es wie jede andere Masse gleicher Größe, und man kann es umlaufen, so wie die Planeten die Sonne. Unausweichlich nach innen geht es erst hinter dem Ereignishorizont.\n\n1,8 · 10¹⁰ km / 1,27 · 10⁷ km ≈ 1400\n\nS2 bleibt also selbst am nächsten Punkt etwa 1400 Horizontradien entfernt. „Nah“ ist das nur im astronomischen Vergleich.\n\n**d) Masse aus dem Durchmesser**\n\nr_S = 118 km / 2 = 59 km = 5,9 · 10⁴ m\n\nM/M_Sonne = r_S · c² / (2 · GM_Sonne) = (5,9 · 10⁴ · 8,988 · 10¹⁶) / (2,654 · 10²⁰) ≈ **20**\n\nDas Schwarze Loch hat also rund 20 Sonnenmassen.\n\nProbe: Eine Sonnenmasse hat r_S ≈ 2,95 km, und 20 · 2,95 km = 59 km. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung beherrschst du das Lernziel, und es ist als gemeistert gespeichert.\n\n- **a)** r_S ≈ 1,27 · 10⁷ km stimmt, ebenso der Vergleich mit dem Merkurabstand.\n- **b)** Du hast die Bahn als Geodäte erklärt und begründet, warum die Masse des Brockens keine Rolle spielt. Stark ist, dass du auch die Voraussetzungen dafür genannt hast.\n- **c)** Der Faktor von rund 1400 Horizontradien widerlegt das „Einsaugen“ klar.\n- **d)** Die rund 20 Sonnenmassen stimmen, und deine Probe bestätigt das.\n\nIn dieser Lerneinheit sind noch **2 Karteikarten fällig**. Danach wäre **„GPS und Relativitätstheorie“** das nächste Thema.\n\nMöchtest du mit den Karten weitermachen, oder hast du erst noch Fragen zu Raumzeit und Schwarzen Löchern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a9169a74-de19-54a9-a8ac-a2ce43c7342e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **2 fälligen Lernkarten** zu „Gravitation und Satellitenuhren“ liegen in der Lernkarten-Ansicht bereit. Bearbeite und bewerte sie dort.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit **„GPS und Relativitätstheorie“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ea604eb0-9a20-5330-a5d2-1425dfb6b252",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 54,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: GPS und Relativitätstheorie\n\n**Geht eine GPS-Uhr vor oder nach?**\n\nEin GPS-Satellit kreist etwa 20 200 km über dem Boden mit rund 3,87 km/s um die Erde. Er funkt ständig seine Sendezeit, und dein Empfänger bestimmt aus der Laufzeit des Signals die Entfernung: Entfernung = c · Laufzeit.\n\nDie Zeitdilatation durch Bewegung kennst du schon. Hier kommt ein zweiter Einfluss dazu, denn der Satellit ist viel weiter von der Erdmasse entfernt als eine Uhr am Boden.\n\n**Was vermutest du?**\n\n1. Wie wirken Bewegung und Gravitation jeweils auf die Satellitenuhr, verglichen mit einer Uhr am Boden?\n2. Warum wäre es für die Positionsbestimmung ein Problem, wenn man das nicht berücksichtigt?\n\nQualitativ reicht, du musst noch nichts rechnen. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a9169a74-de19-54a9-a8ac-a2ce43c7342e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Raumzeit-Ziel ist gespeichert, „GPS und Relativitätstheorie“ ist noch offen.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: GPS und Relativitätstheorie\n\n**Die Frage:** Geht eine Uhr in einem GPS-Satelliten gegenüber einer Uhr am Boden vor oder nach? Und warum ist das für dein Navi wichtig?\n\nDer Satellit kreist etwa $26\\,560\\,\\mathrm{km}$ vom Erdmittelpunkt entfernt mit $3{,}87\\,\\mathrm{km/s}$. Auf seine Uhr wirken zwei Einflüsse:\n\n- **Bewegung:** Er ist sehr schnell unterwegs.\n- **Gravitation:** Er ist viel weiter von der Erde weg als du.\n\n**Deine erste Idee:** In welche Richtung verschiebt jeder der beiden Einflüsse den Gang der Satellitenuhr? Eine Vermutung reicht, du musst noch nichts rechnen.\n\nWenn dir das Thema neu ist, sag einfach „Erklär es mir“. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wegen der hohen Geschwindigkeit geht die Satellitenuhr langsamer (Zeitdilatation). Weil sie weiter von der Erde weg ist und die Gravitation dort schwächer ist, geht sie dadurch schneller. Welcher Effekt überwiegt, weiß ich noch nicht, ich tippe auf die Gravitation.",
+   "coach": [
+    "Deine beiden Richtungen stimmen, und dein Tipp auch: Bei GPS überwiegt die Gravitation. Bisher ist das aber eine Vermutung. Entscheiden lässt es sich erst, wenn man beide Anteile ausrechnet.\n\n**Bewegung (Uhr geht langsamer):** Sie verliert etwa den Anteil $\\dfrac{v^2}{2c^2}$ der verstrichenen Zeit.\n\n**Gravitation (Uhr geht schneller):** Entscheidend ist das Gravitationspotenzial $\\varphi=-\\dfrac{GM}{r}$. Weiter außen ist es höher, also weniger negativ. Die Uhr gewinnt etwa den Anteil $\\dfrac{\\Delta\\varphi}{c^2}$.\n\n**Für GPS an einem Tag** ($86\\,400\\,\\mathrm{s}$):\n\n| Einfluss | Anteil | pro Tag |\n|---|---|---|\n| Bewegung | $8{,}33\\cdot10^{-11}$ | $-7{,}2\\,\\mu\\mathrm{s}$ |\n| Gravitation | $5{,}29\\cdot10^{-10}$ | $+45{,}7\\,\\mu\\mathrm{s}$ |\n| zusammen | | $+38{,}5\\,\\mu\\mathrm{s}$ |\n\nDie GPS-Uhr geht also **vor**. Warum das die Ortung stört, klären wir danach.\n\n**Jetzt du, mit einem anderen Satelliten:**\n\nEine Raumstation umkreist die Erde in etwa $400\\,\\mathrm{km}$ Höhe mit $7{,}67\\,\\mathrm{km/s}$. Das Gravitationspotenzial beträgt dort $-58{,}9\\,\\mathrm{MJ/kg}$ und am Boden $-62{,}6\\,\\mathrm{MJ/kg}$ ($1\\,\\mathrm{MJ}=10^6\\,\\mathrm{J}$). Es ist $c=2{,}998\\cdot10^8\\,\\mathrm{m/s}$. Die Erddrehung vernachlässigst du.\n\n**Berechne für einen Tag den Einfluss der Bewegung und den der Gravitation auf die Stationsuhr. Geht sie gegenüber der Bodenuhr vor oder nach?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Bewegung** (die Uhr geht langsamer):\n$\\dfrac{v^2}{2c^2}=\\dfrac{(7670\\,\\mathrm{m/s})^2}{2\\cdot(2{,}998\\cdot10^8\\,\\mathrm{m/s})^2}=\\dfrac{5{,}88\\cdot10^7}{1{,}798\\cdot10^{17}}\\approx3{,}27\\cdot10^{-10}$\nMal $86\\,400\\,\\mathrm{s}$ ergibt das $-28{,}3\\,\\mu\\mathrm{s}$ pro Tag.\n\n**Gravitation** (die Uhr geht schneller):\n$\\Delta\\varphi=-58{,}9-(-62{,}6)=3{,}7\\,\\mathrm{MJ/kg}$\n$\\dfrac{\\Delta\\varphi}{c^2}=\\dfrac{3{,}7\\cdot10^6}{8{,}988\\cdot10^{16}}\\approx4{,}12\\cdot10^{-11}$\nMal $86\\,400\\,\\mathrm{s}$ ergibt das $+3{,}6\\,\\mu\\mathrm{s}$ pro Tag.\n\n**Zusammen:** $-28{,}3\\,\\mu\\mathrm{s}+3{,}6\\,\\mu\\mathrm{s}\\approx-24{,}7\\,\\mu\\mathrm{s}$ pro Tag. Die Stationsuhr geht also gegenüber der Bodenuhr **nach**.\n\nKurzer Check: Bei GPS war es andersherum. Die Station ist viel niedriger, deshalb ist der Gravitationseffekt klein, und sie ist schneller, deshalb ist der Bewegungseffekt größer. Das passt.",
+   "coach": [
+    "Alles richtig: beide Anteile, die Vorzeichen und das Ergebnis. Auch dein Vergleich mit GPS trifft den Kern, denn die Station ist tiefer (kleinerer Gravitationsgewinn) und schneller (größerer Bewegungsverlust).\n\nJetzt fehlt noch, **warum solche Uhrfehler die Positionsbestimmung stören**. Das Grundprinzip: Der Sender funkt seine Sendezeit mit. Der Empfänger zieht sie von der Empfangszeit ab und rechnet *Entfernung = $c \\cdot$ Laufzeit*.\n\n**Aufgabe 1:** Die Raumstation funkt ihre Sendezeit an einen Empfänger, dessen Uhr genau die Bodenzeit zeigt. Die Stationsuhr wurde vor einem Tag gestellt und nicht korrigiert. Jemand sagt: „Die Entfernung wird zu klein gemessen, genau wie bei GPS.“\nFinde den Fehler und berechne die Abweichung der Entfernung.\n\n**Aufgabe 2:** Bei einem Test in einer Halle funken vier feste Sender ihre Sendezeiten. Ein Empfänger berechnet daraus seine Position und den Fehler seiner eigenen Uhr.\n- Im ersten Versuch gehen alle Senderuhren gleich weit nach.\n- Im zweiten Versuch geht nur eine Senderuhr nach.\n\nErkläre für jeden Versuch, wie sich der Uhrfehler auf die berechnete Position auswirkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nDer Fehler ist das „genau wie bei GPS“. Die unkorrigierte GPS-Uhr geht **vor**, die Stationsuhr geht **nach** (etwa $24{,}7\\,\\mu\\mathrm{s}$ nach einem Tag). Damit dreht sich auch die Richtung des Messfehlers um.\n\nDie Station funkt eine zu kleine Sendezeit $t_S$. Die Laufzeit $t_E-t_S$ wird deshalb zu groß berechnet, also auch die Entfernung:\n\n$\\Delta s=c\\cdot\\Delta t=2{,}998\\cdot10^8\\,\\mathrm{m/s}\\cdot24{,}7\\cdot10^{-6}\\,\\mathrm{s}\\approx7{,}4\\cdot10^3\\,\\mathrm{m}$\n\nDie Entfernung wird also etwa **7,4 km zu groß** gemessen.\n\n**Aufgabe 2**\n\nDer Empfänger hat vier Unbekannte ($x, y, z$ und seinen Uhrfehler) und vier Laufzeiten.\n\n*Versuch 1 (alle Senderuhren gehen um $\\tau$ nach):* Alle vier berechneten Entfernungen sind um denselben Betrag $c\\cdot\\tau$ zu groß. Das sieht genauso aus, als ginge die Empfängeruhr um $\\tau$ mehr vor. Der Empfänger steckt den Fehler also komplett in seinen eigenen Uhrfehler. Die **Position stimmt**, nur der berechnete Uhrfehler ist um $\\tau$ verfälscht.\n\n*Versuch 2 (nur eine Senderuhr geht nach):* Nur eine Entfernung ist zu groß. Das lässt sich nicht durch die Empfängeruhr ausgleichen, weil diese alle vier Entfernungen gleich verschiebt. Die **berechnete Position wird falsch**, und der berechnete Uhrfehler meistens auch. Wie weit und in welche Richtung, hängt davon ab, wo die Sender stehen. Bei vier Gleichungen für vier Unbekannte merkt der Empfänger den Fehler auch nicht unbedingt an einem Widerspruch.\n\nKurzer Check: Entscheidend für die Position sind also die Unterschiede zwischen den Senderuhren, ein gemeinsamer Versatz schadet ihr nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. „GPS und Relativitätstheorie“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Uhrengang:** Du hast beide Einflüsse mit richtigem Vorzeichen berechnet und den Unterschied zu GPS über Höhe und Tempo erklärt.\n- **Messfehler:** Du hast erkannt, dass eine nachgehende Uhr die Entfernung zu groß macht, hier um etwa 7,4 km.\n- **Position:** Du hast sauber getrennt, dass ein gemeinsamer Versatz nur den Uhrfehler des Empfängers ändert, ein einzelner Fehler dagegen den Ort verfälscht.\n\n**Eine Ergänzung zu GPS:** Wenn ein gemeinsamer Versatz dem Ort nicht schadet, wozu dann korrigieren? Die Uhrfehler sind in Wirklichkeit nicht genau gleich. Die Bahnen sind leicht elliptisch, sodass sich Tempo und Höhe bei jedem Satelliten im Lauf eines Umlaufs etwas anders ändern. Außerdem soll das System auch die richtige Zeit liefern. Deshalb werden die Uhren vorab etwas langsamer eingestellt, und der Empfänger rechnet für jeden Satelliten eine eigene Restkorrektur ein.\n\nAls Nächstes sind **2 Lernkarten dieser Einheit fällig**. Danach käme die Prüfung „Faktencheck für einen Weltraumfilm“.\n\nIst es für dich in Ordnung, mit den Lernkarten weiterzumachen, oder möchtest du noch bei Fragen zu GPS bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a9cbadf-d66b-5ec3-a915-39cd704ad970"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind bereit: **2 fällige Karten** zu „Gravitation und Satellitenuhren“. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ea604eb0-9a20-5330-a5d2-1425dfb6b252",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 58,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Faktencheck für einen Weltraumfilm\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile (A–D) **einmal gemeinsam** ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nEin Filmteam lässt sein Drehbuch physikalisch prüfen. Die Angaben zu den Filmszenen sind Modellwerte. Verwende das Lichttempo $c=2{,}998\\cdot10^8\\,\\mathrm{m/s}$ und für eine Sonnenmasse $GM=1{,}327\\cdot10^{20}\\,\\mathrm{m^3/s^2}$.\n\n## A\n\nZwei Sonden und ein Lichtpuls fliegen nacheinander an einem Stern vorbei. Der Stern hat eine Sonnenmasse. Alle drei kommen aus großer Entfernung auf derselben geraden Linie. Ohne Ablenkung würde diese Linie in $1{,}0\\cdot10^7\\,\\mathrm{km}$ Abstand am Mittelpunkt des Sterns vorbeiführen. Die Antriebe sind aus. Die Ablenkung ist der Winkel zwischen der Flugrichtung weit vor und weit hinter dem Stern.\n\n| Objekt | Masse | Tempo weit vor dem Stern | Ablenkung |\n|---|---|---|---|\n| kleine Sonde | $200\\,\\mathrm{kg}$ | $200\\,\\mathrm{km/s}$ | $37^\\circ$ |\n| große Sonde | $8000\\,\\mathrm{kg}$ | $200\\,\\mathrm{km/s}$ | $37^\\circ$ |\n| Lichtpuls | $0$ | $c$ | $0{,}000034^\\circ$ |\n\nIm Drehbuch steht: „Gravitation zieht an der Masse. Also wird die große Sonde stärker abgelenkt als die kleine. Licht hat keine Masse, also fliegt es genau geradeaus.“\n\n- Beurteile beide Folgerungen anhand der Tabelle.\n- Erkläre dann die Bahnen der drei Objekte mit der Geometrie der Raumzeit.\n- Begründe auch, warum der Lichtpuls trotz gleicher Startlinie eine andere Bahn nimmt als die Sonden.\n\n## B\n\nIn einer anderen Szene fällt eine Sonde in ein Schwarzes Loch mit zwölf Sonnenmassen. Es rotiert nicht und ist elektrisch ungeladen. Bei $r=50\\,\\mathrm{km}$, bei $r=40\\,\\mathrm{km}$ und bei $r=30\\,\\mathrm{km}$ sendet die Sonde je einen Lichtblitz in alle Richtungen. Dabei ist $r$ der Abstand zur Mitte. Ein Raumschiff wartet weit draußen. Die Regie sagt: „Falls ein Blitz das Schiff nicht erreicht, nehmen wir einfach einen tausendmal helleren.“\n\n- Entscheide mit einer Rechnung, von welchen Blitzen Licht zum Schiff gelangen kann.\n- Beurteile den Vorschlag der Regie und begründe dein Urteil mit der Geometrie der Raumzeit.\n\nEine weitere Szene spielt bei einem zweiten Schwarzen Loch. Auch dieses rotiert nicht und ist ungeladen. Dort soll Licht von $r=20\\,\\mathrm{km}$ noch entkommen können. Das Filmteam kann die Masse dieses Schwarzen Lochs in Schritten von $0{,}1$ Sonnenmassen wählen.\n\n- Bestimme die größte Masse, die das Team wählen kann.\n- Begründe dabei kurz, wie der Startort des Lichts zum Ereignishorizont liegen muss.\n\n## C\n\nIm Film umkreisen zwei Satelliten P und Q den Mars auf Kreisbahnen. Ihre Uhren wurden nicht korrigiert. Die Tabelle nennt das Tempo gegenüber dem Marsmittelpunkt und den gesamten Gangunterschied nach $86\\,400\\,\\mathrm{s}$ gegenüber einer Uhr am Marsboden. Plus bedeutet, dass die Satellitenuhr vorgeht. Die Drehung des Mars wird vernachlässigt.\n\n| Satellit | Tempo | gesamter Gangunterschied |\n|---|---|---|\n| P | $3{,}36\\,\\mathrm{km/s}$ | $-4{,}1\\,\\mu\\mathrm{s}$ |\n| Q | $1{,}89\\,\\mathrm{km/s}$ | $+7{,}0\\,\\mu\\mathrm{s}$ |\n\n- Bestimme für P und für Q, wie viel die Gravitation allein zum Gangunterschied beiträgt.\n- Begründe mit deinen Ergebnissen, welcher Satellit weiter außen kreist.\n- Erkläre außerdem, warum die Uhr von P nachgeht, obwohl P höher liegt als die Bodenuhr.\n\n## D\n\nEin Rover am Marsboden misst seine Entfernung zu Q. Q funkt dazu die Sendezeit, die seine eigene Uhr anzeigt. Der Rover hat eine Atomuhr, die genau die Bodenzeit zeigt. Aus Sendezeit und Empfangszeit berechnet er die Entfernung. Zu Beginn zeigen beide Uhren dieselbe Zeit. Danach geht die Uhr von Q in je $86\\,400\\,\\mathrm{s}$ gleichmäßig um $7{,}0\\,\\mu\\mathrm{s}$ vor. Andere Fehler gibt es nicht. Im Drehbuch steht: „In $7{,}0\\,\\mu\\mathrm{s}$ fliegt Q nur $1{,}3\\,\\mathrm{cm}$ weiter. Also ist die Entfernung auch nach $86\\,400\\,\\mathrm{s}$ nur um $1{,}3\\,\\mathrm{cm}$ falsch.“\n\n- Beurteile diese Überlegung.\n- Berechne, nach welcher Zeit die gemessene Entfernung um $10\\,\\mathrm{m}$ falsch ist.\n- Gib mit Begründung an, ob sie dann zu groß oder zu klein ist.\n\nEin zweiter Rover hat nur eine ungenaue Uhr. Aus den Signalen von vier Satelliten berechnet er seine Position und zugleich den Fehler seiner eigenen Uhr. Im ersten Fall gehen alle vier Satellitenuhren um $7{,}0\\,\\mu\\mathrm{s}$ vor. Im zweiten Fall gehen drei davon um $7{,}0\\,\\mu\\mathrm{s}$ vor und eine um $6{,}0\\,\\mu\\mathrm{s}$. Der Rover weiß von diesen Fehlern der Satellitenuhren nichts.\n\n- Erkläre für jeden der beiden Fälle, ob die berechnete Position dadurch deutlich falsch wird."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0a9cbadf-d66b-5ec3-a915-39cd704ad970"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n*Erste Folgerung (große Sonde wird stärker abgelenkt):* Sie ist falsch. Beide Sonden haben dasselbe Tempo und werden beide um $37^\\circ$ abgelenkt, obwohl die eine 40-mal so schwer ist.\n\n*Zweite Folgerung (Licht fliegt geradeaus):* Sie ist auch falsch. Der Lichtpuls wird um $0{,}000034^\\circ$ abgelenkt. Das ist wenig, aber nicht null.\n\n*Erklärung:* Der Stern krümmt die Raumzeit. Ohne Antrieb sind alle drei Objekte im freien Fall und folgen Geodäten, also den \"geradestmöglichen\" Bahnen in der gekrümmten Raumzeit. Welche Geodäte es wird, hängt vom Startpunkt und von der Startrichtung in der Raumzeit ab, nicht von der Masse des Objekts (solange sie gegenüber der Sternmasse winzig ist). Deshalb nehmen beide Sonden dieselbe Bahn.\n\n*Licht:* Die Startlinie im Raum ist gleich, die Richtung in der Raumzeit aber nicht, denn dazu gehört auch das Tempo (wie viel Weg pro Zeit). Der Lichtpuls ist etwa 1500-mal so schnell wie die Sonden. Er folgt deshalb einer anderen Geodäte und wird viel weniger abgelenkt.\n\n**B**\n\n$r_S=\\dfrac{2GM}{c^2}=\\dfrac{2\\cdot12\\cdot1{,}327\\cdot10^{20}}{(2{,}998\\cdot10^8)^2}\\,\\mathrm{m}\\approx3{,}54\\cdot10^4\\,\\mathrm{m}=35{,}4\\,\\mathrm{km}$\n\n- $50\\,\\mathrm{km}$ und $40\\,\\mathrm{km}$ liegen außerhalb des Horizonts. Von dort kann Licht zum Schiff gelangen, aber nur ein Teil, zum Beispiel das nach außen gerichtete. Es kommt rotverschoben an.\n- $30\\,\\mathrm{km}$ liegt innerhalb. Von diesem Blitz kommt nichts an.\n\n*Vorschlag der Regie:* Er hilft nicht. Innerhalb des Horizonts ist die Raumzeit so gekrümmt, dass alle Lichtwege in die Zukunft zu kleinerem $r$ führen, auch die \"nach außen\" gestarteten. Die Helligkeit ändert nichts an den möglichen Wegen. Tausendmal mehr Licht fällt genauso nach innen.\n\n*Größte Masse:* Der Startort muss außerhalb des Horizonts liegen, also $r_S<20\\,\\mathrm{km}$. Pro Sonnenmasse ist $r_S=2{,}953\\,\\mathrm{km}$, also $M<20/2{,}953=6{,}77$ Sonnenmassen. Wählbar sind höchstens **6,7 Sonnenmassen** ($r_S=19{,}8\\,\\mathrm{km}$). Bei 6,8 wäre $r_S=20{,}1\\,\\mathrm{km}$, das ist schon zu groß.\n\n**C**\n\nGesamt = Bewegung + Gravitation, also Gravitation = Gesamt − Bewegung. Die Bewegung liefert $-\\dfrac{v^2}{2c^2}\\cdot86\\,400\\,\\mathrm{s}$.\n\n| | Bewegung | Gravitation |\n|---|---|---|\n| P | $-5{,}4\\,\\mu\\mathrm{s}$ | $-4{,}1+5{,}4=+1{,}3\\,\\mu\\mathrm{s}$ |\n| Q | $-1{,}7\\,\\mu\\mathrm{s}$ | $+7{,}0+1{,}7=+8{,}7\\,\\mu\\mathrm{s}$ |\n\n**Q kreist weiter außen:** Seine Uhr gewinnt durch die Gravitation mehr, also ist dort das Potenzial höher. Dazu passt, dass Q langsamer ist.\n\n**P geht nach:** P liegt zwar höher als die Bodenuhr und gewinnt dadurch $1{,}3\\,\\mu\\mathrm{s}$. Durch das hohe Tempo verliert die Uhr aber $5{,}4\\,\\mu\\mathrm{s}$, und das überwiegt.\n\n**D**\n\n*Drehbuch:* Die $1{,}3\\,\\mathrm{cm}$ sind zwar richtig gerechnet ($1{,}89\\,\\mathrm{km/s}\\cdot7{,}0\\,\\mu\\mathrm{s}$), aber das ist nicht der Messfehler. Der Rover rechnet Entfernung = $c\\cdot$ Laufzeit. Der Uhrfehler wird also mit dem Lichttempo multipliziert: $c\\cdot7{,}0\\,\\mu\\mathrm{s}\\approx2{,}1\\,\\mathrm{km}$.\n\n*Zeit bis 10 m:*\n$\\Delta t=\\dfrac{10\\,\\mathrm{m}}{c}=3{,}34\\cdot10^{-8}\\,\\mathrm{s}$\n$t=\\dfrac{3{,}34\\cdot10^{-8}\\,\\mathrm{s}}{7{,}0\\cdot10^{-6}\\,\\mathrm{s}}\\cdot86\\,400\\,\\mathrm{s}\\approx412\\,\\mathrm{s}$, also knapp 7 Minuten.\n\n*Richtung:* Die Entfernung ist **zu klein**. Q geht vor und funkt eine zu große Sendezeit. Damit wird die Laufzeit (Empfangszeit − Sendezeit) zu klein.\n\n*Fall 1 (alle vier um $7{,}0\\,\\mu\\mathrm{s}$ vor):* Alle Entfernungen sind um denselben Betrag zu klein. Das gleicht der Rover vollständig über den Fehler seiner eigenen Uhr aus. Die **Position wird nicht deutlich falsch**, nur der berechnete Uhrfehler ist um $7{,}0\\,\\mu\\mathrm{s}$ verschoben.\n\n*Fall 2 (drei um $7{,}0$, eine um $6{,}0\\,\\mu\\mathrm{s}$ vor):* Der gemeinsame Anteil von $7{,}0\\,\\mu\\mathrm{s}$ fällt wieder in die Empfängeruhr. Übrig bleibt, dass eine Uhr relativ zu den anderen um $1{,}0\\,\\mu\\mathrm{s}$ nachgeht. Diese eine Entfernung ist gegenüber den anderen um $c\\cdot1{,}0\\,\\mu\\mathrm{s}\\approx300\\,\\mathrm{m}$ zu groß. Das lässt sich nicht ausgleichen, die **Position wird deutlich falsch**. Die Größenordnung sind Hunderte Meter, der genaue Wert hängt von der Lage der Satelliten ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist der „Faktencheck für einen Weltraumfilm“ gemeistert und gespeichert. Starke Leistung!\n\n| Teil | Punkte | Das hat gezählt |\n|---|---|---|\n| **A: Ablenkung am Stern** | 3 / 3 | Du hast beide Folgerungen mit der Tabelle widerlegt, die Bahnen als Geodäten in der gekrümmten Raumzeit erklärt und begründet, warum Licht trotz gleicher Startlinie anders fliegt. |\n| **B: Schwarzes Loch** | 3 / 3 | $r_S\\approx35{,}4\\,\\mathrm{km}$, alle drei Blitze richtig zugeordnet, den Vorschlag der Regie begründet verworfen und 6,7 Sonnenmassen bestimmt. |\n| **C: Marssatelliten** | 3 / 3 | Beiträge der Gravitation von $+1{,}3$ und $+8{,}7\\,\\mu\\mathrm{s}$, Q liegt weiter außen, und P geht wegen der Bewegung nach. |\n| **D: Entfernung und Position** | 3 / 3 | Uhrfehler mit $c$ umgerechnet, etwa 412 s für 10 m, Entfernung zu klein und beide Positionsfälle richtig. |\n\n**Im Vergleich zur Musterlösung:** Deine Wege und Ergebnisse stimmen damit überein. Eine Ergänzung zu A: Warum fliegen beide Sonden gleich, obwohl Newton an der großen Sonde 40-mal so stark zieht? Weil sie auch 40-mal so träge ist. In der Raumzeit-Beschreibung brauchst du dafür gar keine Kraft.\n\nDamit sind **alle 17 Ziele im aktuellen Lernfokus gemeistert**. Die Lernkarten dieser Einheit sind für heute erledigt, die Kartenprüfung dazu ist ab morgen möglich.\n\nMöchtest du jetzt einen neuen Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+      "expectedStateVersion": 61,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a9cbadf-d66b-5ec3-a915-39cd704ad970",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 24.1
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Ergänzung zur Trägheit, das hat für mich Sinn ergeben. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Welchen neuen Lernbereich empfiehlst du mir? Den nehme ich.",
+   "coach": [
+    "Ich habe den neuen Lernbereich eingestellt und lade jetzt noch das Bild zum ersten Thema.",
+    "Meine Empfehlung war **„Raumzeit und Gravitation“**, und der Bereich ist jetzt eingestellt. Er schließt direkt an deine Prüfung an: Du hast dort mit gekrümmter Raumzeit argumentiert, jetzt geht es darum, was passiert, wenn diese Geometrie schwingt.\n\nDein aktives Lernziel: Gravitationswellen und elektromagnetische Wellen vergleichen\n\n**Zum Einstieg ein echtes Ereignis:** Im August 2017 registrierten Messgeräte eine Gravitationswelle von zwei verschmelzenden Neutronensternen. Etwa $1{,}7\\,\\mathrm{s}$ nach der Verschmelzung traf aus derselben Himmelsgegend ein Blitz aus Gammastrahlung ein, also eine elektromagnetische Welle. Beide waren rund 130 Millionen Jahre unterwegs.\n\n**Deine erste Idee:** Was haben die beiden Wellenarten wohl gemeinsam, und worin unterscheiden sie sich? Denk zum Beispiel daran, was da eigentlich schwingt und wie schnell die Wellen sind. Vermutungen reichen völlig.\n\nWenn dir das Thema neu ist, sag „Erklär es mir“. Falls du dich mit dem elektromagnetischen Spektrum noch unsicher fühlst, frischen wir das kurz mit auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:3a0eafe5-0e54-5744-8b89-d011c34f4c17",
+       "composition:de-de-gym-sekii-physics-lk:structure:b9564184-5f4b-573a-958d-e709364ab849",
+       "composition:de-de-gym-sekii-physics-lk:structure:800c3dd5-c89f-5bc4-a7a9-3afb142ceb76",
+       "composition:de-de-gym-sekii-physics-lk:structure:a3fd69c0-eccf-51ca-afe1-66deee9d01fa"
+      ],
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ba16948b-5e07-54af-b77b-776e677c6906"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 2.4
+   }
+  }
+ ]
+}

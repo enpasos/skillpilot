@@ -1,0 +1,1186 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "89cf4eb2-164b-5568-ba82-6ec02b63ae56",
+ "label": "amplification-and-frequency-selection-in-a-laser",
+ "title": "Verstärkung und Frequenzauswahl im Laser",
+ "taskId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+ "contentSha256": "sha256:9a19491451fcd65a922c2e90ce89da197a9110a37763e9d6efaf906112d7a2c2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:511bea4db2c253245b79606d73628e2e97c5cfd12d9153cae2fd6a649506d6ee"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-980bd9bc",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "amplification-and-frequency-selection-in-a-laser",
+   "finding-your-way-around-the-sky-with-a-star-chart",
+   "frequency-selection-in-an-ac-circuit",
+   "contrast-perception-and-neural-networks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 70,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-980bd9bc/manual/walk-manual-transcript-70.json",
+   "finalSha256": "sha256:9d104e8df99ddc13d139146f55830e34bbb083d987d7aefe28e3ba69877c458d",
+   "sha256": "sha256:763388e95da2c97899cc7974aebc682fcafe82ce760a8b46eb4a7a9c102610d2",
+   "bytes": 266500,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 205,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:23efdb91fbe29b19162a22748abc1b3c1f9156989f69e6135e4b026532b07f13",
+    "rubricRevision": "sha256:e460be65f03e37e73b75de1f1927e0406007ad721065e21af6226df2e75f3be5",
+    "fingerprint": "sha256:bba07d2ecf7aa84525704e7c8858f9cc183adfae9e1eedaebfcf7eefaedbde7c",
+    "passedAt": "2026-12-28T02:25:52.540251Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:23efdb91fbe29b19162a22748abc1b3c1f9156989f69e6135e4b026532b07f13",
+    "rubricRevision": "sha256:e460be65f03e37e73b75de1f1927e0406007ad721065e21af6226df2e75f3be5",
+    "fingerprint": "sha256:bba07d2ecf7aa84525704e7c8858f9cc183adfae9e1eedaebfcf7eefaedbde7c",
+    "passedAt": "2026-12-28T02:25:52.540251Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+   "toTitle": "Astronomische Beobachtungsmethoden",
+   "to": {
+    "block": "finding-your-way-around-the-sky-with-a-star-chart",
+    "unitId": "6e6aebc2-5922-50ec-9640-01c7e3855ba0"
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 13,
+   "goalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 15,
+   "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:22:02.891Z",
+   "endedAt": "2026-12-28T02:23:21.636Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:23:22.396Z",
+   "endedAt": "2026-12-28T02:26:12.830Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4c919da9-157a-5a14-a725-f7343975c9ab": "Stehende elektromagnetische Wellen",
+  "75f7139f-0f07-5cec-bcea-4f139502b528": "Laserprinzip und Anwendungen",
+  "0172ca41-cc42-51d6-94ad-f0f4680059e4": "Resonator und Moden eines Lasers erläutern",
+  "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51": "Lässt sich aus Wasserstoff ein Laser bauen?",
+  "2b700858-bc2e-5ddf-a791-b14d44160480": "Astronomische Beobachtungsmethoden",
+  "7c986fca-1129-5eff-a17e-0a04bb7346ee": "Astronomische Größenordnungen und Einheiten"
+ },
+ "cost": {
+  "coachUsd": 0.8764,
+  "learnerUsd": 0.1672,
+  "totalUsd": 1.0436
+ },
+ "startedAt": "2026-12-28T02:22:02.891Z",
+ "finishedAt": "2026-12-28T02:26:12.830Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geöffnet, und wir legen jetzt los.\n\n**Dein aktives Lernziel: Stehende elektromagnetische Wellen**\n\nStell dir vor: Ein Sender schickt Mikrowellen mit $f = 10\\,\\text{GHz}$ zwischen zwei parallele Metallplatten mit dem Abstand $L = 4{,}5\\,\\text{cm}$. **Wo ist das elektrische Feld zwischen den Platten stark, und wo verschwindet es?**\n\nZum Einstieg zwei Dinge:\n- Die Wellenlänge ist $\\lambda = c/f = 3{,}0\\,\\text{cm}$.\n- Die Platten reflektieren die Welle. Zwischen ihnen überlagern sich also eine hinlaufende und eine rücklaufende Welle.\n\nStehende Wellen kennst du schon, zum Beispiel von anderen Wellenarten. Was vermutest du:\n\n1. Was muss für das elektrische Feld direkt an einer Metallplatte gelten, und warum?\n2. In welchem Abstand folgen dann die Stellen aufeinander, an denen das Feld immer null ist?\n\nEine grobe Idee reicht. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehe ich es mit dir Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c919da9-157a-5a14-a725-f7343975c9ab"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "75f7139f-0f07-5cec-bcea-4f139502b528"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das elektrische Feld direkt an der Platte null sein muss, weil die frei beweglichen Elektronen im Metall sich so verschieben, dass sie ein Feld entlang der Oberfläche sofort ausgleichen. Die Stellen mit dauerhaft null Feld müssten dann wie bei anderen stehenden Wellen im Abstand λ/2 = 1,5 cm liegen, bei L = 4,5 cm also bei 0 cm, 1,5 cm, 3,0 cm und 4,5 cm.",
+   "coach": [
+    "Das stimmt, und du hast beides gut begründet. Die Elektronen heben das Feld längs der Metalloberfläche auf. Deshalb liegt an **beiden** Platten ein Knoten, und bei dir passen genau drei halbe Wellenlängen zwischen sie.\n\nJetzt übertragen wir das auf einen anderen Resonator.\n\n**Wellen in einem Kabelstück**\n\nEin Kabelstück aus zwei Leitern ist $60\\,\\text{cm}$ lang. Elektromagnetische Wellen laufen darin mit $2{,}0\\cdot10^8\\,\\text{m/s}$. Betrachte das elektrische Feld zwischen den Leitern. Wo Metall die Leiter verbindet, hat es einen Knoten. An einem offenen Ende hat es einen Bauch.\n\n**a)** An beiden Enden verbindet Metall die Leiter.\n- Berechne die größte Wellenlänge, die passt, und die zugehörige Frequenz.\n\n**b)** Nun wird das rechte Ende geöffnet.\n- Berechne wieder die größte passende Wellenlänge und ihre Frequenz.\n- Erkläre, warum sich die Frequenz ändert, obwohl das Kabel gleich lang bleibt.\n\n**c)** An einem anderen Kabelstück von $60\\,\\text{cm}$ Länge findet eine Sonde Knoten bei $0\\,\\text{cm}$, $24\\,\\text{cm}$ und $48\\,\\text{cm}$, gemessen vom linken Ende. Weitere Knoten gibt es nicht.\n- Bestimme die Wellenlänge und schließe daraus, ob das rechte Ende offen ist.\n\n**d)** Jemand sagt: „In einem bestimmten Augenblick ist das elektrische Feld im ganzen Kabel null. Also haben sich die Wellen ausgelöscht, und die Energie ist weg.“\n- Finde den Fehler.\n\nSchreib deine Rechenwege und Begründungen kurz dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** An beiden Enden ist ein Knoten. Die größte Wellenlänge passt, wenn genau eine halbe Welle im Kabel liegt:\nL = λ/2 → λ = 2L = 1,20 m\nf = c/λ = (2,0·10⁸ m/s) / 1,20 m ≈ 1,67·10⁸ Hz ≈ 167 MHz\n\n**b)** Links ist ein Knoten, rechts ein Bauch. Vom Knoten zum nächsten Bauch ist es eine Viertelwelle:\nL = λ/4 → λ = 4L = 2,40 m\nf = (2,0·10⁸ m/s) / 2,40 m ≈ 8,3·10⁷ Hz ≈ 83 MHz\n\nDie Frequenz ändert sich, weil sich die Randbedingung am rechten Ende ändert. Jetzt muss nur noch eine Viertelwelle statt einer halben auf die 60 cm passen. Die Wellenlänge wird also doppelt so groß, und weil c gleich bleibt, halbiert sich die Frequenz.\n\n**c)** Benachbarte Knoten haben den Abstand λ/2 = 24 cm, also ist λ = 48 cm.\nVom letzten Knoten bei 48 cm bis zum Ende bei 60 cm sind es 12 cm = λ/4. Am rechten Ende liegt also ein Bauch, das Ende ist **offen**.\nProbe: Wäre dort Metall, müsste bei 60 cm ein Knoten sein. Den gibt es laut Aufgabe nicht, und 60 cm wäre auch kein Vielfaches von 24 cm.\n\n**d)** Der Fehler ist, nur auf das elektrische Feld zu schauen. Die Welle hat auch ein Magnetfeld, und bei einer stehenden Welle sind E und B zeitlich um eine Viertelperiode versetzt. Wenn E gerade überall null ist, ist B maximal. Die ganze Energie steckt dann im Magnetfeld und ist nicht weg. Eine Viertelperiode später steckt sie wieder im elektrischen Feld, ähnlich wie beim Schwingkreis.",
+   "coach": [
+    "Alle vier Teile sind richtig, auch deine Rechnungen. Besonders gut sind die Probe in c) und der Hinweis in d), dass die Energie gerade im Magnetfeld steckt.\n\nEines fehlt noch: Du hast Knoten und Bäuche sicher *benutzt*. Jetzt geht es darum, wie sie aus den beiden **gegenläufigen Wellen entstehen**.\n\n**Aufgabe:** Zwei Wellen mit gleicher Frequenz und gleicher Amplitude von $100\\,\\text{V/m}$ laufen in entgegengesetzte Richtungen. Am Ort P ist ein Knoten. Der Ort Q liegt $\\lambda/4$ rechts von P.\n\n1. Wie müssen die Schwingungen, die die beiden Wellen am Ort P erzeugen, zeitlich zueinander liegen, damit dort immer null herauskommt?\n2. Geh nun von P nach Q. Was ändert sich dabei für den Beitrag der nach rechts laufenden Welle, und was für den der nach links laufenden? Was folgt daraus für das Gesamtfeld in Q?\n3. Beide Wellen bewegen sich. Warum wandern die Knoten trotzdem nicht?\n\nArgumentiere mit Worten, zum Beispiel mit „früher“, „später“ und Bruchteilen der Periode $T$. Eine Formelrechnung brauchst du nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Damit in P immer null herauskommt, müssen die beiden Schwingungen genau **gegenphasig** sein, also um T/2 gegeneinander verschoben. Wenn die eine Welle gerade +E beiträgt, liefert die andere −E. Weil beide 100 V/m Amplitude haben, heben sie sich in jedem Augenblick vollständig auf.\n\n**2.** Q liegt λ/4 rechts von P.\n- Die nach **rechts** laufende Welle kommt zuerst bei P und dann bei Q an. Ihr Beitrag ist in Q also um T/4 **später** als in P.\n- Die nach **links** laufende Welle kommt zuerst bei Q und dann bei P an. Ihr Beitrag ist in Q also um T/4 **früher** als in P.\n\nDie beiden verschieben sich damit gegeneinander um T/4 + T/4 = T/2 zusätzlich. Zusammen mit dem T/2 aus P ergibt das eine ganze Periode T, also sind sie in Q **gleichphasig**. Sie verstärken sich immer, und das Gesamtfeld schwingt mit der Amplitude 100 V/m + 100 V/m = 200 V/m. In Q ist also ein Bauch. Das heißt aber nicht, dass dort ständig 200 V/m anliegen, das Feld geht auch durch null.\n\n**3.** Ob sich die Wellen an einem Ort auslöschen, hängt nur davon ab, wie ihre Schwingungen dort zueinander liegen. Die Zeit läuft für beide gleich, und beide haben dieselbe Frequenz. Deshalb bleibt die Verschiebung an jedem Ort für immer gleich. Sie ändert sich nur, wenn man den Ort wechselt. Wo einmal Gegenphase ist, ist also immer Gegenphase, und der Knoten bleibt stehen, obwohl beide Wellen durch ihn hindurchlaufen.",
+   "coach": [
+    "**Richtig, alle drei Antworten sitzen.** „Stehende elektromagnetische Wellen“ ist damit gemeistert und gespeichert.\n\nDu hast gezeigt:\n- **Überlagerung:** Aus den Laufzeitverschiebungen (T/4 später und T/4 früher) hast du selbst hergeleitet, dass neben jedem Knoten im Abstand λ/4 ein Bauch liegt.\n- **Feste Knoten:** Die Phasenlage zweier gleichfrequenter Wellen hängt nur vom Ort ab, nicht von der Zeit.\n- **Randbedingungen:** Du hast Resonatoren mit verschiedenen Enden richtig berechnet und aus der Knotenlage auf ein offenes Ende geschlossen.\n\nAls Nächstes schlage ich **„Laserprinzip und Anwendungen“** vor. Dort spielt ein Resonator aus Spiegeln wieder eine Rolle. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zu den stehenden Wellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "75f7139f-0f07-5cec-bcea-4f139502b528"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Laserprinzip und Anwendungen**\n\nEben ging es darum, welche Wellen zwischen zwei Spiegel passen. Jetzt geht es darum, wie das Licht dort stärker wird.\n\n**Die Frage:** Ein Lichtpuls aus $10\\,000$ Photonen läuft durch einen Kristall. Kann hinten mehr Licht herauskommen, als vorn hineingeht?\n\nDie Atome im Kristall haben im Modell ein unteres Niveau bei $0\\,\\text{eV}$ und ein oberes bei $1{,}79\\,\\text{eV}$. Jedes Photon trägt genau $1{,}79\\,\\text{eV}$.\n\nTrifft der Puls auf die Atome, kann Folgendes passieren:\n- **Absorption:** Ein Atom unten schluckt ein Photon.\n- **Spontane Emission:** Ein Atom oben gibt von selbst ein Photon ab, in eine zufällige Richtung.\n- **Stimulierte Emission:** Ein vorbeilaufendes Photon bringt ein Atom oben dazu, ein zweites Photon abzugeben. Dieses hat dieselbe Frequenz, Richtung, Polarisation und läuft im Gleichtakt mit.\n\n**Deine Idee dazu:** Was muss für die Atome im Kristall gelten, damit der Puls im Mittel stärker wird? Geh davon aus, dass jedes Atom, ob oben oder unten, gleich wahrscheinlich auf den Puls reagiert. Und was meinst du, passiert das bei einem Kristall, den man einfach bei Zimmertemperatur liegen lässt?\n\nWenn du lieber zuerst eine Erklärung mit Zahlenbeispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0172ca41-cc42-51d6-94ad-f0f4680059e4"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. „Stehende elektromagnetische Wellen“ ist als gemeistert gespeichert. „Laserprinzip und Anwendungen“ hast du gerade erst begonnen, dieses Ziel ist noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Laserprinzip und Anwendungen\n\nEmission und Absorption kennst du schon, darauf bauen wir auf. Am Ende kannst du erklären, wie ein Laser funktioniert und wozu man ihn nutzt.\n\n**Zum Einstieg:** Ein Lichtpuls aus 10 000 Photonen läuft durch einen Kristall. Seine Atome haben im Modell zwei Niveaus, unten bei 0 eV und oben bei 1,79 eV. Jedes Photon trägt genau 1,79 eV.\n\n**Können hinten mehr Photonen herauskommen, als vorn hineingegangen sind? Was müsste dafür im Kristall passieren oder vorher passiert sein?**\n\nEine Vermutung reicht, auch eine unsichere. Wenn dir das neu ist, sag einfach „Erklär es mir“, dann beginne ich mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0172ca41-cc42-51d6-94ad-f0f4680059e4"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ja, wenn viele Atome schon vorher im oberen Niveau sind (z. B. durch Energiezufuhr von außen), dann können die durchlaufenden Photonen sie dazu bringen, ein gleiches Photon abzugeben. Dafür müssten aber mehr Atome oben als unten sein, sonst werden mehr Photonen absorbiert als neu erzeugt.",
+   "coach": [
+    "**Das stimmt, und zwar im Kern vollständig.** Was du beschreibst, heißt **stimulierte Emission**, und „mehr Atome oben als unten“ heißt **Besetzungsinversion**. Auch deine Begründung passt: Absorption und stimulierte Emission laufen gleichzeitig ab, und es kommt darauf an, was überwiegt.\n\nZwei Ergänzungen:\n\n- Das neue Photon hat nicht nur dieselbe Energie, sondern auch dieselbe Frequenz, Richtung, Phase und Polarisation. Deshalb verstärkt es das Licht im Gleichtakt.\n- Ein angeregtes Atom kann auch von selbst ein Photon abgeben, in eine zufällige Richtung. Das ist die **spontane Emission**, und sie arbeitet gegen die Inversion.\n\n**Nun zur Energiezufuhr, dem „Pumpen“:**\n\nAngenommen, fast alle Atome sind zunächst unten. Du bestrahlst den Kristall sehr kräftig mit Licht von genau 1,79 eV, um sie nach oben zu bringen.\n\n1. **Erreichst du damit eine Besetzungsinversion? Begründe.**\n2. **Falls nicht: Wie könnte ein drittes Niveau helfen, und welche Eigenschaft sollte das obere Laserniveau bei 1,79 eV dann haben?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nein, mit nur zwei Niveaus erreiche ich keine Inversion.**\nAm Anfang sind fast alle Atome unten, also wird viel absorbiert. Je mehr Atome oben sind, desto öfter löst das Pumplicht aber auch stimulierte Emission aus und holt sie wieder runter. Ich nehme an, dass beides pro Atom gleich wahrscheinlich ist. Dann gilt:\n\n- Nach oben gehen pro Zeit etwa B · N_unten Atome.\n- Nach unten gehen B · N_oben Atome, dazu noch die spontane Emission.\n- Im Gleichgewicht ist B · N_unten = B · N_oben + A · N_oben, also N_oben < N_unten.\n\nSelbst bei extrem starkem Pumpen (A spielt dann kaum eine Rolle) komme ich höchstens auf ungefähr halb und halb.\n\n**2. Mit einem dritten Niveau:**\nIch pumpe von 0 eV in ein höheres Niveau, also mit Photonen von mehr als 1,79 eV. Von dort sollten die Atome sehr schnell auf das Niveau bei 1,79 eV fallen, ich vermute ohne Licht, als Wärme an den Kristall. Das Niveau bei 1,79 eV sollte **langlebig** sein, die Atome sollten also nur selten spontan nach unten gehen. Dann sammeln sie sich dort. Weil sie das obere Pumpniveau gleich wieder verlassen, kann das Pumplicht sie auch kaum zurückholen.\n\nKurz geprüft: Das untere Laserniveau ist hier der Grundzustand. Für die Inversion muss ich also mehr als die Hälfte aller Atome nach oben bringen und deshalb ziemlich kräftig pumpen.",
+   "coach": [
+    "**Beides ist richtig und sehr sauber begründet.** Deine Bilanz zeigt genau, warum bei zwei Niveaus höchstens Gleichstand erreichbar ist. Auch deine Vermutung stimmt: Der schnelle Sprung ins obere Laserniveau geschieht strahlungslos, die Energie geht als Wärme an den Kristall. Ein solches langlebiges Niveau heißt **metastabil**.\n\nJetzt fehlt noch der Schritt vom Kristall mit Inversion zum **fertigen Laser**:\n\nDu hast den gepumpten Kristall und willst damit Stahlblech mit einem Laserstrahl schneiden.\n\n1. **Aufbau:** Was musst du außer Kristall und Pumpe noch hinzufügen, und wie ist es beschaffen, damit trotzdem ein Strahl nach außen kommt?\n2. **Funktion:** Beschreibe, wie der Strahl entsteht, vom allerersten Photon an. Es wird ja kein Licht der passenden Sorte von außen hineingeschickt. Warum kommt am Ende ein gebündelter Strahl heraus und kein Leuchten in alle Richtungen?\n3. **Anwendung:** Warum eignet sich dieser Strahl zum Schneiden, eine gewöhnliche Lampe gleicher Lichtleistung aber kaum? Und nenne eine weitere Anwendung mit der Eigenschaft des Laserlichts, die dabei wichtig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aufbau**\n\nZusätzlich braucht man **zwei parallele Spiegel** an den Enden des Kristalls, senkrecht zur Längsachse (ein Resonator). Ein Spiegel reflektiert möglichst alles. Der andere ist teildurchlässig und reflektiert z. B. 95 %, die restlichen 5 % treten als Laserstrahl aus.\n\n**2. Funktion**\n\n- Die Pumpe erzeugt die Besetzungsinversion.\n- Irgendein angeregtes Atom sendet spontan ein Photon aus. Das ist das „erste Photon“, mit der passenden Energie von 1,79 eV.\n- Die meisten spontanen Photonen fliegen schräg weg und verlassen den Kristall seitlich.\n- Ein Photon, das zufällig genau entlang der Achse fliegt, wird zwischen den Spiegeln hin und her reflektiert. Dabei löst es immer wieder stimulierte Emission aus, und die neuen Photonen haben dieselbe Richtung, Frequenz und Phase. So wächst lawinenartig nur das Licht in Achsenrichtung.\n- Das klappt nur, wenn die Verstärkung pro Umlauf größer ist als die Verluste, vor allem durch die Auskopplung. Im Dauerbetrieb wird beides gleich, weil bei viel Licht die Inversion schneller abgebaut wird, und die Pumpe liefert nach.\n\n**3. Anwendung**\n\nDer Laserstrahl ist fast parallel und einfarbig, deshalb kann man ihn mit einer Linse auf einen winzigen Fleck bündeln. Die Lampe strahlt in alle Richtungen und mit vielen Wellenlängen. Ihr Licht lässt sich nur zum Teil einfangen und nicht so klein bündeln.\n\nGrobe Abschätzung mit je 100 W Lichtleistung:\n\n- Laser auf einen Fleck mit 0,1 mm Durchmesser: A = π·(5·10⁻⁵ m)² ≈ 7,9·10⁻⁹ m², also I = P/A ≈ 1,3·10¹⁰ W/m².\n- Lampe in 1 m Abstand ohne Optik: I = 100 W / (4π·1 m²) ≈ 8 W/m².\n\nMit Linse wäre die Lampe besser als das, käme aber bei weitem nicht an den Laser heran.\n\nEine weitere Anwendung ist die **Holografie**. Dabei ist die **Kohärenz** wichtig (feste Phasenbeziehung), weil nur so ein stabiles Interferenzmuster entsteht, das man aufzeichnen kann.",
+   "coach": [
+    "**Das Lernziel „Laserprinzip und Anwendungen“ hast du gemeistert, und es ist gespeichert.** ✅\n\nBesonders stark waren:\n\n- **Inversion:** Du hast selbst begründet, warum zwei Niveaus nicht reichen und wie das metastabile Niveau hilft.\n- **Aufbau und Funktion:** Du hast den Weg vom ersten spontanen Photon bis zum Strahl lückenlos beschrieben, einschließlich Schwellenbedingung und Dauerbetrieb.\n- **Anwendung:** Du hast das Bündeln sinnvoll mit Zahlen abgeschätzt.\n\nEine Feinheit zur Lampe: Sie lässt sich vor allem deshalb schlecht bündeln, weil sie eine **ausgedehnte Leuchtfläche** hat. Eine Linse erzeugt davon ein ausgedehntes Bild statt eines winzigen Flecks. Die vielen Wellenlängen stören zusätzlich, sind aber der kleinere Effekt. Auch gefiltertes, einfarbiges Lampenlicht ließe sich nicht so eng bündeln.\n\nIn dieser Einheit sind **3 Karteikarten fällig**. Danach wäre das nächste Thema **„Resonator und Moden eines Lasers erläutern“**. Dazu passt, was du über die Spiegel gesagt hast.\n\n**Möchtest du jetzt die Karten üben, oder hast du vorher noch Fragen zum Laser?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "75f7139f-0f07-5cec-bcea-4f139502b528",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0172ca41-cc42-51d6-94ad-f0f4680059e4"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Resonator und Moden eines Lasers erläutern\n\nVorhin hast du gesagt, dass die Spiegel das Licht zurückführen und die Verstärkung die Verluste übertreffen muss. Jetzt kommt die Frage dazu, **welche Frequenzen** dabei überhaupt eine Chance haben.\n\n**Unser Beispiel:** In einem Helium-Neon-Laser stehen zwei Spiegel im Abstand L = 0,30 m. Das Gas verstärkt rotes Licht um 633 nm, und zwar in einem schmalen Frequenzbereich von etwa 1,5 GHz Breite. Rechne mit c = 3,0·10⁸ m/s und behandle die Spiegel für diese Frage als ideal.\n\n**Deine Idee ist gefragt:**\n\n1. Das Licht läuft immer wieder hin und her. **Was passiert, wenn es nach einem Umlauf nicht „im Takt“ mit sich selbst zurückkommt, und was, wenn doch?**\n2. **Welche Bedingung muss die Wellenlänge also erfüllen, und wie weit liegen zwei passende Frequenzen auseinander?**\n\nDu kannst auch nur mit Frage 1 anfangen. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2b700858-bc2e-5ddf-a791-b14d44160480"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Im Takt oder nicht**\nKommt die Welle nach einem Umlauf phasenverschoben zurück, überlagern sich die vielen Durchläufe mit immer anderen Phasen und löschen sich weitgehend aus. Kommt sie im Takt zurück, addieren sich alle Durchläufe konstruktiv, und es entsteht eine kräftige stehende Welle. Nur solches Licht kann sich im Resonator aufschaukeln.\n\n**2. Bedingung und Frequenzabstand**\nEin Umlauf ist 2L lang und muss ein ganzzahliges Vielfaches der Wellenlänge sein:\n\n2L = m · λ, also L = m · λ/2 (m = 1, 2, 3, …)\n\nDen Phasensprung an den Spiegeln kann ich weglassen, weil er zweimal auftritt und zusammen eine ganze Wellenlänge ausmacht.\n\nMit f = c/λ folgt f_m = m · c/(2L). Zwei benachbarte Frequenzen liegen also auseinander um\n\nΔf = c/(2L) = 3,0·10⁸ m/s / 0,60 m = 5,0·10⁸ Hz = 0,50 GHz\n\nKurz geprüft: m = 2L/λ = 0,60 m / 633·10⁻⁹ m ≈ 950 000. Es passen also sehr viele halbe Wellenlängen zwischen die Spiegel.\n\nIn den 1,5 GHz breiten Verstärkungsbereich passen 1,5/0,5 = 3 Abstände. Ich würde also etwa **3 Frequenzen** erwarten, die gleichzeitig verstärkt werden können. Je nach Lage könnten es an den Rändern auch 4 sein, aber dort ist die Verstärkung wohl zu schwach.",
+   "coach": [
+    "**Beides ist richtig.** Auch dein Argument zum Phasensprung stimmt: Zweimal π ergibt 2π und ändert an der Bedingung nichts. Bei den Moden hast du recht: In der Regel sind es drei. Vier passen nur in dem Grenzfall, dass zwei genau auf den Rändern liegen.\n\nJetzt fehlt noch die Frage, ob eine passende Mode **tatsächlich anschwingt**. Dafür sind die Spiegel nicht mehr ideal:\n\n- Spiegel 1 wirft 99,9 % der Lichtleistung zurück, Spiegel 2 nur 98 %.\n- Bei jedem einfachen Durchgang durch das gepumpte Gas wächst die Lichtleistung um den Faktor G.\n- Andere Verluste gibt es nicht.\n\n1. **Die Mode liegt in der Mitte des Verstärkungsbereichs, und dort ist zunächst G = 1,015. Schwingt sie an?** Stelle dazu die Bilanz für einen Umlauf auf.\n2. **Eine zweite Mode liegt weiter am Rand und hat nur G = 1,008. Was passiert mit ihr?**\n3. **Was geschieht mit G bei der ersten Mode, während das Licht immer stärker wird, und wo pendelt es sich ein?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mode in der Mitte (G = 1,015)**\nBei einem Umlauf läuft das Licht zweimal durch das Gas und wird an jedem Spiegel einmal reflektiert:\n\nV = G² · R₁ · R₂ = 1,015² · 0,999 · 0,98 = 1,030225 · 0,97902 ≈ 1,0086\n\nV ist größer als 1, die Leistung wächst also pro Umlauf um etwa 0,9 %. Die Mode **schwingt an**.\n\n**2. Mode am Rand (G = 1,008)**\nV = 1,008² · 0,97902 = 1,016064 · 0,97902 ≈ 0,9947\n\nV ist kleiner als 1, pro Umlauf gehen netto etwa 0,5 % verloren. Die Mode **schwingt nicht an**. Spontan entstandenes Licht dieser Frequenz klingt wieder ab, obwohl das Gas es verstärkt (G > 1).\n\n**3. Was passiert mit G?**\nJe stärker das Licht wird, desto häufiger löst es stimulierte Emission aus. Die Inversion wird dadurch schneller abgebaut, als wenn kein Licht da wäre, und G sinkt. Das geht so lange, bis Verstärkung und Verluste gleich sind:\n\nG² · R₁ · R₂ = 1, also G = 1/√0,97902 ≈ 1,0107\n\nKurz geprüft: 1,0107 liegt zwischen 1,008 und 1,015, das passt zu 1 und 2. Dort bleibt die Leistung konstant. Wäre G größer, würde das Licht weiter wachsen und G weiter drücken. Wäre G kleiner, würde das Licht schwächer, und die Pumpe könnte die Inversion wieder aufbauen.",
+   "coach": [
+    "**Das Lernziel „Resonator und Moden eines Lasers erläutern“ hast du gemeistert, und es ist gespeichert.** ✅\n\n- **Phasenbedingung:** Du hast begründet, warum sich nur phasengleiche Umläufe aufschaukeln, und daraus L = m·λ/2 und Δf = 0,50 GHz hergeleitet.\n- **Verstärkung und Verluste:** Deine Umlaufbilanzen stimmen (1,0086 und 0,9947). Du hast auch richtig erkannt, dass G > 1 allein nicht reicht.\n- **Dauerbetrieb:** Dass G auf etwa 1,0107 sinkt, hast du sauber aus dem Abbau der Inversion erklärt.\n\nIn dieser Einheit sind **3 Karteikarten fällig**. Danach käme als Abschluss der Einheit die **Prüfungsaufgabe „Lässt sich aus Wasserstoff ein Laser bauen?“**. Die bearbeitest du allein und gibst sie vollständig ab, ohne Hinweise zwischendurch.\n\n**Möchtest du zuerst die Karten üben, direkt zur Prüfungsaufgabe weitergehen oder noch Fragen stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0172ca41-cc42-51d6-94ad-f0f4680059e4",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lässt sich aus Wasserstoff ein Laser bauen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe prüfe oder kommentiere ich nichts und gebe keine Hinweise. Du kannst auch abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen.\n\n---\n\n## Lässt sich aus Wasserstoff ein Laser bauen?\n\nEin Team untersucht in einem Gedankenexperiment, ob ein Gas aus einzelnen Wasserstoffatomen als aktives Medium für einen Laser taugt. Alle Besetzungen und Frequenzabstände sind Modellwerte. Die Niveaus des Wasserstoffs liegen bei Eₙ = −13,6 eV/n². Verwende hc ≈ 1239,8 eV·nm und im Gas c = 3,00·10⁸ m/s.\n\n### A\n\nDas Gas füllt ein langes, enges Rohr. Das Pumpen hält dort diese Besetzung aufrecht. Höhere Niveaus sind leer.\n\n| Niveau n | Atome von 1 000 000 |\n|---|---|\n| 1 | 999 000 |\n| 2 | 200 |\n| 3 | 500 |\n| 4 | 300 |\n\nZwischen den vier Niveaus gibt es sechs Übergänge und damit sechs Linien. Vereinfachend gilt für jeden Übergang: Ein Atom im oberen und ein Atom im unteren Niveau reagieren gleich wahrscheinlich auf ein passendes Photon. Schwaches Licht aller sechs Linien läuft durch das Gas.\n\n- Entscheide für jeden der sechs Übergänge, ob das Gas Licht der zugehörigen Linie verstärkt oder schwächt.\n- Begründe deine Entscheidung mit den Vorgängen in den Atomen.\n- Berechne die Wellenlängen der verstärkten Linien.\n\n### B\n\nDas Niveau n = 2 leert sich, weil Atome von dort spontan in den Grundzustand wechseln. Im engen Rohr entkommen die dabei ausgesandten Photonen. Nun plant das Team ein Rohr mit viel größerem Durchmesser. Die Länge des Rohrs, die Dichte des Gases und das Pumpen je Atom bleiben gleich. Im weiten Rohr trifft fast jedes dieser Photonen auf ein Wasserstoffatom im Grundzustand und wird absorbiert, bevor es die Wand erreicht. Nimm an, dass von 1 000 000 Atomen weiterhin 500 in n = 3 und 300 in n = 4 sind.\n\nJemand im Team sagt: „Das hilft uns. Die Photonen gehen nicht verloren, sondern regen weitere Atome an. Je mehr angeregte Atome, desto stärker verstärkt das Gas unsere Linien aus Teil A.“\n\n- Beurteile diese Aussage für Licht der verstärkten Linien aus Teil A, das längs durch das Rohr läuft.\n- Verfolge dazu zuerst ein Photon, das beim Wechsel von n = 2 in den Grundzustand ausgesandt wird, und beschreibe, was seine Absorption bewirkt.\n- Erkläre dann die Folge für die Verstärkung des längs laufenden Lichts.\n- Gib außerdem an, welches der beiden Niveaus eines Laserübergangs für eine dauerhafte Verstärkung die längere mittlere Verweildauer haben sollte.\n\n### C\n\nDas Team bleibt beim engen Rohr und setzt an seine beiden Enden Spiegel. Beide werfen nur Licht in der Nähe einer einzigen verstärkten Linie gut zurück. Einer von ihnen lässt einen kleinen Teil des Lichts als Strahl hinaus. Behandle für die Lage der Frequenzen beide Spiegel als ideal. Solange das Licht noch schwach ist, gibt es einen zusammenhängenden Frequenzbereich, in dem die Verstärkung je Umlauf die Verluste übertrifft. Im Modell schwingt jede Mode an, die in diesem Bereich liegt, und keine andere. Alle angeschwungenen Moden bleiben im Dauerbetrieb erhalten. Der Strahl enthält dann genau drei Frequenzen. Die Tabelle nennt ihre Abweichung von der mittleren Frequenz.\n\n| Frequenz | Abweichung |\n|---|---|\n| erste | −2,40 GHz |\n| zweite | 0 |\n| dritte | +2,40 GHz |\n\n- Erkläre, warum der Strahl mehrere einzelne Frequenzen enthält, obwohl das Licht zu einem einzigen atomaren Übergang gehört.\n- Sag dabei, was der Übergang und was der Resonator beiträgt.\n- Prüfe, ob zwischen den drei Frequenzen noch eine weitere Mode liegen kann, und begründe deine Antwort.\n- Bestimme dann den Abstand der Spiegel.\n- Gib an, wie breit der Frequenzbereich nach den Daten mindestens sein muss und wie breit er höchstens sein kann.\n\n### D\n\nDas Team setzt eine nur wenige Nanometer dicke Folie genau in die Mitte zwischen die Spiegel, parallel zu ihnen. Hat das elektrische Feld an der Folie einen Bauch, absorbiert sie so viel Licht, dass die Verstärkung nicht mehr reicht. Hat es dort einen Knoten, absorbiert sie im Modell nichts. Sonst ändert sich nichts. Behandle für die Lage der Knoten beide Spiegel als ideal und die beiden gegenläufigen Wellen als gleich stark. Den Spiegelabstand kennt das Team nicht auf Bruchteile einer Wellenlänge genau.\n\n- Erkläre mit den beiden gegenläufigen Wellen, warum das elektrische Feld in einem Knoten zu jeder Zeit null ist.\n- Leite dann her, welche der drei Frequenzen aus Teil C noch im Strahl sein können.\n- Berücksichtige alle möglichen Fälle.\n\nDas Team möchte mit dem Strahl Längen durch Interferenz messen. Dazu zählt es mit einem einzigen Detektor, wie oft die Helligkeit von hell über dunkel zu hell wechselt.\n\n- Wähle den besten Fall für diese Messung.\n- Gib zur Begründung an, um wie viel sich der Wegunterschied bei einem gezählten Wechsel ändert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2b700858-bc2e-5ddf-a791-b14d44160480"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Welche Linien werden verstärkt?**\n\nPro Atom sind Absorption und stimulierte Emission gleich wahrscheinlich. Eine Linie wird also verstärkt, wenn oben mehr Atome sind als unten (Inversion).\n\n| Übergang | oben / unten | Ergebnis |\n|---|---|---|\n| 2↔1 | 200 / 999 000 | geschwächt |\n| 3↔1 | 500 / 999 000 | geschwächt |\n| 4↔1 | 300 / 999 000 | geschwächt |\n| 3↔2 | 500 / 200 | **verstärkt** |\n| 4↔2 | 300 / 200 | **verstärkt** |\n| 4↔3 | 300 / 500 | geschwächt |\n\nPassende Photonen heben untere Atome an (Absorption) und bringen obere dazu, ein gleiches Photon abzugeben (stimulierte Emission). Bei 3↔2 und 4↔2 entstehen dadurch mehr Photonen, als verschluckt werden, bei den anderen ist es umgekehrt.\n\nEnergien: E₂ = −3,40 eV, E₃ = −1,511 eV, E₄ = −0,85 eV\n\n- 3→2: ΔE = 1,889 eV, λ = 1239,8/1,889 nm ≈ **656 nm**\n- 4→2: ΔE = 2,55 eV, λ = 1239,8/2,55 nm ≈ **486 nm**\n\n**B: Weites Rohr**\n\nDie Aussage ist falsch.\n\n- Ein Atom geht von n = 2 nach n = 1 und sendet ein Photon mit 10,2 eV aus. Ein anderes Atom im Grundzustand absorbiert es und landet in n = 2. Die Zahl der Atome in n = 2 sinkt dabei insgesamt nicht, die Anregung wird nur weitergereicht.\n- Im engen Rohr verlässt jeder solche Zerfall das System, im weiten nur noch selten. Das Pumpen füllt n = 2 aber wie vorher nach. Also sammeln sich dort viel mehr Atome an.\n- Für die verstärkten Linien ist n = 2 das **untere** Niveau. Es zählt die Differenz N_oben − N_unten, nicht die Zahl aller angeregten Atome. Ab mehr als 300 Atomen in n = 2 (je 1 000 000) wird 486 nm geschwächt, ab mehr als 500 auch 656 nm. Da fast jedes Photon wieder absorbiert wird, erwarte ich, dass diese Werte weit überschritten werden. Dann verstärkt das Gas nicht mehr, sondern absorbiert das längs laufende Licht.\n- Für dauerhafte Verstärkung sollte das **obere** Laserniveau die längere mittlere Verweildauer haben. Das untere muss sich schnell leeren.\n\n**C: Resonator**\n\n*Mehrere Frequenzen:* Der Übergang liefert nicht nur eine exakt scharfe Frequenz. Er verstärkt in einem schmalen Bereich endlicher Breite (z. B. weil die Atome sich bewegen, Dopplereffekt). Der Resonator lässt davon nur die Frequenzen f_m = m·c/(2L) zu. Liegen mehrere davon im Bereich über der Schwelle, enthält der Strahl mehrere einzelne Frequenzen.\n\n*Zwischenmode:* Es kann keine geben. Der Bereich ist zusammenhängend und enthält −2,40 und +2,40 GHz, also auch alles dazwischen. Jede Mode dort würde anschwingen und wäre im Strahl zu sehen. Damit sind die drei Frequenzen direkt benachbart: Δf = 2,40 GHz.\n\n*Spiegelabstand:* L = c/(2Δf) = 3,00·10⁸ / 4,80·10⁹ m = 0,0625 m = **6,25 cm**\n\n*Breite des Bereichs:* Er muss die äußeren Moden enthalten, also **mindestens 4,8 GHz** breit sein. Die nächsten Moden bei ±4,8 GHz dürfen nicht darin liegen, also ist er **schmaler als 9,6 GHz**.\n\n**D: Folie in der Mitte**\n\n*Knoten:* Ein Spiegel liegt bei x = 0. Die hinlaufende und die reflektierte Welle (mit Phasensprung) ergeben zusammen\n\nE = E₀ sin(kx − ωt) + E₀ sin(kx + ωt) = 2E₀ · sin(kx) · cos(ωt)\n\nWo sin(kx) = 0 ist, ist E für jedes t null. Dort sind die beiden Wellen immer gleich groß und entgegengesetzt.\n\n*Welche Moden bleiben:* Mit L = m·λ/2 ist in der Mitte sin(kL/2) = sin(mπ/2).\n\n- m gerade: Knoten, die Mode bleibt.\n- m ungerade: Bauch, die Mode fällt weg.\n\nDie drei Frequenzen haben die Nummern m−1, m, m+1, sind also abwechselnd gerade und ungerade. m liegt bei etwa 2L/λ ≈ 190 000 (656 nm) oder 257 000 (486 nm). Ob es gerade ist, weiß man nicht, weil L dafür nicht genau genug bekannt ist. Es gibt zwei Fälle:\n\n1. **Mittlere Mode gerade:** Nur die mittlere Frequenz (0) bleibt.\n2. **Mittlere Mode ungerade:** Die beiden äußeren (−2,40 und +2,40 GHz) bleiben.\n\nNeue Moden kommen nicht hinzu, weil die bei ±4,8 GHz außerhalb des Bereichs liegen.\n\n*Bester Fall für die Messung:* **Fall 1**, nur eine Frequenz. Bei zwei Frequenzen mit 4,8 GHz Abstand hat jede ihr eigenes Interferenzmuster, und die Muster verschieben sich gegeneinander. Der Kontrast verschwindet erstmals beim Wegunterschied c/(2·4,8 GHz) ≈ 3,1 cm und schwankt danach periodisch. Dort könnte der Detektor keine Wechsel zählen. Mit einer Frequenz tritt diese Schwankung nicht auf.\n\nPro gezähltem Wechsel (hell, dunkel, hell) ändert sich der Wegunterschied um **eine Wellenlänge**, also um etwa 656 nm bzw. 486 nm, je nachdem, für welche Linie die Spiegel gebaut sind. Bei einem Michelson-Aufbau entspricht das einer Spiegelverschiebung von λ/2.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten ✅\n\nDie Prüfung ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Verstärkung | 3 / 3 | Alle sechs Übergänge richtig, begründet über stimulierte Emission gegen Absorption; 656 nm und 486 nm stimmen. |\n| **B** Weites Rohr | 3 / 3 | Du hast erkannt, dass sich das *untere* Laserniveau n = 2 füllt und die Inversion schrumpft. Auch die längere Verweildauer oben ist richtig. |\n| **C** Resonator | 3 / 3 | Rollen von Übergang und Resonator getrennt, Zwischenmode sauber ausgeschlossen, L = 6,25 cm, Breite zwischen 4,8 und 9,6 GHz. |\n| **D** Folie | 3 / 3 | Knoten aus den beiden Wellen erklärt, beide Paritätsfälle hergeleitet und den Fall mit nur einer Frequenz gewählt. |\n\n**Zum Vergleich mit der Musterlösung:** Sie deckt sich inhaltlich mit deinem Weg. Zwei Punkte lohnen einen zweiten Blick:\n\n- **B:** Das einzelne Atom verlässt n = 2 auch im weiten Rohr genauso schnell wie vorher. Nur die Anregung wandert von Atom zu Atom und bleibt deshalb länger im Gas. Du hast das mit „nur weitergereicht“ gut getroffen.\n- **D:** Deine zusätzliche Überlegung zum Kontrastverlust bei etwa 3,1 cm ist richtig und geht über die Musterlösung hinaus.\n\nDamit ist auch der Abschluss dieser Laser-Einheit geschafft. In ihr sind noch **3 Karteikarten fällig**. Danach käme als neues Thema **„Astronomische Beobachtungsmethoden“**.\n\n**Möchtest du die Karten üben bzw. weitergehen, oder erst noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2b700858-bc2e-5ddf-a791-b14d44160480"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 27.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Astronomische Beobachtungsmethoden\n\nNach dem Laser bleiben wir beim Licht, aber jetzt kommt es von weit her.\n\n**Die Leitfrage:** Von einem fernen Stern kann niemand eine Probe holen. Trotzdem wissen wir, dass viele Sterne Wasserstoff enthalten. Woher?\n\nProbier es mit deinen eigenen Worten:\n\n1. **Forschungsweise:** Worin unterscheidet sich Astronomie von einem Laborexperiment, und wie kann man trotzdem eine Vermutung prüfen?\n2. **Teleskop:** Was leistet es für diese Frage? Vergleiche dazu ein Objektiv von 60 mm Durchmesser mit deiner Pupille im Dunkeln (etwa 6 mm).\n3. **Spektroskopie:** Wie kommt man vom Sternlicht zu der Aussage „Dort ist Wasserstoff“?\n\nDu hast das Werkzeug dafür größtenteils schon aus den Atommodellen. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c986fca-1129-5eff-a17e-0a04bb7346ee"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

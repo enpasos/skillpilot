@@ -1,0 +1,1473 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ba65cf2c-b332-5563-a896-656a9359aaf1",
+ "label": "electrical-conduction-at-low-temperatures",
+ "title": "Stromleitung bei tiefen Temperaturen",
+ "taskId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+ "contentSha256": "sha256:6c2c62b4d5e35ff9411d388723f4cb8787204edd19d9e0081b526614351f3e07",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:67f8aa42fe2714c175e224c7b2316e9d5a00eeb9dc1af742ba2fdfc98a808496"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-79d0e935",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "the-gyroscopic-effect-on-a-bicycle",
+   "entropy-change-between-two-states",
+   "electrical-conduction-at-low-temperatures"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 64,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-79d0e935/manual/walk-manual-transcript-64.json",
+   "finalSha256": "sha256:c8b3fadb0b8b088029bd2b8975c6be9c4ed077a2689a1febe789be822a32643d",
+   "sha256": "sha256:fe489538cda78853c49b51c09a9b49cdd14da285f619de7f18650e2de3130af3",
+   "bytes": 230950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 142,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 46,
+   "firstGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 45
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+     "completed": true,
+     "turn": 49,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+     "completed": true,
+     "turn": 55,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+     "completed": true,
+     "turn": 59,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 52,
+   "conversation": 5,
+   "stoppedAtGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 53,
+   "newLearningSession": true,
+   "resumedAtGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9613535821914690d6d004a2d9f6569a1d88feb0275a6a8e39194eb8bdb15ea0",
+    "rubricRevision": "sha256:416e5f76a40d5bc8ae06041c1615492403c0f1f0d382afe7f19c60f68734856a",
+    "fingerprint": "sha256:fdb5f5fcbc0c270b116cf4329bbd84518e751ab71a23bfeb0cacf25b26b205cc",
+    "passedAt": "2026-12-28T02:37:14.796720Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 61,
+   "taskCoverage": 1,
+   "handedInTurn": 62,
+   "evaluatedInTurn": 62,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 62,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 62,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9613535821914690d6d004a2d9f6569a1d88feb0275a6a8e39194eb8bdb15ea0",
+    "rubricRevision": "sha256:416e5f76a40d5bc8ae06041c1615492403c0f1f0d382afe7f19c60f68734856a",
+    "fingerprint": "sha256:fdb5f5fcbc0c270b116cf4329bbd84518e751ab71a23bfeb0cacf25b26b205cc",
+    "passedAt": "2026-12-28T02:37:14.796720Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+   "toTitle": "Wirbelströme und Waltenhofen-Pendel",
+   "to": {
+    "outside": true
+   },
+   "turn": 63,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 45,
+   "goalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 63,
+   "goalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:33:02.920Z",
+   "endedAt": "2026-12-28T02:34:23.238Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T02:34:23.955Z",
+   "endedAt": "2026-12-28T02:37:45.439Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "df010b2b-b182-5f7e-bbe4-49b72e48c27a": "Bändermodell und Dotierung",
+  "658cf33d-a0c2-5d47-801a-3dbcd5cac074": "Quantenphysikalische Bändermodelle",
+  "853dbe54-85b0-59ab-8f3a-000c2b7746ec": "Supraleitung qualitativ verstehen",
+  "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec": "Kalte Bauteile für ein Radioteleskop",
+  "e5c33afc-a233-50ff-a17f-63c085dfb89c": "Wirbelströme und Waltenhofen-Pendel",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b": "Leistung als Energie pro Zeit bestimmen und deuten"
+ },
+ "cost": {
+  "coachUsd": 1.1388,
+  "learnerUsd": 0.1951,
+  "totalUsd": 1.3339
+ },
+ "startedAt": "2026-12-28T02:33:02.920Z",
+ "finishedAt": "2026-12-28T02:37:45.439Z",
+ "transcript": [
+  {
+   "index": 45,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bändermodell und Dotierung\n\n**Worum es geht:** Schon eine winzige Beimischung fremder Atome kann die Leitfähigkeit eines Halbleiters enorm erhöhen. Erklären lässt sich das mit dem **Bändermodell**: In einem Kristall verschmelzen die vielen Energieniveaus der Atome zu Bändern, zwischen denen Lücken ohne erlaubte Energien liegen können. Entscheidend ist, ob Elektronen freie Plätze mit erreichbarer Energie finden.\n\nWenn dir das neu ist, erkläre ich dir zuerst an einem Beispiel mehr. Sonst probier direkt die Aufgabe.\n\n**Aufgabe: Ein Temperaturfühler aus Germanium**\n\n**Vorab:** Beschreibe mit dem Bändermodell, worin sich ein Leiter und ein reiner Halbleiter unterscheiden. Erkläre auch, wie im reinen Halbleiter bewegliche Ladungen entstehen.\n\nEin Temperaturfühler für kalte Geräte besteht aus Germanium mit etwas Gallium. Ein Kubikzentimeter Germanium enthält $4{,}4\\cdot10^{22}$ Atome. In reinem Germanium gibt es darin bei Zimmertemperatur etwa $2\\cdot10^{13}$ Löcher. Ein Germaniumatom hat vier äußere Elektronen, ein Galliumatom hat drei.\n\na) Nenne die Art der Dotierung. Beschreibe, wo das neue Energieniveau liegt und wie dadurch bewegliche Ladungen entstehen.\n\nb) Auf zehn Millionen Germaniumatome kommt ein Galliumatom. Bei Zimmertemperatur hat jedes Galliumatom ein Elektron aufgenommen. Berechne, wie viele Löcher dadurch in einem Kubikzentimeter entstehen. Vergleiche mit reinem Germanium.\n\nc) Ein anderer Fühler enthält bei Zimmertemperatur $8{,}8\\cdot10^{15}$ Löcher in einem Kubikzentimeter. Fast alle stammen vom Gallium. Auch hier hat jedes Galliumatom ein Elektron aufgenommen. Bestimme, auf wie viele Germaniumatome dort ein Galliumatom kommt.\n\nd) Lena sagt: „Löcher sind positiv. Also ist der Fühler aus Teil b) positiv geladen.“ Finde den Fehler und begründe mit Zahlen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bändermodell und Dotierung\n\nDu lernst hier, wie sich Leiter und Halbleiter im Bändermodell unterscheiden und warum Dotierung die Leitfähigkeit so stark verändert. Die Grundlage dafür, „Leiter, Nichtleiter und Halbleiter“, ist bei dir schon als erreicht vermerkt.\n\nUnser Rätsel für heute:\n\n- Ein Kubikzentimeter Silizium enthält 5·10²² Atome.\n- Bei Zimmertemperatur sind darin nur etwa 10¹⁰ Elektronen frei beweglich.\n- Nun ersetzt man **nur jedes zehnmillionste** Siliziumatom durch ein Phosphoratom.\n- Danach sind einige hunderttausend Mal so viele Elektronen beweglich.\n\n**Wie kann so wenig Phosphor so viel bewirken?** Silizium hat vier äußere Elektronen, Phosphor hat fünf.\n\nSchreib mir deine erste Vermutung, auch wenn sie noch unsicher ist. Wenn dir das Thema neu ist, sag „erklär mir das“, dann erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Phosphor vier seiner fünf Außenelektronen für die Bindungen zu den Siliziumnachbarn braucht und das fünfte nur ganz schwach gebunden ist, sodass es schon bei Zimmertemperatur fast immer frei wird. Beim reinen Silizium muss dagegen erst eine Bindung aufbrechen, deshalb gibt es dort so wenige freie Elektronen.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Vier Elektronen des Phosphors werden für die Bindungen gebraucht, und das fünfte löst sich bei Zimmertemperatur viel leichter als ein Elektron aus einer Silizium-Bindung.\n\nDie Zahlen zeigen, warum die kleine Menge reicht: Jedes zehnmillionste Atom sind immer noch 5·10¹⁵ Phosphoratome pro Kubikzentimeter. Liefert fast jedes ein Elektron, sind das rund 500 000-mal so viele wie die 10¹⁰ im reinen Silizium. Das ist die **n-Dotierung**.\n\nJetzt übersetzen wir dein Bild von den Bindungen ins **Bändermodell**, also in erlaubte Energien für die Elektronen:\n\n1. Wie sehen die Bänder bei einem **Halbleiter** wie Silizium aus und wie bei einem **Leiter**? Welche sind besetzt, welche frei, und gibt es eine Lücke?\n2. Wo in diesem Bild würdest du die Energie des locker gebundenen fünften Elektrons einzeichnen, und warum dort?\n\nBeschreib es einfach in Worten. Wenn dir die Begriffe rund um die Bänder noch nichts sagen, frag nach, dann erkläre ich sie dir erst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Bänder sind Bereiche erlaubter Energien, die entstehen, weil sehr viele Atome dicht beieinander sitzen.\n- **Halbleiter (Silizium):** Das Valenzband ist (am absoluten Nullpunkt) voll besetzt, es entspricht den Elektronen in den Bindungen. Darüber kommt eine Lücke ohne erlaubte Energien, bei Silizium etwa 1,1 eV, und dann das leere Leitungsband. Bei Zimmertemperatur schaffen nur sehr wenige Elektronen den Sprung nach oben und lassen unten ein Loch zurück.\n- **Leiter:** Es gibt keine Lücke, die stört. Entweder ist das oberste Band nur teilweise besetzt, oder ein volles und ein leeres Band überlappen. Die Elektronen können deshalb schon mit winziger Energie in freie Zustände wechseln und Strom leiten.\n\n2. Das fünfte Elektron würde ich **in die Lücke, knapp unter das Leitungsband** einzeichnen. Es ist nicht Teil einer Bindung, liegt also über dem Valenzband. Frei ist es aber noch nicht, weil es noch schwach am Phosphorkern hängt. Ihm fehlt nur ein kleines Stück Energie bis ins Leitungsband.\n\nKurz geprüft: Die thermische Energie bei Zimmertemperatur ist etwa kT ≈ 0,025 eV. Das ist viel kleiner als 1,1 eV, also kommen nur wenige Elektronen aus dem Valenzband hoch. Der Abstand beim Phosphor müsste dagegen in der Größenordnung von kT liegen (ich schätze einige Hundertstel eV), damit fast alle frei werden.",
+   "coach": [
+    "Das ist sehr gut und richtig begründet: Du hast Halbleiter und Leiter sauber unterschieden und das Niveau des fünften Elektrons an die richtige Stelle gesetzt. Es heißt **Donatorniveau** und liegt bei Phosphor in Silizium etwa 0,045 eV unter dem Leitungsband. Das ist zwar etwas mehr als kT, aber die Wärmebewegung liefert manchmal auch größere Beträge, und oben gibt es sehr viele freie Zustände. Deshalb werden bei Zimmertemperatur fast alle diese Elektronen frei.\n\nEs fehlt noch die andere Art der Dotierung. Versuch dich daran selbstständig:\n\n**Ein Temperaturfühler aus Germanium**\n\nEin Temperaturfühler für kalte Geräte besteht aus Germanium mit etwas Gallium. Ein Kubikzentimeter Germanium enthält 4,4·10²² Atome. In reinem Germanium gibt es darin bei Zimmertemperatur etwa 2·10¹³ Löcher. Ein Germaniumatom hat vier äußere Elektronen, ein Galliumatom hat drei.\n\n**a)** Nenne die Art der Dotierung. Beschreibe, wo das neue Energieniveau liegt und wie dadurch bewegliche Ladungen entstehen.\n\n**b)** Auf zehn Millionen Germaniumatome kommt ein Galliumatom. Bei Zimmertemperatur hat jedes Galliumatom ein Elektron aufgenommen. Berechne, wie viele Löcher dadurch in einem Kubikzentimeter entstehen. Vergleiche mit reinem Germanium.\n\n**c)** Ein anderer Fühler enthält bei Zimmertemperatur 8,8·10¹⁵ Löcher in einem Kubikzentimeter. Fast alle stammen vom Gallium. Auch hier hat jedes Galliumatom ein Elektron aufgenommen. Bestimme, auf wie viele Germaniumatome dort ein Galliumatom kommt.\n\n**d)** Lena sagt: „Löcher sind positiv. Also ist der Fühler aus Teil b) positiv geladen.“ Finde den Fehler und begründe mit Zahlen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Art der Dotierung**\n\nGallium hat nur drei Außenelektronen, also ist es eine **p-Dotierung**. Für die vierte Bindung zu den Germaniumnachbarn fehlt ein Elektron. Das neue Niveau (Akzeptorniveau) liegt in der Lücke, **knapp über dem Valenzband**. Weil der Abstand so klein ist, reicht die Wärmebewegung aus, damit ein Elektron aus dem Valenzband auf dieses Niveau wechselt. Es sitzt dann fest beim Galliumatom. Im Valenzband bleibt ein **Loch** zurück, das beweglich ist, weil Nachbarelektronen nachrücken können.\n\n**b) Anzahl der Löcher**\n\nJedes Galliumatom erzeugt ein Loch:\n\nN = 4,4·10²² / 10⁷ = **4,4·10¹⁵ Löcher pro cm³**\n\nVergleich mit reinem Germanium: 4,4·10¹⁵ / 2·10¹³ = **220**\n\nEs sind also rund 220-mal so viele Löcher. Die 2·10¹³ eigenen Löcher machen weniger als 1 % aus und ändern daran kaum etwas.\n\n**c) Anteil Gallium**\n\nFast jedes Loch stammt von einem Galliumatom, also gibt es etwa 8,8·10¹⁵ Galliumatome pro cm³.\n\n4,4·10²² / 8,8·10¹⁵ = 5·10⁶\n\n**Ein Galliumatom kommt auf 5 Millionen Germaniumatome.**\n\nProbe: Das ist doppelt so viel Gallium wie in b) und ergibt auch doppelt so viele Löcher.\n\n**d) Lenas Fehler**\n\nSie zählt nur die positiven Löcher und vergisst die Gegenladung. Jedes Galliumatom, das ein Elektron aufgenommen hat, ist jetzt **einfach negativ geladen** und sitzt fest im Gitter.\n\nPro cm³ in b):\n- Löcher: 4,4·10¹⁵ · (+1,6·10⁻¹⁹ C) ≈ +7,0·10⁻⁴ C\n- Gallium-Ionen: 4,4·10¹⁵ · (−1,6·10⁻¹⁹ C) ≈ −7,0·10⁻⁴ C\n\nDie Summe ist null, der Fühler ist also **elektrisch neutral**. Das war er auch vorher: Germanium- und Galliumatome sind einzeln neutral, und beim Dotieren wird keine Ladung von außen zugeführt. Die Elektronen wechseln nur im Inneren den Platz. „p“ bedeutet nur, dass die **beweglichen** Ladungsträger überwiegend positiv sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig, und du hast selbstständig gearbeitet. Nach meiner Einschätzung beherrschst du **„Bändermodell und Dotierung“**, und das ist jetzt gespeichert.\n\n- **a)** Du hast p-Dotierung und Akzeptorniveau richtig zugeordnet und erklärt, wie das bewegliche Loch entsteht.\n- **b)** 4,4·10¹⁵ Löcher und das 220-Fache stimmen. Du hast auch zu Recht geprüft, dass die eigenen Löcher kaum zählen.\n- **c)** 1 Galliumatom auf 5 Millionen Germaniumatome stimmt, und deine Probe passt.\n- **d)** Du hast die festen negativen Gallium-Ionen als Gegenladung erkannt und mit Zahlen belegt, dass der Fühler neutral ist.\n\nIn dieser Einheit sind **3 Karteikarten fällig**. Danach geht es mit **„Quantenphysikalische Bändermodelle“** weiter, wo du mit der Fermienergie und der Besetzung der Zustände die Leitfähigkeit erklärst.\n\nIst es für dich in Ordnung, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zur Dotierung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "658cf33d-a0c2-5d47-801a-3dbcd5cac074"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit deinen 3 fälligen Karten zu „Stromleitung bei tiefen Temperaturen“ ist gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann machen wir mit den quantenphysikalischen Bändermodellen weiter. Falls bei dir keine Karten erscheinen, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ba65cf2c-b332-5563-a896-656a9359aaf1",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quantenphysikalische Bändermodelle\n\nDu hast schon erklärt, *welche* Bänder Ladungen beweglich machen. Jetzt geht es darum, *wie wahrscheinlich* ein Zustand bei einer bestimmten Temperatur besetzt ist.\n\n**Die Frage dazu:** Kühlt man reines Silizium von 300 K auf 150 K ab, leitet es fast nicht mehr. Kupfer leitet dabei sogar besser. Warum?\n\n**Das Werkzeug**\n\n- In jeden erlaubten Zustand passt höchstens ein Elektron. Bei 0 K werden die Zustände von unten aufgefüllt.\n- Die Grenze zwischen besetzt und unbesetzt ist die **Fermienergie E_F**.\n- Bei T > 0 K ist ein erlaubter Zustand mit der Energie E mit dieser Wahrscheinlichkeit besetzt:\n\n  f = 1 / (e^((E − E_F) / kT) + 1), mit k = 8,62·10⁻⁵ eV/K\n\n- Genau bei E_F ist f = ½. Viele kT darunter ist f ≈ 1, viele kT darüber ist f ≈ 0.\n\n**Ein Beispiel:** In reinem Silizium liegt E_F etwa in der Mitte der Lücke. Bis zur Unterkante des Leitungsbands sind es also 1,12 eV / 2 = 0,56 eV. Bei 300 K ist kT ≈ 0,0259 eV. Der Exponent ist damit etwa 21,7, und **f ≈ 4·10⁻¹⁰**.\n\n**Jetzt du:**\n\n1. Schätze oder berechne f an derselben Stelle bei 150 K (rechne mit derselben Lücke). Was bedeutet das für die Leitfähigkeit?\n2. Wo liegt E_F bei Kupfer, und warum leitet es trotz Abkühlung weiter?\n\nWenn dir an der Formel etwas unklar ist, frag einfach nach, bevor du rechnest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "658cf33d-a0c2-5d47-801a-3dbcd5cac074"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "853dbe54-85b0-59ab-8f3a-000c2b7746ec"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen willst, klick auf [skillpilot.com](https://skillpilot.com/) auf **„Lernen starten“**, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quantenphysikalische Bändermodelle\n\nDu kennst schon Bändermodell und Dotierung. Jetzt kommt die Frage dazu, **welche Zustände in den Bändern tatsächlich besetzt sind**. Damit kannst du erklären, wie sich die Leitfähigkeit mit der Temperatur ändert.\n\nUnsere Leitfrage:\n\n> Du kühlst reines Silizium und Kupfer von 300 K (etwa 27 °C) auf 150 K ab. Silizium leitet danach fast nicht mehr, Kupfer dagegen sogar besser. **Warum verhalten sich die beiden so gegensätzlich?**\n\nWas ist deine erste Vermutung? Überlege zum Beispiel, wo in jedem der beiden Stoffe freie Zustände liegen, in die ein Elektron wechseln kann. Eine halbe Idee reicht völlig.\n\nWenn dir Begriffe wie **Fermienergie** oder **Besetzungswahrscheinlichkeit** noch neu sind, sag einfach „Erklär mal“. Dann gehen wir sie zuerst an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "853dbe54-85b0-59ab-8f3a-000c2b7746ec"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Bei Kupfer ist das oberste Band nur teilweise gefüllt, deshalb gibt es direkt über den besetzten Zuständen freie, und beim Abkühlen stören die weniger schwingenden Atomrümpfe die Elektronen seltener. Bei Silizium ist das Valenzband voll und die Elektronen müssen erst über die Lücke ins Leitungsband, was bei 150 K durch die fehlende Wärmeenergie kaum noch klappt.",
+   "coach": [
+    "Das stimmt, und du hast beide Fälle sauber begründet: freie Zustände direkt über den besetzten und weniger Störung beim Kupfer, die Lücke als Hürde beim Silizium.\n\nAls Nächstes machen wir das mit der **Fermienergie** $E_\\mathrm{F}$ genau und rechenbar. Bei 0 K ist sie die Grenze zwischen besetzten und unbesetzten Zuständen. Bei $T>0$ ist ein *erlaubter* Zustand der Energie $E$ mit dieser Wahrscheinlichkeit besetzt:\n\n$$f=\\frac{1}{e^{(E-E_\\mathrm{F})/(kT)}+1}$$\n\n### Warum ein Wärmebildsensor gekühlt wird\n\nEin Satellit fotografiert die Wärmestrahlung der Erde. Sein Sensor ist im Modell ein reiner Halbleiter mit der Bandlücke $0{,}20\\,\\mathrm{eV}$. Die Fermienergie $E_\\mathrm{F}$ liegt in der Mitte der Lücke. Im Betrieb ist der Sensor an eine Batterie angeschlossen und wärmer als $0\\,\\mathrm{K}$. Dann fließt auch im Dunkeln ein kleiner Strom, der Dunkelstrom. Trifft Strahlung auf den Sensor, hebt sie zusätzliche Elektronen ins Leitungsband. Dann steigt der Strom über den Dunkelstrom. Verwende $k=8{,}62\\cdot10^{-5}\\,\\mathrm{eV/K}$.\n\n**a)** Beschreibe, wie Valenzband und Leitungsband im Dunkeln bei $0\\,\\mathrm{K}$ besetzt sind. Erkläre damit, ob der Sensor dort leitet.\n\n**b)** Berechne die Besetzungswahrscheinlichkeit $f$ an der Unterkante des Leitungsbands im Dunkeln für $300\\,\\mathrm{K}$ und für $77\\,\\mathrm{K}$. Begründe damit, warum man den Sensor kühlt.\n\n**c)** Bei einem anderen reinen Halbleiter ist an derselben Stelle $f=1{,}0\\cdot10^{-6}$, und zwar bei $300\\,\\mathrm{K}$. Auch hier liegt $E_\\mathrm{F}$ in der Mitte der Lücke. Bestimme seine Bandlücke.\n\n**d)** Jonas sagt: „Bei $E=E_\\mathrm{F}$ ist $f=1/2$. Also sitzen mitten in der Lücke viele Elektronen, und die tragen den Strom.“ Finde den Fehler.\n\nDu kannst alles auf einmal oder Teil für Teil schicken. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bei 0 K ist f = 1 für alle Zustände unter E_F und f = 0 für alle darüber. Das Valenzband ist also voll besetzt, das Leitungsband leer. Der Sensor leitet nicht: Im vollen Band gibt es keinen freien Zustand, in den ein Elektron wechseln könnte, und im leeren Leitungsband gibt es keine Elektronen. Die Batteriespannung reicht nicht, um sie über die Lücke zu heben.\n\n**b)** E_F liegt in der Mitte, also ist an der Unterkante E − E_F = 0,10 eV.\n\n300 K: kT = 8,62·10⁻⁵ · 300 eV = 0,02586 eV\n(E − E_F)/(kT) = 0,10 / 0,02586 = 3,87\nf = 1/(e^3,87 + 1) = 1/(47,8 + 1) ≈ **0,020**\n\n77 K: kT = 0,00664 eV\n(E − E_F)/(kT) = 15,07\nf = 1/(e^15,07 + 1) ≈ **2,9·10⁻⁷**\n\nBeim Kühlen sinkt f ungefähr um den Faktor 70 000. Es sind also viel weniger Elektronen allein durch die Wärme im Leitungsband (und entsprechend weniger Löcher im Valenzband), deshalb wird der Dunkelstrom viel kleiner. Dann fällt der zusätzliche Strom durch die schwache Wärmestrahlung der Erde auf und geht nicht im Dunkelstrom unter.\n\n**c)** Umstellen: e^((E−E_F)/(kT)) = 1/f − 1 = 999 999\nE − E_F = kT · ln(999 999) = 0,02586 eV · 13,82 = 0,357 eV\nDas ist die halbe Lücke, also **E_g ≈ 0,71 eV**.\nKontrolle: Die Lücke ist größer als 0,20 eV, das passt, weil f viel kleiner ist als 0,020.\n\n**d)** f = 1/2 bei E = E_F stimmt als Formelwert, aber f gibt nur an, mit welcher Wahrscheinlichkeit ein *erlaubter* Zustand besetzt ist. Mitten in der Lücke gibt es beim reinen Halbleiter keine erlaubten Zustände, also sitzt dort auch kein Elektron. Den Strom tragen die wenigen Elektronen im Leitungsband und die Löcher im Valenzband.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile stimmen.\n\n- **a)** Du hast beide Gründe genannt: Im vollen Band fehlen freie Zustände, und im leeren Band fehlen Elektronen.\n- **b)** Beide Werte sind richtig (0,020 und 2,9·10⁻⁷). Auch der Schluss passt: Gekühlt geht das Strahlungssignal nicht mehr im Dunkelstrom unter.\n- **c)** Du hast die Formel sauber umgestellt, an die halbe Lücke gedacht und so E_g ≈ 0,71 eV erhalten.\n- **d)** Du hast den Kern getroffen: f = 1/2 erzeugt keine Zustände, wo es keine erlaubten gibt.\n\nNach meiner Einschätzung beherrschst du das Lernziel **Quantenphysikalische Bändermodelle**. Es ist gespeichert. 🎉\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme **Supraleitung qualitativ verstehen**. Dort geht es um etwas, das unser Modell einzelner Elektronen nicht erklären kann.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu den Bändern?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "658cf33d-a0c2-5d47-801a-3dbcd5cac074",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "853dbe54-85b0-59ab-8f3a-000c2b7746ec"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Beantworte und bewerte sie direkt im Kartenfenster. Wenn du fertig bist, schreib mir wieder „weiter“, dann geht es mit der **Supraleitung** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ba65cf2c-b332-5563-a896-656a9359aaf1",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 53,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Supraleitung qualitativ verstehen\n\nZuletzt hast du erklärt, warum ein Metall beim Abkühlen *besser* leitet: Die Atomrümpfe stören weniger. Manche Stoffe gehen aber weit darüber hinaus.\n\nStell dir vor, durch einen Bleidraht fließt ein Gleichstrom von 0,10 A. Du kühlst ihn ab und misst die Spannung zwischen zwei Stellen des Drahts:\n\n| Temperatur | 9,0 K | 8,0 K | 7,0 K | 5,0 K |\n|---|---|---|---|---|\n| Spannung | 26,0 µV | 21,0 µV | 0,0 µV | 0,0 µV |\n\n**Was passiert hier deiner Meinung nach zwischen 8 K und 7 K?** Und was hat das mit dem Widerstand des Drahts zu tun?\n\nEin Supraleiter hat noch eine zweite, überraschende Eigenschaft, die mit **Magnetfeldern** zu tun hat. Falls du davon schon gehört hast, schreib auch deine Vermutung dazu. Wenn das Thema neu für dich ist, sag „Erklär mal“, und wir gehen es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "853dbe54-85b0-59ab-8f3a-000c2b7746ec"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zwischen 8 K und 7 K wird das Blei vermutlich supraleitend: Die Spannung fällt sprunghaft auf null, also ist bei weiter fließenden 0,10 A auch der Widerstand R = U/I null (davor waren es etwa 0,2 mΩ). Zum Magnetfeld habe ich gehört, dass ein Supraleiter es aus seinem Inneren verdrängt und deshalb ein Magnet über ihm schweben kann.",
+   "coach": [
+    "Beides passt. Unterhalb der **kritischen Temperatur** $T_\\mathrm{c}$ (bei Blei 7,2 K) wird der Draht supraleitend. Auf 0,1 µV genau heißt „0,0 µV“ zwar nur „unmessbar klein“, für Gleichstrom setzt man aber $R=0$. Auch die Feldverdrängung stimmt, man nennt sie **Meißner-Effekt**.\n\nJetzt kannst du das anwenden und dabei auch ausloten, wo die Grenzen liegen.\n\n### Niobdraht und schwebender Magnet\n\nDurch einen Niobdraht fließt ein Gleichstrom von $0{,}20\\,\\mathrm{A}$. Ein äußeres Magnetfeld gibt es nicht. Die Spannung $U$ am Draht wird auf $0{,}1\\,\\mu\\mathrm{V}$ genau angezeigt. Die Werte sind Modellwerte.\n\n| $T$ | $10{,}0\\,\\mathrm{K}$ | $9{,}5\\,\\mathrm{K}$ | $9{,}0\\,\\mathrm{K}$ | $8{,}0\\,\\mathrm{K}$ |\n|---|---|---|---|---|\n| $U$ | $82{,}0\\,\\mu\\mathrm{V}$ | $81{,}0\\,\\mu\\mathrm{V}$ | $0{,}0\\,\\mu\\mathrm{V}$ | $0{,}0\\,\\mu\\mathrm{V}$ |\n\n**a)** Berechne den Widerstand bei $10{,}0\\,\\mathrm{K}$. Gib an, wie groß er bei $8{,}0\\,\\mathrm{K}$ höchstens ist. Grenze die kritische Temperatur ein.\n\n**b)** Der Draht wird auf $4{,}0\\,\\mathrm{K}$ gehalten. Der Strom wächst langsam. Bei einer bestimmten Stromstärke erscheint plötzlich eine Spannung. Das Thermometer zeigt weiter $4{,}0\\,\\mathrm{K}$. Erkläre das.\n\n**c)** Auf einer Tablette aus einem anderen Supraleiter mit $T_\\mathrm{c}=92\\,\\mathrm{K}$ liegt bei Zimmertemperatur ein kleiner Magnet. Die Tablette wird auf $77\\,\\mathrm{K}$ gekühlt. Der Magnet hebt ab und schwebt. Mia sagt: „Das zeigt nur, dass der Widerstand null ist.“ Beurteile das. Sag voraus, was beim Erwärmen auf Zimmertemperatur geschieht. Nimm an, dass die Tablette das Feld vollständig verdrängt.\n\n**d)** Eine Magnetspule soll aus Niobdraht statt aus Kupferdraht gebaut werden. Nenne den Vorteil bei Gleichstrom. Erkläre, warum man ihr Feld trotzdem nicht beliebig stark machen kann.\n\nProbier es ruhig mit deinen Ideen. Wenn dir für einen Teil etwas fehlt, frag, dann erkläre ich es dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 3
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bei 10,0 K:\nR = U/I = 82,0 µV / 0,20 A = **410 µΩ = 0,41 mΩ**\n\nBei 8,0 K zeigt das Gerät 0,0 µV. Bei Rundung auf 0,1 µV heißt das U < 0,05 µV, also **R < 0,05 µV / 0,20 A = 0,25 µΩ**. Das ist mehr als 1000-mal kleiner als bei 10 K.\n\nZwischen 9,5 K und 9,0 K fällt die Spannung sprunghaft ab, also gilt **9,0 K < T_c < 9,5 K**.\n\n**b)** Es gibt neben der kritischen Temperatur auch eine **kritische Stromstärke**. Der Strom erzeugt selbst ein Magnetfeld um den Draht und in seiner Randschicht. Wird dieses Feld zu stark, bricht die Supraleitung zusammen, obwohl es weiter 4,0 K kalt ist. Dann hat der Draht wieder einen Widerstand und es liegt eine Spannung an.\n\n**c)** Mia hat nicht recht. Bei Zimmertemperatur durchsetzt das Feld des Magneten schon die Tablette. Ein Leiter, der nur R = 0 hätte, würde verhindern, dass sich der magnetische Fluss in ihm *ändert* (jede Änderung würde nach Lenz durch Induktionsströme ausgeglichen). Beim Abkühlen ändert sich aber nichts am Feld, es bliebe also einfach drin, und der Magnet bliebe liegen. Dass er abhebt, zeigt, dass das Feld aktiv hinausgedrängt wird (Meißner-Effekt). Das ist mehr als nur R = 0.\n\nBeim Erwärmen: Sobald die Tablette wärmer als 92 K wird, ist sie nicht mehr supraleitend. Das Feld dringt wieder ein, und der Magnet sinkt auf die Tablette zurück, schon lange vor Zimmertemperatur.\n\n**d)** Vorteil: Bei Gleichstrom hat die supraleitende Spule keinen Widerstand. Es gibt also keine Verlustleistung P = R·I² und keine Erwärmung durch den Strom, auch bei großen Stromstärken. (Die Kühlung kostet allerdings Energie.)\n\nGrenze: Für ein stärkeres Feld braucht man mehr Strom. Das Feld der Spule wirkt aber auch auf den Niobdraht selbst. Oberhalb eines **kritischen Magnetfelds** bzw. einer kritischen Stromstärke geht die Supraleitung verloren. Dann wird die Spule plötzlich wieder ohmsch und heizt sich auf.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig.\n\n- **a)** 0,41 mΩ, R < 0,25 µΩ und 9,0 K < T_c < 9,5 K stimmen. Stark ist, dass du „0,0 µV“ als U < 0,05 µV gelesen hast.\n- **b)** Du hast den kritischen Strom erkannt und ihn mit dem Magnetfeld des Stroms erklärt.\n- **c)** Die beste Stelle deiner Abgabe: Du trennst den Meißner-Effekt sauber von „nur R = 0“ und sagst richtig voraus, dass der Magnet beim Erwärmen über 92 K absinkt.\n- **d)** Vorteil und Grenze sind gut begründet, und du hast auch an den Energieaufwand für die Kühlung gedacht.\n\nNach meiner Einschätzung beherrschst du das Lernziel **Supraleitung qualitativ verstehen**. Es ist gespeichert. 🎉\n\nJetzt sind **3 Lernkarten** aus dieser Einheit fällig. Danach folgt die Prüfungsaufgabe **Kalte Bauteile für ein Radioteleskop**, die du wie in einer Klausur selbstständig bearbeitest.\n\nWollen wir mit den Lernkarten weitermachen, oder hast du noch Fragen zur Supraleitung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "853dbe54-85b0-59ab-8f3a-000c2b7746ec",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 3 Lernkarten sind bereit. Bearbeite sie direkt im Kartenfenster. Wenn du fertig bist, schreib „weiter“, dann geht es zur Prüfungsaufgabe **Kalte Bauteile für ein Radioteleskop**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ba65cf2c-b332-5563-a896-656a9359aaf1",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 56,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kalte Bauteile für ein Radioteleskop\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise und kommentiere keine Teillösungen.\n\n---\n\nDer Empfänger eines Radioteleskops arbeitet bei sehr tiefen Temperaturen. Ein Team prüft dafür Stoffe und Bauteile. Alle Messwerte sind für diese Aufgabe erdachte Modellwerte. Die Teile lassen sich unabhängig voneinander bearbeiten.\n\n### A\n\nZwei gleich geformte Siliziumstreifen liegen nacheinander an derselben Batterie. Der eine Streifen ist rein. Der andere enthält ein wenig Bor. Silizium hat vier äußere Elektronen, Bor hat drei. Die Tabelle zeigt die Stromstärken.\n\n| Temperatur | $300\\,\\mathrm{K}$ | $150\\,\\mathrm{K}$ | $20\\,\\mathrm{K}$ |\n|---|---|---|---|\n| reiner Streifen | unter $0{,}001\\,\\mathrm{mA}$ | unter $0{,}001\\,\\mathrm{mA}$ | unter $0{,}001\\,\\mathrm{mA}$ |\n| Streifen mit Bor | $2{,}0\\,\\mathrm{mA}$ | $6{,}0\\,\\mathrm{mA}$ | unter $0{,}001\\,\\mathrm{mA}$ |\n\nAus einer weiteren Messung weiß das Team: Im Streifen mit Bor gibt es bei $300\\,\\mathrm{K}$ und bei $150\\,\\mathrm{K}$ etwa gleich viele bewegliche Ladungen.\n\nJemand behauptet: „Das Bor hat die Bandlücke geschlossen. Der Streifen mit Bor ist jetzt ein Metall, denn beim Abkühlen auf $150\\,\\mathrm{K}$ leitet er besser.“\n\n- Beurteile die Behauptung.\n- Erkläre dazu mit dem Bändermodell, warum der Streifen mit Bor bei $300\\,\\mathrm{K}$ viel besser leitet als der reine Streifen und warum sein Strom bei $20\\,\\mathrm{K}$ fast verschwindet.\n- Vergleiche dabei mit dem Verhalten eines Metalls bei $20\\,\\mathrm{K}$.\n- Nutze die Messung zur Zahl der beweglichen Ladungen, um den Stromanstieg von $300\\,\\mathrm{K}$ auf $150\\,\\mathrm{K}$ zu erklären.\n\n### B\n\nFür zwei Stoffe ist ein Bändermodell vorgegeben. Alle Energien zählen von der Fermienergie aus, also ist $E_\\mathrm{F}=0$. In Stoff K gibt es erlaubte Zustände ohne Unterbrechung von $-7{,}0\\,\\mathrm{eV}$ bis $+4{,}0\\,\\mathrm{eV}$. In Stoff L gibt es sie nur bis $-0{,}20\\,\\mathrm{eV}$ und dann wieder ab $+0{,}20\\,\\mathrm{eV}$. Die Lage der Zustände hängt im Modell nicht von der Temperatur ab. Ein erlaubter Zustand mit der Energie $E$ ist bei einer Temperatur $T>0\\,\\mathrm{K}$ mit der Wahrscheinlichkeit $f=1/(e^{(E-E_\\mathrm{F})/(kT)}+1)$ besetzt, mit $k=8{,}62\\cdot10^{-5}\\,\\mathrm{eV/K}$.\n\nStoff L soll eine Trennschicht bilden. Sie isoliert gut genug, solange $f$ bei $+0{,}20\\,\\mathrm{eV}$ höchstens $2{,}0\\cdot10^{-8}$ beträgt. Die Kühlung lässt sich nur auf ganze Kelvin einstellen.\n\nJemand wendet ein: „Bei gleicher Temperatur ist ein Zustand bei $+0{,}20\\,\\mathrm{eV}$ in K genauso selten besetzt wie in L. Also leitet K genauso schlecht wie L.“\n\n- Berechne die höchste Einstellung, bei der die Trennschicht noch gut genug isoliert.\n- Beurteile den Einwand und sag für jeden seiner beiden Sätze, ob er stimmt.\n- Erkläre dazu für sehr tiefe Temperaturen knapp über $0\\,\\mathrm{K}$, wie die Zustände in K und in L besetzt sind und was daraus für die Leitfähigkeit folgt.\n\n### C\n\nEine Kugel aus einem neuen Stoff Z soll Magnetfelder abschirmen. Unter $15\\,\\mathrm{K}$ ist an Z kein Gleichstromwiderstand messbar. Das Team kühlt die Kugel ohne Magnetfeld von $30\\,\\mathrm{K}$ auf $4{,}0\\,\\mathrm{K}$ ab. Erst danach schaltet es ein gleichmäßiges, senkrechtes Feld von $8{,}0\\,\\mathrm{mT}$ ein. Ein Sensor sitzt auf halber Höhe dicht neben der Kugel. Er zeigt nun $12{,}0\\,\\mathrm{mT}$. Für diese Stelle gilt: Ist das Feld im Innern der Kugel null, zeigt der Sensor das $1{,}5$-Fache des angelegten Felds. Geht das Feld unverändert durch die Kugel, zeigt er das angelegte Feld.\n\nDas Team schreibt: „Die Kugel verdrängt das Feld. Der Meißner-Zustand ist nachgewiesen.“ In beiden Modellen geht das angelegte Feld oberhalb von $15\\,\\mathrm{K}$ unverändert durch die Kugel. Im Nullwiderstand-Modell hat Z unter $15\\,\\mathrm{K}$ nur den Gleichstromwiderstand null und keine weitere besondere Eigenschaft. Im Meißner-Modell ist Z unter $15\\,\\mathrm{K}$ im Meißner-Zustand.\n\n- Beurteile mit beiden Modellen, ob die Messung den Schluss des Teams trägt.\n- Beschreibe einen Versuch mit denselben Geräten, der zwischen den Modellen entscheidet.\n- Gib für beide Modelle an, welchen Wert der Sensor in deinem Versuch bei $4{,}0\\,\\mathrm{K}$ im angelegten Feld von $8{,}0\\,\\mathrm{mT}$ zeigt, und begründe es mit dem Feld im Innern der Kugel.\n- Erkläre, warum es darauf ankommt, ob das Team das Feld vor oder nach dem Abkühlen einschaltet.\n\n### D\n\nEine Zuleitung aus Niobdraht hat die kritische Temperatur $9{,}2\\,\\mathrm{K}$. Das Team misst nacheinander viermal die Spannung $U$ am selben Drahtstück. Es liest sie jeweils erst ab, wenn Strom, Temperatur und Magnetfeld konstant sind. Durch den Draht fließt der Gleichstrom $I$. Außer den Größen in der Tabelle wurde nichts verändert. Die Anzeige ist auf $0{,}1\\,\\mu\\mathrm{V}$ genau.\n\n| Zeile | Temperatur | $I$ | äußeres Magnetfeld | $U$ |\n|---|---|---|---|---|\n| $1$ | $4{,}0\\,\\mathrm{K}$ | $1{,}0\\,\\mathrm{A}$ | $20\\,\\mathrm{mT}$ | $0{,}0\\,\\mu\\mathrm{V}$ |\n| $2$ | $4{,}0\\,\\mathrm{K}$ | $1{,}0\\,\\mathrm{A}$ | $400\\,\\mathrm{mT}$ | $18{,}0\\,\\mu\\mathrm{V}$ |\n| $3$ | $4{,}0\\,\\mathrm{K}$ | $1{,}0\\,\\mathrm{A}$ | $20\\,\\mathrm{mT}$ | $0{,}0\\,\\mu\\mathrm{V}$ |\n| $4$ | $7{,}0\\,\\mathrm{K}$ | $5{,}0\\,\\mathrm{A}$ | $20\\,\\mathrm{mT}$ | $90{,}0\\,\\mu\\mathrm{V}$ |\n\nJemand behauptet: „Der Draht war immer kälter als $9{,}2\\,\\mathrm{K}$. Also leitete er immer ohne Widerstand, und das Messgerät ist defekt.“\n\n- Berechne den Widerstand des Drahtstücks in Zeile $2$.\n- Beurteile die Behauptung mit den Zeilen $1$ bis $3$ und nenne die Ursache der Spannung in Zeile $2$.\n- Gib außerdem mit Begründung an, ob der Vergleich der Zeilen $3$ und $4$ allein verrät, welche Änderung die Spannung in Zeile $4$ verursacht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\nDie Behauptung ist falsch. Das Bor schließt die Bandlücke nicht, der Streifen bleibt ein (dotierter) Halbleiter.\n\n- **Bor bei 300 K:** Bor hat nur 3 Außenelektronen, also fehlt in der Bindung eines. Im Bändermodell entstehen dadurch unbesetzte Akzeptorniveaus knapp über dem Valenzband. Schon die Wärmeenergie bei 300 K hebt Elektronen aus dem Valenzband dorthin. Im Valenzband bleiben **Löcher** zurück, in die andere Elektronen nachrücken können. Deshalb leitet der Streifen.\n- **Reiner Streifen:** Hier müssten die Elektronen über die ganze Lücke (etwa 1,1 eV) ins Leitungsband. Das schaffen fast keine, darum ist der Strom unter 0,001 mA.\n- **20 K:** Die Wärmeenergie reicht nicht einmal mehr für den kleinen Schritt zum Akzeptorniveau. Die Akzeptoren bleiben unbesetzt, das Valenzband ist praktisch voll, und es gibt kaum Löcher. Der Strom verschwindet fast.\n- **Vergleich Metall bei 20 K:** Ein Metall hat ein teilweise gefülltes Band mit freien Zuständen direkt über den besetzten. Es braucht keine thermische Anregung und leitet bei 20 K sogar besser als bei 300 K. Der Borstreifen tut das nicht, also ist er kein Metall.\n- **300 K → 150 K:** Die Zahl der beweglichen Ladungen ist etwa gleich, der Strom steigt trotzdem von 2,0 auf 6,0 mA. Also bewegen sich die Ladungen bei gleicher Spannung im Mittel dreimal so schnell, weil die schwächer schwingenden Atomrümpfe sie weniger stören.\n\n**B**\n\nBedingung: f ≤ 2,0·10⁻⁸ bei E − E_F = 0,20 eV\ne^(E/(kT)) ≥ 1/f − 1 = 49 999 999\nE/(kT) ≥ ln(49 999 999) = 17,73\nT ≤ 0,20 eV / (8,62·10⁻⁵ eV/K · 17,73) = 130,9 K\n\nHöchste Einstellung: **130 K**. Ich runde ab, weil es bei 131 K schon zu warm ist.\nProbe: f(130 K) ≈ 1,8·10⁻⁸ (passt), f(131 K) ≈ 2,03·10⁻⁸ (zu groß).\n\nZum Einwand:\n- **Satz 1 stimmt:** f hängt nur von E − E_F und T ab, und beides ist in K und L gleich.\n- **Satz 2 ist falsch:** Für die Leitfähigkeit zählt auch, wo es erlaubte Zustände gibt. K hat Zustände direkt bei E_F, L hat dort eine Lücke.\n\nKnapp über 0 K:\n- **K:** Die Zustände unter 0 eV sind praktisch alle besetzt, die darüber praktisch alle frei. Direkt über den besetzten liegen freie Zustände. Schon eine kleine Spannung kann Elektronen umbesetzen, also leitet K (Metall).\n- **L:** Die Zustände bis −0,20 eV sind voll, die ab +0,20 eV leer. Dazwischen liegt eine Lücke von 0,40 eV. Im vollen Band gibt es keine freien Zustände und im leeren keine Elektronen, also isoliert L.\n\n**C**\n\nDie Messung trägt den Schluss **nicht**. 12,0 mT = 1,5 · 8,0 mT heißt nur, dass das Feld im Innern null ist. Das sagen beide Modelle voraus:\n- **Nullwiderstand-Modell:** Beim Einschalten ändert sich der Fluss. Induktionsströme, die ohne Widerstand nicht abklingen, halten das Innere feldfrei. → 12,0 mT\n- **Meißner-Modell:** Das Feld wird verdrängt. → 12,0 mT\n\n**Versuch:** Die Kugel auf 30 K erwärmen, **zuerst** das Feld von 8,0 mT einschalten (Sensor: 8,0 mT) und dann bei eingeschaltetem Feld auf 4,0 K abkühlen.\n- **Nullwiderstand-Modell:** Das Feld ist schon in der Kugel und ändert sich beim Abkühlen nicht. Es wird also nichts induziert, das Feld bleibt drin. Sensor: **8,0 mT**\n- **Meißner-Modell:** Unter 15 K wird das Feld hinausgedrängt, das Innere ist feldfrei. Sensor: **12,0 mT**\n\n**Warum die Reihenfolge zählt:** Ein Leiter mit R = 0 verhindert nur *Änderungen* des Flusses in seinem Innern. Sein Zustand hängt also davon ab, was vorher drin war. Der Meißner-Zustand hat dagegen immer das Innenfeld null, egal in welcher Reihenfolge. Nur wenn das Feld vor dem Abkühlen da ist, sagen die Modelle Verschiedenes voraus.\n\n**D**\n\nR = U/I = 18,0 µV / 1,0 A = **18 µΩ**\n\n**Zeilen 1 bis 3:** Die Behauptung ist falsch. Zwischen Zeile 1 und 2 wurde nur das Magnetfeld geändert, und es erscheint eine Spannung. In Zeile 3 ist das Feld wieder bei 20 mT und die Spannung wieder null. Das Messgerät verhält sich also reproduzierbar, nichts spricht für einen Defekt. T < T_c allein reicht nicht: Auch das Magnetfeld muss unter dem **kritischen Feld** bleiben (und der Strom unter dem kritischen Strom). Ursache in Zeile 2 ist das zu starke Feld von 400 mT, das den widerstandslosen Zustand aufhebt.\n\n**Zeilen 3 und 4:** Der Vergleich allein verrät die Ursache **nicht**, weil zwei Größen gleichzeitig geändert wurden (T von 4,0 auf 7,0 K und I von 1,0 auf 5,0 A). Es könnte am größeren Strom liegen, an der höheren Temperatur oder an beidem zusammen, denn bei höherer Temperatur ist auch der kritische Strom kleiner. Man müsste zusätzlich z. B. bei 4,0 K mit 5,0 A und bei 7,0 K mit 1,0 A messen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\nNach meiner Einschätzung beherrschst du **Kalte Bauteile für ein Radioteleskop**. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Dotiertes Silizium | 3/3 | Die Behauptung mit Akzeptorniveaus und Löchern widerlegt, 20 K und den Metallvergleich erklärt, den Stromanstieg auf die größere Beweglichkeit zurückgeführt |\n| **B** Bändermodell | 3/3 | 130 K mit Probe und richtigem Abrunden, beide Sätze des Einwands getrennt beurteilt, K und L über die Lage von $E_\\mathrm{F}$ erklärt |\n| **C** Meißner-Test | 3/3 | Gezeigt, dass die Messung beide Modelle erfüllt, das Abkühlen im Feld als Entscheidungsversuch mit 8,0 mT und 12,0 mT beschrieben |\n| **D** Niobdraht | 3/3 | 18 µΩ berechnet, das kritische Feld als Ursache erkannt, die zwei gleichzeitigen Änderungen in den Zeilen 3 und 4 bemerkt |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen mit ihr überein. Bei A formuliert sie etwas vorsichtiger: Schwächere Gitterschwingungen sind eine *mögliche* Ursache für die größere Beweglichkeit. Die Messung selbst zeigt nur, dass die Ladungsträger beweglicher werden. Bei D gehst du mit deinem Vorschlag für zusätzliche Messungen sogar über das Verlangte hinaus.\n\nDamit sind alle 21 Lernziele in deinem aktuellen Fokus geschafft. Den Lernkarten-Check zu dieser Einheit kannst du ab morgen machen, weil du die Karten erst heute gelernt hast.\n\nMöchtest du jetzt noch einen neuen Lernbereich aussuchen, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+      "expectedStateVersion": 60,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a2fe9ccc-921d-5dac-ae3b-6c763eeb7cec",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 22.4
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Ich habe noch Zeit und möchte gern weiterlernen. Welchen Lernbereich würdest du mir als nächsten empfehlen? Wenn du keinen bestimmten empfiehlst, nehme ich den ersten, den du nennst.",
+   "coach": [
+    "Ich stelle gerade dein nächstes Thema bereit: Wirbelströme.",
+    "Ich habe dir **„Vom Festkörper zur Solaranlage“** ausgewählt, weil es direkt an deine Arbeit zu Bändern und Halbleitern anschließt. Als erstes Thema kommen dort allerdings Wirbelströme, die zum Transformator gehören. Die Halbleiter tauchen bei anderen Zielen in diesem Bereich wieder auf.\n\nDein aktives Lernziel: Wirbelströme und Waltenhofen-Pendel\n\nStell dir eine massive Aluminiumplatte vor, die als Pendel zwischen den Polen eines starken Magneten hindurchschwingt. Ohne Magnet schwingt sie lange. Mit Magnet steht sie nach wenigen Schwüngen still, **obwohl sie nichts berührt** und Aluminium praktisch nicht magnetisch ist.\n\n**Was bremst die Platte deiner Meinung nach?** Versuch es mit dem, was du über **Induktion** und die **Lenz’sche Regel** weißt: Was passiert gerade dort, wo die Platte ins Feld eintritt?\n\nWenn Induktion oder die Lenz’sche Regel nicht mehr sitzen, sag einfach „Erklär mal“. Dann gehen wir sie zuerst an einem einfachen Drahtrahmen durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:d633cd5d-c7fe-542f-b3ba-6e00f52388a5",
+       "composition:de-de-gym-sekii-physics-lk:structure:7ed28773-ef1f-52b7-9f0d-2be5aebefc9e",
+       "composition:de-de-gym-sekii-physics-lk:structure:28137e9d-9895-5735-87e5-b6b010a9b37b"
+      ],
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5c33afc-a233-50ff-a17f-63c085dfb89c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 2.1
+   }
+  }
+ ]
+}

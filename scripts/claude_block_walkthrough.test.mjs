@@ -1207,6 +1207,13 @@ test('a count of goals or exams beside the grading is no second score', () => {
     for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
     assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
   }
+  // A part of a Physics task is called "Drei Punkte" (28 December 2026). Behind its label the word is a name and no total.
+  for (const line of ['**A2. Drei Punkte: 5/5**', '- **A2. Drei Punkte: 5/5**', 'A2. Drei Punkte: 3/3 · alles richtig']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 5, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+    assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
+  }
+  for (const second of ['D. Gesamtpunkte: 11/12', 'D. Punkte: 11/12', 'Drei Punkte: 5/5']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   // On a scale an exam can have, with the word points, named as a total or for one task of the paper it stays a contradiction.
   for (const second of ['Ergebnis: 110 von 120', 'Du hast 49 von 60 = 82 %.', 'Du hast 160 von 200 Punkten.', 'Gesamtergebnis: 49 von 260.', 'Abschlussarbeit, dritte Aufgabe, Gesamtergebnis: 11 von 16 Punkten.',
     'Die Abschlussarbeit ist fertig. Du hast 11 von 24 Punkten.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)

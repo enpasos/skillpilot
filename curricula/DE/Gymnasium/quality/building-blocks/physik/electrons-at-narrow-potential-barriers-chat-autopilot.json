@@ -1,0 +1,1166 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "2ce3f877-a443-5972-b64e-575d64f247c5",
+ "label": "electrons-at-narrow-potential-barriers",
+ "title": "Elektronen an schmalen Barrieren",
+ "taskId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+ "contentSha256": "sha256:31333712ec777b17bf912df45f9dc96c1b8f900b64333a09234553533677869c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:38b26718cccd6a8183d58413886e2e07b0ffe50ec15fe141a2f4bc5129a4f7c0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6072ab2",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "measuring-earth-s-magnetic-field-with-a-compass-needle",
+   "blood-flow-through-a-narrowed-vessel",
+   "the-age-of-the-expanding-universe",
+   "electrons-at-narrow-potential-barriers"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 76,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-b6072ab2/autopilot/walk-autopilot-transcript-76.json",
+   "finalSha256": "sha256:942c720471f67f51c1a3cf1bd9abc94e02b9eae2a6ee52b1d8ecb5a0f7762f9e",
+   "sha256": "sha256:cd997ffdceb3d3444c5267e1189cc9ae93b5d67eaed645c78121f39629aaafd1",
+   "bytes": 264772,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 126,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 61,
+   "firstGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+   "chosenBy": "backend",
+   "startedInTurn": 60
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+     "completed": true,
+     "turn": 64,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+     "completed": true,
+     "turn": 71,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 65,
+   "conversation": 7,
+   "stoppedAtGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 66,
+   "newLearningSession": true,
+   "resumedAtGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:83aee7f1de153b54e154e17e77547b1a571003eb6eb8e6aa795f3ab976827835",
+    "rubricRevision": "sha256:e5fe85a20e7f610c46687bac2cc7f52e9916806fbd9c523d80a21488de95627e",
+    "fingerprint": "sha256:2fc82f402b335888b6731d22685b1325f7380c65a3281c16ad3048e3e78c2184",
+    "passedAt": "2026-12-28T02:39:52.215704Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 73,
+   "taskCoverage": 1,
+   "handedInTurn": 74,
+   "evaluatedInTurn": 74,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 74,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 74,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:83aee7f1de153b54e154e17e77547b1a571003eb6eb8e6aa795f3ab976827835",
+    "rubricRevision": "sha256:e5fe85a20e7f610c46687bac2cc7f52e9916806fbd9c523d80a21488de95627e",
+    "fingerprint": "sha256:2fc82f402b335888b6731d22685b1325f7380c65a3281c16ad3048e3e78c2184",
+    "passedAt": "2026-12-28T02:39:52.215704Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+   "toTitle": "Teleskope und Spektralbereiche zur Struktur der Milchstraße nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 75,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 60,
+   "goalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 64,
+   "goalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 73,
+   "goalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 75,
+   "goalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:36:20.061Z",
+   "endedAt": "2026-12-28T02:37:14.774Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T02:37:15.542Z",
+   "endedAt": "2026-12-28T02:40:16.012Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2ec48368-ac5b-55f9-a396-5a5fe4e1e874": "Tunneleffekt und Rastertunnelmikroskop",
+  "43adaa0b-1f37-5d55-a496-6900555274a1": "Potentialverläufe und Atombindung quantenmechanisch plausibilisieren",
+  "9d3963b7-5e69-54bc-97c9-83cafdede839": "Elektronen an schmalen Barrieren",
+  "826af579-3e51-5ac9-bc2a-208d8a2fc99e": "Teleskope und Spektralbereiche zur Struktur der Milchstraße nutzen",
+  "3f0468b5-1dd2-5cbb-97c0-8e229296e041": "Das Alter des expandierenden Universums",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "f3dbcafa-1849-5ee1-8807-81e8d7fed73d": "Massen aus astronomischen Bahnbewegungen abschätzen"
+ },
+ "cost": {
+  "coachUsd": 0.9146,
+  "learnerUsd": 0.2352,
+  "totalUsd": 1.1498
+ },
+ "startedAt": "2026-12-28T02:36:20.061Z",
+ "finishedAt": "2026-12-28T02:40:16.012Z",
+ "transcript": [
+  {
+   "index": 60,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A · Verblasstes Licht\n\n**1.** Bei gleicher Leuchtkraft und ohne Staub gilt S = L/(4πd²), also S₂/S₁ = (d₁/d₂)².\n1/9 = (30 Mpc/d₂)², daraus folgt **d₂ = 3 · 30 Mpc = 90 Mpc**.\n\n**2.** Die Parallaxe wäre p = 1″/(d in pc) = 1″/9·10⁷ ≈ 1,1·10⁻⁸″, also etwa 11 Milliardstel Bogensekunden. Das ist rund tausendmal kleiner, als selbst sehr gute Satellitenmessungen (etwa 10⁻⁵″) auflösen. Die Parallaxe ist hier also ungeeignet. Das Helligkeitsverfahren funktioniert, weil Supernovae extrem hell sind. Dafür muss man die Leuchtkraft kennen und Staub berücksichtigen.\n\n**3.** Ein Stern der Milchstraße wäre viel näher und hätte nicht die Leuchtkraft der Supernova. Die Voraussetzung \"gleiche Leuchtkraft\" wäre verletzt, und die berechnete Entfernung hätte nichts mit der zweiten Galaxie zu tun.\n\n**4.** Das Verhältnis liegt zwischen 0,95/9 = 0,1056 und 1,05/9 = 0,1167. Mit d₂ = 30 Mpc/√(S₂/S₁) ergibt das **d₂ zwischen 87,8 und 92,3 Mpc**. 72 Mpc liegt weit außerhalb. Bei 72 Mpc müsste das Verhältnis ohne Staub (30/72)² = 0,174 sein, also etwa 56 % über dem Messwert. **Die Messunsicherheit allein erklärt das nicht.**\n\n**5.** Ankommender Anteil: 0,111/0,174 = 0,64. **Der Staub müsste also 36 % abfangen** (mit der 5-%-Toleranz etwa 33 % bis 39 %).\n\n## B · Die Uhr im Spektrum\n\n**1.** z = (612 − 600)/600 = **0,020**\nv ≈ c·z = 6000 km/s\nH₀ = v/d = 6000 km/s / 80 Mpc = **75 km/(s·Mpc)**\n\n**2.** t ≈ 1/H₀ = 3,09·10¹⁹ km / (75 km/s) = 4,12·10¹⁷ s\n4,12·10¹⁷ s / (3,16·10⁷ s/a) = 1,30·10¹⁰ a, also **etwa 13,0 Milliarden Jahre**\n\n**3.**\n- **Verschiebung:** Während das Licht unterwegs ist, dehnt sich der Raum, und die Wellenlänge wird im selben Verhältnis gestreckt: 1 + z = 1/a = 1,02. Die Abstände sind seit der Aussendung um 2 % gewachsen.\n- **Näherungen:** z = 0,02 ist klein. Die Lichtlaufzeit (80 Mpc sind etwa 260 Millionen Lichtjahre) ist kurz gegen das Weltalter. In dieser Zeit haben sich Expansionsrate und Abstand nur wenig geändert, deshalb darf man v ≈ c·z und v = H₀·d verwenden.\n- **Grenze der Altersangabe:** 1/H₀ ist nur dann das Alter, wenn die Abstände immer gleich schnell gewachsen sind. War die Expansion früher schneller (Bremsung), ist das Universum jünger. War sie früher langsamer (Beschleunigung), macht das diese Phase länger und das Universum im Vergleich älter. Bei beiden Phasen hängt das Ergebnis davon ab, was überwiegt. Aus einer Galaxie bei kleinem z erfährt man den früheren Verlauf nicht.\n\n## C · Der Rand der Welt\n\n**1.** c·T ist die Strecke, die Licht in der Zeit T in einem ruhenden Raum zurücklegen würde. Man kann es als Lichtlaufstrecke lesen. Es ist aber nicht der heutige Abstand zur Quelle, weil der Raum während der Laufzeit gewachsen ist.\n\n**2.**\n- **Beobachtbarer Bereich:** Er hat eine Grenze, weil das Licht nur endlich lange unterwegs sein konnte. Sein heutiger Radius ist aber wegen der Expansion **größer als c·T** (bei T ≈ 13,8 Mrd. Jahren etwa 46 statt 13,8 Mrd. Lichtjahre).\n- **Gesamtes Universum:** Dass es bei R endet, folgt nicht. Die Grenze ist nur unser Horizont, mit uns als Mittelpunkt, weil wir die Beobachter sind. Andere Beobachter haben ihren eigenen. Das Universum kann viel größer oder unendlich sein, das ist offen.\n\n**3.** Am Anfang der beschriebenen Phase war das Universum überall sehr heiß und dicht. Es dehnte sich aus und kühlte dabei ab. Aus Quarks entstanden Protonen und Neutronen, in den ersten Minuten dann vor allem Heliumkerne (neben übrigem Wasserstoff und Spuren von Lithium). Nach etwa 380 000 Jahren bildeten sich neutrale Atome, und das Universum wurde durchsichtig. Später entstanden durch die Gravitation Sterne und Galaxien. Es war keine Explosion von einem Punkt aus in einen leeren Raum.\n\n**4.**\n- **Rotverschiebung:** Ferne Galaxien sind systematisch rotverschoben, und zwar umso stärker, je weiter sie entfernt sind. Das passt dazu, dass die Abstände überall wachsen. Zurückgerechnet war das Universum also früher dichter.\n- **Mikrowellenstrahlung:** Sie ist fast überall gleich und hat ein thermisches Spektrum (etwa 2,7 K). Das Modell erklärt sie als Rest der Strahlung aus der heißen, dichten Phase, die bei der Bildung der Atome frei wurde und seither durch die Expansion zu längeren Wellenlängen gedehnt und abgekühlt ist. Einzelne Quellen in einem unveränderlichen Universum könnten das schwer erklären.\n\n## D · Ein Fund im Archiv\n\n**1.** Die Zeitabschnitte sind gleich lang, also vergleiche ich die Zuwächse.\n- **Zentralwerte:** 0,78 − 0,60 = 0,18 und 1 − 0,78 = 0,22. Die Abstände wachsen, und im zweiten Abschnitt schneller: Das spricht für Beschleunigung.\n- **Mit Abweichungen:** x liegt in [0,58; 0,62], y in [0,76; 0,80].\n  - Erster Zuwachs y − x: mindestens 0,76 − 0,62 = 0,14 > 0\n  - Zweiter Zuwachs 1 − y: mindestens 0,20 > 0\n  - **Die Expansion ist also in jedem Fall gesichert.**\n- **Beschleunigung:** Sie verlangt 1 − y > y − x, also 1 + x − 2y > 0. Im ungünstigsten Fall (x = 0,58, y = 0,80) ist 1,58 − 1,60 = −0,02 < 0. Die Zuwächse sind dann 0,22 und 0,20, also gebremst. **Die Beschleunigung ist nicht gesichert.**\n\n**2.** Dunkle Energie ist der Bestandteil im kosmologischen Modell, der die beschleunigte Expansion beschreibt. Sie hat einen negativen Druck und wirkt dadurch abstoßend auf die Expansion. Im einfachsten Fall (kosmologische Konstante) bleibt ihre Energiedichte beim Ausdehnen gleich. Sie macht im Standardmodell rund 70 % des Energieinhalts aus. Ihre Natur ist ungeklärt.\n\n**3.**\n\n| | Dunkle Materie | Dunkle Energie |\n|---|---|---|\n| Beobachtung | Außenbereiche von Galaxien rotieren zu schnell | ferne Supernovae erscheinen schwächer als erwartet, also beschleunigte Expansion |\n| Unpassendes einfacheres Modell | nur sichtbare Masse mit dem üblichen Gravitationsgesetz | Expansion nur mit Materie, also immer gebremst |\n| Wirkung des Zusatzes | zusätzliche Anziehung, hält Sterne auf ihren Bahnen | beschleunigt die Expansion |\n\n**4.** **Nein.** Eine bestätigte Beschleunigung zeigt, *wie* sich die Abstände ändern, aber nicht, *wodurch*. Möglich wären eine kosmologische Konstante, ein zeitlich veränderliches Feld oder eine abgeänderte Gravitationstheorie. Um zu unterscheiden, braucht man weitere Beobachtungen, bei denen diese Erklärungen Verschiedenes vorhersagen.\n\n**5.**\n- **Meldung:** Sie ist nicht haltbar. Sie lässt die Fehlergrenzen weg, obwohl damit nicht einmal die Beschleunigung gesichert ist. Und selbst eine sichere Beschleunigung würde keinen \"neuen Stoff\" nachweisen.\n- **Anonymer Kanal:** geringe Qualität. Der Urheber ist unbekannt, es gibt nur ausgewählte Zahlen ohne Unsicherheit und Verfahren und eine überzogene Folgerung.\n- **Forschungsbericht:** deutlich besser, weil Daten, Rechenweg und Fehlergrenzen offen und damit nachprüfbar sind. Das garantiert aber nicht, dass er stimmt. Ob er begutachtet oder unabhängig bestätigt ist, ist nicht angegeben.\n\n**6.**\n- **Offene Frage:** Hat sich die Expansion in diesem Zeitraum wirklich beschleunigt, und wenn ja, wodurch?\n- **Prüfbare Frage:** Ist der Zuwachs des relativen Abstands im zweiten Abschnitt größer als im ersten?\n- **Messung:** Mit einer neuen, unabhängigen Stichprobe von Supernovae (Helligkeit liefert die Entfernung, das Spektrum z und damit a = 1/(1+z)) bestimmt man x und y genauer, zum Beispiel auf ±0,01.\n- **Deutung:** Bleiben die Zentralwerte, ist selbst im ungünstigsten Fall 1,59 − 2·0,79 = +0,01 > 0, die Beschleunigung wäre also gesichert. Ergibt sich 1 + x − 2y < 0 auch innerhalb der Fehler, wurde die Expansion gebremst. Schließt der Fehlerbereich die Null ein, bleibt es offen. Für die Ursache müsste man zusätzlich bei vielen Rotverschiebungen prüfen, ob der Verlauf zu einer konstanten Dunklen Energie passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 24 von 24 Punkten\n\nDie Prüfung **„Das Alter des expandierenden Universums“** ist nach meiner Bewertung bestanden und gespeichert.\n\n| Beitrag | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A · Verblasstes Licht** | 6/6 | 90 Mpc aus dem Abstandsquadratgesetz. Den Unterschied zu 72 Mpc hast du mit den Fehlergrenzen geprüft und 36 % Staubanteil hergeleitet. Die Parallaxe und die nötige Zugehörigkeit zur Galaxie sind begründet. |\n| **B · Uhr im Spektrum** | 6/6 | z = 0,020, H₀ = 75 km/(s·Mpc) und rund 13 Mrd. Jahre. Die lineare Näherung und die Grenze der Altersdeutung sind erklärt. |\n| **C · Rand der Welt** | 6/6 | cT hast du vom heutigen Abstand unterschieden und den Horizont von der Ausdehnung des ganzen Universums getrennt. Beide Belege und die Frühgeschichte sind stimmig. |\n| **D · Fund im Archiv** | 6/6 | Wachstum ist sicher, Beschleunigung nicht, mit passendem Gegenbeispiel. Dunkle Materie und Dunkle Energie sind sauber verglichen, Meldung und Quellen beurteilt, die prüfbare Frage ist konkret. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt auf dieselben Ergebnisse. Du bist an einigen Stellen weiter gegangen, etwa mit dem Entfernungsintervall von 87,8 bis 92,3 Mpc und dem ungünstigsten Fall für die vorgeschlagene genauere Messung.\n\nEine Feinheit zu A3: Die Musterlösung ergänzt, dass auch die Entfernung eines Vordergrundsterns nur dann aus der Helligkeit folgen würde, wenn man die Leuchtkraft seines Ausbruchs und den Staub richtig kennt. Das kostet dich keinen Punkt.\n\nAls Nächstes folgt **„Tunneleffekt und Rastertunnelmikroskop“**, ein Wechsel von der Kosmologie zur Quantenphysik.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+      "expectedStateVersion": 41,
+      "earnedPoints": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3f0468b5-1dd2-5cbb-97c0-8e229296e041",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 36.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tunneleffekt und Rastertunnelmikroskop\n\nEs geht um eine verblüffende Frage aus dem Abschnitt „Elektronen an schmalen Barrieren“.\n\nEine feine Goldspitze steht dicht über einer Goldprobe, dazwischen ist Vakuum. Um das Metall zu verlassen, fehlen einem Elektron etwa $5\\,\\mathrm{eV}$. Zwischen Spitze und Probe liegen aber nur $0{,}10\\,\\mathrm{V}$, das entspricht $0{,}10\\,\\mathrm{eV}$ pro Elektron. **Trotzdem fließt ein kleiner Strom von etwa $100\\,\\mathrm{pA}$.**\n\nKlassisch dürfte das nicht passieren. **Wie, glaubst du, kommen die Elektronen hinüber?** Denk dabei an den Potentialtopf: Was passiert mit der Wellenfunktion $\\psi$ am Rand, wenn die Wand nicht unendlich hoch ist?\n\nEine erste Vermutung reicht. Wenn dir das neu ist, erkläre ich es dir auch gern direkt. Falls du an diesem Thema schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "43adaa0b-1f37-5d55-a496-6900555274a1"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Wellenfunktion ψ hört an einer endlich hohen Wand nicht abrupt auf, sondern dringt in den verbotenen Bereich ein und klingt dort exponentiell ab. Ist der Spalt sehr schmal, ist sie auf der anderen Seite noch nicht ganz null, sodass Elektronen mit kleiner Wahrscheinlichkeit „durchtunneln“ können.",
+   "coach": [
+    "Sehr gut, das ist der Kern. $\\psi$ klingt in der Barriere exponentiell ab und ist bei einem schmalen Spalt auf der anderen Seite noch nicht null. $|\\psi|^2$ gibt dort die Aufenthaltsdichte an, deshalb kann das Elektron drüben ankommen.\n\nErgänzen möchte ich: Das Elektron **holt sich dafür keine Energie** und springt nicht über die Barriere. Seine Gesamtenergie bleibt beim Tunneln gleich.\n\n**Jetzt baust du daraus ein Mikroskop.** Bei unserer Goldprobe sinkt der Strom etwa auf ein Zehntel, wenn der Spalt nur um $0{,}10\\,\\mathrm{nm}$ breiter wird. Das ist weniger als ein Atomdurchmesser. Außerdem gibt es Piezokristalle: Legt man eine Spannung an sie an, ändern sie ihre Länge um winzige Beträge.\n\n**Wie könntest du damit die Oberfläche der Probe Atom für Atom abbilden?** Beschreibe,\n- welche Bauteile du brauchst,\n- was beim Abfahren der Probe passiert, wenn die Spitze über ein hervorstehendes Atom kommt,\n- und woraus am Ende das Bild entsteht.\n\nProbier es ruhig erst einmal selbst. Wenn du hängst, helfe ich dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Bauteile:**\n- eine sehr feine Spitze, möglichst mit nur einem Atom ganz vorne\n- die leitende Probe im Vakuum, mit 0,10 V zwischen Spitze und Probe\n- ein empfindliches Strommessgerät mit Verstärker, weil es nur um etwa 100 pA geht\n- drei Piezokristalle, die die Spitze in x-, y- und z-Richtung bewegen\n- eine Regelung und ein Computer\n\n**Über einem hervorstehenden Atom:**\nDie Spitze fährt mit den x- und y-Piezos Zeile für Zeile über die Probe. Kommt sie über ein Atom, wird der Spalt kleiner und der Strom steigt stark an. Steht das Atom z. B. 0,10 nm höher, wäre der Strom etwa zehnmal so groß, also rund 1 nA statt 100 pA.\n\nDie Regelung ändert dann die Spannung am z-Piezo und zieht die Spitze zurück, bis wieder 100 pA fließen. Über einer Lücke fährt sie entsprechend näher heran.\n\n**Das Bild:**\nFür jeden Punkt (x, y) speichert der Computer, wie weit die z-Position verstellt werden musste (über die Spannung am z-Piezo). Daraus entsteht eine Art Höhenkarte der Oberfläche, die man z. B. mit Farben oder Helligkeit darstellt.\n\n**Kurze Prüfung:** Weil der Abstand konstant bleibt, folgt die Spitze dem „Relief“ der Probe, und sie stößt auch nicht an die Atome. Man könnte die Höhe auch fest lassen und nur den Strom aufzeichnen, aber bei höheren Stufen könnte die Spitze dann anstoßen.",
+   "coach": [
+    "Das ist vollständig und richtig: Aufbau, Regelung und Entstehung des Bildes passen zusammen. Auch dein Zahlenbeispiel stimmt ($0{,}10\\,\\mathrm{nm}$ weniger Spalt ergibt etwa den zehnfachen Strom). Und du hast die beiden Betriebsarten, konstanter Strom und konstante Höhe, mit dem Anstoßrisiko sauber unterschieden.\n\nJetzt fehlt noch, **wozu** man das Gerät benutzt und wo man beim Deuten der Bilder aufpassen muss.\n\n**1. Anwendungen:** Nenne zwei verschiedene Dinge, die man mit einem Rastertunnelmikroskop tun kann. Erkläre jeweils kurz, warum es sich dafür eignet. Gibt es auch Proben, bei denen es so nicht funktioniert, und warum?\n\n**2. Ein Rätsel:** Auf einer ebenen Metallfläche sitzen einzelne Sauerstoffatome. Im Bild (bei konstantem Strom) senkt sich die Spitze über jedem dieser Atome um $0{,}04\\,\\mathrm{nm}$. Jemand sagt: „Dort hat das Metall Löcher.“ Eine andere Untersuchung zeigt aber, dass die Atome **oben auf** dem Metall sitzen.\n\n- Wie kann trotzdem eine Vertiefung in der Karte entstehen?\n- Welche Messung mit demselben Gerät könnte deine Erklärung prüfen, und welches Ergebnis würde für sie sprechen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anwendungen**\n\n- **Oberflächen atomar abbilden:** Man sieht z. B. die Anordnung der Atome, Stufen, Fehlstellen oder angelagerte Fremdatome. Das geht, weil der Strom extrem empfindlich auf den Abstand reagiert (Faktor 10 pro 0,10 nm). Dadurch trägt fast nur das vorderste Atom der Spitze zum Strom bei.\n- **Einzelne Atome verschieben:** Man fährt mit der Spitze nah an ein Atom heran, zieht es mit den Kräften zwischen Spitze und Atom an die gewünschte Stelle und fährt wieder zurück. Das geht, weil die Piezos die Spitze sehr genau positionieren, und danach kann man das Ergebnis mit demselben Gerät anschauen.\n\n**Wo es nicht klappt:** Bei Isolatoren wie Glas oder vielen Keramiken. Dort kann der Tunnelstrom nicht durch die Probe abfließen, und es gibt kaum passende Elektronenzustände, also bekommt die Regelung kein brauchbares Signal.\n\n**2. Rätsel**\n\nDie Karte zeigt nicht direkt die Höhe, sondern die Orte mit gleichem Strom. Der Strom hängt vom Abstand ab, aber auch davon, wie viele Elektronenzustände an dieser Stelle bei passender Energie zum Tunneln da sind.\n\nSauerstoff zieht Elektronen stark an und bindet sie fest. Meine Vermutung ist, dass es deshalb über dem O-Atom weniger passende Zustände gibt als über dem blanken Metall. Der Strom sinkt, und die Regelung fährt näher heran, obwohl das Atom oben auf dem Metall sitzt.\n\nÜberschlag: 0,04 nm entsprechen einem Faktor 10^0,4 ≈ 2,5. Bei gleichem Abstand wäre der Strom über dem O-Atom also nur etwa 40 % so groß.\n\n**Prüfung:** Ich würde dieselbe Stelle bei verschiedenen Spannungen abbilden, auch mit umgekehrter Polung. Oder ich halte die Spitze fest und messe die I-U-Kennlinie einmal über dem O-Atom und einmal über dem blanken Metall.\n\n- Für meine Erklärung spricht, wenn sich die scheinbare Tiefe deutlich mit der Spannung ändert, vielleicht sogar zu einem Hügel wird, oder die Kennlinien verschieden geformt sind.\n- Ein echtes Loch müsste bei allen Spannungen ungefähr gleich als Vertiefung erscheinen.",
+   "coach": [
+    "**Das Lernziel „Tunneleffekt und Rastertunnelmikroskop“ ist damit aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Anwendungen:** Atomares Abbilden und gezieltes Verschieben von Atomen hast du jeweils gut begründet. Auch die Grenze bei Isolatoren stimmt.\n- **Sauerstoff-Rätsel:** Das war besonders stark. Die Karte zeigt Orte gleichen Stroms und nicht direkt die Höhe. Dein Überschlag stimmt: Bei gleichem Abstand flössen über dem O-Atom nur etwa 40 % des Stroms.\n- **Prüfung der Erklärung:** Die Messung bei verschiedenen Spannungen oder der I-U-Kennlinie passt, und du hast vorab gesagt, welches Ergebnis für deine Erklärung spräche.\n\nAls Nächstes sind **3 Lernkarten** aus diesem Abschnitt fällig. Danach folgt „Potentialverläufe und Atombindung quantenmechanisch plausibilisieren“: Wie wird aus zwei benachbarten Potentialtöpfen eine chemische Bindung?\n\n**Ist es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zum Rastertunnelmikroskop?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt zum Rastertunnelmikroskop ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn die jetzige Sitzung gilt nur 24 Stunden.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Lerneinheit sind **3 Lernkarten fällig**. Übe sie direkt in der Kartenansicht und melde dich danach hier, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "2ce3f877-a443-5972-b64e-575d64f247c5",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "43adaa0b-1f37-5d55-a496-6900555274a1",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die 3 Lernkarten geübt und bewertet. weiter",
+   "coach": [
+    "Dein aktives Lernziel: Potentialverläufe und Atombindung quantenmechanisch plausibilisieren\n\nDie Leitfrage dahinter: **Warum halten zwei Atomrümpfe zusammen, obwohl sie beide positiv sind und sich abstoßen?**\n\nWir beginnen mit einem einfachen Modell:\n\n- Ein einzelnes Elektron sitzt in zwei gleich breiten Kästen nebeneinander.\n- Die Außenwände sind unendlich hoch.\n- Ist die Trennwand dazwischen undurchdringlich, hat das Elektron im linken wie im rechten Kasten dieselbe tiefste Energie von 11,6 eV.\n\n**Was passiert deiner Vermutung nach, wenn die Trennwand nur noch endlich hoch und sehr dünn ist?** Überlege, was mit der Wellenfunktion an der Wand geschieht und ob es bei dieser einen Energie bleibt.\n\nEine erste Idee genügt, sie muss nicht stimmen. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Bei einer dünnen, endlich hohen Wand fällt die Wellenfunktion in der Wand nur exponentiell ab und reicht bis in den anderen Kasten, das Elektron kann also durchtunneln. Dann dürfte sich die eine Energie in zwei leicht verschiedene aufspalten, eine etwas tiefere (ψ symmetrisch) und eine etwas höhere (ψ antisymmetrisch, mit Knoten in der Mitte).",
+   "coach": [
+    "**Gute Vermutung, das trifft den Kern.** Die Wellenfunktionen beider Seiten reichen in die Wand und überlappen dort. So entstehen ein symmetrischer Zustand ohne Knoten und ein antisymmetrischer mit Knoten in der Mitte, der höher liegt. Das Elektron muss dafür nicht über die Wand „klettern“.\n\nEine Ergänzung: In diesem Kastenmodell liegen bei endlicher Wand **beide** Niveaus unter 11,6 eV, weil auch der obere Zustand etwas in die Wand hineinreicht und so mehr Platz hat.\n\n**Jetzt untersuchst du selbst, wovon die Aufspaltung abhängt.** Das neue Modell hat zwei gleiche, je 0,40 nm breite Töpfe mit unendlich hohen Außenwänden. Töpfe und Barriere sind rechteckig, die Energie zählt vom Topfboden. Am Anfang ist die Barriere **0,10 nm breit und 10 eV hoch**. Der größte Ausschlag jedes Zustands ist auf 1 gesetzt.\n\n| Zustand | Energie | Maximum links | linker Barrierenrand | rechter Barrierenrand | Maximum rechts |\n|---|---|---|---|---|---|\n| unterer | ≈ 1,54 eV | +1 | ≈ +0,56 | ≈ +0,56 | +1 |\n| oberer | ≈ 1,93 eV | +1 | ≈ +0,29 | ≈ −0,29 | −1 |\n\nDrei neue Einstellungen stehen bereit:\n\n| Einstellung | Barrierenbreite | Barrierenhöhe |\n|---|---|---|\n| K | 0,10 nm | 20 eV |\n| L | 0,20 nm | 10 eV |\n| M | 0,10 nm | 5 eV |\n\n**Beginne mit Einstellung L:**\n1. Was ändert sich am Potentialverlauf, und was bleibt gleich?\n2. Rücken die beiden Niveaus zusammen oder auseinander? Begründe deine Vorhersage.\n\nDanach gebe ich dir die Niveaus und Randwerte für L zum Vergleich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was ändert sich?** Nur die Barriere wird breiter, von 0,10 nm auf 0,20 nm. Ihre Höhe (10 eV), die Topfbreiten (je 0,40 nm), der Topfboden und die unendlich hohen Außenwände bleiben gleich. Die ganze Anordnung wird dadurch 0,10 nm länger.\n\n**2. Vorhersage:** Die Niveaus rücken **zusammen**. ψ fällt in der Barriere exponentiell ab. Ist sie breiter, kommt von der einen Seite weniger auf der anderen an, die Töpfe \"spüren\" sich also schwächer. Der untere Zustand müsste etwas steigen und der obere etwas sinken.\n\nGrobe Abschätzung, wie stark:\n- V − E ≈ 10 eV − 1,7 eV = 8,3 eV\n- κ = √(2m(V−E))/ħ ≈ 5,12 · √8,3 nm⁻¹ ≈ 14,8 nm⁻¹\n- Zusätzliche 0,10 nm ergeben den Faktor e^(−1,48) ≈ 0,23.\n- Die Aufspaltung sinkt also von 0,39 eV auf ungefähr 0,09 eV.\n\nAls Check: Bei sehr breiter Barriere geht die Aufspaltung gegen null, dann hat man zwei getrennte Töpfe. Das passt zur Richtung. Die Zahl ist aber nur eine Schätzung.",
+   "coach": [
+    "**Sehr saubere Antwort.** Du hast die Änderung klar eingegrenzt, die Richtung mit der Überlappung begründet und mit dem Grenzfall geprüft. Auch deine Schätzung mit dem Exponentialfaktor ist gut.\n\n**Die Werte für Einstellung L** (größter Ausschlag jeweils 1):\n\n| Zustand | Energie | Maximum links | linker Barrierenrand | rechter Barrierenrand | Maximum rechts |\n|---|---|---|---|---|---|\n| unterer | ≈ 1,70 eV | +1 | ≈ +0,45 | ≈ +0,45 | +1 |\n| oberer | ≈ 1,79 eV | +1 | ≈ +0,39 | ≈ −0,39 | −1 |\n\n**Deine nächsten Schritte:**\n1. Vergleiche Niveaus und Randwerte mit dem Anfang. Was bestätigt deine Begründung, und was sagen dir die Randwerte?\n2. Wähle dann **K** (0,10 nm, 20 eV) oder **M** (0,10 nm, 5 eV). Schreib auf, was sich am Potential gegenüber dem Anfang ändert und was gleich bleibt, und sage mit Begründung vorher, was mit den beiden Niveaus passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich L mit dem Anfang**\n\n- Die Aufspaltung sinkt von 1,93 − 1,54 = 0,39 eV auf 1,79 − 1,70 = 0,09 eV. Das passt zu meiner Vorhersage und auch zur Schätzung.\n- Der untere Zustand steigt (+0,16 eV), der obere sinkt (−0,14 eV). Die Mitte bleibt mit etwa 1,74 eV fast gleich.\n- Randwerte: Beim unteren sinkt der Betrag von 0,56 auf 0,45, beim oberen steigt er von 0,29 auf 0,39. Die beiden gleichen sich an. In jedem Topf sehen die zwei Zustände also immer ähnlicher aus, nämlich fast wie der Zustand eines einzelnen Topfs, und unterscheiden sich vor allem im Vorzeichen rechts. Deshalb liegen auch die Energien nah beieinander.\n\n**2. Ich wähle K (0,10 nm, 20 eV)**\n\nGegenüber dem Anfang ändert sich nur die Barrierenhöhe von 10 eV auf 20 eV. Die Barrierenbreite, die Topfbreiten, der Topfboden und die Außenwände bleiben gleich.\n\nVorhersage:\n- **Die Niveaus rücken zusammen**, weil ψ in der höheren Barriere steiler abfällt und die Töpfe schwächer koppeln.\n- **Beide Niveaus verschieben sich außerdem im Mittel nach oben.** ψ dringt weniger in die Barriere ein, das Elektron hat also weniger Platz. Bei unendlich hoher Barriere wäre E = h²/(8mL²) ≈ 0,376 eV·nm² / (0,40 nm)² ≈ 2,35 eV. Die Mitte sollte daher zwischen 1,74 und 2,35 eV liegen.\n\nSchätzung der Aufspaltung:\n- κ ≈ 5,12 · √(20 − 1,8) nm⁻¹ ≈ 21,8 nm⁻¹ (vorher etwa 14,8 nm⁻¹)\n- Faktor e^(−(21,8 − 14,8) · 0,10) = e^(−0,70) ≈ 0,5\n- Aufspaltung also ungefähr 0,2 eV\n\nDie Verdopplung der Höhe wirkt damit schwächer als die Verdopplung der Breite, weil die Höhe nur unter der Wurzel in κ steht.",
+   "coach": [
+    "**Stark begründet.** Du hast beide Effekte getrennt, also Aufspaltung und mittlere Lage, und die Obergrenze für unendlich hohe Barrieren selbst bestimmt.\n\n**Die Werte für Einstellung K:**\n\n| Zustand | Energie | Maximum links | linker Barrierenrand | rechter Barrierenrand | Maximum rechts |\n|---|---|---|---|---|---|\n| unterer | ≈ 1,82 eV | +1 | ≈ +0,37 | ≈ +0,37 | +1 |\n| oberer | ≈ 1,98 eV | +1 | ≈ +0,26 | ≈ −0,26 | −1 |\n\nPrüfe daran kurz deine Vorhersage, mit Niveaus und Randwerten im Vergleich zum Anfang.\n\n**Dann zur Bindung.** Jetzt gehören die Töpfe zu zwei Atomrümpfen im Abstand r. Null ist die Energie der weit getrennten Teile. Die Gesamtenergie besteht nur aus Elektronenenergie und Abstoßung. (Die Werte sind für die Übung erfunden.)\n\n| r | Gesamtenergie | Abstoßung der Rümpfe |\n|---|---|---|\n| 0,40 nm | −0,9 eV | 3,6 eV |\n| 0,30 nm | −1,3 eV | 4,8 eV |\n| 0,20 nm | 0,4 eV | 7,2 eV |\n\nJemand sagt: „Vom mittleren zum kleinsten Abstand steigt die Gesamtenergie. Also steigt dort auch die Elektronenenergie.“\n\n1. Bestimme die drei Elektronenenergien und finde den Fehler.\n2. Warum sinkt die Elektronenenergie, wenn sich die Rümpfe nähern? Nutze dafür deinen Befund aus den Einstellungen.\n3. Was sagen die Gesamtenergien über eine mögliche Bindung aus? Vergleiche die drei Abstände untereinander und mit den weit getrennten Teilen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 10
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung meiner Vorhersage für K (Vergleich mit dem Anfang)**\n\n- Die Aufspaltung sinkt von 0,39 eV auf 1,98 − 1,82 = 0,16 eV. Die Richtung stimmt, und die Größe liegt nahe an meiner Schätzung von 0,2 eV.\n- Die Mitte steigt von etwa 1,74 eV auf 1,90 eV und bleibt unter 2,35 eV, wie erwartet.\n- Die Randwerte sinken im Betrag von 0,56 auf 0,37 und von 0,29 auf 0,26. ψ dringt also weniger in die Barriere ein, und beide Zustände werden sich ähnlicher.\n\n**1. Elektronenenergien** (E_el = E_ges − Abstoßung)\n\n| r | Rechnung | E_el |\n|---|---|---|\n| 0,40 nm | −0,9 − 3,6 | −4,5 eV |\n| 0,30 nm | −1,3 − 4,8 | −6,1 eV |\n| 0,20 nm | 0,4 − 7,2 | −6,8 eV |\n\nDer Fehler: Die Elektronenenergie steigt vom mittleren zum kleinsten Abstand nicht, sie **sinkt** um 0,7 eV. Die Gesamtenergie steigt nur, weil die Abstoßung gleichzeitig um 2,4 eV wächst (−0,7 eV + 2,4 eV = +1,7 eV, passt).\n\n**2. Warum sinkt die Elektronenenergie?**\nRücken die Rümpfe zusammen, wird die Barriere zwischen ihnen schmaler und auch niedriger. Die Töpfe koppeln dann stärker, die Aufspaltung wächst, und der untere, symmetrische Zustand sinkt. Das sieht man beim Vergleich von L mit dem Anfang: Bei schmalerer Barriere liegt er bei 1,54 eV statt 1,70 eV. Das Elektron sitzt in diesem Zustand, hat auch zwischen den Rümpfen eine größere Aufenthaltswahrscheinlichkeit und mehr zusammenhängenden Platz.\n\nIm echten Molekül kommt noch dazu, dass das Elektron von beiden Rümpfen gleichzeitig angezogen wird. Das bildet das Kastenmodell nicht richtig ab, es macht die Absenkung also nur plausibel.\n\n**3. Bindung**\n- Bei 0,40 nm (−0,9 eV) und 0,30 nm (−1,3 eV) liegt die Gesamtenergie unter null, also tiefer als bei getrennten Teilen. Eine Bindung ist möglich.\n- Bei 0,20 nm (+0,4 eV) liegt sie darüber, hier überwiegt die Abstoßung.\n- Von den drei Abständen ist 0,30 nm am günstigsten. Das Minimum, also der Bindungsabstand, liegt irgendwo zwischen 0,20 und 0,40 nm. Zum Trennen bräuchte man mindestens etwa 1,3 eV. Mit nur drei Punkten lässt sich das Minimum nicht genauer festlegen.",
+   "coach": [
+    "**Alles richtig, und das Ziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Barriere:** Für Breite und Höhe hast du begründet vorhergesagt, wie sich die Niveaus ändern, und das an Energien und Randwerten geprüft. Gut war auch, die Aufspaltung von der mittleren Lage zu trennen.\n- **Elektronenenergien:** −4,5 eV, −6,1 eV und −6,8 eV stimmen. Du hast auch den Fehler sauber erklärt: Die Abstoßung wächst stärker, als die Elektronenenergie sinkt.\n- **Bindung:** Deine Folgerung aus dem Vergleich mit den getrennten Teilen und zwischen den Abständen trägt. Ebenso richtig ist dein Hinweis, dass das Kastenmodell die Anziehung durch beide Rümpfe nicht richtig abbildet.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt die Prüfungsaufgabe „Elektronen an schmalen Barrieren“.\n\n**Sollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "43adaa0b-1f37-5d55-a496-6900555274a1",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9d3963b7-5e69-54bc-97c9-83cafdede839"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und melde dich danach hier, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "2ce3f877-a443-5972-b64e-575d64f247c5",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 47,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die Lernkarte geübt und bewertet. weiter",
+   "coach": [
+    "Ich habe die Prüfungsaufgabe geladen, hier ist sie.\n\nDein aktives Lernziel: Elektronen an schmalen Barrieren\n\nDas läuft wie eine **Klausur (max. 12 Punkte)**: Bearbeite alles selbstständig und gib einmal vollständig ab. Vorher gibt es keine Hinweise und keine Zwischenkontrolle.\n\n---\n\nEine Ausstellung zur Quantenphysik zeigt zwei unabhängige Simulationen. Prüfe die Beschriftungen. Für jedes Exponat gibt es 6 Punkte.\n\n## A · Die verschwundene Stufe\n\nEin Rastertunnelmikroskop fährt bei fester Spannung über zwei breite, waagerechte Terrassen derselben Metallprobe. Beide Terrassen haben dieselben elektronischen Eigenschaften. Weit von der Kante entfernt ist die Spitze über der zweiten Terrasse um $180\\,\\mathrm{pm}$ höher als über der ersten. Das entspricht $0{,}18\\,\\mathrm{nm}$. Die Höhen beziehen sich auf den Probentisch. Der Stromregler hält den Strombetrag auf beiden Terrassen bei $400\\,\\mathrm{pA}$.\n\n> „Die Stromkurve ist flach. Also liegen beide Terrassen gleich hoch.“\n\nAuch bei der festen Spitzenhöhe in der letzten Frage bliebe der Spalt offen.\n\n- Erkläre anhand des Geräteaufbaus, wie der Strom im Spalt zustande kommt und wie das Mikroskop daraus eine Oberflächenkarte gewinnt.\n- Rekonstruiere Richtung und Höhe der Stufe aus der Messspur und beurteile die Beschriftung.\n- Was würde sich am Strombetrag auf der zweiten Terrasse ändern, wenn die Spitze dort auf der Höhe über dem Probentisch bliebe, die sie über der ersten Terrasse hatte?\n\n## B · Zwei Niveaus\n\nDie Simulation betrachtet zwei gleiche positive Atomrümpfe und ein Elektron in einem eindimensionalen Modell entlang der Verbindungslinie der Rümpfe. Jeder Rumpf erzeugt einen Potentialtopf. Der Potentialverlauf ist spiegelsymmetrisch zur Mitte zwischen den Rümpfen. Bei sehr großem Abstand ist das Elektron praktisch an einen der beiden Rümpfe gebunden. Die beiden tiefsten Energieniveaus fallen dann im Rahmen der Anzeigegenauigkeit zusammen. Ihr Wert dient als Nullpunkt. Die Abstoßungsenergie der Rümpfe ist dort vernachlässigbar.\n\nBei kleinerem Abstand zeigt die Simulation für die beiden tiefsten Zustände die folgenden Werte. Die Vorzeichen der reellen Wellenfunktion sind an den beiden Tiefpunkten des Potentials abgelesen.\n\n| Zustand | Linker Topf | Rechter Topf | Elektronenenergie |\n|---|---|---|---|\n| P | $+$ | $+$ | $-5\\,\\mathrm{eV}$ |\n| Q | $+$ | $-$ | $-1\\,\\mathrm{eV}$ |\n\nDie Abstoßung der Rümpfe trägt bei diesem Abstand in beiden Zuständen zusätzlich $3\\,\\mathrm{eV}$ zur Gesamtenergie bei. Weitere Beiträge gibt es im Modell nicht.\n\n> „Die Rechnung $(-1\\,\\mathrm{eV})-(-5\\,\\mathrm{eV})=4\\,\\mathrm{eV}$ zeigt, um wie viel die Energie des Systems in P niedriger ist als die der weit getrennten Bestandteile.“\n\n- Deute die Rechnung und prüfe die Beschriftung.\n- Erkläre mit den Potentialverläufen und den Wellenfunktionen, wie die beiden Zustände beim Annähern entstehen und worin sich die Aufenthaltsdichten in der Mitte unterscheiden.\n- Für welchen Zustand sprechen die Energien bei diesem Abstand für eine Bindung?\n- Begründe für beide Zustände."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9d3963b7-5e69-54bc-97c9-83cafdede839"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9d3963b7-5e69-54bc-97c9-83cafdede839"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die verschwundene Stufe**\n\n**Strom und Karte**\n- Eine sehr feine, leitende Spitze steht in winzigem Abstand (unter etwa 1 nm) über der leitenden Probe, ohne sie zu berühren. Zwischen beiden liegt eine Spannung.\n- Der Spalt ist für die Elektronen eine Energiebarriere, die sie klassisch nicht überwinden könnten. Die Wellenfunktion bricht am Rand aber nicht ab, sondern fällt im Spalt exponentiell ab und hat auf der anderen Seite noch einen kleinen Wert. Elektronen können daher **tunneln**. Die Spannung sorgt dafür, dass netto in eine Richtung ein Strom fließt.\n- Der Strom hängt sehr empfindlich von der Spaltbreite d ab: I ∼ e^(−2κd).\n- Die Spitze wird mit Piezo-Stellelementen zeilenweise über die Probe bewegt. Ein Regler verschiebt sie dabei in der Höhe so, dass der Strom konstant bleibt. Die aufgezeichnete Spitzenhöhe über jedem Punkt (x, y) ergibt die Oberflächenkarte.\n\n**Stufe**\n- Der Strom ist auf beiden Terrassen gleich (400 pA), die Spannung ist fest und die elektronischen Eigenschaften sind gleich. Also ist auch der Spalt gleich breit.\n- Die Spitze steht über der zweiten Terrasse 180 pm höher. Also liegt die **zweite Terrasse 180 pm = 0,18 nm höher als die erste** (Stufe aufwärts von der ersten zur zweiten).\n- Die Beschriftung ist **falsch**. Die Stromkurve ist flach, weil der Regler den Strom konstant hält. Die Höheninformation steckt in der Spitzenbewegung.\n\n**Feste Spitzenhöhe**\n- Bliebe die Spitze auf der alten Höhe, wäre der Spalt über der zweiten Terrasse um 0,18 nm **kleiner** (aber noch offen). Der Strombetrag wäre deshalb **deutlich größer als 400 pA**, und zwar exponentiell.\n- Zur Größenordnung, mit einer Annahme von mir (Barriere etwa 4 eV, also κ ≈ 10 nm⁻¹): Faktor e^(2 · 10 · 0,18) = e^(3,6) ≈ 37, also grob 15 nA.\n\n**B · Zwei Niveaus**\n\n**Deutung der Rechnung**\n- −1 eV und −5 eV sind die Elektronenenergien von Q und P. Die 4 eV sind also der **Abstand der beiden Niveaus** bei diesem Kernabstand, etwa die Energie, um das Elektron von P nach Q anzuregen. Mit den weit getrennten Teilen wird dabei nichts verglichen.\n- Dafür braucht man die Gesamtenergie E_ges = E_el + 3 eV (Nullpunkt: getrennte Teile):\n  - P: −5 eV + 3 eV = **−2 eV**\n  - Q: −1 eV + 3 eV = **+2 eV**\n- Die Beschriftung ist **falsch**: In P liegt das System nur **2 eV** tiefer als die getrennten Bestandteile. Check: Die Differenz der Gesamtenergien ist wieder 4 eV, weil sich die Abstoßung heraushebt.\n\n**Entstehung der beiden Zustände**\n- Großer Abstand: Zwischen den beiden Töpfen liegt eine breite, hohe Barriere. Jeder Topf hat für sich einen Zustand mit derselben Energie, und die Wellenfunktionen überlappen praktisch nicht.\n- Beim Annähern wird die Barriere schmaler und niedriger. Die Wellenfunktion des einen Topfs reicht merklich in den anderen. Aus den beiden gleichartigen Einzelzuständen entstehen eine symmetrische und eine antisymmetrische Kombination mit verschiedenen Energien, das eine Niveau spaltet auf. Außerdem zieht auch der zweite Rumpf am Elektron, weshalb hier beide Elektronenenergien unter null liegen.\n- P (+, +): ψ hat keinen Knoten und ist in der Mitte von null verschieden. Die Aufenthaltsdichte |ψ|² zwischen den Rümpfen ist also **merklich**. Das Elektron hat mehr zusammenhängenden Platz, ψ ist weniger stark gekrümmt und die Energie niedriger.\n- Q (+, −): Wegen der Spiegelsymmetrie ist ψ in der Mitte null (Knoten). Die Aufenthaltsdichte ist dort **null**. ψ ändert sich stärker, die Energie liegt höher.\n\n**Bindung bei diesem Abstand**\n- **P: ja.** E_ges = −2 eV < 0. Das System liegt tiefer als die getrennten Teile, zum Trennen müsste man 2 eV zuführen.\n- **Q: nein.** E_ges = +2 eV > 0. Die Absenkung der Elektronenenergie (1 eV) ist kleiner als die Abstoßung (3 eV). Das System könnte durch Auseinanderlaufen Energie abgeben.\n- Einschränkung: Ein einzelner Abstand zeigt nicht, wo der Bindungsabstand liegt. Für Q sagen diese Werte auch nichts über andere Abstände.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Prüfung „Elektronen an schmalen Barrieren“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n**A · Die verschwundene Stufe: 6/6**\n\n| Kriterium | Bewertung |\n|---|---|\n| Tunneln durch den Spalt, Spannung erzeugt einen Nettostrom | ✓ vollständig |\n| Strom hängt stark vom Abstand ab, Regler hält ihn konstant, Spitzenhöhen ergeben die Karte | ✓ vollständig |\n| Zweite Terrasse 180 pm höher, Beschriftung falsch, bei fester Höhe steigt der Strom | ✓ vollständig |\n\n**B · Zwei Niveaus: 6/6**\n\n| Kriterium | Bewertung |\n|---|---|\n| Kaum Überlappung bei großem Abstand, beim Annähern zwei gemeinsame Zustände | ✓ vollständig |\n| P mit positiver Dichte in der Mitte, Q mit Knoten und Dichte null | ✓ vollständig |\n| 4 eV als Niveauabstand, P bei −2 eV bindend, Q bei +2 eV nicht, Beschriftung falsch | ✓ vollständig |\n\n**Zur Musterlösung:** Sie argumentiert wie du. In B betont sie, dass die Abstoßung beide Energien gleich verschiebt und deshalb aus der Differenz herausfällt; das hast du auch gezeigt. Deine Stromabschätzung von etwa 15 nA war nicht verlangt, ist mit deiner Annahme zur Barriere aber richtig gerechnet.\n\nDamit sind im aktuellen Lernbereich alle 19 Ziele geschafft. Der Kartencheck zu dieser Einheit ist erst **morgen** möglich, weil die Karten heute geübt wurden.\n\n**Möchtest du jetzt den nächsten Lernbereich aussuchen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d3963b7-5e69-54bc-97c9-83cafdede839",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 19.4
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat Spaß gemacht. Zur Prüfung habe ich keine offene Frage.\n\nIch würde gern gleich weiterlernen. Nimm bitte den Lernbereich, den du als nächsten Schritt empfiehlst, und wenn du keinen empfiehlst, den ersten in deiner Liste.",
+   "coach": [
+    "Ich habe den Lernbereich **„Galaxien und Kosmologie“** eingestellt. Eine ausdrückliche Empfehlung gab es nicht, deshalb habe ich wie von dir gewünscht den ersten der Liste genommen.\n\nZum Einstieg sind **2 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und melde dich danach hier. Dann geht es mit „Teleskope und Spektralbereiche zur Struktur der Milchstraße nutzen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:a906ebc1-1cae-56d1-97a7-68af7e34a21d",
+       "composition:de-de-gym-sekii-physics-lk:structure:2ce3f877-a443-5972-b64e-575d64f247c5",
+       "composition:de-de-gym-sekii-physics-lk:structure:3b2bd575-7cd0-52f5-ae91-3ae14b59da77",
+       "composition:de-de-gym-sekii-physics-lk:structure:01e1c628-b947-5e94-9c2a-e97979438ff3"
+      ],
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f3dbcafa-1849-5ee1-8807-81e8d7fed73d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "182d3d45-f918-5d0f-9dfe-94548134ac34",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 51,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.5
+   }
+  }
+ ]
+}

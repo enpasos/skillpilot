@@ -1,0 +1,1699 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "6e6aebc2-5922-50ec-9640-01c7e3855ba0",
+ "label": "finding-your-way-around-the-sky-with-a-star-chart",
+ "title": "Mit der Sternkarte am Himmel",
+ "taskId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+ "contentSha256": "sha256:0f4bc6e42f1daccfee3400f73a01bf30f6be99a33f947c6667bb657627499e8e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:511bea4db2c253245b79606d73628e2e97c5cfd12d9153cae2fd6a649506d6ee"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-980bd9bc",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "amplification-and-frequency-selection-in-a-laser",
+   "finding-your-way-around-the-sky-with-a-star-chart",
+   "frequency-selection-in-an-ac-circuit",
+   "contrast-perception-and-neural-networks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 70,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-980bd9bc/manual/walk-manual-transcript-70.json",
+   "finalSha256": "sha256:9d104e8df99ddc13d139146f55830e34bbb083d987d7aefe28e3ba69877c458d",
+   "sha256": "sha256:763388e95da2c97899cc7974aebc682fcafe82ce760a8b46eb4a7a9c102610d2",
+   "bytes": 266500,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 205,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+     "completed": true,
+     "turn": 18,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+     "completed": true,
+     "turn": 21,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+     "completed": true,
+     "turn": 24,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+     "completed": true,
+     "turn": 32,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+     "completed": true,
+     "turn": 35,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 26,
+   "conversation": 3,
+   "stoppedAtGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 27,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d39bac056b6bb6f335ae133a77d4ab575dad4c1468a64a1018e626312ef85974",
+    "rubricRevision": "sha256:4e4a39d65e384d9b61730b59c6354fb72884d348ed3da4503550371faf973723",
+    "fingerprint": "sha256:5b5f8da5abc34cb12e6707835054da8492e4385de2395e4cbbc03a760549a055",
+    "passedAt": "2026-12-28T02:32:05.050329Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 36,
+   "taskCoverage": 0.962,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d39bac056b6bb6f335ae133a77d4ab575dad4c1468a64a1018e626312ef85974",
+    "rubricRevision": "sha256:4e4a39d65e384d9b61730b59c6354fb72884d348ed3da4503550371faf973723",
+    "fingerprint": "sha256:5b5f8da5abc34cb12e6707835054da8492e4385de2395e4cbbc03a760549a055",
+    "passedAt": "2026-12-28T02:32:05.050329Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+   "toTitle": "Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben",
+   "to": {
+    "block": "frequency-selection-in-an-ac-circuit",
+    "unitId": "58b44197-fab4-5857-be4e-69f34272b6b5"
+   },
+   "turn": 38,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 19,
+   "goalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 25,
+   "goalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 30,
+   "goalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 33,
+   "goalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 36,
+   "goalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 6
+  },
+  {
+   "turn": 38,
+   "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 6
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:26:13.710Z",
+   "endedAt": "2026-12-28T02:28:31.740Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:28:32.768Z",
+   "endedAt": "2026-12-28T02:32:26.185Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2b700858-bc2e-5ddf-a791-b14d44160480": "Astronomische Beobachtungsmethoden",
+  "7c986fca-1129-5eff-a17e-0a04bb7346ee": "Astronomische Größenordnungen und Einheiten",
+  "e06dd9c7-8c36-5ca4-880b-57b02d837085": "Mit bloßem Auge beobachtbare Himmelsobjekte klassifizieren",
+  "d024aa45-5dbb-51f7-87a6-9ba939858696": "Am Nachthimmel mit Sternkarte oder Software navigieren",
+  "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7": "Räumlich-zeitliche Sichtbarkeit astronomischer Objekte begründen",
+  "6e1cd027-040b-51d9-8764-3cf3daddb5ec": "Planetenkonstellationen und ihre Sichtbarkeit modellieren",
+  "2999ac5c-c0fa-5886-9c4e-210c83732c2c": "Mit der Sternkarte am Himmel",
+  "5f97952e-5ac9-5749-94d0-d1dc50dda358": "Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben",
+  "c0205f47-185c-5e27-b89c-c3ff8809b1d1": "Resonanzkurven analysieren"
+ },
+ "cost": {
+  "coachUsd": 1.3673,
+  "learnerUsd": 0.2759,
+  "totalUsd": 1.6432
+ },
+ "startedAt": "2026-12-28T02:26:13.710Z",
+ "finishedAt": "2026-12-28T02:32:26.185Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Astronomische Beobachtungsmethoden\n\nNach dem Laser bleiben wir beim Licht, aber jetzt kommt es von weit her.\n\n**Die Leitfrage:** Von einem fernen Stern kann niemand eine Probe holen. Trotzdem wissen wir, dass viele Sterne Wasserstoff enthalten. Woher?\n\nProbier es mit deinen eigenen Worten:\n\n1. **Forschungsweise:** Worin unterscheidet sich Astronomie von einem Laborexperiment, und wie kann man trotzdem eine Vermutung prüfen?\n2. **Teleskop:** Was leistet es für diese Frage? Vergleiche dazu ein Objektiv von 60 mm Durchmesser mit deiner Pupille im Dunkeln (etwa 6 mm).\n3. **Spektroskopie:** Wie kommt man vom Sternlicht zu der Aussage „Dort ist Wasserstoff“?\n\nDu hast das Werkzeug dafür größtenteils schon aus den Atommodellen. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c986fca-1129-5eff-a17e-0a04bb7346ee"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Astronomische Beobachtungsmethoden\n\nEs gehört zur Einheit „Mit der Sternkarte am Himmel“. Von einem fernen Stern kann niemand eine Probe holen, und trotzdem wissen wir, dass viele Sterne Wasserstoff enthalten.\n\n**Was meinst du: Woher kann man das wissen?** Eine erste Vermutung reicht. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann zeige ich es dir an einem Beispiel. Falls du zu diesem Ziel schon etwas bearbeitet hast, schreib mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c986fca-1129-5eff-a17e-0a04bb7346ee"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, man untersucht das Licht des Sterns: Wenn man es in seine Farben zerlegt, sieht man dunkle Linien, und jeder Stoff wie Wasserstoff hat sein eigenes Linienmuster, so eine Art Fingerabdruck.",
+   "coach": [
+    "Genau, das ist der entscheidende Gedanke. Ergänzen lässt sich: Die dunklen Linien entstehen, weil Gas in den äußeren Schichten des Sterns bestimmte Wellenlängen aus dem Licht „verschluckt“. Welches Muster zu welchem Element gehört, weiß man aus Versuchen im Labor. Das Gerät, das das Licht zerlegt und die Helligkeit je Wellenlänge misst, heißt Spektrometer.\n\nJetzt kannst du das an einem neuen Fall anwenden. Eine Schulsternwarte untersucht einen Stern (die Messwerte sind erfunden).\n\n**a)** Die Schule ersetzt ein Teleskop mit 50 mm Objektivdurchmesser durch eines mit 200 mm. Wievielmal so viel Licht sammelt das neue?\n\n**b)** Zwei Fragen stehen an: „Hat der Stern einen schwachen Nachbarn?“ und „Welches Gas verschluckt sein Licht?“ Hilft jeweils eher ein Teleskopbild oder ein Spektrum? Begründe.\n\n**c)** Im Spektrum gibt es zwei dunkle Linien. Das Team misst, welcher Anteil des Lichts dort fehlt, einmal bei hoch stehendem und einmal bei tief stehendem Stern.\n\n| Linie | Stern hoch | Stern tief |\n|---|---|---|\n| 656 nm | 30 % | 30 % |\n| 687 nm | 20 % | 45 % |\n\nWelche Linie entsteht wahrscheinlich in der Luft der Erde? Erkläre, welche andere Erklärung das Team mit der zweiten Messung prüft.\n\n**d)** Ein Teleskop soll 400-mal so viel Licht sammeln wie eine Pupille von 6 mm Durchmesser. Welchen Durchmesser braucht sein Objektiv?\n\n**e)** Warum nennt man die Astronomie eine Beobachtungswissenschaft? Beschreibe kurz, wie man dort eine Vermutung überprüft, im Unterschied zu einem Laborversuch.\n\nSchreib bei a) und d) deinen Rechenweg dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die gesammelte Lichtmenge hängt von der Fläche der Öffnung ab, und die wächst mit d².\n(200 mm / 50 mm)² = 4² = 16.\nDas neue Teleskop sammelt **16-mal** so viel Licht.\n\n**b)**\n- *Schwacher Nachbar:* eher ein **Teleskopbild**, weil man darauf sieht, wo am Himmel etwas leuchtet. Ein größeres Objektiv hilft, weil es mehr Licht sammelt und so auch schwache Objekte zeigt.\n- *Welches Gas:* ein **Spektrum**, weil man nur dort sieht, bei welchen Wellenlängen Licht fehlt, und das mit den Linienmustern aus dem Labor vergleichen kann.\n\n**c)** Wahrscheinlich entsteht die **687-nm-Linie** in der Luft der Erde. Steht der Stern tief, läuft das Licht schräg und damit auf einem längeren Weg durch die Atmosphäre. Dann kann mehr davon verschluckt werden, hier 45 % statt 20 %.\nDie 656-nm-Linie bleibt bei 30 %, sie kommt also vermutlich nicht aus der Luft, sondern vom Stern (oder von irgendwo auf dem Weg vor der Atmosphäre).\nGeprüft wird damit die andere Erklärung, dass auch die 687-nm-Linie vom Stern selbst stammt. Dann dürfte sie sich mit der Höhe des Sterns nicht ändern. Dass 656 nm gleich bleibt, spricht außerdem dagegen, dass einfach das Messgerät bei tiefem Stern anders misst. Ganz ausschließen kann man aber nicht, dass sich der Stern zwischen den Messungen verändert hat. Dafür könnte man noch einmal bei hohem Stand messen.\n\n**d)** 400-mal so viel Licht heißt 400-mal so große Fläche, also √400 = 20-facher Durchmesser.\nD = 20 · 6 mm = **120 mm = 12 cm**\nProbe: (120/6)² = 20² = 400.\n\n**e)** In der Astronomie kann man die Objekte meistens nicht anfassen oder verändern. Man kann nur auffangen, was von ihnen ankommt, vor allem Licht.\nEine Vermutung prüft man, indem man daraus vorhersagt, was man beobachten müsste, und dann gezielt nachschaut, zum Beispiel zu einem anderen Zeitpunkt oder an vielen ähnlichen Sternen. Im Labor würde man dagegen selbst eine Größe ändern, die anderen konstant halten und den Versuch wiederholen. Beim Stern kann man zum Beispiel seine Temperatur nicht einfach umstellen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle fünf Teile stimmen. **„Astronomische Beobachtungsmethoden“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.**\n\n- **a) und d):** Du hast richtig über die Fläche gerechnet, in beide Richtungen: 16-mal so viel Licht und 120 mm Durchmesser.\n- **b):** Bild und Spektrum sind richtig zugeordnet und begründet.\n- **c):** Die 687-nm-Linie passt zur Erdluft, sie stammt dort vom Sauerstoff. Stark war, dass du auch eine mögliche Veränderung des Sterns zwischen den Messungen bedacht und dafür eine weitere Kontrolle vorgeschlagen hast.\n- **e):** Du hast klar getrennt: Im Labor änderst du gezielt eine Größe, in der Astronomie sagst du vorher, was zu beobachten sein müsste, und prüfst das.\n\nAls Nächstes würde **„Astronomische Größenordnungen und Einheiten“** passen. Dabei geht es darum, wie weit, wie schwer und wie leuchtkräftig Himmelsobjekte sind.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu Teleskopen und Spektren?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2b700858-bc2e-5ddf-a791-b14d44160480",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7c986fca-1129-5eff-a17e-0a04bb7346ee"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Astronomische Größenordnungen und Einheiten\n\nNach Teleskopen und Spektren geht es jetzt darum, die Zahlen am Himmel handhabbar zu machen. Proxima Centauri, der nächste Stern nach der Sonne, ist rund 4,01 · 10¹⁶ m entfernt. Unter so einer Zahl kann man sich kaum etwas vorstellen.\n\n**Wie würdest du diese Entfernung in Lichtjahren berechnen?** Die Lichtgeschwindigkeit ist rund 3,00 · 10⁸ m/s. Ein erster Ansatz reicht. Schreib auch gern dazu, welche anderen astronomischen Einheiten du schon kennst, für Entfernungen, Massen oder Leuchtkräfte.\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e06dd9c7-8c36-5ca4-880b-57b02d837085"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Lichtjahr ist die Strecke, die das Licht in einem Jahr zurücklegt. Also rechne ich erst diese Strecke aus und teile dann die Entfernung dadurch.\n\n1 Jahr = 365,25 · 24 · 3600 s ≈ 3,156 · 10⁷ s\n1 Lj = 3,00 · 10⁸ m/s · 3,156 · 10⁷ s ≈ 9,47 · 10¹⁵ m\nd = 4,01 · 10¹⁶ m / 9,47 · 10¹⁵ m ≈ **4,23 Lj**\n\nProbe: Das passt zu den „gut 4 Lichtjahren“, die ich für den nächsten Stern im Kopf habe. Das Licht von dort ist also gut 4 Jahre zu uns unterwegs.\n\nAn anderen Einheiten kenne ich die Astronomische Einheit (Abstand Erde–Sonne, etwa 1,5 · 10¹¹ m) und das Parsec (ungefähr 3,26 Lj, wie es genau definiert ist, weiß ich nicht mehr sicher). Massen gibt man in Sonnenmassen an (etwa 2 · 10³⁰ kg) und Leuchtkräfte in Sonnenleuchtkräften (etwa 4 · 10²⁶ W).",
+   "coach": [
+    "Dein Weg stimmt. Dass du 4,23 statt 4,24 erhältst, liegt nur an der gerundeten Lichtgeschwindigkeit. Die anderen Einheiten hast du auch richtig genannt.\n\n**Zum Parsec:** Stell dir eine Strecke von 1 AE quer zur Blickrichtung vor. Aus 1 Parsec Entfernung siehst du sie unter einem Winkel von 1 Bogensekunde, also 1/3600 Grad.\n\nInternational schreibt man **au** für die AE und **ly** für das Lichtjahr. Jetzt eine Anwendung.\n\n### Funkspruch vom Neptun\n**Werte:** 1 au ≈ 1,50 · 10¹¹ m, 1 ly ≈ 9,46 · 10¹⁵ m, 1 pc ≈ 3,086 · 10¹⁶ m, 1 M☉ ≈ 1,99 · 10³⁰ kg, 1 L☉ ≈ 3,83 · 10²⁶ W.\nFunksignale sind so schnell wie Licht, rund 3,00 · 10⁸ m/s.\n\n**a)** Eine Sonde beim Neptun ist 30 au von der Erde entfernt. Wie viele Stunden ist ihr Funksignal unterwegs?\n\n**b)** Zwei erfundene Sterne F und G haben beide die Masse 9,95 · 10³⁰ kg. F hat die Leuchtkraft 2,3 · 10²⁹ W, G hat 6,9 · 10²⁹ W.\n- Wähle für Masse und Leuchtkraft jeweils eine passende astronomische Einheit und gib die Werte beider Sterne darin an.\n- Um wie viele Größenordnungen übertrifft die Leuchtkraft von G die der Sonne ungefähr?\n- Kai sagt: „Gleiche Masse, also auch gleiche Leuchtkraft.“ Prüfe das an diesen beiden Sternen.\n\n**c)** Ordne die Strecken 0,5 pc, 1,2 ly und 90 000 au von kurz nach lang.\n\n**d)** Jonas rechnet die Entfernung der Sonde in Lichtjahre um und erhält 4,8 · 10² ly. Zeige mit a), dass das nicht stimmen kann. Rechne richtig. Gib dann einen möglichen Rechenfehler an, der genau zu seiner Zahl führt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\ns = 30 · 1,50 · 10¹¹ m = 4,50 · 10¹² m\nt = s / c = 4,50 · 10¹² m / 3,00 · 10⁸ m/s = 1,50 · 10⁴ s\nt = 15 000 s / 3600 s/h ≈ **4,2 h**\n\n**b)**\nFür die Masse nehme ich Sonnenmassen, für die Leuchtkraft Sonnenleuchtkräfte.\n\n| Stern | Masse | Leuchtkraft |\n|---|---|---|\n| F | 9,95 · 10³⁰ / 1,99 · 10³⁰ = **5,0 M☉** | 2,3 · 10²⁹ / 3,83 · 10²⁶ ≈ **600 L☉** |\n| G | **5,0 M☉** | 6,9 · 10²⁹ / 3,83 · 10²⁶ ≈ **1800 L☉** |\n\nG hat etwa 1,8 · 10³ L☉ und übertrifft die Sonne damit um rund **3 Größenordnungen**.\n\nKai liegt bei diesen Sternen falsch: Beide haben 5,0 M☉, aber G leuchtet 3-mal so stark wie F. Gleiche Masse heißt also nicht automatisch gleiche Leuchtkraft. Woran der Unterschied liegt, kann man aus diesen Daten nicht sagen (ich vermute, am Alter bzw. Entwicklungsstand).\n\n**c)** Alles in Meter:\n- 0,5 pc = 0,5 · 3,086 · 10¹⁶ m ≈ 1,54 · 10¹⁶ m\n- 1,2 ly = 1,2 · 9,46 · 10¹⁵ m ≈ 1,14 · 10¹⁶ m\n- 90 000 au = 9 · 10⁴ · 1,50 · 10¹¹ m = 1,35 · 10¹⁶ m\n\nVon kurz nach lang: **1,2 ly < 90 000 au < 0,5 pc**\n\n**d)**\nNach a) braucht das Signal nur etwa 4,2 h. Ein Lichtjahr ist die Strecke für ein ganzes Jahr, also muss die Entfernung viel kleiner als 1 ly sein. 480 ly würden 480 Jahre Laufzeit bedeuten.\n\nRichtig: 4,50 · 10¹² m / 9,46 · 10¹⁵ m ≈ **4,8 · 10⁻⁴ ly**\nProbe: 4,17 h / 8766 h pro Jahr ≈ 4,8 · 10⁻⁴.\n\nMöglicher Fehler: Er hat die Zehnerexponenten in der falschen Reihenfolge subtrahiert, also 10¹⁵⁻¹² = 10³ statt 10¹²⁻¹⁵ = 10⁻³. Dann kommt 4,50/9,46 · 10³ ≈ 0,476 · 10³ = 4,8 · 10² heraus, genau seine Zahl.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **„Astronomische Größenordnungen und Einheiten“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.**\n\n- **a)** Die 4,2 h Laufzeit stimmen, sauber mit Einheiten gerechnet.\n- **b)** Deine Werte (5,0 M☉, rund 600 und 1800 L☉, gut drei Größenordnungen) und die Widerlegung von Kai passen. Deine Vermutung ist plausibel: Bei gleicher Masse kann der Entwicklungsstand die Leuchtkraft stark verändern. Aus diesen Daten allein folgt das aber nicht, wie du selbst sagst.\n- **c)** Die Reihenfolge stimmt, dank der gemeinsamen Einheit.\n- **d)** Du hast Jonas mit der Laufzeit widerlegt, richtig gerechnet und einen Fehler gefunden, der genau zu 4,8 · 10² führt.\n\nAußerdem ist gerade **1 Karteikarte** aus dieser Einheit fällig. Danach würde **„Mit bloßem Auge beobachtbare Himmelsobjekte klassifizieren“** folgen.\n\n**Möchtest du zuerst die Karte wiederholen, direkt mit dem neuen Thema weitermachen oder noch Fragen zu den Einheiten klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e06dd9c7-8c36-5ca4-880b-57b02d837085"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mit bloßem Auge beobachtbare Himmelsobjekte klassifizieren\n\nJetzt geht es ohne Teleskop an den Himmel: Woran erkennt man allein durch Hinschauen, was da leuchtet?\n\n**Du siehst abends einen hellen Punkt. Wie würdest du herausfinden, ob es ein Stern oder ein Planet ist?** Nenne gern auch, was man sonst noch mit bloßem Auge am Himmel sehen kann und woran du es erkennen würdest.\n\nEine erste Idee reicht. Wenn du lieber erst eine Übersicht möchtest, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d024aa45-5dbb-51f7-87a6-9ba939858696"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde schauen, ob der Punkt funkelt (Sterne eher, Planeten leuchten meist ruhig) und ob er sich über mehrere Abende gegenüber den Sternen ringsum verschiebt, was nur ein Planet tut. Sonst sieht man noch Mond, Sternschnuppen (kurze Leuchtspur), Satelliten (ziehen gleichmäßig in Minuten über den Himmel), Kometen (mit Schweif) und die Milchstraße als schwaches, helles Band.",
+   "coach": [
+    "Deine beiden Prüfmerkmale passen. Entscheidend ist die Verschiebung über Wochen, denn das Funkeln ist nur ein Hinweis: Tief am Horizont funkeln auch Planeten. Und auch Mond und Kometen verschieben sich zwischen den Sternen, sehen aber anders aus als ein Lichtpunkt.\n\nJetzt ein Fall zum Anwenden (das Protokoll ist erfunden).\n\n### Vier Lichter über dem Zeltlager\n\n| Objekt | Beobachtung |\n|---|---|\n| K | nebliger Fleck mit kurzem Schweif, wandert jeden Tag rund 2° zwischen den Sternen |\n| L | ruhiger Punkt, zieht in 5 Minuten über den halben Himmel |\n| M | funkelnder Punkt, steht nach zwei Stunden rund 30° weiter westlich, seine Nachbarsterne ebenso |\n| N | nebliger Fleck, steht auf alten Fotos am selben Platz zwischen den Sternen |\n\n**a)** Ordne K und L je einer Klasse zu und nenne jeweils das entscheidende Merkmal. Welche zwei Möglichkeiten passen zu N, und warum lässt das Protokoll beide zu?\n\n**b)** Ein Kind sagt: „M hat sich um 30° bewegt. Sterne stehen fest, also ist M ein Planet.“ Finde den Fehler.\n\n**c)** Nimm an, M ist Saturn. Er braucht für einen Umlauf um die Sonne rund 29 Jahre. Ihr könnt Verschiebungen erst ab 2° sicher erkennen. Schätze mit einem einfachen Modell: Saturn rückt für uns gleichmäßig weiter, so schnell wie im Mittel von der Sonne aus gesehen. Nach wie vielen vollen Monaten könnt ihr die Verschiebung im Modell sicher erkennen?\n\n**d)** Nach dieser Zeit findet ihr keine Verschiebung. Ist M damit sicher ein Stern? Erkläre auch, warum die beobachtete Verschiebung größer oder kleiner sein kann als im Modell."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **K ist ein Komet.** Entscheidend sind der neblige Fleck mit Schweif und dass er zwischen den Sternen wandert (etwa 2° pro Tag).\n- **L ist ein (künstlicher) Satellit.** Entscheidend ist, dass ein ruhiger Punkt in nur 5 Minuten über den halben Himmel zieht.\n- **N kann ein Gasnebel in unserer Milchstraße oder eine ferne Galaxie sein.** Beide sehen mit bloßem Auge wie ein nebliger Fleck aus und stehen fest zwischen den Sternen. Das Protokoll enthält nichts, was sie unterscheidet. Dafür bräuchte man ein Teleskopbild oder ein Spektrum. (Ein nicht aufgelöster Sternhaufen könnte auch so aussehen.)\n\n**b)** Die 30° sind nur die Bewegung, die alle Sterne gemeinsam machen, weil sich die Erde dreht: 360° / 24 h = 15° pro Stunde, in 2 h also 30°. „Sterne stehen fest“ heißt nur, dass sie *zueinander* fest stehen. Da die Nachbarsterne genauso mitgewandert sind, hat sich M ihnen gegenüber nicht erkennbar verschoben. Das Funkeln spricht eher für einen Stern, aber in 2 Stunden kann man das noch nicht sicher entscheiden.\n\n**c)**\n29 Jahre = 29 · 12 = 348 Monate\n360° / 348 Monate ≈ 1,03° pro Monat\n2° / 1,03° pro Monat ≈ 1,93 Monate\n\nAlso kann man die Verschiebung nach **2 vollen Monaten** sicher erkennen.\nProbe: nach 1 Monat 1,03° (zu wenig), nach 2 Monaten 2,07° (reicht knapp).\n\n**d)** Nein, sicher ist das nicht. Wir schauen nicht von der Sonne aus, sondern von der Erde, die selbst um die Sonne läuft. Die beobachtete Verschiebung setzt sich aus Saturns Bewegung und unserem wechselnden Blickwinkel zusammen. Je nach Stellung der beiden kann sie deshalb größer als im Modell sein, kleiner, oder sogar rückwärts laufen (Planetenschleife). An den Umkehrpunkten der Schleife scheint der Planet fast stillzustehen. Liegt der Beobachtungszeitraum um so eine Umkehr, kann er auch erst hin und dann zurück wandern, sodass am Ende kaum ein Unterschied bleibt. Außerdem liegen die 2,07° nur ganz knapp über unserer Grenze.\n\nIch würde deshalb noch ein paar Monate länger beobachten und die Position mehrmals zwischendurch notieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile stimmen. **„Mit bloßem Auge beobachtbare Himmelsobjekte klassifizieren“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.**\n\n- **a)** K und L sind richtig erkannt und begründet. Bei N passen Galaxie und Sternhaufen. Dein Gasnebel ist ebenfalls eine berechtigte Möglichkeit, etwa der Orionnebel.\n- **b)** Du hast den Fehler genau getroffen: Es zählt die Bewegung *gegenüber den Nachbarsternen*, die 30° kommen von der Erddrehung.\n- **c)** 2 volle Monate sind richtig, mit sauberer Probe.\n- **d)** Die Erklärung mit unserem eigenen Umlauf und der Planetenschleife passt. Dein Vorschlag, länger und mehrmals zu messen, ist genau richtig.\n\nIn der Einheit ist **1 Karteikarte** fällig. Danach würde **„Am Nachthimmel mit Sternkarte oder Software navigieren“** folgen.\n\n**Möchtest du zuerst die Karte wiederholen, direkt mit der Sternkarte weitermachen oder noch Fragen klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d024aa45-5dbb-51f7-87a6-9ba939858696"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Am Nachthimmel mit Sternkarte oder Software navigieren\n\nJetzt findest du selbst etwas am Himmel. Stell dir vor: Du bist in Würzburg, es ist der 15. Oktober um 22:00 Uhr Sommerzeit. Du hast eine drehbare Sternkarte und willst den Großen Wagen und den Polarstern finden.\n\n**Wie gehst du vor?** Beschreibe, was du an der Karte einstellst, wie du sie hältst und wohin du schaust, und woran du merkst, ob du richtig liegst.\n\nEine erste Idee reicht. Wenn du noch nie mit einer Sternkarte gearbeitet hast, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6e1cd027-040b-51d9-8764-3cf3daddb5ec"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Am Nachthimmel mit Sternkarte oder Software navigieren\n\n**Zuerst zur Wahl:** In dieser Einheit ist **1 Lernkarte** fällig. Möchtest du sie jetzt üben?\n\n**Oder direkt zum Lernziel:** Stell dir vor, du stehst am 15. Oktober um 22:00 Uhr Sommerzeit in Würzburg und willst den Großen Wagen und den Polarstern finden. Du hast eine drehbare Sternkarte oder eine Himmels-App dabei.\n\n**Wie würdest du vorgehen: Was stellst du ein, und wie richtest du dich aus?**\n\nSchreib einfach deine erste Idee. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern Schritt für Schritt. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6e1cd027-040b-51d9-8764-3cf3daddb5ec"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde in der App Standort Würzburg, 15. Oktober und 22:00 Uhr einstellen (bei der drehbaren Sternkarte wegen der Sommerzeit wohl 21:00 Uhr), mich nach Norden drehen und dort tief über dem Horizont den Großen Wagen suchen. Dann verlängere ich die Strecke der beiden hinteren Kastensterne etwa fünfmal nach oben und lande beim Polarstern.",
+   "coach": [
+    "**Das passt.** Du hast Ort, Datum und Uhrzeit richtig genannt. Auch dein „wohl“ kannst du streichen: Die drehbare Karte rechnet meist in Normalzeit, also stellst du 21:00 Uhr ein. Die App bekommt 22:00 Uhr Sommerzeit. Der Weg vom Kasten zum Polarstern stimmt ebenfalls, wenn du vom Boden des Kastens zur offenen Seite verlängerst.\n\n**Ergänzend zum Prüfen:** Der Polarstern steht ungefähr so hoch über dem Horizont, wie die geografische Breite angibt. Eine Faust am ausgestreckten Arm entspricht etwa 10°.\n\nJetzt eine neue Situation, in der du das selbst anwendest:\n\n### Zwei Handys, zwei Fehler\n\nHannover, geografische Breite 52° Nord, 1. August, 23:00 Uhr Sommerzeit. Ihr messt zwei helle Sterne mit der Faust am ausgestreckten Arm. Auf zwei Handys läuft dieselbe App. Auf jedem Handy ist genau eine Angabe falsch eingestellt. Die Werte sind gerundet.\n\n| Ansicht | Polarstern | Arktur |\n|---|---|---|\n| Himmel | Nord, gut fünf Fäuste hoch | West, gut drei Fäuste hoch |\n| Handy X | Nord, 52° hoch | Südwest, 49° hoch |\n| Handy Y | Nord, 35° hoch | West, 34° hoch |\n\n**a)** Ole benutzt eine drehbare Karte, die in Normalzeit rechnet. Er stellt 24:00 Uhr ein. Berichtige ihn.\n\n**b)** Auf welchem Handy ist der Ort falsch? Was kannst du über den eingestellten Ort sagen? Warum fällt dieser Fehler an Arktur nicht auf?\n\n**c)** Auf dem anderen Handy stimmen Ort und Datum. Ist die eingestellte Uhrzeit zu früh oder zu spät? Warum fällt dieser Fehler am Polarstern nicht auf?\n\n**d)** Ein Freund blickt nach Süden und sagt: „Westen ist auf Karten links. Also steht Arktur links von mir.“ Erkläre seinen Fehler.\n\nAntworte in deinen eigenen Worten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Sternkarte rechnet in Normalzeit, und die liegt eine Stunde *hinter* der Sommerzeit. Ole muss also 23:00 − 1 h = **22:00 Uhr** einstellen, nicht 24:00 Uhr. Er hat die Stunde addiert statt abgezogen und liegt damit 2 h daneben.\n\n**b)** Bei **Handy Y** ist der Ort falsch. Der Polarstern steht ungefähr so hoch wie die geografische Breite. Y zeigt 35° statt 52°, also ist ein Ort bei etwa **35° nördlicher Breite** eingestellt, ungefähr im Mittelmeerraum. Die Länge verrät der Polarstern nicht. Weil Arktur passt, dürfte sie aber nicht sehr abweichen, sonst wäre das wie eine falsche Uhrzeit.\n\nWarum man es an Arktur nicht merkt: Wenn man nach Süden reist, kippt der Himmel um die Ost-West-Achse. Ein Stern, der gerade genau im Westen steht, verschiebt sich dabei vor allem seitlich und ändert seine Höhe kaum (34° statt gut 30°). Die kleine Richtungsänderung geht vermutlich beim Runden auf „West“ unter.\n\n**c)** Bei Handy X ist die Uhrzeit **zu früh**. Die Sterne ziehen von Ost über Süd nach West, und im Westen sinken sie. Arktur steht bei X noch im Südwesten und höher (49°), ist also noch nicht so weit gewandert wie in Wirklichkeit.\n\nAm Polarstern fällt das nicht auf, weil er fast genau am Himmelsnordpol steht, also in der Verlängerung der Erdachse. Um diesen Punkt dreht sich der Himmel scheinbar, deshalb bleibt der Polarstern praktisch an derselben Stelle.\n\n**d)** „Westen ist links“ gilt nur auf einer Landkarte mit Norden oben, also wenn man selbst nach Norden schaut. Links und rechts hängen von der Blickrichtung ab. Wer nach Süden blickt, hat Osten links und Westen rechts. Arktur steht also **rechts** von ihm. Die Sternkarte dreht man deshalb so, dass die Blickrichtung unten steht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile stimmen. Das Lernziel „Am Nachthimmel mit Sternkarte oder Software navigieren“ ist gemeistert und gespeichert.**\n\n- **a)** 22:00 Uhr ist richtig, und du hast Oles Fehler benannt: Er hat die Stunde addiert statt abgezogen.\n- **b)** Du hast Handy Y an der Höhe des Polarsterns erkannt und richtig auf etwa 35° Nord geschlossen. Gut ist auch dein Hinweis, dass der Polarstern nichts über die geografische Länge verrät. Bei Arktur im Westen ändert ein anderer Breitengrad hier vor allem die Richtung und kaum die Höhe.\n- **c)** „Zu früh“ ist richtig, und du hast es mit der Bewegung beider Sterne sauber begründet.\n- **d)** Links und rechts hängen von der Blickrichtung ab. Beim Blick nach Süden liegt Westen rechts.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach ginge es mit „Räumlich-zeitliche Sichtbarkeit astronomischer Objekte begründen“ weiter.\n\n**Möchtest du jetzt die Karten üben, oder hast du erst noch Fragen zur Sternkarte?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d024aa45-5dbb-51f7-87a6-9ba939858696",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 17.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Räumlich-zeitliche Sichtbarkeit astronomischer Objekte begründen\n\nDie Leitfrage: **Wann siehst du Antares, den hellsten Stern im Skorpion, in Hamburg, und steht er anderswo besser?** Alle Zeiten sind örtliche Sonnenzeit (um 12 Uhr steht die Sonne im Süden).\n\n**1. Uhrzeit: Die Erde dreht sich.**\nSie dreht sich um etwa 15° pro Stunde nach Osten. Deshalb ziehen die Sterne scheinbar von Ost nach West. Anfang Juni steht Antares um 0 Uhr im Süden am höchsten.\n\n**2. Jahreszeit: Die Erde läuft um die Sonne.**\nIn einem Monat legt sie 30° ihrer Bahn zurück. Um diesen Winkel dreht sich auch unsere nächtliche Blickrichtung, und das entspricht 2 Stunden Erddrehung. Ein Stern erreicht seinen höchsten Stand also jeden Monat etwa 2 Stunden **früher**.\n\n**3. Ort: Der Horizont kippt.**\nReist du 1° nach Süden, steht ein Stern, der im Süden kulminiert (dort am höchsten steht), 1° höher. In Hamburg (54° Nord) erreicht Antares nur 10°.\n\n**Für die Sichtbarkeit prüfst du dann:** Steht er über dem Horizont? Ist es dunkel genug? Ist die Sicht frei?\n\n**Probier es selbst:** Du bist Anfang **Mai** in München (48° Nord). Wann steht Antares dort am höchsten, wie hoch steht er dann, und was könnte dich trotzdem daran hindern, ihn zu sehen? Begründe kurz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6e1cd027-040b-51d9-8764-3cf3daddb5ec"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Uhrzeit:** Anfang Juni kulminiert Antares um 0 Uhr, und jeden Monat passiert das 2 h früher. Der Mai liegt einen Monat *vor* Juni, also ist es dort 2 h später: **etwa 2:00 Uhr** Sonnenzeit (in Sommerzeit auf der Uhr ungefähr 3 Uhr).\n\n**Höhe:** München liegt 54° − 48° = 6° südlicher als Hamburg, also steht Antares 6° höher: 10° + 6° = **16°**, im Süden. Das sind nur etwa anderthalb Fäuste.\n\n**Was trotzdem stören kann:** Er ist zwar über dem Horizont, und um 2 Uhr sollte es noch dunkel sein. Aber so tief kann die Sicht leicht verdeckt sein, durch Häuser, Bäume oder Berge im Süden. Außerdem schaut man flach durch viel Luft, sodass Dunst und die Lichtglocke der Stadt ihn abschwächen. Wolken oder ein heller Mond in der Nähe können auch stören.",
+   "coach": [
+    "**Alles richtig.** Du hast die Monatsregel sauber rückwärts angewendet (Mai liegt vor Juni, also 2 Stunden später) und die Höhe von 16° korrekt aus dem Breitenunterschied bestimmt. Gut ist auch, dass du zwischen „über dem Horizont“ und „tatsächlich zu sehen“ unterscheidest.\n\nNoch offen sind Auf- und Untergang, die Begründung der Monatsregel und der Rückschluss auf einen Ort. Das verbindet diese Aufgabe:\n\n### Ein Stern im Beobachtungsplan\n\nEine Simulation liefert Daten zu einem Stern. Der Ort liegt bei 50° nördlicher Breite und hat einen freien Horizont. Am 1. März um 1:00 Uhr örtlicher Sonnenzeit steht der Stern im Süden am höchsten, in 28° Höhe. Er geht an diesem Ort immer rund fünf Stunden vor dem Höchststand auf und rund fünf Stunden danach unter.\n\n**a)** Wann geht er in dieser Nacht auf, wann geht er unter? Um welchen Winkel dreht sich die Erde vom Aufgang bis zum Höchststand?\n\n**b)** An welchem Datum steht er ungefähr um 21:00 Uhr am höchsten? Begründe mit dem Umlauf der Erde.\n\n**c)** Mia reist auf demselben Längengrad. An ihrem neuen Ort steht der Stern bei seinem Höchststand im Süden 40° über dem Horizont. In welche Richtung ist sie gereist, und auf welcher geografischen Breite ist sie?\n\n**d)** Lena bleibt am ersten Ort und plant für das Datum aus b): „Der Stern steht zehn Stunden über dem Horizont, also sehe ich ihn zehn Stunden lang.“ Dunkel genug ist es dann von 21:00 bis 3:00 Uhr. Prüfe ihre Aussage."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Höchststand ist um 1:00 Uhr.\n- Aufgang: 1:00 − 5 h = **20:00 Uhr** (noch am Abend davor, also am letzten Februartag)\n- Untergang: 1:00 + 5 h = **6:00 Uhr**\n- Drehwinkel vom Aufgang bis zum Höchststand: 5 h · 15°/h = **75°**\n\n**b)** Von 1:00 auf 21:00 Uhr sind es 4 h früher. Pro Monat kulminiert der Stern 2 h früher, also 4 h : 2 h = 2 Monate später: **etwa am 1. Mai**.\n\nBegründung: In einem Monat läuft die Erde etwa 360° : 12 = 30° um die Sonne. Die Richtung zur Sonne, nach der sich unsere Uhrzeit richtet, dreht sich dabei um diese 30° gegenüber den Sternen. Die Erde muss sich deshalb bis zum Höchststand des Sterns 30° weniger weit drehen, gemessen ab Mittag oder Mitternacht. Das sind 30° : 15°/h = 2 h. In zwei Monaten sind es 4 h.\n\n**c)** 40° − 28° = 12° höher. Ein Stern im Süden steigt, wenn man nach Süden reist. Mia ist also **nach Süden** gereist, auf 50° − 12° = **38° nördliche Breite**.\n\n**d)** Am 1. Mai ist der Höchststand um 21:00 Uhr. Der Stern ist also von 16:00 bis 2:00 Uhr über dem Horizont, das sind die zehn Stunden. Dunkel ist es aber erst von 21:00 bis 3:00 Uhr. Beides zusammen gilt nur von **21:00 bis 2:00 Uhr, also höchstens 5 Stunden**.\n\nLenas Aussage ist falsch: „Über dem Horizont“ heißt noch nicht „sichtbar“. Auch in den 5 Stunden können Wolken, Mond oder Stadtlicht stören. Gegen Ende steht er außerdem sehr tief im Dunst.\n\nKurze Kontrolle: Die Zeit von 16:00 bis 21:00 Uhr, also die ganze Aufstiegshälfte, fällt ins Helle. Darum bleibt genau die Hälfte übrig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles stimmt. „Räumlich-zeitliche Sichtbarkeit astronomischer Objekte begründen“ ist gemeistert und gespeichert.**\n\n- **a)** 20:00 Uhr, 6:00 Uhr und 75° sind richtig. Du hast auch gesehen, dass der Aufgang noch am Vorabend liegt.\n- **b)** 1. Mai passt. Du hast die Monatsregel nicht nur benutzt, sondern aus dem Umlauf der Erde hergeleitet.\n- **c)** 38° Nord ist richtig, mit klarer Begründung für die Reiserichtung.\n- **d)** Du hast Horizont und Dunkelheit sauber überlagert: 21:00 bis 2:00 Uhr, also höchstens 5 Stunden.\n\nIn dieser Einheit sind **2 Lernkarten** fällig. Danach ginge es mit „Planetenkonstellationen und ihre Sichtbarkeit modellieren“ weiter.\n\n**Möchtest du jetzt die Karten üben, oder hast du erst noch Fragen zu dieser Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6e1cd027-040b-51d9-8764-3cf3daddb5ec"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Planetenkonstellationen und ihre Sichtbarkeit modellieren\n\nDie Leitfrage: **Die Venus leuchtet oft nach Sonnenuntergang im Westen. Wie lange nach der Sonne kann sie höchstens untergehen?**\n\n**Das Modell:** Du schaust von oben auf den Nordpol der Erde. Die Bahnen sind Kreise in einer Ebene, die Erdachse steht senkrecht dazu, und du stehst am Äquator. Zeichne die Sonne links und die Erde 10 cm rechts davon (1 AE, Astronomische Einheit). Die Venusbahn ist ein Kreis um die Sonne mit 7,2 cm Radius. Die Erde dreht sich gegen den Uhrzeigersinn.\n\n**Der entscheidende Winkel** ist die **Elongation ε**: der Winkel an der Erde zwischen der Richtung zur Sonne und der zum Planeten.\n\n**Vom Winkel zur Sichtbarkeit:** Geht die Sonne unter, muss sich die Erde noch um ε weiterdrehen, bis auch ein Planet auf der Abendseite untergeht. Bei 15° pro Stunde sind das ε / (15°/h) Stunden.\n\n**Drei besondere Stellungen:**\n- **Obere Konjunktion:** Erde, Sonne, Planet liegen in dieser Reihenfolge auf einer Geraden.\n- **Untere Konjunktion:** Erde, Planet, Sonne.\n- **Opposition:** Sonne, Erde, Planet.\n\n**Jetzt du:** Zeichne das Modell, wenn möglich mit Zirkel und Lineal. Dreh dann eine Blicklinie vom Erdpunkt aus von der Sonne weg.\n\n**Wie findest du die Stelle, an der ε für die Venus am größten ist, wie groß ist ε dort ungefähr, und wie lange ist die Venus dann nach Sonnenuntergang über dem Horizont?**\n\nBeschreib kurz deine Überlegung oder schick ein Foto deiner Zeichnung. Wenn du unsicher bist, gehen wir es gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Überlegung:** Ich habe Sonne und Erde 10 cm auseinander gezeichnet, um die Sonne einen Kreis mit r = 7,2 cm, und dann das Lineal am Erdpunkt von der Sonne weggedreht. Der Winkel wächst, solange die Blicklinie den Venuskreis noch trifft. Am größten ist er, wenn sie den Kreis gerade noch berührt, also als **Tangente**.\n\nDort steht der Radius Sonne–Venus senkrecht auf der Blicklinie. Das Dreieck Erde–Venus–Sonne hat also den rechten Winkel **bei der Venus**. Genau konstruieren kann man den Berührpunkt mit dem Thaleskreis über der Strecke Sonne–Erde.\n\n**Winkel:** sin ε = 7,2 cm / 10 cm = 0,72, also **ε ≈ 46°**.\n\n**Zeit:** 46° : 15°/h ≈ 3,07 h, also **rund 3 Stunden** nach Sonnenuntergang.\n\n**Kontrolle:** In der Zeichnung messe ich mit dem Geodreieck etwa 46°. Die Strecke Erde–Venus ist ungefähr 6,9 cm lang, und nach Pythagoras ist √(10² − 7,2²) ≈ 6,94. Das passt.\n\nDamit die Venus abends zu sehen ist, muss die Tangente auf der Seite liegen, die nach der Sonne untergeht. Die Tangente auf der anderen Seite gehört zum Morgenhimmel, dort geht die Venus bis zu etwa 3 Stunden vor der Sonne auf.",
+   "coach": [
+    "**Sehr gut.** Du hast die Tangente als Grenzfall erkannt, den rechten Winkel an der Venus begründet und ε ≈ 46° sowie rund 3 Stunden richtig bestimmt. Die Konstruktion mit dem Thaleskreis ist eine schöne Ergänzung, und du hast Abend- und Morgenseite richtig getrennt.\n\nJetzt kommen andere Stellungen dazu:\n\n### Welcher Lichtpunkt bleibt nach Sonnenuntergang?\n\nIn einer Simulation stehst du am Äquator. Alle Bahnen liegen in einer Ebene, die Erdachse steht senkrecht dazu. In den nächsten Stunden zählt nur die Erddrehung.\n\n**a)** Planet P steht auf der Abendseite mit der Elongation 90°. Planet Q steht in oberer Konjunktion. Zeichne oder beschreibe, wo beide bei Sonnenuntergang an deinem Himmel stehen.\n\n**b)** Welcher der beiden Planeten steht zwei Stunden später noch über dem Horizont und wie hoch?\n\n**c)** An einem anderen Abend steht die Venus bei Sonnenuntergang 40° über dem Westhorizont. Wie groß ist ihre Elongation? Wie lange nach der Sonne geht sie unter?\n\n**d)** Zeichne die Lage aus c) mit 10 cm für 1 AE und der Venusbahn mit 0,72 AE Radius. An wie vielen Stellen ihrer Bahn kann die Venus stehen? Miss jeweils ihren Abstand von der Erde. Was müsstest du zusätzlich wissen, um zu entscheiden?\n\n**e)** Zusatzfrage: Ein Planet steht in Opposition. Wann geht er auf, wann unter, und warum? Kann die Venus jemals in Opposition stehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bei Sonnenuntergang steht die Sonne am Westhorizont. Am Äquator mit senkrechter Erdachse läuft die Bahnebene von Westen durch den Zenit nach Osten.\n- **P** ist 90° von der Sonne entfernt auf der Abendseite, steht also **im Zenit**.\n- **Q** steht hinter der Sonne (ε = 0°), also **am Westhorizont** bei der Sonne. Er ist nicht zu sehen.\n\n**b)** In 2 h dreht sich die Erde um 2 · 15° = 30°.\n- **P** steht dann noch **60° über dem Westhorizont** (90° − 30°).\n- **Q** ist 30° unter dem Horizont, also längst untergegangen.\n\n**c)** Die Sonne steht am Horizont und die Venus senkrecht darüber auf der Bahn, also ist **ε = 40°**. Sie geht 40° : 15°/h ≈ 2,67 h später unter, **etwa 2 h 40 min** nach der Sonne.\n\n**d)** Vom Erdpunkt aus habe ich einen Strahl unter 40° zur Richtung Erde–Sonne gezeichnet. Er **schneidet den Venuskreis zweimal**, es gibt also zwei mögliche Stellen. Gemessen:\n- nahe Stelle: etwa **4,4 cm ≈ 0,44 AE**\n- ferne Stelle: etwa **10,9 cm ≈ 1,09 AE**\n\nKontrolle mit dem Kosinussatz: 7,2² = 10² + d² − 2 · 10 · d · cos 40°, also d² − 15,32 d + 48,16 = 0. Das ergibt d ≈ 4,42 oder 10,90. Passt.\n\nZum Entscheiden braucht man eine weitere Beobachtung, zum Beispiel mit dem Fernrohr. An der nahen Stelle sieht die Venus groß aus und ist eine **Sichel**. An der fernen Stelle ist sie klein und **mehr als halb beleuchtet**.\n\n**e)** In Opposition steht der Planet der Sonne genau gegenüber (ε = 180°). Er **geht auf, wenn die Sonne untergeht**, steht um Mitternacht am höchsten (hier im Zenit) und **geht bei Sonnenaufgang unter**.\n\nDie **Venus kann nie in Opposition stehen**. Ihre Bahn liegt innerhalb der Erdbahn, sie kann also nie von der Sonne aus gesehen hinter der Erde stehen. Ihre Elongation ist höchstens etwa 46°.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, auch die Zusatzfrage. „Planetenkonstellationen und ihre Sichtbarkeit modellieren“ ist gemeistert und gespeichert.**\n\n- **a), b)** P im Zenit und später 60° hoch, Q mit der Sonne am Westhorizont und dann darunter: Du hast die Winkel richtig in deinen Himmel übersetzt.\n- **c)** ε = 40° und etwa 2 h 40 min stimmen.\n- **d)** Du hast beide Schnittpunkte gefunden und mit dem Kosinussatz bestätigt. Sichel oder mehr als halb beleuchtet ist ein sehr gutes Unterscheidungsmerkmal.\n- **e)** Auf- und Untergang bei Opposition sind richtig, ebenso die Begründung, warum die Venus nie in Opposition steht.\n\nIn dieser Einheit sind jetzt **6 Lernkarten** fällig. Danach folgt die Abschlussprüfung der Einheit, „Mit der Sternkarte am Himmel“.\n\n**Möchtest du jetzt die Karten üben, oder hast du erst noch Fragen zu dieser Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2999ac5c-c0fa-5886-9c4e-210c83732c2c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mit der Sternkarte am Himmel\n\nDas ist eine **Prüfung mit maximal 20 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts. Skizzen kannst du als Foto schicken. In Teil B geht auch eine Textbeschreibung.\n\n---\n\nEine Sternwarte erprobt vier Stationen für eine Besuchernacht. Alle Daten stammen aus Simulationen. Die Uhren zeigen die örtliche Sonnenzeit. Der Himmel ist klar.\n\n## A · Die Karte\n\nDu stehst am See und blickst nach Osten. Die App zeigt den Himmel in Blickrichtung. Du kannst Ort, Datum, Uhrzeit und Blickrichtung einstellen. Vier gespeicherte Ansichten zeigen die Position desselben Sterns. In der ersten Ansicht bildet er das obere Ende einer auffälligen Kette aus drei Sternen. Die Winkelhöhen beziehen sich auf den freien, waagerechten Horizont.\n\n| Ort | Datum | Uhrzeit | Richtung | Höhe |\n|---|---|---|---|---|\n| See | 21. Dezember | 21 Uhr | Süd | 40° |\n| See | 22. Dezember | 5 Uhr | — | unter dem Horizont |\n| See | 21. Juni | 21 Uhr | — | unter dem Horizont |\n| Fjord | 21. Dezember | 21 Uhr | Süd | 25° |\n\nAm See ist die Sicht frei. Am weiter nördlich gelegenen Fjord reicht ein Bergrücken im Süden bis 30° Höhe. Beide Orte liegen auf demselben Längengrad.\n\n1. Wie stellst du die App für die Suche am 21. Dezember um 21 Uhr ein?\n2. Beschreibe, wie du dich drehst, in welcher Höhe und an welcher Figur du den gesuchten Stern findest.\n3. Prüfe für jede andere Ansicht, ob du ihn dort sehen könntest.\n4. Erkläre die Unterschiede durch die Bewegungen der Erde und die Lage der Beobachtungsorte.\n\n## B · Zwei Beobachtungsprotokolle\n\nIm ersten Protokoll kommt für einen hellen, mit bloßem Auge sichtbaren Punkt nur ein ferner Stern oder ein Planet infrage. Über drei Wochen wandert er zwischen den Sternen einer vertrauten Figur um 4° weiter. Die Form der Figur bleibt gleich.\n\n1. Welche Einordnung stützen die Beobachtungen und warum?\n\nDas zweite Protokoll stammt aus einer unabhängigen Simulation. Ein bekannter Planet steht am Äquator um Mitternacht nach örtlicher Sonnenzeit genau im Zenit. Im Modell liegen alle Bahnen in einer Ebene und die Erdachse steht senkrecht darauf. Während einer Nacht zählt nur die Erdrotation. Vernachlässige den Erdradius gegenüber den Entfernungen am Himmel.\n\n2. Rekonstruiere aus der Mitternachtsbeobachtung die Stellung von Sonne, Erde und Planet in einer beschrifteten Skizze, auch als Text möglich.\n3. Erkläre, wann dieser Planet in der beschriebenen Nacht bei freiem Horizont auf- und untergeht und ob eine Bahn vollständig innerhalb der Erdbahn dazu passen würde.\n\nIn einer anderen Nacht steht ein Planet im selben Modell um Mitternacht höchstens 5° vom Zenit entfernt.\n\n4. Welche deiner Folgerungen über seine Bahn, seine Stellung zur Sonne und seinen Aufgang sind noch sicher?\n5. Begründe.\n\n## C · Licht aus der Ferne\n\nEin Team will prüfen, ob im äußeren Gas eines lichtschwachen Sterns der Stoff R vorkommt. Im Modell kommen nur zwei Gase infrage, entweder R oder T. R erzeugt dunkle Linien bei 460 und 510 Nanometern, T bei 460 und 570 Nanometern. Im Sternlicht liegen die beiden Linien bei 460 und 510 Nanometern. Verschiebungen der Linien sind ausgeschlossen.\n\n1. Wie kann das Team seine Vermutung wissenschaftlich prüfen, obwohl es den Stern selbst nicht verändern kann?\n2. Erkläre die unterschiedlichen Aufgaben von Teleskop und Spektrometer.\n3. Begründe die Zuordnung anhand der Linien.\n4. Nenne einen konkreten Kontrollversuch mit seinem Zweck.\n\n## D · Das Schild an der Kuppel\n\nZu einem weiteren Stern stehen im Katalog Entfernung 5 pc, Masse 2 M☉ und Leuchtkraft 8 L☉. Ein Entwurf für das Schild enthält die folgende Umrechnung in Lichtjahre und zwei Sätze.\n\n5 pc · (3,26 ly / 1 pc) = 16,3 ly\n\n„Sein Licht braucht 16,3 Jahre bis zu uns. Der Stern hat achtmal so viel Masse wie die Sonne und strahlt pro Sekunde doppelt so viel Energie ab.“\n\n1. Prüfe Rechnung und Text.\n2. Erkläre die Bedeutung des Ergebnisses.\n3. Formuliere die Aussagen so, dass sie zu den Katalogdaten passen.\n\n---\n\nViel Erfolg! Nimm dir die Zeit, die du brauchst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A · Die Karte\n\n**1. Einstellung:** Ort **See**, Datum **21. Dezember**, Uhrzeit **21:00 Uhr**, Blickrichtung **Süd**.\n\n**2. Finden:** Ich blicke nach Osten und drehe mich um 90° nach rechts, dann schaue ich nach Süden. Dort suche ich in **40° Höhe** (etwa vier Fäuste über dem Horizont) die auffällige Dreierkette. Der gesuchte Stern ist ihr **oberes Ende**.\n\n**3. Andere Ansichten:**\n- **See, 22. Dezember, 5 Uhr:** nicht zu sehen, er ist unter dem Horizont.\n- **See, 21. Juni, 21 Uhr:** nicht zu sehen, er ist auch unter dem Horizont.\n- **Fjord, 21. Dezember, 21 Uhr:** Er ist mit 25° zwar über dem waagerechten Horizont, aber der Bergrücken reicht im Süden bis 30°. 25° < 30°, also ist er **verdeckt**.\n\n**4. Erklärung:**\n- **5 Uhr:** In den 8 Stunden hat sich die Erde um 8 · 15° = 120° nach Osten gedreht. Der Stern ist scheinbar nach Westen gewandert und untergegangen.\n- **21. Juni:** Die Erde ist ein halbes Jahr weiter auf ihrer Bahn, auf der anderen Seite der Sonne. Der Höchststand verschiebt sich um 6 · 2 h = 12 h, er liegt dann gegen 9 Uhr am Tag. Um 21 Uhr zeigt unsere Seite der Erde vom Stern weg.\n- **Fjord:** Gleicher Längengrad, also steht der Stern auch dort um 21 Uhr im Süden. Der Ort liegt weiter nördlich, der Horizont ist anders gekippt, und der Stern steht 15° tiefer. Der Fjord liegt also etwa 15° nördlicher als der See.\n\n## B · Zwei Beobachtungsprotokolle\n\n**1.** Der Punkt ist ein **Planet**. Er verschiebt sich in drei Wochen um 4° gegenüber den Sternen, während die Figur ihre Form behält. Sterne sind so weit weg, dass sich ihre gegenseitige Lage in so kurzer Zeit nicht merklich ändert. Ein Planet ist nah und läuft um die Sonne, und wir beobachten ihn von der ebenfalls bewegten Erde.\n\n**2.** Um Mitternacht zeigt mein Zenit genau von der Sonne weg. Dort steht der Planet, also ist er in **Opposition**:\n\n```\nSonne ●-------- Erde ◐-------------- Planet ○\n                (Beobachter auf der sonnenabgewandten\n                 Seite, Zenit zeigt zum Planeten)\n```\n\n**3.** Vom Horizont bis zum Zenit dreht sich die Erde um 90°, das dauert 6 h. Der Planet geht also um **18 Uhr** auf (bei Sonnenuntergang) und um **6 Uhr** unter (bei Sonnenaufgang).\n\nEine Bahn **innerhalb der Erdbahn passt nicht**. In Opposition ist der Planet weiter von der Sonne entfernt als die Erde. Ein innerer Planet hat immer eine Elongation unter 90° und kann nie im Mitternachtszenit stehen.\n\n**4. und 5.** Höchstens 5° vom Zenit um Mitternacht heißt: ε liegt zwischen **175° und 180°**, auf der einen oder anderen Seite.\n- **Sicher:** Die Bahn liegt außerhalb der Erdbahn, denn ε ist viel größer als 90°.\n- **Stellung:** Er steht **nahe** der Opposition. Eine exakte Opposition ist **nicht** sicher.\n- **Aufgang:** Er geht **ungefähr** bei Sonnenuntergang auf, aber nicht sicher genau dann. 5° entsprechen 5° : 15°/h = ⅓ h = 20 min. Der Aufgang liegt also zwischen **17:40 und 18:20 Uhr**, der Untergang entsprechend zwischen 5:40 und 6:20 Uhr. Steht er um Mitternacht schon westlich vom Zenit, ging er früher auf, steht er noch östlich, dann später.\n\n## C · Licht aus der Ferne\n\n**1.** Das Team stellt eine Hypothese auf („Im äußeren Gas ist R“) und leitet eine Vorhersage ab: Im Spektrum gibt es dunkle Linien bei 460 und 510 nm. Wäre es T, müssten sie bei 460 und 570 nm liegen. Dann beobachtet es das Sternlicht und vergleicht. Man muss den Stern nicht verändern, weil die Vorhersage an der Beobachtung scheitern kann.\n\n**2.** Das **Teleskop** sammelt mit seiner großen Öffnung viel Licht von dem schwachen Stern und bündelt es. Das **Spektrometer** zerlegt dieses Licht nach Wellenlängen und misst, wie viel bei jeder ankommt, sodass man die Linien sieht.\n\n**3.** Die Linie bei 460 nm haben R und T, sie **entscheidet nichts**. Die Linie bei **510 nm** passt nur zu R, und die für T erwartete Linie bei **570 nm fehlt**. Da es nur R oder T sein kann und Verschiebungen ausgeschlossen sind, ist es **R**.\n\n**4. Kontrollversuch:** Im Labor schickt man Licht einer Lampe mit durchgehendem Spektrum durch ein Gefäß mit bekanntem R und misst mit **demselben Spektrometer**, einmal mit und einmal ohne R. **Zweck:** Man prüft, ob die Linien bei 460 und 510 nm wirklich von R kommen und an diesen Stellen angezeigt werden, und nicht vom Gerät selbst stammen.\n\n## D · Das Schild an der Kuppel\n\n**1.** Die **Rechnung stimmt**: 5 · 3,26 ly = 16,3 ly, und pc kürzt sich weg. Die Lichtlaufzeit von 16,3 Jahren stimmt auch. Der letzte Satz ist **falsch**, Masse und Leuchtkraft sind vertauscht: 2 M☉ heißt doppelte Masse, 8 L☉ heißt achtfache Energie pro Sekunde.\n\n**2.** 16,3 ly ist eine **Entfernung**, nämlich die Strecke, die Licht in 16,3 Jahren zurücklegt. Wir sehen den Stern also so, wie er vor 16,3 Jahren war. Über sein Alter sagt das nichts.\n\n**3.** „Der Stern ist rund 16,3 Lichtjahre (5 pc) entfernt. Sein Licht braucht 16,3 Jahre bis zu uns. Er hat doppelt so viel Masse wie die Sonne und strahlt pro Sekunde achtmal so viel Energie ab.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 20 von 20 Punkten\n\nDie Prüfung **„Mit der Sternkarte am Himmel“** ist damit gemeistert und gespeichert. Zum Bestehen brauchte man 17 Punkte.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A · Die Karte** | 5/5 | Die Einstellungen, die Drehung und das Auffinden stimmen. Alle drei anderen Ansichten hast du richtig erklärt: Erddrehung, Erdumlauf und Lage des Fjords samt Bergrücken. |\n| **B · Protokolle** | 5/5 | Planet sauber begründet, Opposition hergeleitet, innere Bahn ausgeschlossen. Im 5°-Fall hast du Sicheres und Unsicheres genau getrennt. |\n| **C · Licht** | 5/5 | Prüfbare Vorhersage, klare Aufgaben von Teleskop und Spektrometer, die entscheidende Linie erkannt, Kontrollversuch mit Zweck. |\n| **D · Schild** | 5/5 | Rechnung bestätigt, vertauschte Faktoren gefunden, Text richtig korrigiert. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich deckt sich deine Abgabe damit.\n- **Kontrolle in C:** Die Musterlösung schlägt eine Lampe mit bekannten Linien vor, um die Wellenlängenanzeige des Geräts zu prüfen. Dein Vergleich mit und ohne R ist ebenso gültig und prüft zusätzlich, ob die Linien wirklich von R stammen.\n- **Aufgangszeiten in B:** Deine Abschätzung von rund ± 20 Minuten im 5°-Fall geht über die Musterlösung hinaus.\n\nIn dieser Einheit sind **6 Lernkarten** fällig. Danach geht es mit „Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben“ weiter.\n\n**Möchtest du jetzt die Karten üben, oder hast du erst noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+      "expectedStateVersion": 30,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 30.6
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben\n\nDie Frage: **Ein Widerstand hängt an einer Wechselspannung. Wann ist der Strom am größten, und wie zeichnet man das?**\n\n**Das Wichtigste in Kürze:**\n- **Ohmscher Widerstand:** In jedem Augenblick gilt i(t) = u(t)/R mit konstantem R.\n- **Zeiger:** ein Pfeil, der sich mit ω = 2πf gegen den Uhrzeigersinn dreht. Seine Länge ist die Amplitude, sein Winkel (ab der Richtung nach rechts) ist ωt, und seine senkrechte Koordinate ist der Augenblickswert.\n- **Phasenverschiebung:** der Winkel zwischen Spannungs- und Stromzeiger. Ist er null, sind beide „in Phase“. Spannung und Strom haben je einen eigenen Maßstab.\n\n**Kurzes Beispiel:** Bei 3,0 V Amplitude und 50 Ω ist die Stromamplitude 60 mA.\n\nJetzt du:\n\n### Der Heizdraht und die zwei Messspuren\n\nIn einer Simulation liegt ein Heizdraht mit konstantem Widerstand an einer sinusförmigen Spannung. Ihre Amplitude beträgt 6,0 V, ihre Frequenz 50 Hz. Die Stromamplitude ist 0,15 A. Bei t = 0 geht die Spannung steigend durch null.\n\n**a)** Berechne den Widerstand. Gib i(t) an und beschreibe das Zeigerdiagramm zur Zeit t = 0.\n\n**b)** In einem Augenblick der ersten Periode beträgt die Spannung 3,0 V und sie fällt gerade. Bestimme den Winkel des Spannungszeigers, den Zeitpunkt und die Stromstärke.\n\n**c)** Jemand sagt: „Der Stromzeiger ist im Diagramm kürzer gezeichnet. Also hinkt der Strom hinterher.“ Beurteile die Aussage. Erkläre mit i(t) = u(t)/R, was beim Heizdraht an den Maxima und Nulldurchgängen der Spannung mit der Stromstärke geschieht.\n\n**d)** An einer anderen Schaltung mit derselben Frequenz liegt ein Spannungsmaximum bei 5,0 ms. Das nächste Strommaximum liegt bei 6,0 ms. Bestimme die Phasenverschiebung in Grad. Kann diese Schaltung nur aus einem ohmschen Widerstand bestehen? Beide Spuren sind genau gleichzeitig aufgezeichnet.\n\nWenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,1376 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "3b2bd575-7cd0-52f5-ae91-3ae14b59da77",
+ "label": "measuring-earth-s-magnetic-field-with-a-compass-needle",
+ "title": "Das Erdmagnetfeld mit einer Magnetnadel messen",
+ "taskId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+ "contentSha256": "sha256:bcbb803c5b1f0e8b992d0e3572c473fa8a8912951b02b7e5627e976c4b0c8aec",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:38b26718cccd6a8183d58413886e2e07b0ffe50ec15fe141a2f4bc5129a4f7c0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6072ab2",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "measuring-earth-s-magnetic-field-with-a-compass-needle",
+   "blood-flow-through-a-narrowed-vessel",
+   "the-age-of-the-expanding-universe",
+   "electrons-at-narrow-potential-barriers"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 80,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-b6072ab2/manual/walk-manual-transcript-80.json",
+   "finalSha256": "sha256:3e8409b90774ecb4c8aec50c7373c078e83c9c97608ec4648b63a97795efbd56",
+   "sha256": "sha256:90ef0e170b1a371c8113ac2afca0d7bed26c46c1487f4562d711087fe6de6f65",
+   "bytes": 295609,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 126,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+     "completed": true,
+     "turn": 13,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:538392c907f95b94c3fbaef7eeec5a19c46ba1fde3e3109e1786bb87ecd24a6b",
+    "rubricRevision": "sha256:c4946a0682efd5a1f6b3a1673b42c31c8161aa9304a8d4307346d999247cd9e6",
+    "fingerprint": "sha256:87513b44f90f0e9df28cf7fdc92f6d647de6202d9fe3924a7e23d314e405b4b0",
+    "passedAt": "2026-12-28T02:26:17.506147Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 15,
+   "taskCoverage": 0.967,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:538392c907f95b94c3fbaef7eeec5a19c46ba1fde3e3109e1786bb87ecd24a6b",
+    "rubricRevision": "sha256:c4946a0682efd5a1f6b3a1673b42c31c8161aa9304a8d4307346d999247cd9e6",
+    "fingerprint": "sha256:87513b44f90f0e9df28cf7fdc92f6d647de6202d9fe3924a7e23d314e405b4b0",
+    "passedAt": "2026-12-28T02:26:17.506147Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+   "toTitle": "Strömungsbeispiele mit passenden Modellen erklären",
+   "to": {
+    "block": "blood-flow-through-a-narrowed-vessel",
+    "unitId": "01e1c628-b947-5e94-9c2a-e97979438ff3"
+   },
+   "turn": 17,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:21:54.483Z",
+   "endedAt": "2026-12-28T02:23:16.588Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:23:17.347Z",
+   "endedAt": "2026-12-28T02:26:36.325Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0924162b-46d0-5c56-93bc-33e1f5ac6886": "Magnetisierung und Permanentmagnete",
+  "d02438ba-0cc9-5993-831e-5e44d35e32c4": "Drehmoment auf Magnetnadeln und Dipole",
+  "58db62d4-458f-5e2d-9ca0-968e09f4944b": "Gaußsches Verfahren anwenden",
+  "6e5ae61b-5420-5f2d-b528-38e67c2583c9": "Magnetische Spuren auf einer Vulkaninsel",
+  "333ca92b-a92c-46a9-86be-dea8ddbd43e0": "Strömungsbeispiele mit passenden Modellen erklären",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "f47a7fa0-b929-5264-b038-b83fd682967f": "Ultraschall in Medizin und Technik"
+ },
+ "cost": {
+  "coachUsd": 1.0374,
+  "learnerUsd": 0.1733,
+  "totalUsd": 1.2107
+ },
+ "startedAt": "2026-12-28T02:21:54.483Z",
+ "finishedAt": "2026-12-28T02:26:36.325Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel aktiviert und das Bild dazu aufgerufen. Jetzt geht es los.\n\n**Dein aktives Lernziel: Magnetisierung und Permanentmagnete**\n\nMagnetische Felder und Feldlinien hast du schon nachgewiesen. Jetzt geht es darum, was im Material selbst einen Magneten ausmacht.\n\n**Stell dir vor:** Eine Nähnadel aus Stahl hängt waagerecht an einem Faden. Sie ist unmagnetisch und bleibt in jeder Richtung stehen. Dann streichst du mehrmals in gleicher Richtung mit einem Magneten über sie. Jetzt dreht sie sich immer in Nord-Süd-Richtung. Ihre Atome sind aber dieselben wie vorher.\n\n**Was hat sich deiner Meinung nach in der Nadel geändert? Und warum bleibt die Änderung, wenn der Magnet wieder weg ist?**\n\nEine erste Vermutung in eigenen Worten reicht, sie muss nicht stimmen. Wenn dir das Thema neu ist, sag einfach „erklär's mir“, dann gehen wir es zusammen an der Nadel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0924162b-46d0-5c56-93bc-33e1f5ac6886"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d02438ba-0cc9-5993-831e-5e44d35e32c4"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: In der Nadel gibt es viele winzige Magnete (vielleicht durch die Elektronen in den Atomen), die vorher kreuz und quer liegen und sich beim Streichen in eine Richtung ausrichten. Sie bleiben so, weil sie im Stahl irgendwie „festhaken“ und nicht von allein zurückdrehen.",
+   "coach": [
+    "**Deine Vermutung trifft den Kern.** Viele winzige Magnete, die vorher ungeordnet sind, danach bevorzugt in eine Richtung zeigen und im Stahl festhaken: Das ist genau die richtige Idee, und auch die Elektronen als Ursache stimmen.\n\n**Zwei Dinge kommen dazu:**\n\n- **Nicht ganz kreuz und quer:** Im Eisen stellen sich benachbarte atomare Magnete von selbst parallel. So entstehen Bereiche gleicher Richtung, die **Domänen**. Ungeordnet sind vor allem die Domänen untereinander. Beim Streichen wachsen die passend gerichteten, andere drehen sich.\n- **Das Festhaken:** Die Domänengrenzen bleiben in gehärtetem Stahl an Störungen im Kristall hängen.\n\n**Damit man rechnen kann**\n\nJeder winzige Magnet hat ein **magnetisches Moment** $\\mu$. Das ist ein Pfeil vom Südpol zum Nordpol mit der Einheit $\\mathrm{A\\,m^2}$. Die Momente addieren sich mit ihrer Richtung, entgegengesetzte heben sich auf. Das **Gesamtmoment** bestimmt, wie stark der Körper in größerem Abstand wie ein Stabmagnet wirkt. Die **Magnetisierung** ist das Moment pro Volumen.\n\n**Jetzt du: Zwei Stäbe in einer Spule**\n\nZwei gleich große Stäbe bestehen fast nur aus Eisen. Jeder hat das Volumen $2{,}0\\cdot10^{-6}\\,\\mathrm{m^3}$. Stab A ist weich, Stab B ist gehärtet. Beide lagen in einer Spule mit Strom. Danach wurde der Strom abgeschaltet. Die Werte sind für diese Aufgabe erfunden.\n\n| Stab | Moment bei Strom | Moment ohne Strom |\n|---|---|---|\n| A | $2{,}04\\,\\mathrm{A\\,m^2}$ | $0{,}034\\,\\mathrm{A\\,m^2}$ |\n| B | $1{,}70\\,\\mathrm{A\\,m^2}$ | $1{,}02\\,\\mathrm{A\\,m^2}$ |\n\nRechne mit $8{,}5\\cdot10^{28}$ Atomen je Kubikmeter und $2{,}0\\cdot10^{-23}\\,\\mathrm{A\\,m^2}$ je Atom.\n\n**a)** Berechne das Moment eines Stabs, in dem alle Momente parallel stehen. Gib dann für alle vier Messwerte den Überschuss in Prozent an.\n\n**b)** Welcher Stab ist ein brauchbarer Permanentmagnet? Erkläre den Unterschied mit den Domänen.\n\n**c)** Im einfachen Modell zeigt jedes Moment entweder nach rechts oder nach links. Wie viel Prozent zeigen in Stab B ohne Strom nach rechts, wenn rechts überwiegt?\n\n**d)** Stab B ist gleichmäßig längs seiner Achse magnetisiert. Er wird ohne Strom vorsichtig in der Mitte quer durchgesägt. Nimm an, dass der Schnitt die Ausrichtung der Momente nicht verändert. Jemand sagt: „Jetzt hat ein Stück nur den Nordpol, das andere nur den Südpol. Und jedes Stück ist nur noch halb so stark magnetisiert.“ Finde beide Fehler und gib das Moment und die Magnetisierung eines Stücks an.\n\nSchick mir deine Lösung mit Rechenweg. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich rechne erst die Atome im Stab aus:\nN = 8,5·10²⁸ m⁻³ · 2,0·10⁻⁶ m³ = 1,7·10²³\nm_max = N · 2,0·10⁻²³ A m² = **3,4 A m²**\n\nÜberschuss = gemessenes Moment / 3,4 A m²:\n\n| Stab | bei Strom | ohne Strom |\n|---|---|---|\n| A | 2,04/3,4 = **60 %** | 0,034/3,4 = **1 %** |\n| B | 1,70/3,4 = **50 %** | 1,02/3,4 = **30 %** |\n\n**b)** **Stab B** ist der brauchbare Permanentmagnet, weil er ohne Strom noch 30 % Überschuss hat und A nur 1 %. In der Spule wachsen bei beiden die passend gerichteten Domänen, und andere drehen sich. Im weichen Eisen können die Domänengrenzen nach dem Abschalten leicht zurückwandern, sodass sich die Domänen fast wieder aufheben. Im gehärteten Stab bleiben die Grenzen an Störungen im Kristall hängen. Dafür lässt er sich auch schwerer magnetisieren (bei Strom nur 50 % statt 60 %).\n\n**c)** Sei p der Anteil nach rechts, dann zeigen 1 − p nach links.\nÜberschuss: p − (1 − p) = 0,30, also 2p = 1,30 und **p = 65 %**.\nProbe: 65 % − 35 % = 30 %.\n\n**d)**\n- Fehler 1: Es gibt keinen einzelnen Nord- oder Südpol. Die kleinen Momente in jedem Stück zeigen noch wie vorher in eine Richtung, also hat jedes Stück wieder einen Nord- und einen Südpol. An der Schnittfläche entstehen zwei neue, entgegengesetzte Pole.\n- Fehler 2: Die Magnetisierung halbiert sich nicht. Nur das Moment halbiert sich, weil auch das Volumen halb so groß ist.\n\nMoment eines Stücks: 1,02 A m² / 2 = **0,51 A m²**\nMagnetisierung: M = 0,51 A m² / 1,0·10⁻⁶ m³ = **5,1·10⁵ A/m**\nProbe mit dem ganzen Stab: 1,02 / 2,0·10⁻⁶ = 5,1·10⁵ A/m, also gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile stimmen. Das Lernziel „Magnetisierung und Permanentmagnete“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Das größtmögliche Moment von $3{,}4\\,\\mathrm{A\\,m^2}$ und alle vier Überschüsse sind richtig.\n- **b)** Du hast nicht nur Stab B gewählt, sondern auch erklärt, warum: Die Domänengrenzen bleiben hängen, also bleibt eine Vorzugsorientierung ohne äußeres Feld.\n- **c)** $65\\,\\%$ ist richtig, mit sauberem Ansatz und Probe.\n- **d)** Du hast beide Fehler gefunden und das gesamte Moment ($0{,}51\\,\\mathrm{A\\,m^2}$) klar von der Magnetisierung ($5{,}1\\cdot10^{5}\\,\\mathrm{A/m}$) unterschieden.\n\nAls Nächstes sind **3 Lernkarten aus dieser Einheit fällig**. Danach wäre „Drehmoment auf Magnetnadeln und Dipole“ dran.\n\n**Sollen wir mit den Karten weitermachen, oder möchtest du noch bei Fragen zu den Magneten bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d02438ba-0cc9-5993-831e-5e44d35e32c4"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **3 fälligen Karten** sind bereit. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit dem nächsten Thema weiter. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "3b2bd575-7cd0-52f5-ae91-3ae14b59da77",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Drehmoment auf Magnetnadeln und Dipole**\n\nWir bleiben bei deiner gestrichenen Nähnadel. Ihr Gesamtmoment ist $\\mu = 3{,}4\\cdot10^{-3}\\,\\mathrm{A\\,m^2}$, genau wie bei der 60/40-Verteilung der Atome in einer solchen Nadel. Sie hängt waagerecht am Faden, und du drehst sie um $30^\\circ$ aus der Nordrichtung. Das Erdfeld zieht sie zurück, waagerecht mit etwa $B = 2{,}0\\cdot10^{-5}\\,\\mathrm{T}$.\n\n**Wie stark dreht das Feld sie zurück?** Die Kraft auf stromdurchflossene Leiter und das Drehmoment kennst du schon. Überlege deshalb zuerst:\n\n1. Wovon hängt das Drehmoment auf die Nadel vermutlich ab?\n2. Bei welchem Auslenkwinkel ist es am größten, und wann ist es null? Warum?\n\nEine Vermutung mit kurzer Begründung reicht. Wenn du lieber erst die Herleitung an einer Stromschleife sehen möchtest, sag einfach „erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d02438ba-0cc9-5993-831e-5e44d35e32c4"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "333ca92b-a92c-46a9-86be-dea8ddbd43e0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. **„Magnetisierung und Permanentmagnete“ ist als erreicht gespeichert.** Bei „Drehmoment auf Magnetnadeln und Dipole“ haben wir gerade erst angefangen, da steigen wir beim nächsten Mal ein.\n\nStarte dafür auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Drehmoment auf Magnetnadeln und Dipole\n\nDu kennst schon die Kraft auf stromdurchflossene Leiter und das Drehmoment. Jetzt bringen wir beides zusammen, als Teil der Frage, wie man das Erdmagnetfeld mit einer Magnetnadel misst.\n\n**Unsere Frage:** Eine magnetisierte Nähnadel hängt waagerecht an einem Faden und kann sich frei drehen. Du schaust von oben darauf und drehst ihren Nordpol um 30° von Norden nach Osten.\n\nFür die Drehung zählt nur der waagerechte Anteil des Erdmagnetfelds. Er zeigt nach magnetisch Nord.\n\n**Was vermutest du?**\n1. In welche Richtung wirken die Kräfte auf den Nordpol und auf den Südpol, und wie dreht sich die Nadel deshalb?\n2. Bei welchem Auslenkwinkel wäre das zurückdrehende Drehmoment am größten, und warum?\n\nEine erste Idee reicht, auch wenn du unsicher bist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "333ca92b-a92c-46a9-86be-dea8ddbd43e0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Nordpol wird nach Norden gezogen und der Südpol nach Süden, die beiden Kräfte sind gleich groß und bilden ein Kräftepaar, das die Nadel gegen den Uhrzeigersinn zurück nach Norden dreht. Am größten ist das Drehmoment vermutlich bei 90°, weil die Kräfte dann senkrecht zur Nadel wirken und der Hebelarm am längsten ist.",
+   "coach": [
+    "**Das stimmt beides, und du hast es gut begründet.** Die gleich großen, entgegengesetzten Kräfte verschieben die Nadel nicht, sondern drehen sie nur. Ist der Nordpol nach Osten ausgelenkt, geht es von oben gesehen gegen den Uhrzeigersinn zurück. Bei 90° ist der Hebelarm am längsten.\n\nEs fehlt noch, wie das Drehmoment dazwischen vom Winkel abhängt. Der Hebelarm wächst mit sin α. Damit gilt:\n\n$$M=\\mu\\cdot B\\cdot\\sin\\alpha$$\n\nDabei ist μ das magnetische Moment (vom Südpol zum Nordpol gerichtet) und α der Winkel zwischen μ und dem Feld.\n\n**Jetzt du, an einem neuen Fall: Ein Satellit dreht sich am Erdmagnetfeld**\n\nEin kleiner Satellit hat eine Spule an Bord. Fließt Strom, hat sie ein magnetisches Moment mit dem Betrag μ = 0,20 A·m². Am Ort des Satelliten ist das Erdmagnetfeld fast homogen mit B = 3,0·10⁻⁵ T. In einer Zeichnung zeigt das Feld nach rechts. Das Moment liegt in der Zeichenebene.\n\n**a)** Berechne den Betrag des Drehmoments für die Winkel α = 90° und α = 40° zwischen Moment und Feld.\n\n**b)** Das Moment zeigt nach rechts oben, 40° über der Feldrichtung. In welchem Drehsinn dreht das Feld den Satelliten? Begründe es mit den Kräften auf die beiden Pole der Spule.\n\n**c)** Für ein Manöver braucht man ein Drehmoment von 4,5·10⁻⁶ N·m. Bestimme alle Winkel zwischen 0° und 180°, bei denen das gelingt.\n\n**d)** Das Moment zeigt nun genau in Feldrichtung. Jemand schlägt vor: „Wir verdoppeln den Strom in der Spule, dann verdoppelt sich das Drehmoment.“ Beurteile den Vorschlag und schlage eine Änderung vor, die wirklich hilft."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Mit M = μ·B·sin α und μ·B = 0,20 A·m² · 3,0·10⁻⁵ T = 6,0·10⁻⁶ N·m:\n\n- α = 90°: M = 6,0·10⁻⁶ N·m · 1 = **6,0·10⁻⁶ N·m**\n- α = 40°: M = 6,0·10⁻⁶ N·m · 0,643 ≈ **3,9·10⁻⁶ N·m**\n\n**b)** Der Nordpol liegt rechts oben und erfährt eine Kraft in Feldrichtung, also nach rechts. Der Südpol liegt links unten und erfährt eine gleich große Kraft nach links. Oben nach rechts und unten nach links ergibt eine Drehung **im Uhrzeigersinn**. Das Moment dreht sich also zur Feldrichtung hin.\n\n**c)** sin α = 4,5·10⁻⁶ / 6,0·10⁻⁶ = 0,75\n\nDaraus folgt α₁ ≈ **48,6°** und α₂ = 180° − 48,6° = **131,4°**.\nProbe: Beide Winkel haben den Sinus 0,75, und 0,75 · 6,0·10⁻⁶ N·m = 4,5·10⁻⁶ N·m.\n\n**d)** Der Vorschlag hilft nicht. In Feldrichtung ist α = 0° und sin α = 0. Der doppelte Strom verdoppelt zwar μ, aber 2 · 0 bleibt 0. Die Kräfte auf die Pole liegen dann auf einer Linie und haben keinen Hebelarm.\n\nHelfen würde, den Winkel zwischen Moment und Feld zu ändern, am besten auf 90°. Da die Spule fest im Satelliten sitzt, könnte man eine zweite Spule quer zur ersten einbauen und diese bestromen. Dann ist M = μ·B, bei gleichem μ also 6,0·10⁻⁶ N·m.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Das Lernziel „Drehmoment auf Magnetnadeln und Dipole“ hast du damit gemeistert, und es ist gespeichert.**\n\n- **a)** Beide Werte stimmen.\n- **b)** Du hast den Drehsinn sauber mit den Kräften auf beide Pole begründet: im Uhrzeigersinn, zur Feldrichtung hin.\n- **c)** Du hast auch den zweiten Winkel, 131,4°, gefunden. Den zeigt der Taschenrechner nicht an.\n- **d)** Du hast erkannt, dass bei α = 0° ein größeres μ nichts bringt. Die zweite, quer eingebaute Spule ist eine praktikable Lösung.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Ich schlage vor, sie zuerst zu wiederholen. Danach käme **„Gaußsches Verfahren anwenden“**: Damit bestimmst du die Horizontalkomponente B_H des Erdmagnetfelds, die wir oben einfach vorgegeben hatten.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zum Drehmoment?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "58db62d4-458f-5e2d-9ca0-968e09f4944b"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht bereit. Decke die Antwort erst auf, wenn du selbst eine im Kopf hast, und bewerte dich dann dort.\n\nSag danach **„weiter“**, dann geht es mit „Gaußsches Verfahren anwenden“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "3b2bd575-7cd0-52f5-ae91-3ae14b59da77",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gaußsches Verfahren anwenden\n\nOben hatten wir B_H ≈ 2,0·10⁻⁵ T einfach vorgegeben. Jetzt misst du diesen Wert selbst.\n\n**Die Idee:** Ein Stabmagnet hängt waagerecht an einem Faden und schwingt um die Nordrichtung. Je größer das Drehmoment des Erdfelds ist, desto schneller schwingt er. Dieses Drehmoment hängt aber von B_H **und** vom magnetischen Moment μ des Stabs ab, und beide sind unbekannt.\n\nGauß machte deshalb mit demselben Magneten eine zweite Messung: Er legte ihn in einigem Abstand quer zur Nordrichtung neben einen Kompass. Das Feld B_M des Magneten steht dort senkrecht zu B_H und ist proportional zu μ. Die Kompassnadel dreht sich dadurch um einen Winkel φ aus der Nordrichtung.\n\n**Deine erste Idee:**\n1. Welche Kombination von μ und B_H kann die Schwingung liefern, und welche die Ablenkung? Denk an das Kräftegleichgewicht an der Kompassnadel.\n2. Wie könntest du aus beiden Ergebnissen B_H allein gewinnen?\n\nEine Vermutung reicht. Wenn du lieber zuerst den Versuch mit Zahlen durchgerechnet sehen möchtest, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58db62d4-458f-5e2d-9ca0-968e09f4944b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "333ca92b-a92c-46a9-86be-dea8ddbd43e0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Schwingung liefert das Produkt μ·B_H und die Ablenkung wegen tan φ = B_M/B_H den Quotienten μ/B_H, sodass ich durch Teilen des Produkts durch den Quotienten B_H² bekomme und μ herausfällt. Zeig mir gern noch den Versuch mit Zahlen, vor allem wie man von der Schwingungsdauer auf μ·B_H kommt.",
+   "coach": [
+    "Deine Vermutung stimmt: Die Schwingung liefert das Produkt, die Ablenkung den Quotienten.\n\n## Der Versuch mit Zahlen\n\nDer Magnet ist ein dünner Stab mit m = 7,2 g und L = 5,0 cm.\n\n### 1. Von der Schwingungsdauer zum Produkt\n\nLenkst du den Stab um den Winkel α aus Nord aus, dreht ihn das Erdfeld zurück. Für kleine Winkel im Bogenmaß gilt sin α ≈ α.\n\nWie „Masse mal Beschleunigung gleich Kraft“ gilt hier „**Trägheitsmoment J mal Winkelbeschleunigung gleich Drehmoment**“:\n\n$$J\\cdot\\ddot\\alpha=-\\mu B_H\\cdot\\alpha\\quad\\Rightarrow\\quad\\ddot\\alpha=-\\frac{\\mu B_H}{J}\\cdot\\alpha$$\n\nDie Beschleunigung ist also proportional zur Auslenkung und ihr entgegengerichtet. Das ist eine harmonische Schwingung mit ÿ = −ω²·y. Ein Vergleich der Faktoren ergibt:\n\n$$\\omega^2=\\frac{\\mu B_H}{J},\\quad\\omega=\\frac{2\\pi}{T}\\quad\\Rightarrow\\quad\\mu B_H=\\frac{4\\pi^2 J}{T^2}$$\n\nFür einen dünnen Stab, der sich um seine Mitte dreht, ist J = mL²/12 = 1,5·10⁻⁶ kg·m². Zehn Schwingungen dauern 24,3 s, also ist T = 2,43 s. Damit ergibt sich **μ·B_H ≈ 1,00·10⁻⁵ N·m**.\n\n### 2. Von der Ablenkung zum Quotienten\n\nDer Magnet liegt im Abstand r = 0,20 m in der **zweiten Hauptlage**: südlich oder nördlich vom Kompass, mit der Achse quer zur Nordrichtung. Dort ist B_M = Kμ/r³ mit K = 1,00·10⁻⁷ T·m/A. Gemessen wird φ = 17,4°.\n\n$$\\frac{\\mu}{B_H}=\\frac{r^3\\tan\\varphi}{K}\\approx 2{,}51\\cdot10^4\\ \\mathrm{A\\,m^2/T}$$\n\n### 3. Kombinieren\n\n$$B_H=\\sqrt{\\frac{1{,}00\\cdot10^{-5}}{2{,}51\\cdot10^4}}\\ \\mathrm{T}\\approx 2{,}0\\cdot10^{-5}\\ \\mathrm{T}$$\n\n## Jetzt du: Schulhof und Keller\n\nEine Gruppe bestimmt B_H auf dem Schulhof. Ihr Magnet ist ein dünner Stab mit m = 24 g und L = 8,0 cm. Bei der Ablenkung liegt er in der **ersten Hauptlage**: östlich oder westlich vom Kompass, die Achse zeigt auf die Nadelmitte. Der Abstand r ist von Mitte zu Mitte gemessen, φ ist die gemittelte Ablenkung. Die Werte sind erfunden.\n\n| r | φ |\n|---|---|\n| 0,35 m | 21,4° |\n| 0,40 m | 14,7° |\n| 0,50 m | 7,7° |\n\nAm selben Ort dauern zehn Schwingungen 40,8 s. Verwende K = 1,00·10⁻⁷ T·m/A und J = mL²/12.\n\n**a)** Berechne für jede Zeile r³·tan φ. Prüfe damit, ob die Messwerte zur Feldformel B_M = 2Kμ/r³ passen.\n\n**b)** Bestimme B_H auf dem Schulhof und das Moment μ des Magneten.\n\n**c)** Im Keller hängt derselbe Magnet neben einem Stahlträger. Dort dauert eine Schwingung nur 3,50 s. Nimm an, dass das Feld in der Umgebung des Magneten homogen ist. Bestimme die Horizontalkomponente im Keller.\n\n**d)** Jemand rechnet mit den Winkeln vom Schulhof und mit der Schwingungsdauer aus dem Keller. Es kommen rund 2,2·10⁻⁵ T heraus. Welche Annahme ist verletzt? Erkläre, warum dieser Wert für keinen der beiden Orte gilt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** r³·tan φ für jede Zeile:\n\n| r | r³ | tan φ | r³·tan φ |\n|---|---|---|---|\n| 0,35 m | 0,04288 m³ | 0,3919 | 0,01680 m³ |\n| 0,40 m | 0,06400 m³ | 0,2623 | 0,01679 m³ |\n| 0,50 m | 0,12500 m³ | 0,1352 | 0,01690 m³ |\n\nAus tan φ = B_M/B_H = 2Kμ/(r³·B_H) folgt r³·tan φ = 2Kμ/B_H. Das muss für alle Abstände gleich sein. Die Werte weichen weniger als 1 % vom Mittelwert 0,01683 m³ ab, **die Messung passt also zur Formel**.\n\n**b)**\nQuotient: μ/B_H = 0,01683 m³ / (2·10⁻⁷ T·m/A) ≈ 8,42·10⁴ A·m²/T\n\nTrägheitsmoment: J = 0,024 kg · (0,080 m)²/12 = 1,28·10⁻⁵ kg·m²\n\nSchwingungsdauer: T = 40,8 s / 10 = 4,08 s\n\nProdukt: μ·B_H = 4π²·J/T² = 3,04·10⁻⁵ N·m\n\n**B_H** = √(3,04·10⁻⁵ / 8,42·10⁴) T ≈ **1,90·10⁻⁵ T**\n\n**μ** = √(3,04·10⁻⁵ · 8,42·10⁴) A·m² ≈ **1,60 A·m²**\n\nProbe: 1,60 · 1,90·10⁻⁵ = 3,04·10⁻⁵ ✓\n\n**c)** J und μ sind gleich geblieben, also gilt B ∼ 1/T²:\n\nB_Keller = 1,90·10⁻⁵ T · (4,08/3,50)² ≈ **2,58·10⁻⁵ T**\n\nKontrolle: Der Magnet schwingt schneller, also muss das Feld stärker sein ✓\n\n**d)** Verletzt ist die Annahme, dass Ablenkung und Schwingung **im selben Horizontalfeld** gemessen werden. Nur dann kürzt sich beim Teilen μ heraus und es bleibt B_H² übrig.\n\nHier stammt der Quotient vom Schulhof (μ/B_Hof) und das Produkt aus dem Keller (μ·B_Keller). Teilt man beides, erhält man\n\nB² = B_Hof · B_Keller, also B = √(1,90 · 2,58)·10⁻⁵ T ≈ 2,21·10⁻⁵ T.\n\nDas ist nur das geometrische Mittel der beiden Felder. Es liegt über dem Wert vom Schulhof und unter dem vom Keller und gilt deshalb an keinem der beiden Orte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles ist richtig gerechnet und begründet.**\n\n- **a)** Du hast aus der Konstanz von r³·tan φ sauber auf die Feldformel geschlossen.\n- **b)** B_H, μ und die Probe stimmen.\n- **c)** Die Verhältnisrechnung mit B ∼ 1/T² ist elegant.\n- **d)** Du hast die verletzte Annahme erkannt und den falschen Wert als geometrisches Mittel entlarvt. Das geht über das Verlangte hinaus.\n\nZum Abschluss fehlt mir nur noch ein Punkt. Zum Verfahren gehören weitere **Messannahmen**, außer dem gleichen Feld und dem gleichen μ.\n\n**Eine neue Gruppe macht am selben Magneten (L = 8,0 cm) Folgendes:**\n\n1. Sie lässt ihn mit einer Amplitude von 60° schwingen, damit man die Schwingungen besser sieht.\n2. Statt des dünnen Fadens nimmt sie einen steifen Draht, der sich nur mit spürbarem Kraftaufwand verdrillen lässt. In Nordrichtung ist er unverdrillt.\n3. Bei der Ablenkung legt sie den Magneten im Abstand r = 0,10 m zum Kompass, damit der Ausschlag groß wird.\n\n**Erkläre für jeden der drei Punkte,** welche Annahme verletzt ist und welcher Schritt der Auswertung dadurch nicht mehr stimmt. Gib bei 1 und 2 außerdem an, ob B_H dadurch zu groß oder zu klein herauskommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Amplitude 60°**\n\n- **Verletzte Annahme:** Die Kleinwinkelnäherung sin α ≈ α. Bei 60° ist α = 1,047, aber sin α = 0,866.\n- **Falscher Schritt:** μ·B_H = 4π²J/T². Das rücktreibende Drehmoment ist kleiner als in der linearen Näherung, die Schwingung ist also nicht harmonisch und T wird größer.\n- **Folge:** μ·B_H kommt zu klein heraus und damit auch **B_H zu klein**. Mit der Näherung T ≈ T₀·(1 + α₀²/16) ist T etwa 7 % zu groß, also B_H etwa 7 % zu klein.\n\n**2. Steifer Draht**\n\n- **Verletzte Annahme:** Nur das Erdfeld dreht den Magneten zurück.\n- **Falscher Schritt:** Wieder die Auswertung der Schwingung. Der Draht liefert ein zusätzliches Drehmoment −D·α, also gilt J·α̈ = −(μB_H + D)·α. Aus 4π²J/T² erhält man dann μB_H + D statt μB_H.\n- **Folge:** T ist kleiner, das Produkt zu groß und damit **B_H zu groß**. Die Ablenkmessung ist davon nicht betroffen, weil der Magnet dabei nicht am Draht hängt.\n\n**3. Abstand r = 0,10 m**\n\n- **Verletzte Annahme:** r ist groß gegen die Magnetlänge. Hier ist L = 8 cm fast so groß wie r, und die Pole sind nur 6 cm bzw. 14 cm von der Nadelmitte entfernt.\n- **Falscher Schritt:** B_M = 2Kμ/r³ und damit der Quotient μ/B_H = r³·tan φ/(2K).\n- **Folge:** Zur Abschätzung habe ich zwei punktförmige Pole an den Stabenden angenommen. Dann ist B_M = 2Kμ·r/(r² − (L/2)²)², also um den Faktor 1/(1 − 0,4²)² ≈ 1,42 größer als nach der einfachen Formel. Der Quotient käme damit zu groß und B_H zu klein heraus.\n- Außerdem ist so nah am Magneten das Feld über die Länge der Kompassnadel vielleicht nicht mehr gleichmäßig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle drei Punkte sind richtig. „Gaußsches Verfahren anwenden“ hast du damit gemeistert, und es ist gespeichert.**\n\n- **Amplitude:** Die Richtung stimmt, und auch deine Abschätzung von rund 7 % passt.\n- **Draht:** Du hast richtig erkannt, dass die Schwingung μB_H + D liefert und die Ablenkung nicht betroffen ist.\n- **Kleiner Abstand:** Deine Zwei-Pol-Rechnung zeigt nicht nur, dass die Punktdipolformel versagt, sondern auch, in welche Richtung und wie stark. Das war gar nicht verlangt.\n\nJetzt sind **2 Lernkarten** dieser Einheit fällig, die würde ich zuerst wiederholen. Danach käme die Prüfungsaufgabe **„Magnetische Spuren auf einer Vulkaninsel“**, der Abschluss dieser Einheit.\n\nIst es in Ordnung, mit den Karten weiterzumachen, oder hast du noch Fragen zum Gaußschen Verfahren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6e5ae61b-5420-5f2d-b528-38e67c2583c9"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 2 fälligen Lernkarten sind jetzt in der Kartenansicht bereit. Überlege dir jede Antwort selbst, bevor du sie aufdeckst.\n\nWenn du danach **„weiter“** schreibst, geht es zur Prüfungsaufgabe **„Magnetische Spuren auf einer Vulkaninsel“**. Sie läuft wie eine Klassenarbeit: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfe und gibst einmal ab. Leg dir Stift, Papier und Taschenrechner bereit."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "3b2bd575-7cd0-52f5-ae91-3ae14b59da77",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 19,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Magnetische Spuren auf einer Vulkaninsel\n\nDies ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib einmal vollständig ab.\n\n---\n\nEine Gruppe untersucht das Erdmagnetfeld auf einer Vulkaninsel. Alle Messwerte sind für diese Aufgabe erfunden. An jedem Messplatz ist das Erdmagnetfeld im ganzen Versuchsbereich homogen. Seine Horizontalkomponente heißt B_H.\n\n### A\n\nBasalt ist erstarrte Lava. Er enthält winzige Körner aus Magnetit. Oberhalb von rund 580 °C haben diese Körner keine geordneten Domänen. Die Gruppe untersucht eine Probe mit dem Volumen 1,0·10⁻⁵ m³. Nach jedem Schritt misst sie bei Zimmertemperatur das gesamte magnetische Moment der Probe. Jede Messung findet in einer Kammer statt, die äußere Magnetfelder fernhält.\n\n| Schritt | Behandlung | Moment der Probe |\n|---|---|---|\n| erster | frisch vom Lavafeld | 4,0·10⁻⁵ A·m² |\n| zweiter | auf 650 °C erhitzt, ohne äußeres Magnetfeld abgekühlt | unter 1·10⁻⁷ A·m² |\n| dritter | wieder auf 650 °C erhitzt, im Erdmagnetfeld abgekühlt | 3,8·10⁻⁵ A·m² |\n\nNach dem zweiten Schritt sagt jemand: „Die Hitze hat die kleinen Magnete im Gestein zerstört.“\n\n- Beurteile diese Aussage mit der ganzen Tabelle.\n- Erkläre dazu mit dem Modell der magnetischen Momente die Messwerte nach allen drei Schritten.\n- Gehe beim dritten Schritt darauf ein, dass bei der Messung in der Kammer kein äußeres Magnetfeld wirkt.\n- Betrachte einen Abstand, der viel größer ist als der Durchmesser der Probe.\n- Erkläre, warum die frische Probe dort wie ein schwacher Magnet wirkt.\n- Warum ist ihr Dipolfeld nach dem zweiten Schritt fast verschwunden?\n- Berechne außerdem die mittlere Magnetisierung der frischen Probe.\n\n### B\n\nVor der Reise prüft die Gruppe ihren Reisekompass an einem Ort mit B_H = 2,0·10⁻⁵ T. Die Nadel dreht sich waagerecht und hat das Moment 4,0·10⁻³ A·m². Die Reibung im Lager kann ein Drehmoment bis höchstens 6,0·10⁻⁹ N·m ausgleichen. Man hält die Nadel fest und lässt sie dann ohne Stoß los. Der Winkel zwischen ihrem Moment und der magnetischen Nordrichtung heißt α. Einmal zeigt der Nordpol der Nadel 150° östlich von magnetisch Nord.\n\n- Bestimme alle Winkel α von 0° bis 180°, bei denen die Nadel nach dem Loslassen stehen bleibt.\n- In welchem Drehsinn beginnt sie sich bei 150° zu drehen, von oben gesehen?\n- Begründe den Drehsinn mit den Kräften auf ihre beiden Pole.\n\n### C\n\nFür die Feldmessungen an beiden Messplätzen der Insel benutzt die Gruppe einen anderen Kompass. Seine Nadel ist sehr kurz, und die Reibung in seinem Lager ist vernachlässigbar. Dazu kommt ein Stabmagnet. Er ist ein dünner, gleichmäßig schwerer Stab mit der Masse 15 g und der Länge 6,0 cm. Er ist gleichmäßig längs seiner Achse magnetisiert. Sein Moment μ ist unbekannt.\n\nAm ersten Messplatz markiert die Gruppe zuerst die Richtung der ungestörten Kompassnadel. Dann legt sie den Magneten östlich vom Kompass auf gleiche Höhe. Seine Längsachse steht senkrecht zur markierten Richtung und zeigt genau auf die Mitte der Nadel. Vom näheren Ende des Magneten bis zur Mitte der Nadel sind es 27,0 cm. Zeigt der Nordpol des Magneten zum Kompass, weicht die Nadel um 25,0° nach Westen von der markierten Richtung ab. Dreht man den Magneten um, sodass seine Pole die Plätze tauschen, sind es 26,0° nach Osten.\n\nDanach wird der Kompass entfernt. Der Magnet hängt am selben Ort waagerecht an einem dünnen Faden. Er schwingt mit kleinen Winkeln um die Nordrichtung. Die Drehachse ist senkrecht und geht durch seine Mitte. Das Drehmoment des Fadens und die Dämpfung sind vernachlässigbar. Zwanzig Schwingungen dauern 75,2 s.\n\nEin Punktdipol mit dem Moment μ erzeugt im Abstand r auf seiner Achse ein Feld vom Betrag 2Kμ/r³. Auf der Senkrechten durch seine Mitte ist der Betrag Kμ/r³. Dabei ist K = 1,00·10⁻⁷ T·m/A. Ein dünner, gleichmäßig schwerer Stab mit Masse m und Länge L hat um eine Querachse durch seine Mitte das Trägheitsmoment J = mL²/12.\n\n- Bestimme B_H am ersten Messplatz.\n- Stelle dabei dar, wie du mit dem unbekannten Moment μ umgehst.\n- Begründe außerdem mit den gegebenen Längen, ob du den Magneten hier näherungsweise als Punktdipol behandeln darfst.\n\n### D\n\nAuf dem Weg zum zweiten Messplatz fällt der Magnet auf einen Stein. Seine Form und seine Masse bleiben unverändert. Auch danach ist er näherungsweise gleichmäßig längs seiner Achse magnetisiert. Die Gruppe wiederholt beide Messungen genau wie in Teil C, mit demselben Abstand. Die Nadel weicht jetzt um 16,6° nach Westen und um 17,4° nach Osten ab. An beiden Messplätzen ist jeder Winkel auf etwa 1° genau abgelesen. Zwanzig Schwingungen dauern wieder 75,2 s.\n\nJemand sagt: „Der Magnet schwingt gleich schnell wie vorher. Also ist B_H an beiden Plätzen gleich. Die kleinere Ablenkung ist nur ein Ablesefehler.“\n\n- Beurteile beide Behauptungen, die über B_H und die über den Ablesefehler.\n- Bestimme dazu, um welchen Faktor sich B_H und um welchen Faktor sich μ vom ersten zum zweiten Messplatz geändert hat.\n- Erkläre außerdem mit dem Modell der magnetischen Momente, wie der Sturz zur Änderung von μ passt.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6e5ae61b-5420-5f2d-b528-38e67c2583c9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "333ca92b-a92c-46a9-86be-dea8ddbd43e0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Basaltprobe**\n\n**Beurteilung:** Die Aussage ist falsch. Nach dem dritten Schritt hat die Probe wieder 3,8·10⁻⁵ A·m², also fast so viel wie frisch. Wären die kleinen Magnete zerstört, ginge das nicht. Zerstört wurde nur ihre **Ordnung**.\n\n- **Frisch:** Die Lava ist im Erdfeld abgekühlt. Die Domänenmomente in den Magnetitkörnern zeigen bevorzugt in eine Richtung, und die Vektorsumme ist nicht null.\n- **Nach Schritt 2:** Bei 650 °C (über 580 °C) sind die atomaren Momente ungeordnet, die Atome selbst bleiben aber magnetisch. Beim Abkühlen ohne Feld entstehen wieder Domänen, ihre Richtungen sind aber regellos. Die Momente heben sich in der Summe fast auf.\n- **Nach Schritt 3:** Beim Abkühlen im Erdfeld bilden sich die Domänen bevorzugt in Feldrichtung aus. Diese Ausrichtung bleibt bei Zimmertemperatur \"eingefroren\". Deshalb ist das Moment auch in der feldfreien Kammer noch da (Remanenz), es braucht dafür kein äußeres Feld.\n\n**Fernfeld:** Weit weg (Abstand viel größer als die Probe) sind alle Körner praktisch gleich weit entfernt und am selben Ort. Ihre Dipolfelder addieren sich vektoriell wie das Feld *eines* Dipols mit dem Gesamtmoment. Frisch ist dieses Moment nicht null, also wirkt die Probe wie ein schwacher Magnet. Nach Schritt 2 ist es auf unter 1/400 gesunken, die Beiträge löschen sich fast aus.\n\n**Magnetisierung:** M = m/V = 4,0·10⁻⁵ A·m² / 1,0·10⁻⁵ m³ = **4,0 A/m**\n\n**B) Reisekompass**\n\nDie Nadel bleibt stehen, wenn das Drehmoment des Erdfelds höchstens so groß wie das Reibmoment ist:\n\nμ·B_H·sin α ≤ 6,0·10⁻⁹ N·m, mit μ·B_H = 8,0·10⁻⁸ N·m\n\nsin α ≤ 0,075\n\nAlso **0° ≤ α ≤ 4,3°** oder **175,7° ≤ α ≤ 180°**.\n\nBei 150° ist M = 4,0·10⁻⁸ N·m > 6,0·10⁻⁹ N·m, die Nadel dreht sich also. Sie dreht **gegen den Uhrzeigersinn** (von oben gesehen).\n\nBegründung: Der Nordpol liegt südöstlich der Mitte und wird nach Norden gezogen. Der Südpol liegt nordwestlich und wird nach Süden gezogen. Beide Kräfte drehen gegen den Uhrzeigersinn, der Nordpol läuft also über Osten nach Norden.\n\n**C) Erster Messplatz**\n\nAbstand Mitte zu Mitte: r = 27,0 cm + 3,0 cm = 0,300 m (erste Hauptlage)\n\nMittlerer Winkel: φ = (25,0° + 26,0°)/2 = 25,5°. Das Mitteln gleicht kleine Fehler beim Aufbau aus.\n\nAblenkung: tan φ = B_M/B_H = 2Kμ/(r³·B_H), also\nμ/B_H = r³·tan φ/(2K) = 0,027 · 0,4770 / 2·10⁻⁷ = 6,44·10⁴ A·m²/T\n\nSchwingung: J = 0,015 kg · (0,060 m)²/12 = 4,5·10⁻⁶ kg·m²,\nT = 75,2 s / 20 = 3,76 s,\nμ·B_H = 4π²J/T² = 1,257·10⁻⁵ N·m\n\nDas unbekannte μ fällt beim Teilen von Produkt durch Quotient heraus:\n\n**B_H = √(1,257·10⁻⁵ / 6,44·10⁴) T ≈ 1,40·10⁻⁵ T**\n\n(Nebenbei: μ = √(Produkt · Quotient) ≈ 0,900 A·m²)\n\n**Punktdipol erlaubt?** Die halbe Länge ist 3,0 cm, r = 30 cm, also (L/2)/r = 0,1. Mit zwei Polen an den Enden ist das Feld um den Faktor 1/(1 − 0,1²)² ≈ 1,02 größer als beim Punktdipol. Das sind 2 % im Feld und nur etwa 1 % in B_H. Ein Ablesefehler von 1° macht bei 25,5° schon rund 4 % in tan φ aus. Die Näherung ist also in Ordnung.\n\n**D) Zweiter Messplatz**\n\nφ' = (16,6° + 17,4°)/2 = 17,0°, tan φ' = 0,3057\n\nJ und T sind gleich, also ist μ'·B' = μ·B_H.\nFür die Quotienten gilt: (μ'/B')/(μ/B_H) = tan 17,0°/tan 25,5° = 0,641\n\nDaraus folgt:\n- μ'/μ = √0,641 = **0,80**, also μ' ≈ 0,72 A·m²\n- B'/B_H = 1/√0,641 = **1,25**, also B' ≈ 1,75·10⁻⁵ T\n\n**Behauptung zu B_H:** Sie ist falsch. Die gleiche Schwingungsdauer zeigt nur, dass das *Produkt* μ·B_H gleich ist. Hier ist μ um 20 % kleiner und B_H um 25 % größer geworden, und beides hebt sich im Produkt auf.\n\n**Behauptung zum Ablesefehler:** Sie ist auch falsch. Der Unterschied beträgt 8,5°, die Ablesegenauigkeit nur etwa 1°. Selbst im ungünstigsten Fall (24,5° und 18°) ist der Quotient der Tangenswerte 0,71 und damit deutlich kleiner als 1. Dann wäre B'/B_H immer noch etwa 1,18.\n\n**Sturz:** Durch die Erschütterung verschieben sich Domänenwände, und ein Teil der Domänen klappt in andere Richtungen um. Die Ausrichtung ist danach weniger einheitlich, deshalb ist die Vektorsumme der Momente (μ) kleiner. Die atomaren Momente selbst bleiben erhalten. Masse und Form sind gleich, also bleibt auch J gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Prüfung **„Magnetische Spuren auf einer Vulkaninsel“** ist damit nach meiner Bewertung gemeistert und gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Basalt | 3/3 | Du hast die Aussage mit Schritt 3 widerlegt und sauber zwischen Ordnung und Existenz der Momente unterschieden. Remanenz, Fernfeld und 4,0 A/m stimmen. |\n| **B** Reisekompass | 3/3 | Du hast beide Winkelbereiche genannt, auch den bei 180°. Der Drehsinn ist mit beiden Polkräften begründet. |\n| **C** Erster Messplatz | 3/3 | Du hast den Abstand von Mitte zu Mitte und die erste Hauptlage verwendet. μ kürzt sich heraus, B_H ≈ 1,40·10⁻⁵ T. |\n| **D** Zweiter Messplatz | 3/3 | Die Faktoren 1,25 und 0,80 stimmen. Beide Behauptungen sind widerlegt und der Sturz ist im Modell erklärt. |\n\n**Im Vergleich mit der Musterlösung:**\n- **A:** Sie ergänzt, dass dicht an der Oberfläche einzelne Domänen auch nach Schritt 2 noch ein Feld erzeugen können. Außerdem gelten die 4,0 A/m als Mittel für die ganze Probe, nicht für ein einzelnes Korn.\n- **C:** Sie begründet den Punktdipol nur damit, dass der Abstand fünfmal so groß wie der Magnet ist. Deine Fehlerabschätzung mit 2 % ist genauer.\n- **D:** Sie vergleicht den ungünstigsten Fall als Winkelunterschied (noch rund 6,5°). Du hast ihn bis zum Faktor für B_H durchgerechnet. Beides trägt.\n\nAls Nächstes käme **„Strömungsbeispiele mit passenden Modellen erklären“**. Ist es in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6e5ae61b-5420-5f2d-b528-38e67c2583c9",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "333ca92b-a92c-46a9-86be-dea8ddbd43e0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 25.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strömungsbeispiele mit passenden Modellen erklären\n\nHier beginnt eine neue Einheit, **Blutströmung an einer Engstelle**. Wir fangen mit dem einfacheren Fall an: Wasser in einem starren Rohr.\n\n**Die Frage:** Durch ein waagerechtes, volles Rohr fließen in jeder Sekunde 120 cm³ Wasser. Zuerst hat das Rohr eine Querschnittsfläche von 6,0 cm², dann wird es auf 2,0 cm² enger.\n\n**Was vermutest du?**\n1. Fließt das Wasser in der Engstelle schneller oder langsamer, und warum?\n2. Ist der Druck dort größer oder kleiner als im weiten Teil? Wie begründest du das?\n3. Welche Bedingungen müssten erfüllt sein, damit deine Begründungen gelten?\n\nEine erste Idee reicht. Wenn du lieber zuerst die Erklärung mit den Gesetzen dahinter sehen möchtest (Kontinuität, Bernoulli, Reynolds-Zahl, Stokes), sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f47a7fa0-b929-5264-b038-b83fd682967f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "333ca92b-a92c-46a9-86be-dea8ddbd43e0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,1207 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "2dfd86d6-a864-561d-aac4-c44a4ae303f5",
+ "label": "from-detector-counts-to-radiation-dose",
+ "title": "Vom Zählimpuls zur Strahlendosis",
+ "taskId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+ "contentSha256": "sha256:ce0de5f8c65087e3ac9ef737482ac96faa8c687e747568918de4586579d444f2",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:29c291579bb17da584bbbc6d32a2ea44f728ae35106ed2aaaa6c2a0c2e725e95"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0404e8c4",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-detector-counts-to-radiation-dose",
+   "gravitational-waves-from-two-black-holes",
+   "galaxy-rotation-and-dark-matter",
+   "electrical-signals-at-the-surface-of-the-body"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 63,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-0404e8c4/autopilot/walk-autopilot-transcript-63.json",
+   "finalSha256": "sha256:3eb776bf92aeac07bb16f52eb17fe8994b1d8592044aabba48d4163874a8d679",
+   "sha256": "sha256:5ebd4950050f3c3efebf634c33208bad60f1e12e4b5492db40dc3802edc60607",
+   "bytes": 236167,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 172,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+     "completed": true,
+     "turn": 14,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6fe8da571710b7dad6f9bf22f3d85ad1cce1c476fda9ed272293bb2a59166f1",
+    "rubricRevision": "sha256:4a9857b46f074f99c7fc38b7fb1713fbebccb415cf465fbc306cc428f9394504",
+    "fingerprint": "sha256:50bccc4b10036bc327812da0866a9ac25d3e14946d4a3cec08aa1db0978574b4",
+    "passedAt": "2026-12-28T02:27:19.418137Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 16,
+   "taskCoverage": 1,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6fe8da571710b7dad6f9bf22f3d85ad1cce1c476fda9ed272293bb2a59166f1",
+    "rubricRevision": "sha256:4a9857b46f074f99c7fc38b7fb1713fbebccb415cf465fbc306cc428f9394504",
+    "fingerprint": "sha256:50bccc4b10036bc327812da0866a9ac25d3e14946d4a3cec08aa1db0978574b4",
+    "passedAt": "2026-12-28T02:27:19.418137Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+   "toTitle": "Gravitationswellen und elektromagnetische Wellen vergleichen",
+   "to": {
+    "block": "gravitational-waves-from-two-black-holes",
+    "unitId": "b756986e-fa12-51ca-831d-b4ac4b739e65"
+   },
+   "turn": 17,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 17,
+   "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:22:25.864Z",
+   "endedAt": "2026-12-28T02:23:45.747Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:23:46.519Z",
+   "endedAt": "2026-12-28T02:27:27.323Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a": "Geiger-Müller-Zählrohr funktional erklären",
+  "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717": "Anwendungen ionisierender Strahlung qualitativ beurteilen",
+  "bb5c5eab-2fc1-5336-b8cf-14d147695487": "Strahlungsrisiken mit physikalischen Größen beurteilen",
+  "e6a50c74-c922-508c-aa27-07bac2566955": "Strahlendosis und Schutz",
+  "31fecdfc-510f-5877-921f-fe52ec004f2d": "Das leuchtende Zifferblatt im Museum",
+  "ba16948b-5e07-54af-b77b-776e677c6906": "Gravitationswellen und elektromagnetische Wellen vergleichen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.9242,
+  "learnerUsd": 0.2094,
+  "totalUsd": 1.1336
+ },
+ "startedAt": "2026-12-28T02:22:25.864Z",
+ "finishedAt": "2026-12-28T02:27:27.323Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Geiger-Müller-Zählrohr funktional erklären**\n\nStarten wir mit einem Rätsel. Die Zahlen sind Modellwerte.\n\nEin Betateilchen setzt im Gas eines Zählrohrs **20 Elektronen** frei, ein Alphateilchen **2000**, also 100-mal so viele. Trotzdem zeigt das Gerät beide Male einen Impuls, und **beide Impulse sind etwa gleich hoch**.\n\n**Wie kann das sein?**\n\nAm Ende sollst du erklären können, wie aus wenigen Elektronen ein messbarer Impuls wird und warum das Gerät Ereignisse zählt, aber keine Energie misst.\n\nZum Aufbau: In der Mitte eines gasgefüllten Metallrohrs verläuft ein dünner Draht. Er ist der Pluspol, die Hülle ist der Minuspol. Dazwischen liegen einige hundert Volt.\n\nWas passiert deiner Vermutung nach mit den ersten freien Elektronen? Eine grobe Idee reicht. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Elektronen werden zum Draht hin so stark beschleunigt, dass sie beim Zusammenstoßen weitere Gasatome ionisieren und eine Art Lawine entsteht. Die wird vielleicht immer ungefähr gleich groß, egal ob am Anfang 20 oder 2000 Elektronen da waren, aber warum genau, weiß ich nicht.",
+   "coach": [
+    "Deine Idee stimmt. Am Draht ist die Kraft auf die Elektronen am größten. Dort werden sie zwischen zwei Stößen so schnell, dass sie weitere Elektronen herausschlagen: aus 1 werden 2, dann 4, dann 8.\n\n**Warum die Größe am Ende fast gleich ist**\n\nMit einzelnen Lawinen allein wäre der Impuls bei 2000 Startelektronen noch 100-mal so groß wie bei 20. Es kommen aber zwei Dinge dazu:\n\n1. **Die Entladung breitet sich aus.** In den Lawinen entsteht auch Licht (UV). Es schlägt an anderen Stellen neue Elektronen heraus, die neue Lawinen starten. So läuft die Entladung den ganzen Draht entlang.\n2. **Sie bremst sich selbst.** Zurück bleiben positive Ionen. Sie sind viel träger als die Elektronen und sammeln sich wie ein Schlauch um den Draht. Dadurch wird das Feld dort so schwach, dass keine neuen Lawinen mehr entstehen.\n\nWann Schluss ist, hängt also vom **Rohr und von der Spannung** ab, kaum von der Startzahl. Ein Vergleich: Ob du eine Zündschnur mit einem Streichholz oder mit zehn anzündest, abbrennen kann nur die vorhandene Schnur.\n\n**Jetzt du, mit einer neuen Situation** (Werte erfunden)\n\nAuf einem Schuldach steht ein Geiger-Müller-Zählrohr. Nach jedem Impuls ist es 100 µs lang blind. Drei Teilchen fliegen hindurch:\n\n| Teilchen | Zeitpunkt | erste Elektronen im Gas |\n|---|---|---|\n| 1 | 0 µs | 30 |\n| 2 | 300 µs | 600 |\n| 3 | 340 µs | 90 |\n\na) Erkläre Schritt für Schritt, wie Teilchen 1 einen Impuls auslöst.\n\nb) Wie viele Impulse zählt das Gerät insgesamt? Begründe.\n\nc) Jemand schreibt: „Teilchen 2 hat 20-mal so viele Elektronen freigesetzt wie Teilchen 1. Also ist sein Impuls 20-mal so hoch.“ Finde den Fehler.\n\nd) Eine andere Aufzeichnung zeigt nur zwei gleich hohe Impulse. Was weißt du dann über die Zahl der Teilchen und über ihre Energie? Begründe.\n\nAntworte in deinen eigenen Worten. Wenn an der Erklärung noch etwas unklar ist, frag gern zuerst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Teilchen 1**\n1. Es fliegt durch das Gas und ionisiert Atome. Dabei entstehen 30 freie Elektronen und positive Ionen.\n2. Die Elektronen werden zum Draht (Pluspol) gezogen, die Ionen zur Hülle.\n3. Nah am Draht ist das Feld so stark, dass die Elektronen zwischen zwei Stößen genug Energie sammeln, um weitere Atome zu ionisieren. So entsteht eine Lawine (1, 2, 4, 8 …).\n4. Dabei entsteht UV-Licht, das an anderen Stellen Elektronen freisetzt. Dort starten neue Lawinen, bis die Entladung den ganzen Draht entlanggelaufen ist.\n5. Die trägen positiven Ionen bleiben als Schlauch um den Draht zurück und schwächen dort das Feld, sodass die Entladung aufhört.\n6. Die viele bewegte Ladung ergibt einen kurzen Stromstoß, den das Gerät als Impuls zählt.\n\n**b) Es werden 2 Impulse gezählt.**\nTeilchen 1 (0 µs) wird gezählt, das Gerät ist dann bis 100 µs blind. Teilchen 2 (300 µs) wird also auch gezählt, danach ist das Gerät bis 400 µs blind. Teilchen 3 kommt bei 340 µs, nur 40 µs nach Teilchen 2, und wird deshalb nicht gezählt. Ich denke, das liegt daran, dass der Ionenschlauch noch da ist und das Feld am Draht zu schwach für neue Lawinen ist.\n\n**c) Fehler**\nDie Impulshöhe ist nicht proportional zur Zahl der ersten Elektronen. Die Entladung läuft in beiden Fällen den ganzen Draht entlang, bis die Ionen sie stoppen. Wie groß sie wird, hängt vom Rohr und von der Spannung ab. Deshalb sind beide Impulse etwa gleich hoch, obwohl 600 das 20-Fache von 30 ist.\n\n**d) Zwei gleich hohe Impulse**\nZur Anzahl: Es waren mindestens zwei Teilchen (wenn man von Störimpulsen absieht). Es können auch mehr gewesen sein, weil Teilchen in der blinden Zeit nicht gezählt werden, so wie Teilchen 3.\n\nZur Energie: Aus der Höhe kann man nichts über die Energie schließen, weil sie nicht von der Zahl der ersten Elektronen abhängt. Man weiß nur, dass jedes gezählte Teilchen (oder Quant) mindestens ein Elektron im Gas freigesetzt hat. Die beiden könnten also sehr verschiedene Energien gehabt haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alle vier Teile stimmen. Dieses Lernziel ist meiner Einschätzung nach erreicht und als beherrscht gespeichert.** 🎉\n\n- **a)** Deine Kette ist vollständig: Primärionisation, Lawine, Ausbreitung durch UV-Licht, Löschung durch die Ionen, Impuls.\n- **b)** 2 Impulse ist richtig, und deine Vermutung zum Grund auch. Solange die positiven Ionen noch nah am Draht sind, ist das Feld dort zu schwach für eine neue Entladung. Das ist die **Totzeit**.\n- **c)** Du hast den Fehler genau benannt: Die Impulshöhe wird von Rohr und Spannung bestimmt, nicht von der Zahl der Startelektronen.\n- **d)** Stark, dass du nur auf *mindestens* zwei Teilchen schließt und die Totzeit mitdenkst. Auch die Folgerung zur Energie passt.\n\nAls Nächstes käme **„Anwendungen ionisierender Strahlung qualitativ beurteilen“**, zum Beispiel: Wie prüft man die Dicke einer laufenden Alufolie, ohne sie zu berühren?\n\nIst es okay, dort weiterzumachen, oder möchtest du noch bei Fragen zum Zählrohr bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Anwendungen ionisierender Strahlung qualitativ beurteilen**\n\nEine Maschine walzt Aluminiumfolie, die **0,10 mm** dick sein soll. Wie prüft man das, ohne die laufende Folie zu berühren?\n\nDie Idee: Unter der Folie sitzt eine radioaktive Quelle, darüber dein Geiger-Müller-Zählrohr. Zur Auswahl stehen drei Quellen. Das sind die Zählraten ohne Hintergrund (Modellwerte):\n\n| Foliendicke | Alphaquelle | Betaquelle | Gammaquelle |\n|---|---|---|---|\n| 0,10 mm | 0 s⁻¹ | 500 s⁻¹ | 800 s⁻¹ |\n| 0,12 mm | 0 s⁻¹ | 460 s⁻¹ | 800 s⁻¹ |\n\n**Welche Quelle würdest du einbauen, und warum taugen die anderen beiden nicht?**\n\nÜberleg dabei, was die jeweilige Strahlung in der Folie macht. Später geht es auch um die Frage, wie gefährlich so ein Gerät für die Menschen an der Maschine ist.\n\nEine erste Idee reicht. Du kannst dir das Prinzip auch zuerst erklären lassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Betaquelle einbauen, weil bei ihr ein Teil der Teilchen in der Folie steckenbleibt und die Zählrate deshalb merklich auf die Dicke reagiert (500 auf 460 s⁻¹, also 8 % weniger bei 0,02 mm mehr). Alphastrahlung kommt gar nicht erst durch die Folie, und Gammastrahlung geht fast ungeschwächt durch, sodass man an der Zählrate keinen Unterschied sieht.",
+   "coach": [
+    "Genau richtig, auch mit der passenden Begründung für alle drei Quellen. Ein Detail zur Ergänzung: Die Betateilchen ionisieren unterwegs Atome der Folie und verlieren dabei Energie. Deshalb bleiben in dickerem Material mehr von ihnen stecken.\n\nJetzt eine neue Anwendung, bei der auch Nutzen und Gefahr vorkommen (Modellwerte).\n\n**Der Rauchmelder im Lager**\n\nIn einem Lager hängt ein Rauchmelder mit einer kleinen, fest eingebauten **Alphaquelle**. Sie strahlt in eine Luftkammer mit zwei Metallplatten. Zwischen den Platten liegt eine Spannung, eine Platte ist positiv, die andere negativ.\n\n- In sauberer Luft fließt zwischen ihnen ein Strom von **100 pA** (1 pA = 10⁻¹² A). Die Stromstärke gibt an, wie viel Ladung pro Sekunde transportiert wird.\n- Dringt Rauch ein, lagern sich Ionen an die Rauchteilchen an. Geladene Rauchteilchen wandern viel langsamer als einzelne Ionen. Treffen sich unterwegs entgegengesetzte Ladungen, können sie einander neutralisieren.\n- Bei Rauch sinkt der Strom auf **60 pA**. Unter **80 pA** gibt es Alarm.\n\na) Erkläre, wie in sauberer Luft ein Strom entsteht und warum er bei Rauch sinkt.\n\nb) Jemand will die Alphaquelle durch eine Gammaquelle gleicher Aktivität ersetzen. Beurteile, was sich für die Funktion und für Menschen im Raum ändert.\n\nc) Beurteile Nutzen und Gefährdung für zwei Fälle: Der Melder hängt unbeschädigt an der Decke. Jemand sägt ihn auf und wirbelt Staub aus der Quelle auf.\n\nd) In einem Heft steht: „Der Rauch hält die Alphateilchen auf. Deshalb zählt das Zählrohr im Melder weniger Impulse.“ Finde zwei Fehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wie der Strom entsteht und warum er sinkt**\n1. Die Alphateilchen ionisieren die Luft in der Kammer. Es entstehen positive Ionen und Elektronen, die sich zum Teil an Luftmoleküle anhängen und negative Ionen bilden.\n2. Durch die Spannung wandern die positiven Ladungen zur negativen Platte und die negativen zur positiven. Dieser Ladungstransport ist der Strom. Weil die Quelle ständig neue Ionen erzeugt, fließt er dauerhaft.\n3. Bei Rauch lagern sich Ionen an die viel schwereren Rauchteilchen an und werden dadurch langsam. Sie bleiben länger in der Kammer und treffen eher auf eine Gegenladung, die sie neutralisiert. So kommt pro Sekunde weniger Ladung an den Platten an.\n\nDer Strom sinkt von 100 pA auf 60 pA, also um 40 %. Das liegt unter der Schwelle von 80 pA, deshalb gibt es Alarm.\n\n**b) Gammaquelle statt Alphaquelle**\n- **Funktion:** Gammastrahlung geht fast ohne Wechselwirkung durch das bisschen Luft und erzeugt bei gleicher Aktivität viel weniger Ionen. Der Strom wäre schon in sauberer Luft viel kleiner als 100 pA, vermutlich weit unter 80 pA. Dann gäbe es Daueralarm. Auch mit einer neuen Schwelle wäre der winzige Strom schwer zu messen.\n- **Menschen:** Gammastrahlung durchdringt das Gehäuse und trifft die Personen im Raum. Die Belastung wäre also höher, ohne dass es etwas nützt. Der Tausch ist schlecht.\n\n**c) Nutzen und Gefährdung**\n- **Unbeschädigt:** Der Nutzen ist groß, weil ein Brand früh gemeldet wird. Die Gefährdung ist praktisch null, denn Alphastrahlung kommt nicht durch das Gehäuse und in Luft auch nur wenige Zentimeter weit.\n- **Aufgesägt:** Einen Nutzen gibt es nicht mehr, weil der Melder kaputt ist. Der Staub kann eingeatmet oder verschluckt werden. Dann strahlt das Material im Körper direkt auf das Gewebe, ohne schützende Hautschicht dazwischen. Alphateilchen ionisieren auf kurzer Strecke sehr dicht und schädigen Zellen stark. Das ist gefährlich: nicht öffnen, und wenn es doch passiert ist, den Raum verlassen und Fachleute holen.\n\n**d) Zwei Fehler**\n1. Im Melder ist kein Zählrohr, und es werden keine Impulse gezählt. Gemessen wird der Strom zwischen zwei Platten.\n2. Der Strom sinkt nicht, weil der Rauch die Alphateilchen aufhält, sondern weil sich die Ionen an die Rauchteilchen anlagern, langsam werden und sich eher neutralisieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark, das sitzt. Auch dieses Lernziel ist meiner Einschätzung nach erreicht und als beherrscht gespeichert.** 🎉\n\n- **a)** Ionisation, Ladungstransport und der langsamere Weg über die Rauchteilchen sind vollständig erklärt, und du hast den Wert mit der Alarmschwelle verglichen.\n- **b)** Du hast richtig erkannt, dass zu wenig Ionen entstehen und damit ein Fehlalarm droht, während die Menschen stärker bestrahlt werden.\n- **c)** Die Trennung zwischen Bestrahlung von außen und Aufnahme in den Körper ist genau der entscheidende Punkt.\n- **d)** Beide Fehler stimmen.\n\n**Eine Ergänzung zu b):** „Gleiche Aktivität“ heißt nur, dass gleich viele Kerne pro Sekunde zerfallen. Offen bleibt, wie viele Gammaquanten dabei entstehen und welche Energie sie haben. Wie viel größer die Belastung wäre, lässt sich daraus also noch nicht berechnen.\n\nGenau darum geht es im nächsten Thema, **„Strahlungsrisiken mit physikalischen Größen beurteilen“**. Zum Beispiel: Kann eine schwächere Quelle mehr belasten als eine viermal so aktive?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Anwendungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Du hast heute zwei Lernziele geschafft, das Geiger-Müller-Zählrohr und die Anwendungen ionisierender Strahlung. Beide sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Strahlungsrisiken mit physikalischen Größen beurteilen\n\nDie Leitfrage ist, wie man aus Messgrößen ein begründetes Urteil darüber gewinnt, was eine Strahlenquelle für einen Menschen bedeutet. Dazu ein Beispiel:\n\n> Ein Labor hat zwei kleine Gammaquellen aus demselben Nuklid, beide ohne Abschirmung.\n> - **Quelle P:** $2{,}0\\,\\mathrm{MBq}$, $4{,}0\\,\\mathrm{m}$ vom Arbeitsplatz entfernt\n> - **Quelle Q:** $0{,}50\\,\\mathrm{MBq}$, $0{,}50\\,\\mathrm{m}$ vom Arbeitsplatz entfernt\n\nZwei Größen musst du dabei auseinanderhalten:\n\n- **Aktivität $A$** (in Bq) zählt die Zerfälle pro Sekunde. Sie beschreibt nur die **Quelle**.\n- **Energiedosis $D = E_\\text{abs}/m$** (in $\\mathrm{Gy} = \\mathrm{J/kg}$) ist die aufgenommene Energie pro Masse. Sie beschreibt, was im **Gewebe** ankommt.\n\n**Was denkst du: Welche Quelle belastet den Arbeitsplatz stärker, und ungefähr um welchen Faktor?** Begründe kurz. Eine erste Vermutung reicht.\n\nWenn du lieber erst eine Erklärung zum Einfluss des Abstands möchtest, sag Bescheid. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir auch, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6a50c74-c922-508c-aa27-07bac2566955"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Quelle Q belastet den Arbeitsplatz stärker, etwa 16-mal so stark: Sie hat zwar nur ein Viertel der Aktivität, ist aber 8-mal näher, und wenn die Intensität mit $1/r^2$ abnimmt, ergibt das $\\frac{1}{4}\\cdot 8^2 = 16$.",
+   "coach": [
+    "**Richtig, und sauber begründet.** $\\frac{1}{4}\\cdot 8^2 = 16$ stimmt: Der kleine Abstand wiegt die geringere Aktivität mehr als auf.\n\nZu ergänzen sind die Bedingungen dafür. Beide Quellen müssen klein gegen den Abstand sein, und weder Luft noch ein Schirm dürfen merklich schwächen. Dass du direkt die Aktivitäten vergleichen kannst, liegt außerdem daran, dass beide dasselbe Nuklid enthalten.\n\nJetzt rechnest du mit der Dosis selbst.\n\n### Die Messsonde im Straßenbau\n\nIm Straßenbau prüft man mit einer kleinen Gammaquelle, wie dicht der Boden ist. Ohne Schirm beträgt die Energiedosis in Gewebe $90\\,\\mathrm{\\mu Gy}$ pro Stunde, wenn das Gewebe $0{,}50\\,\\mathrm{m}$ von der Quelle entfernt ist. Behandle die Quelle als punktförmig und vernachlässige die Schwächung in der Luft. Die Werte sind Modellwerte.\n\n**a)** Ein Stück Gewebe mit der Masse $0{,}40\\,\\mathrm{kg}$ ist $20$ Minuten lang in $0{,}50\\,\\mathrm{m}$ Abstand. Berechne seine Energiedosis und die aufgenommene Energie.\n\n**b)** Berechne die Energiedosis pro Stunde in $1{,}5\\,\\mathrm{m}$ Abstand.\n\n**c)** Eine Arbeit dauert $2{,}0$ Stunden. Die Energiedosis soll dabei höchstens $5{,}0\\,\\mathrm{\\mu Gy}$ betragen. Welcher Abstand ist mindestens nötig?\n\n**d)** Eine zweite Quelle aus demselben Nuklid hat die doppelte Aktivität. Vor ihr steht eine Bleiplatte, die ein Viertel der Dosis durchlässt. Jemand sagt: „Doppelte Aktivität, also doppeltes Risiko.“ Vergleiche beide Quellen in $0{,}50\\,\\mathrm{m}$ Abstand bei gleicher Zeit. Jede Dosis kann um bis zu $10\\,\\%$ von ihrem Wert abweichen. Ist dein Urteil trotzdem sicher?\n\nSchreib deine Rechenwege kurz dazu. Du kannst alles auf einmal schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 20 min sind ⅓ h.\n$D = 90\\,\\mathrm{\\mu Gy/h}\\cdot\\tfrac13\\,\\mathrm{h} = 30\\,\\mathrm{\\mu Gy}$\n$E = D\\cdot m = 30\\cdot10^{-6}\\,\\mathrm{J/kg}\\cdot 0{,}40\\,\\mathrm{kg} = 1{,}2\\cdot10^{-5}\\,\\mathrm{J} = 12\\,\\mathrm{\\mu J}$\n\n**b)** Der Abstand ist dreimal so groß, also ist die Dosisleistung ein Neuntel:\n$90/3^2 = 10\\,\\mathrm{\\mu Gy/h}$\n\n**c)** Erlaubt sind $5{,}0\\,\\mathrm{\\mu Gy}/2{,}0\\,\\mathrm{h} = 2{,}5\\,\\mathrm{\\mu Gy/h}$.\n$90\\cdot\\left(\\frac{0{,}50\\,\\mathrm{m}}{r}\\right)^2 \\le 2{,}5 \\Rightarrow r \\ge 0{,}50\\,\\mathrm{m}\\cdot\\sqrt{36} = 3{,}0\\,\\mathrm{m}$\nProbe: $90/36 = 2{,}5$, in 2 h also $5{,}0\\,\\mathrm{\\mu Gy}$. Passt.\n\n**d)** Zweite Quelle: $90\\cdot 2\\cdot\\tfrac14 = 45\\,\\mathrm{\\mu Gy}$ pro Stunde. Die erste liefert $90\\,\\mathrm{\\mu Gy}$ pro Stunde.\nMit $\\pm10\\,\\%$:\n- erste Quelle: $81$ bis $99\\,\\mathrm{\\mu Gy}$\n- zweite Quelle: $40{,}5$ bis $49{,}5\\,\\mathrm{\\mu Gy}$\n\nDie Bereiche überlappen nicht. Selbst im ungünstigsten Fall ist $49{,}5 < 81$, das Urteil ist also sicher: Die abgeschirmte zweite Quelle führt zur kleineren Dosis, etwa zur Hälfte (zwischen $0{,}41$ und $0{,}61$).\n\nDie Aussage „doppeltes Risiko“ ist damit falsch. Die Aktivität beschreibt nur die Quelle, für das Risiko zählt die Dosis im Gewebe, und da spielt die Abschirmung mit. Das gilt bei gleichem Abstand, gleicher Zeit und gleichem Gewebe. Ich nehme außerdem an, dass das Viertel für die Bleiplatte schon alles enthält, was hinter ihr ankommt.",
+   "coach": [
+    "**Alle vier Teile stimmen.** Besonders gut ist d): Du hast nicht nur die Mittelwerte verglichen, sondern auch die Grenzen geprüft und deine Annahmen genannt.\n\nEin Aspekt fehlt noch: die **Strahlungsart**. Gleich viel Energie pro Masse bedeutet nicht immer gleich viel Schaden. Deshalb gewichtet man die Energiedosis und erhält die Äquivalentdosis in Sievert:\n\n$$H = w_R \\cdot D$$\n\nDabei ist $w_R = 1$ für Gammastrahlung und $w_R = 20$ für Alphastrahlung.\n\n### Alpha oder Gamma?\n\nIn einem Labor gibt es zwei Präparate, einen Alphastrahler und einen Gammastrahler.\n\n**a)** Modellfall: Lungengewebe erhält entweder $0{,}20\\,\\mathrm{mGy}$ durch eingeatmeten alphastrahlenden Staub oder $1{,}0\\,\\mathrm{mGy}$ durch Gammastrahlung von außen. Jemand sagt: „Die Gammastrahlung liefert die fünffache Energiedosis, also ist sie hier riskanter.“ Beurteile das mit einer Rechnung.\n\n**b)** Jetzt liegt das Alphapräparat offen, aber unversehrt $30\\,\\mathrm{cm}$ von einer Person entfernt in Luft, und es gelangt nichts davon in den Körper. Jemand will die Dosis aus dem Wert in $3\\,\\mathrm{cm}$ Abstand mit dem $1/r^2$-Gesetz berechnen. Was hältst du davon, und wie schätzt du die Gefahr im Vergleich zum eingeatmeten Staub ein?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Gewichtet mit $H = w_R\\cdot D$:\n- Alpha: $H = 20\\cdot 0{,}20\\,\\mathrm{mGy} = 4{,}0\\,\\mathrm{mSv}$\n- Gamma: $H = 1\\cdot 1{,}0\\,\\mathrm{mGy} = 1{,}0\\,\\mathrm{mSv}$\n\nDie Aussage ist falsch. Obwohl die Gammastrahlung die fünffache Energiedosis liefert, ist die Äquivalentdosis durch den Alphastaub viermal so groß. Weil beide Male Lungengewebe getroffen wird, kann man das direkt vergleichen.\n\n**b)** Das $1/r^2$-Gesetz passt hier nicht. Es beschreibt nur, dass sich die Strahlung auf eine größere Fläche verteilt, und setzt voraus, dass unterwegs nichts verloren geht. Alphateilchen kommen in Luft aber nur wenige Zentimeter weit, soweit ich weiß etwa 3 bis 8 cm je nach Energie. In $30\\,\\mathrm{cm}$ Abstand kommt deshalb praktisch keine Alphastrahlung mehr an. Das $1/r^2$-Gesetz würde noch $\\left(\\tfrac{3}{30}\\right)^2 = \\tfrac{1}{100}$ des Werts vorhersagen, also viel zu viel.\n\nDie Gefahr durch das offene, unversehrte Präparat in 30 cm ist daher durch die Alphastrahlung praktisch null und viel kleiner als beim eingeatmeten Staub. Selbst direkt auf der Haut würde schon die oberste tote Hautschicht die Alphateilchen weitgehend stoppen. In der Lunge fehlt dieser Schutz, und die Teilchen geben ihre ganze Energie auf sehr kurzer Strecke an lebende Zellen ab.\n\nDas gilt aber nur, solange wirklich nichts abbröckelt oder aufgewirbelt wird. Falls das Präparat nebenbei auch Gammastrahlung aussendet, müsste man die extra betrachten.",
+   "coach": [
+    "**Das Lernziel „Strahlungsrisiken mit physikalischen Größen beurteilen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Quelle und Gewebe:** Du hast Aktivität und Dosis sauber getrennt, Energiedosis und aufgenommene Energie berechnet und mit $w_R$ gewichtet.\n- **Einflüsse:** Abstand, Dauer und Abschirmung hast du richtig einbezogen und den Mindestabstand korrekt bestimmt.\n- **Grenzen:** Du hast die Unsicherheit geprüft und begründet, warum $1/r^2$ bei Alphastrahlung in Luft versagt.\n\nZu deiner letzten Antwort: Die Einschränkungen zum Abbröckeln und zu zusätzlicher Gammastrahlung waren genau richtig.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach käme „Strahlendosis und Schutz“, wo die effektive Dosis für den ganzen Körper dazukommt.\n\n**Ist es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit sind **2 Lernkarten** fällig. Übe sie jetzt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "2dfd86d6-a864-561d-aac4-c44a4ae303f5",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e6a50c74-c922-508c-aa27-07bac2566955",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strahlendosis und Schutz\n\n$D$ und $H$ hast du schon sicher angewendet. Neu ist, wie man aus mehreren Geweben **eine Zahl für den ganzen Körper** bildet.\n\n### Die effektive Dosis\nGewebe sind unterschiedlich empfindlich. Deshalb bekommt jedes Gewebe $T$ einen Faktor $w_T$, und alle Faktoren zusammen ergeben 1:\n\n$$E_\\text{eff}=\\sum_T w_T\\cdot H_T$$\n\n**Beispiel:** Die Lunge hat $H = 240\\,\\mathrm{\\mu Sv}$ und $w_T = 0{,}12$, die Leber $H = 40\\,\\mathrm{\\mu Sv}$ und $w_T = 0{,}04$. Wenn sonst nichts getroffen wird, ist $E_\\text{eff} = 0{,}12\\cdot240 + 0{,}04\\cdot40 \\approx 30\\,\\mathrm{\\mu Sv}$.\n\nDie Faktoren sind Festlegungen für den Strahlenschutz bei kleinen Dosen. Sie sagen nicht voraus, ob ein einzelner Mensch krank wird.\n\n### Zwei Farben für dieselbe Energie?\nEine Simulation färbt zwei Modellgewebe nach ihrer Dosis. Gleiche Zahlenwerte erhalten dieselbe Farbe, verschiedene Zahlenwerte verschiedene Farben. Der Modellkörper besteht nur aus diesen beiden Geweben. Alle Wichtungsfaktoren sind erfunden.\n\n| | Gewebe 1 | Gewebe 2 |\n|---|---|---|\n| Masse | $1{,}0\\,\\mathrm{kg}$ | $2{,}0\\,\\mathrm{kg}$ |\n| aufgenommene Energie | $6{,}0\\,\\mathrm{\\mu J}$ | $6{,}0\\,\\mathrm{\\mu J}$ |\n| $w_R$ der Strahlung | $1$ | $2$ |\n| $w_T$ | $0{,}25$ | $0{,}75$ |\n\n**a)** Die Anzeige zeigt zuerst die Äquivalentdosis, dann die Energiedosis. Berechne die Werte und vergleiche jeweils die Farben.\n\n**b)** Berechne die effektive Dosis des Modellkörpers.\n\n**c)** In einem zweiten Lauf steht ein Schirm vor der Quelle. Die effektive Dosis beträgt nun $2{,}4\\,\\mathrm{\\mu Sv}$. Die Äquivalentdosis von Gewebe 1 ist $1{,}8\\,\\mathrm{\\mu Sv}$. Die Strahlungsarten bleiben gleich. Welche Energie hat Gewebe 2 aufgenommen?\n\n**d)** Jemand sagt: „Der Schirm senkt die effektive Dosis um $60\\,\\%$.“ Der zweite Lauf fand aber eine Halbwertszeit nach dem ersten statt. Beide Läufe waren gleich lang und kurz gegen die Halbwertszeit. Prüfe die Aussage und berechne, um wie viel Prozent der Schirm selbst die Dosis senkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ba16948b-5e07-54af-b77b-776e677c6906"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Äquivalentdosis $H = w_R\\cdot D$ mit $D = E_\\text{abs}/m$:\n\n- Gewebe 1: $D_1 = 6{,}0\\,\\mathrm{\\mu J}/1{,}0\\,\\mathrm{kg} = 6{,}0\\,\\mathrm{\\mu Gy}$, also $H_1 = 1\\cdot 6{,}0 = 6{,}0\\,\\mathrm{\\mu Sv}$\n- Gewebe 2: $D_2 = 6{,}0\\,\\mathrm{\\mu J}/2{,}0\\,\\mathrm{kg} = 3{,}0\\,\\mathrm{\\mu Gy}$, also $H_2 = 2\\cdot 3{,}0 = 6{,}0\\,\\mathrm{\\mu Sv}$\n\nBei der Äquivalentdosis haben beide Gewebe **dieselbe Farbe**, bei der Energiedosis **verschiedene Farben**, obwohl beide gleich viel Energie aufgenommen haben.\n\n**b)** $E_\\text{eff} = 0{,}25\\cdot 6{,}0 + 0{,}75\\cdot 6{,}0 = 6{,}0\\,\\mathrm{\\mu Sv}$\n\n**c)** $2{,}4 = 0{,}25\\cdot 1{,}8 + 0{,}75\\cdot H_2$\n$H_2 = (2{,}4 - 0{,}45)/0{,}75 = 2{,}6\\,\\mathrm{\\mu Sv}$\n$D_2 = H_2/w_R = 1{,}3\\,\\mathrm{\\mu Gy}$\n$E_\\text{abs} = 1{,}3\\,\\mathrm{\\mu Gy}\\cdot 2{,}0\\,\\mathrm{kg} = 2{,}6\\,\\mathrm{\\mu J}$\n\n**d)** Vom ersten zum zweiten Lauf sinkt $E_\\text{eff}$ von $6{,}0$ auf $2{,}4\\,\\mathrm{\\mu Sv}$, das sind tatsächlich $60\\,\\%$ weniger. Das liegt aber nicht nur am Schirm: Nach einer Halbwertszeit ist die Aktivität nur noch halb so groß. Ohne Schirm hätte der zweite Lauf also $3{,}0\\,\\mathrm{\\mu Sv}$ ergeben.\n$2{,}4/3{,}0 = 0{,}80$, der Schirm selbst senkt die effektive Dosis also nur um **$20\\,\\%$**. Die Aussage ist falsch.\n\nProbe: $0{,}5\\cdot 0{,}8 = 0{,}4$, und $2{,}4/6{,}0 = 0{,}4$. Passt.\n\nDabei nehme ich an, dass Abstand und Anordnung in beiden Läufen gleich waren. Die $20\\,\\%$ gelten auch nur für die effektive Dosis: Bei den einzelnen Geweben wirkt der Schirm in diesen Modellzahlen unterschiedlich stark.",
+   "coach": [
+    "**Alle vier Teile sind richtig.** In c) hast du sauber bis zur Energie zurückgerechnet. In d) hast du Schirm und radioaktiven Zerfall korrekt getrennt. Auch deine letzte Bemerkung stimmt: Ohne Schirm wären es je Gewebe $3{,}0\\,\\mathrm{\\mu Sv}$ gewesen. Gewebe 1 wird also um $40\\,\\%$ entlastet, Gewebe 2 nur um etwa $13\\,\\%$.\n\nEines möchte ich noch sehen. Bisher stand in der Aufgabe, welche Dosisgröße du berechnen sollst. **Jetzt wählst du sie selbst.**\n\n### Drei Fragen, ein Datensatz\n\nIn einem Modellfall werden nur zwei Gewebe getroffen:\n\n| | Lunge | Magen |\n|---|---|---|\n| Masse | $1{,}0\\,\\mathrm{kg}$ | $0{,}15\\,\\mathrm{kg}$ |\n| Energie durch Alphastrahlung | $10\\,\\mathrm{\\mu J}$ | keine |\n| Energie durch Gammastrahlung | $10\\,\\mathrm{\\mu J}$ | $15\\,\\mathrm{\\mu J}$ |\n| $w_T$ | $0{,}12$ | $0{,}12$ |\n\nWie bisher gilt $w_R = 20$ für Alpha- und $w_R = 1$ für Gammastrahlung.\n\n1. Welches Gewebe erwärmt sich durch die Bestrahlung stärker? Nimm an, dass beide Gewebe dieselbe Wärmekapazität pro Kilogramm haben und keine Wärme abgeben.\n2. In welchem Gewebe ist nach Strahlenschutzmaßstab die biologische Belastung größer?\n3. Für die Bevölkerung gilt ein Grenzwert von $1\\,\\mathrm{mSv}$ pro Jahr für den ganzen Körper. Welchen Anteil davon schöpft diese eine Bestrahlung aus?\n\nNenne jeweils die Größe, die du wählst, begründe die Wahl in einem Satz und rechne."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erwärmung: Energiedosis $D = E_\\text{abs}/m$**\nFür die Temperaturerhöhung zählt nur die Energie pro Masse, egal von welcher Strahlungsart ($\\Delta T = D/c$, ohne Wärmeabgabe).\n\n- Lunge: $D = (10+10)\\,\\mathrm{\\mu J}/1{,}0\\,\\mathrm{kg} = 20\\,\\mathrm{\\mu Gy}$\n- Magen: $D = 15\\,\\mathrm{\\mu J}/0{,}15\\,\\mathrm{kg} = 100\\,\\mathrm{\\mu Gy}$\n\nDer **Magen** erwärmt sich stärker, und zwar 5-mal so stark. Messbar ist das aber nicht: Mit angenommenen $c \\approx 3500\\,\\mathrm{J/(kg\\,K)}$ sind es nur etwa $3\\cdot10^{-8}\\,\\mathrm{K}$.\n\n**2. Biologische Belastung: Äquivalentdosis $H = \\sum w_R\\cdot D_R$**\nSie berücksichtigt, dass Alphastrahlung bei gleicher Energiedosis mehr Schaden anrichtet.\n\n- Lunge: $H = 20\\cdot 10\\,\\mathrm{\\mu Gy} + 1\\cdot 10\\,\\mathrm{\\mu Gy} = 210\\,\\mathrm{\\mu Sv}$\n- Magen: $H = 1\\cdot 100\\,\\mathrm{\\mu Gy} = 100\\,\\mathrm{\\mu Sv}$\n\nDie **Lunge** ist stärker belastet, etwa 2,1-mal so stark. Weil $w_T$ bei beiden gleich ist, ändert die Gewebewichtung an der Reihenfolge nichts.\n\n**3. Anteil am Grenzwert: effektive Dosis $E_\\text{eff} = \\sum w_T\\cdot H_T$**\nDer Grenzwert gilt für den ganzen Körper, deshalb muss ich die Gewebe gewichtet zusammenfassen.\n\n$E_\\text{eff} = 0{,}12\\cdot 210 + 0{,}12\\cdot 100 = 25{,}2 + 12 = 37{,}2\\,\\mathrm{\\mu Sv} = 0{,}0372\\,\\mathrm{mSv}$\n\n$0{,}0372/1 = 3{,}7\\,\\%$ des Jahresgrenzwerts.\n\nDabei nehme ich an, dass wirklich nur diese beiden Gewebe getroffen werden. Soweit ich weiß, gilt der Grenzwert außerdem für die Summe der zusätzlichen Belastung aus künstlichen Quellen im Jahr, ohne natürliche Strahlung und Medizin. Die 3,7 % heißen also nicht, dass unterhalb der Grenze gar kein Risiko besteht.",
+   "coach": [
+    "**Alle drei Antworten sind richtig. Das Lernziel „Strahlendosis und Schutz“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Passende Größe gewählt:** Energiedosis für die Erwärmung, Äquivalentdosis für die Belastung eines Gewebes, effektive Dosis für den Vergleich mit dem Ganzkörpergrenzwert.\n- **Rechnung:** Bei der Lunge hast du Alpha- und Gammaanteil richtig getrennt gewichtet und addiert. Die Rangfolge kehrt sich gegenüber der Energiedosis um, was du klar gezeigt hast.\n- **Einordnung:** Du hast richtig gesagt, dass 3,7 % eines Grenzwerts keine Aussage „ohne Risiko“ sind. Auch deine Abschätzung der winzigen Erwärmung passt.\n\nAls Nächstes sind **2 Lernkarten** fällig. Danach kannst du wählen, wie es weitergeht, zum Beispiel mit der Prüfungsaufgabe „Das leuchtende Zifferblatt im Museum“ oder einem neuen Thema.\n\n**Ist es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zu den Dosisgrößen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "31fecdfc-510f-5877-921f-fe52ec004f2d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "2dfd86d6-a864-561d-aac4-c44a4ae303f5",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfung geladen und stelle dir jetzt die ganze Aufgabe.\n\nDein aktives Lernziel: Das leuchtende Zifferblatt im Museum\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen **in einer Abgabe** ab. Vorher gibt es keine Hinweise oder Zwischenkorrekturen.\n\n---\n\nEin Technikmuseum will ein altes Flugzeuginstrument zeigen. Seine Zeiger sind dünn mit Leuchtfarbe bestrichen. Die Farbe enthält Radium-226 und einen Leuchtstoff. Der Leuchtstoff sendet Licht aus, wenn Strahlung in ihm Energie abgibt. Die Nukliddaten und die Wichtungsfaktoren in dieser Aufgabe sind echt und gerundet. Die Messwerte und die Vorgaben des Museums sind erfunden.\n\n### A.\nDas Instrument ist seit Jahrzehnten dicht verschlossen. Kurzlebige Nuklide der Zerfallsreihe werden darin ständig nachgebildet. Vor den Zeigern sitzt ein $2\\,\\mathrm{mm}$ dickes Glas. Es schwächt Betastrahlung ähnlich wie gleich dickes Aluminium. Vor dem Glas zeigt ein Messgerät deutlich mehr als den Hintergrund. Jemand sagt: „Radium-226 ist ein Alphastrahler. Alphateilchen kommen nicht durch das Glas. Also ist das Messgerät defekt.“\n\nEine Nuklidkarte liefert diese Felder, geordnet nach $Z$ und $N$. Es bedeuten $\\mathrm{a}$ Jahr und $\\mathrm{d}$ Tag.\n\n| $Z$ | $N$ | Element | Halbwertszeit | Zerfallsart | Gammastrahlung dabei |\n|---|---|---|---|---|---|\n| $82$ | $128$ | Blei | $22\\,\\mathrm{a}$ | $\\beta^-$ | schwach |\n| $82$ | $132$ | Blei | $27\\,\\mathrm{min}$ | $\\beta^-$ | stark |\n| $83$ | $131$ | Bismut | $20\\,\\mathrm{min}$ | $\\beta^-$ | stark |\n| $84$ | $130$ | Polonium | $0{,}16\\,\\mathrm{ms}$ | $\\alpha$ | kaum |\n| $84$ | $134$ | Polonium | $3{,}1\\,\\mathrm{min}$ | $\\alpha$ | kaum |\n| $86$ | $136$ | Radon | $3{,}8\\,\\mathrm{d}$ | $\\alpha$ | kaum |\n| $88$ | $138$ | Radium | $1600\\,\\mathrm{a}$ | $\\alpha$ | schwach |\n\nRekonstruiere die Zerfallsreihe von Radium-226 bis Blei-210. Nenne zu jedem Schritt die Zerfallsart. Beurteile damit die Aussage. Erkläre dabei, welche Strahlung aus welchen Nukliden der Reihe vor allem durch das Glas gelangt.\n\nBei einem zweiten Instrument ist das Glas zerbrochen. Seine Farbe bröckelt, und man kann Staub davon einatmen. Beurteile die Radiumfarbe nun als Anwendung. Erkläre, warum gerade Alphateilchen in der dünnen Farbschicht viel Licht erzeugen, und nenne den Nutzen, den die Farbe früher im Flugzeug hatte. Vergleiche dann, auf welchem Weg Strahlung bei jedem der beiden Instrumente lebendes Gewebe erreichen kann. Begründe, ob das Museum beide Instrumente gleich behandeln darf.\n\n### B.\nDas Museum testet ein Zählrohr mit einer Prüfquelle in zwei Einstellungen. Sie unterscheiden sich nur in der Spannung am Rohr. Ein zweites Gerät misst, wie viele Elektronen ein Teilchen selbst im Gas freisetzt. Das sind die ersten Elektronen. Je mehr Energie das Teilchen im Gas abgibt, desto mehr sind es.\n\n| erste Elektronen | Impulshöhe in Einstellung $1$ | Impulshöhe in Einstellung $2$ |\n|---|---|---|\n| $30$ | $0{,}60\\,\\mathrm{mV}$ | $1{,}50\\,\\mathrm{V}$ |\n| $90$ | $1{,}80\\,\\mathrm{mV}$ | $1{,}49\\,\\mathrm{V}$ |\n| $240$ | $4{,}80\\,\\mathrm{mV}$ | $1{,}51\\,\\mathrm{V}$ |\n\nEntscheide anhand der Daten, welche Einstellung der Betrieb als Geiger-Müller-Zählrohr ist. Erkläre für diese Einstellung, wie aus den ersten Elektronen ein Impuls wird und warum die drei Impulse fast gleich hoch sind. Jemand schlägt vor: „Wir messen vor dem Instrument im Geiger-Müller-Betrieb. An der Impulshöhe lesen wir ab, wie energiereich die Strahlung ist.“ Beurteile den Vorschlag. In Einstellung $1$ erscheint ein Impuls mit $3{,}0\\,\\mathrm{mV}$. Berechne, wie viele erste Elektronen dazu gehören.\n\n### C.\nFür den Staub des zweiten Instruments rechnet das Museum mit einem Modell: Eine Modellperson atmet Staub mit Radium-226 ein. Danach bleibt die Aktivität von Radium-226 in ihrer Lunge $30$ Tage lang gleich. Gezählt werden nur die Alphazerfälle von Radium-226 selbst. Die gesamte Energie $Q$, die bei jedem dieser Zerfälle frei wird, bleibt in der Lunge. Die schwache Gammastrahlung dabei wird nicht getrennt betrachtet. Das Modell gewichtet die gesamte Energie $Q$ wie Alphastrahlung mit $w_R=20$. Die Lunge wiegt $1{,}0\\,\\mathrm{kg}$ und hat den Faktor $w_T=0{,}12$. Andere Gewebe nehmen nichts auf.\n\n| Atom | Masse |\n|---|---|\n| Helium-4 | $4{,}00260\\,\\mathrm{u}$ |\n| Polonium-218 | $218{,}00897\\,\\mathrm{u}$ |\n| Radon-222 | $222{,}01758\\,\\mathrm{u}$ |\n| Radium-226 | $226{,}02541\\,\\mathrm{u}$ |\n\nDas sind durchweg Atommassen. Vor und nach dem Zerfall sind gleich viele Elektronen mitgezählt. Ihre Massen heben sich in der Differenz auf. Verwende $1\\,\\mathrm{u}\\,c^2\\approx931{,}5\\,\\mathrm{MeV}$ und $1\\,\\mathrm{MeV}\\approx1{,}602\\cdot10^{-13}\\,\\mathrm{J}$.\n\nDas Museum gibt vor: Die effektive Dosis in den $30$ Tagen darf in diesem Modell höchstens $0{,}10\\,\\mathrm{mSv}$ betragen. Bestimme die größte Aktivität von Radium-226 in der Lunge, die das zulässt. Zeige den Rechenweg und runde sinnvoll auf ganze Becquerel.\n\nDie Kuratorin stellt zwei Fragen für den Fall, dass die Vorgabe von $0{,}10\\,\\mathrm{mSv}$ gerade erreicht wird: „Wie viel Energie hat jedes Kilogramm Lunge aufgenommen? Und wie stark ist die Lunge belastet, wenn man auch die Strahlungsart berücksichtigt?“ Entscheide, welche Dosisgröße jede Frage beantwortet, begründe deine Wahl und gib beide Werte an. Nenne außerdem einen Grund aus der Zerfallsreihe, warum die wirkliche Dosis bei der berechneten Aktivität größer sein kann als im Modell.\n\n### D.\nZurück zum unbeschädigten Instrument. Eine Aufsicht sitzt $0{,}50\\,\\mathrm{m}$ davor. An diesem Platz misst das Museum die Impulse pro Minute, zuerst ohne Schirm und dann nacheinander mit zwei verschiedenen Schirmen. Nur der Schirm ändert sich. Acrylglas ist ein durchsichtiger Kunststoff mit geringer Dichte. Der Hintergrund ist abgezogen. Für jede der drei Anordnungen bestimmt das Museum außerdem die effektive Dosis pro Stunde für denselben Modellkörper an diesem Platz. Jeder Dosiswert der Tabelle kann um bis zu $0{,}04\\,\\mathrm{\\mu Sv}$ abweichen.\n\n| Schirm | Impulse des Geiger-Müller-Zählrohrs pro Minute | effektive Dosis pro Stunde |\n|---|---|---|\n| keiner | $900$ | $0{,}80\\,\\mathrm{\\mu Sv}$ |\n| Acrylglas, $5\\,\\mathrm{mm}$ | $450$ | $0{,}76\\,\\mathrm{\\mu Sv}$ |\n| Bleiglas, $25\\,\\mathrm{mm}$ | $90$ | $0{,}40\\,\\mathrm{\\mu Sv}$ |\n\nJemand kennt nur die Impulse und schreibt: „Das Acrylglas halbiert die Dosis. Das Bleiglas senkt sie sogar auf ein Zehntel.“ Berechne aus den Tabellenwerten für jeden Schirm, um wie viel Prozent er die effektive Dosis senkt, und beurteile beide Sätze. Erkläre, wie es dazu kommen kann, dass Impulse und Dosis so verschieden stark sinken. Nutze dafür die Arbeitsweise des Zählrohrs und das Durchdringungsvermögen der Strahlungsarten.\n\nDas Bleiglas wird eingebaut. Die Aufsicht sitzt $600$ Stunden im Jahr an ihrem Platz. Dabei soll die effektive Dosis durch das Instrument höchstens $100\\,\\mathrm{\\mu Sv}$ betragen. Berechne den kleinsten Abstand zum Instrument, der das trotz der Unsicherheit der Dosiswerte sicher einhält. Begründe, mit welchem Dosiswert du rechnest, und runde sinnvoll auf ganze Zentimeter. Behandle das Instrument als punktförmig und vernachlässige die Schwächung in der Luft. Das Bleiglas lässt bei jedem Abstand denselben Anteil durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "31fecdfc-510f-5877-921f-fe52ec004f2d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "31fecdfc-510f-5877-921f-fe52ec004f2d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ba16948b-5e07-54af-b77b-776e677c6906"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 33.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zerfallsreihe und Zifferblatt**\n\nBei α sinken Z und N je um 2, bei β⁻ steigt Z um 1 und N sinkt um 1:\n\nRa-226 (88|138) →α→ Rn-222 (86|136) →α→ Po-218 (84|134) →α→ Pb-214 (82|132) →β⁻→ Bi-214 (83|131) →β⁻→ Po-214 (84|130) →α→ Pb-210 (82|128)\n\n**Urteil:** Die Aussage ist falsch. Richtig ist, dass Ra-226 ein α-Strahler ist und α-Teilchen nicht durch das Glas kommen. In dem dichten Instrument werden aber die Folgenuklide ständig nachgebildet. Durch das Glas gelangt vor allem:\n- **γ-Strahlung aus Pb-214 und Bi-214** (in der Tabelle „stark“), die nur wenig geschwächt wird.\n- **Ein Teil der β-Strahlung**, vor allem die energiereiche. Nach meinem Schulwissen stoppen wenige Millimeter Aluminium β-Strahlung weitgehend, bei 2 mm kommen die schnellsten Elektronen noch durch, ich denke besonders die aus Bi-214. Die Energien stehen aber nicht in der Aufgabe.\n\nDas Messgerät muss also nicht defekt sein.\n\n**Radiumfarbe als Anwendung:** α-Teilchen haben eine sehr kurze Reichweite und ionisieren sehr dicht. Sie geben deshalb schon in der dünnen Farbschicht praktisch ihre ganze Energie ab, auch an den Leuchtstoff, und erzeugen so viel Licht. Der Nutzen war, dass man die Instrumente im Flugzeug nachts ohne Strom und ohne Beleuchtung ablesen konnte.\n\n**Wege ins Gewebe:**\n- **Unbeschädigt:** nur von außen, durch γ-Strahlung und einen Teil der β-Strahlung.\n- **Zerbrochen:** zusätzlich kann Staub eingeatmet oder verschluckt werden und an Haut und Händen haften. Außerdem kann das Gas Radon-222 entweichen. Dann treffen α-Teilchen ohne schützende Hautschicht direkt lebende Zellen.\n\nDas Museum darf beide **nicht gleich behandeln**. Das dichte Instrument kann man mit Abstand und Abschirmung zeigen. Das zerbrochene gehört nicht offen ausgestellt und nicht angefasst, sondern luftdicht verschlossen und von Fachleuten behandelt. Der frühere Nutzen rechtfertigt heute nicht das Risiko durch offenen Staub.\n\n**B. Zählrohr**\n\n**Einstellung 2** ist der Geiger-Müller-Betrieb, weil die Impulshöhe mit etwa 1,5 V fast unabhängig von der Zahl der ersten Elektronen ist. In Einstellung 1 ist sie dazu proportional.\n\n**Impulsentstehung:** Die ersten Elektronen werden zum dünnen Anodendraht beschleunigt. Im starken Feld nahe am Draht gewinnen sie genug Energie, um weitere Atome zu ionisieren, so entsteht eine Lawine. UV-Licht aus der Lawine löst an anderen Stellen neue Lawinen aus, bis die Entladung den ganzen Draht erfasst hat. Die langsamen positiven Ionen schwächen dann das Feld, und die Entladung erlischt (unterstützt durch ein Löschgas). Der Impuls fließt als Spannung über einen Widerstand ab. Seine Höhe hängt daher vom Rohr und der Spannung ab, nicht davon, ob am Anfang 30 oder 240 Elektronen da waren.\n\n**Vorschlag:** Er funktioniert nicht, denn im GM-Betrieb geht die Information über die Energie in der Impulshöhe verloren. Man kann nur zählen.\n\n**Einstellung 1:** 0,60 mV/30 = 1,80/90 = 4,80/240 = 0,020 mV je Elektron.\nN = 3,0 mV / 0,020 mV = **150 erste Elektronen**\n\n**C. Modell für den Staub**\n\nQ = (226,02541 − 222,01758 − 4,00260) u · c² = 0,00523 u · c² = 4,87 MeV = 7,80·10⁻¹³ J\n\nRückwärts vom Grenzwert:\n- H = E_eff/w_T = 0,10 mSv / 0,12 = 0,833 mSv\n- D = H/w_R = 0,833 mSv / 20 = 41,7 µGy\n- E = D·m = 41,7 µJ\n- Zerfälle: N = 41,7·10⁻⁶ J / 7,80·10⁻¹³ J = 5,34·10⁷\n- t = 30 · 86400 s = 2,592·10⁶ s\n- A = N/t = 20,6 Bq\n\nDa es eine Höchstgrenze ist, runde ich ab: **A_max = 20 Bq**.\nProbe: 20 Bq ergeben 0,097 mSv, 21 Bq schon 0,102 mSv.\n\n**Fragen der Kuratorin** (Vorgabe genau erreicht):\n- Energie pro Kilogramm: **Energiedosis D ≈ 42 µGy**, also 42 µJ je kg, weil sie genau die aufgenommene Energie pro Masse ist.\n- Belastung der Lunge mit Strahlungsart: **Äquivalentdosis H ≈ 0,83 mSv**, weil sie mit w_R die stärkere Wirkung der α-Strahlung berücksichtigt.\n\n**Warum die Dosis wirklich größer sein kann:** Aus Ra-226 entstehen in der Lunge Folgenuklide (Rn-222, Po-218, Pb-214, Bi-214, Po-214). Soweit sie dort bleiben, liefern sie weitere α- und β-Zerfälle, die das Modell nicht zählt. Radon als Gas wird allerdings teilweise ausgeatmet.\n\n**D. Schirme und Abstand**\n\n- Acrylglas: 0,76/0,80 = 0,95, also **5 % weniger**\n- Bleiglas: 0,40/0,80 = 0,50, also **50 % weniger**\n\n**Beide Sätze sind falsch.** Die Impulse sinken auf die Hälfte bzw. ein Zehntel, die Dosis aber nicht. Mit ±0,04 µSv liegt die Senkung beim Acrylglas zwischen etwa −5 % und 14 %, sie ist also nicht einmal sicher nachgewiesen. Beim Bleiglas liegt sie zwischen etwa 42 % und 57 %.\n\n**Erklärung:** Das Zählrohr zählt Teilchen, jedes gibt einen gleich hohen Impuls, egal wie viel Energie es bringt. β-Teilchen, die ins Rohr gelangen, werden fast alle gezählt, γ-Quanten dagegen nur zu einem kleinen Teil. Das Acrylglas stoppt viel β-Strahlung, lässt γ aber fast ungehindert durch. Damit fallen viele Impulse weg. Zur effektiven Dosis trägt β von außen wenig bei, weil es nur die Haut und oberflächennahes Gewebe erreicht. Das dicke, dichte Bleiglas hält die restliche β-Strahlung zurück und schwächt auch die γ-Strahlung deutlich. Impulse sind also kein direktes Maß für die Dosis.\n\n**Mindestabstand:**\nIch rechne mit dem größtmöglichen Wert 0,40 + 0,04 = **0,44 µSv/h**, weil der Grenzwert auch im ungünstigsten Fall eingehalten werden soll.\n\nErlaubt: 100 µSv / 600 h = 0,1667 µSv/h\nr ≥ 0,50 m · √(0,44/0,1667) = 0,50 m · 1,625 = 0,812 m\n\nAufgerundet: **r_min = 82 cm**.\nProbe: 0,44 · (50/82)² · 600 = 98 µSv ≤ 100 µSv. Bei 81 cm wären es 101 µSv, also zu viel.\n\nDas gilt für das unbeschädigte Instrument mit eingebautem Bleiglas.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung ist die Prüfung „Das leuchtende Zifferblatt im Museum“ damit bewältigt und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zerfallsreihe | 3 / 3 | Die Reihe ist vollständig mit allen Zerfallsarten. Du hast die Aussage über Pb-214 und Bi-214 widerlegt, die Leuchtwirkung erklärt und äußere Bestrahlung von eingeatmetem Staub unterschieden. |\n| **B** Zählrohr | 3 / 3 | Einstellung 2 ist richtig erkannt, Lawine, Ausbreitung und Selbstbegrenzung sind erklärt, der Vorschlag ist begründet abgelehnt, und 150 Elektronen stimmen. |\n| **C** Staubmodell | 3 / 3 | Der Rechenweg rückwärts ist sauber, du hast auf 20 Bq abgerundet, D und H richtig zugeordnet und die Folgenuklide genannt. |\n| **D** Schirme | 3 / 3 | 5 % und 50 % stimmen, beide Sätze sind verworfen, die Unterschiede erklärt und mit 0,44 µSv/h der Mindestabstand 82 cm bestimmt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In zwei Punkten ist sie etwas vorsichtiger:\n- **Impulse durch das Glas (A):** Aus der Tabelle lässt sich nicht ablesen, ob β- oder γ-Strahlung die meisten Impulse auslöst.\n- **Schirme (D):** Dass das Acrylglas vor allem β-Teilchen abfängt, passt gut zu den Messwerten. Bewiesen ist es durch sie allein aber nicht.\n\nAls Nächstes käme „Gravitationswellen und elektromagnetische Wellen vergleichen“.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch etwas zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31fecdfc-510f-5877-921f-fe52ec004f2d",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 32.5
+   }
+  }
+ ]
+}

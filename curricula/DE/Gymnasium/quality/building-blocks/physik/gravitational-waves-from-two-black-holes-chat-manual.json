@@ -1,0 +1,1314 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "b756986e-fa12-51ca-831d-b4ac4b739e65",
+ "label": "gravitational-waves-from-two-black-holes",
+ "title": "Gravitationswellen zweier Schwarzer Löcher",
+ "taskId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+ "contentSha256": "sha256:ea8bc479f1e54666fe17417fc116d4b627ee5d6b2e04313a66f05cc995bee943",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:29c291579bb17da584bbbc6d32a2ea44f728ae35106ed2aaaa6c2a0c2e725e95"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0404e8c4",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-detector-counts-to-radiation-dose",
+   "gravitational-waves-from-two-black-holes",
+   "galaxy-rotation-and-dark-matter",
+   "electrical-signals-at-the-surface-of-the-body"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-0404e8c4/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:39fce5c00d1fb307a63f5b42cda36fea95335be6349162f5bb4d28d301468f13",
+   "sha256": "sha256:93388ddaccde94868aa7920174b543db7abc4d3ae650d9e46645d4cde283c7fc",
+   "bytes": 272901,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 172,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 20,
+   "firstGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+     "completed": true,
+     "turn": 22,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+     "completed": true,
+     "turn": 28,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+     "completed": true,
+     "turn": 32,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 3,
+   "stoppedAtGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 18,
+    "maxPoints": 18,
+    "passingPoints": 15,
+    "taskRevision": "sha256:fd546758f65e75c1488d507fa0348215798dd65f826b39c777b6c0536a943169",
+    "rubricRevision": "sha256:869a6b627ca7e1ce9247d3b774769b81599808e5fe60a5d8ee53fd30aa014443",
+    "fingerprint": "sha256:85046abe36b78f0f7a748ca6b4d2495358ea94e134df5cfd2752b2df5e889856",
+    "passedAt": "2026-12-28T02:30:50.478692Z"
+   },
+   "earnedPoints": 18,
+   "maxPoints": 18,
+   "passingPoints": 15,
+   "presentedInTurn": 33,
+   "taskCoverage": 1,
+   "handedInTurn": 34,
+   "evaluatedInTurn": 34,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 34,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 18,
+   "savedInTurn": 34,
+   "receipt": {
+    "earnedPoints": 18,
+    "maxPoints": 18,
+    "passingPoints": 15,
+    "taskRevision": "sha256:fd546758f65e75c1488d507fa0348215798dd65f826b39c777b6c0536a943169",
+    "rubricRevision": "sha256:869a6b627ca7e1ce9247d3b774769b81599808e5fe60a5d8ee53fd30aa014443",
+    "fingerprint": "sha256:85046abe36b78f0f7a748ca6b4d2495358ea94e134df5cfd2752b2df5e889856",
+    "passedAt": "2026-12-28T02:30:50.478692Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+   "toTitle": "Kosmische Strukturen einordnen",
+   "to": {
+    "block": "galaxy-rotation-and-dark-matter",
+    "unitId": "182d3d45-f918-5d0f-9dfe-94548134ac34"
+   },
+   "turn": 35,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 35,
+   "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:27:33.685Z",
+   "endedAt": "2026-12-28T02:28:32.642Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:28:33.686Z",
+   "endedAt": "2026-12-28T02:31:12.973Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ba16948b-5e07-54af-b77b-776e677c6906": "Gravitationswellen und elektromagnetische Wellen vergleichen",
+  "09995ab9-86aa-5b02-8a58-62b16a37831d": "Entstehung von Gravitationswellen mit begrenzter Analogie erklären",
+  "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c": "Chirp-Masse aus der Frequenzentwicklung eines Gravitationswellensignals erschließen",
+  "525da372-9039-5b30-a9d2-b6d56f6e5bf9": "Gravitationswellen zweier Schwarzer Löcher",
+  "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7": "Kosmische Strukturen einordnen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "e19fccd7-6a35-5c9e-86e1-dcca76481e9c": "Elektrische Dipolfelder mit dem EKG verknüpfen"
+ },
+ "cost": {
+  "coachUsd": 0.9169,
+  "learnerUsd": 0.1448,
+  "totalUsd": 1.0617
+ },
+ "startedAt": "2026-12-28T02:27:33.685Z",
+ "finishedAt": "2026-12-28T02:31:12.973Z",
+ "transcript": [
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Gravitationswellen und elektromagnetische Wellen vergleichen**\n\nIm August 2017 registrierten Messgeräte eine Gravitationswelle. Zwei Neutronensterne waren verschmolzen. Etwa 1,7 s nach dem im Signal erkennbaren Zeitpunkt der Verschmelzung traf aus derselben Himmelsgegend ein Blitz aus Gammastrahlung ein. Beide Wellen waren rund 130 Millionen Jahre unterwegs gewesen.\n\n**Was haben Gravitationswellen und elektromagnetische Wellen deiner Meinung nach gemeinsam, und worin unterscheiden sie sich?** Denk zum Beispiel daran, was da eigentlich schwingt, wie schnell die Wellen sind und was Materie mit ihnen macht. Verrät dir die Ankunft mit nur 1,7 s Abstand etwas darüber?\n\nSchreib auf, was du schon weißt, Vermutungen sind willkommen. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gravitationswellen und elektromagnetische Wellen vergleichen\n\nDu hast dafür schon zwei Grundlagen nachgewiesen: das elektromagnetische Spektrum und die Gravitation als Geometrie der Raumzeit. Daran knüpfen wir an.\n\n**Der Aufhänger:** Im August 2017 verschmolzen zwei Neutronensterne. Zuerst wurde die Gravitationswelle registriert. Etwa $1{,}7\\,\\mathrm s$ nach dem Zeitpunkt der Verschmelzung, den man aus diesem Signal ablas, traf aus derselben Himmelsgegend ein Gammablitz ein. Beide waren rund $1{,}3\\cdot10^8$ Jahre unterwegs.\n\n**Deine erste Idee** (Vermutungen sind ausdrücklich erlaubt):\n\n1. Was verraten diese $1{,}7\\,\\mathrm s$ nach so langer Reise über das Tempo der beiden Wellen?\n2. Was „schwingt“ bei einer elektromagnetischen Welle, und was bei einer Gravitationswelle? Woran würdest du jeweils merken, dass eine vorbeiläuft?\n\nWenn dir das noch neu ist, sag einfach „Erklär mal“, dann erkläre ich es zuerst an einem Beispiel. Falls du an diesem Thema schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Beide kamen nach etwa 130 Millionen Jahren fast gleichzeitig an, also müssen Gravitationswellen praktisch genauso schnell sein wie Licht. Die 1,7 s könnten auch daher kommen, dass der Gammablitz erst etwas später entstanden ist.\n2. Bei der elektromagnetischen Welle schwingen elektrisches und magnetisches Feld, man merkt das daran, dass Ladungen in Bewegung geraten, z. B. in einer Antenne. Bei der Gravitationswelle schwingt, glaube ich, die Raumzeit selbst, sodass sich Abstände kurz ändern, was man mit einem Interferometer wie LIGO misst.",
+   "coach": [
+    "Das sitzt. Du hast die Laufzeit richtig gedeutet und auch bedacht, dass die $1{,}7\\,\\mathrm s$ schon an der Quelle entstanden sein können. Ebenso treffen Felder und Ladungen auf der einen Seite, Raumzeit und Abstände auf der anderen den Kern. Dein „glaube ich“ kannst du streichen.\n\n**Jetzt eine neue Situation:** Tief im Inneren eines Sterns läuft ein heftiger, unsymmetrischer Vorgang ab. Er erzeugt gleichzeitig Licht und eine Gravitationswelle. Um den Stern liegen dicke Gas- und Staubschichten.\n\na) Was erwartest du: Was erreicht uns von den beiden Signalen wann und in welchem Zustand? Begründe das mit einem Unterschied zwischen den Wellen, den wir noch nicht besprochen haben.\n\nb) Jemand sagt: „Gravitationswellen sind also etwas völlig anderes als Licht. Außer dem Tempo haben sie nichts gemeinsam.“ Widersprich mit mindestens zwei weiteren Gemeinsamkeiten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Ich erwarte, dass zuerst die Gravitationswelle ankommt, und zwar praktisch unverändert. Das Licht kommt später, abgeschwächt und verändert.\n\nDer Unterschied ist, wie stark die Wellen mit Materie wechselwirken. Licht besteht aus Feldern, die die Ladungen im Gas und Staub anregen. Deshalb wird es gestreut, absorbiert und wieder abgestrahlt. Aus dem Inneren kommt es also nicht direkt heraus. Man sieht erst etwas, wenn die Störung die äußeren Schichten erreicht, vermutlich Stunden später. Der Staub schluckt dann noch einen Teil, vor allem das blaue Licht, und strahlt im Infraroten wieder ab. Die Gravitationswelle koppelt dagegen nur extrem schwach an Materie und geht fast ungestört durch den Stern. Das ist aber auch der Grund, warum sie so schwer zu messen ist.\n\nb) Gemeinsamkeiten außer dem Tempo:\n- Beide sind Transversalwellen, die Wirkung ist also quer zur Ausbreitungsrichtung.\n- Beide haben zwei Polarisationsrichtungen. Bei Gravitationswellen sind die, glaube ich, um 45° gegeneinander gedreht, bei Licht um 90°.\n- Beide transportieren Energie von der Quelle weg und werden mit dem Abstand schwächer.\n- Beide entstehen durch beschleunigte Objekte, nämlich Ladungen bzw. Massen. Bei den Massen muss die Bewegung aber unsymmetrisch sein, eine gleichmäßig pulsierende Kugel sendet nichts aus.",
+   "coach": [
+    "Starke Antwort. **„Gravitationswellen und elektromagnetische Wellen vergleichen“ ist gemeistert und gespeichert.**\n\n- **Neue Situation:** Du hast aus der unterschiedlich starken Wechselwirkung mit Materie richtig gefolgert, was wann und in welchem Zustand ankommt. Mit Streuung, Absorption und Verzögerung bis zum Durchbruch an der Oberfläche war das sehr genau.\n- **Gemeinsamkeiten:** Transversalität, zwei Polarisationen und Energietransport stimmen. Auch bei den 45° gegenüber 90° liegst du richtig.\n- **Entstehung:** Dein Hinweis, dass eine gleichmäßig pulsierende Kugel nichts aussendet, greift schon dem nächsten Thema vor.\n\nAls Nächstes sind **2 Lernkarten dieser Einheit fällig**. Danach käme „Entstehung von Gravitationswellen mit begrenzter Analogie erklären“.\n\nIst es okay, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ba16948b-5e07-54af-b77b-776e677c6906",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "09995ab9-86aa-5b02-8a58-62b16a37831d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 2 fälligen Lernkarten sind gestartet. Deck sie in der Kartenansicht auf und bewerte sie dort selbst. Schreib „weiter“, wenn du fertig bist, dann geht es mit der Entstehung von Gravitationswellen los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "b756986e-fa12-51ca-831d-b4ac4b739e65",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entstehung von Gravitationswellen mit begrenzter Analogie erklären\n\nDu hast vorhin schon gesagt, dass eine gleichmäßig pulsierende Kugel nichts aussendet. Jetzt geht es darum, was eine Quelle tun muss, damit sie sendet.\n\n**Stell dir vor:** Ein Neutronenstern dreht sich 100-mal pro Sekunde. Er ist leicht länglich, wie ein Rugbyball, und seine lange Achse läuft um wie ein Uhrzeiger.\n\n**Deine erste Idee:**\n\n1. Sendet dieser Stern Gravitationswellen aus? Und was wäre bei einem perfekt runden Stern, der sich genauso schnell dreht? Begründe beides über die Verteilung der Masse.\n2. Falls eine Welle entsteht: Welche Frequenz erwartest du? Verfolge dafür, wie die Masse während einer Umdrehung verteilt ist.\n\nDu kannst auch erst eine Erklärung oder Rückfrage haben, wenn dir etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09995ab9-86aa-5b02-8a58-62b16a37831d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald und eine gute Zeit!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Entstehung von Gravitationswellen mit begrenzter Analogie erklären\n\nWir starten mit einem konkreten Fall. **Ein Neutronenstern dreht sich 100-mal je Sekunde.** In unserem Modell ist er leicht länglich, wie ein Rugbyball mit zwei gleichen Enden. Die Drehachse geht durch seine Mitte und steht senkrecht auf der langen Achse. Die lange Achse läuft also um wie ein Uhrzeiger.\n\n**Was meinst du:**\n1. Sendet dieser Stern Gravitationswellen aus, und warum?\n2. Falls ja, mit welcher Frequenz? Überlege dazu, nach welcher Zeit die Masse wieder genauso verteilt ist wie am Anfang.\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute ja, weil hier Masse nicht rotationssymmetrisch um die Achse beschleunigt wird und sich die Verteilung ständig ändert. Weil beide Enden gleich sind, sieht der Stern schon nach einer halben Umdrehung wieder genauso aus, also nach 5 ms, und die Frequenz müsste 200 Hz sein.",
+   "coach": [
+    "**Deine Vermutung stimmt, und die Begründung trägt.** Der Stern sendet Gravitationswellen mit 200 Hz aus, also mit der doppelten Drehfrequenz. Entscheidend ist dein Punkt, dass die Verteilung nicht rotationssymmetrisch um die Drehachse ist. Nur deshalb ändert die Drehung überhaupt etwas.\n\nJetzt ein neuer Fall und dazu der Vergleich mit elektromagnetischer Strahlung:\n\n1. **Pulsierender Stern:** Ein anderer Stern dreht sich nicht. Er bläht sich regelmäßig auf und zieht sich wieder zusammen, bleibt dabei aber immer genau kugelförmig, mit gleichmäßig verteilter Masse in jeder Richtung. Seine Materie wird also ständig beschleunigt. Sendet er Gravitationswellen aus? Begründe.\n\n2. **Analogie:** Auch beschleunigte elektrische Ladungen senden Wellen aus.\n   - Was ist bei elektromagnetischen Wellen und Gravitationswellen ähnlich?\n   - Wo hat der Vergleich Grenzen? Nenne möglichst zwei und erkläre kurz, was daraus folgt.\n\nAntworte in deinen eigenen Worten, Stichpunkte reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Pulsierender Stern:** Nein, er sendet keine Gravitationswellen aus. Die Materie wird zwar beschleunigt, aber die Verteilung bleibt immer kugelsymmetrisch. Außerhalb des Sterns wirkt sein Gravitationsfeld so, als säße die ganze Masse im Mittelpunkt, und die Masse ändert sich nicht. Draußen ändert sich also nichts, was sich als Welle ausbreiten könnte. Beschleunigung allein reicht demnach nicht.\n\n**2. Analogie**\n\nÄhnlich:\n- Beide entstehen durch beschleunigte Quellen (Ladungen bzw. Massen).\n- Beide breiten sich im Vakuum mit Lichtgeschwindigkeit aus und transportieren Energie.\n- Beide sind Querwellen mit zwei Polarisationen, und die Amplitude nimmt mit 1/r ab.\n\nGrenzen:\n- **Vorzeichen:** Es gibt positive und negative Ladungen, aber nur positive Masse. Ein schwingender Dipol sendet elektromagnetische Wellen aus. Bei Massen bewegt sich der Schwerpunkt eines abgeschlossenen Systems wegen der Impulserhaltung nicht beschleunigt, deshalb gibt es keine Dipolstrahlung. Man braucht mindestens eine sich ändernde Quadrupolverteilung, wie beim länglichen Stern.\n- **Was schwingt:** Elektromagnetische Wellen sind Felder, die sich in der Raumzeit ausbreiten. Gravitationswellen sind Verzerrungen der Raumzeit selbst, also Abstände ändern sich. Deshalb misst man sie mit einem Interferometer, das Längenänderungen erfasst, und nicht wie mit einer Antenne, in der Ladungen angetrieben werden.\n- **Stärke:** Die Gravitation ist viel schwächer. Messbare Wellen entstehen daher nur bei riesigen, sehr schnell bewegten Massen. Dafür werden sie auf dem Weg durch Materie kaum abgeschwächt.",
+   "coach": [
+    "**Sehr gut, beides sitzt. Das Lernziel ist aus meiner Sicht erreicht und als beherrscht gespeichert.**\n\n- **Pulsierender Stern:** Du hast richtig begründet, dass sich bei exakter Kugelsymmetrie das Feld außen nicht ändert, obwohl die Materie beschleunigt wird.\n- **Gemeinsamkeiten:** Ausbreitung mit Lichtgeschwindigkeit, Energietransport, Querwellen mit zwei Polarisationen und die Abnahme der Amplitude mit 1/r stimmen.\n- **Grenzen:** Besonders stark ist dein Schluss von „nur positive Masse“ und Impulserhaltung auf die fehlende Dipolstrahlung.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema dran: die Chirp-Masse aus der Frequenzentwicklung eines Gravitationswellensignals erschließen.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zum gerade Gelernten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "09995ab9-86aa-5b02-8a58-62b16a37831d",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los mit der fälligen Lernkarte: Ich habe die Übung gestartet. Decke die Karte dort auf und bewerte selbst, wie gut du sie konntest.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit der Chirp-Masse weiter. Falls bei dir keine Karte erscheint, sag mir kurz Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "b756986e-fa12-51ca-831d-b4ac4b739e65",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chirp-Masse aus der Frequenzentwicklung eines Gravitationswellensignals erschließen\n\n**Worum geht es?** Zwei dichte Körper umkreisen sich. Die Gravitationswellen nehmen Energie mit, die Bahn schrumpft, und die Körper laufen immer schneller um. Die Wellenfrequenz $f$ steigt also, das ist der „Chirp“ (das Zwitschern). Wie schnell sie steigt, $\\dot f$, verrät etwas über die Massen.\n\n**Das Modell** (erste Näherung aus der Allgemeinen Relativitätstheorie, hier ohne Herleitung) vergleicht zwei Signale:\n\n$$\\frac{\\dot f_2}{\\dot f_1}=\\left(\\frac{\\mathcal M_2}{\\mathcal M_1}\\right)^{5/3}\\left(\\frac{f_2}{f_1}\\right)^{11/3}$$\n\n$\\mathcal M$ ist die **Chirp-Masse**, eine bestimmte Kombination der beiden Einzelmassen:\n\n$$\\mathcal M=\\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}$$\n\n**Dein erster Fall** (erdachte Daten):\n- **Referenzsignal:** $\\mathcal M_1 = 1{,}22\\,M_\\odot$, bei $f=100\\,\\mathrm{Hz}$ ist $\\dot f_1=17{,}4\\,\\mathrm{Hz/s}$.\n- **Neues Signal:** ebenfalls bei $f=100\\,\\mathrm{Hz}$ ist $\\dot f_2=40\\,\\mathrm{Hz/s}$.\n\n1. Wie groß ist die Chirp-Masse $\\mathcal M_2$ der neuen Quelle?\n2. Weißt du damit auch, wie schwer die beiden Körper einzeln sind? Begründe kurz.\n\nProbier es einfach aus. Wenn du beim Umstellen der Formel hängst oder lieber erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Chirp-Masse**\n\nBeide Signale haben f = 100 Hz, deshalb ist (f₂/f₁)^(11/3) = 1. Es bleibt:\n\nḟ₂/ḟ₁ = (M₂/M₁)^(5/3), also M₂ = M₁ · (ḟ₂/ḟ₁)^(3/5)\n\nM₂ = 1,22 M☉ · (40/17,4)^0,6 = 1,22 M☉ · 2,299^0,6 ≈ 1,22 · 1,648 M☉ ≈ **2,01 M☉**\n\nProbe: (2,01/1,22)^(5/3) ≈ 2,30, und das passt zu 40/17,4.\n\n**2. Einzelmassen**\n\nNein. Ich habe nur eine Gleichung für zwei Unbekannte m₁ und m₂, deshalb passen viele Paare zur selben Chirp-Masse.\n\n- Zwei gleiche Massen: M = m/2^(1/5), also m = 2,01 · 1,149 ≈ 2,31 M☉ je Körper.\n- Ungleiche Massen: 4,0 M☉ und 1,4 M☉ ergeben 5,6^0,6 / 5,4^0,2 ≈ 2,01 M☉.\n\nUm die Massen zu trennen, bräuchte man eine zusätzliche Information aus dem Signal oder einer anderen Messung.",
+   "coach": [
+    "**Alles richtig.** Du hast den Frequenzfaktor korrekt gestrichen, sauber umgestellt und die Probe gemacht. Mit den zwei Beispielpaaren hast du auch gezeigt, dass die Chirp-Masse die Einzelmassen nicht festlegt.\n\nBleibt die Frage, wie weit man dem Ergebnis trauen darf.\n\n1. **Messunsicherheit:** $\\dot f_2$ ist nur auf $36$ bis $44\\,\\mathrm{Hz/s}$ bekannt. In welchem Bereich liegt dann $\\mathcal M_2$?\n\n2. **Annahmen:** Was muss für die Bahn des Paars gelten, damit du das Modell überhaupt anwenden darfst? Nenne eine Situation, in der es versagt, und begründe.\n\n3. **Weit entfernte Quelle:** Durch die Ausdehnung des Weltalls wird die Welle unterwegs gestreckt. Bei uns kommt sie mit kleinerer Frequenz an, und alle Vorgänge erscheinen verlangsamt. Du setzt trotzdem die gemessenen Werte direkt ins Modell ein. Schätzt du die Chirp-Masse dann zu groß, zu klein oder richtig? Eine Vermutung mit Begründung genügt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Messunsicherheit**\n\nIch setze die Grenzen in M₂ = M₁ · (ḟ₂/ḟ₁)^(3/5) ein:\n- unten: 1,22 · (36/17,4)^0,6 = 1,22 · 1,547 ≈ 1,89 M☉\n- oben: 1,22 · (44/17,4)^0,6 = 1,22 · 1,745 ≈ 2,13 M☉\n\nAlso liegt M₂ etwa zwischen **1,89 und 2,13 M☉**. Das sind rund ±6 % bei ±10 % in ḟ, was zum Exponenten 0,6 passt.\n\n**2. Annahmen**\n\nDie Körper müssen sich auf einer nahezu kreisförmigen Bahn umkreisen, die nur langsam schrumpft. Sie müssen noch so weit getrennt und viel langsamer als das Licht sein, dass die erste Näherung gilt. Außerdem darf die Bahnenergie praktisch nur durch Gravitationswellen verloren gehen.\n\nEs versagt kurz vor und bei der Verschmelzung: Die Körper sind sich dann sehr nah und sehr schnell, verformen sich eventuell, und es gibt keine langsam schrumpfende Kreisbahn mehr.\n\n**3. Weit entfernte Quelle**\n\nIch schätze sie **zu groß**. Wird alles um den Faktor (1+z) verlangsamt, dann ist f_gemessen = f/(1+z). Bei ḟ kommt der Faktor zweimal vor, also ḟ_gemessen = ḟ/(1+z)².\n\nIm Modell ist M^(5/3) proportional zu ḟ · f^(−11/3). Damit ergibt sich der Faktor (1+z)^(−2) · (1+z)^(11/3) = (1+z)^(5/3), also M_gemessen = (1+z) · M.\n\nKontrolle: Für z = 0 kommt M heraus. Außerdem passt es zu den Einheiten, denn eine größere Masse gehört zu langsameren Vorgängen. Um die echte Chirp-Masse zu bekommen, müsste man durch (1+z) teilen, also die Rotverschiebung kennen.",
+   "coach": [
+    "**Stark, das Lernziel ist aus meiner Sicht erreicht und als beherrscht gespeichert.**\n\n- **Messunsicherheit:** Beide Grenzen stimmen, und deine Einordnung mit dem Exponenten 0,6 zeigt, dass du verstehst, wie sich der Fehler überträgt.\n- **Annahmen und Grenzen:** Nahezu kreisförmige, langsam schrumpfende Bahn, ausreichender Abstand und Energieverlust durch Gravitationswellen sind genau die richtigen Punkte. Auch das Versagen nahe der Verschmelzung hast du gut begründet.\n- **Rotverschiebung:** Besonders gut. Du hast nicht nur „zu groß“ vermutet, sondern den Faktor (1+z) sauber hergeleitet.\n\nAls Nächstes käme die **Prüfungsaufgabe „Gravitationswellen zweier Schwarzer Löcher“**, mit der die Einheit abschließt. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "525da372-9039-5b30-a9d2-b6d56f6e5bf9"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gravitationswellen zweier Schwarzer Löcher\n\nDas ist die Prüfungsaufgabe, maximal **18 Punkte**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe und kommentiere ich nichts.\n\n---\n\nEin Observatorium entwickelt eine Hörstation. Du prüfst drei unabhängige Beiträge. Die Daten stammen aus Simulationen. Vernachlässige die kosmologische Rotverschiebung. Ein wissenschaftlicher Taschenrechner ist erlaubt.\n\n### A1 · Funk aus dem Inneren?\n\nDie Station spielt ein Funksignal einer Sendeantenne und ein Gravitationswellensignal zweier ungeladener Schwarzer Löcher auf einer gemeinsamen Umlaufbahn als Töne ab. Beide Töne klingen gleich. Eine Besucherin vermutet, die Schwarzen Löcher hätten wie Antennen aus ihrem Inneren gesendet.\n\n- Erkläre, wie die beiden Signale entstehen und was sich jeweils im Vakuum ausbreitet.\n- Nenne außer der Tatsache, dass beide Wellen keinen Stoff brauchen, eine weitere physikalische Gemeinsamkeit.\n- Prüfe, wie weit der Vergleich der Quellen trägt.\n- Gehe dabei auf die Ereignishorizonte ein.\n- Warum strahlt das umlaufende Paar, der gleichmäßig pulsierende runde Stern aber nicht, obwohl sich auch dessen Materie beschleunigt bewegt?\n- Nenne neben der Gravitationswelle zwei weitere Beobachtungen, an denen sich die Geometrie der Raumzeit zeigt, und sage jeweils, was gemessen wird.\n\n### A2 · Eine fehlende Angabe\n\nIn einer zweiten Aufnahme kreisen zwei Schwarze Löcher viele Umläufe vor der Verschmelzung auf nahezu kreisförmigen Bahnen umeinander. Bei der Gravitationswellenfrequenz $f=40\\,\\mathrm{Hz}$ beträgt die momentane Änderungsrate $\\dot f=(40\\pm4)\\,\\mathrm{Hz/s}$. Die Spanne gibt die Grenzen der Messung an. Behandle die Frequenz selbst als genau.\n\nDie Simulation nutzt in erster Näherung folgendes Modell mit der Chirp-Masse $\\mathcal M$ und der Sonnenmasse $M_\\odot$:\n\n$$\\dot f=7{,}01\\,\\mathrm{Hz/s}\\left(\\frac{\\mathcal M}{10\\,M_\\odot}\\right)^{5/3}\\left(\\frac{f}{30\\,\\mathrm{Hz}}\\right)^{11/3}$$\n\n- Rekonstruiere den fehlenden Schätzwert für die Chirp-Masse und den Bereich, den die Messung dafür zulässt.\n- Erkläre anhand der Bahnbewegung, weshalb die Frequenz steigt, und anhand des Modells, warum der Anstieg bei konstanter Chirp-Masse immer schneller wird.\n- Begründe, weshalb die Näherung hier plausibel ist und ob du sie bis in die Verschmelzung fortschreiben würdest.\n\n### B · Die Beschriftung\n\nFür eine dritte Aufnahme lässt die Auswertung jede Chirp-Masse zwischen $10{,}2\\,M_\\odot$ und $10{,}5\\,M_\\odot$ zu. Auf dem Kontrollblatt steht folgende Rechnung für zwei beispielhaft ausgewählte Massenpaare. Alle Massen sind in Sonnenmassen angegeben.\n\n$$\\mathcal M=\\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}$$\n\n| Vorschlag | Einzelmassen | berechnete Chirp-Masse |\n|---|---|---|\n| Rot | $12,\\ 12$ | $10{,}45$ |\n| Blau | $18,\\ 8$ | $10{,}28$ |\n\nDie Redaktion will eine eindeutige Gesamtmasse und beide Einzelmassen angeben.\n\n- Deute die Rechnung und beurteile diesen Plan.\n- Würde eine vollkommen genaue Chirp-Masse allein unter allen denkbaren Massenpaaren die Summe und die beiden Einzelmassen eindeutig festlegen?\n- Begründe auch für diesen Fall."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A1 · Funk aus dem Inneren?\n\n**Entstehung:**\n- **Funksignal:** In der Antenne treibt ein Wechselstrom Ladungen beschleunigt hin und her. Im Vakuum breiten sich veränderliche elektrische und magnetische Felder aus.\n- **Gravitationswelle:** Die beiden Massen umlaufen sich, dadurch ändert sich die Quadrupolverteilung des Systems. Im Vakuum breitet sich eine Änderung der Raumzeitgeometrie aus, die Abstände quer zur Laufrichtung abwechselnd dehnt und staucht.\n\nDass beide gleich klingen, liegt nur an der Umwandlung in Töne. Über die Art der Welle sagt das nichts.\n\n**Gemeinsamkeit:** Beide breiten sich mit Lichtgeschwindigkeit aus (außerdem: Querwellen, Energietransport).\n\n**Wie weit trägt der Quellenvergleich?** In beiden Fällen gibt es eine beschleunigte, zeitlich veränderliche Quelle. Aber:\n- Bei Ladungen reicht ein schwingender Dipol. Bei Massen gibt es wegen Impulserhaltung keine Dipolstrahlung, erst ein veränderlicher Quadrupol strahlt.\n- **Ereignishorizonte:** Aus dem Inneren eines Horizonts gelangt kein Signal nach außen, auch keine Welle. Die Schwarzen Löcher sind also keine Antennen, die von innen senden. Die Welle entsteht durch die veränderliche Raumzeit außerhalb, verursacht durch die Bewegung des ganzen Paars.\n\n**Paar und pulsierender Stern:** Beim runden Stern bleibt alles kugelsymmetrisch. Das Feld im Vakuum außen hängt dann nur von der Gesamtmasse ab und ändert sich nicht. Beim Paar ändert sich die Ausrichtung der Massenverteilung ständig (nach einer halben Umdrehung wiederholt sie sich bei gleichen Massen). Beschleunigung allein reicht also nicht.\n\n**Zwei weitere Beobachtungen:**\n- **Lichtablenkung / Gravitationslinsen:** Gemessen werden Winkel, z. B. verschobene Sternpositionen nahe der Sonne oder Mehrfachbilder von Galaxien.\n- **Gravitative Zeitdilatation:** Gemessen werden Ganggeschwindigkeiten oder Frequenzen, z. B. gehen Atomuhren in Satelliten durch die Höhe schneller als am Boden (davon abzuziehen ist der Effekt ihrer Geschwindigkeit).\n\n## A2 · Eine fehlende Angabe\n\n**Chirp-Masse:**\n(40/30)^(11/3) = 2,872, also 7,01 Hz/s · 2,872 = 20,13 Hz/s.\nM = 10 M☉ · (ḟ / 20,13 Hz/s)^(3/5)\n\n- ḟ = 40: 1,987^0,6 = 1,510, also **M ≈ 15,1 M☉**\n- ḟ = 36: 1,788^0,6 = 1,417, also 14,2 M☉\n- ḟ = 44: 2,186^0,6 = 1,599, also 16,0 M☉\n\nBereich: **etwa 14,2 bis 16,0 M☉**.\n\n**Warum steigt die Frequenz?** Die Wellen tragen Energie aus der Bahn fort. Der Abstand schrumpft, und auf engerer Bahn laufen die Körper schneller um (wie bei Kepler). Die Wellenfrequenz ist das Doppelte der Umlauffrequenz und steigt mit.\n\n**Warum immer schneller?** Bei konstantem M ist ḟ ∝ f^(11/3). Wächst f, wächst also auch ḟ, und zwar überproportional. Eine Verdopplung von f gibt etwa das 12,7-Fache an ḟ.\n\n**Plausibilität:** Laut Aufgabe sind es viele Umläufe vor der Verschmelzung auf fast kreisförmigen Bahnen. Außerdem ändert sich die Frequenz pro Schwingung nur wenig: ḟ/f² = 0,025, also 2,5 %.\n\nGrobe Kontrolle mit der Annahme gleicher Massen (zusammen ca. 35 M☉) und Kepler: Der Abstand ist etwa 660 km, die Relativgeschwindigkeit etwa 0,28 c. Das ist nicht mehr sehr klein gegen c. Die erste Näherung ist also brauchbar als Schätzung, hat aber merkliche Korrekturen. Die Spanne oben enthält nur den Messfehler, nicht den Modellfehler.\n\n**Bis zur Verschmelzung** würde ich sie nicht fortschreiben. Dort sind Abstand und Horizontgröße vergleichbar, die Geschwindigkeiten sehr hoch, und es gibt keine langsam schrumpfende Kreisbahn mehr. Man braucht dann numerische Relativitätstheorie.\n\n## B · Die Beschriftung\n\n**Deutung:** Die Rechnung stimmt.\n- Rot: 144^0,6 / 24^0,2 = 10,45\n- Blau: 144^0,6 / 26^0,2 = 10,28\n\nBeide Werte liegen im erlaubten Bereich von 10,2 bis 10,5. Die Daten passen also zu beiden Paaren, mit verschiedenen Gesamtmassen (24 bzw. 26 M☉) und verschiedenen Einzelmassen. **Der Plan ist so nicht haltbar.** Angeben kann man den Bereich der Chirp-Masse, die Paare höchstens als Beispiele.\n\n**Bei vollkommen genauer Chirp-Masse:** Auch dann ist nichts eindeutig, denn es ist eine Gleichung für zwei Unbekannte. Zu jedem m₁ lässt sich ein passendes m₂ finden. Beispiel für M = 10,45 M☉:\n- (12; 12), Summe 24 M☉\n- (18; ca. 8,25), Summe ca. 26,25 M☉\n\nFestgelegt ist nur eine **Untergrenze** der Gesamtmasse. Wegen m₁m₂ ≤ (m₁+m₂)²/4 gilt m₁+m₂ ≥ 4^(3/5) · M ≈ 2,30 · M, mit Gleichheit bei gleichen Massen. Für eindeutige Werte bräuchte man eine zusätzliche, unabhängige Information, etwa das Massenverhältnis aus feineren Details des Signals.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 18 von 18 Punkten\n\nAlle neun Kernbelege sind da. Die Prüfung ist als beherrscht gespeichert, und nach meiner Bewertung hast du das Ziel voll erreicht. Herzlichen Glückwunsch!\n\n### A1 · Funk aus dem Inneren? (6/6)\n- **Entstehung und Gemeinsamkeit:** Die Ladungen und Felder beim Funk hast du richtig beschrieben, dazu die Ausbreitung mit Lichtgeschwindigkeit.\n- **Paar und pulsierender Stern:** Die sich ändernde Ausrichtung beim Paar gegenüber dem unveränderten Außenfeld beim runden Stern ist genau der Kern.\n- **Grenzen des Vergleichs:** Du trennst sauber zwischen dem Horizont, aus dem nichts herauskommt, und der Dynamik der Raumzeit außerhalb.\n- **Beobachtungen:** Lichtablenkung und Zeitdilatation sind jeweils mit Messgröße genannt.\n\n### A2 · Eine fehlende Angabe (6/6)\n- **Chirp-Masse:** $15{,}1\\,M_\\odot$, Bereich $14{,}2$ bis $16{,}0\\,M_\\odot$. Das stimmt.\n- **Frequenzanstieg:** Energieverlust, engere Bahn und $\\dot f\\propto f^{11/3}$ sind richtig verknüpft.\n- **Näherung:** Sehr gut ist, dass du Messfehler und Modellfehler unterscheidest. Deine Abschätzung mit etwa $0{,}28\\,c$ ging über das Verlangte hinaus.\n\n### B · Die Beschriftung (6/6)\n- **Deutung:** Beide Paare sind mit den Daten verträglich, ihre Summen sind aber verschieden ($24$ und $26\\,M_\\odot$).\n- **Exakte Chirp-Masse:** Dein Gegenbeispiel reicht als Beweis. Die Untergrenze $m_1+m_2\\ge 2{,}30\\,\\mathcal M$ ist eine schöne Zugabe.\n\n### Ein Blick in die Musterlösung\nFür B nutzt sie einen anderen Weg: Multipliziert man beide Massen mit $s$, wächst auch $\\mathcal M$ um den Faktor $s$. So lässt sich jedes Massenverhältnis auf dieselbe Chirp-Masse skalieren. Das zeigt direkt, dass das Verhältnis völlig frei bleibt.\n\nDamit ist die Einheit zu den Gravitationswellen abgeschlossen. Als Nächstes käme **„Kosmische Strukturen einordnen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+      "expectedStateVersion": 33,
+      "earnedPoints": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "525da372-9039-5b30-a9d2-b6d56f6e5bf9",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kosmische Strukturen einordnen\n\n**Worum geht es?** Die Schwerkraft hält Himmelskörper in Gruppen zusammen, und kleine Gruppen sind Teil von größeren. Heute ordnest du ein, was wohin gehört. Da du das vielleicht schon zum Teil kennst, probier es direkt. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid.\n\n**Die Milchstraße auf dem Sportplatz**\n\nBenutze: Ein Lichtjahr sind rund $63\\,000$ Astronomische Einheiten (AE). Die Scheibe der Milchstraße misst quer rund $100\\,000$ Lichtjahre. Die Sonne liegt rund $27\\,000$ Lichtjahre vom Zentrum entfernt.\n\n| Objekt | Beschreibung | Entfernung von der Sonne |\n|---|---|---|\n| Neptun | Planet | $30$ AE |\n| Proxima Centauri | Stern mit Planet | $4{,}25$ Lichtjahre |\n| Orionnebel | Gaswolke, in der Sterne entstehen | $1300$ Lichtjahre |\n| Große Magellansche Wolke | Milliarden Sterne, dazu Gas und Staub | $160\\,000$ Lichtjahre |\n\n**a)** Ordne jedes Objekt ein: Gehört es zum Sonnensystem, liegt es außerhalb des Sonnensystems in der Milchstraße, oder ist es eine eigene Galaxie? Begründe jeweils kurz.\n\n**b)** Verkleinere die Milchstraße in Gedanken auf eine Scheibe von $100\\,\\mathrm m$ Durchmesser. Wie breit ist darin die Neptunbahn, die in Wirklichkeit $60$ AE misst? Wie weit ist die Andromedagalaxie entfernt, die in Wirklichkeit $2{,}5$ Millionen Lichtjahre entfernt ist?\n\n**c)** Eine Schlagzeile lautet: „Neuer Planet am Rand unseres Sonnensystems entdeckt, er umkreist einen Stern in $40$ Lichtjahren Entfernung.“ Finde den Fehler, belege ihn mit einer Rechnung und schreib den Satz richtig auf.\n\n**d)** Beschreibe in zwei bis drei Sätzen, woraus eine Galaxie besteht und in welche größeren Strukturen Galaxien eingeordnet werden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e19fccd7-6a35-5c9e-86e1-dcca76481e9c"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.4
+   }
+  }
+ ]
+}

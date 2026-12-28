@@ -1,0 +1,1223 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "28137e9d-9895-5735-87e5-b6b010a9b37b",
+ "label": "the-gyroscopic-effect-on-a-bicycle",
+ "title": "Kreiselwirkung am Fahrrad",
+ "taskId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+ "contentSha256": "sha256:41beb737d022b371ddaa150619306a21c7e304aa618ca53ba0c32f4f1384cb08",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:67f8aa42fe2714c175e224c7b2316e9d5a00eeb9dc1af742ba2fdfc98a808496"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-79d0e935",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "the-gyroscopic-effect-on-a-bicycle",
+   "entropy-change-between-two-states",
+   "electrical-conduction-at-low-temperatures"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 64,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-79d0e935/manual/walk-manual-transcript-64.json",
+   "finalSha256": "sha256:c8b3fadb0b8b088029bd2b8975c6be9c4ed077a2689a1febe789be822a32643d",
+   "sha256": "sha256:fe489538cda78853c49b51c09a9b49cdd14da285f619de7f18650e2de3130af3",
+   "bytes": 230950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 142,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:905f1a58810ef0ee9dcec3c10677e8fe0c31ffac2ffda827fcc057cda93ea831",
+    "rubricRevision": "sha256:cbab28303055f26a5b9240d7749c3d487d5ce7574f56b87389c6246a25e5e6eb",
+    "fingerprint": "sha256:98928ff71c24677816d5b2e3eaf48d35b049e411b9ed6672a4e0cf277310a42d",
+    "passedAt": "2026-12-28T02:25:53.008875Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 0.994,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:905f1a58810ef0ee9dcec3c10677e8fe0c31ffac2ffda827fcc057cda93ea831",
+    "rubricRevision": "sha256:cbab28303055f26a5b9240d7749c3d487d5ce7574f56b87389c6246a25e5e6eb",
+    "fingerprint": "sha256:98928ff71c24677816d5b2e3eaf48d35b049e411b9ed6672a4e0cf277310a42d",
+    "passedAt": "2026-12-28T02:25:53.008875Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+   "toTitle": "Zustandsgrößen und Prozessgrößen unterscheiden",
+   "to": {
+    "block": "entropy-change-between-two-states",
+    "unitId": "d633cd5d-c7fe-542f-b3ba-6e00f52388a5"
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "36c4590c-6032-5a37-b660-f15951dee076",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:21:48.680Z",
+   "endedAt": "2026-12-28T02:23:04.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:23:05.558Z",
+   "endedAt": "2026-12-28T02:26:12.439Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc": "Präzessionsbewegungen erklären",
+  "8daaf751-93fe-56d9-8697-ac30237061bd": "Fahrraddynamik mit Kreiselwirkung erklären",
+  "07f298b2-2f5e-5b16-8150-bc603fa78ecd": "Kreiselstabilisierung technisch begründen",
+  "0455432d-87db-5c7f-a002-a63bdaee008b": "Ein Lieferzweirad ohne Fahrer",
+  "36c4590c-6032-5a37-b660-f15951dee076": "Zustandsgrößen und Prozessgrößen unterscheiden",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d": "Zweiten Hauptsatz verstehen und mit Entropie-Formulierung angeben"
+ },
+ "cost": {
+  "coachUsd": 0.8836,
+  "learnerUsd": 0.1745,
+  "totalUsd": 1.0581
+ },
+ "startedAt": "2026-12-28T02:21:48.680Z",
+ "finishedAt": "2026-12-28T02:26:12.439Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geöffnet, jetzt geht es los.\n\n**Dein aktives Lernziel: Präzessionsbewegungen erklären**\n\nDu baust dabei auf Trägheitsmoment und Rotationsenergie auf. Die Frage dazu gehört in den Abschnitt „Kreiselwirkung am Fahrrad“:\n\nEin Rad dreht sich schnell. Seine Achse liegt waagerecht in Nord-Süd-Richtung und hängt **nur mit dem südlichen Ende** an einem Seil. Das Rad sitzt also nördlich vom Seil. Du lässt los, und die Achse fällt nicht einfach herunter, sondern wandert seitlich im Kreis.\n\n**Was ist deine erste Vermutung: Warum fällt das Rad nicht?**\n\nVielleicht helfen dir diese Stichworte: Gewichtskraft, Drehmoment, Drehimpuls als Pfeil. Raten ist völlig in Ordnung, hier wird noch nichts bewertet. Wenn dir das Thema neu ist, sag „Erklär es mir“, dann gehen wir es Schritt für Schritt mit Zahlen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36c4590c-6032-5a37-b660-f15951dee076"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Gewichtskraft erzeugt ein Drehmoment um das Seil, und weil das Rad schon einen Drehimpuls entlang der Achse hat, ändert dieses Moment nur die Richtung des Drehimpulspfeils statt das Rad nach unten zu kippen. Deshalb wandert die Achse seitlich im Kreis, aber warum genau seitlich, ist mir noch nicht ganz klar.",
+   "coach": [
+    "Deine Idee stimmt: Das Gewicht erzeugt ein Drehmoment, und weil schon ein großer Drehimpuls da ist, ändert sich dessen Richtung. Es fehlt nur noch, **in welche Richtung** das Drehmoment zeigt.\n\n**Der fehlende Schritt**\n\nEin Drehmoment ändert den Drehimpuls in **seine eigene** Richtung:\n\n**ΔL = M · Δt** (L und M sind hier Pfeile, also mit Richtung)\n\nDer Pfeil von M zeigt aber nicht nach unten, wohin die Kraft zieht. Er zeigt entlang der Achse, **um die** gekippt würde. Mit der rechten Hand: Krümm die Finger so, wie das Gewicht das Rad drehen würde, dann zeigt der Daumen die Richtung von M.\n\n- Das Rad sitzt nördlich vom Seil, also zeigt **L nach Norden** (bei passendem Drehsinn).\n- Das Gewicht will das Nordende nach unten kippen. Der Daumen zeigt dann **nach Westen**, also zeigt M nach Westen.\n\n**Mit Zahlen**\n\nEs sei L = 4,8 N·m·s und M = 2,4 N·m. In 0,10 s kommt ΔL = 0,24 N·m·s nach Westen dazu. Der neue Pfeil zeigt also fast nach Norden, aber um etwa 0,24 / 4,8 = 0,05 rad (rund 3°) nach Westen gedreht. Die Achse folgt diesem Pfeil.\n\nDanach hat sich die Achse gedreht und M mit ihr. M steht deshalb immer waagerecht und quer zu L. So bleibt L gleich lang und läuft im Kreis: Das ist die **Präzession**. Ohne Eigendrehung gäbe es keinen alten Pfeil, zu dem etwas dazukommt, und das Rad würde einfach kippen.\n\n**Jetzt du: Ein Gyroskop auf der Stütze**\n\nEine leichte waagerechte Stange liegt in der Mitte auf einer Stütze. Sie kann sich dort frei in alle Richtungen drehen. Am östlichen Ende sitzt eine schnelle Scheibe, am westlichen ein Gegengewicht. Beide sind im Gleichgewicht. Die Scheibe hat I = 0,0020 kg·m² und ω = 200 rad/s. Ihr Drehimpuls zeigt nach Osten, von der Stütze weg.\n\n**a)** Beschreibe, was die Stange ohne weiteres Gewicht tut. Begründe es.\n\n**b)** Nun hängt auf der Seite der Scheibe, 0,20 m von der Stütze entfernt, ein Zusatzgewicht mit 0,50 N. Berechne, um welchen Winkel die Stange in 0,40 s schwenkt. Bestimme, in welche Himmelsrichtung die Scheibe ausweicht.\n\n**c)** In einem zweiten Versuch schwenkt die Scheibe in 0,40 s um 0,20 rad nach Süden. Wieder hängt genau ein Zusatzgewicht 0,20 m von der Stütze entfernt. Auf welcher Seite hängt es, und mit welcher Kraft zieht die Erde daran?\n\n**d)** Jemand sagt zum zweiten Versuch: „Die Scheibe dreht sich noch genauso schnell. Also ist ihr Drehimpuls erhalten geblieben.“ Beurteile diesen Satz.\n\nVersuch es in Ruhe, mit kurzer Begründung. Wenn an der Erklärung noch etwas unklar ist, frag einfach zuerst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Aufgaben mit x = Ost, y = Nord und z = oben bearbeitet.\n\nZuerst der Drehimpuls: L = I·ω = 0,0020 kg·m² · 200 rad/s = **0,40 N·m·s**, nach Osten.\n\n**a)** Die Stange bleibt in Ost-West-Richtung ruhig stehen, nur die Scheibe dreht sich. Scheibe und Gegengewicht sind im Gleichgewicht, also heben sich die Drehmomente um die Stütze auf. Mit M = 0 ist ΔL = 0, der Drehimpuls behält Betrag und Richtung.\n\n**b)**\n- Drehmoment: M = F·r = 0,50 N · 0,20 m = 0,10 N·m\n- Richtung: Das Gewicht will das östliche Ende nach unten kippen. Nach der rechten Hand zeigt M dann nach **Norden**.\n- Winkelgeschwindigkeit: In der kurzen Zeit Δt ist Δφ = ΔL / L = M·Δt / L, also Ω = M / L = 0,10 / 0,40 = 0,25 rad/s.\n- Winkel: φ = Ω·t = 0,25 · 0,40 s = **0,10 rad ≈ 5,7°**\n\nDie Scheibe weicht **nach Norden** aus, von oben gesehen gegen den Uhrzeigersinn. M dreht sich mit der Stange mit und bleibt quer zu L, deshalb darf man mit Ω·t rechnen.\n\n**c)**\n- Ω = 0,20 rad / 0,40 s = 0,50 rad/s\n- M = Ω·L = 0,50 · 0,40 = 0,20 N·m\n- F = M / r = 0,20 N·m / 0,20 m = **1,0 N**\n\nDie Scheibe wandert nach Süden, also zeigt M nach Süden. Das ist entgegengesetzt zu b), deshalb hängt das Gewicht auf der anderen Seite, **westlich der Stütze beim Gegengewicht**. Probe: Es zieht das Westende nach unten, und der Daumen zeigt nach Süden.\n\n**d)** Der Satz ist falsch. Gleich geblieben ist nur der **Betrag** von L (0,40 N·m·s). Der Drehimpuls ist aber ein Pfeil, und seine Richtung hat sich um 0,20 rad gedreht. Die Änderung ist |ΔL| ≈ 0,40 · 0,20 = 0,080 N·m·s, ungefähr nach Süden. Das passt zu M·Δt = 0,20 N·m · 0,40 s = 0,080 N·m·s. Erhalten wäre L nur ohne äußeres Drehmoment, hier wirkt aber eines durch das Zusatzgewicht.\n\nAngenommen habe ich, dass die Stütze reibungsfrei ist, ω konstant bleibt und die Präzession so langsam ist, dass ihr eigener Drehimpuls keine Rolle spielt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig, das Lernziel „Präzessionsbewegungen erklären“ ist gemeistert und gespeichert.**\n\n- **a)** Du hast die feste Richtung sauber mit M = 0 begründet.\n- **b)** 0,10 rad nach Norden stimmt, samt Richtung von M.\n- **c)** Hier hast du rückwärts vom Schwenken auf das Gewicht geschlossen: 1,0 N auf der Westseite. Die Probe mit der rechten Hand war ein guter Zug.\n- **d)** Du hast Betrag und Richtung klar getrennt und ΔL auf zwei Wegen bestätigt.\n\nAuch dein „warum seitlich?“ von vorhin hast du damit selbst angewendet: Die Achse folgt der Richtung von M, nicht der Richtung der Kraft.\n\nIn dieser Einheit sind jetzt **3 Karteikarten fällig**. Danach käme als nächstes Thema „Fahrraddynamik mit Kreiselwirkung erklären“.\n\n**Möchtest du mit den Karten weitermachen, oder hast du erst noch Fragen zur Präzession?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8daaf751-93fe-56d9-8697-ac30237061bd"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **3 Karteikarten** zur Kreiselwirkung am Fahrrad sind gestartet. Du bearbeitest und bewertest sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit „Fahrraddynamik mit Kreiselwirkung erklären“ weiter. Siehst du keine Kartenansicht, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "28137e9d-9895-5735-87e5-b6b010a9b37b",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Fahrraddynamik mit Kreiselwirkung erklären**\n\nJetzt wendest du die Präzession auf ein echtes Fahrzeug an.\n\nEin **leeres** Fahrrad rollt mit 5,1 m/s geradeaus und kippt ein wenig nach links. Da dreht sich der Lenker **von selbst** nach links, und oft fängt sich das Rad wieder.\n\n**Was ist deine Vermutung?**\n1. Warum dreht sich der Lenker? Denk an den Drehimpulspfeil des Vorderrads.\n2. Wie könnte dieses Einlenken dem Fahrrad helfen, nicht umzufallen?\n\nEine erste Idee reicht, auch eine unvollständige. Wenn du lieber zuerst eine Erklärung mit Zahlen möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8daaf751-93fe-56d9-8697-ac30237061bd"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36c4590c-6032-5a37-b660-f15951dee076"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Heute hast du „Präzessionsbewegungen erklären“ gemeistert, und das ist gespeichert. „Fahrraddynamik mit Kreiselwirkung erklären“ ist begonnen, aber noch offen.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fahrraddynamik mit Kreiselwirkung erklären\n\nStell dir vor, ein **leeres Fahrrad** rollt mit 5,1 m/s geradeaus und kippt ein wenig nach links. Da dreht sich der Lenker **von selbst** nach links, und oft fängt sich das Rad wieder.\n\nZwei Dinge wollen wir klären:\n1. Warum dreht sich der Lenker?\n2. Warum hilft das gegen das Umfallen?\n\nDen Drehimpuls und die Präzession kennst du schon, das ist dein Werkzeug dafür.\n\n**Was ist deine erste Vermutung?** Sie darf unfertig oder falsch sein. Du kannst auch sagen „Erklär es mir“, dann gehen wir es zusammen an einem Zahlenbeispiel durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36c4590c-6032-5a37-b660-f15951dee076"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wenn das Rad nach links kippt, wirkt durch die Gewichtskraft ein Drehmoment auf das drehende Vorderrad, und das lässt den Drehimpuls präzedieren, sodass sich der Lenker nach links dreht. Dadurch fährt das Rad eine Linkskurve, und die Zentrifugalkraft (im mitfahrenden System) richtet es wieder nach außen, also nach rechts, auf.",
+   "coach": [
+    "**Das ist eine starke Vermutung, die Kette stimmt:** Kippen nach links, Lenker nach links, Linkskurve, Aufrichten. Im mitfahrenden System darfst du dafür auch mit der Zentrifugalkraft argumentieren.\n\nZwei Dinge würde ich schärfen:\n\n- **Wer dreht am Lenker?** Die Gewichtskraft kippt zunächst das ganze Fahrrad. Dadurch muss auch der Drehimpuls des Vorderrads mitkippen. Entscheidend ist dann, welche Drehmomente zwischen Gabel und Rad dabei wirken.\n- **Was richtet auf?** Nicht die Kreiselwirkung selbst. Sie ist viel zu schwach, um das Rad hochzudrücken, sie **lenkt** nur. Das Aufrichten kommt erst durch die Kurvenfahrt.\n\nProbier das jetzt an einem neuen Fall aus:\n\n**Kleine Räder am Tretroller**\n\nEin Tretroller fährt mit 5,0 m/s geradeaus. Sein Vorderrad hat den Radius 0,10 m und das Trägheitsmoment 0,0040 kg·m². Behandle die Lenkachse als senkrecht.\n\n**a)** Der Roller kippt in 0,20 s um 0,10 rad nach rechts. Berechne das Drehmoment, mit dem das Vorderrad dabei am Lenker dreht. Begründe mit der Drehimpulsänderung und dem Gegendrehmoment, nach welcher Seite es den Lenker dreht.\n\n**b)** Roller und Fahrerin haben zusammen die Gewichtskraft 800 N. In einer Rechtskurve liegt der Schwerpunkt 1,2 m über der Straße und 0,15 m rechts von den Aufstandspunkten. Die Neigung bleibt gleich. Berechne die Seitenkraft der Straße auf die Reifen und gib ihre Richtung an. Nutze wie beim Fahrrad das Gleichgewicht der Kippdrehmomente um den Schwerpunkt.\n\n**c)** Vor der Kurve fuhr die Fahrerin aufrecht. Dann lenkte sie ganz kurz nach links. Erkläre, nach welcher Seite sie sich dadurch neigte.\n\n**d)** Ein Fahrradrad dreht unter ähnlichen Bedingungen mit rund 0,75 N·m am Lenker. Jemand folgert: „Beim Roller ist die Kreiselwirkung viel kleiner. Also kann man auf ihm nicht das Gleichgewicht halten.“ Finde den Fehler in der Folgerung.\n\nRechne und begründe in deinen eigenen Worten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- ω = v/r = 5,0 / 0,10 = 50 rad/s\n- L = J·ω = 0,0040 · 50 = 0,20 kg·m²/s\n- Beim Kippen dreht sich L um 0,10 rad mit, also ΔL = L·Δφ = 0,020 kg·m²/s\n- M = ΔL/Δt = 0,020 / 0,20 = **0,10 N·m**\n\nRichtung: Beim Vorwärtsfahren zeigt L nach links. Kippt der Roller nach rechts, geht das linke Ende der Radachse nach oben, also zeigt ΔL nach oben. Die Gabel muss deshalb auf das Rad ein Drehmoment nach oben ausüben. Das Rad übt das Gegendrehmoment nach unten auf die Gabel aus. Von oben gesehen ist das im Uhrzeigersinn, der Lenker dreht also **nach rechts**, zur Kippseite.\n\n**b)**\nDie Neigung bleibt gleich, also heben sich die Kippdrehmomente um den Schwerpunkt auf. Die Normalkraft ist 800 N und greift 0,15 m links vom Schwerpunkt an. Die Seitenkraft F wirkt 1,2 m unter ihm.\n\nF · 1,2 m = 800 N · 0,15 m = 120 N·m, also **F = 100 N nach rechts**, zur Kurvenmitte.\n\nKontrolle: Die Normalkraft allein würde sie weiter nach rechts kippen, die Seitenkraft unten nach rechts dreht dagegen. Außerdem ist F/800 N = 0,125 = 0,15/1,2, das passt.\n\n**c)**\nLenkt sie kurz nach links, fahren die Aufstandspunkte nach links. Die Straße drückt dabei unten nach links auf die Reifen. Der Schwerpunkt liegt hoch darüber und kommt nicht so schnell mit. Dadurch neigt sie sich **nach rechts**. Das ist die Seite, die sie für die Rechtskurve braucht.\n\n**d)**\nDer Fehler ist die Annahme, dass man das Gleichgewicht durch die Kreiselwirkung hält. Sie dreht nur ein bisschen am Lenker und richtet nicht selbst auf. Die Fahrerin kann selbst lenken und so die Aufstandspunkte wieder unter den Schwerpunkt bringen, wobei ihre Hände leicht mehr als 0,10 N·m aufbringen. Aus der kleinen Kreiselwirkung folgt höchstens, dass der Roller weniger von selbst mitlenkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: Dieses Lernziel gilt nach meiner Einschätzung als gemeistert und ist gespeichert.** 🎉\n\n- **a)** Die 0,10 N·m stimmen. Die Richtung hast du sauber über ΔL nach oben und das Gegendrehmoment auf die Gabel begründet, und das für die gespiegelte Seite.\n- **b)** 100 N zur Kurvenmitte ist richtig, und deine Kontrolle über das Verhältnis 0,15/1,2 ist elegant.\n- **c)** Genau: Die Aufstandspunkte laufen nach links weg, die Fahrerin neigt sich nach rechts. So leitet man eine Rechtskurve ein.\n- **d)** Du hast den Kern getroffen: Die Kreiselwirkung hilft beim Lenken, aber das Gleichgewicht hängt nicht allein an ihr. Die Fahrerin kann selbst lenken.\n\nAls Nächstes käme **„Kreiselstabilisierung technisch begründen“**. Dabei überträgst du deine Argumente mit Drehimpuls und Drehmoment auf technische Anwendungen.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum Fahrrad?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8daaf751-93fe-56d9-8697-ac30237061bd",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "07f298b2-2f5e-5b16-8150-bc603fa78ecd"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kreiselstabilisierung technisch begründen\n\nBeim Fahrrad hat die Kreiselwirkung nur ein wenig am Lenker gedreht. In der Technik setzt man sie gezielt ein.\n\n**Das Problem:** Die Antenne eines Satelliten soll in eine feste Richtung zeigen. Das Sonnenlicht drückt aber ungleich auf seine Flächen und erzeugt so ein kleines störendes Drehmoment von 2,0·10⁻⁴ N·m. Es wirkt 5000 s lang quer zur Antennenrichtung und behält seine Richtung im Raum.\n\nDie Idee der Ingenieure: Sie bauen ein schnell rotierendes **Drallrad** ein, dessen Achse in Antennenrichtung liegt.\n\n**Was meinst du: Warum hilft das Rad, die Richtung zu halten? Und verhindert es die Drehung der Antenne ganz?** Argumentiere gern mit Drehmoment und Drehimpuls, eine erste Vermutung reicht. Wenn du lieber erst eine Erklärung mit Zahlen möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36c4590c-6032-5a37-b660-f15951dee076"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das Rad hat in Antennenrichtung einen großen Drehimpuls, und das quer wirkende Drehmoment kann dessen Richtung in der Zeit nur um einen kleinen Winkel ändern (ΔL = M·Δt), sodass die Achse langsam präzediert, statt sich immer schneller wegzudrehen. Ganz verhindern kann das Rad die Drehung also nicht, es macht sie nur viel kleiner, und zwar umso mehr, je größer sein Drehimpuls ist.",
+   "coach": [
+    "**Genau das ist der Kern.** Die Störung liefert nur ein bestimmtes ΔL = M·Δt. Gegen einen großen vorhandenen Drehimpuls verschiebt das die Richtung nur wenig. Und du hast die Grenze gleich mitgenannt: Das Rad verkleinert die Abweichung, verhindert sie aber nicht.\n\nJetzt wende das selbst an:\n\n**Eine ruhige Kamera im Wind**\n\nEine Kamera sitzt auf einem Mast. Sie ist in ihrem Schwerpunkt gelagert und kann sich dort frei in alle Richtungen drehen. In ihr ist ein Drallrad fest gelagert, seine Achse liegt in Blickrichtung. Es hat I = 0,025 kg·m² und ω = 500 rad/s. Zuerst ruht das Gehäuse der Kamera. Dann übt eine Windböe 0,50 s lang ein Drehmoment von 2,0 N·m auf die Kamera aus. Es steht quer zur anfänglichen Blickrichtung und behält seine Richtung im Raum. In a) bis c) darfst du annehmen, dass die Blickrichtung der Richtung des gesamten Drehimpulses folgt. Ein kleines Zittern wird vernachlässigt.\n\n**a)** Berechne, um welchen Winkel die Blickrichtung am Ende der Böe von der anfänglichen Richtung abweicht.\n\n**b)** Dieselbe Böe soll die Blickrichtung um höchstens 0,020 rad ändern. Berechne, wie schnell sich das Drallrad dafür mindestens drehen muss. Benutze tan φ ≈ φ.\n\n**c)** In einem Werbetext steht: „Dreht sich das Drallrad doppelt so schnell, überträgt der Wind nur noch halb so viel Drehimpuls auf die Kamera.“ Finde den Fehler und schreib den Satz richtig auf.\n\n**d)** Jemand baut neben das erste Drallrad ein zweites, gleiches ein. Es dreht sich gleich schnell, aber gegenläufig. Die Kamera mit beiden Rädern hat quer zur Blickrichtung das Trägheitsmoment 0,40 kg·m². Berechne, um welchen Winkel sie sich in den ersten 0,20 s nach der Böe weiterdreht. Beurteile den Umbau."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- L = I·ω = 0,025 · 500 = 12,5 kg·m²/s, in Blickrichtung\n- Die Böe liefert ΔL = M·Δt = 2,0 · 0,50 = 1,0 kg·m²/s, quer dazu\n- Die beiden Anteile stehen senkrecht aufeinander, also tan φ = ΔL/L = 1,0/12,5 = 0,080\n- **φ ≈ 0,080 rad ≈ 4,6°**\n\n**b)**\nφ ≈ ΔL/(I·ω) ≤ 0,020, also ω ≥ 1,0 / (0,025 · 0,020) = **2000 rad/s**.\nKontrolle: Das ist viermal so schnell wie in a), und der Winkel ist ein Viertel so groß.\n\n**c)**\nDer übertragene Drehimpuls ist M·Δt = 1,0 kg·m²/s. Er hängt nur vom Wind und von der Dauer ab, nicht vom Drallrad.\nRichtig wäre: „Dreht sich das Drallrad doppelt so schnell, ändert derselbe übertragene Drehimpuls die Blickrichtung nur noch um etwa den halben Winkel.“ Das gilt für kleine Winkel.\n\n**d)**\nDie beiden Drehimpulse der Räder heben sich auf: +12,5 − 12,5 = 0. Nach der Böe hat die Kamera also nur die 1,0 kg·m²/s quer zur Blickrichtung, und die bleiben erhalten, weil kein Drehmoment mehr wirkt.\n- ω_Kamera = 1,0 / 0,40 = 2,5 rad/s\n- φ = 2,5 · 0,20 = **0,50 rad ≈ 29°**\n\nBeurteilung: Der Umbau ist für diesen Zweck schlecht. Mit einem Rad bleibt die Blickrichtung nach der Böe (ohne das Zittern) stehen, nur um 4,6° versetzt. Mit zwei gegenläufigen Rädern dreht sich die Kamera immer weiter, wie ohne Drallrad. Die Kreiselwirkungen der beiden Räder heben sich im Gehäuse gegenseitig auf und belasten nur die Lager.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile stimmen.**\n\n- **a) und b):** Du hast sauber aus übertragenem und gespeichertem Drehimpuls geschlossen.\n- **c):** Du hast den Fehler genau erkannt: Der Wind „weiß“ nichts vom Drallrad. Anders ist nur die Wirkung desselben ΔL.\n- **d):** Richtig gerechnet und gut beurteilt. Entscheidend ist die Summe der Drehimpulse.\n\nBisher hält ein fest gelagertes Rad **passiv** die Richtung. Es gibt in der Technik auch Kreisel, die ein Motor gezielt **schwenkt**. Diese Art fehlt uns noch:\n\n**Eine Gondel im Seitenwind**\n\nEine Windböe übt 0,60 s lang ein Drehmoment von 400 N·m auf eine Seilbahngondel aus. Es will sie zur Seite kippen, also um ihre Längsachse (vorn–hinten) drehen. In der Gondel läuft ein Drallrad mit senkrechter Achse und L = 2000 N·m·s. Ein geregelter Motor kann diese Achse nach vorn oder hinten schwenken.\n\n**a)** Erkläre mit Drehimpuls und Drehmoment, wie das Schwenken verhindern kann, dass die Gondel kippt.\n\n**b)** Um welchen Winkel muss der Motor die Achse während der Böe schwenken?\n\n**c)** Kann diese Anordnung auch einen Wind ausgleichen, der beliebig lange von derselben Seite drückt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wie das Schwenken hilft**\n\nDie Böe liefert um die Längsachse den Drehimpuls ΔL = M·Δt. Die Gondel bleibt ruhig, wenn nicht sie diesen Drehimpuls aufnimmt, sondern das Drallrad.\n\nSein Drehimpuls zeigt anfangs senkrecht, sagen wir nach oben. Schwenkt der Motor die Achse nach vorn oder hinten, bekommt L einen Anteil längs der Gondel. Er muss in die gleiche Richtung zeigen wie das Drehmoment des Windes. Zeigt das Windmoment nach vorn, wird die Achse also nach vorn geschwenkt.\n\nUm L so zu ändern, muss die Gondel über die Lager ein Drehmoment nach vorn auf das Rad ausüben. Das Rad übt das Gegendrehmoment nach hinten auf die Gondel aus, und dieses hebt das Windmoment auf. Passend geschwenkt wird mit ω_S = M/L = 400/2000 = 0,20 rad/s (für kleine Winkel).\n\n**b) Schwenkwinkel**\n\n- ΔL = 400 N·m · 0,60 s = 240 N·m·s\n- Der Längsanteil des Drallrads muss so groß sein: L·sin α = 240 N·m·s\n- sin α = 240/2000 = 0,12, also **α ≈ 6,9°** (0,12 rad)\n\nKontrolle: 0,20 rad/s · 0,60 s = 0,12 rad, das passt.\n\nNebenbei: Der senkrechte Anteil sinkt dabei auf 2000 · cos 6,9° ≈ 1986 N·m·s. Die fehlenden rund 14 N·m·s gehen an die Gondel und drehen sie ganz leicht um die Hochachse.\n\n**c) Beliebig langer Wind**\n\nNein. Der Längsanteil kann höchstens so groß werden wie L selbst, also 2000 N·m·s, wenn die Achse um 90° geschwenkt ist. Bei 400 N·m ist das nach höchstens t = 2000/400 = 5,0 s erreicht.\n\nWeiteres Schwenken macht den Längsanteil wieder kleiner, dann würde das Rad den Wind sogar unterstützen. Schon vorher muss der Motor immer schneller schwenken, weil nur noch L·cos α wirksam ist, und die Gondel bekommt immer mehr Drehimpuls um die Hochachse ab.\n\nFür dauerhaften Wind braucht man also etwas, das Drehimpuls nach außen abgibt, zum Beispiel ein Gegenmoment über das Seil oder die Aufhängung. Sonst hilft das Drallrad nur gegen kurze oder wechselnde Böen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: Auch „Kreiselstabilisierung technisch begründen“ gilt nach meiner Einschätzung als gemeistert und ist gespeichert.** 🎉\n\n- **a)** Du hast die Richtungen sauber begründet: Das Drallrad nimmt den Drehimpuls der Böe auf, und das Gegendrehmoment auf die Gondel hebt das Windmoment auf.\n- **b)** Die 6,9° stimmen, und die Kontrolle über die Schwenkgeschwindigkeit passt.\n- **c)** Sehr stark: Du hast die Grenze bei 90° mit höchstens 5 s bestimmt und erkannt, dass dauerhafter Wind ein Gegenmoment von außen braucht. Auch dein Hinweis zum kleinen Drehimpuls um die Hochachse stimmt.\n\nAls Nächstes steht die Abschlussaufgabe dieser Einheit an: **„Ein Lieferzweirad ohne Fahrer“**. Das ist eine Prüfung. Du bearbeitest sie allein, ohne Hilfen, und gibst alle Teile zusammen einmal ab.\n\nMöchtest du damit starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07f298b2-2f5e-5b16-8150-bc603fa78ecd",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0455432d-87db-5c7f-a002-a63bdaee008b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Lieferzweirad ohne Fahrer\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen ab.\n\n---\n\nEin fahrerloses Zweirad bringt Pakete über ein ebenes Werksgelände. Ein Computer lenkt es. Mit Ladung hat es die Masse 80 kg, und die Erde zieht es mit 785 N nach unten. Links, rechts, vorn und hinten gelten immer aus der Sicht des Zweirads. Der Luftwiderstand wird vernachlässigt. Alle Angaben und Versuchsergebnisse sind für diese Aufgabe erfunden.\n\n### A\nDas Zweirad fährt mit dem konstanten Tempo 6,0 m/s eine Linkskurve auf einem Kreis. Es wird weder angetrieben noch gebremst. Seine Neigung bleibt gleich. Der Schwerpunkt liegt 0,90 m über der Fahrbahn und 0,27 m links von der Linie durch die beiden Aufstandspunkte der Reifen. Die Haftreibung kann an beiden Reifen zusammen höchstens 400 N aufbringen. Nimm für diese Kurvenfahrt an, dass das resultierende Kippdrehmoment um den Schwerpunkt null ist.\n\nBestimme den Radius des Kreises, auf dem sich der Schwerpunkt bewegt. Begründe deinen Weg mit den Kräften, die auf das Zweirad wirken. Entscheide mit einem Vergleich, ob die Reifen haften.\n\n### B\nAuf einem Prüfstand sind Vorderrad, Gabel und Lenker aufgebaut. Behandle die Lenkachse als senkrecht. Das Vorderrad hat das Trägheitsmoment 0,080 kg·m². Für einen Test der Rückwärtsfahrt dreht ein Motor das Rad rückwärts. Oben bewegt sich das Rad also nach hinten. Dann kippt der Prüfstand die Gabel gleichmäßig in 0,20 s um 0,10 rad zu einer Seite. Der Lenker wird dabei festgehalten. Ein Sensor zeigt: Das Rad übt auf Gabel und Lenker im Mittel ein Drehmoment von 1,2 N·m um die Lenkachse aus. Es würde die Vorderseite des Rads nach rechts schwenken.\n\nBestimme, nach welcher Seite die Gabel gekippt wurde. Begründe deine Antwort mit den Richtungen von Drehimpuls, Drehimpulsänderung und dem Drehmoment auf das Rad. Berechne auch die Winkelgeschwindigkeit des Rads.\n\n### C\nDas Zweirad steht vor einer Schranke. Es ist leicht nach rechts geneigt, kippt aber in diesem Moment noch nicht. Sein Schwerpunkt liegt 0,020 m rechts von der Linie durch die Aufstandspunkte. Im Rahmen sitzt ein Drallrad mit dem Trägheitsmoment 0,25 kg·m². Seine Achse steht zu Beginn senkrecht. Ein Motor kann sie nach vorn und nach hinten schwenken, jeweils um höchstens 0,25 rad. Beim Schwenken bleibt der Betrag des Drehimpulses des Drallrads gleich. In diesem Bereich genügt die Näherung sin φ ≈ φ. Reibung in den Lagern wird vernachlässigt. Eine ideale Regelung steuert den Motor so, dass das Zweirad 3,0 s lang genau in dieser Neigung bleibt. Danach ist eine Stütze ausgefahren.\n\nBerechne die Winkelgeschwindigkeit, die das Drallrad mindestens haben muss, damit der Schwenkbereich für diese Zeit ausreicht. Begründe mit Drehmomenten, warum das Zweirad in dieser Zeit nicht weiter kippt. Begründe außerdem, warum das Drallrad es in dieser Neigung nicht beliebig lange halten kann.\n\n### D\nEin Teammitglied schreibt über die Kurvenfahrt: *„Der Drehimpuls der schnellen Räder bleibt in der Kurve erhalten. Diese Kreiselwirkung hält das Zweirad auf der Kreisbahn.“*\n\nBei den schnell drehenden Rädern zählt hier nur der Drehimpuls aus der Drehung um die eigene Achse. Im Modell liegt der gesamte Drehimpuls jedes solchen Rads um seine Mitte daher entlang seiner Achse. Das Team hat drei Fahrten mit gleichem Tempo auf demselben Kreis geplant. Neben den Rädern sitzen Zusatzräder, die den Boden nicht berühren. Bis auf die Angaben in der Tabelle sind die Fahrten gleich.\n\n| Fahrt | Zusatzräder | Fahrbahn | Beobachtung |\n|---|---|---|---|\n| P | stehen still | trocken | bleibt auf dem Kreis |\n| Q | drehen gegenläufig, Drehimpuls aller Räder zusammen null | trocken | bleibt auf dem Kreis, der Computer lenkt öfter nach |\n| R | stehen still | nass | Reifen rutschen, die Bahn wird weiter |\n\nBeurteile beide Sätze des Teammitglieds mit physikalischen Argumenten. Nenne beim ersten Satz die Bedingung, unter der der Drehimpuls eines Rads erhalten bleibt. Beschreibe, wohin die Achse dieses Rads dann während der Kurve zeigen würde, und vergleiche das mit der wirklichen Kurvenfahrt. Sag beim zweiten Satz, welche Kraft die Bahn krümmt. Mit welchen beiden Fahrten lässt sich prüfen, ob das Zweirad dieselbe Kurve auch bei einem Gesamtdrehimpuls der Räder von null fahren kann? Was zeigt der Vergleich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36c4590c-6032-5a37-b660-f15951dee076"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\nKräfte auf das Zweirad:\n- Gewichtskraft 785 N nach unten\n- Normalkraft N = 785 N nach oben, weil der Schwerpunkt sich nicht auf oder ab beschleunigt\n- Haftreibung F waagerecht nach links, zur Kurvenmitte. Antrieb, Bremse und Luftwiderstand fehlen, also ist sie die einzige waagerechte Kraft und damit die Zentripetalkraft.\n\nKippmomente um den Schwerpunkt: N greift 0,27 m rechts vom Schwerpunkt an und würde das Rad weiter nach links kippen. F greift 0,90 m darunter an und würde es nach rechts aufrichten. Beide heben sich auf:\n\nF · 0,90 m = 785 N · 0,27 m, also F = 235,5 N\n\nm·v²/r = F, also r = 80 · 6,0² / 235,5 m = **12,2 m**\n\nVergleich: 235,5 N < 400 N, **die Reifen haften**.\n\n**B**\n\n- Das Rad dreht rückwärts, also zeigt L **nach rechts** (beim Vorwärtsfahren wäre es links).\n- Das Rad will die Gabel vorn nach rechts schwenken, von oben gesehen im Uhrzeigersinn. Dieses Moment auf die Gabel zeigt nach unten.\n- Das Gegenmoment der Gabel auf das Rad zeigt also **nach oben**. Damit zeigt auch ΔL = M·Δt nach oben.\n- Die Spitze von L (rechtes Achsende) wandert nach oben. Wenn rechts hochgeht, **wurde die Gabel nach links gekippt**.\n\nΔL = 1,2 · 0,20 = 0,24 kg·m²/s\n\nΔL = L · 0,10, also L = 2,4 kg·m²/s\n\nω = L/J = 2,4 / 0,080 = **30 rad/s**\n\n**C**\n\nDas Zweirad steht, also gibt es keine seitliche Beschleunigung und keine Seitenkraft. Die Normalkraft (785 N) greift 0,020 m links vom Schwerpunkt an. Das Kippmoment nach rechts ist:\n\nM = 785 N · 0,020 m = 15,7 N·m (der Momentvektor zeigt nach vorn)\n\nIn 3,0 s muss das Drallrad ΔL = M·t = 47,1 N·m·s aufnehmen.\n\nDie Achse startet senkrecht und wird nur in eine Richtung geschwenkt, es stehen also 0,25 rad zur Verfügung (nicht 0,50):\n\nL · 0,25 ≥ 47,1 N·m·s, also L ≥ 188,4 N·m·s\n\nω = L/I = 188,4 / 0,25, also **ω mindestens etwa 754 rad/s**\n\nWarum es nicht weiter kippt: Der Motor schwenkt so, dass L einen wachsenden Anteil nach vorn bekommt (bei L nach oben Schwenk nach vorn, bei L nach unten nach hinten). Dafür muss der Rahmen auf das Rad ein Moment von 15,7 N·m nach vorn ausüben. Das Rad übt auf den Rahmen 15,7 N·m nach hinten aus, also nach links kippend. Zusammen mit dem Moment nach rechts ergibt das null. Das Zweirad kippt anfangs nicht und bekommt deshalb auch keine Kippgeschwindigkeit. Die nötige Schwenkgeschwindigkeit ist 15,7/188,4 = 0,083 rad/s, in 3,0 s also 0,25 rad.\n\nWarum nicht beliebig lange: Der Längsanteil L·sin α ist begrenzt. Nach 3,0 s ist der Anschlag erreicht. Auch ohne Anschlag wäre bei 90° Schluss, denn mehr als L kann der Anteil nicht werden. Ohne weiteres Schwenken gibt es kein Gegenmoment mehr, und Zurückschwenken würde das Kippen sogar verstärken. Das Kippmoment wirkt aber dauernd, deshalb braucht es die Stütze.\n\n**D**\n\n**Satz 1 ist falsch.** Der Drehimpuls eines Rads bleibt nur erhalten, wenn das gesamte äußere Drehmoment auf das Rad um seine Mitte null ist. Dann würde die Achse immer in dieselbe Raumrichtung zeigen. Nach einer Viertelkurve läge sie ungefähr in Fahrtrichtung und das Rad stünde quer. In Wirklichkeit bleibt die Achse quer zur Fahrtrichtung und dreht sich mit der Kurve mit. L ändert also ständig seine Richtung und ist nicht erhalten. Dafür müssen Gabel und Rahmen über die Lager ein Drehmoment auf das Rad ausüben.\n\n**Satz 2 ist falsch.** Die Bahn wird durch die Haftreibung der Straße auf die Reifen gekrümmt, die zur Kurvenmitte zeigt. Die Kreiselwirkung besteht aus Drehmomenten und liefert keine resultierende äußere Kraft, die den Schwerpunkt auf den Kreis zwingen könnte.\n\n**Vergleich:** Man nimmt **P und Q**, denn beide sind trocken und unterscheiden sich nur im Gesamtdrehimpuls. Auch mit Gesamtdrehimpuls null bleibt das Zweirad auf demselben Kreis. Der Drehimpuls ist dafür also nicht nötig. Dass der Computer öfter nachlenkt, spricht dafür, dass die Kreiselwirkung beim Stabilisieren etwas hilft. (R zeigt zusätzlich im Vergleich mit P: Bei gleichem Drehimpuls, aber zu wenig Reibung wird die Bahn weiter.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** 🎉 „Ein Lieferzweirad ohne Fahrer“ gilt nach meiner Bewertung als gemeistert und ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Kurvenfahrt | 3 / 3 | Kräfte vollständig, Gleichgewicht der Kippmomente, F = 235,5 N als Zentripetalkraft, r ≈ 12 m und Vergleich mit 400 N |\n| **B** Prüfstand | 3 / 3 | Richtungskette lückenlos, Gabel nach links, ω = 30 rad/s. Du hast den umgekehrten Drehsinn beachtet. |\n| **C** Drallrad | 3 / 3 | Nur 0,25 rad nutzbar erkannt, ω ≥ 754 rad/s, Gegenmoment und Anschlag begründet |\n| **D** Behauptung | 3 / 3 | Beide Sätze widerlegt, Bedingung für die Drehimpulserhaltung genannt, P und Q richtig gewählt und gedeutet |\n\n**Zwei Feinheiten aus der Musterlösung, ohne Punktabzug:**\n- **Zu C:** 754 rad/s folgt aus der Kleinwinkelnäherung. Mit dem Sinus gerechnet sind es etwa 762 rad/s. Ein Drallrad mit genau 754 rad/s wäre also minimal zu langsam, für die Praxis würde man auf 760 bis 770 rad/s aufrunden.\n- **Zu D:** Der Vergleich von P und Q sagt nur etwas über den **Gesamt**drehimpuls. Die einzelnen Räder drehen sich auch in Q.\n\nDamit hast du auch die Abschlussaufgabe der Einheit zur Kreiselwirkung geschafft. Als Nächstes wird ein neues Thema aus der Wärmelehre vorgeschlagen: **„Zustandsgrößen und Prozessgrößen unterscheiden“**.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+      "expectedStateVersion": 19,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "36c4590c-6032-5a37-b660-f15951dee076"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 27.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zustandsgrößen und Prozessgrößen unterscheiden\n\nJetzt geht es in die Wärmelehre, mit diesem Gedankenexperiment:\n\nIn einem Zylinder mit Kolben ist Luft, die wir als ideales Gas behandeln. Sie soll vom Zustand **A** in den Zustand **B** kommen:\n\n| Zustand | p | V | T |\n|---|---|---|---|\n| A | 1,00·10⁵ Pa | 2,00 l | 300 K |\n| B | 1,20·10⁵ Pa | 2,50 l | 450 K |\n\nDafür gibt es zwei Wege, jeweils mit langsam bewegtem Kolben:\n- **Weg 1:** Erst bei festem Druck erwärmen, sodass sich die Luft ausdehnt. Dann bei festem Volumen weiter erwärmen.\n- **Weg 2:** Erst bei festem Volumen erwärmen, dann bei dem höheren Druck ausdehnen lassen.\n\n**Was meinst du: Ist es egal, welchen Weg man nimmt?** Welche Größen sind am Ende auf beiden Wegen gleich, etwa innere Energie U, zugeführte Wärme Q oder Arbeit W, und welche nicht? Eine erste Vermutung mit kurzer Begründung reicht. Oder sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "36c4590c-6032-5a37-b660-f15951dee076",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36c4590c-6032-5a37-b660-f15951dee076",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.7
+   }
+  }
+ ]
+}
