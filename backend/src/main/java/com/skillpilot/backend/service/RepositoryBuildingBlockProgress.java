@@ -18,7 +18,7 @@ import java.util.TreeMap;
 /**
  * Reads the two central M9 reports: the building blocks of the courses with a quality profile of their own and those
  * of the school subjects. CI refuses an outdated report, so its counts are shown as published. M9 of a whole course
- * additionally names the M8 publication it was computed from; with any other one the course keeps M8.
+ * additionally names the proof of its own M8 it was computed from; with any other one the course keeps M8.
  */
 final class RepositoryBuildingBlockProgress {
     static final String RULES = "building-block-quality-v2";
@@ -87,10 +87,15 @@ final class RepositoryBuildingBlockProgress {
         return Collections.unmodifiableMap(result);
     }
 
+    /** Only the row of this course counts: that publication also carries other courses and school subjects. */
     private boolean computedFromCurrentMap(JsonNode row) throws IOException {
         Path maps = file(COURSE_MAPS);
-        return maps != null && ("sha256:" + ChampionPracticeFingerprint.digest(Files.readString(maps)))
-                .equals(row.path("inputs").path("docs/qa-ci/status/" + COURSE_MAPS).textValue());
+        String proof = row.path("mapEvidenceSha256").textValue();
+        if (maps == null || proof == null) return false;
+        for (JsonNode map : mapper.readTree(Files.readAllBytes(maps)).path("courses")) {
+            if (row.path("landscapeId").equals(map.path("landscapeId"))) return proof.equals(map.path("evidenceSha256").textValue());
+        }
+        return false;
     }
 
     private Path file(String name) {
