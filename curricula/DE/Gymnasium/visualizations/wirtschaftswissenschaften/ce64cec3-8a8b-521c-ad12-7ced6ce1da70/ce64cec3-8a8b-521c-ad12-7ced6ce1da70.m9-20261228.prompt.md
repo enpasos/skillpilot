@@ -41,4 +41,4 @@ Im selben Baustein stehen weitere Lernziele mit eigenen Bildern. Zeig nicht ihre
 ## Herkunft
 
 - Werkzeug: eingebautes Bildwerkzeug von Codex, danach JPEG mit Güte 92
-- Bild: `sha256:aa4885e5984054410e1d3cc0fc73b0db183cc3f7d85bc5553296207a209e5c3f`
+- Bild: `sha256:d882f4a9d2bea33434d63cbc23f210c5a2e7954a97a7cf5f227364a658b58366`
