@@ -4001,6 +4001,11 @@ Interpretation rules:
 - within one resolved learner-facing scope, the default tree should show each goal at most once and under at most one visible parent
 - Bundesland-specific canonical supplement branches under a broad shared root may use `extendedData.applicabilityMappingInheritance = "boundary"` on the supplement cluster. This prevents old broad ancestor-cluster source mappings from being treated as source evidence for the supplement's atomic descendants, while direct mappings/provenance inside the branch and child-union visibility upward still count.
 - Practice or assessment terminal goals may use `extendedData.applicabilityFromRequires = true` when their visibility should be derived exactly from their prerequisite goals. This is for local autonomy/exam endpoints, not for ordinary content atoms, and the resulting `assessment-requires` evidence is applicability evidence only, not source-coverage evidence.
+- A Land takes whole building blocks (decision for Economics, 28 December 2026). With `landsTakeWholeBlocks: true` in
+  `scripts/config/canonical-course-<subject>.json`, a block is valid in a Land as soon as a mapping that holds today
+  names one of its goals. The demanded goals are targets, the others are prepared, and the closing task of the block is
+  a target. The evidence `course-block` is applicability evidence only, never source coverage. Reason: every target
+  needs a task that closes it, and a block that a Land knows only in part would have none.
 - The applicability compiler additionally supports an explicit
   `extendedData.assessmentApplicabilityBasis = { kind: "allOfGoalApplicability", goalRefs: [...] }`
   for those atomic endpoints. It evaluates the referenced goals freshly through

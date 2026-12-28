@@ -14,8 +14,8 @@ Der Zuschnitt steht: 210 Bausteine mit 371 Lernzielen. 298 Lernziele gibt es sch
 | E1 und E2 | 31 | 58 | 10 |
 | Grundkurs, Q1 bis Q3 | 58 | 111 | 17 |
 | Leistungskurs-Kern, Q1 bis Q3 | 31 | 48 | 16 |
-| Erweiterungen | 38 | 62 | 1 |
-| **Summe** | **210** | **371** | **73** |
+| Erweiterungen | 39 | 63 | 1 |
+| **Summe** | **211** | **372** | **73** |
 
 **Für Lernende ändert der Zuschnitt noch nichts.** Lernkarte, Lernpläne und Aufgaben folgen ihm erst, wenn die neuen Lernziele geschrieben und geprüft sind. Bis dahin zeigt der Bericht für dieses Fach eine leere Lernkarte.
 
@@ -195,7 +195,6 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 | Konfliktlösungsansätze in der Wirtschaftsethik | `645e6ff8` | Nicht prüfbar formuliert, und keine amtliche Zeile nennt es. | Selbstverpflichtungen von Unternehmen beurteilen |
 | Medienbeiträge zur internationalen Verflechtung beurteilen | `7f1d5e9f` | Dieselbe Leistung an einem anderen Thema. | Wirtschaftspolitische Medienbeiträge beurteilen |
 | Spieltheoretische Modellvorhersagen mit Versuchsdaten vergleichen | `5a72a72a` | Keine amtliche Zeile nennt es, und kein anderes Lernziel baut darauf auf. | Spieltheoretische Grundmodelle auf Entscheidungssituationen anwenden |
-| Mentale Buchführung erklären | `2d933a56` | Keine amtliche Zeile nennt es, und kein anderes Lernziel baut darauf auf. | Begrenzte Rationalität in Entscheidungen erklären |
 | Gerichtszweige anhand von Zuständigkeitsregeln unterscheiden | `772b6d9f` | Keine amtliche Zeile nennt es, und kein anderes Lernziel baut darauf auf. | Eine Regelung auf Verhältnismäßigkeit prüfen |
 | NAIRU und Stabilisierungspolitik | `45430f89` | Nur eine Zeile streift es. Was die Schwelle für die Politik bedeutet, erklärt die Lektion des Ersatzziels. | NAIRU als unsichere Modellschwelle deuten |
 | Erwartungsbildung und Politikglaubwürdigkeit | `ff58f126` | Keine amtliche Zeile nennt es. Welche Rolle Erwartungen spielen, erklärt die Lektion des Ersatzziels. | Den Zielkonflikt der Phillips-Kurve erklären |

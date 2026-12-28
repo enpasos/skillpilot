@@ -28,6 +28,16 @@ def target(key):
     return {'kind': 'goalEntry', 'goalId': key}
 
 
+def term_names(term):
+    if term in LOWER:
+        return 'Klasse ' + term, 'Year ' + term
+    if term == 'Q4':
+        return 'Q4 · Wiederholung und Abitur', 'Q4 · Revision and Abitur'
+    if term.startswith('E'):
+        return term + ' · Einführungsphase', term + ' · Introductory phase'
+    return 'Halbjahr ' + term, 'Semester ' + term
+
+
 def members(node):
     if node['kind'] == 'structure':
         for child in node['children']:
@@ -149,6 +159,32 @@ class Course:
                     todo.append(g)
         return needed
 
+    def block_section(self, bid):
+        """The goals of a block in learning order with its closing task, or None before its first goal is authored."""
+        block = self.blocks[bid]
+        goals = [g for g in block['goalIds'] if g in self.goals]
+        if not goals:
+            return None
+        keys, _ = ordered(goals, self.requires, bid)
+        for task in block.get('practiceIds', ()):
+            # Insert each single-goal check after the last skill it uses.
+            demand = self.demand([task]) | set(self.goals[task]['examData'].get('coveredGoalIds', ()))
+            positions = [i for i, g in enumerate(keys) if g in demand]
+            if not positions:
+                raise ValueError(f'{bid}: unrelated practice {task}')
+            keys.insert(max(positions) + 1, task)
+        if 'taskId' in block:
+            keys.append(block['taskId'])
+        children = list(map(target, keys))
+        # The assessment, or an earlier edition kept for practice, has the block's name. Label its role in the view
+        # so the parent and the closing entry are distinguishable (CPV-203).
+        for key, child in zip(keys, children):
+            if key in block.get('practiceIds', ()) and self.goals[key]['title'] == block['title']:
+                child['displayLabel'] = 'Übungsaufgabe · ' + block['title']
+        if 'taskId' in block and self.goals[block['taskId']]['title'] == block['title']:
+            children[keys.index(block['taskId'])]['displayLabel'] = 'Abschlussaufgabe · ' + block['title']
+        return section(bid, block['title'], block['titleEn'], children)
+
     def project(self, view):
         scope = view['scope']
         stage = scope['stage']
@@ -181,30 +217,7 @@ class Course:
                 if row.get('closesTerm'):
                     closing.add((row['term'], row['kind']))
 
-        entries = {}
-        for bid, block in blocks.items():
-            goals = [g for g in block['goalIds'] if g in self.goals]
-            if not goals:
-                continue  # The first goal of this block has not been authored yet.
-            keys, _ = ordered(goals, self.requires, bid)
-            for task in block.get('practiceIds', ()):
-                # Insert each single-goal check after the last skill it uses.
-                demand = self.demand([task]) | set(self.goals[task]['examData'].get('coveredGoalIds', ()))
-                positions = [i for i, g in enumerate(keys) if g in demand]
-                if not positions:
-                    raise ValueError(f'{bid}: unrelated practice {task}')
-                keys.insert(max(positions) + 1, task)
-            if 'taskId' in block:
-                keys.append(block['taskId'])
-            children = list(map(target, keys))
-            # The assessment, or an earlier edition kept for practice, has the block's name. Label its role in the view
-            # so the parent and the closing entry are distinguishable (CPV-203).
-            for key, child in zip(keys, children):
-                if key in block.get('practiceIds', ()) and self.goals[key]['title'] == block['title']:
-                    child['displayLabel'] = 'Übungsaufgabe · ' + block['title']
-            if 'taskId' in block and self.goals[block['taskId']]['title'] == block['title']:
-                children[keys.index(block['taskId'])]['displayLabel'] = 'Abschlussaufgabe · ' + block['title']
-            entries[bid] = section(bid, block['title'], block['titleEn'], children)
+        entries = {bid: node for bid in blocks if (node := self.block_section(bid))}
         subtrees = {k: [k] for k in entries}
         needs = {k: set(b.get('after', ())) for k, b in blocks.items()}
         for g in present:
@@ -288,14 +301,8 @@ class Course:
             if term == 'frei':
                 key = self.subject + '-extensions'
                 label, english = 'Erweiterungen ohne festes Halbjahr', 'Extensions with flexible timing'
-            elif lower:
-                label, english = 'Klasse ' + term, 'Year ' + term
-            elif term == 'Q4':
-                label, english = 'Q4 · Wiederholung und Abitur', 'Q4 · Revision and Abitur'
-            elif term.startswith('E'):
-                label, english = term + ' · Einführungsphase', term + ' · Introductory phase'
             else:
-                label, english = 'Halbjahr ' + term, 'Semester ' + term
+                label, english = term_names(term)
             for kind, title, caption in (
                 ('practice', 'Weitere Aufgaben', 'Additional problems'),
                 ('review', 'Unbekannte Probleme', 'Unfamiliar problems'),

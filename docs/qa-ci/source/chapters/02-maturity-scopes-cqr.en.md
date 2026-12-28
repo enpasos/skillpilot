@@ -26,7 +26,7 @@ A **curriculum** in the dashboard is a canonical `SkillLandscape` file under `cu
 
 For each declared state, `CQR-003` checks **both directions** against repository source snapshots (completeness of raw PDF extraction itself is guarded via snapshot/extract ledgers):
 
-- **View -> Source:** Every visible state-view atom carries direct (`provenance`, reviewed `mapping`) or explicitly reviewed `requires-closure` surrogate evidence for that exact state (`override`, `child-union`, and unreviewed `requires-closure` never count as syllabus proof).
+- **View -> Source:** Every visible state-view atom carries direct (`provenance`, reviewed `mapping`) or explicitly reviewed `requires-closure` surrogate evidence for that exact state (`override`, `child-union`, `course-block`, and unreviewed `requires-closure` never count as syllabus proof).
 - **Source -> View:** Every registered original state goal maps across its full atomic source closure onto visible canonical atoms, and every atom extracted from readable source snapshots is registered in the membership/closure ledgers.
 
 A **QA scope** audits an explicit learner-facing slice (counting registered QA profiles rather than individual graph paths; absent QA scopes cap the aggregator at `M2`):
