@@ -1,14 +1,10 @@
 import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
 
 /**
- * „Lernkarte erkunden“: the Cockpit without signing in. It shows a course with its learning map and its goals, and it
- * neither reads nor writes anything about a learner. Every other curriculum opens in the explorer.
+ * „Lernkarte erkunden“: the Cockpit without signing in. It starts with the choice of all courses whose map is finished,
+ * shows a course with its learning map and its goals, and neither reads nor writes anything about a learner. Every other
+ * curriculum opens in the explorer.
  */
-const LINEAR_ALGEBRA_LANDSCAPE_ID = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
-
-/** The package-consumer edition carries no repository curriculum, so its start page leads to the choice instead. */
-const PUBLIC_MAP_LANDSCAPE_IDS: readonly string[] = import.meta.env?.MODE === 'package-consumer' ? [] : [LINEAR_ALGEBRA_LANDSCAPE_ID]
-
 type Language = 'de' | 'en'
 type Titles = Readonly<Record<Language, string>>
 
@@ -18,6 +14,10 @@ const SCHOOL_SUBJECTS: Readonly<Record<string, Titles>> = import.meta.env?.MODE 
   'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0': { de: 'Chemie', en: 'Chemistry' },
   '08a43a1b-d97e-522c-9dfa-c950a493364e': { de: 'Biologie', en: 'Biology' },
 }
+/** Courses outside the school, each with the school subject it belongs to. The package-consumer edition carries no repository curriculum, so its start page leads to the choice of curricula instead. */
+const UNIVERSITY_COURSES: readonly { landscapeId: string; subject: string; title: Titles }[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
+  { landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b', subject: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', title: { de: 'Lineare Algebra', en: 'Linear Algebra' } },
+]
 /** A school subject has three courses without a Land. The address names one as `course`. */
 const SCHOOL_COURSES = {
   seki: { stage: 'SekI', filterId: undefined, title: { de: 'Bis Klasse 10', en: 'Up to grade 10' } },
@@ -56,8 +56,8 @@ const GOAL_PATH_EXAMPLES: readonly { title: Titles; path: Titles }[] = import.me
 ]
 export const goalPathExamples = (language: Language) => GOAL_PATH_EXAMPLES.map(({ title, path }) => ({ title: title[language], path: path[language] }))
 
-/** Opens the learning map at once instead of the goal behind it. */
-const OPEN_MAP_PARAMETER = 'map'
+/** Opens the learning map at once instead of the goal behind it: with `1` on the course of the address, with `courses` on the choice of courses. */
+const OPEN_MAP_PARAMETER = 'map', COURSE_CHOICE = 'courses'
 
 /** The learner's own Cockpit with its map opened at a goal. */
 export const learnerMapAddress = (goalId: string) => `/learner/${goalId}?${OPEN_MAP_PARAMETER}=1`
@@ -65,8 +65,8 @@ export const learnerMapAddress = (goalId: string) => `/learner/${goalId}?${OPEN_
 /** The start page with the choice of all curricula. */
 export const CURRICULUM_CHOICE_PATH = '/?choose=explorer'
 
-export const PUBLIC_LEARNING_MAP_PATH = PUBLIC_MAP_LANDSCAPE_IDS.length
-  ? `/explorer?l=${PUBLIC_MAP_LANDSCAPE_IDS[0]}&${OPEN_MAP_PARAMETER}=1` : CURRICULUM_CHOICE_PATH
+export const PUBLIC_LEARNING_MAP_PATH = UNIVERSITY_COURSES.length
+  ? `/explorer?l=${UNIVERSITY_COURSES[0].landscapeId}&${OPEN_MAP_PARAMETER}=${COURSE_CHOICE}` : CURRICULUM_CHOICE_PATH
 
 export const asksForCurriculumChoice = (search: string) => new URLSearchParams(search).get('choose') === 'explorer'
 
@@ -77,7 +77,7 @@ function schoolCourse(search: string): SchoolCourse | null {
 }
 
 export const hasPublicLearningMap = (search: string) =>
-  PUBLIC_MAP_LANDSCAPE_IDS.includes(new URLSearchParams(search).get('l') ?? '') || schoolCourse(search) !== null
+  UNIVERSITY_COURSES.some(({ landscapeId }) => landscapeId === new URLSearchParams(search).get('l')) || schoolCourse(search) !== null
 
 /** The school course in the address as a stored Personal Curriculum names it: a visitor sees the view its learners get. */
 export function publicMapCurriculum(search: string): string | null {
@@ -87,30 +87,52 @@ export function publicMapCurriculum(search: string): string | null {
   return JSON.stringify({ [CANONICAL_GYMNASIUM_ROOT_ID]: { stage }, [chosen.landscapeId]: { selected: true, filterId } })
 }
 
+/** A course in the choice. The filters read the subject and the level. */
+export interface PublicCourse {
+  path: string
+  title: string
+  /** Where the course belongs, as far as its title does not say it. */
+  place: string
+  subject: string
+  level: string
+  /** The course the address names. Its map is loaded already. */
+  here: boolean
+}
+
 /**
- * What stands above the courses of the map: why there are few, and the other finished ones. A school course without M8
- * is listed nowhere. Its map opens only by its own address, and there it says that it is unfinished.
+ * The start of the map: every course whose map is finished, in one form, with the subjects and levels to filter them. A
+ * school course without M8 is listed nowhere. Its map opens only by its own address, and there it says that it is unfinished.
  */
-export function publicMapNote(search: string, language: Language) {
-  const here = schoolCourse(search)
-  const isHere = ({ landscapeId, course }: SchoolCourse) => landscapeId === here?.landscapeId && course === here.course
-  const unfinished = here && !FINISHED_SCHOOL_COURSES.some(isHere)
+export function publicMapStart(search: string, language: Language) {
+  const chosen = schoolCourse(search)
+  const isHere = ({ landscapeId, course }: SchoolCourse) => landscapeId === chosen?.landscapeId && course === chosen.course
+  const unfinished = !!chosen && !FINISHED_SCHOOL_COURSES.some(isHere)
+  const subjects = Object.entries(SCHOOL_SUBJECTS).map(([id, titles]) => ({ id, title: titles[language] }))
+    .sort((a, b) => a.title.localeCompare(b.title, language))
+  const university = { de: 'Hochschule', en: 'University' }[language]
+  const levels = [...Object.entries(SCHOOL_COURSES).map(([id, { title }]) => ({ id, title: title[language] })), { id: 'university', title: university }]
+  const school = (unfinished ? [chosen, ...FINISHED_SCHOOL_COURSES] : FINISHED_SCHOOL_COURSES).map((entry): PublicCourse => ({
+    path: `/explorer?l=${entry.landscapeId}&course=${entry.course}&${OPEN_MAP_PARAMETER}=1`,
+    title: `${SCHOOL_SUBJECTS[entry.landscapeId][language]} · ${SCHOOL_COURSES[entry.course].title[language]}`,
+    place: unfinished && isHere(entry) ? { de: 'Gymnasium · in Arbeit', en: 'Gymnasium · in progress' }[language] : 'Gymnasium',
+    subject: entry.landscapeId, level: entry.course, here: isHere(entry) }))
+  const others = UNIVERSITY_COURSES.map(({ landscapeId, subject, title }): PublicCourse => ({
+    path: `/explorer?l=${landscapeId}&${OPEN_MAP_PARAMETER}=1`, title: title[language], place: `${SCHOOL_SUBJECTS[subject][language]} · ${university}`,
+    subject, level: 'university', here: !chosen && new URLSearchParams(search).get('l') === landscapeId }))
+  const position = (course: PublicCourse) => subjects.findIndex(({ id }) => id === course.subject) * levels.length
+    + levels.findIndex(({ id }) => id === course.level)
   return {
-    unfinished: !!unfinished,
-    text: unfinished ? { de: 'An dieser Lernkarte wird noch gearbeitet.', en: 'This learning map is still being worked on.' }[language]
+    unfinished,
+    text: unfinished ? { de: `An der Lernkarte „${school[0].title}“ wird noch gearbeitet.`, en: `The learning map “${school[0].title}” is still being worked on.` }[language]
       : { de: 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.',
         en: 'These are the courses whose learning map is finished. More will follow.' }[language],
-    others: [
-      ...(here && PUBLIC_MAP_LANDSCAPE_IDS.length ? [{ title: { de: 'Lineare Algebra', en: 'Linear Algebra' }[language], path: PUBLIC_LEARNING_MAP_PATH }] : []),
-      ...FINISHED_SCHOOL_COURSES.filter(entry => !isHere(entry)).map(({ landscapeId, course }) => ({
-        title: `${SCHOOL_SUBJECTS[landscapeId][language]} · ${SCHOOL_COURSES[course].title[language]}`,
-        path: `/explorer?l=${landscapeId}&course=${course}&${OPEN_MAP_PARAMETER}=1` })),
-    ],
+    courses: [...school, ...others].sort((a, b) => position(a) - position(b)), subjects, levels,
     paths: { text: { de: 'Oder sieh dir einen ganzen Weg an:', en: 'Or look at a whole path:' }[language], entries: goalPathExamples(language) },
   }
 }
 
-export const opensLearningMapAtOnce = (search: string) => new URLSearchParams(search).get(OPEN_MAP_PARAMETER) === '1'
+export const opensCourseChoice = (search: string) => new URLSearchParams(search).get(OPEN_MAP_PARAMETER) === COURSE_CHOICE
+export const opensLearningMapAtOnce = (search: string) => new URLSearchParams(search).get(OPEN_MAP_PARAMETER) === '1' || opensCourseChoice(search)
 
 export const withoutOpenMapParameter = (search: string) => {
   const params = new URLSearchParams(search)

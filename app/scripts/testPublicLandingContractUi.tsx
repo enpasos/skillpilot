@@ -151,7 +151,7 @@ const routeActions = (language: Language) => ([
   ['public-landing-action-quickstart', `/quickstart/${language}`],
   ['public-landing-action-faq', '/faq'],
   ['public-landing-action-map-video', `/learning-map/${language}`],
-  ['public-landing-action-explorer', '/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1'],
+  ['public-landing-action-explorer', '/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=courses'],
   ['skillpilot-overview-format-audio', `/whitepaper/${language}?play=audio#audio`],
   ['skillpilot-overview-format-video', `/presentation/${language}`],
   ['skillpilot-overview-format-whitepaper', `/whitepaper/${language}#whitepaper`],

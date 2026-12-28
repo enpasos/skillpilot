@@ -177,10 +177,14 @@ criteria stand in the
 - **Public map.** A course appears under "Lernkarte erkunden" once it has
   M8. M9 unlocks and disables nothing. Trials with real learners remain a
   separate sign outside the ladder. The map opens in the Cockpit without
-  signing in (`/explorer?l=<landscape>`, courses listed in
-  `app/src/utils/publicLearningMap.ts`, today Linear Algebra). It is the same
+  signing in (`/explorer?l=<landscape>`, a school course with `&course=`,
+  courses listed in `app/src/utils/publicLearningMap.ts`). It is the same
   surface a learner knows and neither reads nor writes anything about a
-  learner. "Andere Curricula" leads to the choice of all other curricula.
+  learner. It starts with the choice of courses (`&map=courses`): every
+  finished course is a box of the same form, filtered by subject and by level,
+  and one click opens the course (Product Owner, 28 December 2026). The
+  address of a course with `&map=1` opens its map at once. "Andere Curricula"
+  leads to the choice of all other curricula.
 - **One way to use the map**, in the Cockpit and without signing in. The
   first click on a box shows its connections, the second one opens it. The
   button in the corner leads back to the level above. The wheel moves the

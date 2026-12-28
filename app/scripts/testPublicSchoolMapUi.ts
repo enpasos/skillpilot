@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * „Lernkarte erkunden“ of a school course on the real application: an address opens the map of one course for a visitor, an
- * unfinished one says so, and only courses with M8 are listed. The measurement of the map finds what a reader could not see.
+ * unfinished one says so, and the choice of courses holds exactly the ones with M8. The measurement of the map finds what a reader could not see.
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -31,27 +31,30 @@ try {
   const name = (entry: { landscapeId: string; course: string }) => `${entry.landscapeId} ${entry.course}`
   assert.deepEqual(listed.map(name).sort(), [...finished].sort(), 'FINISHED_SCHOOL_COURSES in publicLearningMap.ts names the courses with M8')
 
-  for (const [{ page, errors, requests }, here, algebra, done, work] of [
-    [german, onLaptop, 'Lineare Algebra', 'Hier stehen die Kurse, deren Lernkarte schon fertig ist.', 'An dieser Lernkarte wird noch gearbeitet.'],
-    [english, onPhone, 'Linear Algebra', 'These are the courses whose learning map is finished.', 'This learning map is still being worked on.'],
+  for (const [{ page, errors, requests }, here, algebra, up, done, work] of [
+    [german, onLaptop, 'Lineare Algebra', 'Zurück zu: Kurse', 'Hier stehen die Kurse, deren Lernkarte schon fertig ist.', 'An der Lernkarte „'],
+    [english, onPhone, 'Linear Algebra', 'Back to: Courses', 'These are the courses whose learning map is finished.', 'The learning map “'],
   ] as const) {
-    const note = page.getByTestId('learning-map-root-note')
-    assert.ok((await note.innerText()).startsWith(isFinished(here) ? done : work), 'the map says whether it is finished')
-    // Only the links to maps: the note may lead elsewhere as well.
-    assert.equal(await note.locator('a[href^="/explorer?"]').count(), 1 + finished.length - (isFinished(here) ? 1 : 0), 'it leads to every other finished map')
-    assert.match(await note.getByRole('link', { name: algebra, exact: true }).getAttribute('href') ?? '', /^\/explorer\?l=.*&map=1$/u, 'the finished map is one click away')
+    const choice = page.getByTestId('learning-map-courses')
+    // A finished course opens at once, with the choice one level above. An unfinished one begins there and says so.
+    if (isFinished(here)) await page.getByRole('button', { name: up, exact: true }).click()
+    await choice.waitFor()
+    assert.ok((await page.getByTestId('learning-map-root-note').innerText()).startsWith(isFinished(here) ? done : work), 'the map says whether it is finished')
+    const links = await choice.locator('a.lum-course').evaluateAll(boxes => boxes.map(entry => entry.getAttribute('href')!))
+    const schools = links.map(link => new URLSearchParams(link.split('?')[1])).filter(link => link.has('course')).map(link => `${link.get('l')} ${link.get('course')}`)
+    const own = `${maps.landscapeId(here.subject)} ${here.course}`
+    assert.deepEqual(schools.sort(), [...new Set([...finished, own])].sort(), 'it leads to every finished map and to its own')
+    assert.match(await choice.getByRole('link', { name: algebra }).getAttribute('href') ?? '', /^\/explorer\?l=.*&map=1$/u, 'the course in linear algebra is one click away')
     assert.deepEqual(errors, [])
     assert.deepEqual(requests.filter(request => !request.startsWith('GET ') || /learners|updates/u.test(request)), [], 'nothing about a learner is read or written')
   }
 
   const { page } = german
-  const open = async (title: string) => {
-    await page.locator('.lum-node', { has: page.locator(`button[title="${title}"]`) }).locator('.lum-node-open').click()
-    await page.locator('h2, .lum-breadcrumb, .lum-scope-title').filter({ hasText: title }).first().waitFor()
-    await page.locator('.lum-canvas[aria-busy="false"] .react-flow__node').first().waitFor()
-  }
   const stage = courseView('chemie', 'gk').rootNodes[0] as { children: { kind: string; label?: string; children?: { kind: string; label?: string }[] }[] }
-  await open('Sekundarstufe II')
+  await page.locator('.lum-canvas[aria-busy="false"]').waitFor()
+  await page.getByRole('link', { name: 'Chemie · Grundkurs' }).click()
+  await page.getByRole('heading', { name: 'Chemie · Grundkurs', exact: true }).waitFor()
+  await page.locator('.lum-canvas[aria-busy="false"] .react-flow__node').first().waitFor()
   const boxes = await page.locator('.lum-node button.lum-node-main').evaluateAll(buttons => buttons.map(button => (button as HTMLElement).title))
   // A section with one task only, as Q4 can be, stands on the map as this task.
   const halfYears = stage.children[0].children!.filter(({ kind, label }) => kind === 'structure' && !label!.startsWith('Q4'))

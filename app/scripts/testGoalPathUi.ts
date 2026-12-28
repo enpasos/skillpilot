@@ -190,7 +190,7 @@ const ownAddressWithoutAccess = () => visit(1440, 'gone', async page => {
 const overTheMap = (width: number) => visit(width, 'learner', async page => {
   const dialog = page.getByTestId('learner-learning-map-dialog'), chip = page.getByTestId('learning-map-goal-path')
   const isOpen = () => dialog.evaluate((element: HTMLDialogElement) => element.open)
-  await page.goto(`${origin}/explorer?l=${courseId}&map=1`)
+  await page.goto(`${origin}/explorer?l=${courseId}&map=courses`)
   await page.getByTestId('learning-map-example-paths').waitFor()
   assert.equal(await page.getByTestId('learning-map-example-paths').getByRole('link').count(), 3, 'the start of the map names three paths')
   await page.goto(`${origin}/explorer/${target}?l=${courseId}&map=1`)
