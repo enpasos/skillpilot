@@ -63,6 +63,11 @@ const GOAL_PATH_EXAMPLES: readonly { title: Titles; path: Titles }[] = import.me
 ]
 export const goalPathExamples = (language: Language) => GOAL_PATH_EXAMPLES.map(({ title, path }) => ({ title: title[language], path: path[language] }))
 
+/** The path to the step that the story of the start page shows. */
+const STORY_PATH: Titles | null = import.meta.env?.MODE === 'package-consumer' ? null
+  : { de: '/weg/nullstellen-linearer-funktionen-berechnen-4acca6ef', en: '/path/calculate-roots-of-linear-functions-4acca6ef' }
+export const storyPathAddress = (language: Language) => STORY_PATH && STORY_PATH[language]
+
 /** Opens the learning map at once instead of the goal behind it: with `1` on the course of the address, with `courses` on the choice of courses. */
 const OPEN_MAP_PARAMETER = 'map', COURSE_CHOICE = 'courses'
 

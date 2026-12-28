@@ -204,6 +204,17 @@ criteria stand in the
   (`check:goal-visualization-assets` compares them). Whatever is added to a
   page of SkillPilot for its looks carries information about the subject
   (Product Owner, 28 December 2026).
+- **The story on the start page.** The start page tells by itself, in five
+  scenes, what SkillPilot is: the map, the path to a goal, paper, the coach,
+  the next step. It shows only what is true: every card is a goal of a course,
+  and every step and arrow a prerequisite (`testLandingStory.ts` compares
+  them). It is drawn on one canvas on which each card is painted once and then
+  only moved, because many moving page elements stuttered on the computer of
+  the Product Owner. The whole story stays below 500 KB, begins with one small
+  sheet and goes on without the photos on a slow line. Visitors can stop it,
+  and with reduced motion it waits for a click. After a change measure it in a
+  real browser on Windows. `scripts/make_landing_story_pictures.py` renews the
+  cards (Product Owner, 28 December 2026).
 - **One way to use the map**, in the Cockpit and without signing in. The
   first click on a box shows its connections, the second one opens it. The
   button in the corner leads back to the level above. The wheel moves the

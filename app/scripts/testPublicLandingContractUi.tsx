@@ -18,8 +18,8 @@ interface LanguageExpectation {
   accessSummary: string
   footerLabels: string[]
   imageCaption: string
-  heroDescription: string
-  sceneLabels: [string, string]
+  /** The five stations of the story, each with the beginning of the text that belongs to it. */
+  scenes: [string, string][]
   landingPillLabels: string[]
   overviewTitle: string
   panelHeadingLabels: string[]
@@ -36,8 +36,8 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
     accessSummary: 'Mit Claude lernen – auch in der App und mit Voice-Mode. ChatGPT Desktop ist als Beta verfügbar. Gemini wird in einem kontrollierten Betatest erprobt; ein öffentlicher Zugang ist noch nicht eingerichtet.',
     footerLabels: ['Statistiken', 'Nutzungsbedingungen', 'Datenschutz', 'Impressum'],
     imageCaption: 'KI-generiert',
-    heroDescription: 'Wähle dein Curriculum und deinen Lerncoach für die Beta. Entdecke, was du kannst – und freu dich über jeden Erfolg.',
-    sceneLabels: ['Mit Stift & Papier', 'Im Gespräch'],
+    scenes: [['Karte', 'Mathematik, Physik, Chemie, Biologie: Auf der Lernkarte hat jedes Ziel'], ['Weg', 'Jeder Schritt baut auf dem auf'],
+      ['Papier', 'Du rechnest selbst'], ['Coach', 'Im Gespräch oder im Chat'], ['Geschafft', 'Was du kannst, wird auf deiner Karte grün.']],
     landingPillLabels: [
       'Jetzt lernen',
       'So lernst du mit dem Coach · 7 Min.',
@@ -68,8 +68,8 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
     accessSummary: 'Learn with Claude – including the app and voice mode. ChatGPT Desktop is available as a beta. Gemini is being tried in a controlled beta test; public access is not yet set up.',
     footerLabels: ['Statistics', 'Terms of Use', 'Privacy', 'Imprint'],
     imageCaption: 'AI-generated',
-    heroDescription: 'Choose your curriculum and your learning coach for the beta. Discover what you can do – and celebrate every success.',
-    sceneLabels: ['With pen & paper', 'In conversation'],
+    scenes: [['Map', 'Mathematics, physics, chemistry, biology: every goal has its place'], ['Path', 'Every step builds on what you can already do.'],
+      ['Paper', 'You work it out yourself'], ['Coach', 'Talking or typing'], ['Done', 'What you can do turns green on your map.']],
     landingPillLabels: [
       'Learn now',
       'Watch a coaching session · 6 min',
@@ -925,43 +925,32 @@ const assertOerBadge = async (page: Page, language: Language, viewport: string) 
   await assertNoHorizontalOverflow(page, `${label}: the integrated image area does not introduce horizontal overflow`)
 }
 
-const assertSceneSwitcher = async (
-  page: Page,
-  language: Language,
-  viewport: string,
-  voiceRequests: string[],
-) => {
+const STORY_SCENES = ['map', 'path', 'paper', 'coach', 'done'] as const
+
+/** The story stands still here. `testLandingStory.ts` lets it run. */
+const assertStory = async (page: Page, language: Language, viewport: string) => {
   const label = `${language} ${viewport}`
-  const writing = page.getByTestId('public-landing-scene-writing')
-  const voice = page.getByTestId('public-landing-scene-voice')
+  const story = page.getByTestId('public-landing-story')
   const controls = page.getByTestId('public-landing-scene-controls')
-  const visual = page.locator('.public-landing-hero-visual')
-  const assertScene = async (scene: 'writing' | 'voice') => {
+  const stations = controls.getByRole('group').getByRole('button')
+  const toggle = page.getByTestId('public-landing-story-toggle')
+  const description = page.locator('.public-landing-hero-description')
+  const { scenes } = expectedByLanguage[language]
+  const assertScene = async (index: number) => {
     await page.waitForFunction((scene) => (
-      document.querySelector('.public-landing-hero-visual')?.getAttribute('data-scene') === scene
-    ), scene)
-    assert.equal(await writing.getAttribute('aria-pressed'), String(scene === 'writing'))
-    assert.equal(await voice.getAttribute('aria-pressed'), String(scene === 'voice'))
-    for (const [testId, active] of [
-      ['public-landing-hero-image', scene === 'writing'],
-      ['public-landing-voice-image', scene === 'voice'],
-    ] as const) {
-      const image = page.getByTestId(testId)
-      if (await image.count() === 0) {
-        assert(!active, `${label}: the active scene image exists`)
-        continue
-      }
-      assert.equal(await image.getAttribute('data-active'), String(active))
-      assert.equal(
-        await image.evaluate((element) => Number(getComputedStyle(element).opacity)),
-        active ? 1 : 0,
-        `${label}: pressed controls identify the actual visible illustration`,
-      )
-    }
+      document.querySelector('[data-testid="public-landing-story"]')?.getAttribute('data-scene') === scene
+    ), STORY_SCENES[index])
+    assert.deepEqual(
+      await stations.evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-pressed'))),
+      STORY_SCENES.map((_, station) => String(station === index)),
+      `${label}: exactly the station of the visible scene is pressed`,
+    )
+    const text = normalizeText(await description.innerText())
+    assert(text.startsWith(scenes[index]![1]), `${label}: the text belongs to ${STORY_SCENES[index]}, got ${text}`)
   }
   const layout = () => page.evaluate(() => (
     [
-      '.public-landing-hero-visual',
+      '.story',
       '.public-landing-hero-title',
       '[data-testid="public-landing-action-learning"]',
     ].map((selector) => {
@@ -969,145 +958,90 @@ const assertSceneSwitcher = async (
       return [bounds.left + window.scrollX, bounds.top + window.scrollY, bounds.width, bounds.height]
     })
   ))
-  const assertStableLayout = async (baseline: number[][], stage: string) => {
+  const baseline = await layout()
+  const assertStableLayout = async (stage: string) => {
     const current = await layout()
     assert(
       current.every((bounds, index) => bounds.every((value, dimension) => (
         Math.abs(value - baseline[index]![dimension]!) <= 1
       ))),
-      `${label} (${stage}): changing the illustration never shifts the image frame, headline or primary action; `
+      `${label} (${stage}): the story never shifts the stage, the headline or the primary action; `
         + `baseline=${JSON.stringify(baseline)}, current=${JSON.stringify(current)}`,
     )
   }
 
-  assert.equal(await controls.getAttribute('role'), 'group')
-  assert((await controls.getAttribute('aria-label'))?.trim(), `${label}: scene controls have an accessible group name`)
+  assert((await controls.getByRole('group').getAttribute('aria-label'))?.trim(), `${label}: the stations have an accessible group name`)
   assert.deepEqual(
-    await controls.locator('button').allTextContents().then((values) => values.map(normalizeText)),
-    expectedByLanguage[language].sceneLabels,
-    `${label}: both learning situations have explicit localized labels`,
+    await stations.allTextContents().then((values) => values.map(normalizeText)),
+    scenes.map(([name]) => name),
+    `${label}: every scene has its station`,
   )
-  for (const button of [writing, voice]) {
-    assert.equal(await button.getAttribute('type'), 'button')
-    assert((await button.boundingBox())!.height >= 44, `${label}: both scene selectors have touch-friendly targets`)
+  for (const station of await stations.all()) {
+    assert.equal(await station.getAttribute('type'), 'button')
+    assert((await station.boundingBox())!.height >= 44, `${label}: every station is a touch-friendly target`)
   }
-  await assertScene('writing')
-  assert.equal(await page.getByTestId('public-landing-voice-image').count(), 0)
-  assert.equal(voiceRequests.length, 0, `${label}: the second image is not requested before selection`)
-  await page.clock.fastForward(60_000)
-  await assertScene('writing')
-  assert.equal(voiceRequests.length, 0, `${label}: waiting does not rotate or preload another scene`)
-  const baseline = await layout()
-
-  let releaseVoiceResponse!: () => void
-  const voiceResponseGate = new Promise<void>((resolve) => { releaseVoiceResponse = resolve })
-  const voicePattern = '**/images/skillpilot-voice-moment.png'
-  await page.route(voicePattern, async (route) => {
-    await voiceResponseGate
-    await route.continue()
-  })
-  try {
-    const request = page.waitForRequest((request) => request.url().endsWith('/images/skillpilot-voice-moment.png'))
-    await voice.click()
-    await request
-    await assertScene('writing')
-    assert.equal(await voice.getAttribute('aria-busy'), 'true')
-    await assertStableLayout(baseline, 'loading voice image')
-  } finally {
-    releaseVoiceResponse()
-  }
-  await assertScene('voice')
-  const voiceImage = page.getByTestId('public-landing-voice-image')
-  assert.deepEqual(
-    await voiceImage.evaluate(async (element) => {
-      const image = element as HTMLImageElement
-      await image.decode()
-      return {
-        alt: image.alt,
-        complete: image.complete,
-        height: image.naturalHeight,
-        source: image.getAttribute('src'),
-        width: image.naturalWidth,
-      }
-    }),
-    {
-      alt: '', complete: true, height: 941,
-      source: '/images/skillpilot-voice-moment.png', width: 1672,
-    },
-    `${label}: the original voice illustration loads and remains decorative to screen readers`,
-  )
-  assert(
-    ['contain', 'cover'].includes(await voiceImage.evaluate((element) => getComputedStyle(element).objectFit)),
-    `${label}: the responsive voice illustration preserves its proportions`,
-  )
-  assert.equal(
-    await voiceImage.evaluate((element) => getComputedStyle(element).objectPosition),
-    '100% 50%',
-    `${label}: the voice illustration preserves the right edge of the original`,
-  )
-  const voiceEdges = await voiceImage.evaluate((element) => {
-    const image = element.getBoundingClientRect()
-    const frame = element.parentElement!.getBoundingClientRect()
-    return { left: image.left - frame.left, right: image.right - frame.right }
-  })
-  assert(Math.abs(voiceEdges.left) <= 1 && Math.abs(voiceEdges.right) <= 1,
-    `${label}: the voice illustration fills the frame without an inset image boundary`)
-  assert.equal(voiceRequests.length, 1, `${label}: first selection loads the second original once`)
+  assert((await toggle.getAttribute('aria-label'))?.trim(), `${label}: whoever wants calm can stop the story`)
   assert.equal(await page.locator('.public-landing-image-caption').count(), 1)
-  assert(await page.locator('.public-landing-image-caption').isVisible())
-  await assertStableLayout(baseline, 'voice image loaded')
 
-  await voice.press('ArrowLeft')
-  await assertScene('writing')
-  assert(await writing.evaluate((element) => element === document.activeElement))
-  await writing.press('ArrowRight')
-  await assertScene('voice')
-  assert(await voice.evaluate((element) => element === document.activeElement))
-  await writing.focus()
-  await writing.press('Space')
-  await assertScene('writing')
-  await voice.focus()
-  await voice.press('Enter')
-  await assertScene('voice')
-  await writing.click()
-  await assertScene('writing')
+  for (const [index, scene] of STORY_SCENES.entries()) {
+    await page.getByTestId(`public-landing-story-${scene}`).click()
+    await assertScene(index)
+    await assertStableLayout(scene)
+    const action = page.getByTestId('public-landing-story-action')
+    const target = scene === 'path' ? (language === 'de' ? /^\/weg\/.+-4acca6ef$/u : /^\/path\/.+-4acca6ef$/u)
+      : scene === 'map' || scene === 'done' ? /^\/explorer\?/u : null
+    assert.equal(await action.count(), target ? 1 : 0, `${label}: ${scene} leads on where there is something to see`)
+    if (target) assert.match((await action.getAttribute('href'))!, target)
+    assert.equal(await story.evaluate((element) => {
+      const frame = element.getBoundingClientRect()
+      return [...element.querySelectorAll('.story-corner > *')].every((part) => {
+        const bounds = part.getBoundingClientRect()
+        return bounds.left >= frame.left && bounds.right <= frame.right && bounds.top >= frame.top && bounds.bottom <= frame.bottom
+      })
+    }), true, `${label}: the action and the AI notice of ${scene} stay on the stage`)
+  }
+
+  const station = (scene: typeof STORY_SCENES[number]) => page.getByTestId(`public-landing-story-${scene}`)
+  await station('done').press('ArrowRight')
+  await assertScene(0)
+  assert(await station('map').evaluate((element) => element === document.activeElement), `${label}: the focus goes along with the arrow keys`)
+  await station('map').press('ArrowLeft')
+  await assertScene(4)
+  await station('coach').focus()
+  await station('coach').press('Enter')
+  await assertScene(3)
 
   const pointer = async (endX: number, endY: number, cancel = false, isPrimary = true) => {
     const start = { pointerId: 41, pointerType: 'touch', isPrimary, clientX: 180, clientY: 100 }
-    await visual.dispatchEvent('pointerdown', start)
-    if (cancel) await visual.dispatchEvent('pointercancel', start)
-    await visual.dispatchEvent('pointerup', { ...start, clientX: endX, clientY: endY })
+    await story.dispatchEvent('pointerdown', start)
+    if (cancel) await story.dispatchEvent('pointercancel', start)
+    await story.dispatchEvent('pointerup', { ...start, clientX: endX, clientY: endY })
   }
   assert(
-    (await visual.evaluate((element) => getComputedStyle(element).touchAction)).includes('pan-y'),
-    `${label}: the image surface permits ordinary vertical touch scrolling`,
+    (await story.evaluate((element) => getComputedStyle(element).touchAction)).includes('pan-y'),
+    `${label}: the stage permits ordinary vertical touch scrolling`,
   )
   await pointer(65, 110)
-  await assertScene('voice')
+  await assertScene(4)
   await pointer(290, 100)
-  await assertScene('writing')
-  await pointer(190, 240)
-  await assertScene('writing')
-  await pointer(80, 230)
-  await assertScene('writing')
-  await pointer(65, 110, true)
-  await assertScene('writing')
-  await pointer(65, 110, false, false)
-  await assertScene('writing')
-  await assertStableLayout(baseline, 'keyboard and pointer selection')
-  assert.equal(voiceRequests.length, 1, `${label}: switching among loaded scenes does not reload the image`)
-  await page.unroute(voicePattern)
+  await assertScene(3)
+  for (const [x, y, cancel, primary] of [[190, 240], [80, 230], [65, 110, true], [65, 110, false, false]] as [number, number, boolean?, boolean?][]) {
+    await pointer(x, y, cancel, primary)
+    await assertScene(3)
+  }
+  await station('map').click()
+  await assertScene(0)
+  await assertStableLayout('keyboard and pointer selection')
 }
 
-const assertLandingContract = async (page: Page, language: Language, viewport: string, voiceRequests: string[]) => {
+const assertLandingContract = async (page: Page, language: Language, viewport: string) => {
   const expected = expectedByLanguage[language]
   const landing = page.getByTestId('public-landing-panels')
   await landing.waitFor()
-  assert.equal(
-    await landing.locator('.public-landing-hero-description').innerText(),
-    expected.heroDescription,
-    `${language} ${viewport}: the introduction emphasizes the joy of learning achievements`,
-  )
+  // Everything below looks at a page that stands still.
+  await page.getByTestId('public-landing-story-toggle').click()
+  assert.equal(await page.getByTestId('public-landing-story').getAttribute('data-playing'), 'false')
+  await page.getByTestId('public-landing-story-map').click()
   await page.evaluate(() => document.fonts.ready)
   const titleTypography = await landing.locator('.public-landing-hero-title').evaluate((element) => {
     const style = getComputedStyle(element)
@@ -1122,40 +1056,17 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
   assert(titleTypography.fontSize >= 24,
     `${language} ${viewport}: the handwritten hero heading remains large, readable text`)
 
-  const heroImage = page.getByTestId('public-landing-hero-image')
-  assert.equal(await heroImage.count(), 1, `${language} ${viewport}: one homepage image is present`)
-  await heroImage.evaluate(async (element) => {
-    if (!(element instanceof HTMLImageElement)) throw new Error('Hero visual must be an image')
-    await element.decode()
-  })
-  assert.deepEqual(
-    await heroImage.evaluate((element) => {
-      const image = element as HTMLImageElement
-      return {
-        alt: image.getAttribute('alt'),
-        complete: image.complete,
-        height: image.naturalHeight,
-        source: image.getAttribute('src'),
-        width: image.naturalWidth,
-      }
-    }),
-    {
-      alt: '',
-      complete: true,
-      height: 1086,
-      source: '/images/skillpilot-learning-moment.png',
-      width: 1448,
-    },
-    `${language} ${viewport}: the original user-supplied image loads and stays decorative to screen readers`,
-  )
+  const stage = page.getByTestId('public-landing-story').locator('canvas')
+  assert.equal(await stage.count(), 1, `${language} ${viewport}: the story is drawn on one stage`)
+  assert.equal(await stage.getAttribute('aria-hidden'), 'true', `${language} ${viewport}: the text beside the stage says what it shows`)
   const imageCaption = landing.locator('.public-landing-image-caption')
   assert.equal(await imageCaption.count(), 1, `${language} ${viewport}: one contextual image disclosure is present`)
   assert.equal(normalizeText(await imageCaption.innerText()), expected.imageCaption)
   assert(await imageCaption.isVisible(), `${language} ${viewport}: the localized AI image notice is visible`)
-  const imageLayout = await heroImage.evaluate((element) => {
+  const imageLayout = await stage.evaluate((element) => {
     const image = element.getBoundingClientRect()
     const hero = element.closest('article')!
-    const visual = hero.querySelector('.public-landing-hero-visual')!
+    const visual = hero.querySelector('.story')!
     const frame = visual.getBoundingClientRect()
     const title = hero.querySelector('h2')!.getBoundingClientRect()
     const caption = hero.querySelector('.public-landing-image-caption')!.getBoundingClientRect()
@@ -1164,33 +1075,31 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
         && caption.left >= image.left && caption.right <= image.right,
       height: image.height,
       imageAboveTitle: frame.bottom <= title.top,
-      objectFit: getComputedStyle(element).objectFit,
       position: getComputedStyle(visual).position,
       width: image.width,
     }
   })
-  assert(imageLayout.width > 0 && imageLayout.height > 0, `${language} ${viewport}: the image has visible dimensions`)
-  assert.equal(imageLayout.objectFit, 'cover', `${language} ${viewport}: responsive image placement never stretches the photo`)
-  assert(imageLayout.captionInsideImage, `${language} ${viewport}: the AI disclosure stays directly on the image`)
+  assert(imageLayout.width > 0 && imageLayout.height > 0, `${language} ${viewport}: the stage has visible dimensions`)
+  assert(imageLayout.captionInsideImage, `${language} ${viewport}: the AI disclosure stays directly on the stage`)
   const desktop = await page.evaluate(() => window.matchMedia('(min-width: 1024px)').matches)
   if (desktop) {
     assert.equal(
       imageLayout.position,
       'absolute',
-      `${language} ${viewport}: the photo is positioned as the desktop hero background`,
+      `${language} ${viewport}: the stage is the background of the desktop hero`,
     )
   } else {
     assert(
       !['absolute', 'fixed'].includes(imageLayout.position),
-      `${language} ${viewport}: the photo occupies its own mobile image region in document flow`,
+      `${language} ${viewport}: the stage has its own place in the document flow of a phone`,
     )
     assert(
-      Math.abs(imageLayout.width / imageLayout.height - 1448 / 1086) <= 0.01,
-      `${language} ${viewport}: phone and tablet screens preserve the complete original writing photo aspect ratio`,
+      Math.abs(imageLayout.width / imageLayout.height - 4 / 3) <= 0.01,
+      `${language} ${viewport}: phones and tablets keep the shape of the stage`,
     )
-    assert(imageLayout.imageAboveTitle, `${language} ${viewport}: mobile title and actions are below the image`)
+    assert(imageLayout.imageAboveTitle, `${language} ${viewport}: mobile title and actions are below the stage`)
   }
-  await assertSceneSwitcher(page, language, viewport, voiceRequests)
+  await assertStory(page, language, viewport)
 
   assert.equal(
     await page.evaluate(() => document.documentElement.lang),
@@ -1482,13 +1391,8 @@ try {
         localStorage.setItem('skillpilot_theme', theme)
       }, { language, theme: viewport.theme })
       const page = await context.newPage()
-      // Install before React or the page uses timers/performance. Replacing an
-      // already running scheduler's clock leaves real and mocked timers mixed.
-      await page.clock.install()
-      const voiceRequests: string[] = []
       const externalRequests: string[] = []
       page.on('request', (request) => {
-        if (request.url().endsWith('/images/skillpilot-voice-moment.png')) voiceRequests.push(request.url())
         if (/^https?:/u.test(request.url()) && new URL(request.url()).origin !== new URL(server.baseUrl).origin) {
           externalRequests.push(request.url())
         }
@@ -1502,84 +1406,13 @@ try {
           await page.locator('html').evaluate((element, theme) => element.classList.contains(theme), viewport.theme),
           `${language} ${viewport.label}: the requested color theme is active`,
         )
-        await assertLandingContract(page, language, viewport.label, voiceRequests)
+        await assertLandingContract(page, language, viewport.label)
         assert.deepEqual(externalRequests, [], `${language} ${viewport.label}: external source and license links do not cause third-party requests before being clicked`)
       } catch (error) {
         viewportFailures.push(`${language} ${viewport.label}: ${String(error)}`)
       } finally {
         await context.close()
       }
-    }
-
-    const motionContext = await browser.newContext({
-      locale: language === 'de' ? 'de-DE' : 'en-US',
-      reducedMotion: 'no-preference',
-      viewport: { height: 900, width: 375 },
-    })
-    await motionContext.addInitScript((selectedLanguage) => {
-      localStorage.setItem('skillpilot_lang', selectedLanguage)
-    }, language)
-    const motionPage = await motionContext.newPage()
-    motionPage.setDefaultTimeout(10_000)
-    try {
-      await motionPage.goto(baseUrl)
-      await motionPage.addStyleTag({ url: `${server.baseUrl}/src/index.css` })
-      const writingImage = motionPage.getByTestId('public-landing-hero-image')
-      assert(
-        await writingImage.evaluate((element) => parseFloat(getComputedStyle(element).transitionDuration) > 0),
-        `${language}: normal motion uses a real CSS image crossfade`,
-      )
-      await motionPage.emulateMedia({ reducedMotion: 'reduce' })
-      assert.equal(
-        await writingImage.evaluate((element) => getComputedStyle(element).transitionDuration),
-        '0s',
-        `${language}: the real reduced-motion stylesheet disables the image crossfade`,
-      )
-
-      let voiceAttempts = 0
-      await motionPage.route('**/images/skillpilot-voice-moment.png', async (route) => {
-        voiceAttempts += 1
-        if (voiceAttempts === 1) await route.abort('failed')
-        else await route.continue()
-      })
-      const voiceButton = motionPage.getByTestId('public-landing-scene-voice')
-      await voiceButton.click()
-      await motionPage.waitForFunction(() => Boolean(
-        document.querySelector('[data-testid="public-landing-scene-voice"]')?.getAttribute('title'),
-      ))
-      assert.equal(await voiceButton.getAttribute('aria-pressed'), 'false')
-      assert.equal(await voiceButton.getAttribute('aria-busy'), 'false')
-      assert.equal(
-        await motionPage.locator('.public-landing-hero-visual').getAttribute('data-scene'),
-        'writing',
-        `${language}: a failed image request preserves the working illustration`,
-      )
-      assert(
-        normalizeText(await motionPage.getByTestId('public-landing-panel-learning').getByRole('status').textContent()),
-        `${language}: an image failure is announced accessibly`,
-      )
-      await voiceButton.click()
-      await motionPage.waitForFunction(() => (
-        document.querySelector('.public-landing-hero-visual')?.getAttribute('data-scene') === 'voice'
-      ))
-      assert.equal(voiceAttempts, 2, `${language}: the learner can retry an image failure without reloading the page`)
-      for (const [testId, opacity] of [
-        ['public-landing-hero-image', '0'],
-        ['public-landing-voice-image', '1'],
-      ] as const) {
-        assert.deepEqual(
-          await motionPage.getByTestId(testId).evaluate((element) => ({
-            opacity: getComputedStyle(element).opacity,
-            transitionDuration: getComputedStyle(element).transitionDuration,
-          })),
-          { opacity, transitionDuration: '0s' },
-          `${language}: reduced-motion selection changes the visible image without an animated transition`,
-        )
-      }
-    } catch (error) {
-      viewportFailures.push(`${language} reduced-motion and image recovery: ${String(error)}`)
-    } finally {
-      await motionContext.close()
     }
 
     const termsContext = await browser.newContext({
@@ -1593,6 +1426,7 @@ try {
 
     for (const { actionTestId, role } of callbackActions) {
       await termsPage.goto(baseUrl)
+      await termsPage.addStyleTag({ url: `${server.baseUrl}/src/index.css` })
       const initialUrl = termsPage.url()
       await termsPage.getByTestId(actionTestId).click()
       const termsCheckbox = termsPage.locator('form input[type="checkbox"]')
@@ -1616,11 +1450,10 @@ try {
         `${language}: ${actionTestId} leaves the landing panels for the setup gate`,
       )
       assert.equal(
-        await termsPage.getByTestId('public-landing-hero-image').count(),
+        await termsPage.getByTestId('public-landing-story').count(),
         0,
-        `${language}: ${actionTestId} removes the decorative homepage image from setup forms`,
+        `${language}: ${actionTestId} removes the story from setup forms`,
       )
-      assert.equal(await termsPage.getByTestId('public-landing-voice-image').count(), 0)
       assert.equal(await termsPage.getByTestId('public-landing-scene-controls').count(), 0)
       assert.equal(await termsPage.getByTestId('public-landing-oer').count(), 0,
         `${language}: the OER logo also stays out of setup forms`)

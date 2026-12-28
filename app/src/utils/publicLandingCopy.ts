@@ -7,14 +7,16 @@ export interface PublicLandingCopy {
     title: string
     eyebrow: string
     imageCaption: string
-    scenes: {
+    /** The story of the start page: five scenes, told again and again. */
+    story: {
       label: string
-      writing: string
-      voice: string
-      loading: string
-      unavailable: string
+      pause: string
+      play: string
+      nextStep: string
+      /** What the coach of the photo says, where the photo itself speaks another language. */
+      bubble?: string
+      scenes: readonly { name: string; title: string; description: string; action?: string }[]
     }
-    description: string
     primaryAction: string
     coachingVideoAction: string
     quickstartAction: string
@@ -56,14 +58,24 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       title: 'Dein Lernen.\nDein Tempo.',
       eyebrow: 'Verstehen. Üben. Weiterkommen.',
       imageCaption: 'KI-generiert',
-      scenes: {
-        label: 'Zwei Einblicke ins Lernen',
-        writing: 'Mit Stift & Papier',
-        voice: 'Im Gespräch',
-        loading: 'Das Gesprächsmotiv wird geladen.',
-        unavailable: 'Das Bild konnte nicht geladen werden. Bitte erneut auswählen.',
+      story: {
+        label: 'So lernst du mit SkillPilot, in fünf Bildern',
+        pause: 'Geschichte anhalten',
+        play: 'Geschichte abspielen',
+        nextStep: 'Dein nächster Schritt',
+        scenes: [
+          { name: 'Karte', title: 'Dein Lernen.\nDein Tempo.', action: 'Lernkarte erkunden',
+            description: 'Mathematik, Physik, Chemie, Biologie: Auf der Lernkarte hat jedes Ziel seinen Platz. Du entscheidest, wohin die Reise geht.' },
+          { name: 'Weg', title: 'Dein Ziel.\nDein Weg.', action: 'Diesen Weg ansehen',
+            description: 'Jeder Schritt baut auf dem auf, was du schon kannst. So siehst du immer, was als Nächstes kommt.' },
+          { name: 'Papier', title: 'Dein Stift.\nDein Papier.',
+            description: 'Du rechnest selbst und in Ruhe auf Papier. Ein Foto davon genügt deinem Coach.' },
+          { name: 'Coach', title: 'Deine Fragen.\nDein Coach.',
+            description: 'Im Gespräch oder im Chat: Dein Coach sieht sich deine Lösung an und hilft genau dort, wo du hängst.' },
+          { name: 'Geschafft', title: 'Geschafft!\nUnd weiter.', action: 'Lernkarte erkunden',
+            description: 'Was du kannst, wird auf deiner Karte grün. Und der nächste Schritt leuchtet schon auf.' },
+        ],
       },
-      description: 'Wähle dein Curriculum und deinen Lerncoach für die Beta. Entdecke, was du kannst – und freu dich über jeden Erfolg.',
       primaryAction: 'Jetzt lernen',
       coachingVideoAction: 'So lernst du mit dem Coach · 7 Min.',
       quickstartAction: '5-Minuten-Quickstart',
@@ -103,14 +115,25 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       title: 'Your learning.\nYour pace.',
       eyebrow: 'Understand. Practise. Progress.',
       imageCaption: 'AI-generated',
-      scenes: {
-        label: 'Two glimpses of learning',
-        writing: 'With pen & paper',
-        voice: 'In conversation',
-        loading: 'Loading the conversation illustration.',
-        unavailable: 'The image could not be loaded. Select it again to retry.',
+      story: {
+        label: 'Learning with SkillPilot in five pictures',
+        pause: 'Pause the story',
+        play: 'Play the story',
+        nextStep: 'Your next step',
+        bubble: 'Sure, let’s\nlook at this\ntogether!',
+        scenes: [
+          { name: 'Map', title: 'Your learning.\nYour pace.', action: 'Explore the learning map',
+            description: 'Mathematics, physics, chemistry, biology: every goal has its place on the learning map. You decide where to go.' },
+          { name: 'Path', title: 'Your goal.\nYour path.', action: 'See this path',
+            description: 'Every step builds on what you can already do. So you always see what comes next.' },
+          { name: 'Paper', title: 'Your pen.\nYour paper.',
+            description: 'You work it out yourself, on paper and without a rush. A photo of it is all your coach needs.' },
+          { name: 'Coach', title: 'Your questions.\nYour coach.',
+            description: 'Talking or typing: your coach looks at your solution and helps exactly where you are stuck.' },
+          { name: 'Done', title: 'You did it!\nWhat’s next?', action: 'Explore the learning map',
+            description: 'What you can do turns green on your map. And the next step is already lighting up.' },
+        ],
       },
-      description: 'Choose your curriculum and your learning coach for the beta. Discover what you can do – and celebrate every success.',
       primaryAction: 'Learn now',
       coachingVideoAction: 'Watch a coaching session · 6 min',
       quickstartAction: '5-minute quickstart',

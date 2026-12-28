@@ -18,7 +18,8 @@ import type { LabelLanguage } from '../utils/filterLabels'
 import { comicCollectionPath } from '../utils/comicLinks'
 import { getPublicLandingCopy } from '../utils/publicLandingCopy'
 import { SkillPilotOverviewCard } from './SkillPilotOverviewCard'
-import { PublicLandingLearningScenes } from './PublicLandingLearningScenes'
+import { LandingStoryStage, LandingStoryTrack } from './landingStory/LandingStory'
+import { useLandingStory } from './landingStory/useLandingStory'
 import { PublicLandingOer } from './PublicLandingOer'
 import { goalPathExamples, PUBLIC_LEARNING_MAP_PATH } from '../utils/publicLearningMap'
 
@@ -83,6 +84,7 @@ export const PublicLandingPanels = ({
 }: PublicLandingPanelsProps) => {
   const copy = getPublicLandingCopy(language)
   const filmLinkProps = useFilmLinkProps(language)
+  const { story, stage, track } = useLandingStory(language, copy.learning.story)
   const showGoalBook =
     PUBLIC_GOAL_BOOK_PROMOTION_ENABLED && import.meta.env.MODE !== 'package-consumer'
 
@@ -96,14 +98,15 @@ export const PublicLandingPanels = ({
         data-testid="public-landing-panel-learning"
         className={`public-landing-hero ${panelClassName} p-5 ${learningPanelClassName}`}
       >
-        <PublicLandingLearningScenes copy={copy.learning.scenes} imageCaption={copy.learning.imageCaption} />
+        <LandingStoryStage story={story} stage={stage} copy={copy.learning.story} language={language} imageCaption={copy.learning.imageCaption} />
         <div className="public-landing-hero-veil" aria-hidden="true" />
+        <LandingStoryTrack story={story} track={track} copy={copy.learning.story} />
         <p className="public-landing-eyebrow">{copy.learning.eyebrow}</p>
         <h2 className={`public-landing-hero-title text-text-primary ${learningHeadingClassName}`}>
-          <span>{copy.learning.title}</span>
+          <span className="story-texts">{copy.learning.story.scenes.map(({ name, title }, index) => <span key={name} data-active={index === story.scene}>{title}</span>)}</span>
         </h2>
         <p className="public-landing-hero-description mt-1 text-sm leading-relaxed text-text-secondary">
-          {copy.learning.description}
+          <span className="story-texts">{copy.learning.story.scenes.map(({ name, description }, index) => <span key={name} data-active={index === story.scene}>{description}</span>)}</span>
         </p>
         <div className="public-landing-hero-actions" role="group" aria-label={copy.learning.title}>
           <div className="flex flex-col items-start gap-2 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
