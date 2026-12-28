@@ -115,7 +115,9 @@ export function buildCurrentArrowWarningSuccessor(root: string) {
       review: pin(entry.evidence.reviewPath)},
     sourceDecisions: pin(predecessor.sourceDecisions.path),
     compiler: pin('app/scripts/applicabilityCompiler.ts'),
-    canonicalInputs: catalogPaths.map(pin),
+    // Only the subject's own catalog. The other subjects are read for the prerequisites, and every check measures the offer
+    // again. With their digests any change of another subject made this receipt stale, and two green branches broke main.
+    canonicalInputs: catalogPaths.filter(file => read(file).landscapeId === physicsId).map(pin),
     reviewedGoals: [arrow, k4].map(goalId => ({goalId,
       canonicalGoalJsonStringifySha256: digest(physics.goals.find((goal: any) => goal.id === goalId))})),
     exactWarning: warnings[0], compiledJurisdictions: current.compiledJurisdictions,
