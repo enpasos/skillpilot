@@ -135,6 +135,8 @@ Commits follow Conventional Commits (`fix(openai): …`). Branch off `main` and 
   superscripts, subscripts or minus signs. No "Formelsammlung" in a goal (§7), and never convert `ae/oe/ue` in bulk.
 - An explanation belongs into the lesson (`curricula/DE/Gymnasium/materials/`), never into the goal description: a
   changed description needs new M7 reviews.
+- Every goal image exists in German and in English (28 December 2026). A new or changed image brings its English edition,
+  reviewed by another run: [docs/qa-ci/goal-image-editions.md](docs/qa-ci/goal-image-editions.md).
 - Real Abitur tasks are linked and described in own words, never copied. The same holds for MIT OpenCourseWare.
 
 **Courses**

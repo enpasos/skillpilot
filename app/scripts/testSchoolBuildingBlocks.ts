@@ -98,6 +98,22 @@ for (const criterion of ['path', 'acceptance'] as const) {
 }
 assert.ok(drawn.criteria.level.met && drawn.criteria.chat.met)
 
+// A goal image belongs to the block with its texts. Its English edition has a reading of its own, so the block keeps its
+// evidence when the register of the subject records one. An English text that no record covers still belongs to the block.
+const pictured = (image: object, former: Record<string, string | null> | null = null) => {
+  const data = registered()
+  Object.assign(goalOf(data, 'a'), { resourceLinks: [{ type: 'goal-visualization', title: 'Bild', titleEn: 'Image', url: '/a.png', altText: 'Kugel', ...image }] })
+  return evaluate({ ...data, ...(former && { formerEnglishTexts: new Map([['a', former]]) }) }).contentSha256
+}
+const plain = pictured({}), edition = { titleEn: 'A ball', descriptionEn: 'A ball', altTextEn: 'A ball', urlEn: '/a.en.png', reviewStatusEn: 'pilot' }
+const formerTexts = { titleEn: 'Image', descriptionEn: null, altTextEn: null }
+assert.notEqual(plain, base.contentSha256)
+assert.equal(pictured(edition, formerTexts), plain)
+for (const change of [{ url: '/b.png' }, { title: 'Anderes Bild' }, { altText: 'Würfel' }]) {
+  assert.notEqual(pictured({ ...edition, ...change }, formerTexts), plain, JSON.stringify(change))
+}
+for (const unrecorded of [edition, { titleEn: 'A ball' }]) assert.notEqual(pictured(unrecorded), plain, JSON.stringify(unrecorded))
+
 // What is missing is named.
 const missing = (change: (data: Data) => void) => { const data = registered(); change(data); return evaluate(data) }
 assert.deepEqual(missing(data => { data.exercises.pop() }).missing, ['exercise'])

@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 import { createRouteProfiles } from './generateCurriculumQualityStatus'
@@ -242,7 +243,7 @@ let checkedHeLk = 0
 let checkedOtherLand = 0
 // Before the 17 December course change the national views excluded all
 // three tasks. Replay those views against the catalog they were built for.
-const published = replayMathCoursePrerequisites(projectOutLearningUnits(raw),
+const published = replayMathCoursePrerequisites(goalsBeforeEnglishImages(projectOutLearningUnits(raw)),
   readJson('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
 export const publishedMathGoalById = new Map(published.goals.map(goal => [goal.id, goal]))
 const archive: Record<string, string> = JSON.parse(gunzipSync(readFileSync(resolve(repoRoot,

@@ -15,6 +15,7 @@ import {deriveLearnerUnitMapPreview} from '../app/src/utils/learnerNavigation/le
 import {buildLearnerUnitMapProjection} from '../app/src/utils/learnerNavigation/learnerUnitMapProjection'
 import {createLearnerRequirementResolver} from '../app/src/utils/learnerNavigation/learnerMapProjection'
 import {isNationalCourseView, withdrawnNationalTasks} from '../app/scripts/lib/nationalCourseEndpoints'
+import {goalsBeforeEnglishImages} from '../app/scripts/lib/goalsBeforeEnglishImages'
 
 export const arrowId = 'b77a7e93-22f9-5722-a4cc-f18a149ab030'
 export const k4Id = '2569d84a-5bf1-542b-bc43-6ade1df971c4'
@@ -82,7 +83,9 @@ export function buildPhysicsArrowConsumerSuccessor(root: string, catalog: any[],
   const added = [...w1ArrowConsumerIds, ...heP1ArrowConsumerIds, ...courseArrowConsumerIds]
   assert.deepEqual(currentIds.filter(id => !added.includes(id)), priorIds,
     'Historical A2 consumer identities or order changed')
-  const goals = new Map<string, any>(catalog.flatMap(document => document.goals.map((goal: any) => [goal.id, goal] as const)))
+  // The English edition of a goal image has a reading of its own and is bound in the register of the subject.
+  const goals = new Map<string, any>(catalog.flatMap(document => goalsBeforeEnglishImages(document).goals
+    .map((goal: any) => [goal.id, goal] as const)))
   const binding = (goalId: string) => {
     const goal = goals.get(goalId)
     assert(goal && goal.type !== 'cluster', `Missing reviewed arrow consumer ${goalId}`)

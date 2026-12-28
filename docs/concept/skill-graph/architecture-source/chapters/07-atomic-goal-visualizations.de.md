@@ -27,6 +27,7 @@ Verbindlich gilt:
 - **Standard `KEEP`:** Gute bestehende Mathematik- und Physikbilder bleiben unabhängig vom ursprünglichen Generator erhalten; es erfolgt keine rückwirkende Konvertierung zur Provider-Vereinheitlichung.
 - **Provider-Priorität bei Neu- oder Korrekturbildern:** Bevorzugt wird **ChatGPT/Codex-Bildgenerierung** in der freundlichen, abstrakten, klaren, comicartigen Raster-Bildsprache von SkillPilot, sofern Fachrichtigkeit und Darstellung passen. **Nano Banana Pro** (`gemini-3-pro-image`) ist ohne vorherigen Fehlversuch als reguläre Alternative zulässig, wenn es die fachliche Darstellung besser trifft.
 - **Enge SVG-/Plot-Ausnahme:** Programmatisch gezeichnete Diagramme/SVGs bleiben eng begrenzte, fachlich begründete Ausnahmen für exakte Geometrie-/Funktionsplots und kein allgemeiner Stilwechsel.
+- **Beide Sprachen:** Jedes Hauptbild hat eine englische Fassung oder den Eintrag, dass es keinen Text zum Übersetzen trägt (Product Owner, 28. Dezember 2026). Ein neues oder geändertes deutsches Bild bringt seine englische Fassung mit. Die [QA-Seite](repo:docs/qa-ci/goal-image-editions.md) beschreibt das Register, die Prüfung durch einen anderen Lauf und den Weg eines Bilderpakets.
 
 ### CLI-Workflow und zweistufige Review-Gates {#sec:sga-vis-review}
 

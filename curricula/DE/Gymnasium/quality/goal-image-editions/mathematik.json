@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "complete": false,
+  "images": [
+    {
+      "goalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+      "edition": "translated",
+      "originalSha256": "sha256:ed017c89b135729ecd0cd5dcefdf53dd759434a954cb268eef9d0917989fe4b8",
+      "originalTextsSha256": "sha256:16d7453d8d7b558b2ada9705f67ceb325efe1875e8124e94fe52814bf89f5d05",
+      "englishSha256": "sha256:3deeb2c1091244689b727a2f108bc6c5a3b282860edc21592e9573e1c390d899",
+      "englishTextsSha256": "sha256:32ecb6879776307511cb70c3f16bf5487c70d8f1912b2d3bb3ff43b4b1bade86",
+      "provider": "OpenAI Codex / local text replacement with Python and Pillow",
+      "maker": "OpenAI Codex with GPT-6.3 Astra, run probe-1",
+      "textPairs": [
+        ["Ganze Zahlen addieren", "Add integers"],
+        ["Rechenschritte begründen", "Justify each step"],
+        ["5 Schritte nach rechts (+5)", "5 steps to the right (+5)"],
+        ["Ziel", "Finish"],
+        ["Ergebnisse prüfen", "Check results"],
+        ["(Sachkontext/Zahlengerade)", "(in context/on a number line)"]
+      ],
+      "reviewer": "Claude Sonnet 5.6, run probe-lesung-a",
+      "reviewedOn": "2026-12-28",
+      "verdict": "confirmed",
+      "note": "Ich habe alle Texte, die Zahlengerade von -5 bis +5, Vorzeichen, Pfeile, Farben, Figur, Lupe mit Waage, Telefongröße und Bildtexte verglichen und (-3) + (+5) = +2 sowie die 5 Schritte nach rechts von -3 bis +2 nachgerechnet; „Add integers“, „Justify each step“, „Finish“ und „Check results“ entsprechen dem Original.",
+      "formerTexts": {
+        "titleEn": "Visualisation: Add integers",
+        "descriptionEn": "Visualisation for the learning goal: Add integers.",
+        "altTextEn": "On a number line from minus 5 to plus 5, minus 3 plus 5 is calculated. The start is at minus 3. An arc goes 5 steps to the right and ends at plus 2. Above it is the calculation with the result plus 2."
+      }
+    },
+    {
+      "goalId": "837b015a-c2a2-5f31-831c-ae16ee2ee6ce",
+      "edition": "translated",
+      "originalSha256": "sha256:1399f35e806ffe2280c5dea48bdbe95af9f7568c7932863b9c4066f060d37b24",
+      "originalTextsSha256": "sha256:7df7f895cf21e467225a3c2c7c455697587e495acfc5d73e95a3235580e81bb4",
+      "englishSha256": "sha256:921c54fcab625cdb868312433fef5ffa4ca5412f0a45781a19c75e1eb96e5454",
+      "englishTextsSha256": "sha256:a6dee45c672e7354a99a73f4f2966735ac015df991e6b8b72eeb38a89c326f75",
+      "provider": "OpenAI Codex / local text replacement with Python and Pillow",
+      "maker": "OpenAI Codex with GPT-6.3 Astra, run probe-3",
+      "textPairs": [
+        ["Vier Versuche, zweimal Kopf", "Four trials, heads twice"],
+        ["X zählt, wie oft Kopf erscheint. Vergleiche die Münze mit zwei Kopf- und zwei Zahlkarten.", "X counts the number of heads. Compare the coin with two heads cards and two tails cards."],
+        ["Vier unabhängige Münzwürfe", "Four independent coin tosses"],
+        ["Vier Karten ohne Zurücklegen", "Four cards without replacement"],
+        ["Faire Münze, p = 1/2", "Fair coin, p = 1/2"],
+        ["K", "H"],
+        ["K", "H"],
+        ["Z", "T"],
+        ["Z", "T"],
+        ["Wie groß ist die Chance auf Kopf?", "What is the chance of heads?"],
+        ["Beim ersten Zug", "On the first draw"],
+        ["Nach einer Kopfkarte", "After a heads card"],
+        ["Alle vier Karten gezogen", "All four cards drawn"],
+        ["Die Ziehungen sind abhängig. Hier passt die Binomialformel nur zur Münze.", "The draws are dependent. The binomial formula only applies to the coin."]
+      ],
+      "reviewer": "Claude Sonnet 5.6, run probe-lesung-d",
+      "reviewedOn": "2026-12-28",
+      "verdict": "confirmed",
+      "note": "Ich habe alle Texte beider Bilder samt Achsen, Karten (K/Z zu H/T), Balken und Alternativtext verglichen und nachgerechnet: 1/16, 4/16, 6/16, 4/16, 1/16 (Summe 1), P(X = 2) = 6 · (1/2)⁴ = 3/8, ohne Zurücklegen 2/4 und nach einer Kopfkarte 1/3 (passend zu den Balkenlängen) sowie P(X = 2) = 1 beim Ziehen aller vier Karten.",
+      "formerTexts": {
+        "titleEn": "Visualisation: Calculate probabilities in Bernoulli chains",
+        "descriptionEn": "Four trials, heads twice",
+        "altTextEn": "In four independent tosses of a fair coin, the probabilities of zero to four heads are 1/16, 4/16, 6/16, 4/16 and 1/16. With four cards, two showing heads and two tails, the chance of heads falls from 2/4 to 1/3 after a heads card is drawn without replacement. Among all four cards there are certainly two heads cards. The draws are dependent, so the binomial formula fits only the coin."
+      }
+    }
+  ]
+}

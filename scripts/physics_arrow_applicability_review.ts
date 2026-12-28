@@ -23,13 +23,14 @@ export const arrowWarningSuccessorPath = (root: string): string =>
 
 /**
  * The audit read the arrow goal with the image texts of that day (auditedArrowImageTexts in the same file). They may be
- * improved and translated since. Everything else of the goal must still be what the audit read.
+ * improved and translated since, and the image has an English file. Everything else of the goal must still be what the
+ * audit read.
  */
 export function arrowGoalAsAudited(goal: any, texts: Record<string, string>) {
   const audited = structuredClone(goal)
   const images = (audited.resourceLinks ?? []).filter((link: any) => link.type === 'goal-visualization')
   assert.equal(images.length, 1, 'stale arrow goal scope')
-  for (const key of ['description', 'altText', 'titleEn', 'descriptionEn', 'altTextEn']) {
+  for (const key of ['description', 'altText', 'titleEn', 'descriptionEn', 'altTextEn', 'urlEn', 'reviewStatusEn']) {
     if (texts[key]) images[0][key] = texts[key]
     else delete images[0][key]
   }

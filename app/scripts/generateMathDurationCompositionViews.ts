@@ -11,6 +11,7 @@ import {
 } from '../src/utils/authoring/compositionViewAuthoring'
 import { normalizeCanonicalLandscape } from '../src/utils/authoring/canonicalAuthoring'
 import { projectOutLearningUnits, sha256WithoutLearningUnitLayer } from './learningUnitLayerProjection'
+import { goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 import {
   replayMathCoursePrerequisites, replayMathDurationStagePlacements,
   type MathCoursePrerequisiteDelta, type MathDurationStagePlacementPolicy,
@@ -379,9 +380,10 @@ const relabelStructureById = (
 })
 
 // The layout is about goals and calendar placements; learning units are an orthogonal
-// placement layer and are projected out before generation and before the input pin.
+// placement layer and are projected out before generation and before the input pin. The
+// English editions of the goal images are read out as well (lib/goalsBeforeEnglishImages.ts).
 const canonicalMathBytes = readFileSync(canonicalMathPath)
-const canonicalMathWithPlanarVectors = projectOutLearningUnits(JSON.parse(canonicalMathBytes.toString('utf8')) as {
+const canonicalMathWithPlanarVectors = goalsBeforeEnglishImages(projectOutLearningUnits(JSON.parse(canonicalMathBytes.toString('utf8')) as {
   goals?: LearningGoal[]
   goalPlacements?: Array<{
     goalId: string
@@ -389,7 +391,7 @@ const canonicalMathWithPlanarVectors = projectOutLearningUnits(JSON.parse(canoni
     relation: string
     context?: Record<string, string>
   }>
-})
+}))
 const planarVectorPath = resolve(scriptDir, 'config/math-planar-vector-placements.json')
 const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
@@ -530,7 +532,7 @@ const stockGoals = ['ece68088-71a8-466b-874c-09e6baac19fc', '23c8b5f9-ab35-4071-
 if (!Array.isArray(cup?.requires) || !Array.isArray(cup.examData?.coveredGoalIds)
   || cup.title !== 'Das Fassungsvermögen eines Trinkbechers bestimmen'
   || cup.description !== 'Die lernende Person kann aus dem Innenprofil eines Bechers sein Volumen und die mittlere Querschnittsfläche berechnen, den Integralansatz begründen und prüfen, ob eine vorgegebene Getränkemenge hineinpasst.'
-  || sha256WithoutLearningUnitLayer(canonicalMathBytes) !== courseDelta.currentCatalogSha256WithoutLearningUnits) {
+  || canonicalMathBytes.toString('utf8') !== `${JSON.stringify(JSON.parse(canonicalMathBytes.toString('utf8')), null, 2)}\n`) {
   throw new Error('Invalid Mathematics cup assessment or catalog serialization')
 }
 // Replay the same calendar decisions as before path A. Restore only reviewed

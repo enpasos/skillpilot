@@ -19,6 +19,7 @@ import { buildLearnerUnitMapProjection } from '../src/utils/learnerNavigation/le
 import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
+import { goalBeforeEnglishImage, goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 import { checkComplexNumberCourses } from './lib/complexNumberCourses'
 import { KnowledgeContextIndex } from './lib/knowledgeContext'
 import type { UnitGraph } from './lib/learningUnitContracts'
@@ -310,7 +311,7 @@ function checkStockCredit(root: string, read: (path: string) => string, math: Sk
   assert.deepEqual(hamburg, [4, 2])
   assert.deepEqual(counts, [36, 36], 'Individual and combined courses offering the beaker')
   const bindings = Object.fromEntries([beaker, model, mean, pool].map(id =>
-    [id, sha(JSON.stringify(math.goals.find(g => g.id === id)))]))
+    [id, sha(JSON.stringify(goalBeforeEnglishImage(math.goals.find(g => g.id === id)!)))]))
   return { sources, bindings, configurations, views, shared, goalExercises: [path.slice('curricula/'.length)] }
 }
 
@@ -327,7 +328,7 @@ export function checkCisternCourses(root: string, write = false) {
   const prior = context.securedKeys(key).map(k => graph.goal(k).id)
   // The prerequisites read for grades 5 to 10 replace four steps of path A by five others.
   // Verify the exact change against the complete published path A catalog.
-  const published = replayMathCoursePrerequisites(projectOutLearningUnits(math),
+  const published = replayMathCoursePrerequisites(goalsBeforeEnglishImages(projectOutLearningUnits(math)),
     JSON.parse(read('app/scripts/config/math-course-prerequisite-replay-20261217.json')))
   const earlier = new KnowledgeContextIndex([{ landscapeId, subject: published.subject, goals: published.goals }])
   const pathA = earlier.securedKeys(earlier.graph.resolve(taskId, landscapeId)).map(k => earlier.graph.goal(k).id)
@@ -366,7 +367,7 @@ export function checkCisternCourses(root: string, write = false) {
   for (const k of [key, ...graph.reach(key)].sort()) {
     assert.equal(graph.landscapeId(k), landscapeId)
     const goal = graph.goal(k)
-    goals[goal.id] = sha(JSON.stringify(goal))
+    goals[goal.id] = sha(JSON.stringify(goalBeforeEnglishImage(goal)))
   }
   const names = ['he', 'by', 'be'].flatMap(land => ['gk', 'lk'].map(course => `de-${land}-sekii-${course}`))
   const raw = names.map(name => read(`${gym}/composition-views/mathematik/${name}.view.json`))

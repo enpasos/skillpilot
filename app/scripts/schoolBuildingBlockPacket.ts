@@ -8,6 +8,7 @@
  * `-a.md` is what the learner has: question, goals with their lessons, comics and exercises, prior knowledge and the
  * closing task. `-b.md` is for the grader: model solution, scoring, indispensable performances and cards. `-prior.md`
  * holds the texts of the prior goals. The digests are those of the report, so a reading binds to exactly what the report evaluates.
+ * Only the English texts of a goal image belong to its English edition, which has a review of its own (goal_image_editions.mjs).
  * Formulas that only one language has are named with the packet: correcting them after the reading would make it void.
  */
 import assert from 'node:assert/strict'

@@ -27,6 +27,7 @@ The following rules are binding:
 - **Default `KEEP`:** Retain good existing Mathematics and Physics images regardless of which provider generated them; never regenerate retro-actively merely to unify providers.
 - **Provider priority for new or defective images:** Prefer **ChatGPT/Codex image generation** in SkillPilot's friendly, abstract, clear, comic-like raster style when subject-matter accuracy and representation fit. **Nano Banana Pro** (`gemini-3-pro-image`) is an allowed alternative whenever it better serves the didactic representation — no prior failed attempt with the other provider is required.
 - **Narrow SVG/programmatic exception:** Programmatically plotted diagrams or SVGs remain narrow, explicitly documented exceptions justified by exact geometric/function-plot precision, never a blanket style replacement.
+- **Both languages:** Every main image has an English edition or a record that it carries no text to translate (Product Owner, 28 December 2026). A new or changed German image brings its English edition with it. The [QA page](repo:docs/qa-ci/goal-image-editions.md) describes the register, the review by another run and the way of a package.
 
 ### CLI Workflow and Two-Stage Review Gates {#sec:sga-vis-review}
 

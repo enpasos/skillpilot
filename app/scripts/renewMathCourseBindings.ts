@@ -20,6 +20,7 @@ import { buildCurrentArrowWarningSuccessor } from '../../scripts/physics_arrow_a
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 import { projectOutLearningUnits } from './learningUnitLayerProjection'
 import { authoredBlockBindings } from './lib/authoredAssessmentReview'
+import { goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 import { mathCourseTasks } from './lib/mathCourseTasks'
 import { winningsAndSuccessCounts } from './lib/mathCourseTaskSeries'
 import { recordMathGoalEditions, renewMathCoursePins, type MathCoursePrerequisiteDelta } from './mathDurationStagePlacementPolicy'
@@ -99,11 +100,11 @@ for (const goalId of before ? named : []) {
   courseGoals.push({ goalId, parentId: catalog.goals.find(parent => parent.contains?.includes(goalId))!.id, currentSha256: '' })
 }
 if (courseGoals.length) delta.courseGoals ??= { goals: courseGoals, previousCatalogSha256WithoutLearningUnits: '' }
-const live = projectOutLearningUnits(catalog)
+const live = goalsBeforeEnglishImages(projectOutLearningUnits(catalog))
 if (before) {
   const added = new Set([...courseTasks, ...courseGoals].map(row => row.goalId))
   const goalEditions = recordMathGoalEditions({ goals: live.goals.filter(goal => !added.has(goal.id)) },
-    projectOutLearningUnits(before), delta.goalEditions)
+    goalsBeforeEnglishImages(projectOutLearningUnits(before)), delta.goalEditions)
   if (goalEditions) delta.goalEditions = goalEditions
   else delete delta.goalEditions
 }
