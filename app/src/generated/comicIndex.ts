@@ -2514,6 +2514,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-06-histogramm-mu-sigma.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "9460c3ff-e72d-4107-bc73-087d217200aa",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Skalarprodukt gleich null? Warum Pythagoras den rechten Winkel verrät",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/skalarprodukt-rechter-winkel",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-01-skalarprodukt-orthogonal.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-01-skalarprodukt-orthogonal.de.thumb.webp"
+      },
+      "en": {
+        "title": "Dot Product Equals Zero? Why Pythagoras Reveals Right Angles in 3D",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/skalarprodukt-rechter-winkel/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-01-skalarprodukt-orthogonal.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-01-skalarprodukt-orthogonal.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "18be713b-7d90-4f01-b60a-5582ac4df0e8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Pfeile um $120^\\circ$, aber Bahnen um $60^\\circ$? Schnittwinkel zweier Geraden",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/schnittwinkel-zweier-geraden",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-02-schnittwinkel-geraden.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-02-schnittwinkel-geraden.de.thumb.webp"
+      },
+      "en": {
+        "title": "Vectors at $120^\\circ$, Yet Tracks at $60^\\circ$? Intersection Angle of Two Lines",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/schnittwinkel-zweier-geraden/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-02-schnittwinkel-geraden.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-02-schnittwinkel-geraden.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f613634b-39fb-5021-9970-790ef34c9932",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Trotz $s, t \\le 1$ neben dem Segel? Dreieck und Parallelogramm im Raum",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/ebene-parallelogramm-dreieck",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-03-parameterform-dreieck.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-03-parameterform-dreieck.de.thumb.webp"
+      },
+      "en": {
+        "title": "Outside the Sail Despite $s, t \\le 1$? Triangles vs. Parallelograms in 3D",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/ebene-parallelogramm-dreieck/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-03-parameterform-dreieck.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-03-parameterform-dreieck.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9cc650e0-100d-5ae1-a83b-2b854ab7c5c8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ein Lot statt zweier Spannpfeile? Von der Normalen zur Koordinatenform",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/normalenvektor-koordinatenform",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-04-normalen-koordinatenform.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-04-normalen-koordinatenform.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Normal Instead of Two Spanning Vectors? Coordinate Form of a Plane",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/normalenvektor-koordinatenform/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-04-normalen-koordinatenform.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-04-normalen-koordinatenform.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Passt der vierte Messpunkt aufs Dach? Ebene aus drei Punkten",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/ebene-aus-drei-messpunkten",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-05-ebene-messpunkte.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-05-ebene-messpunkte.de.thumb.webp"
+      },
+      "en": {
+        "title": "Does the Fourth Point Fit the Roof? Building a Plane from Three Points",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/ebene-aus-drei-messpunkten/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-05-ebene-messpunkte.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-05-ebene-messpunkte.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum Sinus bei Gerade–Ebene? Der $90^\\circ$-Trick mit der Normalen",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/schnittwinkel-gerade-und-ebene",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Sine for Line–Plane Angles? The $90^\\circ$ Complement with the Normal",
+        "path": "/comics/mathematik/q2-richtungen-ebenen/schnittwinkel-gerade-und-ebene/en",
+        "pdfPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -2820,6 +2928,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/mathematik/q2-binomialverteilung",
       "en": "/comics/mathematik/q2-binomialverteilung/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "79188019-dd56-5801-a3df-4b9c9cde34d9",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q2-richtungen-ebenen",
+      "en": "/comics/mathematik/q2-richtungen-ebenen/en"
     },
     "coursePaths": {
       "de": "/comics/mathematik",
