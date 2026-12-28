@@ -64,6 +64,7 @@ class CourseTaskScopeIntegrationTest {
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
+    private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     /**
      * "Q2-Klausuraufgaben Physik selbstständig lösen" (GK, LK), a task of "Übungen Q2": requires the Leistungskurs goal
@@ -206,7 +207,7 @@ class CourseTaskScopeIntegrationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({MATHEMATICS, PHYSICS, CHEMISTRY, BIOLOGY})
+    @CsvSource({MATHEMATICS, PHYSICS, CHEMISTRY, BIOLOGY, ECONOMICS})
     void eachNationalDeckKeepsCardsThatWaitForTheirLearningBasis(String subject) throws Exception {
         var target = AopTestUtils.getUltimateTargetObject(learnerService);
         for (String stage : List.of("SekI", "SekII", "CrossStage")) {
