@@ -57,7 +57,12 @@ class LandCourses:
         self.course = course(subject)
         self.slug = SUBJECTS[subject]
         self.goals = {goal['id']: goal for goal in catalog['goals']}
+        # The order of the common course, then the order of the catalog.
+        in_course = [g for b in self.course.data['blocks'] for g in b['goalIds']]
+        self.place = {g: i for i, g in enumerate(dict.fromkeys([*in_course, *self.goals]))}
         self.rows = official_rows(catalog['landscapeId'])
+        root, = read(GYMNASIUM / f'composition-views/{subject}/de-de-gym-{self.slug}-lk.view.json')['rootNodes']
+        self.names = root['label'], root['labelEn']
         data = self.course.data
         self.opening = set(data['openingIds'].values())
         # The advanced course holds the folders of the basic course too.
@@ -157,7 +162,7 @@ class LandCourses:
             """Extensions and goals outside the common course, the latter under their area in the catalog."""
             parts = folded(chosen)
             areas = {}
-            for goal_id in others:
+            for goal_id in sorted(others, key=self.place.__getitem__):
                 areas.setdefault(self.area[goal_id]['id'], []).append(goal_id)
             for area, goal_ids in areas.items():
                 row, own = self.goals[area], set(goal_ids)
@@ -193,8 +198,7 @@ class LandCourses:
             first = [target(goal_id) for goal_id in sorted(self.opening)] if i == 0 else []
             sections.append(section(self.slug + key, label, english, [*first, *terms], fixed))
         root = next((node['id'] for node in view.get('rootNodes', ()) if node['kind'] == 'structure'), f'{self.slug}-root')
-        label, english = 'Wirtschaftswissenschaften', 'Economics'
-        top = section(root, label, english, sections, [(sections[1]['id'], sections[0]['id'])] if len(sections) == 2 else [])
+        top = section(root, *self.names, sections, [(sections[1]['id'], sections[0]['id'])] if len(sections) == 2 else [])
 
         targets = set(members(top))
         extra = self.course.demand(targets) - targets
@@ -211,7 +215,7 @@ class LandCourses:
                     prepare(child)
                 else:
                     missing = self.course.demand([child['goalId']]) & extra
-                    children.extend(map(preparation, ordered(sorted(missing), requires, name)[0]))
+                    children.extend(map(preparation, ordered(sorted(missing, key=self.place.__getitem__), requires, name)[0]))
                     extra.difference_update(missing)
                 children.append(child)
             node['children'] = children
