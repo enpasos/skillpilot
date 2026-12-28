@@ -25,6 +25,7 @@ function fixture(repositoryRoot: string, suffix = '') {
       goals: [target, support, inherited, goal('support-parent', ['explicit-target', 'support']), goal('target-parent', ['inherited-target']), task],
     }],
     [resolve(repositoryRoot, 'scripts/config/canonical-course-mathematik.json'), { blocks: [] }],
+    [resolve(repositoryRoot, 'scripts/config/canonical-course-biologie.json'), { blocks: [] }],
     [resolve(repositoryRoot, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), {
       landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', goals: [goal('foreign-support')],
     }],

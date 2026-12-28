@@ -1019,7 +1019,6 @@ const CANONICAL_GYM_BIOLOGY_SEK2_PRACTICE_CLUSTER_IDS = [
   '28788f27-f079-5d78-936f-b7684760ff31',
   'dc4edb9a-8c9f-5700-84e5-b5f52b7e0d36',
   '950cbe9f-8e63-5bbb-a1ce-74c8ada43247',
-  '5c731e13-f055-50ff-977c-877763d2d28b',
 ]
 const CANONICAL_GYM_ECONOMICS_LANDSCAPE_ID = '605bdaf6-32d5-56fd-8d92-5a80c2fd2901'
 const CANONICAL_GYM_ECONOMICS_MOTIVATION_GOAL_ID = '6bf2d1cc-e745-50dd-a617-71c06a6c6945'
@@ -1396,18 +1395,7 @@ export const routeProfileDefinitions: RouteProfile[] = [
     label: 'Sekundarstufe II',
     motivationAnchorGoalIds: [CANONICAL_GYM_BIOLOGY_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: CANONICAL_GYM_BIOLOGY_SEK2_PRACTICE_CLUSTER_IDS,
-    // These goals of single topics end in the closing task of their block, which stands beside its
-    // goals in the subject catalog and not in the collection of Abitur tasks.
-    terminalAutonomyGoalIds: [
-      '4b407d23-5cc9-5351-ba96-5c35bbb05ed3',
-      'e5dac9b7-1635-5049-942b-6acb89468229',
-      '2048c0d2-13d0-54be-8f6c-b09de36c7c2c',
-      '459f34a6-c9d7-511d-aa6f-62cf6ec43869',
-      '697381af-0bd8-5f48-a7a2-3fd895191a93',
-      '8fec7df6-0d34-5a8c-9a9b-ce55a120f465',
-      'f22d35e5-423f-5814-87bd-253bf8504857',
-      'e5aba706-3cfe-549c-985a-f8c8dc7e9eb3',
-    ],
+    // Every goal ends in the closing task of its block. The course names these tasks (createRouteProfiles).
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymBiologySek2Goal(goal)
       && !isMemoryGoal(goal)
@@ -1561,11 +1549,18 @@ export function createRouteProfiles(
   const lowerMathIds = new Set(mathBlocks.flatMap(block => [block.taskId, ...block.practiceIds ?? []]))
   const lowerMathTasks = mathCourseTasks.map(task => task.goalId).filter(id => lowerMathIds.has(id))
   const lowerMathGoals = new Set(mathBlocks.flatMap(block => block.goalIds))
+  // So it does for the closing tasks of upper secondary Biology.
+  const upperBiologyTasks = (JSON.parse(inputs.readText(resolve(repositoryRoot, 'scripts/config/canonical-course-biologie.json'))) as {
+    blocks: { level: string; taskId: string }[]
+  }).blocks.filter(block => block.level !== 'I').map(block => block.taskId)
   return routeProfileDefinitions.map(profile => {
     if (profile.profileId === 'canonical-math-sek1') return { ...profile,
       terminalAutonomyGoalIds: [...profile.terminalAutonomyGoalIds ?? [], ...lowerMathTasks],
       courseTaskGoalIds: new Set(lowerMathTasks),
       routeSupport: (goal: LearningGoal) => lowerMathGoals.has(goal.id) }
+    if (profile.profileId === 'canonical-biology-sek2') return { ...profile,
+      terminalAutonomyGoalIds: upperBiologyTasks,
+      courseTaskGoalIds: new Set(upperBiologyTasks) }
     if (profile.landscapeId !== CANONICAL_GYM_PHYSICS_LANDSCAPE_ID) return profile
     const stage = profile.profileId === 'canonical-physics-sek1' ? 'SekI' : 'SekII'
     const explicitTargets = placements.explicitTargetIdsByStage.get(stage)!

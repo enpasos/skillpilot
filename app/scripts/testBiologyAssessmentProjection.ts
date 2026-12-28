@@ -11,9 +11,8 @@ import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 
 const routeProfiles = createRouteProfiles()
 const root = resolve(import.meta.dirname, '../..')
-// The Land views keep the folders of the assessments. The course without a Land places each assessment
-// in the block of the goals it examines (25 December 2026) and is checked below. Saarland requires what every GK
-// assessment examines; in the other Länder an assessment of goals the Land does not require is a preparation.
+// The Land views keep the folders of the assessments. The course without a Land is checked below. Saarland requires
+// what every GK assessment examines; in the other Länder an assessment of goals the Land does not require is a preparation.
 const viewPath = resolve(root, 'curricula/DE/Gymnasium/composition-views/biologie/de-sl-gym-biology-gk.view.json')
 const landscape = JSON.parse(readFileSync(resolve(root,
   'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json'), 'utf8')) as SkillLandscape
@@ -29,13 +28,13 @@ const examFolderIds = [
 // Expected assessment identity and course come from the canonical contracts,
 // independently of the projection that this regression checks.
 const expectedAssessments = examFolderIds.flatMap(id => byId.get(id)!.contains ?? []).map(id => byId.get(id)!)
-assert.equal(expectedAssessments.length, 26)
+assert.equal(expectedAssessments.length, 25)
 assert(expectedAssessments.every(goal => goal.examData && !(goal.contains?.length)))
 const expectedGk = expectedAssessments.filter(goal => goal.tags?.includes('GK')).map(goal => goal.id)
 const expectedLkOnly = expectedAssessments.filter(goal => !goal.tags?.includes('GK')).map(goal => goal.id)
-assert.equal(expectedGk.length, 21)
+assert.equal(expectedGk.length, 20)
 const visibleGk = collectRenderedAtomicGoalIdsFromCompositionView(landscape, viewPath, ['GK'])
-assert(expectedGk.every(id => visibleGk.has(id)), 'All 21 existing GK assessments must be accessible.')
+assert(expectedGk.every(id => visibleGk.has(id)), 'All 20 existing GK assessments must be accessible.')
 assert(expectedLkOnly.every(id => !visibleGk.has(id)), 'The five LK-only assessments must stay outside the GK projection.')
 
 const fixture = mkdtempSync(resolve(tmpdir(), 'biology-assessment-projection-'))
@@ -56,21 +55,13 @@ try {
   rmSync(fixture, { recursive: true, force: true })
 }
 
-// The course without a Land shows exactly the assessments its blocks and its review semester name.
-const course = JSON.parse(readFileSync(resolve(root, 'scripts/config/canonical-course-biologie.json'), 'utf8')) as {
-  blocks: { level: string; practiceIds?: string[] }[]
-  practice: { profiles: string[]; taskIds: string[] }[]
-}
+// The course without a Land closes with the tasks of its blocks and its own complete papers. None of these older
+// assessments is part of it any more. The Länder keep them.
 const assessmentIds = new Set(expectedAssessments.map(goal => goal.id))
-for (const [profileName, levels] of [['GK', 'IEG'], ['LK', 'IEGLX']] as const) {
-  const planned = [
-    ...course.blocks.filter(block => levels.includes(block.level)).flatMap(block => block.practiceIds ?? []),
-    ...course.practice.filter(entry => entry.profiles.includes(profileName.toLowerCase())).flatMap(entry => entry.taskIds),
-  ].filter(id => assessmentIds.has(id))
-  assert(planned.length > 0 && new Set(planned).size === planned.length)
+for (const profileName of ['GK', 'LK']) {
   const shown = collectRenderedAtomicGoalIdsFromCompositionView(landscape, resolve(root,
     `curricula/DE/Gymnasium/composition-views/biologie/de-de-gym-biology-${profileName.toLowerCase()}.view.json`), [profileName])
-  assert.deepEqual([...shown].filter(id => assessmentIds.has(id)).sort(), planned.sort(), `${profileName}: assessments of the national course`)
+  assert.deepEqual([...shown].filter(id => assessmentIds.has(id)), [], `${profileName}: older assessments in the national course`)
 }
 
 const compilation = buildApplicabilityCompilation()
@@ -138,4 +129,4 @@ for (const configured of configuredProfiles) {
   const rule = evaluateRouteProfile(source, configured, compilation, currentCatalog).rules.find(rule => rule.id === 'CQR-104')!
   assert.equal(rule.status, 'pass', `${configured.profileId}: ${JSON.stringify(rule)}`)
 }
-console.log(`Biology assessment projection: 21 GK assessments restored, five LK-only assessments excluded; unresolved endpoint gaps still fail; all ${configuredProfiles.length} pinned visibility scopes pass.`)
+console.log(`Biology assessment projection: 20 GK assessments restored, five LK-only assessments excluded; unresolved endpoint gaps still fail; all ${configuredProfiles.length} pinned visibility scopes pass.`)
