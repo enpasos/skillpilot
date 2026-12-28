@@ -8,6 +8,7 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import type { CompositionView, CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import { loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
 import { generateLearningUnitQualityStatus, hasVerifiedCourseBaseline, projectSchoolOffering } from './generateLearningUnitQualityStatus'
+import { reportingCourses, unitCourse } from './lib/unitCourses'
 import { UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { evaluateOfferingCoverage, type ExpectedOffering } from './lib/learningUnitMaturity'
 import { readGoalExercises } from './lib/unitLearningMaterialCatalog'
@@ -17,6 +18,19 @@ import { buildM8PilotInventory, inventorySchoolUnits, readSchoolMaterialSources 
 import { listRepositorySchoolOfferings } from './reportMathPhysicsNativeInventory'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const fixture = mkdtempSync(join(tmpdir(), 'unit-course-discovery-'))
+try {
+  const definition = unitCourse('planck')
+  const file = join(fixture, definition.directory, definition.catalog)
+  assert.deepEqual(reportingCourses(fixture), [])
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, JSON.stringify({ landscapeId: definition.landscapeId }))
+  assert.deepEqual(reportingCourses(fixture), [])
+  writeFileSync(file, JSON.stringify({ landscapeId: definition.landscapeId, courseQualityProfile: { levels: [] } }))
+  assert.deepEqual(reportingCourses(fixture), [definition])
+} finally {
+  rmSync(fixture, { recursive: true, force: true })
+}
 const courseDir = 'curricula/US/MIT_OCW/18.06-aligned'
 const read = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8'))
 const catalogPath = courseDir + '/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
@@ -46,7 +60,7 @@ for (const invalid of [
   { ...profile, levels: profile.levels.map((row: object, i: number) => i === 2 ? { ...row, evidence: [] } : row) },
   { ...profile, levels: profile.levels.map((row: object, i: number) => i === 4 ? { ...row, evidence: ['unverified'] } : row) },
 ]) assert(!hasVerifiedCourseBaseline(course, invalid, measuredMaterial))
-const [published] = status.courses
+const published = status.courses.find(row => row.landscapeId === course.landscapeId)!
 const [school] = status.schoolControls
 assert.equal(school.landscapeId, physicsId)
 assert.equal(school.subjectMaturity, 'M7')
@@ -54,7 +68,7 @@ assert.deepEqual(school.offerings.map(s => s.offeringId).sort(), national.map(s 
 assert.equal(school.expectedOfferings, 127)
 assert.equal(school.fullyValidatedOfferings, 0)
 assert.deepEqual(school.offerings.filter(s => s.audited).map(s => s.offeringId), [hesse.offeringId])
-assert.deepEqual(status.courses.map(c => c.landscapeId), [course.landscapeId])
+assert.deepEqual(status.courses.map(c => c.landscapeId), reportingCourses(root).map(entry => entry.landscapeId))
 
 // A single source view can serve multiple course-profile selections. Each remains its own offering/context.
 const shared = school.offerings.find(row => school.offerings.some(other => other.viewId === row.viewId && other.offeringId !== row.offeringId))!
