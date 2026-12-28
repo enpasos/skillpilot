@@ -691,7 +691,10 @@ common lower stage deck 30 to 109 cards per Land. The national courses keep
 their stricter rule, a counted origin. A card without a named origin stays.
 Nothing stored is rewritten. A card returns when a change of course brings
 its goal in. The rule is `SrsCardScope.withinCurriculum`, applied by
-`LearnerService.baseCardScope`; other subjects are unchanged.
+`LearnerService.baseCardScope`; other subjects are unchanged. Since 28
+December 2026 a preparation counts only if a target of the course needs it.
+A view can still list the preparations of a task that has left the course;
+nobody learns them there, so their cards came untaught.
 
 ## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
 

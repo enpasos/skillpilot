@@ -256,11 +256,11 @@ for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'l
     for (const language of ['de', 'en'] as const) {
       const deck = await read<{ deckId: string; cards: { id: string; tags?: string[]; originGoalIds?: string[] }[] }>(`memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`)
       assert.equal(deck.deckId, 'de_gymnasium_physics_mechanics_ephase')
-      // 91 cards of the original part (seven of its 94 left on 27 December 2026, four of its facts got cards of their own), nine pilot
+      // 89 cards of the original part (ten of its 94 left in December 2026, five of its facts got cards of their own), nine pilot
       // cards with one more for the centre of mass, two for signed displacement, four of the basic course (sources, argument)
       // and 18 of the extensions of the advanced course.
-      assert.equal(deck.cards.length, 125)
-      assert.deepEqual(deck.cards.slice(91, 107).map(card => card.originGoalIds), [
+      assert.equal(deck.cards.length, 123)
+      assert.deepEqual(deck.cards.slice(89, 105).map(card => card.originGoalIds), [
         ['ce431132-dfc4-42c2-aff6-bd72035190f8'], ['bf8517a9-142b-5789-826a-767f3b277998'], ['e0004439-ed34-5caf-858a-6107918224eb'],
         ['f6b1d812-ce8b-5852-b417-e6c29b533c7a'], ['d9a6ea85-f7e8-5cbd-afe9-62596e22040d'], ['5f289cdc-fda1-4058-b44f-041ba1398e79'],
         ['2eecd0e2-a7ca-4568-9b12-3d47706c65fb'], ['d30fd37b-1f05-44e3-a40a-4c5a88fa28c2'], ['d30fd37b-1f05-44e3-a40a-4c5a88fa28c2'],
@@ -268,7 +268,7 @@ for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'l
         [displacementGoalId], [displacementGoalId],
         [sourceGoalId], [sourceGoalId], [sourceGoalId], [argumentGoalId],
       ])
-      assert.deepEqual(deck.cards.slice(101, 103).map(card => card.id), displacementCardIds)
+      assert.deepEqual(deck.cards.slice(99, 101).map(card => card.id), displacementCardIds)
       assert.deepEqual(deck.cards.filter(card => card.id.startsWith('physics_e2_forces_')).map(card => card.id),
         ['physics_e2_forces_b', 'physics_e2_forces_g'],
         'W1 activates only B/G cards; T/F cards wait outside the deck for the voluntary role')
