@@ -183,8 +183,14 @@ criteria stand in the
   learner. It starts with the choice of courses (`&map=courses`): every
   finished course is a box of the same form, filtered by subject and by level,
   and one click opens the course (Product Owner, 28 December 2026). The
-  address of a course with `&map=1` opens its map at once. "Andere Curricula"
-  leads to the choice of all other curricula.
+  address of a course with `&map=1` opens its map at once. In this choice the
+  sign and the name tell the subject, and the colour only helps, because
+  nobody tells more than about eight colours apart. Mathematics, computer
+  science and each natural science have a colour of their own. All other
+  subjects share one colour per field: languages, social sciences, art and
+  music. A foreign language has letters as its sign, for example "En" (Product
+  Owner, 28 December 2026). "Andere Curricula" leads to the choice of all
+  other curricula.
 - **One way to use the map**, in the Cockpit and without signing in. The
   first click on a box shows its connections, the second one opens it. The
   button in the corner leads back to the level above. The wheel moves the

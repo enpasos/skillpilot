@@ -3,7 +3,8 @@ import type { CourseLevel, CourseLook } from '../../utils/publicLearningMap'
 
 /**
  * Sign and name tell the subject, and a level has one sign in every subject. The colour only helps: nobody tells more than
- * about eight colours apart. Mathematics and each natural science have their own, further subjects share one within their field.
+ * about eight colours apart. Mathematics, computer science and each natural science have their own, all other subjects share
+ * one per field (AGENTS.md, „Public map“).
  */
 export const COURSE_SIGNS: Readonly<Record<CourseLook, LucideIcon>> = {
   biology: Dna, chemistry: FlaskConical, mathematics: Pi, physics: Atom, 'linear-algebra': Axis3d }
