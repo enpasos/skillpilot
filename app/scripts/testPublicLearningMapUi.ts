@@ -27,7 +27,6 @@ const unit = units(part)[0]
 /** The map names a declared unit by its landscape and goal, and a goal by its own ID. */
 const entryId = (id: string) => isUnit(id) ? `__unit__:learning-unit:${courseId}:${id}` : id
 const ordinary = byId.get(unit)!.contains!.filter(id => !byId.get(id)?.contains?.length)[1]
-const blocks = course.goals.filter(goal => goal.learningUnit && !units(goal.id).length).length
 const comicGoals = byId.get(unit)!.contains!.filter(id => comicPageForGoal(id, 'de')).sort()
 assert.ok(comicGoals.length > 1, 'the building block has idea comics')
 const ordinaryComic = comicPageForGoal(ordinary, 'de')
@@ -77,23 +76,44 @@ try {
     const dialog = page.getByTestId('learner-learning-map-dialog')
     const board = (id: string) => dialog.locator(`.lum-canvas[data-scope-id="${entryId(id)}"][aria-busy="false"]`)
     const box = (id: string) => dialog.locator(`.lum-node[data-entry-id="${entryId(id)}"]`)
+    // The map starts with the choice of courses: one box per course, all in the same form.
+    const choice = page.getByTestId('learning-map-courses'), names = () => choice.locator('.lum-course').evaluateAll(boxes => boxes.map(entry => entry.getAttribute('data-course')!))
+    const filter = (key: 'subject' | 'level', name: string) => page.getByTestId(`course-filter-${key}`).getByRole('button', { name, exact: true })
+    await choice.waitFor()
+    assert.equal(new URL(page.url()).searchParams.get('map'), 'courses')
+    assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the start')
+    assert.equal(await page.getByTestId('learning-map-root-note').innerText(), 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.',
+      'the start says why it shows these courses')
+    const everyCourse = await names()
+    // `testPublicSchoolMapUi.ts` compares the school courses with the published levels.
+    assert.ok(everyCourse.includes('Lineare Algebra') && everyCourse.length > 1, 'the course in linear algebra stands among the others')
+    assert.deepEqual(new Set(await choice.locator('.lum-course').evaluateAll(boxes => boxes.map(entry => `${entry.tagName} ${entry.className} ${entry.children.length}`))).size, 1,
+      'no course looks different from the others')
+    assert.ok(await choice.evaluate(element => element.scrollWidth <= element.clientWidth), 'the choice fits the width of the screen')
+    await filter('subject', 'Physik').click()
+    assert.ok((await names()).length && (await names()).every(name => name.startsWith('Physik')), 'the subject filters the courses')
+    assert.equal(await filter('level', 'Hochschule').isDisabled(), true, 'a choice without a course is not offered')
+    await filter('level', 'Grundkurs').click()
+    assert.deepEqual(await names(), ['Physik · Grundkurs'], 'both filters work together')
+    await page.reload()
+    await choice.waitFor()
+    assert.deepEqual(await names(), ['Physik · Grundkurs'], 'the filters stay for this visit')
+    await filter('subject', 'Alle').click()
+    await filter('level', 'Hochschule').click()
+    assert.deepEqual(await names(), ['Lineare Algebra'])
+    await filter('level', 'Alle').click()
+    assert.deepEqual(await names(), everyCourse)
+
     const openCourse = async () => {
-      await box(top.id).locator('.lum-node-open').click()
+      await choice.getByRole('link', { name: /Lineare Algebra/u }).click()
       await board(top.id).waitFor()
     }
-    await box(top.id).waitFor()
-    assert.equal((await box(top.id).locator('.lum-node-meta').innerText()).replace(/\s+/gu, ' '), `Mathematik · Universität & Hochschule · ${blocks} Bausteine`,
-      'a visitor sees where the course belongs')
-    assert.equal(new URL(page.url()).searchParams.get('map'), '1')
-    assert.equal(await dialog.locator('.lum-node').count(), 1, 'the map starts above the course')
-    assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the start')
-    const rootNote = page.getByTestId('learning-map-root-note')
-    // The other finished courses follow below. `testPublicSchoolMapUi.ts` compares them with the published levels.
-    assert.equal((await rootNote.innerText()).split('\n')[0], 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.',
-      'the top level says why it shows few courses')
+    await dialog.locator('.lum-canvas[aria-busy="false"]').waitFor()
     await openCourse()
-    assert.equal(await rootNote.count(), 0, 'inside a course the sentence gives way')
-    await page.getByRole('button', { name: 'Zurück zu: Lernziele', exact: true }).click()
+    assert.equal(new URL(page.url()).searchParams.get('map'), 'courses', 'the course that is loaded already opens without a new page')
+    assert.equal(await choice.count(), 0, 'inside a course the choice gives way')
+    await page.getByRole('button', { name: 'Zurück zu: Kurse', exact: true }).click()
+    await dialog.locator('.lum-canvas[aria-busy="false"]').waitFor()
     await openCourse()
     assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`^Teil · ${units(part).length} Bausteine`), 'a box says what it holds')
     const question = page.getByTestId('learning-map-question'), questionSwitch = page.getByTestId('learning-map-question-switch')
@@ -149,7 +169,7 @@ try {
     assert.equal(await dialog.evaluate((element: HTMLDialogElement) => element.open), true, 'the first click only selects')
     await box(ordinary).locator('.lum-node-main').click()
     await dialog.waitFor({ state: 'hidden' })
-    await page.waitForFunction(() => !location.search.includes('map=1'))
+    await page.waitForFunction(() => !location.search.includes('map='))
     assert.equal(new URL(page.url()).pathname, `/explorer/${ordinary}`)
     // Looking around offers no start, and on a wide screen the goal comes first: the outline stays one click away.
     await page.getByRole('heading', { name: byId.get(ordinary)!.title }).first().waitFor()
@@ -178,8 +198,9 @@ try {
     assert.equal(new URL(page.url()).search, '?choose=explorer', 'every other curriculum stays within reach')
 
     if (!phone) {
+      // The address of a course opens the course itself.
       await page.goto(`${origin}/explorer?l=${courseId}&map=1`)
-      await openCourse()
+      await board(top.id).waitFor()
       await box(part).locator('.lum-node-open').click()
       await board(part).waitFor()
       await box(unit).locator('.lum-node-open').click()
@@ -190,7 +211,7 @@ try {
         requestAnimationFrame(() => element.click())
       })
       await dialog.waitFor({ state: 'hidden' })
-      await page.waitForFunction(() => !location.search.includes('map=1'))
+      await page.waitForFunction(() => !location.search.includes('map='))
       assert.equal(new URL(page.url()).pathname, `/explorer/${ordinary}`, 'a quick double click opens the goal, not the course')
     }
 
@@ -199,7 +220,7 @@ try {
     assert.deepEqual(errors, [])
     await context.close()
   }
-  console.log('Public learning map passed: entry without signing in, levels, big questions with their switch, idea comics at their goals, wrapping, one column on a phone, PDF, goal, way out; no learner is read or written.')
+  console.log('Public learning map passed: entry without signing in, choice of courses with its filters, levels, big questions with their switch, idea comics at their goals, wrapping, one column on a phone, PDF, goal, way out; no learner is read or written.')
 } finally {
   await browser.close()
   await server.close()

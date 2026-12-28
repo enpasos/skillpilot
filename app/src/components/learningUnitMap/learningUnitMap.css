@@ -132,8 +132,6 @@
 .lum-node[data-focus-region="outside"]:not(.is-focused):not(.is-related):not(:hover) { border-left-color: var(--lum-node-line); }
 /* Unit map: preparation goals and the order legend. */
 .lum-node-tag { position: absolute; top: -8px; right: 8px; padding: 0 5px; border: 1px solid var(--lum-tag-line); border-radius: 3px; background: var(--lum-tag-bg); color: var(--lum-tag-ink); font-size: 9px; line-height: 14px; white-space: nowrap; }
-/* A course box that names its subject and kind of course may take more lines than the usual one-line meta. */
-.lum-node[data-classified] .lum-node-meta { white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .lum-location-bar--toolbar { flex-wrap: wrap; }
 .lum-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-left: auto; font-size: 11px; color: var(--lum-meta); }
 .lum-order-legend { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; color: var(--lum-meta); font-size: 10px; pointer-events: auto; }
@@ -188,6 +186,78 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-question .katex { white-space: nowrap; }
 .lum-other-maps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 6px; font-size: 14px; }
 .lum-other-maps a { color: var(--lum-blue); text-decoration: underline; text-underline-offset: 3px; }
+/* The choice of courses stands in place of the top level, in a list that scrolls. It may shine: the maps behind it are plain.
+   Biology is green as in school. On the path to a goal (goalPath.css) green says „reached“, so biology and chemistry differ there. */
+.lum-courses { --blue: #1f6fb2; --violet: #7a4fd0; --orange: #c2570c; --green: #2a7f38; --glow: 10%; --look: var(--lum-node-focus); --on-look: #fff;
+  position: absolute; z-index: 5; inset: 0; overflow-y: auto; padding: 8px 24px 32px; touch-action: pan-y; background:
+  radial-gradient(46% 42% at 6% 0%, color-mix(in srgb, var(--green) var(--glow), transparent), transparent), radial-gradient(44% 46% at 96% 4%, color-mix(in srgb, var(--violet) var(--glow), transparent), transparent),
+  radial-gradient(50% 44% at 90% 100%, color-mix(in srgb, var(--blue) var(--glow), transparent), transparent), radial-gradient(46% 40% at 4% 100%, color-mix(in srgb, var(--orange) var(--glow), transparent), transparent), var(--lum-bg); }
+.dark .lum-courses { --blue: #57b1f7; --violet: #b79fff; --orange: #ffa05c; --green: #6fd98a; --glow: 13%; --on-look: #101a26; }
+.lum-courses [data-look="mathematics"], .lum-courses [data-look="linear-algebra"] { --look: var(--blue); }
+.lum-courses [data-look="physics"] { --look: var(--violet); }
+.lum-courses [data-look="chemistry"] { --look: var(--orange); }
+.lum-courses [data-look="biology"] { --look: var(--green); }
+.lum-course-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; margin: 12px 0 24px; }
+.lum-course-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+.lum-course-filter > span { margin-right: 4px; color: var(--lum-meta); }
+.lum-course-filter > button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 4px 14px; border: 1px solid var(--lum-control-line); border-radius: 19px; background: var(--lum-surface); transition: border-color 140ms, background 140ms; }
+.lum-course-filter > button > svg { color: var(--look); }
+.lum-course-filter > button:not(:disabled):hover { border-color: var(--look); }
+.lum-course-filter > button[aria-pressed="true"] { border-color: var(--look); background: color-mix(in srgb, var(--look) 13%, var(--lum-surface)); font-weight: 600; }
+.lum-course-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr)); gap: 16px; max-width: 1280px; margin: 0 auto 28px; padding: 0; list-style: none; }
+.lum-course-list > li { animation: lum-course-in 420ms cubic-bezier(.2, .8, .3, 1.15) both; animation-delay: calc(var(--place) * 28ms); }
+@keyframes lum-course-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.lum-course { position: relative; isolation: isolate; display: flex; align-items: center; gap: 14px; height: 100%; min-height: 116px; padding: 14px 16px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--look) 30%, var(--lum-line)); border-radius: 16px; color: inherit; text-decoration: none;
+  background: linear-gradient(105deg, var(--lum-surface) 30%, color-mix(in srgb, var(--look) 17%, var(--lum-surface))); box-shadow: 0 1px 3px var(--lum-shadow); transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.lum-course:hover, .lum-course:focus-visible { transform: translateY(-3px); border-color: var(--look); box-shadow: 0 10px 26px color-mix(in srgb, var(--look) 26%, transparent); }
+.lum-course:active { transform: translateY(-1px); }
+.lum-course:focus-visible { outline: 2px solid var(--look); outline-offset: 3px; }
+.lum-course-sign { flex-shrink: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px; color: var(--on-look); background: linear-gradient(140deg, color-mix(in srgb, var(--look) 74%, #fff), var(--look) 62%); box-shadow: 0 5px 14px color-mix(in srgb, var(--look) 34%, transparent); transition: transform 260ms cubic-bezier(.3, 1.6, .5, 1); }
+.lum-course:hover > .lum-course-sign { transform: rotate(-6deg) scale(1.07); }
+.lum-course-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.lum-course-copy > small { font-size: 12.5px; color: var(--lum-meta); }
+.lum-course-copy > strong { font-size: 19px; line-height: 1.25; font-weight: 650; }
+.lum-course-level { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 3px 11px 3px 8px; border: 1px solid color-mix(in srgb, var(--look) 42%, transparent); border-radius: 14px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--lum-surface); color: color-mix(in srgb, var(--look) 82%, var(--lum-ink)); }
+/* The higher the level, the stronger its sign. */
+.lum-course[data-level="gk"] .lum-course-level { background: color-mix(in srgb, var(--look) 20%, var(--lum-surface)); }
+.lum-course[data-level="lk"] .lum-course-level, .lum-course[data-level="university"] .lum-course-level { border-color: transparent; background: var(--look); color: var(--on-look); }
+.lum-course[data-level="university"] .lum-course-level { background: #14304f; color: #fff; }
+.lum-course[data-level="university"] .lum-course-level > svg { color: #ffd166; }
+/* The picture behind the box moves while the box is pointed at. */
+.lum-course-art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 62%; height: 100%; color: var(--look); opacity: .42; -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 62%); mask-image: linear-gradient(90deg, transparent 4%, #000 62%); transition: opacity 200ms; }
+.lum-course:hover > .lum-course-art, .lum-course:focus-visible > .lum-course-art { opacity: .78; }
+.lum-art-solid { fill: currentColor; stroke: none; }
+.lum-art-sparks { fill: #f5b301; stroke: none; }
+.lum-art-sparks path { opacity: .55; transform: scale(.7); }
+.lum-art-tangent { offset-distance: 58%; }
+.lum-art-plane { transform: translate(82px, 82px) matrix(1, -.16, .42, 1, 0, 0); }
+.lum-art-molecule { transform-origin: 100px 62px; }
+.lum-art-bubbles > circle { opacity: .5; }
+.lum-course:is(:hover, :focus-visible) {
+  .lum-art-helix { animation: lum-art-helix 3.2s linear infinite; }
+  .lum-art-tangent { animation: lum-art-tangent 3s ease-in-out infinite alternate; }
+  .lum-art-planet { animation: lum-art-planet var(--turn) linear infinite; }
+  .lum-art-plane { animation: lum-art-plane 2.2s ease-in-out infinite alternate; }
+  .lum-art-molecule { animation: lum-art-molecule 2.4s ease-in-out infinite alternate; }
+  .lum-art-bubbles > circle { animation: lum-art-bubble 2.2s ease-in infinite; }
+  .lum-art-bubbles > :nth-child(2n) { animation-delay: -.8s; }
+  .lum-art-bubbles > :nth-child(3n) { animation-delay: -1.5s; }
+  .lum-art-sparks path { animation: lum-art-spark 1.3s ease-in-out infinite; }
+  .lum-art-sparks > :nth-child(2) path { animation-delay: -.45s; }
+  .lum-art-sparks > :nth-child(3) path { animation-delay: -.9s; }
+}
+@keyframes lum-art-helix { to { transform: translateX(-80px); } }
+@keyframes lum-art-tangent { from { offset-distance: 58%; } to { offset-distance: 88%; } }
+@keyframes lum-art-planet { from { offset-distance: var(--at); } to { offset-distance: calc(var(--at) + 100%); } }
+@keyframes lum-art-plane { to { transform: translate(82px, 82px) matrix(1, .1, -.3, 1.06, 0, 0); } }
+@keyframes lum-art-molecule { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes lum-art-bubble { from { transform: translateY(6px); opacity: 0; } 30% { opacity: .75; } to { transform: translateY(-96px); opacity: 0; } }
+@keyframes lum-art-spark { 50% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
+/* Four boxes in a row hold the levels of one subject, so each subject begins a row of its own. */
+@media (min-width: 1120px) {
+  .lum-course-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lum-course-list > [data-row-start] { grid-column-start: 1; }
+}
 .lum-map-bottom-bar { display: flex; align-items: center; gap: 12px; padding: 3px 20px 4px; flex-shrink: 0; }
 .lum-map-footer { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 18px; pointer-events: none; }
 .lum-map-hint { color: var(--lum-faint); font-size: 10px; pointer-events: auto; }
@@ -229,6 +299,13 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   .lum-map-hint { font-size: 8px; }
   .lum-map-hint > .lum-map-hint-wheel { display: none; }
   .lum-question, .lum-question--below-top { min-height: 0; padding: 8px 12px 4px; font-size: 15px; }
+  .lum-courses { padding: 4px 14px 24px; }
+  .lum-course-filters { flex-direction: column; gap: 10px; margin: 10px 0 16px; }
+  .lum-course-filter { gap: 5px; font-size: 13px; }
+  .lum-course-filter > span { flex-basis: 100%; }
+  .lum-course-filter > button { min-height: 40px; padding: 4px 10px; gap: 5px; }
+  .lum-course-list { gap: 12px; }
+  .lum-course { min-height: 104px; }
   .lum-connections--rows .lum-rail-copy > small { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
   .lum-order-legend { gap: 2px 8px; font-size: 8.5px; }
   /* The legend already says how the arrows read; both lines do not fit beside the overview map. */

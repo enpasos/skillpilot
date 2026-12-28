@@ -40,8 +40,8 @@ type MapProps = {
   active?: boolean
   headingMode?: 'standard' | 'context'
   rootLabel?: string
-  /** A sentence above the top level that says what the visitor sees there. */
-  rootNote?: { text: string; others: readonly { title: string; path: string }[]; paths?: { text: string; entries: readonly { title: string; path: string }[] } }
+  /** What stands in place of the top level. It can open a box of this level, and learns whether that worked. */
+  rootBoard?: (open: (entryId: string) => boolean) => ReactNode
   learnerProgress?: Record<string, LearningEntryProgress>
   activeGoalId?: string | null
   /** The learner's focus region of an entry (goal-marks.md, section 5); absent, the map shows no region. */
@@ -100,7 +100,7 @@ function useNarrowScreen() {
 }
 
 function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = false,
-  active = true, headingMode = 'standard', rootLabel, rootNote,
+  active = true, headingMode = 'standard', rootLabel, rootBoard,
   learnerProgress, activeGoalId, getFocusRegion, initialScopeId, command, assessmentContext, onEntrySelect, onGoalOpen,
   onSelectionChange, renderGoalAction, materialScopes, getGoalAction, onReturnToTree, onEscape, language = 'de',
   toolbar, locationBarContainer }: MapProps) {
@@ -245,6 +245,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
       enter(id)
     } else onGoalOpen?.(id)
   }, [fixture, enter, onGoalOpen])
+  const shownRootBoard = nav.scopeId === fixture.rootId ? rootBoard : undefined
   // The first click shows what a box is connected with, the second one opens it.
   const selectOrOpen = useCallback((id: string) => {
     if (onGoalOpen && selectedId === id) open(id)
@@ -578,13 +579,14 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         {headingMode === 'standard' && <div className="lum-map-summary"><h1>{scopeTitle}</h1>
           <span>{visibleIds.length} Bereiche · {activeLayout?.edges.length ?? '…'} Verbindungen</span>
         </div>}
-        {nav.scopeId === fixture.rootId && rootNote && <p className="lum-question" data-testid="learning-map-root-note">{rootNote.text}
-          {rootNote.others.length > 0 && <span className="lum-other-maps">{rootNote.others.map(({ title, path }) => <a key={path} href={path}>{title}</a>)}</span>}
-          {!!rootNote.paths?.entries.length && <span className="lum-other-maps" data-testid="learning-map-example-paths">{rootNote.paths.text}
-            {rootNote.paths.entries.map(({ title, path }) => <a key={path} href={path}>{title}</a>)}</span>}</p>}
+        {shownRootBoard?.(id => {
+          if (nav.isTransitioning || !visible.has(id)) return false
+          open(id)
+          return true
+        })}
         {questionShown && scope.question && <p className={`lum-question${belowTop ? ' lum-question--below-top' : ''}`} data-testid="learning-map-question">
           <strong>{label('Die große Frage:', 'The big question:')}</strong> <MathText text={scope.question} /></p>}
-        <div ref={mapSurface} tabIndex={-1} className={`lum-flow lum-flow--${nav.phase}`}
+        <div ref={mapSurface} tabIndex={-1} inert={!!shownRootBoard} className={`lum-flow lum-flow--${nav.phase}`}
           // A Shift double-click leads out of the level; its clicks neither select nor open the box below them.
           onClickCapture={event => { if (event.shiftKey) event.stopPropagation() }} onDoubleClickCapture={event => {
           if (!event.shiftKey) return
@@ -607,12 +609,12 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
             learnerProgress={learnerProgress} activeGoalId={activeGoalId} getFocusRegion={getFocusRegion} language={language} onJump={jumpTo} />}
           {selectedId && inspected && !inspected.children?.length && !nav.isTransitioning && renderGoalAction?.(selectedId)}
         </div>
-        {layoutError && <div className="lum-layout-error" role="alert" data-testid="learner-map-layout-error"><p>{layoutError}</p>
+        {layoutError && !shownRootBoard && <div className="lum-layout-error" role="alert" data-testid="learner-map-layout-error"><p>{layoutError}</p>
           <button type="button" onClick={() => { restartLearningScopeLayoutWorker(); setLayoutError(null); setLayoutAttempt(value => value + 1) }}>{label('Erneut versuchen', 'Try again')}</button>
           {onReturnToTree && <button type="button" onClick={onReturnToTree}>{label('Zum Baum wechseln', 'Return to tree')}</button>}
         </div>}
-        {!activeLayout && !layoutError && <div className="lum-loading" role="status">{label('Karte wird angeordnet…', 'Arranging map…')}</div>}
-        <div className="lum-map-bottom-bar">
+        {!activeLayout && !layoutError && !shownRootBoard && <div className="lum-loading" role="status">{label('Karte wird angeordnet…', 'Arranging map…')}</div>}
+        {!shownRootBoard && <div className="lum-map-bottom-bar">
           <div className="lum-map-controls" aria-label={label('Kartensteuerung', 'Map controls')}>
             {belowTop && narrowScreen && <>
               <button type="button" data-testid="learning-map-up" onClick={goUp} title={upLabel} aria-label={upLabel}><ArrowUpLeft size={18} strokeWidth={1.9} /></button>
@@ -666,10 +668,10 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           {showMinimap && <MiniMap pannable zoomable style={{ width: narrowScreen ? 100 : 144, height: narrowScreen ? 44 : 56 }}
             nodeColor="var(--lum-minimap-node)" nodeStrokeColor="var(--lum-minimap-stroke)" nodeBorderRadius={2}
             maskColor="var(--lum-minimap-mask)" ariaLabel={label('Übersichtskarte', 'Overview map')} />}
-        </div>
+        </div>}
       </section>
     </div>
-    <div className="lum-sr-only" role="status" aria-live="polite">{scopeTitle}, {label('Ebene', 'level')} {nav.path.length}, {visibleIds.length} {label('Bereiche', 'sections')}.</div>
+    {!shownRootBoard && <div className="lum-sr-only" role="status" aria-live="polite">{scopeTitle}, {label('Ebene', 'level')} {nav.path.length}, {visibleIds.length} {label('Bereiche', 'sections')}.</div>}
   </MapContainer>
 }
 
