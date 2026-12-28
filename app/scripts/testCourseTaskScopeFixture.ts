@@ -127,6 +127,7 @@ for (const [subjectName, counts] of [
   ['physik', { GK: 2, LK: 9 }],
   ['chemie', { GK: 0, LK: 0 }],
   ['biologie', { GK: 0, LK: 0 }],
+  ['wirtschaft', { GK: 0, LK: 0 }],
 ] as const) {
   const catalog = read(`curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_${subjectName.toUpperCase()}.de.json`) as SkillLandscape
   const { blocks } = read(`scripts/config/canonical-course-${subjectName}.json`) as {
@@ -171,7 +172,7 @@ for (const [subjectName, counts] of [
     }
     for (const prefix of ['', 'sekii-']) {
       const file = subjectName === 'mathematik' ? `${prefix}${profile.toLowerCase()}`
-        : `gym-${prefix}${{ physik: 'physics', chemie: 'chemistry', biologie: 'biology' }[subjectName]}-${profile.toLowerCase()}`
+        : `gym-${prefix}${{ physik: 'physics', chemie: 'chemistry', biologie: 'biology', wirtschaft: 'economics' }[subjectName]}-${profile.toLowerCase()}`
       const view = read(`curricula/DE/Gymnasium/composition-views/${subjectName}/de-de-${file}.view.json`)
       const { learner } = projectSourceViewUnitsBoth(catalog, view, { materials: [], courseProfile: profile })
       const restored = Object.keys(learner.targetNodeIds).filter(id => excluded.has(id))

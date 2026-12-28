@@ -998,10 +998,10 @@ for (const stage of ['', 'sekii-']) {
 }
 
 // 4e. A paper of Q4 stays together in every national course, also where a problem examines one earlier half-year only.
-for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], ['chemie', 'chemistry'], ['biologie', 'biology']] as const) {
+for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], ['chemie', 'chemistry'], ['biologie', 'biology'], ['wirtschaft', 'economics']] as const) {
   const directory = resolve(root, 'curricula/DE/Gymnasium/composition-views', folder)
   let checked = 0
-  for (const file of readdirSync(directory).filter(name => /^de-de-(?:gym-)?(?:sekii-)?(?:(?:physics|chemistry|biology)-)?(?:gk|lk)\.view\.json$/.test(name)).sort()) {
+  for (const file of readdirSync(directory).filter(name => /^de-de-(?:gym-)?(?:sekii-)?(?:(?:physics|chemistry|biology|economics)-)?(?:gk|lk)\.view\.json$/.test(name)).sort()) {
     const view = JSON.parse(readFileSync(resolve(directory, file), 'utf8')) as View
     const landscape = landscapes.find(item => item.landscapeId === view.landscapeId)!
     const { authored, learner } = projectSourceViewUnitsBoth(landscape, view, { graph: catalog, materials })

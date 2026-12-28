@@ -5,7 +5,7 @@
  * boxes and titles below 9 px. It is the first half of the reading "readable" (M8, condition 5); the second half is a reader who
  * looks at the pictures. The report names the digest of the map it measured (lib/schoolCourseQuality.ts).
  *
- * Usage, in app/: npx tsx scripts/measureSchoolCourseMap.ts --subject <mathematik|physik|chemie|biologie>
+ * Usage, in app/: npx tsx scripts/measureSchoolCourseMap.ts --subject <mathematik|physik|chemie|biologie|wirtschaft>
  *     --course <seki|gk|lk> [--out <directory>] [--pictures] [--pages <n>]
  * `--out` receives measurement.json and with --pictures one picture per level. The exit code is 1 when anything was found.
  */
@@ -124,7 +124,7 @@ async function main() {
   const argument = (name: string) => { const at = process.argv.indexOf(name); return at < 0 ? undefined : process.argv[at + 1] }
   const subject = schoolCourses.find(source => source.subject === argument('--subject'))?.subject
   const course = wholeCourseKeys.find(key => key === argument('--course')) as WholeCourseKey | undefined
-  if (!subject || !course) throw new Error('usage: measureSchoolCourseMap.ts --subject <mathematik|physik|chemie|biologie> --course <seki|gk|lk> [--out <directory>] [--pictures] [--pages <n>]')
+  if (!subject || !course) throw new Error('usage: measureSchoolCourseMap.ts --subject <mathematik|physik|chemie|biologie|wirtschaft> --course <seki|gk|lk> [--out <directory>] [--pictures] [--pages <n>]')
   const out = argument('--out') && resolve(argument('--out')!), pictures = process.argv.includes('--pictures')
   if (pictures && !out) throw new Error('--pictures needs --out')
   if (out) mkdirSync(out, { recursive: true })

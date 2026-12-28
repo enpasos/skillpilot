@@ -42,6 +42,7 @@ SUBJECTS = {
     "physik": ("physics", "DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json", "bf980fff-b62b-4ea4-a20d-31681a7ad785"),
     "chemie": ("chemie", "DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json", "442c31c5-c561-5c7a-90bb-2335d779175c"),
     "biologie": ("biologie", "DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json", "e8d54127-d42e-51f5-bfa5-51d826069f95"),
+    "wirtschaft": ("wirtschaft", "DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json", "96183c48-b499-54d7-8530-578f6ff40207"),
 }
 # "Pfeile für gerichtete Größen lesen und zeichnen", taught in grade 8. A task that asks for such arrows may name it.
 ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"

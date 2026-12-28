@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Renews the digests that bind the Chemistry or Biology catalog after reviewed edits of goals and closing tasks: the semantic-kind
- * ledger and the current offer receipt of the Physics arrow check, which lists every catalog. It changes no decision and
- * no text.
+ * Renews the digests that bind the Chemistry, Biology or Economics catalog after reviewed edits of goals and closing
+ * tasks: the semantic-kind ledger and the current offer receipt of the Physics arrow check, which lists every catalog. It
+ * changes no decision and no text.
  *
- *   npx tsx scripts/renewChemistryCourseBindings.ts [--subject biologie] --goal <goalId> [--goal <goalId> ...] [--write]
+ *   npx tsx scripts/renewChemistryCourseBindings.ts [--subject biologie|wirtschaft] --goal <goalId> [--goal <goalId> ...] [--write]
  *
  * Name every goal whose catalog entry changed. An entry that was not named stays as it is, and the graph check reports it.
  */
@@ -15,6 +15,7 @@ import { buildCurrentArrowWarningSuccessor } from '../../scripts/physics_arrow_a
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 
 const root = resolve(import.meta.dirname, '../..')
+const subjects = ['chemie', 'biologie', 'wirtschaft']
 const gymnasium = 'curricula/DE/Gymnasium/'
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const args = process.argv.slice(2)
@@ -25,8 +26,8 @@ while (args.length) {
   const arg = args.shift()
   if (arg === '--write') write = true
   else if (arg === '--goal' && args[0]) named.push(args.shift()!)
-  else if (arg === '--subject' && ['chemie', 'biologie'].includes(args[0])) subject = args.shift()!
-  else throw new Error('Usage: renewChemistryCourseBindings.ts [--subject biologie] --goal <goalId> [--goal <goalId> ...] [--write]')
+  else if (arg === '--subject' && subjects.includes(args[0])) subject = args.shift()!
+  else throw new Error('Usage: renewChemistryCourseBindings.ts [--subject biologie|wirtschaft] --goal <goalId> [--goal <goalId> ...] [--write]')
 }
 if (!named.length) throw new Error('Name the changed goals')
 

@@ -428,9 +428,9 @@ def project(view):
 
 
 if __name__ == '__main__':
-    # Writes the five Chemistry and five Biology views without a Land. Mathematics and Physics have generators with
-    # further steps.
-    for path in sorted(p for s in ('chemie', 'biologie')
+    # Writes the five views without a Land of Chemistry, Biology and Economics. Mathematics and Physics have generators
+    # with further steps.
+    for path in sorted(p for s in ('chemie', 'biologie', 'wirtschaft')
                        for p in (CATALOG.parent / 'composition-views' / s).glob('de-de-*.view.json')):
         path.write_text(json.dumps(project(read(path)), ensure_ascii=False, indent=2) + '\n', encoding='utf8')
         print(path.name)
