@@ -52,7 +52,7 @@ try {
   const { page } = german
   const stage = courseView('chemie', 'gk').rootNodes[0] as { children: { kind: string; label?: string; children?: { kind: string; label?: string }[] }[] }
   await page.locator('.lum-canvas[aria-busy="false"]').waitFor()
-  await page.getByRole('link', { name: 'Chemie · Grundkurs' }).click()
+  await page.getByRole('link', { name: /Chemie Grundkurs/u }).click()
   await page.getByRole('heading', { name: 'Chemie · Grundkurs', exact: true }).waitFor()
   await page.locator('.lum-canvas[aria-busy="false"] .react-flow__node').first().waitFor()
   const boxes = await page.locator('.lum-node button.lum-node-main').evaluateAll(buttons => buttons.map(button => (button as HTMLElement).title))

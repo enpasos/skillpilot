@@ -77,7 +77,7 @@ try {
     const board = (id: string) => dialog.locator(`.lum-canvas[data-scope-id="${entryId(id)}"][aria-busy="false"]`)
     const box = (id: string) => dialog.locator(`.lum-node[data-entry-id="${entryId(id)}"]`)
     // The map starts with the choice of courses: one box per course, all in the same form.
-    const choice = page.getByTestId('learning-map-courses'), names = () => choice.locator('.lum-course strong').allInnerTexts()
+    const choice = page.getByTestId('learning-map-courses'), names = () => choice.locator('.lum-course').evaluateAll(boxes => boxes.map(entry => entry.getAttribute('data-course')!))
     const filter = (key: 'subject' | 'level', name: string) => page.getByTestId(`course-filter-${key}`).getByRole('button', { name, exact: true })
     await choice.waitFor()
     assert.equal(new URL(page.url()).searchParams.get('map'), 'courses')
@@ -105,7 +105,7 @@ try {
     assert.deepEqual(await names(), everyCourse)
 
     const openCourse = async () => {
-      await choice.getByRole('link', { name: /^Lineare Algebra/u }).click()
+      await choice.getByRole('link', { name: /Lineare Algebra/u }).click()
       await board(top.id).waitFor()
     }
     await dialog.locator('.lum-canvas[aria-busy="false"]').waitFor()

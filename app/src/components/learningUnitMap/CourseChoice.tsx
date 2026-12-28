@@ -1,9 +1,14 @@
-import { useState } from 'react'
-import { ArrowDownRight, Layers } from 'lucide-react'
-import type { publicMapStart } from '../../utils/publicLearningMap'
+import { useState, type CSSProperties } from 'react'
+import type { LucideIcon } from 'lucide-react'
+import type { CourseLook, publicMapStart } from '../../utils/publicLearningMap'
+import { CourseArt } from './CourseArt'
+import { COURSE_SIGNS, LEVEL_SIGNS } from './courseSigns'
 import { readCourseFilter, writeCourseFilter, type CourseFilter } from './mapViewSettings'
 
-/** The start of „Lernkarte erkunden“: every finished course as the same box, to be filtered by subject and by level. */
+/**
+ * The start of „Lernkarte erkunden“: every finished course as a box of the same form, to be filtered by subject and by level.
+ * Colour, sign and picture tell the subject, a second sign the level. The filters carry the same signs and explain them.
+ */
 export function CourseChoice({ start, language, onOpenHere }: {
   start: ReturnType<typeof publicMapStart>
   language: 'de' | 'en'
@@ -23,32 +28,37 @@ export function CourseChoice({ start, language, onOpenHere }: {
     setFilter(next)
   }
   const shown = matching(filter)
-  const group = (key: keyof CourseFilter, name: string, options: readonly { id: string; title: string }[]) =>
+  const group = (key: keyof CourseFilter, name: string, options: readonly { id: string; title: string; sign: LucideIcon; look?: CourseLook }[]) =>
     <div className="lum-course-filter" role="group" aria-label={name} data-testid={`course-filter-${key}`}>
       <span aria-hidden="true">{name}</span>
-      {[{ id: null, title: label('Alle', 'All') }, ...options].map(({ id, title }) =>
+      <button type="button" aria-pressed={!filter[key]} onClick={() => choose({ [key]: null })}>{label('Alle', 'All')}</button>
+      {options.map(({ id, title, sign: Sign, look }) =>
         // A choice that would leave no course is not offered.
-        <button key={id ?? 'all'} type="button" aria-pressed={filter[key] === id} disabled={!matching({ ...filter, [key]: id }).length}
-          onClick={() => choose({ [key]: id })}>{title}</button>)}
+        <button key={id} type="button" data-look={look} aria-pressed={filter[key] === id} disabled={!matching({ ...filter, [key]: id }).length}
+          onClick={() => choose({ [key]: id })}><Sign size={17} strokeWidth={1.9} aria-hidden="true" />{title}</button>)}
     </div>
   return <div className="lum-courses" data-testid="learning-map-courses">
     <p className="lum-question" data-testid="learning-map-root-note">{start.text}</p>
     <div className="lum-course-filters">
-      {group('subject', label('Fach', 'Subject'), start.subjects)}
-      {group('level', label('Niveau', 'Level'), start.levels)}
+      {group('subject', label('Fach', 'Subject'), start.subjects.map(subject => ({ ...subject, sign: COURSE_SIGNS[subject.look] })))}
+      {group('level', label('Niveau', 'Level'), start.levels.map(level => ({ ...level, sign: LEVEL_SIGNS[level.id] })))}
     </div>
-    <ul className="lum-course-list">{shown.map((course, index) =>
-      <li key={course.path} data-row-start={(!filter.level && course.subject !== shown[index - 1]?.subject) || undefined}>
-        <a className="lum-node lum-course" href={course.path} onClick={event => {
+    <ul className="lum-course-list">{shown.map((course, index) => {
+      const Sign = COURSE_SIGNS[course.look], LevelSign = LEVEL_SIGNS[course.level]
+      return <li key={course.path} style={{ '--place': index } as CSSProperties} data-row-start={(!filter.level && course.subject !== shown[index - 1]?.subject) || undefined}>
+        <a className="lum-course" href={course.path} data-course={course.title} data-look={course.look} data-level={course.level} onClick={event => {
           if (course.here && !event.ctrlKey && !event.metaKey && !event.shiftKey && onOpenHere()) event.preventDefault()
         }}>
-          <Layers size={20} strokeWidth={1.7} className="lum-node-icon" aria-hidden="true" />
-          <span className="lum-node-copy"><strong>
-            {/* A long name breaks at its point, never inside the level. */}
-            {course.title.split(' · ').map((part, at) => <span key={part}>{at > 0 && ' '}<span className="lum-course-part">{part}{at === 0 && part !== course.title && ' ·'}</span></span>)}</strong><span className="lum-node-meta">{course.place}</span></span>
-          <ArrowDownRight size={17} strokeWidth={1.7} className="lum-course-open" aria-hidden="true" />
+          <CourseArt look={course.look} />
+          <span className="lum-course-sign"><Sign size={30} strokeWidth={1.8} aria-hidden="true" /></span>
+          <span className="lum-course-copy">
+            <small>{course.place}</small>
+            <strong>{course.name}</strong>
+            <span className="lum-course-level"><LevelSign size={16} strokeWidth={2} aria-hidden="true" />{start.levels.find(({ id }) => id === course.level)?.title}</span>
+          </span>
         </a>
-      </li>)}</ul>
+      </li>
+    })}</ul>
     <p className="lum-sr-only" role="status">{shown.length} {shown.length === 1 ? label('Kurs', 'course') : label('Kurse', 'courses')}</p>
     {start.paths.entries.length > 0 && <p className="lum-other-maps" data-testid="learning-map-example-paths">{start.paths.text}
       {start.paths.entries.map(({ title, path }) => <a key={path} href={path}>{title}</a>)}</p>}

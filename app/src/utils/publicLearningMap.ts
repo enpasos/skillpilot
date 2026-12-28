@@ -7,16 +7,18 @@ import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
  */
 type Language = 'de' | 'en'
 type Titles = Readonly<Record<Language, string>>
+/** How a course looks in the choice of courses (`CourseArt`). */
+export type CourseLook = 'biology' | 'chemistry' | 'mathematics' | 'physics' | 'linear-algebra'
 
-const SCHOOL_SUBJECTS: Readonly<Record<string, Titles>> = import.meta.env?.MODE === 'package-consumer' ? {} : {
-  '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced': { de: 'Mathematik', en: 'Mathematics' },
-  '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a': { de: 'Physik', en: 'Physics' },
-  'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0': { de: 'Chemie', en: 'Chemistry' },
-  '08a43a1b-d97e-522c-9dfa-c950a493364e': { de: 'Biologie', en: 'Biology' },
+const SCHOOL_SUBJECTS: Readonly<Record<string, Titles & { look: CourseLook }>> = import.meta.env?.MODE === 'package-consumer' ? {} : {
+  '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced': { de: 'Mathematik', en: 'Mathematics', look: 'mathematics' },
+  '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a': { de: 'Physik', en: 'Physics', look: 'physics' },
+  'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0': { de: 'Chemie', en: 'Chemistry', look: 'chemistry' },
+  '08a43a1b-d97e-522c-9dfa-c950a493364e': { de: 'Biologie', en: 'Biology', look: 'biology' },
 }
 /** Courses outside the school, each with the school subject it belongs to. The package-consumer edition carries no repository curriculum, so its start page leads to the choice of curricula instead. */
-const UNIVERSITY_COURSES: readonly { landscapeId: string; subject: string; title: Titles }[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
-  { landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b', subject: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', title: { de: 'Lineare Algebra', en: 'Linear Algebra' } },
+const UNIVERSITY_COURSES: readonly { landscapeId: string; subject: string; look: CourseLook; title: Titles }[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
+  { landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b', subject: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', look: 'linear-algebra', title: { de: 'Lineare Algebra', en: 'Linear Algebra' } },
 ]
 /** A school subject has three courses without a Land. The address names one as `course`. */
 const SCHOOL_COURSES = {
@@ -24,6 +26,7 @@ const SCHOOL_COURSES = {
   gk: { stage: 'SekII', filterId: 'GK', title: { de: 'Grundkurs', en: 'Basic course' } },
   lk: { stage: 'SekII', filterId: 'LK', title: { de: 'Leistungskurs', en: 'Advanced course' } },
 } as const
+export type CourseLevel = keyof typeof SCHOOL_COURSES | 'university'
 type SchoolCourse = { landscapeId: string; course: keyof typeof SCHOOL_COURSES }
 
 /** The school courses whose map has M8. `testPublicSchoolMapUi.ts` compares the list with the published levels. */
@@ -90,11 +93,15 @@ export function publicMapCurriculum(search: string): string | null {
 /** A course in the choice. The filters read the subject and the level. */
 export interface PublicCourse {
   path: string
+  /** The whole name, as the map of the course carries it. */
   title: string
-  /** Where the course belongs, as far as its title does not say it. */
+  /** The name without its level, which the box shows as a sign with its own name. */
+  name: string
+  /** Where the course belongs, as far as name and level do not say it. */
   place: string
   subject: string
-  level: string
+  level: CourseLevel
+  look: CourseLook
   /** The course the address names. Its map is loaded already. */
   here: boolean
 }
@@ -107,17 +114,19 @@ export function publicMapStart(search: string, language: Language) {
   const chosen = schoolCourse(search)
   const isHere = ({ landscapeId, course }: SchoolCourse) => landscapeId === chosen?.landscapeId && course === chosen.course
   const unfinished = !!chosen && !FINISHED_SCHOOL_COURSES.some(isHere)
-  const subjects = Object.entries(SCHOOL_SUBJECTS).map(([id, titles]) => ({ id, title: titles[language] }))
+  const subjects = Object.entries(SCHOOL_SUBJECTS).map(([id, titles]) => ({ id, title: titles[language], look: titles.look }))
     .sort((a, b) => a.title.localeCompare(b.title, language))
   const university = { de: 'Hochschule', en: 'University' }[language]
-  const levels = [...Object.entries(SCHOOL_COURSES).map(([id, { title }]) => ({ id, title: title[language] })), { id: 'university', title: university }]
+  const levels: { id: CourseLevel; title: string }[] = [
+    ...(['seki', 'gk', 'lk'] as const).map(id => ({ id, title: SCHOOL_COURSES[id].title[language] })), { id: 'university', title: university }]
   const school = (unfinished ? [chosen, ...FINISHED_SCHOOL_COURSES] : FINISHED_SCHOOL_COURSES).map((entry): PublicCourse => ({
     path: `/explorer?l=${entry.landscapeId}&course=${entry.course}&${OPEN_MAP_PARAMETER}=1`,
     title: `${SCHOOL_SUBJECTS[entry.landscapeId][language]} · ${SCHOOL_COURSES[entry.course].title[language]}`,
+    name: SCHOOL_SUBJECTS[entry.landscapeId][language], look: SCHOOL_SUBJECTS[entry.landscapeId].look,
     place: unfinished && isHere(entry) ? { de: 'Gymnasium · in Arbeit', en: 'Gymnasium · in progress' }[language] : 'Gymnasium',
     subject: entry.landscapeId, level: entry.course, here: isHere(entry) }))
-  const others = UNIVERSITY_COURSES.map(({ landscapeId, subject, title }): PublicCourse => ({
-    path: `/explorer?l=${landscapeId}&${OPEN_MAP_PARAMETER}=1`, title: title[language], place: `${SCHOOL_SUBJECTS[subject][language]} · ${university}`,
+  const others = UNIVERSITY_COURSES.map(({ landscapeId, subject, look, title }): PublicCourse => ({
+    path: `/explorer?l=${landscapeId}&${OPEN_MAP_PARAMETER}=1`, title: title[language], name: title[language], look, place: SCHOOL_SUBJECTS[subject][language],
     subject, level: 'university', here: !chosen && new URLSearchParams(search).get('l') === landscapeId }))
   const position = (course: PublicCourse) => subjects.findIndex(({ id }) => id === course.subject) * levels.length
     + levels.findIndex(({ id }) => id === course.level)
