@@ -1,0 +1,1633 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "e1558fa2-99ae-55f5-9c23-4309abbe971e",
+ "label": "how-a-nerve-impulse-travels",
+ "title": "Die Weiterleitung eines Nervenimpulses",
+ "taskId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+ "contentSha256": "sha256:e64ab690821f0f47f74ff214016b62dcc22f7b1b82b1561d26eb44175d808a61",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0cfc4b8c66c6af1409165e09564f5251ffebebde15efb5393adddd97596a5009"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-cab14bce",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-a-nerve-impulse-travels"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 24,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-cab14bce/manual/walk-manual-transcript-24.json",
+   "finalSha256": "sha256:1ca99c1db5e12c7a53bef7ca5efda0ff664940d0b7b6948401c7b8050acab7b5",
+   "sha256": "sha256:cd77f53cc0f6036a7c16c9773db17f61e86b8f47e38a9d0201dec15f14c6cbc3",
+   "bytes": 93181,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 107,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+     "completed": true,
+     "turn": 18,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 7,
+   "conversation": 1,
+   "stoppedAtGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 8,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:27a53f339818eaf802920cf507f068e8f6a50b9fa0abe2fe86bfdb0378d6836f",
+    "rubricRevision": "sha256:cb9a756fedcbae057748a5a9e797e2308d02dda43a23c074ddc06c58391200b1",
+    "fingerprint": "sha256:6bab386a4a4e8eecbb5028faf103850702d6a0b0bd33774d7b1babd66ac5d1fe",
+    "passedAt": "2026-12-28T01:46:29.879512Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 19,
+   "taskCoverage": 1,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:27a53f339818eaf802920cf507f068e8f6a50b9fa0abe2fe86bfdb0378d6836f",
+    "rubricRevision": "sha256:cb9a756fedcbae057748a5a9e797e2308d02dda43a23c074ddc06c58391200b1",
+    "fingerprint": "sha256:6bab386a4a4e8eecbb5028faf103850702d6a0b0bd33774d7b1babd66ac5d1fe",
+    "passedAt": "2026-12-28T01:46:29.879512Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+   "toTitle": "Elektrische Dipolfelder mit dem EKG verknüpfen",
+   "to": {
+    "outside": true
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 19,
+   "goalId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 23,
+   "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:40:37.125Z",
+   "endedAt": "2026-12-28T01:42:34.767Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:42:35.808Z",
+   "endedAt": "2026-12-28T01:47:17.245Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e": "Ruhepotenzial an einer selektiv permeablen Membran modellieren",
+  "c2e0fc31-27a2-5727-9025-a824db9150d2": "Axonsegmente als elektrische Ersatzschaltungen modellieren",
+  "8cdef591-6ddb-5151-8c74-a80be0271079": "Membran- und Axialwiderstand im passiven Axonmodell untersuchen",
+  "3aaac6ad-948e-502a-9d49-ce40db0f2ca3": "Passive Signalleitung mit Kondensator-Ladekurven vergleichen",
+  "8fbae050-c5c9-52b6-9983-2c366e9c8ade": "Saltatorische Signalleitung aus aktiver Regeneration und Membraneigenschaften erklären",
+  "135c1f9b-71f3-5dc9-95e4-41366d05656f": "Die Weiterleitung eines Nervenimpulses",
+  "e19fccd7-6a35-5c9e-86e1-dcca76481e9c": "Elektrische Dipolfelder mit dem EKG verknüpfen",
+  "2825b528-00ee-52d0-870e-686890cb1195": "Nervenleitungs-Messverfahren physikalisch beurteilen"
+ },
+ "cost": {
+  "coachUsd": 1.2577,
+  "learnerUsd": 0.3073,
+  "totalUsd": 1.565
+ },
+ "startedAt": "2026-12-28T01:40:37.125Z",
+ "finishedAt": "2026-12-28T01:47:17.245Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ruhepotenzial an einer selektiv permeablen Membran modellieren\n\nAn einer ruhenden Nervenzelle misst man innen gegenüber außen typischerweise **−70 mV**. Woher kommt diese Spannung, obwohl nirgends eine Batterie sitzt?\n\nWir bauen dazu ein vereinfachtes Modell:\n\n- Eine Membran trennt zwei Kammern mit Salzlösung, **links** und **rechts**.\n- Links ist die Salzkonzentration **zehnmal so groß** wie rechts.\n- Anfangs sind beide Kammern elektrisch neutral.\n- Die Membran ist **selektiv permeabel**: Nur die **positiven** Ionen kommen durch, die negativen nicht.\n- Alle Ionen bewegen sich ungeordnet durcheinander (Brownsche Bewegung).\n\n**Was passiert deiner Meinung nach, nachdem man die Kammern so befüllt hat?**\n\n1. In welche Richtung wandern anfangs mehr Ionen, und warum?\n2. Was bedeutet das für die Ladung der beiden Kammern?\n3. Geht das so weiter, bis die Konzentrationen gleich sind? Oder bremst etwas?\n\nEine erste Vermutung in Stichworten reicht, sie muss nicht stimmen. Wenn du lieber erst eine Erklärung mit Zahlenbeispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c2e0fc31-27a2-5727-9025-a824db9150d2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass anfangs mehr positive Ionen von links nach rechts wandern, weil links mehr davon herumschwirren. Dadurch wird rechts positiv und links negativ, und diese Spannung bremst die Wanderung irgendwann, bevor die Konzentrationen ganz gleich sind.",
+   "coach": [
+    "Deine Vermutung stimmt, und die Kette ist vollständig: Mehr Ionen auf der linken Seite führen zu mehr Durchtritten nach rechts, dadurch entsteht eine Ladungstrennung, und die bremst die weitere Wanderung.\n\nEins kannst du noch schärfer fassen: Die Konzentrationen sind am Ende nicht nur „nicht ganz gleich“, sie haben sich **fast gar nicht verändert**. Schon ein winziger Bruchteil der Ionen, größenordnungsmäßig einige Milliardstel, reicht für eine Spannung von einigen zehn Millivolt.\n\nJetzt wendest du das auf einen neuen Fall an.\n\n**Wenn nur negative Ionen durchkommen**\n\nEine künstliche Membran trennt die Kammern A und B. Sie lässt nur negative Chloridionen durch. In A ist deren Konzentration viermal so groß wie in B. Beide Kammern sind anfangs neutral. Alle Zahlen sind erfunden.\n\n**a)** Welches Vorzeichen bekommt das Potenzial von A gegenüber B? Begründe.\n\n**b)** Etwas später wechseln je Zeitschritt 50 Ionen von A nach B und 32 von B nach A. Ist das Gleichgewicht erreicht? Sage voraus, wie sich der Betrag der Spannung weiter ändert.\n\n**c)** Nun wird eine andere Membran eingesetzt. Auch sie lässt nur eine Ionensorte durch, die in A stärker konzentriert ist. Am Ende ist A negativ gegenüber B. Welches Vorzeichen hat die Ladung der durchgelassenen Ionen?\n\n**d)** Echte Zellen haben zusätzlich einen **aktiven Transport**, der unter Energieverbrauch Ionen durch die Membran befördert. In einer Modellzelle wird er abgeschaltet. Würde danach nichts die Spannung aufrechterhalten, wäre die Membran schon nach einer Sekunde entladen. Eine Minute nach dem Abschalten misst man innen gegenüber außen aber weiter −70 mV, nach einer Stunde noch −45 mV. Jemand sagt: „Der aktive Transport ist die Batterie, die die Spannung direkt erzeugt.“ Prüfe den Satz an den Messwerten und erkläre beide Beobachtungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** A wird **positiv** gegenüber B. In A sind viermal so viele Chloridionen, also treffen anfangs mehr von A aus auf die Membran und wechseln nach B als umgekehrt. B bekommt zusätzliche negative Ladung, in A bleibt ein Überschuss an positiver Ladung zurück.\n\n**b)** Noch **kein Gleichgewicht**: 50 − 32 = 18 Ionen gehen netto je Zeitschritt von A nach B. Dadurch wird noch mehr Ladung getrennt, also **wächst der Betrag der Spannung**. Das Feld bremst die Ionen von A nach B und hilft denen von B nach A. Der Nettostrom wird deshalb immer kleiner, bis in beide Richtungen gleich viele wechseln. Dann bleibt die Spannung konstant.\n\n**c)** Die Ionen sind **positiv**. Netto wandern sie von A (höhere Konzentration) nach B. Wenn A dabei negativ wird, hat A positive Ladung verloren.\n\n**d)** Der Satz passt nicht zu den Messwerten.\n- **Nach einer Minute noch −70 mV:** Wäre der Transport direkt die Spannungsquelle und sonst nichts da, wäre die Membran nach 1 s entladen. Es sind aber 60 s vergangen und nichts hat sich messbar geändert. Die Spannung wird also von etwas anderem gehalten, nämlich vom Konzentrationsunterschied zusammen mit der selektiv durchlässigen Membran, wie in unserem Modell.\n- **Nach einer Stunde nur noch −45 mV:** Die Membran ist wohl nicht perfekt selektiv, es sickern langsam auch andere Ionen durch. Ohne aktiven Transport werden die Konzentrationsunterschiede deshalb nach und nach abgebaut, und damit sinkt die Spannung.\n\nDer aktive Transport ist also eher das **Ladegerät** als die Batterie: Er hält die Konzentrationsunterschiede aufrecht, und erst diese erzeugen durch Diffusion die Spannung. (Ob er nebenbei auch ein bisschen direkt zur Spannung beiträgt, kann ich aus den Werten nicht sicher sagen. Viel kann es aber nicht sein, weil nach einer Minute noch −70 mV da sind.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig.** Das Lernziel „Ruhepotenzial an einer selektiv permeablen Membran modellieren“ ist damit gemeistert und gespeichert.\n\n- **a)** Du hast das Vorzeichen sauber auf negative Ionen übertragen: A verliert negative Ladung und wird positiv.\n- **b)** Du hast am Nettostrom erkannt, dass noch kein Gleichgewicht herrscht, und richtig vorhergesagt, dass die Spannung wächst, bis beide Richtungen gleich häufig sind.\n- **c)** Der Rückschluss vom Spannungsvorzeichen auf positive Ionen stimmt.\n- **d)** Stark argumentiert: Du hast die Behauptung an beiden Messwerten geprüft und die passive Entstehung der Spannung von der aktiven Erhaltung der Konzentrationsunterschiede getrennt. „Ladegerät statt Batterie“ trifft es gut.\n\nAuch dein Vorbehalt in d) ist berechtigt: Die Natrium-Kalium-Pumpe befördert pro Zyklus 3 Na⁺ hinaus und 2 K⁺ hinein. Deshalb trägt sie auch direkt etwas zur Spannung bei, allerdings nur wenig.\n\nAls Nächstes käme **„Axonsegmente als elektrische Ersatzschaltungen modellieren“**: Dabei wird aus der Membran eine Schaltung mit Kondensator und Widerständen. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Ruhepotenzial bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c2e0fc31-27a2-5727-9025-a824db9150d2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Axonsegmente als elektrische Ersatzschaltungen modellieren\n\nDas **Axon** ist die lange, dünne Faser einer Nervenzelle. Angenommen, mitten in diese Faser fließt ein kleiner Strom hinein. Welche Spannung stellt sich dann ein Stück weiter links und rechts ein? Um das zu beantworten, baust du das Axon aus elektrischen Bauteilen nach.\n\nWir zerlegen die Faser in kurze **Segmente**. In jedem gibt es Folgendes:\n\n- **Innen und außen** ist jeweils leitende Salzlösung. Dazwischen liegt die dünne, isolierende **Membran**.\n- In der Membran sind einige **Poren offen**, durch die Ionen fließen können.\n- Im **engen Inneren** der Faser kann Strom längs zum nächsten Segment fließen, aber nur erschwert.\n- **Außen** ist viel Platz. Diesen Widerstand vernachlässigen wir.\n\nZur Verfügung stehen dir drei Größen: die **Membrankapazität Cₘ**, der **Membranwiderstand Rₘ** und der **Axialwiderstand Rₐ**.\n\n**Versuch, die Schaltung selbst zu entwerfen:**\n\n1. Welches Bauteil steht für welche Eigenschaft, und warum?\n2. Wie verschaltest du Cₘ und Rₘ innerhalb eines Segments: in Reihe oder parallel?\n3. Wo sitzt Rₐ, wenn du zwei oder drei Segmente verknüpfst?\n\nBeschreib die Schaltung in Worten oder schick ein Foto einer Skizze. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bauteile**\n- **Cₘ** steht für die isolierende Membran zwischen zwei leitenden Salzlösungen. Das ist wie bei einem Kondensator: Leiter, Isolator, Leiter, und auf beiden Seiten kann sich Ladung sammeln.\n- **Rₘ** steht für die offenen Poren. Durch sie kann Ladung die Membran durchqueren, aber nur erschwert.\n- **Rₐ** steht für das enge Innere, das den Strom längs der Faser behindert.\n\n**2. Innerhalb eines Segments**\nCₘ und Rₘ sind **parallel** geschaltet, beide zwischen innen und außen. An beiden liegt dieselbe Membranspannung, und der ankommende Strom kann entweder durch die Poren fließen oder die Membran aufladen. In Reihe könnte bei Gleichspannung auf Dauer kein Strom durch die Poren fließen, weil der Kondensator ihn sperrt.\n\n**3. Mehrere Segmente**\nAußen ist eine durchgehende Leitung ohne Widerstand. Innen liegt **Rₐ längs** zwischen den Innenpunkten benachbarter Segmente. Von jedem Innenpunkt führen Rₘ und Cₘ parallel nach außen. Das sieht wie eine Leiter aus:\n\n```\ninnen  ──●──[Rₐ]──●──[Rₐ]──●──\n         |        |        |\n      Rₘ ‖ Cₘ  Rₘ ‖ Cₘ  Rₘ ‖ Cₘ\n         |        |        |\naußen  ──●────────●────────●──\n```\n\n**Meine Vermutung zur Spannung:** Speist man in der Mitte Strom ein, ist die Spannung dort am größten und nimmt nach links und rechts ab. In jedem Segment fließt nämlich ein Teil des Stroms durch Rₘ nach außen ab, sodass weiter weg weniger ankommt.",
+   "coach": [
+    "Die Schaltung stimmt vollständig. Du hast alle drei Bauteile begründet, sie richtig verschaltet und auch die Abschwächung der Spannung nach außen richtig erklärt.\n\nJetzt rechnest du mit dem Modell und suchst seine Grenzen.\n\n**Drei Segmente auf dem Steckbrett**\n\nEine Gruppe baut drei Axonsegmente nach, mit **Rₘ = 40 kΩ**, **Rₐ = 20 kΩ** und gleichen Kondensatoren. Eine Quelle versorgt **nur das erste** Segment. Hinter dem dritten Segment endet die Schaltung. Alle Spannungen werden gegen den gemeinsamen Außenleiter gemessen.\n\n**a)** Nach langer Zeit zeigt das **dritte** Segment 2,0 V. Bestimme die Spannungen am zweiten und am ersten Segment.\n\n**b)** Eine andere Gruppe schaltet in jedem Segment Rₘ und Cₘ versehentlich **in Reihe**. Ihr erstes Segment wird auf 6,0 V gehalten. Was zeigen die anderen beiden nach langer Zeit? Welche Eigenschaft des Axons geht dadurch verloren?\n\n**c)** Die erste Gruppe ergänzt am dritten Segment einen Schalter. Übersteigt dort die Spannung eine Schwelle, verbindet er innen und außen über einen weiteren Widerstand. Jemand sagt: „Jetzt erneuert das Segment das Signal.“ Prüfe die Aussage und nenne das fehlende Bauteil.\n\n**d)** Zurück zur richtigen Schaltung: Die Quelle wird gerade erst eingeschaltet. Wie verhalten sich die Spannungen am ersten und am dritten Segment **im Lauf der Zeit**, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Spannungen nach langer Zeit**\n\nDie Kondensatoren sind dann geladen und es fließt kein Strom mehr in sie, also zählen nur die Widerstände. Ich rechne von hinten nach vorne.\n\n- Durch Rₘ im 3. Segment: I₃ = 2,0 V / 40 kΩ = 0,05 mA.\n- Dieser Strom kommt durch Rₐ zwischen 2 und 3: ΔU = 0,05 mA · 20 kΩ = 1,0 V, also **U₂ = 3,0 V**.\n- Durch Rₘ im 2. Segment: 3,0 V / 40 kΩ = 0,075 mA.\n- Durch Rₐ zwischen 1 und 2: 0,05 + 0,075 = 0,125 mA, also ΔU = 2,5 V und **U₁ = 5,5 V**.\n\nKontrolle: Die Spannung nimmt nach hinten ab (5,5 → 3,0 → 2,0 V), das passt.\n\n**b) Rₘ und Cₘ in Reihe**\n\nNach langer Zeit sind die Kondensatoren voll und sperren. Durch keinen Rₘ fließt mehr Strom, also auch keiner durch Rₐ. An Rₐ fällt deshalb nichts ab, und **alle Segmente zeigen 6,0 V**.\n\nVerloren geht die **Abschwächung des Signals mit der Entfernung**. Im echten Axon sickert unterwegs Strom durch die Membran nach außen, in dieser Schaltung dauerhaft nicht.\n\n**c) Schalter mit Widerstand**\n\nDie Aussage stimmt nicht. Der zusätzliche Widerstand verbindet innen mit außen, ist also nur ein weiteres Leck. Beim Schließen **sinkt** die Spannung am dritten Segment, weil der Kondensator schneller entladen wird und mehr Strom abfließt. Ein Widerstand liefert keine Energie.\n\nEs fehlt eine **Spannungsquelle** in Reihe mit Schalter und Widerstand, die die Innenseite auf eine höhere Spannung ziehen kann. In der Zelle entspricht das dem Konzentrationsunterschied einer Ionensorte, deren Kanäle sich oberhalb der Schwelle öffnen.\n\n**d) Zeitlicher Verlauf beim Einschalten**\n\nAm Anfang sind alle Kondensatoren leer, alle Spannungen sind null. Ich nehme an, die Quelle liefert einen konstanten Strom.\n\n- **1. Segment:** Die Spannung steigt sofort an, erst schnell, dann immer langsamer, und nähert sich ihrem Endwert.\n- **3. Segment:** Die Spannung steigt **verzögert**, am Anfang ganz flach, dann steiler, und nähert sich langsamer einem **kleineren** Endwert.\n\nDer Grund: Ein Kondensator braucht Zeit zum Laden, weil die Ladung erst hinfließen muss. Zum 3. Segment muss der Strom durch zwei Rₐ, und unterwegs wird ein Teil davon zum Laden der ersten beiden Kondensatoren und für die Lecks abgezweigt.\n\n(Wäre es eine ideale Spannungsquelle direkt am 1. Segment, würde dessen Spannung sofort springen. Das 3. Segment würde trotzdem verzögert folgen.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, in allen vier Teilen.** Das Lernziel „Axonsegmente als elektrische Ersatzschaltungen modellieren“ ist damit gemeistert und gespeichert.\n\n- **a)** U₂ = 3,0 V und U₁ = 5,5 V stimmen. Von hinten nach vorne über die Ströme zu rechnen, ist genau der passende Weg.\n- **b)** Ohne dauerhaften Leckstrom gibt es keinen Spannungsabfall an Rₐ und damit keine bleibende Abschwächung.\n- **c)** Der Schalter mit Widerstand ist nur ein weiteres Leck. Erst die Spannungsquelle in Reihe macht daraus einen aktiven Pfad.\n- **d)** Verzögerung und kleinerer Endwert am dritten Segment sind richtig begründet. Gut auch, dass du zwischen Strom- und Spannungsquelle unterschieden hast.\n\nAls Nächstes schlage ich **„Membran- und Axialwiderstand im passiven Axonmodell untersuchen“** vor: Wie hängt die Reichweite eines Signals von Rₘ und Rₐ ab? Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Ersatzschaltung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c2e0fc31-27a2-5727-9025-a824db9150d2",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8cdef591-6ddb-5151-8c74-a80be0271079"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Membran- und Axialwiderstand im passiven Axonmodell untersuchen\n\nWie weit reicht ein Signal, wenn unterwegs ständig Strom nach außen abfließt? Du kannst schon Widerstandsketten rechnen, deshalb steigen wir direkt mit einem Fall ein. Kondensatoren spielen hier keine Rolle, denn es geht nur um die konstanten Endwerte.\n\n**Das Kabel mit der feuchten Isolierung**\n\nEin altes Erdkabel verliert durch seine feuchte Isolierung Strom. Eine Werkstatt baut es als **sehr lange** Widerstandskette nach. Längs des Kabels liegt je Schritt **Rₐ = 4,0 kΩ**. Durch die Isolierung führt an jedem Punkt ab n = 1 ein Widerstand **Rₘ = 15 kΩ** nach außen. Der Eingang n = 0 wird auf fester Spannung gehalten. Die Werte sind erfunden, jeder ist auf ±0,03 V genau.\n\n| n | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| U in V | 5,00 | 3,02 | 1,79 | 1,09 | 0,64 |\n\n**a)** Es gibt zwei Vorschläge für eine Regel:\n- **P:** U(n) = 5,00 V · 0,60ⁿ\n- **Q:** U(n) = 5,00 V / (1 + 2n/3)\n\nPrüfe, welcher zu den Messwerten passt. Erkläre mit dem Aufbau der Kette, warum der andere nicht stimmen kann.\n\n**b)** Jemand verdoppelt in der ganzen Kette sowohl Rₐ als auch Rₘ. Was geschieht mit den Spannungen? Begründe es mit den Strömen.\n\n**c)** Am Punkt n = 2 soll mindestens die halbe Eingangsspannung ankommen. Welchen Faktor je Schritt braucht die Kette dafür? In welche Richtung müsste man Rₘ ändern, wenn Rₐ gleich bleibt?\n\n**d)** Die Kette wird direkt hinter n = 1 abgeschnitten. Berechne die neue Spannung bei n = 1. Jemand sagt: „Dann war auch die passende Regel aus a) falsch.“ Beurteile das.\n\n**e)** Jetzt wird nur Rₐ vergrößert und Rₘ bleibt gleich. Wird die Abschwächung stärker oder schwächer, und warum?\n\n**f)** Wie würdest du die Spannungen in der Tabelle selbst messen? Worauf muss man beim Messgerät achten?\n\nWenn du vorher eine Erklärung möchtest, wie man so eine Kette anpackt, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3aaac6ad-948e-502a-9d49-ce40db0f2ca3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Heute hast du zwei Lernziele gemeistert, und beide sind gespeichert. Die Kabelaufgabe ist noch offen und wurde nicht bewertet.\n\nWenn du weitermachen willst, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Membran- und Axialwiderstand im passiven Axonmodell untersuchen**\n\nStell dir das Axon als lange Widerstandskette vor:\n\n- **Längs** führt der Strom im Inneren von Punkt zu Punkt, jeweils durch einen Axialwiderstand \\(R_\\mathrm a\\).\n- **Quer** kann an jedem Innenpunkt Strom durch einen Membranwiderstand \\(R_\\mathrm m\\) nach außen abfließen.\n- Am **Eingang** liegt eine konstante Spannung zwischen innen und außen. Kondensatoren spielen deshalb für die Endwerte keine Rolle.\n\nDie Frage ist, wie viel Spannung einige Schritte weiter noch ankommt.\n\n**Deine erste Vermutung:** In der ganzen Kette wird nur \\(R_\\mathrm m\\) vergrößert, also die Membran besser „abgedichtet“. Kommt weiter hinten dann mehr oder weniger Spannung an? Und was passiert, wenn stattdessen nur \\(R_\\mathrm a\\) größer wird? Begründe beides kurz damit, welchen Weg der Strom leichter oder schwerer nehmen kann.\n\nEine grobe Idee reicht. Wenn du lieber zuerst eine Erklärung mit Zahlenbeispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3aaac6ad-948e-502a-9d49-ce40db0f2ca3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wenn \\(R_\\mathrm m\\) größer wird, fließt weniger Strom quer durch die Membran ab, also bleibt mehr für den Weg längs übrig und weiter hinten kommt mehr Spannung an. Wenn nur \\(R_\\mathrm a\\) größer wird, ist der Längsweg schwerer, deshalb fällt schon unterwegs mehr Spannung ab und ein größerer Teil des Stroms geht vorher quer raus, also kommt hinten weniger an.",
+   "coach": [
+    "Deine Vermutung stimmt in beiden Fällen, und die Begründung über die zwei Stromwege trägt. Es kommt darauf an, wie schwer der Querweg im Vergleich zum Längsweg ist.\n\nJetzt wird es quantitativ, und zwar an einem Kabel, das sich genauso verhält wie unser passives Axonmodell.\n\n### Das Kabel mit der feuchten Isolierung\n\nEin altes Erdkabel verliert durch seine feuchte Isolierung Strom. Eine Werkstatt baut es als sehr lange Widerstandskette nach. Längs des Kabels liegt je Schritt \\(R_\\mathrm a=4{,}0\\,\\mathrm{k\\Omega}\\), durch die Isolierung führt an jedem Punkt ab \\(n=1\\) ein Widerstand \\(R_\\mathrm m=15\\,\\mathrm{k\\Omega}\\) nach außen. Der Eingang \\(n=0\\) wird auf fester Spannung gehalten. Die Werte sind für diese Übung erfunden. Jeder ist auf \\(\\pm0{,}03\\,\\mathrm V\\) genau.\n\n| \\(n\\) | \\(0\\) | \\(1\\) | \\(2\\) | \\(3\\) | \\(4\\) |\n|---|---|---|---|---|---|\n| \\(U\\) in \\(\\mathrm V\\) | \\(5{,}00\\) | \\(3{,}02\\) | \\(1{,}79\\) | \\(1{,}09\\) | \\(0{,}64\\) |\n\n**a)** In der Werkstatt gibt es zwei Vorschläge für eine Regel.\n\nVorschlag P: \\(U(n)=5{,}00\\,\\mathrm V\\cdot0{,}60^n\\)\n\nVorschlag Q: \\(U(n)=5{,}00\\,\\mathrm V/(1+2n/3)\\)\n\nPrüfe, welcher Vorschlag zu den Messwerten passt. Erkläre mit dem Aufbau der Kette, warum der andere nicht stimmen kann.\n\n**b)** Jemand verdoppelt in der ganzen Kette sowohl \\(R_\\mathrm a\\) als auch \\(R_\\mathrm m\\). Sage voraus, was mit den Spannungen geschieht, und begründe es mit den Strömen.\n\n**c)** Am Punkt \\(n=2\\) soll mindestens die halbe Eingangsspannung ankommen. Welchen Faktor je Schritt braucht die Kette dafür? In welche Richtung müsste man \\(R_\\mathrm m\\) ändern, wenn \\(R_\\mathrm a\\) gleich bleibt?\n\n**d)** Die Kette wird direkt hinter \\(n=1\\) abgeschnitten. Berechne die neue Spannung bei \\(n=1\\). Jemand sagt: „Dann war auch die passende Regel aus a) falsch.“ Beurteile das.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Fang gern mit a) an. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich rechne beide Regeln aus und vergleiche mit den Messwerten (±0,03 V).\n\n| n | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| gemessen in V | 3,02 | 1,79 | 1,09 | 0,64 |\n| P in V | 3,00 | 1,80 | 1,08 | 0,65 |\n| Q in V | 3,00 | 2,14 | 1,67 | 1,36 |\n\n**P passt**, alle Abweichungen sind höchstens 0,02 V. Q stimmt nur bei n = 1 und liegt ab n = 2 weit daneben.\n\nQ sieht wie ein einfacher Spannungsteiler aus: n Widerstände R_a in Reihe und dahinter ein einziger Widerstand von 6 kΩ nach außen. Dabei würde unterwegs nirgends Strom abfließen. In der Kette geht aber an jedem Punkt ein Teil quer raus. Weil die Kette sehr lang ist, sieht es hinter jedem Punkt gleich aus, also wird die Spannung in jedem Schritt mit demselben Faktor kleiner.\n\nKontrolle für den Faktor: Der Widerstand X ab einem Punkt nach außen (R_m parallel zum Rest) erfüllt X = R_m ∥ (R_a + X). Daraus folgt X² + 4X − 60 = 0 (in kΩ), also X = 6 kΩ. Der Faktor ist dann X/(R_a + X) = 6/10 = 0,60.\n\n**b)** Die Spannungen bleiben alle gleich. Jeder Widerstand ist doppelt so groß, also werden bei gleicher Eingangsspannung alle Ströme halb so groß, die Längs- und die Querströme. An jedem Punkt teilt sich der Strom im selben Verhältnis auf, und U = R · I bleibt gleich (2R · I/2).\n\n**c)** U(2) = q² · U(0) ≥ 0,5 · U(0), also q ≥ √0,5 ≈ 0,707.\n\nDafür muss **R_m größer** werden, damit weniger Strom quer abfließt.\n\nWie groß: X = R_a · q/(1 − q) = 4 · 0,707/0,293 ≈ 9,66 kΩ. Dann ist 1/R_m = 1/X − 1/(R_a + X) = 1/9,66 − 1/13,66, also R_m ≈ 33 kΩ. Es braucht demnach mindestens etwa 33 kΩ statt 15 kΩ.\n\n**d)** Hinter n = 1 abgeschnitten bleibt nur R_a in Reihe mit R_m:\n\nU(1) = 5,00 V · 15/(4 + 15) ≈ 3,95 V\n\nDie Aussage ist falsch. Die Regel P gilt für die sehr lange Kette, und die abgeschnittene ist eine andere Schaltung. Bei n = 1 fehlt jetzt der Weg weiter ins Kabel, der Widerstand nach außen steigt von 6 kΩ auf 15 kΩ, und deshalb ist die Spannung höher. Die Messwerte der langen Kette passen trotzdem weiter zu P.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Diese Aufgabe hast du vollständig und richtig gelöst.\n\n- **a)** Du hast beide Regeln gegen die Messunsicherheit geprüft und erklärt, warum der Faktor konstant bleiben muss. Deine Herleitung von \\(X=6\\,\\mathrm{k\\Omega}\\) geht sogar über das Verlangte hinaus.\n- **b)** Die Ströme halbieren sich, ihre Aufteilung bleibt gleich. Deshalb ändern sich die Spannungen nicht.\n- **c)** \\(q\\ge\\sqrt{0{,}5}\\) und \\(R_\\mathrm m\\) größer, mit rund \\(33\\,\\mathrm{k\\Omega}\\) auch richtig beziffert.\n- **d)** Richtig gerechnet und sauber getrennt: Die gekürzte Kette ist eine andere Schaltung.\n\nFür das Lernziel fehlt noch ein Aspekt, nämlich das **Messen**. Bisher waren die Messwerte vorgegeben.\n\n**Nächste Aufgabe:** Du willst den Spannungsverlauf an diesem Kabelmodell selbst aufnehmen (\\(R_\\mathrm a=4{,}0\\,\\mathrm{k\\Omega}\\), \\(R_\\mathrm m=15\\,\\mathrm{k\\Omega}\\), Eingang fest auf \\(5{,}00\\,\\mathrm V\\)). In der Werkstatt liegt ein billiges Voltmeter mit einem Innenwiderstand von nur \\(15\\,\\mathrm{k\\Omega}\\).\n\n1. Zwischen welchen Stellen schließt du es an, um \\(U(2)\\) zu messen?\n2. Zeigt es dann mehr, weniger oder genau die \\(1{,}79\\,\\mathrm V\\) an? Begründe das mit den Strömen.\n3. Welche Eigenschaft sollte ein geeignetes Messgerät haben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anschluss:** Parallel, also zwischen dem Innenpunkt n = 2 (auf dem Längsweg nach dem zweiten R_a) und dem Außenleiter, parallel zum R_m an dieser Stelle. Es kommt nicht in den Längsweg.\n\n**2. Anzeige: weniger als 1,79 V.** Das Voltmeter ist ein zusätzlicher Querweg von 15 kΩ. Bei n = 2 fließt dadurch mehr Strom nach außen ab. Also muss durch die R_a davor mehr Strom fließen, an ihnen fällt mehr Spannung ab, und bei n = 2 bleibt weniger übrig.\n\nNachgerechnet:\n- Ab n = 2 nach außen: vorher 6 kΩ, mit Voltmeter 6 ∥ 15 ≈ 4,29 kΩ.\n- Ab n = 1: 15 ∥ (4 + 4,29) ≈ 5,34 kΩ.\n- U(1) = 5,00 V · 5,34/9,34 ≈ 2,86 V\n- U(2) = 2,86 V · 4,29/8,29 ≈ **1,48 V**\n\nDas sind etwa 0,31 V bzw. 17 % zu wenig, also viel mehr als die ±0,03 V. Auch U(1) sinkt beim Messen von 3,0 V auf 2,86 V, das Gerät verändert also die ganze Kette.\n\n**3. Geeignetes Messgerät:** Es braucht einen Innenwiderstand, der sehr viel größer ist als die Widerstände der Kette (hier als die 6 kΩ und die etwa 7 kΩ zur Quelle hin). Dann fließt fast kein Strom durch das Gerät. Ein übliches Digitalmultimeter mit 10 MΩ würde reichen: 10 MΩ parallel zu 6 kΩ ändert diese nur um etwa 0,06 %.",
+   "coach": [
+    "Alles richtig. Nach meiner Einschätzung **beherrschst du dieses Lernziel, und es ist gespeichert.**\n\nBeim Messen hast du den Anschluss zwischen Punkt \\(n=2\\) und Außenleiter gewählt und erkannt, dass das Voltmeter ein zusätzlicher Querweg ist. Deine \\(1{,}48\\,\\mathrm V\\) statt \\(1{,}79\\,\\mathrm V\\) stimmen, und auch die Folgerung passt: Der Innenwiderstand muss viel größer sein als die Widerstände der Kette. Zusammen mit den vorherigen Teilen hast du den Spannungsverlauf beschrieben, geprüft und die Wirkung der Widerstände begründet.\n\nAls Nächstes käme **„Passive Signalleitung mit Kondensator-Ladekurven vergleichen“**. Dabei geht es darum, wie sich die Spannung an einer Stelle *zeitlich* aufbaut, im Unterschied zur räumlichen Abschwächung, die du gerade untersucht hast.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8cdef591-6ddb-5151-8c74-a80be0271079",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3aaac6ad-948e-502a-9d49-ce40db0f2ca3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Passive Signalleitung mit Kondensator-Ladekurven vergleichen**\n\nBisher hast du gefragt: *Wie viel* Spannung kommt an einem anderen **Ort** an? Jetzt geht es um die **Zeit**: Wie baut sich die Spannung an *einer* Stelle auf?\n\nDazu kommt der Kondensator zurück. Wir betrachten ein einzelnes Axonsegment:\n\n- Zwischen innen und außen liegen der Membranwiderstand \\(R_\\mathrm m\\) und die Membrankapazität \\(C_\\mathrm m\\) **parallel**.\n- Zum Zeitpunkt \\(t=0\\) wird plötzlich ein **konstanter Strom** \\(I_0\\) eingespeist. Vorher ist die Abweichung vom Ruhewert \\(U=0\\).\n\n**Deine erste Idee:** Springt \\(U\\) sofort auf den Endwert? Beschreibe in Worten, wie der Verlauf über die Zeit aussieht und warum. Überlege dazu, wohin der Strom ganz am Anfang fließt und wohin viel später.\n\nWenn du die Ladekurve eines Kondensators noch kennst, darfst du gern damit vergleichen. Wenn du lieber zuerst eine Erklärung mit Zahlenbeispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, U springt nicht: Am Anfang fließt fast der ganze Strom I₀ in den Kondensator und lädt ihn auf, weil bei U = 0 noch nichts durch R_m fließt. Mit wachsendem U geht immer mehr durch R_m und weniger in den Kondensator, sodass U erst steil und dann immer flacher steigt, wie bei der Ladekurve, bis zum Endwert U = R_m · I₀.",
+   "coach": [
+    "Genau richtig: kein Sprung, erst steil, dann flacher, mit dem Endwert \\(U_\\mathrm E=R_\\mathrm m I_0\\). Am Ende fließt der ganze Strom durch \\(R_\\mathrm m\\).\n\nMathematisch beschreibt man diesen Aufbau mit der Zeitkonstante \\(\\tau=R_\\mathrm m C_\\mathrm m\\):\n\n\\[\nU(t)=U_\\mathrm E\\left(1-e^{-t/\\tau}\\right)\n\\]\n\nProbier das Modell nun für den umgekehrten Fall aus.\n\n### Nach dem Ausschalten\n\nAn einem einzelnen passiven Modellsegment wird ein Strom abgeschaltet. \\(U\\) ist die Abweichung vom Ruhewert. Alle Werte sind erfunden.\n\n**a)** Beim Abschalten ist \\(U=12\\,\\mathrm{mV}\\). Die Zeitkonstante beträgt \\(4{,}0\\,\\mathrm{ms}\\). Wie groß ist \\(U\\) nach \\(8{,}0\\,\\mathrm{ms}\\)?\n\n**b)** Erkläre mit dem Strom durch den Membranwiderstand, warum die Kurve immer flacher wird.\n\n**c)** Ein anderes einzelnes Segment zeigt beim Abschalten \\(15\\,\\mathrm{mV}\\) und \\(3{,}0\\,\\mathrm{ms}\\) später \\(6{,}0\\,\\mathrm{mV}\\). Gib eine Gleichung für \\(U(t)\\) an und berechne den Wert nach \\(6{,}0\\,\\mathrm{ms}\\).\n\n**d)** In einer Kette fließt lange ein konstanter Strom in das Segment P. Dann zeigt P \\(12\\,\\mathrm{mV}\\) und das entferntere Segment Q \\(8{,}0\\,\\mathrm{mV}\\). Nun wird abgeschaltet. \\(4{,}0\\,\\mathrm{ms}\\) später zeigt Q noch \\(2{,}0\\,\\mathrm{mV}\\). Jemand sagt: „Von P nach Q bleibt nur ein Sechstel des Signals.“ Finde den Fehler. Gib den Bruchteil für die räumliche Abschwächung im Endzustand und den Bruchteil für das zeitliche Abklingen an Q an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Beim Abschalten fließt kein Strom mehr zu, also entlädt sich der Kondensator: U(t) = U₀ · e^(−t/τ).\n\n8,0 ms sind 2τ: U = 12 mV · e^(−2) = 12 mV · 0,135 ≈ **1,6 mV**\n\n**b)** Nach dem Abschalten fließt der Strom aus dem Kondensator durch R_m ab, mit I = U/R_m. Am Anfang ist U groß, also auch der Strom, und der Kondensator entlädt sich schnell. Damit sinkt U, der Strom wird kleiner und pro Zeit fließt weniger Ladung ab. Deshalb wird die Kurve immer flacher.\n\n**c)** In 3,0 ms sinkt U auf 6/15 = 0,40 des Anfangswerts:\n\ne^(−3,0 ms/τ) = 0,40, also τ = 3,0 ms / ln 2,5 ≈ 3,27 ms\n\n**U(t) = 15 mV · e^(−t/3,27 ms)**\n\n6,0 ms sind zweimal 3,0 ms, also U = 15 mV · 0,40² = **2,4 mV**.\n\n**d)** Der Fehler: Es werden P beim Abschalten (12 mV) und Q 4,0 ms später (2,0 mV) verglichen. Damit sind Ort und Zeit gleichzeitig verändert.\n\n- Räumlich, im Endzustand und zum selben Zeitpunkt: Q/P = 8/12 = **2/3**\n- Zeitlich, an Q über 4,0 ms: 2,0/8,0 = **1/4**\n\nKontrolle: 2/3 · 1/4 = 1/6. Die Zahl ist also richtig gerechnet, beschreibt aber nicht nur den Weg von P nach Q.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Diese Aufgabe hast du vollständig und richtig gelöst. Du hast die Entladung physikalisch begründet, aus zwei Messwerten die Gleichung aufgestellt und in d) Ort und Zeit sauber getrennt.\n\nFür das Lernziel fehlt noch ein kleiner Baustein. Bisher war \\(\\tau\\) gegeben oder aus Messwerten bestimmt. Jetzt soll das Modell direkt aus den **Bauteilen** des Segments entstehen.\n\n**Nächste Aufgabe:** Ein anderes einzelnes Segment hat \\(R_\\mathrm m=80\\,\\mathrm{M\\Omega}\\) und \\(C_\\mathrm m=100\\,\\mathrm{pF}\\). Ab \\(t=0\\) fließt ein konstanter Strom \\(I_0=0{,}25\\,\\mathrm{nA}\\) hinein, vorher ist \\(U=0\\).\n\n1. Stelle \\(U(t)\\) mit Zahlenwerten auf und berechne \\(U\\) nach \\(12\\,\\mathrm{ms}\\).\n2. \\(R_\\mathrm m\\) wird verdoppelt, alles andere bleibt gleich. Was ändert sich am Endwert und am Tempo des Aufbaus? Begründe das auch mit den Strömen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aufstellen und Wert nach 12 ms**\n\n- Zeitkonstante: τ = R_m · C_m = 80·10⁶ Ω · 100·10⁻¹² F = 8,0·10⁻³ s = 8,0 ms\n- Endwert: U_E = R_m · I₀ = 80·10⁶ Ω · 0,25·10⁻⁹ A = 0,020 V = 20 mV\n\n**U(t) = 20 mV · (1 − e^(−t/8,0 ms))**\n\nU(12 ms) = 20 mV · (1 − e^(−1,5)) = 20 mV · (1 − 0,223) ≈ **15,5 mV**\n\n**2. R_m verdoppelt (160 MΩ)**\n\n- **Endwert:** verdoppelt sich auf 40 mV. Am Ende ist der Kondensator fertig geladen und der ganze Strom I₀ fließt durch R_m. Für denselben Strom durch den doppelten Widerstand braucht es die doppelte Spannung.\n- **Tempo:** τ verdoppelt sich auf 16 ms, der Aufbau dauert also länger. Bei gleicher Spannung U fließt durch R_m nur halb so viel Strom ab (U/R_m). Am Anfang ist die Steigung aber gleich, weil dann der ganze Strom in den Kondensator fließt: I₀/C_m = 2,5 mV/ms. Danach muss der Kondensator bis zur doppelten Spannung geladen werden, also doppelt so viel Ladung aufnehmen.\n\nU(t) = 40 mV · (1 − e^(−t/16 ms))\n\nKontrolle bei 12 ms: 40 mV · (1 − e^(−0,75)) ≈ 21,1 mV. Das ist mehr als vorher (15,5 mV), aber nur etwa 53 % des neuen Endwerts statt 78 % wie vorher. Die Kurve liegt also höher, nähert sich ihrem Endwert aber langsamer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig: \\(\\tau=8{,}0\\,\\mathrm{ms}\\), \\(U_\\mathrm E=20\\,\\mathrm{mV}\\) und \\(15{,}5\\,\\mathrm{mV}\\) nach \\(12\\,\\mathrm{ms}\\). Nach meiner Einschätzung **beherrschst du dieses Lernziel, und es ist gespeichert.**\n\nBesonders stark war deine Beobachtung, dass die Anfangssteigung \\(I_0/C_\\mathrm m\\) bei doppeltem \\(R_\\mathrm m\\) gleich bleibt, obwohl sich Endwert und \\(\\tau\\) verdoppeln.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach käme **„Saltatorische Signalleitung aus aktiver Regeneration und Membraneigenschaften erklären“**.\n\nMöchtest du zuerst die Lernkarte üben? Du kannst auch direkt weitermachen oder noch Fragen zum jetzigen Thema stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fbae050-c5c9-52b6-9983-2c366e9c8ade"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Saltatorische Signalleitung aus aktiver Regeneration und Membraneigenschaften erklären**\n\nJetzt kommen Ort und Zeit zusammen, und dazu etwas Neues, das eine passive Kette nicht kann.\n\n**Das Rätsel:** Ein Nervenimpuls (Aktionspotenzial) hebt die Membranspannung kurz um etwa \\(100\\,\\mathrm{mV}\\) über den Ruhewert. Angenommen, rein passiv kämen nach jedem Millimeter nur \\(60\\,\\%\\) an. Nach \\(10\\,\\mathrm{mm}\\) wären das noch etwa \\(0{,}6\\,\\mathrm{mV}\\). Trotzdem erreichen Impulse das Ende auch sehr langer Axone in voller Höhe.\n\nViele Axone sind abschnittsweise dick mit **Myelin** umwickelt, also mit vielen Membranschichten. Dazwischen liegen kurze Lücken, die **Ranvier-Schnürringe**.\n\n**Deine erste Idee:**\n1. Was könnte an den Schnürringen passieren, damit der Impuls nicht „versickert“?\n2. Was bewirkt die Myelinhülle zwischen den Ringen? Denk an \\(R_\\mathrm m\\) und \\(C_\\mathrm m\\).\n\nVermutungen reichen. Wenn du Natrium- und Kaliumkanäle schon kennst, bring sie gern ins Spiel. Sonst erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "An den Schnürringen öffnen sich vermutlich Natriumkanäle, sodass Na⁺ einströmt und der Impuls dort wieder auf volle Höhe „aufgefrischt“ wird. Die Myelinhülle macht R_m zwischen den Ringen größer und C_m kleiner, deshalb geht weniger Strom quer verloren und es muss weniger umgeladen werden, sodass das Signal stärker und schneller beim nächsten Ring ankommt.",
+   "coach": [
+    "Das trifft den Kern. An den Ringen wird das Signal durch den Na⁺-Einstrom **aktiv** erneuert, unter dem Myelin breitet es sich **passiv** aus. Die Erneuerung beginnt, sobald die Schwelle erreicht ist. Als zweite Sorte gibt es dort spannungsabhängige **Kaliumkanäle**, die verzögert öffnen. Was sie bewirken, kannst du dir in c) überlegen.\n\n### Ein Schnürring fällt aus\n\nEin Programm simuliert ein myelinisiertes Axon mit fünf Schnürringen. Alle Spannungen zählen als Abweichung vom Ruhewert, alle Werte sind erfunden. Eine volle Spitze hat \\(100\\,\\mathrm{mV}\\). Die Schwelle liegt bei \\(20\\,\\mathrm{mV}\\). Vereinfacht kommt an jedem Ring die Hälfte der Spannung an, die der vorige Ring erreicht hat. Der erste Ring erreicht die volle Spitze.\n\n**a)** Am dritten Ring werden die Natriumkanäle blockiert. Bestimme die höchsten Spannungen am zweiten, dritten und vierten Ring. Kommt der Impuls weiter?\n\n**b)** Jetzt sind die Natriumkanäle am dritten und am vierten Ring blockiert. Zeige, dass der fünfte Ring keine neue Spitze bildet. Welcher Bruchteil müsste je Abschnitt mindestens ankommen, damit es doch gelingt?\n\n**c)** In einem anderen Lauf sind nur die Kaliumkanäle am zweiten Ring blockiert. Jemand sagt: „Dann entsteht dort keine Spitze.“ Prüfe das und beschreibe, was sich am zeitlichen Verlauf ändert.\n\n**d)** Bisher war fest vorgegeben, dass je Abschnitt die Hälfte ankommt. Vergleiche jetzt zwei Hüllen in der Schaltung mit gekoppelten Segmenten. In beiden Fällen steigt die Spannung am vorigen Ring sprunghaft um denselben Betrag und wird dann festgehalten. Der Axialwiderstand bleibt gleich. Die Gesamtzahl der Membranschichten in jedem umhüllten Abschnitt wird halbiert. Alle Schichten sind gleich groß und haben denselben Widerstand und dieselbe Kapazität. Wie ändern sich Membranwiderstand und Membrankapazität eines Abschnitts? Erkläre mit dem Leckstrom, wie sich der passive Endwert am nächsten Ring ändert. Was folgt aus der nötigen Ladung für das Erreichen der Schwelle?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Nur Ring 3 blockiert**\n\n- Ring 1: 100 mV (volle Spitze)\n- Ring 2: Es kommen 50 mV an, das liegt über der Schwelle von 20 mV, also neue Spitze mit **100 mV**.\n- Ring 3: Es kommen 50 mV an. Wegen der Blockade wird nichts erneuert, es bleiben **50 mV**.\n- Ring 4: Es kommen 25 mV an, über der Schwelle, also **100 mV**.\n\nDer Impuls kommt weiter. Ein ausgefallener Ring wird übersprungen.\n\n**b) Ringe 3 und 4 blockiert**\n\nRing 2: 100 mV, Ring 3: 50 mV, Ring 4: 25 mV, Ring 5: 12,5 mV. Das liegt unter 20 mV, also entsteht keine neue Spitze.\n\nVon Ring 2 bis Ring 5 sind es drei Abschnitte ohne Erneuerung dazwischen:\n\n100 mV · q³ ≥ 20 mV, also q ≥ ∛0,2 ≈ **0,585**\n\nEs müssten also mindestens etwa 58,5 % je Abschnitt ankommen.\n\n**c) Kaliumkanäle an Ring 2 blockiert**\n\nDie Aussage ist falsch. Der Anstieg der Spitze kommt vom Na⁺-Einstrom, und der ist nicht blockiert, also entsteht die Spitze. Es fehlt der verzögerte K⁺-Ausstrom, der die Spannung schnell zurückholt. Die Spannung fällt deshalb langsamer ab (nur noch, weil die Na⁺-Kanäle sich wieder schließen und durch den Leckstrom), die Spitze wird breiter. Ein Unterschwingen unter den Ruhewert dürfte wegfallen oder kleiner sein.\n\n**d) Halb so viele Membranschichten**\n\nDie Schichten liegen hintereinander, sind also in Reihe geschaltet.\n\n- R_m ist die Summe der Schichtwiderstände und **halbiert sich**.\n- Für Kondensatoren in Reihe addieren sich die Kehrwerte, also **verdoppelt sich** C_m.\n\n**Endwert:** Wenn der Kondensator geladen ist, fließt Strom nur noch durch R_a und R_m (Spannungsteiler):\n\nU_E = U₀ · R_m/(R_a + R_m)\n\nBei halbem R_m fließt mehr Leckstrom nach außen. Dieser Strom muss auch durch R_a, dort fällt mehr Spannung ab, und der Endwert am nächsten Ring wird **kleiner** (aber nicht unbedingt halb so groß).\n\n**Schwelle:** Um die Schwellenspannung U_S zu erreichen, braucht man Q = C_m · U_S, also doppelt so viel Ladung. Diese muss durch denselben R_a nachfließen, und gleichzeitig geht mehr Strom durch das Leck verloren. Die Schwelle wird also **später** erreicht. Liegt der neue Endwert unter der Schwelle, wird sie gar nicht erreicht.\n\nKontrolle: R_m · C_m bleibt zwar gleich. In der gekoppelten Schaltung lädt aber auch R_a mit: τ = (R_a ∥ R_m) · C_m. Vorher ist das R_a·R_m·C_m/(R_a + R_m), nachher R_a·R_m·C_m/(R_a + R_m/2). Der Nenner ist kleiner, also ist τ größer. Das passt dazu, dass es langsamer geht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, auch d). Nach meiner Einschätzung **beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **a) und b):** Du hast die passiv ankommende Spannung sauber von der erneuerten Spitze getrennt und \\(q\\ge\\sqrt[3]{0{,}2}\\approx0{,}585\\) richtig bestimmt.\n- **c):** Du hast den Anstieg dem Na⁺-Einstrom und die schnelle Rückkehr dem K⁺-Ausstrom zugeordnet.\n- **d):** Halbes \\(R_\\mathrm m\\), doppeltes \\(C_\\mathrm m\\), kleinerer Endwert und spätere Schwelle stimmen. Deine Kontrolle mit \\(\\tau=(R_\\mathrm a\\parallel R_\\mathrm m)\\cdot C_\\mathrm m\\) erklärt gut, warum das gleichbleibende Produkt \\(R_\\mathrm mC_\\mathrm m\\) hier nicht entscheidet.\n\nIn dieser Einheit sind jetzt **3 Lernkarten fällig**. Danach käme die Abschlussprüfung **„Die Weiterleitung eines Nervenimpulses“**.\n\nMöchtest du zuerst die Lernkarten üben? Du kannst auch direkt weitermachen oder noch Fragen zum jetzigen Thema stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fbae050-c5c9-52b6-9983-2c366e9c8ade",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "135c1f9b-71f3-5dc9-95e4-41366d05656f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Weiterleitung eines Nervenimpulses**\n\nDas ist die Abschlussprüfung der Einheit und läuft wie eine Klausur. Du bearbeitest alle Teile selbstständig und gibst einmal vollständig ab. Vorher gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse. Maximal sind **20 Punkte** erreichbar.\n\n---\n\nEin Technikmuseum zeigt ein Axon als interaktives elektrisches Modell. Du prüfst die Anzeigen für den Audioguide. Alle Werte sind erfunden. Die Stationen lassen sich getrennt bedienen. Im gesamten Modell hat der Außenraum überall dasselbe Potenzial.\n\n### A1. Vor dem ersten Impuls\n\nZu Beginn sind beide Seiten einer Membran elektrisch neutral. Innen ist die Konzentration an Kaliumionen höher als außen. Nur diese Ionen können die Membran passieren. In dieser Szene gibt es nur passive Vorgänge.\n\n- Erkläre, welches Vorzeichen das Ruhepotenzial innen gegenüber außen bekommt und warum der Nettostrom verschwindet.\n- Vergleiche dabei die Durchtritte je Sekunde in beide Richtungen.\n\nNun gleicht ein äußeres Feld das elektrische Gegenfeld für kurze Zeit vollständig aus. Der Eingriff lässt die Konzentrationen und die Kanäle unverändert. Hier gilt das Modell aus der ersten Lektion, in dem die Zahl der Durchtritte je Richtung von der Spannung abhängt.\n\n- Welche Spannung liegt während dieses Eingriffs an der Membran?\n- Vergleiche für jede Richtung die Zahl der Durchtritte je Sekunde mit der Zahl vor dem Eingriff.\n- Begründe deine Vorhersage.\n- Was müsste das Modell zusätzlich zeigen, um den Erhalt der Konzentrationsunterschiede über viele Impulse hinweg zu erklären?\n\n### A2. Unter der Abdeckung\n\nZwei benachbarte passive Axonabschnitte zeigen jeweils die Abweichung der Membranspannung vom Ruhewert. Am ersten Abschnitt wird die Spannung sprunghaft erhöht und dann festgehalten. Am zweiten steigt die Anzeige allmählich auf einen niedrigeren Endwert.\n\n- Entwirf in Worten oder als Skizze eine elektrische Ersatzschaltung für beide Abschnitte.\n- Erkläre mit der Verschaltung den Anstieg und den Endwert der zweiten Anzeige.\n- Wie ändert sich beim Anstieg der Ladestrom des zweiten Kondensators?\n- Welcher zusätzliche Strompfad könnte die Spitze neu erzeugen?\n- Beschreibe, was den Pfad öffnet und was den Strom durch ihn antreibt.\n\n### A3. Der verdeckte Regler\n\nDas einfache passive Kabelmodell des Axons besteht aus einer sehr langen Kette gleicher Abschnitte. Du siehst die bleibende Spannungsänderung \\(U\\) an den gleich weit auseinanderliegenden Messstellen \\(n\\). Am Eingang \\(n=0\\) wird dieselbe Änderung festgehalten. Ein Regler hat in der ganzen Kette den Wert genau einer Bauteilart erhöht. Die verdeckte Skala ist in Ohm beschriftet. Alles andere bleibt gleich. Die Kreise markieren die Anzeige vorher, die Kreuze die Anzeige danach. Am Eingang liegen die Marken übereinander.\n\n\\[\n\\begin{array}{r|ccc}\nU\\,(\\mathrm{mV}) & & & \\\\\n16 & \\otimes &  &  \\\\\n15 &  &  &  \\\\\n14 &  &  &  \\\\\n13 &  &  &  \\\\\n12 &  &  &  \\\\\n11 &  &  &  \\\\\n10 &  &  &  \\\\\n9 &  &  &  \\\\\n8 &  & \\circ &  \\\\\n7 &  &  &  \\\\\n6 &  &  &  \\\\\n5 &  &  &  \\\\\n4 &  & \\times & \\circ \\\\\n3 &  &  &  \\\\\n2 &  &  &  \\\\\n1 &  &  & \\times \\\\\n0 &  &  &  \\\\\n\\hline\nn & 0 & 1 & 2\n\\end{array}\n\\]\n\n- Lies beide Messreihen ab und gib für jede eine passende mathematische Regel in Abhängigkeit von \\(n\\) an.\n- Erschließe, welchen Wert der Regler erhöht hat.\n- Begründe deine Entscheidung und erkläre, warum die übrigen Bauteile des Modells dafür ausscheiden.\n- Wie würde sich eine größere Membrankapazität beim Einschalten an der ersten Messstelle hinter dem Eingang zeigen?\n\n### A4. Gleich hohe Spitzen\n\nEin Film zeigt ein myelinisiertes Axon. Am selben Ranvier-Schnürring zeigen zwei Messungen dieselbe volle Spitze. Bei der zweiten Messung fällt die Spannung danach viel langsamer. Im Modell wurde nur eine Kanalart verändert. Zwei Erklärungen stehen zur Wahl. Nach der Spitze öffnen sich weniger Kaliumkanäle. Oder die Natriumkanäle bleiben während des gesamten Impulses geschlossen.\n\n- Welche Erklärung passt zu beiden Beobachtungen?\n- Warum scheidet die andere aus?\n- Stelle den Weg von einem Ring zum nächsten dar.\n- Erkläre dabei, wie die elektrischen Eigenschaften der Hülle die schnelle Weiterleitung begünstigen und welche Vorgänge in der Membran jedes Rings den Anstieg und den Abfall der Spannung verursachen.\n\n### B. Eine Rechnung für den Audioguide\n\nAn einem einzelnen passiven Modellabschnitt beginnt die Anzeige bei \\(0\\,\\mathrm{mV}\\). Nach dem Einschalten eines konstanten Stroms nähert sie sich dem Endwert \\(27\\,\\mathrm{mV}\\). Nach \\(2\\,\\mathrm{ms}\\) zeigt sie \\(18\\,\\mathrm{mV}\\).\n\n- Verwende das einfachste passive Modell für einen einzelnen Membranabschnitt.\n\nIm Entwurf steht\n\n\\[\n27\\,\\mathrm{mV}-18\\,\\mathrm{mV}=9\\,\\mathrm{mV}.\n\\]\n\n„Auf dem Weg zum nächsten Abschnitt gehen also 9 mV verloren.“\n\n- Deute die Differenz und prüfe den Satz.\n- Gib mit den Daten eine Gleichung für den zeitlichen Verlauf der Anzeige an und erkläre das Abflachen anhand des Ladestroms des Kondensators.\n- Welche Messung bräuchtest du, um den Spannungsverlust auf dem Weg zum nächsten Abschnitt zu prüfen?\n\nJeder Teil zählt 4 Punkte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1. Vor dem ersten Impuls**\n\n*Ruhepotenzial:* K⁺ ist innen häufiger, deshalb treten anfangs mehr Ionen pro Sekunde nach außen als nach innen. Jedes nimmt positive Ladung mit, also wird **innen negativ** gegenüber außen. Das entstehende elektrische Feld bremst den Weg nach außen und fördert den Weg nach innen. Der Nettostrom verschwindet, wenn pro Sekunde gleich viele K⁺ in beide Richtungen durchtreten. Die Ionen wandern also weiter, nur netto passiert nichts.\n\n*Mit äußerem Feld:*\n- Das Gesamtfeld in der Membran ist null, also liegt an der Membran **0 mV**.\n- Von innen nach außen: **mehr** Durchtritte je Sekunde als vorher, weil nichts mehr bremst.\n- Von außen nach innen: **weniger** als vorher, weil nichts mehr mitzieht.\n- Jetzt zählt nur noch der Konzentrationsunterschied, es gibt also netto einen K⁺-Strom nach außen.\n\n*Über viele Impulse:* Das Modell bräuchte zusätzlich eine **Ionenpumpe** (Na⁺/K⁺-Pumpe), die unter ATP-Verbrauch Na⁺ nach außen und K⁺ nach innen gegen das Gefälle befördert.\n\n**A2. Unter der Abdeckung**\n\n*Schaltung* (alles Abweichungen vom Ruhewert):\n\n```\nQuelle U0 ── Knoten 1 ──[R_a]── Knoten 2\n                │                  │\n           [R_m ∥ C_m]        [R_m ∥ C_m]\n                │                  │\nAußen ──────────┴──────────────────┴────\n```\n\n*Anstieg:* Am Anfang ist C₂ leer und U₂ = 0. An R_a liegt die ganze Spannung U₀, und der Ladestrom ist U₀/R_a. Für den Ladestrom gilt:\n\nI_C = (U₀ − U₂)/R_a − U₂/R_m\n\nMit steigendem U₂ fließt weniger durch R_a nach und mehr durch R_m ab. Der **Ladestrom wird also immer kleiner**, bis null, und die Kurve flacht ab.\n\n*Endwert:* Es bleibt ein Spannungsteiler, U₂ = U₀ · R_m/(R_a + R_m). Das ist weniger als U₀.\n\n*Neue Spitze:* Parallel zu R_m und C_m käme ein Pfad mit **spannungsabhängigem Na⁺-Kanal** (Schalter, Widerstand und Spannungsquelle in Reihe). Er öffnet, wenn die Depolarisation die Schwelle erreicht. Den Strom nach innen treiben der Konzentrationsunterschied des Na⁺ (außen mehr) und die anfangs negative Innenseite.\n\n**A3. Der verdeckte Regler**\n\n| n | 0 | 1 | 2 |\n|---|---|---|---|\n| vorher in mV | 16 | 8 | 4 |\n| nachher in mV | 16 | 4 | 1 |\n\n- Vorher: **U(n) = 16 mV · (1/2)ⁿ**\n- Nachher: **U(n) = 16 mV · (1/4)ⁿ**\n\n**Erhöht wurde R_a.** Die Abschwächung ist stärker geworden. Ein größerer Längswiderstand erschwert den Weg weiter, sodass an ihm mehr Spannung abfällt.\n\nDie anderen Bauteile scheiden aus:\n- Ein größeres R_m würde den Leckstrom verringern, hinten käme also *mehr* an.\n- C_m wird nicht in Ohm angegeben und ändert die bleibenden Werte nicht, weil ein geladener Kondensator keinen Strom mehr durchlässt.\n\nKontrolle: Für die lange Kette gilt R_a/R_m = (1 − q)²/q. Vorher ist das 0,5, nachher 2,25. R_a wurde also auf das 4,5-Fache erhöht.\n\n*Größeres C_m:* An n = 1 würde die Spannung beim Einschalten **langsamer** ansteigen, weil mehr Ladung nötig ist. Der Endwert bliebe gleich.\n\n**A4. Gleich hohe Spitzen**\n\nPassend ist: **Es öffnen sich weniger Kaliumkanäle.** Die volle Spitze entsteht weiterhin durch Na⁺, aber der K⁺-Ausstrom ist schwächer, also fällt die Spannung langsamer. Blieben die Na⁺-Kanäle geschlossen, gäbe es an diesem Ring keine neu erzeugte volle Spitze.\n\n*Weg von Ring zu Ring:*\n1. Ring 1 erreicht die Schwelle, Na⁺-Kanäle öffnen, Na⁺ strömt ein: **Anstieg**.\n2. Der Strom fließt innen längs durch R_a zum nächsten Ring (und außen zurück).\n3. Unter dem Myelin geschieht das passiv. Viele Schichten in Reihe bedeuten **großes R_m** (wenig Leckstrom) und **kleines C_m** (wenig Ladung nötig).\n4. Ring 2 erreicht deshalb schnell die Schwelle und erzeugt eine neue volle Spitze.\n5. An jedem Ring folgt der **Abfall**: Die Na⁺-Kanäle inaktivieren, die K⁺-Kanäle öffnen verzögert, und K⁺ strömt aus.\n\n**B. Rechnung für den Audioguide**\n\n*Differenz:* 27 mV − 18 mV = 9 mV ist das, was **an demselben Abschnitt** nach 2 ms noch bis zum Endwert fehlt. Der Satz ist **falsch**: Es ist ein zeitlicher Unterschied und kein Verlust auf dem Weg.\n\n*Gleichung:* U(t) = 27 mV · (1 − e^(−t/τ))\n\n18 = 27 · (1 − e^(−2 ms/τ)), also e^(−2 ms/τ) = 1/3 und τ = 2 ms/ln 3 ≈ 1,82 ms\n\n**U(t) = 27 mV · (1 − e^(−t/1,82 ms))**\n\n*Abflachen:* Der konstante Strom teilt sich auf in I₀ = I_C + U/R_m. Je größer U ist, desto mehr fließt durch R_m und desto weniger lädt den Kondensator: I_C = I₀ · (1 − U/27 mV). Am Anfang ist I_C = I₀, nach 2 ms nur noch I₀/3. Weil die Steigung I_C/C_m ist, wird die Kurve flacher.\n\n*Nötige Messung:* Die Spannung an diesem **und** am nächsten Abschnitt, bei gleichem Eingangsstrom und zum selben Zeitpunkt, am besten im Endzustand (nach mehreren τ, wenn sich beide nicht mehr ändern). Das Messgerät muss sehr hochohmig sein. Die Differenz oder das Verhältnis dieser beiden Werte beschreibt die räumliche Abschwächung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 20 von 20 Punkten\n\nNach meiner Einschätzung beherrschst du auch dieses Ziel. **Die Prüfung ist gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A1** Ruhepotenzial | 4/4 | Negatives Innere aus der K⁺-Diffusion, Gleichgewicht mit gleich vielen Durchtritten in beide Richtungen, 0 mV beim Feldausgleich mit beiden Änderungen, Ionenpumpe. |\n| **A2** Ersatzschaltung | 4/4 | R_m ∥ C_m je Abschnitt, R_a dazwischen, Verzögerung und Spannungsteiler, sinkender Ladestrom, spannungsabhängiger Na⁺-Pfad mit Quelle. |\n| **A3** Verdeckter Regler | 4/4 | Beide Regeln richtig, R_a erkannt, R_m und C_m sauber ausgeschlossen, langsamerer Anstieg bei größerem C_m. |\n| **A4** Gleich hohe Spitzen | 4/4 | Kaliumkanäle richtig gewählt, die Na⁺-Erklärung mit der vollen Spitze widerlegt, Weg von Ring zu Ring vollständig. |\n| **B** Rechnung | 4/4 | 9 mV als zeitlicher Rückstand am selben Ort gedeutet, Gleichung und Abflachen richtig, passende Messung genannt. |\n\n**Vergleich mit der Musterlösung:** Sie schreibt in B\n\n\\[\nU(t)=27\\,\\mathrm{mV}\\left[1-(1/3)^{t/(2\\,\\mathrm{ms})}\\right]\n\\]\n\nDas ist dieselbe Funktion wie deine mit \\(\\tau\\approx1{,}82\\,\\mathrm{ms}\\). In A1 betont sie zusätzlich, dass die negativen Gegenionen nicht mitwandern können. Darum bleibt innen negative Ladung zurück.\n\nDamit hast du in deinem aktuellen Schwerpunkt **alle 16 Lernziele** geschafft.\n\nIn der Einheit sind noch **3 Lernkarten fällig**. Danach kannst du hier im Chat deinen nächsten Lernbereich wählen.\n\nMöchtest du zuerst die Lernkarten üben? Du kannst auch gleich die nächsten Bereiche ansehen, noch Fragen zur Prüfung stellen oder für heute aufhören."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+      "expectedStateVersion": 20,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "135c1f9b-71f3-5dc9-95e4-41366d05656f",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 26.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich möchte gern weiterlernen. Zeig mir bitte die nächsten Bereiche, damit ich mit dem nächsten Thema anfangen kann.",
+   "coach": [
+    "Gern. Diese Bereiche stehen zur Wahl:\n\n**Nah an dem, was du gerade gemacht hast**\n1. **Elektrische Körpersignale:** Er umfasst deine abgeschlossene Einheit und geht nur ein Stück darüber hinaus. Das wäre mein Vorschlag, wenn du direkt anknüpfen möchtest.\n2. **Reize und Sinneseindrücke:** der etwas größere Rahmen darum.\n\n**Ein neues Thema**\n\n3. **Eine Fahrt aus Messdaten vorhersagen:** ein Einstieg in Bewegungen und Messdaten.\n\n**Breite Auswahl**\n\n4. **Erweiterungen ohne festes Halbjahr**\n5. **Sekundarstufe II** oder das ganze Fach **Physik**\n\nWelchen Bereich möchtest du? Eine Nummer oder der Name genügt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deinen Vorschlag, Nummer 1: **Elektrische Körpersignale**.",
+   "coach": [
+    "**Elektrische Körpersignale** ist jetzt dein Schwerpunkt. 16 von 19 Lernzielen dort hast du schon.\n\nZuerst könntest du üben: In diesem Bereich sind **3 Lernkarten fällig**.\n\nFür das neue Thema stehen zwei Ziele zur Wahl:\n\n1. **Elektrische Dipolfelder mit dem EKG verknüpfen** (mein Vorschlag): wie das Herz als veränderlicher Dipol die Spannungen erzeugt, die ein EKG auf der Haut misst.\n2. **Nervenleitungs-Messverfahren physikalisch beurteilen:** wie man die Geschwindigkeit von Nervensignalen messen kann und welche elektrischen oder magnetischen Felder dabei eine Rolle spielen.\n\nWomit möchtest du anfangen: mit den Lernkarten, mit 1 oder mit 2?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:8779fed7-d023-5e59-ba49-89b5e4b0c854"
+      ],
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e19fccd7-6a35-5c9e-86e1-dcca76481e9c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deinen Vorschlag, Nummer 1: **Elektrische Dipolfelder mit dem EKG verknüpfen**.",
+   "coach": [
+    "**Dein aktives Lernziel: Elektrische Dipolfelder mit dem EKG verknüpfen**\n\nEin EKG misst Spannungen auf der Haut, obwohl die Quelle im Herzen liegt. Unser erstes Modell dafür ist ein **elektrischer Dipol**, also zwei gleich starke Quellen mit entgegengesetztem Vorzeichen:\n\n- Die **positive** Quelle liegt bei \\(x=+1\\,\\mathrm{cm}\\), die **negative** bei \\(x=-1\\,\\mathrm{cm}\\), beide bei \\(y=0\\).\n- Eine einzelne Quelle erzeugt im Abstand \\(r\\) das Potenzial \\(\\pm K/r\\), hier mit \\(K=12\\,\\mathrm{mV\\,cm}\\).\n- Bei zwei Quellen **addieren** sich die Potenziale:\n\n\\[\n\\varphi=\\frac{K}{r_+}-\\frac{K}{r_-}\n\\]\n\nDabei sind \\(r_+\\) und \\(r_-\\) die Abstände zur positiven und zur negativen Quelle.\n\n**Probier das Modell aus:**\n\n1. Wie groß ist \\(\\varphi\\) am Punkt \\((3\\,\\mathrm{cm}\\,|\\,0)\\)?\n2. Welches Potenzial haben alle Punkte auf der Geraden \\(x=0\\), also genau zwischen den Quellen? Warum?\n3. Erste Vermutung: Zwei Elektroden sitzen bei \\((5\\,|\\,0)\\) und \\((-5\\,|\\,0)\\) und messen eine Spannung. Was zeigen sie, wenn man den Dipol um seine Mitte um \\(90^\\circ\\) dreht?\n\nFalls dir das Potenzial als Begriff noch nicht vertraut ist, erkläre ich ihn dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2825b528-00ee-52d0-870e-686890cb1195"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 3
+   }
+  }
+ ]
+}

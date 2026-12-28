@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import reviewedTargets from '../../../backend/src/main/resources/curriculum-compatibility/national-course-targets.json'
 import withdrawnTasks from '../../../backend/src/main/resources/curriculum-compatibility/withdrawn-national-tasks-20261225.json'
 import type { CompositionView, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 
@@ -26,6 +27,14 @@ export const withdrawnNationalTasks: ReadonlySet<string> = new Set(Object.values
 
 export const isNationalCourseView = (view: Pick<CompositionView, 'viewId' | 'scope'>): boolean =>
   view.viewId.startsWith('de-de-gym-') && !view.scope.jurisdiction
+
+/** Goals a national course teaches although their older course tag names only the other course. The backend admits the
+ * same pairs for the learner (`NationalCourseTargets`), so these goals are visible in that view. */
+export function admittedNationalGoalIds(view: { viewId?: string; landscapeId?: string; scope?: { courseProfile?: string } }): ReadonlySet<string> {
+  const reviewed = reviewedTargets.find(row => row.landscapeId === view.landscapeId
+    && row.courseProfile === view.scope?.courseProfile && Object.values(row.views).includes(view.viewId ?? ''))
+  return new Set(Object.keys(reviewed?.blockByGoal ?? {}))
+}
 
 /** Independently derive each national offer from the course plan. No other view
  * can replace a task, a target or a learning place required by this course. */

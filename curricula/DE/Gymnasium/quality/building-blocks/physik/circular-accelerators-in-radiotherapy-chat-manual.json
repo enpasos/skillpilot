@@ -1,0 +1,1159 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "01476f17-ecda-5b06-973f-c09dd51a5620",
+ "label": "circular-accelerators-in-radiotherapy",
+ "title": "Kreisbeschleuniger in der Strahlentherapie",
+ "taskId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+ "contentSha256": "sha256:e82536761af0124d5c80f23b27a982df2665afeec89fff5421c0b136f0442316",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:497acc5fc61eb1adf0491df534c74a5e12081833d51b27c67af40322e8c6b58f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-145a88e0",
+  "focus": "Teilchensuche und Beschleuniger",
+  "blocks": 6,
+  "sequence": [
+   "light-clocks-in-motion",
+   "position-and-time-in-different-frames-of-reference",
+   "energy-and-momentum-in-a-linear-accelerator",
+   "finding-the-electron-mass-from-two-measurements",
+   "circular-accelerators-in-radiotherapy",
+   "searching-for-particles-at-an-accelerator"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-145a88e0/manual/walk-manual-transcript-119.json",
+   "finalSha256": "sha256:ff37f287f2ec9c8000451eceff139c72c1770c5a13de913d03e58059e473870e",
+   "sha256": "sha256:4b64d0688f1e88d7a6950c87de5ffb8581cc1bf88657dcb3fc3a9e5d618af0cd",
+   "bytes": 426325,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 81,
+   "firstGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 80
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+     "completed": true,
+     "turn": 84,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+     "completed": true,
+     "turn": 90,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 87,
+   "conversation": 9,
+   "stoppedAtGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 88,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba7d7948ea3446f324edcdf7281b655281e6af678ed4ec2214cc286995d9911c",
+    "rubricRevision": "sha256:e41a4c702f0913cdf675adaea2318a2545f11cfcc8776aa143f13591a675f1c8",
+    "fingerprint": "sha256:2471cead5353ee3f4432d5389893fa4c6be20df81c86e3de89ac28d3a3f64b39",
+    "passedAt": "2026-12-28T01:28:13.065169Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 92,
+   "taskCoverage": 1,
+   "handedInTurn": 93,
+   "evaluatedInTurn": 93,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 93,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 93,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba7d7948ea3446f324edcdf7281b655281e6af678ed4ec2214cc286995d9911c",
+    "rubricRevision": "sha256:e41a4c702f0913cdf675adaea2318a2545f11cfcc8776aa143f13591a675f1c8",
+    "fingerprint": "sha256:2471cead5353ee3f4432d5389893fa4c6be20df81c86e3de89ac28d3a3f64b39",
+    "passedAt": "2026-12-28T01:28:13.065169Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4e046c1c-bcc7-5e3c-9f71-f80d69027483",
+   "toTitle": "Standardmodell: Teilchenfamilien",
+   "to": {
+    "block": "searching-for-particles-at-an-accelerator",
+    "unitId": "e706cf34-5566-5233-a178-bc81458c1ff2"
+   },
+   "turn": 94,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 80,
+   "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 86,
+   "goalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 92,
+   "goalId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 94,
+   "goalId": "4e046c1c-bcc7-5e3c-9f71-f80d69027483",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:23:17.919Z",
+   "endedAt": "2026-12-28T01:24:57.061Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:25:59.287Z",
+   "endedAt": "2026-12-28T01:28:42.820Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2d62b444-796e-548d-aeee-cfd9c6665ddc": "Zyklotron und Synchrotron als Kreisbeschleuniger vergleichen",
+  "d1306bda-35ff-53e9-9458-3cbc128874d8": "Zyklotron und Strahlentherapie fachlich bewerten",
+  "5538a446-6788-5b3b-8a69-4e5326203a76": "Vier Blätter aus der Planung eines Therapiezentrums",
+  "4e046c1c-bcc7-5e3c-9f71-f80d69027483": "Standardmodell: Teilchenfamilien",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1"
+ },
+ "cost": {
+  "coachUsd": 0.8175,
+  "learnerUsd": 0.1658,
+  "totalUsd": 0.9833
+ },
+ "startedAt": "2026-12-28T01:23:17.919Z",
+ "finishedAt": "2026-12-28T01:28:42.820Z",
+ "transcript": [
+  {
+   "index": 80,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zyklotron und Synchrotron als Kreisbeschleuniger vergleichen\n\nBeide Maschinen halten geladene Teilchen auf gekrümmten Bahnen und beschleunigen sie dabei immer weiter. Solche Beschleuniger spielen auch in der Strahlentherapie eine Rolle.\n\nDie Einstiegsfrage: **Ein Proton kreist in einem Zyklotron und ist kurz darauf doppelt so schnell. Muss die Maschine jetzt auch doppelt so schnell takten?**\n\n**Deine erste Idee:**\n1. Welche Aufgabe hat in solchen Maschinen das elektrische Feld, welche das Magnetfeld?\n2. Was passiert im Zyklotron mit dem Bahnradius und der Umlaufzeit, wenn das Proton schneller wird?\n3. Was müsste sich ändern, wenn die Bahn stattdessen immer gleich groß bleiben soll, wie beim Synchrotron?\n\nVermutungen reichen. Wenn du lieber erst eine Erklärung mit Zahlen möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d1306bda-35ff-53e9-9458-3cbc128874d8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zyklotron und Synchrotron als Kreisbeschleuniger vergleichen\n\nFrühere Gespräche kann ich nicht sehen. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du dabei bereits selbst gelöst hast. Dann machen wir dort weiter.\n\nFalls du neu einsteigst, geht es um zwei Maschinen, die Teilchen auf gekrümmten Bahnen beschleunigen, etwa für die Strahlentherapie. Überleg dir dazu Folgendes:\n\n**Ein Proton kreist in einem Zyklotron mit festem Magnetfeld, zuerst mit 4,0 · 10⁶ m/s und kurz darauf doppelt so schnell. Muss die Wechselspannung der Maschine jetzt auch doppelt so schnell takten?**\n\nSchreib deine Vermutung mit einer kurzen Begründung, gern auch unfertig. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d1306bda-35ff-53e9-9458-3cbc128874d8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, nein: Die Takt-Frequenz bleibt gleich, weil aus q·v·B = m·v²/r folgt, dass r = m·v/(q·B) ist. Die Umlaufzeit T = 2πr/v = 2πm/(qB) hängt dann nicht von v ab, denn das schnellere Proton fliegt einfach einen doppelt so großen Kreis (gilt aber wohl nur, solange es viel langsamer als Licht ist, hier etwa 1–3 % von c).",
+   "coach": [
+    "**Richtig, und gut begründet.** Der doppelt so große Kreis gleicht das doppelte Tempo genau aus, deshalb bleiben Umlaufzeit und Takt gleich. Auch deine Einschränkung stimmt: Bei etwa 1–3 % von c passt die nichtrelativistische Rechnung gut.\n\nJetzt kommen Energiezufuhr und Synchrotron dazu.\n\n**Zwei Maschinen für Heliumkerne**\n\nEin Technikmuseum plant zwei Modelle für Heliumkerne. Ein Heliumkern hat die Ladung q = 3,204 · 10⁻¹⁹ C und die Masse m = 6,645 · 10⁻²⁷ kg. Rechne ohne relativistische Korrekturen. Die Bahnen liegen senkrecht zum Magnetfeld.\n\n**a) Zyklotron:** Überall herrscht 1,20 T, die äußerste Bahn hat den Radius 0,40 m. Jemand verdoppelt die Spannung am Spalt. Begründe, was sich am Tempo auf der äußersten Bahn und an der Zahl der Spaltdurchgänge ändert. Die Kerne starten fast aus der Ruhe. Erkläre dabei auch, welche Aufgabe das elektrische und welche das magnetische Feld hat.\n\n**b) Synchrotron:** Die Bahn hat immer den Radius 5,0 m. Während der Beschleunigung sinkt die Umlaufzeit von 1,50 µs auf 1,00 µs. Bestimme, um welchen Faktor Tempo und Flussdichte gewachsen sind. Berechne die Flussdichte am Ende.\n\n**c)** Auf einer Tafel zum Synchrotron steht: „In T = 2πm/(qB) kommt das Tempo nicht vor. Also reicht auch hier ein fester Takt.“ Finde den Fehler und beschreibe, wie die Wechselspannung stattdessen arbeiten muss.\n\nDu kannst alles zusammen oder Teil für Teil schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zyklotron**\n\nAufgaben der Felder: Das elektrische Feld am Spalt erhöht die Energie (bei jedem Durchgang um q·U). Das Magnetfeld macht keine Arbeit, weil die Lorentzkraft senkrecht zur Geschwindigkeit steht. Es lenkt die Kerne nur auf die Kreisbahn, sodass sie wieder zum Spalt kommen.\n\nEndtempo aus q·v·B = m·v²/r:\nv = q·B·r/m = (3,204·10⁻¹⁹ · 1,20 · 0,40) / 6,645·10⁻²⁷ m/s ≈ 2,31·10⁷ m/s (knapp 8 % von c)\n\nDie Spannung kommt darin nicht vor, also **bleibt das Tempo auf der äußersten Bahn gleich**.\n\nZahl der Durchgänge: N = E_kin/(q·U). E_kin = ½mv² bleibt gleich, q·U verdoppelt sich, also **halbiert sich N**. Die Bahnradien wachsen in größeren Schritten und der Rand ist früher erreicht.\n\n**b) Synchrotron**\n\nr ist fest, also v = 2πr/T, d. h. v ~ 1/T.\nv₂/v₁ = T₁/T₂ = 1,50/1,00 = **1,5**\n\nB = m·v/(q·r), bei festem r ist B ~ v, also wächst **B auch um den Faktor 1,5**.\n\nAm Ende: v₂ = 2π·5,0 m / 1,00·10⁻⁶ s ≈ 3,14·10⁷ m/s\nB₂ = m·v₂/(q·r) = (6,645·10⁻²⁷ · 3,14·10⁷)/(3,204·10⁻¹⁹ · 5,0) T ≈ **0,130 T**\n\nProbe: B₂ = 2πm/(q·T₂) ergibt auch 0,130 T.\n\n**c) Fehler auf der Tafel**\n\nT = 2πm/(qB) hängt zwar nicht vom Tempo ab, aber von B. Ein fester Takt geht nur, wenn B konstant ist. Im Synchrotron wird B erhöht, damit r trotz wachsendem Tempo gleich bleibt. Deshalb sinkt T.\n\nDie Frequenz der Wechselspannung muss also während der Beschleunigung steigen, passend zu B (f = qB/(2πm)). Bei einer Periode pro Umlauf geht sie von 1/1,50 µs ≈ 0,667 MHz auf 1/1,00 µs = 1,00 MHz, auch Faktor 1,5.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle drei Teile stimmen**, Rechnungen und Begründungen. Besonders sauber: Du hast erklärt, warum die höhere Spannung nur die Zahl der Durchgänge ändert, und die Flussdichte auf zwei Wegen bestätigt.\n\nFür das Lernziel fehlen noch die Beschleunigungsphase und die Grenzen beider Maschinen. Dazu eine letzte Aufgabe mit den Heliumkernen:\n\n**1. Phase:** Im Synchrotron stimmt die Frequenz der Wechselspannung. Worauf muss außerdem in dem Moment geachtet werden, in dem die Kerne am Spalt ankommen, und warum?\n\n**2. Grenze des Zyklotrons:** Jemand schlägt vor: „Wir bauen das Zyklotron mit 1,20 T einfach immer größer und behalten den festen Takt. Dann erreichen die Kerne auch 50 % der Lichtgeschwindigkeit.“ Beurteile das und begründe, was mit den Kernen am Spalt passiert.\n\n**3. Grenzen des Synchrotrons:** Die Magnete des Rings (r = 5,0 m) arbeiten nur zwischen 0,050 T und 1,50 T zuverlässig. Erkläre, was daraus für den Start der Kerne und für ihre höchste erreichbare Energie folgt. Rechnen musst du hier nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Phase**\n\nDie Frequenz allein reicht nicht, auch der Zeitpunkt muss passen. Wenn die (positiven) Kerne am Spalt ankommen, muss das E-Feld in Flugrichtung zeigen, sonst werden sie gebremst.\n\nAm besten kommen sie außerdem nicht genau beim Spannungsmaximum an, sondern etwas davor, während die Spannung noch steigt:\n- Ein zu schneller Kern kommt früher an, bekommt weniger Spannung und damit weniger Energie.\n- Ein zu langsamer Kern kommt später an und bekommt mehr.\n\nSo bleibt das Teilchenpaket zusammen. Das gilt, solange ein schnellerer Kern wirklich früher ankommt, was ich hier ohne Relativistik annehme.\n\n**2. Grenze des Zyklotrons**\n\nDer Vorschlag funktioniert nicht. Bei 50 % von c muss man relativistisch rechnen: T = 2πγm/(qB) mit γ = 1/√(1 − 0,5²) ≈ 1,15. Die Umlaufzeit ist dort also etwa 15 % länger als am Anfang, der Takt bleibt aber gleich.\n\nDie Kerne kommen deshalb bei jedem Umlauf etwas später am Spalt an, und diese Verspätung summiert sich. Irgendwann ist das Feld beim Ankommen falsch gepolt und bremst sie. Ein größeres Zyklotron hilft also nicht.\n\n**3. Grenzen des Synchrotrons**\n\nAus q·v·B = m·v²/r folgt für den Impuls p = q·B·r. Bei festem r gehört zu jedem B also ein bestimmter Impuls (diese Beziehung gilt auch relativistisch mit p = γmv).\n\n- **Start:** Unter 0,050 T arbeiten die Magnete nicht zuverlässig. Die Kerne dürfen deshalb nicht aus der Ruhe starten, sondern müssen schon mit einem Mindestimpuls q · 0,050 T · r eingeschossen werden. Dafür braucht man einen Vorbeschleuniger, z. B. einen Linearbeschleuniger oder ein Zyklotron.\n- **Höchste Energie:** Bei 1,50 T ist p_max = q · 1,50 T · r erreicht. Damit ist auch die Energie begrenzt. Mehr ginge nur mit größerem Radius oder stärkeren Magneten. Um die Energie dort auszurechnen, müsste man relativistisch rechnen, denn v = qBr/m ergäbe mehr als c.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Aus meiner Sicht beherrschst du das Lernziel „Zyklotron und Synchrotron als Kreisbeschleuniger vergleichen“, und das ist gespeichert.**\n\n- **Phase:** Du hast nicht nur die richtige Feldrichtung genannt, sondern auch erklärt, warum die Ankunft bei steigender Spannung das Paket zusammenhält, und deine Annahme dazu offengelegt.\n- **Zyklotron:** Die Verspätung wächst von Umlauf zu Umlauf, bis das Feld die Kerne bremst. Genau deshalb reicht Vergrößern nicht.\n- **Synchrotron:** Vorbeschleuniger und Höchstimpuls sind richtig begründet. Stark war auch der Hinweis, dass v = qBr/m hier mehr als c ergäbe.\n\nVon den Lernkarten dieser Einheit sind jetzt **2 Karten fällig**. Danach wäre als Nächstes „Zyklotron und Strahlentherapie fachlich bewerten“ dran.\n\nSollen wir mit den 2 Karten weitermachen, oder möchtest du vorher noch Fragen zum gerade Gelernten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d1306bda-35ff-53e9-9458-3cbc128874d8"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: **2 fällige Karten** warten im Kartenfenster auf dich. Deck sie dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib wieder „weiter“. Dann geht es mit „Zyklotron und Strahlentherapie fachlich bewerten“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "43ceec56-9e9d-56e6-802d-f18ac16340e9",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 65,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zyklotron und Strahlentherapie fachlich bewerten\n\nDu kennst jetzt die Maschine. Nun geht es darum, was ihr Strahl im Körper anrichtet: Trifft er wirklich nur das Ziel? Probier es direkt an dieser Aufgabe, oder sag Bescheid, wenn ich zuerst erklären soll, wie Protonen ihre Energie im Gewebe abgeben.\n\n**Wo bleibt die Bewegungsenergie?**\n\nIn einer Schulsimulation verlässt ein Protonenstrahl ein Zyklotron. Jedes Proton hat dann 11 MeV. Der Strahl trifft auf zwei baugleiche Folien. Nach der ersten Folie hat jedes Proton noch 7 MeV, nach der zweiten noch 1 MeV. Die verlorene Energie bleibt ganz in der jeweiligen Folie. Der bestrahlte Teil jeder Folie wiegt 0,20 g. Es gilt 1 MeV ≈ 1,602 · 10⁻¹³ J. Die Daten sind erfunden.\n\n**a)** Erkläre, wie das Proton seine Energie im Zyklotron gewonnen hat und welche Aufgabe das Magnetfeld dabei hatte. Berechne die Zahl der Spaltdurchgänge bei einer Spannung von 55 kV. Das Proton startet fast aus der Ruhe.\n\n**b)** Es fliegen 3,0 · 10⁹ Protonen durch beide Folien. Berechne die Energiedosis in jeder Folie.\n\n**c)** Die zweite Folie steht nun für das Ziel, die erste für gesundes Gewebe davor. Das Ziel soll 12 Gy bekommen. Bestimme die nötige Zahl der Protonen und die Dosis im gesunden Gewebe.\n\n**d)** Der Strahl bleibt wie in c). Vor den beiden Folien steht aber noch eine dritte baugleiche Folie, von der im Plan nichts steht. Auch sie steht für gesundes Gewebe. Die Protonen bleiben jetzt im Ziel stecken. Berechne die Dosis im Ziel und in beiden gesunden Folien. Beurteile damit den Satz: „Das Zyklotron schießt die Protonen genau ins Ziel. Gesundes Gewebe ist sicher.“"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d1306bda-35ff-53e9-9458-3cbc128874d8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e046c1c-bcc7-5e3c-9f71-f80d69027483"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest und diese Sitzung abgelaufen ist, wähle auf skillpilot.com einfach wieder „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zyklotron und Strahlentherapie fachlich bewerten\n\nDie Leitfrage: Protonen mit 150 MeV treffen auf Wasser, das hier für Gewebe steht. **Bekommt nur das Ziel in der Tiefe die Energie ab?**\n\n**1. Wie das Proton Energie bekommt**\nIm Zyklotron beschleunigt das **elektrische Feld** das Proton bei jedem Durchgang durch den Spalt. Das **Magnetfeld** lenkt es auf Halbkreisen zum Spalt zurück. Bei 50 kV gewinnt es pro Durchgang 50 keV und braucht für 150 MeV also rund 3000 Durchgänge. Am Ende ist es etwa halb so schnell wie Licht. Deshalb müssen Therapiezyklotrone ihr Magnetfeld oder ihren Takt anpassen.\n\n**2. Wo die Energie im Körper bleibt**\nJe höher die Energie, desto tiefer dringt das Proton ein. Gerundete Werte für Wasser:\n\n| Energie | Reichweite |\n|---|---|\n| 70 MeV | 4,1 cm |\n| 100 MeV | 7,7 cm |\n| 150 MeV | 15,8 cm |\n\nJe langsamer das Proton wird, desto länger wirkt seine Kraft auf die Elektronen in jedem Atom. Deshalb gibt es **kurz vor dem Ende besonders viel Energie pro Zentimeter** ab. Dahinter kommt fast nichts mehr an.\n\n**3. Nutzen und Risiko**\n- **Nutzen:** hohe Dosis im Ziel und fast keine dahinter.\n- **Risiko:** Auch das Gewebe davor bekommt Dosis ab.\n- **Unsicherheit:** Ist die Reichweite nur auf 3 % bekannt, sind das hier rund 0,5 cm. Das starke Ende kann dann gesundes Gewebe treffen oder den Rand des Ziels verfehlen.\n\n**Jetzt du:** Das Ziel soll die letzten 4,1 cm der Bahn ausfüllen, also dort beginnen, wo das Proton noch 70 MeV hat. Vor dem Ziel bleiben somit 80 der 150 MeV, mehr als die Hälfte.\n\n**Wie kann die Dosis dort trotzdem kleiner sein als im Ziel?**\n\nEine erste Vermutung reicht. Du kannst auch nachfragen, wenn etwas unklar ist. Falls du zu diesem Ziel schon Aufgaben gelöst hast, sag mir kurz welche, dann knüpfe ich daran an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e046c1c-bcc7-5e3c-9f71-f80d69027483"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es kommt auf die Energie pro Zentimeter an: Die 80 MeV verteilen sich auf 15,8 cm − 4,1 cm = 11,7 cm, also etwa 6,8 MeV/cm, im Ziel sind es 70 MeV auf 4,1 cm, also etwa 17 MeV/cm. Das liegt wohl daran, dass das Proton vorne noch schnell ist und deshalb kürzer auf jedes Elektron wirkt.",
+   "coach": [
+    "**Richtig, und deine Begründung passt auch.** Vorne ist das Proton schneller, wirkt kürzer auf jedes Elektron und gibt deshalb weniger Energie ab.\n\nEin Schritt fehlt noch bis zur Dosis: Sie ist **Energie pro Masse**. Bei gleichem Strahlquerschnitt und gleicher Dichte hat jeder Zentimeter dieselbe Masse. Darum darfst du hier die Energien pro Zentimeter vergleichen: 17 zu 6,8 ist etwa der Faktor 2,5, passend zu 2,0 Gy im Ziel und 0,80 Gy davor.\n\nJetzt wendest du das selbst an.\n\n### Wo bleibt die Bewegungsenergie?\n\nIn einer Schulsimulation verlässt ein Protonenstrahl ein Zyklotron. Jedes Proton hat dann 11 MeV. Der Strahl trifft auf zwei baugleiche Folien. Nach der ersten Folie hat jedes Proton noch 7 MeV, nach der zweiten noch 1 MeV. Die verlorene Energie bleibt ganz in der jeweiligen Folie. Der bestrahlte Teil jeder Folie wiegt 0,20 g. Es gilt 1 MeV ≈ 1,602 · 10⁻¹³ J. Die Daten sind erfunden.\n\n**a)** Erkläre, wie das Proton seine Energie im Zyklotron gewonnen hat und welche Aufgabe das Magnetfeld dabei hatte. Berechne die Zahl der Spaltdurchgänge bei einer Spannung von 55 kV. Das Proton startet fast aus der Ruhe.\n\n**b)** Es fliegen 3,0 · 10⁹ Protonen durch beide Folien. Berechne die Energiedosis in jeder Folie.\n\n**c)** Die zweite Folie steht nun für das Ziel, die erste für gesundes Gewebe davor. Das Ziel soll 12 Gy bekommen. Bestimme die nötige Zahl der Protonen und die Dosis im gesunden Gewebe.\n\n**d)** Der Strahl bleibt wie in c). Vor den beiden Folien steht aber noch eine dritte baugleiche Folie, von der im Plan nichts steht. Auch sie steht für gesundes Gewebe. Die Protonen bleiben jetzt im Ziel stecken. Berechne die Dosis im Ziel und in beiden gesunden Folien. Beurteile damit den Satz: „Das Zyklotron schießt die Protonen genau ins Ziel. Gesundes Gewebe ist sicher.“\n\nSchick mir deinen Rechenweg, gern alles auf einmal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Das **elektrische Feld** im Spalt beschleunigt das Proton bei jedem Durchgang und gibt ihm Energie. Das **Magnetfeld** lenkt es auf Halbkreisen zurück zum Spalt. Seine Kraft steht senkrecht zur Geschwindigkeit, deshalb verrichtet es keine Arbeit und liefert keine Energie.\nPro Durchgang: ΔE = e · U = 55 keV\nn = 11 MeV / 0,055 MeV = **200 Durchgänge**\n\n**b)** D = E/m = N · ΔE / m mit m = 2,0 · 10⁻⁴ kg\nFolie 1 (ΔE = 11 − 7 = 4 MeV): E = 3,0·10⁹ · 4 · 1,602·10⁻¹³ J = 1,92·10⁻³ J, also **D₁ ≈ 9,6 Gy**\nFolie 2 (ΔE = 7 − 1 = 6 MeV): E = 2,88·10⁻³ J, also **D₂ ≈ 14,4 Gy**\n\n**c)** Die Dosis ist proportional zur Protonenzahl:\nN = 3,0·10⁹ · 12 / 14,4 = **2,5·10⁹ Protonen**\nGesunde Folie: D = 12 Gy · 4/6 = **8,0 Gy**\n\n**d)** Die Folien sind baugleich, und der Verlust hängt davon ab, mit welcher Energie das Proton ankommt:\n- neue Folie (gesund): 11 → 7 MeV, ΔE = 4 MeV, **D = 8,0 Gy**\n- bisherige erste Folie (gesund): 7 → 1 MeV, ΔE = 6 MeV, **D = 12 Gy**\n- Ziel: 1 → 0 MeV, ΔE = 1 MeV, **D = 2,0 Gy**\n\nKontrolle: 4 + 6 + 1 = 11 MeV, passt.\n\n**Bewertung:** Der Satz ist falsch. Das Zyklotron legt nur die Energie fest, wo die Protonen stoppen, hängt auch davon ab, was auf dem Weg liegt. Schon nach Plan bekommt das gesunde Gewebe davor 8 Gy. Mit der zusätzlichen Schicht rutscht das starke Ende der Bahn ins gesunde Gewebe: Dort sind es 12 Gy, im Ziel nur 2 statt 12 Gy. Das Ziel ist also stark unterdosiert und gesundes Gewebe überlastet. Deshalb muss man die Reichweite vorher genau kennen. Der Vorteil, dass hinter dem Stopppunkt fast nichts ankommt, bleibt, macht das Gewebe davor aber nicht sicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, auch die Bewertung.** Damit ist „Zyklotron und Strahlentherapie fachlich bewerten“ aus meiner Sicht gemeistert und gespeichert.\n\n- **a)** Du hast die Aufgaben von elektrischem Feld und Magnetfeld sauber getrennt und die 200 Durchgänge richtig berechnet.\n- **b) und c)** Beide Dosen (9,6 Gy und 14,4 Gy), die Protonenzahl und die 8,0 Gy davor stimmen.\n- **d)** Stark ist, dass du für jede Folie neu überlegt hast, mit welcher Energie das Proton ankommt. Daraus folgt dein Schluss: Schon eine nicht eingeplante Schicht verschiebt das starke Ende ins gesunde Gewebe.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach ginge es mit der Prüfungsaufgabe **„Vier Blätter aus der Planung eines Therapiezentrums“** weiter, die die Einheit abschließt.\n\n**Möchtest du jetzt die Karte wiederholen, oder hast du vorher noch Fragen zum Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1306bda-35ff-53e9-9458-3cbc128874d8",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5538a446-6788-5b3b-8a69-4e5326203a76"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Wiederholung ist gestartet, mit **1 fälligen Karte**. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib danach wieder **„weiter“**. Dann geht es zur Prüfungsaufgabe **„Vier Blätter aus der Planung eines Therapiezentrums“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "43ceec56-9e9d-56e6-802d-f18ac16340e9",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 69,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vier Blätter aus der Planung eines Therapiezentrums\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal zusammen ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teile.\n\n---\n\nEin Zentrum für Strahlentherapie plant eine neue Anlage. Du prüfst vier Blätter aus der Planungsmappe. Die Messwerte und Pläne sind für diese Aufgabe erfunden. Für die Bahnen in den Magneten der Teile A bis C gilt: Die Ionen fliegen im Vakuum senkrecht zu einem homogenen Magnetfeld. Benutze die Elementarladung e = 1,602 · 10⁻¹⁹ C, die Protonenmasse 1,673 · 10⁻²⁷ kg und die Lichtgeschwindigkeit c = 3,00 · 10⁸ m/s.\n\n### A.\nEine Ionenquelle liefert nur eine Sorte positiver Ionen. Die Ionen starten fast aus der Ruhe und durchlaufen eine Spannung von 24,0 kV. Danach fliegen sie in einem Prüfmagneten mit 0,100 T einen Halbkreis. Eintritt und Auftreffpunkt liegen 63,1 cm auseinander. Dieser Abstand ist auf 0,2 cm genau, Spannung und Flussdichte gelten als exakt. Vier Sorten stehen zur Wahl:\n\n| Ion | Ladung | Masse in 10⁻²⁷ kg |\n|---|---|---|\n| H⁺ | 1e | 1,67 |\n| He²⁺ | 2e | 6,64 |\n| C⁴⁺ | 4e | 19,9 |\n| C⁶⁺ | 6e | 19,9 |\n\nBerechne aus Spannung und Halbkreis den Quotienten |q|/m der Ionen. Begründe, welche Sorten nach dieser Messung infrage kommen. Ein Detektor misst zusätzlich, dass jedes Ion nach dem Durchlaufen der Spannung eine Bewegungsenergie von rund 2,31 · 10⁻¹⁴ J hat. Bestimme damit die Ionensorte.\n\n### B.\nEin ideales Zyklotron soll Protonen für ein Synchrotron vorbeschleunigen. Im Zyklotron herrschen 1,20 T, die äußerste Bahn hat den Radius 0,350 m. Von dort gelangen die Protonen mit unverändertem Tempo in den Ring des Synchrotrons. Dort sollen sie auf einer Bahn mit dem Radius 4,00 m umlaufen. Die Ringmagnete arbeiten nur von 0,100 T bis 1,50 T zuverlässig. Prüfe durch eine Rechnung, ob der Ring die Protonen beim Eintritt auf dieser Bahn halten kann. Gib auch an, wie viel Tesla zwischen der nötigen Flussdichte und der unteren Grenze dieses Bereichs liegen.\n\nSpäter sollen andere positive Ionen mit einem anderen Quotienten |q|/m denselben Weg nehmen. Das Zyklotronfeld und beide Radien bleiben gleich, der Takt des Zyklotrons wird angepasst. Begründe, ob die Ringmagnete beim Eintritt dann eine andere Flussdichte brauchen.\n\nFür Protonen bei 1,50 T im Ring hat jemand aus v = eBr/m das Tempo 5,7 · 10⁸ m/s berechnet. Erkläre, warum dieses Ergebnis nicht stimmen kann und welche Annahme des Modells hier versagt.\n\n### C.\nIn einem anderen Synchrotron laufen Protonen auf einer Sollbahn mit dem Radius 6,00 m um. Sie sind langsam gegenüber dem Licht. In einem kurzen Zeitabschnitt steigt die Flussdichte um 8,0 %. Danach kreisen die Protonen mit dem Radius 5,70 m. Behandle das Magnetfeld während jedes einzelnen Umlaufs als konstant. Im Protokoll steht: „Das stärkere Magnetfeld hat die Protonen zu schnell gemacht. Beim nächsten Versuch soll das elektrische Feld ihnen weniger Energie je Umlauf geben.“ Der Anstieg des Magnetfelds soll dabei gleich bleiben. Berechne, um welchen Faktor sich das Tempo tatsächlich geändert hat und welcher Faktor für die Sollbahn nötig gewesen wäre. Beurteile damit beide Sätze des Protokolls und begründe dein Urteil mit den Kräften der beiden Felder.\n\nStell dir nun vor, dass die Protonen im Ring um den nötigen Faktor schneller werden und auf der Sollbahn bleiben. In einem idealen Zyklotron werden langsame Protonen um denselben Faktor schneller. In beiden Maschinen soll zu jedem Umlauf eine Schwingung der Wechselspannung am Spalt gehören. Gib für beide Maschinen an, um welchen Faktor sich die Umlaufzeit ändert. Leite daraus ab, ob und wie die Periode der Wechselspannung jeweils geändert werden muss. Begründe das mit der Richtung, in die das elektrische Feld beim Eintreffen der Protonen wirken muss. Erkläre zuletzt, warum ein Zyklotron mit überall gleichem Magnetfeld und fester Periode Protonen nicht bis nahe an die Lichtgeschwindigkeit bringen kann.\n\n### D.\nFür ein Körpermodell liegen zwei Pläne P und Q mit Protonen aus einem Zyklotron vor. Z ist das Ziel. H ist ein kleines gesundes Organ direkt hinter dem Ziel, vom Strahl in Plan P aus gesehen. V ist das übrige gesunde Gewebe. In Plan Q kommt der Strahl von der Seite und zielt an H vorbei. Die Reichweite im Körper ist nicht genau bekannt. Die Tabelle nennt deshalb die aufgenommene Energie für zwei Fälle: Die Protonen kommen so weit wie berechnet, oder sie kommen 4 mm weiter.\n\n| Bereich | Masse | Plan P, wie berechnet | Plan P, 4 mm weiter | Plan Q, wie berechnet | Plan Q, 4 mm weiter |\n|---|---|---|---|---|---|\n| Z | 0,050 kg | 0,100 J | 0,092 J | 0,100 J | 0,096 J |\n| V | 0,200 kg | 0,120 J | 0,116 J | 0,180 J | 0,184 J |\n| H | 0,010 kg | 0 J | 0,012 J | 0,001 J | 0,001 J |\n\nIn einem Werbetext steht: „Bei berechneter Reichweite entfallen in Plan P rund 45 % der insgesamt in Z, V und H aufgenommenen Energie auf das Ziel. In Plan Q sind es nur rund 36 %. Plan P schont deshalb jedes gesunde Gewebe besser, denn Protonen bleiben im Ziel stehen.“ Berechne die Energiedosis in allen drei Bereichen für beide Pläne und beide Fälle. Beurteile den Werbetext Satz für Satz, auch seine Begründung. Wäge dann Nutzen und Risiko der beiden Pläne ab und entscheide dich mit Begründung für einen.\n\nFür ein Ziel, das weniger tief liegt, soll die Reichweite im Körper kürzer werden. Ein Techniker will dafür nur die Spannung am Spalt des Zyklotrons verkleinern. Das Magnetfeld und der Radius, bei dem die Protonen das Zyklotron verlassen, bleiben gleich. Beurteile, ob sich die Reichweite dadurch ändert, und begründe es mit der Bahn im Zyklotron. Nenne außerdem eine Maßnahme außerhalb der Maschine, mit der man die Reichweite im Körper verkürzen kann, und erkläre, wie sie wirkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5538a446-6788-5b3b-8a69-4e5326203a76"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e046c1c-bcc7-5e3c-9f71-f80d69027483"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ionensorte**\n\nAus qU = ½mv² und r = mv/(qB) folgt |q|/m = 2U/(B²r²), mit r = 63,1 cm / 2 = 0,3155 m.\n\n|q|/m = 2 · 24 000 V / ((0,100 T)² · (0,3155 m)²) = **4,82 · 10⁷ C/kg**\n\nUnsicherheit: Für d = 62,9 cm bis 63,3 cm liegt der Wert zwischen 4,85 · 10⁷ und 4,79 · 10⁷ C/kg.\n\n| Ion | \\|q\\|/m in 10⁷ C/kg | passt? |\n|---|---|---|\n| H⁺ | 9,59 | nein |\n| He²⁺ | 4,83 | ja |\n| C⁴⁺ | 3,22 | nein |\n| C⁶⁺ | 4,83 | ja |\n\nNach der Ablenkung kommen **He²⁺ und C⁶⁺** infrage. Die Bahn hängt nur von |q|/m ab, deshalb kann sie die beiden nicht trennen.\n\nDie Energie E = qU hängt dagegen von der Ladung ab:\n- He²⁺: 2e · 24 kV = 7,69 · 10⁻¹⁵ J\n- C⁶⁺: 6e · 24 kV = 2,31 · 10⁻¹⁴ J\n\nAlso ist es **C⁶⁺**.\n\n**B. Vorbeschleuniger und Ring**\n\nv = eB_Z·r/m = 1,602·10⁻¹⁹ · 1,20 · 0,350 / 1,673·10⁻²⁷ = 4,02 · 10⁷ m/s (etwa 0,13 c, klassisch noch vertretbar)\n\nB_Ring = mv/(eR) = B_Z · r/R = 1,20 T · 0,350/4,00 = **0,105 T**\n\nDas liegt im Bereich, der Ring kann die Protonen also halten. Der Abstand zur unteren Grenze ist **0,005 T**.\n\nAndere Ionen: In B_Ring = B_Z · r/R kommt q/m nicht vor. Ein größeres q/m macht die Ionen im Zyklotron im gleichen Verhältnis schneller, im Ring lassen sie sich aber auch im gleichen Verhältnis leichter ablenken. Es bleibt bei **0,105 T**.\n\n5,7 · 10⁸ m/s: Das ist größer als c und deshalb unmöglich. Das Modell nimmt an, dass der Impuls m·v mit konstanter Masse ist. Nahe c gilt das nicht mehr. Man muss relativistisch rechnen (p = γmv), der Impuls wächst weiter, v bleibt aber unter c.\n\n**C. Synchrotron**\n\nv = eBr/m, also v₂/v₁ = (B₂/B₁) · (r₂/r₁) = 1,08 · 5,70/6,00 = **1,026**\n\nFür die Sollbahn (r gleich) wäre **1,08** nötig gewesen.\n\n- Satz 1 ist falsch. Die Magnetkraft steht senkrecht zur Geschwindigkeit, verrichtet keine Arbeit und macht niemanden schneller. Die 2,6 % stammen vom elektrischen Feld. Die Protonen waren für das stärkere Feld **zu langsam**: Die Lorentzkraft evB ist größer, als für die Sollbahn (mv²/r) nötig ist, und zieht sie nach innen.\n- Satz 2 ist falsch. Weniger Energie würde die Bahn noch enger machen. Das elektrische Feld muss **mehr** Energie je Umlauf geben. Wegen E ∝ v² müsste die Energie um den Faktor 1,08² = 1,166 steigen, sie stieg nur um 1,026² = 1,053. Der Zuwachs müsste also gut dreimal so groß sein.\n\nUmlaufzeiten:\n- Synchrotron: T = 2πr/v, r bleibt gleich, also Faktor 1/1,08 = **0,926**. Die Periode der Spannung muss um diesen Faktor verkürzt werden.\n- Zyklotron: T = 2πm/(eB), v kommt nicht vor, also Faktor **1**. Der Radius wächst mit v. Die Periode bleibt gleich.\n\nBegründung: Beim Eintreffen der Protonen am Spalt muss das elektrische Feld in Flugrichtung zeigen, damit es beschleunigt. Dafür muss eine Schwingung genau so lang wie ein Umlauf sein. Sonst kommen die Protonen nach und nach zur falschen Phase an und werden irgendwann gebremst.\n\nNahe c: Dann gilt T = 2πγm/(eB), und γ wächst mit dem Tempo. Bei festem B wird die Umlaufzeit länger. Bei fester Periode kommen die Protonen immer später, bis das Feld gegen die Flugrichtung zeigt.\n\n**D. Die zwei Pläne**\n\nD = E/m:\n\n| Bereich | P berechnet | P +4 mm | Q berechnet | Q +4 mm |\n|---|---|---|---|---|\n| Z | 2,00 Gy | 1,84 Gy | 2,00 Gy | 1,92 Gy |\n| V | 0,60 Gy | 0,58 Gy | 0,90 Gy | 0,92 Gy |\n| H | 0 Gy | **1,20 Gy** | 0,10 Gy | 0,10 Gy |\n\nWerbetext:\n- Satz 1: P: 0,100/0,220 = 45 %. Das stimmt.\n- Satz 2: Q: 0,100/0,281 = 36 %. Das stimmt auch. Beides sind aber Energieanteile für nur einen Fall und sagen nichts über die Dosis in einzelnen Geweben.\n- Satz 3, „schont jedes gesunde Gewebe besser“: falsch. Für V stimmt es, für H nur bei berechneter Reichweite. Bei 4 mm mehr bekommt H 1,20 Gy statt 0,10 Gy.\n- Begründung „Protonen bleiben im Ziel stehen“: Das ist so nicht sicher, weil die Reichweite unsicher ist. Außerdem geben die Protonen auch schon vor dem Ziel Energie ab (V).\n\nAbwägung: P belastet V weniger (0,60 statt 0,90 Gy) und H im günstigen Fall gar nicht. Dafür ist das Risiko für H hoch, und das Ziel verliert bei Überschreitung 8 % (Q nur 4 %).\n\nIch entscheide mich für **Q**: H bleibt in beiden Fällen bei 0,10 Gy und das Ziel wird zuverlässiger getroffen. Der Preis sind rund 50 % mehr Dosis in V. Das setzt voraus, dass H empfindlich ist und V diese Dosis verträgt. Grenzwerte dafür sind nicht angegeben.\n\n**Der Vorschlag des Technikers**\n\nDie Reichweite ändert sich **nicht**. Beim Austritt gilt E = (eBr)²/(2m), die Spannung kommt darin nicht vor. Mit kleinerer Spannung gewinnt das Proton pro Durchgang weniger Energie, läuft also mehr Runden auf enger gestuften Halbkreisen und kommt beim selben Radius mit derselben Energie heraus.\n\nAußerhalb der Maschine kann man eine **Bremsschicht** (z. B. eine Kunststoffplatte oder Wasser) vor den Körper in den Strahl stellen. Die Protonen verlieren dort schon Energie, treten langsamer in den Körper ein und kommen weniger weit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden mit 12 von 12 Punkten\n\nDamit ist **„Vier Blätter aus der Planung eines Therapiezentrums“** aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Ionensorte** | 3/3 | \\|q\\|/m ist richtig hergeleitet. Du hast erkannt, dass He²⁺ und C⁶⁺ dieselbe Bahn ergeben, und erst mit der Energie C⁶⁺ bestimmt. |\n| **B. Ring** | 3/3 | 0,105 T mit 0,005 T Abstand zur Grenze, gleiche Flussdichte für andere Ionen und die Grenze von m·v nahe c sind richtig begründet. |\n| **C. Synchrotron** | 3/3 | Du hast beide Protokollsätze mit den Kräften widerlegt. Auch Umlaufzeiten, Takt und die Grenze des Zyklotrons stimmen. |\n| **D. Bestrahlungspläne** | 3/3 | Alle Dosen stimmen, die Abwägung nennt das Risiko für H und die höhere Dosis in V, und der Vorschlag des Technikers ist sauber widerlegt. |\n\n**Zwei Ergänzungen aus der Musterlösung**, ohne Einfluss auf die Punkte:\n- **Zu D:** Die 0,60 Gy in V sind nur ein **Mittelwert**. Einzelne Stellen in V können deutlich mehr abbekommen, das zeigt die Tabelle nicht. Bei einer echten Planung wäre das ein wichtiger Punkt. Auch deine Wahl von Q ist nicht die einzig mögliche: P lässt sich vertreten, wenn man das Risiko für H ausdrücklich in Kauf nimmt oder verkleinert.\n- **Zu C:** Die Daten zeigen, dass die Protonen zu wenig Energie bekommen haben, aber nicht, warum. Die Spannung kann zu klein gewesen sein oder die Phase nicht gepasst haben.\n\nAls Nächstes ist **„Standardmodell: Teilchenfamilien“** dran.\n\n**Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+      "expectedStateVersion": 71,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5538a446-6788-5b3b-8a69-4e5326203a76",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4e046c1c-bcc7-5e3c-9f71-f80d69027483"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 30.7
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Standardmodell: Teilchenfamilien\n\nDie Leitfrage: Hoch in der Luft entstehen Teilchen, die bis zum Boden fliegen. Eines davon hat die Ladung −e wie das Elektron, ist aber etwa **207-mal so schwer**. Was ist das?\n\n**Die Masseneinheit:** Teilchenmassen gibt man in MeV/c² an, also als Ruheenergie geteilt durch c². Es gilt 1 MeV/c² ≈ 1,783 · 10⁻³⁰ kg.\n\n**Das Ordnungsschema:** Das Standardmodell kennt zwölf Materieteilchen, bei denen man bisher keinen inneren Aufbau gefunden hat. Drei Fragen sortieren sie:\n1. Spürt es die starke Wechselwirkung? **Quarks** ja (sie tragen Farbladung), **Leptonen** nein.\n2. Welche elektrische Ladung hat es?\n3. Zu welcher Generation gehört es?\n\nDie Zahlen sind gerundete Massen in MeV/c²:\n\n| Art | Ladung | 1. Generation | 2. Generation | 3. Generation |\n|---|---|---|---|---|\n| Quarks | +⅔ e | up u: 2,2 | charm c: 1270 | top t: 173 000 |\n| Quarks | −⅓ e | down d: 4,7 | strange s: 93 | bottom b: 4180 |\n| Leptonen | −e | Elektron e⁻: 0,511 | Myon μ⁻: 105,7 | Tau τ⁻: 1777 |\n| Leptonen | 0 | ν_e | ν_μ | ν_τ |\n\n- **Antwort auf die Leitfrage:** Das Teilchen ist ein **Myon**. Es ist kein Paket aus 207 Elektronen, denn dann hätte es die Ladung −207 e.\n- **Generationen:** Jede wiederholt dasselbe Muster aus vier Ladungen, die geladenen Teilchen werden dabei schwerer. Die Neutrinomassen sind winzig.\n- **Antiteilchen:** Sie haben die gleiche Masse und die entgegengesetzte Ladung. So hat ū die Ladung −⅔ e. Auch Neutrinos haben Antiteilchen.\n- **Außerdem:** Photon, Gluon, W und Z vermitteln Wechselwirkungen, dazu kommt das Higgs-Teilchen.\n- **Grenzen:** Warum es drei Generationen gibt, erklärt das Modell nicht, und die Gravitation fehlt.\n\n**Jetzt du:** Ein Teilchen hat die Ladung **+e** und die Masse **105,7 MeV/c²**. Was ist es, und woran erkennst du das? Du kannst auch erst Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4e046c1c-bcc7-5e3c-9f71-f80d69027483",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e046c1c-bcc7-5e3c-9f71-f80d69027483",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e046c1c-bcc7-5e3c-9f71-f80d69027483",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e046c1c-bcc7-5e3c-9f71-f80d69027483",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 2.2
+   }
+  }
+ ]
+}

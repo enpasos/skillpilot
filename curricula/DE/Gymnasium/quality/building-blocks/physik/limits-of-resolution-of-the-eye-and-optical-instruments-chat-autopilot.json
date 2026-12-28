@@ -1,0 +1,1368 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "d37e056f-45b7-5514-9257-711fbf38583e",
+ "label": "limits-of-resolution-of-the-eye-and-optical-instruments",
+ "title": "Die Auflösungsgrenze von Augen und Instrumenten",
+ "taskId": "85922ee0-761b-56ad-9934-825ed5691f01",
+ "contentSha256": "sha256:0f2e187b624a13dfe5ab7f038b1afdc0958bbd080559c1eac59d8bd4bf9e3082",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:45c3437e497ec0a911f71b3bfa39f882c18015b8d5998ea4c4fd909c6d92ddcb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-035528bd",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "limits-of-resolution-of-the-eye-and-optical-instruments"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 22,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-035528bd/autopilot/walk-autopilot-transcript-22.json",
+   "finalSha256": "sha256:c39eecbec825b79ce44c4eb7fd8ba8c7f71d4cc27fce294a3f9ee84894015763",
+   "sha256": "sha256:5099b4bb40169e6b363d5aaf9c314e7751b45501628c6c66b7fe9e06956569dc",
+   "bytes": 88576,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 108,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up; a printed source it names is imagined",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+     "completed": true,
+     "turn": 6,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+     "completed": true,
+     "turn": 17,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 7,
+   "conversation": 1,
+   "stoppedAtGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 8,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "85922ee0-761b-56ad-9934-825ed5691f01",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:abc2481711119de47c9c42605e7c4ec01707f734fd94d6259a7c338efaa3d3c3",
+    "rubricRevision": "sha256:4e6bd436c64cc701adbdc3a7f1110348e5dd73183a7ebddb893b8a6ef1ce5457",
+    "fingerprint": "sha256:c2901a15f13d0a0c6a7376f1e86203e4eaa499ce52b47ff03674d1c3b6cc3855",
+    "passedAt": "2026-12-28T01:48:57.643380Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 18,
+   "taskCoverage": 0.984,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:abc2481711119de47c9c42605e7c4ec01707f734fd94d6259a7c338efaa3d3c3",
+    "rubricRevision": "sha256:4e6bd436c64cc701adbdc3a7f1110348e5dd73183a7ebddb893b8a6ef1ce5457",
+    "fingerprint": "sha256:c2901a15f13d0a0c6a7376f1e86203e4eaa499ce52b47ff03674d1c3b6cc3855",
+    "passedAt": "2026-12-28T01:48:57.643380Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+   "toTitle": "Dispersion elektromagnetischer Wellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 21,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "85922ee0-761b-56ad-9934-825ed5691f01",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:40:54.462Z",
+   "endedAt": "2026-12-28T01:42:36.252Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:42:37.290Z",
+   "endedAt": "2026-12-28T01:49:25.580Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "709e688c-eb07-5f83-a506-82c9bfe0d89f": "Auflösungsvermögen optischer Instrumente",
+  "41872413-497e-5b88-ac65-365ed7d9851f": "Beugungsbegrenzte Winkelauflösung des Auges abschätzen",
+  "6d882aac-9658-5f0d-bf3d-9338f0143bbc": "Auflösungsvermögen des Auges experimentell bestimmen",
+  "8fe0ebf1-8256-53d2-9b01-fdb945e57a59": "Linsenaugen im Tierreich physikalisch vergleichen",
+  "85922ee0-761b-56ad-9934-825ed5691f01": "Die Auflösungsgrenze von Augen und Instrumenten",
+  "0693f68f-1bd4-50a9-ba2b-af95b1c949ee": "Dispersion elektromagnetischer Wellen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "3e4032bd-4d8c-4e72-bfdd-64a34df053c9": "Scheitelpunkte quadratischer Funktionen bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.8835,
+  "learnerUsd": 0.654,
+  "totalUsd": 1.5375
+ },
+ "startedAt": "2026-12-28T01:40:54.462Z",
+ "finishedAt": "2026-12-28T01:49:25.580Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Auflösungsvermögen optischer Instrumente**\n\nDie Leitfrage dazu: **Sieht ein Satellit zwei Lampen oder nur einen Fleck?**\n\nEin Satellit blickt aus 500 km Höhe senkrecht nach unten. Sein Fernrohr hat eine runde Öffnung mit 0,50 m Durchmesser. Am Boden leuchten zwei gleich helle Lampen im Abstand von 1,0 m, mit Licht der Wellenlänge 550 nm.\n\nAngenommen, das Fernrohr ist perfekt gebaut, ohne Linsenfehler und ohne störende Luft. Du kennst schon die Beugung am Einzelspalt:\n\n1. Wie sieht dann das Bild **einer einzelnen** Lampe aus?\n2. Was müsste man am Fernrohr ändern, damit man zwei noch enger stehende Lampen unterscheiden kann, und warum?\n\nSchreib einfach deine erste Vermutung auf, sie muss nicht stimmen. Wenn dir das Thema neu ist, sag „Erklär mir das“, dann gehen wir es zusammen am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Eine einzelne Lampe erscheint nicht als scharfer Punkt, sondern als kleiner heller Fleck mit schwachen Ringen drumherum, wie beim Einzelspalt, nur rund. Um enger stehende Lampen zu trennen, müsste man die Öffnung größer machen, weil dann die Beugung schwächer wird und die Flecken schmaler werden (beim Spalt war ja sin α = λ/b für das erste Minimum).",
+   "coach": [
+    "Deine Vermutung stimmt in beiden Punkten: Aus dem Punkt wird ein **Beugungsscheibchen** mit Ringen, und eine größere Öffnung macht es schmaler.\n\n**Was noch fehlt**\n\n**1. Der Faktor für die runde Öffnung.** Beim Spalt liegt das erste Minimum bei sin α = λ/b. Eine Kreisöffnung mit Durchmesser D ist nur in der Mitte so breit wie D, sonst schmaler. Deshalb liegt der erste dunkle Ring etwas weiter außen:\n\n$$\\sin\\theta \\approx 1{,}22\\,\\frac{\\lambda}{D}$$\n\n**2. Wann gelten zwei Punkte als getrennt?** Nach dem **Rayleigh-Kriterium** sind zwei gleich helle, unabhängig leuchtende Punkte gerade noch getrennt, wenn die Mitte des einen Scheibchens auf dem ersten dunklen Ring des anderen liegt. Der kleinste trennbare Winkel (im Bogenmaß) ist dann\n\n$$\\theta_R \\approx 1{,}22\\,\\frac{\\lambda}{D}$$\n\nBei so kleinen Winkeln gilt außerdem: **Winkel ≈ Abstand der Punkte / Entfernung**.\n\n**Jetzt du: Scheinwerfer in der Nacht**\n\nEin Auto kommt dir auf einer langen, geraden Straße entgegen. Seine Scheinwerfer sind 1,4 m auseinander. Rechne mit λ = 550 nm und einem Pupillendurchmesser von 3,0 mm.\n\n- **a)** Bis zu welcher Entfernung könnte ein ideales Auge die beiden Scheinwerfer nach Rayleigh getrennt sehen?\n- **b)** Wie ändert sich diese Entfernung bei blauem statt rotem Licht? Begründe.\n- **c)** Tatsächlich sieht man meist schon bei deutlich kleineren Entfernungen nur noch einen Fleck als berechnet. Woran kann das liegen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Maximale Entfernung**\n\nθ_R = 1,22 · λ/D = 1,22 · 550·10⁻⁹ m / 3,0·10⁻³ m ≈ 2,24·10⁻⁴ (rad)\n\nMit θ ≈ d/L folgt L = d/θ_R = 1,4 m / 2,24·10⁻⁴ ≈ 6,3·10³ m, also etwa **6,3 km**.\n\nProbe: 6300 m · 2,24·10⁻⁴ ≈ 1,41 m, passt.\n\n**b) Blau statt rot**\n\nAus L = d·D / (1,22·λ) folgt L ~ 1/λ. Blaues Licht hat die kleinere Wellenlänge, wird also weniger stark gebeugt. Die Scheibchen sind schmaler, und man kann die Scheinwerfer **weiter entfernt** noch trennen.\n\nBeispiel mit angenommenen 450 nm (blau) und 650 nm (rot): etwa 7,7 km gegenüber 5,3 km, also rund 1,4-mal so weit (650/450 ≈ 1,44).\n\n**c) Warum es in Wirklichkeit weniger ist**\n\n- Das Auge ist nicht ideal. Hornhaut und Linse haben Abbildungsfehler, und manche sind etwas fehlsichtig. Nachts ist die Pupille eher größer als 3 mm. Das würde nach der Formel helfen, aber ich glaube, dann stören die Linsenfehler am Rand mehr.\n- Die Netzhaut hat nur begrenzt dicht liegende Sinneszellen. Zwischen zwei gereizten Zapfen müsste ein weniger gereizter liegen.\n- Die Scheinwerfer sind sehr hell vor dunklem Hintergrund. Sie blenden und das Licht streut im Auge (und an der Windschutzscheibe).\n- Die Luft flimmert oder ist dunstig. Außerdem verdeckt auf so große Entfernung vielleicht schon die Straßenkuppe oder die Erdkrümmung das Auto.",
+   "coach": [
+    "Alles richtig, auch die Probe. Du hast sauber begründet, warum blaues Licht weiter reicht, und bei c) die wichtigen Grenzen des Modells genannt: Abbildungsfehler, Abstand der Sinneszellen, Blendung und Streuung. Deine Vermutung zu den Linsenfehlern bei großer Pupille stimmt. Die 6,3 km sind also eine ideale Obergrenze.\n\n**Noch ein Baustein: das Mikroskop**\n\nHier fragt man nicht nach dem Winkel, sondern nach dem kleinsten **Abstand d** zweier Punkte im Präparat. Die wirksame Öffnung beschreibt man durch die **numerische Apertur**:\n\n$$\\mathrm{NA} = n \\cdot \\sin\\alpha \\qquad\\qquad d \\approx 0{,}61\\,\\frac{\\lambda}{\\mathrm{NA}}$$\n\n- α ist der halbe Öffnungswinkel des Lichtkegels, der vom Objekt ins Objektiv gelangt.\n- n ist die Brechzahl des Stoffs zwischen Objekt und Objektiv (Luft: 1,0; Immersionsöl: etwa 1,5).\n- λ ist die Wellenlänge im Vakuum.\n\nEs ist dieselbe Beugungsgrenze wie vorhin, nur für ein Objekt dicht vor der Linse umgeschrieben.\n\n**Jetzt du: Mikroskop und Teleskop**\n\n**a)** In einer Zelle liegen zwei Strukturen 0,25 µm auseinander (λ = 550 nm). Zur Wahl stehen ein Trockenobjektiv mit NA = 0,95 und ein Ölobjektiv mit NA = 1,40. Mit welchem kann man sie trennen? Und warum hilft das Öl?\n\n**b)** Jemand sagt: „Ich nehme das Trockenobjektiv und dafür ein stärkeres Okular. Dann ist alles größer, und ich sehe die zwei Strukturen getrennt.“ Was meinst du?\n\n**c)** Ein Amateurteleskop (D = 0,20 m, λ = 500 nm) steht gegen ein Radioteleskop (D = 100 m, λ = 21 cm). Welches trennt feiner? Erkläre auch, wie das Bild zweier gleich heller Sterne aussieht, die genau im Grenzwinkel des Amateurteleskops stehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Welches Objektiv?**\n\nd = 0,61 · λ/NA, mit 0,61 · 550 nm ≈ 336 nm\n\n- Trockenobjektiv: d = 336 nm / 0,95 ≈ 353 nm = 0,35 µm. Das ist größer als 0,25 µm, die Strukturen sind also **nicht** getrennt.\n- Ölobjektiv: d = 336 nm / 1,40 ≈ 240 nm = 0,24 µm. Das ist knapp kleiner als 0,25 µm, sie sind also **gerade so** getrennt.\n\nWarum Öl hilft: Ohne Öl werden die schrägen Strahlen beim Übergang vom Deckglas in Luft vom Lot weg gebrochen oder sogar totalreflektiert und erreichen das Objektiv nicht. Öl hat etwa die gleiche Brechzahl wie Glas, also kommt ein breiterer Lichtkegel an. Außerdem ist die Wellenlänge im Öl kürzer (λ/n). Beides steckt in NA = n · sin α.\n\n**b) Stärkeres Okular**\n\nDas bringt nichts. Ob die zwei Punkte getrennt sind, entscheidet sich schon beim Objektiv durch die Beugung. Das Okular vergrößert nur dieses Bild, also auch die verschmierten Scheibchen. Man sieht dann einen größeren Fleck, aber nicht mehr Einzelheiten.\n\n**c) Teleskope**\n\n- Amateurteleskop: θ = 1,22 · 500·10⁻⁹ m / 0,20 m ≈ 3,1·10⁻⁶ rad\n- Radioteleskop: θ = 1,22 · 0,21 m / 100 m ≈ 2,6·10⁻³ rad\n\nDas **Amateurteleskop** trennt feiner, etwa um den Faktor 840. Der Spiegel des Radioteleskops ist zwar 500-mal größer, aber seine Wellenlänge ist 420 000-mal länger.\n\nBild der zwei Sterne im Grenzwinkel: Es sind zwei runde Beugungsscheibchen mit schwachen Ringen, die sich teilweise überlappen. Die Mitte des einen liegt auf dem ersten dunklen Ring des anderen. Da die Sterne unabhängig leuchten, addieren sich die Intensitäten. Man sieht einen länglichen Fleck mit zwei hellen Maxima und dazwischen einer leichten Delle, also keine völlig dunkle Lücke. Das setzt voraus, dass die Luft nicht stört.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: „Auflösungsvermögen optischer Instrumente“ ist gemeistert und gespeichert.**\n\n- **Mikroskop:** Du hast beide Grenzabstände korrekt berechnet (0,35 µm und 0,24 µm) und das Öl gut erklärt, mit dem breiteren Lichtkegel und der kürzeren Wellenlänge.\n- **Okular:** Genau, mehr Vergrößerung holt keine Einzelheiten heraus, die das Objektiv nicht aufgelöst hat.\n- **Teleskope:** Es zählt λ/D, nicht die Größe allein. Auch dein Bild der zwei Sterne mit der leichten Delle stimmt.\n\nZum Weitermachen ist zuerst **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Beugungsbegrenzte Winkelauflösung des Auges abschätzen“.\n\nIst es okay, mit der Karte weiterzumachen, oder möchtest du noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** dieser Einheit ist fällig. Bearbeite sie im Kartenfenster und schreib danach „weiter“, dann geht es mit dem nächsten Thema los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "d37e056f-45b7-5514-9257-711fbf38583e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "41872413-497e-5b88-ac65-365ed7d9851f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Beugungsbegrenzte Winkelauflösung des Auges abschätzen**\n\nDie Leitfrage: **Sehen wir mit weiter Pupille auch schärfer?**\n\nDie Pupille wirkt als Kreisblende. Die Augenlinse bündelt parallele Strahlen auf der Netzhaut, deshalb entsteht dort dasselbe Beugungsbild wie in großer Entfernung (**Fraunhofer-Beugung**). Deine Rechnung mit 1,22 · λ/D kennst du schon. Neu ist, dass die Netzhaut eine **zweite Grenze** setzt. Ein Winkel θ vor dem Auge ergibt auf der Netzhaut den Abstand x ≈ b · θ, mit der Bildweite b.\n\n**Aufgabe: Zwei Bildpunkte oder einer?**\n\nAuf einem dunklen Bildschirm leuchten zwei benachbarte grüne Bildpunkte gleich hell. In jedem leuchtet nur ein winziger Fleck in der Mitte. Behandle die beiden Flecken als Punktquellen, die unabhängig voneinander leuchten.\n\n- Abstand der Flecken: 0,080 mm\n- Wellenlänge: 530 nm\n- Entfernung des Auges: 40 cm\n- Modell des Auges: Bildweite 17 mm, Abstand der Zapfen 2,5 µm\n- Für die Zapfen sind zwei Bilder trennbar, wenn sie **mindestens zwei Zapfenabstände** auseinanderliegen.\n\n**a)** In einem hellen Raum ist die Pupille 2,5 mm weit. Berechne die ideale Winkelgrenze. Entscheide, ob die Beugung allein die Trennung nach Rayleigh schon verhindert.\n\n**b)** In einem dunkleren Raum ist die Pupille 5,0 mm weit. Prüfe Beugung und Zapfen getrennt. Trennt das Modell die Punkte jetzt?\n\n**c)** Auf welche Entfernung muss das Auge im dunkleren Raum heranrücken, damit das Modell die Punkte gerade trennt?\n\n**d)** Jemand schreibt: „Für die weite Pupille liegt die Beugungsgrenze bei 0,13 mrad. Also trennt jedes Auge in diesem Raum Punkte im Winkelabstand 0,13 mrad.“ Finde den Fehler. Nenne zwei Einflüsse, die in der Beugungsrechnung fehlen, und sag, in welche Richtung sie wirken.\n\nWenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Helle Umgebung, D = 2,5 mm**\n\nθ_R = 1,22 · 530·10⁻⁹ m / 2,5·10⁻³ m ≈ 2,59·10⁻⁴ rad = 0,26 mrad\n\nWinkelabstand der Flecken: θ = 0,080 mm / 400 mm = 2,0·10⁻⁴ rad = 0,20 mrad\n\n0,20 mrad < 0,26 mrad. Schon die Beugung verhindert die Trennung nach Rayleigh.\n\n**b) Dunklerer Raum, D = 5,0 mm**\n\n- Beugung: Die doppelte Öffnung halbiert den Grenzwinkel, θ_R ≈ 0,13 mrad. Das ist kleiner als 0,20 mrad, die Beugung erlaubt also die Trennung.\n- Zapfen: x = b · θ = 17 mm · 2,0·10⁻⁴ = 3,4 µm. Nötig sind 2 · 2,5 µm = 5,0 µm. Das reicht nicht.\n\nDas Modell trennt die Punkte also **nicht**. Jetzt begrenzt die Netzhaut.\n\n**c) Nötige Entfernung**\n\nθ_min = 5,0·10⁻³ mm / 17 mm ≈ 2,94·10⁻⁴ rad\n\nr = 0,080 mm / 2,94·10⁻⁴ ≈ 272 mm, also etwa **27 cm**.\n\nProbe: 0,080/272 · 17 mm ≈ 5,0 µm, passt. Die Beugung stört hier nicht (0,29 mrad > 0,13 mrad). Auf 27 cm kann ein junges Auge auch noch scharf stellen.\n\n**d) Der Fehler**\n\n0,13 mrad ist nur die Grenze, die die Beugung bei einem idealen Auge (und 530 nm) setzt. Besser geht es nicht, aber daraus folgt nicht, dass ein echtes Auge das auch erreicht.\n\nZwei fehlende Einflüsse:\n- **Zapfenabstand:** Er verlangt hier mindestens etwa 0,29 mrad. Der kleinste trennbare Winkel wird also größer.\n- **Abbildungsfehler von Hornhaut und Linse:** Bei weiter Pupille werden auch die Randbereiche genutzt, die Bildflecken werden breiter. Der Grenzwinkel wird also ebenfalls größer.\n\nZur Leitfrage: Mit weiter Pupille sieht man demnach nicht unbedingt schärfer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: „Beugungsbegrenzte Winkelauflösung des Auges abschätzen“ ist gemeistert und gespeichert.**\n\n- **a) und b):** Du hast Beugung und Zapfen sauber getrennt geprüft und erkannt, dass bei 5,0 mm Pupille nicht mehr die Beugung begrenzt, sondern die Netzhaut.\n- **c):** 27 cm stimmt. Gut, dass du auch geprüft hast, ob die Beugung dort noch stört und ob das Auge so nah scharf stellen kann.\n- **d):** Du hast die ideale Grenze klar von der wirklichen Sehleistung unterschieden und beide Einflüsse mit der richtigen Richtung genannt.\n\nAls Nächstes folgt **„Auflösungsvermögen des Auges experimentell bestimmen“**. Dort geht es darum, wie man die wirkliche Grenze eines Auges misst.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "41872413-497e-5b88-ac65-365ed7d9851f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 10
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden heutigen Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Auflösungsvermögen des Auges experimentell bestimmen\n\nDie Beugung liefert dir nur die ideale Grenze, und wie du sie abschätzt, hast du schon nachgewiesen. Jetzt geht es darum, **wie fein ein Auge wirklich sieht**. Dafür genügen Papier, Stift, Maßband und eine zweite Person.\n\n**Deine erste Idee:** Du zeichnest schwarze Ringe, von denen manche eine Lücke von $1{,}6\\,\\mathrm{mm}$ Breite haben. Die Karten hängen $4{,}0\\,\\mathrm{m}$ von deinem Auge entfernt, das andere Auge ist abgedeckt.\n\nWie würdest du den Versuch gestalten, damit „Ich erkenne die Lücke“ eine belastbare Aussage ist und nicht bloß geraten sein kann? Überlege, was du **vor** dem ersten Durchgang festlegst.\n\nEin paar Stichworte oder eine Vermutung reichen. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Hast du an diesem Ziel schon gearbeitet, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Vorher lege ich fest, dass jeder Ring die Lücke in einer zufällig ausgelosten Richtung hat (oben, unten, links oder rechts). Einige Karten haben gar keine Lücke, die zweite Person kennt die Lösung, und ich muss die Richtung nennen statt nur „erkannt“ zu sagen. Außerdem lege ich vorher fest, wie viele Durchgänge es pro Entfernung gibt und ab wie vielen Treffern es als erkannt gilt, zum Beispiel 8 von 10, weil man beim Raten aus vier Richtungen nur etwa 25 % trifft.",
+   "coach": [
+    "**Das ist ein starker Plan.** Du hast die wichtigsten Sicherungen gegen Raten drin: zufällige Richtung, Karten ohne Lücke, Richtung nennen und eine vorab festgelegte Regel. Auch deine Begründung stimmt: Wer nur rät, trifft die Richtung mit etwa 25 %, und 8 von 10 schafft man so kaum.\n\nErgänze noch eine Regel für die **Fehlalarme**, also wie oft bei Ringen ohne Lücke höchstens eine Richtung genannt werden darf. Sonst sind die Karten ohne Lücke zwar dabei, entscheiden aber nichts.\n\nJetzt geht es ans Auswerten. Hier ist ein anderer Versuch mit erfundenen Daten:\n\n> Auf einem Blatt sind feine schwarze Streifen. Von der Mitte eines Streifens bis zur Mitte des nächsten sind es $2{,}4\\,\\mathrm{mm}$. Die beobachtende Person sitzt am Ende eines langen Flurs und deckt ein Auge ab. Eine zweite Person trägt das Blatt langsam und immer gleich schnell. Vorher wurde diese Regel festgelegt:\n>\n> - **Blatt kommt näher:** Die beobachtende Person sagt „Stopp“, sobald sie die Streifen erkennt.\n> - **Blatt entfernt sich:** Sie sagt „Stopp“, sobald sie nur noch gleichmäßiges Grau sieht.\n>\n> Nach jedem Halt wird die Entfernung vom Auge zum Blatt gemessen.\n\n| Reihe | Entfernung beim Halt |\n|---|---|\n| Blatt kommt näher | $4{,}6$ · $4{,}9$ · $4{,}7$ · $5{,}0$ · $4{,}8\\,\\mathrm{m}$ |\n| Blatt entfernt sich | $6{,}2$ · $5{,}8$ · $6{,}1$ · $5{,}9$ · $6{,}0\\,\\mathrm{m}$ |\n\n**a)** Berechne für jede Reihe die mittlere Entfernung. Unter welchem Winkel sieht das Auge dort den Streifenabstand? Was an den Daten sieht zufällig aus, und was deutet auf einen systematischen Effekt hin?\n\nDu kannst den Versuch auch selbst durchführen und mit deinen eigenen Werten rechnen. Notiere dann Aufbau, Regel und Messwerte ohne Namen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Mittelwerte**\n\n- Näherkommen: (4,6 + 4,9 + 4,7 + 5,0 + 4,8) m / 5 = 24,0 m / 5 = **4,8 m**\n- Entfernen: (6,2 + 5,8 + 6,1 + 5,9 + 6,0) m / 5 = 30,0 m / 5 = **6,0 m**\n\n**Winkel** (kleine Winkel, α ≈ d / Entfernung, mit d = 2,4 mm)\n\n- Näherkommen: α = 2,4 mm / 4800 mm = 5,0·10⁻⁴ rad ≈ **1,7′**\n- Entfernen: α = 2,4 mm / 6000 mm = 4,0·10⁻⁴ rad ≈ **1,4′**\n\nKurze Kontrolle: Bei größerer Entfernung kommt ein kleinerer Winkel heraus, das passt.\n\n**Zufällig:** Innerhalb einer Reihe schwanken die Werte um etwa ±0,2 m um den Mittelwert, mal nach oben und mal nach unten, ohne erkennbaren Trend.\n\n**Systematisch:** Alle Werte beim Entfernen (5,8 bis 6,2 m) liegen über allen Werten beim Näherkommen (4,6 bis 5,0 m). Der Unterschied von 1,2 m ist viel größer als die Streuung. Ich vermute zwei Ursachen:\n\n1. Reaktionszeit: Das Blatt läuft weiter, bis „Stopp“ gesagt und umgesetzt ist. Beim Näherkommen wird die Entfernung dadurch zu klein, beim Entfernen zu groß.\n2. Erwartung: Beim Entfernen weiß man schon, dass da Streifen sind, und glaubt sie länger zu sehen. Beim Näherkommen wartet man vielleicht, bis man ganz sicher ist.\n\nAls Schätzwert würde ich beide Reihen mitteln: 5,4 m, also α ≈ 4,4·10⁻⁴ rad ≈ 1,5′. So heben sich die Verschiebungen ungefähr auf.",
+   "coach": [
+    "**Richtig gerechnet und sauber argumentiert.** Mittelwerte und Winkel stimmen. Du trennst auch klar die Streuung innerhalb der Reihen vom viel größeren Unterschied zwischen ihnen.\n\nZum Mitteln der beiden Reihen:\n- Eine **Reaktionszeit** hebt sich so weitgehend auf, wenn sie und das Tempo in beiden Richtungen gleich sind.\n- Bei der **Erwartung** ist nicht gesichert, dass sie beide Reihen gleich stark verschiebt.\n- Ein Fehler, der beide Reihen gleich trifft, etwa ein falsch angelegtes Maßband, bleibt auch nach dem Mitteln bestehen.\n\nNun zwei Aufgaben. Die erste prüft deine Vermutung, die zweite führt zurück zur Beugung.\n\n**b)** Vermutung: *Allein* eine Verzögerung verursacht den Unterschied zwischen den Reihen. Vom Erkennen oder Verschwinden der Streifen bis zum Halt vergeht immer gleich viel Zeit, egal wie schnell das Blatt getragen wird. Plane eine Kontrolle, bei der du **nur eine Sache** änderst. Lege vorher fest, welches Ergebnis gegen die Vermutung spricht.\n\n**d)** Jemand setzt $0{,}40\\,\\mathrm{mrad}$ und $550\\,\\mathrm{nm}$ in die Formel von Rayleigh ein und schreibt: „Die Pupille war also $1{,}7\\,\\mathrm{mm}$ weit.“ Prüfe die Rechnung und den Schluss. Nenne mindestens zwei Annahmen, die darin stecken. Wie könntest du den Schluss überprüfen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b) Kontrolle zur Verzögerung**\n\nIch ändere **nur das Tragetempo**: Das Blatt wird halb so schnell getragen. Person, Blatt, Licht, Flur, Stopp-Regel und je 5 Durchgänge pro Richtung bleiben gleich.\n\nWenn allein die Verzögerung t wirkt, verschiebt sich jeder Halt um v·t, und der Unterschied zwischen den Reihen ist 2·v·t. Bisher sind das 1,2 m, also v·t = 0,6 m. Bei halbem Tempo erwarte ich:\n- Näherkommen: 5,4 m − 0,3 m = 5,1 m\n- Entfernen: 5,4 m + 0,3 m = 5,7 m\n- Unterschied: 0,6 m\n\n**Vorher festgelegt:** Liegt der neue Unterschied bei 0,9 m oder mehr, spricht das gegen „allein die Verzögerung“. Die Grenze liegt in der Mitte zwischen 0,6 m und 1,2 m. Auch ein Unterschied von 0,3 m oder weniger würde nicht zur Vorhersage passen. Ein Ergebnis um 0,6 m widerlegt die Vermutung nicht, beweist sie aber auch nicht.\n\n**d) Rayleigh-Schluss**\n\nD = 1,22 · λ / α = 1,22 · 550·10⁻⁹ m / 4,0·10⁻⁴ = 1,68·10⁻³ m ≈ 1,7 mm\n\nDie Rechnung stimmt, der Schluss aber nicht. Die Formel gibt den kleinsten Winkel an, den eine Pupille der Weite D wegen der Beugung überhaupt zulässt. Das Auge kann schlechter sein als diese Grenze. Man kann also nur sagen: Die Pupille war **mindestens etwa** 1,7 mm weit, sofern die Annahmen passen.\n\nAnnahmen darin:\n1. Nur die Beugung begrenzt das Sehen, also keine Fehlsichtigkeit oder andere Abbildungsfehler, und die Sehzellen sind dicht genug.\n2. Das Licht lässt sich durch 550 nm beschreiben, obwohl es wahrscheinlich weiß gemischt ist.\n3. Das Rayleigh-Kriterium passt hier. Es gilt eigentlich für zwei Lichtpunkte bei runder Öffnung, nicht für Streifen mit meiner Stopp-Regel.\n4. 0,40 mrad ist der richtige Wert. Er stammt nur aus der Entfernen-Reihe. Mit dem Mittel von 0,44 mrad käme etwa 1,5 mm heraus.\n\n**Überprüfen:** Ich würde bei gleicher Beleuchtung die Pupille direkt messen, z. B. mit einem Foto, auf dem ein Lineal neben dem Auge liegt. Ist sie etwa 4 mm weit, läge die Beugungsgrenze bei rund 0,17 mrad. Dann wäre gezeigt, dass etwas anderes als die Beugung die 0,40 mrad begrenzt.",
+   "coach": [
+    "**Beides ist überzeugend.** Bei b) änderst du nur das Tempo, sagst beide Entfernungen vorher und legst fest, was gegen die Vermutung spricht. Bei d) stimmt die Rechnung, und du erkennst den entscheidenden Punkt: Die Formel nennt nur eine Grenze, daraus folgt nicht die tatsächliche Pupillenweite.\n\nEs fehlt noch ein Punkt, nämlich der Umgang mit Fehlalarmen. Den Hinweis dazu hatte ich dir vorhin selbst gegeben, deshalb wende ihn jetzt an einem neuen Fall an:\n\n**c)** Nun hängt das Blatt fest. Zwei andere Personen sehen in verdeckt gemischter Folge je zehnmal Streifen und zehnmal ein gleichmäßig graues Blatt. Das graue Blatt ist im Mittel genauso hell wie das gestreifte. Vorab gilt: **mindestens neun** Streifenblätter erkannt und **höchstens ein** Fehlalarm.\n\n| Person | „Streifen“ bei 10 Streifenblättern | „Streifen“ bei 10 grauen Blättern |\n|---|---|---|\n| 1 | 9 | 8 |\n| 2 | 8 | 0 |\n\nJemand sagt: „Die erste hat mehr Streifenblätter erkannt, also sieht sie feiner.“ **Finde den Fehler.** Was lässt sich über jede der beiden Personen bei diesem Abstand sagen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Fehler:** Es werden nur die Treffer verglichen, die Fehlalarme fehlen. Wer oft \"Streifen\" sagt, erkennt automatisch viele Streifenblätter.\n\n| Person | Treffer | Fehlalarme | richtige Antworten | Regel (≥ 9 und ≤ 1) |\n|---|---|---|---|---|\n| 1 | 9/10 = 90 % | 8/10 = 80 % | (9 + 2)/20 = 55 % | nicht erfüllt (zu viele Fehlalarme) |\n| 2 | 8/10 = 80 % | 0/10 = 0 % | (8 + 10)/20 = 90 % | nicht erfüllt (ein Treffer fehlt) |\n\n- **Person 1** sagt in 17 von 20 Fällen \"Streifen\", fast egal, was gezeigt wird. 55 % liegt kaum über den 50 %, die man beim Raten erwartet. Dass sie die Streifen bei diesem Abstand unterscheiden kann, ist damit nicht belegt.\n- **Person 2** unterscheidet offensichtlich deutlich besser als durch Raten, denn sie meldet nie Streifen auf Grau. Nach der vorab festgelegten Regel gilt das Erkennen aber trotzdem nicht als nachgewiesen. Die Regel ändere ich nicht nachträglich. Man könnte höchstens einen neuen Durchgang mit mehr Blättern und vorher festgelegter Regel machen.\n\nDie Aussage \"Person 1 sieht feiner\" ist also nicht gerechtfertigt. Die Daten sprechen eher dafür, dass Person 2 besser unterscheidet und Person 1 nur großzügiger mit \"Streifen\" antwortet.",
+   "coach": [
+    "**Richtig, und du hältst dich sauber an die vorab festgelegte Regel.** Person 1 meldet fast immer „Streifen“, deshalb sagen ihre neun Treffer wenig. Person 2 unterscheidet deutlich besser, verfehlt die Regel aber knapp. Beides hast du richtig auseinandergehalten.\n\n**„Auflösungsvermögen des Auges experimentell bestimmen“ ist damit aus meiner Sicht gemeistert und gespeichert.** Du hast einen Versuch mit Schutz gegen Raten geplant und eine Messreihe mit zufälligen und systematischen Effekten ausgewertet. Außerdem hast du eine Kontrolle entworfen, die scheitern kann, und den Vergleich mit der Beugung kritisch geprüft.\n\nAls Nächstes käme **„Linsenaugen im Tierreich physikalisch vergleichen“**, zum Beispiel mit der Frage, ob eine Katze schärfer sieht als wir. Wollen wir damit weitermachen, oder hast du noch Fragen zum Sehversuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d882aac-9658-5f0d-bf3d-9338f0143bbc",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Linsenaugen im Tierreich physikalisch vergleichen\n\nDie Frage nach der Auflösungsgrenze geht jetzt vom eigenen Auge auf Tieraugen über. Du vergleichst, wie sie gebaut sind, was sie leisten und wofür sie sich eignen.\n\nZum Einstieg ein Satz aus einem erfundenen Tierheft:\n\n> „Katzen sehen abends viel besser als Menschen. Sie finden einen großen Ball noch bei viel schwächerem Licht.“\n\nAbends ist die Pupille einer Katze auch viel weiter als unsere.\n\n**Erkennt die Katze deshalb feinere Einzelheiten als wir?** Schreib deine Vermutung mit einer kurzen Begründung. Überlege dabei:\n- Was zeigt die Beobachtung mit dem Ball, und was nicht?\n- Welche Eigenschaften des Auges außer der Pupille könnten begrenzen, wie fein es sieht?\n\nWenn du lieber erst eine Erklärung mit Beispielrechnung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, aus der Beobachtung folgt das nicht. Der Ball zeigt nur, dass die Katze bei wenig Licht ein großes Objekt noch entdecken kann, also dass sie lichtempfindlich ist. Er sagt nichts darüber, ob sie feine Einzelheiten trennen kann, dafür müsste man z. B. Streifen wie beim Sehversuch testen.\n\nEine weite Pupille lässt mehr Licht hinein und senkt zwar die Beugungsgrenze, aber die ist vielleicht gar nicht das, was begrenzt. Außerdem könnten diese Dinge eine Rolle spielen:\n- wie dicht die Sehzellen liegen und ob mehrere auf eine Nervenzelle zusammengeschaltet sind (das hilft bei wenig Licht, macht das Bild aber gröber),\n- wie lang das Auge ist bzw. die Brennweite, also wie groß das Bild auf der Netzhaut wird,\n- Abbildungsfehler, die bei weiter Pupille eher größer werden.\n\nIch vermute sogar, dass die Katze gröber sieht als wir. Sicher bin ich mir aber nicht, deshalb hätte ich gern die Erklärung mit einer Beispielrechnung.",
+   "coach": [
+    "**Deine Überlegung trägt.** Die Beobachtung zeigt, dass die Katze mit wenig Licht auskommt, aber nichts über feine Einzelheiten. So kannst du deine Vermutung prüfen.\n\n**Zwei Grenzen**\n- **Beugungsgrenze:** $\\theta_B \\approx 1{,}22\\,\\lambda/D$. Sie hängt von der Pupillenweite $D$ ab.\n- **Zellgrenze:** $\\theta_Z \\approx 2z/b$. Dabei ist $z$ der Abstand der Zellen oder Zellgruppen, die ein eigenes Signal liefern, und $b$ die Bildweite. Die $2$ steht da, weil zwischen zwei hellen Bildstellen noch eine dunklere auf eine eigene Stelle fallen muss.\n\nDer **größere** der beiden Winkel begrenzt.\n\n**Beispiel** mit gerundeten Modellwerten, gedämpftes Licht, $\\lambda = 550\\,\\mathrm{nm}$:\n\n| | Mensch | Katze |\n|---|---:|---:|\n| $D$ | $5{,}0\\,\\mathrm{mm}$ | $12\\,\\mathrm{mm}$ |\n| $b$ | $17\\,\\mathrm{mm}$ | $12\\,\\mathrm{mm}$ |\n| $z$ | $2{,}5\\,\\mathrm{\\mu m}$ | $12\\,\\mathrm{\\mu m}$ |\n| $\\theta_B$ | $0{,}13\\,\\mathrm{mrad}$ | $0{,}056\\,\\mathrm{mrad}$ |\n| $\\theta_Z$ | $0{,}29\\,\\mathrm{mrad}$ | $2{,}0\\,\\mathrm{mrad}$ |\n\nBei beiden begrenzen die Zellen, und die Katze liegt rund siebenmal gröber. Das Modell stützt also deine Vermutung. Es lässt aber Abbildungsfehler, Kontrast und die Verarbeitung im Gehirn weg.\n\n**Jetzt du**, mit zwei anderen Tieren. Die Tiere und alle Quellen sind erfunden.\n\n- **Klippenhörnchen** (sucht am Tag feine Samen zwischen Steinen): Pupille $2{,}0\\,\\mathrm{mm}$, Bildweite $5{,}0\\,\\mathrm{mm}$, Abstand einzelner Zapfen $2{,}0\\,\\mathrm{\\mu m}$.\n- **Nebelmaki** (sucht nachts große Früchte): Pupille $6{,}0\\,\\mathrm{mm}$, Bildweite $8{,}0\\,\\mathrm{mm}$. Gruppen von Sinneszellen geben ein gemeinsames Signal weiter, die Mitten benachbarter Gruppen liegen $20\\,\\mathrm{\\mu m}$ auseinander.\n\nDie Pupillen wurden bei hellem Licht gemessen. Drei Berichte nennen den kleinsten Winkel, bei dem der Nebelmaki ein Muster noch auflöst:\n\n| Bericht | Licht | Muster | kleinster Winkel |\n|---|---|---|---:|\n| P | hell | zwei Lichtpunkte | $5{,}5\\,\\mathrm{mrad}$ |\n| Q | schwach | zwei Lichtpunkte | $6{,}0\\,\\mathrm{mrad}$ |\n| R | hell | graue Streifen | $7{,}0\\,\\mathrm{mrad}$ |\n\n**a)** Berechne für beide Tiere die Beugungsgrenze bei $500\\,\\mathrm{nm}$ und die Zellgrenze. Welche entscheidet jeweils?\n\n**b)** Jemand vergleicht Q mit R und schreibt: „Bei schwachem Licht sieht der Nebelmaki feiner als bei hellem.“ Finde den Fehler. Welche zwei Berichte eignen sich, um den Einfluss des Lichts zu beurteilen? Was zeigen sie?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Beide Grenzen bei λ = 500 nm**\n\nIch rechne mit θ_B = 1,22·λ/D und θ_Z = 2z/b.\n\n**Klippenhörnchen**\n- θ_B = 1,22 · 500·10⁻⁹ m / 2,0·10⁻³ m = 3,05·10⁻⁴ rad ≈ **0,31 mrad**\n- θ_Z = 2 · 2,0·10⁻⁶ m / 5,0·10⁻³ m = 8,0·10⁻⁴ rad = **0,80 mrad**\n- Die **Zellgrenze** entscheidet, weil sie der größere Winkel ist.\n\n**Nebelmaki**\n- θ_B = 1,22 · 500·10⁻⁹ m / 6,0·10⁻³ m ≈ 1,0·10⁻⁴ rad = **0,10 mrad**\n- θ_Z = 2 · 20·10⁻⁶ m / 8,0·10⁻³ m = 5,0·10⁻³ rad = **5,0 mrad**\n- Auch hier entscheidet die **Zellgrenze**, und zwar sehr deutlich (etwa 50-mal so groß).\n\nIm Modell sieht das Hörnchen also rund sechsmal feiner (5,0 / 0,80 ≈ 6). Das passt zu Samen am Tag gegenüber großen Früchten in der Nacht.\n\nDie Pupillen wurden bei hellem Licht gemessen. Bei schwachem Licht sind sie wahrscheinlich weiter, dann wird θ_B noch kleiner, und an der entscheidenden Grenze ändert das nichts.\n\n**b) Fehler im Vergleich Q mit R**\n\nZwischen Q und R ändern sich **zwei Dinge gleichzeitig**, das Licht und das Muster (Lichtpunkte bzw. graue Streifen). Der Unterschied von 6,0 zu 7,0 mrad kann also auch am Muster liegen, zum Beispiel weil graue Streifen wenig Kontrast haben.\n\nGeeignet sind **P und Q**, denn beide verwenden zwei Lichtpunkte und unterscheiden sich nur im Licht:\n- hell: 5,5 mrad\n- schwach: 6,0 mrad\n\nDer kleinste Winkel ist bei schwachem Licht größer, der Maki sieht dort also eher etwas **gröber** und nicht feiner. Der Unterschied ist aber klein, und ohne Angaben zur Streuung, zur Zahl der Durchgänge und zur Regel gegen Raten weiß ich nicht, ob er wirklich etwas bedeutet.\n\nKurze Kontrolle: Alle drei gemessenen Winkel liegen über der Zellgrenze von 5,0 mrad. Das passt dazu, dass ein echtes Auge nicht besser ist als seine Modellgrenze.",
+   "coach": [
+    "**a) und b) sind richtig.** Besonders gut ist, dass du in b) die zwei gleichzeitig geänderten Dinge erkennst und den kleinen Unterschied zwischen P und Q nicht überdeutest.\n\nEine kleine Einschränkung zu deiner Kontrolle: Die Zellgrenze ist eine Abschätzung aus einem einfachen Modell. Dass die Messwerte darüber liegen, ist plausibel, beweist das Modell aber nicht.\n\nNun zur Passung zwischen Auge und Lebensweise und noch einmal zu den Grenzen des Modells.\n\n**c)** Begründe mit dem Bau, wie jedes der beiden Augen zur Lebensweise passt. Bei welchem Gruppenabstand wäre die Zellgrenze des Nebelmakis so fein wie die des Klippenhörnchens? Welchen Nachteil könnte das nachts haben? Nimm dafür an, dass die einzelnen Zellen so dicht stehen wie vorher und jede nur zu einer Gruppe gehört.\n\n**d)** Der Wert aus Bericht P ($5{,}5\\,\\mathrm{mrad}$) liegt etwas über der berechneten Zellgrenze. Nenne eine Eigenschaft echter Augen, die das Modell weglässt und dazu passen könnte. Nach welcher Angabe würdest du weiter suchen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Bau und Lebensweise**\n\n**Klippenhörnchen:** Die einzelnen Zapfen stehen dicht (2,0 µm) und liefern eigene Signale, deshalb ist θ_Z mit 0,80 mrad klein. In 20 cm Abstand entspricht das etwa 0,16 mm, das reicht für feine Samen. Am Tag ist genug Licht da, sodass die kleine Pupille und die einzelnen Zellen kein großes Problem sind.\n\n**Nebelmaki:** Die Pupille ist mit 6,0 mm dreimal so weit, also neunmal so groß in der Fläche. Auf die Helligkeit des Netzhautbildes kommt es bei (D/b)² an: (6/8)² / (2/5)² = 0,56 / 0,16 ≈ 3,5-mal heller als beim Hörnchen. Außerdem sammeln die Gruppen das Licht vieler Zellen. 5 mrad sind in 1 m Abstand etwa 5 mm, das reicht für große Früchte.\n\n**Gleiche Zellgrenze wie beim Hörnchen:**\nz = θ_Z · b / 2 = 0,80·10⁻³ · 8,0 mm / 2 = **3,2 µm**\n\nProbe: 2 · 3,2 µm / 8,0 mm = 0,80 mrad, passt.\n\n**Nachteil nachts:** Der Gruppenabstand wäre 20 / 3,2 ≈ 6,3-mal kleiner. Die Fläche einer Gruppe und damit die Zahl ihrer Zellen wäre etwa 6,3² ≈ 39-mal kleiner, weil die Zellen gleich dicht stehen und jede nur zu einer Gruppe gehört. Jede Gruppe bekäme also nur etwa 1/39 so viel Licht. Bei schwachem Licht wäre ihr Signal dann klein und verrauscht, und der Maki könnte Dinge womöglich gar nicht mehr erkennen.\n\n**d) Bericht P**\n\nDas Modell lässt Abbildungsfehler weg, zum Beispiel die sphärische Aberration: Randstrahlen werden anders gebrochen als Strahlen nahe der Achse. Ein Punkt wird dann auf der Netzhaut zu einem verschmierten Fleck, gerade bei einer weiten Pupille. Dadurch kann der kleinste Winkel größer als 5,0 mrad werden.\n\nSuchen würde ich nach der gemessenen Größe des Bildflecks eines Lichtpunkts auf der Netzhaut des Makis bei der Pupillenweite aus dem Versuch, und ihn mit den 20 µm Gruppenabstand vergleichen. Ist der Fleck viel kleiner, erklärt er die Abweichung kaum. Die 0,5 mrad Unterschied könnten nämlich auch nur an der Messstreuung oder an ungenauen Modellwerten für z und b liegen.",
+   "coach": [
+    "**c) und d) sind sehr gut begründet.** Du verbindest jeweils eine Anforderung mit einem Merkmal und leitest den Nachtnachteil aus der Gruppenfläche ab. In d) lässt du offen, ob die Abweichung überhaupt etwas bedeutet, und nennst eine prüfbare Angabe.\n\nOffen ist noch **das eigene Recherchieren**, denn bisher waren alle Daten vorgegeben.\n\n**Recherche:** Wähle **zwei echte Tiere mit Linsenaugen**, etwa einen Greifvogel und eine Katze, oder andere, die dich interessieren.\n\nNotiere für jedes Tier:\n- **Bau:** mindestens eine oder zwei passende Angaben, z. B. Pupillenweite, Augenlänge oder Dichte der Sinneszellen.\n- **Auflösungsvermögen:** einen gemessenen Wert, möglichst mit Licht und Testmuster.\n- **Quelle** zu jeder Angabe.\n\nDann vergleiche kurz:\n1. Messen die Werte wirklich dieselbe Größe unter vergleichbaren Bedingungen? Rechne sie, wenn nötig, in dieselbe Einheit um. Sehschärfe wird oft in „Perioden pro Grad“ angegeben.\n2. Wie gut erfüllt eines der Augen eine bestimmte Sehanforderung?\n3. Was bleibt unsicher, oder wo reicht das Modell nicht?\n\nFindest du eine Angabe nicht, schreib das offen hin. Stichworte und eine kleine Tabelle reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Recherche: Keilschwanzadler und Hauskatze**\n\nIch habe nur Kurzfassungen und eine Pressemitteilung gelesen, keine vollständigen Fachartikel.\n\n| | Keilschwanzadler | Hauskatze |\n|---|---|---|\n| Bau | tiefe Sehgrube (Fovea); Zapfenraster reicht rechnerisch bis 140 Perioden/°, die kleinste Pupille optisch bis 157 Perioden/° [1] | senkrechte Schlitzpupille, deren Fläche sich etwa 135-fach ändert (Mensch etwa 15-fach) [2] |\n| gemessene Sehschärfe | 132–143 Perioden/° (Maximum, Verhaltenstest) [1] | etwa 3,5 Perioden/° [3]; in einer anderen Studie 6,0–6,8 [4] |\n| Licht | hell; bei weniger Licht fällt der Wert stark ab. Zahlen in cd/m² fehlen. | in [3] und [4] für mich nicht angegeben |\n| Testmuster | in der Kurzfassung nicht genannt | [3]: Sinusstreifen, Entscheidung per Pedal; [4]: nicht angegeben |\n\n**Quellen**\n1. L. Reymond: „Spatial visual acuity of the eagle *Aquila audax*“, Vision Research 25, 1985. Kurzfassung: https://pubmed.ncbi.nlm.nih.gov/4090282/ (gelesen über Europe PMC)\n2. S. Yang: „Pupil shape linked to animals' place in ecological web“, Berkeley News, 7.8.2015. https://news.berkeley.edu/2015/08/07/pupil-shape-and-ecological-niche/\n3. T. Pasternak, K. Horn: „Spatial vision of the cat: Variation with eccentricity“, Visual Neuroscience 6, 1991. Kurzfassung: https://www.cambridge.org/core/journals/visual-neuroscience/article/abs/spatial-vision-of-the-cat-variation-with-eccentricity/4CF7C75C584FBDB16506BB4339B53250\n4. D. C. Smith, R. Lorber, L. R. Stanford, M. S. Loop: „Visual acuity following binocular deprivation in the cat“, Brain Research, 1980. Kurzfassung (Kontrollauge): https://europepmc.org/article/MED/7357396\n\n**1. Vergleichbarkeit**\n\nIch rechne in den Winkel einer Periode um: θ = 1° / f, mit 1° = 17,45 mrad.\n- Adler: 17,45 / 143 bis 17,45 / 132 ergibt **0,12 bis 0,13 mrad**.\n- Katze [3]: 17,45 / 3,5 = **5,0 mrad**.\n- Katze [4]: 17,45 / 6,8 bis 17,45 / 6,0 ergibt **2,6 bis 2,9 mrad**.\n\nDie Einheit ist jetzt gleich, die Bedingungen sind es nicht unbedingt. Licht und Muster sind teils unbekannt, die Labore und Verfahren verschieden. Der Adler sieht je nach Katzenwert etwa 20- bis 40-mal feiner (132/6,8 ≈ 19 und 143/3,5 ≈ 41). Die Größenordnung halte ich für belastbar, den genauen Faktor nicht.\n\n**2. Sehanforderung: Adler sucht aus 500 m Höhe ein Kaninchen (etwa 30 cm)**\n- Eine Periode entspricht 0,13 mrad · 500 m ≈ 6,5 cm.\n- Auf 30 cm passen also etwa 4 bis 5 Perioden.\n\nBei hellem Licht und gutem Kontrast sollte er also nicht nur einen Punkt sehen, sondern auch eine grobe Form. Ein braunes Tier auf braunem Boden wäre viel schwerer.\n\nZum Vergleich die Katze mit dem schlechteren Wert: Auf 2 m entspricht eine Periode 1 cm. Eine 8 cm lange Maus umfasst also etwa 8 Perioden, das reicht gut.\n\n**3. Unsicher bzw. nicht gefunden**\n- Pupillenweite und Augenlänge des Adlers in mm sowie eine Sinneszelldichte der Katze habe ich in keiner Seite gefunden, die ich richtig lesen konnte. Deshalb rechne ich für die Katze keine Zellgrenze mit echten Daten.\n- Die 140 Perioden/° beim Adler passen gut zum Messwert. Für die Katze kann ich diese Prüfung nicht machen.\n- Die große Pupillenänderung der Katze sagt etwas über die Anpassung an verschiedene Helligkeiten, nicht darüber, wie fein sie sieht.\n- Das Modell lässt Kontrast, Abbildungsfehler, die Verschaltung der Zellen und die Blickrichtung weg. Die 3,5 Perioden/° gelten nur für die beste Netzhautstelle und werden weiter außen schlechter.",
+   "coach": [
+    "**Das ist eine ehrliche und gründliche Recherche.** Du rechnest beide Werte richtig in dieselbe Einheit um und gibst statt eines Scheinfaktors einen Bereich an. Die Sehanforderungen rechnest du konkret durch und nennst offen, was du nicht gefunden hast. Die Quellen selbst habe ich nicht nachgeprüft. Bewertet habe ich, wie du mit den Angaben arbeitest.\n\n**„Linsenaugen im Tierreich physikalisch vergleichen“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes käme die Prüfung **„Die Auflösungsgrenze von Augen und Instrumenten“** zum Abschluss dieses Abschnitts (20 Punkte). Sie läuft wie eine Klausur: Du bekommst alle Teile auf einmal, arbeitest ohne Hinweise und gibst einmal vollständig ab.\n\nMöchtest du jetzt mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85922ee0-761b-56ad-9934-825ed5691f01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "wedge-tailed eagle visual acuity cycles per degree Reymond 1985 pupil focal length cone density",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "domestic cat behavioral visual acuity cycles per degree grating luminance axial length pupil ganglion cell density",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://pubmed.ncbi.nlm.nih.gov/4090282/",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "cat visual acuity behavioral 6 cycles/degree grating luminance Pasternak Merigan; cat pupil diameter, posterior nodal distance 12.5 mm",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:4090282%20AND%20SRC:MED&resultType=core&format=json",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2724355",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "cat eye optics axial length 22 mm posterior nodal distance 12.5 mm pupil area centralis cone density 26,000/mm2 Steinberg",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE%3A%22visual%20acuity%22%20AND%20TITLE%3Acat%29&resultType=core&format=json&pageSize=12",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=cat%20%22posterior%20nodal%20distance%22%20%22ganglion%20cell%20density%22%20%22area%20centralis%22&resultType=core&format=json&pageSize=10",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22luminance%20dependence%20of%20spatial%20vision%20in%20the%20cat%22&resultType=core&format=json&pageSize=3",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "cat vision acuity cycles per degree pupil vertical slit 14 mm cone density area centralis webvision OR wikipedia \"Cat senses\"",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://today.duke.edu/2018/05/details-look-sharp-people-may-be-blurry-their-pets",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://en.wikipedia.org/wiki/Cat_senses",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.nature.com/articles/319357a0",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A4765309%20OR%20TITLE%3A%22Distribution%20of%20rods%20and%20cones%20in%20the%20retina%20of%20the%20cat%22%20OR%20TITLE%3A%22Topography%20of%20ganglion%20cells%20in%20the%20retina%20of%20the%20horse%22%29&resultType=core&format=json",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.vin.com/doc/?id=7054842",
+     "ok": false
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:4090282%20AND%20SRC:MED&resultType=core&format=json",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.vin.com/doc/?id=7054842&pid=22915",
+     "ok": false
+    },
+    {
+     "tool": "WebSearch",
+     "target": "\"Vision in the Animal Kingdom\" veterinary congress cat cones 27,000 per mm2 rods 463,000 visual streak author",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://archives.evergreen.edu/webpages/curricular/2011-2012/m2o1112/web/cats.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22cat%20retinal%20ganglion%20cell%20topography%22%20OR%20TITLE%3A%22ganglion%20cells%20in%20the%20cat%20retina%22%20OR%20EXT_ID%3A1176620&resultType=core&format=json&pageSize=8",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2724355/fullTextXML",
+     "ok": false
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.cambridge.org/core/journals/visual-neuroscience/article/abs/spatial-vision-of-the-cat-variation-with-eccentricity/4CF7C75C584FBDB16506BB4339B53250",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Vakkur Bishop 1963 schematic eye of the cat posterior nodal distance 12.5 mm axial length",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Banks Sprague 2015 Why do animal eyes have pupils of different shapes domestic cat vertical slit pupil area changes 135-fold",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://news.berkeley.edu/2015/08/07/pupil-shape-and-ecological-niche/",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Mitkus Potier Martin Duriez Kelber \"Raptor vision\" wedge-tailed eagle axial length mm foveal cone density Reymond 140 c/deg deep fovea",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "85922ee0-761b-56ad-9934-825ed5691f01",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 183.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Auflösungsgrenze von Augen und Instrumenten\n\n**Prüfung, maximal 20 Punkte.** Du arbeitest allein und gibst einmal vollständig ab. Vorher prüfe oder kommentiere ich keinen Teil.\n\n---\n\nEin Naturkundemuseum plant eine Ausstellung über zwei Lichtpunkte, die aus der Ferne zu einem verschmelzen. Alle Angaben für die Ausstellung sind erfunden. Begründe deine Antworten und gib Größen mit Einheiten an. Für ideale kreisrunde Öffnungen gilt in der Ausstellung das Rayleigh-Kriterium.\n\n## A1. Das Fernrohr (5 Punkte)\n\nAm künstlichen Sternenhimmel stehen zwei gleich helle, zueinander inkohärente Punktquellen unter einem Winkel von $0{,}040\\,\\mathrm{mrad}$. Welchen wirksamen Durchmesser braucht das ideale Fernrohr mindestens bei $600\\,\\mathrm{nm}$ Wellenlänge? Erkläre am Bild eines Punktes, was „gerade getrennt“ bedeutet. Reicht eine Öffnung von $15\\,\\mathrm{mm}$ für dasselbe Paar bei $450\\,\\mathrm{nm}$? Begründe auch, was der Wechsel von $600$ auf $450\\,\\mathrm{nm}$ für den kleinsten trennbaren Objektabstand unter einem idealen Mikroskop bei unveränderter numerischer Apertur bedeutet.\n\n## A2. Die Papierkarten (5 Punkte)\n\nDas folgende Versuchsprotokoll genügt. Du kannst stattdessen eine gleichwertige eigene, anonymisierte Messreihe mit Papierkarten aus dem Unterricht auswerten. Diese muss beide Kartentypen und einen Wechsel zwischen erfülltem und verfehltem Trennkriterium enthalten. Gib dann auch Aufbau, vorher festgelegte Regeln und Beobachtungszahlen an. Nenne in beiden Fällen die Herkunft der Daten. Es ist kein neuer Versuch nötig.\n\nEine Person betrachtet mit einem Auge matte Papierkarten bei gleichbleibendem Raumlicht. Auf den Karten sind zwei feine schwarze Linien mit $1{,}20\\,\\mathrm{mm}$ Abstand von Mitte zu Mitte oder ein einzelner Balken gleicher Außenbreite. Karten und Entfernungen wechseln in verdeckt gemischter Reihenfolge. Die Person meldet „zwei“, wenn sie eine helle Lücke zwischen zwei Linien sieht.\n\nVorab wurde festgelegt, dass mindestens vier von fünf Paaren als „zwei“ erkannt werden müssen. Bei fünf Einzelbalken darf diese Antwort höchstens einmal fallen. Die Zahlen geben jeweils die Anzahl der Antworten „zwei“ unter fünf Versuchen an.\n\n| Entfernung vom Auge | Linienpaare | Einzelbalken |\n|---|---:|---:|\n| $2{,}00\\,\\mathrm{m}$ | 5 | 0 |\n| $2{,}50\\,\\mathrm{m}$ | 4 | 1 |\n| $3{,}00\\,\\mathrm{m}$ | 3 | 0 |\n| $3{,}50\\,\\mathrm{m}$ | 1 | 1 |\n\n- Grenze den beobachteten Übergang zwischen „getrennt“ und „nicht getrennt“ so eng wie möglich als Winkelbereich ein.\n- Belege den Bereich mit beiden Teilen der Regel.\n- Erläutere eine zufällige Unsicherheit und wie ein systematischer Fehler den Bereich verschieben könnte.\n- Plane eine konkrete Kontrollmessung nahe der Grenze.\n- Lege vorab fest, woran du erkennst, ob sich das Ergebnis bestätigt.\n\n## A3. Der Vergleich (5 Punkte)\n\nDas Museum zeigt daneben ein ideales Modell des menschlichen Auges mit einer runden Pupille von $2{,}40\\,\\mathrm{mm}$ Durchmesser und Licht der Wellenlänge $540\\,\\mathrm{nm}$. Schätze seine beugungsbedingte Winkelgrenze ab. Vergleiche sie quantitativ mit dem gesamten Winkelbereich aus A2. Erkläre an den Testobjekten und an einem biologischen Einfluss, warum dieser Vergleich allein die Ursache einer Abweichung offenlässt.\n\n## B. Zwei Vögel (5 Punkte)\n\nRecherchiere im fiktiven Archiv, welche der beiden Vogelarten zwei helle Markierungen im Winkelabstand von $0{,}50\\,\\mathrm{mrad}$ bei Tageslicht trennen kann. Belege deine Entscheidung mit den beobachteten Schwellen beider Arten.\n\n- **I · Artenbuch.** Der Uferläufer hat Augentyp K, der Felssegler Typ T.\n- **II · Schnittbilder.** Die kreisrunde Pupille misst bei K $3\\,\\mathrm{mm}$, bei T $6\\,\\mathrm{mm}$ im Durchmesser. Bei gleichem Sehwinkel liegen die beiden scharfen Bildpunkte auf der Netzhaut von K doppelt so weit auseinander wie bei T.\n- **III · Beobachtungen.** Bei Tageslicht trennen die Tiere mit Typ T die Markierungen ab $0{,}65\\,\\mathrm{mrad}$, die mit Typ K ab $0{,}40\\,\\mathrm{mrad}$.\n\nAuf dem Entwurf für die Tafel steht\n\n$$\\left(\\frac{6}{3}\\right)^2=4.$$\n\n„Also genügt dem Felssegler ein Viertel des Winkelabstands, den der Uferläufer braucht.“\n\nDeute die Rechnung. Prüfe den Schluss und erkläre anhand der Schnittbilder, wie der beobachtete Unterschied zustande kommen könnte. Nenne dazu eine Annahme, die im Archiv offenbleibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85922ee0-761b-56ad-9934-825ed5691f01",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1. Das Fernrohr**\n\nθ = 0,040 mrad = 4,0·10⁻⁵ rad\n\nD_min = 1,22·λ/θ = 1,22 · 600·10⁻⁹ m / 4,0·10⁻⁵ = 0,0183 m ≈ **18,3 mm**\n\n**„Gerade getrennt“:** Ein Punkt erscheint wegen der Beugung nicht als Punkt, sondern als helles Scheibchen mit dunklen und schwächeren hellen Ringen. Gerade getrennt heißt, dass die Mitte des einen Scheibchens auf dem ersten dunklen Ring des anderen liegt. Weil die Quellen inkohärent sind, addieren sich die Intensitäten. Zwischen den beiden Maxima bleibt eine erkennbare Delle.\n\n**15 mm bei 450 nm:** θ_min = 1,22 · 450·10⁻⁹ m / 0,015 m = 3,66·10⁻⁵ rad ≈ 0,037 mrad. Das ist kleiner als 0,040 mrad, also **reicht die Öffnung** im idealen Fall, wenn auch knapp.\n\n**Mikroskop:** d_min = 0,61·λ/NA. Bei gleicher NA ist d_min proportional zu λ, und 450/600 = 0,75. Der kleinste trennbare Abstand wird also **um 25 % kleiner**, man sieht feinere Details.\n\n**A2. Die Papierkarten**\n\nHerkunft der Daten: das vorgegebene (erfundene) Protokoll der Prüfung, keine eigene Messung.\n\nWinkel: θ = 1,20 mm / Entfernung. Regel: mindestens 4 von 5 Paaren **und** höchstens 1 von 5 Einzelbalken.\n\n| Entfernung | θ | Paare | Balken | Regel |\n|---|---|---|---|---|\n| 2,00 m | 0,60 mrad | 5 ✓ | 0 ✓ | erfüllt |\n| 2,50 m | 0,48 mrad | 4 ✓ | 1 ✓ | erfüllt |\n| 3,00 m | 0,40 mrad | 3 ✗ | 0 ✓ | verfehlt |\n| 3,50 m | 0,34 mrad | 1 ✗ | 1 ✓ | verfehlt |\n\nDer Übergang liegt **zwischen 0,40 und 0,48 mrad** (bei 0,40 nicht getrennt, bei 0,48 getrennt). Enger geht es nicht, weil dazwischen nicht gemessen wurde.\n\n**Zufällige Unsicherheit:** Es gibt nur 5 Versuche je Kartentyp. Eine einzige andere Antwort, etwa durch Blinzeln, Aufmerksamkeit oder Raten, kann aus 4 eine 3 machen oder umgekehrt und den Bereich verschieben.\n\n**Systematischer Fehler:** Wird zum Beispiel jede Entfernung um 0,10 m zu klein notiert, sind die wahren Werte 2,60 m und 3,10 m. Der Bereich läge dann bei etwa 0,39 bis 0,46 mrad, also bei kleineren Winkeln.\n\n**Kontrollmessung:** gleiche Person, gleiches Auge, gleiche Karten und gleiches Licht. Ich messe bei 2,50 m, 2,75 m (0,44 mrad) und 3,00 m, je 20 Paare und 20 Balken, Reihenfolge und Entfernung verdeckt ausgelost. Die Entfernung wird neu nachgemessen.\n\n**Vorab festgelegt:** Erfüllt heißt mindestens 16 von 20 Paaren und höchstens 4 von 20 Balken. Der Bereich ist **bestätigt**, wenn 2,50 m erfüllt und 3,00 m verfehlt ist. Sonst ist er nicht bestätigt. Das Ergebnis bei 2,75 m halbiert dann den Bereich: erfüllt heißt 0,40 bis 0,44 mrad, verfehlt 0,44 bis 0,48 mrad.\n\n**A3. Der Vergleich**\n\nθ_B = 1,22 · 540·10⁻⁹ m / 2,40·10⁻³ m = 2,7·10⁻⁴ rad ≈ **0,27 mrad**\n\nVergleich mit 0,40 bis 0,48 mrad: Der beobachtete Übergang ist etwa **1,5- bis 1,7-mal** so groß, also um 0,13 bis 0,21 mrad größer als die Beugungsgrenze.\n\nDie Ursache bleibt offen:\n- **Testobjekte:** Rayleigh gilt für zwei selbstleuchtende, inkohärente Punkte. In A2 sind es schwarze Linien auf mattem Papier mit eigener Breite und eigenem Kontrast, verglichen mit einem Balken und entschieden nach einer 4-von-5-Regel. Das ist eine andere Aufgabe mit einer anderen Schwelle.\n- **Biologischer Einfluss:** Abbildungsfehler oder eine nicht korrigierte Fehlsichtigkeit verschmieren das Netzhautbild. Auch der Zapfenabstand kann begrenzen.\n- Außerdem sind die Pupille der Versuchsperson und die Wellenlänge des Raumlichts nicht gemessen. 2,40 mm und 540 nm gehören nur zum Modell.\n\n**B. Zwei Vögel**\n\n**Entscheidung:** 0,50 mrad liegt über der Schwelle von K (0,40 mrad) und unter der Schwelle von T (0,65 mrad). Bei Tageslicht kann also der **Uferläufer** (K) die Markierungen trennen, der **Felssegler** (T) nicht.\n\n**Deutung der Rechnung:** (6 mm / 3 mm)² = 4 ist das Verhältnis der Pupillenflächen. T fängt unter gleichen Bedingungen viermal so viel Licht ein. Über den kleinsten Winkel sagt das nichts.\n\n**Prüfung des Schlusses:** Er ist falsch. Die Beugungsgrenze geht mit 1/D, nicht mit 1/D². Selbst ideal wäre die Grenze von T nur halb so groß wie die von K, bei 550 nm etwa 0,11 statt 0,22 mrad. Beide Werte liegen unter den beobachteten Schwellen, die Beugung begrenzt hier also offenbar nicht. Die Beobachtung zeigt sogar das Gegenteil des Schlusses: T braucht den größeren Winkel (0,65/0,40 ≈ 1,6-mal).\n\n**Erklärung mit den Schnittbildern:** Bei K liegen die Bildpunkte doppelt so weit auseinander, etwa weil das Auge eine größere Bildweite hat. Stehen die Sinneszellen in beiden Netzhäuten ähnlich dicht, liegen bei K mehr Zellen zwischen den Bildpunkten. So kann eher eine weniger belichtete Zelle zwischen zwei stärker belichteten liegen. Nach θ = 2z/b wäre K dann feiner.\n\n**Offene Annahme:** Der Abstand der Sinneszellen bzw. der gemeinsam verschalteten Gruppen ist für keinen der beiden Vögel angegeben. Bei gleichem Abstand würde man den Faktor 2 erwarten, beobachtet sind 1,6. Dazu müssten die Einheiten bei T etwas dichter stehen (etwa 0,8-facher Abstand), oder es spielen weitere Einflüsse mit, zum Beispiel Abbildungsfehler.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 20 von 20 Punkten\n\nZum Bestehen waren 17 Punkte nötig. **Die Prüfung „Die Auflösungsgrenze von Augen und Instrumenten“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Begründung |\n|---|---:|---|\n| A1 Fernrohr | 5/5 | Die Öffnung von 18,3 mm ist richtig hergeleitet und „gerade getrennt“ korrekt erklärt. Du urteilst ausdrücklich, dass 15 mm bei 450 nm reichen, und begründest den um 25 % kleineren Abstand im Mikroskop. |\n| A2 Papierkarten | 5/5 | Du prüfst beide Teile der Regel und grenzt den Übergang auf 0,40 bis 0,48 mrad ein. Zufällige Unsicherheit, Richtung der systematischen Verschiebung, Kontrolle mit vorab festgelegter Entscheidung und Herkunft der Daten sind vorhanden. |\n| A3 Vergleich | 5/5 | 0,27 mrad stimmt und ist mit dem ganzen Bereich verglichen. Die Testobjekte und biologische Einflüsse erklären, warum die Ursache offenbleibt. |\n| B Zwei Vögel | 5/5 | Du entscheidest mit beiden Schwellen, deutest die 4 als Flächenverhältnis, widerlegst den Schluss und nennst die offene Annahme. |\n\n**Im Vergleich mit der Musterlösung**\n- **A2:** Dort wird an den beiden Grenzentfernungen mit je 5 Paaren und 5 Balken kontrolliert. Deine Kontrolle mit je 20 ist gegen Zufall robuster. Als systematischer Fehler wird dort ein falsch angegebener Linienabstand genannt, deine falsch notierte Entfernung ist genauso gültig.\n- **A3:** Genauer sind die Faktoren etwa 1,46 und 1,75. Deine Angabe „1,5 bis 1,7“ ist nur grob gerundet und kostet keinen Punkt.\n\nDamit hast du in diesem Lernbereich alle Ziele geschafft. Deine Lernkarten dazu kannst du ab morgen prüfen, weil sie erst heute gelernt oder geprüft wurden.\n\nMöchtest du jetzt **den nächsten Lernbereich auswählen**? Dann zeige ich dir hier die Möglichkeiten. Wenn du vorher noch Fragen zur Prüfung hast, beantworte ich die gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "85922ee0-761b-56ad-9934-825ed5691f01",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "85922ee0-761b-56ad-9934-825ed5691f01",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "85922ee0-761b-56ad-9934-825ed5691f01",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 28.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die Möglichkeiten für den nächsten Lernbereich.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Wahl:\n\n1. **Spektren und optische Auflösung**: der Abschnitt rund um dein gerade abgeschlossenes Thema.\n2. **Eine Fahrt aus Messdaten vorhersagen**: ein eigener Bereich zu Bewegung und Messdaten, wenn du etwas anderes machen möchtest.\n3. **Erweiterungen ohne festes Halbjahr**: ein breiterer Bereich, zu dem auch „Spektren und optische Auflösung“ gehört.\n4. **Sekundarstufe II**: noch breiter gefasst.\n5. **Physik**: das ganze Fach.\n\nWenn du am Thema Licht bleiben willst, empfehle ich dir **Spektren und optische Auflösung**. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte beim Thema Licht bleiben und nehme deine Empfehlung: **Spektren und optische Auflösung**.",
+   "coach": [
+    "Dein aktives Lernziel: Dispersion elektromagnetischer Wellen\n\nDu bleibst beim Licht. Bisher ging es darum, wie fein man damit sehen kann. Jetzt geht es darum, **warum ein Stoff verschiedene Farben verschieden behandelt**.\n\n**Die Ausgangsfrage:** Weißes Licht fällt aus Luft schräg auf ein Prisma aus Glas. Hinter dem Glas kann ein Farbfächer erscheinen.\n\n**Deine erste Idee:** Was passiert mit dem roten und dem violetten Licht beim Eintritt ins Glas, und warum trennen sie sich? Überlege dabei, was mit diesen Größen geschieht:\n- Ausbreitungsgeschwindigkeit,\n- Frequenz,\n- Wellenlänge,\n- Richtung zum Lot (der Senkrechten auf der Glasfläche).\n\nEine Vermutung in ein paar Sätzen reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:752f61ff-cf1f-596a-b8f0-b4a01ed6e621"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3e4032bd-4d8c-4e72-bfdd-64a34df053c9"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.9
+   }
+  }
+ ]
+}

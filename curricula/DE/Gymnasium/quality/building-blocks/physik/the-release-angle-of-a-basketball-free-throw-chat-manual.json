@@ -1,0 +1,1280 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ead9742e-5766-5bb2-a09a-2e78007e0a7f",
+ "label": "the-release-angle-of-a-basketball-free-throw",
+ "title": "Der Abwurfwinkel beim Freiwurf",
+ "taskId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+ "contentSha256": "sha256:1c9b07c18a3bd812285f032851123f9d1190c32120e107f314cb99f005002e3f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1737c52916b3697747bee754582f8910dabfff84076647b93171f6938d760a77"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-018f07cc",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "the-release-angle-of-a-basketball-free-throw",
+   "conservation-of-energy-in-a-force-field",
+   "predicting-motion-on-a-marble-run",
+   "collisions-in-the-centre-of-mass-frame",
+   "grip-when-cornering",
+   "angular-momentum-and-energy-in-a-pirouette",
+   "the-gyroscopic-effect-on-a-bicycle"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 105,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-018f07cc/manual/walk-manual-transcript-105.json",
+   "finalSha256": "sha256:93efd548e6d1c60099e4b8809bbe9a5e73899801d450d60898881fedda710f9b",
+   "sha256": "sha256:a4aa8a355e2e1565235b15741dd32bc300027292627a0539925b64dd2e46d028",
+   "bytes": 365536,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 137,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:deacef7d9979f2200e6d91e406e5cfb65a46f903f4174d81b46bd2b62c4ca5f7",
+    "rubricRevision": "sha256:3f68ce815aacd1ed2a8e8b2e9d4756c9c9d8734750c7390adb6af0525a6e5a4a",
+    "fingerprint": "sha256:52a181f380f832cd451f3c69e801e6aecf837842afc1044dcf20d3395793df30",
+    "passedAt": "2026-12-28T01:02:45.548999Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:deacef7d9979f2200e6d91e406e5cfb65a46f903f4174d81b46bd2b62c4ca5f7",
+    "rubricRevision": "sha256:3f68ce815aacd1ed2a8e8b2e9d4756c9c9d8734750c7390adb6af0525a6e5a4a",
+    "fingerprint": "sha256:52a181f380f832cd451f3c69e801e6aecf837842afc1044dcf20d3395793df30",
+    "passedAt": "2026-12-28T01:02:45.548999Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+   "toTitle": "Erhaltung der mechanischen Energie herleiten",
+   "to": {
+    "block": "conservation-of-energy-in-a-force-field",
+    "unitId": "3978267c-228d-596a-a5c7-bc525da688dd"
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:59:06.584Z",
+   "endedAt": "2026-12-28T01:00:19.807Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:00:20.700Z",
+   "endedAt": "2026-12-28T01:03:04.186Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7ead007f-e85a-5cb5-b52d-76aae626119a": "Bewegungsabläufe im Sport qualitativ analysieren",
+  "fbecbd60-5db3-51e8-94be-d66b066ffa06": "Schiefen Wurf beschreiben",
+  "e39c83b0-cb4f-5454-a143-b9a159c99cba": "Optimierungen in Sportsituationen physikalisch begründen",
+  "47bcd20a-d482-5dad-a0d1-f524ef396873": "Eine Boulekugel soll liegen bleiben",
+  "e359f8bb-6106-44aa-9edf-694528d2d2a9": "Erhaltung der mechanischen Energie herleiten",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "fb45c7a0-61e2-553b-aeac-5c815b1870b7": "Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen"
+ },
+ "cost": {
+  "coachUsd": 0.9425,
+  "learnerUsd": 0.1542,
+  "totalUsd": 1.0967
+ },
+ "startedAt": "2026-12-28T00:59:06.584Z",
+ "finishedAt": "2026-12-28T01:03:04.186Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bewegungsabläufe im Sport qualitativ analysieren\n\nFangen wir mit einer Frage an:\n\n> Eine Weitspringerin verlässt den Balken. Von da an bewegt sie sich waagerecht mit 7,5 m/s, und ihr Flug dauert 0,72 s. In der Luft rudert sie mit den Armen. Die Luft selbst vernachlässigen wir.\n>\n> **Kommt sie durch das Rudern weiter? Warum, oder warum nicht?**\n\nSchreib einfach deine erste Vermutung mit einer kurzen Begründung, sie darf auch falsch sein. Überlege dabei, wer während des Flugs von außen Kräfte auf die Springerin ausübt.\n\nWenn dir das noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ead007f-e85a-5cb5-b52d-76aae626119a"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbecbd60-5db3-51e8-94be-d66b066ffa06"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, sie kommt durch das Rudern nicht weiter: Von außen wirkt nach dem Absprung nur die Gewichtskraft senkrecht nach unten, also bleibt die waagerechte Geschwindigkeit ihres Schwerpunkts 7,5 m/s (7,5 m/s · 0,72 s = 5,4 m). Die Armkräfte sind innere Kräfte, aber ich bin unsicher, ob sie durch das Rudern vielleicht ihre Haltung so ändern kann, dass die Füße weiter vorne landen.",
+   "coach": [
+    "**Stimmt, und gut begründet.** Die Armkräfte sind innere Kräfte und ändern die Bahn des Schwerpunkts nicht.\n\n**Zu deiner Unsicherheit: Ja, die Füße können dadurch weiter vorn landen.** Festgelegt ist nur die Bahn des Schwerpunkts, nicht die Lage der Körperteile *relativ* zu ihm. Beim Absprung bekommt die Springerin meist eine Drehung nach vorn mit. Kreisen die Arme in passender Richtung, nehmen sie diese Drehung auf. Der Rumpf kippt dann weniger nach vorn, und sie kann die Beine besser nach vorn strecken. Die Füße berühren den Sand also weiter vorn, obwohl der Schwerpunkt dieselbe Bahn fliegt.\n\nJetzt bist du allein dran, in einer anderen Sportart:\n\n### Was entscheidet über einen Volleyballaufschlag?\n\nBeim Aufschlag von unten liegt der Ball zuerst ruhig auf einer Hand. Die andere Hand schlägt ihn schräg nach vorn oben. Er fliegt über das Netz und trifft auf die Unterarme einer Gegnerin. Bei diesem Aufschlag bremst die Luft den Ball spürbar.\n\n**a)** Zerlege den Ablauf in vier Abschnitte. Beschreibe für jeden, wie sich die Geschwindigkeit des Balls ändert. Nenne auch, wer Kräfte auf den Ball ausübt.\n\n*Für b) und d) gilt:* Im Training nimmt niemand den Ball an. Er fliegt ungestört bis auf den ebenen Hallenboden. Die Weite ist der waagerechte Abstand vom Verlassen der Hand bis zum ersten Bodenkontakt. Die Luft in der Halle ruht.\n\n**b)** Nenne drei Größen, die beim Verlassen der Hand feststehen und die Weite beeinflussen. Formuliere zu einer davon einen Satz mit „je … desto …“. Sag dazu, was dabei gleich bleiben muss.\n\n**c)** Ein Reporter sagt: „Erst wenn die Schlagkraft aufgebraucht ist, beginnt der Ball zu fallen.“ Finde den Fehler und erkläre den Flug richtig.\n\n**d)** Die Tabelle zeigt erfundene Werte. Der Ball verlässt die Hand beide Male in derselben Höhe und ohne Drehung.\n\n| Aufschlag | Tempo | Winkel über der Waagerechten | Weite |\n| --- | --- | --- | --- |\n| Nummer eins | 12 m/s | 45° | 12,0 m |\n| Nummer zwei | 13 m/s | 40° | 13,5 m |\n\nEine Spielerin folgert: „Der kleinere Winkel macht den Aufschlag weiter.“ Beurteile das. Beschreibe einen dritten Aufschlag, der die Frage besser klärt. Sag auch, mit welchem der beiden anderen du ihn vergleichst.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vier Abschnitte**\n\n1. **Ball ruht auf der Hand:** v = 0 und bleibt so. Es wirken die Erde (Gewichtskraft nach unten) und die Haltehand (nach oben), beide gleichen sich aus.\n2. **Schlag:** In sehr kurzer Zeit wächst v von 0 auf die Abschlaggeschwindigkeit, schräg nach vorn oben. Es wirken die Schlaghand (sehr große Kraft) und die Erde. Die Luft spielt in dieser kurzen Zeit kaum eine Rolle.\n3. **Flug:** Es wirken nur die Erde und die Luft (Luftwiderstand entgegen der Bewegungsrichtung).\n   - Die waagerechte Geschwindigkeit nimmt ständig ab.\n   - Die senkrechte nimmt nach oben ab, ist im höchsten Punkt null und wächst dann nach unten.\n   - Der Betrag von v wird also erst kleiner und später meist wieder größer.\n4. **Annahme:** Die Unterarme und die Erde üben Kräfte aus. Der Ball wird in kurzer Zeit abgebremst und dann in eine neue Richtung (nach oben) beschleunigt. v ändert also Betrag und Richtung.\n\n**b) Größen beim Verlassen der Hand**\n\nAbschlagtempo, Abschlagwinkel und Abschlaghöhe (außerdem die Drehung des Balls).\n\nJe größer die Abschlaghöhe ist, desto größer ist die Weite. Gleich bleiben müssen dabei Tempo, Winkel, Drehung, Ball und Luft. Begründung: Der Ball hat bis zum Boden mehr Zeit und kommt währenddessen weiter nach vorn.\n\n**c) Reporter**\n\nDer Fehler ist die Vorstellung, der Ball nehme eine „Schlagkraft“ mit, die sich aufbraucht. Die Hand übt nur während der Berührung eine Kraft aus. Danach hat der Ball eine Geschwindigkeit, aber keine Kraft von der Hand.\n\nDie Gewichtskraft wirkt die ganze Zeit. Deshalb wird die Geschwindigkeit nach oben sofort nach dem Abschlag kleiner, der Ball „fällt“ also im Sinne der Beschleunigung nach unten von Anfang an, auch wenn er noch steigt. Vorwärts fliegt er wegen seiner Trägheit weiter, die Luft bremst ihn dabei.\n\n**d) Tabelle**\n\nDie Folgerung ist nicht zulässig, weil sich zwei Größen gleichzeitig geändert haben: Der Winkel ist kleiner, aber auch das Tempo ist größer. Die 1,5 m mehr können allein vom Tempo kommen. Der kleinere Winkel *kann* günstiger sein, die Daten zeigen es aber nicht.\n\nDritter Aufschlag: **12 m/s und 40°**, gleiche Höhe, ohne Drehung, gleicher Ball. Ich vergleiche ihn mit **Nummer eins**, weil sich dann nur der Winkel unterscheidet. Wegen der Streuung beim Schlagen sollte man beide Aufschläge mehrmals wiederholen und die mittleren Weiten vergleichen. Das Ergebnis gilt dann auch nur für dieses Tempo und diese Höhe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das war eine starke Abgabe. Aus meiner Sicht beherrschst du das Lernziel, und es ist als erreicht gespeichert.**\n\n- **a)** Alle vier Abschnitte sind sauber getrennt, mit den Kräften und der Änderung der Geschwindigkeit. Gut ist, dass du beim Flug waagerecht und senkrecht unterscheidest.\n- **b)** Die Einflussgrößen stimmen, und du hast genau gesagt, was beim „je … desto …“ gleich bleiben muss.\n- **c)** Du hast den Fehler getroffen: Die Kraft der Hand endet mit der Berührung, die Erde zieht die ganze Zeit. Sprachlich genauer wäre: Der Ball wird von Anfang an nach unten *beschleunigt*, auch während er noch steigt.\n- **d)** Richtig erkannt, dass Tempo und Winkel vermischt sind. Dein Vergleich mit Nummer eins ändert nur den Winkel, und die Wiederholungen sind eine gute Ergänzung.\n\nIn diesem Kapitel ist **1 Karteikarte fällig**. Danach käme als nächstes Thema **„Schiefen Wurf beschreiben“**.\n\n**Möchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen zu dem, was wir gerade gemacht haben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ead007f-e85a-5cb5-b52d-76aae626119a",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fbecbd60-5db3-51e8-94be-d66b066ffa06"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte sollte jetzt in der Kartenansicht bereitliegen. Decke sie dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Schiefen Wurf beschreiben“ weiter. Siehst du keine Karte, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "ead9742e-5766-5bb2-a09a-2e78007e0a7f",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schiefen Wurf beschreiben\n\nDen waagerechten Wurf kennst du schon. Neu ist jetzt, dass der Ball schräg nach oben startet.\n\n> Ein Basketball verlässt die Hand mit 7,32 m/s unter 55° zur Waagerechten. **Wo ist er nach 1,0 s?**\n>\n> Rechne ohne Luftwiderstand und mit g = 10 m/s². Der Abwurfpunkt ist der Nullpunkt, nach vorn und nach oben zählen positiv.\n\n**Wie würdest du an die Aufgabe herangehen?** Deine Idee reicht, du musst noch nicht alles ausrechnen. Überlege, was waagerecht und was senkrecht mit dem Ball passiert.\n\nWenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbecbd60-5db3-51e8-94be-d66b066ffa06"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e39c83b0-cb4f-5454-a143-b9a159c99cba"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schiefen Wurf beschreiben\n\nEs geht darum, warum ein schräg geworfener Ball seine gebogene Bahn fliegt. Das brauchst du auch für die Frage nach dem besten Abwurfwinkel beim Freiwurf.\n\n**Deine erste Idee:** Du wirfst einen Ball schräg nach oben, den Luftwiderstand lassen wir weg. Was passiert während des Flugs mit seiner **waagerechten** und was mit seiner **senkrechten** Geschwindigkeit, auch am höchsten Punkt, und warum?\n\nEine Vermutung in eigenen Worten reicht. Wenn das Thema neu für dich ist, sag einfach „erklär es mir“, dann gehen wir es zuerst an einem Beispiel durch. Falls du daran schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e39c83b0-cb4f-5454-a143-b9a159c99cba"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Waagerecht bleibt die Geschwindigkeit gleich, weil ohne Luftwiderstand keine Kraft in diese Richtung wirkt. Senkrecht nimmt sie durch die Gewichtskraft gleichmäßig ab, ist am höchsten Punkt kurz null (der Ball fliegt dort also noch waagerecht weiter) und wird dann nach unten immer größer.",
+   "coach": [
+    "Deine Vermutung stimmt, und du hast sie mit den Kräften begründet. Beide Bewegungen laufen gleichzeitig und unabhängig voneinander ab. Senkrecht ändert sich die Geschwindigkeit dabei durchgehend um rund 10 m/s pro Sekunde nach unten, auch am höchsten Punkt.\n\n**Jetzt wende das auf Flugbahnen an:**\n\nDu wirfst zwei Bälle gleichzeitig von einem 15 m hohen Balkon schräg nach oben. Unten ist ebener Boden, g = 10 m/s², ohne Luftwiderstand.\n\n| | waagerecht | senkrecht nach oben (beim Abwurf) |\n|---|---|---|\n| Ball A | 5 m/s | 10 m/s |\n| Ball B | 10 m/s | 10 m/s |\n\n1. **Skizziere** beide Bahnen in ein gemeinsames Bild und markiere jeweils den höchsten Punkt.\n2. **Vergleiche** die höchsten Punkte, die Flugzeiten und die Landestellen. Begründe das kurz.\n3. Ist ein Ball bei der Landung **steiler oder flacher** unterwegs als beim Abwurf? Warum?\n\nEine Handskizze als Foto ist ideal. Du kannst die Bahnen auch in Worten beschreiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechnung** (Ursprung am Boden unter dem Balkon, nach oben positiv):\n\n- Höhe für beide: y(t) = 15 + 10t − 5t²\n- Höchster Punkt: v_y = 10 − 10t = 0, also t = 1 s und y = 15 + 10 − 5 = 20 m\n- Landung: 15 + 10t − 5t² = 0, also t² − 2t − 3 = 0 und t = 3 s (t = −1 s fällt weg)\n- Waagerecht: A mit x = 5t, B mit x = 10t\n\n**1. Skizze in Worten:** Beide Parabeln starten bei (0 | 15 m), steigen 5 m und fallen dann 20 m bis zum Boden.\n- A: höchster Punkt (5 m | 20 m), Landung bei (15 m | 0)\n- B: höchster Punkt (10 m | 20 m), Landung bei (30 m | 0)\n\nB sieht also aus wie A, nur waagerecht auf das Doppelte gestreckt.\n\n**2. Vergleich:**\n- Die höchsten Punkte liegen gleich hoch (20 m), bei B aber doppelt so weit weg.\n- Die Flugzeiten sind gleich (3 s).\n- B landet doppelt so weit (30 m statt 15 m).\n\nDer Grund: Höhe und Flugzeit hängen nur von der senkrechten Bewegung ab, und die ist bei beiden gleich. Die waagerechte Geschwindigkeit bestimmt nur, wie weit der Ball in dieser Zeit kommt.\n\n**3. Landung:** Beide sind steiler als beim Abwurf. Bei der Landung ist v_y = 10 − 10 · 3 = −20 m/s, also doppelt so groß wie beim Abwurf, während v_x gleich bleibt.\n- A: Abwurf tan α = 10/5 = 2, α ≈ 63°. Landung tan α = 20/5 = 4, α ≈ 76° nach unten.\n- B: Abwurf tan α = 10/10 = 1, α = 45°. Landung tan α = 20/10 = 2, α ≈ 63° nach unten.\n\nDas liegt daran, dass der Boden tiefer ist als der Abwurfpunkt. Auf Balkonhöhe (t = 2 s) wäre v_y = −10 m/s und der Ball genauso steil wie beim Abwurf. Danach fällt er noch 15 m weiter und wird senkrecht schneller.\n\nProbe: y(3) = 15 + 30 − 45 = 0 ✓",
+   "coach": [
+    "Stark gelöst, alles ist richtig. Du hast die senkrechte Bewegung (gleiche Höhe und Flugzeit) sauber von der waagerechten (doppelte Weite) getrennt. Gut ist auch deine Begründung zur Landung: Die Bahn ist dort steiler, weil der Boden tiefer liegt als der Abwurfpunkt.\n\n**„Schiefen Wurf beschreiben“ hast du damit gemeistert, und das ist gespeichert.**\n\nIn dieser Einheit ist gerade **1 Lernkarte fällig**. Danach wäre „Optimierungen in Sportsituationen physikalisch begründen“ als nächstes Ziel dran.\n\nIst es okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zum schiefen Wurf bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fbecbd60-5db3-51e8-94be-d66b066ffa06",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e39c83b0-cb4f-5454-a143-b9a159c99cba"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite und bewerte sie direkt in der Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Optimierungen in Sportsituationen physikalisch begründen“ weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "ead9742e-5766-5bb2-a09a-2e78007e0a7f",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Optimierungen in Sportsituationen physikalisch begründen\n\nJetzt wird aus dem Beschreiben von Flugbahnen ein **begründeter Rat**: Was sollte ein Sportler ändern, und warum?\n\n**Beispiel Freiwurf:** Der Korb hängt 1,0 m höher als der Abwurfpunkt und ist waagerecht 4,2 m entfernt. Ein Trainer rät: „Wirf in einem höheren Bogen, dann geht der Ball leichter rein.“\n\n**Deine erste Idee:** Was spricht physikalisch für diesen Rat, und was könnte er „kosten“? Denk daran, wie der Ball auf den Ring zufliegt und was sich beim Abwurf ändern muss.\n\nEine Vermutung reicht, rechnen musst du noch nicht. Wenn du lieber erst erklärt bekommst, wie man so einen Rat mit Ziel, Modell und Preis begründet, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e39c83b0-cb4f-5454-a143-b9a159c99cba"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e359f8bb-6106-44aa-9edf-694528d2d2a9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ein höherer Bogen lässt den Ball steiler von oben auf den Ring fallen. Dadurch sieht die Öffnung für ihn „größer“ aus, und er hat mehr Spielraum, ohne den Rand zu berühren. Der Preis ist, dass man oberhalb eines bestimmten Winkels schneller abwerfen muss und der Ball länger und höher fliegt. Kleine Fehler beim Winkel oder Tempo könnten sich dann stärker auf die Weite auswirken, also ist „höher“ vermutlich nur bis zu einem gewissen Punkt besser.",
+   "coach": [
+    "Das ist gut begründet: Du nennst ein Ziel (mehr Spielraum am Ring), einen Preis und eine Grenze für „höher“.\n\n- **Öffnung:** Von der Flugrichtung aus gesehen erscheint der Ring beim Einfallswinkel β nur 45 cm · sin β breit. Steiler heißt also wirklich mehr Platz für den etwa 24 cm dicken Ball.\n- **Tempo:** Richtig, es gibt einen Winkel mit dem kleinsten nötigen Abwurftempo. Darüber muss man wieder schneller werfen.\n- **Streuung:** Dass Fehler sich beim hohen Bogen stärker auswirken, ist eine sinnvolle Vermutung. Belegt ist sie damit noch nicht, dafür müsste man rechnen oder testen.\n\n**Jetzt prüfst du selbst einen Rat mit einem Modell, in einer anderen Sportart:**\n\n### Ist 45° beim Kugelstoßen der beste Rat?\n\nEine Athletin stößt eine Kugel der Masse 4,0 kg. Die Kugel verlässt die Hand 2,0 m über dem Boden. Rechne ohne Luftwiderstand und mit g = 10 m/s². Die Weite zählt waagerecht vom Abwurfpunkt aus. Im Training erreicht die Athletin diese Werte (für die Aufgabe erfunden):\n\n| Abwurfwinkel | Abwurftempo |\n|---|---|\n| 45° | 10,0 m/s |\n| 35° | 10,2 m/s |\n\n**a)** Berechne die Weite für den Stoß unter 45°.\n\n**b)** Ein Trainer rät: „Bleib bei 45°, das ergibt immer die größte Weite.“ Prüfe den Rat mit dem zweiten Stoß. Nenne zwei Gründe, warum die Regel hier nicht passt.\n\n**c)** Beim Stoßen legt die Kugel in der Hand 1,6 m in Abwurfrichtung zurück. Nimm an: Am Anfang dieses Wegs ist die Kugel beide Male gleich schnell. Die Athletin verrichtet auf diesem Weg beide Male gleich viel Arbeit an ihr. Erkläre mit der Energie, warum das Abwurftempo beim steileren Stoß kleiner ist. Prüfe, ob die Werte der Tabelle dazu passen.\n\n**d)** Die Athletin folgert: „Dann ist 35° mein bester Winkel.“ Beurteile, was die Daten zeigen und was nicht. Schlage einen nächsten Schritt vor."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Weite bei 45°** (Ursprung am Boden unter dem Abwurfpunkt)\n\n- v_x = v_y = 10 · cos 45° = 7,07 m/s\n- Landung: 0 = 2 + 7,07t − 5t², also t = (7,07 + √(50 + 40)) / 10 = 1,656 s\n- Weite: x = 7,07 · 1,656 ≈ **11,71 m**\n\n**b) Stoß bei 35°**\n\n- v_x = 10,2 · cos 35° = 8,36 m/s, v_y = 10,2 · sin 35° = 5,85 m/s\n- t = (5,85 + √(34,2 + 40)) / 10 = 1,447 s\n- Weite: x = 8,36 · 1,447 ≈ **12,09 m**\n\nDer flachere Stoß geht etwa 0,38 m weiter, „45° ist immer am besten“ stimmt hier also nicht.\n\n1. 45° ist nur dann optimal, wenn Abwurf und Landung gleich hoch liegen. Hier wird 2 m über dem Boden abgeworfen, dadurch liegt der beste Winkel darunter. Bei festen 10 m/s habe ich mit sin α = v/√(2v² + 2gh) = 10/√240 etwa 40° nachgerechnet (Formel aus dem Schulwissen, nicht hergeleitet).\n2. Die Regel setzt voraus, dass das Tempo bei jedem Winkel gleich ist. Die Athletin schafft flacher aber ein höheres Tempo.\n\n**c) Energie**\n\nDie Arbeit erhöht die Bewegungsenergie und hebt gleichzeitig die Kugel an: W = ΔE_kin + m·g·Δh, mit Δh = 1,6 m · sin α. Beim steileren Stoß geht mehr in die Höhe, also bleibt bei gleichem W und gleichem Anfangstempo weniger für das Tempo übrig.\n\n| | Δh | m·g·Δh | E_kin beim Abwurf | Summe |\n|---|---|---|---|---|\n| 45° | 1,13 m | 45,3 J | 200,0 J | 245,3 J |\n| 35° | 0,92 m | 36,7 J | 208,1 J | 244,8 J |\n\nDie Summen stimmen bis auf 0,5 J überein (die anfängliche E_kin ist beide Male gleich und ändert den Vergleich nicht). Die Tabellenwerte passen also dazu. Gegenprobe: Aus 245,3 J − 36,7 J = 208,6 J folgt v = 10,21 m/s ✓\n\n**d) Beurteilung**\n\n- Die Daten zeigen: Mit diesen Werten ist 35° besser als 45°.\n- Sie zeigen nicht, dass 35° der beste Winkel ist. Es wurden nur zwei Winkel verglichen, das Optimum kann dazwischen oder auch unter 35° liegen. Außerdem wissen wir nicht, wie stark die Stöße streuen oder ob es nur je ein Versuch war.\n- Nächster Schritt: Mehrere Winkel testen, z. B. 30°, 35°, 38°, 41° und 45°, jeweils mehrere Stöße. Winkel und Tempo per Video messen, die mittleren Weiten und die Streuung vergleichen und dann um den besten Wert herum genauer testen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig:\n\n- **a) und b):** 11,71 m und 12,09 m stimmen, und du nennst beide verletzten Voraussetzungen: ungleiche Höhen und ein Tempo, das vom Winkel abhängt.\n- **c):** Die Energiebilanz passt. 245,3 J und 244,8 J sind innerhalb der gerundeten Tabellenwerte praktisch gleich.\n- **d):** Du trennst sauber zwischen „35° ist besser als 45°“ und „35° ist am besten“ und schlägst einen sinnvollen Test vor.\n\nAuch deine etwa 40° stimmen für festes Tempo. Weil die Athletin flacher mehr Tempo schafft, ist zu erwarten, dass ihr tatsächlich bester Winkel noch darunter liegt.\n\n**„Optimierungen in Sportsituationen physikalisch begründen“ hast du damit gemeistert, und das ist gespeichert.**\n\nAls Nächstes kommt die Abschlussaufgabe der Einheit, **„Eine Boulekugel soll liegen bleiben“**. Das ist eine Prüfung: Du bearbeitest sie allein, ohne Hinweise, und gibst alle Teile zusammen ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e39c83b0-cb4f-5454-a143-b9a159c99cba",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "47bcd20a-d482-5dad-a0d1-f524ef396873"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Boulekugel soll liegen bleiben\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Hinweise oder Zwischenkontrollen gibt es bis dahin nicht.\n\n---\n\nBeim Boule wirft man eine schwere Stahlkugel auf einen Kiesboden. Sie soll nach dem Aufkommen möglichst kurz rollen. In allen Teilen gilt: Die Kugel verlässt die Hand 1,0 m über dem waagerechten Boden. Sie ist ein Massepunkt, der beim Aufkommen die Höhe 0 m hat. Sie fliegt ohne Luftwiderstand mit g = 10 m/s² und springt nach dem Aufkommen nicht wieder hoch. Alle Weiten zählen waagerecht vom Abwurfpunkt aus. Nimm für diesen Boden an: Je kleiner die waagerechte Geschwindigkeit unmittelbar vor dem Aufkommen ist, desto kürzer rollt die Kugel. Alle Daten sind für die Aufgabe erfunden.\n\n### A\n\nZur Zeit t = 0 verlässt die Kugel die Hand. Ein Video liefert für einen Wurf diese Orte:\n\n| t in s | Weite in m | Höhe in m |\n|---|---|---|\n| 0 | 0 | 1,00 |\n| 0,2 | 1,20 | 1,60 |\n| 0,4 | 2,40 | 1,80 |\n| 0,6 | 3,60 | 1,60 |\n| 0,8 | 4,80 | 1,00 |\n| 1,0 | 6,00 | 0 |\n| 1,2 | 6,55 | 0 |\n| 1,4 | 7,00 | 0 |\n| 1,6 | 7,35 | 0 |\n| 1,8 | 7,60 | 0 |\n| 2,0 | 7,75 | 0 |\n| 2,2 | 7,80 | 0 |\n\nBei 2,2 s kommt die Kugel zur Ruhe. Gliedere die Bewegung vom Loslassen bis zum Stillstand in zwei Abschnitte. Der sehr kurze Aufprall dazwischen zählt nicht als eigener Abschnitt, du musst ihn nicht beschreiben. Beschreibe für jeden Abschnitt die waagerechte und die senkrechte Bewegung. Belege in jedem Abschnitt beide Beschreibungen mit Tabellenwerten. Erkläre das jeweils mit den Kräften auf die Kugel und sag, wer sie ausübt. Nenne außerdem zwei Größen, die beim Loslassen feststehen und den Ort des Aufkommens bestimmen, und eine Größe, die nur den Rollweg beeinflusst.\n\n### B\n\nBei einem anderen Wurf sind Flugzeit und größte Höhe nicht aufgezeichnet. Bekannt ist nur: Der höchste Punkt der Bahn liegt in der Weite 4,0 m. Die Kugel kommt in der Weite 9,0 m auf. Bestimme daraus die größte Höhe über dem Boden sowie den waagerechten und den senkrechten Anteil der Anfangsgeschwindigkeit. Begründe deinen Weg.\n\nSkizziere außerdem die Bahn. Gib die Zeichnung ab oder beschreibe stattdessen den Verlauf der Bahn zusammenhängend vom Abwurf bis zum Aufkommen. In beiden Fällen muss man erkennen, wo Abwurf, höchster Punkt und Aufkommen liegen, welche Richtung die Bahn im höchsten Punkt hat und ob sie beim Abwurf oder beim Aufkommen steiler ist.\n\n### C\n\nIn einer Halle darf die Kugel höchstens 4,2 m über den Boden steigen. Sie soll in der Weite 7,2 m aufkommen und danach so kurz wie möglich rollen. Entwickle dafür einen Vorschlag. Berechne den waagerechten und den senkrechten Anteil der Anfangsgeschwindigkeit. Begründe, warum kein anderer erlaubter Wurf auf dieselbe Stelle kürzer rollt. Gib auch den Abwurfwinkel zur Waagerechten an.\n\n### D\n\nIm Freien ist die Höhe nicht begrenzt. Ein Spieler wirft bisher mit 8,0 m/s unter 45° zur Waagerechten. Seine Trainerin schlägt 60° bei gleichem Abwurftempo vor. Er lehnt ab: „Bei 60° steigt die Kugel höher. Also fällt sie tiefer, kommt mit größerem Tempo auf und rollt deshalb weiter als bei 45°.“\n\nBeurteile seine Begründung. Vergleiche dazu für beide Würfe das Tempo unmittelbar vor dem Aufkommen und entscheide begründet, welche Kugel kürzer rollt. Prüfe außerdem durch eine Rechnung, ob beide Kugeln in derselben Weite aufkommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e359f8bb-6106-44aa-9edf-694528d2d2a9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Die zwei Abschnitte**\n\n**1. Flug (0 bis 1,0 s)**\n- *Waagerecht gleichförmig:* Alle 0,2 s kommen 1,20 m dazu, also konstant v_x = 6,0 m/s. Waagerecht wirkt keine Kraft (ohne Luftwiderstand).\n- *Senkrecht gleichmäßig beschleunigt:* Die Höhenänderungen je 0,2 s sind +0,6, +0,2, −0,2, −0,6 und −1,0 m. Sie nehmen immer um 0,4 m ab, also a = −0,4 m / (0,2 s)² = −10 m/s². Ursache ist die Gewichtskraft, ausgeübt von der Erde.\n\n**2. Rollen (1,0 bis 2,2 s)**\n- *Waagerecht gleichmäßig verzögert:* Die Wege je 0,2 s sind 0,55, 0,45, 0,35, 0,25, 0,15 und 0,05 m. Die mittleren Tempi sinken also jedes Mal um 0,5 m/s, das ergibt a = −2,5 m/s². Ursache ist eine Reibungs- bzw. Widerstandskraft, die der Kiesboden entgegen der Bewegung ausübt.\n- *Senkrecht in Ruhe:* Die Höhe bleibt 0 m. Die Gewichtskraft (Erde) und die Normalkraft (Boden) heben sich auf.\n\nProbe: Das Rollen beginnt mit 3,0 m/s, und 3,0 / 2,5 = 1,2 s passt zum Stillstand bei 2,2 s.\n\n**Größen:** Abwurftempo und Abwurfwinkel stehen beim Loslassen fest und bestimmen (bei gegebener Höhe) den Ort des Aufkommens. Nur den Rollweg beeinflusst die Beschaffenheit des Bodens (wie stark der Kies bremst).\n\n**B) Höhe und Anfangsgeschwindigkeit**\n\nDa v_x konstant ist, verhalten sich die Zeiten wie die Weiten. Steigen dauert T (4 m), Fallen dauert 1,25 T (5 m).\n- Höhe vom Abwurf aus: H = 1 + 5T²\n- Höhe vom Fallen aus: H = 5 · (1,25T)² = 7,8125 T²\n\nGleichsetzen: 2,8125 T² = 1, also T = 0,596 s.\n\n- **H = 25/9 m ≈ 2,78 m**\n- **v_y = 10 · T ≈ 5,96 m/s**\n- **v_x = 4,0 m / T ≈ 6,71 m/s**\n\nProbe: t = 2,25 T = 1,342 s, y = 1 + 8,00 − 9,00 = 0 ✓\n\n**Bahn:** Sie ist eine nach unten geöffnete Parabel. Der Abwurf liegt bei (0 | 1,0 m), von dort steigt die Kugel schräg nach vorn (ca. 42°) und wird immer flacher. Der höchste Punkt liegt bei (4,0 m | 2,78 m), dort verläuft die Bahn waagerecht. Danach fällt sie immer steiler bis zum Aufkommen bei (9,0 m | 0). Beim Aufkommen ist sie steiler (ca. 48° nach unten) als beim Abwurf, weil die Kugel 1 m tiefer landet, als sie abgeworfen wurde.\n\n**C) Vorschlag: die erlaubte Höhe von 4,2 m voll ausnutzen**\n\n- Steigen um 3,2 m: v_y = √(2 · 10 · 3,2) = **8,0 m/s**, Steigzeit 0,80 s\n- Fallen um 4,2 m: t = √(2 · 4,2 / 10) = 0,917 s\n- Flugzeit 1,717 s, also **v_x = 7,2 / 1,717 ≈ 4,19 m/s**\n- Abwurfwinkel: tan α = 8,0 / 4,19, also **α ≈ 62,3°**\n\n**Begründung:** Für die feste Weite gilt v_x = 7,2 m / Flugzeit. Die Flugzeit ist √(2(H − 1)/g) + √(2H/g) und wächst mit der größten Höhe H. Jeder andere erlaubte Wurf mit kleinerem H ist kürzer in der Luft und braucht deshalb ein größeres v_x. Das gilt auch für waagerechte Würfe oder Würfe nach unten, die noch kürzer fliegen. Also rollt er weiter.\n\n**D) Beurteilung**\n\nRichtig ist, dass die Kugel bei 60° höher steigt (3,4 m statt 2,6 m). Falsch ist, dass sie deshalb schneller ankommt und weiter rollt.\n\nEnergie: ½mv² = ½mv₀² + mgh, also v = √(64 + 2 · 10 · 1) = √84 ≈ **9,17 m/s bei beiden Würfen**. Es zählt nur der Höhenunterschied zwischen Abwurf und Boden. Die Kugel fällt zwar von weiter oben, hat im höchsten Punkt aber auch weniger Tempo.\n\n| | v_x | v_y beim Aufkommen | Tempo | Flugzeit | Weite |\n|---|---|---|---|---|---|\n| 45° | 5,66 m/s | 7,21 m/s | 9,17 m/s | 1,287 s | 7,28 m |\n| 60° | 4,00 m/s | 8,25 m/s | 9,17 m/s | 1,517 s | 6,07 m |\n\nFür den Rollweg zählt nach der Annahme v_x. Deshalb **rollt die Kugel bei 60° kürzer**, das Gegenteil seiner Behauptung.\n\nDie Weiten sind aber **nicht gleich**: Die 60°-Kugel kommt etwa 1,2 m früher auf. Will er dieselbe Stelle treffen, muss er bei 60° also auch das Tempo anpassen. Der Vorschlag der Trainerin allein reicht dafür nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden. Die Aufgabe ist gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Flug und Rollen | 3 / 3 | Beide Abschnitte in beiden Richtungen mit Tabellenwerten belegt, die Kräfte samt Verursacher erklärt und die drei Größen richtig genannt. |\n| **B** Bahn erschließen | 3 / 3 | Höhe ≈ 2,8 m, v_x ≈ 6,7 m/s und v_y ≈ 6,0 m/s sauber begründet. Die Bahnbeschreibung enthält alles Verlangte. |\n| **C** Hallenwurf | 3 / 3 | v_y = 8,0 m/s, v_x ≈ 4,2 m/s und α ≈ 62°. Du hast auch begründet, warum kein anderer erlaubter Wurf besser ist. |\n| **D** Einwand | 3 / 3 | Gleiches Aufkommtempo, kürzeres Rollen bei 60° und verschiedene Weiten (7,3 m und 6,1 m). |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt im Wesentlichen mit ihr überein. In B nutzt sie die Verhältnisse direkt: Steigzeit zu Fallzeit ist 4 : 5, also verhalten sich die Höhen wie 16 : 25. Die 1 m Unterschied sind dann 9 Teile, und die größte Höhe ist sofort 25/9 m. Das spart das Gleichsetzen.\n\nBesonders gelungen sind deine Proben in A und B und dein Hinweis in D, dass für dieselbe Zielweite bei 60° auch das Tempo angepasst werden müsste.\n\nAls Nächstes wird **„Erhaltung der mechanischen Energie herleiten“** vorgeschlagen. Damit beweist du allgemein, was du in D schon benutzt hast.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47bcd20a-d482-5dad-a0d1-f524ef396873",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e359f8bb-6106-44aa-9edf-694528d2d2a9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 23.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erhaltung der mechanischen Energie herleiten\n\nIn der Boule-Prüfung hast du mit ½mv² + mgh = const gerechnet. Jetzt geht es darum, **warum** das gilt, und zwar für beliebige Kraftfelder der Form F⃗ = −∇U, nicht nur für die Schwerkraft.\n\n**Deine erste Idee:** Du startest mit m·a⃗ = −∇U. Wie kommst du von dort zu E_k + U = const, und welche Voraussetzungen brauchst du dabei?\n\nEin grober Plan reicht, zum Beispiel: womit du die Gleichung verknüpfst und was dann auf jeder Seite steht. Wenn dir ∇U oder der Ansatz noch nicht vertraut sind, sag „erklär es mir“, dann gehen wir es zuerst am Ballwurf durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fb45c7a0-61e2-553b-aeac-5c815b1870b7"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,1516 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "1f483de9-d949-5d1b-897b-6bfd24feb1c0",
+ "label": "two-audio-signals-on-a-single-light-path",
+ "title": "Zwei Tonsignale auf einem Lichtweg",
+ "taskId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+ "contentSha256": "sha256:a7fe94d6ea66a4f61ec134aab27c418363d1723941c06bfa2991b4917389ec25",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:59a2ef490bb1edb7b81b49979cb68099ca6b97251e1bfa46982c70896f1da26a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-314c0331",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "predicting-oscillations-from-initial-conditions",
+   "frequency-selection-in-an-ac-circuit",
+   "from-an-oscillating-circuit-to-a-transmitting-aerial",
+   "two-audio-signals-on-a-single-light-path",
+   "how-a-nerve-impulse-travels",
+   "electrical-signals-at-the-surface-of-the-body"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 110,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-314c0331/manual/walk-manual-transcript-110.json",
+   "finalSha256": "sha256:003a115ac88912d6f36e4a0d7dcaf7f5d5abeb1cde3c43ea5d04a37f9253ec8c",
+   "sha256": "sha256:1324be179dbb9eba66abad305c23cc97dcb6c49a595076fc87241834b13bda4a",
+   "bytes": 422389,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 199,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+     "completed": true,
+     "turn": 55,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+     "completed": true,
+     "turn": 59,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+     "completed": true,
+     "turn": 65,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+     "completed": true,
+     "turn": 68,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 62,
+   "conversation": 7,
+   "stoppedAtGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 63,
+   "newLearningSession": true,
+   "resumedAtGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5b2ff3914f919e2a89e6bbb78364c80333b7e35b337347d0110feaf41b960c82",
+    "rubricRevision": "sha256:aeb431f172bbb93cf4f92c3da75edbf44193467273dcea7b2d0a94784bd3f534",
+    "fingerprint": "sha256:cd73d7d582f105a76ebc5fc0f95d94f354102792bb8aad39309e235b92dbefe5",
+    "passedAt": "2026-12-28T01:18:27.477896Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 69,
+   "taskCoverage": 0.982,
+   "handedInTurn": 70,
+   "evaluatedInTurn": 70,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 70,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 70,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5b2ff3914f919e2a89e6bbb78364c80333b7e35b337347d0110feaf41b960c82",
+    "rubricRevision": "sha256:aeb431f172bbb93cf4f92c3da75edbf44193467273dcea7b2d0a94784bd3f534",
+    "fingerprint": "sha256:cd73d7d582f105a76ebc5fc0f95d94f354102792bb8aad39309e235b92dbefe5",
+    "passedAt": "2026-12-28T01:18:27.477896Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+   "toTitle": "Ruhepotenzial an einer selektiv permeablen Membran modellieren",
+   "to": {
+    "block": "how-a-nerve-impulse-travels",
+    "unitId": "e1558fa2-99ae-55f5-9c23-4309abbe971e"
+   },
+   "turn": 71,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 69,
+   "goalId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:13:13.354Z",
+   "endedAt": "2026-12-28T01:15:32.134Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:15:33.005Z",
+   "endedAt": "2026-12-28T01:18:48.810Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3d3e5917-d367-535d-a6ad-b9d87259e6ce": "Polarisation quantitativ mit dem Malus-Gesetz untersuchen",
+  "122e83ac-c9cf-50c1-8a73-a1e3db347f21": "Modulation einer Trägerwelle fachlich beschreiben",
+  "922f32ba-f214-5a82-be5c-1111aca51d4a": "Einen Audio-Licht-Übertragungsversuch funktional umsetzen",
+  "f505f039-3f07-5afe-88b8-f02532e9c2f0": "Einen Modellversuch zu optischem Multiplexing entwickeln",
+  "827845c8-a9ca-55bb-984f-475042a4a49e": "Musik durch die Wand der Ausstellung",
+  "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e": "Ruhepotenzial an einer selektiv permeablen Membran modellieren",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "c2e0fc31-27a2-5727-9025-a824db9150d2": "Axonsegmente als elektrische Ersatzschaltungen modellieren"
+ },
+ "cost": {
+  "coachUsd": 1.1812,
+  "learnerUsd": 0.2442,
+  "totalUsd": 1.4254
+ },
+ "startedAt": "2026-12-28T01:13:13.354Z",
+ "finishedAt": "2026-12-28T01:18:48.810Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Polarisation quantitativ mit dem Malus-Gesetz untersuchen\n\nDu kennst schon Polarisation und Schwingungsebene. Jetzt geht es darum, **wie viel** Licht durch einen gedrehten Polfilter kommt.\n\n**Unser Beispiel:** Ein Bildschirm sendet linear polarisiertes Licht. Davor steht ein drehbarer Polfilter (der **Analysator**), dahinter ein Lichtsensor. Stehen Schwingungsrichtung und Durchlassrichtung parallel, kommen $40\\,\\mathrm{mW/m^2}$ an.\n\n**Was vermutest du?**\n\n1. Wie viel kommt an, wenn zwischen beiden Richtungen ein Winkel von $60^\\circ$ liegt? Warum?\n2. Du willst deine Vorhersage nachmessen, und im Raum brennt Licht. Wie gehst du vor, und was könnte die Messwerte vom idealen Verlauf abweichen lassen?\n\nEine erste Idee reicht. Du kannst auch sagen „erklär es mir“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "122e83ac-c9cf-50c1-8a73-a1e3db347f21"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Polarisation quantitativ mit dem Malus-Gesetz untersuchen\n\n**Die Frage für heute:** Ein Bildschirm sendet linear polarisiertes Licht. Davor steht ein drehbarer Polfilter (der *Analysator*), dahinter ein Lichtsensor.\n\nStehen Schwingungsrichtung des Lichts und Durchlassrichtung des Filters parallel, misst der Sensor \\(40\\,\\mathrm{mW/m^2}\\). Nimm an, der Filter ist ideal und es gibt kein Störlicht.\n\n**Was kommt an, wenn du den Winkel zwischen beiden Richtungen auf \\(60^\\circ\\) stellst? Und warum?**\n\nEine erste Vermutung reicht. Überlege zum Beispiel, welcher Anteil des elektrischen Feldes durch den Filter kommt und wie die Intensität mit dem Feld zusammenhängt. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "122e83ac-c9cf-50c1-8a73-a1e3db347f21"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung ist, dass bei 60° nur noch 10 mW/m² ankommen. Der Filter lässt nur die Feldkomponente in Durchlassrichtung durch, also E·cos 60° = E/2, und weil die Intensität proportional zu E² ist, bleibt ein Viertel von 40 mW/m² übrig.",
+   "coach": [
+    "Genau richtig, und gut begründet: Der Filter lässt die Feldkomponente \\(E\\cos 60^\\circ = E/2\\) durch, und wegen \\(I \\propto E^2\\) bleiben \\(\\tfrac14 \\cdot 40 = 10\\,\\mathrm{mW/m^2}\\). Allgemein ist das das **Gesetz von Malus**: \\(I = I_0\\cos^2\\alpha\\).\n\nJetzt prüfst du das Gesetz an Messwerten, die nicht perfekt sind.\n\n### Halbiert der doppelte Winkel die Anzeige?\n\nEin Kameraclub prüft einen Polfilter. Linear polarisiertes Licht mit der Intensität \\(20\\,\\mathrm{mW/m^2}\\) trifft auf den Filter, dahinter steht ein Lichtmesser. Der Filter gilt zunächst als ideal. Jede Anzeige ist um \\(\\pm1\\,\\mathrm{mW/m^2}\\) unsicher. Der Winkel \\(\\alpha\\) liegt zwischen Schwingungsrichtung und Durchlassrichtung. Die Werte sind erfunden.\n\n**a)** Bei \\(\\alpha=22{,}5^\\circ\\) zeigt das Gerät \\(17\\,\\mathrm{mW/m^2}\\). Prüfe, ob das zum Gesetz von Malus passt.\n\n**b)** Eine Schülerin erwartet beim doppelten Winkel die halbe Anzeige. Prüfe ihre Vorhersage.\n\n**c)** Bei welchem Winkel zwischen \\(0^\\circ\\) und \\(90^\\circ\\) erwartest du \\(5{,}0\\,\\mathrm{mW/m^2}\\)?\n\n**d)** Am nächsten Tag zeigt das Gerät \\(23\\,\\mathrm{mW/m^2}\\) bei \\(0^\\circ\\), \\(13\\,\\mathrm{mW/m^2}\\) bei \\(45^\\circ\\) und \\(3\\,\\mathrm{mW/m^2}\\) bei \\(90^\\circ\\). Das einfallende Licht ist unverändert. Deckt man den Strahl vor dem Filter ab, bleiben \\(3{,}0\\,\\mathrm{mW/m^2}\\). Diese Kontrolle wurde oft wiederholt, ihre Unsicherheit kannst du vernachlässigen. Entscheide, ob Untergrund oder ein undichter Filter die Abweichungen erklärt. Prüfe danach die drei Werte am Modell.\n\nRechne selbst und schreib kurz dazu, wie du jeweils entscheidest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich rechne mit Malus: I = 20 · cos²22,5° = 20 · 0,854 = 17,1 mW/m².\nDie Anzeige (17 ± 1) mW/m² passt also, weil 17,1 im Bereich von 16 bis 18 liegt.\n\n**b)** Der doppelte Winkel ist 45°: I = 20 · cos²45° = 20 · 0,5 = 10 mW/m².\nDie Schülerin würde 17/2 = 8,5 mW/m² erwarten. Die Vorhersage stimmt nicht, weil I nicht proportional zu 1/α ist, sondern von cos²α abhängt. Mit ±1 liegen 8,5 und 10 allerdings nicht sehr weit auseinander. Deutlicher sieht man es von 45° auf 90°: Die Intensität fällt von 10 auf 0 und nicht auf 5.\n\n**c)** 5 = 20 · cos²α, also cos²α = 0,25 und cos α = 0,5. Daraus folgt **α = 60°** (zwischen 0° und 90° ist cos α positiv, also gibt es nur diese Lösung).\n\n**d)** Bei abgedecktem Strahl bleiben 3,0 mW/m². Dieses Licht kommt nicht durch den Strahl, also ist es **Untergrund**. Den ziehe ich von allen Werten ab:\n\n| α | Anzeige | minus 3,0 | Malus |\n|---|---|---|---|\n| 0° | 23 | 20 ± 1 | 20 |\n| 45° | 13 | 10 ± 1 | 10 |\n| 90° | 3 | 0 ± 1 | 0 |\n\nAlle drei Werte passen zum Modell. Ein undichter Filter erklärt die Abweichung nicht: Er könnte nur Licht aus dem Strahl durchlassen, und das fällt beim Abdecken weg. Bei 90° bleibt nach dem Abziehen auch nichts übrig. Ein sehr kleines Leck unter etwa 1 mW/m² könnte ich mit dieser Genauigkeit aber nicht ausschließen.",
+   "coach": [
+    "Alle vier Teile stimmen.\n\n- **a) und c):** Richtig gerechnet und sauber entschieden.\n- **b):** Die Vorhersage ist zu Recht widerlegt. Dein Hinweis, dass 8,5 und 10 bei ±1 nah beieinander liegen, ist gut beobachtet, und der Schritt von 45° auf 90° zeigt es deutlich klarer.\n- **d):** Stark, vor allem dein letzter Satz: Ein kleines Leck ist durch die Messung nicht ausgeschlossen, nur begrenzt.\n\nZwei Dinge fehlen mir noch: wie du selbst misst, und ein Fall, in dem der Untergrund nicht alles erklärt.\n\n### Ein zweiter Filter im Test\n\n**a) Messung planen:** Du hast die polarisierte Lichtquelle, den drehbaren Analysator und den Lichtsensor. Die Winkelskala am Filter ist aber beliebig angebracht, ihre Null sagt also nichts über die Schwingungsrichtung. Beschreibe in wenigen Schritten, wie du \\(I\\) in Abhängigkeit von \\(\\alpha\\) misst.\n\n**b) Daten auswerten:** Ein anderer Aufbau liefert diese Werte. Jede Anzeige ist um \\(\\pm1\\,\\mathrm{mW/m^2}\\) unsicher. Bei abgedecktem Strahl zeigt der Sensor \\(4{,}0\\,\\mathrm{mW/m^2}\\) (diese Unsicherheit ist vernachlässigbar).\n\n| \\(\\alpha\\) | Anzeige in \\(\\mathrm{mW/m^2}\\) |\n|---|---|\n| \\(0^\\circ\\) | 54 |\n| \\(30^\\circ\\) | 42 |\n| \\(60^\\circ\\) | 19 |\n| \\(90^\\circ\\) | 7 |\n\nVergleiche die Werte mit dem Gesetz von Malus. Nimm als \\(I_0\\) den korrigierten Wert bei \\(0^\\circ\\) und behandle ihn als genau bekannt. Wo passt das Modell, wo nicht, und wie erklärst du die Abweichungen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Messung planen**\n1. Quelle, Analysator und Sensor fest aufbauen und dann nichts mehr verschieben. Den Raum möglichst abdunkeln.\n2. Den Strahl vor dem Analysator abdecken und den Untergrund messen.\n3. Die Null suchen: den Filter drehen, bis die Anzeige minimal ist, und die Skala ablesen. Von dort 90° weiterdrehen, das ist α = 0°. Das Minimum lässt sich genauer finden als das Maximum, weil sich dort der Wert relativ stärker ändert. Zur Kontrolle sollte bei α = 0° die größte Anzeige stehen.\n4. Von 0° bis 90° in 15°-Schritten drehen, jeden Wert ablesen (am besten mehrmals) und den Untergrund abziehen.\n5. Am Ende nochmal bei 0° messen, um zu sehen, ob die Quelle konstant geblieben ist. Dann I über cos²α auftragen. Nach Malus müsste das eine Ursprungsgerade sein.\n\n**b) Daten auswerten**\nZuerst ziehe ich 4,0 ab. Damit ist I₀ = 50 mW/m², und Malus ergibt I = 50 · cos²α.\n\n| α | korrigiert | Malus | Differenz | passt (±1)? |\n|---|---|---|---|---|\n| 0° | 50 | 50 | 0 | ja (so festgelegt) |\n| 30° | 38 | 37,5 | +0,5 | ja |\n| 60° | 15 | 12,5 | +2,5 | nein |\n| 90° | 3 | 0 | +3 | nein |\n\nBei 60° und 90° kommt mehr an, als das ideale Gesetz erlaubt. Der Untergrund ist schon abgezogen, das zusätzliche Licht muss also aus dem Strahl kommen.\n\nMeine Erklärung: Der Filter ist nicht ideal und lässt auch etwas von der senkrechten Komponente durch. Bei 90° sind das 3 mW/m². Dann wäre\nI = 50 · cos²α + 3 · sin²α.\n\nKontrolle:\n- 30°: 37,5 + 0,75 = 38,25 (gemessen 38 ✓)\n- 60°: 12,5 + 2,25 = 14,75 (gemessen 15 ✓)\n- 90°: 3 (gemessen 3 ✓)\n\nDamit passen alle Werte. Allerdings könnte auch das Licht selbst nicht vollständig polarisiert sein. Das ergäbe dieselbe Formel, nämlich I = 3 + 47 · cos²α. Aus diesen Daten kann ich also nicht entscheiden, ob es am Filter oder an der Quelle liegt. Dafür könnte man einen zweiten, nachweislich guten Polfilter vor den Analysator setzen und schauen, ob bei gekreuzter Stellung immer noch Licht ankommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gute Abgabe. Nach meiner Einschätzung beherrschst du das Lernziel **„Polarisation quantitativ mit dem Malus-Gesetz untersuchen“**, und das ist jetzt gespeichert.\n\n- **Messplan:** Du bestimmst den Untergrund, legst den Nullpunkt über das Minimum fest und prüfst am Ende, ob die Quelle konstant geblieben ist.\n- **Auswertung:** Du hast richtig erkannt, dass 60° und 90° außerhalb der Unsicherheit liegen. Dein Modell \\(50\\cos^2\\alpha + 3\\sin^2\\alpha\\) erklärt alle vier Werte.\n- **Grenze der Daten:** Ein undichter Filter und eine unvollständig polarisierte Quelle lassen sich hier nicht unterscheiden. Dein Test mit einem zweiten guten Polfilter klärt das, wenn er vor dem Analysator in Schwingungsrichtung des Lichts ausgerichtet ist und du den Analysator dann quer dazu stellst.\n\nIn dieser Einheit ist gerade **1 Karteikarte fällig**. Danach wäre als nächstes Thema **„Modulation einer Trägerwelle fachlich beschreiben“** dran.\n\n**Möchtest du mit der Karte weitermachen, oder hast du erst noch Fragen zum Malus-Gesetz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "122e83ac-c9cf-50c1-8a73-a1e3db347f21"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 11
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karte zur Einheit „Zwei Tonsignale auf einem Lichtweg“ ist bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit **„Modulation einer Trägerwelle fachlich beschreiben“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "1f483de9-d949-5d1b-897b-6bfd24feb1c0",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modulation einer Trägerwelle fachlich beschreiben\n\n**Die Frage zum Einstieg:** Ein Sender soll einen Ton mit \\(1{,}0\\,\\mathrm{kHz}\\) ohne Kabel übertragen. Warum strahlt er diese Frequenz nicht einfach direkt als elektromagnetische Welle ab?\n\nZwei Dinge zum Überlegen:\n\n1. Wie lang wäre die Welle (\\(c = 3{,}0\\cdot10^8\\,\\mathrm{m/s}\\)), und was bedeutet das für eine Antenne, die etwa eine halbe Wellenlänge lang sein sollte?\n2. Wie könnte man den Ton stattdessen mit einer viel schnelleren Schwingung, der **Trägerwelle**, „mitnehmen“?\n\nSchreib mir deine Vermutung, auch wenn sie noch unsicher ist. Wenn du Modulation noch nicht kennst, erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "122e83ac-c9cf-50c1-8a73-a1e3db347f21"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "922f32ba-f214-5a82-be5c-1111aca51d4a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Welle wäre λ = c/f = 300 km lang, die Antenne müsste also etwa 150 km lang sein, was völlig unpraktisch ist. Ich vermute, man lässt den Ton eine schnelle Trägerwelle verändern, zum Beispiel ihre Amplitude im 1-kHz-Takt stärker und schwächer werden (AM) oder ihre Frequenz (FM), und der Empfänger holt den Ton daraus wieder zurück.",
+   "coach": [
+    "Das trifft den Kern: \\(\\lambda = 300\\,\\mathrm{km}\\), eine Antenne von rund \\(150\\,\\mathrm{km}\\) ist nicht machbar. Bei der Modulation verändert der Ton eine Eigenschaft des Trägers, bei AM die Amplitude und bei FM die Frequenz. Der Empfänger gewinnt den Ton daraus zurück, das nennt man **Demodulation**.\n\nJetzt wendest du das an.\n\n### Was verrät die Hüllkurve?\n\nEin Kurzwellensender benutzt einen Träger mit \\(6{,}0\\,\\mathrm{MHz}\\). Ein Empfänger zeichnet auf, wie groß die Amplitude der Trägerspannung ist. Die Werte sind erfunden. Dazwischen verläuft die Hüllkurve (die Linie durch die Scheitelwerte) sinusförmig und hat keine weiteren Hoch- oder Tiefpunkte.\n\n| Zeit in \\(\\mathrm{ms}\\) | 0 | 0,5 | 1,0 | 1,5 | 2,0 | 2,5 |\n|---|---|---|---|---|---|---|\n| Amplitude in \\(\\mathrm{mV}\\) | 30 | 36 | 30 | 24 | 30 | 36 |\n\n**a)** Berechne die Wellenlänge des Trägers mit \\(c=3{,}0\\cdot10^8\\,\\mathrm{m/s}\\) und nenne den Spektralbereich.\n\n**b)** Bestimme die Amplitude des Trägers ohne Ton und die Frequenz des Tons. Wie oft schwingt der Träger während einer Periode des Tons?\n\n**c)** Ein zweiter Ton hat \\(250\\,\\mathrm{Hz}\\) und ändert die Amplitude doppelt so stark. Bei \\(t=0\\) beträgt die Amplitude wieder \\(30\\,\\mathrm{mV}\\) und steigt zunächst. Wann erreicht sie zum ersten Mal ihren kleinsten Wert, und wie groß ist er?\n\n**d)** Jemand sagt: „In einer Sprechpause sendet der Sender nichts. Spricht jemand, kommt die Stimme als eigene Welle zum Träger dazu.“ Beurteile beide Sätze. Benutze die Tabelle.\n\n**e)** Nenne zwei weitere technische Anwendungen, bei denen eine elektromagnetische Welle Information trägt. Gib jeweils an, welche Art von Welle der Träger ist und was an ihr verändert wird."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** λ = c/f = 3,0·10⁸ m/s / (6,0·10⁶ Hz) = **50 m**. Das sind Radiowellen, genauer Kurzwelle.\n\n**b)** Die Hüllkurve pendelt zwischen 36 mV und 24 mV um die Mitte.\n- Trägeramplitude ohne Ton: (36 + 24)/2 = **30 mV**. Die Änderung durch den Ton ist ±6 mV.\n- Von einem Maximum (0,5 ms) zum nächsten (2,5 ms) vergehen T = 2,0 ms, also f = 1/T = **500 Hz**.\n- Trägerschwingungen pro Tonperiode: 6,0·10⁶ Hz · 2,0·10⁻³ s = **12 000**.\n\n**c)** Die Änderung ist doppelt so groß, also ±12 mV. Die Periode ist T = 1/250 Hz = 4,0 ms. Damit ist A(t) = 30 mV + 12 mV · sin(2π · 250 Hz · t).\nDie Amplitude steigt zuerst, erreicht bei 1 ms das Maximum und erst bei ¾T das Minimum: **t = 3,0 ms** mit **18 mV**.\n\n**d)** Beide Sätze sind falsch.\n- Erster Satz: In einer Sprechpause sendet der Sender den Träger weiter, nur mit gleichbleibender Amplitude. Nach der Tabelle sind das 30 mV, der Wert, um den die Amplitude mit Ton schwankt.\n- Zweiter Satz: Die Stimme wird nicht als eigene Welle abgestrahlt. Sie verändert die Amplitude des Trägers, in der Tabelle zwischen 24 und 36 mV im 500-Hz-Takt. Eine eigene 500-Hz-Welle hätte außerdem λ = 600 km und ließe sich mit der Antenne kaum abstrahlen.\n\n**e)**\n- **UKW-Radio:** Träger ist eine Radiowelle von etwa 100 MHz. Verändert wird die **Frequenz** (FM), im Takt des Tonsignals.\n- **Glasfaser-Internet:** Träger ist Infrarotlicht (etwa 1550 nm). Verändert wird die **Intensität**, im einfachsten Fall durch Licht an und aus für 1 und 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle fünf Teile stimmen. Nach meiner Einschätzung beherrschst du das Lernziel **„Modulation einer Trägerwelle fachlich beschreiben“**, und das ist gespeichert.\n\n- **a) bis c):** Wellenlänge, Trägeramplitude, Tonfrequenz und die 12 000 Trägerschwingungen sind richtig. Auch das erste Minimum bei 3,0 ms mit 18 mV stimmt.\n- **d):** Du hast beide Irrtümer sauber mit der Tabelle widerlegt: Der Träger läuft in der Sprechpause weiter, und die Stimme steckt in seiner Amplitude.\n- **e):** UKW (Frequenz einer Radiowelle) und Glasfaser (Intensität von Infrarotlicht) sind zwei passende Beispiele.\n\nIn dieser Einheit ist gerade **1 Karteikarte fällig**. Danach wäre **„Einen Audio-Licht-Übertragungsversuch funktional umsetzen“** dran.\n\n**Möchtest du mit der Karte weitermachen, oder hast du erst noch Fragen zur Modulation?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "922f32ba-f214-5a82-be5c-1111aca51d4a"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karte ist bereit. Bearbeite und bewerte sie in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit **„Einen Audio-Licht-Übertragungsversuch funktional umsetzen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "1f483de9-d949-5d1b-897b-6bfd24feb1c0",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 47,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Audio-Licht-Übertragungsversuch funktional umsetzen\n\n**Der Versuch:** Ein Testton mit \\(500\\,\\mathrm{Hz}\\) soll ohne Kabel über den Tisch zu einem Lautsprecher. Als Sender dient eine rote **LED**, die ihren Strom aus einer Treiberschaltung mit Audioeingang bekommt. Als Empfänger dient eine **Fotodiode**, dahinter folgen Verstärker und Lautsprecher.\n\n**Was genau überbringt das Licht?** Beschreibe die Kette vom Ton bis zum Lautsprecher:\n\n1. Was passiert beim Sender mit dem elektrischen Tonsignal?\n2. Was macht die Fotodiode daraus?\n3. Was passiert mit dem Ton, wenn du eine Karte in den Lichtweg hältst?\n\nNach der Modulation hast du vermutlich schon eine Idee. Falls etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "922f32ba-f214-5a82-be5c-1111aca51d4a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f505f039-3f07-5afe-88b8-f02532e9c2f0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schönen Tag noch!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Audio-Licht-Übertragungsversuch funktional umsetzen\n\n**Die Frage dazu:** Ein Testton mit 500 Hz soll ohne Kabel über den Tisch zu einem Lautsprecher. Als Sender dient eine rote LED, als Empfänger eine Fotodiode. **Was genau überbringt das Licht?**\n\nAm Ende kannst du erklären, wie der Ton ins Licht und wieder heraus kommt. Der Aufbau sieht so aus:\n\n**Smartphone → Treiber → LED → Lichtweg → Fotodiode → Verstärker → Lautsprecher**\n\nZwei Dinge dazu: Der Treiber liefert der LED einen konstanten Grundstrom, um den der Ton den Strom schwanken lässt. Die LED leuchtet umso intensiver, je größer der Strom ist.\n\n**Deine erste Vermutung:** Was ändert sich am Licht, während der 500-Hz-Ton läuft, und was macht die Fotodiode daraus?\n\nRaten ist erlaubt. Wenn das Thema neu für dich ist, erkläre ich es dir auch erst an einem Zahlenbeispiel. Und falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f505f039-3f07-5afe-88b8-f02532e9c2f0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Helligkeit der LED schwankt 500-mal pro Sekunde im Takt des Tons, um den Grundwert herum. Die Fotodiode macht daraus wieder einen schwankenden Strom, den der Verstärker vergrößert und an den Lautsprecher gibt, sodass das Licht also nicht den Schall selbst, sondern nur sein „Muster“ als Helligkeitsänderung überträgt.",
+   "coach": [
+    "**Deine Vermutung stimmt.** Das Licht überträgt nicht den Schall, sondern sein zeitliches Muster, und die Kette von der Helligkeit über den Fotostrom zum Lautsprecher passt.\n\nErgänzen würde ich beim Sender einen Zwischenschritt: Der Ton verändert zuerst den **LED-Strom** und dadurch die Helligkeit. Die Farbe des Lichts bleibt gleich.\n\nJetzt wendest du das auf einen neuen Fall an, bei dem etwas schiefgeht.\n\n### Stille im Regieraum\n\nEine Theatergruppe überträgt den Ton eines Mikrofons durch eine Glasfaser in den Regieraum. In der Kiste liegen: Fotodiode, Lautsprecher, LED, Verstärker mit Kondensator am Eingang, Glasfaser, Mikrofon, Treiber mit Grundstrom.\n\nDer Grundstrom der LED beträgt 12 mA. Ein Testton lässt den LED-Strom um bis zu 5 mA um diesen Wert schwanken. Je 1 mA LED-Strom entstehen 1,5 µA Fotostrom. Alle Werte sind erfunden.\n\n**a)** Bring die Teile in die richtige Reihenfolge. Gib an, was im Lichtstrahl und was in der Fotodiode im Takt des Tons schwankt.\n\n**b)** Berechne den kleinsten und den größten Fotostrom.\n\n**c)** In drei Proben stimmt etwas nicht. Fotodiode, Verstärker und Lautsprecher sind in Ordnung. Grenze mit den Werten ein, wo der Fehler liegen kann.\n\n| Probe | LED-Strom in mA | Fotostrom in µA | Lautsprecher |\n|---|---|---|---|\n| erste | konstant 12 | konstant 18 | stumm |\n| zweite | 7 bis 17 | 0 | stumm |\n| dritte | 7 bis 17 | 2,1 bis 5,1 | leise |\n\n**d)** Jemand schlägt vor: „Der Grundstrom enthält keinen Ton. Wir senken ihn auf 2 mA und sparen Energie.“ Beurteile das und gib den kleinsten brauchbaren Grundstrom für diesen Testton an.\n\n**Zusatzfrage zum Lichtweg:** Warum kommt das Licht in der Glasfaser auch um eine sanfte Kurve an? Worauf müsstest du ohne Faser, also durch die Luft, achten?\n\nBegründe kurz in deinen eigenen Worten. Du kannst alles auf einmal oder Schritt für Schritt schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Reihenfolge**\n\nMikrofon → Treiber (mit Grundstrom) → LED → Glasfaser → Fotodiode → Verstärker mit Kondensator → Lautsprecher\n\nIm Lichtstrahl schwankt die Intensität (Helligkeit), in der Fotodiode der Fotostrom, beides im Takt des Tons. Der Kondensator lässt nur den schwankenden Anteil zum Verstärker durch.\n\n**b) Fotostrom**\n\nLED-Strom: 12 mA ± 5 mA, also 7 mA bis 17 mA.\n- I_min = 7 · 1,5 µA = **10,5 µA**\n- I_max = 17 · 1,5 µA = **25,5 µA**\n\nKontrolle: In der Mitte 12 · 1,5 = 18 µA, Schwankung ±7,5 µA. Passt.\n\n**c) Fehlersuche**\n\n- **Erste Probe:** 18 µA ist genau der Wert zum Grundstrom, also funktionieren LED, Faser und Fotodiode. Der Strom schwankt aber nicht. Der Fehler liegt **vor der LED**: Mikrofon (oder seine Verbindung) oder der Eingang bzw. die Modulation im Treiber.\n- **Zweite Probe:** Der LED-Strom ist richtig, aber es kommt gar kein Fotostrom an, nicht einmal der vom Grundlicht. Der Fehler liegt **zwischen LED und Fotodiode**: Die LED gibt trotz Strom kein Licht ab, oder die Faser ist gebrochen bzw. nicht eingesteckt.\n- **Dritte Probe:** 2,1 / 10,5 = 0,2 und 5,1 / 25,5 = 0,2. Es kommen also nur 20 % an. Das Signal ist noch da, aber die Schwankung ist nur ±1,5 µA statt ±7,5 µA, deshalb ist es leise. Der Fehler liegt wieder **beim Licht**: schlecht eingekoppelt, Stecker verschmutzt oder locker, Faser zu stark geknickt oder die LED zu schwach.\n\n**d) Grundstrom 2 mA**\n\nDas geht nicht. Der Strom müsste dann zwischen 2 − 5 = −3 mA und 7 mA schwanken. Negativen Strom gibt es bei der LED nicht, sie ist dann einfach aus. Die unteren Teile der Schwingung werden abgeschnitten und der Ton klingt verzerrt. Der Grundstrom enthält zwar keinen Ton, hält die LED aber in dem Bereich, in dem sie dem Ton folgen kann.\n\nDer **kleinste brauchbare Grundstrom ist 5 mA** (dann 0 bis 10 mA LED-Strom bzw. 0 bis 15 µA Fotostrom). Gegenüber 12 mA spart das trotzdem Strom. In echt würde ich etwas Reserve lassen.\n\n**Zusatzfrage**\n\nIn der Glasfaser wird das Licht an der Grenze zwischen Kern und Mantel immer wieder **totalreflektiert**, weil der Kern die größere Brechzahl hat und das Licht sehr flach auftrifft. Bei einer sanften Kurve bleibt der Einfallswinkel noch über dem Grenzwinkel. Bei einem scharfen Knick nicht mehr, dann tritt Licht aus.\n\nDurch die Luft läuft das Licht geradeaus. LED und Fotodiode müssen also genau aufeinander ausgerichtet sein, nichts darf dazwischen stehen und der Abstand sollte klein sein, weil sich das Licht auffächert. Außerdem stört Fremdlicht: Gleichmäßiges Licht filtert der Kondensator weg, aber flackernde Lampen könnte man als Brummen hören.",
+   "coach": [
+    "**Sehr gut gelöst, alle Teile stimmen.** Nach meiner Einschätzung hast du das Ziel **„Einen Audio-Licht-Übertragungsversuch funktional umsetzen“** erreicht, und es ist als gemeistert gespeichert.\n\n- **Signalwandlung und Reihenfolge:** Die Kette ist richtig, und du unterscheidest klar zwischen Lichtintensität und Fotostrom.\n- **Berechnung:** 10,5 µA bis 25,5 µA stimmt, deine Kontrolle über den Mittelwert ist eine gute Gewohnheit.\n- **Fehlersuche:** Das war besonders stark. Bei der dritten Probe hast du mit dem Faktor 0,2 gezeigt, dass nur 20 % des Lichts ankommen.\n- **Grundstrom:** 5 mA ist richtig, mit der passenden Begründung, dass sonst die unteren Teile der Schwingung abgeschnitten werden.\n- **Lichtweg:** Totalreflexion, ihre Grenze beim scharfen Knick und die Ausrichtung in Luft hast du treffend erklärt.\n\nAls Nächstes schlage ich **„Einen Modellversuch zu optischem Multiplexing entwickeln“** vor. Dabei geht es darum, mehrere Signale gemeinsam mit Licht zu übertragen und am Empfänger wieder zu trennen.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum heutigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "922f32ba-f214-5a82-be5c-1111aca51d4a",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f505f039-3f07-5afe-88b8-f02532e9c2f0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Modellversuch zu optischem Multiplexing entwickeln\n\n**Die Frage dazu:** Zwei Musikstücke A und B sollen **als ein einziger Lichtstrahl** durch den Raum laufen. Am Ende soll jeder von zwei Empfängern nur sein eigenes Stück wiedergeben.\n\nMehrere Signale auf einem gemeinsamen Weg zu senden heißt **Multiplexing**, und jedes Signal bildet darin einen **Kanal**. Du entwickelst den Versuch dafür selbst: zusammenführen, trennen und prüfen.\n\nDer Haken im ersten Fall: **Beide LEDs sind gleich rot** und leuchten unpolarisiert.\n\n**Deine Quellen**\n\n- **Strahlteilerwürfel (Datenblatt):** Er vereinigt zwei Strahlen oder teilt einen Strahl auf zwei Ausgänge auf. Von jedem Strahl gelangt die Hälfte der Intensität an den genutzten Ausgang. Die Polarisationsrichtung bleibt erhalten.\n- **Rotfilter (Datenblatt):** Er lässt vom Licht roter LEDs 80 % durch, vom Licht blauer LEDs 1 %.\n- **Außerdem:** Du kannst Polfilter verwenden.\n\nDie Datenblätter sind für diese Lektion geschrieben.\n\n**Dein erster Entwurf:** Woran könnten die Empfänger A und B unterscheiden, welches Licht zu welchem Stück gehört? Und welche Bauteile würdest du dafür wo einsetzen?\n\nEine Skizze in Worten als Kette reicht. Wenn du lieber erst eine Erklärung mit Zahlenbeispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Da beide LEDs gleich rot sind, hilft der Rotfilter nicht, also würde ich die Kanäle über die Polarisation unterscheiden: hinter LED A ein Polfilter bei 0°, hinter LED B eins bei 90°, dann beide Strahlen im ersten Strahlteilerwürfel vereinen. Am Ende teilt ein zweiter Würfel den Strahl auf, und vor Fotodiode A sitzt ein Polfilter bei 0°, vor Fotodiode B eins bei 90°, jeweils gefolgt von Verstärker und Lautsprecher.",
+   "coach": [
+    "**Dein Entwurf ist richtig.** Du hast erkannt, dass die Farbe hier nichts unterscheidet, und mit den zwei Polarisationsrichtungen ein Merkmal gewählt, das die Würfel laut Datenblatt erhalten.\n\nJetzt **prüfst** du deinen Versuch. Hinter den Polfiltern an den LEDs hat jeder Kanal im Mittel 8,0 mW/m². Verluste durch die Polfilter vor den Fotodioden bei passender Stellung vernachlässigen wir (idealer Filter).\n\n1. **Trennung erklären:** Wie viel von A und wie viel von B kommt **vor** dem Analysator von Empfänger A an, und wie viel **dahinter**? Welches Bauteil trennt also die Kanäle?\n2. **Testplan:** In welcher Reihenfolge schaltest du die Sender ein, und was muss an beiden Empfängern passieren, wenn alles richtig aufgebaut ist?\n3. **Fehlerfall:** Der Analysator vor Empfänger A ist versehentlich um 10° verdreht. Was misst oder hörst du dort jetzt? Rechne es aus."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Trennung**\n\nJeder Kanal hat hinter seinem Polfilter 8,0 mW/m².\n- Nach dem ersten Würfel (vereinen) ist es die Hälfte, also je 4,0 mW/m².\n- Nach dem zweiten Würfel (teilen) ist es wieder die Hälfte, also je 2,0 mW/m² pro Ausgang.\n\n**Vor** dem Analysator A kommen also 2,0 mW/m² von A und 2,0 mW/m² von B an. **Dahinter** (0°) sind es von A 2,0 · cos²0° = 2,0 mW/m² und von B 2,0 · cos²90° = 0.\n\nDie Kanäle trennt also der **Analysator** (der Polfilter vor der Fotodiode). Der zweite Würfel verteilt nur beide Signale auf beide Empfänger.\n\n**2. Testplan**\n1. Beide Sender aus: Beide Lautsprecher müssen still sein (so prüfe ich auch auf Störlicht).\n2. Nur A an: Empfänger A spielt Stück A, B bleibt stumm.\n3. Nur B an: Empfänger B spielt Stück B, A bleibt stumm.\n4. Beide an: Jeder spielt nur sein eigenes Stück.\n\nWenn bei Schritt 2 oder 3 im falschen Lautsprecher etwas zu hören ist, stimmt eine Polfilterstellung nicht.\n\n**3. Analysator A um 10° verdreht**\n\nEr steht jetzt 10° zu A und 80° zu B (wenn er in Richtung 90° gedreht wurde, andersherum wären es 100° zu B, das ergibt dasselbe).\n- A: 2,0 · cos²10° = 2,0 · 0,970 = **1,94 mW/m²**\n- B: 2,0 · cos²80° = 2,0 · 0,030 = **0,06 mW/m²**\n\nKontrolle: Zusammen sind das 2,00 mW/m², passt.\n\nAn Empfänger A hört man Stück A fast so laut wie vorher und leise im Hintergrund Stück B (Übersprechen). Das Verhältnis ist etwa 32 : 1. An Empfänger B ändert sich nichts.",
+   "coach": [
+    "**Stark gelöst, alles stimmt.** Nach meiner Einschätzung hast du das Ziel **„Einen Modellversuch zu optischem Multiplexing entwickeln“** erreicht, und es ist als gemeistert gespeichert.\n\n- **Entwurf:** Du hast selbst die Polarisation als Unterscheidungsmerkmal gewählt und Polfilter und Würfel richtig angeordnet.\n- **Trennung:** Deine Intensitäten stimmen, und du hast den entscheidenden Punkt erkannt: Der Analysator trennt, der zweite Würfel verteilt nur.\n- **Testplan:** Die Sender einzeln zu prüfen ist genau richtig. Der zusätzliche Test mit beiden Sendern aus deckt außerdem Störquellen auf.\n- **Fehlerfall:** 1,94 mW/m² und 0,06 mW/m² stimmen, ebenso deine Deutung als Übersprechen.\n\nAls Nächstes steht die Prüfung **„Musik durch die Wand der Ausstellung“** an, der Abschluss dieser Einheit. Sie läuft wie eine Klassenarbeit: Du bekommst die ganze Aufgabe auf einmal, bearbeitest sie ohne Hilfen und gibst einmal vollständig ab. Danach bewerte ich sie.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zum Multiplexing bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f505f039-3f07-5afe-88b8-f02532e9c2f0",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "827845c8-a9ca-55bb-984f-475042a4a49e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Musik durch die Wand der Ausstellung\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle vier Teile selbstständig und gib einmal vollständig ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nBei einer Schulausstellung sollen Musikstücke als Licht durch eine kleine Wandöffnung in den Nebenraum gelangen. Zwei gleiche rote LEDs senden Klavier und Gesang. Der Strom durch jede LED schwankt im Takt der Musik um einen konstanten Grundstrom und bleibt immer positiv. Die Intensität jeder LED ist proportional zur Stromstärke. Ein Polfilter hinter jeder LED sorgt dafür, dass das Klavierlicht senkrecht und das Gesangslicht waagerecht schwingt. Im Nebenraum fällt Licht auf Fotodioden. Der Fotostrom ist proportional zur Intensität. Ein Verstärker gibt nur seinen schwankenden Teil an einen Lautsprecher weiter. Alle Geräte und Werte sind erdacht.\n\n### A.\n\nZuerst sendet nur die Klavier-LED einen Testton. Deckt man am ersten Tag ihren Strahl ab, zeigt die Fotodiode 0,0 µA. Am nächsten Tag wird nur die Messung mit dem Testton wiederholt. Am Sender und am Empfänger wurde nichts verändert. Während jeder Messreihe schwankt nur der LED-Strom im Takt des Testtons. Alles andere, was das Licht auf der Fotodiode beeinflusst, bleibt in dieser Zeit konstant. Zwischen den Zeitpunkten verläuft der Fotostrom sinusförmig und hat keine weiteren Hoch- oder Tiefpunkte.\n\n| Zeit in ms | 0 | 0,5 | 1,0 | 1,5 | 2,0 |\n|---|---|---|---|---|---|\n| Fotostrom am ersten Tag in µA | 9,0 | 12,0 | 9,0 | 6,0 | 9,0 |\n| Fotostrom am zweiten Tag in µA | 8,0 | 9,5 | 8,0 | 6,5 | 8,0 |\n\nErkläre, wie der Testton vom Strom der LED über das Licht in den Fotostrom gelangt. Nenne die Trägerwelle und gib an, was am Lautsprecher im Takt des Testtons schwingt. Erschließe aus den Messwerten, was sich zwischen den beiden Tagen am Licht geändert hat, das die Fotodiode erreicht. Belege deine Antwort mit Zahlen. Begründe, wie sich Tonhöhe und Lautstärke des Testtons geändert haben.\n\n### B.\n\nNun kommt ein gesprochener Kommentar als dritter Kanal dazu. Klavier, Gesang und Kommentar laufen gleichzeitig als ein gemeinsamer Strahl durch die Öffnung. An drei Stationen soll jeweils nur ein Kanal zu hören sein. Diese Geräteblätter sind für die Aufgabe geschrieben. Von jedem Teil gibt es genug Stücke.\n\n- **LED für den Kommentar:** Sie leuchtet blau und unpolarisiert.\n- **Strahlteilerwürfel:** Er vereinigt zwei Strahlen zu einem oder teilt einen Strahl auf zwei Ausgänge auf. Er schwächt alle Farben und Schwingungsrichtungen gleich stark und lässt die Schwingungsrichtung unverändert.\n- **Polfilter:** Er wirkt bei rotem und bei blauem Licht wie ein idealer Polfilter.\n- **Farbfilter:** Der Rotfilter lässt das rote Licht durch und sperrt das blaue. Der Blaufilter lässt das blaue Licht durch und sperrt das rote. Beide ändern die Schwingungsrichtung nicht.\n\nEntwickle den Aufbau. Beschreibe, wie die drei Strahlen zusammenkommen und wie das Licht zu den drei Stationen gelangt. Gib für jede Station die Filter vor der Fotodiode an. Begründe für jede Station, warum beide fremden Kanäle gesperrt sind. Beschreibe eine Hörprobe, bei der alle drei Sender gleichzeitig laufen. Gib an, was an jeder Station zu hören sein muss. Was wäre an jeder der drei Stationen zu hören, wenn die Filter der Stationen Klavier und Gesang vertauscht wären?\n\n### C.\n\nAn einem getrennten Messplatz trifft nur das Klavierlicht mit 40 mW/m² auf einen drehbaren idealen Analysator. Bei der Skalenstellung 0° sollte seine Durchlassrichtung mit der Schwingungsrichtung des Klavierlichts übereinstimmen. Positive Winkel bedeuten eine Drehung im Uhrzeigersinn, negative eine Drehung dagegen. Die Skala ist gleichmäßig geteilt. Von einer Stellung der Tabelle zur nächsten dreht sich der Analysator also genau um 30°. Jede Anzeige ist um höchstens 1 mW/m² unsicher.\n\n| Skalenstellung | −60° | −30° | 0° | 30° | 60° |\n|---|---|---|---|---|---|\n| Anzeige in mW/m² | 5 | 23 | 39 | 35 | 17 |\n\nIm Protokoll steht: „Bei 60° messen wir 17 statt 10. Also gibt es einen Untergrund von 7 mW/m². Den ziehen wir überall ab.“ Beurteile diesen Schluss mit der ganzen Messreihe. Finde eine Erklärung, die zu allen fünf Werten passt, und weise das rechnerisch nach. Danach trifft nur das Gesangslicht mit 40 mW/m² auf denselben Analysator. Seine Schwingungsrichtung steht senkrecht zu der des Klavierlichts. Berechne mit deiner Erklärung, welche Intensität bei der Skalenstellung 0° durchkommt.\n\n### D.\n\nFür eine andere Ausstellung ersetzt eine lange Glasfaser die Wandöffnung. In ihr ändert sich die Schwingungsrichtung des Lichts unvorhersehbar. Klavier und Gesang kommen wieder von zwei gleichen roten LEDs. Das Licht beider LEDs fällt am Ende auf eine einzige Fotodiode. Aus dem schwankenden Teil des Fotostroms entsteht eine dazu proportionale Spannung. Sie liegt an einer Reihenschaltung aus einer Spule mit L = 10 mH, einem Kondensator mit C = 1,6 nF und einem Widerstand mit R = 500 Ω. Die Ausgangsspannung wird am Widerstand abgegriffen. Bei der Frequenz f gilt X_L = 2πfL und X_C = 1/(2πfC). Dahinter gewinnt ein Demodulator die Hüllkurve. Er gibt nur ihre Änderungen mit Frequenzen bis 2,0 kHz an den Lautsprecher weiter.\n\nDie Musik enthält Frequenzen bis 2,0 kHz. Zwei Oszillatoren liefern gleichmäßige Sinusspannungen mit 40 kHz und 160 kHz. Mila schlägt vor: „Ich addiere zur Klavierspannung die Schwingung mit 40 kHz und zur Gesangsspannung die mit 160 kHz. Jede Summe steuert ihre LED. Dann holt die Schaltung am Ende das Klavier heraus.“ Käme am Eingang der Schaltung nur eine der beiden Oszillatorschwingungen an, hätte sie dort die Amplitude 1,0 V. Käme nur eines der Musikstücke an, wäre seine Amplitude dort höchstens 0,50 V.\n\nBerechne die Frequenz, bei der die Schaltung den größten Anteil der Amplitude durchlässt. Berechne auch den Anteil, den sie bei 160 kHz durchlässt. Beurteile Milas Vorschlag. Beschreibe dazu, was hinter der Schaltung übrig bleibt und ob der Lautsprecher das Klavier wiedergibt. Ändere nur die Sender so, dass der Empfänger das Klaviersignal aus der Hüllkurve zurückgewinnt und den Gesang stark unterdrückt. Beide Stücke laufen gleichzeitig. Jedes Stück soll dabei weiterhin die Oszillatorschwingung benutzen, die Mila ihm zugeordnet hat. Begründe, an welchem Merkmal der Empfänger die beiden Nachrichten nun auseinanderhält.\n\n---\n\nSchick mir deine Lösung zu A bis D, wenn sie vollständig ist. Du kannst sie tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe Prüfung „Musik durch die Wand der Ausstellung“\n\n## A.\n\n**Weg des Testtons:** Der LED-Strom schwankt im Takt des Tons. Die Lichtintensität ist dazu proportional und schwankt genauso. Der Fotostrom ist proportional zur Intensität. Der Verstärker gibt nur den schwankenden Teil weiter, und die **Membran** des Lautsprechers schwingt im selben Takt und erzeugt den Schall. **Trägerwelle** ist das Licht selbst.\n\n**Messwerte**\n\n| | Mittelwert | Amplitude | Periode |\n|---|---|---|---|\n| Tag 1 | 9,0 µA | 3,0 µA | 2,0 ms |\n| Tag 2 | 8,0 µA | 1,5 µA | 2,0 ms |\n\n**Was sich am Licht geändert hat:** Am Sender und Empfänger ist nichts verändert, also liegt es am Weg bzw. an der Umgebung.\n- Die Amplitude ist halbiert. Vom LED-Licht kommt also nur noch die **Hälfte** an.\n- Dann liefert die LED im Mittel nur noch 0,5 · 9,0 = 4,5 µA. Gemessen sind aber 8,0 µA. Es ist also **konstantes Fremdlicht** dazugekommen, das 3,5 µA erzeugt. Am ersten Tag gab es keines (abgedeckt 0,0 µA).\n- Probe: 3,5 + 0,5 · (6 bis 12) = 6,5 bis 9,5 µA. Passt.\n\n**Tonhöhe:** unverändert, f = 1 / 2,0 ms = **500 Hz** an beiden Tagen.\n**Lautstärke:** Der Ton ist **leiser**, weil die Schwankung nur noch halb so groß ist. Das Fremdlicht macht ihn nicht lauter, weil der Verstärker den konstanten Teil nicht weitergibt.\n\n## B.\n\n**Aufbau**\n- Klavier-LED → Polfilter senkrecht und Gesangs-LED → Polfilter waagerecht, beide in **Würfel 1** vereinen.\n- Ausgang von Würfel 1 und blaue Kommentar-LED in **Würfel 2** vereinen. Dieser eine Strahl geht durch die Wandöffnung.\n- Im Nebenraum teilt **Würfel 3** den Strahl. Ein Ausgang geht zur Station Kommentar, der andere in **Würfel 4**, der ihn auf die Stationen Klavier und Gesang aufteilt.\n- Jede Station hat Filter → Fotodiode → Verstärker → Lautsprecher.\n\n**Filter und Begründung**\n\n| Station | Filter | Warum die fremden Kanäle gesperrt sind |\n|---|---|---|\n| Klavier | Rotfilter + Polfilter senkrecht | Kommentar ist blau (Rotfilter sperrt). Gesang schwingt waagerecht, also 90° zum Polfilter: cos²90° = 0 |\n| Gesang | Rotfilter + Polfilter waagerecht | Kommentar sperrt der Rotfilter. Klavier steht 90° zum Polfilter |\n| Kommentar | Blaufilter | Klavier und Gesang sind rot, beide werden gesperrt |\n\nBei Station Kommentar braucht man keinen Polfilter. Er würde das unpolarisierte blaue Licht nur halbieren. Die Würfel schwächen alle Kanäle, ändern aber weder Farbe noch Schwingungsrichtung, deshalb klappt die Trennung trotzdem.\n\n**Hörprobe:** Alle drei Sender laufen gleichzeitig mit gut unterscheidbaren Inhalten. Station Klavier darf nur Klavier wiedergeben, Station Gesang nur Gesang, Station Kommentar nur den Kommentar.\n\n**Filter Klavier und Gesang vertauscht:** Station Klavier spielt nur den Gesang, Station Gesang nur das Klavier, Station Kommentar weiterhin nur den Kommentar.\n\n## C.\n\n**Beurteilung des Protokolls:** Der Schluss ist falsch. Ein Untergrund von 7 wäre bei jeder Stellung gleich. Dann müsste man bei 0° 40 + 7 = 47 messen (gemessen 39) und bei −60° 10 + 7 = 17 (gemessen 5). Außerdem sind die Werte bei ±30° (35 und 23) und ±60° (17 und 5) nicht gleich, also liegt die Kurve nicht symmetrisch um 0°.\n\n**Erklärung:** Die Skala ist verstellt. Die Durchlassrichtung passt erst bei der Skalenstellung **+10°** zum Klavierlicht: I = 40 · cos²(θ − 10°), ohne Untergrund.\n\n| θ | Winkel zum Licht | 40 · cos² | gemessen |\n|---|---|---|---|\n| −60° | 70° | 4,7 | 5 |\n| −30° | 40° | 23,5 | 23 |\n| 0° | 10° | 38,8 | 39 |\n| 30° | 20° | 35,3 | 35 |\n| 60° | 50° | 16,5 | 17 |\n\nAlle Abweichungen sind kleiner als 1 mW/m².\n\n**Gesang bei 0°:** Er schwingt 90° zum Klavier, der Analysator steht bei 0° um −10° zum Klavier, also 100° zum Gesang.\nI = 40 · cos²100° = 40 · 0,030 = **1,2 mW/m²**\n\n## D.\n\n**Größter Anteil bei Resonanz** (X_L = X_C):\nf₀ = 1/(2π·√(LC)) = 1/(2π·√(0,010 H · 1,6·10⁻⁹ F)) = 1/(2π · 4,0·10⁻⁶ s) ≈ **39,8 kHz**, Anteil dort 1.\n\n**Anteil bei 160 kHz:**\nX_L = 2π · 160 kHz · 10 mH = 10053 Ω\nX_C = 1/(2π · 160 kHz · 1,6 nF) = 622 Ω\nAnteil = R/√(R² + (X_L − X_C)²) = 500/√(500² + 9431²) = **0,053** (5,3 %)\n\n**Milas Vorschlag funktioniert nicht.** Sie *addiert* nur. Die Musik bleibt dabei bei ihren tiefen Frequenzen und sitzt nicht auf der Oszillatorschwingung. Bei 2 kHz ist X_C ≈ 49,7 kΩ und X_L ≈ 126 Ω, der Anteil also nur etwa 0,01. Hinter der Schaltung bleibt:\n- die 40-kHz-Schwingung mit etwa 1,0 V und **konstanter** Amplitude,\n- ein kleiner Rest 160 kHz mit etwa 0,053 V,\n- von beiden Musikstücken höchstens je etwa 0,005 V.\n\nDie Hüllkurve ist praktisch konstant (die Welligkeit durch 160 kHz liegt weit über 2 kHz). Der Lautsprecher bleibt **fast stumm** und gibt das Klavier nicht wieder.\n\n**Änderung der Sender: Amplitudenmodulation.** Die Musik wird nicht mehr addiert, sondern steuert die **Amplitude** ihrer Oszillatorschwingung (Modulator bzw. Multiplizierer):\n- Klavier: (1,0 V + u_K(t)) / 1,0 V · Schwingung mit 40 kHz\n- Gesang: (1,0 V + u_G(t)) / 1,0 V · Schwingung mit 160 kHz\n\n(Angaben als Spannung am Eingang der Schaltung.) Das Ergebnis steuert jeweils die LED um ihren Grundstrom. Wegen |u| ≤ 0,50 V liegt die Amplitude zwischen 0,5 und 1,5 V und wird nie negativ. Der Grundstrom muss so groß sein, dass der LED-Strom auch bei der größten Amplitude positiv bleibt.\n\n**Kontrolle am Empfänger:**\n- Das Klavier liegt jetzt zwischen 38 und 42 kHz. Dort lässt die Schaltung etwa 0,88 bis 1 durch (38 kHz: 0,91; 42 kHz: 0,88). Die Hüllkurve ist also etwa 1,0 V + u_K(t), und das Klavier ist zu hören, hohe Töne minimal schwächer.\n- Der Gesang liegt zwischen 158 und 162 kHz und kommt nur mit etwa 5 % durch. Seine Schwankung ist höchstens etwa 0,05 · 0,50 V ≈ 0,03 V gegenüber bis zu etwa 0,5 V beim Klavier. Er ist also stark unterdrückt.\n\n**Merkmal:** Der Empfänger unterscheidet die Nachrichten an der **Trägerfrequenz** (40 kHz oder 160 kHz), auf deren Amplitude sie sitzen. Farbe geht nicht, weil beide LEDs rot sind, und die Polarisation geht nicht, weil die Faser sie durcheinanderbringt. Die Frequenz der Intensitätsschwankung ändert die Faser dagegen nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist **„Musik durch die Wand der Ausstellung“** damit gemeistert, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| A. Signalweg und Messreihe | 3 / 3 | Du hast aus Amplitude und Mittelwert **beide** Änderungen erschlossen (halbes LED-Licht und 3,5 µA Fremdlicht) und Tonhöhe und Lautstärke richtig begründet. |\n| B. Drei Kanäle | 3 / 3 | Aufbau und Filter stimmen, jede Sperrung ist begründet, Hörprobe und Filtertausch sind richtig vorhergesagt. |\n| C. Analysator | 3 / 3 | Du hast den Untergrund widerlegt, die Verdrehung von 10° an allen fünf Werten nachgewiesen und 1,2 mW/m² berechnet. |\n| D. Glasfaser | 3 / 3 | Resonanz (etwa 40 kHz) und 5,3 % stimmen. Du hast Addieren und Modulieren sauber getrennt und die Trägerfrequenz als Merkmal genannt. |\n\n**Zum Feinschliff (ohne Abzug)**\n- **A:** Nenne als Trägerwelle ausdrücklich das **rote** Licht. Beim Testton ist das der optische Träger.\n- **C:** Die Messwerte zeigen nur, dass Skala und Schwingungsrichtung gegeneinander verdreht sind, nicht, welches Teil schief sitzt. Außerdem passen nicht nur genau 10°, sondern etwa 9,2° bis 11,6°.\n- **D:** Ob die kleinen Musikreste bei Milas Vorschlag hörbar wären, lässt sich aus den Spannungsanteilen allein nicht sagen. Entscheidend ist, dass die Hüllkurve kein Klaviersignal trägt, und das hast du gezeigt.\n\nAls Nächstes würde ich **„Ruhepotenzial an einer selektiv permeablen Membran modellieren“** vorschlagen. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "827845c8-a9ca-55bb-984f-475042a4a49e",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 40.2
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ruhepotenzial an einer selektiv permeablen Membran modellieren\n\n**Die Frage dazu:** An einer ruhenden Nervenzelle misst man innen gegenüber außen typisch −70 mV. **Woher kommt diese Spannung, obwohl nirgends eine Batterie sitzt?**\n\n**Ein Modell zum Durchdenken**\n\n- Eine dünne Membran trennt zwei Kammern mit Salzlösung.\n- Links ist die Ionenkonzentration zehnmal so groß wie rechts.\n- Anfangs ist jede Kammer elektrisch neutral.\n- Die Membran ist **selektiv permeabel**: Hier lässt sie nur die positiven Ionen durch, die negativen bleiben zurück.\n\n**Deine erste Idee:**\n\n1. Was passiert mit den positiven Ionen, und welche Seite lädt sich wie auf?\n2. Hört das irgendwann auf? Wenn ja, warum, und sind die Konzentrationen dann gleich?\n\nDu darfst gern vermuten. Wenn du lieber zuerst eine Erklärung mit Zahlen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c2e0fc31-27a2-5727-9025-a824db9150d2"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

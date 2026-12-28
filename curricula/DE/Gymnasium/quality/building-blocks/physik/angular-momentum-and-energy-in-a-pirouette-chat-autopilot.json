@@ -1,0 +1,1665 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7471791c-8df1-53ce-a5b3-48277b4ccaf4",
+ "label": "angular-momentum-and-energy-in-a-pirouette",
+ "title": "Drehimpuls und Energie bei der Pirouette",
+ "taskId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+ "contentSha256": "sha256:a1fba5c5a4cb429c26ad48aed2192284dff2947d7207b6194e0dc2e3071fb604",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1737c52916b3697747bee754582f8910dabfff84076647b93171f6938d760a77"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-018f07cc",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "the-release-angle-of-a-basketball-free-throw",
+   "conservation-of-energy-in-a-force-field",
+   "predicting-motion-on-a-marble-run",
+   "collisions-in-the-centre-of-mass-frame",
+   "grip-when-cornering",
+   "angular-momentum-and-energy-in-a-pirouette",
+   "the-gyroscopic-effect-on-a-bicycle"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-018f07cc/autopilot/walk-autopilot-transcript-93.json",
+   "finalSha256": "sha256:a2071f01fe78298416f33e88c32c9ce393f3416a7ca9e4d6d38c02b10c57030b",
+   "sha256": "sha256:9a25ffd59953312bea4e2fd9c416f089a8aafc1e31bcd69acce3b156aeca41a9",
+   "bytes": 327921,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 137,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 53,
+   "firstGoalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+   "chosenBy": "backend",
+   "startedInTurn": 52
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+     "completed": true,
+     "turn": 55,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+     "completed": true,
+     "turn": 59,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+     "completed": true,
+     "turn": 63,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+     "completed": true,
+     "turn": 68,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+     "completed": true,
+     "turn": 71,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+     "completed": true,
+     "turn": 74,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 11,
+   "stoppedAtGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:99168c8c3b64f37a3c52aad729796a2938b1c95c7fd922c4afa8415b89a894e8",
+    "rubricRevision": "sha256:942d9a425cf438740105c9beb6f0a550144551ff62e90392c9c6819ef22c27e8",
+    "fingerprint": "sha256:11f65285d1aa752070b63c67e7c93531aba27f8bd2b5424f29dc68d933706899",
+    "passedAt": "2026-12-28T01:20:26.362331Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:99168c8c3b64f37a3c52aad729796a2938b1c95c7fd922c4afa8415b89a894e8",
+    "rubricRevision": "sha256:942d9a425cf438740105c9beb6f0a550144551ff62e90392c9c6819ef22c27e8",
+    "fingerprint": "sha256:11f65285d1aa752070b63c67e7c93531aba27f8bd2b5424f29dc68d933706899",
+    "passedAt": "2026-12-28T01:20:26.362331Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+   "toTitle": "Präzessionsbewegungen erklären",
+   "to": {
+    "block": "the-gyroscopic-effect-on-a-bicycle",
+    "unitId": "28137e9d-9895-5735-87e5-b6b010a9b37b"
+   },
+   "turn": 77,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 52,
+   "goalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 55,
+   "goalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 76,
+   "goalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 77,
+   "goalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:15:12.728Z",
+   "endedAt": "2026-12-28T01:17:15.845Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:17:17.030Z",
+   "endedAt": "2026-12-28T01:20:33.622Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cf570e66-2ce2-5923-9033-c97d74119553": "Drehmoment beschreiben",
+  "37f17e7e-9fcf-5dca-ac10-e94cb8420be5": "Drehimpuls als Erhaltungsgröße",
+  "642aebd7-66cd-5a50-b543-73c4b207525d": "Trägheitsmoment und Rotationsenergie",
+  "21c0a5f2-4152-549a-aa9c-e02ab772f589": "Pirouetten mit Drehimpuls deuten",
+  "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931": "Rotationsenergie bestimmen",
+  "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea": "Mittleres Beschleunigungsmoment bestimmen",
+  "2e1c88c9-960f-580f-b607-bde4f5e68a03": "Ein Forschungssatellit mit zwei beweglichen Sonden",
+  "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc": "Präzessionsbewegungen erklären",
+  "e29adba7-6ecd-5d49-9a08-c781b47c0de0": "Ein Stoßversuch fährt im Bus mit",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 1.2331,
+  "learnerUsd": 0.2363,
+  "totalUsd": 1.4694
+ },
+ "startedAt": "2026-12-28T01:15:12.728Z",
+ "finishedAt": "2026-12-28T01:20:33.622Z",
+ "transcript": [
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Haftkraft und 15 m/s**\n\nDer Sensor liegt rechts am Gleiter, also drückt er ihn mit 0,72 N nach links. Das ist die einzige Kraft entlang der Schiene. Vom Straßenrand aus gilt:\n\na = F/m = 0,72 N / 0,30 kg = 2,4 m/s², nach links\n\nDer Gleiter ruht relativ zum Bus, also hat der Bus dieselbe Beschleunigung. Es ist eine Linkskurve. Die einzige waagerechte äußere Kraft auf den Bus samt Inhalt ist die Haftkraft:\n\n**F_H = 5000 kg · 2,4 m/s² = 12 000 N, nach links zum Kurvenmittelpunkt**\n\nRadius: r = v²/a = 144/2,4 m = 60 m\n\nBei 15 m/s wäre a = 15²/60 = 3,75 m/s² und damit F = 5000 · 3,75 = 18 750 N. Das ist mehr als 15 000 N, der Bus **kann die Kurve also nicht ohne Rutschen fahren**. (Die Grenze liegt bei v = √(3,0 · 60) m/s ≈ 13,4 m/s.)\n\n**B. Eisfläche**\n\n- **Vor dem Eis:** Die Erklärung ist falsch. Vom Straßenrand (Inertialsystem) aus gibt es keine Zentrifugalkraft. Auf den Bus wirkt waagerecht nur die Haftkraft nach innen. Sie ist nicht ausgeglichen und ändert gerade deshalb die Richtung der Geschwindigkeit.\n- **Auf dem Eis:** Auch das ist falsch. Die Haftkraft fällt weg, und es bleibt gar keine waagerechte Kraft. Nichts schiebt den Bus.\n- **Bewegung:** Er gleitet geradlinig mit konstant 12 m/s weiter, tangential in der Richtung, die er beim Erreichen des Eises hatte. Sein Abstand zum früheren Mittelpunkt wächst zwar, aber er bewegt sich nicht radial nach außen.\n- **Sensor: 0 N.** Der Bus ist nicht mehr beschleunigt und dreht sich nicht. Der Gleiter hat quer zum Bus keine Relativgeschwindigkeit und braucht keine Kraft, um mit ihm mitzulaufen.\n\n**C. Welche Fahrt war die Kurve?**\n\nv_S = (0,30·v₁ + 0,10·v₂)/0,40\n\n| | erste Messung | zweite Messung |\n|---|---|---|\n| Fahrt I | 0,60 m/s | 0,60 m/s |\n| Fahrt II | 0,60 m/s | 1,00 m/s |\n\n**Fahrt II führte durch die Kurve**, weil sich dort die Schwerpunktsgeschwindigkeit relativ zum Bus ändert.\n\nDer Stoß kann das nicht erklären: Die Stoßkräfte sind innere Kräfte, gleich groß und entgegengesetzt. Sie ändern den Gesamtimpuls und damit die Schwerpunktsbewegung nicht.\n\nRelativ zum Bus: a_S = (1,00 − 0,60) m/s / 0,25 s = +1,6 m/s². Vom Straßenrand aus wirkt auf das Gleiterpaar entlang der Schiene keine äußere Kraft, der Schwerpunkt ist dort also nicht beschleunigt. Deshalb gilt:\n\n**Der Bus beschleunigt mit 1,6 m/s² nach links** (Linkskurve).\n\n**r = v²/a = 144/1,6 m = 90 m**\n\n**D. Kamera**\n\nDie Kamera hat in beiden Fahrten +0,60 m/s relativ zum Bus. Geschwindigkeiten relativ zur Kamera (in m/s):\n\n| | Gleiter 1 | Gleiter 2 | Gesamtimpuls |\n|---|---|---|---|\n| beide Fahrten, erste Messung | +0,20 | −0,60 | 0 |\n| Fahrt I, zweite Messung | −0,20 | +0,60 | 0 |\n| Fahrt II, zweite Messung | +0,20 | +1,00 | 0,16 kg·m/s |\n\n- **Fahrt I:** Die Behauptung stimmt. Die Kamera bewegt sich entlang der Schiene gleichförmig gegenüber der Straße. Der Impuls bleibt erhalten, und die Stoßkräfte erklären alles.\n- **Fahrt II:** Die Behauptung ist falsch. Konstantes Tempo heißt in der Kurve nicht unbeschleunigt, weil sich die Richtung ändert. Die Kamera wird mit dem Bus mit 1,6 m/s² nach links beschleunigt. Aus ihrer Sicht braucht man zusätzlich Scheinkräfte nach rechts: 0,30 · 1,6 = 0,48 N an Gleiter 1 und 0,10 · 1,6 = 0,16 N an Gleiter 2. Probe: (0,48 + 0,16) N · 0,25 s = 0,16 Ns, das passt zum Impulszuwachs.\n\n**Regel:** Eine zusätzliche Kraft braucht man in Bezugssystemen, die gegenüber einem Inertialsystem beschleunigt sind, auch wenn nur die Richtung sich ändert oder sie sich drehen. Eine gleichförmige Bewegung *relativ zu einem beschleunigten System* reicht nicht.\n\n**Begründung:** Im Inertialsystem gilt m·a = F. Hat das Bezugssystem selbst die Beschleunigung a_B, so ist a_rel = a − a_B, also m·a_rel = F − m·a_B. Der Term −m·a_B ist die Scheinkraft und verschwindet nur für a_B = 0. In drehenden Systemen können weitere Anteile wie die Corioliskraft dazukommen. Entlang der Schiene zählt hier nur der Anteil in Schienenrichtung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, Prüfung bestanden.** Nach meiner Einschätzung hast du **„Ein Stoßversuch fährt im Bus mit“** gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Haftkraft in der Kurve | 3 / 3 | Vom Sensor über den ruhenden Gleiter auf a = 2,4 m/s² geschlossen, F_H = 12 000 N nach links. 15 m/s mit 18 750 N > 15 000 N ausgeschlossen, Grenztempo als Zusatzbeleg. |\n| **B** Eisfläche | 3 / 3 | Die Erklärung für beide Zeiten verworfen, die tangentiale Bewegung mit 12 m/s beschrieben und 0 N am Sensor begründet. |\n| **C** Kurvenfahrt erkennen | 3 / 3 | Schwerpunktsgeschwindigkeiten richtig berechnet, mit inneren Kräften argumentiert, 1,6 m/s² nach links und r = 90 m. |\n| **D** Kamera | 3 / 3 | Alle Relativgeschwindigkeiten richtig, Fahrt I und II korrekt unterschieden und eine vollständige Regel samt Begründung formuliert. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In D zeigt sie zusätzlich eine hübsche Abkürzung: Bei Fahrt II ist am Ende **jede** Gleitergeschwindigkeit um 0,40 m/s größer als bei Fahrt I. Das ist genau 1,6 m/s² · 0,25 s. Die Scheinbeschleunigung trifft also beide Gleiter gleich, unabhängig von ihrer Masse und vom Stoß. Deine Impulsprobe mit 0,16 Ns belegt dasselbe auf einem anderen Weg.\n\nAls nächstes Thema steht **„Drehmoment beschreiben“** an. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e29adba7-6ecd-5d49-9a08-c781b47c0de0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e29adba7-6ecd-5d49-9a08-c781b47c0de0",
+      "expectedStateVersion": 36,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e29adba7-6ecd-5d49-9a08-c781b47c0de0",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 24.7
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Drehmoment beschreiben\n\nEs gehört zum Abschnitt „Drehimpuls und Energie bei der Pirouette“. Mit dem Drehmoment beschreibst du, wie stark eine Kraft etwas um eine Achse drehen will.\n\n**Zum Einstieg:** Eine Schraubenmutter sitzt fest. Du drückst mit \\(F = 60\\,\\mathrm{N}\\) senkrecht auf einen Schraubenschlüssel, \\(0{,}25\\,\\mathrm{m}\\) von der Mitte der Mutter entfernt.\n\n1. Was passiert mit der Drehwirkung, wenn du mit gleicher Kraft doppelt so weit außen drückst?\n2. Was passiert, wenn du stattdessen **längs** des Schlüssels in Richtung der Mutter drückst?\n\nSag einfach, was du vermutest und warum. Falls das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel. Falls du hier schon etwas gelöst hast, schreib mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wenn ich doppelt so weit außen drücke, verdoppelt sich die Drehwirkung wegen des Hebelgesetzes (M = F · r, also 30 Nm statt 15 Nm). Drücke ich längs des Schlüssels zur Mutter hin, dreht sich nichts, weil die Kraft genau auf die Achse zielt und es keinen Hebelarm gibt.",
+   "coach": [
+    "Beides stimmt. Bei senkrechtem Druck verdoppelt sich der Betrag des Drehmoments von \\(15\\,\\mathrm{N\\,m}\\) auf \\(30\\,\\mathrm{N\\,m}\\). Längs des Schlüssels geht die Wirkungslinie der Kraft durch die Achse. Der Hebelarm ist dann null und damit auch das Drehmoment.\n\nJetzt wende das auf eine neue Situation an.\n\n**Die volle Schubkarre**\n\nDu hältst eine beladene Schubkarre an den Griffen, sodass ihre Stützen gerade nicht mehr den Boden berühren. Die Drehachse ist die Radachse. Die Gewichtskraft der beladenen Karre beträgt \\(400\\,\\mathrm{N}\\). Ihre Wirkungslinie verläuft senkrecht nach unten, \\(0{,}50\\,\\mathrm{m}\\) von der Radachse entfernt. Die Griffe liegen auf gleicher Höhe wie die Radachse und sind \\(1{,}25\\,\\mathrm{m}\\) von ihr entfernt.\n\na) Berechne den Betrag des Drehmoments der Gewichtskraft bezüglich der Radachse.\n\nb) Berechne die Kraft, mit der du an den Griffen senkrecht nach oben ziehen musst.\n\nc) Jemand kann nur mit \\(120\\,\\mathrm{N}\\) senkrecht nach oben ziehen. Wie weit darf die Wirkungslinie derselben Gewichtskraft höchstens von der Radachse entfernt sein?\n\nd) Jemand sagt: „Ich ziehe mit der Kraft aus b) waagerecht von der Radachse weg. Der Abstand der Griffe bleibt gleich. Also hält das die Karre auch.“ Finde den Fehler. Berechne dann, welche Kraft nötig ist, wenn man unter \\(30^\\circ\\) zur Waagerechten schräg nach oben zieht.\n\nSchreib deinen Rechenweg mit kurzen Begründungen auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Gewichtskraft wirkt senkrecht nach unten, ihre Wirkungslinie hat 0,50 m Abstand zur Radachse. Das ist direkt der Hebelarm:\nM = F · a = 400 N · 0,50 m = **200 Nm**\n\n**b)** Damit die Karre in der Schwebe bleibt, muss mein Drehmoment genauso groß sein wie das der Gewichtskraft, nur in die andere Drehrichtung. Ich ziehe senkrecht und die Griffe liegen auf Achshöhe, also ist der Hebelarm 1,25 m.\nF · 1,25 m = 200 Nm → F = **160 N**\nProbe: 160 · 1,25 = 200 ✓\n\n**c)** Mit 120 N schafft man höchstens M = 120 N · 1,25 m = 150 Nm.\n400 N · a ≤ 150 Nm → a ≤ **0,375 m**\nDas ist weniger als 0,50 m, was passt, weil auch weniger Kraft da ist. Man müsste die Last also näher ans Rad schieben.\n\n**d)** Der Fehler ist, dass der Abstand des Angriffspunkts (1,25 m) nicht automatisch der Hebelarm ist. Der Hebelarm ist der senkrechte Abstand der *Wirkungslinie* von der Achse. Zieht man waagerecht von der Achse weg und auf Achshöhe, geht die Wirkungslinie durch die Achse. Der Hebelarm ist dann null, also M = 0, und die Karre wird nicht gehalten, egal wie fest man zieht.\n\nUnter 30° zur Waagerechten:\nHebelarm = 1,25 m · sin 30° = 0,625 m\nF = 200 Nm / 0,625 m = **320 N**\nProbe: Der senkrechte Anteil ist 320 N · sin 30° = 160 N, wie in b). Der waagerechte Anteil zielt auf die Achse und dreht nichts ✓",
+   "coach": [
+    "Alles richtig, von a) bis d).\n\n- **a) bis c):** Du hast den Hebelarm richtig bestimmt, die Beträge der Drehmomente gleichgesetzt und 200 N·m, 160 N und höchstens 0,375 m erhalten. Auch deine Deutung passt: Wer weniger Kraft hat, muss die Last näher ans Rad schieben.\n- **d):** Du hast den Kern getroffen: Es zählt nicht der Abstand zum Angriffspunkt, sondern der senkrechte Abstand der Wirkungslinie von der Achse. Die 320 N stimmen, und deine Probe über den senkrechten Kraftanteil bestätigt sie auf einem zweiten Weg.\n\n**„Drehmoment beschreiben“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes ist **eine Lernkarte** aus diesem Abschnitt fällig. Danach kommt **„Drehimpuls als Erhaltungsgröße“**, unter anderem mit der Frage, warum eine Eisläuferin bei der Pirouette schneller wird.\n\nWollen wir so weitermachen, oder hast du noch Fragen zum Drehmoment?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cf570e66-2ce2-5923-9033-c97d74119553",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **eine Lernkarte** aus diesem Abschnitt fällig. Übe sie im Kartenfenster und schreib danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "7471791c-8df1-53ce-a5b3-48277b4ccaf4",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drehimpuls als Erhaltungsgröße\n\nDu weißt jetzt, was ein Drehmoment bewirken kann. Hier geht es darum, was bei einer Drehung gleich bleibt, wenn kein äußeres Drehmoment wirkt.\n\n**Zum Einstieg:** Eine Kugel kreist reibungsfrei auf einem Tisch. Sie hängt an einem Faden, der durch ein Loch in der Mitte nach unten läuft. Sie kreist im Abstand \\(0{,}60\\,\\mathrm{m}\\) mit \\(1{,}5\\,\\mathrm{m/s}\\). Nun ziehst du am Faden, bis der Radius nur noch \\(0{,}30\\,\\mathrm{m}\\) beträgt, und hältst ihn dort fest.\n\nWas vermutest du: Ist die Kugel danach langsamer, gleich schnell oder schneller? Und woran liegt das?\n\nEine begründete Vermutung genügt. Wenn dir der Drehimpuls noch neu ist, erkläre ich ihn dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Kugel wird schneller, weil der Faden nur zur Mitte hin zieht und deshalb kein Drehmoment ausübt, sodass der Drehimpuls m·v·r gleich bleibt. Bei halbem Radius müsste sich die Geschwindigkeit dann auf 3,0 m/s verdoppeln.",
+   "coach": [
+    "Richtig: Der Faden zieht zur Achse hin, sein Drehmoment ist null. Deshalb bleibt \\(L = m \\cdot v \\cdot r\\) gleich, und bei halbem Radius sind es \\(3{,}0\\,\\mathrm{m/s}\\).\n\nJetzt fehlen noch die allgemeine Definition und die Pirouette.\n\n**Aufgabe: Auf dem Eis**\n\nEine Eisläuferin dreht eine Pirouette mit angelegten Armen. Um langsamer zu werden, streckt sie die Arme weit aus. Reibung vernachlässigen wir.\n\na) Erkläre ohne Zahlen, warum sie dadurch langsamer dreht. Benutze das Trägheitsmoment und begründe, was dabei erhalten bleibt und warum.\n\nb) Du hast oben \\(L = m \\cdot v \\cdot r\\) benutzt. Erkläre, was der Drehimpuls allgemein ist: Welcher Teil der Geschwindigkeit zählt bei einem kleinen Körper? Wie beschreibt man ihn bei einem ausgedehnten Körper wie der Läuferin?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Auf die Läuferin wirkt kein äußeres Drehmoment um die senkrechte Drehachse. Die Gewichtskraft und die Kraft vom Eis nach oben wirken parallel zur Achse, und die Reibung vernachlässigen wir. Die Kräfte, mit denen sie ihre Arme bewegt, sind innere Kräfte. Deshalb bleibt ihr Drehimpuls L = J · ω erhalten.\n\nStreckt sie die Arme aus, ist mehr Masse weiter von der Achse entfernt, also wird das Trägheitsmoment J größer (der Abstand geht sogar quadratisch ein). Weil J · ω gleich bleibt, muss ω kleiner werden: Sie dreht langsamer.\n\n**b)** Bei einem kleinen Körper zählt nur der Anteil der Geschwindigkeit **senkrecht zur Verbindungslinie** zur Achse, denn der Anteil zur Achse hin oder von ihr weg dreht nichts um die Achse:\n\nL = m · r · v⊥ = m · r · v · sin α\n\nDabei ist α der Winkel zwischen Radius und Geschwindigkeit. Bei der Kreisbahn ist α = 90°, deshalb ging oben einfach m · v · r.\n\nEinen ausgedehnten starren Körper denke ich mir in viele kleine Massenstücke zerlegt. Alle haben dasselbe ω, aber verschiedene Abstände rᵢ, und jedes hat v⊥ = ω · rᵢ. Aufsummiert:\n\nL = Σ mᵢ · rᵢ · (ω · rᵢ) = (Σ mᵢ · rᵢ²) · ω = J · ω\n\nJ gibt also an, wie die Masse um die Achse verteilt ist. Der Drehimpuls hat auch eine Richtung, er zeigt entlang der Drehachse (Rechte-Hand-Regel).",
+   "coach": [
+    "Sehr gut, beides ist vollständig erklärt.\n\n- **a)** Du hast sauber getrennt: Von außen wirkt kein Drehmoment um die Achse, die Kräfte an den Armen sind innere Kräfte. Also bleibt \\(J \\cdot \\omega\\) gleich, und mit größerem \\(J\\) sinkt \\(\\omega\\).\n- **b)** Deine Definition stimmt, auch deine Herleitung von \\(L = J \\cdot \\omega\\) aus den Massenstücken. Eine kleine Präzisierung: Es zählt der Anteil in **Tangentialrichtung**. Er steht senkrecht zum Radius und auch senkrecht zur Achse. Eine Bewegung parallel zur Achse trägt also nichts bei.\n\n**„Drehimpuls als Erhaltungsgröße“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes sind **zwei Lernkarten** aus diesem Abschnitt fällig. Danach kommt **„Trägheitsmoment und Rotationsenergie“**.\n\nWollen wir so weitermachen, oder hast du noch Fragen zum Drehimpuls?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **zwei Lernkarten** aus diesem Abschnitt fällig. Übe sie im Kartenfenster und schreib danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "7471791c-8df1-53ce-a5b3-48277b4ccaf4",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "642aebd7-66cd-5a50-b543-73c4b207525d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Trägheitsmoment und Rotationsenergie\n\nBei der Pirouette war das Trägheitsmoment schon im Spiel. Jetzt geht es darum, wie man es vergleicht und was eine Drehung an Energie kostet.\n\n**Zum Einstieg:** Zwei Stangen A und B drehen sich jeweils um eine Achse durch ihre Mitte, senkrecht zur Stange. Die Masse der Stangen vernachlässigen wir. Auf jeder sitzen zwei kleine Kugeln von je \\(1{,}0\\,\\mathrm{kg}\\): bei A jeweils \\(0{,}20\\,\\mathrm{m}\\) von der Achse entfernt, bei B jeweils \\(0{,}60\\,\\mathrm{m}\\). Beide sollen sich mit \\(\\omega = 5{,}0\\,\\mathrm{rad/s}\\) drehen.\n\n1. Welche Stange ist schwerer in Schwung zu bringen, und woran liegt das?\n2. Was vermutest du: In welcher steckt bei dieser Drehung mehr Energie, und um welchen Faktor?\n\nBegründe kurz, so wie du es dir gerade vorstellst. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21c0a5f2-4152-549a-aa9c-e02ab772f589"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, B ist schwerer in Schwung zu bringen, weil die Kugeln dreimal so weit außen sitzen und J = Σ m·r² deshalb 9-mal so groß ist (0,72 statt 0,08 kg·m²). Bei gleichem ω steckt in B also auch 9-mal so viel Energie (9 J statt 1 J), denn jede Kugel ist dort dreimal so schnell und die Geschwindigkeit geht quadratisch ein.",
+   "coach": [
+    "Richtig, beides. B hat das neunfache Trägheitsmoment, weil der Abstand quadratisch eingeht. Bei gleichem \\(\\omega\\) steckt dort auch die neunfache Energie, nämlich \\(9\\,\\mathrm{J}\\) statt \\(1\\,\\mathrm{J}\\).\n\nÜbertrage das jetzt auf eine neue Situation, in einer Fahrradwerkstatt. Alle Räder drehen sich um ihre feste Achse.\n\n**a)** Rad P und Rad Q haben dieselbe Masse und denselben Außenradius. Bei P sitzt fast die ganze Masse außen in Felge und Reifen. Bei Q steckt viel Masse in der Nabe, also dicht an der Achse. Beide drehen sich gleich schnell. Welches Rad hat mehr Rotationsenergie? Erkläre **ohne Rechnung und ohne Formel**, was das Trägheitsmoment damit zu tun hat.\n\n**b)** Zwei andere Räder rechnen wir als dünne Ringe. Rad R hat \\(1{,}2\\,\\mathrm{kg}\\) und den Radius \\(0{,}30\\,\\mathrm{m}\\), Rad S hat \\(2{,}0\\,\\mathrm{kg}\\) und den Radius \\(0{,}20\\,\\mathrm{m}\\). Beide drehen sich mit \\(10\\,\\mathrm{rad/s}\\). Jemand sagt: „S ist schwerer, also steckt in S mehr Rotationsenergie.“ Prüfe das mit einer Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** P hat mehr Rotationsenergie. Beide Räder drehen sich gleich schnell, aber bei P sitzt mehr Masse weit außen. Diese Teile legen bei jeder Umdrehung einen längeren Weg zurück, sind also auf ihrer Bahn schneller und haben deshalb mehr Bewegungsenergie. Die Masse in der Nabe von Q bewegt sich dagegen kaum. Das Trägheitsmoment beschreibt genau das: Es berücksichtigt nicht nur, wie viel Masse da ist, sondern auch, wie weit sie von der Achse entfernt ist. P hat also das größere Trägheitsmoment und braucht auch mehr Arbeit, um auf diese Drehzahl zu kommen.\n\n**b)** Für einen dünnen Ring sitzt die ganze Masse im Abstand r, also ist J = m·r². Die Energie ist E = ½·J·ω².\n\n- R: J = 1,2 kg · (0,30 m)² = 0,108 kg·m², also E = ½ · 0,108 · 10² J = **5,4 J**\n- S: J = 2,0 kg · (0,20 m)² = 0,080 kg·m², also E = ½ · 0,080 · 10² J = **4,0 J**\n\nDie Behauptung ist falsch: In R steckt mehr Energie, obwohl R leichter ist. Der Radius geht quadratisch ein und macht hier den Massenunterschied mehr als wett.\n\nProbe über die Bahngeschwindigkeit v = ω·r:\nR: v = 3 m/s, ½ · 1,2 · 3² = 5,4 J ✓\nS: v = 2 m/s, ½ · 2,0 · 2² = 4,0 J ✓",
+   "coach": [
+    "Alles richtig.\n\n- **a)** Du hast es ganz ohne Formel erklärt: Außen liegende Teile haben bei gleicher Drehzahl einen längeren Weg, sind also schneller und haben mehr Bewegungsenergie. Genau deshalb zählt beim Trägheitsmoment, wo die Masse sitzt.\n- **b)** \\(5{,}4\\,\\mathrm{J}\\) gegen \\(4{,}0\\,\\mathrm{J}\\) widerlegt die Behauptung sauber. Deine Probe über die Bahngeschwindigkeit ist ein guter zweiter Weg.\n\n**„Trägheitsmoment und Rotationsenergie“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes ist **eine Lernkarte** aus diesem Abschnitt fällig. Danach kommt **„Pirouetten mit Drehimpuls deuten“**.\n\nWollen wir so weitermachen, oder hast du noch Fragen zum Trägheitsmoment?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "642aebd7-66cd-5a50-b543-73c4b207525d",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Du hast heute drei Lernziele gemeistert: Drehmoment, Drehimpulserhaltung sowie Trägheitsmoment und Rotationsenergie. Alle sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte fällig**. Übe sie in der Kartenkomponente und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "7471791c-8df1-53ce-a5b3-48277b4ccaf4",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pirouetten mit Drehimpuls deuten\n\nEine Eiskunstläuferin dreht sich mit ausgestreckten Armen knapp einmal pro Sekunde. Dann zieht sie die Arme an und dreht sich plötzlich etwa doppelt so schnell, obwohl niemand sie angestoßen hat.\n\n**Wie erklärst du dir das?** Schreib deine erste Idee auf, gern auch unfertig. Wenn dir das Thema noch neu ist, sag „erklär mal“, dann gehen wir es zusammen an einem Zahlenbeispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der Drehimpuls gleich bleibt, weil von außen kein Drehmoment wirkt: Wenn sie die Arme anzieht, ist die Masse näher an der Drehachse, das Trägheitsmoment wird kleiner, und deshalb muss sie sich schneller drehen.",
+   "coach": [
+    "Deine Erklärung stimmt, und die Kette ist vollständig: kein äußeres Drehmoment (auf dem Eis genauer: kaum eines um die Drehachse), also bleibt L = I · ω gleich. Die Masse rückt nach innen, I sinkt, also muss ω steigen.\n\nJetzt kannst du das auf eine neue Situation anwenden:\n\n### Salto vom Sprungturm\n\nEine Turmspringerin verlässt die Plattform mit gestrecktem Körper. Dabei dreht sie sich langsam vorwärts. In der Luft geht sie in die Hocke. Kurz vor dem Wasser streckt sie sich wieder. Die Drehachse verläuft quer durch ihren Körper, durch den Schwerpunkt. Das ist der Punkt, in dem du dir die gesamte Gewichtskraft angreifend denken kannst. Luftwiderstand vernachlässigen wir.\n\nDer Schwerpunkt fällt, und die Achse fällt mit ihm. Ihre Richtung bleibt gleich. Du darfst benutzen: Für eine solche Achse durch den Schwerpunkt gilt $\\bar{M}\\cdot\\Delta t=\\Delta L$ genauso wie für eine feste Achse.\n\n**a)** Erkläre, warum ihr Drehimpuls um diese Achse im Flug gleich bleibt, obwohl die Erde sie anzieht.\n\n**b)** Erkläre mit Trägheitsmoment und Drehimpuls, warum sie sich in der Hocke schneller dreht.\n\n**c)** Ein Video zeigt gestreckt $0{,}50$ Umdrehungen pro Sekunde und gehockt $2{,}0$ Umdrehungen pro Sekunde. In welchem Verhältnis stehen die Trägheitsmomente gestreckt zu gehockt?\n\n**d)** Jemand sagt: „Vor dem Eintauchen streckt sie sich. Damit ist der Drehimpuls weg und sie dreht sich nicht mehr.“ Finde den Fehler und beschreibe, wie sie sich nach dem Strecken bis zum Wasser wirklich bewegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Gewichtskraft kann man sich im Schwerpunkt angreifend denken, und genau dort geht die Drehachse durch. Der Hebelarm ist also null und damit auch das Drehmoment um diese Achse. Luftwiderstand gibt es laut Aufgabe nicht. Aus M̄ · Δt = ΔL folgt ΔL = 0, also bleibt L gleich. Die Erde beschleunigt sie zwar nach unten, dreht sie aber nicht schneller oder langsamer.\n\n**b)** In der Hocke ist ihre Masse näher an der Drehachse, deshalb ist I kleiner. Weil L = I · ω gleich bleibt, muss ω größer werden.\n\n**c)** L ist in beiden Haltungen gleich:\n\nI_g · ω_g = I_h · ω_h\n\nI_g / I_h = ω_h / ω_g = f_h / f_g = 2,0 / 0,50 = 4\n\n(Das 2π aus ω = 2πf kürzt sich.) Also I_gestreckt : I_gehockt = **4 : 1**.\n\nProbe: Viermal so großes I mal ein Viertel der Drehfrequenz ergibt wieder dasselbe L.\n\n**d)** Der Fehler ist, dass Strecken den Drehimpuls nicht wegnimmt. Dafür bräuchte es ein äußeres Drehmoment, und das gibt es in der Luft nicht. Beim Strecken wird nur I wieder größer und ω kleiner. Sie dreht sich also bis zum Wasser in derselben Richtung (vorwärts) weiter, nur langsamer. Wenn sie sich so streckt wie am Anfang, sind es wieder 0,50 Umdrehungen pro Sekunde. Gleichzeitig fällt ihr Schwerpunkt weiter immer schneller. Erst das Wasser übt Kräfte aus, die ihren Drehimpuls ändern können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Aus meiner Sicht beherrschst du „Pirouetten mit Drehimpuls deuten“, und das ist gespeichert.**\n\n- **a)** Du hast die Erhaltung sauber begründet: Hebelarm null, also kein Drehmoment, also ΔL = 0. Gut ist auch die Trennung, dass die Gewichtskraft den Schwerpunkt beschleunigt, die Drehung aber nicht ändert.\n- **b)** Kleineres I bei gleichem L ergibt größeres ω, genau so.\n- **c)** 4 : 1 stimmt, samt der Begründung, warum sich 2π kürzt.\n- **d)** Du hast den Fehler erkannt: Strecken ändert I und ω, aber nicht L. Sie dreht sich langsamer weiter.\n\nAls Nächstes käme **„Rotationsenergie bestimmen“**. Dort zeigt sich, ob bei der Pirouette außer dem Drehimpuls auch die Energie gleich bleibt. Wollen wir damit weitermachen, oder hast du noch Fragen zur Pirouette oder zum Salto?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "21c0a5f2-4152-549a-aa9c-e02ab772f589",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rotationsenergie bestimmen\n\nZurück zur Eiskunstläuferin, jetzt mit Zahlen:\n\n| | Arme außen | Arme angezogen |\n|---|---|---|\n| Trägheitsmoment I | 3,0 kg·m² | 1,5 kg·m² |\n| Winkelgeschwindigkeit ω | 6,0 rad/s | 12 rad/s |\n| Drehimpuls L | 18 kg·m²/s | 18 kg·m²/s |\n\nDer Drehimpuls bleibt gleich. **Gilt das auch für die Rotationsenergie?**\n\nSchreib zuerst deine Vermutung auf und rechne dann beide Werte nach. Falls sich etwas ändert: Hast du eine Idee, warum? Wenn dir die Formel nicht einfällt oder du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vermutung:** Die Rotationsenergie bleibt nicht gleich, sondern wird größer. In E = ½ · I · ω² geht ω quadratisch ein, und ω verdoppelt sich, während I sich nur halbiert.\n\n**Rechnung:**\n\n- Arme außen: E₁ = ½ · 3,0 kg·m² · (6,0 rad/s)² = ½ · 3,0 · 36 J = **54 J**\n- Arme angezogen: E₂ = ½ · 1,5 kg·m² · (12 rad/s)² = ½ · 1,5 · 144 J = **108 J**\n\nProbe mit E = L² / (2I): 18² / 6,0 = 54 J und 18² / 3,0 = 108 J. Das passt. Die Energie verdoppelt sich also, ΔE = 54 J.\n\n**Warum:** Ich glaube, die Läuferin verrichtet selbst Arbeit. Um die Arme nach innen zu ziehen, muss sie mit ihren Muskeln eine Kraft zur Drehachse hin aufbringen, und die Arme legen dabei einen Weg in diese Richtung zurück. Die zusätzlichen 54 J kommen dann aus ihrer körpereigenen (chemischen) Energie. Das widerspricht der Drehimpulserhaltung nicht, weil diese Kraft zur Achse zeigt und deshalb kein Drehmoment erzeugt, außerdem ist es eine innere Kraft.",
+   "coach": [
+    "Alles richtig: Vermutung, beide Werte, die Gegenprobe mit L²/(2I) und die Erklärung. Besonders gut ist der Punkt, dass die Kraft zur Achse zeigt. Sie kann deshalb Arbeit verrichten, ohne den Drehimpuls zu ändern.\n\nZwei Dinge fehlen noch: die umgekehrte Situation und das Rechnen mit Drehzahlen statt fertiger ω-Werte.\n\n**1. Arme wieder ausstrecken**\n\nDie Läuferin streckt die Arme wieder aus und geht von 1,5 kg·m² zurück auf 3,0 kg·m². Was passiert mit der Rotationsenergie, welche Arbeit verrichten die Muskeln dabei, und wo bleibt die Energie?\n\n**2. Die Trommel beim Schleudern**\n\nDie beladene Trommel einer Waschmaschine hat das konstante Trägheitsmoment $0{,}80\\,\\mathrm{kg\\,m^2}$. Beim Schleudern macht sie $1200$ Umdrehungen pro Minute.\n\n**a)** Rechne in $\\mathrm{rad/s}$ um und bestimme die Rotationsenergie.\n\n**b)** In einem anderen Moment steckt in der Trommel die Rotationsenergie $3{,}2\\,\\mathrm{kJ}$. Wie viele Umdrehungen pro Minute macht sie dann?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Arme wieder ausstrecken**\n\nEs gibt kein äußeres Drehmoment, also bleibt L = 18 kg·m²/s, und ω sinkt wieder von 12 auf 6,0 rad/s.\n\n- E vorher: ½ · 1,5 · 12² J = 108 J\n- E nachher: ½ · 3,0 · 6,0² J = 54 J\n- W = ΔE = 54 J − 108 J = **−54 J**\n\nDie Rotationsenergie halbiert sich. Die Muskeln verrichten negative Arbeit: Sie halten die Arme nach innen, während diese sich nach außen bewegen, bremsen also die Bewegung ab. Die 54 J werden vom Körper aufgenommen und vor allem zu Wärme. Ich glaube nicht, dass dabei die chemische Energie von vorher zurückgewonnen wird.\n\n**2. Trommel**\n\n**a)** f = 1200 / 60 s = 20 1/s\n\nω = 2π · f = 40π rad/s ≈ 125,7 rad/s\n\nE = ½ · I · ω² = ½ · 0,80 · 125,7² J ≈ 6317 J ≈ **6,3 kJ**\n\n**b)** ω = √(2E / I) = √(2 · 3200 J / 0,80 kg·m²) = √8000 rad/s ≈ 89,4 rad/s\n\nf = ω / 2π ≈ 14,24 1/s, mal 60 ergibt ≈ **854 Umdrehungen pro Minute**\n\nProbe: E geht mit ω², also 1200 · √(3,2 / 6,32) ≈ 854. Das passt.",
+   "coach": [
+    "**Alles richtig. Aus meiner Sicht beherrschst du „Rotationsenergie bestimmen“, und das ist gespeichert.**\n\n- **Ausstrecken:** 108 J → 54 J und W = −54 J stimmen. Du hast auch recht, dass die Muskeln die Energie nicht in chemische Energie zurückverwandeln. Sie erhöht im Wesentlichen die innere Energie des Körpers.\n- **Trommel a):** Du hast die Drehzahl korrekt in ω = 40π rad/s umgerechnet, daraus folgen 6,3 kJ.\n- **Trommel b):** Rund 854 Umdrehungen pro Minute stimmen. Deine Probe über die Wurzel zeigt, dass du den quadratischen Zusammenhang auch rückwärts nutzen kannst.\n\nAls Nächstes käme **„Mittleres Beschleunigungsmoment bestimmen“**: welches Drehmoment dahintersteckt, wenn etwas anläuft oder abbremst. Wollen wir damit weitermachen, oder hast du noch Fragen zur Rotationsenergie?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittleres Beschleunigungsmoment bestimmen\n\nEin Spielplatzkarussell hat zusammen mit den Kindern das Trägheitsmoment I = 250 kg·m², und das bleibt konstant. Jemand schiebt es an, sodass ω in jeder Sekunde um 0,40 rad/s wächst.\n\n**Welches mittlere resultierende Drehmoment steckt dahinter?**\n\nVersuch es mit dem, was du schon kennst: M̄ · Δt = ΔL aus der Salto-Aufgabe und L = I · ω. Und überleg dir dazu: Ist das so berechnete Drehmoment dasselbe wie das, mit dem die Person schiebt?\n\nSchreib deine Idee mit Rechnung auf. Wenn du es lieber erst erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechnung:**\n\nM̄ · Δt = ΔL, und weil I konstant ist, gilt ΔL = I · Δω.\n\nM̄ = I · Δω / Δt = 250 kg·m² · 0,40 rad/s / 1 s = **100 N·m**\n\nEinheitencheck: kg·m²/s² = N·m, das passt.\n\n**Ist das das Drehmoment der Person?** Im Allgemeinen nicht. Die 100 N·m sind das *resultierende* Drehmoment, also die Summe aller äußeren Drehmomente. Am Karussell wirken auch Lagerreibung und Luftwiderstand, und die bremsen:\n\nM_res = M_Person − M_Reibung (als Beträge)\n\nDie Person muss also mit M_Person = 100 N·m + M_Reibung schieben, also mit mehr als 100 N·m. Nur ohne Reibung wären beide gleich. Wären es zum Beispiel 20 N·m Reibung, müsste sie 120 N·m aufbringen.",
+   "coach": [
+    "Richtig, mit Einheit, und die Unterscheidung stimmt auch: M̄ = 100 N·m ist die Summe aller Drehmomente, die Person muss zusätzlich die Reibung ausgleichen.\n\nOffen ist noch die Deutung der Wirkung, also wann ein Drehmoment bremst und wann es beschleunigt.\n\n### Ein Deckenventilator\n\nDer Rotor hat das konstante Trägheitsmoment $0{,}15\\,\\mathrm{kg\\,m^2}$. Von unten gesehen zählt die Drehung gegen den Uhrzeigersinn positiv.\n\n**a)** Bei $\\omega=+15\\,\\mathrm{rad/s}$ wird der Motor ausgeschaltet. Bis zum Stillstand beträgt die mittlere Winkelbeschleunigung $-0{,}50\\,\\mathrm{rad/s^2}$. Berechne das mittlere resultierende Drehmoment, deute sein Vorzeichen und bestimme die Dauer des Auslaufens.\n\n**b)** Im Winter läuft der Ventilator andersherum. Bei $\\omega=-5{,}0\\,\\mathrm{rad/s}$ beträgt die mittlere Winkelbeschleunigung in den nächsten $3{,}0\\,\\mathrm{s}$ genau $-1{,}0\\,\\mathrm{rad/s^2}$. Jemand sagt: „Das Drehmoment ist negativ, also wird der Ventilator gebremst.“ Beurteile das.\n\n**c)** Jemand anderes sagt: „Wenn das mittlere resultierende Drehmoment über eine Zeitspanne null ist, hat sich der Rotor in dieser Zeit gleichförmig gedreht.“ Stimmt das? Begründe, gern mit einem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 4
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nM̄ = I · ᾱ = 0,15 kg·m² · (−0,50 rad/s²) = **−0,075 N·m**\n\nDas Vorzeichen ist negativ, ω ist hier aber positiv. Das Drehmoment wirkt also gegen die Drehrichtung und bremst, zum Beispiel durch Luftwiderstand und Lagerreibung.\n\nDauer: Δω = 0 − 15 rad/s = −15 rad/s, also Δt = Δω / ᾱ = (−15) / (−0,50) s = **30 s**\n\nProbe: M̄ · Δt = −2,25 N·m·s und ΔL = 0,15 · (−15) = −2,25 kg·m²/s. Das passt.\n\n**b)** Die Aussage ist falsch. M̄ = 0,15 · (−1,0) N·m = −0,15 N·m ist zwar negativ, aber ω ist auch negativ. Drehmoment und Drehung haben dieselbe Richtung, also wird der Ventilator **schneller**:\n\nω nach 3 s = −5,0 rad/s + (−1,0 rad/s²) · 3,0 s = −8,0 rad/s\n\nDer Betrag steigt von 5,0 auf 8,0 rad/s. Das Minus gibt nur die Richtung an (im Uhrzeigersinn). Ob gebremst wird, hängt davon ab, ob M und ω verschiedene Vorzeichen haben.\n\n**c)** Das stimmt nicht. M̄ = 0 heißt nur ΔL = 0, also dass ω am Ende genauso groß ist wie am Anfang (samt Vorzeichen). Dazwischen kann sich ω ändern.\n\nBeispiel: Der Rotor läuft mit 10 rad/s, wird in 2 s auf 15 rad/s beschleunigt und in den nächsten 2 s wieder auf 10 rad/s gebremst. Die Drehmomente sind +0,375 N·m und −0,375 N·m, im Mittel also null. Gleichförmig war die Drehung trotzdem nicht.\n\nGleichförmig ist sie erst, wenn das resultierende Drehmoment in jedem Moment null ist.",
+   "coach": [
+    "**Alles richtig. Aus meiner Sicht beherrschst du „Mittleres Beschleunigungsmoment bestimmen“, und das ist gespeichert.**\n\n- **a)** −0,075 N·m, bremsend, und 30 s stimmen, die Probe mit ΔL auch.\n- **b)** Du hast richtig erkannt, dass es auf die Vorzeichen von M *und* ω ankommt. Von −5,0 auf −8,0 rad/s wird der Ventilator schneller.\n- **c)** Dein Gegenbeispiel widerlegt die Behauptung sauber. M̄ = 0 sagt nur etwas über Anfang und Ende, nichts über den Verlauf dazwischen.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach kannst du wählen:\n\n- die Prüfungsaufgabe **„Ein Forschungssatellit mit zwei beweglichen Sonden“**\n- das Lernziel **„Präzessionsbewegungen erklären“**\n\nWollen wir mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2e1c88c9-960f-580f-b607-bde4f5e68a03"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte fällig**. Übe sie in der Kartenkomponente und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "7471791c-8df1-53ce-a5b3-48277b4ccaf4",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 47,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen: eine Prüfung. Hier kommt sie vollständig.\n\nDein aktives Lernziel: Ein Forschungssatellit mit zwei beweglichen Sonden\n\n**Maximal 15 Punkte.** Bearbeite alle Teile allein und gib sie dann einmal gesammelt ab.\n\n---\n\nEin kleiner Satellit dreht sich um eine feste Achse durch seine Mitte. Sein Rumpf hat bezüglich dieser Achse das Trägheitsmoment \\(2{,}0\\,\\mathrm{kg\\,m^2}\\). Zwei Stangen ragen auf gegenüberliegenden Seiten senkrecht zur Achse heraus. An jeder Stange sitzt eine Sonde mit der Masse \\(2{,}0\\,\\mathrm{kg}\\). Beide Sonden haben stets denselben Abstand \\(r\\) zur Achse. Ein Motor im Rumpf kann \\(r\\) zwischen \\(0{,}50\\,\\mathrm{m}\\) und \\(2{,}0\\,\\mathrm{m}\\) verstellen. Behandle die Sonden als kleine Körper und vernachlässige die Masse der Stangen. Von oben gesehen zählt die Drehung gegen den Uhrzeigersinn positiv. In den Teilen B und C wirkt kein äußeres Drehmoment. Alle Daten sind für diese Aufgabe erfunden.\n\n### A\n\nVor dem Start wird der Satellit am Boden auf einem Lager mit fester Achse getestet. Reibung und Luftwiderstand sind vernachlässigbar. Es ist \\(r=0{,}50\\,\\mathrm{m}\\). Am Rumpf sitzen zwei Düsen auf gegenüberliegenden Seiten, jede \\(0{,}60\\,\\mathrm{m}\\) von der Achse entfernt. Das ausströmende Gas drückt auf jede Düse mit \\(0{,}50\\,\\mathrm{N}\\). Geplant ist: Beide Kräfte liegen in der Ebene senkrecht zur Achse. Sie stehen senkrecht auf der Verbindungslinie von der Achse zur Düse und drehen in positiver Richtung. Im Test beträgt die mittlere Winkelbeschleunigung \\(+0{,}15\\,\\mathrm{rad/s^2}\\). Das ist weniger als geplant. Eine Düse arbeitet wie geplant. Die Kraft auf die andere ist gleich groß und dreht auch in positiver Richtung. Sie ist aber innerhalb der Ebene verkippt. Berechne das mittlere resultierende Drehmoment und den Hebelarm der verkippten Kraft. Erkläre, warum diese Kraft schwächer dreht, obwohl beide Düsen gleich weit von der Achse entfernt sind. Gib außerdem an, um welchen Winkel sie von der geplanten Richtung abweicht.\n\n### B\n\nIm All dreht sich der Satellit zuerst mit \\(+0{,}80\\,\\mathrm{rad/s}\\). Dann zieht der Motor beide Sonden ein, bis \\(r=0{,}50\\,\\mathrm{m}\\) ist. Danach dreht sich der Satellit mit \\(+2{,}4\\,\\mathrm{rad/s}\\). Der Abstand vor dem Einziehen wurde nicht aufgezeichnet. Erkläre mit Drehimpuls und Trägheitsmoment, warum sich der Satellit beim Einziehen schneller dreht. Berechne den Abstand der Sonden zur Achse vor dem Einziehen. Begründe außerdem, warum der Motor den gesamten Drehimpuls nicht ändert, obwohl er Kräfte auf die Sonden ausübt.\n\n### C\n\nAn einem anderen Tag dreht sich der Satellit bei \\(r=0{,}50\\,\\mathrm{m}\\) mit \\(+2{,}0\\,\\mathrm{rad/s}\\). Dann fahren beide Sonden langsam bis \\(r=2{,}0\\,\\mathrm{m}\\) aus. Vorher und nachher ruhen sie relativ zum Rumpf. In diesem Modell übt die Führung jeder Stange nur eine tangentiale Kraft auf die Sonde aus. Beim langsamen Ausfahren zieht der Motor jede Sonde längs der Stange nach innen. Der Motor kann dabei auch wie ein Generator arbeiten, also elektrische Energie abgeben. Ein Messgerät zeigt, dass der Akku beim Ausfahren \\(5{,}6\\,\\mathrm{J}\\) elektrische Energie aufgenommen hat. Nimm diesen Wert als genau an. In einem Bericht steht: „Von außen wirkt kein Drehmoment. Also bleibt die Rotationsenergie gleich. Der Motor übt nur innere Kräfte aus und kann daran nichts ändern.“\n\n- Beurteile diesen Bericht mit Begründung.\n- Berechne dazu die Winkelgeschwindigkeit nach dem Ausfahren und die Rotationsenergie vorher und nachher.\n- Erkläre mit der Richtung der Motorkraft und der Bewegung längs der Stange, welches Vorzeichen die Arbeit des Motors hat.\n- Was bedeutet das für die Rotationsenergie?\n- Prüfe außerdem, ob die Drehung allein die Energie für den Akku geliefert haben kann.\n- Falls nicht, gib an, wie viel Energie mindestens aus einer anderen Quelle stammt.\n\n### D\n\nFür einen Nachfolger werden zwei Rümpfe ohne Stangen und Sonden verglichen. Beide haben dieselbe Masse und denselben Außenradius. Einer ist ein dünnwandiges Rohr, der andere ein gleichmäßig gefüllter Zylinder. Beide drehen sich um ihre Mittelachse. Ihre Trägheitsmomente sind \\(2{,}0\\,\\mathrm{kg\\,m^2}\\) und \\(4{,}0\\,\\mathrm{kg\\,m^2}\\). Ordne die beiden Trägheitsmomente den Rümpfen zu und begründe das mit der Verteilung der Masse. Im ersten Versuch drehen sich beide mit \\(3{,}0\\,\\mathrm{rad/s}\\). Im zweiten Versuch starten beide aus der Ruhe, und auf jeden wirkt \\(10\\,\\mathrm{s}\\) lang das konstante resultierende Drehmoment \\(+0{,}40\\,\\mathrm{N\\,m}\\). Jemand behauptet: „Der Rumpf mit dem größeren Trägheitsmoment hat immer auch die größere Rotationsenergie.“ Prüfe die Behauptung für beide Versuche mit einer Rechnung. Vergleiche im zweiten Versuch die Energien am Ende der \\(10\\,\\mathrm{s}\\). Erkläre, warum die beiden Versuche verschieden ausgehen. Gib außerdem für jeden Versuch den Quotienten an: Rotationsenergie des Rohrs geteilt durch Rotationsenergie des Zylinders.\n\n### E\n\nDer Satellit mit Sonden wird im All durch Düsen gesteuert. Dabei ist durchgehend \\(r=1{,}0\\,\\mathrm{m}\\). Drei Phasen folgen direkt aufeinander. Innerhalb jeder Phase ist die Winkelbeschleunigung konstant.\n\n| Phase | Dauer | \\(\\omega\\) am Anfang der Phase | Winkelbeschleunigung |\n|---|---|---|---|\n| \\(1\\) | \\(6{,}0\\,\\mathrm{s}\\) | \\(+1{,}00\\,\\mathrm{rad/s}\\) | \\(-0{,}10\\,\\mathrm{rad/s^2}\\) |\n| \\(2\\) | \\(8{,}0\\,\\mathrm{s}\\) | \\(+0{,}40\\,\\mathrm{rad/s}\\) | \\(-0{,}10\\,\\mathrm{rad/s^2}\\) |\n| \\(3\\) | \\(8{,}0\\,\\mathrm{s}\\) | \\(-0{,}40\\,\\mathrm{rad/s}\\) | \\(-0{,}05\\,\\mathrm{rad/s^2}\\) |\n\nJemand sagt: „Das Drehmoment ist in allen drei Phasen negativ. Also wird der Satellit die ganze Zeit gebremst.“ Berechne für jede Phase das resultierende Drehmoment. Beurteile die Aussage für jede der drei Phasen mit Begründung. Gib außerdem an, wie viele Sekunden nach Beginn der ersten Phase der Satellit für einen Augenblick stillsteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2e1c88c9-960f-580f-b607-bde4f5e68a03"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2e1c88c9-960f-580f-b607-bde4f5e68a03"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A\n\n**Trägheitsmoment** (zwei Sonden bei r = 0,50 m):\nI = 2,0 + 2 · 2,0 · 0,50² = 3,0 kg·m²\n\n**Mittleres resultierendes Drehmoment:**\nM̄ = I · ᾱ = 3,0 · 0,15 = **+0,45 N·m**\n\n**Hebelarm der verkippten Kraft:**\n- Die heile Düse liefert 0,50 N · 0,60 m = 0,30 N·m.\n- Für die verkippte bleiben 0,45 − 0,30 = 0,15 N·m.\n- Hebelarm: a = M / F = 0,15 / 0,50 = **0,30 m**\n\n**Warum sie schwächer dreht:** Für das Drehmoment zählt nicht der Abstand des Angriffspunkts, sondern der senkrechte Abstand der Wirkungslinie von der Achse. Durch die Verkippung läuft die Wirkungslinie näher an der Achse vorbei. Anders gesagt: Nur die tangentiale Komponente dreht, die radiale hat keinen Hebelarm.\n\n**Winkel:** cos β = 0,30 / 0,60 = 0,50, also **β = 60°** gegen die geplante (tangentiale) Richtung. Ob nach innen oder außen verkippt, lässt sich daraus nicht sagen.\n\nProbe: Geplant wären 0,60 N·m und damit 0,20 rad/s². Gemessen wurde weniger, das passt.\n\n## B\n\n**Erklärung:** Ohne äußeres Drehmoment bleibt L = I · ω gleich. Beim Einziehen rückt Masse näher zur Achse, I sinkt, also steigt ω.\n\n**Abstand vorher:**\n- L = 3,0 · 2,4 = 7,2 kg·m²/s\n- I_vorher = L / ω = 7,2 / 0,80 = 9,0 kg·m²\n- 9,0 = 2,0 + 4,0 · r², also r² = 1,75 m² und **r ≈ 1,32 m**\n\n**Warum der Motor L nicht ändert:** Seine Kräfte sind innere Kräfte. Sie treten als Paare auf (actio = reactio): gleich groß, entgegengesetzt, auf derselben Wirkungslinie, einmal auf die Sonde und einmal auf Stange bzw. Rumpf. Ihre Drehmomente heben sich auf. Die radiale Zugkraft hat außerdem gar keinen Hebelarm. Die tangentialen Führungskräfte können den Drehimpuls zwischen Sonden und Rumpf umverteilen, die Summe ändern sie nicht.\n\n## C\n\n**Beurteilung:** Der Bericht ist falsch. Kein äußeres Drehmoment bedeutet, dass L gleich bleibt, nicht die Rotationsenergie. Innere Kräfte können Arbeit verrichten und so die Energie ändern.\n\n**Rechnung:**\n- I_vorher = 3,0 kg·m², I_nachher = 2,0 + 4,0 · 2,0² = 18 kg·m²\n- L = 3,0 · 2,0 = 6,0 kg·m²/s\n- ω_nachher = 6,0 / 18 = **+0,33 rad/s**\n- E_vorher = ½ · 3,0 · 2,0² = **6,0 J**\n- E_nachher = ½ · 18 · (1/3)² = **1,0 J**\n\n**Vorzeichen der Arbeit:** Der Motor zieht nach innen, die Sonden bewegen sich nach außen. Kraft und Weg längs der Stange sind entgegengesetzt, die Arbeit des Motors ist also **negativ**.\n\n**Folge:** Der Motor entzieht der Drehung Energie, die Rotationsenergie sinkt um 5,0 J. Als Generator kann er daraus elektrische Energie machen.\n\n**Reicht das für den Akku?** **Nein.** Aus der Drehung kommen höchstens 5,0 J, der Akku hat aber 5,6 J aufgenommen. Die Sonden ruhen vorher und nachher relativ zum Rumpf, es bleibt also keine Energie der radialen Bewegung übrig, die man mitrechnen müsste.\n\nMindestens **0,6 J** stammen aus einer anderen Quelle. Mit Verlusten (Reibung, Wärme) wäre es mehr. Welche Quelle das ist, geht aus den Angaben nicht hervor.\n\n## D\n\n**Zuordnung:** Beim dünnwandigen Rohr sitzt die ganze Masse außen beim Radius R, beim Vollzylinder liegt viel Masse näher an der Achse. Also hat das **Rohr 4,0 kg·m²** und der **Zylinder 2,0 kg·m²**.\n\n**Versuch 1 (gleiches ω = 3,0 rad/s):**\n- Rohr: ½ · 4,0 · 9,0 = 18 J\n- Zylinder: ½ · 2,0 · 9,0 = 9,0 J\n- **E_Rohr / E_Zyl = 2.** Hier stimmt die Behauptung.\n\n**Versuch 2 (gleiches M, 10 s aus der Ruhe):**\n- Beide bekommen L = M · Δt = 4,0 kg·m²/s.\n- Rohr: ω = 1,0 rad/s, E = ½ · 4,0 · 1,0² = 2,0 J\n- Zylinder: ω = 2,0 rad/s, E = ½ · 2,0 · 2,0² = 4,0 J\n- **E_Rohr / E_Zyl = 0,5.** Hier ist die Behauptung falsch.\n\n**Warum verschieden:** Bei gleichem ω gilt E = ½ · I · ω², also wächst E mit I. Bei gleichem L gilt E = L² / (2I), also sinkt E mit größerem I. Der Zylinder wird schneller, dreht sich in den 10 s um einen größeren Winkel, und deshalb verrichtet das gleiche Drehmoment an ihm mehr Arbeit.\n\nDie Behauptung gilt also nicht „immer“.\n\n## E\n\nI = 2,0 + 4,0 · 1,0² = 6,0 kg·m², und M = I · α:\n\n| Phase | M | ω Anfang → Ende | Wirkung |\n|---|---|---|---|\n| 1 | −0,60 N·m | +1,00 → +0,40 rad/s | gebremst |\n| 2 | −0,60 N·m | +0,40 → −0,40 rad/s | erst gebremst, dann beschleunigt |\n| 3 | −0,30 N·m | −0,40 → −0,80 rad/s | beschleunigt |\n\n- **Phase 1:** Die Aussage stimmt. M und ω haben verschiedene Vorzeichen, der Betrag von ω sinkt.\n- **Phase 2:** Die Aussage stimmt nur für die ersten 4,0 s (0,40 / 0,10). Dann steht der Satellit und dreht sich danach in negativer Richtung immer schneller.\n- **Phase 3:** Die Aussage ist falsch. M und ω sind beide negativ, der Satellit wird im Uhrzeigersinn schneller.\n\n**Stillstand:** 6,0 s + 4,0 s = **10 s** nach Beginn der ersten Phase.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 15 von 15 Punkten\n\nAus meiner Bewertung beherrschst du „Ein Forschungssatellit mit zwei beweglichen Sonden“, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Düsen | 3 / 3 | M̄ = 0,45 N·m, Hebelarm 0,30 m, Begründung über die Wirkungslinie, Abweichung 60° |\n| **B** Einziehen | 3 / 3 | Erklärung mit L und I, r ≈ 1,32 m mit berücksichtigtem Rumpf, innere Kräfte begründet |\n| **C** Ausfahren | 3 / 3 | Bericht widerlegt, ω ≈ 0,33 rad/s, 6,0 J → 1,0 J, negative Arbeit, mindestens 0,6 J aus anderer Quelle |\n| **D** Rohr und Zylinder | 3 / 3 | Richtige Zuordnung, beide Versuche gerechnet, Quotienten 2,0 und 0,50 |\n| **E** Drei Phasen | 3 / 3 | Drehmomente richtig, jede Phase über die Vorzeichen von M und ω gedeutet, Stillstand nach 10 s |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Dort wird der Winkel zur Verbindungslinie mit sin φ = 0,50 bestimmt (30° oder 150°). Du hast mit cos β direkt die Abweichung von der tangentialen Richtung berechnet. Beides führt auf 60°.\n- **C:** Als mögliche andere Energiequelle nennt die Lösung zum Beispiel Solarzellen. Dass die Angaben die Quelle offenlassen, hast du richtig gesehen.\n- **D:** Deine Ergänzung, dass am schneller drehenden Zylinder mehr Arbeit verrichtet wird, erklärt den zweiten Versuch zusätzlich anschaulich.\n\nAls Nächstes kommt **„Präzessionsbewegungen erklären“**: Warum fällt ein schnell drehendes, nur an einer Seite aufgehängtes Rad nicht einfach herunter? Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+      "expectedStateVersion": 49,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2e1c88c9-960f-580f-b607-bde4f5e68a03",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 22.3
+   }
+  }
+ ]
+}

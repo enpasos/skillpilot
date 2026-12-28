@@ -4,6 +4,7 @@ import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { collectMemoryVisibilityReport as standaloneReport } from './memoryCardReview'
 import { collectMemoryVisibilityReport as statusReport } from './generateCurriculumQualityStatus'
+import nationalCourseTargets from '../../backend/src/main/resources/curriculum-compatibility/national-course-targets.json'
 import type { LearningGoal } from '../src/landscapeTypes'
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url))
@@ -47,6 +48,29 @@ try {
   check('GK', false, 0) // The hidden LK topic creates no GK recall duty.
   check('LK', false, 1) // A visible LK topic still needs its missing recall node.
   check('GK', true, 1) // A more specific prerequisite-only node is no visible target.
+
+  // A national course also teaches goals that carry only the other course's tag; the backend admits the same pairs.
+  const reviewed = nationalCourseTargets.find(row => row.courseProfile === 'LK')!
+  const [admittedId] = Object.keys(reviewed.blockByGoal)
+  const national = new Map<string, LearningGoal>([
+    [admittedId, { id: admittedId, title: 'Admitted goal with the GK tag', tags: ['GK'] } as LearningGoal],
+    ['gk', goals.get('gk')!],
+  ])
+  const visible = (viewId: string, goalId: string) => {
+    writeFileSync(viewFile, JSON.stringify({
+      viewId, landscapeId: reviewed.landscapeId, scope: { courseProfile: 'LK' }, rootNodes: [{ kind: 'goalEntry', goalId }],
+    }))
+    const required = [{ goalId, status: 'memory_required', memoryGoalIds: [] }]
+    const checked = [
+      standaloneReport(config, national, required as unknown as Parameters<typeof standaloneReport>[2]).checkedMemoryRequiredGoals,
+      statusReport(config, national, required as unknown as Parameters<typeof statusReport>[2]).checkedMemoryRequiredGoals,
+    ]
+    assert.equal(checked[0], checked[1])
+    return checked[0] === 1
+  }
+  assert.ok(visible(reviewed.views.CrossStage, admittedId))
+  assert.ok(!visible(reviewed.views.CrossStage, 'gk')) // Another goal with the GK tag stays outside the LK course.
+  assert.ok(!visible('de-he-lk', admittedId)) // A Land view admits no goal this way.
   console.log('Memory visibility agrees between standalone checks and curriculum status.')
 } finally {
   rmSync(fixture, { recursive: true, force: true })

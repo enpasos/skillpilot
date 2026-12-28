@@ -1,0 +1,1171 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "80753826-9c44-514d-8cfe-c9c7c0d8c573",
+ "label": "predicting-oscillations-from-initial-conditions",
+ "title": "Schwingungsverläufe aus Anfangsdaten",
+ "taskId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+ "contentSha256": "sha256:3a966690f41707526bacbd177f67a6d7f1c0bb0514beeca7b97021d008d1ea7f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:59a2ef490bb1edb7b81b49979cb68099ca6b97251e1bfa46982c70896f1da26a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-314c0331",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "predicting-oscillations-from-initial-conditions",
+   "frequency-selection-in-an-ac-circuit",
+   "from-an-oscillating-circuit-to-a-transmitting-aerial",
+   "two-audio-signals-on-a-single-light-path",
+   "how-a-nerve-impulse-travels",
+   "electrical-signals-at-the-surface-of-the-body"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 110,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-314c0331/manual/walk-manual-transcript-110.json",
+   "finalSha256": "sha256:003a115ac88912d6f36e4a0d7dcaf7f5d5abeb1cde3c43ea5d04a37f9253ec8c",
+   "sha256": "sha256:1324be179dbb9eba66abad305c23cc97dcb6c49a595076fc87241834b13bda4a",
+   "bytes": 422389,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 199,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f2abb5fc30fee51c8233fc7d8480c6ce9ea58b72e90593c4361f0a529ebcfe1f",
+    "rubricRevision": "sha256:75d9e347e261d7da1b3a3153033d4d59953bb3d21b45215a035c27973c4451de",
+    "fingerprint": "sha256:767f091716b8a33c4430e53d4daa44a9d0dd0caaf105581a234c21b7466898a8",
+    "passedAt": "2026-12-28T01:02:51.887490Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f2abb5fc30fee51c8233fc7d8480c6ce9ea58b72e90593c4361f0a529ebcfe1f",
+    "rubricRevision": "sha256:75d9e347e261d7da1b3a3153033d4d59953bb3d21b45215a035c27973c4451de",
+    "fingerprint": "sha256:767f091716b8a33c4430e53d4daa44a9d0dd0caaf105581a234c21b7466898a8",
+    "passedAt": "2026-12-28T01:02:51.887490Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+   "toTitle": "Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben",
+   "to": {
+    "block": "frequency-selection-in-an-ac-circuit",
+    "unitId": "58b44197-fab4-5857-be4e-69f34272b6b5"
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:59:34.312Z",
+   "endedAt": "2026-12-28T01:00:59.765Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:01:00.715Z",
+   "endedAt": "2026-12-28T01:03:11.067Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b2fb9a25-4d26-5cf2-a917-823909dcb6bd": "Schwingungsgleichung lösen",
+  "a7255b83-336c-4d42-ba5c-bc2f6248ea36": "Differentialgleichung des elektromagnetischen Schwingkreises mit Ansatz lösen",
+  "a13c17a1-60e3-5152-aab0-e69c0ab7fe67": "Eine Brücke im Stromkreis",
+  "5f97952e-5ac9-5749-94d0-d1dc50dda358": "Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2",
+  "c0205f47-185c-5e27-b89c-c3ff8809b1d1": "Resonanzkurven analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.8257,
+  "learnerUsd": 0.1422,
+  "totalUsd": 0.9679
+ },
+ "startedAt": "2026-12-28T00:59:34.312Z",
+ "finishedAt": "2026-12-28T01:03:11.067Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel ausgewählt und steige jetzt mit dir ein.\n\n**Dein aktives Lernziel: Schwingungsgleichung lösen**\n\nEin Wagen (m = 0,50 kg) rollt fast reibungsfrei an einer Feder (D = 8,0 N/m). Die Auslenkung x aus der Ruhelage zählt nach rechts positiv. Zur Zeit t = 0 ist der Wagen bei x₀ = 0,060 m und rollt mit v₀ = 0,32 m/s nach rechts.\n\n**Wie weit kommt er, und wann kehrt er um?**\n\nFür die Bewegung gilt:\n\n$$m\\cdot x''(t) = -D\\cdot x(t)$$\n\nWas ist deine erste Idee: **Welche Art von Funktion x(t) könnte diese Gleichung erfüllen, und warum?** Und kommt der Wagen deiner Vermutung nach genau bis 0,060 m, weniger weit oder weiter?\n\nEine Vermutung genügt. Wenn dir das Thema neu ist oder du unsicher bist, sag „erklär mir das“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b2fb9a25-4d26-5cf2-a917-823909dcb6bd"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: x(t) ist eine Sinus- oder Kosinusfunktion, weil die zweite Ableitung wieder dieselbe Funktion mit Minuszeichen ergibt und der Wagen hin und her schwingt. Er kommt weiter als 0,060 m, weil er bei t = 0 noch nach rechts rollt und erst später umkehrt.",
+   "coach": [
+    "Beides stimmt, und deine Begründungen treffen den Kern. Die zweite Ableitung bringt Sinus und Kosinus mit Minuszeichen zurück. Und weil der Wagen bei t = 0 noch nach außen rollt, liegt der Umkehrpunkt jenseits von 0,060 m.\n\nJetzt fehlt noch, **wie schnell** er schwingt und **wie weit** er kommt. Ein nackter Kosinus reicht dafür nicht, deshalb nehmen wir drei anpassbare Größen:\n\n$$x(t)=A\\cos(\\omega t+\\varphi)$$\n\n- **A** ist die Amplitude, also die größte Auslenkung.\n- **ω** ist die Kreisfrequenz und bestimmt das Tempo der Schwingung.\n- **φ** ist die Phase und legt fest, an welcher Stelle der Schwingung der Wagen startet.\n\n**ω** folgt aus der Differentialgleichung, **A** und **φ** folgen aus den beiden Startwerten.\n\n**Dein nächster Schritt:**\n\n1. Leite den Ansatz zweimal ab, setze ihn in m·x'' = −D·x ein und bestimme ω (als Formel und als Zahl).\n2. Schreib auf, welche zwei Gleichungen sich für A und φ aus x(0) = 0,060 m und x'(0) = 0,32 m/s ergeben. Wenn du magst, löse sie gleich nach A auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. ω bestimmen**\n\nx(t) = A·cos(ωt + φ)\nx'(t) = −Aω·sin(ωt + φ)\nx''(t) = −Aω²·cos(ωt + φ) = −ω²·x(t)\n\nEingesetzt: m·(−ω²·x) = −D·x. Das muss für alle t gelten, also m·ω² = D.\n\nω = √(D/m) = √(8,0 N/m / 0,50 kg) = √16 s⁻² = **4,0 s⁻¹**\n\n**2. Startbedingungen**\n\n(I) x(0) = A·cos φ = 0,060 m\n(II) x'(0) = −Aω·sin φ = 0,32 m/s, also A·sin φ = −0,32/4,0 m = −0,080 m\n\nBeide quadrieren und addieren, wegen sin² + cos² = 1:\n\nA² = (0,060 m)² + (0,080 m)² = 0,0100 m², also **A = 0,10 m**\n\nFür φ: tan φ = −0,080/0,060, und weil cos φ > 0 und sin φ < 0 ist, folgt **φ ≈ −0,93** (Bogenmaß).\n\n**Umkehrpunkt:** Der Wagen kehrt um, wenn der Kosinus 1 ist, also ωt + φ = 0:\nt = 0,927 / 4,0 s⁻¹ ≈ **0,23 s**\n\nEr kommt also bis 0,10 m und damit weiter als 0,060 m, wie vermutet.\n\n**Probe:** 0,10·cos(−0,927) = 0,060 m und −0,10·4,0·sin(−0,927) = 0,32 m/s. Beides passt.",
+   "coach": [
+    "Alles richtig, von ω über A und φ bis zum Umkehrpunkt. Stark ist auch deine Probe, und dass du den Quadranten von φ über die Vorzeichen geprüft hast, denn tan φ allein legt ihn nicht fest.\n\nJetzt eine neue Situation, in der du selbstständig rechnest und vor allem auch **deutest**, was die Größen über die Bewegung sagen.\n\n### Ein Hochhaus nach der Böe\n\nEine Böe hat die Spitze eines Hochhauses in Schwingung versetzt. Die Auslenkung x aus der Ruhelage zählt nach Osten positiv. Ohne Reibung gilt im Modell\n\n$$x''=-0{,}64\\,\\mathrm{s^{-2}}\\cdot x$$\n\nZur Zeit t = 0 ist die Spitze bei x₀ = −0,12 m und bewegt sich mit v₀ = +0,072 m/s nach Osten.\n\n**a)** Zeige durch Ableiten, dass der Ansatz x(t) = A cos(ωt + φ) zur Gleichung passt. Bestimme die Kreisfrequenz und die Periodendauer.\n\n**b)** Bestimme Amplitude und Phase. Erkläre, was beide Werte über die Bewegung der Spitze sagen.\n\n**c)** Jemand meint: „Die Schwingung begann bei 0,12 m im Westen. Weiter als 0,12 m schwingt die Spitze also nicht aus.“ Schreib die Funktion auf, die zu dieser Meinung gehört. Prüfe an ihr die Gleichung, den Startort und die Startgeschwindigkeit.\n\n**d)** Nach einer anderen Böe beginnt die Zeitmessung neu. Jetzt gilt x(t) = 0,20 m · cos(ωt + 0,50) mit derselben Kreisfrequenz. Bestimme Ort und Geschwindigkeit bei t = 0. Wann geht die Spitze zum ersten Mal durch die Ruhelage?\n\nBei a) darfst du dich kurz fassen, das Ableiten hast du gerade schon gezeigt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ansatz prüfen**\n\nx(t) = A cos(ωt + φ) ergibt zweimal abgeleitet x''(t) = −Aω² cos(ωt + φ) = −ω²·x(t).\nDer Vergleich mit x'' = −0,64 s⁻²·x zeigt, dass der Ansatz für alle t passt, wenn ω² = 0,64 s⁻² ist.\n\n**ω = 0,80 s⁻¹**, T = 2π/ω = **7,85 s**\n\n**b) Amplitude und Phase**\n\n(I) A cos φ = −0,12 m\n(II) −Aω sin φ = 0,072 m/s, also A sin φ = −0,090 m\n\nA = √(0,12² + 0,090²) m = **0,15 m**\n\ncos φ und sin φ sind beide negativ, also liegt φ im 3. Quadranten:\nφ = −π + arctan(0,75) = −3,142 + 0,644 = **−2,50** (gleichwertig 3,79)\n\nProbe: 0,15·cos(−2,50) = −0,12 m und −0,15·0,80·sin(−2,50) = 0,072 m/s. Passt.\n\n*Bedeutung:* A heißt, dass die Spitze bis zu 15 cm nach Osten und nach Westen ausschwingt. φ gibt an, wo im Zyklus sie bei t = 0 ist. φ = −π wäre der westliche Umkehrpunkt, und davon ist sie um 0,644 weiter. Sie hat also 0,644/0,80 s⁻¹ = 0,80 s vorher im Westen umgekehrt und läuft jetzt nach Osten auf die Ruhelage zu.\n\n**c) Die Meinung prüfen**\n\nStart im westlichen Umkehrpunkt bei 0,12 m heißt:\nx(t) = 0,12 m·cos(0,80 s⁻¹·t + π) = −0,12 m·cos(0,80 s⁻¹·t)\n\n- Gleichung: x'' = +0,12 m·0,64 s⁻²·cos(0,80 s⁻¹·t) = −0,64 s⁻²·x. Erfüllt.\n- Startort: x(0) = −0,12 m. Stimmt.\n- Startgeschwindigkeit: x'(t) = 0,096 m/s·sin(0,80 s⁻¹·t), also x'(0) = 0. Verlangt sind aber +0,072 m/s. **Stimmt nicht.**\n\nDie Meinung ist also falsch. Bei t = 0 bewegt sich die Spitze noch, deshalb ist −0,12 m kein Umkehrpunkt. Sie schwingt bis 0,15 m.\n\n**d) Neue Böe**\n\nx(0) = 0,20 m·cos(0,50) = **0,176 m** (östlich)\nv(0) = −0,20 m·0,80 s⁻¹·sin(0,50) = **−0,077 m/s** (nach Westen)\n\nErster Durchgang durch die Ruhelage: 0,80 s⁻¹·t + 0,50 = π/2\nt = (1,571 − 0,50)/0,80 s⁻¹ = **1,34 s**\n\nDas passt, denn sie ist im Osten, läuft nach Westen und braucht weniger als T/4 ≈ 1,96 s.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Damit ist „Schwingungsgleichung lösen“ gemeistert und gespeichert.**\n\n- **a)** ω = 0,80 s⁻¹ und T ≈ 7,85 s hast du sauber aus dem Koeffizientenvergleich gewonnen.\n- **b)** A = 0,15 m und φ ≈ −2,50 stimmen, den 3. Quadranten hast du korrekt bestimmt. Sehr gut ist die Deutung der Phase als „0,80 s nach der Umkehr im Westen“. Üblich ist die Angabe zwischen −π und π, also −2,50 statt 3,79.\n- **c)** Du hast genau den Punkt getroffen: Gleichung und Startort passen auch zur falschen Funktion, erst die Startgeschwindigkeit entlarvt sie.\n- **d)** Die Werte sind richtig, und die Plausibilitätsprüfung mit T/4 ist eine gute Gewohnheit.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach würde die **Differentialgleichung des elektromagnetischen Schwingkreises** folgen, bei der dir dein Vorgehen von eben direkt hilft.\n\nSollen wir mit den Lernkarten weitermachen, oder hast du noch Fragen zur Schwingung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a7255b83-336c-4d42-ba5c-bc2f6248ea36"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **2 Lernkarten** zu den Schwingungsverläufen aus Anfangsdaten sind in der Kartenansicht gestartet. Beantworte jede zuerst für dich, decke sie dann auf und bewerte dich ehrlich.\n\nWenn du fertig bist, schreib „weiter“. Dann geht es mit dem elektromagnetischen Schwingkreis weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "80753826-9c44-514d-8cfe-c9c7c0d8c573",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Differentialgleichung des elektromagnetischen Schwingkreises mit Ansatz lösen**\n\nEin Kondensator (C = 40 µF) und eine Spule (L = 0,10 H) bilden einen Schwingkreis ohne Widerstand. Q ist die Ladung der oberen Platte. Der Strom I zählt positiv, wenn er von der oberen Platte durch die Spule zur unteren fließt.\n\nZur Zeit t = 0 ist Q₀ = 120 µC, und es fließt schon I₀ = +25 mA.\n\n**Wann ist der Kondensator zum ersten Mal vollständig entladen?**\n\nDas lässt sich fast wie dein Federwagen behandeln. Bevor wir rechnen, deine Idee:\n\n1. Was entspricht beim Schwingkreis der Auslenkung x, der Masse m und der Federkonstante D?\n2. Dauert die erste Entladung genau eine Viertelperiode, kürzer oder länger? Warum?\n\nVermutungen reichen. Wenn du lieber erst sehen willst, wie man die Differentialgleichung aus den Spannungen aufstellt, sag einfach „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a7255b83-336c-4d42-ba5c-bc2f6248ea36"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Schwingungsgleichung lösen“ ist gespeichert, und auch mit den Lernkarten hast du heute schon gearbeitet. Den Schwingkreis haben wir erst angefangen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Differentialgleichung des elektromagnetischen Schwingkreises mit Ansatz lösen\n\nDie Leitfrage dazu: **Ein geladener Kondensator hängt an einer Spule. Wann ist er zum ersten Mal vollständig entladen?** „Nach einer Viertelperiode“ liegt nahe, stimmt aber nicht immer.\n\nWir nehmen einen idealen Schwingkreis ohne Widerstand:\n\n- $Q$ ist die Ladung der oberen Kondensatorplatte.\n- Der Strom $I$ zählt positiv, wenn er von der oberen Platte durch die Spule zur unteren fließt.\n- Zur Zeit $t=0$ ist der Kondensator geladen ($Q_0>0$), und **es fließt bereits ein positiver Strom**.\n\n**Was meinst du: Ist der Kondensator dann früher, genau oder später als nach einer Viertelperiode leer, und warum?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag das einfach. Hast du an diesem Ziel schon gearbeitet, dann schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, er ist früher als nach einer Viertelperiode leer: Der positive Strom fließt von der oberen Platte weg, die Entladung läuft bei t = 0 also schon, während man bei genau T/4 mit Stromstärke null starten müsste.",
+   "coach": [
+    "**Richtig, er ist früher leer.** Deine Begründung trifft den Kern: Die Viertelperiode gilt nur, wenn der Kondensator mit $I=0$ startet, also bei maximaler Ladung. Hier ist die Entladung schon im Gang, ein Teil des Weges liegt gewissermaßen bereits hinter ihm.\n\nJetzt machen wir das quantitativ, mit einem neuen Beispiel: **ein Ton aus Spule und Kondensator.**\n\nEin Schwingkreis aus $C=0{,}640\\,\\mu\\mathrm F$ und $L=0{,}250\\,\\mathrm H$ steuert über einen Verstärker einen Lautsprecher. Den Widerstand im Kreis und den Einfluss des Verstärkers vernachlässigen wir. $Q$ und $I$ sind wie oben festgelegt.\n\n**a)**\n1. Stelle die Differentialgleichung für $Q$ auf und begründe sie mit den Spannungen.\n2. Zeige, dass $Q(t)=\\hat Q\\cos(\\omega t+\\varphi)$ sie bei passendem $\\omega$ löst.\n3. Berechne die Periodendauer und die Frequenz des Tons.\n\nSchreib deinen Rechenweg auf. Danach geht es mit konkreten Anfangswerten weiter, wo du deine Vermutung nachrechnen kannst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n**1. Differentialgleichung**\n\nKondensator und Spule liegen zwischen denselben zwei Punkten. Die Spannung von oben nach unten ist also an beiden gleich:\n\n- Kondensator: U_C = Q/C\n- Spule (in Stromrichtung von oben nach unten): U_L = L · dI/dt\n\nEin positiver Strom fließt von der oberen Platte weg, deshalb nimmt Q dabei ab: I = −dQ/dt.\n\nAus Q/C = L · dI/dt = −L · Q''(t) folgt:\n\n**Q''(t) + 1/(LC) · Q(t) = 0**\n\n**2. Ansatz**\n\nQ(t) = Q̂ cos(ωt + φ)\nQ'(t) = −Q̂ ω sin(ωt + φ)\nQ''(t) = −Q̂ ω² cos(ωt + φ) = −ω² Q(t)\n\nEingesetzt: (−ω² + 1/(LC)) · Q(t) = 0\n\nDas soll für alle t gelten, und Q(t) ist nicht dauernd null. Also ist **ω = 1/√(LC)**. Q̂ und φ bleiben dabei frei.\n\n**3. Zahlen**\n\nLC = 0,250 H · 0,640 · 10⁻⁶ F = 1,60 · 10⁻⁷ s²\n√(LC) = 4,00 · 10⁻⁴ s, also ω = 2500 s⁻¹\nT = 2π/ω = **2,51 ms**\nf = 1/T = **398 Hz**\n\nKontrolle: H · F = (Vs/A) · (As/V) = s², die Einheit passt. 398 Hz ist gut hörbar, ungefähr in der Nähe vom Kammerton (440 Hz).",
+   "coach": [
+    "**a) ist vollständig richtig.** Du hast die Gleichung sauber aus den Spannungen und der Stromrichtung begründet, den Ansatz durch Ableiten geprüft und richtig gerechnet. Gut auch, dass du die Einheit kontrolliert hast und festhältst, dass $\\hat Q$ und $\\varphi$ frei bleiben. Genau diese beiden legen jetzt die Anfangswerte fest.\n\n**b)** Derselbe Schwingkreis hat zur Zeit $t=0$ die Ladung $Q_0=8{,}0\\,\\mu\\mathrm C$ und den Strom $I_0=-15\\,\\mathrm{mA}$. Achte auf das **Vorzeichen**: Die Situation ist anders als bei deiner Vermutung vorhin.\n\n1. Bestimme $\\hat Q$ und $\\varphi$.\n2. Wann ist der Kondensator zum ersten Mal vollständig entladen?\n3. Erkläre mit der Stromrichtung, warum das nicht nach einer Viertelperiode geschieht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b)**\n\n**1. Amplitude und Phase**\n\nMit I = −Q'(t) gilt I(t) = Q̂ ω sin(ωt + φ). Bei t = 0:\n\n- Q̂ cos φ = Q₀ = 8,0 µC\n- Q̂ sin φ = I₀/ω = −0,015 A / 2500 s⁻¹ = −6,0 µC\n\nQuadrieren und addieren: Q̂ = √(8,0² + 6,0²) µC = **10 µC**\n\ntan φ = −6,0/8,0 = −0,75. Weil cos φ > 0 und sin φ < 0 ist, folgt **φ = −0,644 rad** (etwa −36,9°).\n\n**2. Erste vollständige Entladung**\n\nQ(t) = 0 heißt cos(ωt + φ) = 0. Das erste Mal nach t = 0 ist das bei ωt + φ = π/2:\n\nt = (1,571 + 0,644) / 2500 s⁻¹ = **0,886 ms**\n\nProbe: ωt + φ = 2500 · 0,000886 − 0,644 = 1,571 ≈ π/2 ✓\n\n**3. Begründung mit der Stromrichtung**\n\nT/4 = 0,628 ms, der Kondensator ist also **später** leer, um etwa 0,257 ms.\n\nDer Strom ist bei t = 0 negativ, er fließt also durch die Spule zur oberen Platte hin. Die positive Ladung oben nimmt deshalb zuerst noch zu, von 8 µC bis 10 µC. Das dauert |φ|/ω = 0,257 ms. Dann ist I = 0, und erst ab da beginnt die Entladung, die genau eine Viertelperiode dauert: 0,257 ms + 0,628 ms = 0,886 ms ✓",
+   "coach": [
+    "**b) ist vollständig richtig**, einschließlich der Wahl des Vorzeichens von $\\varphi$. Deine Erklärung mit den zwei Abschnitten (erst weiter aufladen, dann genau eine Viertelperiode entladen) ist sehr klar.\n\nZum Ziel fehlt noch die **Energieumlagerung**. Teil c) der Aufgabe können wir dafür überspringen.\n\n**d)** Jemand sagt über den Start in b):\n\n> „Die Ladung hat $80\\,\\%$ ihres größten Werts. Also stecken $80\\,\\%$ der Energie im Kondensator.“\n\n1. Finde den Fehler.\n2. Berechne die elektrische und die magnetische Energie beim Start.\n3. Beschreibe, wie die Energie danach zwischen den beiden Feldern wandert, bis der Kondensator zum ersten Mal leer ist. Wie viel Zeit liegt außerdem zwischen zwei Momenten, in denen die **elektrische** Energie maximal ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d)**\n\n**1. Fehler**\n\nDie elektrische Energie ist W_el = Q²/(2C), sie wächst also mit dem **Quadrat** der Ladung. Bei 80 % der maximalen Ladung stecken deshalb nur 0,8² = **64 %** der Energie im Kondensator, die übrigen 36 % im Magnetfeld der Spule.\n\n**2. Energien beim Start**\n\n- W_el = Q₀²/(2C) = (8,0 · 10⁻⁶ C)² / (2 · 0,640 · 10⁻⁶ F) = **50,0 µJ**\n- W_mag = ½ L I₀² = ½ · 0,250 H · (0,015 A)² = **28,1 µJ**\n- Summe: **78,1 µJ**\n\nProbe: Q̂²/(2C) = (10 · 10⁻⁶ C)² / (1,28 · 10⁻⁶ F) = 78,1 µJ ✓ Außerdem ist 50,0/78,1 = 0,64 ✓\n\n**3. Verlauf**\n\nOhne Widerstand bleibt die Summe immer 78,1 µJ.\n\n- **t = 0 bis 0,257 ms:** Der Strom lädt den Kondensator noch weiter auf. Energie geht vom Magnetfeld ins elektrische Feld, bis W_el = 78,1 µJ und W_mag = 0 ist (I = 0, Q = 10 µC).\n- **0,257 ms bis 0,886 ms:** Der Kondensator entlädt sich, der Strom ist jetzt positiv und wächst. Die Energie wandert vollständig ins Magnetfeld, bis W_el = 0 und W_mag = 78,1 µJ ist (Q = 0, |I| = Q̂ω = 25 mA).\n\n**Abstand der Maxima:** W_el ist maximal bei Q = +Q̂ und auch bei Q = −Q̂, weil Q quadriert wird. Zwischen zwei solchen Momenten liegt also eine halbe Periode: T/2 = **1,26 ms**. Die Energie schwingt damit doppelt so schnell wie die Ladung.",
+   "coach": [
+    "**d) ist vollständig richtig. Damit ist das Lernziel nach meiner Einschätzung erreicht und gespeichert.**\n\nGezeigt hast du:\n- die Differentialgleichung begründet aufgestellt und mit dem Ansatz gelöst,\n- Periodendauer und Frequenz berechnet,\n- Amplitude und Phase aus den Anfangswerten bestimmt und den Zeitpunkt der Entladung gedeutet,\n- die Energieumlagerung erklärt, einschließlich des quadratischen Zusammenhangs und des Abstands $T/2$ zwischen den Maxima.\n\nEine kleine Präzisierung: Mit „die Energie schwingt doppelt so schnell“ ist gemeint, dass sich $W_\\text{el}$ und $W_\\text{mag}$ mit der doppelten Frequenz ändern. Die Gesamtenergie bleibt konstant.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach könnte die Prüfungsaufgabe **„Eine Brücke im Stromkreis“** folgen.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zum Schwingkreis?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a13c17a1-60e3-5152-aab0-e69c0ab7fe67"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Bearbeite und bewerte sie direkt in der Kartenansicht: Überlege dir erst selbst die Antwort und decke sie dann auf.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es zur nächsten Station, voraussichtlich zur Prüfungsaufgabe „Eine Brücke im Stromkreis“. Falls keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "80753826-9c44-514d-8cfe-c9c7c0d8c573",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Brücke im Stromkreis\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Du bearbeitest alle Teile selbstständig und gibst sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\n---\n\nEin Ingenieurbüro untersucht, wie eine Fußgängerbrücke auf und ab schwingt. Ein Schwingkreis aus Kondensator und Spule soll die Bewegung im Zeitraffer nachahmen. Reibung und elektrischer Widerstand werden in allen Teilen vernachlässigt.\n\nDie Auslenkung $y$ der Brückenmitte aus ihrer Ruhelage zählt nach oben positiv. $Q$ ist die Ladung der oberen Kondensatorplatte. Der Strom $I$ zählt positiv, wenn er von der oberen Platte durch die Spule zur unteren Platte fließt.\n\n### A.\nDie Brückenmitte verhält sich wie ein Körper der Masse $m=2{,}40\\cdot10^3\\,\\mathrm{kg}$. In der Ruhelage gleichen sich die Stützkraft der Brücke und die Gewichtskraft aus. Bei der Auslenkung $y$ wirkt auf den Körper insgesamt die Kraft $F=-k\\cdot y$ mit $k=3{,}75\\cdot10^5\\,\\mathrm{N/m}$. Zur Zeit $t=0$ ist die Brückenmitte bei $y=-3{,}6\\,\\mathrm{mm}$ und bewegt sich nach unten. Wie schnell sie dabei ist, wurde nicht gemessen. Ihren tiefsten Punkt erreicht sie zum ersten Mal bei $t=0{,}0742\\,\\mathrm s$.\n\n- Stelle die Differentialgleichung für $y$ mit Buchstaben oder mit Zahlen auf.\n- Bestimme die Kreisfrequenz.\n- Gib die Funktion $y(t)$ mit allen Zahlenwerten an.\n- Berechne außerdem die Geschwindigkeit der Brückenmitte zur Zeit $t=0$ mit ihrem Vorzeichen.\n\n### B.\nDie Ladung $Q$ soll denselben Verlauf haben wie $y$ in Teil A, aber alles soll in einem Hundertstel der Zeit ablaufen. Beide Vorgänge beginnen bei $t=0$. Einer Auslenkung von $1{,}0\\,\\mathrm{mm}$ entspricht eine Ladung von $10\\,\\mu\\mathrm C$ mit demselben Vorzeichen. Der Kondensator hat die Kapazität $C=4{,}0\\,\\mu\\mathrm F$.\n\n- Stelle die Funktion $Q(t)$ auf, die zu diesem Verlauf gehört.\n- Zeige durch zweimaliges Ableiten, dass sie die Differentialgleichung des Schwingkreises bei passender Induktivität löst, und bestimme diese Induktivität.\n- Berechne außerdem den Strom $I$ zur Zeit $t=0$ mit seinem Vorzeichen.\n\n### C.\nDer Kreis wird mit anderen Startwerten neu gestartet. Zur Zeit $t=0$ ist die obere Platte positiv geladen, und der Strom $I$ ist negativ. Im Kondensator steckt ein Viertel der gesamten Energie des Kreises. Jemand schreibt: „Ein Viertel der Energie bedeutet ein Viertel der größten Ladung. Außerdem ist der Kondensator beim Start geladen. Also ist er nach einer Viertelperiode zum ersten Mal vollständig entladen.“\n\n- Beurteile beide Folgerungen mit Begründung.\n- Gib dazu an, welchen Bruchteil ihres größten Werts die Ladung beim Start wirklich hat.\n- Bestimme auch den wirklichen Zeitpunkt der ersten vollständigen Entladung als Bruchteil der Periodendauer $T$ der Ladung.\n- Zeige, wie du auf diesen Zeitpunkt kommst.\n\n### D.\nNun wird eine andere Spule eingebaut. Die Tabelle zeigt Modellwerte für die elektrische Energie $E_\\mathrm{el}$ im Kondensator. Zwischen den angegebenen Zeiten gibt es keine weiteren Maxima oder Nullstellen.\n\n| $t$ in $\\mathrm{ms}$ | $0$ | $0{,}5$ | $1{,}0$ | $1{,}5$ | $2{,}0$ | $2{,}5$ | $3{,}0$ | $3{,}5$ | $4{,}0$ |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| $E_\\mathrm{el}$ in $\\mathrm{mJ}$ | $0{,}10$ | $0{,}20$ | $0{,}10$ | $0$ | $0{,}10$ | $0{,}20$ | $0{,}10$ | $0$ | $0{,}10$ |\n\nIm Protokoll steht: „Alle $2{,}0\\,\\mathrm{ms}$ ist die Energie im Kondensator wieder am größten. Also schwingt die Ladung mit $500\\,\\mathrm{Hz}$.“\n\n- Beurteile diesen Schluss mit Begründung und bestimme die Periodendauer und die Frequenz der Ladung.\n- Nenne außerdem alle Kombinationen der Vorzeichen von $Q$ und $I$ zur Zeit $t=0$, die zur Tabelle passen.\n\n---\n\nDu kannst deine Lösung tippen oder gut lesbare Fotos schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a13c17a1-60e3-5152-aab0-e69c0ab7fe67"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Brücke**\n\n**Differentialgleichung:** Nach Newton gilt m·y'' = F = −k·y, also **y'' + (k/m)·y = 0**, mit Zahlen y'' + 156,25 s⁻² · y = 0.\n\n**Kreisfrequenz:** ω = √(k/m) = √156,25 s⁻¹ = **12,5 s⁻¹** (T = 0,503 s)\n\n**Funktion:** Ansatz y(t) = Ŷ·cos(ωt + φ)\n\n- Tiefster Punkt heißt cos = −1, zum ersten Mal also ωt + φ = π.\n- φ = π − 12,5 · 0,0742 = π − 0,9275 = 2,214\n- Aus y(0) = Ŷ·cos φ = −3,6 mm mit cos φ = −0,600 folgt Ŷ = 6,0 mm.\n\n**y(t) = 6,0 mm · cos(12,5 s⁻¹ · t + 2,214)**\n\n**Geschwindigkeit:** v(0) = −Ŷω·sin φ = −6,0 mm · 12,5 s⁻¹ · 0,800 = **−60 mm/s**. Das Minus heißt nach unten, das passt zur Angabe.\n\n**B. Schwingkreis im Zeitraffer**\n\n**Funktion:** Die Amplitude ist 6,0 mm · 10 µC/mm = 60 µC. Alles läuft 100-mal so schnell, also ω = 1250 s⁻¹. Die Phase bleibt gleich.\n\n**Q(t) = 60 µC · cos(1250 s⁻¹ · t + 2,214)**\n\n**Differentialgleichung:** Aus Q/C = L·dI/dt und I = −Q' folgt Q'' + Q/(LC) = 0.\n\n- Q'(t) = −60 µC · ω · sin(ωt + φ)\n- Q''(t) = −60 µC · ω² · cos(ωt + φ) = −ω²·Q(t)\n\nEingesetzt: (−ω² + 1/(LC))·Q = 0. Das gilt für alle t, wenn L = 1/(ω²C) = 1/(1250² · 4,0·10⁻⁶) H = **0,16 H**.\n\n**Strom:** I(0) = −Q'(0) = 60·10⁻⁶ C · 1250 s⁻¹ · 0,800 = **+60 mA**\n\nKontrolle: Q(0) = −36 µC. Der positive Strom fließt von der oberen Platte weg, Q wird also noch negativer, so wie y weiter sinkt.\n\n**C. Neuer Start**\n\n**Erste Folgerung (ein Viertel der Ladung): falsch.** E_el = Q²/(2C) hängt quadratisch von Q ab. Aus (Q₀/Q̂)² = 1/4 und Q₀ > 0 folgt **Q₀ = ½·Q̂**.\n\n**Zweite Folgerung (leer nach T/4): falsch.** Dass der Kondensator geladen ist, reicht nicht. T/4 gilt nur, wenn er bei maximaler Ladung mit I = 0 startet. Hier ist I < 0, der Strom fließt zur oberen Platte hin und lädt sie erst noch weiter auf.\n\n**Wirklicher Zeitpunkt:** Q = Q̂·cos(ωt + φ)\n\n- cos φ = ½, also φ = ±π/3.\n- Q'(0) = −I₀ > 0, also −Q̂ω·sin φ > 0, damit sin φ < 0 und **φ = −π/3**.\n- Erste Nullstelle: ωt − π/3 = π/2, also ωt = 5π/6.\n- Mit ω = 2π/T: **t = 5T/12**\n\nProbe: T/6 bis zur maximalen Ladung plus T/4 zum Entladen ergibt 5T/12 ✓\n\n**D. Tabelle**\n\n**Beurteilung:** Richtig ist, dass E_el alle 2,0 ms maximal ist (bei 0,5 ms und 2,5 ms). Der Schluss auf 500 Hz ist aber falsch. E_el ist bei Q = +Q̂ und bei Q = −Q̂ maximal, also zweimal pro Periode der Ladung. Die 2,0 ms sind daher T/2.\n\n**T = 4,0 ms, f = 250 Hz** (500 Hz ist die Frequenz, mit der sich die Energie ändert.)\n\n**Vorzeichen bei t = 0:**\n\n- E_el(0) = 0,10 mJ ist die Hälfte des Maximums von 0,20 mJ. Also ist |Q| = Q̂/√2, und die andere Hälfte der Energie steckt in der Spule. Q und I sind beide nicht null.\n- E_el steigt danach, also wächst |Q|. Der Kondensator wird gerade aufgeladen.\n- Bei Q > 0 muss Q zunehmen, also I < 0. Bei Q < 0 muss Q abnehmen, also I > 0.\n\nEs passen genau zwei Kombinationen: **(Q > 0, I < 0)** und **(Q < 0, I > 0)**. Die Tabelle kann zwischen beiden nicht unterscheiden, weil die Energie das Vorzeichen von Q nicht enthält.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Bewertung ist die Prüfung „Eine Brücke im Stromkreis“ damit erfüllt und gespeichert.\n\n| Teil | Punkte | Was deine Lösung zeigt |\n|---|---:|---|\n| **A** Brücke | 3 / 3 | Differentialgleichung, $\\omega=12{,}5\\,\\mathrm{s^{-1}}$, Amplitude $6{,}0\\,\\mathrm{mm}$ und Phase $2{,}214$ passen zu beiden Beobachtungen. $v(0)=-60\\,\\mathrm{mm/s}$ hat das richtige Vorzeichen. |\n| **B** Schwingkreis | 3 / 3 | Der Zeitraffer ist richtig übertragen, $L=0{,}16\\,\\mathrm H$ folgt aus dem zweimaligen Ableiten, $I(0)=+60\\,\\mathrm{mA}$ stimmt. |\n| **C** Neuer Start | 3 / 3 | Beide Folgerungen sind begründet widerlegt: $Q_0=\\tfrac12\\hat Q$ und $t_1=\\tfrac{5}{12}T$. |\n| **D** Tabelle | 3 / 3 | Die $2{,}0\\,\\mathrm{ms}$ sind als $T/2$ erkannt, also $f=250\\,\\mathrm{Hz}$. Beide Vorzeichenkombinationen sind genannt und begründet. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt im Wesentlichen damit überein. Besonders stark sind deine Proben, etwa $T/6+T/4=5T/12$ in C. In D begründest du sauber, dass $Q$ und $I$ beim Start beide nicht null sein können. Die Musterlösung erklärt die halbe Periode zusätzlich Schritt für Schritt an der Tabelle: bei $0{,}5\\,\\mathrm{ms}$ voll geladen, bei $1{,}5\\,\\mathrm{ms}$ leer, bei $2{,}5\\,\\mathrm{ms}$ umgekehrt voll geladen.\n\nAls nächstes Thema bietet sich **„Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben“** an.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a13c17a1-60e3-5152-aab0-e69c0ab7fe67",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben\n\nDu hast Schwingungen bisher mit $\\hat Q\\cos(\\omega t+\\varphi)$ beschrieben. Ein **Zeiger** macht daraus ein Bild:\n\n- ein Pfeil, der sich gegen den Uhrzeigersinn um den Ursprung dreht,\n- seine **Länge** ist die Amplitude,\n- sein **Winkel** ist das Argument der Winkelfunktion, für $u(t)=\\hat U\\sin(\\omega t)$ also $\\omega t$,\n- seine **senkrechte Koordinate** ist der Augenblickswert.\n\nJetzt schließen wir einen **ohmschen Widerstand** mit $R=50\\,\\Omega$ an eine Wechselspannung mit $\\hat U=3{,}0\\,\\mathrm V$ und $f=250\\,\\mathrm{Hz}$ an.\n\n**Was ist deine Idee: Wie liegen Spannungszeiger und Stromzeiger zueinander, wie lang ist der Stromzeiger, und warum?**\n\nWenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}

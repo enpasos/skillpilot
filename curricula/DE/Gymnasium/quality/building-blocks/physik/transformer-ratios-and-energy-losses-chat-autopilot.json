@@ -1,0 +1,851 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "e2009c32-d4f0-5e57-beda-fc59dbabe535",
+ "label": "transformer-ratios-and-energy-losses",
+ "title": "Übersetzung und Verluste am Transformator",
+ "taskId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+ "contentSha256": "sha256:b3ffc1c5eaa05799885079c695935b2f24fafc5d34f01b033341e16f800af5d0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0524953264d1d95e1c795f31248a0c5976a94951e9c5d9fd7ee50deee8f99fa6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-741c4ff4",
+  "focus": "Vom Festkörper zur Solaranlage",
+  "blocks": 5,
+  "sequence": [
+   "transformer-ratios-and-energy-losses",
+   "electrons-at-narrow-potential-barriers",
+   "electrical-conduction-at-low-temperatures",
+   "amplification-and-data-storage-with-transistors",
+   "maximum-power-output-of-a-solar-cell"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-741c4ff4/autopilot/walk-autopilot-transcript-71.json",
+   "finalSha256": "sha256:881793911537dd232528c519523ba0a7112026f9aa38ce89d183fcc2d2a4e3f8",
+   "sha256": "sha256:fa857ec8d988af5532f527196ebf30993826bac45c1013c779e1ce42be2c2d77",
+   "bytes": 255684,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6741657fde805886129df097527df7de64685c31c7f5085fc8018d9f7b45ac99",
+    "rubricRevision": "sha256:4c29ad37e4040bc7020c4320b6b96f011961ecacdc3dbf9a4645e71ac40bc417",
+    "fingerprint": "sha256:5a87c2c28d8dda7fa4a8188848f88e3b735dad2641b2af09e4127f5adfe1c788",
+    "passedAt": "2026-12-28T01:02:19.599861Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6741657fde805886129df097527df7de64685c31c7f5085fc8018d9f7b45ac99",
+    "rubricRevision": "sha256:4c29ad37e4040bc7020c4320b6b96f011961ecacdc3dbf9a4645e71ac40bc417",
+    "fingerprint": "sha256:5a87c2c28d8dda7fa4a8188848f88e3b735dad2641b2af09e4127f5adfe1c788",
+    "passedAt": "2026-12-28T01:02:19.599861Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+   "toTitle": "Tunneleffekt und Rastertunnelmikroskop",
+   "to": {
+    "block": "electrons-at-narrow-potential-barriers",
+    "unitId": "2ce3f877-a443-5972-b64e-575d64f247c5"
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 9,
+   "goalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:59:57.411Z",
+   "endedAt": "2026-12-28T01:00:41.226Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:00:42.531Z",
+   "endedAt": "2026-12-28T01:02:25.455Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e5c33afc-a233-50ff-a17f-63c085dfb89c": "Wirbelströme und Waltenhofen-Pendel",
+  "af1094c1-511a-5aae-9e0a-3e9196a82d9a": "Idealen Transformator quantitativ deuten",
+  "3289ee25-f498-5ac0-9190-1056396f7df0": "Strom für die Berghütte",
+  "2ec48368-ac5b-55f9-a396-5a5fe4e1e874": "Tunneleffekt und Rastertunnelmikroskop",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2"
+ },
+ "cost": {
+  "coachUsd": 0.545,
+  "learnerUsd": 0.079,
+  "totalUsd": 0.624
+ },
+ "startedAt": "2026-12-28T00:59:57.411Z",
+ "finishedAt": "2026-12-28T01:02:25.455Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirbelströme und Waltenhofen-Pendel\n\nEine massive Aluminiumplatte pendelt zwischen den Polen eines starken Magneten. Ohne Magnet schwingt sie lange, mit Magnet steht sie nach wenigen Schwüngen still, obwohl nichts sie berührt und Aluminium nicht am Magneten haftet.\n\n**Was bremst das Pendel?** Am Ende kannst du das erklären und auch, warum Transformatorkerne aus dünnen Blechen bestehen. Dabei hilft dir, was du schon über Induktionsgesetz und Lenz'sche Regel weißt.\n\n**Deine erste Idee:** Was passiert in der Platte, während sie in das Magnetfeld hineinschwingt? Eine Vermutung reicht völlig. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag es einfach.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "af1094c1-511a-5aae-9e0a-3e9196a82d9a"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, beim Eintauchen ändert sich der magnetische Fluss durch Teile der Platte. Dadurch werden Ströme im Aluminium induziert, die nach Lenz ihrer Ursache entgegenwirken und so die Bewegung bremsen.",
+   "coach": [
+    "**Deine Vermutung trifft den Kern.** Der Fluss ändert sich, dadurch wird eine Spannung induziert, und der Strom wirkt nach Lenz seiner Ursache entgegen. Weil das massive Metall viele geschlossene Wege bietet, fließen diese Ströme in Schleifen. Deshalb heißen sie **Wirbelströme**. Die abgebremste Bewegungsenergie wird dabei zu thermischer Energie.\n\nJetzt kannst du deine Idee auf eine neue Situation anwenden:\n\n### Die Bremse am Freifallturm\n\nEine Gondel fällt an einem Turm senkrecht nach unten. An ihr sitzen massive Kupferplatten. Unten am Turm tauchen sie zwischen feste Dauermagnete ein und verlassen das Feld später nach unten. Das Feld steht senkrecht auf den Platten und ist homogen mit $B=0{,}50\\,\\mathrm T$. Der Bereich mit Feld ist höher als die Platten.\n\n**a)** Betrachte in einer Platte einen rechteckigen geschlossenen Weg. Er ist $0{,}20\\,\\mathrm m$ breit und $0{,}10\\,\\mathrm m$ hoch. Er taucht mit nahezu konstant $20\\,\\mathrm{m/s}$ vollständig in das Feld ein. Berechne den Betrag der mittleren Induktionsspannung. Gib auch den Wert für das halbe Tempo an.\n\n**b)** Erkläre mit der Lenz’schen Regel, warum die Kraft auf die Platte beim Eintauchen und beim Verlassen des Felds nach oben zeigt.\n\n**c)** Jemand behauptet: „Die Magnete können die Gondel auch in der Mitte des Felds festhalten, denn dort liegt die ganze Platte im starken Feld.“ Finde den Fehler. Gib auch an, ob die Platte gebremst wird, während sie ganz im Feld liegt und weiterfällt.\n\n**d)** Zum Antrieb des Turms gehört ein Transformator. Sein massiver Eisenkern wird heiß. In einem Schenkel des Kerns verläuft der Fluss senkrecht. Ein Techniker will diesen Schenkel in dünne waagerechte Scheiben zersägen und sie voneinander isolieren. Begründe, warum das die Wirbelströme kaum schwächt. Gib an, wie die Bleche liegen müssen.\n\nRechne und begründe so, wie du es dir denkst. Du kannst alles auf einmal oder Teil für Teil schicken, und bei Fragen helfe ich dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Während der Weg eintaucht, wächst nur die Fläche im Feld: ΔA = b·Δs, mit der Breite b = 0,20 m.\n\n|U| = ΔΦ/Δt = B·b·v = 0,50 T · 0,20 m · 20 m/s = **2,0 V**\n\nBei 10 m/s ist es halb so viel, also **1,0 V**.\n\nKontrolle: Das Eintauchen dauert 0,10 m : 20 m/s = 0,005 s, und ΔΦ = 0,50 T · 0,020 m² = 0,010 Wb. Das ergibt wieder 2,0 V.\n\n**b)** Beim Eintauchen nimmt der Fluss durch den Weg zu. Der induzierte Strom wirkt seiner Ursache entgegen, und die Ursache ist hier das Hineinfallen. Die Kraft auf die stromdurchflossene Platte zeigt also nach oben.\nBeim Verlassen nimmt der Fluss ab. Der Strom fließt dann andersherum, aber die Ursache ist wieder die Bewegung nach unten, diesmal aus dem Feld heraus. Deshalb zeigt die Kraft wieder nach oben.\n\n**c)** Der Fehler: Für die Induktion zählt nicht, wie stark das Feld ist, sondern ob sich der Fluss ändert. Liegt die Platte ganz im homogenen Feld, bleibt der Fluss durch jeden Weg in ihr gleich. Es gibt dann keine Spannung, keine Wirbelströme und keine Bremskraft. Die Platte fällt dort mit g weiter (ohne Luftwiderstand).\nFesthalten geht erst recht nicht, denn eine ruhende Platte hat keine Flussänderung, und Kupfer wird vom Magneten praktisch nicht angezogen. Die Wirbelstrombremse bremst also nur bei Bewegung.\n\n**d)** Die Wirbelströme laufen in Ringen um die Flussrichtung herum. Bei senkrechtem Fluss liegen diese Ringe in waagerechten Ebenen. Waagerechte Scheiben trennen die Ringe deshalb nicht durch, jeder passt weiter in seine Scheibe.\nDie Bleche müssen **senkrecht** stehen, also parallel zum Fluss, nebeneinander gestapelt und gegeneinander isoliert. Dann werden die großen Stromschleifen unterbrochen, es bleiben nur schmale mit wenig umschlossener Fläche, und der Kern wird weniger heiß.",
+   "coach": [
+    "**Alles richtig: „Wirbelströme und Waltenhofen-Pendel“ ist gemeistert und gespeichert.**\n\n- **a)** 2,0 V und 1,0 V stimmen. Dein zweiter Rechenweg als Kontrolle bestätigt das.\n- **b)** Du hast beide Feldränder sauber begründet: Der Strom kehrt sich um, die Ursache bleibt die Fallbewegung, also zeigt die Kraft beide Male nach oben.\n- **c)** Du hast den Kern getroffen: Es zählt die Flussänderung, nicht die Feldstärke. Ganz im homogenen Feld wird nichts gebremst.\n- **d)** Richtig. Die Bleche müssen parallel zum Fluss liegen, damit sie die Stromringe durchtrennen.\n\nAls Nächstes käme **„Idealen Transformator quantitativ deuten“**, was gut an deinen Eisenkern aus d) anschließt. Ist es in Ordnung, wenn wir damit weitermachen, oder hast du noch Fragen zu den Wirbelströmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. „Wirbelströme und Waltenhofen-Pendel“ ist gespeichert, du hast das heute stark gemacht.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Idealen Transformator quantitativ deuten\n\n**Gewinnen wir hier Leistung?**\n\nEine Quelle liefert $12\\,\\mathrm V$ Wechselspannung. Ein Transformator macht daraus $24\\,\\mathrm V$. Seine Primärspule an der Quelle hat 300 Windungen, seine Sekundärspule 600. Beide sitzen auf einem gemeinsamen Eisenkern, sind aber nicht durch einen Draht verbunden. An der Sekundärspule hängt ein kleines Heizgerät, das $1{,}5\\,\\mathrm A$ aufnimmt.\n\n**Was meinst du: Kommt mehr Leistung heraus, als die Quelle liefert? Und wie groß ist wohl der Strom in der Primärspule?**\n\nEine Vermutung mit kurzer Begründung reicht, sie muss noch nicht stimmen. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du schon einmal an diesem Lernziel gearbeitet hast, schreib mir auch kurz, was du dabei selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ec48368-ac5b-55f9-a396-5a5fe4e1e874"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass nicht mehr Leistung herauskommt als hineingeht, weil ein Transformator selbst keine Energiequelle ist. Dann müsste bei doppelter Spannung an der Sekundärseite der Primärstrom doppelt so groß sein, also etwa 3 A (12 V · 3 A = 24 V · 1,5 A = 36 W).",
+   "coach": [
+    "**Richtig, und gut begründet.** Ein idealer Transformator liefert keine zusätzliche Leistung: $36\\,\\mathrm W$ gehen hinein, $36\\,\\mathrm W$ kommen heraus. Deshalb fließen in der Primärspule $3{,}0\\,\\mathrm A$. Die Spannung wird verdoppelt, die Stromstärke auf der Sekundärseite ist dafür nur halb so groß wie auf der Primärseite.\n\nOffen ist noch, **wie** die Energie ohne leitende Verbindung von einer Spule zur anderen kommt. Probier das an einem neuen Fall:\n\nEin Netzgerät enthält einen idealen Transformator. Die Primärspule hat 1150 Windungen und liegt an $230\\,\\mathrm V$ Wechselspannung. Auf der Sekundärseite sollen $12\\,\\mathrm V$ entstehen, und dort fließen $2{,}0\\,\\mathrm A$.\n\n1. Wie viele Windungen braucht die Sekundärspule, und wie groß ist der Primärstrom?\n2. Erkläre in eigenen Worten, wie in der Sekundärspule eine Spannung entsteht. Welche Rolle spielen die Primärspule und der Eisenkern?\n3. Was passiert an der Sekundärspule, wenn man die Primärspule stattdessen dauerhaft an eine Gleichspannung anschließt, und warum?\n\nSchreib deinen Rechenweg kurz dazu. Wenn du bei der Erklärung hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Windungszahl und Primärstrom**\n\nDie Spannungen verhalten sich wie die Windungszahlen: N₂ = N₁ · U₂/U₁ = 1150 · 12 V / 230 V = **60 Windungen**.\n\nBeim idealen Transformator ist die Leistung auf beiden Seiten gleich: P = 12 V · 2,0 A = 24 W. Also I₁ = 24 W / 230 V ≈ **0,104 A**.\n\nProbe: 1150 : 60 ≈ 19,2 und 2,0 A : 0,104 A ≈ 19,2. Das passt.\n\n**2. Wie die Spannung entsteht**\n\nDer Wechselstrom in der Primärspule erzeugt ein Magnetfeld, das ständig seine Stärke und Richtung ändert. Der Eisenkern leitet dieses Feld fast vollständig durch die Sekundärspule. Dort ändert sich also dauernd der magnetische Fluss, und dadurch wird nach dem Induktionsgesetz eine Wechselspannung induziert (U = N · ΔΦ/Δt).\n\nJede Windung bekommt dieselbe Flussänderung ab, und die Spannungen der Windungen addieren sich. Deshalb ist die Spannung proportional zur Windungszahl. Die Energie wird also über das Magnetfeld übertragen, ein Draht zwischen den Spulen ist nicht nötig.\n\n**3. Gleichspannung**\n\nBei dauerhafter Gleichspannung entsteht an der Sekundärspule keine Spannung. Der Strom ist dann konstant, damit auch das Magnetfeld, und ohne Flussänderung gibt es keine Induktion. Nur beim Ein- und Ausschalten gibt es kurz einen Spannungsstoß, weil sich das Feld da ändert.\n\nIch glaube außerdem, dass die Primärspule dabei heiß werden könnte, weil bei Gleichstrom nur noch der kleine Drahtwiderstand den Strom begrenzt.",
+   "coach": [
+    "**Alles richtig. Nach meiner Einschätzung beherrschst du „Idealen Transformator quantitativ deuten“, und das ist gespeichert.**\n\n- **Rechnung:** 60 Windungen und etwa $0{,}10\\,\\mathrm A$ stimmen. Die Spannung sinkt um den Faktor 19,2, und die Stromstärke steigt von der Primär- zur Sekundärseite um denselben Faktor.\n- **Induktion:** Du hast die ganze Kette erklärt, vom Wechselstrom über den wechselnden Fluss im Eisenkern bis zur Spannung in jeder Windung.\n- **Gleichspannung:** Auch dein Zusatz stimmt. Nach dem Einschalten begrenzt praktisch nur der Drahtwiderstand den Strom, deshalb kann die Primärspule heiß werden und sogar durchbrennen.\n\nAls Nächstes ist **1 Lernkarte** zu dieser Einheit fällig. Danach kannst du ein neues Thema wählen, zum Beispiel die passende Prüfungsaufgabe **„Strom für die Berghütte“**. Darin planst du den Transformator für ein kleines Wasserkraftwerk.\n\n**Ist es für dich in Ordnung, mit der Lernkarte weiterzumachen, oder möchtest du noch bei Fragen zum Transformator bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3289ee25-f498-5ac0-9190-1056396f7df0"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist 1 Lernkarte dieser Einheit fällig. Übe sie in der Kartenansicht und schreib danach einfach **„weiter“**, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "7ed28773-ef1f-52b7-9f0d-2be5aebefc9e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich starte jetzt die Prüfungsaufgabe zum Transformator, hier ist sie vollständig.\n\nDein aktives Lernziel: Strom für die Berghütte\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie **zusammen in einem Mal** ab. Vor der Abgabe gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nEine Berghütte bekommt Strom aus einem Bach. Eine Turbine treibt einen Generator an. Er liefert eine Wechselspannung von $48\\,\\mathrm V$ und hält diesen Wert bei allen beschriebenen Belastungen. Ein Transformator soll daraus $240\\,\\mathrm V$ für ein Heizgerät machen. Alle Angaben zu Wechselspannung und Wechselstrom sind Effektivwerte. In den Teilen A und B ist der Transformator ideal. Nur für den Batterieversuch in Teil A gilt das nicht.\n\n### A.\nVom Transformator ist bisher nur der Eisenkern mit der Primärspule fertig. Die Primärspule liegt am Generator. Ihre Windungszahl ist unbekannt. Zur Probe wickelt die Wirtin fünf Windungen Draht um den Kern und misst an den Drahtenden $2{,}0\\,\\mathrm V$. Erkläre Schritt für Schritt vom Generator bis zur Probewicklung, wie diese Spannung entsteht, obwohl beide nicht leitend verbunden sind. Bestimme die Windungszahl der Primärspule und die Windungszahl, die die Sekundärspule braucht. Begründe dein Vorgehen mit dem Induktionsgesetz.\n\nSpäter ersetzt jemand den Generator durch eine Batterie mit konstant $48\\,\\mathrm V$. Für diesen Versuch betrachten wir eine reale Primärspule, deren Draht einen Widerstand hat. Der Strom in ihr erreicht deshalb nach kurzer Zeit einen festen Wert. Gib mit Begründung an, welche Spannung die Sekundärspule hat, sobald dieser feste Wert erreicht ist.\n\n### B.\nDas Heizgerät wird zuerst direkt an den Generator angeschlossen, danach über den fertigen Transformator. In beiden Versuchen wirkt es als ohmscher Widerstand.\n\n| Versuch | Spannung am Heizgerät | Stromstärke im Heizgerät |\n|---|---|---|\n| direkt am Generator | $48\\,\\mathrm V$ | $1{,}0\\,\\mathrm A$ |\n| über den Transformator | $240\\,\\mathrm V$ | $5{,}0\\,\\mathrm A$ |\n\nEin Gast sagt: „Der Transformator hat die Spannung und auch die Stromstärke verfünffacht. Er liefert also zusätzliche Leistung.“\n\nBeurteile diese Aussage. Berechne dazu die Stromstärke, die der Generator im zweiten Versuch liefert. Vergleiche für diesen Versuch auch die Leistung am Eingang des Transformators mit der Leistung an seinem Ausgang. Erkläre, was der Gast falsch vergleicht. Gib außerdem an, auf das Wievielfache die Leistung des Generators vom ersten zum zweiten Versuch steigt.\n\n### C.\nAuf der Welle der Turbine sitzt eine massive Kupferscheibe. Wird die Turbine zu schnell, schiebt ein Hebel einen Dauermagneten an die Scheibe. Sein Feld durchsetzt die Scheibe senkrecht, aber nur an einer kleinen Stelle nahe am Rand. Die Scheibe wird deutlich langsamer. Ein zweiter Gast sagt: „Der Magnet steht fest und bedeckt immer gleich viel Kupfer. Der Fluss durch die ganze Scheibe ändert sich nicht. Also wird nichts induziert. Der Magnet bremst, weil er das Kupfer anzieht.“\n\nBeurteile diese Erklärung. Beschreibe dazu mit Induktionsgesetz und Lenz’scher Regel, was in der Scheibe an den beiden Rändern des Magnetfelds geschieht, an denen Kupfer eintritt und austritt. Gib auch an, wohin die Kraft auf das Kupfer an jedem der beiden Ränder zeigt. Nach einer Reparatur sitzt der Magnet mit vertauschten Polen am Hebel. Gib mit kurzer Begründung an, ob er die drehende Scheibe dann weiter bremst, nicht mehr beeinflusst oder antreibt.\n\n### D.\nFür den Transformator gibt es zwei Kerne aus derselben Eisensorte mit gleichen Außenmaßen. Ein Kern ist massiv. Der andere besteht aus Blechen, die $0{,}50\\,\\mathrm{mm}$ dick sind. Sie liegen parallel zum Fluss und sind voneinander isoliert. Die Isolierschichten sind so dünn, dass du ihre Dicke vernachlässigen darfst. Der Querschnitt senkrecht zum Fluss ist bei beiden Kernen ein Quadrat. Senkrecht zu den Blechen gemessen ist der Stapel $60\\,\\mathrm{mm}$ dick. Der Fluss verteilt sich im geschichteten Kern gleichmäßig auf alle Bleche.\n\nBeide Kerne werden nacheinander mit denselben Spulen am Generator betrieben. Die Sekundärspule ist dabei offen. Die Probewicklung aus Teil A zeigt bei beiden Kernen wieder $2{,}0\\,\\mathrm V$. Alle Verluste, die nicht durch Wirbelströme entstehen, sind bei beiden Messungen ungefähr gleich groß.\n\n| Kern | aufgenommene Leistung |\n|---|---|\n| P | $14\\,\\mathrm W$ |\n| Q | $110\\,\\mathrm W$ |\n\nBestimme den Betrag der induzierten Umlaufspannung für einen geschlossenen Weg, der im massiven Kern ganz außen um den Querschnitt läuft. Bestimme diesen Betrag auch für den entsprechenden Weg in einem einzelnen Blech. Entscheide, welcher Kern massiv ist. Begründe deine Entscheidung mit den beiden Spannungen. Erkläre dabei auch, welche Stromwege die Isolierschichten unterbrechen und was das für die Erwärmung bedeutet. Berechne außerdem, um wie viel Joule sich die Energien unterscheiden, die beide Transformatoren in einer Stunde in Wärme umwandeln.\n\n---\n\nDu kannst tippen oder Fotos deiner Lösung schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3289ee25-f498-5ac0-9190-1056396f7df0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3289ee25-f498-5ac0-9190-1056396f7df0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ec48368-ac5b-55f9-a396-5a5fe4e1e874"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Windungszahlen und Batterie**\n\nSo entsteht die Spannung:\n1. Der Generator liefert Wechselspannung, dadurch fließt in der Primärspule ein Wechselstrom.\n2. Der Strom erzeugt im Eisenkern ein Magnetfeld, das ständig Stärke und Richtung ändert.\n3. Der Kern führt den magnetischen Fluss fast vollständig durch die Probewicklung.\n4. Dort ändert sich also dauernd der Fluss. Nach dem Induktionsgesetz wird deshalb eine Spannung U = N · ΔΦ/Δt induziert, ganz ohne leitende Verbindung.\n\nDurch jede Windung geht dieselbe Flussänderung, also ist die Spannung pro Windung überall gleich: 2,0 V / 5 = 0,40 V. Das gilt beim idealen Transformator auch für die Primärspule (U₁ = N₁ · ΔΦ/Δt).\n\n- N₁ = 48 V / 0,40 V = **120 Windungen**\n- N₂ = 240 V / 0,40 V = **600 Windungen**\n- Probe: 600/120 = 5 = 240/48\n\nBatterie: Sobald der Strom seinen festen Wert erreicht hat, ist auch das Magnetfeld konstant. Dann ist ΔΦ/Δt = 0, und die Sekundärspule hat **0 V**.\n\n**B. Aussage des ersten Gasts**\n\nAusgang: P₂ = 240 V · 5,0 A = 1200 W\nGeneratorstrom (idealer Transformator): I₁ = 1200 W / 48 V = **25 A**\nEingang: P₁ = 48 V · 25 A = 1200 W = P₂\n\nDie Aussage ist **falsch**. Der Transformator liefert keine zusätzliche Leistung. Der Gast vergleicht die 1,0 A aus dem direkten Versuch mit den 5,0 A über den Transformator. Das sind zwei verschiedene Betriebsfälle, und beides sind Ströme im Heizgerät. Für den Transformator muss man Eingang und Ausgang im selben Versuch vergleichen: Die Spannung wird verfünffacht, die Stromstärke aber von 25 A auf 5,0 A auf ein Fünftel verkleinert.\n\nGeneratorleistung im ersten Versuch: 48 V · 1,0 A = 48 W. Sie steigt auf 1200 W, also auf das **25-Fache**. Das passt, weil das Heizgerät (48 Ω) die fünffache Spannung und dadurch auch den fünffachen Strom bekommt. Die Mehrleistung kommt vom Generator, also letztlich von der Turbine.\n\n**C. Kupferscheibe**\n\nDie Erklärung des zweiten Gasts ist **falsch**. Der Fluss durch die ganze Scheibe ist zwar konstant, aber das Kupfer bewegt sich durch das Feld. Für eine gedachte Leiterschleife im Kupfer ändert sich der Fluss sehr wohl. Außerdem ist Kupfer nicht ferromagnetisch, der Magnet zieht es nicht merklich an.\n\n- **Eintrittsrand:** Der Fluss durch eine mitbewegte Schleife nimmt zu. Es wird eine Spannung induziert, und es fließen Wirbelströme, deren Feld dem Magnetfeld entgegengerichtet ist (Lenz: gegen die Zunahme). Die Kraft auf das Kupfer zeigt aus dem Feld heraus, also **gegen die Drehrichtung**.\n- **Austrittsrand:** Der Fluss nimmt ab. Die Wirbelströme laufen andersherum, ihr Feld zeigt in Richtung des Magnetfelds (gegen die Abnahme). Die Kraft will das Kupfer im Feld halten, zeigt also zurück zum Magneten und damit ebenfalls **gegen die Drehrichtung**.\n\nDie Bewegungsenergie wird dabei in Wärme in der Scheibe umgewandelt.\n\nVertauschte Pole: Der Magnet **bremst weiter**. Das Magnetfeld und die induzierten Ströme kehren sich beide um, die Kraftrichtung bleibt deshalb gleich.\n\n**D. Die beiden Kerne**\n\nDie Probewicklung zeigt 0,40 V pro Windung. Ein Weg außen um den ganzen Querschnitt ist wie eine Windung.\n\n- Massiver Kern: U = **0,40 V**\n- Ein Blech: Es hat nur den Anteil 0,50 mm / 60 mm = 1/120 der Querschnittsfläche und damit auch 1/120 des Flusses. U = 0,40 V / 120 ≈ **3,3 mV**\n\n**Q (110 W) ist der massive Kern**, P ist der geblechte.\n\nIm massiven Kern treibt die große Spannung starke Wirbelströme über den ganzen Querschnitt. Die Isolierschichten unterbrechen die Stromwege, die quer durch den Stapel von einem Blech ins nächste führen würden. Es bleiben nur schmale Schleifen innerhalb eines Blechs. Deren Spannung ist 120-mal kleiner, der Weg außen herum aber nur etwa halb so lang (ca. 121 mm statt 240 mm). Deshalb sind die Ströme viel schwächer, und der Kern erwärmt sich weniger.\n\nEnergieunterschied: Die anderen Verluste sind gleich, und bei offener Sekundärspule wird die aufgenommene Leistung in Wärme umgewandelt.\nΔE = (110 W − 14 W) · 3600 s = 96 W · 3600 s = **345 600 J ≈ 3,5 · 10⁵ J**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Strom für die Berghütte“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Windungen und Batterie | 3 / 3 | Die Induktionskette ist vollständig, 120 und 600 Windungen sind über die gemeinsame Spannung pro Windung begründet, und bei der Batterie sind es 0 V. |\n| **B** Leistung | 3 / 3 | 25 A, je 1200 W an Eingang und Ausgang, den Denkfehler des Gasts benannt und die 25-fache Generatorleistung bestimmt. |\n| **C** Wirbelstrombremse | 3 / 3 | Beide Feldränder mit Lenz erklärt, die Kraft jeweils gegen die Drehrichtung, die Anziehung zurückgewiesen und den Polwechsel richtig beurteilt. |\n| **D** Kerne | 3 / 3 | 0,40 V und 3,3 mV, Q ist massiv, die unterbrochenen Stromwege erklärt und $3{,}5\\cdot10^5\\,\\mathrm J$ berechnet. |\n\n**Zwei Ergänzungen aus der Musterlösung:**\n- **Zu A:** In der Primärspule hält die induzierte Spannung den 48 V des Generators das Gleichgewicht. Dadurch ist festgelegt, wie schnell sich der Fluss im Kern ändert.\n- **Zu C:** Gegen die Anziehung spricht noch etwas. Sie würde das ankommende Kupfer beschleunigen und das weglaufende ebenso stark bremsen. Insgesamt ergäbe das keine Bremswirkung.\n\nAls Nächstes käme **„Tunneleffekt und Rastertunnelmikroskop“**.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3289ee25-f498-5ac0-9190-1056396f7df0",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ec48368-ac5b-55f9-a396-5a5fe4e1e874",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 18.9
+   }
+  }
+ ]
+}

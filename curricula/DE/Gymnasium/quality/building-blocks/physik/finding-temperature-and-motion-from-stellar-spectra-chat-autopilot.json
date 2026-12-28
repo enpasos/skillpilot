@@ -1,0 +1,1262 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "8bb23440-fb91-59e6-8871-44728abde7e9",
+ "label": "finding-temperature-and-motion-from-stellar-spectra",
+ "title": "Temperatur und Bewegung aus Sternspektren",
+ "taskId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+ "contentSha256": "sha256:ad2a98b3d87279171b19d6bfcfef4e95695886be6497fe400a89256139342227",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:34b6242a1dd01c8614955727574d0b7420f6f9d7e4e75c81097c80c937f78131"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e68bc475",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "finding-temperature-and-motion-from-stellar-spectra",
+   "estimating-stellar-distances-with-the-hertzsprung-russell-diagram",
+   "the-lifetime-and-fate-of-a-star",
+   "signs-of-potentially-habitable-exoplanets"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 94,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-e68bc475/autopilot/walk-autopilot-transcript-94.json",
+   "finalSha256": "sha256:f60be20b40af9042ee8f990cedd287c3a0c09ec2e2e8ec06e4ce6717869dd3c7",
+   "sha256": "sha256:981938785c2e1429b328c07f577dfa66056e5ada80a118ddf4790fcb1ef695b3",
+   "bytes": 313693,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "89124b92-5769-5e13-8a5d-78497936260f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "89124b92-5769-5e13-8a5d-78497936260f",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+     "completed": true,
+     "turn": 14,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ffc40c4852a8c306e41d27c3a23bb3cc16bc64f6def3116d8742ee182135b5c4",
+    "rubricRevision": "sha256:a7809037827481040d9d8f18bedde050c572da7e291235c9f44b9e57836d455c",
+    "fingerprint": "sha256:7858e640ea40509fdfde0a878c59e1a1c2c8dbf9d74a3286e815d2a6a29d9e99",
+    "passedAt": "2026-12-28T01:03:27.934883Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 16,
+   "taskCoverage": 0.944,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ffc40c4852a8c306e41d27c3a23bb3cc16bc64f6def3116d8742ee182135b5c4",
+    "rubricRevision": "sha256:a7809037827481040d9d8f18bedde050c572da7e291235c9f44b9e57836d455c",
+    "fingerprint": "sha256:7858e640ea40509fdfde0a878c59e1a1c2c8dbf9d74a3286e815d2a6a29d9e99",
+    "passedAt": "2026-12-28T01:03:27.934883Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "db6b8de4-21e0-58e8-a347-2ae39f538f92",
+   "toTitle": "Entfernungsbestimmung",
+   "to": {
+    "block": "estimating-stellar-distances-with-the-hertzsprung-russell-diagram",
+    "unitId": "a204357f-627b-5886-b05f-fe1f649714ae"
+   },
+   "turn": 17,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "89124b92-5769-5e13-8a5d-78497936260f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 17,
+   "goalId": "db6b8de4-21e0-58e8-a347-2ae39f538f92",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:59:40.196Z",
+   "endedAt": "2026-12-28T01:00:48.866Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:00:49.728Z",
+   "endedAt": "2026-12-28T01:03:33.346Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "89124b92-5769-5e13-8a5d-78497936260f": "Oberflächentemperaturen von Sternen aus Strahlungsdaten abschätzen",
+  "f9c025ce-4327-5de7-8288-a3358e14a576": "Fraunhoferlinien in Sternspektren deuten",
+  "5c5d6698-c056-5850-8ecd-6dd87fb44549": "Sterne anhand ihrer Spektren klassifizieren",
+  "ce037050-f94c-5828-883a-76385c84d1f7": "Radialgeschwindigkeiten aus Dopplerverschiebungen bestimmen",
+  "7f9285e0-0d78-594b-8949-583d977bf77b": "Temperatur und Bewegung aus Sternspektren",
+  "db6b8de4-21e0-58e8-a347-2ae39f538f92": "Entfernungsbestimmung",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.8772,
+  "learnerUsd": 0.1313,
+  "totalUsd": 1.0085
+ },
+ "startedAt": "2026-12-28T00:59:40.196Z",
+ "finishedAt": "2026-12-28T01:03:33.346Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Oberflächentemperaturen von Sternen aus Strahlungsdaten abschätzen\n\n**Wie heiß ist die Oberfläche der Sonne?** Kein Thermometer kommt dorthin, aber ihr Licht verrät es, und zwar auf zwei Wegen.\n\nAls Modell behandeln wir den Stern als **schwarzen Körper**: Er verschluckt alles auftreffende Licht, und wie er selbst strahlt, hängt pro Quadratmeter Oberfläche nur von seiner Temperatur ab.\n\n**Weg 1: das Maximum des Spektrums (Wien)**\n\n$$\\lambda_{\\max}\\cdot T = b,\\qquad b = 2{,}90\\cdot10^6\\ \\mathrm{nm\\,K}$$\n\nJe heißer der Stern, desto kürzer ist die Wellenlänge, bei der er am stärksten strahlt.\n\n**Weg 2: Strahlungsleistung und Radius (Stefan-Boltzmann)**\n\n$$P = \\sigma\\cdot 4\\pi R^2\\cdot T^4,\\qquad \\sigma = 5{,}67\\cdot10^{-8}\\ \\mathrm{\\tfrac{W}{m^2\\,K^4}}$$\n\n**Probier Weg 1 gleich aus:** Das Spektrum eines Sterns hat sein Maximum bei $725\\ \\mathrm{nm}$. Wie heiß ist seine Oberfläche ungefähr? Und ist er heißer oder kühler als die Sonne, deren Maximum bei etwa $500\\ \\mathrm{nm}$ liegt? Begründe kurz.\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89124b92-5769-5e13-8a5d-78497936260f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f9c025ce-4327-5de7-8288-a3358e14a576"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89124b92-5769-5e13-8a5d-78497936260f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89124b92-5769-5e13-8a5d-78497936260f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "T = b / λ_max = 2,90·10⁶ nm K / 725 nm = 4000 K (Probe: 725 · 4000 = 2,9·10⁶, passt).\nDer Stern ist kühler als die Sonne (2,90·10⁶ / 500 = 5800 K), weil sein Maximum bei längerer Wellenlänge liegt und λ_max und T umgekehrt proportional sind.",
+   "coach": [
+    "Richtig: **4000 K**, und deine Begründung über die umgekehrte Proportionalität stimmt auch. Der Weg über das Maximum sitzt.\n\nJetzt **Weg 2** am selben Stern. Er hat den Radius $R = 2{,}0\\cdot10^9\\ \\mathrm{m}$ und die Strahlungsleistung $P = 7{,}3\\cdot10^{26}\\ \\mathrm{W}$. Es gilt $\\sigma = 5{,}67\\cdot10^{-8}\\ \\mathrm{\\tfrac{W}{m^2\\,K^4}}$.\n\n**a)** Bestimme die Temperatur aus diesen beiden Werten und vergleiche mit deinem Ergebnis.\n\n**b)** Ein zweiter Stern strahlt dieselbe Leistung ab, hat aber den doppelten Radius. Jemand sagt: „Mehr Fläche, also ist er heißer.“ Prüfe das mit einer Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89124b92-5769-5e13-8a5d-78497936260f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** T⁴ = P / (σ·4πR²)\n\n- Fläche: 4π·(2,0·10⁹ m)² = 5,03·10¹⁹ m²\n- σ·A = 5,67·10⁻⁸ · 5,03·10¹⁹ = 2,85·10¹² W/K⁴\n- T⁴ = 7,3·10²⁶ / 2,85·10¹² = 2,56·10¹⁴ K⁴\n- Zweimal die Wurzel ziehen: T ≈ 4000 K\n\nDas passt zu den 4000 K aus dem Wienschen Gesetz. Zwei unabhängige Wege liefern also dasselbe.\n\n**b)** Die Aussage ist falsch. Bei gleicher Leistung gilt R²·T⁴ = konstant, also T ∼ 1/√R. Mit doppeltem Radius:\n\nT₂ = 4000 K / √2 ≈ 2830 K\n\nProbe: 2² · (1/√2)⁴ = 4 · 1/4 = 1, die Leistung bleibt also gleich.\n\nDer zweite Stern ist **kühler**. Er hat die vierfache Fläche, deshalb muss jeder Quadratmeter nur ein Viertel so viel abstrahlen.",
+   "coach": [
+    "Alles richtig, in a) wie in b).\n\n- **a)** Fläche, $T^4$ und das zweimalige Wurzelziehen stimmen. Dass beide Wege 4000 K ergeben, ist eine gute Kontrolle.\n- **b)** Du hast die Aussage sauber widerlegt: $T_2 \\approx 2830\\ \\mathrm{K}$. Entscheidend ist dein letzter Satz, dass bei vierfacher Fläche jeder Quadratmeter nur ein Viertel abstrahlen muss.\n\n**Das Lernziel „Oberflächentemperaturen von Sternen aus Strahlungsdaten abschätzen“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes ist **eine Lernkarte** dieser Einheit fällig. Danach geht es mit „Fraunhoferlinien in Sternspektren deuten“ weiter.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Sterntemperaturen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89124b92-5769-5e13-8a5d-78497936260f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89124b92-5769-5e13-8a5d-78497936260f",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht, und schreib mir „fertig“, wenn du durch bist. Dann geht es mit den Fraunhoferlinien weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "8bb23440-fb91-59e6-8871-44728abde7e9",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "f9c025ce-4327-5de7-8288-a3358e14a576",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Fraunhoferlinien in Sternspektren deuten\n\n**Warum fehlt im Sonnenlicht gerade bei bestimmten Wellenlängen ein Teil?**\n\n- Heiße, dichte Schichten nahe der Oberfläche senden ein **lückenloses Spektrum** aus.\n- Dieses Licht muss durch die darüberliegende, **kühlere und dünnere Atmosphäre**.\n- Ein Atom dort kann ein Photon nur aufnehmen, wenn dessen Energie genau zum Abstand zweier Energieniveaus passt: $E_\\gamma = \\dfrac{hc}{\\lambda} = \\Delta E$, mit $hc = 1240\\ \\mathrm{eV\\,nm}$.\n\n**Jetzt du.** Die vier niedrigsten Energieniveaus des Wasserstoffatoms sind:\n\n| $n$ | Energie |\n|---|---:|\n| 4 | $-0{,}85\\ \\mathrm{eV}$ |\n| 3 | $-1{,}51\\ \\mathrm{eV}$ |\n| 2 | $-3{,}40\\ \\mathrm{eV}$ |\n| 1 | $-13{,}60\\ \\mathrm{eV}$ |\n\nIm Sonnenspektrum liegt eine dunkle Linie bei $656\\ \\mathrm{nm}$.\n\n**a)** Welcher Übergang gehört dazu, und in welche Richtung verläuft er?\n\n**b)** Kann ein Atom im tiefsten Niveau dieses Licht aufnehmen? Begründe mit Zahlen.\n\n**c)** Erkläre in eigenen Worten, warum im Spektrum an dieser Stelle eine dunkle Linie entsteht, obwohl es daneben hell ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c5d6698-c056-5850-8ecd-6dd87fb44549"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** E = hc/λ = 1240 eV nm / 656 nm ≈ 1,89 eV.\nDer Abstand zwischen n = 2 und n = 3 ist −1,51 eV − (−3,40 eV) = 1,89 eV, das passt. Da die Linie dunkel ist, wird Licht aufgenommen (Absorption), also geht der Übergang **von n = 2 nach n = 3**.\n\n**b)** Nein. Von n = 1 aus wäre die Energie nach dem Aufnehmen −13,60 eV + 1,89 eV = −11,71 eV, und dort gibt es kein Niveau. Schon der kleinste Sprung nach n = 2 braucht 10,20 eV, also viel mehr als 1,89 eV. Für die 656-nm-Linie müssen in der Atmosphäre also Atome schon im Niveau n = 2 sein.\n\n**c)** Von unten kommt ein lückenloses Spektrum. In der kühleren Atmosphäre nehmen Wasserstoffatome im Niveau n = 2 genau die Photonen mit 1,89 eV auf. Sie geben die Energie zwar bald wieder ab, aber in eine zufällige Richtung, auch zurück nach unten. In unsere Richtung kommt bei 656 nm deshalb weniger Licht an. Die Nachbarwellenlängen passen zu keinem Übergang und gehen fast ungehindert durch. Die Linie ist also nur dunkel im Vergleich zur Umgebung und nicht völlig schwarz.",
+   "coach": [
+    "Alle drei Teile stimmen.\n\n- **a)** 1,89 eV und der Übergang **n = 2 → n = 3** sind richtig.\n- **b)** Du hast sauber mit Zahlen begründet, dass die Atome schon im Niveau n = 2 sein müssen.\n- **c)** Selektive Absorption, das Abstrahlen in zufällige Richtungen und „dunkel nur im Vergleich zur Umgebung“ treffen den Kern.\n\nEine kleine Ergänzung zu c): Das Gas leuchtet bei 656 nm auch selbst. Weil es kühler ist als die Schichten darunter, ersetzt dieses Eigenlicht aber nur einen Teil dessen, was fehlt.\n\n**Das Lernziel „Fraunhoferlinien in Sternspektren deuten“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes folgt „Sterne anhand ihrer Spektren klassifizieren“. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Linien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9c025ce-4327-5de7-8288-a3358e14a576",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sterne anhand ihrer Spektren klassifizieren\n\nDas Licht eines Sterns verrät, wie heiß seine Oberfläche ist. Im Spektrum sieht man dunkle **Absorptionslinien**, und welche davon auffallen, bestimmt die **Spektralklasse**:\n\n| Klasse | Temperatur in K (gerundet) | Auffällige Linien |\n|---|---|---|\n| O | ab 30 000 | ionisiertes Helium |\n| B | 10 000 bis unter 30 000 | neutrales Helium, Wasserstoff |\n| A | 7500 bis unter 10 000 | Wasserstoff am stärksten |\n| F | 6000 bis unter 7500 | Wasserstoff schwächer, Metalle |\n| G | 5200 bis unter 6000 | ionisiertes Kalzium, viele Metalle |\n| K | 3700 bis unter 5200 | neutrale Metalle stark |\n| M | unter 3700 | breite Molekülbänder |\n\n„Metalle“ sind hier alle Elemente außer Wasserstoff und Helium.\n\n**Zum Einstieg:** Die Sonne (Klasse G) und ein A-Stern bestehen beide zu rund drei Vierteln ihrer Masse aus Wasserstoff. Trotzdem sind die Wasserstofflinien beim A-Stern viel stärker.\n\n**Woran könnte das liegen?** Ein Tipp: Die sichtbaren Wasserstofflinien entstehen durch Atome, deren Elektron schon im zweiten Energieniveau sitzt.\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce037050-f94c-5828-883a-76385c84d1f7"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es liegt an der Temperatur: Beim A-Stern ist es heißer, sodass durch Stöße viel mehr Wasserstoffatome ihr Elektron schon im zweiten Niveau haben und dort sichtbares Licht absorbieren können. In der Sonne sitzen wohl fast alle im Grundzustand, und der braucht UV-Licht.",
+   "coach": [
+    "**Genau richtig.** Du hast die ganze Kette: heißeres Gas, heftigere Stöße, mehr Atome im zweiten Niveau, stärkere sichtbare Linien. Auch der Grundzustand mit seinem UV-Licht stimmt.\n\nZur Größenordnung, berechnet mit einem Modell eines überall gleich heißen Gases: Von den neutralen Wasserstoffatomen sind bei 5800 K nur etwa 5 von einer Milliarde im zweiten Niveau, bei 10 000 K etwa 3 von 100 000. Das ist rund das Sechstausendfache.\n\nJetzt wendest du das selbst an.\n\n### Zwei Sterne mit schwachem Wasserstoff\nDie Daten sind erfunden. Nutze diesen Ausschnitt aus dem Schlüssel:\n\n| Klasse | Temperatur in K | Linien |\n|---|---|---|\n| O | ab 30 000 | ionisiertes Helium, Wasserstoff schwach |\n| B | 10 000 bis unter 30 000 | neutrales Helium, Wasserstoff mittel |\n| A | 7500 bis unter 10 000 | Wasserstoff am stärksten, keine auffälligen Heliumlinien |\n| M | unter 3700 | breite Molekülbänder, Wasserstoff sehr schwach |\n\n**a)** Stern Rho zeigt breite Molekülbänder und kaum Wasserstofflinien. Stern Tau zeigt ionisiertes Helium und schwache Wasserstofflinien. Ordne beide zu und nenne ihre Temperaturbereiche.\n\n**b)** Jemand sagt: „Beide haben schwache Wasserstofflinien, also enthalten beide wenig Wasserstoff.“ Finde den Fehler. Erkläre für jeden Stern, warum die Linien schwach sein können. Sichtbare Wasserstofflinien beginnen im zweiten Niveau.\n\n**c)** Bei einem dritten Stern ist eine Linie 35 % tief. Das Kontinuum daneben hat 600 Impulse pro Sekunde. Welche Zählrate misst man in der Linienmitte? Später lässt Dunst bei allen Wellenlängen nur die Hälfte des Lichts durch. Wie ändern sich die beiden Zählraten und die Tiefe?\n\n*Zur Erinnerung: Die Tiefe gibt an, welcher Anteil gegenüber dem Kontinuum direkt neben der Linie fehlt.*\n\n**d)** In einem Computermodell kühlt ein Stern der Klasse B von 15 000 K auf 9000 K ab. Sage voraus, wie sich die Linien von Helium und Wasserstoff ändern. Welche Klasse hat er am Ende?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Rho: breite Molekülbänder, also **Klasse M**, unter 3700 K.\nTau: ionisiertes Helium, also **Klasse O**, ab 30 000 K.\n\n**b)** Der Fehler ist, dass aus schwachen Linien direkt auf wenig Wasserstoff geschlossen wird. Die Linienstärke hängt davon ab, wie viele Atome gerade im zweiten Niveau sind, und das bestimmt vor allem die Temperatur.\n- Rho (kühl): Die Stöße sind zu schwach, deshalb sitzen fast alle H-Atome im Grundzustand. Kaum eines kann sichtbares Licht absorbieren.\n- Tau (sehr heiß): Der Wasserstoff ist größtenteils ionisiert. Ohne Elektron gibt es keine Absorption aus dem zweiten Niveau, also bleiben nur wenige passende Atome übrig.\n\nBeide Sterne können also viel Wasserstoff enthalten.\n\n**c)** In der Linienmitte fehlen 35 %, es bleiben 65 %:\n600 /s · 0,65 = **390 Impulse pro Sekunde**\n\nMit Dunst werden beide Werte halbiert: Kontinuum 300 /s, Linienmitte 195 /s.\nTiefe: (300 − 195) / 300 = 105 / 300 = **35 %**, sie bleibt also gleich, weil sich der Faktor ½ herauskürzt.\n\n**d)** Am Anfang (15 000 K, Klasse B) sieht man Linien von neutralem Helium und mittelstarke Wasserstofflinien.\n- Die Heliumlinien werden schwächer und sind am Ende nicht mehr auffällig. Ich denke, das liegt daran, dass die Stöße nicht mehr reichen, um das Helium genügend anzuregen.\n- Die Wasserstofflinien werden stärker, weil weniger Wasserstoff ionisiert ist und so mehr Atome im zweiten Niveau sein können.\n\nBei 9000 K gehört der Stern zur **Klasse A** (7500 bis unter 10 000 K).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: Das Lernziel „Sterne anhand ihrer Spektren klassifizieren“ ist damit gemeistert und gespeichert.** 🎉\n\n- **a)** Beide Sterne hast du anhand ihrer kennzeichnenden Linien richtig zugeordnet, mit passendem Temperaturbereich.\n- **b)** Du hast den Fehlschluss erkannt und beide Ursachen sauber getrennt: beim kühlen Stern sitzen die Atome im Grundzustand, beim heißen ist der Wasserstoff ionisiert.\n- **c)** 390 Impulse pro Sekunde stimmen. Dass die Tiefe trotz Dunst bei 35 % bleibt, hast du mit dem herausgekürzten Faktor gut begründet.\n- **d)** Deine Vorhersage und die Klasse A stimmen. Auch deine Vermutung zum Helium trifft zu: Die sichtbaren Linien des neutralen Heliums starten von hoch angeregten Niveaus, die bei 9000 K kaum noch besetzt sind.\n\nAls Nächstes steht zuerst **1 fällige Lernkarte** aus dieser Einheit an. Danach folgt das Thema **„Radialgeschwindigkeiten aus Dopplerverschiebungen bestimmen“**.\n\n**Ist es okay, so weiterzumachen, oder hast du noch Fragen zu den Sternspektren?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit den Radialgeschwindigkeiten los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "8bb23440-fb91-59e6-8871-44728abde7e9",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "ce037050-f94c-5828-883a-76385c84d1f7",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Radialgeschwindigkeiten aus Dopplerverschiebungen bestimmen\n\nGerade hast du aus den Linien auf die Temperatur eines Sterns geschlossen. Jetzt verrät dir ihre **Lage**, wie er sich bewegt.\n\nEin ruhendes Atom sendet oder absorbiert eine Linie bei der **Ruhewellenlänge** λ₀. Bewegt sich der Stern entlang der Sichtlinie, misst man stattdessen λ:\n\n- **Er entfernt sich:** Die Wellenberge werden auseinandergezogen, λ wird größer (**Rotverschiebung**).\n- **Er nähert sich:** Die Wellenberge werden zusammengeschoben, λ wird kleiner (**Blauverschiebung**).\n\nSolange der Stern viel langsamer als das Licht ist, gilt:\n\n$$v_r \\approx c\\cdot\\frac{\\Delta\\lambda}{\\lambda_0}\\qquad \\Delta\\lambda=\\lambda-\\lambda_0,\\quad c=300\\,000\\ \\mathrm{km/s}$$\n\n„Weg von uns“ zählen wir positiv. v_r ist nur der Anteil der Bewegung entlang der Sichtlinie.\n\n**Probier es aus:** In einem simulierten Spektrum hat eine Linie die Ruhewellenlänge 600 nm. Gemessen werden 600,080 nm.\n\n**Nähert sich der Stern oder entfernt er sich, und wie schnell?**\n\nDanach schauen wir, was Messfehler und die Bewegung des Beobachters daran ändern. Wenn du erst wissen möchtest, woher die Formel kommt, erkläre ich dir das gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "db6b8de4-21e0-58e8-a347-2ae39f538f92"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die gemessene Wellenlänge ist größer als die Ruhewellenlänge (Rotverschiebung), also **entfernt sich der Stern** von uns.\n\nΔλ = 600,080 nm − 600 nm = +0,080 nm\nv_r ≈ 300 000 km/s · 0,080 / 600 = **+40 km/s**\n\nKurze Probe: 40 / 300 000 ≈ 0,000133, und 600 nm · 0,000133 ≈ 0,080 nm. Das passt, und der Stern ist viel langsamer als das Licht, also darf man die Näherung benutzen.",
+   "coach": [
+    "**Stimmt genau:** Richtung, Vorzeichen und Betrag passen, und du hast auch geprüft, ob die Näherung gilt.\n\nEchte Messungen sind aber nie exakt, und auch der Beobachter bewegt sich. Darum geht es jetzt.\n\n### Kommt der Stern näher?\nIn einem simulierten Sternspektrum misst ein Satellit für eine identifizierte Linie (499,995 ± 0,010) nm. Die exakte Ruhewellenlänge ist 500 nm. Die Abweichung gibt den größtmöglichen Messfehler an. Nur die langsame Bewegung des Sterns relativ zum Satelliten verschiebt die Linie. Rechne in erster Ordnung mit c = 300 000 km/s.\n\n**a)** Lege eine positive Richtung fest. Berechne die Radialgeschwindigkeit für den mittleren Messwert und für beide Messgrenzen.\n\n**b)** Ist eine Annäherung an den Satelliten sicher? Begründe.\n\n**c)** Ein besseres Gerät misst denselben mittleren Wert. Wie klein muss sein größtmöglicher Messfehler sein, damit die Annäherung sicher ist?\n\n**d)** Der Satellit fliegt relativ zur Sonne mit 8 km/s genau auf den Stern zu. Jemand sagt: „Der mittlere Messwert zeigt, dass der Stern der Sonne näher kommt.“ Prüfe das. Sage auch, was die Messgrenzen dazu zulassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Positive Richtung:** „vom Beobachter weg“, also wachsender Abstand. Negatives v_r bedeutet Annäherung.\n\n**a)** v_r = c · Δλ/λ₀, hier gilt 300 000 km/s / 500 nm = 600 km/s pro nm.\n\n- Mittelwert: Δλ = 499,995 − 500 = −0,005 nm, also v_r = **−3 km/s**\n- Untere Grenze: 499,985 nm, Δλ = −0,015 nm, also v_r = **−9 km/s**\n- Obere Grenze: 500,005 nm, Δλ = +0,005 nm, also v_r = **+3 km/s**\n\n**b)** Nein, die Annäherung ist **nicht sicher**. Der mögliche Bereich reicht von −9 bis +3 km/s. Er enthält auch 0 und positive Werte, der Stern könnte sich also auch entfernen.\n\n**c)** Auch die obere Messgrenze muss noch unter 500 nm liegen:\n499,995 nm + e < 500 nm, also **e < 0,005 nm**.\nBei genau 0,005 nm wäre v_r = 0 noch möglich.\n\n**d)** Die −3 km/s gelten nur relativ zum Satelliten. Der Satellit fliegt selbst mit 8 km/s auf den Stern zu:\n\nv(Stern–Satellit) = v(Stern–Sonne) − 8 km/s\nv(Stern–Sonne) = −3 km/s + 8 km/s = **+5 km/s**\n\nDie Aussage ist also **falsch**: Nach dem Mittelwert entfernt sich der Stern von der Sonne. Die Annäherung an den Satelliten kommt nur von dessen eigener Bewegung.\n\nMit den Messgrenzen: −9 + 8 = −1 km/s und +3 + 8 = +11 km/s. Der Bereich von **−1 bis +11 km/s** enthält auch negative Werte. Sicher ist also auch das Entfernen von der Sonne nicht. Höchstens nähert er sich ihr mit 1 km/s, oder er entfernt sich mit bis zu 11 km/s.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Du hast die Messgrenzen mit Vorzeichen übertragen, am ganzen Bereich entschieden statt nur am Mittelwert, und bei c) auch den Grenzfall bedacht. In d) stimmt der Wechsel des Bezugssystems, für den Mittelwert wie für die Grenzen.\n\nZwei Dinge fehlen noch, bevor das Lernziel abgeschlossen ist: **mehrere Linien auswerten** und **Bewegung von Temperatur unterscheiden**.\n\n### Ein Stern, zwei Linien\nDie Daten sind erfunden. Zwei Linien desselben Sterns werden gleichzeitig vom selben Beobachter gemessen. Die Abweichungen sind feste größtmögliche Messfehler.\n\n| Linie | Ruhewellenlänge | Messwert |\n|---|---|---|\n| 1 | 400 nm | (400,040 ± 0,008) nm |\n| 2 | 800 nm | (800,068 ± 0,008) nm |\n\n**a)** Jemand sagt: „Alle Linien müssen sich gleich verschieben. 0,040 nm und 0,068 nm sind verschieden, also passen die Messungen nicht zusammen.“ Prüfe das.\n\n**b)** Welcher Bereich für die Radialgeschwindigkeit ist mit **beiden** Messungen verträglich?\n\n**c)** Der Stern hat sehr starke Wasserstofflinien und keine auffälligen Heliumlinien. Jemand sagt: „Seine Linien sind rotverschoben, also ist er rötlicher und damit ein kühler Stern der Klasse M.“ Was stimmt daran nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Behauptung ist **falsch**. Gleich ist für alle Linien nicht die Verschiebung in nm, sondern der Anteil Δλ/λ₀ = v_r/c. Bei doppelter Ruhewellenlänge erwartet man also auch die doppelte Verschiebung.\n\n- Linie 1: 0,040 / 400 = 1,00 · 10⁻⁴, also v_r = 30 km/s\n- Linie 2: 0,068 / 800 = 0,85 · 10⁻⁴, also v_r = 25,5 km/s\n\nDie Mittelwerte sind nicht genau gleich (bei 30 km/s müsste Linie 2 um 0,080 nm verschoben sein). Ob die Messungen zusammenpassen, entscheiden aber erst die Fehlerbereiche.\n\n**b)**\n- Linie 1: Δλ von 0,032 bis 0,048 nm, mal 300 000/400 = 750 km/s pro nm, ergibt **24 bis 36 km/s**\n- Linie 2: Δλ von 0,060 bis 0,076 nm, mal 300 000/800 = 375 km/s pro nm, ergibt **22,5 bis 28,5 km/s**\n\nGemeinsamer Bereich: **24 km/s ≤ v_r ≤ 28,5 km/s** (vom Beobachter weg). Die Bereiche überlappen, also sind die Messungen verträglich.\n\n**c)** Rotverschoben heißt nur, dass die Linien ein wenig zu größeren Wellenlängen gerückt sind, nicht dass der Stern rot aussieht. Hier sind es etwa 0,01 % (0,04 nm bei 400 nm), das ändert die Farbe nicht merklich. Die Verschiebung sagt etwas über die Bewegung, nicht über die Temperatur.\n\nDie Temperatur erkennt man daran, *welche* Linien wie stark sind: sehr starker Wasserstoff ohne auffälliges Helium spricht für **Klasse A** (7500 bis unter 10 000 K). Ein M-Stern hätte breite Molekülbänder und sehr schwache Wasserstofflinien.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: Das Lernziel „Radialgeschwindigkeiten aus Dopplerverschiebungen bestimmen“ ist gemeistert und gespeichert.** 🎉\n\n- **a)** Du hast den Irrtum erkannt: Gleich ist der Anteil Δλ/λ₀, nicht die Verschiebung in Nanometern.\n- **b)** Beide Bereiche stimmen, und der gemeinsame Bereich von 24 bis 28,5 km/s ist genau richtig.\n- **c)** Du hast Bewegung und Temperatur sauber getrennt: Die *Lage* der Linien verrät die Geschwindigkeit, ihr *Muster* die Temperatur.\n\nAls Nächstes ist wieder **1 Lernkarte** fällig. Danach kannst du wählen, zum Beispiel:\n\n- **Prüfung „Temperatur und Bewegung aus Sternspektren“:** Sie passt direkt zu dem, was du gerade gelernt hast.\n- **Ein neues Thema**, etwa Entfernungsbestimmung, das Hertzsprung-Russell-Diagramm oder Exoplaneten mit der Transitmethode.\n\n**Ist es okay, mit der Lernkarte weiterzumachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce037050-f94c-5828-883a-76385c84d1f7",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7f9285e0-0d78-594b-8949-583d977bf77b"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In der Kartenansicht wartet **1 fällige Lernkarte** aus dieser Einheit auf dich.\n\nWenn du fertig bist, schreib „weiter“. Dann wählst du, ob du die Prüfung angehst oder ein neues Thema beginnst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "8bb23440-fb91-59e6-8871-44728abde7e9",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karte ist durch, jetzt kommt die Prüfung. Hier ist die vollständige Aufgabe.\n\nDein aktives Lernziel: Temperatur und Bewegung aus Sternspektren\n\nSie funktioniert wie eine Klausur: Du bearbeitest alles allein und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile. Maximal sind **20 Punkte** erreichbar.\n\n---\n\nEine Sternwarte prüft Einträge für ihren Übungskatalog. Die Daten stammen aus einer Simulation. Zeige deine Überlegungen mit Einheiten. Die Messgrenzen sind feste Grenzen für voneinander unabhängige Messfehler.\n\n## A · Stern Nord\n\n### A1 (5 Punkte)\nFür das Ruhesystem des Sterns liegt eine Auswertung des kontinuierlichen Spektrums vor. Die Strahlungsleistung pro Wellenlängenintervall erreicht ihr Maximum zwischen $560$ und $580$ Nanometern. Behandle den Stern als schwarzen Körper. Es gilt $b=2{,}90\\cdot10^6\\,\\mathrm{nm\\,K}$.\n\n- Welchen Bereich kannst du für die Oberflächentemperatur angeben?\n- Prüfe den Eintrag „kühler als $5300\\,\\mathrm K$“.\n\n### A2 (5 Punkte)\nZwei sicher identifizierte Linien stammen aus derselben Aufnahme. Die Messwerte beziehen sich auf das Ruhesystem der Sternwarte.\n\n| Linie | Ruhewellenlänge in nm, exakt | Gemessene Wellenlänge in nm |\n|---|---:|---:|\n| 1 | $400$ | $400{,}080\\pm0{,}004$ |\n| 2 | $600$ | $600{,}132\\pm0{,}012$ |\n\nDie Geschwindigkeit ist klein gegenüber $c=300\\,000\\,\\mathrm{km/s}$. Verwende die Näherung erster Ordnung. Betrachte nur die Einflüsse von Temperatur und Bewegung auf das Spektrum.\n\nEin Redakteur schreibt, eine kühlere Oberfläche allein erkläre auch die beiden Linienlagen.\n\n- Prüfe diese Behauptung.\n- Welche Radialgeschwindigkeiten passen zu beiden Messungen zugleich?\n- Begründe den Bereich aus den Messgrenzen.\n- Erkläre Vorzeichen, Richtung und Bezugssystem.\n\n### A3 (5 Punkte)\nEine weitere schmale, dunkle Linie im Licht von Nord hat die Ruhewellenlänge $620\\,\\mathrm{nm}$. Sie entsteht in der kühleren Sternatmosphäre über tieferen, heißeren Schichten. Für den zugehörigen atomaren Übergang ist nur das untere Niveau bei $-4{,}50\\,\\mathrm{eV}$ eingetragen. Es gilt $hc=1240\\,\\mathrm{eV\\,nm}$.\n\n- Rekonstruiere den fehlenden Energiewert des oberen Niveaus.\n- Erkläre mit dem Energieniveaumodell, warum im Ruhesystem des Sterns gerade bei dieser Wellenlänge eine dunkle Linie entsteht, obwohl die Atome selbst wieder Licht aussenden können.\n\n## B · Stern West (5 Punkte)\nFür einen anderen Stern liegt die Oberflächentemperatur zwischen $5000$ und $5600$ Kelvin. Der Katalog verwendet für diese Beobachtungsreihe einen vereinfachten Schlüssel. Maßgeblich ist die Tiefe jeder dunklen Linie relativ zum örtlichen Kontinuum.\n\n| Spektralklasse | Temperatur in Kelvin | Tiefere Linie |\n|---|---|---|\n| F | ab $6000$ | Q |\n| G | ab $5200$ bis unter $6000$ | Q |\n| K | ab $3700$ bis unter $5200$ | P |\n\nIm Protokoll stehen für jede Linie die Zählraten in der Linienmitte und im zugehörigen Kontinuum, jeweils in Impulsen pro Sekunde.\n\n$$\\mathrm P:\\quad \\frac{70}{100}=0{,}70 \\qquad \\mathrm Q:\\quad \\frac{120}{200}=0{,}60$$\n\n„P hat die kleinere Zählrate in der Mitte. Deshalb ist K richtig.“\n\n- Deute beide Rechnungen und prüfe diese Begründung.\n- Welche Spektralklasse gehört in den Katalog?\n- Begründe für jede andere Klasse, warum sie ausscheidet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f9285e0-0d78-594b-8949-583d977bf77b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f9285e0-0d78-594b-8949-583d977bf77b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "db6b8de4-21e0-58e8-a347-2ae39f538f92"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A · Stern Nord\n\n### A1\nWien: T = b / λ_max\n\n- λ_max = 580 nm: T = 2,90·10⁶ nm K / 580 nm = **5000 K**\n- λ_max = 560 nm: T = 2,90·10⁶ nm K / 560 nm ≈ **5180 K**\n\nDie Oberflächentemperatur liegt also zwischen etwa **5000 K und 5180 K**. Die längere Wellenlänge gehört zur niedrigeren Temperatur.\n\nDer Eintrag „kühler als 5300 K“ **stimmt**, weil auch die obere Grenze von 5180 K darunter liegt.\n\n### A2\n**Positive Richtung:** von der Sternwarte weg. Es gilt v_r = c · Δλ/λ₀.\n\n**Linie 1:** 300 000 km/s / 400 nm = 750 km/s pro nm\nΔλ von 0,076 bis 0,084 nm, also v_r von **57 bis 63 km/s** (Mittelwert 60 km/s)\n\n**Linie 2:** 300 000 km/s / 600 nm = 500 km/s pro nm\nΔλ von 0,120 bis 0,144 nm, also v_r von **60 bis 72 km/s** (Mittelwert 66 km/s)\n\n**Gemeinsamer Bereich: 60 km/s ≤ v_r ≤ 63 km/s**\n\nBegründung: Beide Linien stammen vom selben Stern, also muss eine Geschwindigkeit beide Messungen erklären. Unter 60 km/s passt sie nicht mehr zu Linie 2, über 63 km/s nicht mehr zu Linie 1.\n\n**Vorzeichen und Bezugssystem:** v_r ist positiv, der Stern **entfernt sich relativ zur Sternwarte** (Rotverschiebung). Das ist nur der Anteil entlang der Sichtlinie. Über die Bewegung relativ zur Sonne sagt der Wert ohne die Bewegung der Sternwarte nichts.\n\n**Behauptung des Redakteurs:** Sie ist **falsch**. Eine kühlere Oberfläche ändert, wie stark die Linien sind und wo das Maximum des Kontinuums liegt, aber nicht die Wellenlänge der Linien. Die wird durch die Energieniveaus der Atome festgelegt. Da nur Temperatur und Bewegung betrachtet werden, muss die Verschiebung von der Bewegung kommen. Dazu passt, dass selbst mit den Messfehlern beide Linien deutlich über der Ruhewellenlänge liegen.\n\n### A3\nPhotonenenergie: E = hc/λ = 1240 eV nm / 620 nm = 2,00 eV\n\nOberes Niveau: E = −4,50 eV + 2,00 eV = **−2,50 eV**\n\n**Dunkle Linie:**\n- Die tieferen, heißen Schichten liefern ein kontinuierliches Spektrum mit Photonen aller Energien.\n- Atome in der kühleren Atmosphäre, die im Niveau −4,50 eV sind, absorbieren gerade Photonen mit 2,00 eV (620 nm) und gehen auf −2,50 eV. Andere Energien nahe dabei passen nicht zum Niveauabstand.\n- Die angeregten Atome können wieder 620 nm aussenden, aber **in alle Richtungen**, also auch zurück oder zur Seite. Nur ein kleiner Teil geht in die ursprüngliche Richtung zu uns. Manche geben die Energie auch durch Stöße ab.\n- Weil das Gas kühler ist als die Schichten darunter, ersetzt seine eigene Abstrahlung das entfernte Licht nicht vollständig. Bei 620 nm kommt also weniger an als daneben.\n\n## B · Stern West\n\n**Deutung der Rechnungen:** Zählrate in der Linienmitte geteilt durch die im Kontinuum gibt den Anteil, der **übrig** bleibt.\n- P: 70 % bleiben übrig, die Tiefe ist 1 − 0,70 = **30 %**\n- Q: 60 % bleiben übrig, die Tiefe ist 1 − 0,60 = **40 %**\n\n**Die Begründung ist falsch.** P hat zwar in der Mitte weniger Impulse (70 statt 120), aber auch ein kleineres Kontinuum. Maßgeblich ist die relative Tiefe, und danach ist **Q die tiefere Linie**.\n\n**Spektralklasse: G**\nQ tiefer passt zu F oder G. Die Temperatur von 5000 bis 5600 K schließt F aus. G passt zu beidem. Zusammen folgt sogar, dass der Stern zwischen 5200 und 5600 K heiß ist.\n\n**Die anderen Klassen:**\n- **F** scheidet aus, weil dafür mindestens 6000 K nötig wären, der Stern aber höchstens 5600 K hat.\n- **K** wäre von der Temperatur her noch möglich (5000 bis unter 5200 K), scheidet aber aus, weil dort P die tiefere Linie sein müsste.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 20 von 20 Punkten 🎉\n\nDie Prüfung **„Temperatur und Bewegung aus Sternspektren“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** | 5/5 | Beide Temperaturgrenzen (5000 K und rund 5180 K) richtig zugeordnet und den Katalogeintrag an der oberen Grenze geprüft. |\n| **A2** | 5/5 | Beide Bereiche und die Schnittmenge von 60 bis 63 km/s hergeleitet, Richtung und Bezugssystem erklärt und die Behauptung des Redakteurs widerlegt. |\n| **A3** | 5/5 | Oberes Niveau bei −2,50 eV. Die dunkle Linie vollständig erklärt, auch warum die Wiederemission die Lücke nicht schließt. |\n| **B** | 5/5 | Zählraten als relative Tiefen gedeutet (P 30 %, Q 40 %), G begründet und F und K ausgeschlossen. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt in allen Ergebnissen mit ihr überein. Die dunkle Linie bei A3 heißt dort auch **Fraunhoferlinie**. Bei B hast du zusätzlich erkannt, dass der Stern zwischen 5200 und 5600 K liegen muss.\n\nAls Nächstes käme das Thema **„Entfernungsbestimmung“**: Wie weit ist ein Stern weg, wenn man nur sein Licht messen kann?\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f9285e0-0d78-594b-8949-583d977bf77b",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db6b8de4-21e0-58e8-a347-2ae39f538f92",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db6b8de4-21e0-58e8-a347-2ae39f538f92",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 15.9
+   }
+  }
+ ]
+}

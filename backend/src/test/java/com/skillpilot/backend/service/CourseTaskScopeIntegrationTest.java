@@ -959,13 +959,13 @@ class CourseTaskScopeIntegrationTest {
         List<SrsCard> cards = deckCards(target, deck);
         SrsCardRelease counting = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", projection, deck, SrsCardRelease.all());
         List<SrsCard> counted = counting.countedCards(cards);
-        // Counted against the Hessian views on 28 December 2026: 18 of the deck's 38 cards count for the Grundkurs; the deck
-        // stays completable. Eleven cards belong to goals outside the Hessian course, so they are neither asked nor counted.
+        // Counted against the Hessian views on 28 December 2026: 20 of the deck's 46 cards count for the Grundkurs; the deck
+        // stays completable. Fourteen cards belong to goals outside the Hessian course, so they are neither asked nor counted.
         Set<String> outsideHesse = Set.of("physics_q2_c17", "physics_q2_c18", "physics_q2_c19", "physics_q2_c22",
                 "physics_q2_c24", "physics_q2_c25", "physics_q2_c35", "physics_q2_c38", "physics_q2_c39", "physics_q2_c40",
-                "physics_q2_c42");
-        assertThat(cards).hasSize(38);
-        assertThat(counted).hasSize(18);
+                "physics_q2_c42", "physics_q2_c49", "physics_q2_c50", "physics_q2_c51");
+        assertThat(cards).hasSize(46);
+        assertThat(counted).hasSize(20);
         Set<String> countedOrigins = ReflectionTestUtils.invokeMethod(target, "countedCardOriginGoals", projection);
         for (SrsCard card : cards) {
             if (counted.contains(card) || outsideHesse.contains(card.id())) continue;
@@ -984,7 +984,7 @@ class CourseTaskScopeIntegrationTest {
         // The Leistungskurs counts every card of a goal that Hesse teaches.
         Object advanced = projection(learner(PHYSICS, "DE-HE", "SekII", null, "LK"));
         SrsCardRelease all = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", advanced, deck, SrsCardRelease.all());
-        assertThat(all.countedCards(cards)).hasSize(27);
+        assertThat(all.countedCards(cards)).hasSize(32);
     }
 
     @Test

@@ -1,0 +1,851 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "9bd16780-5478-51b4-9739-fce25b01bebc",
+ "label": "collisions-in-the-centre-of-mass-frame",
+ "title": "Stöße aus Sicht des Schwerpunkts",
+ "taskId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+ "contentSha256": "sha256:951a925e836468de0f1b17adabbfc8d639101be67ac7ac3b99194b2abe98741c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1737c52916b3697747bee754582f8910dabfff84076647b93171f6938d760a77"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-018f07cc",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "the-release-angle-of-a-basketball-free-throw",
+   "conservation-of-energy-in-a-force-field",
+   "predicting-motion-on-a-marble-run",
+   "collisions-in-the-centre-of-mass-frame",
+   "grip-when-cornering",
+   "angular-momentum-and-energy-in-a-pirouette",
+   "the-gyroscopic-effect-on-a-bicycle"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-018f07cc/autopilot/walk-autopilot-transcript-93.json",
+   "finalSha256": "sha256:a2071f01fe78298416f33e88c32c9ce393f3416a7ca9e4d6d38c02b10c57030b",
+   "sha256": "sha256:9a25ffd59953312bea4e2fd9c416f089a8aafc1e31bcd69acce3b156aeca41a9",
+   "bytes": 327921,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 137,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 34,
+   "firstGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+   "chosenBy": "backend",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+     "completed": true,
+     "turn": 39,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 36,
+   "conversation": 7,
+   "stoppedAtGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 37,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:70dfaa3e9d85ef18f631bf1649d13689f627b85b1adf53a0c5e286233cf4fcff",
+    "rubricRevision": "sha256:11c3236aa2e0746bcff80aee1c24b84df8fa6a4368e16a46e2a2d611760f2073",
+    "fingerprint": "sha256:f260aaa0afd3e66bbb105ecc4d0393aa5f9c091f4e7e38b28798a1bf37bb8743",
+    "passedAt": "2026-12-28T01:12:25.979115Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:70dfaa3e9d85ef18f631bf1649d13689f627b85b1adf53a0c5e286233cf4fcff",
+    "rubricRevision": "sha256:11c3236aa2e0746bcff80aee1c24b84df8fa6a4368e16a46e2a2d611760f2073",
+    "fingerprint": "sha256:f260aaa0afd3e66bbb105ecc4d0393aa5f9c091f4e7e38b28798a1bf37bb8743",
+    "passedAt": "2026-12-28T01:12:25.979115Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e2da5eec-45de-5527-9ad7-16f41cacbe58",
+   "toTitle": "Kurvenfahrten mit Haftreibung analysieren",
+   "to": {
+    "block": "grip-when-cornering",
+    "unitId": "06eb803d-2c0e-5c61-9084-3007856e7389"
+   },
+   "turn": 42,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 42,
+   "goalId": "e2da5eec-45de-5527-9ad7-16f41cacbe58",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:10:18.643Z",
+   "endedAt": "2026-12-28T01:10:44.996Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:10:46.008Z",
+   "endedAt": "2026-12-28T01:12:32.830Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2": "Elastische Stöße im Schwerpunktsystem analysieren",
+  "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16": "Zwei Bälle fallen übereinander",
+  "e2da5eec-45de-5527-9ad7-16f41cacbe58": "Kurvenfahrten mit Haftreibung analysieren",
+  "77403909-4564-510d-b85e-4a2647b1f246": "Sprungrampe und Pfostenfeld auf der Luftkissenbahn",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.6017,
+  "learnerUsd": 0.1161,
+  "totalUsd": 0.7178
+ },
+ "startedAt": "2026-12-28T01:10:18.643Z",
+ "finishedAt": "2026-12-28T01:12:32.830Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Geschwindigkeit**\n\nOrtsbereiche in cm: t = 0 s: 8 bis 12; 0,10 s: 36 bis 40; 0,30 s: 97 bis 101; 0,50 s: 156 bis 164.\n\nFür zwei Zeitpunkte gilt: v_min = (untere Grenze später − obere Grenze früher)/Δt und v_max = (obere Grenze später − untere Grenze früher)/Δt. Passen muss v zu allen Paaren.\n\n- Untere Schranken in cm/s: 240; 283; 288; 285; **290**; 275. Die größte zählt.\n- Obere Schranken in cm/s: 320; **310**; 312; 325; 320; 335. Die kleinste zählt.\n\n**v_min = 2,90 m/s, v_max = 3,10 m/s**\n\nProbe mit den Geraden (x in cm, t in s):\n- x = 11 + 290·t ergibt 11; 40; 98; 156. Alle Werte liegen in den Bereichen.\n- x = 8 + 310·t ergibt 8; 39; 101; 163. Alle Werte liegen in den Bereichen.\n\nNichts Kleineres passt: Von höchstens 40 cm (0,10 s) bis mindestens 156 cm (0,50 s) muss die Scheibe 116 cm in 0,40 s schaffen, also mindestens 2,90 m/s.\nNichts Größeres passt: Von mindestens 8 cm (0 s) bis höchstens 101 cm (0,30 s) sind es höchstens 93 cm in 0,30 s, also höchstens 3,10 m/s.\n\nOhne die letzte Ablesung ändert sich nur die **untere** Grenze auf **2,85 m/s** (57 cm in 0,20 s). Die obere bleibt 3,10 m/s.\n\n**B) Sprung**\n\nEnergieerhaltung: v_ab² = v² − 2gh = v² − 3,924 m²/s²\nWurfweite auf gleicher Höhe: R = v_ab² · sin 60° / g\n\n- v = 2,90 m/s: v_ab² = 4,486 m²/s², **R_min = 39,6 cm**\n- v = 3,10 m/s: v_ab² = 5,686 m²/s², **R_max = 50,2 cm**\n\nNur die Grenzen reichen, weil R mit wachsendem v stetig und streng steigt (v² wächst, der Rest ist fest). Alle Zwischengeschwindigkeiten landen also zwischen 39,6 und 50,2 cm.\n\nDer nähere Rand kommt bei **38 cm** hin, der fernere liegt dann bei 38 + 14 = 52 cm. Es gilt 38 < 39,6 und 50,2 < 52, also liegen alle Auftreffstellen in der Öffnung (Reserve 1,6 cm und 1,8 cm).\n\n**C) Pfostenfeld**\n\nQuotienten: 0,81/0,20 = 4,05; 3,2/0,81 = 3,95; 12,7/3,2 = 3,97. Der Faktor ist also **4** pro Pfosten.\n\n| Fall | Modell | letzter brauchbarer Wert | erster unbrauchbarer | brauchbar bis |\n|---|---|---|---|---|\n| ohne Umbau | 0,20 · 4ⁿ | n = 2: 3,2 mm | n = 3: 12,8 mm | **2 Pfosten** |\n| Vorschlag 1 | 0,0125 · 4ⁿ | n = 4: 3,2 mm | n = 5: 12,8 mm | **4 Pfosten** |\n| Vorschlag 2 | 0,20 · 2ⁿ | n = 5: 6,4 mm | n = 6: 12,8 mm | **5 Pfosten** |\n\n**Vorschlag zwei reicht weiter.** Das Wachstum ist exponentiell. Ein 16-mal kleinerer Startabstand (16 = 4²) bringt nur zwei Pfosten mehr. Ein kleinerer Wachstumsfaktor wirkt dagegen bei jedem Pfosten erneut.\n\nStartabstand für 8 Pfosten: d₀ ≤ 10 mm / 4⁸ = 10 mm / 65536 ≈ 0,000153 mm. Abgerundet also **höchstens etwa 0,00015 mm** (0,15 µm).\n\n**D) Beurteilung**\n\nDie Begründung ist falsch. Die newtonschen Gesetze gelten in beiden Aufbauten. Verschiedene Ausgänge bei gleicher Einstellung bedeuten nicht, dass die Startwerte exakt gleich waren.\n\n*Startunterschiede:* Die Einstellung lässt sich nur mit begrenzter Genauigkeit wiederholen. Die Führung hat etwas Spiel, und Ort, Richtung und Geschwindigkeit schwanken leicht. Auch die Messung würde so kleine Unterschiede nicht bemerken.\n\n*Pfosten:* Trifft die Scheibe einen runden Pfosten etwas seitlicher, ist die Stoßrichtung anders, und sie fliegt in einem anderen Winkel weiter. Den nächsten Pfosten trifft sie dann noch stärker versetzt. Im Modell vervierfacht sich der Abstand jedes Mal. Schon 0,001 mm sind nach 7 Pfosten über 10 mm (0,001 · 4⁷ ≈ 16 mm). Danach kann eine Bahn einen Pfosten links passieren und die andere rechts, oder sie verfehlt ihn ganz. So entstehen verschiedene Ausgänge, obwohl das Kraftgesetz dasselbe ist. Das ist deterministisches Chaos und kein regelloser Zufall.\n\n*Sprung:* Hier wird ein kleiner Unterschied nicht immer wieder vervielfacht. Selbst alle Geschwindigkeiten von 2,90 bis 3,10 m/s führen nur auf 39,6 bis 50,2 cm. Dieser Bereich ist 10,6 cm breit und passt in die 14 cm lange Öffnung. Deshalb ist der Treffer sicher, obwohl v nicht genau bekannt ist (vorausgesetzt, jeder Lauf liegt in diesem Geschwindigkeitsbereich).\n\n*Allgemeine Bedingung:* Ein Treffer ist vorhersagbar, wenn **alle** Anfangswerte, die innerhalb der Mess- und Einstellgenauigkeit möglich sind, nach dem Kraftgesetz im Zielbereich landen. Dabei müssen die vernachlässigten Einflüsse wie Reibung und Störungen klein genug bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nSehr starke Abgabe. Die Prüfung ist nach meiner Einschätzung gemeistert und als solche gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | 2,90 bis 3,10 m/s, beide Probegeraden, saubere Begründung mit den entscheidenden Zeitmarken. Ohne die letzte Ablesung: 2,85 m/s. |\n| **B** | 3 / 3 | Energieerhaltung auf der Rampe, Reichweiten 39,6 und 50,2 cm, Monotonie begründet, 38 cm mit beiden Rändern geprüft. |\n| **C** | 3 / 3 | Faktor 4, brauchbar bis 2, 4 und 5 Pfosten, Vorschlag zwei richtig begründet, Startabstand korrekt abgerundet. |\n| **D** | 3 / 3 | Zufallsthese zurückgewiesen, Verstärkung an den Pfosten erklärt, sicheren Treffer und allgemeine Bedingung richtig formuliert. |\n\n**Zum Vergleich mit der Musterlösung** (zwei Ergänzungen, ohne Abzug):\n- **Zu B:** Nicht nur 38 cm geht. Der nähere Rand darf überall zwischen etwa 36,2 und 39,6 cm liegen.\n- **Zu D:** Du schreibst „Das ist deterministisches Chaos“. Dein Modell aus C passt dazu, aber die zwanzig verschiedenen Ausgänge **allein** beweisen es noch nicht. Auch ein einziger empfindlicher Moment könnte sie erzeugen, etwa eine Trennkante am Ausgang, an der die Scheibe mal links und mal rechts vorbeigleitet.\n\nAls Nächstes folgt **„Elastische Stöße im Schwerpunktsystem analysieren“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "77403909-4564-510d-b85e-4a2647b1f246",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77403909-4564-510d-b85e-4a2647b1f246",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77403909-4564-510d-b85e-4a2647b1f246",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 25.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elastische Stöße im Schwerpunktsystem analysieren\n\nElastische Stöße kennst du schon. Neu ist der Blickwinkel: Statt vom Boden aus schaust du mit einer Kamera zu, die **mit dem Schwerpunkt mitfährt**. Aus dieser Sicht wird der Stoß erstaunlich einfach.\n\n**Zum Einstieg:** Ein leichter Wagen (0,20 kg) rollt mit +0,80 m/s auf einen ruhenden schweren Wagen (0,60 kg) zu. Rechts ist positiv, der Stoß ist gerade und elastisch, Reibung lassen wir weg.\n\n**Wie schnell bewegt sich der Schwerpunkt, und welche Geschwindigkeiten sieht die mitfahrende Kamera für die beiden Wagen *vor* dem Stoß?**\n\nProbier es einfach, eine erste Idee reicht. Wenn dir das neu ist, sag „erklär mal“, dann gehen wir das Beispiel gemeinsam durch. Falls du zu diesem Ziel schon Aufgaben gelöst hast, nenn mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2da5eec-45de-5527-9ad7-16f41cacbe58"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen: v_S = (0,20 · 0,80 + 0,60 · 0) / 0,80 m/s = +0,20 m/s, und die Kamera sieht dann den leichten Wagen mit 0,80 − 0,20 = +0,60 m/s und den schweren mit 0 − 0,20 = −0,20 m/s. Zur Kontrolle: 0,20 · 0,60 + 0,60 · (−0,20) = 0, der Gesamtimpuls ist für die Kamera also null.",
+   "coach": [
+    "Alles richtig, und die Kontrolle mit dem Gesamtimpuls null ist genau die richtige. Diese Eigenschaft ist der Schlüssel für den Stoß selbst.\n\nJetzt ein neuer Fall, den du ganz durchrechnest. Diesmal bewegen sich **beide** Körper.\n\n**Zwei Pucks auf dem Lufttisch** (rechts positiv, gerader, elastischer Stoß):\nPuck P (0,30 kg, +1,2 m/s) holt Puck Q (0,10 kg, +0,4 m/s) ein.\n\n1. Welche Geschwindigkeiten haben beide im Schwerpunktsystem **vor** und **nach** dem Stoß? Begründe kurz, warum sie sich so ändern.\n2. Welche Geschwindigkeiten misst man nach dem Stoß **im Labor**?\n3. Vergleiche die Relativgeschwindigkeit von P gegenüber Q vor und nach dem Stoß. Was fällt auf?\n\nWenn du bei der Begründung hängst, rechne ruhig erst weiter und sag mir, wo es hakt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Gut gemacht, dein Einstieg ins Schwerpunktsystem saß!\n\nWenn du weitermachen willst, starte auf skillpilot.com über „Lernen starten“. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elastische Stöße im Schwerpunktsystem analysieren\n\nDie Grundlage, elastische Stöße, hast du schon nachgewiesen. Neu ist der Blickwinkel: Du beobachtest den Stoß aus einer Kamera, die mit dem Schwerpunkt mitfährt. Dort sieht er überraschend einfach aus.\n\n**Zum Einstieg:** Alles läuft auf einer Geraden, rechts ist positiv, Reibung gibt es nicht. Wagen 1 (2,0 kg) fährt mit +3,0 m/s auf den ruhenden Wagen 2 (1,0 kg). Der Stoß ist elastisch.\n\nWie schnell fährt die Schwerpunktskamera, und welche Geschwindigkeiten sieht sie für beide Wagen **vor** dem Stoß? Und was vermutest du, sieht sie **nachher**?\n\nEine erste Idee reicht. Wenn dir das Schwerpunktsystem noch neu ist, sag einfach „erklär's mir“, dann zeige ich es dir an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits selbst gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2da5eec-45de-5527-9ad7-16f41cacbe58"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Kamera fährt mit v_S = (2,0 kg · 3,0 m/s) / 3,0 kg = +2,0 m/s und sieht vorher Wagen 1 mit +1,0 m/s und Wagen 2 mit −2,0 m/s. Ich vermute, nachher drehen sich beide Geschwindigkeiten einfach um (−1,0 m/s und +2,0 m/s), weil der Gesamtimpuls in diesem System null bleiben muss und auch die Bewegungsenergie erhalten ist.",
+   "coach": [
+    "Das stimmt alles: Kamerageschwindigkeit, beide Werte vorher und deine Vermutung für nachher. Auch deine Begründung trägt. Ein kleiner Zusatz: Impuls und Energie wären auch erfüllt, wenn sich gar nichts ändert. Das wäre aber kein Stoß, denn die Wagen müssten durcheinander hindurchfahren. Deshalb bleibt nur die Umkehr.\n\n**Jetzt der Rückweg:**\n\n1. Welche Geschwindigkeiten haben die beiden Wagen nach dem Stoß **im Laborsystem**?\n2. Bestimme die **Relativgeschwindigkeit** v₁ − v₂ vor und nach dem Stoß. Was fällt dir auf?\n3. Gilt das bei jedem geraden elastischen Stoß, auch wenn beide Wagen vorher fahren und andere Massen haben? Begründe es allgemein mit v_S."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Laborsystem** (zurückrechnen mit v = u + v_S, wobei u die Geschwindigkeit aus Kamerasicht ist)\n\n- v₁' = −1,0 m/s + 2,0 m/s = **+1,0 m/s**\n- v₂' = +2,0 m/s + 2,0 m/s = **+4,0 m/s**\n\nProbe: Der Impuls ist 2·1 + 1·4 = 6 kg·m/s, vorher ebenfalls 6. Die Energie ist 1 J + 8 J = 9 J, vorher ebenfalls 9 J. ✓\n\n**2. Relativgeschwindigkeit**\n\n- vorher: v₁ − v₂ = 3,0 − 0 = +3,0 m/s\n- nachher: v₁' − v₂' = 1,0 − 4,0 = −3,0 m/s\n\nDer Betrag bleibt gleich, nur das Vorzeichen dreht sich um.\n\n**3. Allgemein: ja**\n\n- v_S = (m₁v₁ + m₂v₂)/(m₁ + m₂) bleibt beim Stoß gleich, weil der Gesamtimpuls erhalten ist. Die Kamera fährt also vorher und nachher gleich schnell.\n- In der Kamera gilt u₁ = v₁ − v_S und u₂ = v₂ − v_S, und der Gesamtimpuls ist null: m₁u₁ + m₂u₂ = 0, also u₂ = −(m₁/m₂)·u₁.\n- Die Bewegungsenergie ist damit E = ½m₁u₁² + ½m₂u₂² = ½m₁u₁²·(1 + m₁/m₂).\n- Da E erhalten bleibt, muss u₁'² = u₁² sein. u₁' = u₁ hieße, dass die Wagen durcheinander hindurchfahren, also bleibt u₁' = −u₁ und damit auch u₂' = −u₂.\n- Beim Differenzbilden fällt v_S heraus: v₁' − v₂' = u₁' − u₂' = −(u₁ − u₂) = −(v₁ − v₂).\n\nDas gilt für beliebige Massen und Anfangsgeschwindigkeiten, solange der Stoß gerade und elastisch ist.",
+   "coach": [
+    "Sehr gut, das war vollständig und sauber. **„Elastische Stöße im Schwerpunktsystem analysieren“ ist damit gemeistert und gespeichert.**\n\n- **Rückweg ins Labor:** +1,0 m/s und +4,0 m/s sind richtig, und du hast sie selbst mit Impuls und Energie geprüft.\n- **Relativgeschwindigkeit:** Du hast erkannt, dass ihr Betrag gleich bleibt und das Vorzeichen wechselt.\n- **Allgemeiner Beweis:** Er ist schlüssig. Du nutzt die feste Schwerpunktsgeschwindigkeit, den Gesamtimpuls null und die Energieerhaltung, und am Ende fällt v_S heraus.\n\nAls Nächstes sind **2 Karteikarten dieser Einheit fällig**, die würde ich zuerst machen. Danach kannst du zum Beispiel die Prüfungsaufgabe **„Zwei Bälle fallen übereinander“** angehen, die gut zu den Stößen passt, oder mit **„Kurvenfahrten mit Haftreibung analysieren“** weitermachen.\n\nSollen wir mit den Karten weitermachen, oder hast du noch Fragen zum Stoß?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **2 Karteikarten** dieser Einheit fällig. Übe sie jetzt in der Kartenansicht und schreib mir danach einfach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "9bd16780-5478-51b4-9739-fce25b01bebc",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt, und als Nächstes kommt eine Prüfungsaufgabe. Hier ist sie vollständig.\n\nDein aktives Lernziel: Zwei Bälle fallen übereinander\n\n**Prüfungsaufgabe · maximal 12 Punkte**\n\nBearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab. Vorher prüfe oder kommentiere ich nichts.\n\n---\n\nEin leichter Ball fällt dicht über einem schwereren Ball senkrecht nach unten. Zuerst prallt der untere Ball auf den Boden. Gleich danach stößt er mit dem oberen Ball zusammen, der noch fällt. Alle Bewegungen verlaufen auf derselben senkrechten Geraden. **Nach oben ist positiv.** Der Luftwiderstand wird vernachlässigt. Die Stöße sind so kurz, dass die Gewichtskraft die Geschwindigkeiten währenddessen nicht merklich ändert. Der Weg zwischen den beiden Stößen ist so klein, dass sich die Geschwindigkeiten auch dort nicht merklich ändern.\n\nIn A bis C sind alle Stöße elastisch, auch der mit dem Boden. In A bis C haben beide Bälle unmittelbar vor dem Aufprall des unteren Balls auf den Boden die Geschwindigkeit $-4{,}0\\,\\mathrm{m/s}$.\n\n**A.** Der obere Ball hat die Masse $0{,}060\\,\\mathrm{kg}$, der untere $0{,}54\\,\\mathrm{kg}$. Gib die Geschwindigkeit des unteren Balls direkt nach dem Bodenkontakt an. Begründe sie mit dem gemeinsamen Schwerpunkt von Ball und Erde. Berechne dann über das Schwerpunktsystem der beiden Bälle, welche Geschwindigkeiten sie direkt nach ihrem Zusammenstoß gegenüber dem Boden haben.\n\n**B.** Bei einem anderen Ballpaar ist der untere Ball direkt nach dem Zusammenstoß der Bälle für einen Augenblick in Ruhe. Leite aus der Relativgeschwindigkeit der beiden Bälle vor dem Zusammenstoß her, welche Geschwindigkeit der obere Ball direkt danach hat. Bestimme dann, wievielmal so schwer wie der obere Ball der untere ist. Gib auch die Geschwindigkeit des gemeinsamen Schwerpunkts der beiden Bälle beim Zusammenstoß an.\n\n**C.** Mira behauptet: „Elastisch heißt, dass sich die Geschwindigkeit umkehrt. Der obere Ball kommt mit $4{,}0\\,\\mathrm{m/s}$ an, also fliegt er mit $4{,}0\\,\\mathrm{m/s}$ nach oben weg. Die Masse des unteren Balls ist dafür egal.“ Beurteile die Behauptung. Erkläre dabei, in welchem Bezugssystem die Umkehr gilt und was daraus für die Geschwindigkeit gegenüber dem Boden folgt. Nun wählt man bei gleichem oberem Ball den unteren Ball immer schwerer. Berechne, welchem Wert sich die Geschwindigkeit des oberen Balls nach dem Zusammenstoß nähert. Gib den Rechenweg an.\n\n**D.** Bei einem Versuch mit echten Bällen filmt eine Kamera den Zusammenstoß. Die Werte sind für diese Aufgabe erfunden. Der untere Ball ist nach dem Zusammenstoß im Film verdeckt.\n\n| Ball | Masse | Geschwindigkeit direkt vor dem Zusammenstoß | Geschwindigkeit direkt danach |\n|---|---|---|---|\n| oben | $0{,}10\\,\\mathrm{kg}$ | $-4{,}0\\,\\mathrm{m/s}$ | $+6{,}8\\,\\mathrm{m/s}$ |\n| unten | $0{,}40\\,\\mathrm{kg}$ | $+3{,}5\\,\\mathrm{m/s}$ | nicht gemessen |\n\nJede gemessene Geschwindigkeit weicht höchstens um $0{,}1\\,\\mathrm{m/s}$ vom wahren Wert ab. Die Massen gelten als genau. Entscheide mit einer Rechnung, ob der Zusammenstoß der Bälle elastisch gewesen sein kann. Beziehe die Messunsicherheit in deine Begründung ein. Berechne aus den Tabellenwerten auch die fehlende Geschwindigkeit des unteren Balls. Gib den Rechenweg an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2da5eec-45de-5527-9ad7-16f41cacbe58"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Unterer Ball und Zusammenstoß**\n\n*Bodenkontakt:* v = **+4,0 m/s**. Die Erde ist so viel schwerer als der Ball, dass der gemeinsame Schwerpunkt von Ball und Erde praktisch in der Erde liegt und gegenüber dem Boden ruht. Im Schwerpunktsystem kehrt ein elastischer Stoß die Geschwindigkeit um, also wird aus −4,0 m/s gegenüber dem Boden +4,0 m/s.\n\n*Zusammenstoß* (oben m = 0,060 kg, unten M = 0,54 kg):\n- v_S = (0,060·(−4,0) + 0,54·4,0)/0,60 = +3,2 m/s\n- vorher im Schwerpunktsystem: u_oben = −7,2 m/s, u_unten = +0,8 m/s\n- nachher umgekehrt: +7,2 m/s und −0,8 m/s\n- gegenüber dem Boden: **oben +10,4 m/s, unten +2,4 m/s**\n\nProbe: Impuls 0,624 + 1,296 = 1,92 kg·m/s, wie vorher (2,16 − 0,24). Energie 3,24 J + 1,56 J = 4,80 J, wie vorher. ✓\n\n**B. Unterer Ball danach in Ruhe**\n\n- Vorher: v_oben − v_unten = −4,0 − 4,0 = −8,0 m/s\n- Elastisch: nachher +8,0 m/s. Mit v_unten' = 0 folgt **v_oben' = +8,0 m/s**.\n- Impuls: m·(−4) + M·4 = m·8, also 4M = 12m und damit **M = 3m**.\n- v_S = (3m·4 − m·4)/(4m) = **+2,0 m/s**\n\n**C. Miras Behauptung**\n\nDie Behauptung ist im Allgemeinen falsch. Die Umkehr gilt nur im Schwerpunktsystem der beiden Bälle, nicht gegenüber dem Boden.\n\n- Vorher: u = −4,0 − v_S\n- Nachher: u' = −u = 4,0 + v_S\n- Gegenüber dem Boden: v' = u' + v_S = 4,0 m/s + 2·v_S\n\nDabei ist v_S = 4,0 m/s · (M − m)/(M + m), hängt also von der Masse des unteren Balls ab. Nur bei M = m ist v_S = 0, und dann hätte Mira mit 4,0 m/s recht.\n\n*Immer schwererer unterer Ball:*\nv_S = 4,0 m/s · (1 − m/M)/(1 + m/M). Für M → ∞ geht m/M → 0, also v_S → 4,0 m/s und **v' → 4,0 + 8,0 = 12 m/s**.\n\n**D. Versuch mit echten Bällen**\n\n*Fehlende Geschwindigkeit (Impulserhaltung):*\n- vorher: 0,10·(−4,0) + 0,40·3,5 = 1,00 kg·m/s\n- nachher: 0,10·6,8 + 0,40·v₂' = 1,00, also **v₂' = +0,80 m/s**\n\n*Elastisch?* Dann müsste v₁' − v₂' = v₂ − v₁ sein. Die Tabellenwerte geben nachher 6,0 m/s, vorher aber 7,5 m/s.\n\n*Messunsicherheit:* v₂' wird aus den anderen Werten berechnet und ist deshalb nicht unabhängig von ihnen. Ich setze daher v₂' = v₂ + (v₁ − v₁')/4 ein. Die Bedingung für elastisch wird dann zu\n\nD = 1,25·v₁' + 0,75·v₁ − 2·v₂ = 0\n\n- Mit den Tabellenwerten: D = 8,5 − 3,0 − 7,0 = −1,5 m/s\n- Größtmögliche Abweichung: (1,25 + 0,75 + 2)·0,1 = 0,4 m/s\n- Also liegt D zwischen −1,9 und −1,1 m/s und kann nicht null sein.\n\nSelbst im günstigsten Fall (v₁ = −3,9, v₂ = 3,4, v₁' = 6,9 m/s) ist die Relativgeschwindigkeit vorher 7,3 m/s und nachher nur 6,2 m/s.\n\n**Der Zusammenstoß kann nicht elastisch gewesen sein.** Zur Kontrolle mit den Tabellenwerten: Die Bewegungsenergie sinkt von 3,25 J auf 2,44 J.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** „Zwei Bälle fallen übereinander“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | +4,0 m/s nach dem Bodenkontakt, mit dem praktisch ruhenden Schwerpunkt begründet. Über das Schwerpunktsystem richtig auf +10,4 m/s (oben) und +2,4 m/s (unten). |\n| **B** | 3 / 3 | Aus der Relativgeschwindigkeit +8,0 m/s hergeleitet, dann M = 3m und v_S = +2,0 m/s. |\n| **C** | 3 / 3 | Die Umkehr dem Schwerpunktsystem zugeordnet, die Behauptung mit v' = 4,0 m/s + 2·v_S widerlegt und den Grenzwert 12 m/s hergeleitet. |\n| **D** | 3 / 3 | Nicht elastisch, auch mit Messunsicherheit, und v₂' = +0,80 m/s richtig berechnet. |\n\n**Zum Vergleich mit der Musterlösung:** A bis C laufen im Wesentlichen wie bei dir. In D geht sie etwas anders vor: Beim elastischen Stoß müsste v₁' = −0,6·v₁ + 1,6·v₂ sein. Innerhalb der Messgrenzen sind das mindestens 7,78 m/s, gemessen wurden aber höchstens 6,9 m/s.\n\nDein Weg über D = 1,25·v₁' + 0,75·v₁ − 2·v₂ ist genauso gültig. Stark ist, dass du v₂' nicht als unabhängigen Messwert behandelt hast, sondern als berechnete Größe.\n\nAls Nächstes steht **„Kurvenfahrten mit Haftreibung analysieren“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6850eb0e-ef29-5dfe-bba5-fb0b98e54d16",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2da5eec-45de-5527-9ad7-16f41cacbe58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2da5eec-45de-5527-9ad7-16f41cacbe58",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 18.2
+   }
+  }
+ ]
+}

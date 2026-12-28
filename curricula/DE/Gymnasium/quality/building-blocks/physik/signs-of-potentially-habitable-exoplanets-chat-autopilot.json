@@ -1,0 +1,1650 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "9f894e2c-8367-5b53-bc05-02b3b403375b",
+ "label": "signs-of-potentially-habitable-exoplanets",
+ "title": "Hinweise auf bewohnbare Exoplaneten",
+ "taskId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+ "contentSha256": "sha256:2147e6f4d7bd64b36e7b4621145d68a0edcf4fdcfab49d21b2d795596643b747",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:34b6242a1dd01c8614955727574d0b7420f6f9d7e4e75c81097c80c937f78131"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e68bc475",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "finding-temperature-and-motion-from-stellar-spectra",
+   "estimating-stellar-distances-with-the-hertzsprung-russell-diagram",
+   "the-lifetime-and-fate-of-a-star",
+   "signs-of-potentially-habitable-exoplanets"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 94,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-e68bc475/autopilot/walk-autopilot-transcript-94.json",
+   "finalSha256": "sha256:f60be20b40af9042ee8f990cedd287c3a0c09ec2e2e8ec06e4ce6717869dd3c7",
+   "sha256": "sha256:981938785c2e1429b328c07f577dfa66056e5ada80a118ddf4790fcb1ef695b3",
+   "bytes": 313693,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+   "chosenBy": "backend",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+     "completed": true,
+     "turn": 70,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+     "completed": true,
+     "turn": 74,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+     "completed": true,
+     "turn": 78,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+     "completed": true,
+     "turn": 82,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+     "completed": true,
+     "turn": 84,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+     "completed": true,
+     "turn": 87,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+     "completed": true,
+     "turn": 89,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 79,
+   "conversation": 7,
+   "stoppedAtGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 80,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 40,
+    "maxPoints": 40,
+    "passingPoints": 34,
+    "taskRevision": "sha256:edbdc1ac467c5d70bdfbcc411f80a55b61bcfcf28556c4e33f902ec5050fb9fa",
+    "rubricRevision": "sha256:95836c85f7991e46f2412903876595dd60aae432b16d3b63f2566790792c2255",
+    "fingerprint": "sha256:66960fa76e2521ff6b94deb08976e517c64e0a99a9d58b073060c37eea16a728",
+    "passedAt": "2026-12-28T01:21:48.323228Z"
+   },
+   "earnedPoints": 40,
+   "maxPoints": 40,
+   "passingPoints": 34,
+   "presentedInTurn": 90,
+   "taskCoverage": 0.994,
+   "handedInTurn": 91,
+   "evaluatedInTurn": 91,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 91,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 40,
+   "savedInTurn": 91,
+   "receipt": {
+    "earnedPoints": 40,
+    "maxPoints": 40,
+    "passingPoints": 34,
+    "taskRevision": "sha256:edbdc1ac467c5d70bdfbcc411f80a55b61bcfcf28556c4e33f902ec5050fb9fa",
+    "rubricRevision": "sha256:95836c85f7991e46f2412903876595dd60aae432b16d3b63f2566790792c2255",
+    "fingerprint": "sha256:66960fa76e2521ff6b94deb08976e517c64e0a99a9d58b073060c37eea16a728",
+    "passedAt": "2026-12-28T01:21:48.323228Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+   "toTitle": "Energieumwandlung in der Sonne",
+   "to": {
+    "outside": true
+   },
+   "turn": 93,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 70,
+   "goalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 78,
+   "goalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 84,
+   "goalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 87,
+   "goalId": "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 89,
+   "goalId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 93,
+   "goalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:14:34.344Z",
+   "endedAt": "2026-12-28T01:17:53.979Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:17:55.409Z",
+   "endedAt": "2026-12-28T01:22:32.851Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "14ec85b9-68f6-5400-ad43-5e8dddfddf44": "Ausgewähltes Forschungsgebiet beschreiben",
+  "49bb609a-bfb7-5391-9120-f5fc737efb9a": "Exoplanetenkandidaten mit der Transitmethode erklären",
+  "6dca3b0a-c872-543b-808f-97e855f5fafd": "Exoplanetenkandidaten mit Stern-Radialbewegungen erklären",
+  "5c0d5040-92e4-50f6-9695-9d33d889a080": "Physikalische Methoden im Forschungsgebiet anwenden",
+  "a5031dfc-6d25-5a04-850a-5c7d8a254c21": "Strahlungsgleichgewichte und Lebensbedingungen abschätzen",
+  "e28381b4-50ef-5cac-bfa4-b7c8e03aef82": "Planetenatmosphären mit Spektren untersuchen",
+  "e2014db8-c97f-5ce1-82c5-2a42741f4a61": "Exoplanetensuche und Habitabilität quellenkritisch beurteilen",
+  "a19d88c4-64c6-51fb-858a-038ea07f730e": "Hinweise auf bewohnbare Exoplaneten",
+  "4c5c7cb1-f238-52c8-b82c-159c6c299c0e": "Energieumwandlung in der Sonne",
+  "306c6c2f-8a81-5968-82b9-4ccf08d5609d": "Ein ungleiches Sternenpaar",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "bebc3738-0be6-52cf-83db-f8b948f7cf7b": "Sonnenradius aus Beobachtungsdaten abschätzen"
+ },
+ "cost": {
+  "coachUsd": 1.4379,
+  "learnerUsd": 0.4392,
+  "totalUsd": 1.8771
+ },
+ "startedAt": "2026-12-28T01:14:34.344Z",
+ "finishedAt": "2026-12-28T01:22:32.851Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A\n\n**Temperatur:** T = b/λ = 2,90 · 10⁶ nm·K / 290 nm = **10 000 K**\n\n**Leuchtkraft:**\n- A = 4πR² = 4π · (1,39 · 10⁹ m)² ≈ 2,43 · 10¹⁹ m²\n- L = σAT⁴ = 5,67 · 10⁻⁸ · 2,43 · 10¹⁹ · (10⁴)⁴ W ≈ **1,38 · 10²⁸ W**\n- L/L☉ ≈ **36**\n\n**Masse:** 1,4 · m^3,5 = 36, also m^3,5 ≈ 25,7 und **m ≈ 2,53**. Das liegt im Bereich über 2, die Formel passt also. (Mit m⁴ käme 2,45 heraus, was nicht in deren Bereich bis 2 liegt.)\n\n**Hauptreihenzeit:** Der Brennstoff ist proportional zu m, der Verbrauch proportional zu L.\nt = 10 Mrd. Jahre · m/(L/L☉) = 10 · 2,53/36 ≈ **0,70 Mrd. Jahre**\n\n**Einordnung:** 10 000 K und 36 L☉ passen zum Hauptreihen-Ausschnitt (20 bis 80). Für einen Roten Riesen ist P viel zu heiß. Für einen Weißen Zwerg leuchtet P viel zu stark (36 statt unter 0,01).\n\n**Stärkere mittlere Leuchtkraft:** Die Schätzung ist dann **zu lang**. Bei gleichem Vorrat und größerer Leistung ist der Brennstoff früher verbraucht (t = E/L).\n\n## B\n\n**Anfangsmasse von Q:** Q war 0,40 − 0,20 = 0,20 Mrd. Jahre auf der Hauptreihe.\n10 · m/(1,4 · m^3,5) = 0,20, also m^2,5 ≈ 35,7 und **m ≈ 4,18** (über 2, passt).\n\n**Massenverlust:** 4,18 − 0,92 = **3,26** Sonnenmassen, das sind 78 %. Es bleiben 22 %.\n\n**P:** Rest = 2,53 · 0,92/4,18 ≈ **0,56** ≤ 1,4, also wird P ein **Weißer Zwerg**.\n\n**Mira, Satz 1:** Falsch. Q war anfangs der **schwerere** Stern (4,18 gegen 2,53). Gerade deshalb war er zuerst ausgebrannt, denn L wächst viel stärker als der Brennstoffvorrat.\n\n**Mira, Satz 2:** Falsch. P gibt die Hülle ab, und der Rest von 0,56 liegt unter 1,4. Es zählt nicht die Anfangsmasse allein.\n\n**Nicht berücksichtigt:** ein späterer Massenaustausch im Doppelstern. Wenn P zum Riesen wird, kann Materie zu Q überströmen. P könnte so seine Hülle früher verlieren, der Kern weniger wachsen und ein leichterer Rest bleiben.\n\n## C\n\n**Druck:** Q wird vom **Entartungsdruck der Elektronen** getragen. Nach dem Pauli-Prinzip können Elektronen nicht alle denselben Zustand besetzen. Bei dichter Packung müssen viele hohe Impulse haben, und das erzeugt Druck, auch ohne hohe Temperatur. Eine Kraft entsteht erst durch den Druckunterschied: Innen ist der Druck größer als außen, also wird ein Materiestück von innen stärker gedrückt als von außen.\n\n**Gesamtkraft** (nach außen positiv):\n\n| m | Gesamtkraft | erste Reaktion |\n|---|---|---|\n| 0,92 | 97,5 − 98,0 = −0,5 N | nach innen, zurück: stabil |\n| 1,20 | 97,8 − 98,0 = −0,2 N | nach innen, zurück, aber schwächer: stabil |\n| 1,39 | 98,1 − 98,0 = +0,1 N | nach außen, weiter weg: instabil |\n\n**Jonas:** Die Behauptung ist falsch. Gleiche Kräfte vorher bedeuten nur Gleichgewicht, nicht Stabilität. Entscheidend ist, wohin die Gesamtkraft nach der Störung zeigt. Auch die größte Druckgradientkraft bei 1,39 bedeutet nicht \"am stabilsten\": Sie ist dort größer als die Gravitationskraft und treibt das Stück weiter weg.\n\n**Wechsel:** zwischen **1,20 und 1,39** Sonnenmassen. Die genaue Masse legt die Tabelle nicht fest, weil dazwischen keine Werte stehen. Eine lineare Interpolation (etwa 1,33) wäre nur eine zusätzliche Annahme.\n\n## D\n\n**Blog:** Das Argument ist nicht begründet. Die Linien zeigen nur, dass Eisen und Barium in den äußeren Schichten **vorhanden** sind, nicht, wo sie entstanden sind. P ist ein Hauptreihenstern und verschmilzt im Zentrum Wasserstoff zu Helium (Text 1). Das Eisen kann aus früheren Explosionen stammen und über die Gaswolke in P gelangt sein. Barium entsteht laut Text 2 durch Neutroneneinfang in manchen Riesen. Dass die Oberfläche von P heiß ist, belegt keine Fusion dieser Elemente.\n\n**Welcher Stern?** Es müsste **Q** gewesen sein, als er ein Riese war. Q ist heute ein Weißer Zwerg und hat die Riesenphase hinter sich. P ist noch auf der Hauptreihe.\n\n**Weg des Bariums:**\n1. Im Inneren des Riesen Q fangen Eisenkerne (aus der Geburtswolke) nach und nach Neutronen ein.\n2. Zwischendurch wandeln sich Neutronen in Protonen um (Betazerfall). So steigt die Protonenzahl von 26 auf 56, und es entsteht Barium.\n3. Strömungen bringen das Barium an die Oberfläche von Q.\n4. Der Wind trägt es in die Umgebung von Q.\n5. Ein kleiner Teil davon gelangt zu P und lagert sich in dessen äußeren Schichten ab, wo es die Linien erzeugt.\n\n**Bewiesen?** **Nein.** Die Hypothese ist möglich und passt zum erhöhten Bariumgehalt, sie ist aber nicht bewiesen. Die Lücke ist der Schritt **Umgebung des Riesen → äußere Schichten von P**: Das Diagramm endet in der Umgebung, und auch die Texte sagen nichts über P. Die Aufgabe sagt nur, dass Materie übergegangen sein *kann*. Außerdem spricht Text 2 nur von \"einigen\" Riesen, also ist auch nicht belegt, dass Q zu diesen gehört hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist **„Ein ungleiches Sternenpaar“** gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Durchgehender Weg von 10 000 K über 36 L☉ und m ≈ 2,5 bis t ≈ 0,7 Mrd. Jahre. Einordnung und \"Schätzung zu lang\" sind richtig begründet. |\n| **B** | 3/3 | Anfangsmasse von Q ≈ 4,2, Verlust ≈ 3,3, Rest von P unter 1,4. Beide Sätze von Mira sind widerlegt und ein passender Umstand ist genannt. |\n| **C** | 3/3 | Gesamtkräfte mit Richtung und Deutung, Jonas widerlegt, Entartungsdruck und Wechselbereich richtig. |\n| **D** | 3/3 | Blog-Argument zurückgewiesen, Weg über Q samt Strömungen und Wind beschrieben, Hypothese als möglich, aber unbewiesen eingeordnet. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Werte (2,53, 4,18 und 0,56) entsprechen den dortigen gerundeten 2,5, 4,2 und 0,55. Zwei Gedanken ergänzen deine Lösung, ohne dass dafür etwas fehlte:\n- **Kein Widerspruch zur Angabe in D:** War der Wind von Q stark mit Barium angereichert, kann schon eine kleine Menge genügt haben. Das passt dazu, dass keine nennenswerte Masse ausgetauscht wurde.\n- **Eine andere Erklärung:** Das zusätzliche Barium könnte auch schon in der Gaswolke gewesen sein. Die Linien allein unterscheiden das nicht.\n\nAls Nächstes käme das Lernziel **„Ausgewähltes Forschungsgebiet beschreiben“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 27.3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ausgewähltes Forschungsgebiet beschreiben\n\nUnser Beispiel ist die **Suche nach Exoplaneten**, also nach Planeten, die andere Sterne umkreisen. Man sieht sie nur selten direkt, weil der Stern sie überstrahlt. Wie kann man trotzdem etwas über sie herausfinden?\n\nEin Forschungsgebiet beschreibst du mit vier Punkten:\n\n1. **Frage:** Was will man herausfinden?\n2. **Modell:** Wie stellt man sich die Sache vor, und was folgt daraus?\n3. **Beobachtung:** Was wird gemessen?\n4. **Anwendung:** Wozu kann man die Ergebnisse oder Methoden nutzen?\n\n**Dein Einstieg:** Was weißt oder vermutest du schon zu diesen vier Punkten bei Exoplaneten? Stichworte reichen, und Lücken sind völlig in Ordnung.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Lernziel schon Aufgaben gelöst hast, schreib mir kurz welche, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "49bb609a-bfb7-5391-9120-f5fc737efb9a"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich kenne das Thema nur grob. Meine Vermutung: Man will wissen, ob es um andere Sterne Planeten gibt und wie sie beschaffen sind, z. B. ob Leben möglich wäre. Messen könnte man, dass der Stern etwas dunkler wird, wenn ein Planet davorzieht, oder dass er durch die Anziehung des Planeten leicht „wackelt“. Zur Anwendung fällt mir noch nichts ein, erklär es mir gern an einem Beispiel.",
+   "coach": [
+    "Deine Vermutung trifft gut. Du hast schon die **Frage** (Gibt es Planeten, wie sind sie beschaffen, wäre Leben möglich?) und zwei Arten der **Beobachtung** genannt. Das „Wackeln“ erkennt man zum Beispiel daran, dass sich die Spektrallinien des Sterns regelmäßig hin- und herschieben (Dopplereffekt).\n\n**Das Modell** verbindet Frage und Messung: Es sagt voraus, was man messen müsste. Ein Beispiel mit erfundenen Zahlen:\n\n- **Frage:** Hat ein heißer Gesteinsplanet eine dichte Lufthülle?\n- **Modell:** Ohne Luft wäre seine Tagseite etwa 510 K heiß. Dichte Luft würde Wärme zur Nachtseite tragen, dann wären es nur etwa 400 K.\n- **Beobachtung:** Ein Infrarotteleskop misst 500 K, auf 30 K genau. Das passt zum Modell ohne Luft, aber nicht zu dem mit dichter Luft. Eine dünne Lufthülle bleibt möglich.\n\n**Die Anwendung** kann zweierlei bedeuten:\n\n- **Ergebnisse weiterverwenden:** Weil eine dünne Hülle noch möglich ist, sucht man beim nächsten Mal im Spektrum gezielt nach Spuren ihrer Gase.\n- **Methoden anderswo nutzen:** Mit Spektren bestimmen auch Satelliten die Gase in unserer eigenen Luft. Programme, die schwache regelmäßige Signale in unruhigen Daten finden, können auch Schäden an laufenden Maschinen erkennen.\n\n**Jetzt du, in einem neuen Forschungsgebiet.** Der folgende Text und seine Daten sind für diese Aufgabe erfunden.\n\n> „Manche Solarzellen enthalten eine dünne Kristallschicht mit Perowskitstruktur. So heißt eine bestimmte Anordnung der Atome. Diese Zellen sind dünn und leicht. Man könnte damit Dächer belegen, die keine schweren Platten tragen. Unklar ist, wie lange die Zellen in feuchter Luft halten. Ein Team beleuchtet eine Zelle in feuchter Luft $1000$ Stunden lang mit $1000\\,\\mathrm{W/m^2}$. Die Zelle wandelt anfangs $20\\,\\%$ der Lichtleistung in elektrische Leistung um, am Ende $18\\,\\%$. Das Team vermutet: Wassermoleküle dringen in die Kristallschicht ein und zerstören sie.“\n\n**a)** Beschreibe das Forschungsgebiet mit den vier Punkten Frage, Modell, Beobachtung und Anwendung. Was rätst du vor dem Einsatz auf einem Dach? Begründe deinen Rat mit dem Versuchsergebnis.\n\n**b)** Eine solche Zelle hat die Fläche $0{,}50\\,\\mathrm{m^2}$. Berechne ihre elektrische Leistung am Anfang und am Ende. Um wie viel Prozent hat sich die Leistung geändert?\n\n**c)** Eine Zeitung schreibt: „Versuch beweist: Feuchte Luft zerstört die Zelle.“ Finde den Fehler in dieser Folgerung.\n\n**d)** Plane eine weitere Beobachtung, die hier weiterhilft. Sag vorher, was die möglichen Ergebnisse bedeuten würden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Die vier Punkte**\n\n- **Frage:** Wie lange halten Solarzellen mit Perowskitschicht in feuchter Luft?\n- **Modell (Vermutung des Teams):** Wassermoleküle dringen in die Kristallschicht ein und zerstören die Atomanordnung. Dann müsste der Wirkungsgrad mit der Zeit sinken, und zwar in feuchter Luft stärker als in trockener.\n- **Beobachtung:** Bei 1000 W/m² in feuchter Luft sinkt der Wirkungsgrad in 1000 h von 20 % auf 18 %.\n- **Anwendung:** Dünne, leichte Solarzellen für Dächer, die keine schweren Platten tragen.\n\n**Mein Rat:** Noch nicht großflächig aufs Dach, erst länger testen (höchstens eine kleine Probefläche). Die Zelle hat schon nach 1000 h ein Zehntel ihrer Leistung verloren, und eine Dachanlage soll viele Jahre halten. 1000 h sind nur etwa 42 Tage Dauerlicht. Von der Lichtmenge her entspricht das in Deutschland ungefähr einem Jahr. Wie es danach weitergeht, weiß man nicht. Auf dem Dach kommen außerdem Regen, Frost und Temperaturwechsel dazu.\n\n**b) Leistung**\n\nLichtleistung: P = 1000 W/m² · 0,50 m² = 500 W\n\n- Anfang: 0,20 · 500 W = **100 W**\n- Ende: 0,18 · 500 W = **90 W**\n\nÄnderung: (90 W − 100 W) / 100 W = **−10 %**\n\nProbe: Der Wirkungsgrad sinkt um 2 Prozentpunkte, und 2 von 20 sind 10 %. Das passt.\n\n**c) Fehler in der Zeitung**\n\nEs gibt keinen Vergleichsversuch. Die Zelle war gleichzeitig feucht *und* 1000 h beleuchtet, dabei wird sie vermutlich auch warm. Der Abfall könnte also auch vom Licht oder von der Wärme kommen. Man kann nicht sagen, dass die Feuchtigkeit die Ursache ist.\n\nAußerdem ist „zerstört“ übertrieben, denn die Zelle liefert noch 90 % ihrer Anfangsleistung. Und es steht nur eine Zelle im Text, das kann auch ein Ausreißer sein.\n\n**d) Weitere Beobachtung**\n\nIch nehme mehrere baugleiche Zellen, z. B. je 5, und teile sie in zwei Gruppen: eine in feuchter Luft, eine in trockener. Licht (1000 W/m²), Temperatur und Dauer (1000 h) sind gleich. Gemessen wird der Wirkungsgrad vorher, zwischendurch und nachher.\n\n- **Trocken bleibt etwa bei 20 %, feucht sinkt auf 18 %:** Die Feuchtigkeit ist (mit-)verantwortlich. Das stützt die Vermutung, zeigt aber noch nicht, *wie* das Wasser wirkt.\n- **Beide sinken etwa auf 18 %:** Die Feuchtigkeit ist nicht der Grund, eher Licht, Wärme oder Alterung.\n- **Beide sinken, feucht aber stärker:** Feuchtigkeit und noch etwas anderes wirken.\n- **Die Zellen streuen so stark, dass sich die Gruppen überlappen:** Man kann noch nichts entscheiden und braucht mehr Zellen oder längere Zeit.\n\nUm das Modell direkter zu prüfen, könnte man danach die Kristallschicht untersuchen, ob sich die Atomanordnung wirklich verändert hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr starke Abgabe, alle vier Teile sind richtig.\n\n- **a)** Die vier Punkte sind sauber zugeordnet. Dein Rat stützt sich auf das Messergebnis und bedenkt auch, was der Versuch nicht zeigt. Die Umrechnung von 1000 h in ungefähr ein Jahr Lichtmenge ist ein guter Gedanke.\n- **b)** 100 W, 90 W und −10 % stimmen. Du hast Prozent und Prozentpunkte richtig unterschieden.\n- **c)** Du hast den Kern getroffen: Ohne Vergleich lässt sich die Ursache nicht festlegen.\n- **d)** Nur die Feuchtigkeit ändert sich, und du sagst vorher, was jedes Ergebnis bedeutet. Eine kleine Präzisierung: Sinken beide Gruppen gleich stark, zeigt das nur, dass die Feuchtigkeit *unter diesen Bedingungen und in dieser Zeit* keinen erkennbaren Unterschied macht.\n\nZur Anwendung noch eine Ergänzung: Ergebnisse solcher Tests können auch in die Entwicklung zurückfließen, zum Beispiel in eine dichtere Schutzschicht um die Zelle.\n\n**Ein Punkt fehlt noch:** Forschung ändert sich. Deshalb gehören zu einer Beschreibung eine **Quelle mit Datum** und die Trennung zwischen Gesichertem und Offenem.\n\nSuch dir dafür ein echtes, aktuelles Ergebnis aus der Physik, etwa über Exoplaneten oder Perowskit-Solarzellen. Geeignet ist zum Beispiel eine Meldung von ESA, ESO, NASA oder einem Forschungsinstitut. Schreib in wenigen Sätzen:\n\n1. Quelle und Datum\n2. Was wird untersucht?\n3. Was wurde **gemessen**, was wird daraus **gefolgert**, was ist noch **offen**?\n4. Wie werden die Ergebnisse angewendet oder wozu sollen sie dienen? Kennzeichne, ob das schon geschieht oder erst erhofft wird."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Quelle und Datum**\nNASA, Meldung „NASA's Webb Discovers Methane, Carbon Dioxide in Atmosphere of K2-18 b“ vom 11. September 2023. Ganz neu ist sie nicht mehr, und ich gebe sie aus dem Gedächtnis wieder, ohne sie jetzt nachgelesen zu haben.\n\n**2. Was wird untersucht?**\nDie Atmosphäre des Exoplaneten K2-18 b. Er ist etwa 120 Lichtjahre entfernt, hat rund 8,6 Erdmassen und liegt in der sogenannten habitablen Zone seines Sterns.\n\n**3. Gemessen, gefolgert, offen**\n- **Gemessen:** das Spektrum des Sternlichts, während der Planet vor dem Stern vorbeizieht. Bei bestimmten Wellenlängen wird dabei etwas mehr Licht abgeschwächt.\n- **Gefolgert:** Die Atmosphäre enthält Methan und Kohlenstoffdioxid. Zusammen mit dem wenigen Ammoniak passt das zu *Modellen* mit einem Wasserozean unter einer wasserstoffreichen Hülle.\n- **Offen:** ob es diesen Ozean wirklich gibt und ob dort Leben möglich wäre. Es gab auch einen schwachen Hinweis auf Dimethylsulfid, das auf der Erde vor allem von Lebewesen stammt. Soweit ich weiß, wurde 2025 dazu nachgelegt, aber das ist umstritten und kein Nachweis von Leben.\n\n**4. Anwendung**\n- **Geschieht schon:** Die Ergebnisse werden genutzt, um weitere Beobachtungen mit dem Webb-Teleskop gezielt zu planen.\n- **Erst erhofft:** Mit dieser Methode will man später bei kleineren, erdähnlicheren Planeten mögliche Spuren von Leben finden.",
+   "coach": [
+    "Das ist vollständig. Nach meiner Einschätzung beherrschst du **„Ausgewähltes Forschungsgebiet beschreiben“**, und das Lernziel ist **gespeichert**.\n\n- **Quelle:** Titel und Datum stimmen mit dem überein, was ich über die Meldung weiß; nachgeschlagen habe ich sie jetzt nicht. Dass du offen sagst, sie aus dem Gedächtnis wiederzugeben, ist gut. Für ein Referat solltest du sie noch nachlesen.\n- **Gemessen, gefolgert, offen:** Das hast du sauber getrennt. Besonders wichtig ist, dass ein *zu Modellen passender* Ozean noch kein nachgewiesener Ozean ist.\n- **Anwendung:** Du hast richtig unterschieden, was schon geschieht und was erst erhofft wird.\n- **Nachtrag 2025:** Nach meinem Kenntnisstand hat ein Team aus Cambridge weitere Hinweise auf Dimethylsulfid gemeldet, die andere Auswertungen nicht bestätigen konnten. Deine Einordnung als umstritten passt.\n\nAls Nächstes käme **„Exoplanetenkandidaten mit der Transitmethode erklären“**. Das knüpft direkt an deine Idee an, dass der Stern etwas dunkler wird. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "14ec85b9-68f6-5400-ad43-5e8dddfddf44",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Exoplanetenkandidaten mit der Transitmethode erklären\n\nStell dir vor, **fremde Astronomen beobachten unsere Sonne**. Sie sehen nur einen Lichtpunkt und messen über viele Jahre seine Helligkeit. Den Grundgedanken hast du vorhin schon genannt: Zieht ein Planet vor dem Stern vorbei, wird dieser etwas dunkler. Das nennt man **Transit**, das Diagramm „Helligkeit über der Zeit“ heißt **Lichtkurve**.\n\nBevor ich erkläre, probier es selbst. Vermutungen reichen:\n\n1. Woran würden die Astronomen erkennen, dass eher ein umlaufender Planet dahintersteckt als eine einmalige Störung? Was könnten sie aus der Lichtkurve über seinen Umlauf ablesen?\n2. Sehen *alle* fremden Beobachter Jupiters Transit, egal aus welcher Richtung sie auf die Sonne schauen? Warum oder warum nicht?\n\nWenn du lieber zuerst ein durchgerechnetes Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Bei einem Planeten müsste die Verdunklung in gleichen Abständen wiederkommen und jedes Mal etwa gleich tief und gleich lang sein. Der Abstand wäre dann die Umlaufzeit, und aus der Tiefe könnte man vermutlich auf die Größe des Planeten schließen.\n2. Nein, nur Beobachter, die ungefähr in der Ebene der Jupiterbahn sitzen, denn sonst läuft Jupiter von ihnen aus gesehen nie vor der Sonnenscheibe vorbei, sondern darüber oder darunter.",
+   "coach": [
+    "Beides trifft den Kern.\n\n- **Wiederkehr:** Gleiche Abstände, gleiche Tiefe und gleiche Dauer sprechen für einen umlaufenden Planeten. Der Abstand zwischen den Einbrüchen ist die Umlaufzeit. Die Dauer des Einbruchs ist eine andere Zeit: So lange braucht der Planet, um vor der Scheibe vorbeizuziehen.\n- **Größe:** Richtig vermutet. Die Tiefe verrät den Anteil der Sternscheibe, den der Planet verdeckt, also seine Größe *im Verhältnis zum Stern*.\n- **Blickrichtung:** Stimmt. Wie genau „ungefähr in der Ebene“ sein muss, kannst du gleich selbst ausrechnen.\n\nEin Teleskop beobachtet einen Stern vom Beginn des ersten Tages bis zum Ende von Tag $18$. Die Tabelle nennt alle Einbrüche. Die Daten sind erfunden.\n\n| Tag | Helligkeit sinkt um |\n|---|---|\n| $2$ | $1{,}0\\,\\%$ |\n| $4$ | $0{,}3\\,\\%$ |\n| $5$ | $1{,}0\\,\\%$ |\n| $8$ | $1{,}0\\,\\%$ |\n| $11$ | $1{,}3\\,\\%$ |\n| $14$ | $1{,}0\\,\\%$ |\n| $17$ | $1{,}0\\,\\%$ |\n| $18$ | $0{,}3\\,\\%$ |\n\n**a)** Erkläre die Einbrüche mit zwei möglichen Planeten. Bestimme beide Umlaufzeiten.\n\n**b)** Erkläre den Einbruch an Tag $11$. An welchem Tag erwartest du den nächsten Einbruch dieser Art?\n\n**c)** Beide Planeten laufen auf Kreisbahnen in derselben Ebene. Der innere hat den Bahnradius $6{,}0\\cdot10^9\\,\\mathrm m$, der äußere $1{,}1\\cdot10^{10}\\,\\mathrm m$. Der Stern hat den Radius $7{,}0\\cdot10^8\\,\\mathrm m$. Die Blickrichtung eines anderen Beobachters weicht um $5{,}0^\\circ$ von dieser Ebene ab. Welche Transits kann er sehen? Behandle die Planeten dabei als Punkte.\n\n**d)** Dieser Beobachter meldet: „Der Stern hat genau einen Planeten.“ Beurteile die Meldung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zwei Planeten**\n\n- **Planet A:** Einbrüche um 1,0 % an den Tagen 2, 5, 8, (11), 14, 17. Der Abstand ist immer 3 Tage, also **T_A = 3 Tage**.\n- **Planet B:** Einbrüche um 0,3 % an den Tagen 4, (11), 18. Der Abstand ist 7 Tage, also **T_B = 7 Tage**.\n\nWeil A die kürzere Umlaufzeit hat, ist er der innere Planet (3. Keplersches Gesetz).\n\n**b) Tag 11**\n\nBeide Planeten stehen gleichzeitig vor dem Stern, deshalb addieren sich die Verdunklungen: 1,0 % + 0,3 % = 1,3 %. Das passt zur Tabelle und setzt voraus, dass sich die Planeten vor der Scheibe nicht gegenseitig verdecken.\n\nDas kleinste gemeinsame Vielfache von 3 und 7 ist 21, also erwarte ich den nächsten Doppeltransit an **Tag 11 + 21 = 32**.\nProbe: 32 = 2 + 10 · 3 und 32 = 4 + 4 · 7.\n\n**c) Beobachter mit 5,0° Abweichung**\n\nVon ihm aus gesehen läuft ein Planet in der Mitte seines Vorbeizugs um d = r · sin 5,0° neben der Sternmitte vorbei. Einen Transit gibt es nur, wenn d kleiner als der Sternradius 7,0 · 10⁸ m ist. Es ist sin 5,0° = 0,0872.\n\n- Innen: d = 6,0 · 10⁹ m · 0,0872 = 5,2 · 10⁸ m < 7,0 · 10⁸ m, also **sichtbar**\n- Außen: d = 1,1 · 10¹⁰ m · 0,0872 = 9,6 · 10⁸ m > 7,0 · 10⁸ m, also **nicht sichtbar**\n\nProbe über die Grenzwinkel sin α = R/r: innen etwa 6,7°, außen etwa 3,7°. Die 5,0° liegen dazwischen.\n\nEr sieht also nur die Transits des inneren Planeten, alle 3 Tage um 1,0 %. An Tag 11 sieht er auch nur 1,0 %.\n\n**d) Die Meldung**\n\nSo ist sie nicht haltbar. Aus seinen Daten folgt nur, dass es **mindestens** einen Planetenkandidaten mit 3 Tagen Umlaufzeit gibt. Dass er keinen zweiten Transit sieht, heißt nicht, dass es keinen zweiten Planeten gibt: Der äußere läuft von ihm aus gesehen am Stern vorbei.\n\nAußerdem ist ein regelmäßiger Einbruch allein noch kein sicherer Planet. Es könnte zum Beispiel auch ein zweiter, lichtschwacher Stern dahinterstecken. Man müsste das zusätzlich prüfen, etwa über das „Wackeln“ des Sterns im Spektrum. Damit könnte man vielleicht auch den äußeren Planeten finden.\n\nBesser wäre: „Der Stern hat mindestens einen Planetenkandidaten. Weitere Planeten sind nicht ausgeschlossen.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, und sehr sauber begründet.\n\n- **a)** Beide Folgen sind richtig getrennt: 3 Tage und 7 Tage.\n- **b)** Die Addition der Einbrüche und Tag 32 stimmen. Deine Voraussetzung, dass sich die Planeten nicht gegenseitig verdecken, ist ein guter Zusatz.\n- **c)** 5,2 · 10⁸ m und 9,6 · 10⁸ m im Vergleich mit dem Sternradius, dazu die Probe über die Grenzwinkel: einwandfrei.\n- **d)** „Mindestens ein Kandidat“ ist genau die richtige Formulierung.\n\nDamit hast du gezeigt, dass du wiederkehrende Einbrüche erklären und die Grenze durch die Blickrichtung begründen kannst. Zwei Feinheiten fehlen noch, dazu eine kurze Aufgabe (Daten erfunden):\n\nDie Lichtkurve eines Sterns zeigt an den Tagen $1$, $5$ und $9$ Einbrüche um $1{,}2\\,\\%$, die jeweils $3$ Stunden dauern.\n\n**a)** Was sagen dir die $3$ Stunden, und was sagen dir die $4$ Tage zwischen den Einbrüchen?\n\n**b)** Jemand behauptet: „Ein Planet müsste den Stern zweimal pro Umlauf gleich stark verdunkeln, einmal davor und einmal dahinter. Zwischen den Einbrüchen, etwa an Tag $3$, ist aber nichts Vergleichbares zu sehen. Also ist es kein Planet.“ Beurteile das. Was könnte ein sehr viel genaueres Teleskop an Tag $3$ messen, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Die 3 Stunden und die 4 Tage**\n\n- **3 Stunden:** So lange dauert ein Transit, also die Zeit, in der der Planet vor der Sternscheibe vorbeizieht. Sie hängt davon ab, wie schnell er ist und wie lang sein Weg vor der Scheibe ist (durch die Mitte länger als am Rand).\n- **4 Tage:** Das ist der Abstand zwischen zwei Transits (1 → 5 → 9) und damit die Umlaufzeit.\n\n**b) Die Behauptung**\n\nSie ist falsch. Vor dem Stern und hinter dem Stern passiert nicht dasselbe:\n\n- **Davor:** Der Planet verdeckt einen Teil der hell leuchtenden Sternscheibe, hier 1,2 %.\n- **Dahinter:** Der Stern verdeckt den Planeten. Es fehlt dann nur das Licht, das vom Planeten selbst kommt (reflektiertes Sternlicht und Wärmestrahlung). Das ist viel weniger als 1,2 %.\n\nDass an Tag 3 nichts Vergleichbares zu sehen ist, spricht also nicht gegen einen Planeten.\n\n**Mit einem viel genaueren Teleskop** erwarte ich an Tag 3 (bei einer Kreisbahn genau in der Mitte zwischen zwei Transits) einen sehr kleinen Einbruch von etwa 3 Stunden Dauer. Kurz davor sieht man Stern und Planet zusammen, während der Bedeckung nur den Stern.\n\n**Grobe Abschätzung**, wenn der Stern so wie die Sonne ist (das ist meine Annahme):\n\n- Bahnradius nach Kepler: a = (4/365)^(2/3) AE ≈ 0,049 AE ≈ 7,4 · 10⁹ m\n- Planetenradius: √0,012 · 7,0 · 10⁸ m ≈ 7,7 · 10⁷ m\n- Reflektiert der Planet alles Licht wie eine matte oder spiegelnde Kugel, liegt der Anteil größenordnungsmäßig höchstens bei (R_P/a)² ≈ (0,0104)² ≈ 0,01 %\n\nDas ist rund hundertmal kleiner als der Transit. Im Infraroten wäre der Effekt vermutlich größer, weil der heiße Planet dort im Vergleich zum Stern mehr abstrahlt.\n\nWäre der Einbruch an Tag 3 dagegen deutlich, etwa einige Zehntel Prozent, dann würde der Begleiter selbst stark leuchten. Das spräche eher für einen zweiten Stern als für einen Planeten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch das ist vollständig richtig. Du hast **„Exoplanetenkandidaten mit der Transitmethode erklären“** nach meiner Einschätzung sicher drauf, und das Lernziel ist **gespeichert**.\n\n- **Zwei Zeiten:** Du hast Transitdauer und Umlaufzeit klar getrennt und auch gesagt, wovon die Dauer abhängt. Dazu gehört außerdem, wie groß der Stern ist.\n- **Zweiter Einbruch:** Du hast die Behauptung richtig widerlegt. Hinter dem Stern fehlt nur das Licht, das vom Planeten selbst kommt.\n- **Abschätzung:** Deine Werte (0,049 AE, Planetenradius 7,7 · 10⁷ m, rund 0,01 % als grobe Obergrenze für reflektiertes Licht) stimmen. Die Annahme eines sonnenähnlichen Sterns hast du offen genannt.\n\nAls Nächstes käme **„Exoplanetenkandidaten mit Stern-Radialbewegungen erklären“**. Dabei geht es um das „Wackeln“ des Sterns, das du schon zweimal ins Spiel gebracht hast. Wollen wir weitermachen, oder hast du noch Fragen zum Transit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "49bb609a-bfb7-5391-9120-f5fc737efb9a",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Exoplanetenkandidaten mit Stern-Radialbewegungen erklären\n\nJupiter läuft um die Sonne. **Aber steht die Sonne dabei still?** Das „Wackeln“ hast du schon selbst erwähnt. Jetzt geht es darum, *wie* es zustande kommt und was man daraus schließen darf.\n\nProbier es zuerst selbst, Vermutungen reichen:\n\n1. Warum bewegt sich der Stern überhaupt, wenn ein Planet um ihn läuft? Um welchen Punkt, und wie groß ist seine Bewegung im Vergleich zu der des Planeten?\n2. Was passiert mit den Spektrallinien des Sterns, während er sich auf uns zu und von uns weg bewegt?\n3. Gibt es eine Blickrichtung, aus der man davon gar nichts messen würde?\n\nWenn du lieber zuerst eine Erklärung mit Zahlenbeispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Stern und Planet ziehen sich gegenseitig an und laufen deshalb beide um den gemeinsamen Schwerpunkt. Weil der Stern viel mehr Masse hat, ist sein Kreis viel kleiner und er ist viel langsamer als der Planet, bei gleicher Umlaufzeit.\n2. Kommt er auf uns zu, verschieben sich die Linien ins Blaue, entfernt er sich, ins Rote, und das regelmäßig im Takt des Umlaufs; schaut man genau senkrecht auf die Bahnebene, misst man nichts, weil er sich dann nie auf uns zu oder von uns weg bewegt.",
+   "coach": [
+    "Alle drei Punkte stimmen: gemeinsamer Schwerpunkt, gleiche Umlaufzeit, Blau- und Rotverschiebung und der Blick senkrecht auf die Bahn.\n\nZum Rechnen brauchst du noch zwei Beziehungen:\n\n- **Dopplereffekt:** $\\dfrac{\\Delta\\lambda}{\\lambda_0}=\\dfrac{v}{c}$. Dabei ist $v$ nur die Geschwindigkeit längs der Blickrichtung, positiv beim Entfernen.\n- **Schwerpunkt:** $M_\\text{Stern}\\cdot v_\\text{Stern}=m_\\text{Planet}\\cdot v_\\text{Planet}$\n\nJetzt du. Eine Linie eines Sterns hat im Labor die Wellenlänge $600\\,\\mathrm{nm}$. Die Tabelle zeigt ihre Verschiebung $\\Delta\\lambda$ gegenüber dem Laborwert. Die Daten sind erfunden. Nimm an, dass der Stern auf einer Kreisbahn läuft. Die Tabelle enthält auch den größten und den kleinsten Wert, den die Verschiebung erreicht. Der Stern wurde auch zwischen den Zeitpunkten der Tabelle beobachtet. Nach Tag $1$ erreicht die Verschiebung ihren größten Wert erst an Tag $5$ wieder. Rechne mit $c=3{,}0\\cdot10^8\\,\\mathrm{m/s}$.\n\n| Tag | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |\n|---|---|---|---|---|---|---|---|---|---|\n| $\\Delta\\lambda$ in $10^{-4}\\,\\mathrm{nm}$ | $3{,}0$ | $5{,}0$ | $3{,}0$ | $1{,}0$ | $3{,}0$ | $5{,}0$ | $3{,}0$ | $1{,}0$ | $3{,}0$ |\n\n**a)** Bestimme die Periode und den Mittelwert, um den die Verschiebung schwankt.\n\n**b)** Berechne das Tempo, mit dem sich das ganze System von uns entfernt. Berechne auch das größte Tempo des Sterns gegenüber dem Schwerpunkt längs der Blickrichtung.\n\n**c)** Jemand sagt: „Alle Werte sind positiv. Der Stern entfernt sich immer, also kreist er nicht.“ Finde den Denkfehler. In welche Richtung bewegt sich ein möglicher Planet an Tag $3$ gegenüber dem Schwerpunkt?\n\n**d)** Wir nehmen zuerst an, dass unsere Blickrichtung in der Bahnebene liegt. Ein Modell liefert für den Planeten das Bahntempo $1{,}3\\cdot10^5\\,\\mathrm{m/s}$. Wievielmal so viel Masse wie der Planet hat der Stern? Was ändert sich für die Masse des Planeten, wenn wir in Wahrheit schräg auf die Bahn blicken? Die Masse des Sterns bleibt gleich. Der Planet hat viel weniger Masse als der Stern. In dieser Näherung bleibt das Bahntempo des Planeten bei gleicher Umlaufzeit gleich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Periode und Mittelwert**\n\n- Die größten Werte liegen an Tag 1 und Tag 5, dazwischen kommt der größte Wert nicht vor. Also ist die **Periode 4 Tage**.\n- Mittelwert: (5,0 + 1,0)/2 · 10⁻⁴ nm = **3,0 · 10⁻⁴ nm**. Die Schwankung (Amplitude) ist 2,0 · 10⁻⁴ nm.\n\n**b) Geschwindigkeiten** mit v = c · Δλ/λ₀\n\n- System: v = 3,0 · 10⁸ m/s · (3,0 · 10⁻⁴ nm / 600 nm) = **150 m/s**, von uns weg\n- Stern um den Schwerpunkt: v = 3,0 · 10⁸ m/s · (2,0 · 10⁻⁴ nm / 600 nm) = **100 m/s**\n\nProbe: Der größte Wert 5,0 · 10⁻⁴ nm ergibt 250 m/s, also 150 + 100. Das passt.\n\n**c) Denkfehler**\n\nDie gemessene Geschwindigkeit setzt sich aus zwei Teilen zusammen: der gleichbleibenden Bewegung des ganzen Systems (150 m/s) und dem Kreisen um den Schwerpunkt (bis ±100 m/s). Weil 150 größer als 100 ist, bleibt die Summe immer positiv. Das Kreisen erkennt man an der regelmäßigen Schwankung um den Mittelwert, nicht am Vorzeichen.\n\nAn Tag 3 ist die Verschiebung am kleinsten: 150 m/s − 100 m/s = 50 m/s. Gegenüber dem Schwerpunkt kommt der Stern also mit 100 m/s auf uns zu. Der Planet liegt immer auf der anderen Seite des Schwerpunkts und läuft entgegengesetzt, er bewegt sich an Tag 3 also **von uns weg**.\n\n**d) Massen**\n\nAus M · v_Stern = m · v_Planet folgt:\n\nM/m = v_Planet / v_Stern = 1,3 · 10⁵ m/s / 100 m/s = **1300**\n\n**Schräger Blick:** Wir messen dann nur den Anteil der Sternbewegung längs der Blickrichtung. Ist i der Winkel zwischen Blickrichtung und der Senkrechten auf die Bahnebene, gilt 100 m/s = v_Stern · sin i. Das wahre Tempo des Sterns ist also 100 m/s / sin i und damit größer.\n\nWeil M und v_Planet gleich bleiben, ist m = M · v_Stern / v_Planet ebenfalls **größer**, nämlich um den Faktor 1/sin i. Der Wert M/1300 ist also nur eine **Mindestmasse**. Bei i = 30° wäre der Planet zum Beispiel doppelt so schwer (M/650).\n\nBei fast senkrechtem Blick auf die Bahn könnte der Begleiter sogar so schwer sein, dass er gar kein Planet ist. Dann würde auch die Näherung „viel weniger Masse als der Stern“ nicht mehr gelten. Ein Transit würde helfen, weil man dann wüsste, dass i nahe 90° liegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, auch die Begründungen.\n\n- **a) und b):** Periode 4 Tage, Mittelwert 3,0 · 10⁻⁴ nm, System 150 m/s und Stern 100 m/s. Die Trennung der beiden Bewegungen ist sauber.\n- **c):** Es zählt die Schwankung um den Mittelwert, nicht das Vorzeichen. Der Planet läuft an Tag 3 von uns weg.\n- **d):** 1300 und die Mindestmasse sind gut mit sin i begründet. Dein Hinweis, dass ein Transit hier hilft, ist sehr gut.\n\nEine Frage zur Aussagekraft fehlt noch (Daten erfunden):\n\nBei einem anderen Stern schwanken die Spektrallinien periodisch mit $12$ Tagen. Man weiß außerdem, dass sich der Stern selbst in $12$ Tagen einmal um seine Achse dreht und dass seine Helligkeit leicht im selben Takt schwankt.\n\n**a)** Wie könnte so eine Linienverschiebung **ohne Planeten** zustande kommen? Erkläre, wie das geht, obwohl der Stern als Ganzes dabei nicht wackelt.\n\n**b)** Ist damit bewiesen, dass es keinen Planeten gibt? Welche Beobachtung würde beim Entscheiden helfen?\n\nEin Tipp, falls du ihn brauchst: Überlege, wie sich die linke und die rechte Hälfte eines rotierenden Sterns relativ zu dir bewegen. Du darfst auch gern nach einer Erklärung fragen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Linienverschiebung ohne Planet: ein Fleck auf dem rotierenden Stern**\n\nDreht sich der Stern, kommt die eine Hälfte (sagen wir links) auf uns zu, ihr Licht ist blauverschoben. Die rechte Hälfte entfernt sich, ihr Licht ist rotverschoben. Weil wir den Stern nur als Punkt sehen, überlagert sich beides zu einer verbreiterten Linie. Ohne Fleck ist sie symmetrisch und bleibt an ihrem Platz.\n\nEin dunkler Fleck (wie ein Sonnenfleck) nimmt einen Teil des Lichts von *einer* Seite weg:\n\n- **Fleck links:** Es fehlt blauverschobenes Licht, die Linienmitte rutscht scheinbar ins **Rote**.\n- **Fleck in der Mitte:** keine Verschiebung, aber der Stern ist am dunkelsten.\n- **Fleck rechts:** Es fehlt rotverschobenes Licht, die Linie rutscht scheinbar ins **Blaue**.\n- **Fleck auf der Rückseite:** keine Verschiebung, volle Helligkeit.\n\nDas wiederholt sich mit der Drehdauer, also alle 12 Tage, und passt zur Helligkeitsschwankung. Der Stern als Ganzes bewegt sich dabei nicht, nur die Form der Linie wird unsymmetrisch.\n\n**b) Ist damit ein Planet ausgeschlossen?**\n\nNein. Der Fleck ist eine mögliche und hier naheliegende Erklärung, aber kein Beweis. Ein Planet könnte zufällig oder durch Gezeitenwirkung auch 12 Tage Umlaufzeit haben. Außerdem könnte ein Planet mit anderer Periode ein schwächeres Signal erzeugen, das im Fleckensignal untergeht.\n\n**Beobachtungen zum Entscheiden:**\n\n| Beobachtung | spricht für Fleck | spricht für Planet |\n|---|---|---|\n| Linienform genau untersuchen | Form ändert sich im 12-Tage-Takt | Linie verschiebt sich als Ganzes |\n| über viele Monate messen | Stärke und Takt ändern sich, weil Flecken entstehen und vergehen | Schwankung bleibt gleichmäßig |\n| auch im Infraroten messen | Verschiebung wird voraussichtlich kleiner, weil sich der Fleck dort weniger abhebt | gleiche Geschwindigkeit bei allen Wellenlängen |\n\nAm meisten würde ich der Langzeitmessung zusammen mit der Linienform trauen. Beides könnte auch gleichzeitig vorkommen: Bleibt nach Abzug des Fleckeneffekts eine gleichmäßige Schwankung übrig, spräche das für einen zusätzlichen Planeten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, auch das stimmt. **„Exoplanetenkandidaten mit Stern-Radialbewegungen erklären“** hast du nach meiner Einschätzung verstanden, und das Lernziel ist **gespeichert**.\n\n- **Fleck:** Die Richtungen sind richtig. Fehlt links blaues Licht, rutscht die Linienmitte scheinbar ins Rote, und umgekehrt. Dass sich dabei die Linienform ändert, ist der entscheidende Unterschied.\n- **Grenze des Nachweises:** Du schließt den Planeten nicht vorschnell aus und nennst Beobachtungen, die wirklich zwischen den Erklärungen unterscheiden können.\n\nAls Nächstes ist in dieser Lerneinheit **1 Lernkarte fällig**. Danach käme **„Physikalische Methoden im Forschungsgebiet anwenden“**, wo du Transit und Modelle zusammenbringst. Wollen wir so weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6dca3b0a-c872-543b-808f-97e855f5fafd",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine bestätigten Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, falls dieser Zugang inzwischen abgelaufen ist (er gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Für diese Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist. Danach geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5031dfc-6d25-5a04-850a-5c7d8a254c21"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "9f894e2c-8367-5b53-bc05-02b3b403375b",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die fällige Lernkarte geübt und bewertet. Wir können mit dem Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Methoden im Forschungsgebiet anwenden\n\nDie Kernfrage lautet: **Was verrät eine winzige Abdunkelung eines Sterns über seinen Planeten, und wie sicher ist diese Antwort?** Der Weg dorthin:\n\n1. **Modell** aufstellen und die Annahmen nennen\n2. **Vorhersage** berechnen\n3. mit der **Messung** vergleichen\n4. **prüfen**, ob auch eine andere Erklärung passt\n\n### Kleiner Stern, großer Einbruch\n\nEin Planet mit dem Radius $7{,}0\\cdot10^6\\,\\mathrm m$ zieht vor einem kleinen roten Stern vorbei. Der Stern hat den Radius $1{,}4\\cdot10^8\\,\\mathrm m$. Alle Daten sind Modellwerte.\n\n**a)** Sage vorher, um wie viel Prozent die Helligkeit sinkt. Nenne deine Annahmen.\n\n**b)** Ein Teleskop erkennt Einbrüche ab $0{,}050\\,\\%$. Wie groß muss ein Planet mindestens sein, damit es ihn vor einem Stern mit dem Radius $7{,}0\\cdot10^8\\,\\mathrm m$ bemerkt? Würde es den Planeten aus a) dort finden?\n\n**c)** Beim kleinen Stern misst das Teleskop nur $0{,}20\\,\\%$. Messfehler sind vernachlässigbar. Eine Forscherin behält alle Annahmen des einfachen Modells aus a) bei und ändert nur den Planetenradius. Sie schließt: „Der Planet ist kleiner als gedacht.“ Ein Kollege behält dagegen den Planetenradius aus a) bei. Er vermutet: Im selben Bildpunkt liegt ein zweiter Stern. Dieser liefert $20\\,\\%$ des gesamten Lichts. Zeige, dass auch die Erklärung des Kollegen zum Messwert passt. Welche Annahme des einfachen Modells ist dann verletzt?\n\n**d)** Ein Teleskop mit höherer Auflösung kann das Licht des kleinen Sterns allein messen, auch wenn es eine zweite Quelle gibt. Sage für beide Erklärungen vorher, um wie viel Prozent der kleine Stern allein dunkler wird.\n\nDu kannst alles auf einmal oder Schritt für Schritt lösen. Fang gern mit a) an. Wenn dir die Transitmethode noch neu ist, erkläre ich sie dir vorher an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5031dfc-6d25-5a04-850a-5c7d8a254c21"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Annahmen: Der Planet ist eine dunkle Scheibe, die selbst nicht leuchtet. Er liegt ganz vor dem Stern. Die Sternscheibe ist überall gleich hell (keine Randverdunkelung, keine Flecken). Alles gemessene Licht kommt von diesem einen Stern.\n\nDann ist der Einbruch das Verhältnis der Kreisflächen:\nΔF/F = (πR_P²)/(πR_S²) = (7,0·10⁶ / 1,4·10⁸)² = 0,050² = 0,0025 = **0,25 %**\n\n**b)** 0,050 % = 0,00050, also R_min = R_S·√0,00050 = 7,0·10⁸ m · 0,02236 ≈ **1,6·10⁷ m**\n\nDer Planet aus a) hätte dort (7,0·10⁶ / 7,0·10⁸)² = 0,010² = **0,010 %**. Das liegt unter 0,050 %, also würde das Teleskop ihn **nicht finden**.\n\n**c)** Forscherin: R_P = 1,4·10⁸ m · √0,0020 ≈ 6,3·10⁶ m.\n\nKollege: Der kleine Stern liefert nur 80 % des Gesamtlichts. Der Planet verdeckt 0,25 % davon, der zweite Stern bleibt unverändert:\n0,0025 · 0,80 = 0,0020 = **0,20 %**, das passt zum Messwert.\n\nVerletzt ist die Annahme, dass alles gemessene Licht vom bedeckten Stern kommt. Das zusätzliche Licht „verdünnt“ den Einbruch.\n\n**d)** Gemessen wird nur noch der kleine Stern:\n- Forscherin (kleinerer Planet, kein Fremdlicht im Bildpunkt): weiterhin **0,20 %**\n- Kollege (Planet wie in a), zweiter Stern abgetrennt): **0,25 %**\n\nMit dieser Messung könnte man also zwischen beiden Erklärungen entscheiden, wenn das Teleskop den Unterschied von 0,05 Prozentpunkten sicher messen kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst, alle vier Teile stimmen:\n\n- **a)** 0,25 %, mit den nötigen Annahmen des Modells.\n- **b)** Du hast richtig zurückgerechnet (R_min ≈ 1,6·10⁷ m) und erkannt, dass der kleine Planet mit 0,010 % vor dem großen Stern unentdeckt bliebe.\n- **c)** Du hast gezeigt, dass zwei verschiedene Erklärungen denselben Messwert von 0,20 % liefern, und die verletzte Annahme benannt.\n- **d)** Du hast daraus zwei unterscheidbare Vorhersagen abgeleitet (0,20 % gegen 0,25 %) und die nötige Messgenauigkeit mitbedacht.\n\nEine kleine Ergänzung: Misst das Teleskop 0,25 %, spricht das für den zweiten Stern gegenüber der Erklärung mit dem kleineren Planeten. Bewiesen ist er damit noch nicht, denn das einfache Modell lässt zum Beispiel die Randverdunkelung weg.\n\nDamit ist **„Physikalische Methoden im Forschungsgebiet anwenden“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes käme **„Strahlungsgleichgewichte und Lebensbedingungen abschätzen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Transit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c0d5040-92e4-50f6-9695-9d33d889a080",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 8
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strahlungsgleichgewichte und Lebensbedingungen abschätzen\n\nBeim Transit ging es um die Größe eines Planeten. Jetzt fragen wir: **Wie warm ist ein Himmelskörper, und was sagt das über mögliches Leben?**\n\n**Die Grundidee:** Bleibt die Temperatur im Mittel gleich und gibt es keine weitere Energiequelle, dann wird genauso viel Leistung abgegeben wie aufgenommen.\n\n- **Aufnahme:** Das Sternlicht fällt auf den Querschnitt πR². Den Anteil a (die Albedo) wirft der Körper zurück.\n- **Abgabe:** Die warme Fläche strahlt mit σT⁴ je Quadratmeter. Welche Fläche warm ist, legt dein Modell fest.\n\n**Beispiel Mond:** Nimmt man nur die Tagseite als gleichmäßig warm an, gilt\n\n$$(1-a)\\,S\\,\\pi R^2 = 2\\pi R^2\\,\\sigma T^4$$\n\nMit a = 0,11 und S = 1361 W/m² folgt T ≈ 321 K. Gemessen werden mittags am Äquator rund 390 K, das Modell glättet also große Unterschiede. Und obwohl 321 K zu flüssigem Wasser passen könnten, gibt es dort keine Seen, weil der Luftdruck fehlt.\n\n### Jetzt du: Ein heller Eismond\n\nEin erfundener Mond wirft $60\\,\\%$ des Sternlichts zurück. Gemittelt über seine ganze Oberfläche und ein ganzes Jahr nimmt er $40\\,\\mathrm{W/m^2}$ Sternlicht auf. Im selben Mittel gibt er $43\\,\\mathrm{W/m^2}$ als Wärmestrahlung ab. Seine Oberfläche wird dabei weder wärmer noch kälter. Sie strahlt wie ein schwarzer Körper. Verwende $\\sigma=5{,}67\\cdot10^{-8}\\,\\mathrm{W/(m^2\\,K^4)}$.\n\n**a)** Kann das Sternlicht allein die Abgabe decken? Begründe und berechne einen möglichen Fehlbetrag.\n\n**b)** Nimm für diesen Teil an, dass die Oberfläche überall gleich warm ist. Schätze die Temperatur ab, die zur gemessenen Abgabe gehört. Welche Temperatur hätte der Mond im selben Modell, wenn er nur das Sternlicht als Quelle hätte?\n\n**c)** Jemand rechnet: „Der Mond nimmt nur $0{,}40\\cdot40\\,\\mathrm{W/m^2}=16\\,\\mathrm{W/m^2}$ auf.“ Finde den Fehler. Wie viel Sternlicht trifft im Mittel auf jeden Quadratmeter der Oberfläche?\n\n**d)** Eine Schülerin schließt aus b): „Auf und in diesem Mond gibt es nirgends flüssiges Wasser.“ Beurteile den Schluss. Benutze dazu die Annahme aus b) und dein Ergebnis aus a).\n\nDu kannst wieder mit a) anfangen oder alles auf einmal lösen. Frag gern nach, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Nein, das Sternlicht reicht nicht. Aufgenommen werden im Mittel 40 W/m², abgegeben 43 W/m². Weil die Temperatur gleich bleibt, müssen die fehlenden\n43 W/m² − 40 W/m² = **3 W/m²**\naus einer anderen Quelle kommen, zum Beispiel aus dem Inneren (Gezeitenreibung oder radioaktiver Zerfall).\n\n**b)** Jeder Quadratmeter strahlt gleich: σT⁴ = Abgabe, also T = (P/σ)^(1/4).\n\n- Mit der gemessenen Abgabe: T = (43 / 5,67·10⁻⁸)^(1/4) K ≈ **166 K** (etwa −107 °C)\n- Nur mit Sternlicht: T = (40 / 5,67·10⁻⁸)^(1/4) K ≈ **163 K** (etwa −110 °C)\n\nProbe: 5,67·10⁻⁸ · 166⁴ ≈ 43,1 W/m², das passt. Die zusätzliche Quelle macht also nur etwa 3 K aus.\n\n**c)** Die 40 W/m² sind schon das *aufgenommene* Licht. Die Albedo wurde in der Rechnung also ein zweites Mal abgezogen. Aufgenommen wird der Anteil 1 − 0,60 = 0,40 des eintreffenden Lichts:\n0,40 · S_mittel = 40 W/m², also S_mittel = **100 W/m²**.\nDavon werden 60 W/m² zurückgeworfen und 40 W/m² aufgenommen.\n\n**d)** Der Schluss ist so nicht haltbar.\n\n- Die 166 K gelten nur im Modell mit überall gleicher Temperatur, und auch dort nur für die Oberfläche. Einzelne Stellen können wärmer oder kälter sein. Allerdings liegt der Mittelwert über 100 K unter 273 K, und ich weiß nichts über einen Luftdruck. Flüssiges Wasser offen auf der Oberfläche halte ich deshalb für unwahrscheinlich.\n- Über das Innere sagt b) nichts. Nach a) fließen 3 W/m² von innen nach außen (wenn die Quelle innen liegt). Dann muss es nach unten wärmer werden, und Eis dämmt. In der Tiefe könnte es also flüssiges Wasser geben, etwa als Ozean unter dem Eis, vor allem wenn Salze den Gefrierpunkt senken.\n\nNachgewiesen ist das damit aber nicht. Dafür müsste man mehr über die Dicke und Wärmeleitung des Eises oder Messungen zum Inneren haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch hier stimmt alles:\n\n- **a)** Du hast den Fehlbetrag von 3 W/m² bestimmt und als Hinweis auf eine weitere Energiequelle gedeutet.\n- **b)** 166 K und 163 K sind richtig. Die zusätzlichen 3 W/m² ändern die Temperatur nur um etwa 3 K.\n- **c)** Du hast die doppelt abgezogene Albedo erkannt und auf 100 W/m² einfallendes Licht zurückgerechnet.\n- **d)** Du hast sauber zwischen Oberfläche und Innerem getrennt und gesagt, dass ein Ozean unter dem Eis möglich, aber nicht nachgewiesen ist.\n\nDamit ist **„Strahlungsgleichgewichte und Lebensbedingungen abschätzen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme **„Planetenatmosphären mit Spektren untersuchen“**. Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Strahlungsgleichgewicht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 10
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist. Danach geht es mit den Planetenatmosphären weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "9f894e2c-8367-5b53-bc05-02b3b403375b",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die fällige Lernkarte geübt und bewertet. Wir können mit den Planetenatmosphären weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Planetenatmosphären mit Spektren untersuchen\n\nJetzt fragen wir: **Wie findet man heraus, welche Gase einen Planeten umgeben, ohne dort eine Probe zu nehmen?**\n\n**Die Grundidee:** Moleküle absorbieren nur bei bestimmten Wellenlängen, nämlich dort, wo die Photonenenergie zu einem Abstand ihrer Energieniveaus passt. Läuft Licht durch eine Atmosphäre, entsteht so ein Muster aus Banden. Dieses vergleicht man mit Referenzspektren aus dem Labor.\n\n**Beispiel Transit** (erfundene Werte): Bei 1,25 µm fehlen während des Transits 1,50 % des Sternlichts, bei 1,40 µm 1,60 % und bei 1,65 µm 1,50 %. Das zusätzliche Fehlen bei 1,40 µm passt zu Wasserdampf im dünnen Gasring um den Planeten, sofern der Unterschied größer ist als die Messunsicherheit.\n\n### Jetzt du: Wessen Luft sehen wir im Marslicht?\n\nEin Teleskop auf der Erde nimmt in derselben Nacht das Licht von Mond und Mars auf. Beide stehen gleich hoch am Himmel. Beide werfen Sonnenlicht zurück. Der Mond hat fast keine Atmosphäre. Die Tabelle zeigt, welcher Anteil des Lichts gegenüber dem ungestörten Sonnenlicht fehlt. Die Zahlen sind Modellwerte. Unterschiede der Böden sind schon herausgerechnet. Im Modell geht auf dem letzten Stück des Weges zum Teleskop in jedem Bereich bei Mondlicht und Marslicht derselbe Anteil verloren.\n\n| Bereich | Mondlicht | Marslicht |\n|---|---|---|\n| $0{,}76\\,\\mathrm{\\mu m}$ | $30\\,\\%$ | $30\\,\\%$ |\n| $1{,}4\\,\\mathrm{\\mu m}$ | $60\\,\\%$ | $60\\,\\%$ |\n| $2{,}0\\,\\mathrm{\\mu m}$ | $20\\,\\%$ | $40\\,\\%$ |\n\nDie Referenzspektren aus dem Labor zeigen folgende Absorptionsbanden:\n\n| Gas | Lage der Bande |\n|---|---|\n| Wasserdampf | $1{,}4\\,\\mathrm{\\mu m}$ |\n| Kohlenstoffdioxid | $2{,}0\\,\\mathrm{\\mu m}$ |\n| Sauerstoff | $0{,}76\\,\\mathrm{\\mu m}$ |\n\n**a)** Warum fehlt auch im Mondlicht ein Teil des Lichts, obwohl der Mond fast keine Atmosphäre hat? Wozu dient hier die Messung am Mond?\n\n**b)** Bei welcher Wellenlänge fehlt im Marslicht mehr Licht als im Mondlicht? Ordne die gemessene Bande einer Bande in den Referenzspektren zu. Begründe damit, welches Gas in der Marsatmosphäre vorkommen könnte.\n\n**c)** Im Modell lässt jede Atmosphäre einen festen Anteil des Lichts durch. Beim Mars zählen Hinweg und Rückweg des Lichts zusammen. Jemand sagt: „Die Marsatmosphäre allein hält bei $2{,}0\\,\\mathrm{\\mu m}$ genau $40\\,\\%-20\\,\\%=20\\,\\%$ zurück.“ Finde den Fehler und berechne den richtigen Anteil.\n\n**d)** Die Fehlergrenze jedes Werts beträgt $2\\,\\%$ des ungestörten Lichts. Beurteile den Satz „Auf dem Mars gibt es keinen Wasserdampf“. Schlage eine bessere Messung vor. Begründe, warum sie schwächere Spuren von Wasserdampf zeigen könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Auch das Mondlicht muss durch die **Erdatmosphäre**, bevor es das Teleskop erreicht, und dort absorbieren Gase einen Teil. Die Mondmessung dient als Vergleich: Sie zeigt, was allein auf dem letzten Stück durch unsere Luft verloren geht. Nur was beim Mars **zusätzlich** fehlt, kann vom Mars kommen.\n\n**b)** Nur bei **2,0 µm** fehlt im Marslicht mehr (40 % statt 20 %). Dort liegt die Bande von **Kohlenstoffdioxid**, also spricht das für CO₂ in der Marsatmosphäre.\n\n**c)** Die Anteile darf man nicht einfach subtrahieren, weil die Atmosphären nacheinander wirken und sich die durchgelassenen Anteile **multiplizieren**. Die 20 Prozentpunkte beziehen sich auf das ungestörte Sonnenlicht und nicht auf das Licht, das auf die Marsatmosphäre trifft.\n\n- Erde (aus der Mondmessung): T_E = 0,80\n- Mars und Erde zusammen: T_M · T_E = 0,60\n- T_M = 0,60 / 0,80 = 0,75\n\nDie Marsatmosphäre hält auf Hin- und Rückweg zusammen also **25 %** zurück. Probe: 100 → 75 → 75 · 0,80 = 60 ✓\n\n**d)** Der Satz ist zu stark. Bei 1,4 µm ist kein Unterschied messbar, aber das heißt nur, dass kein Wasserdampf **nachgewiesen** wurde.\n\nJeder Wert kann um 2 Prozentpunkte abweichen, ein Unterschied bis etwa 4 Punkte könnte also unbemerkt bleiben. Durch die Erdatmosphäre kommen nur 40 % des Lichts. Der Mars könnte davon 4/40 = **rund 10 %** schlucken, ohne dass man es sicher merkt.\n\nBesser wäre eine Messung mit einem **Weltraumteleskop** (oder einer Sonde am Mars). Dann fällt der Wasserdampf der Erde weg, der hier 60 % verschluckt. Man vergleicht direkt mit dem ungestörten Sonnenlicht, und 100 % statt 40 % des Lichts tragen ein mögliches Marssignal. Bei gleicher Fehlergrenze von 2 Punkten je Wert fiele dann schon eine Absorption von etwa 4 % auf. Außerdem stören keine Schwankungen der Luftfeuchte zwischen Mond- und Marsmessung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig:\n\n- **a)** Du hast die Erdluft als Ursache erkannt und die Mondmessung als Vergleich erklärt.\n- **b)** Die zusätzliche Absorption bei 2,0 µm spricht für CO₂.\n- **c)** Du hast als Quotienten gerechnet: 0,60 / 0,80 = 0,75. Die Marsatmosphäre hält also 25 % zurück.\n- **d)** Du hast „nicht nachgewiesen“ von „nicht vorhanden“ unterschieden, die Nachweisgrenze auf etwa 10 % abgeschätzt und eine bessere Messung begründet. Die Abschätzung ging über die Frage hinaus.\n\nDamit ist **„Planetenatmosphären mit Spektren untersuchen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes käme **„Exoplanetensuche und Habitabilität quellenkritisch beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Spektren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Exoplanetensuche und Habitabilität quellenkritisch beurteilen\n\nZum Abschluss fügst du alles zusammen: **Was darf man einer Meldung über eine „zweite Erde“ glauben?**\n\n**Die Grundidee:** Jede Nachweismethode misst etwas anderes. Der Transit liefert Hinweise auf die Größe eines Planeten, die Radialbewegung auf seine Mindestmasse. Bei jeder Quelle lohnt es sich zu fragen: Was wurde **gemessen**, was **gefolgert**, was nur **vermutet**?\n\n**Beispiel:** „Radius doppelt so groß wie der der Erde, Masse unbekannt“ belegt noch keine zweite Erde. Ohne Masse kennt man die Dichte nicht und weiß also nicht, woraus der Planet besteht. „Nicht belegt“ heißt dabei nicht „falsch“.\n\n### Jetzt du: Drei Quellen zu Kandidat W\n\nDie drei Quellentexte sind für diese Aufgabe geschrieben. Stern und Kandidat W sind erfunden.\n\n**Quelle P, Fachartikel von** $2021$**:** „Die Linien des Sterns verschieben sich mit einer Periode von $40$ Tagen. Ein Begleiter W mit mindestens $3$ Erdmassen würde das erklären. An seinem Ort schätzen wir die Bestrahlungsstärke auf $1400\\,\\mathrm{W/m^2}$, mit einer Fehlergrenze von $200\\,\\mathrm{W/m^2}$. Alle Daten sind im Anhang.“\n\n**Quelle Q, Fachartikel einer anderen Gruppe von** $2024$**:** „Mit einem anderen Teleskop haben wir den Stern $130$ Tage lang ohne Lücke beobachtet. Ein Transit von W würde die Helligkeit um rund $0{,}05\\,\\%$ senken. Einbrüche ab $0{,}01\\,\\%$ wären uns aufgefallen. Wir fanden keine. Dunkle Flecken auf dem rotierenden Stern verändern seine Helligkeit mit einer Periode von $40$ Tagen.“\n\n**Quelle R, Internetseite einer Amateurgruppe von** $2022$**:** „Wir haben den Stern in zehn Nächten hintereinander mit unserem eigenen Teleskop beobachtet. Einbrüche ab $0{,}5\\,\\%$ wären uns aufgefallen. Wir fanden keine. Also zieht vor diesem Stern kein Planet vorbei.“\n\n**a)** Q und R bringen beide eigene Daten mit, und beide finden keine Einbrüche. Vergleiche, was jede der beiden Messreihen über Transits von W aussagt. Welcher Satz in R geht zu weit?\n\n**b)** Jemand sagt: „Q findet keine Transits. Also gibt es W nicht.“ Beurteile das. Welche andere Beobachtung in Q ist für W das größere Problem?\n\n**c)** Auf die Erde treffen rund $1361\\,\\mathrm{W/m^2}$. Vergleiche das mit der Angabe in P. Nenne dann zwei weitere Größen, die man für einen Vergleich von W mit der Erde kennen müsste. Zeige für jede an einem Himmelskörper unseres Sonnensystems, warum sie zählt.\n\n**d)** Schlage eine Messung vor, die zwischen Flecken und Begleiter unterscheiden kann. Sage beide möglichen Ergebnisse vorher. Formuliere dann ein Urteil in zwei Sätzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ein Transit von W sollte rund 0,05 % ausmachen.\n\n- **Q:** Die Nachweisgrenze (0,01 %) liegt fünfmal unter diesem Wert. In 130 Tagen ohne Lücke passen bei 40 Tagen Periode mindestens 3 Durchgänge (130 / 40 = 3,25). Solche Transits hätte Q also sehen müssen.\n- **R:** Die Grenze (0,5 %) ist zehnmal so groß wie der erwartete Einbruch, R hätte W also gar nicht bemerken können. Außerdem decken zehn Nächte höchstens ein Viertel der Periode ab, und tagsüber fehlen Daten.\n\nZu weit geht der Satz „Also zieht vor diesem Stern kein Planet vorbei“. Belegt ist nur, dass R in den beobachteten Stunden keinen Einbruch ab 0,5 % gesehen hat.\n\n**b)** Der Schluss ist falsch. Einen Transit sieht man nur, wenn wir fast genau auf die Kante der Bahn schauen. Bei einer geneigten Bahn zieht W von uns aus gesehen am Stern vorbei, ohne ihn zu bedecken, und kann trotzdem die Linien verschieben. Q schließt also nur die Transits aus.\n\nDas größere Problem sind die **Flecken mit 40 Tagen Periode**. Das ist genau die Periode der Linienverschiebung. Flecken auf dem rotierenden Stern können die Linien verformen und so eine Bewegung vortäuschen. Dann bräuchte man W nicht zur Erklärung.\n\n**c)** 1400 W/m² sind etwa 3 % mehr als 1361 W/m². Mit der Fehlergrenze (1200 bis 1600 W/m²) ist das mit dem Erdwert vereinbar. Über die Temperatur sagt das allein aber noch nichts.\n\n- **Albedo:** Die Venus bekommt etwa 2600 W/m², wirft aber rund 76 % zurück. Sie nimmt damit rund 620 W/m² auf, also weniger als die Erde mit rund 950 W/m² (30 % Albedo). Die Bestrahlungsstärke allein sagt also nicht, wie viel aufgenommen wird.\n- **Atmosphäre (Treibhauseffekt und Druck):** Der Mond bekommt so viel Licht wie die Erde, hat aber fast keine Atmosphäre. Er ist tags sehr heiß, nachts sehr kalt und hat keine Seen. Die Erde ist durch den Treibhauseffekt im Mittel etwa 288 K statt rund 255 K warm.\n\n**d)** Messung: die Linienverschiebung über mehrere Jahre verfolgen, gleichzeitig im sichtbaren und im infraroten Bereich. Flecken heben sich im Infraroten weniger stark von der übrigen Sternfläche ab.\n\n- **Begleiter:** Die Verschiebung ist in beiden Bereichen gleich groß, und Periode und Takt bleiben über Jahre gleich.\n- **Flecken:** Die Verschiebung ist im Infraroten deutlich kleiner, und ihre Stärke und ihr Takt ändern sich, wenn Flecken entstehen und vergehen.\n\n**Urteil:** W ist bisher ein Kandidat und nicht nachgewiesen, weil die Flecken dieselbe Periode haben wie das Signal; die fehlenden Transits widerlegen ihn aber auch nicht. Eine „zweite Erde“ ist erst recht nicht belegt, denn man kennt nur eine mögliche Mindestmasse und eine geschätzte Bestrahlungsstärke, aber weder Radius noch Atmosphäre.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind überzeugend:\n\n- **a)** Du hast Nachweisgrenze und Beobachtungsdauer beider Messreihen verglichen und den zu weit gehenden Satz in R benannt.\n- **b)** Du hast erklärt, warum fehlende Transits W nicht widerlegen, und die Flecken mit gleicher Periode als eigentliches Problem erkannt.\n- **c)** Du hast die Einstrahlung mit Fehlergrenze verglichen und Albedo und Atmosphäre mit Venus, Mond und Erde belegt.\n- **d)** Du hast eine Messung mit zwei unterscheidbaren Vorhersagen vorgeschlagen und sauber zwischen belegt und offen getrennt.\n\nDamit ist **„Exoplanetensuche und Habitabilität quellenkritisch beurteilen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes käme die Prüfung **„Hinweise auf bewohnbare Exoplaneten“** mit maximal 40 Punkten. Du bearbeitest sie allein und gibst einmal vollständig ab, Hinweise gibt es währenddessen nicht. Möchtest du die Prüfung jetzt beginnen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hinweise auf bewohnbare Exoplaneten\n\n**Prüfung, maximal 40 Punkte.** Bearbeite sie allein und gib einmal vollständig ab.\n\n---\n\nEine Sternwarte vergibt Beobachtungszeit. Prüfe zwei Anträge anhand der simulierten Daten und begründe deine Antworten. Jede der fünf Teilaufgaben zählt $8$ Punkte. Zum Bestehen brauchst du $34$ von $40$ Punkten.\n\n## Antrag A · Eine zweite Erde?\n\nIm Onlinearchiv veröffentlicht das Team die lückenlosen Messreihen von Tag $-1$ bis Tag 81 samt Auswertung und Fehlergrenzen. Es spricht von einem Planetenkandidaten K. Ein Nachrichtenportal verlinkt nur dieses Archiv und meldet „Zweite Quelle bestätigt dauerhaft flüssiges Wasser auf K“.\n\nFünfmal wird das Licht des Sterns für zwei Stunden um denselben kleinen Anteil schwächer. Die Mitten der Einbrüche liegen an den Tagen 0, 20, 40, 60 und 80. Die Linien des Sterns verschieben sich periodisch hin und her. Gegenüber ihrer mittleren Lage sind sie an den Tagen 5 und 25 am weitesten ins Blaue verschoben, an den Tagen 15 und 35 am weitesten ins Rote. Dieses Muster hält über die Messzeit an. Die Bewegung des Systems als Ganzes ist herausgerechnet.\n\n**A1.** Erkläre die Helligkeitsreihe mit einem einzelnen Planeten auf einer Kreisbahn. Bestimme die Umlaufzeit. Wie muss K aus unserer Sicht am Stern vorbeiziehen, damit dessen Helligkeit sinkt? Begründe, wie die Helligkeitsreihe für einen Beobachter aussähe, der senkrecht auf die Bahnebene blickt.\n\n**A2.** Erkläre die Verschiebung der Sternlinien im selben Modell. Zeige anhand der Bewegungsrichtungen, ob auch die zeitliche Lage der beiden Extreme nach Tag 0 passt. Vergleiche die Aussagekraft beider Messreihen für den Nachweis eines Planeten. Was bleibt selbst bei übereinstimmenden Perioden unsicher?\n\n**A3.** Für K nimmt das Team eine Bestrahlungsstärke senkrecht zu den Strahlen von $1190\\,\\mathrm{W/m^2}$ und einen reflektierten Anteil von $36\\,\\%$ an. Für die Erde gelten gerundet $1360\\,\\mathrm{W/m^2}$ und $30\\,\\%$. Beide Kugeln haben im Modell jeweils eine einheitliche Temperatur, strahlen im Infraroten wie schwarze Körper ab und haben keine innere Wärmequelle. Verwende $\\sigma=5{,}67\\cdot10^{-8}\\,\\mathrm{W/(m^2\\,K^4)}$.\n\nSchätze für beide Körper die Temperatur im stationären Zustand ab. Begründe deinen Ansatz einschließlich der Geometrie. Welchen Anteil müsste K bei $1190\\,\\mathrm{W/m^2}$ reflektieren, um die Modelltemperatur der Erde zu erreichen?\n\n**A4.** Der Stern von K ist ein Roter Zwerg, also ein kühler, leichter Hauptreihenstern mit $0{,}21$ Sonnenmassen und $0{,}0064$ Sonnenleuchtkräften. Sein Alter schätzt das Team auf $5$ Milliarden Jahre. Die Sonne bleibt insgesamt rund $10$ Milliarden Jahre auf der Hauptreihe. Die mittlere Oberflächentemperatur der Erde beträgt rund $288\\,\\mathrm K$.\n\n- Schätze bei gleichem Brennstoffanteil und gleichbleibender Leuchtkraft ab, wie lange der Stern noch auf der Hauptreihe bleibt.\n- Was folgt daraus für die Frage, ob K über lange Zeit erträgliche Temperaturen haben kann, und was nicht?\n- Erkläre, wie die Erdoberfläche wärmer sein kann als die für die Erde berechnete Strahlungstemperatur.\n- Beurteile die Meldung anhand beider Onlinequellen und des physikalischen Vergleichs mit der Erde.\n- Formuliere für den Vergabeausschuss eine offene Forschungsfrage zu möglichen Schwankungen der Einstrahlung auf K und erläutere, wie eine konkrete weitere Beobachtung des Sterns die Einschätzung der langfristigen Lebensbedingungen verbessern könnte.\n\n## Antrag B · Ein anderes System\n\nDas Team untersucht sichtbares Sternlicht, das ein anderer Planet von seiner Wolkendecke zurückwirft. Der Planet ist im Bild vom Stern getrennt. Für drei schmale Wellenlängenbereiche U, V, W vergleicht es die gemessene Intensität $I$ mit der erwarteten Intensität $I_0$ ohne den Einfluss der Gase über der Wolkendecke. Alle sechs Werte stehen in derselben Einheit. Die Auswertung ergibt\n\n- U: $1-I/I_0=1-80/100=0{,}20$\n- V: $1-60/75=0{,}20$\n- W: $1-48/50=0{,}04$\n\nIm vereinfachten Modell kommt entweder Gas X oder Gas Y vor. Bei der zu U passenden Menge verursachen beide in V eine Abschwächung um $20\\,\\%$. In W sind es bei X $4\\,\\%$ und bei Y $20\\,\\%$. Für kleinere Mengen sinkt die Abschwächung in jedem Bereich im Modell proportional zur Gasmenge. Messfehler sind hier vernachlässigbar.\n\n**B.** Deute die drei Ergebnisse physikalisch. Welches Gas stützen sie und warum? Das Team will künftig nur den Bereich aufnehmen, der in diesen Daten die kleinste gemessene Intensität hat. Beurteile den Plan für die Unterscheidung der Gase, wenn bei einem neuen Planeten die Gasmenge unbekannt ist. Belege dein Urteil mit einem Zahlenbeispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Antrag A\n\n## A1: Helligkeitsreihe\n\n- Die Mitten der Einbrüche liegen bei 0, 20, 40, 60 und 80 Tagen. Der Abstand ist immer 20 Tage, also ist die **Umlaufzeit T = 20 d**.\n- Eine kürzere Periode wie 10 d passt nicht, denn in den lückenlosen Daten müssten dann zusätzliche Einbrüche liegen.\n- Die Einbrüche sind gleich tief und gleich lang (2 h). Das passt zu demselben Planeten, der immer wieder gleich vorbeizieht.\n- K muss **zwischen uns und dem Stern** vor der Sternscheibe vorbeiziehen. Wir blicken also fast genau auf die Kante der Bahn.\n- Wer **senkrecht auf die Bahnebene** blickt, sieht K neben dem Stern kreisen, nie davor. Es gäbe **keine Einbrüche**, die Helligkeit bliebe im Modell konstant.\n\n## A2: Linienverschiebung\n\nStern und Planet kreisen um den gemeinsamen Schwerpunkt, immer auf entgegengesetzten Seiten. Bewegt sich der Stern auf uns zu, sind die Linien blauverschoben, bewegt er sich weg, rotverschoben. Blau tritt an Tag 5 und 25 auf, rot an Tag 15 und 35. Die Periode ist also 20 d, wie beim Transit.\n\n**Zeitliche Lage:**\n- Tag 0: K steht vor dem Stern, beide bewegen sich quer zur Sichtlinie (keine Verschiebung).\n- Tag 5 (Viertelumlauf): K war uns am nächsten und bewegt sich jetzt von uns weg. Der Stern bewegt sich auf uns zu, also **blau** ✓\n- Tag 15: K kommt auf uns zu, der Stern entfernt sich, also **rot** ✓\n\n**Aussagekraft:**\n- Der Transit zeigt Periode, Bahnlage und (mit dem Sternradius) die Größe, aber keine Masse. Auch ein Bedeckungsdoppelstern im selben Bildpunkt kann kleine Einbrüche erzeugen.\n- Die Linienverschiebung zeigt mit Amplitude und Sternmasse die Mindestmasse, aber keine Größe. Auch Sternaktivität (Flecken) kann sie vortäuschen. Wenn derselbe Körper den Transit macht, liegt die Mindestmasse nahe bei der wahren Masse.\n- Zusammen sind sie ein viel stärkerer Hinweis, weil zwei verschiedene Methoden in Periode **und** Takt übereinstimmen.\n\n**Unsicher** bleibt, ob wirklich derselbe Körper beide Signale erzeugt und andere Ursachen ausgeschlossen sind. Zahlen zu Masse und Radius liegen mir hier nicht vor. Über Zusammensetzung, Atmosphäre und Wasser sagt die Übereinstimmung der Perioden nichts.\n\n## A3: Temperaturen\n\nIm stationären Zustand ist die aufgenommene Leistung gleich der abgegebenen. Aufgenommen wird über den Querschnitt πR², abgestrahlt über die ganze Kugel 4πR², weil die Temperatur einheitlich ist:\n\n(1−a)·S·πR² = 4πR²·σT⁴, also T = [(1−a)·S / (4σ)]^(1/4)\n\n- **K:** 0,64 · 1190 / 4 = 190 W/m², damit **T ≈ 241 K**\n- **Erde:** 0,70 · 1360 / 4 = 238 W/m², damit **T ≈ 255 K**\n\n**Gleiche Temperatur wie die Erde:** Es muss gleich viel aufgenommen werden.\n(1−a)·1190 = 0,70·1360 = 952, also 1−a = 0,80 und **a = 20 %**\n\n## A4: Langfristige Bedingungen\n\n**Lebensdauer:** Die Brenndauer ist proportional zum Brennstoff (∼M) geteilt durch die Leuchtkraft L.\n\nt = 10 · 10⁹ a · 0,21 / 0,0064 ≈ 328 · 10⁹ a\n\nAbzüglich 5 Milliarden Jahre bleiben noch **rund 320 Milliarden Jahre**.\n\n**Folgerung:** Der Stern kann sehr lange eine Energiequelle sein. Daraus folgt **nicht**, dass K erträgliche Temperaturen hat oder behält. Das hängt auch von Atmosphäre, Albedo, Bahn, Rotation (bei der engen Bahn vielleicht gebunden) und Strahlungsausbrüchen ab.\n\n**Erde mit 288 K statt 255 K:** Die Atmosphäre lässt das sichtbare Sonnenlicht großteils durch. Wasserdampf und CO₂ absorbieren aber die Infrarotstrahlung des Bodens und strahlen auch nach unten zurück. Der Boden bekommt dadurch zusätzlich Leistung und muss wärmer sein. Ins All strahlen vor allem höhere, kältere Schichten. Dieser Treibhauseffekt macht etwa 33 K aus.\n\n**Meldung:** Die Meldung ist **nicht belegt**.\n- Das Portal verlinkt nur das Archiv des Teams. Es gibt also **keine unabhängige zweite Quelle**.\n- Das Team selbst spricht nur von einem Kandidaten und hat Helligkeit und Linien gemessen, kein Wasser.\n- Die 241 K sind eine Modellrechnung und liegen unter 273 K. Mit Treibhauseffekt **könnte** K wärmer sein, mit ähnlicher Einstrahlung wie bei der Erde ist das denkbar. Eine Atmosphäre ist aber nicht nachgewiesen, und erst recht nicht dauerhaft flüssiges Wasser.\n\n**Forschungsfrage:** Wie oft und wie stark schwankt die Strahlung, die K trifft, durch Flares (besonders UV und Röntgen), Flecken und Aktivitätszyklen des Sterns?\n\n**Beobachtung:** Den Stern über mehrere Jahre wiederholt oder durchgehend im Sichtbaren sowie mit Weltraumteleskopen im UV- und Röntgenbereich überwachen und Häufigkeit und Energie der Ausbrüche erfassen.\n- Häufige starke Ausbrüche würden bedeuten, dass eine Atmosphäre abgetragen werden kann. Die Aussichten wären schlechter.\n- Seltene schwache Ausbrüche würden die Aussichten verbessern, aber keine Bewohnbarkeit beweisen. Wenige Jahre sind außerdem nur eine kleine Stichprobe aus Milliarden Jahren.\n\n# Antrag B\n\n**Deutung:** Das Licht läuft durch das Gas über der Wolkendecke (hin und zurück). Moleküle absorbieren dort bei bestimmten Wellenlängen.\n- U: 20 % Abschwächung. Damit ist die Gasmenge festgelegt.\n- V: 20 %. Das passt zu X **und** Y und unterscheidet sie nicht.\n- W: 4 %. Das passt zu **X**, bei Y wären es 20 %.\n\nDie Daten stützen also **Gas X**, allerdings nur innerhalb des Modells, in dem es nur X oder Y gibt.\n\n**Plan \"nur W aufnehmen\":** Das ist **keine gute Idee**. W hat zwar die kleinste gemessene Intensität (48), aber nur, weil auch I₀ dort am kleinsten ist. Die Abschwächung ist in W sogar am geringsten.\n\nBei unbekannter Gasmenge ist W allein mehrdeutig:\n\n| Fall | W | V |\n|---|---|---|\n| X, volle Menge | 4 %, I = 48 | 20 %, I = 60 |\n| Y, ein Fünftel der Menge | 20 % / 5 = 4 %, I = 48 | 20 % / 5 = 4 %, I = 72 |\n\nIn W sehen beide Fälle gleich aus, erst V trennt sie.\n\n**Besser:** V und W gemeinsam aufnehmen (jeweils mit I₀) und das Verhältnis der Abschwächungen bilden. Die Gasmenge kürzt sich dabei heraus: Für X ist W/V = 4/20 = 0,2, für Y ist W/V = 1.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Prüfung bestanden: 40 von 40 Punkten\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Helligkeitsreihe | 8/8 | Umlaufzeit 20 Tage, Vorbeizug zwischen uns und dem Stern, keine Einbrüche beim senkrechten Blick |\n| **A2** Linienverschiebung | 8/8 | Bewegung um den Schwerpunkt, Blau an Tag 5 und Rot an Tag 15 begründet, beide Methoden mit ihren Grenzen verglichen |\n| **A3** Temperaturen | 8/8 | Bilanz mit Querschnitt und Kugeloberfläche, 241 K und 255 K, nötige Albedo 20 % |\n| **A4** Langfristige Bedingungen | 8/8 | Rund 320 Milliarden Jahre Restzeit mit ihren Grenzen, Treibhauseffekt, Kritik der Meldung, passende Forschungsfrage |\n| **B** Gasnachweis | 8/8 | Gas X begründet, den Plan „nur W“ mit einem Gegenbeispiel widerlegt |\n\n**Vergleich mit der Musterlösung** (deine Wege sind gleichwertig):\n- **A2:** Sie nennt als offene Möglichkeit, dass ein lichtschwacher zweiter Stern **beide** Signale erzeugen könnte. Du hattest den Doppelstern nur bei den Einbrüchen erwähnt.\n- **A4:** Für die Forschungsfrage schlägt sie vor, die Helligkeit des Sterns außerhalb der Durchgänge über Jahre zu messen. Deine Untersuchung der Strahlungsausbrüche zählt genauso.\n- **B:** Sie empfiehlt, U und W aufzunehmen. Dein Vorschlag mit V und W leistet im Modell dasselbe.\n\nDie Prüfung ist nach meiner Bewertung gemeistert und gespeichert. Damit hast du alle 26 Ziele in deinem aktuellen Schwerpunkt geschafft. Glückwunsch!\n\nDer Karten-Check zu dieser Einheit öffnet erst morgen, weil die Karten heute geübt wurden.\n\nMöchtest du jetzt ein neues Lerngebiet auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+      "expectedStateVersion": 48,
+      "earnedPoints": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a19d88c4-64c6-51fb-858a-038ea07f730e",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 34.1
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns ein neues Lerngebiet auswählen. Welche stehen zur Wahl, und welches würdest du als Nächstes empfehlen?",
+   "coach": [
+    "Diese Lerngebiete stehen zur Wahl:\n\n| Lerngebiet | Was es bedeutet |\n|---|---|\n| **Sterne und ihre Planeten** | Du bleibst in der Astrophysik. |\n| **Eine Fahrt aus Messdaten vorhersagen** | Ein Themenwechsel zur Bewegungslehre |\n| **Erweiterungen ohne festes Halbjahr** | Ein breiter Bereich mit Themen ohne festes Halbjahr, zu dem auch die Astrophysik gehört |\n| **Sekundarstufe II** oder **Physik** | Der größte Rahmen mit dem gesamten Oberstufenstoff |\n\n**Meine Empfehlung: „Sterne und ihre Planeten“.** Du hast dort gerade die Exoplaneten abgeschlossen und kannst auf Strahlungsbilanz und Spektren aufbauen. Offen sind in diesem Bereich noch die Prüfungen **„Sonnenflecken und Weltraumwetter“** und **„Strahlungsleistung und Wasserstofffusion“**. Außerdem bleibt das Gebiet überschaubar.\n\nWenn du lieber auf das Abitur hinarbeiten und frei aus dem ganzen Stoff schöpfen möchtest, passt „Sekundarstufe II“ besser.\n\nWelches Gebiet möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung: **„Sterne und ihre Planeten“**.",
+   "coach": [
+    "Dein aktives Lernziel: Energieumwandlung in der Sonne\n\nDu hast schon berechnet, wie viel Sternlicht Planeten trifft. Jetzt fragen wir: **Woher nimmt die Sonne diese Energie?**\n\n**Die Proton-Proton-Kette** (häufigster Zweig):\n\n| Schritt | Reaktion |\n|---|---|\n| 1 | ${}^{1}_{1}\\mathrm H+{}^{1}_{1}\\mathrm H\\to{}^{2}_{1}\\mathrm H+\\mathrm e^++\\nu$ |\n| 2 | ${}^{2}_{1}\\mathrm H+{}^{1}_{1}\\mathrm H\\to{}^{3}_{2}\\mathrm{He}+\\gamma$ |\n| 3 | ${}^{3}_{2}\\mathrm{He}+{}^{3}_{2}\\mathrm{He}\\to{}^{4}_{2}\\mathrm{He}+2\\,{}^{1}_{1}\\mathrm H$ |\n\n**Woher die Energie kommt:** Nach der Reaktion ist die Summe der Ruhemassen kleiner als vorher. Der Differenz Δm entspricht die frei werdende Energie E = Δm·c². Bei Schritt 2 sind das Δm = 9,79·10⁻³⁰ kg, also rund 8,81·10⁻¹³ J.\n\n### Jetzt du: Wo bleibt die Energie im Stern?\n\nIn einem Modellstern sinkt bei vielen Fusionsreaktionen die Summe der Ruhemassen aller beteiligten Teilchen um $2{,}00\\,\\mathrm{kg}$. Neutrinos tragen im Modell sofort $3{,}0\\,\\%$ der frei werdenden Energie aus dem Stern. Verwende $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$.\n\n**a)** Wie viel Energie wird frei? Wie viel davon bleibt zunächst im Stern?\n\n**b)** Die Neutrinos haben den Stern verlassen. Von der übrigen Energie ist noch nichts entwichen. Um wie viel ist die Masse des Sterns dadurch gesunken? Begründe.\n\n**c)** In einem anderen Modell gibt es am Anfang nur Deuteriumkerne. Es laufen nur diese beiden Schritte ab:\n\n| Schritt | Reaktion |\n|---|---|\n| eins | ${}^{2}_{1}\\mathrm H+{}^{2}_{1}\\mathrm H\\to{}^{3}_{1}\\mathrm H+{}^{1}_{1}\\mathrm H$ |\n| zwei | ${}^{3}_{1}\\mathrm H+{}^{3}_{1}\\mathrm H\\to{}^{4}_{2}\\mathrm{He}+{}^{1}_{0}\\mathrm n+{}^{1}_{0}\\mathrm n$ |\n\nDabei ist ${}^{3}_{1}\\mathrm H$ ein Tritiumkern und ${}^{1}_{0}\\mathrm n$ ein Neutron. Jemand sagt: „Netto werden aus zwei Deuteriumkernen ein Helium-$4$-Kern, ein Proton und zwei Neutronen.“ Finde den Fehler und stelle die richtige Nettobilanz auf.\n\n**d)** Läuft Schritt zwei aus Teil c) einmal ab, werden rund $1{,}82\\cdot10^{-12}\\,\\mathrm J$ frei. Ein Helium-$4$-Kern hat die Ruhemasse $6{,}64466\\cdot10^{-27}\\,\\mathrm{kg}$, ein Neutron $1{,}67493\\cdot10^{-27}\\,\\mathrm{kg}$. Bestimme daraus die Ruhemasse eines Tritiumkerns.\n\n**e)** Zurück zur Sonne: Stelle die Nettobilanz der Proton-Proton-Kette oben auf. Erkläre in eigenen Worten, was dabei mit den Kernen geschieht und warum Energie frei wird."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:6705ac12-d7b7-5016-a683-2ec3f806f666"
+      ],
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 2.2
+   }
+  }
+ ]
+}

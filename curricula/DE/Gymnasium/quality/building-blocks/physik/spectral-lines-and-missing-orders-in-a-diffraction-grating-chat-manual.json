@@ -1,0 +1,1518 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "8dce0534-6d48-5141-a89a-40593917fdce",
+ "label": "spectral-lines-and-missing-orders-in-a-diffraction-grating",
+ "title": "Spektrallinien und fehlende Ordnungen am Gitter",
+ "taskId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+ "contentSha256": "sha256:3c40b29584c94567901c338dfc80ab7d5177c308c879fe181931848b1d7ca9d1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9f71fe8d26c60c89dc20f264169f75aa753c36637d92bc5346b235dbf44b7f27"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c86bfca0",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "dispersion-and-light-pulses",
+   "spectral-lines-and-missing-orders-in-a-diffraction-grating",
+   "photon-momentum-in-positron-emission-tomography",
+   "electron-diffraction-by-crystals",
+   "which-path-information-in-a-quantum-interferometer"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 119,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-c86bfca0/manual/walk-manual-transcript-119.json",
+   "finalSha256": "sha256:22c2b006ed9f87a7a1acb6a7d538189ba5ba0a5e38e967dda97ade0a2e80e51d",
+   "sha256": "sha256:169a3e0e1a4607804b1e3908af755dec0f3d010eca9c6ac28656e3b2c3288d7e",
+   "bytes": 442536,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 152,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 38,
+   "firstGoalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 44
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c71315c1-f329-4289-a145-d99819da7bad",
+     "completed": true,
+     "turn": 51,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+     "completed": true,
+     "turn": 47,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+     "completed": true,
+     "turn": 56,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+     "completed": true,
+     "turn": 59,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 53,
+   "conversation": 4,
+   "stoppedAtGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 5,
+   "turn": 54,
+   "newLearningSession": true,
+   "resumedAtGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4dc950afa3335a4c08b915f5888e4eeed307f677a2eb027f0d67e00e69e7be6a",
+    "rubricRevision": "sha256:8cf34fd32af757350819b50b86b84902a89dcb644b7a16f83a0a99e0f24c39f1",
+    "fingerprint": "sha256:000b2cd9e94f22e0138239dfcf658ef84bd125c677af71021bf2e9e36ff57b4e",
+    "passedAt": "2026-12-28T01:19:21.048426Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 61,
+   "taskCoverage": 0.976,
+   "handedInTurn": 62,
+   "evaluatedInTurn": 62,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 62,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 62,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4dc950afa3335a4c08b915f5888e4eeed307f677a2eb027f0d67e00e69e7be6a",
+    "rubricRevision": "sha256:8cf34fd32af757350819b50b86b84902a89dcb644b7a16f83a0a99e0f24c39f1",
+    "fingerprint": "sha256:000b2cd9e94f22e0138239dfcf658ef84bd125c677af71021bf2e9e36ff57b4e",
+    "passedAt": "2026-12-28T01:19:21.048426Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+   "toTitle": "Linsenaugen im Tierreich physikalisch vergleichen",
+   "to": {
+    "block": "limits-of-resolution-of-the-eye-and-optical-instruments",
+    "unitId": "d37e056f-45b7-5514-9257-711fbf38583e"
+   },
+   "turn": 63,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 44,
+   "goalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 49,
+   "goalId": "c71315c1-f329-4289-a145-d99819da7bad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 63,
+   "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 4,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:11:30.799Z",
+   "endedAt": "2026-12-28T01:16:23.203Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:16:24.184Z",
+   "endedAt": "2026-12-28T01:19:45.895Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c71315c1-f329-4289-a145-d99819da7bad": "Interferenzphänomene an Einzelspalt, Doppelspalt und Gitter experimentell untersuchen",
+  "2c6af966-7703-4176-a117-5ddb8295bedf": "Interferenzmuster und Intensitätsverteilungen bei Einzelspalt, Doppelspalt und Gitter beschreiben",
+  "91683676-01cf-5003-80fa-a04d043b4e61": "Spektren mit Beugungsgitter deuten",
+  "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4": "Interferenzphänomene im Alltag physikalisch beschreiben",
+  "1a25d455-2f6a-51d9-9646-331c850e6df8": "Eine Laserdiode auf dem Prüfstand",
+  "8fe0ebf1-8256-53d2-9b01-fdb945e57a59": "Linsenaugen im Tierreich physikalisch vergleichen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d": "Antimaterie und Paarvernichtung"
+ },
+ "cost": {
+  "coachUsd": 1.3019,
+  "learnerUsd": 0.2871,
+  "totalUsd": 1.589
+ },
+ "startedAt": "2026-12-28T01:11:30.799Z",
+ "finishedAt": "2026-12-28T01:19:45.895Z",
+ "transcript": [
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Linsenaugen im Tierreich physikalisch vergleichen\n\nDu hast schon das Linsenauge mit geometrischer Optik modelliert. Jetzt geht es darum, wie gut verschiedene Tieraugen zu dem passen, was sie im Alltag leisten müssen.\n\nAls Einstieg eine erfundene Behauptung aus einem Tierheft:\n\n> „Katzen sehen abends viel besser als Menschen. Sie finden einen großen Ball noch bei viel schwächerem Licht.“\n\n**Folgt daraus, dass eine Katze auch feinere Einzelheiten erkennt als wir? Und was müsstest du über die beiden Augen wissen, um das zu beurteilen?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir erst am Beispiel Katze und Mensch. Hast du zu diesem Ziel schon früher etwas bearbeitet, dann schreib mir kurz, was. Das kann ich von hier aus nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c71315c1-f329-4289-a145-d99819da7bad"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "1. Nimm gern Nummer 1: „Interferenzmuster und Intensitätsverteilungen bei Einzelspalt, Doppelspalt und Gitter beschreiben“. Die Recherche zu den Augen hole ich später nach.",
+   "coach": [
+    "Dein aktives Lernziel: Interferenzmuster und Intensitätsverteilungen bei Einzelspalt, Doppelspalt und Gitter beschreiben\n\nDie Interferenz am Doppelspalt kennst du schon. Neu ist die Frage, **wie hell** die einzelnen Streifen sind und was die Breite der Spalte damit zu tun hat.\n\nUnser Einstiegsrätsel: Rotes Licht mit $\\lambda = 650\\,\\mathrm{nm}$ fällt auf einen Doppelspalt. Jeder Spalt ist $b = 0{,}020\\,\\mathrm{mm}$ breit, die Spaltmitten haben den Abstand $d = 0{,}10\\,\\mathrm{mm}$. Auf dem Schirm siehst du eine Reihe von Streifen, aber **der fünfte neben der Mitte fehlt**.\n\n**Was vermutest du: Warum gerade der fünfte?** Eine erste Idee reicht, gern mit einer kurzen Rechnung. Wenn du zuerst eine Erklärung zur Intensitätsverteilung am Einzelspalt, Doppelspalt und Gitter möchtest, sag einfach „erklär’s mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+      "redirect": true,
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass beim fünften Streifen das Doppelspalt-Maximum genau auf das erste Minimum des Einzelspalts fällt: 5 · λ/d = 5 · 0,0065 = 0,0325 und λ/b = 650 nm / 0,020 mm = 0,0325, also derselbe Winkel (etwa 1,9°). In diese Richtung schickt dann keiner der beiden Spalte Licht, sodass auch nichts da ist, was sich verstärken könnte.",
+   "coach": [
+    "Genau. Beide Spalte beugen dort nichts in diese Richtung, obwohl ihr Gangunterschied $5\\lambda$ wäre und sie im Takt wären. Deine Rechnung zeigt sauber, dass die fünfte Ordnung und das erste Einzelspaltminimum zusammenfallen.\n\nJetzt kommt das Gitter mit dem ganzen Intensitätsverlauf.\n\n### Lichtlinien auf der Bühnenwand\n\nFür ein Bühnenbild fällt grünes Licht mit $\\lambda=520\\,\\mathrm{nm}$ senkrecht auf ein Gitter. Benachbarte Spaltmitten haben den Abstand $d=12\\,\\mathrm{\\mu m}$. Auf der weit entfernten Wand sieht man die Ordnungen eins, zwei, vier und fünf. Die dritte und die sechste fehlen. Zwischen der Mitte und der dritten Ordnung hat der einzelne Spalt kein weiteres Minimum.\n\n**a)** Beschreibe, wie die Intensität entlang der Wand verläuft. Vergleiche dabei das Modell extrem schmaler Spalte mit dem wirklichen Gitter.\n\n**b)** Bestimme die Spaltbreite $b$.\n\n**c)** Wie viele Hauptmaxima liegen im breiten mittleren Berg der Hüllkurve?\n\n**d)** Die Bühnenbildnerin sagt: „Bei der dritten Ordnung schwingen die Spalte gegeneinander. Halb so breite Spalte ändern daran nichts, sie schieben nur die Linien auseinander.“ Finde die Fehler. Sag voraus, was bei halber Spaltbreite und gleichem $d$ wirklich geschieht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Intensitätsverlauf**\n\nDie Lage der Hauptmaxima folgt aus d · sin θ = m · λ, mit λ/d = 0,52 µm / 12 µm ≈ 0,0433. Die erste Ordnung liegt also bei etwa 2,5°.\n\n- **Extrem schmale Spalte:** Alle Ordnungen sind scharfe Linien und (bei kleinen Winkeln) gleich hell.\n- **Wirkliches Gitter:** Die Linien liegen an denselben Stellen, aber ihre Höhe wird mit der Hüllkurve des Einzelspalts multipliziert. Die Mitte ist am hellsten, nach außen wird es schwächer, und bei m = ±3, ±6 fehlen die Linien.\n\nZwischen den Hauptmaxima ist es bei vielen Spalten fast dunkel (nur sehr schwache Nebenmaxima).\n\n**b) Spaltbreite**\n\nBei m = 3 liegt das erste Einzelspaltminimum:\nλ/b = 3 · λ/d, also b = d/3 = **4,0 µm**\n\nb = 8 µm ließe die dritte Ordnung auch fehlen, hätte aber schon bei m = 1,5 ein Minimum. Das ist laut Aufgabe ausgeschlossen.\n\nZur Kontrolle die Höhen mit I/I₀ = (sin α / α)² und α = m · π · b/d = m · π/3:\n\n| m | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|---|\n| I/I₀ | 1 | 0,68 | 0,17 | 0 | 0,043 | 0,027 | 0 |\n\n**c) Mittlerer Berg**\n\nEr reicht von m = −3 bis +3, wobei die Ränder selbst dunkel sind. Darin liegen m = −2, −1, 0, 1, 2, also **5 Hauptmaxima**.\n\n**d) Fehler der Bühnenbildnerin**\n\n1. Bei der dritten Ordnung schwingen die Spalte nicht gegeneinander. Der Gangunterschied benachbarter Spalte ist 3λ, sie sind im Takt. Dunkel ist es, weil in jedem einzelnen Spalt der Gangunterschied zwischen den Rändern λ ist: Die beiden Spalthälften löschen sich aus.\n2. Die Linien rücken nicht auseinander, denn ihre Lage hängt nur von d (und λ) ab. Breiter wird die Hüllkurve.\n\n**Vorhersage für b = 2,0 µm:**\n- Das erste Minimum liegt bei sin θ = λ/b = 0,26, also bei m = 6. Die dritte Ordnung erscheint wieder, die sechste fehlt weiterhin.\n- Im mittleren Berg liegen m = −5 bis +5, also 11 Linien.\n- Mit α = m · π/6 sind die Höhen relativ zur neuen Mitte: m = 1: 0,91; m = 2: 0,68; m = 3: 0,41; m = 4: 0,17; m = 5: 0,036.\n- Alles wird aber dunkler: Jeder Spalt liefert nur die halbe Amplitude, die Mitte hat also nur noch 1/4 der früheren Intensität. Insgesamt kommt halb so viel Licht durch und verteilt sich breiter.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Diese Aufgabe ist vollständig und richtig gelöst**, einschließlich aller Zahlenwerte.\n\n- Du trennst sauber: $d$ legt die **Lage** der Linien fest, $b$ über die Hüllkurve ihre **Höhe**.\n- Du begründest, warum $b=8\\,\\mathrm{\\mu m}$ ausscheidet, obwohl damit auch die dritte Ordnung fehlen würde.\n- Die fehlende Ordnung erklärst du richtig mit der Auslöschung **innerhalb** jedes Spalts.\n- Du erkennst auch, dass halb so breite Spalte das Bild insgesamt dunkler machen.\n\nDamit hast du das **Gitter** gezeigt. Offen ist noch, wie du die Muster am **Einzelspalt und Doppelspalt** im Ganzen beschreibst.\n\n### Erst ein Spalt, dann zwei\n\nLaserlicht mit $\\lambda = 600\\,\\mathrm{nm}$ fällt senkrecht auf einen Spalt der Breite $b = 0{,}030\\,\\mathrm{mm}$. Der Schirm steht $2{,}0\\,\\mathrm{m}$ entfernt.\n\n**a)** Beschreibe das Bild auf dem Schirm und den Verlauf der Intensität: Wo ist es hell und dunkel, wie breit sind die hellen Bereiche, und wie hell sind sie im Vergleich?\n\n**b)** Nun kommt ein zweiter, gleicher Spalt dazu. Die Spaltmitten haben den Abstand $d = 0{,}120\\,\\mathrm{mm}$. Beschreibe das neue Bild mit Abständen auf dem Schirm. Was würde das Modell extrem schmaler Spalte vorhersagen, und was ist beim wirklichen Doppelspalt anders?\n\nBeschreib es in Worten, eine Skizze kannst du gern dazu schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Einzelspalt**\n\nDunkelstellen liegen bei b · sin θ = k · λ (k = ±1, ±2, …), mit λ/b = 600 nm / 30 µm = 0,020. Auf dem Schirm ist x ≈ L · k · λ/b = k · 4,0 cm, also dunkel bei ±4, ±8, ±12 cm usw.\n\n- **Mitte:** ein heller, breiter Streifen von −4 bis +4 cm, also **8,0 cm** breit.\n- **Seitlich:** helle Bereiche, nur halb so breit (**4,0 cm**) und viel schwächer.\n- **Helligkeit:** Mit I/I₀ = (sin α / α)², α = π · b · sin θ / λ, liegen die Nebenmaxima etwa bei ±5,7 cm, ±9,8 cm und ±13,8 cm, mit rund 4,5 %, 1,6 % und 0,8 % der Mitte.\n\nDer Verlauf ist also ein hoher Berg in der Mitte, der glatt bis null abfällt, und daneben kleine Hügel, die nach außen niedriger werden.\n\n**b) Doppelspalt**\n\nStreifenabstand: Δx = λ · L / d = 600 nm · 2,0 m / 0,120 mm = **1,0 cm**\n\n**Extrem schmale Spalte:** Helle Streifen bei x = m · 1,0 cm, dunkle genau dazwischen (±0,5 cm, ±1,5 cm, …). Alle hellen Streifen sind gleich hell und gleich breit, der Verlauf ist wie cos². Die Übergänge sind weich, nicht scharfe Linien wie beim Gitter.\n\n**Wirkliche Spalte:** Die Streifen liegen an denselben Stellen, aber das Einzelspaltbild aus a) ist die Hüllkurve. Wegen d/b = 4 **fehlen die Ordnungen ±4, ±8, ±12**, also bei ±4, ±8, ±12 cm.\n\n- Im mittleren Berg liegen m = −3 bis +3, also **7 Streifen**.\n- In jedem Nebenberg liegen 3 Streifen (z. B. bei 5, 6, 7 cm), alle schwach.\n\nHöhen relativ zur Mitte, mit α = m · π/4:\n\n| x in cm | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|---|\n| I/I(Mitte) | 1 | 0,81 | 0,41 | 0,09 | 0 | 0,032 | 0,045 | 0,016 | 0 |\n\n**Vergleich mit einem Spalt:** In der Mitte addieren sich zwei gleiche Amplituden, die Intensität ist dort also **4-mal** so groß wie beim Einzelspalt. Insgesamt kommt nur doppelt so viel Licht durch. Das passt, weil es zwischen den hellen Streifen dunkle gibt und das Licht nur umverteilt wird.\n\nProbe: Die erste Dunkelstelle des Einzelspalts (4 cm) fällt auf die 4. Ordnung (4 · 1,0 cm).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Interferenzmuster und Intensitätsverteilungen bei Einzelspalt, Doppelspalt und Gitter beschreiben“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Einzelspalt:** Du hast die Lage der Dunkelstellen, die doppelt so breite Mitte und die schwachen Nebenmaxima richtig beschrieben.\n- **Doppelspalt und Gitter:** Du hast das Modell extrem schmaler Spalte mit den wirklichen Spalten verglichen und die Hüllkurve samt fehlender Ordnungen richtig erklärt.\n- **Besonders stark:** dein Vergleich „4-fache Intensität in der Mitte, aber nur doppelt so viel Licht insgesamt“.\n\nEine kleine Feinheit: Das erste Nebenmaximum des Einzelspalts erreicht etwa 4,7 % der Mitte. Deine „rund 4,5 %“ sind der Wert genau bei $b\\sin\\theta = 1{,}5\\,\\lambda$.\n\n**In dieser Einheit sind 2 Lernkarten fällig.** Danach wäre als nächstes Thema „Interferenzphänomene an Einzelspalt, Doppelspalt und Gitter experimentell untersuchen“ vorgeschlagen.\n\nMöchtest du mit den **Lernkarten weitermachen**, oder lieber noch bei Fragen hierzu bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 2 Lernkarten sind im Übungsfenster bereit. Deck sie dort auf und bewerte sie selbst.\n\nWenn du fertig bist, schreib „weiter“. Dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "8dce0534-6d48-5141-a89a-40593917fdce",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Interferenzphänomene an Einzelspalt, Doppelspalt und Gitter experimentell untersuchen\n\nDie Muster selbst kannst du schon beschreiben. Jetzt geht es darum, wie man sie **im Versuch** untersucht: immer nur eine Sache ändern, möglichst genau messen und im Protokoll Beobachtung und Deutung trennen.\n\n### Ein Protokoll mit Lücken\n\nEine Gruppe untersucht Blenden mit grünem Licht der Wellenlänge $\\lambda=530\\,\\mathrm{nm}$. Direkt hinter der Blende steht eine Sammellinse. Der Schirm steht in ihrer Brennebene, $L=1{,}50\\,\\mathrm{m}$ hinter der Linse. Jede Strecke ist auf $1\\,\\mathrm{mm}$ genau abgelesen. Die Daten sind für diese Übung ausgedacht.\n\n| Blende | Messung |\n|---|---|\n| Einzelspalt | erstes Minimum links bis erstes Minimum rechts: $53\\,\\mathrm{mm}$ |\n| Doppelspalt | dritte dunkle Stelle links bis dritte dunkle Stelle rechts, die Mitte ist hell: $33\\,\\mathrm{mm}$ |\n\nZum Doppelspalt notiert die Gruppe außerdem: Im gemessenen Bereich folgen die dunklen Stellen in fast gleichen Abständen aufeinander. Zwischen zwei dunklen Stellen liegt jeweils ein heller Streifen.\n\n**a)** Bestimme die Breite $b$ des Einzelspalts.\n\n**b)** Bestimme den Abstand $d$ der Spaltmitten beim Doppelspalt. Begründe mit der Ableseunsicherheit, warum die Gruppe nicht nur einen einzigen Streifenabstand gemessen hat.\n\n**c)** Danach nimmt die Gruppe ein Gitter mit sechs Spalten und $d=0{,}060\\,\\mathrm{mm}$. Seine Spalte sind so breit wie die des Doppelspalts. Alle Spalte werden gleichmäßig und im Takt beleuchtet. Im Protokoll steht: „Die Linien sind schärfer als beim Doppelspalt, weil die Spalte dichter liegen.“ Finde den Fehler in der Planung. Schlage einen besseren Vergleich vor.\n\n**d)** Schreib einen Protokolleintrag zum Doppelspalt. Trenne dabei Aufbau, Beobachtung und Deutung.\n\nZum Ziel gehört auch, **selbst zu experimentieren**. Kannst du das zu Hause, zum Beispiel mit einem schwachen Laserpointer (Klasse 1 oder 2, nie in die Augen oder auf spiegelnde Flächen richten) und einem Haar, einer CD oder einer Spaltfolie? Schreib mir das gern zusammen mit deiner Lösung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c71315c1-f329-4289-a145-d99819da7bad",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c71315c1-f329-4289-a145-d99819da7bad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c71315c1-f329-4289-a145-d99819da7bad",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c71315c1-f329-4289-a145-d99819da7bad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Einzelspalt**\n\nDer Schirm steht in der Brennebene, also gilt x = L · tan θ ≈ L · λ/b für das erste Minimum. Von Minimum zu Minimum sind es 2 λL/b = 53 mm.\n\nb = 2 · 530 nm · 1,50 m / 0,053 m = 3,0·10⁻⁵ m = **0,030 mm** (Ablesefehler 1/53, also etwa ±2 %)\n\n**b) Doppelspalt**\n\nDie Mitte ist hell, die dunklen Stellen liegen bei ±0,5 Δx, ±1,5 Δx und ±2,5 Δx. Von der dritten links bis zur dritten rechts sind es also 5 Δx = 33 mm, Δx = 6,6 mm.\n\nd = λL/Δx = 530 nm · 1,50 m / 6,6 mm = **0,120 mm**\n\nUnsicherheit: ±1 mm auf 33 mm sind 3 %, also d ≈ (0,120 ± 0,004) mm. Bei nur einem Abstand (6,6 ± 1) mm wären es 15 %, und d läge irgendwo zwischen etwa 0,105 und 0,142 mm.\n\n**c) Fehler in der Planung**\n\nEs ändern sich zwei Dinge gleichzeitig, die Spaltzahl (2 → 6) und der Abstand (0,120 → 0,060 mm). Dichtere Spalte machen die Linien nicht schärfer, sondern rücken sie weiter auseinander (13,2 statt 6,6 mm). Schärfer werden sie durch mehr Spalte.\n\nBesser: ein Gitter mit 6 Spalten und **d = 0,120 mm**, mit gleichem b, λ und L. Erwartung: Die Hauptmaxima bleiben alle 6,6 mm, der Abstand von der Linienmitte bis zur ersten Nullstelle sinkt von 3,3 mm auf 6,6/6 = 1,1 mm, und dazwischen liegen 4 schwache Nebenmaxima.\n\n**d) Protokoll Doppelspalt**\n\n- **Aufbau:** Grünes Licht (530 nm) fällt auf den Doppelspalt, direkt dahinter eine Sammellinse, Schirm in der Brennebene, L = 1,50 m.\n- **Beobachtung:** Helle Mitte, abwechselnd helle und dunkle Streifen in fast gleichen Abständen. Dritte dunkle Stelle links bis dritte rechts: (33 ± 1) mm.\n- **Deutung:** Das Licht beider Spalte überlagert sich. Hell ist es bei Gangunterschied m·λ, dunkel bei (m + ½)·λ. Daraus folgt d ≈ 0,120 mm. Mit b aus a) (wenn die Spalte so breit sind) müsste die 4. Ordnung bei ±26 mm fehlen. Das wurde nicht gemessen und wäre zu prüfen.\n\n**Eigener Versuch: Haar im Laserstrahl**\n\nIch hatte einen roten Laserpointer (Klasse 2, Aufdruck 650 nm) und habe ein eigenes Haar mit Klebeband über ein Loch in einer Pappe gespannt. Die Wand war matt.\n\n- Erst stand ich nur 0,5 m entfernt. Die Streifen waren nicht einmal 5 mm auseinander und kaum zu messen. Außerdem hat der Pointer in der Hand gewackelt, deshalb habe ich ihn auf Bücher gelegt und den Knopf mit einer Wäscheklammer gedrückt.\n- L = 2,00 m: von der dritten dunklen Stelle links bis zur dritten rechts 11,2 cm (± 0,2 cm)\n- L = 1,00 m (nur den Abstand geändert): 5,6 cm (± 0,2 cm)\n\nEin Haar wirkt nach meinem Schulwissen (Babinet) außerhalb der Mitte wie ein gleich breiter Spalt. Zwischen den dritten Minima liegen 6 Abstände λL/D:\n\nD = 6 · 650 nm · 2,00 m / 0,112 m ≈ **70 µm**\n\nBei halbem L halbiert sich die Breite, das passt. Die Ablesung macht etwa 2 % Unsicherheit (bei 1 m etwa 4 %). Die Wellenlänge kenne ich nur vom Aufdruck, deshalb würde ich D ≈ (70 ± 4) µm angeben. Die helle Mitte war vom direkten Strahl überstrahlt, deshalb habe ich nur die dunklen Stellen benutzt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Die Übung ist vollständig richtig, und dein Haarversuch ist gut gemacht.**\n\n- **a) und b):** Alle Werte stimmen. Du zählst richtig 5 Abstände bei heller Mitte und zeigst, wie stark die Unsicherheit bei nur einem Abstand wäre.\n- **c)** Du erkennst die doppelte Änderung, und dein Vergleich ändert nur die Spaltzahl.\n- **d)** Aufbau, Beobachtung und Deutung sind getrennt. Die fehlende 4. Ordnung kennzeichnest du richtig als noch ungeprüfte Erwartung.\n- **Versuch:** Du hast den Aufbau verbessert, nur $L$ geändert und damit dein Ergebnis kontrolliert. $D \\approx 70\\,\\mathrm{\\mu m}$ passt zu deinen Messwerten und ist für ein Haar plausibel.\n\nOffen ist noch ein Punkt: Am **Gitter** hast du einen Vergleich geplant, aber noch kein Muster selbst beobachtet und dokumentiert.\n\n### Gitterversuch mit feinem Stoff\n\nNimm einen feinen, gleichmäßig gewebten Stoff, zum Beispiel eine Gardine, ein Feinsieb oder Schirmstoff. Lass den Laser **hindurch** auf die matte Wand fallen.\n\n1. Beobachte das Muster. Weil sich die Fäden kreuzen, wirkt der Stoff wie zwei gekreuzte Gitter. Werte nur **eine Reihe** aus.\n2. Miss den Punktabstand so genau wie möglich und bestimme daraus den Fadenabstand $d$.\n3. Prüfe $d$ auf einem zweiten Weg, etwa durch Zählen der Fäden auf einer bekannten Länge (Lupe oder Handyfoto mit Lineal).\n4. Vergleiche das Muster mit dem deines Haars.\n\nSchreib dazu ein kurzes Protokoll mit **Aufbau, Beobachtung und Deutung**. Wenn kein passender Stoff da ist oder du gerade nicht experimentieren kannst, sag Bescheid. Du kannst auch Pause machen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c71315c1-f329-4289-a145-d99819da7bad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 19.2
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gitterversuch mit Schirmstoff**\n\nMit dem Gardinenstoff fing ich an, aber er ist unregelmäßig gewebt und gab nur einen verwaschenen Fleck mit Schimmer. Dann habe ich einen alten Regenschirm genommen. Bei 1 m Abstand lagen die Punkte nur etwa 6 bis 7 mm auseinander, deshalb bin ich auf 3 m gegangen.\n\n**Aufbau:** Roter Laserpointer (Klasse 2, laut Aufdruck 650 nm) auf Büchern. Direkt davor der Schirmstoff, glatt gespannt und senkrecht zum Strahl. Matte Wand im Abstand L = 3,00 m, Raum abgedunkelt.\n\n**Beobachtung:**\n- Es erscheint ein Kreuzgitter aus Punkten. Die Mitte ist am hellsten, nach außen werden die Punkte schwächer. In der waagerechten Reihe sehe ich etwa 5 bis 6 Punkte je Seite.\n- Wenn ich den Stoff um den Strahl drehe, dreht sich das Muster mit.\n- Vom 4. Punkt links bis zum 4. Punkt rechts sind es (15,4 ± 0,3) cm. Die Punkte sind selbst etwa 5 mm breit, deshalb habe ich jeweils die Mitte markiert.\n\n**Deutung:**\n- Das sind 8 Abstände, also Δx = 15,4 cm / 8 = 1,93 cm.\n- d = λL/Δx = 650 nm · 3,00 m / 0,01925 m ≈ **0,101 mm** (etwa ± 2 %)\n- Die Kleinwinkelnäherung passt, denn der 4. Punkt liegt nur 7,7 cm neben der Mitte bei 3 m Abstand.\n- Die waagerechte Punktreihe stammt von den senkrechten Fäden.\n\n**Zweiter Weg:** Ich habe ein Handyfoto mit Lineal gemacht. Das erste war unscharf, mit einer Lupe vor der Kamera ging es. Auf 5 mm habe ich 48 Fadenabstände gezählt (± 2), also d = 5 mm / 48 ≈ **0,104 mm** (± 4 %). Beide Werte passen innerhalb der Unsicherheiten zusammen.\n\n**Vergleich mit dem Haar:**\n- **Haar:** Es gab nur eine Reihe von Streifen quer zum Haar, mit breiten, weich begrenzten hellen Bereichen. Ihr Abstand wird durch die *Dicke* eines einzelnen Hindernisses bestimmt.\n- **Stoff:** Es gibt ein Kreuzmuster aus deutlich getrennten Punkten. Ihr Abstand wird durch den *Fadenabstand* d bestimmt. Die Punkte sind scharf, weil viele Öffnungen gleichzeitig beleuchtet werden (bei etwa 3 mm Strahlbreite ungefähr 30 in einer Richtung).\n- Die Helligkeit der Punkte hängt von der Größe der Löcher zwischen den Fäden ab (Hüllkurve). Eine klar fehlende Ordnung konnte ich nicht erkennen, und die Lochbreite habe ich nicht gemessen.\n\n**Grenzen:** Die Wellenlänge kenne ich nur vom Aufdruck. Die senkrechte Reihe habe ich nicht ausgewertet, dort kann der Fadenabstand anders sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Interferenzphänomene an Einzelspalt, Doppelspalt und Gitter experimentell untersuchen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Fehlersuche im Versuch:** Du hast ungeeigneten Stoff erkannt, den Abstand vergrößert und die Ablesung mit markierten Punktmitten und Lupe verbessert.\n- **Zwei unabhängige Wege:** $0{,}101\\,\\mathrm{mm}$ aus der Beugung und $0{,}104\\,\\mathrm{mm}$ aus dem Zählen stimmen innerhalb der Unsicherheiten überein.\n- **Vergleich mit dem Haar:** Du hast Muster, bestimmende Größe und Schärfe richtig unterschieden und offen gesagt, was du nicht gemessen hast.\n\nSelbst experimentiert hast du mit Haar und Gitterstoff. Den Doppelspalt hast du anhand vorgegebener Daten ausgewertet und protokolliert. Falls du einmal eine Spaltfolie bekommst, lohnt sich dort der eigene Blick auf die fehlende 4. Ordnung.\n\nAls Nächstes ist **„Spektren mit Beugungsgitter deuten“** vorgeschlagen.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du erst noch Fragen zu deinen Versuchen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c71315c1-f329-4289-a145-d99819da7bad",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c71315c1-f329-4289-a145-d99819da7bad",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spektren mit Beugungsgitter deuten\n\nDu hast Gitter schon beschrieben und damit gemessen. Jetzt nutzt du sie, um **Licht zu untersuchen**: Welche Wellenlängen stecken darin, und in welcher Ordnung liegt eine Linie?\n\n### Das Licht einer gelben Laterne\n\nEine alte Straßenlaterne leuchtet mit Natriumdampf. Ihr Licht fällt senkrecht auf ein Gitter mit $600$ Linien je Millimeter. Eine Sammellinse dahinter erzeugt das Spektrum auf einem Schirm. Er steht in der Brennebene der Linse, $L=0{,}800\\,\\mathrm{m}$ hinter ihr.\n\n**a)** Die gelben Linien erster Ordnung links und rechts liegen $0{,}605\\,\\mathrm{m}$ auseinander. Bestimme die Wellenlänge.\n\n**b)** Wie viele Ordnungen der gelben Linie kann es auf jeder Seite höchstens geben?\n\n**c)** Am selben Gitter erscheint bei einer Wasserstofflampe eine blaugrüne Linie unter $\\theta=35{,}7^\\circ$. Jemand sagt: „Sie liegt weiter außen als die gelbe Linie erster Ordnung. Also ist ihre Wellenlänge größer.“ Finde den Fehler und bestimme die Wellenlänge.\n\n**d)** Das gelbe Licht besteht genau genommen aus zwei Linien bei $589{,}0\\,\\mathrm{nm}$ und $589{,}6\\,\\mathrm{nm}$. In zweiter Ordnung sind beide Hauptlinien vorhanden. Über die Breite jeder Linie ändert sich die Hüllkurve des Einzelspalts kaum. Nach dem Rayleigh-Kriterium sind zwei Linien gerade getrennt, wenn das Hauptmaximum der einen in der ersten dunklen Richtung der anderen liegt. Begründe, ob $400$ beleuchtete Spalte in der zweiten Ordnung genügen. Wie viele Spalte müssen dort mindestens beleuchtet sein?\n\n**e)** Zusatzfrage: Erkläre in eigenen Worten, warum bei einem Gitter aus **vielen** Spalten genau in den Richtungen $d\\sin\\theta = m\\lambda$ helle Hauptmaxima entstehen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 4,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn der aktuelle Zugang läuft nach 24 Stunden ab. Falls du bis dahin schon etwas zur Laternenaufgabe gerechnet hast, bring es einfach mit.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spektren mit Beugungsgitter deuten\n\nAm Doppelspalt hast du gesehen, wie zwei Wellen sich verstärken oder auslöschen. Ein Gitter hat sehr viele solche Spalte nebeneinander. Damit zerlegt man Licht in seine Farben und misst Wellenlängen erstaunlich genau.\n\n**Zum Einstieg eine Situation:** Eine Lampe sendet nur zwei Farben aus, Blau und Rot. Ihr Licht fällt senkrecht auf ein Gitter, und dahinter steht weit entfernt ein Schirm.\n\n**Was vermutest du: Warum entsteht in einer bestimmten Richtung ein helles Maximum, obwohl dort Licht von hunderten Spalten ankommt? Und welche der beiden Farben erscheint in erster Ordnung weiter außen?**\n\nEine erste Idee mit kurzer Begründung reicht, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag es einfach. Und falls du zu diesem Ziel schon etwas gerechnet oder erklärt hast, nenn mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ein helles Maximum entsteht, wenn der Gangunterschied zwischen benachbarten Spalten ein ganzes Vielfaches der Wellenlänge ist, denn dann kommen die Wellen aller Spalte phasengleich an und verstärken sich. Rot liegt in erster Ordnung weiter außen als Blau, weil es die größere Wellenlänge hat und deshalb ein größerer Winkel nötig ist, um diesen Gangunterschied zu erreichen.",
+   "coach": [
+    "Das stimmt, und gut begründet. Weil jeder Spalt mit seinem Nachbarn im Takt ist, sind es alle Spalte untereinander. Auch die Reihenfolge von Rot und Blau in erster Ordnung hast du richtig aus dem nötigen Winkel abgeleitet.\n\n**Jetzt mit Messwerten:** Licht einer anderen Lampe fällt senkrecht auf ein Gitter mit **500 Linien pro Millimeter**. Der Schirm steht **1,50 m** hinter dem Gitter. Auf einer Seite der hellen Mitte siehst du drei Linien. Die Abstände sind jeweils von der Mitte aus gemessen:\n\n| Linie | Abstand von der Mitte | Beobachtung |\n|---|---|---|\n| 1 | 0,346 m | blau, erste Ordnung |\n| 2 | 0,515 m | rot, erste Ordnung |\n| 3 | 0,756 m | Farbe nicht notiert |\n\n1. Bestimme die Wellenlängen der Linien 1 und 2.\n2. Was hat es mit Linie 3 auf sich? Welche Wellenlänge, Ordnung und Farbe gehören zu ihr? Begründe, warum andere Möglichkeiten ausscheiden.\n\nSchreib deinen Rechenweg kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gitterkonstante:** g = 1 mm / 500 = 2,00·10⁻⁶ m\n\n**Formeln:** tan α = d/a (mit a = 1,50 m) und k·λ = g·sin α. Die Kleinwinkelnäherung nehme ich nicht, weil die Winkel dafür zu groß sind.\n\n**1. Linien 1 und 2 (k = 1)**\n- Linie 1: tan α = 0,346/1,50 = 0,2307, also α = 12,99° und λ = 2000 nm · 0,2248 ≈ **450 nm** (passt zu Blau).\n- Linie 2: tan α = 0,515/1,50 = 0,3433, also α = 18,95° und λ = 2000 nm · 0,3248 ≈ **650 nm** (passt zu Rot).\n\n**2. Linie 3**\ntan α = 0,756/1,50 = 0,504, also α = 26,75° und k·λ = 2000 nm · 0,4501 ≈ 900 nm.\n\n- k = 1: λ = 900 nm. Das ist Infrarot und mit dem Auge nicht sichtbar.\n- k = 2: λ = 450 nm. Das ist sichtbar und blau.\n- k = 3: λ = 300 nm. Das ist UV und nicht sichtbar. Bei noch höheren k wird λ noch kleiner.\n\nLinie 3 ist also **die blaue Linie (450 nm) in zweiter Ordnung**. Dafür spricht auch, dass genau diese Wellenlänge schon in erster Ordnung als Linie 1 auftaucht.\n\n**Kontrolle:** Rot müsste in zweiter Ordnung bei sin α = 2 · 0,3248 = 0,650 liegen, also bei α = 40,5° und d = 1,50 m · tan 40,5° ≈ 1,28 m. Das ist weiter außen als Linie 3 und passt dazu, dass Linie 3 nicht Rot ist. Außerdem ist der Abstand von Linie 3 (0,756 m) nicht einfach das Doppelte von Linie 1 (0,692 m), weil sich bei der zweiten Ordnung sin α verdoppelt und nicht d.",
+   "coach": [
+    "Alles richtig, auch die Zahlen: 450 nm, 650 nm und Linie 3 als blaue Linie in zweiter Ordnung.\n\n- **Winkel:** Du hast sie exakt über den Tangens bestimmt, und die Kleinwinkelnäherung zu Recht weggelassen.\n- **Linie 3:** Du hast alle Ordnungen geprüft, die unsichtbaren Wellenlängen ausgeschlossen und das Ergebnis mit Linie 1 abgesichert.\n- **Kontrolle:** Deine Zusatzrechnung zeigt auch, dass sich in zweiter Ordnung sin α verdoppelt und nicht der Abstand auf dem Schirm.\n\nNach meiner Einschätzung beherrschst du **„Spektren mit Beugungsgitter deuten“**. Das ist jetzt gespeichert.\n\nAls Nächstes passt **„Interferenzphänomene im Alltag physikalisch beschreiben“**, zum Beispiel die Farben an dünnen Schichten oder das Flimmern eines Laserpunkts.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum Gitter?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Interferenzphänomene im Alltag physikalisch beschreiben\n\nDie Überlagerung, die du vom Gitter kennst, steckt auch hinter schillernden Seifenblasen, bunten CDs und dem körnigen Fleck eines Laserpunkts. Wir beginnen mit den **dünnen Schichten**, denn dort kommt etwas Neues dazu.\n\n**Die zwei Wellen:** Ein Teil des Lichts wird an der Vorderseite der Schicht zurückgeworfen, ein Teil erst an der Rückseite. Bei senkrechtem Einfall läuft die zweite Welle die Dicke s hin und zurück. Weil die Wellenlänge in der Schicht nur λ/n beträgt (n ist die Brechzahl), entspricht das in Luft einem Umweg von 2·n·s.\n\n**Der Sprung:** Wird Licht an einem Stoff mit *größerer* Brechzahl zurückgeworfen, klappt die Welle um: Aus Berg wird Tal. Das wirkt wie eine zusätzliche halbe Wellenlänge. An einem Stoff mit kleinerer Brechzahl passiert das nicht.\n\n**Beispiel Seifenhaut in Luft** (n = 1,33, s = 310 nm): Nur die Welle von der Vorderseite springt. Verstärkung gibt es deshalb bei 2·n·s = (k + ½)·λ. Mit 2·n·s ≈ 825 nm und k = 1 ergibt das λ = 550 nm, die Stelle schimmert also grünlich.\n\n**Jetzt du, mit einem anderen Fall:** Auf Wasser (n = 1,33) schwimmt ein durchsichtiger Film mit n = 1,25, darüber ist Luft (n = 1,00). Der Film ist **220 nm** dick, weißes Licht fällt senkrecht darauf.\n\n1. An welchen Grenzflächen tritt ein Sprung auf?\n2. Welche sichtbare Farbe wird besonders stark zurückgeworfen? Begründe über die beiden Wellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sprünge**\n- Vorderseite (Luft 1,00 → Film 1,25): Die Welle wird am Stoff mit größerer Brechzahl reflektiert, also **Sprung**.\n- Rückseite (Film 1,25 → Wasser 1,33): Wasser hat auch die größere Brechzahl, also ebenfalls **Sprung**.\n\n**2. Farbe**\nBeide Wellen klappen um, deshalb heben sich die Sprünge gegenseitig auf. Für den Unterschied zwischen den Wellen zählt nur der Umweg im Film. Verstärkung gibt es also bei 2·n·s = k·λ, anders als bei der Seifenhaut.\n\n2·n·s = 2 · 1,25 · 220 nm = 550 nm\n\n- k = 1: λ = 550 nm, sichtbar, **grün**\n- k = 2: λ = 275 nm, UV, nicht sichtbar\n\nBesonders stark zurückgeworfen wird also **grünes Licht (550 nm)**.\n\n**Kontrolle:** Auslöschung läge bei 550 nm = (k + ½)·λ, also bei λ = 1100 nm (Infrarot) oder 367 nm (UV). Im Sichtbaren wird damit keine Farbe ganz ausgelöscht, und das Maximum bei Grün passt.",
+   "coach": [
+    "Richtig. Du hast beide Grenzflächen geprüft, erkannt, dass sich die zwei Sprünge aufheben, und deshalb die passende Bedingung gewählt. Auch die Kontrolle stimmt. Für vollständige Auslöschung müssten die beiden Wellen außerdem gleich stark sein.\n\nDamit sitzen die dünnen Schichten. Jetzt noch zwei andere Alltagsfälle, **ohne viel Rechnen, erkläre in eigenen Worten**:\n\n**1. Der Regenschirm:** Nachts schaust du durch den fein und regelmäßig gewebten Stoff eines Schirms auf eine weit entfernte weiße Straßenlaterne. Um die Lampe herum siehst du weitere Lichtflecken mit farbigen Rändern. Wie kommen die Flecken und die Farben zustande?\n\n**2. Der Laserfleck:** Bei einer Vorführung trifft ein Laserstrahl eine matt gestrichene Wand. Der Fleck sieht körnig aus. Der Fleck einer Taschenlampe an derselben Stelle wirkt dagegen glatt.\n- Woher kommen die hellen und dunklen Körner?\n- Warum fehlen sie bei der Taschenlampe?\n- Was passiert mit den Körnern, wenn du den Kopf bewegst, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Regenschirm**\nDer Stoff wirkt wie ein Gitter. Die vielen regelmäßig angeordneten Lücken zwischen den Fäden sind die Spalte, und weil es Fäden in zwei Richtungen gibt, sind es praktisch zwei gekreuzte Gitter. Deshalb liegen die Flecken in einem regelmäßigen Raster um die Lampe.\n\nEin heller Fleck entsteht in den Richtungen, in denen der Gangunterschied benachbarter Lücken k·λ ist. Wegen sin α = k·λ/g hängt die Richtung von der Wellenlänge ab. Weißes Licht wird darum aufgefächert, mit Blau innen und Rot außen. In der Mitte (k = 0) ist der Gangunterschied für alle Farben null, deshalb bleibt die Lampe dort weiß.\n\n**2. Laserfleck**\n- **Körner:** Die Wand ist rau. Von vielen Punkten im Fleck geht Streulicht aus und überlagert sich auf der Netzhaut. Die Wege sind zufällig verschieden lang. Wo die Wellen überwiegend phasengleich ankommen, sehe ich ein helles Korn, wo sie sich weitgehend auslöschen, ein dunkles. Das Muster ist deshalb unregelmäßig, anders als beim Gitter.\n- **Taschenlampe:** Ihr Licht enthält viele Wellenlängen und kommt von vielen Atomen, die unabhängig voneinander senden. Die Phasenbeziehung ändert sich ständig und extrem schnell, das Licht ist also nicht kohärent. Außerdem hat jede Farbe ihr eigenes Muster. Alles mittelt sich für das Auge zu einer gleichmäßigen Helligkeit. Der Laser hat dagegen nur eine Wellenlänge und eine feste Phasenbeziehung.\n- **Kopfbewegung:** Die Körner scheinen zu wandern und zu flimmern. Wenn sich das Auge bewegt, ändern sich die Weglängen von den Wandpunkten zum Auge und damit die Gangunterschiede. An derselben Stelle der Netzhaut kommt dann statt Verstärkung vielleicht Auslöschung an.",
+   "coach": [
+    "Alles richtig erklärt.\n\n- **Regenschirm:** Du hast den Stoff als zwei gekreuzte Gitter gedeutet. Das erklärt das Raster der Flecken, die Farbfolge und die weiße Mitte.\n- **Laserfleck:** Zufällige Gangunterschiede erklären die Körner, die fehlende Kohärenz den glatten Taschenlampenfleck und die veränderten Wege das Wandern.\n\nNach meiner Einschätzung beherrschst du **„Interferenzphänomene im Alltag physikalisch beschreiben“**. Das ist gespeichert.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Ich schlage vor, sie zuerst zu wiederholen. Danach wäre die Prüfungsaufgabe **„Eine Laserdiode auf dem Prüfstand“** an der Reihe.\n\n**Machen wir die Lernkarte jetzt, oder hast du noch Fragen zu den Interferenzphänomenen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit deiner fälligen Lernkarte ist gestartet. Beantworte und bewerte sie direkt im Kartenfenster, nicht hier im Chat.\n\nWenn du fertig bist, schreib **„weiter“**. Dann machen wir mit der Prüfungsaufgabe **„Eine Laserdiode auf dem Prüfstand“** weiter. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "8dce0534-6d48-5141-a89a-40593917fdce",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Laserdiode auf dem Prüfstand\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vor der Abgabe prüfe oder bespreche ich nichts.\n\n---\n\n## Eine Laserdiode auf dem Prüfstand\n\nEin Labor untersucht eine rote Laserdiode. Das ist ein kleiner Laser, dessen Resonator aus einem Kristall besteht. Das Licht fällt senkrecht auf ein Gitter und beleuchtet 1000 gleiche Spalte gleichmäßig und im Takt. Hinter dem Gitter steht eine Sammellinse. Der Schirm steht parallel zum Gitter in der Brennebene der Linse, L = 1,000 m hinter ihr. Deshalb trifft alles Licht einer Richtung auf eine Stelle des Schirms. Licht unter dem Winkel θ zur Mittelachse trifft im Abstand L·tan θ von der Mitte des Musters auf. Der Abstand benachbarter Spaltmitten heißt d, die Breite eines Spalts b. In A und B sendet die Diode nur eine einzige schmale Spektrallinie aus. Alle Daten sind für diese Aufgabe erfunden.\n\n### A\n\nDie Aufschrift mit der Linienzahl je Millimeter ist auf dem Gitter nicht mehr lesbar. Deshalb wurde zum Vergleich auch die grüne Linie einer Quecksilberlampe mit 546 nm aufgenommen. Das Protokoll nennt Positionen auf einer Skala, deren Nullpunkt am linken Rand des Schirms liegt. Die Mitte des Musters wurde nicht notiert.\n\n| Licht | Ordnung | Linie links | Linie rechts |\n|---|---|---|---|\n| Quecksilber, grün | zweite | 302,1 mm | 521,9 mm |\n| Laserdiode | dritte | 213,2 mm | 610,8 mm |\n\n- Bestimme aus diesen Daten die Wellenlänge der Laserdiode.\n- Prüfe außerdem rechnerisch, ob die Kleinwinkelnäherung genügt, wenn die Wellenlänge auf 2 nm genau sein soll.\n\n### B\n\nDas Labor stellt nacheinander drei Blenden in das Laserlicht: einen Einzelspalt, einen Doppelspalt und das Gitter aus A. Alle Spalte sind gleich breit. Der Doppelspalt hat denselben Spaltmittenabstand d wie das Gitter. Licht, Linse und Schirm bleiben gleich. Im Protokoll heißen die Messreihen nur X, Y und Z. Welche Reihe zu welcher Blende gehört, hat niemand notiert.\n\nEin sehr schmaler Detektor misst die Intensität an neun Stellen des Schirms. Die Kopfzeile gibt zu jeder Stelle den Wert von d·sin θ an, bei allen Reihen mit dem d des Gitters. Jede Reihe ist auf ihre eigene Mitte bezogen. Die Werte sind idealisiert und gerundet. Steht in der Tabelle 0 %, dann kommt an dieser Stelle gar kein Licht an.\n\n| Stelle | 0 | 1λ | 1,1λ | 1,5λ | 2λ | 2,5λ | 3λ | 4λ | 5λ |\n|---|---|---|---|---|---|---|---|---|---|\n| X | 100 % | 57 % | 46 % | 0 % | 5,5 % | 0 % | 2,4 % | 3,6 % | 0 % |\n| Y | 100 % | 57 % | 0 % | 0 % | 5,5 % | 0 % | 2,4 % | 3,6 % | 0 % |\n| Z | 100 % | 57 % | 50 % | 25 % | 5,5 % | 0 % | 2,4 % | 3,6 % | 0 % |\n\n- Ordne X, Y und Z den drei Blenden zu.\n- Schreib dazu ein kurzes Protokoll: Nenne zuerst die Messwerte, an denen du die Blenden unterscheidest.\n- Deute sie getrennt davon mit der Überlagerung der Wellen.\n\nEin Mitarbeiter sagt: „Beim Gitter ist die fünfte Ordnung die erste, die fehlt. Also liegt dort das erste Minimum des einzelnen Spalts, und es gilt b = d/5.“\n\n- Beurteile diese Folgerung mithilfe der passenden Messreihe.\n- Begründe mit Messwerten, wo das erste Minimum des einzelnen Spalts liegt, und bestimme das Verhältnis b/d.\n- Gib außerdem an, welchen Wert die Reihe des Doppelspalts bei 3λ ungefähr hätte, wenn seine Spalte extrem schmal wären.\n- Begründe den Wert kurz.\n\n### C\n\nNun wird der Betrieb der Diode geändert. Sie sendet zwei benachbarte Moden aus, also zwei benachbarte stehende Wellen ihres Resonators. Beide sind gleich hell und liegen nahe der in A bestimmten Wellenlänge. Im Kristall der Laserdiode stehen sich zwei Spiegelflächen im Abstand 0,30 mm gegenüber. Dort läuft das Licht 3,6-mal langsamer als im Vakuum. Dieser Faktor sei für beide Moden gleich, sodass wir die Dispersion im Kristall vernachlässigen. In Luft läuft das Licht fast mit c = 3,00·10⁸ m/s. Linse und Detektor verschlechtern die Trennung der Linien nicht. Der Detektor weist auch schwache Linien nach. Jemand schlägt vor: „Wir messen mit dem Gitter in der fünften Ordnung, denn je höher die Ordnung, desto besser trennt das Gitter.“\n\n- Berechne aus den Angaben zum Kristall den Abstand der Wellenlängen dieser beiden Moden in Luft.\n- Entscheide dann mit dem Rayleigh-Kriterium, in welchen der Ordnungen eins bis fünf man die beiden Linien mit diesem Gitter einzeln erkennt.\n- Beurteile damit den Vorschlag.\n\n### D\n\nZuletzt sendet die Diode viele Moden zugleich aus. Der Schirm besteht aus rauem weißem Karton. Im Laserlicht sieht eine Mitarbeiterin in jedem Lichtfleck viele feine helle und dunkle Körner, auch im Fleck der nullten Ordnung. Sie sagt: „Die hellen Körner sind die einzelnen Moden. Das Gitter hat sie getrennt.“\n\n- Beurteile die Aussage mithilfe der nullten Ordnung und erkläre, wie die Körner entstehen.\n- Plane außerdem einen Kontrollversuch, bei dem Laser, Gitter und Linse unverändert bleiben.\n- Gib an, was nach der Aussage der Mitarbeiterin und was nach deiner Erklärung zu beobachten sein müsste.\n\n---\n\nDu kannst deine Lösung tippen oder gut lesbare Fotos deiner Rechnungen schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Wellenlänge der Laserdiode**\n\nDie Mitte liegt jeweils halbwegs zwischen linker und rechter Linie. Beide Male ergibt sich 412,0 mm, das passt zusammen.\n\n- Hg, k = 2: x = (521,9 − 302,1)/2 = 109,9 mm. tan θ = 0,1099, also sin θ = 0,10924.\n- Gitter: d = 2 · 546 nm / 0,10924 ≈ 9996 nm (etwa 10,0 µm, also 100 Linien/mm).\n- Laser, k = 3: x = (610,8 − 213,2)/2 = 198,8 mm. tan θ = 0,1988, also sin θ = 0,19498.\n- **λ = d · sin θ / 3 ≈ 649,7 nm ≈ 650 nm** (passt zu Rot)\n\nKleinwinkelnäherung (sin θ ≈ x/L, bei beiden Messungen):\nd = 1092 nm / 0,1099 = 9936 nm und λ = 9936 nm · 0,1988 / 3 ≈ 658 nm.\nDie Abweichung ist etwa 9 nm und damit größer als 2 nm. **Die Näherung genügt nicht.** Der Fehler hebt sich nicht heraus, weil der Laserwinkel viel größer als der Hg-Winkel ist.\n\n**B: Zuordnung der Blenden**\n\n*Messwerte zur Unterscheidung* (bei 0, 1λ, 2λ, 3λ, 4λ und 5λ sind alle Reihen gleich):\n\n| Stelle | X | Y | Z |\n|---|---|---|---|\n| 1,1λ | 46 % | 0 % | 50 % |\n| 1,5λ | 0 % | 0 % | 25 % |\n\n**Z = Einzelspalt, X = Doppelspalt, Y = Gitter**\n\n*Deutung:*\n- Einzelspalt (Z): Es überlagern sich nur die Wellen aus einem Spalt. Bei 1,1λ und 1,5λ gibt es deshalb keine Auslöschung durch einen Nachbarspalt.\n- Doppelspalt (X): Zum Einzelspaltverlauf kommt der Faktor cos²(π · d sin θ/λ). Bei 1,5λ haben die zwei Wellen Gegenphase, also 0 %. Bei 1,1λ ist der Faktor 0,90, und 0,90 · 50 % ≈ 45 % passt zu 46 %.\n- Gitter (Y): Bei 1000 Spalten löschen sich die Wellen schon bei 1,1λ vollständig aus. Der erste Spalt und der 501. haben dort einen Gangunterschied von 500 · 1,1λ = 550λ, das allein wäre Verstärkung. Passend paart man anders: Über alle 1000 Spalte verteilen sich die Phasen gleichmäßig auf 100 volle Umläufe (1000 · 0,1), die Summe ist null. Helligkeit gibt es praktisch nur bei ganzen Ordnungen.\n\n*Zur Folgerung b = d/5:* **Sie ist falsch.** Das Gitter zeigt die Einhüllende nur bei ganzen Vielfachen von λ. Eine Nullstelle dazwischen kann man dort nicht erkennen. Die Einzelspaltreihe Z hat schon bei **2,5λ** 0 % und davor nirgends (57 %, 50 %, 25 %, 5,5 %). Die Nullstelle bei 5λ ist also das zweite Minimum.\n\nErstes Minimum: b sin θ = λ bei d sin θ = 2,5λ, also **b/d = 1/2,5 = 0,4**.\nKontrolle bei 1λ: (sin 0,4π / 0,4π)² = 0,57 ✓\n\n*Doppelspalt mit extrem schmalen Spalten bei 3λ:* **etwa 100 %** des Werts in der Mitte. Jeder sehr schmale Spalt strahlt in alle Richtungen praktisch gleich stark, und beim Gangunterschied 3λ sind die beiden Wellen phasengleich, wie in der Mitte.\n\n**C: Zwei Moden**\n\nStehende Welle im Kristall: m · λ/(2n) = s, mit n = 3,6 und s = 0,30 mm. Also m = 2ns/λ. Für benachbarte m gilt:\n\nΔλ ≈ λ²/(2ns) = (649,7 nm)² / (2 · 3,6 · 3,0·10⁵ nm) ≈ **0,195 nm**\n\nRayleigh: Trennung, wenn λ/Δλ ≤ k · N.\nλ/Δλ = 649,7/0,195 ≈ 3330 und N = 1000, also k ≥ 3,33.\n\n| k | k · N | Ergebnis |\n|---|---|---|\n| 1, 2, 3 | 1000 bis 3000 | nicht getrennt |\n| 4 | 4000 | **getrennt** (schwach, 3,6 %, aber nachweisbar) |\n| 5 | 5000 | rechnerisch ausreichend, aber **kein Licht** |\n\nIn der fünften Ordnung liegt wegen b/d = 0,4 das zweite Einzelspaltminimum (b sin θ = 2λ). Das gilt für jede der beiden Wellenlängen an ihrer eigenen Stelle.\n\n**Einzeln erkennbar sind die Linien nur in der vierten Ordnung.** Der Vorschlag ist also schlecht: Höhere Ordnung trennt zwar besser, aber die fünfte fehlt.\n\n**D: Körner**\n\n*Beurteilung:* **Die Aussage ist falsch.** In der nullten Ordnung ist der Gangunterschied für alle Wellenlängen null. Das Gitter trennt dort also gar nichts, trotzdem sieht man Körner.\n\n*Erklärung:* Der Karton ist rau. Von vielen Punkten im Lichtfleck geht Streulicht aus, das mit zufälligen Gangunterschieden auf der Netzhaut ankommt. Wo sich die Wellen überwiegend verstärken, sieht man ein helles Korn, wo sie sich weitgehend auslöschen, ein dunkles. Die Höhenunterschiede des Kartons sind klein genug, dass das Laserlicht trotz mehrerer Moden noch interferieren kann.\n\n*Kontrollversuch:* Laser, Gitter und Linse bleiben unverändert. Ich verschiebe nur den Karton langsam seitlich in seiner eigenen Ebene (er bleibt in der Brennebene) und beobachte oder fotografiere aus fester Position den Fleck nullter Ordnung. Danach bewege ich den Karton schnell hin und her.\n\n| | Nach der Aussage (Körner = Moden) | Nach meiner Erklärung |\n|---|---|---|\n| Langsam verschieben | Die Körner bleiben an denselben Stellen im Raum, weil Gitter und Wellenlängen sie festlegen. | Das Kornmuster ändert sich bzw. wandert, weil andere Streupunkte beleuchtet werden. |\n| Schnell bewegen | Die Körner bleiben unverändert scharf. | Die Körner verwischen, und der Fleck wirkt glatt, weil das Auge über viele Muster mittelt. |\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Nach meiner Einschätzung beherrschst du „Eine Laserdiode auf dem Prüfstand“. Das ist gespeichert.\n\n| Teil | Punkte | Was dein Nachweis zeigt |\n|---|---|---|\n| **A** Wellenlänge | 3 / 3 | Mitte aus linker und rechter Linie bestimmt, sin θ exakt berechnet, λ ≈ 650 nm. Die Kleinwinkelnäherung hast du mit 658 nm zu Recht verworfen. |\n| **B** Blenden | 3 / 3 | Richtig zugeordnet, Messwerte und Deutung getrennt. Erstes Minimum bei 2,5λ, b/d = 0,4, Folgerung widerlegt, etwa 100 % bei sehr schmalen Spalten begründet. |\n| **C** Zwei Moden | 3 / 3 | Δλ ≈ 0,195 nm, Rayleigh für alle Ordnungen geprüft. Nur die vierte trennt, weil in der fünften beide Hauptlinien fehlen. |\n| **D** Körner | 3 / 3 | Mit der nullten Ordnung widerlegt, Speckle erklärt, Kontrollversuch mit beiden Vorhersagen geplant. |\n\n**Zwei Feinheiten ohne Punktabzug:**\n- **C:** „Kein Licht“ in der fünften Ordnung ist etwas zu stark formuliert. Es fehlen die beiden Hauptmaxima, direkt daneben kann noch schwaches Licht ankommen.\n- **D:** Jede Mode erzeugt ihr eigenes Kornmuster. Unterscheiden sich die Muster, überlagern sie sich und die Körner werden blasser.\n\n**Ein Blick auf die Musterlösung:**\n- **B:** Dass 2,5λ nicht das *zweite* Minimum sein kann, lässt sich auch so zeigen: Dann läge das erste bei 1,25λ, und bei 1,5λ wäre man im ersten Nebenmaximum mit höchstens knapp 5 %. Gemessen sind aber 25 %.\n- **C:** Statt der Näherung für Δλ kann man über den Frequenzabstand der Moden rechnen, Δf ≈ 1,39·10¹¹ Hz. Das führt auf denselben Wert.\n\nAls Nächstes wird **„Linsenaugen im Tierreich physikalisch vergleichen“** vorgeschlagen.\n\n**Wollen wir damit weitermachen, oder möchtest du noch über die Prüfungsaufgabe sprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+      "expectedStateVersion": 50,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a25d455-2f6a-51d9-9646-331c850e6df8",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.2,
+    "learner": 36.1
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Linsenaugen im Tierreich physikalisch vergleichen\n\nSieht eine Katze, die in der Dämmerung jagt, deshalb auch schärfer als wir? Nicht unbedingt, denn mit wenig Licht auszukommen ist etwas anderes, als feine Einzelheiten zu erkennen.\n\n**Das Werkzeug:** Zwei Grenzen bestimmen, welchen Winkel ein Auge im einfachen Modell noch auflöst. Die **gröbere (größere) entscheidet**.\n\n- **Beugungsgrenze:** 1,22·λ/D, mit dem Pupillendurchmesser D\n- **Zellgrenze:** 2z/b, mit der Bildweite b und dem Abstand z der Sinneszellen oder der Zellgruppen, die ein gemeinsames Signal weitergeben\n\n**Dein Auftrag: Recherchiere zwei Tiere mit Linsenaugen und vergleiche sie.** Gut eignet sich ein Paar mit verschiedener Lebensweise, zum Beispiel ein Greifvogel und eine Eule.\n\n1. **Befunde:** Notiere für jedes Tier getrennt den **Bau** des Auges (möglichst D, b, z), die **beobachtete Sehleistung** und die **Bedingungen**, etwa die Helligkeit. Gib zu jeder Angabe die **Quelle** an.\n2. **Vergleich:** Berechne, soweit die Daten reichen, beide Grenzen und sag, welche entscheidet. Sag offen, was du annehmen musst.\n3. **Passung:** Wie gut erfüllt jedes Auge eine bestimmte Sehanforderung seiner Lebensweise? Begründe mit einem Merkmal.\n4. **Modellgrenze:** Passen Rechnung und Beobachtung zusammen? Was lässt das Modell weg?\n\nFang ruhig mit Schritt 1 an und schick mir, was du gefunden hast. Wenn du zu einem Wert nichts findest, schreib das einfach dazu."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2.2
+   }
+  }
+ ]
+}

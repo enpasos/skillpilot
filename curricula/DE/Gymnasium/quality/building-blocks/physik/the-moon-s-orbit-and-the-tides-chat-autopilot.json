@@ -1,0 +1,1212 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "cacdc24f-d452-5f75-b9e4-a7fb6f3400c3",
+ "label": "the-moon-s-orbit-and-the-tides",
+ "title": "Mondbahn und Gezeiten",
+ "taskId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+ "contentSha256": "sha256:ef5fc759a873437a5b957562310ef1fb31cf23f525e4768715206f5008b52423",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04e2e432656cf45419d93e3a72261885a8b9ff2b4bd109954e7648e2ce75cdc1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-512078bf",
+  "focus": "Himmelsbeobachtung und Planetenbahnen",
+  "blocks": 4,
+  "sequence": [
+   "finding-your-way-around-the-sky-with-a-star-chart",
+   "the-moon-s-orbit-and-the-tides",
+   "deriving-kepler-s-laws-from-gravity",
+   "from-the-retrograde-motion-of-mars-to-gravity"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 78,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-512078bf/autopilot/walk-autopilot-transcript-78.json",
+   "finalSha256": "sha256:4820fadc72f639beed3efa1314115c26639844cbd80734c4f5c86c8d8d680d2d",
+   "sha256": "sha256:cdbd9a7acf5f9dc44e6ec509e6d34ed113c8a238fbd7fef69bec5de1b62ffd28",
+   "bytes": 256487,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 122,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+   "chosenBy": "backend",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+     "completed": true,
+     "turn": 25,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+     "completed": true,
+     "turn": 29,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2014791b-af68-58d0-838b-fc9701202096",
+     "completed": true,
+     "turn": 33,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+     "completed": true,
+     "turn": 37,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 30,
+   "conversation": 3,
+   "stoppedAtGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 31,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:717ed6bb8a9c3886185a9c1a2782b31b3da3cc81e3f4bc35a860892b8d1902ab",
+    "rubricRevision": "sha256:adc603bd1ebc9daf126b83d778eab52ff9a01fd1181d55910aa6146efcd80868",
+    "fingerprint": "sha256:9cd987cd6e29a1cf6bad6f853a7f0af548a0217d90608cd8990dc2fbf3a28894",
+    "passedAt": "2026-12-28T01:10:33.090566Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 38,
+   "taskCoverage": 1,
+   "handedInTurn": 39,
+   "evaluatedInTurn": 39,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 39,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 39,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:717ed6bb8a9c3886185a9c1a2782b31b3da3cc81e3f4bc35a860892b8d1902ab",
+    "rubricRevision": "sha256:adc603bd1ebc9daf126b83d778eab52ff9a01fd1181d55910aa6146efcd80868",
+    "fingerprint": "sha256:9cd987cd6e29a1cf6bad6f853a7f0af548a0217d90608cd8990dc2fbf3a28894",
+    "passedAt": "2026-12-28T01:10:33.090566Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+   "toTitle": "2. Kepler-Gesetz aus Drehimpulserhaltung herleiten",
+   "to": {
+    "block": "deriving-kepler-s-laws-from-gravity",
+    "unitId": "518c19e6-b80a-5996-90c0-745dcd7965b6"
+   },
+   "turn": 39,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 25,
+   "goalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "2014791b-af68-58d0-838b-fc9701202096",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 33,
+   "goalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:04:53.147Z",
+   "endedAt": "2026-12-28T01:06:46.504Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:08:17.859Z",
+   "endedAt": "2026-12-28T01:10:39.252Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "497f1311-17d6-56ff-afb1-422a738e5c16": "Kepler-Gesetze anwenden",
+  "5e9cd796-3887-5457-8a1f-26863ca7eb28": "Sonnenmasse aus Bahndaten abschätzen",
+  "2014791b-af68-58d0-838b-fc9701202096": "Dynamische Gesamtmasse aus optischen Zweikörperbahndaten erschließen",
+  "37013646-f13a-5faf-954c-940f2fd7502f": "Gezeiten qualitativ erklären",
+  "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003": "Mondbahn und Gezeiten",
+  "16caf92e-2800-57d1-946c-5b92ce848a96": "2. Kepler-Gesetz aus Drehimpulserhaltung herleiten",
+  "2999ac5c-c0fa-5886-9c4e-210c83732c2c": "Mit der Sternkarte am Himmel",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.858,
+  "learnerUsd": 0.2,
+  "totalUsd": 1.058
+ },
+ "startedAt": "2026-12-28T01:04:53.147Z",
+ "finishedAt": "2026-12-28T01:10:39.252Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Karte**\n\n**Einstellung:** Ort \"See\", 21. Dezember, 21:00 Uhr (die Uhren zeigen schon Sonnenzeit, also keine Umrechnung), Blickrichtung Süd.\n\n**Vorgehen:** Ich blicke nach Osten und drehe mich um 90° nach rechts, dann schaue ich nach Süden. In 40° Höhe (etwa vier Fäuste am ausgestreckten Arm) suche ich die auffällige Kette aus drei Sternen. Der gesuchte Stern ist ihr oberes Ende.\n\n**Andere Ansichten:**\n- **See, 22.12., 5 Uhr:** nicht sichtbar. In 8 h hat sich die Erde um etwa 120° gedreht, und der Stern ist im Westen untergegangen.\n- **See, 21.6., 21 Uhr:** nicht sichtbar. Nach einem halben Jahr steht die Erde auf der anderen Seite der Sonne. Zur gleichen Uhrzeit ist der Sternhimmel um etwa 180° (12 h) verdreht, der Stern steht unter dem Horizont.\n- **Fjord, 21.12., 21 Uhr:** nicht sichtbar. Der Stern steht zwar 25° über dem mathematischen Horizont, der Bergrücken reicht aber bis 30°. Weil er im Süden gerade seinen Höchststand hat, kommt er dort auch nicht höher.\n\n**Ursachen:** Die Erddrehung verschiebt den Stern im Lauf der Nacht. Der Umlauf um die Sonne ändert, welcher Teil des Himmels zu einer bestimmten Uhrzeit auf der Nachtseite liegt. Weiter nördlich steht ein Stern im Süden tiefer, hier um 40° − 25° = 15°. Der Fjord liegt also etwa 15° nördlicher. Der Berg ist ein zusätzliches, örtliches Hindernis.\n\n**B · Protokolle**\n\n**Erstes Protokoll:** Der Punkt ist ein **Planet**. Er verschiebt sich um 4° gegenüber den Sternen, während die Figur gleich bleibt. Sterne sind so weit weg, dass sich ihre gegenseitige Lage in drei Wochen nicht merklich ändert. Die Erddrehung würde alles gemeinsam bewegen.\n\n**Zweites Protokoll:** Um Mitternacht zeigt mein Zenit (am Äquator, senkrechte Achse) genau von der Sonne weg. Der Planet steht also der Sonne gegenüber, in **Opposition**:\n\n```\nSonne -------- Erde (Beobachter auf Nachtseite) -------- Planet\n      (1 au)                                    (außerhalb der Erdbahn)\n```\n\nEr geht **um 18 Uhr** im Osten auf (bei Sonnenuntergang), steht um 0 Uhr im Zenit und geht **um 6 Uhr** im Westen unter.\nEine Bahn vollständig innerhalb der Erdbahn passt **nicht**. Ein innerer Planet entfernt sich am Himmel immer weniger als 90° von der Sonne und kann ihr nie gegenüberstehen.\n\n**Höchstens 5° vom Zenit:**\n- **Sicher:** Sein Winkelabstand zur Sonne ist mindestens 175°. Das ist mehr als 90°, also läuft er weiterhin außerhalb der Erdbahn. Er ist praktisch die ganze Nacht zu sehen.\n- **Nicht mehr sicher:** die exakte Opposition. Er steht nur in ihrer Nähe, kurz davor oder danach.\n- **Aufgang:** nicht mehr genau 18 Uhr. 5° entsprechen 5/15 h = 20 min, er geht also zwischen 17:40 und 18:20 Uhr auf (Untergang zwischen 5:40 und 6:20 Uhr).\n\n**C · Licht aus der Ferne**\n\n**Prüfung:** Das Team stellt die Hypothese \"Im äußeren Gas ist R\" auf und leitet vorher eine Vorhersage ab: dunkle Linien bei 460 und 510 nm. Bei T wären es 460 und 570 nm. Dann misst es das Sternspektrum und vergleicht. Verändern muss man den Stern dafür nicht, die Vorhersage kann trotzdem scheitern.\n\n**Geräte:** Das **Teleskop** sammelt viel Licht (wichtig beim lichtschwachen Stern) und wählt den Stern aus. Das **Spektrometer** zerlegt dieses Licht nach Wellenlängen, sodass man die Linien und ihre Lage messen kann.\n\n**Zuordnung:** Die Linie bei 460 nm haben beide Gase, sie entscheidet nichts. Die Linie bei 510 nm passt nur zu R, und die für T erwartete Linie bei 570 nm fehlt. Also ist es **R**. Das gilt unter der Modellannahme, dass nur R oder T infrage kommen.\n\n**Kontrollversuch:** Im Labor schickt man Licht mit kontinuierlichem Spektrum durch eine leere Küvette und dann durch dieselbe Küvette mit R, gemessen mit demselben Spektrometer. Die Linien bei 460 und 510 nm sollten nur mit R auftreten. Damit prüft man, dass sie vom Gas stammen und nicht vom Gerät, und dass die Wellenlängenskala stimmt.\n\n**D · Schild**\n\n**Rechnung:** Sie ist richtig. 5 · 3,26 = 16,3, und pc kürzt sich, es bleibt ly.\n\n**Bedeutung:** Ein Lichtjahr ist eine Strecke, nämlich die, die Licht in einem Jahr zurücklegt. Der Stern ist 16,3 ly entfernt, und wir sehen ihn so, wie er vor 16,3 Jahren war.\n\n**Text:** Der erste Satz stimmt. Im zweiten sind Masse und Leuchtkraft vertauscht.\n\n**Neu:** \"Der Stern ist rund 16,3 Lichtjahre entfernt, sein Licht braucht also 16,3 Jahre bis zu uns. Er hat doppelt so viel Masse wie die Sonne und strahlt pro Sekunde achtmal so viel Energie ab.\"\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.**\n\n**A · Die Karte (5/5)**\nDeine Einstellungen, die Drehung und die Suche in 40° Höhe stimmen. Alle drei anderen Ansichten hast du richtig ausgeschlossen und begründet: Erddrehung, halber Umlauf und beim Fjord der tiefere Stand hinter dem 30°-Rücken.\n\n**B · Protokolle (5/5)**\nDu hast den Planeten an der Verschiebung gegenüber den Sternen erkannt und die Opposition samt Auf- und Untergang hergeleitet. Gut getrennt hast du, was bei 5° Abweichung sicher bleibt (äußere Bahn) und was nicht (exakte Opposition, Aufgang genau um 18 Uhr).\n\n**C · Licht aus der Ferne (5/5)**\nVorhersage, Aufgaben von Teleskop und Spektrometer und die Entscheidung anhand der Linie bei 510 nm sind richtig. Dein Laborvergleich ist ein sinnvoller Kontrollversuch. Die Musterlösung nennt als Alternative eine Lampe mit bekannten Linien, die prüft, ob das Gerät die Wellenlängen richtig anzeigt.\n\n**D · Schild (5/5)**\nDu hast die Rechnung bestätigt, die Entfernung mit der Lichtlaufzeit verbunden und die vertauschten Faktoren bei Masse und Leuchtkraft korrigiert.\n\nNach meiner Einschätzung ist die Prüfung **„Mit der Sternkarte am Himmel“** bestanden, und das Ergebnis ist gespeichert. Es ist deine erste bestandene Pflichtprüfung.\n\nAls Nächstes kommt **„Kepler-Gesetze anwenden“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+      "expectedStateVersion": 18,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2999ac5c-c0fa-5886-9c4e-210c83732c2c",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 26.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kepler-Gesetze anwenden\n\nAm Ende sollst du die drei Kepler-Gesetze formulieren und daraus Umlaufzeiten und Bahnradien erschließen können. Zum Einstieg eine Frage:\n\n> Der Komet Halley kehrt regelmäßig zur Sonne zurück. Die große Halbachse seiner Bahn ist **a = 17,8 au**, also die Hälfte der längsten Strecke quer durch die Ellipse. Die Erde hat a = 1 au und braucht 1 Jahr.\n>\n> **Wie viele Jahre braucht Halley für einen Umlauf?**\n\nSchreib mir deine erste Idee und wie du darauf kommst. Eine Vermutung reicht völlig. Wenn dir Kepler noch neu ist oder du lange nichts damit gemacht hast, sag einfach „erklär's mir“, dann gehen wir die drei Gesetze zusammen an einem Beispiel durch.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du dazu bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "37013646-f13a-5faf-954c-940f2fd7502f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Nach dem dritten Kepler-Gesetz ist T²/a³ für alle Körper um die Sonne gleich, also T = √(17,8³) Jahre = √5640 Jahre ≈ 75 Jahre. Das passt auch dazu, dass Halley meines Wissens etwa alle 75 bis 76 Jahre wiederkommt.",
+   "coach": [
+    "Das stimmt: **T ≈ 75 Jahre**. Du hast das dritte Gesetz richtig angesetzt und mit der Erde als Vergleich (1 au, 1 Jahr) direkt in Jahren gerechnet. Dass die bekannte Wiederkehr von 75 bis 76 Jahren dazu passt, ist eine gute Kontrolle.\n\nJetzt kannst du die Gesetze an einem neuen System ausprobieren:\n\n### Ordnung bei den Jupitermonden\n\nJupiter hat viele Monde. Ihre großen Halbachsen *a* und Umlaufzeiten *T* stehen in Tabellen. Hier sind zwei davon:\n\n| Mond | a in 10⁸ m | T in Tagen |\n|---|---:|---:|\n| Io | 4,22 | 1,77 |\n| Europa | 6,71 | 3,55 |\n\n**a)** Prüfe, ob beide Monde zum dritten Kepler’schen Gesetz passen.\n\n**b)** Kallisto hat die große Halbachse 18,8 · 10⁸ m. Sage ihre Umlaufzeit voraus.\n\n**c)** Lara nimmt den Saturnmond Titan mit a = 12,2 · 10⁸ m dazu. Aus den Werten von Io berechnet sie für ihn rund 8,70 Tage. Er braucht aber 15,9 Tage. Gerechnet hat sie richtig. Finde ihren Denkfehler.\n\n**d)** Eine Sonde umläuft Jupiter auf einer langgestreckten Ellipse. Die Linie von Jupiter zur Sonde überstreicht in 6 Tagen ein Neuntel der Ellipsenfläche. Bestimme die Umlaufzeit. Hängt deine Antwort davon ab, wo auf der Bahn diese Tage lagen?\n\nSchreib deine Lösungen mit kurzer Begründung auf. Du kannst auch Teil für Teil schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich vergleiche T²/a³ (T in Tagen, a in 10⁸ m):\n\n- Io: 1,77² / 4,22³ = 3,133 / 75,15 ≈ 0,0417\n- Europa: 3,55² / 6,71³ = 12,60 / 302,1 ≈ 0,0417\n\nDie Quotienten stimmen überein, also passen beide Monde zum dritten Kepler-Gesetz.\n\n**b)** T² = 0,0417 · 18,8³ = 0,0417 · 6645 ≈ 277,1, also **T ≈ 16,6 Tage**.\nKontrolle: Kallisto ist weiter außen als Europa und braucht deshalb auch deutlich länger.\n\n**c)** Lara benutzt die Konstante von Jupiter für einen Saturnmond. T²/a³ ist aber nur für Körper gleich, die um **denselben Zentralkörper** laufen. Titan kreist um Saturn. Weil er länger braucht als berechnet, ist T²/a³ bei Saturn größer. Ich vermute, das liegt daran, dass Saturn weniger Masse hat und deshalb schwächer anzieht.\n\n**d)** Nach dem zweiten Kepler-Gesetz überstreicht die Verbindungslinie in gleichen Zeiten gleiche Flächen. Ein Neuntel der Fläche in 6 Tagen heißt also: T = 9 · 6 Tage = **54 Tage**.\nEs ist egal, wo auf der Bahn die 6 Tage lagen. In Jupiternähe ist die Sonde zwar schneller, dafür ist die Linie kürzer, und die überstrichene Fläche bleibt gleich.",
+   "coach": [
+    "Alle vier Teile stimmen.\n\n- **a) und b):** Die Quotienten und die 16,6 Tage für Kallisto passen.\n- **c):** Du hast den Denkfehler gefunden, und auch deine Vermutung ist richtig. Es gilt T²/a³ = 4π²/(GM). Weniger Masse M im Zentrum bedeutet also einen größeren Wert.\n- **d):** 54 Tage, unabhängig von der Stelle auf der Bahn. Genau das sagt das zweite Gesetz.\n\nZwei Dinge fehlen noch, dann ist das Ziel rund:\n\n**1.** Formuliere **alle drei Kepler-Gesetze** in eigenen Worten, so als würdest du sie jemandem erklären, der sie nicht kennt.\n\n**2.** Der Jupitermond Ganymed braucht **7,16 Tage** für einen Umlauf. Wie groß ist seine große Halbachse? Nutze deine Werte von oben und zeig den Rechenweg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die drei Kepler-Gesetze**\n\n- **Erstes Gesetz:** Die Planeten laufen auf Ellipsen um die Sonne, und die Sonne steht in einem der beiden Brennpunkte (nicht in der Mitte). Ein Kreis ist der Sonderfall, bei dem beide Brennpunkte zusammenfallen.\n- **Zweites Gesetz:** Die Verbindungslinie von der Sonne zum Planeten überstreicht in gleichen Zeiten gleich große Flächen. Deshalb ist der Planet in Sonnennähe schneller und in Sonnenferne langsamer.\n- **Drittes Gesetz:** Für alle Körper um denselben Zentralkörper ist T²/a³ gleich, also T₁²/T₂² = a₁³/a₂³. Dabei ist T die Umlaufzeit und a die große Halbachse. Wer weiter außen läuft, braucht länger.\n\nDie Gesetze gelten genauso für Monde um einen Planeten, dann steht der Planet im Brennpunkt.\n\n**2. Ganymed**\n\nMit T²/a³ ≈ 0,0417 (T in Tagen, a in 10⁸ m):\n\na³ = T² / 0,0417 = 7,16² / 0,0417 = 51,27 / 0,0417 ≈ 1229\n\na = ∛1229 ≈ 10,7, also **a ≈ 10,7 · 10⁸ m**.\n\nKontrolle: 10,7³ ≈ 1225, das passt. Außerdem liegt Ganymed mit 7,16 Tagen zwischen Europa (3,55 d) und Kallisto (16,6 d), und auch sein Bahnradius liegt zwischen 6,71 und 18,8 · 10⁸ m.",
+   "coach": [
+    "Alle drei Gesetze sind richtig formuliert, und Ganymed stimmt auch: **a ≈ 10,7 · 10⁸ m**. Du hast das dritte Gesetz in beide Richtungen angewendet, erst zur Umlaufzeit und jetzt zum Bahnradius. Auch das zweite Gesetz und die Sache mit dem Zentralkörper hast du sicher genutzt.\n\nNach meiner Einschätzung hast du das Lernziel **„Kepler-Gesetze anwenden“** erreicht, und es ist gespeichert. 🎉\n\nAls Nächstes sind **2 Lernkarten** aus diesem Themenblock fällig. Danach käme **„Sonnenmasse aus Bahndaten abschätzen“**, wo du mit dem dritten Gesetz die Sonne „wiegst“.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zu Kepler?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "497f1311-17d6-56ff-afb1-422a738e5c16",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "2 Lernkarten aus diesem Themenblock sind fällig. Übe sie jetzt direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit der Masse der Sonne los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e9bcb22c-4861-51f7-9400-effa0c3fb096",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sonnenmasse aus Bahndaten abschätzen\n\nNiemand kann die Sonne auf eine Waage legen, aber ihre Planeten verraten, wie schwer sie ist. Du hast dafür schon das Wichtigste in der Hand, nämlich Gravitation, Kreisbewegung und Kepler III.\n\n**Probier es am Neptun.** Seine Bahn ist fast ein Kreis:\n\n- Bahnradius r = 4,50 · 10¹² m\n- Umlaufzeit T = 5,21 · 10⁹ s (rund 165 Jahre)\n- Gravitationskonstante G = 6,67 · 10⁻¹¹ m³ kg⁻¹ s⁻²\n\n1. Leite her, wie man aus r und T die Sonnenmasse M bekommt, und berechne sie.\n2. Welche Annahmen steckst du dabei in dein Modell?\n\nSchreib deinen Ansatz auf, auch wenn du noch nicht alle Annahmen findest. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2014791b-af68-58d0-838b-fc9701202096"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Herleitung**\n\nDie Gravitationskraft der Sonne ist die Zentripetalkraft, die Neptun auf der Kreisbahn hält:\n\nG·M·m / r² = m·ω²·r, mit ω = 2π/T\n\nDie Neptunmasse m kürzt sich heraus. Umgestellt:\n\n**M = 4π²·r³ / (G·T²)**\n\nEinsetzen:\n- r³ = (4,50·10¹² m)³ ≈ 9,11·10³⁷ m³\n- T² = (5,21·10⁹ s)² ≈ 2,71·10¹⁹ s²\n- M = 39,48 · 9,11·10³⁷ / (6,67·10⁻¹¹ · 2,71·10¹⁹) ≈ 3,60·10³⁹ / 1,81·10⁹ kg\n\n**M ≈ 1,99·10³⁰ kg**\n\nKontrolle: Das passt zu dem Wert von etwa 2·10³⁰ kg, den ich für die Sonne kenne. Die Einheiten stimmen auch, denn m³ / (m³ kg⁻¹ s⁻² · s²) = kg.\n\n**2. Annahmen**\n\n- Die Bahn ist ein Kreis, Neptun läuft also mit konstantem Betrag der Geschwindigkeit.\n- Die Sonne ruht im Mittelpunkt. Das geht, weil sie viel schwerer als Neptun ist. Eigentlich kreisen beide um den gemeinsamen Schwerpunkt.\n- Nur die Sonne zieht an Neptun, die anderen Planeten werden vernachlässigt.\n- Sonne und Neptun kann man wie Massenpunkte behandeln, weil sie fast kugelförmig sind und der Abstand riesig ist.\n- Newtons Gravitationsgesetz reicht aus, man braucht keine Relativitätstheorie.",
+   "coach": [
+    "Sehr sauber. **M ≈ 1,99 · 10³⁰ kg** stimmt, und die Herleitung mit Einheitenkontrolle hast du komplett selbst aufgebaut. Auch deine Annahmen passen, einschließlich des Hinweises auf den gemeinsamen Schwerpunkt.\n\nZwei Fälle fehlen noch: Bahndaten ohne bekannte Umlaufzeit und eine Bahn, die kein Kreis ist.\n\n**A. Die Erde in zehn Tagen**\nDie Erde läuft fast auf einem Kreis mit r = 1,50 · 10¹¹ m. In 10 Tagen legt sie rund 2,57 · 10¹⁰ m zurück. Schätze daraus die Sonnenmasse.\n\n**B. Der Komet Encke**\nEncke kommt der Sonne auf rund 0,34 au nahe und entfernt sich bis auf rund 4,09 au. Ben und Aylin wollen aus seiner Bahn die Sonnenmasse schätzen. Beide kennen die richtige Umlaufzeit. Als Maß für die Größe der Bahn setzt Ben den größten Abstand zur Sonne ein. Aylin nimmt die Hälfte der Summe beider Abstände.\n\nBegründe, wer recht hat. Bestimme, wievielmal so groß Bens Ergebnis ist wie das von Aylin."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erde in zehn Tagen**\n\nAus dem Weg bekomme ich die Geschwindigkeit, mit t = 10 · 86 400 s = 8,64 · 10⁵ s:\n\nv = s/t = 2,57·10¹⁰ m / 8,64·10⁵ s ≈ 2,97·10⁴ m/s\n\nAuf der Kreisbahn ist die Gravitationskraft die Zentripetalkraft:\n\nG·M·m/r² = m·v²/r, also **M = v²·r/G**\n\nM = (2,97·10⁴)² · 1,50·10¹¹ / 6,67·10⁻¹¹ ≈ **1,99·10³⁰ kg**\n\nDas ist derselbe Wert wie beim Neptun.\n\n**B. Komet Encke**\n\n**Aylin hat recht.** Im dritten Kepler-Gesetz steht die große Halbachse a. Die längste Strecke durch die Ellipse geht vom sonnennächsten zum sonnenfernsten Punkt, also ist sie 0,34 au + 4,09 au lang, und a ist die Hälfte davon:\n\na = (0,34 + 4,09)/2 au = 2,215 au\n\nBen nimmt 4,09 au. Das ist nur der größte Abstand vom Brennpunkt, in dem die Sonne steht, und nicht die große Halbachse.\n\nMit M = 4π²·a³/(G·T²) und gleichem T bei beiden ist M proportional zu a³:\n\nM_Ben / M_Aylin = (4,09 / 2,215)³ ≈ 1,847³ ≈ **6,3**\n\nBens Sonnenmasse ist also etwa 6,3-mal so groß, das wären rund 1,25·10³¹ kg.\n\nKontrolle: Mit a = 2,215 au ergibt sich T = √(2,215³) Jahre ≈ 3,3 Jahre. Das passt zu Encke, der meines Wissens etwa alle 3,3 Jahre wiederkommt.",
+   "coach": [
+    "Beides stimmt.\n\n- **Erde:** Du bist vom Weg über die Geschwindigkeit zu M = v² · r / G gekommen und erhältst wieder **1,99 · 10³⁰ kg**.\n- **Encke:** Aylin hat recht, weil die große Halbachse a = 2,215 au zählt. Bens Ergebnis ist deshalb rund **6,3-mal** so groß.\n\nNach meiner Einschätzung hast du das Lernziel **„Sonnenmasse aus Bahndaten abschätzen“** erreicht, und es ist gespeichert. 🎉 Du kannst M über die Umlaufzeit und über die Geschwindigkeit bestimmen, die Modellannahmen benennen und auch mit einer Ellipse richtig umgehen.\n\nAls Nächstes käme **„Dynamische Gesamtmasse aus optischen Zweikörperbahndaten erschließen“**. Dort ruht keiner der beiden Körper mehr, und du „wiegst“ ein Doppelsternpaar.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Sonnenmasse?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden heutigen Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dynamische Gesamtmasse aus optischen Zweikörperbahndaten erschließen\n\nSirius, der hellste Stern am Nachthimmel, ist in Wahrheit ein Paar: Sirius A und Sirius B umlaufen einander. Auf eine Waage kann man sie nicht legen, aber **ihre Bewegung verrät, wie viel Masse in dem Paar steckt**. Das Werkzeug dafür kennst du im Kern schon von den Kepler-Gesetzen.\n\nStarte mit deiner eigenen Idee, Vermutungen sind völlig in Ordnung:\n\n**Du hast über viele Jahre Bilder eines solchen Doppelsterns. Welche Größen würdest du daraus bestimmen, um die Masse zu berechnen, und wie hängen sie mit ihr zusammen?**\n\nWenn dir das noch neu ist, sag einfach „erklär mal“, dann gehen wir es am Beispiel Sirius gemeinsam durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "37013646-f13a-5faf-954c-940f2fd7502f"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2014791b-af68-58d0-838b-fc9701202096",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde aus den Bildern die Umlaufzeit T und die große Halbachse a der Bahn bestimmen (aus dem Winkelabstand am Himmel und der Entfernung des Systems) und dann mit dem 3. Kepler-Gesetz M₁ + M₂ = 4π²a³/(G·T²) die Gesamtmasse berechnen. Unsicher bin ich, ob man einfach den sichtbaren Abstand nehmen darf, weil die Bahn ja schräg zu unserer Blickrichtung liegen kann.",
+   "coach": [
+    "Dein Ansatz stimmt: T und a aus den Bildern, dann das 3. Kepler-Gesetz. Und dein Zweifel ist berechtigt: **Den sichtbaren Abstand darf man nicht einfach nehmen.**\n\n**Warum:** Halte eine kreisrunde Münze schräg, dann siehst du eine Ellipse. In einer Richtung ist sie gestaucht, quer dazu aber so breit wie vorher.\n\n- Bei einer **Kreisbahn** entspricht die lange Halbachse der sichtbaren Ellipse deshalb dem wahren Radius. Ein einzelnes Bild kann dagegen gerade einen verkürzten Abstand zeigen.\n- Bei einer **elliptischen Bahn** reicht das nicht, denn auch die lange Achse kann verkürzt sein. Hier hilft, dass der ruhend gedachte Partnerstern im Brennpunkt der wahren Bahn steht, in der sichtbaren Ellipse aber im Allgemeinen nicht im Brennpunkt erscheint. Aus dieser Verschiebung lässt sich die Neigung rekonstruieren.\n\nDas ist wichtig, weil a mit der dritten Potenz eingeht: Ein Fehler in der Länge wirkt sich stark auf die Masse aus.\n\n**Jetzt du.** Hier schauen wir genau von oben, die Neigung spielt also keine Rolle.\n\nEine Bildfolge zeigt zwei Sterne. Sie laufen auf Kreisbahnen um ihren gemeinsamen Schwerpunkt. Die Radien der beiden Kreise betragen 20 und 30 Pixel. Ein Pixel entspricht 1,50 · 10⁹ m. Ein Umlauf dauert 8,0 · 10⁶ s. Alle Angaben sind erfundene Modelldaten. Verwende G = 6,67 · 10⁻¹¹ m³ kg⁻¹ s⁻².\n\n**a)** Schätze die Gesamtmasse des Paares. Begründe, welche Länge du verwendest und warum sich eine *Summe* von Massen ergibt.\n\n**b)** Die Umlaufzeit ist nur auf ± 0,2 · 10⁶ s genau bekannt. Bestimme, zwischen welchen Werten die Gesamtmasse deshalb liegt. Behandle die anderen Angaben als genau.\n\n**c)** Ein zweites Paar hat denselben Abstand der Sterne, aber nur ein Viertel der Gesamtmasse. Sage seine Umlaufzeit voraus.\n\n**d)** Bei einem dritten Paar misst man von Umlauf zu Umlauf deutlich verschiedene Umlaufzeiten. Die Unterschiede sind viel größer als die Messunsicherheit. Erkläre, welche Annahme du anzweifeln würdest und was das für die berechnete Masse bedeutet.\n\nDu kannst mit a) anfangen oder alles auf einmal schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich nehme als a den Abstand der beiden Sterne, nicht einen der Kreisradien. Die Sterne stehen sich immer gegenüber (der Schwerpunkt liegt dazwischen), also ist der Abstand a = r₁ + r₂ = 20 px + 30 px = 50 px = 7,5 · 10¹⁰ m.\n\nWarum eine Summe: Für Stern 1 ist die Gravitationskraft die Zentripetalkraft:\nG·M₁·M₂/a² = M₁·(2π/T)²·r₁, also G·M₂/a² = (2π/T)²·r₁\nFür Stern 2 entsprechend: G·M₁/a² = (2π/T)²·r₂\nAddiert: G·(M₁+M₂)/a² = (2π/T)²·a, also M₁+M₂ = 4π²a³/(G·T²)\n\nEinsetzen:\na³ = 4,22 · 10³² m³, T² = 6,4 · 10¹³ s²\nM₁+M₂ = 1,666 · 10³⁴ / 4269 kg ≈ **3,9 · 10³⁰ kg**\n\nKontrolle: Das sind etwa 2 Sonnenmassen, für ein Sternpaar also plausibel.\n\n**b)** M ist proportional zu 1/T², die kleinere Zeit gibt also die größere Masse.\nT = 7,8 · 10⁶ s: M = 4,10 · 10³⁰ kg\nT = 8,2 · 10⁶ s: M = 3,71 · 10³⁰ kg\nDie Gesamtmasse liegt also **zwischen 3,71 · 10³⁰ kg und 4,10 · 10³⁰ kg**. Das sind etwa ±5 %, was zum doppelten relativen Fehler von T (2 · 2,5 %) passt.\n\n**c)** Bei gleichem a ist T proportional zu 1/√M. Ein Viertel der Masse gibt die doppelte Umlaufzeit: **T = 1,6 · 10⁷ s**.\n\n**d)** Ich würde anzweifeln, dass die beiden Sterne ein abgeschlossenes System sind, in dem nur ihre gegenseitige Gravitation wirkt. Zum Beispiel könnte ein dritter, vielleicht unsichtbarer Körper die Bahn stören. Möglich wäre auch, dass Masse von einem Stern zum anderen strömt oder verloren geht. Dann gilt das 3. Kepler-Gesetz in dieser Form nicht oder nur näherungsweise, und die berechnete Masse ist nicht verlässlich. Bei einem dritten Körper könnte seine Masse das Ergebnis verfälschen. Einfach die Umlaufzeiten zu mitteln, würde das Problem nicht lösen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark gelöst, alle vier Teile stimmen.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.\n\n- **a)** Du hast den Sternabstand r₁ + r₂ gewählt und die Massensumme sauber aus den beiden Bewegungsgleichungen hergeleitet. Die rund 3,9 · 10³⁰ kg stimmen.\n- **b)** Beide Grenzwerte sind richtig. Du hast auch erkannt, dass sich der relative Fehler von T wegen M ∝ 1/T² etwa verdoppelt.\n- **c)** Ein Viertel der Masse ergibt bei gleichem Abstand die doppelte Umlaufzeit.\n- **d)** Du zweifelst zu Recht das ungestörte Zweikörpersystem an und siehst, dass Mitteln das Problem nicht löst.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt das Thema „Gezeiten qualitativ erklären“.\n\n**Ist es für dich in Ordnung, so weiterzumachen, oder möchtest du noch bei Fragen zum Doppelstern bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2014791b-af68-58d0-838b-fc9701202096",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2014791b-af68-58d0-838b-fc9701202096",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Bearbeite sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit den Gezeiten los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e9bcb22c-4861-51f7-9400-effa0c3fb096",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "37013646-f13a-5faf-954c-940f2fd7502f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gezeiten qualitativ erklären\n\nBeim Doppelstern ging es darum, was die Bewegung über die Masse verrät. Jetzt geht es darum, was die Gravitation eines Himmelskörpers mit einem ausgedehnten Körper wie der Erde macht.\n\nAn vielen Küsten steigt das Wasser etwa **zweimal am Tag**, obwohl der Mond immer nur auf einer Seite der Erde steht.\n\n**Wie würdest du das erklären?** Denk dabei an drei Stellen: die mondnahe Seite, den Erdmittelpunkt und die mondferne Seite. Wie stark zieht der Mond jeweils, und was bedeutet das für das Wasser?\n\nEine erste Vermutung reicht. Wenn du lieber mit einer Erklärung beginnst, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "16caf92e-2800-57d1-946c-5b92ce848a96"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Mond zieht auf der mondnahen Seite stärker als am Erdmittelpunkt und auf der mondfernen Seite schwächer, deshalb wird das nahe Wasser gegenüber der Erde zum Mond hin gezogen, während die Erde dem fernen Wasser sozusagen davongezogen wird. So entstehen zwei Flutberge, unter denen sich die Erde einmal am Tag hindurchdreht, also gibt es an einem Ort etwa zweimal Flut.",
+   "coach": [
+    "**Genau richtig.** Entscheidend ist der *Unterschied* zum Erdmittelpunkt, und so hast du beide Flutberge erklärt: Die mondnahe Seite eilt voraus, die mondferne bleibt zurück.\n\nEs fehlt noch die **Sonne**. Dafür ein Kalender eines erfundenen Hafens. Der *Tidenhub* ist der Höhenunterschied zwischen Hochwasser und Niedrigwasser.\n\n| Tag | Mondphase | Tidenhub |\n|---:|---|---:|\n| 0 | Neumond | 3,8 m |\n| 7 | Halbmond | 2,3 m |\n| 15 | Vollmond | 3,7 m |\n| 22 | Halbmond | 2,4 m |\n\n**a)** Erkläre das Muster: Was bewirkt die Sonne an den verschiedenen Bereichen der Erde, und wie wirkt das je nach Stellung von Sonne, Erde und Mond mit dem Mond zusammen? Warum ist der Tidenhub auch bei Vollmond groß, obwohl Sonne und Mond dann auf entgegengesetzten Seiten stehen?\n\n**b)** Auf einem anderen Kalenderblatt dieses Hafens fehlen die Mondphasen. Am 10. Tag des Monats ist der Tidenhub am kleinsten. Welche Mondphase herrscht an diesem Tag? An welchem Tag ist ungefähr die nächste Springflut, also der nächste besonders große Tidenhub, zu erwarten? Was bleibt offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Auch die Sonne zieht an verschiedenen Stellen der Erde unterschiedlich stark. Auf der sonnennahen Seite zieht sie stärker als am Erdmittelpunkt, auf der sonnenfernen schwächer. Deshalb erzeugt sie ebenfalls **zwei** Flutberge, einen zu ihr hin und einen auf der abgewandten Seite. Sie sind kleiner als die des Mondes, weil die Sonne zwar viel schwerer, aber auch viel weiter weg ist und sich ihre Anziehung deshalb über den Erddurchmesser weniger ändert.\n\n- **Neumond und Vollmond:** Sonne, Erde und Mond liegen auf einer Linie. Die Flutberge von Sonne und Mond liegen aufeinander und verstärken sich, der Tidenhub ist groß (3,8 m und 3,7 m).\n- **Vollmond:** Das klappt auch hier, weil jeder Körper auf *beiden* Seiten einen Berg erzeugt. Es ist also egal, ob die Sonne auf derselben oder der entgegengesetzten Seite wie der Mond steht, es kommt nur auf die Achse an.\n- **Halbmond:** Die Richtungen zu Sonne und Mond stehen im rechten Winkel. Wo der Mond Hochwasser erzeugt, erzeugt die Sonne Niedrigwasser. Der Tidenhub ist kleiner (2,3 m und 2,4 m), verschwindet aber nicht, weil der Mond stärker wirkt.\n\nKurze Probe mit den Zahlen: Mond + Sonne ≈ 3,75 m und Mond − Sonne ≈ 2,35 m ergeben für den Mond etwa 3,05 m und für die Sonne 0,70 m. Der Mond überwiegt also, das passt.\n\n**b)** Beim kleinsten Tidenhub herrscht **Halbmond**. Von Halbmond bis Neu- oder Vollmond vergeht etwa ein Viertel des Mondumlaufs, also 29,5 d : 4 ≈ 7,4 d. Die nächste Springflut ist damit **um den 17. oder 18. Tag** zu erwarten.\n\nOffen bleibt, ob am 10. Tag zunehmender oder abnehmender Halbmond ist und ob die nächste Springflut deshalb bei Vollmond oder Neumond stattfindet. Auch der Tag ist nur ungefähr bestimmt, denn Wind, Wetter und die Küstenform können den Wasserstand verändern oder verzögern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das war sehr gut.** Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist gespeichert.\n\n- Du hast für Mond **und** Sonne mit dem Unterschied zur Erdmitte argumentiert und richtig begründet, warum die ferne, schwere Sonne die kleineren Flutberge erzeugt.\n- Du hast Spring- und Nippflut aus der Geometrie erklärt, einschließlich des Vollmonds, und deine Deutung mit den Tidenhüben überprüft.\n- Aus dem kleinsten Tidenhub hast du auf den Halbmond und die nächste Springflut um den 17. oder 18. Tag geschlossen. Du hast auch klar benannt, was offen bleibt.\n\nAls Nächstes folgt die **Prüfung „Mondbahn und Gezeiten“** mit maximal 20 Punkten. Du bearbeitest sie allein und gibst einmal vollständig ab. Rückmeldung gibt es erst danach.\n\n**Möchtest du jetzt zur Prüfung weitergehen, oder hast du vorher noch Fragen zu den Gezeiten?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37013646-f13a-5faf-954c-940f2fd7502f",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mondbahn und Gezeiten\n\n**Prüfung, maximal 20 Punkte.** Bearbeite alles allein und gib einmal vollständig ab.\n\n---\n\n## A. Fehlende Angaben im Museum\n\nEin Museum rekonstruiert zwei Stationen seiner Ausstellung. Alle Angaben sind gerundete Modelldaten. Verwende G = 6,67 · 10⁻¹¹ m³ kg⁻¹ s⁻². Begründe deine Ergebnisse.\n\n**A1.** Zwei kleine Asteroiden P und Q umlaufen die Sonne auf Bahnen, die beide von der Kreisform abweichen. Für P ist die große Halbachse mit 1,50 · 10¹¹ m angegeben. Q braucht für einen Umlauf achtmal so lange wie P.\n\n- Formuliere die drei Gesetze Keplers für diese Bahnen.\n- Erkläre damit, wie sich die Geschwindigkeit von P am sonnennächsten und am sonnenfernsten Punkt unterscheidet.\n- Rekonstruiere die fehlende große Halbachse von Q.\n\n**A2.** Ein Umlauf von P dauert 3,16 · 10⁷ s.\n\n- Schätze aus den Bahndaten von P die Masse der Sonne.\n- Begründe, unter welchen Annahmen deine Rechnung diese Masse liefert.\n\n**A3.** Eine optische Bildfolge zeigt die Bewegung des Mondes relativ zum Erdmittelpunkt. Nach Korrektur der Perspektive misst die große Halbachse der Relativbahn 240 Pixel. Ein Pixel entspricht 1,60 · 10⁶ m. Ein Umlauf dauert 2,36 · 10⁶ s.\n\nVerwende für diese Station nur die Angaben zur Bildfolge und G. Auf dem Schild steht: „So messen wir allein aus diesen Bildern die Masse der Erde.“\n\n- Berechne die Masse, die sich aus den angegebenen Bahndaten erschließen lässt, und gib an, wessen Masse das ist.\n- Begründe dein Modell und beurteile das Schild.\n- Wie ändert sich dein Ergebnis, wenn die tatsächliche Länge pro Pixel um ein Prozent größer ist als angegeben und alle anderen Messwerte stimmen?\n\n## B. Zwei Flutberge\n\nEine andere Station zeigt die Erde im Gleichgewichtsmodell. Ohne Gezeiten wäre der Ozean überall gleich tief. Sonne, Erde und Mond stehen in dieser Reihenfolge auf einer Geraden von links nach rechts. Die folgenden Beträge der Gravitationsbeschleunigung sind Modellwerte in der Einheit u = 10⁻⁶ m/s².\n\n| Ursache | Linker Erdrand | Erdmitte | Rechter Erdrand |\n|---|---:|---:|---:|\n| Mond | 32,1 | 33,2 | 34,3 |\n| Sonne | 5930,5 | 5930,0 | 5929,5 |\n\nAm Rand steht die Rechnung:\n\n(32,1 − 33,2) − (5930,5 − 5930,0) = −1,6\n\n- Deute die Rechnung physikalisch, einschließlich der Vorzeichen und der Einheit.\n- Erkläre anhand der Daten, warum das Modell zwei Flutberge zeigt.\n- Prüfe die Behauptung: „Die Sonne zieht viel stärker an, also trägt sie mehr zu diesen Flutbergen bei.“\n\n---\n\nA1, A2, A3 und B zählen jeweils 5 Punkte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A1\n\n**Keplersche Gesetze für P und Q**\n1. P und Q laufen auf Ellipsen, in deren einem Brennpunkt die Sonne steht.\n2. Die Verbindungslinie Sonne–Asteroid überstreicht in gleichen Zeiten gleich große Flächen (gilt für jede Bahn einzeln).\n3. T_P²/T_Q² = a_P³/a_Q³\n\n**Geschwindigkeit von P:** Am sonnennächsten Punkt ist die Verbindungslinie kurz. Um in gleicher Zeit die gleiche Fläche zu überstreichen, muss P dort schneller sein. Am sonnenfernsten Punkt ist P am langsamsten. Für diese beiden Punkte gilt v_nah · r_nah = v_fern · r_fern.\n\n**Halbachse von Q:** T_Q = 8 T_P, also a_Q = a_P · 8^(2/3) = 4 a_P = **6,0 · 10¹¹ m**.\n\n## A2\n\nM = 4π²a³/(G·T²)\na³ = 3,375 · 10³³ m³, T² = 9,99 · 10¹⁴ s²\nM = 1,332 · 10³⁵ / 6,66 · 10⁴ kg ≈ **2,00 · 10³⁰ kg**\n\n**Annahmen:**\n- Nur die Gravitation zwischen Sonne und P wirkt, Störungen durch Planeten oder andere Körper sind vernachlässigbar.\n- Die Masse von P ist winzig gegenüber der Sonnenmasse. Eigentlich liefert die Formel M_Sonne + m_P.\n- 1,50 · 10¹¹ m ist die wahre große Halbachse der Bahn von P relativ zur Sonne.\n\n## A3\n\na = 240 · 1,60 · 10⁶ m = 3,84 · 10⁸ m\nM = 4π²a³/(G·T²) = 2,235 · 10²⁷ / 371,5 kg ≈ **6,02 · 10²⁴ kg**\n\nDas ist die **Summe aus Erd- und Mondmasse**.\n\n**Modell:** Erde und Mond bilden ein abgeschlossenes Zweikörpersystem und kreisen beide um den gemeinsamen Schwerpunkt. Die Bilder zeigen die Relativbahn, für die das 3. Kepler-Gesetz mit M_E + M_M gilt. Störungen, vor allem durch die Sonne, werden vernachlässigt, deshalb ist der Wert eine Näherung.\n\n**Schild:** So stimmt es nicht. Die Bilder liefern nur die Gesamtmasse. Für die Erdmasse allein bräuchte man zusätzlich die Mondmasse oder das Massenverhältnis, z. B. aus der Bewegung der Erde um den Schwerpunkt vor dem Sternhintergrund. In Bildern relativ zum Erdmittelpunkt sieht man diese Bewegung nicht. Außerdem braucht man neben den Bildern noch G und den Maßstab (Meter pro Pixel).\n\n**1 % größerer Maßstab:** a ist 1 % größer, und M ∝ a³. Also 1,01³ ≈ 1,030: Die Masse ist rund **3 % größer**, etwa 6,20 · 10²⁴ kg.\n\n## B\n\n**Deutung der Rechnung:** Ich zähle nach rechts (zum Mond) positiv. Der Mond zieht nach rechts, die Sonne nach links. Berechnet wird die Beschleunigung am **linken Rand relativ zur Erdmitte**:\n- Mond: +32,1 − (+33,2) = −1,1 u. Der ferne Rand wird schwächer zum Mond gezogen und bleibt zurück.\n- Sonne: −5930,5 − (−5930,0) = −0,5 u. Der nahe Rand wird stärker zur Sonne gezogen und eilt voraus.\n- Zusammen: −1,6 u = −1,6 · 10⁻⁶ m/s²\n\nDas Minus heißt: Die Relativbeschleunigung zeigt nach links, also von der Erdmitte weg. In der Rechnung am Rand entsteht das Minus vor der Sonnenklammer dadurch, dass die Sonne in die Gegenrichtung zieht.\n\n**Zwei Flutberge:** Am rechten Rand ergibt sich\n(34,3 − 33,2) − (5929,5 − 5930,0) = +1,1 + 0,5 = +1,6 u.\nDas zeigt nach rechts, also ebenfalls von der Erdmitte weg. Auf beiden Seiten wird das Wasser relativ zur Erde nach außen gezogen, daher gibt es zwei Flutberge. Die ganze Erde „fällt“ mit der Beschleunigung der Erdmitte mit, deshalb zählen nur die Unterschiede. Das Wasser wird dabei nicht einfach angehoben, dafür ist die Erdanziehung viel zu stark. Es strömt vor allem seitlich zu diesen beiden Bereichen hin und fehlt dann dazwischen.\n\n**Behauptung:** Der erste Teil stimmt: Die Sonne zieht rund 180-mal stärker an (5930 u gegen 33,2 u). Die Folgerung ist falsch. Über den Erdradius ändert sich die Sonnenanziehung nur um 0,5 u, die des Mondes um 1,1 u. Der Mond trägt also gut doppelt so viel bei (1,1 von 1,6 u, etwa 69 %, die Sonne etwa 31 %). Der Grund ist, dass der Mond viel näher ist und sein Feld sich deshalb über die Erde stärker ändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 20 von 20 Punkten.** Nach meiner Einschätzung ist „Mondbahn und Gezeiten“ damit beherrscht, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A1** | 5/5 | Alle drei Gesetze, den Geschwindigkeitsvergleich aus dem Flächensatz und a_Q = 4·a_P = 6,0 · 10¹¹ m |\n| **A2** | 5/5 | Sonnenmasse von rund 2,00 · 10³⁰ kg mit Modellannahmen und der Näherung M + m_P ≈ M |\n| **A3** | 5/5 | Gesamtmasse von Erde und Mond (6,02 · 10²⁴ kg), berechtigte Kritik am Schild und die Wirkung des Maßstabs (rund +3 %) |\n| **B** | 5/5 | Vorzeichen, Einheit und Bezug zur Erdmitte, beide Flutberge und die Widerlegung der Behauptung zur Sonne |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein. An zwei Stellen lohnt ein Blick:\n\n- **3. Gesetz:** Dein T_P²/T_Q² = a_P³/a_Q³ ist gleichwertig zu „T²/a³ hat für alle Körper um dieselbe Sonne denselben Wert“. Die zweite Formulierung nennt die Bedingung „dieselbe Sonne“ gleich mit.\n- **Geschwindigkeit:** v_nah · r_nah = v_fern · r_fern gilt, weil die Geschwindigkeit an diesen beiden Punkten senkrecht zur Verbindungslinie steht. Das darfst du ruhig dazuschreiben.\n\nAls Nächstes folgt das Thema **„2. Kepler-Gesetz aus Drehimpulserhaltung herleiten“**. Dort geht es darum, *warum* der Flächensatz gilt.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+      "expectedStateVersion": 26,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 19.7
+   }
+  }
+ ]
+}

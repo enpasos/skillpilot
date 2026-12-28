@@ -1,0 +1,1119 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "a190307b-38c6-575f-ae3f-9865a622ca5f",
+ "label": "electron-diffraction-by-crystals",
+ "title": "Elektronenbeugung an Kristallen",
+ "taskId": "26698992-f388-5f74-8aae-beed6560e266",
+ "contentSha256": "sha256:b8a3e68712a1f6883320fcd2c068e19008fce42079173b086d67f55564f01311",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9f71fe8d26c60c89dc20f264169f75aa753c36637d92bc5346b235dbf44b7f27"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c86bfca0",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "dispersion-and-light-pulses",
+   "spectral-lines-and-missing-orders-in-a-diffraction-grating",
+   "photon-momentum-in-positron-emission-tomography",
+   "electron-diffraction-by-crystals",
+   "which-path-information-in-a-quantum-interferometer"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 119,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-c86bfca0/manual/walk-manual-transcript-119.json",
+   "finalSha256": "sha256:22c2b006ed9f87a7a1acb6a7d538189ba5ba0a5e38e967dda97ade0a2e80e51d",
+   "sha256": "sha256:169a3e0e1a4607804b1e3908af755dec0f3d010eca9c6ac28656e3b2c3288d7e",
+   "bytes": 442536,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 152,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 83,
+   "firstGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 82
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+     "completed": true,
+     "turn": 86,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+     "completed": true,
+     "turn": 93,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 89,
+   "conversation": 8,
+   "stoppedAtGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 9,
+   "turn": 90,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "26698992-f388-5f74-8aae-beed6560e266",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:37c6c7fb7813628b58bb60507b47910765ba67bcf7831cf408bbd29a7751f30c",
+    "rubricRevision": "sha256:4647927951feb86aae233571f671b75cc3448c47cfddc4bf6596352f6cdfd7db",
+    "fingerprint": "sha256:1151e4dcf7a6855a10bf3deff472c90ffb16563c900dd2cd24e9e66573f8a095",
+    "passedAt": "2026-12-28T01:33:04.115599Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 94,
+   "taskCoverage": 1,
+   "handedInTurn": 95,
+   "evaluatedInTurn": 95,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 95,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 95,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:37c6c7fb7813628b58bb60507b47910765ba67bcf7831cf408bbd29a7751f30c",
+    "rubricRevision": "sha256:4647927951feb86aae233571f671b75cc3448c47cfddc4bf6596352f6cdfd7db",
+    "fingerprint": "sha256:1151e4dcf7a6855a10bf3deff472c90ffb16563c900dd2cd24e9e66573f8a095",
+    "passedAt": "2026-12-28T01:33:04.115599Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+   "toTitle": "Quanteninterferometer mit Phasen und Weginformation deuten",
+   "to": {
+    "block": "which-path-information-in-a-quantum-interferometer",
+    "unitId": "b913c766-a199-5763-88ce-a27c60b4ba22"
+   },
+   "turn": 96,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 82,
+   "goalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 88,
+   "goalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 94,
+   "goalId": "26698992-f388-5f74-8aae-beed6560e266",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 96,
+   "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 8,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:25:50.958Z",
+   "endedAt": "2026-12-28T01:27:19.628Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 9,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:31:21.137Z",
+   "endedAt": "2026-12-28T01:33:27.566Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "81c0d811-e6de-5489-8415-3b257c734a2e": "Bragg-Bedingung anwenden",
+  "e296aba6-f407-5944-a2bd-e5296e4c9f06": "Elektronenbeugung als Materiewellenexperiment auswerten",
+  "26698992-f388-5f74-8aae-beed6560e266": "Elektronenbeugung an Kristallen",
+  "52b6722a-b3b2-5d2d-a507-0215532b0422": "Quanteninterferometer mit Phasen und Weginformation deuten",
+  "8fe0ebf1-8256-53d2-9b01-fdb945e57a59": "Linsenaugen im Tierreich physikalisch vergleichen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3"
+ },
+ "cost": {
+  "coachUsd": 0.7657,
+  "learnerUsd": 0.1251,
+  "totalUsd": 0.8908
+ },
+ "startedAt": "2026-12-28T01:25:50.958Z",
+ "finishedAt": "2026-12-28T01:33:27.566Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bragg-Bedingung anwenden\n\nBeim Compton-Effekt hast du vermutet, dass man Röntgenwellenlängen durch Beugung an Kristallen misst. Jetzt schauen wir uns an, wie das geht.\n\n**Die Situation:** Röntgenstrahlung mit \\(\\lambda = 154\\,\\mathrm{pm}\\) trifft auf einen Kochsalzkristall. Seine Teilchen liegen in parallelen Netzebenen mit dem Abstand \\(d = 282\\,\\mathrm{pm}\\). Jede Ebene wirft einen kleinen Teil der Welle wie ein Spiegel zurück. Der Winkel \\(\\theta\\) wird dabei **zwischen Strahl und Netzebene** gemessen, beim Einfall wie beim Ausfall. Dreht man den Kristall und passend dazu den Detektor, ist das Signal nur bei wenigen Winkeln stark.\n\n**Deine erste Idee:**\n1. Warum ist das Signal gerade nur bei bestimmten Winkeln stark? Vergleiche die Wege der Wellen, die an zwei benachbarten Ebenen gestreut werden.\n2. Wie groß ist der kleinste Winkel \\(\\theta\\), bei dem du ein Maximum erwartest?\n\nEine Skizze oder Stichworte reichen. Wenn dir die Geometrie noch unklar ist, sag „Erklär es mir“, dann leiten wir den Wegunterschied gemeinsam her."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 8,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bragg-Bedingung anwenden\n\n**Die Frage dahinter:** Röntgenstrahlung trifft auf einen Kristall, und du drehst ihn langsam. Der mitgeführte Detektor zeigt nur bei wenigen Winkeln ein starkes Signal. Warum gerade dort?\n\n**Die Idee**\n- Die Teilchen im Kristall liegen in parallelen **Netzebenen** mit dem Abstand $d$.\n- Jede Ebene wirft einen kleinen Teil der Welle wie ein Spiegel zurück. $\\theta$ ist dabei der Winkel zwischen Strahl und **Netzebene**.\n- Die Welle, die an der nächsttieferen Ebene gestreut wird, läuft einen Umweg: auf dem Hinweg $d\\sin\\theta$ und auf dem Rückweg noch einmal so viel. Der Gangunterschied ist also $\\Delta s = 2d\\sin\\theta$.\n- Ist $\\Delta s$ ein ganzes Vielfaches der Wellenlänge, trifft Berg auf Berg und es entsteht ein Maximum:\n\n$$n\\lambda = 2d\\sin\\theta \\qquad (n = 1, 2, 3, \\dots)$$\n\n**Beispiel Kochsalz** ($d = 282\\,\\mathrm{pm}$, $\\lambda = 154\\,\\mathrm{pm}$): Für die erste Ordnung ist $\\sin\\theta = \\frac{154}{2\\cdot 282} \\approx 0{,}273$, also $\\theta \\approx 15{,}9^\\circ$.\n\n**Jetzt du**\n\nIn einer Simulation treffen Elektronen mit der Wellenlänge $32\\,\\mathrm{pm}$ auf zwei gleichartige Kristalle. Der Netzebenenabstand beträgt $160\\,\\mathrm{pm}$. Für den Winkel $\\theta$ zwischen Strahl und Netzebene gilt:\n- beim ersten Kristall $\\sin\\theta = 1/10$,\n- beim zweiten $\\sin\\theta = 3/20$.\n\nDie Streuung ist elastisch, die Wellenlänge bleibt also gleich. **Bei welchem Kristall erwartest du ein Bragg-Maximum? Begründe mit den Wegen der Wellen.**\n\nWenn dir an der Herleitung oder an der Idee noch etwas unklar ist, frag einfach zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich erwarte das Bragg-Maximum beim **ersten Kristall**.\n\nDie an der tieferen Ebene gestreute Welle läuft auf dem Hinweg d·sin θ und auf dem Rückweg noch einmal d·sin θ mehr, also Δs = 2d·sin θ.\n\n- Kristall 1: Δs = 2 · 160 pm · 1/10 = 32 pm = 1 · λ. Berg trifft auf Berg, also gibt es ein Maximum (1. Ordnung).\n- Kristall 2: Δs = 2 · 160 pm · 3/20 = 48 pm = 1,5 · λ. Berg trifft auf Tal, die Wellen benachbarter Ebenen löschen sich aus, also gibt es kein Maximum.\n\nKurz geprüft: n = 2d·sin θ / λ = 10 · sin θ ergibt 1 bzw. 1,5, und nur beim ersten ist n ganzzahlig. Der größere Winkel allein bringt also kein Maximum.",
+   "coach": [
+    "Richtig, und sauber begründet. Du hast den Gangunterschied mit der Wellenlänge verglichen und erkannt, dass nur ein **ganzzahliges** Verhältnis ein Maximum gibt. Ein größerer Winkel allein reicht nicht.\n\nJetzt geht es vom Deuten zum Rechnen.\n\n**Nächste Aufgabe**\n\nRöntgenstrahlung mit $\\lambda = 154\\,\\mathrm{pm}$ trifft auf Lithiumfluorid. Das Maximum erster Ordnung ist um $45{,}0^\\circ$ gegen die ursprüngliche Strahlrichtung abgelenkt. Im Protokoll steht:\n\n$$d = \\frac{154\\,\\mathrm{pm}}{2\\sin(45{,}0^\\circ)} \\approx 109\\,\\mathrm{pm}$$\n\n**Finde den Fehler und bestimme den Netzebenenabstand.** Erkläre kurz, warum der Ansatz im Protokoll nicht stimmt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Fehler liegt beim Winkel: Die 45,0° sind die Ablenkung gegen die ursprüngliche Strahlrichtung, also 2θ. In der Bragg-Bedingung steht aber θ, der Winkel zwischen Strahl und **Netzebene**.\n\nWeil die Ebene wie ein Spiegel wirkt, bildet der einfallende Strahl mit ihr den Winkel θ und der reflektierte auch. Gegenüber der geradeaus weiterlaufenden Richtung ist der Strahl deshalb um θ + θ = 2θ gedreht. Also ist θ = 45,0° / 2 = 22,5°.\n\nMit n = 1:\n\nd = λ / (2·sin θ) = 154 pm / (2 · sin 22,5°) = 154 pm / (2 · 0,3827) ≈ **201 pm**\n\nProbe: 2 · 201 pm · 0,3827 ≈ 154 pm = 1·λ, das passt. Die 109 pm aus dem Protokoll sind zu klein, weil dort mit einem doppelt so großen Winkel gerechnet wurde.",
+   "coach": [
+    "Genau. $\\theta = 22{,}5^\\circ$ und $d \\approx 201\\,\\mathrm{pm}$ stimmen, und du hast auch erklärt, warum die Ablenkung $2\\theta$ ist.\n\nDu hast bisher aus der Wellenlänge den Abstand $d$ bestimmt. Jetzt geht es in die andere Richtung.\n\n**Letzte Aufgabe in dieser Reihe**\n\nEine Röntgenröhre läuft mit $30{,}0\\,\\mathrm{kV}$. Ihre Bremsstrahlung trifft unter $\\theta = 12{,}0^\\circ$ auf Netzebenen von Kochsalz mit $d = 282\\,\\mathrm{pm}$. Der Kristall steht fest.\n\n**Welche Wellenlängen aus dem Bremsspektrum kann er in dieser Stellung verstärken?** Verwende $hc = 1{,}242 \\cdot 10^{-6}\\,\\mathrm{eV\\,m}$ und begründe deine Auswahl."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Bedingung am Kristall:** n·λ = 2d·sin θ, also λₙ = 2d·sin θ / n.\n\n2d·sin θ = 2 · 282 pm · sin 12,0° = 564 pm · 0,2079 ≈ 117,3 pm\n\nDamit kämen λ₁ ≈ 117,3 pm, λ₂ ≈ 58,6 pm, λ₃ ≈ 39,1 pm, λ₄ ≈ 29,3 pm usw. in Frage.\n\n**Grenze durch die Röhre:** Ein Elektron hat nach 30,0 kV die Energie 30,0 keV. Höchstens diese ganze Energie kann in *ein* Photon übergehen (hc/λ ≤ eU). Also:\n\nλ_min = hc/(eU) = 1,242·10⁻⁶ eV m / 3,00·10⁴ eV = 4,14·10⁻¹¹ m = 41,4 pm\n\nKürzere Wellenlängen kommen im Bremsspektrum nicht vor.\n\n**Ergebnis:** Der Kristall kann nur **λ ≈ 117 pm (1. Ordnung)** und **λ ≈ 58,6 pm (2. Ordnung)** verstärken. Die 3. Ordnung mit 39,1 pm und alle höheren erfüllen zwar die Bragg-Bedingung geometrisch, liegen aber unter 41,4 pm und sind deshalb nicht in der Strahlung enthalten.\n\nProbe: 2 · 58,6 pm ≈ 117 pm ✓, und beide Werte sind größer als λ_min ✓.",
+   "coach": [
+    "Alles richtig: $\\lambda_1 \\approx 117\\,\\mathrm{pm}$ und $\\lambda_2 \\approx 58{,}6\\,\\mathrm{pm}$. Stark ist, dass du nicht bei der Bragg-Bedingung stehen geblieben bist. Du hast auch geprüft, welche Wellenlängen die Röhre bei $30\\,\\mathrm{kV}$ überhaupt liefert, und deshalb die 3. und alle höheren Ordnungen ausgeschlossen.\n\n**„Bragg-Bedingung anwenden“ ist nach meiner Einschätzung gemeistert und gespeichert.** Du hast Maxima über den Gangunterschied gedeutet, $d$ aus $\\lambda$ bestimmt (mit $\\theta$ statt $2\\theta$) und umgekehrt die passenden Wellenlängen berechnet.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Danach würde es mit **„Elektronenbeugung als Materiewellenexperiment auswerten“** weitergehen.\n\nIst es für dich in Ordnung, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Bragg-Bedingung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte ist jetzt in der Lernkarten-Ansicht geöffnet. Beantworte und bewerte sie direkt dort.\n\nWenn du fertig bist, schreib mir **„weiter“**. Dann geht es mit „Elektronenbeugung als Materiewellenexperiment auswerten“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "a190307b-38c6-575f-ae3f-9865a622ca5f",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 62,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektronenbeugung als Materiewellenexperiment auswerten\n\n**Worum geht es?** Bei Röntgenstrahlen hast du die Bragg-Bedingung schon sicher angewendet. Jetzt schicken wir **Elektronen** auf einen Kristall. Wenn auf dem Schirm Beugungsringe entstehen, verhalten sie sich wie Wellen.\n\n**Die Röhre**\n- Im Vakuum gibt eine geheizte **Kathode** Elektronen ab.\n- Die Spannung $U$ beschleunigt sie zur **Anode**, und durch deren Loch fliegt ein schmaler Strahl weiter.\n- Der Strahl trifft auf eine dünne **Folie aus vielen winzigen, zufällig gedrehten Kristallen**.\n- Dahinter, im Abstand $L$, zeigt ein **Leuchtschirm**, wo die Elektronen ankommen.\n\n**Warum Ringe?** Nur Kristalle, deren Netzebenen passend zum Strahl geneigt sind, erfüllen die Bragg-Bedingung. Solche gibt es rund um die Strahlachse in jeder Richtung. Die abgelenkten Elektronen treffen deshalb auf einem Kreis auf.\n\n**Vom Radius zur Wellenlänge:** Die Ablenkung ist $2\\theta$, also $\\tan(2\\theta) = r/L$. Bei kleinen Winkeln gilt $r/L \\approx 2\\sin\\theta$. In erster Ordnung folgt daraus\n\n$$\\lambda \\approx \\frac{d\\,r}{L}$$\n\n**Jetzt du: Was verraten die Ringe der Aluminiumfolie?**\n\nIn einer simulierten Elektronenbeugungsröhre steckt eine dünne Aluminiumfolie aus sehr vielen zufällig gedrehten Kristallen. Der flache Schirm steht $250\\,\\mathrm{mm}$ hinter der Folie. Der innerste Ring hat den Radius $16{,}0\\,\\mathrm{mm}$. Er gehört zur ersten Ordnung von Netzebenen mit dem Abstand $234\\,\\mathrm{pm}$. Alle Winkel sind klein. Verwende $h = 6{,}63 \\cdot 10^{-34}\\,\\mathrm{J\\,s}$, $m_e = 9{,}11 \\cdot 10^{-31}\\,\\mathrm{kg}$ und $e = 1{,}60 \\cdot 10^{-19}\\,\\mathrm{C}$.\n\n**a)** Sage für zwei Eingriffe voraus, was sich am Schirmbild ändert. Beim ersten wird die Kathode stärker geheizt und gibt doppelt so viele Elektronen pro Sekunde ab. Die Spannung bleibt dabei gleich. Beim zweiten wird die Folie um die Strahlachse gedreht. Begründe beides.\n\n**b)** Bestimme aus dem innersten Ring, welche Beschleunigungsspannung eingestellt ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 8,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 9,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektronenbeugung als Materiewellenexperiment auswerten\n\nWir starten mit einem Experiment (alle Messwerte sind Modellwerte):\n\nIn einer Vakuumröhre gibt eine geheizte Kathode Elektronen ab. Eine Spannung $U$ beschleunigt sie, danach treffen sie auf eine dünne Graphitfolie. Auf einem Leuchtschirm $135\\,\\mathrm{mm}$ dahinter erscheinen Ringe.\n\n| Beschleunigungsspannung | Radius eines bestimmten Rings |\n|---|---|\n| $2{,}0\\,\\mathrm{kV}$ | $17{,}4\\,\\mathrm{mm}$ |\n| $4{,}5\\,\\mathrm{kV}$ | $11{,}6\\,\\mathrm{mm}$ |\n\n**Warum wird der Ring bei höherer Spannung kleiner?**\n\nSchreib mir deine erste Idee, auch wenn sie noch unfertig ist. Denk dabei an die Kette: Spannung → Impuls der Elektronen → Wellenlänge → Beugungswinkel.\n\nWenn du lieber erst eine Erklärung zum Aufbau und zur Entstehung der Ringe möchtest, sag einfach „erklär mal“. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei höherer Spannung bekommen die Elektronen mehr Energie und damit einen größeren Impuls, also wird ihre de-Broglie-Wellenlänge λ = h/p kleiner. Kleinere Wellenlänge heißt bei gleichem Atomabstand im Graphit ein kleinerer Beugungswinkel, und deshalb wird der Ring enger.",
+   "coach": [
+    "Das ist richtig, und deine Kette ist vollständig: Mehr Spannung bedeutet mehr Impuls, also eine kürzere Wellenlänge. Bei gleichem Netzebenenabstand $d$ gehört dazu ein kleinerer Beugungswinkel und damit ein engerer Ring.\n\nDu hast dabei $\\lambda = h/p$ schon vorausgesetzt. Jetzt drehen wir den Spieß um: **Tu so, als würdest du diese Formel noch nicht kennen, und erschließe den Zusammenhang aus den Messwerten.**\n\n- $U_1 = 2{,}0\\,\\mathrm{kV}$: $r_1 = 17{,}4\\,\\mathrm{mm}$\n- $U_2 = 4{,}5\\,\\mathrm{kV}$: $r_2 = 11{,}6\\,\\mathrm{mm}$\n\n1. Begründe, warum du bei kleinen Winkeln aus dem Verhältnis der Radien direkt das Verhältnis der Wellenlängen bekommst.\n2. Bestimme, um welchen Faktor sich der Impuls von $U_1$ nach $U_2$ ändert.\n3. Was folgt daraus dafür, wie $\\lambda$ von $p$ abhängt?\n\nStichworte und kurze Rechnungen reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Radien und Wellenlängen**\n- Bragg: 2d·sin θ = λ (1. Ordnung). Der Ring entsteht unter dem Winkel 2θ, also r = L·tan(2θ).\n- Für kleine Winkel gilt sin θ ≈ θ und tan 2θ ≈ 2θ, also r ≈ L·λ/d.\n- L und d sind bei beiden Messungen gleich (derselbe Ring), also r₂/r₁ = λ₂/λ₁.\n- Die Näherung passt hier: r/L = 17,4/135 ≈ 0,13, also 2θ ≈ 7°.\n\nλ₂/λ₁ = 11,6/17,4 = 2/3\n\n**2. Impuls**\n- e·U = p²/(2m), nichtrelativistisch, weil ein paar keV klein gegen 511 keV sind.\n- Daraus p = √(2meU), also p ∝ √U.\n\np₂/p₁ = √(4,5/2,0) = √2,25 = 1,5\n\n**3. Folgerung**\nDer Impuls wird 1,5-mal so groß und die Wellenlänge 1/1,5 = 2/3-mal so groß. Also ist λ ∝ 1/p, bzw. λ·p = konstant.\n\nProbe: r·√U ist 17,4·√2,0 ≈ 24,6 und 11,6·√4,5 ≈ 24,6. Das passt.\n\nDen Wert der Konstanten bekomme ich aus dem Verhältnis allein aber nicht. Dafür bräuchte ich λ selbst, also zusätzlich d.",
+   "coach": [
+    "Sehr sauber. Du hast $\\lambda \\propto 1/p$ aus den Radien erschlossen, die Näherung geprüft und auch die Grenze richtig erkannt: Das Verhältnis liefert die Proportionalität, aber nicht die Konstante. Mit $d = 213\\,\\mathrm{pm}$ ergibt sich beim ersten Ring $\\lambda \\approx d\\,r/L \\approx 27{,}5\\,\\mathrm{pm}$, und das stimmt mit $h/p$ überein. Zwei Messpunkte stützen das Gesetz, beweisen es aber noch nicht.\n\nOffen sind noch der **Aufbau der Röhre** und die **Entstehung der Ringe**:\n\n1. **Aufbau:** Beschreibe den Weg eines Elektrons von der Entstehung bis zum Nachweis. Wozu dienen geheizte Kathode, Anode mit Loch, Vakuum, Graphitfolie und Leuchtschirm?\n2. **Ringe:** Warum sieht man auf dem Schirm geschlossene Ringe und nicht nur einzelne Punkte? Gehe darauf ein, wie die Graphitfolie im Inneren beschaffen ist.\n3. **Gedankenexperiment:** Die Heizung wird so weit gedrosselt, dass immer nur ein Elektron unterwegs ist. Was siehst du kurz nach dem Start, was nach sehr langer Zeit, und was sagt das über die Elektronen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aufbau (Weg eines Elektrons)**\n- **Geheizte Kathode:** Durch die Hitze haben manche Elektronen genug Energie, um das Metall zu verlassen (glühelektrischer Effekt).\n- **Anode mit Loch:** Zwischen Kathode und Anode liegt U. Das Feld beschleunigt die Elektronen auf E_kin = e·U. Durch das Loch fliegt ein schmaler Strahl weiter.\n- **Vakuum:** Die Elektronen sollen nicht an Gasmolekülen stoßen, sonst verlieren sie Energie und werden abgelenkt. Außerdem würde die heiße Kathode an Luft verbrennen.\n- **Graphitfolie:** Sie ist das Beugungsgitter. Die Netzebenenabstände sind ähnlich groß wie λ bzw. nur einige Male größer (213 pm gegen ca. 27 pm). Sie muss sehr dünn sein, damit die Elektronen durchkommen.\n- **Leuchtschirm:** Wo ein Elektron auftrifft, leuchtet es. So wird die Verteilung sichtbar.\n\n**2. Ringe**\nDie Folie ist nicht ein einziger Kristall, sondern **polykristallin**: Sie besteht aus sehr vielen kleinen Kristallen, die zufällig gegeneinander gedreht sind. Verstärkung gibt es nur bei den Kristallen, deren Netzebenen unter dem Bragg-Winkel θ zum Strahl stehen. Der gebeugte Strahl läuft dann unter 2θ weiter. Weil diese Kristalle beliebig um die Strahlachse gedreht sein können, liegen die Reflexe auf einem Kegel mit Öffnungswinkel 2θ. Der Schirm schneidet den Kegel in einem Kreis.\n\nBei einem Einkristall würde man nur einzelne Punkte sehen. Mehrere Ringe entstehen durch verschiedene Netzebenenabstände (und höhere Ordnungen).\n\n**3. Ein Elektron nach dem anderen**\n- **Kurz nach dem Start:** einzelne Lichtpunkte, scheinbar zufällig verteilt. Es ist kein schwacher, vollständiger Ring.\n- **Nach sehr langer Zeit:** Die Punkte zusammen ergeben dasselbe Ringmuster wie vorher.\n- **Bedeutung:** Jedes Elektron wird als Ganzes an einer Stelle nachgewiesen (Teilchenverhalten). Die Häufigkeit der Orte folgt aber dem Interferenzmuster (Wellenverhalten). Das Muster entsteht also nicht dadurch, dass Elektronen sich gegenseitig beeinflussen. Jedes einzelne „interferiert mit sich selbst“. Wo es landet, lässt sich nicht vorhersagen, nur die Wahrscheinlichkeit, die durch das Betragsquadrat der Wellenfunktion gegeben ist.",
+   "coach": [
+    "**Dieses Lernziel ist aus meiner Sicht gemeistert und gespeichert.**\n\nDu hast den Aufbau mit der Funktion jedes Teils erklärt und die Ringe aus der polykristallinen Folie begründet. Aus den Radien hast du $\\lambda \\propto 1/p$ erschlossen. Auch beim Versuch mit einzelnen Elektronen hast du Nachweis (einzelner Punkt) und Verteilung (Interferenzmuster) sauber getrennt.\n\nEine kleine Präzisierung: Beim Kegel ist $2\\theta$ der **halbe** Öffnungswinkel, also der Winkel zwischen Strahlachse und Kegelmantel. Der volle Öffnungswinkel ist $4\\theta$.\n\nAls Nächstes steht die Prüfungsaufgabe **„Elektronenbeugung an Kristallen“** an. Du bearbeitest sie wie in einer Klausur selbstständig und ohne Hilfen.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektronenbeugung an Kristallen\n\nDas ist die Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie in einer einzigen Abgabe ab.\n\n---\n\nFür die Ausstellung einer Schule prüfst du drei unabhängige Szenen aus einer Simulation. Die Elektronen werden elastisch gestreut. Alle Messwerte sind gerundet. Du darfst einen Taschenrechner verwenden. Zeige deine Rechnungen mit Einheiten.\n\n### A. Ein Ring in vier Aufnahmen\n\nIn einer Elektronenbeugungsröhre bleibt die Anordnung fest. Ein flacher Schirm steht $150\\,\\mathrm{mm}$ hinter der Folie. Vier Aufnahmen zeigen denselben Ring bei verschiedenen Beschleunigungsspannungen. Er gehört zur ersten Ordnung derselben Netzebenenschar mit dem Abstand $d=200\\,\\mathrm{pm}$. Alle Winkel sind klein. Die Radien sind auf $0{,}2\\,\\mathrm{mm}$ genau abgelesen. Verwende $h=6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $m_e=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$ und $e=1{,}60\\cdot10^{-19}\\,\\mathrm C$.\n\n| Aufnahme | Spannung laut Protokoll | Ringradius |\n|---|---:|---:|\n| 1 | $1{,}6\\,\\mathrm{kV}$ | $23{,}0\\,\\mathrm{mm}$ |\n| 2 | $2{,}5\\,\\mathrm{kV}$ | $18{,}4\\,\\mathrm{mm}$ |\n| 3 | $3{,}6\\,\\mathrm{kV}$ | $17{,}4\\,\\mathrm{mm}$ |\n| 4 | $4{,}9\\,\\mathrm{kV}$ | $13{,}2\\,\\mathrm{mm}$ |\n\nBei einer Aufnahme ist die Spannung falsch eingetragen.\n\n- Bestimme zu allen vier Aufnahmen die Wellenlänge aus dem Ring und den Impulsbetrag aus der Spannung.\n- Welcher Zusammenhang zwischen Impulsbetrag und Wellenlänge passt zu drei Aufnahmen?\n- Finde damit den falschen Eintrag und schätze die wirkliche Spannung.\n- Erkläre physikalisch, warum der Ring beim Erhöhen der Spannung nach innen wandert.\n\n### B. Die verlorene Angabe zur Folie\n\nBei einer anderen Folie zeigt sich für Elektronen mit $18\\,\\mathrm{pm}$ Wellenlänge ein Maximum zweiter Ordnung. Der Winkel zwischen einfallendem Strahl und Netzebene beträgt $4^\\circ$.\n\n- Rekonstruiere den Netzebenenabstand.\n- Könntest du ihn aus diesem einen Maximum immer noch eindeutig bestimmen, wenn auch die Angabe zur Ordnung verloren ginge?\n- Begründe rechnerisch.\n\n### C. Die Stimme zum Schirmbild\n\nIn einer dritten Szene zeigt eine Elektronenbeugungsröhre mit einer dünnen Folie aus vielen zufällig orientierten Kristallen ein rotationssymmetrisches Schirmbild. Auf einer geraden Linie durch die Schirmmitte liegen neben dem Zentralfleck bei $0\\,\\mathrm{mm}$ nur zwei schmale Helligkeitsmaxima bei $-9\\,\\mathrm{mm}$ und $+9\\,\\mathrm{mm}$. Im Drehbuch steht\n\n$$\\frac{9\\,\\mathrm{mm}-(-9\\,\\mathrm{mm})}{2}=9\\,\\mathrm{mm}.$$\n\n„Wir sehen zwei verschiedene Ringe. Die Rechnung ergibt ihren mittleren Radius.“\n\n- Deute die Rechnung und prüfe den Text.\n- Verfasse eine kurze Erklärung für die Tonspur.\n- Beschreibe Aufbau und Funktion der Röhre von der Erzeugung des Elektronenstrahls bis zum sichtbaren Bild.\n- Begründe dabei die Form des Musters außerhalb des Zentralflecks.\n\n---\n\nA, B und C zählen jeweils 4 Punkte. Zum Bestehen brauchst du in jedem Teil die wichtigste Leistung. In A ist das der rechnerische Beleg des Zusammenhangs mit dem falschen Eintrag, in B die rechnerische Begründung zur fehlenden Ordnung und in C die Begründung für die Form des Musters. Ein einzelner Rechen- oder Schreibfehler bei richtigem Vorgehen schadet nicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "26698992-f388-5f74-8aae-beed6560e266",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26698992-f388-5f74-8aae-beed6560e266",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26698992-f388-5f74-8aae-beed6560e266",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A. Ein Ring in vier Aufnahmen\n\n**Wellenlänge aus dem Ring**\n\nEs gilt 2d·sin θ = λ (1. Ordnung) und r = L·tan 2θ. Für kleine Winkel folgt λ ≈ d·r/L = 200 pm · r/150 mm.\n\n**Impuls aus der Spannung**\n\nAus e·U = p²/(2mₑ) folgt p = √(2mₑeU), nichtrelativistisch, da wenige keV ≪ 511 keV.\n\n| Nr. | U (Protokoll) | λ | p | p·λ |\n|---|---|---|---|---|\n| 1 | 1,6 kV | 30,7 pm | 2,16·10⁻²³ kg m/s | 6,62·10⁻³⁴ J s |\n| 2 | 2,5 kV | 24,5 pm | 2,70·10⁻²³ kg m/s | 6,62·10⁻³⁴ J s |\n| 3 | 3,6 kV | 23,2 pm | 3,24·10⁻²³ kg m/s | **7,52·10⁻³⁴ J s** |\n| 4 | 4,9 kV | 17,6 pm | 3,78·10⁻²³ kg m/s | 6,65·10⁻³⁴ J s |\n\n**Zusammenhang:** Bei den Aufnahmen 1, 2 und 4 ist p·λ konstant und gleich h, also λ = h/p.\n\n**Falscher Eintrag:** Aufnahme 3 weicht um etwa 13 % ab. Die Ablesegenauigkeit von 0,2 mm macht nur etwa 1 % aus und erklärt das nicht.\n\n**Wirkliche Spannung:**\np = h/λ = 6,63·10⁻³⁴ J s / 23,2·10⁻¹² m = 2,86·10⁻²³ kg m/s\nU = p²/(2mₑe) ≈ **2,8 kV**\n\nProbe: Der Radius 17,4 mm liegt zwischen denen für 2,5 kV und 4,9 kV, und 2,8 kV passt dazu.\n\n**Warum wandert der Ring nach innen?** Eine höhere Spannung gibt den Elektronen mehr kinetische Energie und damit mehr Impuls. Die de-Broglie-Wellenlänge wird kleiner. Bei festem d ist sin θ = λ/(2d) dann kleiner, also auch der Ablenkwinkel 2θ und der Radius.\n\n## B. Die verlorene Angabe zur Folie\n\nDer Winkel zwischen Strahl und Netzebene ist direkt der Bragg-Winkel θ = 4°. Es gilt 2d·sin θ = n·λ.\n\nMit n = 2: d = 2·18 pm / (2·sin 4°) = 18 pm / 0,06976 ≈ **258 pm**\n\nOhne die Ordnung: d = n·18 pm / (2·sin 4°) ≈ n·129 pm\n\nFür n = 1, 2, 3 ergibt das d = 129 pm, 258 pm, 387 pm. Jeder dieser Abstände erzeugt unter 4° ein Maximum. **Aus diesem einen Maximum ist d also nicht eindeutig bestimmbar.** Man bräuchte die Ordnung oder ein weiteres Maximum derselben Netzebenenschar mit bekannter Zuordnung.\n\n## C. Die Stimme zum Schirmbild\n\n**Deutung der Rechnung:** 9 mm − (−9 mm) = 18 mm ist der Durchmesser **eines** Rings, die Hälfte davon, 9 mm, ist sein Radius. Die beiden Maxima sind die zwei Stellen, an denen die gerade Linie durch die Mitte denselben Ring schneidet. Der Text ist also falsch: Es sind nicht zwei Ringe, und 9 mm ist kein mittlerer Radius.\n\n**Tonspur:** „Um den hellen Mittelfleck sehen wir einen einzigen Ring. Eine Linie durch die Mitte trifft ihn zweimal, links und rechts, jeweils 9 mm vom Zentrum entfernt. Sein Radius ist also 9 mm, sein Durchmesser 18 mm.“\n\n**Aufbau und Funktion**\n1. Eine geheizte Kathode setzt Elektronen frei (glühelektrischer Effekt).\n2. Die Spannung zwischen Kathode und Anode beschleunigt sie, sodass E_kin = e·U ist.\n3. Das Loch in der Anode lässt einen schmalen Strahl durch.\n4. Die Röhre ist evakuiert, damit die Elektronen nicht an Gasteilchen stoßen und die Kathode nicht verbrennt.\n5. Der Strahl durchquert die dünne Folie und wird an ihren Netzebenen gebeugt.\n6. Auf dem Leuchtschirm erzeugt jedes auftreffende Elektron einen Lichtblitz. Viele zusammen ergeben das sichtbare Bild.\n\nDer Zentralfleck stammt von den Elektronen, die ohne Ablenkung durchgehen.\n\n**Warum ein Ring?** Die Elektronen verhalten sich bei der Ausbreitung wie Wellen mit λ = h/p. Konstruktive Interferenz gibt es nur, wenn die Bragg-Bedingung 2d·sin θ = n·λ erfüllt ist. Die Folie besteht aus vielen kleinen, zufällig orientierten Kristallen. Darunter sind immer welche, deren Netzebenen im passenden Winkel θ zum Strahl stehen. Sie lenken um 2θ ab. Diese passenden Kristalle sind in allen Richtungen um die Strahlachse gedreht. Die gebeugten Strahlen bilden deshalb einen Kegel mit dem halben Öffnungswinkel 2θ. Der ebene Schirm senkrecht zur Achse schneidet ihn in einem Kreis.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Prüfung bestanden** (nötig waren 10). Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 4 / 4 | Alle $\\lambda$- und $p$-Werte stimmen. Du belegst $p\\lambda = h$ für die Aufnahmen 1, 2 und 4 und erkennst Aufnahme 3 als falsch, mit Blick auf die Ablesegenauigkeit. $U \\approx 2{,}8\\,\\mathrm{kV}$ und die Erklärung zum engeren Ring sind vollständig. |\n| **B** | 4 / 4 | $d \\approx 258\\,\\mathrm{pm}$ ist richtig. Du zeigst mit $d \\approx n \\cdot 129\\,\\mathrm{pm}$ rechnerisch, dass ohne die Ordnung mehrere Abstände passen. |\n| **C** | 4 / 4 | Du erkennst einen Ring statt zwei und deutest die Rechnung als halben Durchmesser. Tonspur, Aufbau und die Ringform durch zufällig orientierte Kristalle sind vollständig begründet. |\n\n**Vergleich mit der Musterlösung:** Dein Weg und deine Ergebnisse stimmen mit ihr überein. Zwei Kleinigkeiten ohne Punktabzug:\n\n- **A:** Die „Probe“, dass 2,8 kV zwischen 2,5 und 4,9 kV liegt, prüft nur die Plausibilität. Schärfer wäre $r\\sqrt U = \\text{const}$: $17{,}4\\cdot\\sqrt{2{,}8} \\approx 29{,}1$, wie bei den anderen drei Aufnahmen (rund 29,1 bis 29,2).\n- **C:** Deine Tonspur erklärt das Schirmbild gut. Die Musterlösung erzählt darin zusätzlich kurz, wie der Ring entsteht. Das hast du an anderer Stelle vollständig gezeigt.\n\nAls Nächstes steht **„Quanteninterferometer mit Phasen und Weginformation deuten“** an. Wollen wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "26698992-f388-5f74-8aae-beed6560e266",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26698992-f388-5f74-8aae-beed6560e266",
+      "expectedStateVersion": 66,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26698992-f388-5f74-8aae-beed6560e266",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 17
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quanteninterferometer mit Phasen und Weginformation deuten\n\n**Das Rätsel:** $1000$ Photonen laufen einzeln durch ein Interferometer. Bei der Phase $\\varphi = 0$ klickt nur Detektor $D_0$, bei $\\varphi = \\pi$ nur $D_1$. Wird aber der Weg jedes Photons gespeichert, klickt jeder Detektor etwa $500$-mal, egal wie die Phase steht.\n\n**Der Aufbau**\n\n```\n                  ┌── oberer Weg: Spiegel, Phasenschieber φ ──┐\nQuelle → Teiler 1 ┤                                           ├ Teiler 2 → D₀ und D₁\n                  └── unterer Weg: Spiegel ───────────────────┘\n```\n\n**Die Zeigerregel** (sie wird vorgegeben, nicht hergeleitet):\n- Der Eingangszeiger hat die Länge $1$ und zeigt nach rechts.\n- An jedem Teiler behält jeder weiterlaufende Zeiger das $1/\\sqrt2$-Fache seiner Länge.\n- Der Phasenschieber dreht den oberen Zeiger um $\\varphi$ gegen den Uhrzeigersinn.\n- Nur der Beitrag des unteren Weges zu $D_1$ wird umgekehrt.\n- Ist der Weg nirgends gespeichert, addierst du an jedem Ausgang beide Zeiger. Das Quadrat der Summenlänge ist die Wahrscheinlichkeit.\n\n**Probier es aus** mit $\\varphi = 2\\pi/3$, ohne gespeicherten Weg:\n1. Verfolge beide Zeiger vom ersten Teiler bis zu den Detektoren. Welche Länge und Richtung haben sie dort?\n2. Wie groß sind $P_0$ und $P_1$?\n3. Was vermutest du: Warum ändert sich das, wenn der Weg gespeichert wird?\n\nZu Frage 3 reicht eine erste Idee. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.6
+   }
+  }
+ ]
+}

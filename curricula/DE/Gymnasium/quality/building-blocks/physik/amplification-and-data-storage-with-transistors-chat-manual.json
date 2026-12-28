@@ -1,0 +1,1138 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "4410f7a3-c6f7-5e77-ab23-40c0335e5634",
+ "label": "amplification-and-data-storage-with-transistors",
+ "title": "Verstärken und Speichern mit Transistoren",
+ "taskId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+ "contentSha256": "sha256:ef1b5f55e2283c82c496ea3de61c92f2efad944c500b171fe2f594118c544ba8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0524953264d1d95e1c795f31248a0c5976a94951e9c5d9fd7ee50deee8f99fa6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-741c4ff4",
+  "focus": "Vom Festkörper zur Solaranlage",
+  "blocks": 5,
+  "sequence": [
+   "transformer-ratios-and-energy-losses",
+   "electrons-at-narrow-potential-barriers",
+   "electrical-conduction-at-low-temperatures",
+   "amplification-and-data-storage-with-transistors",
+   "maximum-power-output-of-a-solar-cell"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-741c4ff4/manual/walk-manual-transcript-79.json",
+   "finalSha256": "sha256:51c7ef634696032e767ba175c27e2fcc668a0934a03f1aa3a544d5bed87d1554",
+   "sha256": "sha256:82a51dc42f317cac19aa899afc5776bf4b95d53949674ea6cc7da403e783eeda",
+   "bytes": 286120,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+     "completed": true,
+     "turn": 46,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+     "completed": true,
+     "turn": 52,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 49,
+   "conversation": 7,
+   "stoppedAtGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 50,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:56cfa40a9602064b788c4fffce32f20709684285747d3d02c9b5e9d1c8acb9e8",
+    "rubricRevision": "sha256:7c645fdf2b1bae74ded9d9a0ab8392b48aed42ccecb13b9881f6c29ccbd71bc9",
+    "fingerprint": "sha256:0ccd297e2f646cd1ed1774fda6a2ca3d19caa000b29fde7b7339c4f43c7edba6",
+    "passedAt": "2026-12-28T01:15:44.528524Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 54,
+   "taskCoverage": 0.986,
+   "handedInTurn": 55,
+   "evaluatedInTurn": 55,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 55,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 55,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:56cfa40a9602064b788c4fffce32f20709684285747d3d02c9b5e9d1c8acb9e8",
+    "rubricRevision": "sha256:7c645fdf2b1bae74ded9d9a0ab8392b48aed42ccecb13b9881f6c29ccbd71bc9",
+    "fingerprint": "sha256:0ccd297e2f646cd1ed1774fda6a2ca3d19caa000b29fde7b7339c4f43c7edba6",
+    "passedAt": "2026-12-28T01:15:44.528524Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+   "toTitle": "Wie funktionieren Solarzellen und Lichtsensoren?",
+   "to": {
+    "block": "maximum-power-output-of-a-solar-cell",
+    "unitId": "01456621-bb7c-59c9-ade5-f9776c01ffc3"
+   },
+   "turn": 56,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 56,
+   "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:12:45.898Z",
+   "endedAt": "2026-12-28T01:13:56.548Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:13:57.481Z",
+   "endedAt": "2026-12-28T01:16:04.758Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "af50bb9a-fd7b-50f5-9698-48c4efe99032": "Transistorverstärker analysieren",
+  "c2af45aa-e3fc-5119-9159-c5a260b4135a": "Eine bistabile Transistor-Flipflop-Schaltung deuten",
+  "d1c52598-93dc-57cd-9d75-d0473690e0c6": "Der Zug im Tunnel",
+  "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6": "Wie funktionieren Solarzellen und Lichtsensoren?",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e": "Photovoltaische Kennlinien und Maximum-Power-Point untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.7594,
+  "learnerUsd": 0.122,
+  "totalUsd": 0.8814
+ },
+ "startedAt": "2026-12-28T01:12:45.898Z",
+ "finishedAt": "2026-12-28T01:16:04.758Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Transistorverstärker analysieren\n\nDie Frage dahinter: **Ein Mikrofon liefert eine Spannung, die nur um $0{,}1\\,\\mathrm{V}$ nach oben und unten schwankt. Wie macht ein Transistor daraus eine größere Schwankung?**\n\nDen Transistor kennst du schon als Schalter. Beim Verstärker nutzt man den Bereich **zwischen** „sperrt“ und „leitet voll“.\n\n**Die Schaltung (Emitterschaltung):**\n- Vom Pluspol ($5\\,\\mathrm{V}$) führt ein Widerstand $R_C=1\\,\\mathrm{k\\Omega}$ zum Kollektor eines npn-Transistors.\n- Der Emitter liegt am Minuspol ($0\\,\\mathrm{V}$).\n- Die Eingangsspannung treibt über einen Widerstand den Basisstrom $I_B$, und dieser steuert den Kollektorstrom $I_C$.\n- Der Ausgang $u_\\mathrm{out}$ wird am Kollektor gegen den Minuspol gemessen. Dort fließt kein Strom ab.\n\n**Deine erste Idee:** Der Eingang steigt ein wenig, und dadurch wird $I_C$ um $1\\,\\mathrm{mA}$ größer. **Was passiert dann mit der Ausgangsspannung, und warum?**\n\nVermute ruhig. Oder schreib „erklär es mir“, dann rechne ich dir zuerst ein Beispiel mit der Kennlinie vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c2af45aa-e3fc-5119-9159-c5a260b4135a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Transistorverstärker analysieren**\n\nDie Leitfrage: Ein Mikrofon liefert eine Spannung, die nur um 0,1 V nach oben und unten schwankt. **Wie macht ein Transistor daraus eine größere Schwankung?**\n\n**Die Schaltung (Emitterschaltung)**\n- Vom Pluspol (5 V) führt ein Kollektorwiderstand R_C = 1 kΩ zum Kollektor eines npn-Transistors.\n- Der Emitter liegt am Minuspol (0 V).\n- Die Eingangsspannung u_in treibt über einen Widerstand den Basisstrom I_B, und dieser steuert den Kollektorstrom I_C.\n- Die Ausgangsspannung u_out wird am Kollektor gegen 0 V gemessen. Dort fließt kein Strom ab.\n\n**Kennlinie** (vereinfachte Modellwerte, dazwischen geradlinig)\n\n| u_in in V | I_B in µA | I_C in mA |\n|---|---|---|\n| 0,7 | 0 | 0 |\n| 0,9 | 10 | 1,0 |\n| 1,1 | 20 | 2,0 |\n| 1,3 | 30 | 3,0 |\n| 1,5 | 40 | 4,0 |\n| 1,66 | 48 | 4,8 |\n\nOhne Signal liegt am Eingang eine feste Vorspannung von 1,1 V. Das ist der **Arbeitspunkt**.\n\n**Dein erster Versuch:** u_in steigt von 1,1 V auf 1,3 V. Was passiert dann mit u_out, und warum? Denk daran, dass sich die 5 V auf den Widerstand und den Transistor aufteilen.\n\nEine Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „erklär's mir“, dann gehe ich es mit dir an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c2af45aa-e3fc-5119-9159-c5a260b4135a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, u_out sinkt: Bei 1,3 V fließen 3 mA statt 2 mA Kollektorstrom, also fallen an R_C 3 V statt 2 V ab, und für den Transistor bleiben von den 5 V nur noch 2 V statt 3 V übrig. Aus +0,2 V am Eingang würden so −1 V am Ausgang.",
+   "coach": [
+    "**Genau richtig.** Bei 3 mA fallen am Widerstand 3 V ab, sodass für den Transistor 2 V bleiben. Der Quotient −1 V / 0,2 V = **−5** ist die Spannungsverstärkung. Das Minus bedeutet, dass der Ausgang gegenläufig zum Eingang schwankt.\n\nJetzt wendest du das allein auf eine neue Schaltung an.\n\n**Ein Vorverstärker für die Gitarre**\n\nEin Tonabnehmer steuert eine Emitterschaltung. Die Batterie liefert 9,0 V, der Kollektorwiderstand ist R_C = 2,0 kΩ, und am Ausgang fließt kein Strom ab. Es gilt u_out = 9,0 V − R_C · I_C. Bis 0,6 V am Eingang fließt kein Strom. Leitet der Transistor voll, bleibt u_out = 0,2 V. Bis 1,6 V verläuft die Kennlinie zwischen den Tabellenwerten geradlinig.\n\n| u_in in V | I_B in µA | I_C in mA |\n|---|---|---|\n| 0,6 | 0 | 0 |\n| 0,8 | 5 | 0,75 |\n| 1,0 | 10 | 1,50 |\n| 1,2 | 15 | 2,25 |\n| 1,4 | 20 | 3,00 |\n| 1,6 | 25 | 3,75 |\n\n**a)** Bestimme aus den Zeilen für 1,0 V und 1,2 V die Stromverstärkung und die Spannungsverstärkung.\n\n**b)** Der Arbeitspunkt liegt bei u_in = 1,0 V. Wie weit darf das Signal höchstens nach beiden Seiten ausschlagen, damit es nicht verzerrt wird? Begründe und beschreibe, was am Ausgang bei einem Ausschlag von 0,5 V passiert.\n\n**c)** Jemand rechnet: „Die Verstärkung ist 7,5, also liegen bei 1,2 V am Eingang 7,5 · 1,2 V = 9,0 V am Ausgang.“ Wo steckt der Denkfehler?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Verstärkungen (Zeilen 1,0 V und 1,2 V)**\n\n- Stromverstärkung: ΔI_C / ΔI_B = 0,75 mA / 5 µA = **150**\n- u_out bei 1,0 V: 9,0 V − 2,0 kΩ · 1,50 mA = 6,0 V\n- u_out bei 1,2 V: 9,0 V − 2,0 kΩ · 2,25 mA = 4,5 V\n- Spannungsverstärkung: Δu_out / Δu_in = −1,5 V / 0,2 V = **−7,5**\n\n**b) Größter Ausschlag um 1,0 V**\n\n- Nach unten: Bei 0,6 V hört der Strom auf, also sind höchstens 0,4 V möglich. Am Ausgang sind das dann 9,0 V.\n- Nach oben: Bei 1,6 V (+0,6 V) ist u_out = 9,0 V − 7,5 V = 1,5 V. Das liegt noch über 0,2 V, also ist hier noch Platz.\n- Die untere Seite begrenzt also. Das Signal darf höchstens **±0,4 V** ausschlagen, der Ausgang schwankt dann um ±3,0 V zwischen 3,0 V und 9,0 V.\n\nBei ±0,5 V schwankt der Eingang zwischen 0,5 V und 1,5 V:\n- Bei 1,5 V ist I_C = 3,375 mA und u_out = 2,25 V, also 3,75 V unter den 6,0 V. Das ist noch unverzerrt.\n- Bei 0,5 V sperrt der Transistor und u_out bleibt bei 9,0 V, statt auf 9,75 V zu steigen. Mehr als die Batteriespannung geht nicht.\n\nDie obere Spitze des Ausgangssignals wird also flach abgeschnitten, das Signal ist verzerrt.\n\n**c) Denkfehler**\n\nDie 7,5 gilt nur für **Änderungen** um den Arbeitspunkt, nicht für die ganzen Spannungen, und außerdem fehlt das Minus. Richtig ist: Δu_in = +0,2 V, also Δu_out = −7,5 · 0,2 V = −1,5 V und damit u_out = 6,0 V − 1,5 V = **4,5 V**. Das passt zur Tabelle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Transistorverstärker analysieren“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du hast beide Verstärkungen aus Änderungen gebildet (150 und −7,5), mit dem richtigen Vorzeichen.\n- **b)** Du hast beide Seiten geprüft und erkannt, dass die engere Grenze bei 0,4 V liegt. Auch die abgeschnittene obere Spitze bei 0,5 V stimmt.\n- **c)** Du hast den Denkfehler benannt und mit dem Tabellenwert 4,5 V widerlegt.\n\nIn diesem Gebiet ist jetzt **1 Lernkarte fällig**. Danach käme als nächstes Thema „Eine bistabile Transistor-Flipflop-Schaltung deuten“, also wie zwei Transistoren sich einen Zustand „merken“.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zum Verstärker?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c2af45aa-e3fc-5119-9159-c5a260b4135a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung für deine fällige Lernkarte gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib danach **„weiter“**, dann geht es mit der bistabilen Flipflop-Schaltung los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "7ed28773-ef1f-52b7-9f0d-2be5aebefc9e",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine bistabile Transistor-Flipflop-Schaltung deuten**\n\nDu drückst kurz auf einen Taster, eine Anzeige springt um und bleibt so, auch nach dem Loslassen. **Wie kann sich eine Schaltung aus zwei Transistoren so etwas merken?**\n\n**Die Schaltung**\n- Zwei Stufen mit den npn-Transistoren T1 und T2 liegen an 5 V. Jede hat einen Kollektorwiderstand von 1 kΩ, beide Emitter liegen an 0 V.\n- Vom Kollektor C1 führt ein 20-kΩ-Widerstand zur Basis B2.\n- Vom Kollektor C2 führt ein 20-kΩ-Widerstand zur Basis B1.\n- Jede Basis bekommt ihren Strom also nur vom Kollektor der *anderen* Stufe.\n\n**Zur Erinnerung an den Transistor als Schalter:** Unter 0,7 V an der Basis fließt kein Basisstrom, der Transistor sperrt. Leitet er voll, liegt sein Kollektor bei etwa 0,2 V.\n\n**Dein erster Versuch:** Nimm an, T1 leitet gerade voll. Was folgt daraus für T2, und was bedeutet das wiederum für T1?\n\nVerfolge den Kreis einfach einmal herum, eine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c2af45aa-e3fc-5119-9159-c5a260b4135a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung bis dahin abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine bistabile Transistor-Flipflop-Schaltung deuten\n\nDu drückst kurz auf einen Taster, eine Anzeige springt um und bleibt so, auch nach dem Loslassen. Die Schaltung hat sich also etwas gemerkt. Wir klären, wie zwei Transistorstufen das schaffen.\n\n**Die Schaltung**\n- Es gibt zwei gleiche Stufen mit den Transistoren T1 und T2.\n- Beide werden mit 5 V versorgt. Zwischen Pluspol und jedem Kollektor (C1 bzw. C2) liegt ein Widerstand von 1 kΩ, beide Emitter liegen am Minuspol.\n- Von C1 führt ein 20-kΩ-Widerstand zur Basis B2.\n- Von C2 führt ein 20-kΩ-Widerstand zur Basis B1.\n\nJede Stufe steuert also die andere. Das nennt man **gegenseitige Rückkopplung**.\n\nZwei Dinge aus der Transistor-als-Schalter-Idee brauchst du dazu:\n- Leitet ein Transistor voll, liegt sein Kollektor bei etwa 0,2 V.\n- Basisstrom fließt erst ab etwa 0,7 V.\n\n**Deine erste Idee:** Nimm an, T1 leitet gerade. Was folgt daraus Schritt für Schritt für C1, T2 und C2, und warum leitet T1 dann auch weiterhin?\n\nSchreib einfach, wie du es dir denkst, auch wenn du unsicher bist. Wenn dir das noch ganz neu ist, erkläre ich es dir zuerst. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wenn T1 leitet, liegt C1 bei etwa 0,2 V, das reicht über den 20-kΩ-Widerstand nicht für die 0,7 V an B2, also sperrt T2 und C2 liegt hoch bei fast 5 V. Dadurch bekommt B1 über die 20 kΩ von C2 weiter Basisstrom, T1 bleibt leitend und der Zustand hält sich selbst.",
+   "coach": [
+    "Genau, deine Argumentation stimmt und schließt den Kreis: T1 leitet → C1 niedrig → T2 sperrt → C2 hoch → T1 bekommt weiter Basisstrom. Kleine Ergänzung: C2 liegt bei etwa 4,8 V, weil der Basisstrom für T1 auch durch den 1-kΩ-Widerstand fließt und dort ein wenig Spannung abfällt.\n\nJetzt kommt das Umschalten. Starte diesmal mit dem **umgekehrten Fall: T2 leitet, T1 sperrt**. Nacheinander passiert Folgendes:\n\n1. Ein Taster verbindet **B1** kurz mit 0 V und wird wieder losgelassen.\n2. Danach verbindet ein anderer Taster **B2** kurz mit 0 V und wird wieder losgelassen.\n\nSage für beide Impulse voraus, was mit T1, T2, C1 und C2 passiert, auch **nach** dem Loslassen, und begründe es. Sag zum Schluss in einem Satz, was das damit zu tun hat, dass die Schaltung ein Bit speichern kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Start:** T2 leitet (C2 ≈ 0,2 V), T1 sperrt (C1 ≈ 4,8 V, weil über den 1-kΩ-Widerstand der Basisstrom für T2 fließt).\n\n**Impuls 1 (B1 kurz an 0 V):** Es passiert nichts. T1 sperrt schon, denn B1 hängt über 20 kΩ an C2 mit nur 0,2 V und liegt damit unter 0,7 V. B1 auf 0 V zu ziehen ändert daran nichts.\nWährend des Drückens und nach dem Loslassen gilt: T1 sperrt, T2 leitet, C1 ≈ 4,8 V, C2 ≈ 0,2 V.\n\n**Impuls 2 (B2 kurz an 0 V):**\n- B2 bekommt keinen Basisstrom mehr, weil der Strom von C1 über den Taster zum Minuspol abfließt. Also sperrt T2.\n- C2 steigt auf etwa 4,8 V.\n- Über 20 kΩ fließt jetzt Basisstrom in B1, T1 leitet.\n- C1 sinkt auf etwa 0,2 V.\n- Nach dem Loslassen reichen die 0,2 V an C1 nicht für 0,7 V an B2. T2 bleibt also gesperrt und T1 leitend.\n\nKurze Prüfung zum Basisstrom: (4,8 V − 0,7 V) / 20 kΩ ≈ 0,2 mA, und an 1 kΩ fallen dabei etwa 0,2 V ab. Das passt zu den 4,8 V.\n\n**Bit:** Die Schaltung hat zwei stabile Zustände (T1 leitet oder T2 leitet), die man z. B. als 0 und 1 lesen kann. Ein kurzer Impuls wählt den Zustand aus, und der bleibt ohne weiteres Drücken erhalten, solange die 5 V anliegen.",
+   "coach": [
+    "**Dieses Lernziel ist aus meiner Sicht gemeistert und gespeichert.** 🎉\n\n- **Selbsthaltung:** Du hast den Wirkungskreis vollständig geschlossen, und zwar für beide Zustände. Damit ist auch klar, warum die Schaltung bistabil ist.\n- **Impuls an B1:** Richtig erkannt, dass er nichts ändert, weil T1 schon sperrt.\n- **Impuls an B2:** Die Kette T2 sperrt → C2 hoch → T1 leitet → C1 niedrig stimmt, ebenso, dass der Zustand nach dem Loslassen bleibt.\n- **Zahlen und Bit:** Deine Kontrolle mit etwa 0,2 mA passt, und du hast auch die Bedingung genannt, dass die 5 V anliegen müssen.\n\nIn dieser Einheit sind jetzt **2 Lernkarten fällig**. Danach kann es mit der Prüfungsaufgabe „Der Zug im Tunnel“ weitergehen.\n\nIst es für dich okay, mit den Karten weiterzumachen, oder hast du noch Fragen zum Flipflop?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c2af45aa-e3fc-5119-9159-c5a260b4135a",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d1c52598-93dc-57cd-9d75-d0473690e0c6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die **2 fälligen Lernkarten** sind gestartet. Bearbeite und bewerte sie in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit der Prüfungsaufgabe **„Der Zug im Tunnel“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "7ed28773-ef1f-52b7-9f0d-2be5aebefc9e",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Zug im Tunnel\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib deine Lösung **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nEine Modellbahn fährt durch einen Tunnel. Ein Lichtsensor und Kontakte am Gleis melden, was dort geschieht. Der Minuspol der Versorgung liegt bei 0 V, der Pluspol bei 6,0 V. Eingangs- und Ausgangsspannungen und die Spannungen an Basen und Kollektoren sind gegen den Minuspol gemessen. Alle Transistoren sind npn-Transistoren, ihre Emitter liegen bei 0 V. Die Zahlen sind Modellwerte.\n\nDer Lichtsensor steuert eine Emitterschaltung mit dem Kollektorwiderstand R_C. Am Ausgang fließt kein Strom ab. Es gilt u_out = 6,0 V − R_C · I_C. Die Tabelle zeigt den Basisstrom I_B und den Kollektorstrom I_C zur Eingangsspannung u_in. Dazwischen verläuft die Kennlinie gerade. Unter 0,7 V fließt kein Strom. Die Werte für I_C gelten, solange u_out nicht unter 0,2 V sinken müsste. Leitet der Transistor voll, bleibt u_out = 0,2 V, und I_C steigt nicht weiter.\n\n| u_in in V | I_B in µA | I_C in mA |\n|---|---|---|\n| 0,7 | 0 | 0 |\n| 0,8 | 4 | 0,4 |\n| 0,9 | 8 | 0,8 |\n| 1,0 | 12 | 1,2 |\n| 1,1 | 16 | 1,6 |\n| 1,2 | 20 | 2,0 |\n\nDer Arbeitspunkt liegt bei u_in = 1,0 V. Fahren Wagen vorbei, schwankt u_in zwischen 0,8 V und 1,2 V.\n\n### A\nSteigt u_in um 0,1 V, soll u_out um 1,0 V sinken.\n- Bestimme den passenden Kollektorwiderstand.\n- Erkläre dabei, warum der Ausgang sinkt, wenn der Eingang steigt.\n- Gib außerdem die Stromverstärkung an, die die Tabelle belegt.\n\n### B\nEin Teammitglied schlägt unabhängig von Teil A einen Kollektorwiderstand von 4,0 kΩ vor: „Ein größerer Widerstand verstärkt stärker. Mit 4,0 kΩ kommt unser Signal deshalb größer, aber in gleicher Form heraus.“\n- Beurteile den Vorschlag für das Signal zwischen 0,8 V und 1,2 V.\n- Beschreibe dazu mit Zahlen den Verlauf von u_out, während u_in gleichmäßig von 0,8 V auf 1,2 V steigt.\n- Berechne für 4,0 kΩ den größten unverzerrten Ausschlag von u_in nach beiden Seiten des Arbeitspunkts.\n- Zeige, welche Richtung den Ausschlag begrenzt.\n\n### C\nEin Flipflop aus T1 und T2 merkt sich, ob der Tunnel besetzt ist. Jeder Kollektor ist über 1,0 kΩ mit dem Pluspol verbunden. Von C1 führt ein Widerstand von 20 kΩ zur Basis B2, von C2 ein gleicher zur Basis B1. Jeder Transistor bekommt unter 0,7 V keinen Basisstrom. Bei jedem Ereignis verbindet ein Kontakt genau eine der beiden Basen kurz mit 0 V und öffnet dann wieder. Die Zeit reicht zum Umschalten aus. Das Protokoll zeigt die Spannungen, nachdem der Kontakt wieder offen ist.\n\n| Zeitpunkt | C1 in V | C2 in V |\n|---|---|---|\n| Start | 0,2 | 5,7 |\n| nach Ereignis 1 | 5,7 | 0,2 |\n| nach Ereignis 2 | 5,7 | 0,2 |\n| nach Ereignis 3 | 0,2 | 5,7 |\n\n- Erschließe für jedes der drei Ereignisse, welche Basis mit 0 V verbunden war.\n- Begründe deine Antwort für Ereignis 2.\n- Erkläre für Ereignis 1 Schritt für Schritt, wie die Schaltung umschaltet.\n- Erkläre auch, warum der neue Zustand nach Ereignis 1 bleibt, wenn der Kontakt wieder offen ist.\n\n### D\nFür einen weiteren Speicher liegen drei Vorschläge vor. In jedem steuert der Kollektor einer Stufe die Basis der nächsten, und der Kollektor der letzten Stufe steuert die Basis der ersten. In jeder Schaltung gibt es rechnerisch ein Gleichgewicht, in dem alle Transistoren nur teilweise leiten. Die Tabelle nennt die Spannungsverstärkung jeder Stufe samt Kopplung in diesem Gleichgewicht. Die Kennlinie jeder Stufe samt Kopplung ist durchgehend. Im aktiven Bereich fällt sie geradlinig. An beiden Enden geht sie ohne Sprung in ein waagerechtes Plateau über.\n\n| Vorschlag | Stufen | Spannungsverstärkungen |\n|---|---|---|\n| P | zwei | −4 und −0,2 |\n| Q | zwei | −4 und −0,5 |\n| R | drei | −4 und −4 und −4 |\n\nJemand sagt: „R speichert ein Bit am sichersten. Eine kleine Abweichung wird dort bei jedem Umlauf auf das 64-Fache verstärkt.“\n- Beurteile diese Aussage und begründe dein Urteil mit einem Umlauf durch alle Stufen von R.\n- Entscheide außerdem, welcher der Vorschläge P und Q ein Bit speichern kann.\n- Berechne dazu für beide den Faktor je Umlauf.\n- Erkläre damit, was aus einer kleinen Abweichung wird und wo sie endet.\n- Betrachte dabei Abweichungen in beide Richtungen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d1c52598-93dc-57cd-9d75-d0473690e0c6"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n- Laut Tabelle steigt I_C je 0,1 V um 0,4 mA.\n- Es soll Δu_out = −R_C · ΔI_C = −1,0 V gelten, also **R_C = 1,0 V / 0,4 mA = 2,5 kΩ**.\n- Warum der Ausgang sinkt: Mehr u_in bedeutet mehr Basisstrom und damit mehr Kollektorstrom. An R_C fällt dann mehr Spannung ab, und für u_out = 6,0 V − R_C·I_C bleibt weniger übrig.\n- Stromverstärkung: **B = I_C/I_B = 0,4 mA / 4 µA = 100**, in allen Tabellenzeilen gleich.\n- Kontrolle: u_out ist 5,0 V bei 0,8 V, 3,0 V im Arbeitspunkt und 1,0 V bei 1,2 V. Der Transistor bleibt also im aktiven Bereich.\n\n**B** (R_C = 4,0 kΩ)\n\nVerlauf von u_out:\n\n| u_in in V | u_out in V |\n|---|---|\n| 0,8 | 4,4 |\n| 0,9 | 2,8 |\n| 1,0 | 1,2 |\n| 1,0625 | 0,2 |\n| 1,1 bis 1,2 | 0,2 |\n\n- u_out fällt zuerst geradlinig um 1,6 V je 0,1 V.\n- Die 0,2 V sind erreicht bei I_C = 5,8 V / 4 kΩ = 1,45 mA. Mit I_C = 4 mA/V · (u_in − 0,7 V) ergibt das u_in = 1,0625 V.\n- Darüber bleibt u_out konstant bei 0,2 V.\n\nAusschlag vom Arbeitspunkt aus:\n- Nach oben geht es nur um 1,0625 V − 1,0 V = **0,0625 V**, dann leitet der Transistor voll.\n- Nach unten ginge es um 0,3 V, bis er bei 0,7 V sperrt.\n- Der größte unverzerrte Ausschlag nach beiden Seiten ist also **±0,0625 V**. Die Richtung nach oben (Sättigung) begrenzt ihn. u_out schwankt dann zwischen 2,2 V und 0,2 V.\n\nUrteil: Der Vorschlag ist falsch. Die Verstärkung ist im aktiven Bereich zwar größer (−16 statt −10), aber unser Signal mit ±0,2 V wird oberhalb von 1,0625 V abgeschnitten und hat nicht mehr die gleiche Form. Außerdem ist der Ausgang gegenüber dem Eingang umgekehrt.\n\n**C**\n\n- Start: C1 ist niedrig, also leitet T1 und T2 sperrt.\n- **Ereignis 1: B1** war an 0 V, denn danach sperrt T1 und T2 leitet.\n- **Ereignis 2: B1** war an 0 V. Begründung: Es ändert sich nichts. T1 sperrt schon, also bewirkt 0 V an B1 nichts. 0 V an B2 hätte den leitenden T2 gesperrt und die Schaltung umgeschaltet. Da genau eine Basis verbunden war, bleibt nur B1.\n- **Ereignis 3: B2** war an 0 V, denn T2 sperrt danach und T1 leitet wieder.\n\nUmschalten bei Ereignis 1:\n1. B1 liegt an 0 V, T1 bekommt keinen Basisstrom und sperrt.\n2. C1 steigt von 0,2 V auf etwa 5,7 V.\n3. Über die 20 kΩ fließt Basisstrom in B2, T2 leitet.\n4. C2 sinkt auf 0,2 V.\n\nNach dem Öffnen hängt B1 über 20 kΩ nur an 0,2 V. Das liegt unter 0,7 V, also bleibt T1 gesperrt. Dadurch bleibt C1 hoch und liefert weiter Basisstrom für T2. Der Zustand hält sich selbst.\n\nKontrolle der 5,7 V: (6,0 − 0,7) V / 21 kΩ ≈ 0,25 mA, an 1 kΩ fallen also etwa 0,25 V ab. Das passt.\n\n**D**\n\n**R:** Die Aussage ist falsch. Eine Abweichung +Δ am Eingang der ersten Stufe wird nacheinander zu −4Δ, +16Δ und **−64Δ**. Der Betrag wächst zwar, aber das Vorzeichen dreht sich um. Die Rückkopplung wirkt der Abweichung also entgegen, statt sie in derselben Richtung festzuhalten.\n\nEs gibt auch keinen festen Zustand mit voll leitenden oder sperrenden Transistoren: Ist Ausgang 1 hoch, dann ist Ausgang 2 niedrig und Ausgang 3 hoch. Ein hoher Ausgang 3 macht aber Ausgang 1 niedrig, das ist ein Widerspruch. Das einzige Gleichgewicht ist das mittlere, und das ist instabil. Die Schaltung pendelt ständig hin und her (sie schwingt) und speichert kein Bit.\n\n**P:** Der Faktor je Umlauf ist (−4)·(−0,2) = **0,8**. Eine Abweichung +Δ wird zu 0,8Δ, dann 0,64Δ und so weiter, bei −Δ genauso mit negativem Vorzeichen. Sie verschwindet, und die Schaltung kehrt ins Gleichgewicht zurück. Auf den Plateaus ist der Faktor 0, er ist also nirgends größer als 0,8. Deshalb gibt es nur diesen einen Zustand, und **P speichert kein Bit**.\n\n**Q:** Der Faktor je Umlauf ist (−4)·(−0,5) = **2**. Aus +Δ wird 2Δ, 4Δ, 8Δ und so weiter, immer in dieselbe Richtung. Das geht so lange, bis eine Stufe ihr Plateau erreicht. Dort ist der Faktor 0, und der Zustand ist stabil. Eine Abweichung −Δ läuft entsprechend zum anderen Ende. Es gibt also zwei stabile Zustände, und **Q kann ein Bit speichern**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Die Prüfung „Der Zug im Tunnel“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | R_C = 2,5 kΩ aus den Änderungen bestimmt, das Absinken über den Spannungsabfall an R_C erklärt, Stromverstärkung 100 angegeben. |\n| **B** | 3 / 3 | Lineares Absinken von 4,4 V auf 0,2 V mit Plateau ab 1,0625 V, die Verzerrung erkannt, den Ausschlag von 0,0625 V und die begrenzende Richtung gezeigt. |\n| **C** | 3 / 3 | Die Ereignisse richtig zugeordnet (B1, B1, B2), Ereignis 2 begründet und das Umschalten samt Halten über die Rückkopplung erklärt. |\n| **D** | 3 / 3 | R mit dem Faktor −64 widerlegt, P (0,8) und Q (2) richtig beurteilt, beide Abweichungsrichtungen und den Endzustand beschrieben. |\n\n**Vergleich mit der Musterlösung**\n- Deine Wege stimmen im Wesentlichen mit ihr überein. Deine Kontrollrechnungen (Arbeitsbereich in A, 5,7 V in C) sind gute Zusätze.\n- Bei **R** argumentiert die Musterlösung so: Die zurückkommende Spannung steigt nirgends mit der Startspannung. Deshalb gibt es nur das eine Gleichgewicht. Dein Widerspruch mit den hohen und niedrigen Ausgängen stützt das anschaulich.\n- Eine kleine Anmerkung ohne Abzug: Dass R **schwingt**, folgt nicht allein aus den statischen Verstärkungen. Dafür müsste man auch das Zeitverhalten der Stufen betrachten. Für die Frage nach dem Speichern brauchst du das nicht.\n\nAls Nächstes wäre **„Wie funktionieren Solarzellen und Lichtsensoren?“** dran. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1c52598-93dc-57cd-9d75-d0473690e0c6",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 25.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie funktionieren Solarzellen und Lichtsensoren?\n\nDu gehst hier vom Flipflop und dem Lichtsensor im Tunnel einen Schritt tiefer: Was passiert im Sensor selbst, wenn Licht auf ihn fällt? Damit beginnt auch der Abschnitt zur größten Leistung einer Solarzelle.\n\n**Ein Rätsel zum Einstieg**\nEine Fernbedienung sendet unsichtbares Licht mit 940 nm. Ein Sensor aus Silizium bemerkt es. Licht mit 1550 nm aus einer Glasfaser bemerkt er dagegen praktisch nicht.\n\nZwei Angaben helfen dir:\n- Ein Photon hat die Energie E = hc/λ, mit hc ≈ 1240 eV·nm.\n- Um in Silizium ein gebundenes Elektron beweglich zu machen, braucht es mindestens 1,12 eV. Diese Mindestenergie heißt **Bandlücke**.\n\n**Deine erste Idee:** Warum reagiert der Sensor auf das eine Licht und auf das andere nicht? Und was müsste danach noch passieren, damit in einem angeschlossenen Draht ein Strom fließt?\n\nVermutungen sind völlig in Ordnung. Wenn dir das noch neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, sag mir, was du bereits selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "02876b2e-7cf0-5de6-ad04-d4ee95b7f80e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

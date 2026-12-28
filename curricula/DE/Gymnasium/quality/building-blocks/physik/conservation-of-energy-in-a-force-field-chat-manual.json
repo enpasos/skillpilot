@@ -1,0 +1,910 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "3978267c-228d-596a-a5c7-bc525da688dd",
+ "label": "conservation-of-energy-in-a-force-field",
+ "title": "Energieerhaltung im Kraftfeld",
+ "taskId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+ "contentSha256": "sha256:b8849363f646d5a02254c71c2a535a7e1fdeaa1926f2def8c2b21c7ca701530a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1737c52916b3697747bee754582f8910dabfff84076647b93171f6938d760a77"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-018f07cc",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "the-release-angle-of-a-basketball-free-throw",
+   "conservation-of-energy-in-a-force-field",
+   "predicting-motion-on-a-marble-run",
+   "collisions-in-the-centre-of-mass-frame",
+   "grip-when-cornering",
+   "angular-momentum-and-energy-in-a-pirouette",
+   "the-gyroscopic-effect-on-a-bicycle"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 105,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-018f07cc/manual/walk-manual-transcript-105.json",
+   "finalSha256": "sha256:93efd548e6d1c60099e4b8809bbe9a5e73899801d450d60898881fedda710f9b",
+   "sha256": "sha256:a4aa8a355e2e1565235b15741dd32bc300027292627a0539925b64dd2e46d028",
+   "bytes": 365536,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 137,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 18,
+   "conversation": 3,
+   "stoppedAtGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 19,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b4e7e4be6ea4e52ce03f3feb04118bfdd5d824964b4a9bb4b4bdc92bf9c8a02a",
+    "rubricRevision": "sha256:c552e1b2d5bf07666021f6c4d8fb94fba878688aa0fdd1bea4b1aba651818b76",
+    "fingerprint": "sha256:537b96865bf24677d8dc28736d5c0656c3af4ce352b3f9ba39c9ef5c6337ff55",
+    "passedAt": "2026-12-28T01:05:19.248158Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 1,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b4e7e4be6ea4e52ce03f3feb04118bfdd5d824964b4a9bb4b4bdc92bf9c8a02a",
+    "rubricRevision": "sha256:c552e1b2d5bf07666021f6c4d8fb94fba878688aa0fdd1bea4b1aba651818b76",
+    "fingerprint": "sha256:537b96865bf24677d8dc28736d5c0656c3af4ce352b3f9ba39c9ef5c6337ff55",
+    "passedAt": "2026-12-28T01:05:19.248158Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+   "toTitle": "Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen",
+   "to": {
+    "block": "predicting-motion-on-a-marble-run",
+    "unitId": "45bba9ee-8538-5222-8926-0d5cd4777dca"
+   },
+   "turn": 25,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 25,
+   "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:03:05.098Z",
+   "endedAt": "2026-12-28T01:03:37.267Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:03:38.453Z",
+   "endedAt": "2026-12-28T01:05:45.659Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e359f8bb-6106-44aa-9edf-694528d2d2a9": "Erhaltung der mechanischen Energie herleiten",
+  "66c61d2c-5740-5e4e-8385-a0776cba971c": "Eine Raumsonde fliegt an einem Planeten vorbei",
+  "fb45c7a0-61e2-553b-aeac-5c815b1870b7": "Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "76fd0ab2-079a-516e-a33b-170355336d40": "Grenzen der Vorhersagbarkeit bei Chaos erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6677,
+  "learnerUsd": 0.0998,
+  "totalUsd": 0.7675
+ },
+ "startedAt": "2026-12-28T01:03:05.098Z",
+ "finishedAt": "2026-12-28T01:05:45.659Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erhaltung der mechanischen Energie herleiten\n\nIn der Boule-Prüfung hast du mit ½mv² + mgh = const gerechnet. Jetzt geht es darum, **warum** das gilt, und zwar für beliebige Kraftfelder der Form F⃗ = −∇U, nicht nur für die Schwerkraft.\n\n**Deine erste Idee:** Du startest mit m·a⃗ = −∇U. Wie kommst du von dort zu E_k + U = const, und welche Voraussetzungen brauchst du dabei?\n\nEin grober Plan reicht, zum Beispiel: womit du die Gleichung verknüpfst und was dann auf jeder Seite steht. Wenn dir ∇U oder der Ansatz noch nicht vertraut sind, sag „erklär es mir“, dann gehen wir es zuerst am Ballwurf durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fb45c7a0-61e2-553b-aeac-5c815b1870b7"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erhaltung der mechanischen Energie herleiten\n\nDu wirfst einen Ball ($m = 0{,}50\\,\\mathrm{kg}$) schräg nach oben, ohne Luftwiderstand:\n\n| Zeit | Lageenergie $U$ | Bewegungsenergie $E_\\mathrm{k}$ | Summe |\n|---|---|---|---|\n| $0\\,\\mathrm{s}$ | $0\\,\\mathrm{J}$ | $6{,}25\\,\\mathrm{J}$ | $6{,}25\\,\\mathrm{J}$ |\n| $0{,}2\\,\\mathrm{s}$ | $2{,}96\\,\\mathrm{J}$ | $3{,}29\\,\\mathrm{J}$ | $6{,}25\\,\\mathrm{J}$ |\n| $0{,}4\\,\\mathrm{s}$ | $4{,}00\\,\\mathrm{J}$ | $2{,}25\\,\\mathrm{J}$ | $6{,}25\\,\\mathrm{J}$ |\n\nDie Tabelle zeigt das aber nur für drei Zeitpunkte. Unsere Frage ist: **Warum muss die Summe zu jeder Zeit gleich bleiben, und unter welchen Voraussetzungen?**\n\nDafür hast du zwei Werkzeuge:\n- das zweite Newtonsche Axiom: $m\\vec a = \\vec F$\n- eine konservative Kraft: $\\vec F = -\\nabla U$\n\n**Dein erster Schritt:** Wie könnte man aus diesen beiden Gleichungen zeigen, dass $\\frac{\\mathrm d}{\\mathrm dt}(E_\\mathrm{k} + U) = 0$ ist? Eine Idee oder ein Anfang genügt, zum Beispiel: Womit müsste man $m\\vec a = \\vec F$ multiplizieren, damit links die Änderung von $E_\\mathrm{k}$ steht?\n\nWenn dir das neu ist, sag einfach „erklär's mir“. Dann gehen wir die Herleitung gemeinsam am Ball durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fb45c7a0-61e2-553b-aeac-5c815b1870b7"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde beide Seiten skalar mit $\\vec v$ multiplizieren: Links steht dann $m\\vec a\\cdot\\vec v = \\frac{\\mathrm d}{\\mathrm dt}\\left(\\tfrac12 m v^2\\right)$ und rechts $-\\nabla U\\cdot\\vec v$, was nach der Kettenregel $-\\frac{\\mathrm dU}{\\mathrm dt}$ sein müsste, falls $U$ nur vom Ort abhängt und nicht selbst von der Zeit.",
+   "coach": [
+    "Genau richtig, das ist der Kern der Herleitung. Aus beiden Seiten folgt $\\frac{\\mathrm d}{\\mathrm dt}\\left(\\tfrac12 mv^2\\right) = -\\frac{\\mathrm dU}{\\mathrm dt}$, also $\\frac{\\mathrm d}{\\mathrm dt}(E_\\mathrm{k}+U)=0$. Gut, dass du die Bedingung an $U$ gleich mitgenannt hast.\n\nJetzt wende das auf eine neue Situation an. Dabei geht es auch darum, welche Annahmen alle drinstecken und was sie genau bedeuten.\n\n### Ein Puck über Magneten im fahrenden Zug\n\nEin Zug fährt geradeaus mit der konstanten Geschwindigkeit $\\begin{pmatrix}2{,}0\\\\0\\end{pmatrix}\\,\\mathrm{m/s}$ relativ zum Boden. Im Zug steht fest ein waagerechter Luftkissentisch. Die $x$-Achse zeigt in Fahrtrichtung, die $y$-Achse waagerecht quer dazu. Die Koordinaten $x$ und $y$ werden von der Tischmitte aus gemessen und fahren mit dem Tisch mit.\n\nAuf dem Tisch gleitet ein Puck mit $m=0{,}40\\,\\mathrm{kg}$ reibungsfrei. Gewichtskraft und Luftkissenkraft heben sich auf. Fest eingebaute Magnete geben dem Puck die potenzielle Energie $U(x,y)=Ax^2+By^2$ mit $A=0{,}50\\,\\mathrm{J/m^2}$ und $B=2{,}0\\,\\mathrm{J/m^2}$.\n\n**a)** In einem Augenblick ist der Puck bei $x=0{,}60\\,\\mathrm m$ und $y=0{,}20\\,\\mathrm m$. Vom Boden aus misst man seine Geschwindigkeit $\\begin{pmatrix}3{,}0\\\\-0{,}50\\end{pmatrix}\\,\\mathrm{m/s}$.\n- Bestimme seine Geschwindigkeit relativ zum Tisch und die Kraft der Magnete auf den Puck.\n- Berechne dann, wie schnell sich $E_\\mathrm k$ und $U$ im Bezugssystem des Tisches gerade ändern.\n\n**b)**\n- Zeige mit dem zweiten Newtonschen Axiom und der Kettenregel, dass $E_\\mathrm k+U$ im Bezugssystem des Tisches während der ganzen Bewegung konstant bleibt.\n- Nenne die Annahmen, die du dabei benutzt.\n\n**c)** In einem zweiten Lauf gleitet der Puck mit $1{,}5\\,\\mathrm{m/s}$ relativ zum Tisch durch die Tischmitte. Später misst man bei $x=0{,}50\\,\\mathrm m$ und $y=0{,}10\\,\\mathrm m$ das Tempo $1{,}1\\,\\mathrm{m/s}$ relativ zum Tisch.\n- Vergleiche mit dem Tempo, das du nach b) erwartest.\n- Nenne zwei mögliche Ursachen, die zu der Abweichung passen.\n\n**d)** Jemand sagt: „Das $U$ des Pucks ändert sich dauernd. Also ist $U$ nicht zeitlich konstant, und der Beweis in b) gilt nicht.“\n- Finde den Fehler.\n- Beschreibe dann eine Veränderung am Tisch, bei der $U$ wirklich nicht zeitlich konstant wäre.\n\nDu kannst die Teile nacheinander schicken. In b) darfst du dich kurz fassen, wo es wie eben läuft, aber führe die Schritte für diesen Puck aus."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel ist noch offen. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erhaltung der mechanischen Energie herleiten\n\n**Worum geht es?** Du wirfst einen Ball ($m = 0{,}50\\,\\mathrm{kg}$) schräg nach oben, ohne Luftwiderstand. Seine potenzielle Energie ist $U = mgz$, seine Bewegungsenergie $E_\\mathrm k = \\tfrac12 mv^2$:\n\n| $t$ in s | $U$ in J | $E_\\mathrm k$ in J | Summe in J |\n|---|---|---|---|\n| 0 | 0 | 6,25 | 6,25 |\n| 0,2 | 2,96 | 3,29 | 6,25 |\n| 0,4 | 4,00 | 2,25 | 6,25 |\n\nDie Tabelle zeigt, *dass* die Summe an diesen drei Zeitpunkten gleich ist. Am Ende sollst du herleiten können, *warum* sie immer gleich bleibt, und zwar aus\n\n$$m\\vec a = \\vec F \\quad\\text{und}\\quad \\vec F = -\\nabla U.$$\n\n**Deine erste Idee:** Wie könnte man aus diesen beiden Gleichungen zeigen, dass $\\frac{\\mathrm d}{\\mathrm dt}(E_\\mathrm k + U) = 0$ ist? Ein Ansatz oder eine Vermutung reicht, zum Beispiel dazu, womit man $m\\vec a = \\vec F$ multiplizieren könnte.\n\nWenn dir das neu ist, sag einfach „erklär es mir“, dann gehen wir es am Ball Schritt für Schritt durch. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fb45c7a0-61e2-553b-aeac-5c815b1870b7"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde beide Seiten von $m\\vec a = \\vec F$ skalar mit $\\vec v$ multiplizieren, weil links $m\\,\\vec v\\cdot\\vec a$ vermutlich die Ableitung von $\\tfrac12 mv^2$ ist. Rechts stünde dann $-\\nabla U\\cdot\\vec v$, und ich vermute, dass das nach der Kettenregel gerade $-\\tfrac{\\mathrm dU}{\\mathrm dt}$ ist.",
+   "coach": [
+    "Dein Ansatz ist genau der richtige Weg. Beide Vermutungen stimmen im Prinzip, die zweite aber nur unter einer Bedingung. Finde diese beim Begründen selbst heraus:\n\n1. **Linke Seite:** Zeige, dass $m\\,\\vec v\\cdot\\vec a$ die Ableitung von $\\tfrac12 mv^2$ ist, zum Beispiel mit den Komponenten $v_x, v_y, v_z$. Was setzt du dabei über $m$ voraus?\n\n2. **Rechte Seite:** Schreibe die Kettenregel für $U$ entlang der Bahn aus. Nimm dazu ruhig zunächst an, $U$ könnte von $x, y, z$ *und* $t$ abhängen. Wann bleibt dann wirklich $\\frac{\\mathrm dU}{\\mathrm dt} = \\nabla U\\cdot\\vec v$ übrig?\n\nSetz danach beides zum Ergebnis zusammen und nenne alle Annahmen, die du unterwegs gebraucht hast, auch die über die Kräfte und das Bezugssystem."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Linke Seite**\n\n$$E_\\mathrm k = \\tfrac12 m\\,(v_x^2+v_y^2+v_z^2)$$\n\nMit der Kettenregel:\n\n$$\\frac{\\mathrm dE_\\mathrm k}{\\mathrm dt} = m\\,(v_x a_x + v_y a_y + v_z a_z) = m\\,\\vec v\\cdot\\vec a$$\n\nDabei habe ich vorausgesetzt, dass $m$ konstant ist, sonst käme noch $\\tfrac12 \\dot m v^2$ dazu.\n\n**2. Rechte Seite**\n\nFür $U(x(t), y(t), z(t), t)$ gilt:\n\n$$\\frac{\\mathrm dU}{\\mathrm dt} = \\frac{\\partial U}{\\partial x}v_x + \\frac{\\partial U}{\\partial y}v_y + \\frac{\\partial U}{\\partial z}v_z + \\frac{\\partial U}{\\partial t} = \\nabla U\\cdot\\vec v + \\frac{\\partial U}{\\partial t}$$\n\nNur $\\nabla U\\cdot\\vec v$ bleibt also genau dann übrig, wenn $\\frac{\\partial U}{\\partial t}=0$ ist, $U$ also nicht explizit von der Zeit abhängt. Das war die Bedingung, die ich vorher übersehen hatte.\n\n**Zusammen**\n\n$$\\frac{\\mathrm dE_\\mathrm k}{\\mathrm dt} = \\vec v\\cdot m\\vec a = \\vec v\\cdot\\vec F = -\\nabla U\\cdot\\vec v = -\\frac{\\mathrm dU}{\\mathrm dt}$$\n\n$$\\Rightarrow\\ \\frac{\\mathrm d}{\\mathrm dt}(E_\\mathrm k+U)=0 \\quad\\Rightarrow\\quad E_\\mathrm k+U=\\text{konstant}$$\n\n**Annahmen**\n- $m$ ist konstant.\n- $U$ hängt nicht explizit von $t$ ab (sonst wäre $\\frac{\\mathrm d}{\\mathrm dt}(E_\\mathrm k+U)=\\frac{\\partial U}{\\partial t}$).\n- $\\vec F=-\\nabla U$ ist die gesamte Kraft, also keine Reibung und kein Luftwiderstand. Zusätzliche Kräfte würden nur dann nicht stören, wenn sie immer senkrecht zu $\\vec v$ stehen, weil dann $\\vec F\\cdot\\vec v=0$ ist.\n- Das Bezugssystem ist ein Inertialsystem, damit $m\\vec a=\\vec F$ ohne Scheinkräfte gilt.\n- Die Geschwindigkeit ist klein gegen die Lichtgeschwindigkeit (klassische Mechanik).\n\n**Kurze Probe am Ball:** $U=mgz$ gibt $\\vec F=(0,0,-mg)$, das ist die Gewichtskraft. Außerdem ist $\\frac{\\mathrm dU}{\\mathrm dt}=mg\\,v_z$ und $\\frac{\\mathrm dE_\\mathrm k}{\\mathrm dt}=\\vec F\\cdot\\vec v=-mg\\,v_z$. Die Summe ist null, das passt.",
+   "coach": [
+    "Deine Herleitung ist vollständig und richtig. **Damit ist das Lernziel „Erhaltung der mechanischen Energie herleiten“ gemeistert und gespeichert.**\n\n- **Kettenregel:** Du hast sie auf beiden Seiten sauber angewendet und erkannt, wo $\\dot m = 0$ und $\\frac{\\partial U}{\\partial t}=0$ eingehen.\n- **Annahmen:** Besonders stark ist deine Bemerkung, dass Kräfte senkrecht zu $\\vec v$ die Bilanz nicht stören.\n- **Feinheit:** $\\frac{\\partial U}{\\partial t}=0$ heißt nur, dass $U$ sich an einem *festen Ort* nicht ändert. Entlang der Bahn darf es sich ändern, wie in deiner Probe mit $\\frac{\\mathrm dU}{\\mathrm dt}=mg\\,v_z$.\n\nAls Nächstes sind **2 Karteikarten** aus dieser Einheit fällig. Danach käme die Abschlussaufgabe „Eine Raumsonde fliegt an einem Planeten vorbei“.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Herleitung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "66c61d2c-5740-5e4e-8385-a0776cba971c"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 2 Karteikarten zur Einheit „Energieerhaltung im Kraftfeld“ sind gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit dem nächsten Schritt weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "3978267c-228d-596a-a5c7-bc525da688dd",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Raumsonde fliegt an einem Planeten vorbei\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Sie läuft wie eine Klausur: Bearbeite alle Teile selbstständig und gib sie **einmal zusammen** ab. Vorher gibt es keine Hinweise und keine Zwischenkontrolle.\n\n---\n\nEine Raumsonde mit der konstanten Masse $m=400\\,\\mathrm{kg}$ fliegt mit abgeschaltetem Triebwerk an einem Modellplaneten vorbei. Du beschreibst sie in zwei Inertialsystemen mit parallelen Achsen.\n\n- Im System P ruht der Mittelpunkt des Planeten im Ursprung. Die Geschwindigkeit der Sonde in P heißt $\\vec u$, ihr Betrag $u$.\n- Im System S bewegt sich der Planet mit der konstanten Geschwindigkeit $\\vec V=\\begin{pmatrix}13\\\\0\\end{pmatrix}\\,\\mathrm{km/s}$. Die Geschwindigkeit der Sonde in S heißt $\\vec v$, ihr Betrag $v$.\n\nIm Abstand $r$ vom Mittelpunkt des Planeten hat die Sonde die potenzielle Energie $U=-GMm/r$ mit $GM=1{,}2\\cdot10^{17}\\,\\mathrm{m^3/s^2}$. Die Gravitationskraft des Planeten auf die Sonde ist $\\vec F=-\\nabla U$. Der Planet ist so schwer, dass die Sonde seine Geschwindigkeit im Modell nicht ändert. Andere Himmelskörper werden vernachlässigt. Die Sonde bewegt sich in einer Ebene. Die mechanische Energie der Sonde ist $E=\\frac12mu^2+U$ in P und $E=\\frac12mv^2+U$ in S.\n\n### A\nUm den Planeten liegt eine Wolke aus dünnem Gas, die in P ruht. Auf die Sonde wirkt darin zusätzlich zur Gravitationskraft die Bremskraft $\\vec F_\\mathrm R$ des Gases.\n\n- Leite für das System P aus dem zweiten Newtonschen Axiom und $\\vec F=-\\nabla U$ eine Gleichung her, die $\\mathrm dE/\\mathrm dt$ durch $\\vec F_\\mathrm R$ und $\\vec u$ ausdrückt.\n- Gib an, an welcher Stelle du welche Annahme über die Masse und welche über $U$ brauchst.\n- Nenne danach die Bedingung an $\\vec F_\\mathrm R\\cdot\\vec u$, unter der $E$ erhalten bleibt.\n\n### B\nBeim ersten Vorbeiflug passiert die Sonde nacheinander vier Messpunkte. Die Tempi in P sind auf $0{,}01\\,\\mathrm{km/s}$ gerundet.\n\n| Messpunkt | $r$ in $10^8\\,\\mathrm m$ | $u$ in $\\mathrm{km/s}$ |\n|---|---|---|\n| 1 | 6,0 | 22,36 |\n| 2 | 2,0 | 36,06 |\n| 3 | 2,0 | 35,78 |\n| 4 | 6,0 | 21,91 |\n\nAuf genau einem der drei Abschnitte zwischen benachbarten Messpunkten flog die Sonde durch das Gas. Ihr Weg im Gas war $2{,}0\\cdot10^8\\,\\mathrm m$ lang. Die Bremskraft zeigt stets gegen $\\vec u$.\n\n- Ermittle diesen Abschnitt aus den Daten und begründe deine Wahl.\n- Berechne den über den Weg im Gas gemittelten Betrag der Bremskraft.\n\n### C\nBeim zweiten Vorbeiflug bleibt die Sonde ganz außerhalb des Gases. Lange vor der Begegnung misst man in S die Geschwindigkeit $\\vec v=\\begin{pmatrix}7{,}0\\\\8{,}0\\end{pmatrix}\\,\\mathrm{km/s}$. Lange nach der Begegnung zeigt die Geschwindigkeit $\\vec u$ in P in die Richtung des Vektors $\\begin{pmatrix}3\\\\4\\end{pmatrix}$. Zu beiden Zeitpunkten ist die Sonde so weit vom Planeten entfernt, dass du $U=0$ setzen darfst.\n\n- Bestimme die Geschwindigkeit $\\vec v$ der Sonde in S lange nach der Begegnung.\n- Mach dabei kenntlich, in welchem System du die Energieerhaltung benutzt.\n- Berechne auch, um wie viel sich die kinetische Energie der Sonde in S insgesamt ändert.\n\n### D\nZum zweiten Vorbeiflug schreibt jemand: „Auch in P ändert sich das $U$ der Sonde beim Vorbeiflug ständig. $U$ ist also in keinem der beiden Systeme zeitlich konstant. Für die Erhaltung kommt es darauf gar nicht an. Beide Systeme sind Inertialsysteme, und in beiden wirkt nur $\\vec F=-\\nabla U$. Also bleibt $E$ in beiden Systemen erhalten.“\n\n- Beurteile diese Argumentation.\n- Begründe dein Urteil damit, was die Annahme über $U$ aus der Herleitung für P und für S bedeutet.\n- Entscheide für jedes der beiden Systeme, ob $E$ während des Vorbeiflugs erhalten bleibt.\n- Belege deine Entscheidung für S mit den Werten des zweiten Vorbeiflugs.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66c61d2c-5740-5e4e-8385-a0776cba971c"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fb45c7a0-61e2-553b-aeac-5c815b1870b7"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Energiebilanz in P**\n\nNewton in P mit beiden Kräften:\n$$m\\dot{\\vec u}=-\\nabla U+\\vec F_\\mathrm R$$\n\nSkalar mit $\\vec u$ multipliziert:\n$$m\\,\\vec u\\cdot\\dot{\\vec u}=-\\nabla U\\cdot\\vec u+\\vec F_\\mathrm R\\cdot\\vec u$$\n\n- Links steht $\\frac{\\mathrm d}{\\mathrm dt}\\left(\\tfrac12mu^2\\right)$. Hier brauche ich, dass **$m$ konstant** ist.\n- Rechts gilt nach der Kettenregel $\\frac{\\mathrm dU}{\\mathrm dt}=\\nabla U\\cdot\\vec u+\\frac{\\partial U}{\\partial t}$. Hier brauche ich $\\frac{\\partial U}{\\partial t}=0$. In P ruht der Planet, also hängt $U=-GMm/r$ nur vom Ort ab und **nicht explizit von der Zeit**.\n\nDamit folgt\n$$\\frac{\\mathrm dE}{\\mathrm dt}=\\vec F_\\mathrm R\\cdot\\vec u$$\n\n$E$ bleibt genau dann erhalten, wenn $\\vec F_\\mathrm R\\cdot\\vec u=0$ ist.\n\n**B: Erster Vorbeiflug**\n\nIch berechne $E/m=\\tfrac12u^2-GM/r$ in $(\\mathrm{km/s})^2$. Dabei ist $GM/r=200$ bei $r=6{,}0\\cdot10^8$ m und $600$ bei $r=2{,}0\\cdot10^8$ m.\n\n| Punkt | $\\tfrac12u^2$ | $E/m$ |\n|---|---|---|\n| 1 | 249,98 | 49,98 |\n| 2 | 650,16 | 50,16 |\n| 3 | 640,10 | 40,10 |\n| 4 | 240,02 | 40,02 |\n\nDas Gas liegt auf dem **Abschnitt 2→3**, denn nur dort nimmt $E$ deutlich ab (um etwa $10\\,(\\mathrm{km/s})^2$). Die kleinen Unterschiede von 1→2 und 3→4 passen zur Rundung der Tempi: $u\\cdot0{,}005$ km/s ergibt bis zu etwa $0{,}2\\,(\\mathrm{km/s})^2$ je Wert. Außerhalb des Gases ist $E$ konstant.\n\n$$\\Delta E=400\\,\\mathrm{kg}\\cdot(40{,}10-50{,}16)\\cdot10^6\\,\\mathrm{J/kg}\\approx-4{,}0\\cdot10^9\\,\\mathrm J$$\n\nDa $\\vec F_\\mathrm R$ gegen $\\vec u$ zeigt, ist $\\Delta E=\\int\\vec F_\\mathrm R\\cdot\\vec u\\,\\mathrm dt=-\\int F_\\mathrm R\\,\\mathrm ds=-\\bar F_\\mathrm R\\,s$. Also\n$$\\bar F_\\mathrm R=\\frac{4{,}0\\cdot10^9\\,\\mathrm J}{2{,}0\\cdot10^8\\,\\mathrm m}\\approx20\\,\\mathrm N$$\n\n**C: Zweiter Vorbeiflug**\n\nVorher, Wechsel nach P:\n$$\\vec u_1=\\vec v_1-\\vec V=(7-13;\\,8)=(-6;\\,8)\\,\\mathrm{km/s},\\qquad u_1=10\\,\\mathrm{km/s}$$\n\n**Energieerhaltung in P** (nur dort gilt sie): Vorher und nachher ist $U=0$, also $u_2=u_1=10$ km/s. Mit der Richtung $(3;4)/5$ folgt $\\vec u_2=(6;\\,8)$ km/s.\n\nZurück nach S:\n$$\\vec v_2=\\vec u_2+\\vec V=(19;\\,8)\\,\\mathrm{km/s},\\qquad v_2\\approx20{,}6\\,\\mathrm{km/s}$$\n\nMit $v_1^2=113$ und $v_2^2=425$ (in $(\\mathrm{km/s})^2$):\n$$\\Delta E_\\mathrm k=\\tfrac12\\cdot400\\,\\mathrm{kg}\\cdot(425-113)\\cdot10^6\\,\\mathrm{m^2/s^2}=+6{,}24\\cdot10^{10}\\,\\mathrm J$$\n\n**D: Beurteilung**\n\nDie Argumentation ist **falsch**. Richtig ist, dass sich $U$ entlang der Bahn in beiden Systemen ändert und dass beide Systeme Inertialsysteme sind. Die nötige Annahme ist aber nicht „$U$ ist zeitlich konstant“, sondern $\\frac{\\partial U}{\\partial t}=0$: An einem **festen Ort** des Systems darf sich $U$ nicht ändern. Allgemein gilt ohne Gas\n$$\\frac{\\mathrm dE}{\\mathrm dt}=\\frac{\\partial U}{\\partial t}$$\n\n- **P:** Der Planet ruht, $U=-GMm/|\\vec r|$ hängt nur vom Ort ab. $\\frac{\\partial U}{\\partial t}=0$, also bleibt **$E$ erhalten**.\n- **S:** Der Planet bewegt sich, $U(\\vec x,t)=-GMm/|\\vec x-\\vec x_\\mathrm{Pl}(t)|$. An einem festen Ort ändert sich der Abstand zum Planeten, also ist $\\frac{\\partial U}{\\partial t}\\neq0$ und **$E$ bleibt nicht erhalten**.\n\nBeleg: Weit weg ist $U=0$, also $E=E_\\mathrm k$. Vorher ist $E=\\tfrac12\\cdot400\\cdot113\\cdot10^6\\,\\mathrm J=2{,}26\\cdot10^{10}$ J, nachher $\\tfrac12\\cdot400\\cdot425\\cdot10^6\\,\\mathrm J=8{,}50\\cdot10^{10}$ J. $E$ wächst also um $6{,}24\\cdot10^{10}$ J.\n\nProbe: Wegen $U(\\vec x,t)=f(\\vec x-\\vec Vt)$ ist $\\frac{\\partial U}{\\partial t}=-\\vec V\\cdot\\nabla U=\\vec V\\cdot\\vec F$. Integriert gibt das $\\Delta E=\\vec V\\cdot m\\,\\Delta\\vec v=13\\,000\\cdot400\\cdot12\\,000\\,\\mathrm J=6{,}24\\cdot10^{10}$ J. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Damit ist „Eine Raumsonde fliegt an einem Planeten vorbei“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Herleitung | 3/3 | $\\frac{\\mathrm dE}{\\mathrm dt}=\\vec F_\\mathrm R\\cdot\\vec u$ sauber hergeleitet, beide Annahmen an der richtigen Stelle, Erhaltungsbedingung genannt |\n| **B** Gasabschnitt | 3/3 | Abschnitt 2→3 über den Energievergleich begründet, Rundung berücksichtigt, $\\bar F_\\mathrm R\\approx20\\,\\mathrm N$ |\n| **C** Systemwechsel | 3/3 | Nach P umgerechnet, dort Energieerhaltung genutzt, $\\vec v_2=(19;\\,8)\\,\\mathrm{km/s}$, $\\Delta E_\\mathrm k\\approx6{,}2\\cdot10^{10}\\,\\mathrm J$ |\n| **D** Argumentation | 3/3 | Änderung von $U$ entlang der Bahn und am festen Ort unterschieden, für P und S richtig entschieden und für S belegt |\n\n**Vergleich mit der Musterlösung**\n- **B** geht auch kürzer: An den Punkten 2 und 3 ist $r$ gleich, also auch $U$. Das Tempo sinkt dort um $0{,}28\\,\\mathrm{km/s}$, viel mehr als die Rundung erklärt. Weil das Gas auf genau einem Abschnitt lag, genügt das.\n- **D** wird dort mit einem Zahlenbeispiel an einem festen Ort in S veranschaulicht: Der Planet kommt näher, und $U$ sinkt an diesem Ort. Die Energie, die die Sonde in S gewinnt, stammt aus der Bewegung des Planeten. Er wird dabei unmerklich langsamer.\n- **Besonders schön** ist deine Probe $\\Delta E=\\vec V\\cdot m\\,\\Delta\\vec v$. Sie war nicht verlangt und bestätigt dein Ergebnis auf einem zweiten Weg.\n\nAls Nächstes käme **„Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch über die Aufgabe sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fb45c7a0-61e2-553b-aeac-5c815b1870b7"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 21.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen\n\n**Worum geht es?** Orte lassen sich nur ungenau ablesen. Welche konstanten Geschwindigkeiten passen dann trotzdem noch zu den Messdaten? Im Zeit-Ort-Diagramm wird jede Messung zu einem senkrechten Strich, und eine passende Gerade muss alle Striche treffen (Berühren zählt).\n\nProbier es direkt an dieser Aufgabe. Falls du lieber zuerst ein Beispiel erklärt haben möchtest, sag einfach Bescheid.\n\n---\n\n### Wie schnell fährt der Spielzeugzug?\n\nEin Spielzeugzug fährt auf einem geraden Gleis in positive Richtung. Die Zeitmarken sind genau. Jeder abgelesene Ort weicht um höchstens $1\\,\\mathrm{cm}$ vom wirklichen Ort ab. Die Daten sind für diese Übung erfunden.\n\n| Zeit in s | 0 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| abgelesener Ort in cm | 4 | 6 | 9 | 11 |\n\n**a)** Gib die vier Ortsbereiche an. Bestimme die kleinste und die größte konstante Geschwindigkeit, die zu allen Ablesungen passt. Zeige, dass beide Grenzgeraden jeden Bereich treffen.\n\n**b)** Passt eine gleichförmige Fahrt mit $1{,}75\\,\\mathrm{cm/s}$? Passt eine mit $2{,}2\\,\\mathrm{cm/s}$? Begründe auch, warum jede Geschwindigkeit zwischen deinen Grenzen möglich ist.\n\n**c)** Lina rechnet nur mit dem ersten und dem letzten Bereich. Sie erhält $1{,}25$ bis $2{,}25\\,\\mathrm{cm/s}$. Zeige, an welcher Zeitmarke ihre beiden Grenzgeraden scheitern.\n\n**d)** Der Zug fährt gleichförmig weiter. Bei $6\\,\\mathrm{s}$ wird sein Ort noch einmal abgelesen, wieder mit höchstens $1\\,\\mathrm{cm}$ Abweichung. Welche Ablesungen passen zu einer gleichförmigen Fahrt durch alle fünf Bereiche?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "76fd0ab2-079a-516e-a33b-170355336d40"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

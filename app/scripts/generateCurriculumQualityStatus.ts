@@ -1,6 +1,6 @@
 import { mathCourseTasks } from './lib/mathCourseTasks'
 import { applyMappingReplacements } from './lib/goalMappingReplacement'
-import { isNationalCourseView, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, withdrawnNationalTasks, type NationalCourse } from './lib/nationalCourseEndpoints'
+import { admittedNationalGoalIds, isNationalCourseView, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, withdrawnNationalTasks, type NationalCourse } from './lib/nationalCourseEndpoints'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { learningFlowStatus } from './lib/learningFlowInventory'
 import type { LearningFlowQuality } from './lib/learningFlowQuality'
@@ -3490,7 +3490,7 @@ function collectCompositionViewVisibleGoalIds(
   }
 
   try {
-    const parsed = loadJson<Partial<Pick<CompositionView, 'rootNodes' | 'scope'>>>(absoluteViewPath)
+    const parsed = loadJson<Partial<Pick<CompositionView, 'rootNodes' | 'scope' | 'viewId' | 'landscapeId'>>>(absoluteViewPath)
     if (!Array.isArray(parsed.rootNodes)) {
       errors.push(`${viewPath}: rootNodes must be an array`)
       return { visibleGoalIds, errors }
@@ -3498,10 +3498,11 @@ function collectCompositionViewVisibleGoalIds(
     parsed.rootNodes.forEach(visitNode)
     const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(parsed.rootNodes, goalById)
     // Match the reviewed learner scope used by the standalone Memory check.
+    const admitted = admittedNationalGoalIds(parsed)
     visibleGoalIds.clear()
     targetGoalIds.forEach((goalId) => {
       const goal = goalById.get(goalId)
-      if (goal && goalMatchesFilters(goal, parsed.scope?.courseProfile)) visibleGoalIds.add(goalId)
+      if (goal && (admitted.has(goalId) || goalMatchesFilters(goal, parsed.scope?.courseProfile))) visibleGoalIds.add(goalId)
     })
   } catch (error) {
     errors.push(`${viewPath}: cannot parse composition view (${(error as Error).message})`)

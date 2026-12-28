@@ -1,0 +1,1116 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "51da1fa0-c087-53c6-853f-46e76f232dad",
+ "label": "energy-and-momentum-in-a-linear-accelerator",
+ "title": "Energie und Impuls im Linearbeschleuniger",
+ "taskId": "443153d1-145c-5878-a270-64e895ec095e",
+ "contentSha256": "sha256:c024833ae40986432269f9417aa37d11132acd1c1c577d28fff108c7e050955d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:497acc5fc61eb1adf0491df534c74a5e12081833d51b27c67af40322e8c6b58f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-145a88e0",
+  "focus": "Teilchensuche und Beschleuniger",
+  "blocks": 6,
+  "sequence": [
+   "position-and-time-in-different-frames-of-reference",
+   "light-clocks-in-motion",
+   "energy-and-momentum-in-a-linear-accelerator",
+   "finding-the-electron-mass-from-two-measurements",
+   "circular-accelerators-in-radiotherapy",
+   "searching-for-particles-at-an-accelerator"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 103,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-145a88e0/autopilot/walk-autopilot-transcript-103.json",
+   "finalSha256": "sha256:aea9abafa43f4c4d3e552c295916ee11e73dd4f90d83c41a381cb4103f094862",
+   "sha256": "sha256:5bcbe569f424a8c1039599dd72bc86cf90c02f93601757620b8a34744ff27a54",
+   "bytes": 365398,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 37,
+   "firstGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+   "chosenBy": "backend",
+   "startedInTurn": 36
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+     "completed": true,
+     "turn": 40,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+     "completed": true,
+     "turn": 43,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+     "completed": true,
+     "turn": 48,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+     "completed": true,
+     "turn": 51,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 5,
+   "stoppedAtGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "443153d1-145c-5878-a270-64e895ec095e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f47414eae1703a2d2fe642d48c17bc688ba2116bb7bb49bbabbfd6c5891c69b7",
+    "rubricRevision": "sha256:c8cb8a9b8ef38c23bd5990f5e6d629c7bb6052038d733475a8590b9faaedb80f",
+    "fingerprint": "sha256:1a2807fa8e23c2126ef0057fafd846cdda0c1c163069408e6d4817b347c71cd8",
+    "passedAt": "2026-12-28T01:13:20.111850Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 52,
+   "taskCoverage": 0.977,
+   "handedInTurn": 53,
+   "evaluatedInTurn": 53,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 53,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 53,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f47414eae1703a2d2fe642d48c17bc688ba2116bb7bb49bbabbfd6c5891c69b7",
+    "rubricRevision": "sha256:c8cb8a9b8ef38c23bd5990f5e6d629c7bb6052038d733475a8590b9faaedb80f",
+    "fingerprint": "sha256:1a2807fa8e23c2126ef0057fafd846cdda0c1c163069408e6d4817b347c71cd8",
+    "passedAt": "2026-12-28T01:13:20.111850Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+   "toTitle": "Flächenladungsdichte nutzen",
+   "to": {
+    "block": "finding-the-electron-mass-from-two-measurements",
+    "unitId": "d6b37314-8c5a-533d-a694-9aa6b6ba0cd4"
+   },
+   "turn": 53,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 36,
+   "goalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 43,
+   "goalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "443153d1-145c-5878-a270-64e895ec095e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 53,
+   "goalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:09:23.763Z",
+   "endedAt": "2026-12-28T01:10:55.745Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:10:56.602Z",
+   "endedAt": "2026-12-28T01:13:26.468Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "74a74132-fa39-541c-8d3c-696cf228452d": "Linearbeschleuniger modellieren",
+  "bfea7a23-1ce1-4a42-badd-1fc9bf30124a": "Masse-Energie-Äquivalenz einordnen",
+  "79da5c34-86b2-5c10-9726-9de886ccef7d": "Geschwindigkeitsabhängige „relativistische Masse“ herleiten und einordnen",
+  "8d34228c-da38-5c1e-97cc-571f3eafb9f4": "Relativistische Energie und Impuls im Linearbeschleuniger",
+  "443153d1-145c-5878-a270-64e895ec095e": "Ein Myonenstrahl für einen langen Tunnel",
+  "e3bce51c-cfeb-4706-b95e-a22b76e7dd73": "Flächenladungsdichte nutzen",
+  "7d9a209c-b817-513c-bd84-8b5e55757d39": "Faktencheck für ein Drehbuch",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.7921,
+  "learnerUsd": 0.2319,
+  "totalUsd": 1.024
+ },
+ "startedAt": "2026-12-28T01:09:23.763Z",
+ "finishedAt": "2026-12-28T01:13:26.468Z",
+ "transcript": [
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der Ätherwind**\n\n*Einwand:* Ruht der Planet an Tag eins im Äther, dann bewegt sich der Äther genauso wie der Planet an diesem Tag. Einen halben Umlauf später läuft der Planet auf seiner Bahn entgegengesetzt, der Stern bewegt sich aber gleich weiter. Gegenüber dem Äther hat der Planet dann v = 2 · 45 km/s = 90 km/s, und zwar wieder längs der Bahnrichtung.\n\n- v/c = 3,0·10⁻⁴, also v²/c² = 9,0·10⁻⁸\n- L·v²/c² = 8,0 m · 9,0·10⁻⁸ = 7,2·10⁻⁷ m\n- Beim Drehen um 90° tauschen längs und quer die Rollen, der Unterschied zählt also doppelt: ΔN = 2·L·v²/(c²·λ) = 1,44·10⁻⁶ m / 6,0·10⁻⁷ m = **2,4 Streifen**\n\nGemessen wurden nur 0,02 Streifen, das ist an der Ablesegrenze. 2,4 Streifen hätte man sicher gesehen. Der Einwand rettet den Äther also nicht: Er kann höchstens an einem der beiden Tage „zufällig ruhen“.\n\n*Ergebnis:* Die Messungen sprechen **gegen** den erwarteten Ätherwind. Beide Werte sind mit null verträglich.\n\n*Postulate:* Allein belegen sie die Postulate nicht. Der Versuch zeigt nur, dass sich beim Licht auf Hin- und Rückweg in zwei senkrechten Richtungen kein Unterschied durch die Planetenbewegung nachweisen lässt. Er prüft nicht, ob *alle* physikalischen Gesetze in allen Inertialsystemen gleich sind, und auch nicht, ob die Lichtgeschwindigkeit vom Tempo der Quelle unabhängig ist (die Lampe ruht ja im Gerät). Ein Nullergebnis könnte man auch anders erklären, z. B. durch eine Längenverkürzung im Äther.\n\n*Warum Äther:* Licht zeigt Interferenz, ist also eine Welle. Alle damals bekannten Wellen brauchten einen Träger (Schall die Luft, Wasserwellen das Wasser). Also nahm man auch für Licht ein Medium an, gegenüber dem es die Geschwindigkeit c hat.\n\n**B. Die Kabine ohne Fenster**\n\n*Zahlen:* Das Schiff hat 0,60 · 300 = 180 m/µs.\n- 120 = 300 − 180: So schnell schrumpft für die Station der Abstand zwischen Blitz und vorauslaufendem Spiegel.\n- 480 = 300 + 180: So schnell schrumpft auf dem Rückweg der Abstand zwischen Blitz und entgegenkommender Startstelle.\n\n*Blitz selbst:* Die Station misst auf Hin- und Rückweg **300 m/µs**. 120 und 480 sind keine Lichtgeschwindigkeiten.\n\n*Warum falsch:* Lenas Uhr misst in ihrem eigenen System. Dort ruhen Spiegel und Startstelle, und das Licht hat in beide Richtungen 300 m/µs. 120 und 480 gehören zur Beschreibung der Station. Außerdem sind die 24 m an Bord gemessen, für die Station wäre die Strecke verkürzt (19,2 m).\n\n*Lenas Uhr:* t = 2 · 24 m / (300 m/µs) = **0,16 µs**\n\nProbe über die Station: 19,2/120 + 19,2/480 = 0,16 + 0,04 = 0,20 µs, und 0,20 · 0,8 = 0,16 µs. Passt.\n\n*Tempo bestimmen:* Nein. Nach dem Relativitätsprinzip gelten in allen Inertialsystemen dieselben Gesetze, nach dem zweiten Postulat hat Licht im Vakuum in jedem davon die Geschwindigkeit c. Deshalb zeigt ihre Uhr bei jedem gleichförmigen Flug 0,16 µs. Das Ergebnis enthält das Schiffstempo gar nicht.\n\n*Bemerkbar:* Eine Beschleunigung, also schneller werden, bremsen oder eine Kurve. Sie spürt, dass sie in den Sitz oder zur Seite gedrückt wird, und lose Gegenstände setzen sich in der Kabine in Bewegung.\n\n**C. Das Licht überholt?**\n\n*Fehler:* Die 2400 m misst die Station, die 6,0 µs die Borduhr. Weg und Zeit aus verschiedenen Bezugssystemen ergeben keine Geschwindigkeit eines Systems.\n\n*Stationszeit:* Mit Δt = Δτ/√(1 − v²/c²) und v·Δt = d folgt Δt² = Δτ² + (d/c)².\n- d/c = 2400/300 = 8,0 µs\n- Δt = √(6,0² + 8,0²) µs = **10 µs**\n- v = 2400 m / 10 µs = **240 m/µs = 0,80 c**\n\nProbe: √(1 − 0,64) = 0,6 und 6,0/0,6 = 10 µs. Passt.\n\n*Lichtuhr:* Spiegelabstand h (quer zur Flugrichtung, daher für beide gleich).\n- An Bord läuft das Licht senkrecht hin und her: Weg 2h.\n- Für die Station bewegen sich die Spiegel weiter, das Licht läuft im Zickzack: Weg 2·√(h² + (v·Δt/2)²), also länger als 2h.\n\nDas Licht hat in beiden Systemen dasselbe c. Für den längeren Weg braucht es daher mehr Zeit: Der Tick dauert für die Station länger. Aus (c·Δt/2)² = h² + (v·Δt/2)² und h = c·Δτ/2 folgt Δt = Δτ/√(1 − v²/c²), hier das 5/3-Fache.\n\n**D. Die Myonen**\n\n*Stationszeit:* 1764 m / (0,98 · 300 m/µs) = 6,0 µs. Das stimmt.\n\n*Myonenzeit aus der Tabelle:* 570 liegt knapp unter 580 (bei 1,2 µs). Pro 1,2 µs bleibt der Anteil 0,58 übrig, also t = 1,2 µs · ln 0,570 / ln 0,58 ≈ **1,24 µs**. Mit der Genauigkeit (550 bis 590 Myonen) sind das etwa 1,16 bis 1,32 µs.\n\n*Vorhersage:* √(1 − 0,98²) = √0,0396 = 0,199, also Δτ = 6,0 µs · 0,199 = **1,19 µs**. Das liegt im Messbereich (erwartet wären etwa 582 Myonen).\n\n*Urteil:* Die Aussage ist falsch. Wären für die Myonen 6,0 µs vergangen, dürften nur etwa 65 ankommen, nicht 570. Sie sind auch nicht „haltbarer gebaut“: In ihrem Ruhesystem zerfallen sie ganz normal, es vergeht für sie nur weniger Zeit zwischen den beiden Zählern.\n\n*Tabelle erlaubt:* Die Myonen fliegen gleichförmig, ihr Ruhesystem ist also ein Inertialsystem. Nach dem Relativitätsprinzip gilt dort dasselbe Zerfallsgesetz wie für die früher im Labor ruhenden Myonen.\n\n*Gegenüberstellung:*\n- Zählversuch: Man vergleicht zwei Zeiten zwischen denselben zwei Ereignissen (Vorbeiflug an Zähler 1 und 2) in **verschiedenen Bezugssystemen**, nämlich die Eigenzeit der Myonen (aus dem Zerfall) mit der Stationszeit.\n- Michelson-Morley: Man vergleicht die Laufzeiten von Licht auf **zwei zueinander senkrechten Wegen im selben Gerät**, also im selben Bezugssystem, und schaut, ob sich der Unterschied beim Drehen ändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Faktencheck für ein Drehbuch“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Ätherwind** | 3 / 3 | Du hast 90 km/s und 2,4 Streifen richtig hergeleitet, den Einwand widerlegt und die Grenzen des Nullbefunds klar benannt. Der Grund für den Äther stimmt auch. |\n| **B. Kabine** | 3 / 3 | Du hast c − v und c + v sauber von der Lichtgeschwindigkeit getrennt, 0,16 µs berechnet und mit beiden Postulaten begründet, warum Lena ihr Tempo nicht bestimmen kann. |\n| **C. Licht überholt** | 3 / 3 | Du hast den Fehler mit den gemischten Bezugssystemen erkannt, 10 µs und 0,80 c bestimmt und die Lichtuhr schlüssig erklärt. |\n| **D. Myonen** | 3 / 3 | Deine Eigenzeit aus der Tabelle passt zur Zeitdilatation, und du hast begründet, warum die Tabelle gilt. |\n\nBesonders gut waren deine Proben in B und C und die Fehlergrenzen beim Zählwert in D.\n\n**Zum Vergleich mit der Musterlösung** (ohne Punktabzug):\n- **A:** Sie prüft zusätzlich den Fall, dass der Äther relativ zum Stern ruht. Dann wären an beiden Tagen 45 km/s Wind und 0,60 Streifen zu erwarten, auch das widerspricht den Messungen. Trotzdem ist damit nicht jede denkbare Bewegung des Sterns durchgerechnet.\n- **D:** Beim Zählversuch stellt sie direkt den Zerfall **bewegter** und **ruhender** Myonen gegenüber. Du hast Eigenzeit und Stationszeit verglichen, wobei die Eigenzeit aus genau diesem Zerfallsvergleich stammt.\n\nAls Nächstes wäre **„Linearbeschleuniger modellieren“** dran. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "expectedStateVersion": 27,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 31
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Linearbeschleuniger modellieren\n\nDie Leitfrage lautet: **Wie schnell wird ein Proton in einem Linearbeschleuniger, und wann reicht die klassische Physik dafür nicht mehr?**\n\n**Der Aufbau:** Metallröhren liegen in einer Reihe, dazwischen sind schmale Spalte. Benachbarte Röhren haben zum Beispiel die Potenziale +10 kV und −10 kV, an jedem Spalt liegen also 20 kV. Ein Proton (Ladung e) startet fast in Ruhe am ersten Spalt. Das elektrische Feld im Spalt zieht es vorwärts. Im Inneren der Röhren gibt es im Modell kein Feld.\n\nDu kennst das Feld im Plattenkondensator schon, daran kannst du anknüpfen. Probier mal, ohne dass es gleich perfekt sein muss:\n\n1. Wie viel Energie gewinnt das Proton in **einem** Spalt, und warum?\n2. Was müsste mit der Spannung passieren, während das Proton durch die Röhre fliegt, damit auch der nächste Spalt beschleunigt?\n\nSchreib einfach deine Idee mit kurzer Begründung. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bfea7a23-1ce1-4a42-badd-1fc9bf30124a"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee:\n\n1. In einem Spalt gewinnt das Proton W = q·U = e·20 kV = 20 keV, also 1,6·10⁻¹⁹ C · 20000 V = 3,2·10⁻¹⁵ J. Die 20 kV kommen aus +10 kV − (−10 kV), und das elektrische Feld verrichtet Arbeit am Proton. Die Spaltbreite ist dafür egal, weil W = F·d = e·(U/d)·d ist und sich d rauskürzt.\n\n2. Die Spannung muss umgepolt werden, während das Proton in der Röhre ist. Sonst zeigt das Feld im nächsten Spalt nach hinten und bremst es wieder. Es ist also eine Wechselspannung nötig, die im richtigen Takt wechselt. In der Röhre merkt das Proton davon nichts, weil dort kein Feld ist.",
+   "coach": [
+    "**Beides stimmt, und gut begründet.** Du hast den Energiegewinn berechnet, erklärt, warum die Spaltbreite herausfällt, und erkannt, warum umgepolt werden muss. In einem Punkt kannst du es genauer fassen: Die Umpolung muss zum Flug passen. Das Proton muss genau dann am nächsten Spalt ankommen, wenn das Feld dort wieder nach vorn zeigt.\n\nJetzt baust du daraus das Modell für mehrere Spalte, mit einem anderen Teilchen:\n\n**Heliumkerne für die Materialforschung**\n\nEin Linearbeschleuniger beschleunigt Heliumkerne. Jeder Kern hat die Ladung q = +2e und die Masse m₀ = 6,64·10⁻²⁷ kg. An jedem Spalt liegt beim Durchflug die Spannung 50 kV. Die Kerne starten fast in Ruhe am ersten Spalt. Es gilt 1 eV = 1,602·10⁻¹⁹ J und c = 3,00·10⁸ m/s.\n\n**a)** Berechne den Energiegewinn je Spalt in keV. Berechne dann klassisch das Tempo nach vier Spalten. Prüfe, ob das klassische Modell hier passt.\n\n**b)** Die Spannung wird alle 40 ns umgepolt. Nimm an, dass der Flug durch jede Röhre genau so lange dauert wie die Zeit zwischen zwei Umpolungen. Vernachlässige die Flugzeit in den Spalten. Berechne die Länge der Röhre, die auf den vierten Spalt folgt. Nach welchem Spalt muss die Röhre doppelt so lang sein?\n\nSchreib deinen Rechenweg mit kurzen Begründungen auf. Danach schauen wir, wo das klassische Modell an seine Grenze kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** **Energie je Spalt:**\nW = q·U = 2e · 50 kV = **100 keV**. Wegen der doppelten Ladung ist das doppelt so viel wie bei einem Proton.\n\n**Tempo nach vier Spalten:**\nE_kin = 4 · 100 keV = 400 keV = 400 000 · 1,602·10⁻¹⁹ J = 6,41·10⁻¹⁴ J. Der Start in Ruhe zählt mit null.\n\nAus E_kin = ½·m₀·v² folgt v = √(2E_kin/m₀) = √(2 · 6,41·10⁻¹⁴ J / 6,64·10⁻²⁷ kg) = √(1,93·10¹³ m²/s²) ≈ **4,39·10⁶ m/s**.\n\n**Passt klassisch?**\nv/c = 4,39·10⁶ / 3,00·10⁸ ≈ 0,015, also etwa 1,5 % von c. Das ist viel kleiner als c (ich nehme als Faustregel unter 10 %), also passt das klassische Modell.\n\n**b)** **Röhre nach dem vierten Spalt:**\nIn der Röhre ist kein Feld, also fliegt der Kern mit konstantem Tempo. Er braucht dafür 40 ns.\n\nL₄ = v₄·t = 4,39·10⁶ m/s · 40·10⁻⁹ s ≈ **0,176 m = 17,6 cm**\n\n**Doppelte Länge:**\nDie Zeit bleibt gleich, also braucht es für die doppelte Länge das doppelte Tempo. Wegen v = √(2·n·100 keV/m₀) ist v proportional zu √n. Für das doppelte Tempo braucht man also die vierfache Zahl an Spalten: n = 4·4 = **16**. Die Röhre nach dem 16. Spalt ist doppelt so lang (ca. 35,1 cm).\n\nKurze Prüfung: v₁₆ = 8,79·10⁶ m/s ist etwa 2,9 % von c, die klassische Rechnung ist also auch dort noch in Ordnung.",
+   "coach": [
+    "**a und b sind vollständig richtig**, mit sauberen Begründungen. Besonders gut ist der Schluss von der doppelten Länge auf das doppelte Tempo und damit auf die vierfache Zahl an Spalten. Auch deine Kontrolle bei 16 Spalten passt.\n\nJetzt kommt die Grenze des Modells. Diesmal beschleunigen wir **Elektronen** (Ladung −e, m₀ = 9,109·10⁻³¹ kg) mit passender Polung. An jedem Spalt liegen wieder 50 kV.\n\n**c)** Jonas rechnet klassisch: Nach 16 Spalten erhält er ein Tempo über c. Er folgert: „Also liefert jeder Spalt weniger als 50 keV.“ Prüfe seine Rechnung und finde den Fehler in der Folgerung.\n\n**d)** Jonas sagt nun: „Gut, dann muss man nur die Energieformel ändern. Den Impuls kann man weiter mit p = m₀·v berechnen.“ Nimm Stellung. Du darfst dafür verwenden, dass Δp = F·Δt auch bei sehr hohem Tempo gilt. Stell dir dazu vor, eine konstante Kraft wirkt in Flugrichtung beliebig lange auf das Elektron."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Jonas' Rechnung:**\nE_kin = 16 · 50 keV = 800 keV = 1,28·10⁻¹³ J\nv = √(2E_kin/m₀) = √(2 · 1,28·10⁻¹³ J / 9,109·10⁻³¹ kg) ≈ 5,30·10⁸ m/s ≈ 1,77·c\n\nEr hat also richtig gerechnet, aber das Ergebnis kann nicht sein, weil ein Elektron c nicht erreicht.\n\n**Fehler in der Folgerung:** Der Energiegewinn je Spalt ist W = e·U. Er hängt nur von Ladung und Spannung ab, nicht vom Tempo. Jeder Spalt liefert also weiterhin 50 keV. Falsch ist die Formel E_kin = ½·m₀·v², die bei so hohem Tempo nicht mehr gilt.\n\nRelativistisch, mit der Ruheenergie m₀c² = 511 keV:\nγ = 1 + E_kin/(m₀c²) = 1 + 800/511 ≈ 2,57\nv = c·√(1 − 1/γ²) ≈ 0,92·c ≈ 2,76·10⁸ m/s\n\nDas liegt unter c, passt also.\n\n**d) Auch p = m₀·v geht nicht:**\nBei konstanter Kraft ist p = F·t (Start in Ruhe). Wenn die Kraft beliebig lange wirkt, wird p beliebig groß. v bleibt aber immer unter c. Mit p = m₀·v wäre p immer kleiner als m₀·c, also begrenzt. Das ist ein Widerspruch.\n\nAlso muss man auch die Impulsformel ändern: p = γ·m₀·v mit γ = 1/√(1 − v²/c²). Für v nahe c wird γ beliebig groß, sodass p weiter wachsen kann. Für v viel kleiner als c ist γ ≈ 1, und man bekommt wieder p = m₀·v.\n\nKurze Prüfung mit den 16 Spalten: γ·m₀·v = 2,57 · 9,109·10⁻³¹ kg · 2,76·10⁸ m/s ≈ 6,5·10⁻²² kg·m/s. Das ist schon mehr als m₀·c ≈ 2,7·10⁻²² kg·m/s.",
+   "coach": [
+    "**c und d sind richtig.** Du hast Jonas' Rechnung von seiner Folgerung getrennt und den Fehler bei der klassischen Energieformel verortet. Beim Impuls hast du den Widerspruch klar gezeigt: Eine konstante Kraft lässt p unbegrenzt wachsen, m₀·v bliebe aber unter m₀·c. Auch deine relativistischen Werte stimmen.\n\n**Damit beherrschst du nach meiner Einschätzung „Linearbeschleuniger modellieren“, und das ist gespeichert.** Du hast die Stufen über die Feldarbeit modelliert, Tempo und Röhrenlängen berechnet und begründet, warum Energie und Impuls relativistisch beschrieben werden müssen.\n\nAls Nächstes käme **„Masse-Energie-Äquivalenz einordnen“**. Das passt gut zu den 511 keV, die du gerade verwendet hast. Wollen wir damit weitermachen, oder hast du noch Fragen zum Linearbeschleuniger?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Masse-Energie-Äquivalenz einordnen\n\nDu hast gerade mit m₀c² = 511 keV gerechnet. Jetzt geht es darum, was diese Größe **bedeutet**.\n\n**Ein Beispiel:** Ein Elektron trifft auf ein Positron, sein Antiteilchen mit gleicher Masse und entgegengesetzter Ladung. Beide sind fast in Ruhe. Sie verschwinden, und es entsteht Gammastrahlung mit insgesamt 1,022 MeV.\n\nLea sagt dazu: „Hier wird Masse vernichtet, und dafür entsteht neue Energie aus dem Nichts.“\n\nWas würdest du ihr antworten? Erkläre dabei:\n- woher die 1,022 MeV stammen,\n- was E₀ = m₀c² hier miteinander verknüpft, und welche Energie und welche Masse gemeint sind.\n\nEine erste Idee in deinen Worten reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Lea sagen, dass keine Energie aus dem Nichts entsteht: Die 1,022 MeV sind die Ruheenergie von Elektron und Positron (2 · 511 keV), die schon vorher da war und jetzt als Gammastrahlung abgegeben wird, die Gesamtenergie bleibt also erhalten. E₀ = m₀c² verknüpft dabei die Ruhemasse jedes Teilchens mit seiner Ruheenergie, also der Energie, die es allein dadurch hat, dass es Masse besitzt, auch wenn es ruht.",
+   "coach": [
+    "**Das trifft es.** Du hast Lea richtig korrigiert: Die Energie war schon als Ruheenergie der beiden Teilchen vorhanden, und du hast E₀ = m₀c² als Beziehung zwischen Ruhemasse und Ruheenergie gedeutet.\n\nJetzt wende die Idee auf neue Situationen an. Kurze Begründungen ohne große Rechnung genügen.\n\n**a)** Eine Taschenlampe leuchtet eine Stunde lang. Was passiert mit ihrer Ruhemasse, wenn Licht und Wärme nach außen entweichen? Und was passiert mit der Ruhemasse des Ganzen, wenn sie in einer ruhenden Kiste leuchtet, die weder Licht noch Wärme noch Stoffe hinauslässt?\n\n**b)** Eine Kugel gleitet über glattes Eis. Sie dreht sich nicht und erwärmt sich nicht. Mia sagt: „Warmes Wasser hat mehr Ruhemasse als kaltes, weil es mehr Energie hat. Also hat auch die gleitende Kugel mehr Ruhemasse als dieselbe Kugel, wenn sie liegt.“ Finde den Fehler. Erkläre auch, welchen Wert für die Ruhemasse der Kugel man in verschiedenen Inertialsystemen findet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** **Offene Taschenlampe:** Licht und Wärme tragen Energie nach außen. Die Ruheenergie der Lampe nimmt also ab und damit auch ihre Ruhemasse, um Δm = ΔE/c². Das ist winzig: Bei angenommen 1 W über eine Stunde sind es 3600 J, also Δm = 3600 J / (3·10⁸ m/s)² = 4·10⁻¹⁴ kg. Das merkt keine Waage.\n\n**In der geschlossenen Kiste:** Die Ruhemasse des Ganzen bleibt gleich. Die Energie aus der Batterie wird nur in Licht und Wärme umgewandelt und bleibt in der Kiste. Die Gesamtenergie der ruhenden Kiste ändert sich also nicht.\n\n**b)** Mias Fehler ist, dass sie jede Energie zur Ruhemasse zählt. Zur Ruhemasse gehört nur die Energie, die ein Körper in dem System hat, in dem er als Ganzes ruht.\n- Beim warmen Wasser bewegen sich die Teilchen ungeordnet, auch wenn das Wasser als Ganzes ruht. Diese innere Energie zählt mit.\n- Bei der gleitenden Kugel bewegt sich die Kugel als Ganzes. Ihre kinetische Energie verschwindet in dem System, das sich mit ihr mitbewegt, und gehört deshalb nicht zur Ruheenergie.\n\nDie Ruhemasse der Kugel ist darum in allen Inertialsystemen gleich. Verschieden sind nur Gesamtenergie und Impuls: E = γ·m₀c² und p = γ·m₀·v.",
+   "coach": [
+    "**a und b sind richtig.** Du hast sauber zwischen der offenen Lampe und der geschlossenen Kiste unterschieden. Bei Mia hast du den Kern getroffen: Die ungeordnete Bewegung im ruhenden Wasser zählt zur Ruheenergie, die Bewegung der Kugel als Ganzes nicht. Auch deine Abschätzung mit 4·10⁻¹⁴ kg stimmt.\n\n**Damit beherrschst du nach meiner Einschätzung „Masse-Energie-Äquivalenz einordnen“, und das ist gespeichert.**\n\nAls Nächstes käme **„Geschwindigkeitsabhängige ‚relativistische Masse‘ herleiten und einordnen“**. Dabei geht es um die Frage, ob eine schnelle Kugel „schwerer“ wird, was gut an Mias Irrtum anschließt. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden Lernziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald und gute Arbeit heute!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geschwindigkeitsabhängige „relativistische Masse“ herleiten und einordnen\n\n**Wird eine schnelle Kugel schwerer?** Das klären wir mit einem Gedankenexperiment. Du leitest selbst her, woher der alte Begriff „relativistische Masse“ kommt, und prüfst dann, was er wirklich bedeutet.\n\n**Die Situation**\n\n- Eine Kugel mit der Ruhemasse m₀ = 2,0 g fliegt mit v = 0,60 c an dir vorbei.\n- Dabei driftet sie zusätzlich ganz langsam quer zur Flugrichtung.\n- Ein Begleiter fliegt mit 0,60 c geradeaus neben ihr her, ohne Drift. Für ihn legt die Kugel quer 1,0 m in 1,0 s zurück.\n- Weil die Drift so langsam ist, zeigt eine Uhr an der Kugel praktisch dieselbe Zeit wie die Uhr des Begleiters.\n- Der Weg quer zur Flugrichtung ist für dich und den Begleiter gleich lang.\n- Auch der Querimpuls ist in beiden Systemen gleich. Das darfst du hier voraussetzen.\n\n**Deine erste Frage**\n\n1. Wie lange dauert die Querdrift für dich, und welches Quertempo misst du?\n2. Der Begleiter rechnet für den Querimpuls 2,0 g · 1,0 m/s. Mit welcher „Masse“ musst du dein Quertempo multiplizieren, damit derselbe Querimpuls herauskommt?\n\nSchreib auch auf, wie du darauf kommst. Eine erste Idee reicht. Wenn dir die Zeitdilatation gerade nicht präsent ist oder du lieber erst eine Erklärung möchtest, sag es, dann gehen wir den Schritt gemeinsam durch. Falls du an diesem Ziel schon gearbeitet hast, sag mir auch, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8d34228c-da38-5c1e-97cc-571f3eafb9f4"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Dauer und Quertempo für mich**\n\nDie Uhr an der Kugel (praktisch die des Begleiters) bewegt sich für mich mit 0,60 c, geht also aus meiner Sicht langsamer.\n\nγ = 1/√(1 − 0,60²) = 1/√0,64 = 1,25\n\nΔt = γ · 1,0 s = 1,25 s\n\nDer Querweg bleibt 1,0 m, also ist u_quer = 1,0 m / 1,25 s = 0,80 m/s.\n\n**2. Welche „Masse“?**\n\nQuerimpuls beim Begleiter: p = 2,0 g · 1,0 m/s = 2,0 g·m/s\n\nBei mir soll dasselbe herauskommen: m · 0,80 m/s = 2,0 g·m/s, also m = 2,5 g.\n\nDas ist m = γ · m₀ = 1,25 · 2,0 g.\n\nProbe: 2,5 g · 0,80 m/s = 2,0 g·m/s, passt.\n\nMeine erste Idee: Die „größere Masse“ kommt eigentlich nur daher, dass für mich die Drift länger dauert. Ob die Kugel deshalb wirklich schwerer ist, weiß ich noch nicht.",
+   "coach": [
+    "Alles richtig, auch die Probe. Und deine Vorsicht ist berechtigt: Du hast einen **Faktor zwischen Impuls und Geschwindigkeit** bestimmt. Dass die Kugel „schwerer“ ist, folgt daraus noch nicht.\n\n**Vom Quertempo zur Flugrichtung**\n\nWir setzen voraus, dass der Impuls in dieselbe Richtung zeigt wie die Geschwindigkeit. Dann gilt derselbe Faktor für die Quer- und die Längskomponente. Wird die Querdrift beliebig klein, erhältst du\n\np = γ · m₀ · v\n\nDen Faktor γ · m₀ nannte man früher „relativistische Masse“ m_rel.\n\n**Nächster Schritt: Was hat das mit Energie zu tun?**\n\nAus der Definition von γ folgt γ² − γ²v²/c² = 1. Multipliziert mit (m₀c²)² ergibt das:\n\n**(γm₀c²)² − (pc)² = (m₀c²)²**\n\nJetzt schiebt eine Kraft F die Kugel für eine sehr kurze Zeit Δt in Flugrichtung. Ihr Tempo v bleibt dabei fast gleich.\n\n**Deine Aufgabe**\n\n1. Wie stark wachsen dabei der Impuls (Δp) und die Energie (ΔE)? Drücke ΔE durch v und Δp aus.\n2. Zeige damit, dass sich γm₀c² genauso ändert wie die Energie E. Nutze dazu die fett gedruckte Gleichung: Für kleine Änderungen gilt Δ(x²) ≈ 2x · Δx.\n3. Welchen Wert hat γm₀c² bei v = 0? Was bedeutet das also für E und für m_rel?\n\nWenn du irgendwo hängst, schreib einfach, bis wohin du gekommen bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Δp und ΔE**\n\nDie Kraft wirkt in Flugrichtung, also gilt:\n\n- Δp = F · Δt\n- ΔE = F · Δs = F · v · Δt = **v · Δp**\n\n**2. Vergleich mit γm₀c²**\n\nIch nenne X = γm₀c². Dann lautet die Gleichung X² − (pc)² = (m₀c²)².\n\nDie rechte Seite ist konstant, also ändert sich die linke nicht:\n\n2X · ΔX − 2pc² · Δp = 0\n\nΔX = pc² · Δp / X\n\nMit p = γm₀v und X = γm₀c² ist pc²/X = v. Also gilt **ΔX = v · Δp = ΔE**.\n\nEinheitenprobe: m/s · kg·m/s = J, passt.\n\n**3. v = 0**\n\nDann ist γ = 1 und X = m₀c².\n\nDa sich X und E bei jedem kleinen Schub gleich ändern, ist E = γm₀c² + eine Konstante. Die Konstante folgt aus den Änderungen allein aber nicht. Wenn ich aus der Schule dazunehme, dass die Ruheenergie E₀ = m₀c² ist, dann ist die Konstante null:\n\n- E = γm₀c²\n- m_rel = γm₀ = **E/c²**\n- Die kinetische Energie ist E − E₀ = (γ − 1) · m₀c².\n\nDie „relativistische Masse“ ist also eigentlich nur die Gesamtenergie, durch c² geteilt. Stimmt das so, dass man E₀ = m₀c² hier zusätzlich braucht?",
+   "coach": [
+    "Ja, das siehst du richtig. Aus den Änderungen allein folgt nur E = γm₀c² + Konstante. Dass die Konstante null ist, also E₀ = m₀c², ist eine zusätzliche physikalische Aussage: die Äquivalenz von Masse und Ruheenergie. Man stützt sie auf Experimente, etwa die Paarvernichtung, bei der die Ruheenergie vollständig als Strahlungsenergie auftritt. Deine Rechnung dazu ist sauber.\n\nDie Herleitung steht damit. Jetzt geht es um die **Deutung**, an einem neuen Fall.\n\n**Ein Proton in einer Messstation**\n\nEin Proton hat die Ruheenergie 938 MeV. In der Station misst man seine Gesamtenergie zu 2814 MeV.\n\n1. Wie schnell ist das Proton relativ zur Station, und welchen Impuls misst die Station (in MeV/c)?\n2. Eine Beobachterin fliegt mit dem Proton mit. Welche Gesamtenergie und welchen Impuls misst sie? Prüfe, was E² − (pc)² bei ihr und in der Station ergibt.\n3. Lea sagt: „Bei diesem Tempo ist das Proton selbst dreimal so schwer geworden, es steckt jetzt mehr Masse drin.“ Was ist an dem Satz richtig, was falsch? Wie würdest du es heute formulieren?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tempo und Impuls in der Station**\n\nγ = E/E₀ = 2814 MeV / 938 MeV = 3\n\nAus γ = 1/√(1 − v²/c²) folgt v²/c² = 1 − 1/9 = 8/9, also **v ≈ 0,943 c**.\n\n(pc)² = E² − E₀² = (2814² − 938²) MeV² = 8 · 938² MeV², also pc = √8 · 938 MeV ≈ 2653 MeV und **p ≈ 2653 MeV/c**.\n\nProbe: p = E·v/c² = 2814 · 0,943 MeV/c ≈ 2653 MeV/c, passt.\n\n**2. Mitfliegende Beobachterin**\n\nFür sie ruht das Proton: **p = 0** und **E = 938 MeV**.\n\n- Bei ihr: E² − (pc)² = (938 MeV)² − 0 ≈ 879 844 MeV²\n- Station: 2814² − 8 · 938² = (9 − 8) · 938² ≈ 879 844 MeV²\n\nE und p hängen also vom Bezugssystem ab, E² − (pc)² aber nicht. Es ist gleich (m₀c²)².\n\n**3. Leas Satz**\n\nRichtig ist: Die Gesamtenergie ist in der Station dreimal so groß wie die Ruheenergie. Damit ist auch die alte „relativistische Masse“ E/c² dreimal so groß wie m₀, und der Impuls ist p = 3m₀v statt m₀v.\n\nFalsch ist, dass sich am Proton selbst etwas geändert hat oder dass „mehr drin steckt“. Für die mitfliegende Beobachterin ist es ein ganz normales Proton mit 938 MeV. Der Faktor 3 beschreibt die Bewegung relativ zur Station.\n\nSo würde ich es heute sagen: „Die Masse des Protons ist unverändert 938 MeV/c². Relativ zur Station hat es γ = 3, also die dreifache Ruheenergie als Gesamtenergie, davon 1876 MeV kinetische Energie.“",
+   "coach": [
+    "**Dieses Lernziel hast du geschafft, es ist gespeichert.** 🎉\n\nDas hat überzeugt:\n- **Herleitung:** Du hast γ aus der Zeitdilatation und dem gleichen Querimpuls gewonnen. Danach hast du über ΔE = v · Δp gezeigt, dass γm₀c² genauso wächst wie die Energie.\n- **Kritischer Blick:** Du hast selbst bemerkt, dass dabei eine Konstante offenbleibt und E₀ = m₀c² zusätzlich gebraucht wird.\n- **Deutung:** Energie und Impuls hängen vom Bezugssystem ab, E² − (pc)² und damit die Ruhemasse nicht. Deine Neuformulierung von Leas Satz trifft genau das.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach folgt „Relativistische Energie und Impuls im Linearbeschleuniger“.\n\nIst es okay, wenn wir mit den Karten weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **2 Lernkarten** aus dieser Einheit fällig. Bearbeite sie jetzt in der Kartenansicht.\n\nSchreib „weiter“, wenn du fertig bist. Dann geht es mit dem Linearbeschleuniger weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "43ceec56-9e9d-56e6-802d-f18ac16340e9",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 31,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Relativistische Energie und Impuls im Linearbeschleuniger\n\nDie Formeln hast du gerade selbst hergeleitet. Jetzt wendest du sie auf einen Beschleuniger an und prüfst, wo die klassische Physik versagt. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag es.\n\n**Protonen auf dem Weg zu 0,9 c**\n\nEin Linearbeschleuniger bringt Protonen aus der Ruhe auf die kinetische Energie 160 MeV. Die Ruheenergie eines Protons ist 938 MeV. Verluste bleiben außer Acht.\n\n**a)** Berechne γ, das Tempo als Vielfaches von c und den Impuls als Vielfaches von m₀c. Berechne auch das Tempo, das die klassische Formel liefert, und vergleiche.\n\n**b)** Ein zweiter, gleicher Abschnitt liefert noch einmal 160 MeV. Berechne, um welchen Faktor das Tempo und um welchen Faktor der Impuls wächst. Vergleiche beide Faktoren mit der klassischen Vorhersage.\n\n**c)** Bestimme die kinetische Energie, die ein Proton für 0,90 c braucht.\n\n**d)** In einem alten Heft steht: „Bei 0,90 c hat das Proton die 2,29-fache Masse. Deshalb wird es beim Abbremsen leichter.“ Erkläre, was die Zahl 2,29 bedeutet. Schreib den Text so um, dass er zur heutigen Sprechweise passt.\n\nSag zum Schluss in ein oder zwei Sätzen, **warum** die klassischen Formeln nahe c versagen. Du kannst auch erst einen Teil schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e3bce51c-cfeb-4706-b95e-a22b76e7dd73"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) 160 MeV**\n\nγ = E/E₀ = (938 + 160)/938 = 1098/938 ≈ **1,171**\n\nv/c = √(1 − 1/γ²) = √(1 − 0,7298) ≈ **0,520**\n\np/(m₀c) = γ · v/c = 1,171 · 0,520 ≈ **0,608**\n\nKlassisch: ½m₀v² = E_kin, also v/c = √(2 · 160/938) ≈ **0,584**. Das ist etwa 12 % zu groß.\n\n**b) 320 MeV**\n\nγ = 1258/938 ≈ 1,341\n\nv/c = √(1 − 0,5560) ≈ 0,666\n\np/(m₀c) = 1,341 · 0,666 ≈ 0,894\n\n- Tempo: 0,666/0,520 ≈ **1,28**\n- Impuls: 0,894/0,608 ≈ **1,47**\n- Klassisch wachsen beide um √2 ≈ 1,41.\n\nDas Tempo wächst also weniger als klassisch erwartet, der Impuls etwas mehr.\n\n**c) 0,90 c**\n\nγ = 1/√(1 − 0,81) ≈ 2,294\n\nE_kin = (γ − 1) · E₀ = 1,294 · 938 MeV ≈ **1214 MeV**\n\nProbe: Das ist viel mehr als die klassischen ½ · 0,81 · 938 MeV ≈ 380 MeV.\n\n**d) Das alte Heft**\n\n2,29 ist γ. Die Gesamtenergie ist also 2,29-mal so groß wie die Ruheenergie, und der Impuls ist 2,29-mal so groß wie m₀v.\n\nNeu formuliert: „Bei 0,90 c hat das Proton relativ zum Labor γ = 2,29. Seine Masse bleibt 938 MeV/c². Beim Abbremsen gibt es kinetische Energie ab, seine Gesamtenergie und sein Impuls sinken, die Masse ändert sich nicht.“\n\n**Warum die klassischen Formeln versagen**\n\nSie setzen voraus, dass die Zeit für alle gleich läuft, und lassen beliebig große Geschwindigkeiten zu. Wegen der Zeitdilatation ist aber p = γm₀v, und γ wächst nahe c unbegrenzt, sodass zusätzliche Energie und zusätzlicher Impuls das Tempo kaum noch erhöhen und c nie erreicht wird.",
+   "coach": [
+    "**Auch dieses Lernziel hast du geschafft, es ist gespeichert.** 🎉\n\n- **a) bis c):** Alle Werte stimmen. Du hast klar gezeigt, dass nahe c das Tempo schwächer und der Impuls stärker wächst als klassisch erwartet. Schon bei 160 MeV liegt die klassische Rechnung deutlich daneben.\n- **d):** 2,29 hast du richtig als γ gedeutet, also als Verhältnis von Gesamtenergie zu Ruheenergie, bei unveränderter Masse.\n- **Begründung:** Der Kern sitzt: Die klassische Physik setzt eine für alle gleiche Zeit voraus, und wegen p = γm₀v wachsen Impuls und Energie unbegrenzt, das Tempo aber nicht über c.\n\nEine kleine Ergänzung: Auch für die Energie muss die Formel ersetzt werden, und zwar durch E_kin = (γ − 1) · m₀c². Nur ein Faktor γ vor ½m₀v² genügt nicht. In c) hast du das schon richtig angewendet.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Ein Myonenstrahl für einen langen Tunnel“** (12 Punkte). Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal ab. Danach bewerte ich sie.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "443153d1-145c-5878-a270-64e895ec095e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "443153d1-145c-5878-a270-64e895ec095e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Myonenstrahl für einen langen Tunnel\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\n**Ein Myonenstrahl für einen langen Tunnel**\n\nEine für diese Aufgabe erfundene Anlage beschleunigt positive Myonen mit der Ladung +e. Danach fliegen die Myonen durch einen langen Tunnel. Myonen sind instabil. In dem System, in dem sie ruhen, leben sie im Mittel 2,20 µs. Ihre Ruheenergie ist m₀c² = 106 MeV. Rechne mit c = 3,00 · 10⁸ m/s = 300 m/µs. Verluste durch Strahlung und Stöße sowie Zerfälle während der Beschleunigung bleiben außer Acht.\n\n**A.** Ein erster Bauplan sieht Röhren mit schmalen Spalten dazwischen vor. An jedem Spalt soll beim Durchflug dieselbe Spannung liegen und die Myonen beschleunigen. Die Myonen starten fast in Ruhe am ersten Spalt. In den Röhren gibt es kein Feld. Durch jede Röhre soll ein Myon genau 5,0 ns lang fliegen. Umgepolt wird jeweils, während das Myon in einer Röhre ist. Die Flugzeit in den Spalten ist vernachlässigbar. Der Plan nennt diese Längen:\n\n| Röhre nach Spalt Nummer | 1 | 4 | 9 |\n|---|---|---|---|\n| Länge in m | 0,30 | 0,60 | 0,90 |\n\nZeige mit den Tabellenwerten, dass der Plan klassisch gerechnet ist. Bestimme die Spannung je Spalt, von der der Plan ausgeht. Bestimme auch den ersten Spalt, nach dem der Plan ein Tempo verlangt, das kein Myon erreichen kann. Begründe, welche Beziehung des klassischen Modells daran schuld ist und welche weiter gilt.\n\n**B.** Gebaut wird eine andere Anlage aus gleichen Modulen. Jedes Modul enthält mehrere Spalte. Für ein Myon addieren sich die Beschleunigungsspannungen in einem Modul zu 25 MV. Vor dem ersten Modul ist die kinetische Energie der Myonen vernachlässigbar. Hinter dem letzten Modul fliegen sie mit konstantem Tempo durch den feldfreien Tunnel. Er hat die Ruhelänge 1650 m. Eine gedachte Uhr, die mit einem Myon mitfliegt, soll für den Tunnel höchstens 2,20 µs anzeigen. Nimm zuerst an, dass sich die Energie der Myonen stufenlos einstellen lässt. Ermittle das kleinste Tempo, das dann reicht, und begründe deinen Ansatz. Gib an, wie lang der Tunnel im Ruhesystem der Myonen ist, wenn sie genau dieses kleinste Tempo haben. Bestimme danach die kleinste Anzahl ganzer Module, mit der die Anlage die Bedingung erfüllt.\n\n**C.** Die Anlage läuft zuerst mit 12 Modulen und nach einem Ausbau mit 24 Modulen. Uhren, die im Tunnel ruhen, messen für die 1650 m zuerst die Flugzeit 5,70 µs und nach dem Ausbau 5,56 µs. Die Werte sind auf 0,01 µs gerundet. Ein Berater folgert: „Die Myonen sind kaum schneller geworden. Also ist die Energie der neuen Module größtenteils verloren gegangen. Auch der Impuls p = m₀v ist nur um gut 2 % gewachsen. Und in ihrer mittleren Lebensdauer kommen die Myonen ebenfalls nur gut 2 % weiter.“\n\n- Prüfe rechnerisch, ob die Flugzeiten dazu passen, dass alle Module ihre volle Energie an die Myonen abgeben. Prüfe ebenso rechnerisch, ob die Flugzeit nach dem Ausbau auch dazu passen würde, dass der größte Teil der neuen Energie verloren geht. Beurteile damit die Aussage über die verlorene Energie.\n- Nimm für die folgenden Rechnungen zu Impuls und Strecke an, dass alle Module ihre volle Energie an die Myonen abgeben. Berechne den Faktor, um den der Impuls durch den Ausbau wächst. Vergleiche ihn mit der Aussage des Beraters und erkläre, warum sein Ansatz für den Impuls hier versagt.\n- Berechne für 12 und für 24 Module die Strecke, die ein Myon im Tunnelsystem während seiner mittleren Lebensdauer zurücklegt, und begründe deinen Ansatz. Denk dir den Tunnel dafür lang genug. Beurteile damit die letzte Aussage des Beraters.\n\n**D.** Für einen Versuch wird der Strahl so eingestellt, dass ein Myon im Tunnelsystem die Gesamtenergie 424 MeV hat. Früher schrieb man den Impuls eines bewegten Teilchens als p = m_rel · v und nannte m_rel „relativistische Masse“. Auf einer Infotafel steht:\n\n> „Satz eins: Das Myon hat im Beschleuniger Masse gewonnen und besitzt jetzt die vierfache Masse. Satz zwei: Auch eine mitfliegende Messstation würde diese vierfache Masse finden. Satz drei: Kommt das Myon in einem Metallblock zur Ruhe und zerfällt dort, haben alle Zerfallsprodukte zusammen deshalb die Energie 424 MeV.“\n\nLeite aus der früheren Schreibweise und den relativistischen Beziehungen für Impuls und Energie her, wie m_rel mit der Ruhemasse m₀ und wie es mit der Gesamtenergie E zusammenhängt. Erkläre damit, was der Faktor vier bedeutet und in welchem Bezugssystem er gilt. Beurteile jeden der drei Sätze mit Begründung. Gib an, wie viel Energie das Myon beim Abbremsen abgibt und wie groß die gesamte Energie seiner Zerfallsprodukte im Ruhesystem des Blocks ist. Der Block bleibt praktisch in Ruhe.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Du kannst sie auch als Foto hochladen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "443153d1-145c-5878-a270-64e895ec095e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der erste Bauplan**\n\nUmgepolt wird während des Röhrenflugs, und jede Flugzeit ist T = 5,0 ns. Also ist v = Länge/T:\n\n| n | v | v/c |\n|---|---|---|\n| 1 | 0,60 · 10⁸ m/s | 0,20 |\n| 4 | 1,20 · 10⁸ m/s | 0,40 |\n| 9 | 1,80 · 10⁸ m/s | 0,60 |\n\nDie Tempi verhalten sich wie 1 : 2 : 3 = √1 : √4 : √9. Klassisch gilt n·eU = ½m₀v², also v ∝ √n. **Der Plan ist also klassisch gerechnet.**\n\nSpannung: eU = ½ · 106 MeV · 0,20² = 2,12 MeV, also **U = 2,12 MV**. Probe bei n = 9: ½ · 106 · 0,36 = 19,08 = 9 · 2,12 ✓\n\nUnmögliches Tempo: v_n = 0,20c · √n ≥ c ergibt n ≥ 25. **Schon nach Spalt 25** verlangt der Plan v = c (Röhre 1,5 m), was ein Teilchen mit Ruhemasse nicht erreichen kann.\n\nSchuld ist E_kin = ½m₀v². Weiter gelten der Energiegewinn eU je Spalt, also E_kin = n·eU, und Länge = v·T.\n\n**B. Die Modulanlage**\n\nDie mitfliegende Uhr zeigt die Eigenzeit: τ = (L/v)/γ ≤ 2,20 µs. Daraus folgt\nγ·v/c ≥ L/(c·2,20 µs) = 1650/660 = 2,5.\n\nMit γβ = 2,5 ist γ = √(1 + 2,5²) = 2,693 und β = 2,5/2,693, also **v_min ≈ 0,928c**.\n\nTunnellänge im Ruhesystem der Myonen: L' = L/γ = 1650 m/2,693 ≈ **613 m**. Probe: 0,928 · 300 m/µs · 2,20 µs ≈ 613 m ✓\n\nEnergie: E_kin = (γ − 1) · 106 MeV = 179,4 MeV. Geteilt durch 25 MeV sind das 7,18, also **8 Module**.\nProbe: Mit 7 Modulen ist τ ≈ 2,24 µs (zu lang), mit 8 Modulen ≈ 2,03 µs ✓\n\n**C. Ausbau**\n\n*Flugzeiten bei voller Energie* (t = 5,50 µs/β):\n\n| Module | E_kin | γ | β | t |\n|---|---|---|---|---|\n| 12 | 300 MeV | 3,830 | 0,9653 | 5,70 µs |\n| 24 | 600 MeV | 6,660 | 0,9887 | 5,56 µs |\n\nBeides passt zu den Messungen.\n\n*Mit Verlust:* Ginge auch nur die Hälfte der neuen Energie verloren (E_kin = 450 MeV), wäre γ = 5,245, β = 0,9817 und t = 5,60 µs. Bei noch größerem Verlust wäre t noch länger. Das passt nicht zu 5,56 µs, auch nicht mit Rundung. (Wegen t ≤ 5,565 µs muss E_kin mindestens etwa 590 MeV sein.)\n\n**Die Aussage ist falsch.** Nahe c ändert sich das Tempo kaum, obwohl die Energie stark wächst.\n\n*Impuls:* p = γm₀v, also pc/(m₀c²) = γβ.\n- 12 Module: γβ = 3,697, p ≈ 392 MeV/c\n- 24 Module: γβ = 6,585, p ≈ 698 MeV/c\n- **Faktor 1,78**\n\nDer Berater erhält mit m₀v nur 0,9887/0,9653 = 1,024. Er lässt γ weg, und γ wächst um den Faktor 1,74.\n\n*Strecke:* Im Tunnelsystem lebt das Myon wegen der Zeitdilatation im Mittel γ · 2,20 µs. Also ist s = v · γτ₀ = γβ · c · τ₀ = γβ · 660 m.\n- 12 Module: **s ≈ 2,44 km**\n- 24 Module: **s ≈ 4,35 km**\n\nDie Strecke wächst um 78 %, nicht um gut 2 %. **Auch die letzte Aussage ist falsch**, weil neben dem Tempo auch die Lebensdauer im Tunnelsystem wächst.\n\n**D. Die Infotafel**\n\nAus p = m_rel·v und p = γm₀v folgt **m_rel = γm₀**. Mit E = γm₀c² folgt **m_rel = E/c²**.\n\nγ = 424/106 = 4. Die Gesamtenergie ist im Tunnelsystem viermal so groß wie die Ruheenergie, damit auch m_rel. Das gilt nur relativ zum Tunnel.\n\n- **Satz eins:** So nicht richtig. Das Myon hat Energie und Impuls gewonnen, seine Masse ist weiter 106 MeV/c². Vierfach ist nur die alte Rechengröße m_rel = E/c².\n- **Satz zwei:** Falsch. Für die mitfliegende Station ruht das Myon: p = 0, E = 106 MeV, γ = 1. Sie findet die einfache Masse. E² − (pc)² = (106 MeV)² ist in beiden Systemen gleich.\n- **Satz drei:** Falsch. Beim Abbremsen gibt das Myon seine kinetische Energie **424 − 106 = 318 MeV** an den Block ab. Danach ruht es und hat nur noch die Ruheenergie. Wegen der Energieerhaltung haben alle Zerfallsprodukte zusammen **106 MeV** im Ruhesystem des Blocks.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden mit 12 von 12 Punkten 🎉\n\nDie Prüfung ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Das hat gezählt |\n|---|---|---|\n| **A** Bauplan | 3/3 | Die klassische Rechnung hast du über v ∝ √n nachgewiesen. U = 2,12 MV und Spalt 25 stimmen. Du hast sauber getrennt: ½m₀v² versagt, eU je Spalt gilt weiter. |\n| **B** Module | 3/3 | Der Ansatz über die Eigenzeit führt richtig zu v ≈ 0,928 c, 613 m und 8 Modulen. Die Gegenprobe mit 7 Modulen belegt, dass 8 wirklich das Minimum ist. |\n| **C** Ausbau | 3/3 | Alle drei Behauptungen des Beraters hast du rechnerisch widerlegt. Der Impulsfaktor 1,78 und die Strecken 2,44 km und 4,35 km stimmen. |\n| **D** Infotafel | 3/3 | m_rel = γm₀ = E/c² ist hergeleitet, alle drei Sätze sind begründet beurteilt, und 318 MeV und 106 MeV stimmen. |\n\n**Zwei Ergänzungen aus der Musterlösung** (ohne Einfluss auf die Punkte):\n- **Zu A:** Der Bauplan ist schon lange vor Spalt 25 ungenau. Nach Spalt 9 sind es in Wirklichkeit etwa 0,53 c statt 0,60 c.\n- **Zu C:** Wegen γv = p/m₀ wächst die mittlere Strecke genau wie der Impuls, also ebenfalls um den Faktor 1,78. Das ist eine schnelle Kontrolle für deine beiden Strecken.\n\nAls Nächstes kommt **„Flächenladungsdichte nutzen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "443153d1-145c-5878-a270-64e895ec095e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "443153d1-145c-5878-a270-64e895ec095e",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "443153d1-145c-5878-a270-64e895ec095e",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 25.2
+   }
+  }
+ ]
+}

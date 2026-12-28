@@ -1,0 +1,1025 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7180fa1c-3141-5902-8302-5cdbc817de18",
+ "label": "photon-momentum-in-positron-emission-tomography",
+ "title": "Photonenimpuls in der Positronen-Emissions-Tomografie",
+ "taskId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+ "contentSha256": "sha256:4bcf6bb863b9bfcb6b1594b13c1b1fbf2b4a98cf27c19e477e505ef78d87942e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 53 the backend offered 2aa2ef4b-8204-59b9-ad53-71c994cd6180 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9f71fe8d26c60c89dc20f264169f75aa753c36637d92bc5346b235dbf44b7f27"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c86bfca0",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "dispersion-and-light-pulses",
+   "photon-momentum-in-positron-emission-tomography",
+   "electron-diffraction-by-crystals",
+   "which-path-information-in-a-quantum-interferometer",
+   "spectral-lines-and-missing-orders-in-a-diffraction-grating"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 118,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-c86bfca0/autopilot/walk-autopilot-transcript-118.json",
+   "finalSha256": "sha256:e87d0a3e885fea11d7b7918f5965cebbe60ee82a72bd70d5059cef688b0d0f16",
+   "sha256": "sha256:3c3641ce35241671194369937a321eff267ee61c0112075ceb48c1e2aa59bc64",
+   "bytes": 398998,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 152,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 48,
+   "firstGoalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+     "completed": true,
+     "turn": 60,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+     "completed": true,
+     "turn": 55,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 5,
+   "stoppedAtGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:410793acd4a4565a5059edd0163ec4822d9639750f8efcd5b236cb0b51b8c6c1",
+    "rubricRevision": "sha256:171d79f10832a3d41879f11a6ce7e393a5a169f8da062969854a14b0ddcdf556",
+    "fingerprint": "sha256:579af01caefe263bda89bd0e11e7aca36c7f2b065138db81a8b0adfb40edb9c1",
+    "passedAt": "2026-12-28T01:16:04.453115Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 62,
+   "taskCoverage": 1,
+   "handedInTurn": 63,
+   "evaluatedInTurn": 63,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 63,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 63,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:410793acd4a4565a5059edd0163ec4822d9639750f8efcd5b236cb0b51b8c6c1",
+    "rubricRevision": "sha256:171d79f10832a3d41879f11a6ce7e393a5a169f8da062969854a14b0ddcdf556",
+    "fingerprint": "sha256:579af01caefe263bda89bd0e11e7aca36c7f2b065138db81a8b0adfb40edb9c1",
+    "passedAt": "2026-12-28T01:16:04.453115Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+   "toTitle": "Bragg-Bedingung anwenden",
+   "to": {
+    "block": "electron-diffraction-by-crystals",
+    "unitId": "a190307b-38c6-575f-ae3f-9865a622ca5f"
+   },
+   "turn": 63,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 55,
+   "goalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 62,
+   "goalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 7
+  },
+  {
+   "turn": 63,
+   "goalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:12:02.391Z",
+   "endedAt": "2026-12-28T01:14:00.984Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:14:01.825Z",
+   "endedAt": "2026-12-28T01:16:10.981Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d": "Antimaterie und Paarvernichtung",
+  "2aa2ef4b-8204-59b9-ad53-71c994cd6180": "Compton-Effekt",
+  "4b2a6794-74c4-5cd5-90a4-2d472f317473": "Wo steckt das markierte Korn in der Mischtrommel?",
+  "81c0d811-e6de-5489-8415-3b257c734a2e": "Bragg-Bedingung anwenden",
+  "c71315c1-f329-4289-a145-d99819da7bad": "Interferenzphänomene an Einzelspalt, Doppelspalt und Gitter experimentell untersuchen",
+  "8fe0ebf1-8256-53d2-9b01-fdb945e57a59": "Linsenaugen im Tierreich physikalisch vergleichen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.7187,
+  "learnerUsd": 0.1154,
+  "totalUsd": 0.8341
+ },
+ "startedAt": "2026-12-28T01:12:02.391Z",
+ "finishedAt": "2026-12-28T01:16:10.981Z",
+ "transcript": [
+  {
+   "index": 48,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Linsenaugen im Tierreich physikalisch vergleichen\n\nEs geht um die Frage: **Sieht eine Katze schärfer als wir?**\n\nIn einem erfundenen Tierheft steht: „Katzen sehen abends viel besser als Menschen. Sie finden einen großen Ball noch bei viel schwächerem Licht.“ Außerdem ist die Pupille der Katze abends viel weiter als unsere.\n\n**Was meinst du: Erkennt die Katze deshalb auch feinere Einzelheiten?** Begründe kurz, was die weite Pupille bewirkt und welche Angaben über das Auge du für eine Antwort noch bräuchtest.\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Falls du zu diesem Ziel schon Aufgaben gelöst hast, schreib mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c71315c1-f329-4289-a145-d99819da7bad"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Compton-Effekt\n\nEs geht darum, was Stöße mit Licht über die Natur von Strahlung verraten.\n\nStell dir eine PET-Aufnahme vor: Ein Photon mit $511\\,\\mathrm{keV}$ fliegt nach rechts und trifft im Gewebe auf ein fast ruhendes Elektron. Danach fliegt es nach oben weiter und hat nur noch $256\\,\\mathrm{keV}$.\n\n**Was denkst du: Wo ist die restliche Energie geblieben, und in welche Richtung bewegt sich das Elektron danach ungefähr?** Begründe deine Vermutung kurz. Was passiert dabei wohl mit der Wellenlänge des Photons?\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+      "redirect": true,
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die restlichen 255 keV hat wohl das Elektron als Bewegungsenergie bekommen, und wegen der Impulserhaltung fliegt es schräg nach rechts unten (etwa 27° unter der ursprünglichen Richtung, weil es 511 keV/c nach rechts und 256 keV/c nach unten mitbekommen muss). Das Photon hat danach nur noch etwa halb so viel Energie, wegen E = h·c/λ ist seine Wellenlänge also ungefähr doppelt so groß.",
+   "coach": [
+    "Das passt alles. Das Elektron bekommt $255\\,\\mathrm{keV}$, deine $27^\\circ$ nach rechts unten stimmen, und die Wellenlänge wächst von etwa $2{,}43$ auf $4{,}85\\,\\mathrm{pm}$.\n\nDieser Stoß eines Photons mit einem fast freien Elektron ist der **Compton-Effekt**. Offen ist noch, was er über die Natur der Strahlung aussagt. Das prüfst du an einem neuen Fall.\n\n### Röntgenstrahlung trifft auf Graphit\n\nRöntgenstrahlung mit der Wellenlänge $71{,}0\\,\\mathrm{pm}$ trifft auf ein Stück Graphit. Graphit besteht aus Kohlenstoff. Unter verschiedenen Winkeln zur Strahlrichtung wird die Wellenlänge der gestreuten Strahlung gemessen. Dazu lässt man sie an einem Kristall beugen. Die Werte sind für diese Übung mit dem Modell berechnet.\n\n| Streuwinkel | $45^\\circ$ | $90^\\circ$ | $135^\\circ$ |\n|---|---|---|---|\n| Wellenlänge in $\\mathrm{pm}$ | $71{,}7$ | $73{,}4$ | $75{,}1$ |\n\nBenutze $h=4{,}14\\cdot10^{-15}\\,\\mathrm{eV\\,s}$ und $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$.\n\n**a)** Berechne die Energie eines Photons vor der Streuung und nach der Streuung um $90^\\circ$. Wie viel Energie bekommt das Elektron?\n\n**b)** Beschreibe, wie die abgegebene Energie vom Streuwinkel abhängt. Erkläre das mit dem Impuls.\n\n**c)** Tarek sagt: „Der Versuch beweist, dass Röntgenstrahlung aus kleinen Kugeln besteht. Mit Wellen hat sie nichts zu tun.“ Was ist daran richtig, was ist falsch?\n\n**d)** Unter jedem Winkel misst man zusätzlich Strahlung mit fast genau $71{,}0\\,\\mathrm{pm}$. Zu was für einem Stoßpartner dieser Photonen passt das? Begründe mit Energie und Impuls."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Energien** (h·c = 4,14·10⁻¹⁵ eVs · 3,00·10⁸ m/s = 1,242·10⁻⁶ eVm)\n\n- vorher: E = 1,242·10⁻⁶ eVm / 71,0·10⁻¹² m ≈ 17,49 keV\n- nach 90°: E' = 1,242·10⁻⁶ eVm / 73,4·10⁻¹² m ≈ 16,92 keV\n- Elektron: E − E' ≈ 0,57 keV (die Bindungsenergie vernachlässige ich)\n\n**b) Abhängigkeit vom Winkel**\n\nBei 45° werden etwa 0,17 keV abgegeben, bei 90° 0,57 keV und bei 135° 0,96 keV. Je größer der Streuwinkel, desto mehr Energie geht ans Elektron.\n\nDas Photon hat den Impuls p = h/λ, und sein Betrag ändert sich hier nur wenig. Je stärker es aber umgelenkt wird, desto größer ist der Unterschied zwischen den Impulsvektoren vorher und nachher. Diesen Unterschied bekommt das Elektron. Mehr Impuls heißt mehr Bewegungsenergie (≈ p²/2m), die dem Photon fehlt. Deshalb wird seine Wellenlänge größer.\n\n**c) Tareks Aussage**\n\nRichtig ist: Die Strahlung tauscht Energie und Impuls in einzelnen Portionen aus, und jedes Photon stößt wie ein Teilchen mit einem Elektron. Eine klassische Welle würde die Elektronen mit ihrer eigenen Frequenz schwingen lassen, und diese würden mit derselben Wellenlänge abstrahlen. Die winkelabhängige Verschiebung erklärt das nicht.\n\nFalsch ist: Photonen sind keine kleinen Kugeln, und „nichts mit Wellen zu tun“ stimmt nicht. Die Wellenlänge wird hier gerade durch Beugung am Kristall gemessen, also mit einer Welleneigenschaft. Auch E = h·c/λ und p = h/λ enthalten die Wellenlänge. Der Versuch zeigt die Teilchenseite, widerlegt aber die Wellenseite nicht.\n\n**d) Unverschobene Strahlung**\n\nDas passt zu einem sehr schweren Stoßpartner: einem fest gebundenen Elektron, bei dem praktisch das ganze Kohlenstoffatom den Rückstoß aufnimmt. Das Atom ist etwa 12 · 1836 ≈ 22 000-mal so schwer wie ein Elektron. Es kann den nötigen Impuls aufnehmen, bekommt dabei aber wegen p²/2M fast keine Energie: bei 90° etwa 570 eV / 22 000 ≈ 0,03 eV. Das Photon behält also fast seine ganze Energie und damit seine Wellenlänge. Die Verschiebung wäre nur rund 2,43 pm / 22 000 ≈ 0,0001 pm, das ist bei dieser Messung nicht zu sehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **Der Compton-Effekt ist damit gemeistert und gespeichert.**\n\n- **a)** 17,49 keV, 16,92 keV und rund 0,57 keV für das Elektron stimmen.\n- **b)** Du hast den Trend beziffert und richtig begründet: Die stärkere Umlenkung verlangt eine größere Impulsänderung, auch wenn sich der Betrag des Photonenimpulses kaum ändert.\n- **c)** Du trennst sauber zwischen dem, was für Teilchen spricht, und dem, wofür man das Wellenmodell weiter braucht.\n- **d)** Der Rückstoß auf das ganze Atom erklärt die unverschobene Linie, und deine Abschätzung dazu passt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt **Antimaterie und Paarvernichtung**.\n\n**Ist es dir recht, wenn wir so weitermachen, oder hast du noch Fragen zum Compton-Effekt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 11
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Zum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenkomponente und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "7180fa1c-3141-5902-8302-5cdbc817de18",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Antimaterie und Paarvernichtung\n\nZwei Detektoren auf gegenüberliegenden Seiten eines Rings melden fast gleichzeitig je ein Photon mit etwa **511 keV**. Genau dieses Signal nutzt die PET (Positronen-Emissions-Tomografie) in der Medizin.\n\n**Was meinst du: Woher kommen diese beiden Photonen, und warum fliegen sie in entgegengesetzte Richtungen?**\n\nEine erste Vermutung reicht. Die Impulserhaltung und den Photonenimpuls $p = E/c$ kennst du schon und kannst sie hier nutzen. Wenn dir das Thema neu ist, sag „erklär es mir“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ein Positron aus dem radioaktiven Tracer trifft im Körper auf ein Elektron, beide zerstrahlen und ihre Ruheenergie (je 511 keV) wird zu zwei Photonen. Weil das Paar vorher fast in Ruhe ist, also Gesamtimpuls null hat, müssen die Photonen mit gleich großem Impuls $p = E/c$ in entgegengesetzte Richtungen fliegen.",
+   "coach": [
+    "Das stimmt, und die Begründung trägt: Die Ruheenergie beider Teilchen (zusammen 1022 keV) verteilt sich auf zwei Photonen. Weil der Gesamtimpuls null bleibt, sind ihre Impulse entgegengesetzt gleich groß, und damit bekommt jedes 511 keV.\n\nJetzt wendest du das an. Dabei geht es auch um das Positron selbst, um das PET-Messsignal und darum, was passiert, wenn das Paar nicht ganz ruht.\n\n### Wo sitzt der Zucker im Stängel?\n\nEine Pflanze hat Kohlenstoffdioxid aufgenommen, dessen Kohlenstoffkerne Positronen aussenden. Der Kohlenstoff steckt nun in Zucker. Die Pflanze steht zwischen zwei ebenen Detektorplatten. In der betrachteten Ebene liegt die linke Platte bei $x=-10$ und die rechte bei $x=10$. Alle Koordinaten sind in cm angegeben.\n\nDie Positronen stammen von einer einzigen kleinen Stelle. Sie vernichten sich dort mit Elektronen. Kein Photon wird unterwegs abgelenkt. Nimm für a) bis c) an, dass der Gesamtimpuls jedes Paares vor der Vernichtung null ist. Zwei Ereignisse wurden für diese Übung ausgedacht:\n\n| Ereignis | Treffer links | Treffer rechts |\n|---|---|---|\n| erstes | $(-10\\mid2)$ | $(10\\mid6)$ |\n| zweites | $(-10\\mid8)$ | $(10\\mid-4)$ |\n\n**a)** Vergleiche Masse und Ladung von Positron und Elektron. Erkläre mit dem Impuls, warum nicht beide Photonen eines Paares auf der rechten Platte landen.\n\n**b)** Bestimme die Stelle, von der die Positronen stammen.\n\n**c)** Mira sagt: „Beide Photonen sind gleich schnell. Also liegt die Vernichtung in der Mitte zwischen den Treffern.“ Prüfe das mit beiden Ereignissen und finde ihren Denkfehler.\n\n**d)** Bei einem anderen Paar wird genauer gemessen. Beide Photonen haben 511 keV, gerundet auf ganze keV. Der Winkel zwischen ihren Richtungen beträgt aber $179{,}4^\\circ$. Was folgt daraus für das Paar kurz vor der Vernichtung? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Masse, Ladung, Impuls**\nPositron und Elektron haben die gleiche Masse (Ruheenergie je 511 keV). Ihre Ladungen sind gleich groß, aber entgegengesetzt: $+e$ und $-e$.\nDer Gesamtimpuls vorher ist null, also muss $\\vec p_1+\\vec p_2=0$ sein, und damit $\\vec p_2=-\\vec p_1$. Würden beide Photonen rechts landen, hätten beide einen Impuls mit positiver $x$-Komponente. Die Summe wäre dann größer als null, was der Impulserhaltung widerspricht.\n\n**b) Ursprungsstelle**\nDie Photonen fliegen genau entgegengesetzt, die Quelle liegt also auf der Verbindungsgeraden der beiden Treffer. Weil beide Ereignisse von derselben Stelle stammen, ist sie der Schnittpunkt der Geraden.\n- Gerade 1: $m=\\frac{6-2}{20}=0{,}2$, also $y=0{,}2x+4$\n- Gerade 2: $m=\\frac{-4-8}{20}=-0{,}6$, also $y=-0{,}6x+2$\n\nGleichsetzen: $0{,}8x=-2$, also $x=-2{,}5$ und $y=3{,}5$.\nDie Stelle ist $(-2{,}5\\mid3{,}5)$. Probe in Gerade 2: $-0{,}6\\cdot(-2{,}5)+2=3{,}5$ ✓\n\n**c) Miras Aussage**\nDie Mitten zwischen den Treffern sind $(0\\mid4)$ beim ersten und $(0\\mid2)$ beim zweiten Ereignis. Das sind zwei verschiedene Punkte, obwohl beide Paare von derselben Stelle kommen. Also stimmt die Aussage nicht.\nIhr Denkfehler: Gleich schnell heißt nicht gleich weit. Die Mitte wäre es nur, wenn beide Photonen gleichzeitig ankämen. Beim ersten Ereignis sind die Wege $\\sqrt{7{,}5^2+1{,}5^2}\\approx7{,}65$ cm (links) und $\\sqrt{12{,}5^2+2{,}5^2}\\approx12{,}75$ cm (rechts). Das rechte Photon kommt also $\\Delta t=5{,}1\\,\\text{cm}/c\\approx0{,}17$ ns später an.\n\n**d) Winkel $179{,}4^\\circ$**\nDie Impulse heben sich nicht genau auf, also hatte das Paar kurz vor der Vernichtung einen Gesamtimpuls ungleich null. Es war nicht in Ruhe.\nJedes Photon hat $p_\\gamma=511$ keV/c, die Abweichung von $180^\\circ$ ist $0{,}6^\\circ$:\n$$p=2\\cdot511\\,\\tfrac{\\text{keV}}{c}\\cdot\\sin(0{,}3^\\circ)\\approx5{,}4\\,\\tfrac{\\text{keV}}{c}$$\nDieser Impuls steht fast senkrecht zur Flugrichtung der Photonen. Ein größerer Anteil längs der Richtung würde die beiden Energien verschieden machen ($\\Delta E\\approx p_\\parallel c$), sie sind aber auf etwa 1 keV gleich.\nGeschwindigkeit des Paares (Masse $2m_e$, nichtrelativistisch): $\\frac{v}{c}=\\frac{pc}{2m_ec^2}=\\frac{5{,}4}{1022}\\approx0{,}0052$, also $v\\approx1{,}6\\cdot10^6$ m/s.\nKontrolle: Die Bewegungsenergie ist $\\frac{(pc)^2}{4m_ec^2}\\approx0{,}014$ keV. Das ändert an den gerundeten 511 keV nichts und passt also.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Aus meiner Sicht beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n- **a)** Du hast Masse und Ladung richtig verglichen und die Flugrichtungen sauber über die $x$-Komponenten der Impulse begründet.\n- **b)** Der Schnittpunkt $(-2{,}5\\mid3{,}5)$ stimmt.\n- **c)** Du hast Miras Regel mit den beiden verschiedenen Mittelpunkten widerlegt. Auch die verschieden langen Wege und der Zeitunterschied von etwa 0,17 ns passen.\n- **d)** Besonders stark: Du hast nicht nur auf einen Gesamtimpuls ungleich null geschlossen, sondern ihn abgeschätzt. Mit den gleichen Energien hast du auch begründet, dass er fast quer zur Flugrichtung steht.\n\nIn dieser Einheit ist jetzt **1 Lernkarte** fällig. Danach geht es mit dem nächsten Thema weiter.\n\n**Ist es okay, wenn wir mit der Karte weitermachen, oder hast du noch Fragen zur Paarvernichtung?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenkomponente und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "7180fa1c-3141-5902-8302-5cdbc817de18",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt. Ich habe als Nächstes eine Prüfung für dich gestartet, hier ist die Aufgabe.\n\nDein aktives Lernziel: Wo steckt das markierte Korn in der Mischtrommel?\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab.\n\n---\n\nIn einer Mischtrommel voll Sand steckt ein einzelnes markiertes Korn. Es sendet Positronen aus. Jedes Positron vernichtet sich praktisch am Ort des Korns mit einem Elektron. Dabei entstehen zwei Photonen.\n\nDie Trommel ist für die Messung angehalten. Alles spielt sich in einer Ebene ab. Alle Koordinaten sind in $\\mathrm{cm}$ angegeben. Die Trommel hat den Radius $20\\,\\mathrm{cm}$ und den Mittelpunkt $(0\\mid0)$. Vier Detektorplatten bilden ein Quadrat um sie: links bei $x=-30$, rechts bei $x=30$, unten bei $y=-30$ und oben bei $y=30$. Jedes Photon wird höchstens einmal abgelenkt. Zwischen dem Ablenkwinkel und der Energie eines Photons, das mit $511\\,\\mathrm{keV}$ startet, besteht dieser Zusammenhang:\n\n| Ablenkwinkel | $0^\\circ$ | $30^\\circ$ | $60^\\circ$ | $90^\\circ$ | $120^\\circ$ |\n|---|---|---|---|---|---|\n| Energie danach in $\\mathrm{keV}$ | $511$ | $451$ | $341$ | $256$ | $204$ |\n\nBenutze $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$, $h=4{,}14\\cdot10^{-15}\\,\\mathrm{eV\\,s}$, $1\\,\\mathrm{eV}=1{,}60\\cdot10^{-19}\\,\\mathrm{J}$ und die Elektronenmasse $m_e=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$. Alle Messwerte sind für diese Aufgabe ausgedacht.\n\n### A\n\nVorab misst ein besonders genauer Detektor die Photonen eines einzelnen Paares, die nicht abgelenkt wurden. Ein Photon fliegt genau nach rechts und hat $520\\,\\mathrm{keV}$. Das andere fliegt genau nach links und hat $502\\,\\mathrm{keV}$. Beide Energien sind auf ganze $\\mathrm{keV}$ gerundet.\n\n- Bestimme näherungsweise Betrag und Richtung des Impulses, den das Elektron-Positron-Paar vor der Vernichtung hatte.\n- Leite dann mit Energie- und Impulserhaltung her, welche Energie jedes der beiden Photonen hätte, wenn das Paar vollständig geruht hätte. Geh dabei von den Massen der beiden Teilchen aus.\n- Vergleiche außerdem Masse und Ladung des Positrons mit denen des Elektrons und zeige, dass die Ladung bei der Vernichtung erhalten bleibt.\n\n### B\n\nNun wird das Korn gesucht. Bei jedem der drei Ereignisse kamen beide Treffer fast gleichzeitig an. Jeder gemessene Energiewert kann um höchstens $5\\,\\mathrm{keV}$ vom tatsächlichen Wert abweichen.\n\n| Ereignis | ein Treffer | Energie in $\\mathrm{keV}$ | anderer Treffer | Energie in $\\mathrm{keV}$ |\n|---|---|---|---|---|\n| erstes | $(-30\\mid9)$ | $509$ | $(30\\mid-11)$ | $513$ |\n| zweites | $(-30\\mid-21)$ | $512$ | $(30\\mid9)$ | $508$ |\n| drittes | $(-30\\mid-3)$ | $511$ | $(18\\mid30)$ | $256$ |\n\nRechne in B und C mit einem vereinfachten Modell. Der Gesamtimpuls jedes Paares ist vor der Vernichtung null. Passt eine gemessene Energie im Rahmen der Genauigkeit zu einem Wert der ersten Tabelle, dann gilt genau der zugehörige Ablenkwinkel.\n\n- Bestimme den Ort des Korns in diesem Modell.\n- Begründe für jedes Ereignis, ob du es für die Ortsbestimmung benutzt.\n- Erkläre außerdem, warum ein einzelnes brauchbares Ereignis den Ort nicht festlegt.\n\n### C\n\nBetrachte ein Ereignis, das du in B nicht für die Ortsbestimmung benutzt hast.\n\n- Rekonstruiere im Modell aus B die Wege seiner beiden Photonen vom Korn bis zu den Platten.\n- Gib die Koordinaten aller Punkte an, an denen ein Photon startet, seine Richtung ändert oder auftrifft.\n- Begründe die anfänglichen Flugrichtungen mit einem Erhaltungssatz.\n- Berechne außerdem, wie weit die Verbindungslinie der beiden Treffer an der $x$-Koordinate des Korns über oder unter dem Korn verläuft.\n\n### D\n\nIn einem Vorversuch trifft ein schmaler Strahl aus Photonen mit je $511\\,\\mathrm{keV}$ auf eine dünne Sandprobe. Ein Detektor steht unter $45^\\circ$ zur Strahlrichtung. Er zählt die Photonen einzeln und misst die Energie jedes Photons. Einmal läuft die Quelle mit voller Stärke, einmal sendet sie nur ein Viertel der Photonen aus.\n\n| Quelle | Photonen pro Minute | häufigste Energie je Photon in $\\mathrm{keV}$ |\n|---|---|---|\n| volle Stärke | $1200$ | $395$ |\n| ein Viertel | $300$ | $395$ |\n\nEine Technikerin erklärt: „Der Sand schwächt die Welle, wie dunkles Glas das Licht schwächt. Deshalb misst der Detektor weniger als $511\\,\\mathrm{keV}$. Ein Teilchenmodell brauche ich dafür nicht.“\n\n- Beurteile diese Erklärung mit den Messwerten.\n- Erkläre mit Energie und Impuls, was mit einem einzelnen Photon im Sand geschehen ist, das im Detektor mit $395\\,\\mathrm{keV}$ ankommt.\n- Berechne außerdem die Wellenlänge dieses Photons."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A\n\n**Impuls des Paares vorher**\n\nDer Impuls ist erhalten, und für jedes Photon gilt $p=E/c$. Nach rechts zähle ich positiv:\n\n$$p=\\frac{520-502}{c}\\,\\text{keV}=18\\,\\tfrac{\\text{keV}}{c}=\\frac{18\\cdot10^3\\cdot1{,}60\\cdot10^{-19}\\,\\text J}{3{,}00\\cdot10^8\\,\\text{m/s}}\\approx9{,}6\\cdot10^{-24}\\,\\tfrac{\\text{kg m}}{\\text s}$$\n\nEr zeigt **nach rechts**. Wegen der Rundung ist er auf etwa $\\pm1$ keV/c genau.\n\n**Ruhendes Paar**\n- Impuls: $0=\\frac{E_1}{c}-\\frac{E_2}{c}$, also $E_1=E_2=E$.\n- Energie: $2m_ec^2=2E$, also $E=m_ec^2$. Die Bindungsenergie vernachlässige ich.\n\n$E=9{,}11\\cdot10^{-31}\\cdot(3{,}00\\cdot10^8)^2\\,\\text J=8{,}20\\cdot10^{-14}\\,\\text J\\approx512\\,\\text{keV}$\n\nDas passt bis auf die Rundung der Konstanten zu 511 keV.\n\n**Masse und Ladung:** Positron und Elektron haben die gleiche Masse. Die Ladungen sind $+e$ und $-e$. Vorher ist die Summe $+e+(-e)=0$, nachher auch, weil Photonen ungeladen sind.\n\n## B\n\n**Benutzung der Ereignisse**\n- Erstes: 509 und 513 keV passen innerhalb von 5 keV zu 511, also $0^\\circ$. Ich **benutze** es.\n- Zweites: 512 und 508 keV, ebenfalls $0^\\circ$. Ich **benutze** es.\n- Drittes: 256 keV bedeutet, dass ein Photon um $90^\\circ$ abgelenkt wurde. Die Verbindungslinie der Treffer geht dann nicht durch das Korn. Ich **benutze es nicht**.\n\n**Ort**\n\nBei Gesamtimpuls null fliegen die Photonen entgegengesetzt. Ohne Ablenkung liegt das Korn daher auf der Verbindungsgeraden.\n- Gerade 1: $y=-\\frac13x-1$\n- Gerade 2: $y=\\frac12x-6$\n\nGleichsetzen: $\\frac56x=5$, also $x=6$ und $y=-3$.\n\n**Das Korn liegt bei $(6\\mid-3)$.** Probe: $\\frac12\\cdot6-6=-3$ ✓. Es liegt in der Trommel, denn $\\sqrt{45}\\approx6{,}7<20$.\n\n**Ein einzelnes Ereignis** liefert nur eine Gerade. Jeder Punkt darauf innerhalb der Trommel kommt als Ursprung in Frage. „Fast gleichzeitig“ ist zu ungenau, um den Punkt festzulegen, denn 3 cm Wegunterschied sind nur 0,1 ns. Erst der Schnitt mit einer zweiten Geraden gibt den Ort.\n\n## C (drittes Ereignis)\n\n**Anfangsrichtungen:** Der Gesamtimpuls ist null, also gilt $\\vec p_1=-\\vec p_2$. Die Photonen starten entgegengesetzt.\n\n**Photon 1** (511 keV, nicht abgelenkt): Es startet in $(6\\mid-3)$ und trifft in $(-30\\mid-3)$ auf. Es fliegt also waagerecht nach links.\n\n**Photon 2** startet in $(6\\mid-3)$ waagerecht nach rechts. Es wird um $90^\\circ$ abgelenkt und muss $(18\\mid30)$ erreichen. Also knickt es bei **$(18\\mid-3)$** nach oben ab und trifft in $(18\\mid30)$ auf.\n\nProbe: Der Knickpunkt liegt in der Trommel, denn $\\sqrt{18^2+3^2}\\approx18{,}2<20$ ✓.\n\n**Verbindungslinie der Treffer:** $m=\\frac{33}{48}=\\frac{11}{16}$. Bei $x=6$ ist $y=-3+\\frac{11}{16}\\cdot36=21{,}75$. Die Linie verläuft also **24,75 cm über dem Korn**.\n\n## D\n\n**Beurteilung:** Die Erklärung ist falsch.\n- Ein Viertel der Quellstärke gibt ein Viertel der Zählrate (1200 auf 300), aber die Energie je Photon bleibt 395 keV.\n- Schwächen wie bei dunklem Glas heißt, dass weniger ankommt. Die Frequenz und damit $E=hf$ ändert sich dabei nicht. Im Wellenbild würde man hinter dem Sand die ursprüngliche Frequenz erwarten.\n- Der Sand kann zwar Photonen wegnehmen, das erklärt aber nicht die kleinere Energie jedes einzelnen.\n\n**Was mit dem Photon geschah:** Es hat an einem (fast freien, ruhenden) Elektron gestreut (Compton-Effekt), hier um $45^\\circ$. Das passt zur Tabelle, denn 395 liegt zwischen 451 und 341. Zur Kontrolle: $E'=\\frac{511}{1+(1-\\cos45^\\circ)}\\approx395$ keV ✓.\n\n- Energie: Das Elektron erhält $511-395=116$ keV als Bewegungsenergie.\n- Impuls in Strahlrichtung: $p_x=511-395\\cos45^\\circ\\approx232$ keV/c\n- Impuls quer: $p_y=-395\\sin45^\\circ\\approx-279$ keV/c (vom Detektor weg)\n- Betrag: $p_e\\approx363$ keV/c $\\approx1{,}94\\cdot10^{-22}$ kg m/s, etwa $50^\\circ$ zur Strahlrichtung\n\nProbe: $\\sqrt{363^2+511^2}-511\\approx116$ keV ✓\n\n**Wellenlänge**\n$$\\lambda=\\frac{hc}{E}=\\frac{4{,}14\\cdot10^{-15}\\cdot3{,}00\\cdot10^8}{395\\cdot10^3}\\,\\text m\\approx3{,}14\\cdot10^{-12}\\,\\text m=3{,}14\\,\\text{pm}$$\n\nDas ist länger als vorher (etwa 2,43 pm), was zum Energieverlust passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nAus meiner Sicht hast du die Prüfung gemeistert, und das ist so gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Paarimpuls, ruhendes Paar, Ladung | 3 / 3 | $18\\,\\mathrm{keV}/c$ nach rechts, gleiche Energien sauber aus dem Impulssatz begründet, $m_ec^2$ für jedes Photon, Masse und Ladung richtig verglichen |\n| **B** Ort des Korns | 3 / 3 | Drittes Ereignis mit Begründung ausgeschlossen, Schnittpunkt $(6\\mid-3)$, eine einzelne Linie lässt den Ort offen |\n| **C** Gestreutes Ereignis | 3 / 3 | Beide Wege mit Knick bei $(18\\mid-3)$, Impulserhaltung als Begründung, Linie 24,75 cm über dem Korn |\n| **D** Compton-Streuung | 3 / 3 | Erklärung mit Zählrate und gleichbleibender Energie widerlegt, Stoß mit einem Elektron, $\\lambda\\approx3{,}14\\,\\mathrm{pm}$ |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein. In D bist du mit Betrag und Richtung des Elektronenimpulses und der Kontrolle über die Compton-Formel sogar weiter gegangen als verlangt. Eine Einschränkung des Modells nennt die Musterlösung zu B noch: In Wirklichkeit könnte eine sehr kleine Ablenkung innerhalb der Messgenauigkeit von 5 keV unbemerkt bleiben.\n\nAls nächstes Thema kommt die **Bragg-Bedingung**. **Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b2a6794-74c4-5cd5-90a4-2d472f317473",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81c0d811-e6de-5489-8415-3b257c734a2e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 23.9
+   }
+  }
+ ]
+}

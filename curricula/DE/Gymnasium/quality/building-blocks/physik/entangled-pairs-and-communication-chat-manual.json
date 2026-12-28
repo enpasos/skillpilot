@@ -1,0 +1,1102 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "4e9a85c8-f1d2-5516-a615-2301863a6214",
+ "label": "entangled-pairs-and-communication",
+ "title": "Verschränkte Paare und Nachrichten",
+ "taskId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+ "contentSha256": "sha256:0826449e9941e6922d44387386a0a31983ecc1e529a0f656de62bd68db7276b4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a278096621e489e0ee0b8b21a6338ee6c6769321d1b3674b0574a56d8fedce52"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-fe82f5c2",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "measuring-earth-s-magnetic-field-with-a-compass-needle",
+   "locating-signals-in-an-mri-scanner",
+   "blood-flow-through-a-narrowed-vessel",
+   "energy-balance-in-alpha-decay",
+   "from-detector-counts-to-radiation-dose",
+   "entangled-pairs-and-communication"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-fe82f5c2/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:caa4926d1cb4c9a0227480ea4bff3ed2673ef9460497988ec8f7932ccd277ce8",
+   "sha256": "sha256:741af848f7804cbf130fbf6dc6898600d3600938bd218654f53889e3e47736b6",
+   "bytes": 374663,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 143,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 93,
+   "firstGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 92
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+     "completed": true,
+     "turn": 99,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 95,
+   "conversation": 11,
+   "stoppedAtGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 96,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 9,
+    "maxPoints": 9,
+    "passingPoints": 7.5,
+    "taskRevision": "sha256:99b5a8d1f2a01f0dbf6b4a002cfffc742f8966219f8eee695f6020b4a6dece10",
+    "rubricRevision": "sha256:85b1214edc78a8fe67bd5f37ecbd85dfe201d06af7c9f87bc0e34002acfa4778",
+    "fingerprint": "sha256:fe7c7e403115dc2fbd7aef10c3f2e54e3f5a1212a795525ea66dda05ced5ca57",
+    "passedAt": "2026-12-28T01:28:20.109853Z"
+   },
+   "earnedPoints": 9,
+   "maxPoints": 9,
+   "passingPoints": 7.5,
+   "presentedInTurn": 102,
+   "taskCoverage": 1,
+   "handedInTurn": 103,
+   "evaluatedInTurn": 103,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 103,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 9,
+   "savedInTurn": 103,
+   "receipt": {
+    "earnedPoints": 9,
+    "maxPoints": 9,
+    "passingPoints": 7.5,
+    "taskRevision": "sha256:99b5a8d1f2a01f0dbf6b4a002cfffc742f8966219f8eee695f6020b4a6dece10",
+    "rubricRevision": "sha256:85b1214edc78a8fe67bd5f37ecbd85dfe201d06af7c9f87bc0e34002acfa4778",
+    "fingerprint": "sha256:fe7c7e403115dc2fbd7aef10c3f2e54e3f5a1212a795525ea66dda05ced5ca57",
+    "passedAt": "2026-12-28T01:28:20.109853Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "toTitle": "Eine Bewegung vorhersagen: der rollende Wagen",
+   "to": {
+    "outside": true
+   },
+   "turn": 106,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 92,
+   "goalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 102,
+   "goalId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 106,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:25:42.674Z",
+   "endedAt": "2026-12-28T01:26:16.542Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:26:18.753Z",
+   "endedAt": "2026-12-28T01:29:09.653Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dd725435-fcd1-5649-b1b2-ab93f23e032f": "Erklären, warum Verschränkung allein keine Nachricht überträgt",
+  "5a4cd02e-a287-5e3d-847f-8c415532228e": "Kann Alex mit verschränkten Photonen ein Bit senden?",
+  "d848a3f7-b4a8-51f4-8488-709ed645a82e": "Eine Bewegung vorhersagen: der rollende Wagen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "39eb74b9-41fa-5980-87d9-aaf819d9fc8b": "Lernkarten zur Verschränkung"
+ },
+ "cost": {
+  "coachUsd": 0.7299,
+  "learnerUsd": 0.1177,
+  "totalUsd": 0.8476
+ },
+ "startedAt": "2026-12-28T01:25:42.674Z",
+ "finishedAt": "2026-12-28T01:29:09.653Z",
+ "transcript": [
+  {
+   "index": 92,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erklären, warum Verschränkung allein keine Nachricht überträgt\n\n**Die Frage:** Zwei Stationen A und B liegen 30 km auseinander und erhalten Photonenpaare aus einer Quelle. Kann A damit ein frei gewähltes Bit an B schicken?\n\n**Das brauchst du dazu**\n\n- Jede Station stellt am Messgerät einen Winkel ein, die **Messeinstellung**. Sie ist frei wählbar. Das einzelne **Ergebnis** (+ oder −) ist dagegen Zufall.\n- **Verschränkt** heißt: Jedes Photon für sich zu beschreiben genügt nicht. Erst der gemeinsame Zustand sagt, wie oft die Zeichen zusammenpassen.\n- Bei einer einfachen idealen Quelle erhält A + und − gleich häufig. B erhält mit p = cos² δ dasselbe Zeichen wie A, wobei δ der Winkel zwischen den Einstellungen ist.\n\n**Beispiel:** 800 Paare, A misst bei 30°, B bei 0°, also p = 3/4.\n\n| erwartet | B + | B − |\n|---|---|---|\n| A + | 300 | 100 |\n| A − | 100 | 300 |\n\nA beeinflusst mit seinem Winkel, wie gut die Zeichen zusammenpassen. B sieht aber nur die eigene Liste, und darin stehen 400 + und 400 −.\n\n**Jetzt du: Eine Quelle, bei der Plus überwiegt**\n\nEine andere Quelle erzeugt verschränkte Photonenpaare, bei denen B häufiger + als − erhält. B misst immer bei 0°. A wählt 30° oder 60°. Die Tabelle nennt die Anzahlen, die das ideale Modell für je 1000 Paare erwartet. Ein Eintrag fehlt.\n\n| Einstellung an A | A +, B + | A +, B − | A −, B + | A −, B − |\n|---|---|---|---|---|\n| 30° | 600 | 50 | 200 | 150 |\n| 60° | 200 | 150 | fehlt | 50 |\n\n**a)** Bestimme für 30°, wie viele Paare mit gleichen Zeichen zu erwarten sind. Bestimme auch, wie oft B insgesamt ein + erwartet.\n\n**b)** Ermittle den fehlenden Eintrag. Nutze dafür dein Ergebnis aus a) und dein Wissen über Bs eigene Wahrscheinlichkeiten. Prüfe ihn danach mit der Gesamtzahl der Paare. B sagt: „Bei mir steht meistens +. Also will A mir ein + mitteilen.“ Finde den Fehler.\n\n**c)** In einem kurzen Test misst A bei 30°. In Runde 2 fällt Bs Gerät aus. A notiert für die Runden 1 bis 6 der Reihe nach +, +, −, +, −, +. B notiert die eigenen fünf Zeichen der Reihe nach, aber ohne Rundennummern: +, −, +, +, +. Jemand legt die Listen nebeneinander und vergleicht die ersten fünf Plätze. So findet er nur zwei Übereinstimmungen. Erkläre den Fehler und vergleiche richtig.\n\n**d)** In einem neuen Durchgang wechselt A zufällig zwischen den Einstellungen. Am Ende gibt es 1000 Paare zu jeder Einstellung. A schickt B nur Rundennummern und Zeichen. B findet bei etwa 1000 von 2000 Paaren gleiche Zeichen und meint: „Das ist die Hälfte, also hängen die Zeichen nicht zusammen.“ Zeige, dass die Anzahl zur Tabelle passt. Nenne die Angabe, die B fehlt. Widerlege Bs Schluss mit den Werten für 30°.\n\nWenn dir etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erklären, warum Verschränkung allein keine Nachricht überträgt\n\n**Die Frage:** Zwei Stationen A und B liegen 30 km auseinander. Eine Quelle schickt ihnen Paare verschränkter Photonen. Kann A damit ein frei gewähltes Bit, also eine 0 oder eine 1, an B senden?\n\n**Der Aufbau:**\n- Jede Station misst die Polarisation ihres Photons und erhält $+$ oder $-$.\n- Den Messwinkel kann jede Station frei wählen. Das einzelne Ergebnis ist Zufall.\n- Bei A sind $+$ und $-$ gleich wahrscheinlich.\n- B erhält mit der Wahrscheinlichkeit $p=\\cos^2\\delta$ dasselbe Zeichen wie A und mit $1-p$ das andere. Dabei ist $\\delta$ der Winkel zwischen den beiden Einstellungen.\n\n**A hat eine Idee:** B misst immer bei $0^\\circ$. Für eine „0“ misst A viele Paare lang bei $30^\\circ$, für eine „1“ bei $60^\\circ$. Dann ist $p=\\tfrac34$ beziehungsweise $p=\\tfrac14$.\n\n**Was meinst du:** Kann B allein an der eigenen Liste von $+$ und $-$ erkennen, welchen Winkel A gewählt hat? Begründe kurz, gern auch als erste Vermutung. Ein Tipp zum Start: Überlege, wie oft bei B insgesamt ein $+$ vorkommt.\n\nFalls das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel. Und wenn du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute nein: Bei B ist P(+) = ½·p (A hat +) + ½·(1−p) (A hat −) = ½, egal ob p = ¾ oder ¼. Bs Liste sieht also in beiden Fällen wie ein fairer Münzwurf aus, und den Unterschied sieht man erst, wenn man sie mit As Ergebnissen vergleicht, die über einen normalen Kanal geschickt werden müssten.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Bs eigene Wahrscheinlichkeit bleibt bei ½, egal was A wählt: Was der eine Summand gewinnt, verliert der andere. Deshalb kann B aus der eigenen Liste allein nichts über As Winkel ablesen.\n\nOffen ist noch, **was genau** über den klassischen Kanal kommen muss und was man dann sieht. Dafür nehmen wir eine andere Quelle, bei der B häufiger $+$ als $-$ erhält. B misst immer bei $0^\\circ$. Erwartet werden je 1000 Paare:\n\n| Einstellung an A | A+, B+ | A+, B− | A−, B+ | A−, B− |\n|---|---|---|---|---|\n| $30^\\circ$ | 600 | 50 | 200 | 150 |\n| $60^\\circ$ | 200 | 150 | 600 | 50 |\n\n**1. Kurzer Test (A misst bei $30^\\circ$).** In Runde 2 fällt Bs Gerät aus.\n- A notiert für die Runden 1 bis 6: $+,+,-,+,-,+$\n- B notiert nur die eigenen fünf Zeichen, ohne Rundennummern: $+,-,+,+,+$\n\nJemand vergleicht einfach die ersten fünf Plätze beider Listen und findet nur zwei Übereinstimmungen. Was läuft schief, und was ergibt der richtige Vergleich?\n\n**2. Neuer Durchgang.** A wechselt zufällig zwischen $30^\\circ$ und $60^\\circ$, am Ende sind es je 1000 Paare. A schickt B nur Rundennummern und Zeichen. B findet bei etwa 1000 von 2000 Paaren gleiche Zeichen und schließt: „Das ist die Hälfte, also hängen die Zeichen nicht zusammen.“ Wie kommt die Hälfte zustande, welche Angabe fehlt B, und warum ist der Schluss falsch?\n\n**3. In einem Satz:** Was kann A in diesem Versuch selbst bestimmen und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel ist noch nicht als erreicht gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erklären, warum Verschränkung allein keine Nachricht überträgt\n\n**Die Frage:** Zwei Stationen A und B liegen 30 km auseinander. Eine Quelle schickt ihnen verschränkte Photonenpaare. Kann A damit B ein frei gewähltes Bit schicken, also eine 0 oder eine 1?\n\n**Der Aufbau:**\n- Jede Station misst die Polarisation ihres Photons und erhält **+** oder **−**.\n- A darf den Messwinkel frei wählen. Das einzelne Ergebnis ist aber Zufall, und bei A sind + und − gleich wahrscheinlich.\n- Ist δ der Winkel zwischen den beiden Einstellungen, dann erhält B mit der Wahrscheinlichkeit p = cos²δ dasselbe Zeichen wie A, sonst das andere.\n\nA hat also eine verlockende Idee: „Ich stelle 30° für eine 0 oder 60° für eine 1 ein. Damit ändere ich, wie stark unsere Zeichen zusammenpassen. B misst immer bei 0° und liest daraus mein Bit ab.“\n\n**Was meinst du: Klappt das?** Überlege, was B sieht, wenn B nur die eigene Liste von + und − hat. Ein erster Gedanke mit kurzer Begründung genügt, er darf auch falsch sein. Wenn das Thema neu für dich ist oder du schon daran gearbeitet hast, sag es mir. Dann erkläre ich es zuerst an einem Beispiel oder knüpfe an deinen Stand an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es klappt nicht: A bekommt zufällig + oder −, und egal ob Bs Zeichen dann gleich oder entgegengesetzt ist, B sieht in der eigenen Liste vermutlich immer etwa halb + und halb −. Den Unterschied zwischen 30° und 60° würde man erst merken, wenn man beide Listen nebeneinanderlegt.",
+   "coach": [
+    "Ja, es klappt nicht. Du trennst richtig zwischen dem Winkel, den A wählt, und dem Ergebnis, das Zufall ist. Und du siehst, dass sich der Unterschied erst im Vergleich beider Listen zeigt.\n\nOffen ist noch dein „vermutlich“. Das kannst du selbst beweisen:\n\n1. **Zeige durch Rechnung**, mit welcher Wahrscheinlichkeit B ein + erhält, wenn A 30° einstellt, und wenn A 60° einstellt. B misst jeweils bei 0°.\n2. **Was ändert sich dabei** zwischen 30° und 60°, und warum merkt B allein trotzdem nichts davon?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung**\n\nB bekommt ein +, wenn entweder A ein + hat und B dasselbe Zeichen erhält, oder wenn A ein − hat und B das andere Zeichen erhält:\n\nP(B+) = P(A+) · p + P(A−) · (1 − p)\n\n- A stellt 30° ein: p = cos²30° = 0,75  \n  P(B+) = 0,5 · 0,75 + 0,5 · 0,25 = **0,5**\n- A stellt 60° ein: p = cos²60° = 0,25  \n  P(B+) = 0,5 · 0,25 + 0,5 · 0,75 = **0,5**\n\nAllgemein gilt 0,5 · p + 0,5 · (1 − p) = 0,5. Das p fällt heraus, also ist es bei jedem Winkel so.\n\n**2. Was sich ändert**\n\nEs ändert sich, wie oft beide Zeichen übereinstimmen: bei 30° in 75 % der Fälle, bei 60° nur in 25 %. Zum Beispiel ist P(beide +) = 0,5 · 0,75 = 0,375 bei 30° und 0,5 · 0,25 = 0,125 bei 60°.\n\nB merkt davon nichts, weil B nicht weiß, welches Zeichen A jeweils hatte. In Bs Liste werden die Fälle „A hatte +“ und „A hatte −“ zusammengezählt, und da beide gleich häufig sind, hebt sich der Unterschied auf. B sieht in beiden Fällen eine Zufallsfolge mit etwa 50 % +. Um die Übereinstimmung zu prüfen, müsste A die eigene Liste an B schicken, und das geht nur über einen normalen Kanal, also höchstens mit Lichtgeschwindigkeit.",
+   "coach": [
+    "Das stimmt vollständig, und aus dem „vermutlich“ ist ein Beweis geworden: p fällt bei Bs eigenen Wahrscheinlichkeiten heraus, bei der Übereinstimmung aber nicht.\n\nZum Schluss geht es darum, **was genau über den klassischen Kanal kommen muss**.\n\nNimm dafür eine andere Quelle für verschränkte Paare, bei der B häufiger + als − erhält. B misst immer bei 0°.\n\n**a) Kurzer Test.** A misst bei 30°. In Runde 2 fällt Bs Gerät aus.\n- A notiert für die Runden 1 bis 6 der Reihe nach: +, +, −, +, −, +\n- B notiert die eigenen fünf Zeichen der Reihe nach, aber ohne Rundennummern: +, −, +, +, +\n\nJemand legt die Listen nebeneinander, vergleicht die ersten fünf Plätze und findet nur zwei Übereinstimmungen. Erkläre den Fehler und vergleiche richtig.\n\n**b) Langer Durchgang.** A wechselt nun zufällig zwischen 30° und 60°. Am Ende gibt es zu jeder Einstellung 1000 Paare. Das ideale Modell erwartet:\n\n| Einstellung an A | A +, B + | A +, B − | A −, B + | A −, B − |\n|---|---|---|---|---|\n| 30° | 600 | 50 | 200 | 150 |\n| 60° | 200 | 150 | 600 | 50 |\n\nA schickt B nur Rundennummern und Zeichen. B findet bei etwa 1000 von 2000 Paaren gleiche Zeichen und meint: „Das ist die Hälfte, also hängen die Zeichen nicht zusammen.“\n\nZeige, dass die Anzahl 1000 zur Tabelle passt. Welche Angabe fehlt B? Widerlege Bs Schluss mit den Werten für 30°."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 12,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Kurzer Test**\n\nDer Fehler: B fehlt Runde 2, aber in der Liste ohne Rundennummern rutschen alle späteren Zeichen einen Platz nach vorn. Ab Platz 2 werden also Zeichen von verschiedenen Photonenpaaren verglichen.\n\nRichtig ist es, Runde 2 bei A zu streichen und nach Rundennummern zu vergleichen:\n\n| Runde | 1 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|\n| A | + | − | + | − | + |\n| B | + | − | + | + | + |\n| gleich? | ja | ja | ja | nein | ja |\n\nDas sind **4 von 5** Übereinstimmungen statt 2.\n\n**b) Langer Durchgang**\n\n*Passt die 1000?* Gleiche Zeichen sind \"+ +\" und \"− −\":\n- 30°: 600 + 150 = 750\n- 60°: 200 + 50 = 250\n- zusammen: 1000 von 2000\n\n*Was fehlt B?* Die Angabe, welchen Winkel (30° oder 60°) A in der jeweiligen Runde eingestellt hatte. Ohne sie mischt B beide Gruppen, und 75 % und 25 % mitteln sich zu 50 %.\n\n*Widerlegung mit 30°:*\n- B erhält insgesamt + in (600 + 200)/1000 = 80 % der Fälle.\n- Wenn A + hatte: 600/650 ≈ 92 % für B +.\n- Wenn A − hatte: 200/350 ≈ 57 % für B +.\n\nBs Wahrscheinlichkeit hängt also davon ab, was A gemessen hat. Damit hängen die Zeichen zusammen.\n\nAußerdem ist bei dieser Quelle \"die Hälfte gleich\" gar nicht der richtige Vergleichswert. Ohne Zusammenhang würde man bei 30° 0,65 · 0,8 + 0,35 · 0,2 = 59 % gleiche Zeichen erwarten, beobachtet werden aber 75 %.\n\n*Kontrolle zur Nachricht:* Bei 60° erhält B auch in (200 + 600)/1000 = 80 % der Fälle ein +. An der eigenen Liste kann B den Winkel also auch bei dieser Quelle nicht erkennen. Über den klassischen Kanal müssen deshalb Rundennummer, As Zeichen **und** As Einstellung kommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **In meiner Bewertung beherrschst du das Lernziel jetzt, und das ist gespeichert.**\n\n- **Kurzer Test:** Du hast erkannt, dass die Listen ohne Rundennummern gegeneinander verrutschen, und die Paare richtig zugeordnet (4 von 5).\n- **Fehlende Angabe:** Ohne As Einstellung mischt B zwei Gruppen mit 75 % und 25 % Übereinstimmung zu 50 %.\n- **Zusammenhang:** Deine bedingten Anteile (92 % gegenüber 57 %) widerlegen Bs Schluss sauber. Stark ist auch dein Zusatz, dass ohne Zusammenhang hier 59 % gleiche Zeichen zu erwarten wären und nicht 50 %.\n- **Keine Nachricht:** B erhält bei beiden Winkeln zu 80 % ein +. Die eigene Liste verrät As Wahl also auch bei dieser Quelle nicht.\n\nEs sind jetzt **2 Karteikarten** aus dieser Einheit fällig. Danach käme als Abschluss die Prüfungsaufgabe „Kann Alex mit verschränkten Photonen ein Bit senden?“.\n\n**Möchtest du mit den Karten weitermachen?** Du kannst auch direkt zur Prüfungsaufgabe gehen oder noch Fragen zum Thema stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5a4cd02e-a287-5e3d-847f-8c415532228e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten zu „Verschränkte Paare und Nachrichten“ sind gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nSag danach einfach „weiter“, dann geht es zum nächsten Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "4e9a85c8-f1d2-5516-a615-2301863a6214",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 65,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist noch **1 Karteikarte** aus dieser Einheit fällig. Möchtest du die zuerst machen, oder direkt zur Prüfungsaufgabe „Kann Alex mit verschränkten Photonen ein Bit senden?“ gehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a4cd02e-a287-5e3d-847f-8c415532228e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kann Alex mit verschränkten Photonen ein Bit senden?\n\nDas ist jetzt eine Prüfung mit **maximal 9 Punkten**. Bearbeite sie allein und gib alle Teile zusammen einmal ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nEine Quelle sendet in jeder nummerierten Runde ein neues, unabhängig erzeugtes Paar verschränkter Photonen an zwei entfernte Stationen. Bea misst immer in derselben Polarisationsbasis. Alex wählt für einen ganzen Block eine von zwei Basen. Beide Stationen registrieren in jeder Runde genau ein Zeichen (+ oder −).\n\n- **Basis 0** ist wie Beas Basis ausgerichtet. Bei Alex sind + und − gleich wahrscheinlich. Bea erhält dabei immer dasselbe Zeichen wie Alex.\n- **Basis 1** ist um 45° gedreht. Auch hier sind bei Alex beide Zeichen gleich wahrscheinlich. Zu jedem der beiden Zeichen bei Alex sind bei Bea + und − gleich wahrscheinlich.\n\nAlex will Bea ein selbst gewähltes Bit schicken. Bis zum Ende des Blocks werden keine weiteren Daten ausgetauscht.\n\n**1.** Alex schlägt vor, mit Basis 0 für das Bit 1 ein + und für das Bit 0 ein − bei Bea zu erzeugen. Beurteile diesen Vorschlag mit Begründung. *(3 Punkte)*\n\n**2.** Alex schlägt stattdessen vor, das Bit durch die Wahl zwischen Basis 0 und Basis 1 zu senden. Bea sieht zunächst ausschließlich ihre eigene Zeichenfolge. Vergleiche, wie häufig die beiden Zeichen eines Paares bei den beiden Basiswahlen übereinstimmen. Erkläre für beide Wahlen, welches Muster Bea allein erwarten kann, und beurteile, ob viele Runden ihr helfen, das Bit zu lesen. *(3 Punkte)*\n\n**3.** Später erhält Bea per Funk Alex’ Zeichen für die ersten n Runden mit ihren Rundennummern. Seine Basis nennt er nicht. *(3 Punkte)*\n- Wie kann Bea nach dem Block für Runde 7 prüfen, ob die Zeichen übereinstimmen? Beschreibe ein Verfahren, das bei beiden Basiswahlen funktioniert.\n- Was folgt aus einer einzigen Abweichung?\n- Was folgt, wenn alle Zeichenpaare übereinstimmen?\n- Bestimme die kleinste Rundenzahl n, bei der unter Basis 1 alle n Zeichenpaare mit einer Wahrscheinlichkeit unter 1/100 übereinstimmen.\n- Begründe, warum dies die kleinste Zahl ist.\n- Erkläre, warum Bea diese Schlüsse erst nach der Funknachricht ziehen kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorschlag mit Basis 0**\n\nDer Vorschlag klappt nicht. Alex wählt nur die Basis, nicht das Ergebnis. Ob bei Alex + oder − erscheint, ist Zufall mit je 50 %. Bea erhält bei Basis 0 zwar immer dasselbe Zeichen, aber eben dasselbe *zufällige* Zeichen:\n\nP(Bea +) = 0,5 · 1 + 0,5 · 0 = 0,5\n\nAlex weiß danach, was Bea hat, konnte es aber nicht festlegen. Nachträglich passende Runden auszuwählen hilft auch nicht, weil Alex Bea dafür die Rundennummern mitteilen müsste, und bis zum Blockende wird nichts ausgetauscht.\n\n**2. Bit über die Basiswahl**\n\nÜbereinstimmung der Zeichen eines Paares:\n- Basis 0: in 100 % der Runden\n- Basis 1: 0,5 · 0,5 + 0,5 · 0,5 = 50 % (im Mittel)\n\nBea allein:\n- Basis 0: P(Bea +) = 0,5 · 1 + 0,5 · 0 = 0,5\n- Basis 1: P(Bea +) = 0,5 · 0,5 + 0,5 · 0,5 = 0,5\n\nJede Runde ist ein neues, unabhängiges Paar. Bea sieht also in beiden Fällen eine Folge wie bei fairen Münzwürfen, mit ungefähr halb + und halb −. Jede bestimmte Folge aus N Zeichen hat bei beiden Basen dieselbe Wahrscheinlichkeit (1/2)^N. Viele Runden helfen deshalb nicht: Die Anteile nähern sich nur in beiden Fällen 50 %, und auch Muster wie lange Serien kommen gleich oft vor.\n\n**3. Mit Alex' Zeichen per Funk**\n\n*Runde 7 prüfen (nötig ist n ≥ 7):* Bea hat ihre Zeichen mit Rundennummern notiert. Sie nimmt ihr eigenes Zeichen aus Runde 7 und vergleicht es mit dem Zeichen, das Alex für Runde 7 gefunkt hat: gleich oder verschieden. Dafür muss sie Alex' Basis nicht kennen.\n\n*Eine einzige Abweichung:* Bei Basis 0 kann es im idealen Modell keine Abweichung geben. Also hat Alex sicher Basis 1 gewählt, und zwar für den ganzen Block.\n\n*Alle stimmen überein:* Das passt zu Basis 0 (Wahrscheinlichkeit 1), aber auch zu Basis 1 (Wahrscheinlichkeit (1/2)^n). Es ist kein Beweis für Basis 0. Bei großem n spricht es nur sehr stark dafür.\n\n*Kleinstes n:* Unter Basis 1 stimmt jedes Paar unabhängig mit 1/2 überein, also P(alle n gleich) = (1/2)^n. Gefordert ist (1/2)^n < 1/100, also 2^n > 100.\n\n- n = 6: 1/64 ≈ 0,0156 > 0,01, reicht nicht\n- n = 7: 1/128 ≈ 0,0078 < 0,01, reicht\n\nDie kleinste Zahl ist **n = 7**. Weil (1/2)^n mit wachsendem n immer kleiner wird und schon n = 6 nicht reicht, reicht auch kein kleineres n. (Die 1/128 ist die Wahrscheinlichkeit für diese Übereinstimmung, *falls* Basis 1 gewählt wurde, nicht die Wahrscheinlichkeit, dass Basis 1 gewählt wurde.)\n\n*Warum erst nach der Funknachricht:* Der Unterschied zwischen den Basen steckt nur darin, wie die Zeichen beider Stationen zusammenpassen. Beas eigene Liste ist in beiden Fällen gleich verteilt. Erst mit Alex' Zeichen kann sie vergleichen. Der Funk läuft höchstens mit Lichtgeschwindigkeit, die Verschränkung allein hat also nichts schneller übertragen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 9 von 9 Punkten.** In meiner Bewertung beherrschst du die Prüfungsaufgabe, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| 1. Vorschlag mit Basis 0 | 3/3 | Du trennst die wählbare Basis vom zufälligen Einzelzeichen. Daraus folgt, dass Alex Beas Zeichen nicht festlegen kann, obwohl beide bei Basis 0 gleich sind. |\n| 2. Bit über die Basiswahl | 3/3 | Die Übereinstimmung beträgt 100 % gegenüber 50 %. Beas eigene Folge ist aber bei beiden Basen gleich verteilt, deshalb helfen auch viele Runden nicht. |\n| 3. Vergleich per Funk | 3/3 | Verfahren und Schlüsse stimmen, n = 7 ist als kleinste Zahl begründet, und du erklärst, warum erst die Funknachricht den Vergleich ermöglicht. |\n\n**Zum Vergleich mit der Musterlösung:** Sie argumentiert wie du. Für Runde 7 nennt sie zusätzlich eine zweite Möglichkeit: Alex funkt zuerst seine Basis, und bei Basis 0 braucht Bea dann gar kein Zeichen mehr. Dein Verfahren erfüllt die Aufgabe genauso, weil Alex seine Basis hier nicht nennt.\n\nBesonders gut ist deine Klammerbemerkung: 1/128 ist die Wahrscheinlichkeit für lauter Übereinstimmungen *bei* Basis 1, nicht die Wahrscheinlichkeit *für* Basis 1. Das wird leicht verwechselt.\n\nDamit ist auch die Abschlussaufgabe dieser Einheit geschafft. Aus der Einheit ist noch **1 Karteikarte** fällig. Danach kannst du hier den nächsten Lernbereich wählen.\n\n**Möchtest du mit der Karte weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+      "expectedStateVersion": 67,
+      "language": "de",
+      "earnedPoints": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a4cd02e-a287-5e3d-847f-8c415532228e",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 14
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 12,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter. Ich mache erst noch die eine Karte, Fragen zur Prüfung habe ich keine.",
+   "coach": [
+    "Die Karte ist gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, sag „weiter“. Dann schauen wir, welchen Lernbereich du als Nächstes angehen kannst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "39eb74b9-41fa-5980-87d9-aaf819d9fc8b",
+      "practiceScopeId": "4e9a85c8-f1d2-5516-a615-2301863a6214",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 68,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 12,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, heute ist keine mehr fällig. Im bisherigen Lernbereich ist damit für heute nichts mehr offen. Den Kartencheck zur Einheit kannst du ab morgen machen.\n\n**Wo möchtest du weitermachen?**\n\n1. **Eine Fahrt aus Messdaten vorhersagen:** ein eng umrissener Bereich\n2. **Erweiterungen ohne festes Halbjahr:** der Bereich, zu dem auch die Verschränkung gehört\n3. **Sekundarstufe II:** die gesamte Oberstufenphysik\n4. **Physik:** das ganze Fach\n\nWenn du gezielt ein neues Thema anfangen willst, würde ich Nummer 1 nehmen. Du kannst aber auch hier eine Pause machen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 12,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter. Ich nehme Nummer 1, „Eine Fahrt aus Messdaten vorhersagen“, weil ich gern ein neues Thema anfangen möchte.",
+   "coach": [
+    "Ich habe auf den neuen Bereich umgestellt und den Einstieg geladen. Los geht's.\n\nDein aktives Lernziel: Eine Bewegung vorhersagen: der rollende Wagen\n\nEin Wagen rollt neben einem Maßband. Du schaust kurz weg. Danach steht er wieder an derselben Marke.\n\n**Kann der Wagen in dieser Zeit drei Meter gefahren sein?**\n\nIn dieser Einheit lernst du, aus gemessenen Orten und Zeiten die Geschwindigkeit zu bestimmen und zu prüfen, ob der Wagen gleichförmig fährt. Am Geschwindigkeitsdiagramm erklärst du dann, wo er nach einer Umkehr ankommt und wie weit er gefahren ist. Das hilft dir später beim freien Fall.\n\nHier wird noch nichts geprüft. **Was vermutest du?** Du kannst auch eine eigene Frage stellen oder sagen, dass du direkt weitermachen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:physics-motion-cart"
+      ],
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2
+   }
+  }
+ ]
+}

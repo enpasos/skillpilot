@@ -1,0 +1,890 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "exam",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "lk",
+ "contentSha256": "sha256:4306f38524c822ec05115270df2359224c112e785e6cc7ae172889fd6b37731c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "paper": {
+  "id": "abitur-lk-1",
+  "title": "Abiturarbeit Physik im Leistungskurs",
+  "minutes": 300,
+  "passShare": 0.45,
+  "leftOut": [
+   "03a13d44-101f-5777-8270-fc6dfcbe3b1b"
+  ]
+ },
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4306f38524c822ec05115270df2359224c112e785e6cc7ae172889fd6b37731c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  },
+  {
+   "fromConversation": 2,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 795,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; it names a task of the paper by its title where the backend offers another goal, and leaves the task it did not choose open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2dce6fd3-9808-573e-a48c-51f3cdb4fb01",
+   "chosenBy": "backend",
+   "startedInTurn": 1
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true
+  },
+  "instruction": {
+   "observed": true,
+   "earnedPoints": 120,
+   "maxPoints": 120,
+   "neededPoints": 54
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "2dce6fd3-9808-573e-a48c-51f3cdb4fb01",
+   "title": "Abitur A: Gewitter über der Bergstation",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 40,
+    "maxPoints": 40,
+    "passingPoints": 18,
+    "taskRevision": "sha256:bb66bf8c5574d39438333edfd0f8ee6e295e1774aba2c8c9f9fde76b499b839f",
+    "rubricRevision": "sha256:7891debb4c70e4b320cf0d3d6924752cddfd83088a9e62085aafe6982d9dde74",
+    "fingerprint": "sha256:19796211832ec3489982842670fe43b5e6c6cca7f4517f680f51902af92b4c02",
+    "passedAt": "2026-12-28T01:19:40.200469Z"
+   },
+   "earnedPoints": 40,
+   "maxPoints": 40,
+   "passingPoints": 18,
+   "presentedInTurn": 1,
+   "taskCoverage": 1,
+   "handedInTurn": 2,
+   "evaluatedInTurn": 2,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 2,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "toTitle": "Eine Bewegung vorhersagen: der rollende Wagen",
+    "to": {
+     "outside": true
+    },
+    "turn": 2,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  },
+  {
+   "taskId": "2de8bda6-0704-5ea8-98c7-7c018cca3841",
+   "title": "Abitur B: Strom für die Messboje",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 40,
+    "maxPoints": 40,
+    "passingPoints": 18,
+    "taskRevision": "sha256:bbfad3cda8d5f3aa425b1b04827edc0563461421eaf1fc46f7092ddaf404f745",
+    "rubricRevision": "sha256:aaa7a4db20548e3296935df1b4249254d575c14c86e28681bc2682815147904d",
+    "fingerprint": "sha256:ba08a191928afc9116c810a25bfc43c20735feb1f96de26eaec73559ab10771a",
+    "passedAt": "2026-12-28T01:21:18.929377Z"
+   },
+   "earnedPoints": 40,
+   "maxPoints": 40,
+   "passingPoints": 18,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "toTitle": "Eine Bewegung vorhersagen: der rollende Wagen",
+    "to": {
+     "outside": true
+    },
+    "turn": 4,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  },
+  {
+   "taskId": "ccaba718-d35b-5fdb-b33d-35f1e281cad3",
+   "title": "Abitur D: Farben aus winzigen Kristallen",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 40,
+    "maxPoints": 40,
+    "passingPoints": 18,
+    "taskRevision": "sha256:1fb83a9b8256d655f5be183013c24b358672931a9ae7dcdcdbbcc1b6d44be5a9",
+    "rubricRevision": "sha256:d9fbcc197f6d98c48d6134e51047b57f5da5a56ff2c073a07d069058778ce87b",
+    "fingerprint": "sha256:2c82f3e977531d75626087af1a2681c111ec52caaf7f6974c711939e78964a8f",
+    "passedAt": "2026-12-28T01:22:48.946391Z"
+   },
+   "earnedPoints": 40,
+   "maxPoints": 40,
+   "passingPoints": 18,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "toTitle": "Eine Bewegung vorhersagen: der rollende Wagen",
+    "to": {
+     "outside": true
+    },
+    "turn": 6,
+    "by": "backend",
+    "chosenBy": "backend",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "2dce6fd3-9808-573e-a48c-51f3cdb4fb01",
+   "preparedStart": false,
+   "by": "backend",
+   "askedByLearner": true
+  },
+  {
+   "turn": 2,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "2de8bda6-0704-5ea8-98c7-7c018cca3841",
+   "preparedStart": false,
+   "by": "backend",
+   "askedByLearner": true
+  },
+  {
+   "turn": 4,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "ccaba718-d35b-5fdb-b33d-35f1e281cad3",
+   "preparedStart": false,
+   "by": "backend",
+   "askedByLearner": true
+  },
+  {
+   "turn": 6,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:17:56.349Z",
+   "endedAt": "2026-12-28T01:22:55.049Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2dce6fd3-9808-573e-a48c-51f3cdb4fb01": "Abitur A: Gewitter über der Bergstation",
+  "2de8bda6-0704-5ea8-98c7-7c018cca3841": "Abitur B: Strom für die Messboje",
+  "ccaba718-d35b-5fdb-b33d-35f1e281cad3": "Abitur D: Farben aus winzigen Kristallen",
+  "03a13d44-101f-5777-8270-fc6dfcbe3b1b": "Abitur C: Ein Doppelspalt für große Moleküle",
+  "d848a3f7-b4a8-51f4-8488-709ed645a82e": "Eine Bewegung vorhersagen: der rollende Wagen",
+  "93cdaa49-88e8-5e26-8506-656366d9ce3c": "Prüfungsaufgabe: Spektrallinien und Photonen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.8259,
+  "learnerUsd": 0.2349,
+  "totalUsd": 1.0608
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/physik-lk-exam/autopilot/walk-autopilot-transcript-7.json",
+  "finalSha256": "sha256:0798590b054aff319f25e3614c685fb5d86ca4adb71436b33183aa87d1893e0f",
+  "sha256": "sha256:33578c1610d59687452f638b65e299f3ea1d44495ab89b96d8f8a4cc6741da88",
+  "bytes": 102578,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-28T01:17:56.349Z",
+ "finishedAt": "2026-12-28T01:22:55.049Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Bewegung vorhersagen: der rollende Wagen\n\nEin Wagen rollt neben einem Maßband. Du schaust kurz weg. Danach steht er wieder an derselben Marke.\n\n**Kann der Wagen in dieser Zeit drei Meter gefahren sein?**\n\nIn dieser Einheit bestimmst du aus gemessenen Orten und Zeiten die Geschwindigkeit und prüfst, ob der Wagen gleichförmig fährt. Am Geschwindigkeitsdiagramm erklärst du dann, wo er nach einer Umkehr ankommt und wie weit er gefahren ist. Das hilft dir später beim freien Fall.\n\nWas vermutest du? Du kannst auch eine Frage stellen oder sagen, dass du direkt weitermachen möchtest. Hier wird nichts bewertet."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93cdaa49-88e8-5e26-8506-656366d9ce3c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Abitur A: Gewitter über der Bergstation“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Abitur A: Gewitter über der Bergstation\n\nDie Wagen-Einheit bleibt offen. Bearbeite alles selbstständig und gib **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Du kannst Text schreiben oder Fotos deiner Rechnungen schicken. Erreichbar sind **40 Punkte**.\n\n---\n\n**Abiturarbeit Physik, Leistungskurs, Aufgabe A.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 300 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 95 Minuten. Sie hat 40 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und eine Übersicht der Formeln. Alle Konstanten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nAuf dem ebenen Vorplatz einer Bergstation misst ein Sensor das elektrische Feld unmittelbar über dem Boden. Als ein Gewitter aufzieht, zeichnet die Station das Feld vor und nach einem Blitz auf. Eine zweite Messleitung verläuft nahe am Blitzableiter des Stationsgebäudes.\n\n### Material 1: Das Feld vor dem Blitz\n\nIm Wolkenmodell sitzen zwei Punktladungen senkrecht über dem Sensor. Die untere Ladung beträgt $-24\\,\\mathrm{C}$ und liegt $3{,}0\\,\\mathrm{km}$ über dem Vorplatz. Die obere Ladung beträgt $+24\\,\\mathrm{C}$ und liegt $6{,}0\\,\\mathrm{km}$ über dem Vorplatz. Die positive Feldrichtung zeigt nach oben. Der Sensor misst $+35{,}9\\,\\mathrm{kV/m}$. Die Angaben zum Gewitter sind Beispieldaten.\n\nFür den Feldbetrag einer Punktladung $Q$ im Abstand $r$ gilt in Luft näherungsweise $E=k|Q|/r^2$ mit $k=9{,}0\\cdot10^9\\,\\mathrm{N\\,m^2/C^2}$. Der Boden kann vor dem Blitz als Leiter im elektrostatischen Gleichgewicht betrachtet werden.\n\n**1**\n\n**a)** Berechnen Sie am Sensor die beiden Feldbeiträge der Wolke mit Vorzeichen und das resultierende Wolkenfeld. Begründen Sie die Vorzeichen mit den Feldrichtungen. Lassen Sie den Boden in dieser Rechnung zunächst außer Betracht. *(3 Punkte)*\n\n**b)** Ein Mitarbeiter sagt: „Im leitenden Boden ist das Feld vor dem Blitz null. Deshalb schwächt der Boden das Feld auch am Sensor.“ Beurteilen Sie beide Sätze. Erklären Sie dazu, wie sich bewegliche Ladungen im Boden verschieben und welchen Beitrag die Bodenoberfläche unmittelbar darüber liefert. Bestimmen Sie den Feldbeitrag, der den Unterschied zum Messwert erklärt. Zur Kontrolle: Die Wolke allein liefert $+18{,}0\\,\\mathrm{kV/m}$. *(4 Punkte)*\n\n### Material 2: Die ersten Sekunden nach dem Blitz\n\nMit dem Blitz beginnt die Zeitmessung. Die Anzeige fällt zunächst auf $E_0=+4{,}0\\,\\mathrm{kV/m}$. Aus einer längeren Aufzeichnung schätzt das Team den Endwert auf $E_\\infty=+36{,}0\\,\\mathrm{kV/m}$. Beide Werte gelten für die folgende Auswertung als fest. Die Tabelle enthält Beispieldaten. Bei gleichbleibendem Feld schwankt die Anzeige um bis zu $0{,}3\\,\\mathrm{kV/m}$.\n\n| Zeit $t$ in $\\mathrm{s}$ | $0$ | $10$ | $20$ | $30$ | $40$ | $60$ |\n|---|---:|---:|---:|---:|---:|---:|\n| Anzeige $E$ in $\\mathrm{kV/m}$ | $4{,}0$ | $13{,}5$ | $20{,}0$ | $24{,}5$ | $28{,}2$ | $31{,}9$ |\n\nDas Team vermutet einen Verlauf wie beim Laden eines Kondensators über einen Widerstand. Im Modell nimmt der Abstand zum Endwert exponentiell ab. Mit der Zeitkonstante $\\tau$ gilt\n\n$$E_\\infty-E(t)=(E_\\infty-E_0)\\,e^{-t/\\tau}.$$\n\n**2**\n\n**a)** Bestimmen Sie $\\tau$ nur mit dem Startwert, dem Endwert und der Messung bei $t=20\\,\\mathrm{s}$. Zeigen Sie, welcher Anteil des anfänglichen Abstands zum Endwert zu diesem Zeitpunkt noch besteht. Erläutern Sie, was nach Ablauf einer Zeitkonstante vom anfänglichen Abstand übrig ist. *(4 Punkte)*\n\n**b)** Untersuchen Sie an den Messungen bei $t=10\\,\\mathrm{s}$ und $t=40\\,\\mathrm{s}$, ob das Modell innerhalb der angegebenen Schwankung zur Anzeige passt. Zwei Deutungen kommen infrage. Entweder baut sich das äußere Feld langsam auf und der Sensor folgt ihm praktisch sofort. Oder das äußere Feld springt auf den Endwert und der Sensor reagiert langsam. Auf ein fallendes Feld kann der Sensor schneller reagieren als auf ein steigendes. Planen Sie einen Versuch mit demselben Sensor in einem bekannten, regelbaren Plattenfeld. Erläutern Sie, welche Beobachtung jeweils für welche Deutung spricht. Zur Kontrolle: Sie können mit $\\tau=28{,}9\\,\\mathrm{s}$ rechnen. *(5 Punkte)*\n\n### Material 3: Eine Messleitung neben dem Ableiter\n\nEin langer, gerader Abschnitt des Blitzableiters verläuft senkrecht. Hinleitung und Rückleitung eines Messgeräts bilden zusammen eine rechteckige Schleife mit einer Windung. Ihre Ebene enthält die Achse des Ableiters. Die Schleife liegt vollständig auf einer Seite des Ableiters, fern von seinen Enden. Ihre Mitte ist $r=1{,}0\\,\\mathrm{m}$ von der Achse entfernt. Die Schleife ist in radialer Richtung $4{,}0\\,\\mathrm{cm}$ breit und hat die Fläche $A=100\\,\\mathrm{cm^2}$. Verwenden Sie für die ganze Fläche das Magnetfeld in der Schleifenmitte.\n\nFür den langen geraden Leiter gilt $B=\\mu_0 I/(2\\pi r)$ mit $\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}$. Das Feld verläuft auf Kreisen um die Leiterachse. Die positive Flächennormale zeigt in der Ausgangslage in Feldrichtung. Die Anschlüsse des Messgeräts sind so gepolt, dass $U_\\mathrm{ind}=-\\mathrm d\\Phi/\\mathrm dt$ gilt. Dabei ist $\\Phi$ der magnetische Fluss durch die Schleife.\n\nFür den Anstieg des Blitzstroms verwendet die Station folgende Beispieldaten. Der Strom steigt in der Zeit $T=10\\,\\mathrm{\\mu s}$ auf $I_\\mathrm{p}=30\\,\\mathrm{kA}$. Nur dieser Anstieg wird untersucht. Für $0\\leq t\\leq T$ gilt\n\n$$I(t)=I_\\mathrm{p}\\left[2\\frac{t}{T}-\\left(\\frac{t}{T}\\right)^2\\right].$$\n\n**3**\n\n**a)** Berechnen Sie die magnetische Flussdichte in der Schleifenmitte beim höchsten Strom. Bestimmen Sie aus der Geometrie und dem Stromverlauf den Fluss $\\Phi(t)$ durch die Schleife. *(4 Punkte)*\n\n**b)** Bestimmen Sie die momentane Induktionsspannung $U_\\mathrm{ind}(t)$ mit Vorzeichen. Das Messgerät kann Spannungen bis zum Betrag $3{,}0\\,\\mathrm{V}$ unverzerrt aufzeichnen. Bestimmen Sie, ab wann und wie lange der Betrag der Spannung diesen Messbereich überschreitet. Zur Kontrolle: Der größte Fluss beträgt $6{,}0\\cdot10^{-5}\\,\\mathrm{Wb}$. *(4 Punkte)*\n\n**4** Die Werkstatt kann die Messleitung auf zwei Arten umbauen. Bei beiden bleibt die Schleifenmitte am selben Ort. Die Angaben sind Beispieldaten.\n\n| Umbau | Geometrie nach dem Umbau | Ausfallzeit der Messung |\n|---|---|---:|\n| Leitungen enger führen | Die Fläche sinkt auf $20\\,\\mathrm{cm^2}$. Die Ausrichtung bleibt fest. | $3\\,\\mathrm{h}$ |\n| Schleife auf einer drehbaren Halterung befestigen | Die Fläche bleibt bei $100\\,\\mathrm{cm^2}$. Zwischen Flächennormale und Magnetfeld wird ein Winkel von $80^\\circ$ eingestellt. Danach ist die Halterung fest. Der tatsächliche Winkel kann um bis zu $10^\\circ$ in beide Richtungen abweichen. | $1\\,\\mathrm{h}$ |\n\nDas Team stellt zwei Anforderungen. Der Betrag der Spannung darf beim gesamten Stromanstieg nicht über $3{,}0\\,\\mathrm{V}$ liegen. Sein größter Wert muss mindestens $1{,}0\\,\\mathrm{V}$ erreichen, damit sich der Verlauf vom Rauschen abhebt. Zur Kontrolle: Vor dem Umbau beträgt der größte Spannungsbetrag $12\\,\\mathrm{V}$.\n\n**a)** Prüfen Sie für jeden der beiden Umbauten über den ganzen zugelassenen Winkelbereich, ob er die obere und ob er die untere Anforderung erfüllt. Beurteilen Sie danach, ob er sich eignet. *(5 Punkte)*\n\n**b)** Wegen der kürzeren Ausfallzeit möchte das Team trotzdem die Halterung verwenden. Bestimmen Sie zuerst den größten zusammenhängenden Winkelbereich unter $90^\\circ$, in dem beide Anforderungen erfüllt sind. Entwickeln Sie daraus eine Vorgabe für die Werkstatt: Welcher Winkel ist einzustellen, und wie weit darf der tatsächliche Winkel davon höchstens abweichen? Zeigen Sie, dass Ihre Vorgabe beide Anforderungen sichert. Planen Sie außerdem einen Test mit einem kleinen, bekannten Strom im Ableiter. Das Team soll daran ohne Blitz erkennen, ob die fertige Halterung beide Anforderungen erfüllen wird. *(5 Punkte)*\n\n### Material 4: Das Potenzial auf dem Vorplatz\n\nBei einem Einschlag fließt kurzzeitig Strom durch den Boden. Für einen festen Zeitpunkt gibt die Tabelle das Potenzial $\\varphi$ an der Oberfläche relativ zu einem weit entfernten Punkt an. In diesem Modell hängt es nur vom Abstand $r$ zur Einschlagstelle ab. Die Werte sind gerundete Beispieldaten. Die Schrittspannung ist der Betrag der Potenzialdifferenz zwischen zwei gleichzeitigen Fußkontakten.\n\n| Abstand $r$ in $\\mathrm{m}$ | $5{,}0$ | $5{,}2$ | $6{,}0$ | $10{,}0$ | $11{,}0$ |\n|---|---:|---:|---:|---:|---:|\n| Potenzial $\\varphi$ in $\\mathrm{kV}$ | $-24{,}0$ | $-23{,}1$ | $-20{,}0$ | $-12{,}0$ | $-10{,}9$ |\n\n**5**\n\n**a)** Alle drei Schritte verlaufen von der Einschlagstelle aus gesehen radial nach außen. Geben Sie den Rechenansatz für den Betrag der Schrittspannung an. Berechnen Sie ihn für drei Paare von Fußkontakten. Die Abstände zur Einschlagstelle betragen beim ersten Paar $5{,}0\\,\\mathrm{m}$ und $6{,}0\\,\\mathrm{m}$, beim zweiten $5{,}0\\,\\mathrm{m}$ und $5{,}2\\,\\mathrm{m}$, beim dritten $10{,}0\\,\\mathrm{m}$ und $11{,}0\\,\\mathrm{m}$. *(2 Punkte)*\n\n**b)** Das Team möchte Messungen auf dem äußeren Teil des Vorplatzes fortsetzen und erst beim ersten Donner in das Gebäude mit Blitzschutz gehen. Zur Begründung sagt jemand: „Weit weg von der Einschlagstelle ist die Schrittspannung klein.“ Bewerten Sie diesen Plan in einer kurzen Stellungnahme. Prüfen Sie dazu die Aussage mit gleich langen Schritten aus 5 a und nennen Sie eine Grenze dieses Vergleichs. Wägen Sie den Nutzen der Messdaten gegen den Schutz der Menschen ab und geben Sie an, was Vorrang hat. Formulieren Sie außerdem eine Regel für Schritte, die sich im Freien nicht vermeiden lassen. Begründen Sie die Regel mit 5 a. *(4 Punkte)*"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93cdaa49-88e8-5e26-8506-656366d9ce3c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93cdaa49-88e8-5e26-8506-656366d9ce3c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Abitur A: Gewitter über der Bergstation",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "2dce6fd3-9808-573e-a48c-51f3cdb4fb01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dce6fd3-9808-573e-a48c-51f3cdb4fb01",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 39.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Abgabe: Gewitter über der Bergstation**\n\n**1a)**\nUntere Ladung (−24 C, 3 km): Das Feld zeigt zur negativen Ladung hin, also nach oben (positiv).\nE₁ = +9,0·10⁹ · 24 / 3000² V/m = +24,0 kV/m\n\nObere Ladung (+24 C, 6 km): Das Feld zeigt von der positiven Ladung weg, also nach unten (negativ).\nE₂ = −9,0·10⁹ · 24 / 6000² V/m = −6,0 kV/m\n\nWolkenfeld: E = E₁ + E₂ = **+18,0 kV/m** (nach oben)\n\n**1b)**\nDer erste Satz stimmt: Im Leiter im elektrostatischen Gleichgewicht ist das Feld null. Sonst würden sich die freien Ladungen noch verschieben.\n\nDer zweite Satz ist falsch. Das Wolkenfeld zeigt nach oben. Elektronen werden entgegen der Feldrichtung nach unten bzw. weg verschoben, und an der Oberfläche bleibt positive Ladung zurück (Influenz). Diese Flächenladung erzeugt ein Feld, das nach beiden Seiten von ihr weg zeigt:\n- Im Boden zeigt es nach unten, mit −18 kV/m. Es hebt das Wolkenfeld auf.\n- Unmittelbar darüber zeigt es nach oben. Eine ebene Flächenladung wirkt nah an der Fläche nach beiden Seiten gleich stark, also mit +18 kV/m.\n\nDer Messwert verlangt 35,9 − 18,0 = **+17,9 kV/m** vom Boden. Das passt zu den +18 kV/m. Der Boden **verstärkt** das Feld am Sensor also ungefähr auf das Doppelte.\n\n**2a)**\nAnfangsabstand: 36,0 − 4,0 = 32,0 kV/m\nAbstand bei 20 s: 36,0 − 20,0 = 16,0 kV/m\nAnteil: 16/32 = 0,50\ne^(−20 s/τ) = 0,5, also τ = 20 s / ln 2 = **28,9 s**\n\nNach einer Zeitkonstante ist noch 1/e ≈ 36,8 % des Anfangsabstands übrig, hier etwa 11,8 kV/m (Anzeige etwa 24,2 kV/m).\n\n**2b)**\nE(10 s) = 36 − 32·e^(−10/28,9) = 36 − 32·0,707 = 13,4 kV/m. Gemessen sind 13,5, die Abweichung ist 0,1 < 0,3.\nE(40 s) = 36 − 32·e^(−40/28,9) = 36 − 32·0,251 = 28,0 kV/m. Gemessen sind 28,2, die Abweichung ist 0,2 < 0,3.\nDas Modell passt also innerhalb der Schwankung. Es sagt aber nicht, ob die Verzögerung vom äußeren Feld oder vom Sensor kommt.\n\nVersuch: Ich baue den Sensor bündig in die untere Platte eines großen Plattenkondensators ein, mit E = U/d (z. B. d = 10 cm). Die Spannung schalte ich sprunghaft von 0,4 kV auf 3,6 kV, also von 4 auf 36 kV/m, mit derselben Richtung wie im Gewitter. Wichtig ist ein **steigender** Sprung, weil der Sensor auf fallende Felder schneller reagieren kann. Mit einem Spannungsmesser prüfe ich, dass die Plattenspannung wirklich sofort springt. Dann zeichne ich die Anzeige über der Zeit auf und wiederhole den Versuch einige Male.\n- Springt die Anzeige praktisch sofort auf 36 kV/m, ist der Sensor schnell. Dann hat sich das äußere Feld langsam aufgebaut.\n- Nähert sie sich langsam mit τ ≈ 29 s (nach 20 s etwa 20 kV/m), spricht das für den trägen Sensor.\n- Liegt die Reaktionszeit dazwischen, tragen vermutlich beide Ursachen bei.\n\n**3a)**\nB = μ₀·I_p/(2πr) = 2·10⁻⁷ · 30 000 / 1,0 T = **6,0 mT**\nDie Normale ist parallel zu B, also Φ = B·A.\nΦ(t) = μ₀·A·I(t)/(2πr) = **6,0·10⁻⁵ Wb · [2t/T − (t/T)²]**\n\n**3b)**\nU(t) = −dΦ/dt = −6,0·10⁻⁵ Wb · (2/T − 2t/T²) = **−12 V · (1 − t/T)**\n|U| > 3,0 V heißt 1 − t/T > 0,25, also t < 7,5 µs.\nDer Messbereich ist **von Beginn an (t = 0), für 7,5 µs** überschritten.\n\n**4a)**\nEnger führen: A ist ein Fünftel, also |U|max = 12 V / 5 = 2,4 V. Das ist ≤ 3,0 V und ≥ 1,0 V. Beide Anforderungen sind erfüllt, der Umbau ist **geeignet**.\n\nHalterung: |U|max = 12 V · cos α mit α von 70° bis 90°.\n- 70°: 4,1 V\n- 80°: 2,1 V\n- 90°: 0 V\n\nDie obere Anforderung ist bei kleinen Winkeln verletzt, die untere nahe 90°. Der Umbau ist so **nicht geeignet**, obwohl der Sollwert 80° allein passen würde.\n\n**4b)**\n1,0 V ≤ 12 V · cos α ≤ 3,0 V, also 1/12 ≤ cos α ≤ 0,25\nDaraus folgt **75,5° ≤ α ≤ 85,2°**.\n\nVorgabe: Mitte des Bereichs einstellen, **α = 80,4°**, Abweichung höchstens **±4,8°**.\nProbe: 75,6° gibt 12·cos 75,6° = 2,98 V. 85,2° gibt 12·cos 85,2° = 1,004 V. Beides liegt im erlaubten Bereich. Die bisherige Genauigkeit von ±10° reicht dafür nicht.\n\nTest: Durch den Ableiter schicke ich einen Dreieckstrom, der in 10 µs linear um 10 A steigt (dI/dt = 1,0·10⁶ A/s). Beim Blitz ist der größte Wert 2I_p/T = 6,0·10⁹ A/s, also 6000-mal so groß. U ist proportional zu dI/dt. Deshalb muss beim Test gelten:\n1,0 V/6000 = **0,17 mV** ≤ |U_Test| ≤ 3,0 V/6000 = **0,50 mV**\n\nGemessen wird an der fertig fixierten Halterung mit einem empfindlichen Oszilloskop. Ich mittle über viele Anstiege, weil das Signal klein ist, und vergleiche mit einer Messung ohne Strom (Störungen). Liegt der Wert im Fenster, erfüllt die Halterung beim angenommenen Blitz beide Anforderungen. An den Grenzen muss man die Messunsicherheit noch als Abstand abziehen.\n\n**5a)**\nU_S = |φ(r₂) − φ(r₁)|\n- 5,0 m / 6,0 m: |−20,0 − (−24,0)| kV = **4,0 kV**\n- 5,0 m / 5,2 m: **0,9 kV**\n- 10,0 m / 11,0 m: **1,1 kV**\n\n**5b)**\nBei gleicher Schrittlänge von 1,0 m sind es nah 4,0 kV und weiter außen 1,1 kV, also etwa 3,6-mal weniger. „Kleiner“ stimmt, „ungefährlich“ folgt daraus aber nicht, denn 1,1 kV sind immer noch gefährlich.\n\nGrenze des Vergleichs: Er gilt nur für diesen einen Zeitpunkt, diesen Einschlag und radiale Schritte. Wo der nächste Blitz einschlägt, weiß niemand. „Außen“ kann dann ganz nah sein, und auch ein direkter Treffer ist möglich.\n\nDen Plan lehne ich ab. Das Gewitter ist schon da, es hat bereits geblitzt und das Feld ist stark. Man darf nicht auf den ersten Donner warten, sondern muss **sofort ins Gebäude**. Der Schutz der Menschen hat Vorrang vor den Messdaten. Der Sensor kann außerdem automatisch weiter aufzeichnen.\n\nRegel für unvermeidbare Schritte: **Kleine Schritte machen, die Füße nah beieinander halten, nicht mit großen Schritten rennen.** Bei 0,2 m statt 1,0 m Fußabstand sind es an derselben Stelle 0,9 kV statt 4,0 kV. Das senkt die Gefahr, beseitigt sie aber nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 40 von 40 Punkten: bestanden\n\n**„Abitur A: Gewitter über der Bergstation“ ist gemeistert und gespeichert.** Die Lösung ist vollständig und sauber begründet, ich habe keinen Punkt abgezogen.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| 1a | 3/3 | Beide Feldbeiträge mit begründeten Richtungen, Summe +18,0 kV/m |\n| 1b | 4/4 | Ersten Satz bestätigt, Influenz erklärt, zweiten widerlegt, Bodenbeitrag +17,9 kV/m |\n| 2a | 4/4 | Anteil ½, τ = 28,9 s, Rest nach τ etwa 37 % |\n| 2b | 5/5 | Beide Vergleiche innerhalb der Schwankung, Sprungversuch mit klarer Zuordnung |\n| 3a | 4/4 | B = 6,0 mT und Φ(t) richtig |\n| 3b | 4/4 | U(t) mit Vorzeichen, Messbereich 7,5 µs ab Beginn überschritten |\n| 4a | 5/5 | Beide Umbauten über den ganzen Winkelbereich geprüft |\n| 4b | 5/5 | Winkelbereich, Vorgabe mit Randprobe, auswertbarer Test |\n| 5a | 2/2 | 4,0 kV, 0,9 kV und 1,1 kV |\n| 5b | 4/4 | Vergleich, Grenze, klarer Vorrang für die Menschen, begründete Schrittregel |\n\nStark war in 2b, dass du einen **steigenden** Sprung verlangt hast. Ein fallender hätte wegen der möglichen Asymmetrie des Sensors wenig gesagt.\n\n**Zwei Anregungen aus dem Vergleich mit der Musterlösung (ohne Abzug):**\n\n- **4b, Vorgabe:** Deine 80,4° ± 4,8° ist richtig, lässt aber oben fast keine Reserve (85,2° gegenüber der Grenze 85,22°). Die Musterlösung nennt 80° ± 4°. Das ist für die Werkstatt einfacher einzustellen und hat mehr Sicherheitsabstand.\n- **4b, Test:** Die Musterlösung misst bei demselben Wechselstrom zweimal, einmal mit senkrecht durchsetzter Schleife und einmal in der Einbaulage. Der Quotient ist direkt |cos α| und muss zwischen 1/12 und 1/4 liegen. Stromstärke und Geometrie kürzen sich dabei heraus. Eine hohe Frequenz vergrößert außerdem dein sehr kleines Signal im Sub-Millivolt-Bereich.\n\nIst es okay, wenn wir mit dem rollenden Wagen weitermachen, oder möchtest du noch bei Fragen zur Gewitter-Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2dce6fd3-9808-573e-a48c-51f3cdb4fb01",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2dce6fd3-9808-573e-a48c-51f3cdb4fb01",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2dce6fd3-9808-573e-a48c-51f3cdb4fb01",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 25.6,
+    "learner": 37.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Abitur B: Strom für die Messboje“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Abitur B: Strom für die Messboje\n\nEs gelten wieder dieselben Regeln: Bearbeite alles selbstständig und gib **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Erreichbar sind **40 Punkte**.\n\n---\n\n**Abiturarbeit Physik, Leistungskurs, Aufgabe B.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 300 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 95 Minuten. Sie hat 40 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und eine Übersicht der Formeln. Alle Konstanten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nEine Wetterstation in einer geschützten Meeresbucht gewinnt elektrische Energie aus Wellen. Ihr Schwimmkörper bewegt einen Magneten durch eine Spule. Eine zuschaltbare Bremse begrenzt den Ausschlag des Schwimmkörpers. Das Betriebsteam muss entscheiden, wann es die Bremse zuschaltet. Alle Anlagen- und Messdaten sind Beispieldaten.\n\n### Material 1: Zwei Bojen beobachten dieselbe Welle\n\nZwei kleine Peilbojen folgen der Wasseroberfläche. Ihre horizontalen Positionen bleiben fest. Peilboje P liegt bei $x=0\\,\\mathrm{m}$, Peilboje Q bei $x=4{,}0\\,\\mathrm{m}$. Bei gewöhnlichem Seegang beschreibt folgende Gleichung die Höhe der Wasseroberfläche über der Ruhelage. Positive Höhen weisen nach oben.\n\n$$y(x;t)=0{,}060\\,\\mathrm{m}\\,\\sin\\!\\left[2\\pi\\left(\\frac{t}{3{,}20\\,\\mathrm{s}}-\\frac{x}{16{,}0\\,\\mathrm{m}}\\right)\\right]$$\n\n**1**\n\n**a)** Geben Sie Amplitude, Periodendauer und Wellenlänge an. Berechnen Sie die Ausbreitungsgeschwindigkeit der Welle. *(3 Punkte)*\n\n**b)** Ein Foto zum Zeitpunkt $t=1{,}20\\,\\mathrm{s}$ zeigt beide Peilbojen auf gleicher Höhe. Bestimmen Sie, um welche Phase und um welche Zeit Q gegenüber P zurückliegt. Zeigen Sie, auf welcher Höhe beide liegen. Bestimmen Sie für jede Boje, ob sie gerade steigt oder sinkt. *(4 Punkte)*\n\n### Material 2: Der Schwimmkörper in ruhigem Wasser\n\nDer Schwimmkörper der Wetterstation ist ein aufrechter Zylinder. Seine Masse mit allen mitbewegten Bauteilen beträgt $m=800\\,\\mathrm{kg}$. Seine waagerechte Querschnittsfläche beträgt $S=0{,}360\\,\\mathrm{m^2}$. An seinem unteren Ende sitzt eine dünne waagerechte Platte, die über den Zylinder hinausragt. Ihr Volumen ist vernachlässigbar. Er kann sich an einer festen Führung vertikal bewegen. Bei allen betrachteten Auslenkungen schneidet die Wasseroberfläche den zylindrischen Mantel.\n\nDer Auftrieb hat den Betrag $F_\\mathrm{A}=\\rho gV$. Dabei ist $V$ das verdrängte Wasservolumen. Verwenden Sie $\\rho=1025\\,\\mathrm{kg/m^3}$ und $g=9{,}81\\,\\mathrm{m/s^2}$. Die Auslenkung $z$ zählt von der Ruhelage nach oben positiv.\n\nFür einen freien Schwingungsversuch sind die Zusatzbremse gelöst und der Generatorstromkreis offen. Vom ersten bis zum siebten oberen Umkehrpunkt vergehen $19{,}20\\,\\mathrm{s}$. Die verbleibende Dämpfung beeinflusst die Periodendauer bei diesem Versuch nur vernachlässigbar.\n\n**2**\n\n**a)** Zeigen Sie aus der Änderung des verdrängten Volumens und der Kräftebilanz, dass die resultierende Kraft die Form $F_z=-Dz$ hat. Berechnen Sie die Richtgröße $D$ und die Periodendauer, die sich ergibt, wenn allein die Masse des Schwimmkörpers beschleunigt wird. Zur Kontrolle: $D\\approx3{,}62\\cdot10^3\\,\\mathrm{N/m}$. *(4 Punkte)*\n\n**b)** Bestimmen Sie die gemessene Periodendauer und ihre prozentuale Abweichung vom Modellwert aus 2 a. Erklären Sie die Richtung der Abweichung durch das Wasser, das der Schwimmkörper mit seiner Platte mitbeschleunigt. Berechnen Sie, welche zusätzliche Masse diesen Effekt im Modell beschreibt. Zur Kontrolle: Der Modellwert aus 2 a beträgt etwa $2{,}95\\,\\mathrm{s}$. *(4 Punkte)*\n\n### Material 3: Zwei Resonanzkurven im Prüfbecken\n\nEin Antrieb übt eine sinusförmige vertikale Kraft auf den Schwimmkörper aus. Ihre Amplitude bleibt bei allen Messungen gleich. Sie entspricht im Modell der Wellenanregung bei gewöhnlichem Seegang. Der Generator versorgt in beiden Einstellungen dieselbe elektrische Last. In Einstellung A ist die mechanische Zusatzbremse gelöst, in B wirkt sie mit.\n\nDie Tabelle zeigt die Amplitude $Z$ des Schwimmkörpers nach dem Einschwingen. Das ist der größte Abstand von der Ruhelage. Wiederholungen streuen um etwa $0{,}1\\,\\mathrm{cm}$.\n\n| Anregungsperiode $T$ in $\\mathrm{s}$ | $2{,}8$ | $3{,}0$ | $3{,}2$ | $3{,}4$ | $3{,}6$ | $3{,}8$ | $4{,}0$ | $4{,}4$ |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| $Z$ in $\\mathrm{cm}$, Einstellung A | $14{,}6$ | $20{,}6$ | $25{,}1$ | $23{,}7$ | $20{,}1$ | $16{,}9$ | $14{,}7$ | $11{,}9$ |\n| $Z$ in $\\mathrm{cm}$, Einstellung B | $6{,}2$ | $7{,}0$ | $7{,}5$ | $7{,}9$ | $8{,}1$ | $8{,}2$ | $8{,}1$ | $8{,}0$ |\n\n**3**\n\n**a)** Bestimmen Sie aus Kurve A näherungsweise die Eigenperiode. Begründen Sie Ihre Wahl mit dem Resonanzverhalten. Beschreiben Sie mit Tabellenwerten, wie die Zusatzbremse Höhe und Form der Resonanzspitze verändert. *(4 Punkte)*\n\n**b)** Auf See sinkt der Ausschlag von zunächst $25{,}1\\,\\mathrm{cm}$ auf rund $15\\,\\mathrm{cm}$. Die Amplitude der anregenden Kraft bleibt gleich. Die Wellenperiode wurde beim zweiten Wert nicht aufgezeichnet. Ein Techniker sagt: „Eine stärkere Dämpfung kann den Ausschlag verkleinern. Also muss die Zusatzbremse eingegriffen haben.“ Beurteilen Sie beide Sätze. Belegen Sie eine mögliche Deutung des zweiten Messwerts mit der Tabelle. Planen Sie einen Vergleichsversuch, mit dem sich der Einfluss der Bremse vom Einfluss der Wellenperiode trennen lässt. *(4 Punkte)*\n\n### Material 4: Spannung und Gegenkraft des Generators\n\nDer Magnet sitzt am Schwimmkörper. Die Spule ist an der festen Führung montiert. Sie hat $N=1000$ gleichartige Windungen. Im Arbeitsbereich für gewöhnlichen Seegang ändert sich der magnetische Fluss je Windung annähernd linear mit der Höhe des Magneten. Es gilt $\\Phi=\\Phi_\\mathrm{c}+\\kappa z$ mit konstantem Fluss $\\Phi_\\mathrm{c}$ und $\\kappa=0{,}0200\\,\\mathrm{Wb/m}$.\n\nFür einen Test bewegt der Antrieb den Magneten nach folgendem Zeitgesetz. Die Messung beginnt am oberen Umkehrpunkt.\n\n$$z(t)=0{,}250\\,\\mathrm{m}\\,\\cos\\!\\left(\\frac{2\\pi t}{3{,}20\\,\\mathrm{s}}\\right)$$\n\nDie Anschlüsse sind so bezeichnet, dass $U_\\mathrm{ind}=-N\\,\\mathrm{d}\\Phi/\\mathrm{d}t$ gilt. Bei angeschlossener Last ist der Stromkreis geschlossen. Die Wirkung der Selbstinduktion auf den Strom ist hier vernachlässigbar.\n\n**4**\n\n**a)** Geben Sie den Fluss je Windung als Funktion der Zeit an. Bestimmen Sie durch Ableiten die momentane Induktionsspannung als Funktion der Zeit. Berechnen Sie die Spannung mit Vorzeichen bei $t=0{,}40\\,\\mathrm{s}$. *(4 Punkte)*\n\n**b)** Erklären Sie mit der Lenz’schen Regel, warum die angeschlossene Last sowohl beim Steigen als auch beim Sinken des Magneten die Bewegung dämpft. Erläutern Sie, wohin die dabei entzogene mechanische Energie gelangt. *(3 Punkte)*\n\n### Material 5: Vorgaben für den Betrieb\n\nBei gewöhnlichem Seegang beträgt die Anregungsperiode $3{,}20\\,\\mathrm{s}$. Die Wetterstation braucht im Mittel $1{,}0\\,\\mathrm{W}$ nutzbare elektrische Leistung. Dieser Bedarf spricht dagegen, dass die Bremse unnötig früh eingreift. Für die Schaltung gilt\n\n$$P_\\mathrm{nutz}=\\eta\\,\\frac{\\widehat U^2}{2R}$$\n\nDabei ist $\\widehat U$ der Scheitelwert der sinusförmigen Induktionsspannung, $R=20{,}0\\,\\Omega$ der Gesamtwiderstand und $\\eta=0{,}60$ der nutzbare Anteil der elektrischen Leistung. Bei gleicher Periode wächst $\\widehat U$ proportional zur Amplitude $Z$. Zur Kontrolle für die Umrechnung: Bei $Z=0{,}250\\,\\mathrm{m}$ und $T=3{,}20\\,\\mathrm{s}$ beträgt $\\widehat U$ etwa $9{,}82\\,\\mathrm{V}$.\n\nDer Faktor $f$ gibt an, auf das Wievielfache die Kraftamplitude gegenüber Material 3 gewachsen ist. Bei gewöhnlichem Seegang ist $f=1$. Verwenden Sie für Vorhersagen das lineare Modell: Bei fester Periode und Bremseinstellung wächst $Z$ proportional zu $f$. Ab einem Abstand von $0{,}80\\,\\mathrm{m}$ von der Ruhelage trifft der Schwimmkörper auf einen Anschlag. Für die Bewegung danach gilt das Modell nicht mehr. Bei Sturm darf ein Akku die Messgeräte vorübergehend versorgen.\n\n**5**\n\n**a)** Berechnen Sie für beide Einstellungen die nutzbare Leistung bei gewöhnlichem Seegang. Für einen Sturm rechnet das Team mit $T=4{,}0\\,\\mathrm{s}$ und $f=8$. Berechnen Sie für beide Einstellungen die Amplitude, die das lineare Modell ohne Anschlag vorhersagt. Prüfen Sie damit, ob der Schwimmkörper den Anschlag erreicht. *(4 Punkte)*\n\n**b)** Künftig soll eine feste Regel die Bremse schalten. Die Station schätzt dafür aus den Daten der Peilbojen laufend die Wellenperiode $T$ und den Faktor $f$. Beide ändern sich so langsam, dass die eingeschwungenen Amplituden aus Material 3 bis zum Umschalten gelten. Entwickeln Sie aus der Messreihe eine Regel, wann die Boje spätestens von A auf B wechselt. In A soll der Schwimmkörper bei keiner der geprüften Perioden den Anschlag erreichen. Die Bremse soll aber nicht unnötig früh eingreifen, denn die Station braucht die elektrische Energie. Begründen Sie die Regel mit Tabellenwerten. Bestimmen Sie, bis zu welchem $f$ Einstellung B bei allen geprüften Perioden schützt. Beurteilen Sie, für welche Seegänge die Messreihe Ihre Regel nicht absichert. Erläutern Sie außerdem eine Kehrseite Ihrer Regel. *(6 Punkte)*"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Abitur B: Strom für die Messboje",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "2de8bda6-0704-5ea8-98c7-7c018cca3841",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2de8bda6-0704-5ea8-98c7-7c018cca3841",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 30.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Abgabe: Strom für die Messboje**\n\n**1a)**\nAmplitude ŷ = 0,060 m, Periodendauer T = 3,20 s, Wellenlänge λ = 16,0 m.\nc = λ/T = 16,0 m / 3,20 s = **5,0 m/s**\n\n**1b)**\nPhasenrückstand: Δφ = 2π · 4,0/16,0 = **π/2**. Zeitlich: Δt = T/4 = **0,80 s**.\nP: Phase 2π · 1,20/3,20 = 3π/4, also y = 0,060 m · sin(3π/4) = **0,042 m**\nQ: Phase 3π/4 − π/2 = π/4, also y = 0,060 m · sin(π/4) = **0,042 m**\nDie Geschwindigkeit ist proportional zum Kosinus der Phase:\n- P: cos(3π/4) < 0, P **sinkt**.\n- Q: cos(π/4) > 0, Q **steigt**.\n\n**2a)**\nIn der Ruhelage sind Gewichtskraft und Auftrieb gleich groß. Wird der Körper um z angehoben, sinkt das verdrängte Volumen um S·z (bei z < 0 wächst es). Damit ist\nF_z = ρg(V₀ − Sz) − mg = −ρgS·z = −D·z\nD = 1025 · 9,81 · 0,360 N/m = **3,62·10³ N/m**\nT = 2π·√(m/D) = 2π·√(800/3620) s = **2,95 s**\n\n**2b)**\nVom 1. bis zum 7. Umkehrpunkt sind es 6 Perioden: T = 19,20 s / 6 = **3,20 s**.\nAbweichung: (3,20 − 2,95)/2,95 = **+8,3 %**\nDer Körper muss mit seiner Platte auch Wasser in Bewegung setzen. Die beschleunigte Masse ist also größer als 800 kg, die Rückstellkraft bleibt gleich. Deshalb wird die Periode länger.\nm_ges = D·T²/(4π²) = 3620 · 3,20² / 39,48 kg = 939 kg\nZusätzliche Masse: **etwa 139 kg**\n\n**3a)**\nBei schwacher Dämpfung ist die Amplitude am größten, wenn die Anregungsperiode etwa der Eigenperiode entspricht. Kurve A hat ihr Maximum bei **T₀ ≈ 3,2 s** (25,1 cm), wegen 23,7 cm bei 3,4 s vielleicht auch knapp darüber. Das passt zu 2b.\nMit Bremse sinkt das Maximum von 25,1 cm auf 8,2 cm, also auf etwa ein Drittel. Die Spitze wird sehr flach und breit: B liegt von 3,4 bis 4,4 s bei 7,9 bis 8,2 cm, A fällt dort von 23,7 auf 11,9 cm. Das Maximum von B liegt bei etwa 3,8 s, also bei längeren Perioden. Die Bremse wirkt nahe der Resonanz am stärksten (bei 3,2 s: 25,1 auf 7,5 cm).\n\n**3b)**\nSatz 1 stimmt: Bei gleicher Periode und Kraft verkleinert mehr Dämpfung den Ausschlag.\nSatz 2 folgt daraus nicht, denn auch eine andere Wellenperiode kann den Ausschlag verkleinern. Ohne Bremse ergeben sich etwa 15 cm bei T = 4,0 s (14,7 cm) oder T = 2,8 s (14,6 cm). Mit Bremse erreicht die Boje laut Tabelle bei gleicher Kraft höchstens 8,2 cm. 15 cm passen also sogar **nicht** zur eingeschalteten Bremse (im Bereich der Messreihe). Wahrscheinlicher hat sich die Periode geändert.\nVergleichsversuch: Im Prüfbecken bei gleicher Kraftamplitude und gleicher Last messe ich die vier Kombinationen A und B jeweils bei 3,2 s und 4,0 s. Ich warte jedes Mal das Einschwingen ab und wiederhole die Messungen. Der Vergleich A/B bei gleicher Periode zeigt den Einfluss der Bremse, der Vergleich 3,2 s/4,0 s bei gleicher Einstellung den der Periode. Auf See sollte man zusätzlich Periode und Bremsstellung mitschreiben.\n\n**4a)**\nΦ(t) = Φ_c + κ·z(t) = Φ_c + 5,00·10⁻³ Wb · cos(2πt/3,20 s)\nU(t) = −N·dΦ/dt = 1000 · 5,00·10⁻³ Wb · (2π/3,20 s) · sin(2πt/3,20 s) = **9,82 V · sin(2πt/3,20 s)**\nU(0,40 s) = 9,82 V · sin(π/4) = **+6,94 V**\n\n**4b)**\nDer Induktionsstrom wirkt nach Lenz seiner Ursache, hier der Bewegung des Magneten, entgegen.\n- Magnet steigt: Der Fluss nimmt zu (κ > 0). Das Feld des Stroms wirkt der Zunahme entgegen, die Kraft auf den Magneten zeigt nach unten.\n- Magnet sinkt: Der Fluss nimmt ab, der Strom kehrt sich um und die Kraft zeigt nach oben.\n\nDie Kraft ist also immer gegen die Geschwindigkeit gerichtet und dämpft. Die entzogene mechanische Energie wird elektrische Energie. Davon sind 60 % nutzbar, der Rest wird vor allem in Widerständen zu Wärme.\n\n**5a)**\nA: Û = 9,82 V · 25,1/25,0 = 9,86 V, P = 0,60 · 9,86²/(2 · 20,0) W = **1,46 W** (reicht für 1,0 W)\nB: Û = 9,82 V · 7,5/25,0 = 2,95 V, P = **0,13 W** (reicht nicht)\nSturm (4,0 s, f = 8):\n- A: Z = 8 · 14,7 cm = **118 cm** > 80 cm, die Boje trifft den Anschlag.\n- B: Z = 8 · 8,1 cm = **65 cm** < 80 cm, die Boje trifft ihn nicht.\n\n**5b)**\nIn A muss f·Z_A(T) < 80 cm sein. Als Reserve rechne ich mit Z_A + 0,3 cm. Das deckt die Streuung ab und die Spitze, die zwischen den Messpunkten etwas höher sein kann (grob geschätzt 25,3 cm).\nRegel: **Spätestens auf B wechseln, wenn f ≥ 80 cm / (Z_A(T) + 0,3 cm).**\n\n| T in s | 2,8 | 3,0 | 3,2 | 3,4 | 3,6 | 3,8 | 4,0 | 4,4 |\n|---|---|---|---|---|---|---|---|---|\n| Schaltwert f | 5,3 | 3,8 | 3,1 | 3,3 | 3,9 | 4,6 | 5,3 | 6,5 |\n\nZwischen den Perioden nehme ich den kleineren Nachbarwert, zwischen 3,0 und 3,4 s immer 3,1. Eine feste Grenze f = 3,1 für alle Perioden wäre auch sicher, würde aber z. B. bei 4,4 s unnötig früh bremsen.\n\n**Schutz durch B:** Der größte Wert ist 8,2 cm, also f < 80/8,2 = 9,76. Mit Streuung schützt B bei allen geprüften Perioden **bis etwa f = 9,6**.\n\n**Nicht abgesichert:**\n- Perioden unter 2,8 s oder über 4,4 s. Vor allem bei langen Wellen ist B bei 4,4 s noch kaum abgefallen.\n- f über etwa 9,6: Dann reicht auch B nicht.\n- Unregelmäßiger Seegang, einzelne hohe Wellen und das Einschwingen, bei dem der Ausschlag kurz größer sein kann.\n- Das lineare Modell selbst, denn gemessen wurde nur bei f = 1.\n\n**Kehrseite:** Beim Umschalten bricht die Leistung stark ein. Bei 3,2 s und f = 3,1 sind es in A rechnerisch 1,46 W · 3,1² ≈ 14 W, in B nur noch 0,13 W · 3,1² ≈ 1,25 W. Das deckt zwar noch den Bedarf, aber für den Akku bleibt viel weniger übrig. Außerdem kann die Bremse ständig hin und her schalten, wenn die Schätzung um den Schaltwert schwankt. Zurück auf A sollte man deshalb erst deutlich darunter schalten, z. B. bei 90 % des Schaltwerts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 40 von 40 Punkten: bestanden\n\n**„Abitur B: Strom für die Messboje“ ist gemeistert und gespeichert.** Ich habe keinen Punkt abgezogen.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| 1a | 3/3 | Kenngrößen und c = 5,0 m/s |\n| 1b | 4/4 | Rückstand π/2 bzw. 0,80 s, gleiche Höhe 4,2 cm, Bewegungsrichtungen begründet |\n| 2a | 4/4 | F_z = −ρgS·z hergeleitet, D und T_Modell richtig |\n| 2b | 4/4 | 3,20 s, +8,3 %, mitbeschleunigtes Wasser mit etwa 139 kg |\n| 3a | 4/4 | Eigenperiode aus der Resonanz, Spitze niedriger und breiter |\n| 3b | 4/4 | Fehlschluss widerlegt, Versuch trennt Bremse und Periode |\n| 4a | 4/4 | Φ(t), U(t) und +6,94 V |\n| 4b | 3/3 | Lenz für beide Richtungen, Verbleib der Energie |\n| 5a | 4/4 | 1,46 W und 0,13 W, Anschlag nur in A |\n| 5b | 6/6 | Gestaffelte Regel, Schutzgrenze von B, Lücken und Kehrseite |\n\n**Vergleich mit der Musterlösung in 5b:** Sie schaltet einheitlich bei f = 3,0. Deine nach der Periode gestaffelte Regel holt bei langen und kurzen Wellen mehr Energie heraus, braucht dafür aber eine zuverlässige Schätzung von T. Deine Rückschaltschwelle bei 90 % ist eine sinnvolle Ergänzung gegen ständiges Umschalten.\n\n**Eine Anregung ohne Abzug:** Deine etwa 14 W in A bei f = 3,1 setzen voraus, dass der Fluss auch bei rund 78 cm Ausschlag noch linear mit z wächst. Material 4 sichert das nur im Arbeitsbereich bei gewöhnlichem Seegang zu. Die Zahl ist also eher eine Modellrechnung als eine belastbare Leistungsprognose.\n\nIst es okay, wenn wir mit „Eine Bewegung vorhersagen: der rollende Wagen“ weitermachen, oder möchtest du noch bei Fragen zur Messboje bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2de8bda6-0704-5ea8-98c7-7c018cca3841",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2de8bda6-0704-5ea8-98c7-7c018cca3841",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2de8bda6-0704-5ea8-98c7-7c018cca3841",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 27.4,
+    "learner": 36.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Abitur D: Farben aus winzigen Kristallen“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Abitur D: Farben aus winzigen Kristallen\n\nDie Regeln bleiben gleich: Bearbeite alles selbstständig und gib **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Erreichbar sind **40 Punkte**.\n\n---\n\n**Abiturarbeit Physik, Leistungskurs, Aufgabe D.** Zur Arbeit gehören vier Aufgaben, von denen Sie drei bearbeiten. Dafür sind zusammen 300 Minuten vorgesehen, die Zeit für die Auswahl eingeschlossen, für diese Aufgabe also ungefähr 95 Minuten. Sie hat 40 Punkte. Hilfsmittel: ein wissenschaftlicher Taschenrechner und eine Übersicht der Formeln. Alle Konstanten stehen in der Aufgabe. Zu jeder Rechnung gehört der Rechenweg.\n\nEin Bildschirm nutzt blaues Licht. Ein Teil davon gelangt unverändert zum Betrachter. Winzige Kristalle in einer Folie wandeln einen anderen Teil in grünes oder rotes Licht um. Diese Kristalle heißen Quantenpunkte. Ein Labor soll herausfinden, wie groß die Kristalle für grünes Licht sein müssen. Außerdem soll es zwei Folien für einen Bildschirm vergleichen, der ohne Cadmium auskommen soll.\n\n### Material 1: Ein Elektron im Potenzialtopf\n\nAls erstes Modell dient ein Elektron in einem eindimensionalen Potenzialtopf der Breite $L$. Die linke Wand liegt bei $x=0$, die rechte bei $x=L$. Die Wände sind unendlich hoch. Im Inneren ist die potenzielle Energie null. Für die erlaubten Energien gilt\n\n$$E_n=\\frac{n^2K}{L^2},\\qquad K=\\frac{h^2}{8m_\\mathrm e}\\approx0{,}376\\,\\mathrm{eV\\,nm^2},\\qquad n=1,2,3,\\ldots$$\n\nDabei ist $h$ das Plancksche Wirkungsquantum und $m_\\mathrm e$ die Elektronenmasse. Für die Ortsmessung können Sie die normierte Wellenfunktion und die folgende Stammfunktion verwenden.\n\n$$\\psi_n(x)=\\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)$$\n\n$$\\int\\sin^2(kx)\\,\\mathrm dx=\\frac{x}{2}-\\frac{\\sin(2kx)}{4k}+\\mathrm{const.}$$\n\n**1**\n\n**a)** Topf A ist $2{,}0\\,\\mathrm{nm}$ breit, Topf B ist $4{,}0\\,\\mathrm{nm}$ breit. Berechnen Sie beide Grundenergien. Geben Sie an, wie sich die Energie bei fester Quantenzahl ändert, wenn sich die Breite verdoppelt. Bestimmen Sie den Zustand in B, der dieselbe Energie hat wie der Grundzustand in A. *(3 Punkte)*\n\n**b)** In einer Simulation fehlt die Kennzeichnung des Topfes. Vor jeder Ortsmessung wird derselbe Zustand vorbereitet. Möglich sind nur der Grundzustand in A und der energiegleiche Zustand in B aus Teilaufgabe 1 a. Das Programm zählt einen Treffer, wenn das Elektron im mittleren Drittel des jeweiligen Topfes liegt. Bei vielen Wiederholungen beträgt der Trefferanteil $20\\,\\%$ (Beispieldaten). Bestimmen Sie für beide Zustände die erwarteten Trefferanteile. Erläutern Sie, welche Fläche Sie dafür berechnen. Begründen Sie die Zuordnung der Messreihe und erklären Sie, was ein einzelner Treffer im mittleren Drittel über die Zuordnung aussagt. *(6 Punkte)*\n\n### Material 2: Welche Größe ergibt welche Farbe?\n\nDas Labor sortiert Kristalle desselben Materials nach ihrer Breite $L$. Für jede Probe misst es die Photonenenergie $E$ am Maximum des ausgesandten Lichts. Die Messung erfolgt zunächst mit ausreichend energiereichem Licht. Die Unsicherheit von $E$ beträgt $0{,}02\\,\\mathrm{eV}$. Die Unsicherheit der Breite kann hier vernachlässigt werden.\n\n| Kristallbreite $L$ in $\\mathrm{nm}$ | $2{,}50$ | $3{,}00$ | $4{,}00$ | $5{,}00$ | $6{,}00$ |\n|---|---:|---:|---:|---:|---:|\n| Gemessene Energie $E$ in $\\mathrm{eV}$ (Beispieldaten) | $3{,}16$ | $2{,}71$ | $2{,}29$ | $2{,}07$ | $1{,}97$ |\n\nFür diese Kristalle schlägt das Labor ein Modell vor. Die Photonenenergie enthält einen Beitrag $E_0$ des Kristallmaterials. Hinzu kommt ein Beitrag, der wie die Energien im Potenzialtopf von der Breite abhängt. Wie stark er ins Gewicht fällt, gibt die Konstante $C$ an.\n\n$$E=E_0+\\frac{C}{L^2}$$\n\nFür ein Photon mit der Vakuumwellenlänge $\\lambda$ gilt $E=hc/\\lambda$. Verwenden Sie $hc=1240\\,\\mathrm{eV\\,nm}$.\n\n**2**\n\n**a)** Bestimmen Sie $E_0$ und $C$ aus den beiden äußeren Spalten. Zeigen Sie, wie Sie die beiden Beiträge trennen. Untersuchen Sie anschließend **an allen drei übrigen Proben**, ob das Modell innerhalb der Messunsicherheit trägt. Geben Sie dafür zu jeder dieser Proben den Modellwert und die Abweichung des Messwerts vom Modellwert an. Die Abweichung kann ein Vorzeichen haben oder als Betrag dastehen. *(6 Punkte)*\n\n**b)** Das Maximum der grünen Bildschirmfarbe soll bei $530\\,\\mathrm{nm}$ liegen. Bestimmen Sie die dafür benötigte Kristallbreite. Erklären Sie mit dem Modell, in welche Richtung sich die Wellenlänge verschiebt, wenn die Kristalle bei gleichem Material etwas größer ausfallen. Zur Kontrolle für die Weiterarbeit mit dem Modell: $E_0=1{,}72\\,\\mathrm{eV}$ und $C=9{,}00\\,\\mathrm{eV\\,nm^2}$. *(3 Punkte)*\n\n### Material 3: Anregung im Bildschirm\n\nDie blaue Lichtquelle sendet Photonen mit $\\lambda_\\mathrm{blau}=450\\,\\mathrm{nm}$ aus. Im betrachteten Betrieb regt jeweils ein einzelnes Photon einen Kristall an. Die Kristalle erhalten keine Energie aus einer weiteren Quelle. Für die fünf Proben aus Material 2 liegt die kleinste zur Anregung nötige Photonenenergie jeweils um $0{,}08\\,\\mathrm{eV}$ über der gemessenen Energie $E$ des ausgesandten Lichts (Beispieldaten). Oberhalb dieser Schwelle können die Proben blaues Licht aufnehmen und leuchten. Überschüssige Energie kann der Kristall durch Schwingungen an seine Umgebung abgeben.\n\n**3** Beurteilen Sie die Aussage: „Ein blaues Photon hat mehr Energie als ein Photon am Maximum des Lichts, das die Probe mit $L=3{,}00\\,\\mathrm{nm}$ aussendet. Also leuchtet diese Probe unter blauem Licht. Verdoppeln wir die Intensität, kann sie sogar Photonen aussenden, die energiereicher sind als ein blaues Photon.“ Berechnen Sie die Energie eines blauen Photons. Geben Sie für alle fünf Proben an, welche unter blauem Licht leuchten können. Begründen Sie an der Probe mit $L=3{,}00\\,\\mathrm{nm}$, welcher Teil der Aussage stimmt und welcher Schluss scheitert. Erklären Sie das Urteil zur doppelten Intensität anhand der Energiebilanz eines einzelnen Vorgangs. *(5 Punkte)*\n\n### Material 4: Zwei Folien im Vergleich\n\nEine Röntgenröhre bestrahlt nacheinander die Folien F und G. In der Röhre treffen beschleunigte Elektronen auf eine Metallanode. Nur die Röntgenstrahlung trifft auf die Folie. Ein seitlich angeordneter Detektor misst die Strahlung aus der Folie. Ein Vergleich ohne Folie erlaubt es, Linien der Folie vom Untergrund zu unterscheiden.\n\nDie Tabelle gibt gerundete Energien an. Die K-Schale ist die innerste Elektronenschale, die L-Schale die nächste. Die K-Kante gibt an, welche Energie mindestens nötig ist, um ein Elektron aus der K-Schale zu entfernen.\n\n| Element | Energie der $K_\\alpha$-Linie | Bindungsenergie an der K-Kante, soweit benötigt |\n|---|---:|---:|\n| Zink | $8{,}6\\,\\mathrm{keV}$ | |\n| Selen | $11{,}2\\,\\mathrm{keV}$ | |\n| Cadmium | $23{,}2\\,\\mathrm{keV}$ | $26{,}7\\,\\mathrm{keV}$ |\n| Indium | $24{,}2\\,\\mathrm{keV}$ | $27{,}9\\,\\mathrm{keV}$ |\n\nDas Labor sucht gezielt nach den aufgeführten $K_\\alpha$-Linien. Im Bereich von $23{,}0\\,\\mathrm{keV}$ bis $24{,}5\\,\\mathrm{keV}$ meldet das Gerät nur, **ob** ein Signal vorliegt. Es kann dort die beiden Linien nicht trennen. Andere Linien tragen in diesem Bereich nicht zum Signal bei. Bei $25{,}0\\,\\mathrm{kV}$ meldet es für keine Folie ein Signal in diesem Bereich, bei $35{,}0\\,\\mathrm{kV}$ für beide (Beispieldaten).\n\n**4**\n\n**a)** Berechnen Sie für $25{,}0\\,\\mathrm{kV}$ die kürzeste Wellenlänge der Bremsstrahlung aus der Röhre. Begründen Sie die Grenze mit der Energie eines Elektrons. Erklären Sie, wie in der bestrahlten Folie ein $K_\\alpha$-Photon entsteht und wodurch seine Energie festliegt. *(4 Punkte)*\n\n**b)** Begründen Sie, warum die beiden bisherigen Aufnahmen nicht zeigen, welches der beiden Elemente Cadmium und Indium eine Folie enthält. Entwickeln Sie eine dritte Aufnahme, die gezielt Cadmium nachweist. Bestimmen Sie dafür den geeigneten Bereich der Röhrenspannung und begründen Sie seine beiden Grenzen. *(3 Punkte)*\n\n### Material 5: Die dritte Aufnahme und Daten aus dem Betrieb\n\nDas Labor wählt für die dritte Aufnahme $27{,}3\\,\\mathrm{kV}$. Für Folie F meldet das Gerät im Bereich von $23{,}0\\,\\mathrm{keV}$ bis $24{,}5\\,\\mathrm{keV}$ ein Signal, für Folie G keines. Sowohl bei $27{,}3\\,\\mathrm{kV}$ als auch bei $35{,}0\\,\\mathrm{kV}$ erkennt das Gerät Cadmium genau dann, wenn der Werkstoff davon mindestens $0{,}002\\,\\%$ seiner Masse enthält (Beispieldaten).\n\nBeide Folien liefern am selben Bildschirm bei gleicher Helligkeit das gewünschte grüne Maximum. Die Breite des grünen Spektrums wird bei halber maximaler Intensität gemessen. Je kleiner diese Breite ist, desto reiner ist hier das Grün.\n\n| Vergleich bei gleicher Helligkeit (Beispieldaten) | Folie F | Folie G |\n|---|---:|---:|\n| Breite des grünen Spektrums | $24\\,\\mathrm{nm}$ | $36\\,\\mathrm{nm}$ |\n| Elektrische Energie bei $2000\\,\\mathrm h$ Betrieb | $100\\,\\mathrm{kWh}$ | $112\\,\\mathrm{kWh}$ |\n| Angabe zur Zusammensetzung | $1{,}6\\,\\mathrm{mg}$ Cadmium in $20\\,\\mathrm g$ des einheitlichen Folienwerkstoffs | Laut Hersteller ohne Cadmium gefertigt |\n\nFür den Vergleich gilt der europäische Cadmiumgrenzwert von $0{,}01\\,\\%$ der Masse eines homogenen Werkstoffs. Cadmium ist giftig.\n\n**4 c)** Beurteilen Sie für jede der beiden Folien, was die drei Aufnahmen über Cadmium und Indium belegen und was sie offenlassen. Erläutern Sie, wie das Labor die Messung verändern müsste, um auch die offene Frage zu Folie F zu klären. *(5 Punkte)*\n\n**5** Bewerten Sie die beiden Folien für den geplanten Bildschirm in einer kurzen Empfehlung an den Hersteller. Vergleichen Sie Farbreinheit und Energiebedarf. Prüfen Sie den Cadmiumanteil von F am Grenzwert. Erläutern Sie für den Fall, dass F zum Einsatz kommt, eine konkrete Maßnahme zum Umgang mit dem Schadstoff und ihren Nutzen. Wägen Sie die Kriterien gegeneinander ab. Begründen Sie Ihre Wahl mit dem Entwicklungsziel und erklären Sie, was Sie dafür in Kauf nehmen. Verwenden Sie für G die Herstellerangabe aus Material 5. *(5 Punkte)*"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Abitur D: Farben aus winzigen Kristallen",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "ccaba718-d35b-5fdb-b33d-35f1e281cad3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "ccaba718-d35b-5fdb-b33d-35f1e281cad3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccaba718-d35b-5fdb-b33d-35f1e281cad3",
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 36.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Abgabe: Farben aus winzigen Kristallen**\n\n**1a)**\nE₁ = K/L²\n- Topf A: 0,376/2,0² eV = **0,094 eV**\n- Topf B: 0,376/4,0² eV = **0,0235 eV**\n\nBei doppelter Breite und gleichem n sinkt die Energie auf **ein Viertel**.\nGleiche Energie: n²·K/(4,0 nm)² = K/(2,0 nm)², also n² = 4. Es ist der Zustand **n = 2 in B**.\n\n**1b)**\nDie Trefferwahrscheinlichkeit ist die Fläche unter dem Graphen von |ψₙ(x)|² zwischen L/3 und 2L/3:\n\nP = (2/L)·∫ sin²(nπx/L) dx = 1/3 − [sin(4nπ/3) − sin(2nπ/3)]/(2nπ)\n\n- A, n = 1: P = 1/3 + 1,732/(2π) = **60,9 %**\n- B, n = 2: P = 1/3 − 1,732/(4π) = **19,6 %**\n\nBei n = 1 liegt der Bauch in der Mitte, bei n = 2 liegt dort ein Knoten.\nDer gemessene Anteil von 20 % passt zu **B mit n = 2**.\nEin einzelner Treffer ist in beiden Fällen möglich und entscheidet die Zuordnung nicht. Wenn vorher beide gleich wahrscheinlich waren, spricht er nur eher für A (61 gegen 20, also etwa 3 : 1).\n\n**2a)**\nI: 3,16 eV = E₀ + C/6,25 nm²\nII: 1,97 eV = E₀ + C/36 nm²\nI − II (E₀ fällt heraus): 1,19 eV = C·(0,1600 − 0,0278) nm⁻²\n**C = 9,00 eV·nm²**, **E₀ = 3,16 eV − 1,44 eV = 1,72 eV**\n\n| L in nm | Modell in eV | gemessen in eV | Messwert − Modell in eV |\n|---|---|---|---|\n| 3,00 | 2,72 | 2,71 | −0,01 |\n| 4,00 | 2,28 | 2,29 | +0,01 |\n| 5,00 | 2,08 | 2,07 | −0,01 |\n\nAlle Abweichungen sind kleiner als 0,02 eV. Das Modell **trägt** im untersuchten Bereich.\n\n**2b)**\nE = 1240/530 eV = 2,340 eV\nL = √(C/(E − E₀)) = √(9,00/0,620) nm = **3,81 nm**\nSind die Kristalle größer, wird C/L² kleiner. Damit sinkt E und λ = hc/E wächst: Die Farbe verschiebt sich zu **längeren Wellenlängen**, also Richtung Rot.\n\n**3)**\nE_blau = 1240/450 eV = **2,76 eV**\n\n| L in nm | 2,50 | 3,00 | 4,00 | 5,00 | 6,00 |\n|---|---|---|---|---|---|\n| Schwelle in eV | 3,24 | 2,79 | 2,37 | 2,15 | 2,05 |\n| leuchtet? | nein | nein | ja | ja | ja |\n\nBei L = 3,00 nm stimmt der Vergleich: 2,76 eV > 2,71 eV. Der Schluss daraus ist aber falsch, denn für die Anregung zählt die Schwelle von 2,79 eV, nicht die Energie des ausgesandten Lichts. Es fehlen rund 0,03 eV, die Probe leuchtet **nicht**.\nDoppelte Intensität bedeutet doppelt so viele Photonen pro Zeit, jedes weiterhin mit 2,76 eV. Ein Vorgang nutzt nur ein Photon, und es gibt keine weitere Energiequelle. Es gilt E_aus ≤ E_blau (der Rest geht in Schwingungen). Energiereichere Photonen als die blauen können also nicht entstehen, und die 3,00-nm-Probe wird auch bei doppelter Intensität nicht angeregt.\n\n**4a)**\nEin Elektron hat nach der Beschleunigung die Energie eU = 25,0 keV. Höchstens diese gesamte Energie kann in ein einziges Photon übergehen:\nλ_min = hc/(eU) = 1240 eV·nm / 25 000 eV = **0,0496 nm = 49,6 pm**\n\nKα: Ein Röntgenphoton, dessen Energie mindestens so groß wie die K-Kante ist, schlägt in der Folie ein Elektron aus der K-Schale. In die Lücke fällt ein Elektron aus der L-Schale und gibt die Differenz als Photon ab. Die Energie ist E = E_L − E_K. Sie liegt durch die Energieniveaus des Elements fest, nicht durch die Röhrenspannung.\n\n**4b)**\nBei 25 kV haben die Photonen höchstens 25 keV. Das liegt unter beiden K-Kanten (26,7 und 27,9 keV), also kann keines der Elemente seine Kα-Linie aussenden. Bei 35 kV werden beide angeregt, aber das Gerät kann die Linien nicht trennen.\nDritte Aufnahme: **26,7 kV < U < 27,9 kV**\n- Untere Grenze: Darunter reicht die Energie nicht für die K-Schale von Cadmium.\n- Obere Grenze: Ab 27,9 kV wird auch Indium angeregt, und das Signal wäre nicht mehr eindeutig.\n\n**4c)**\n**Folie F:** Signal bei 27,3 kV, also ist **Cadmium nachgewiesen** (mindestens 0,002 %). Offen bleibt **Indium**: Das Signal bei 35 kV kann allein vom Cadmium stammen oder von beiden.\n\n**Folie G:** Kein Signal bei 27,3 kV, also liegt Cadmium unter 0,002 %. Das heißt nicht, dass gar keines enthalten ist. Bei 35 kV gibt es trotzdem ein Signal. Cadmium würde auch dort erst ab 0,002 % erkannt, also kann es nicht vom Cadmium stammen. Damit ist **Indium belegt**. Offen bleiben nur Cadmiumspuren unter der Nachweisgrenze und die Menge an Indium.\n\n**Klärung bei F:** Die Spannung allein hilft nicht, weil über 27,9 kV immer auch Cadmium angeregt wird. Man braucht einen **Detektor mit besserer Energieauflösung**, der 23,2 und 24,2 keV trennt, und misst z. B. bei 35 kV. Eine Linie bei 24,2 keV zeigt dann Indium. Zur Kontrolle misst man eine Vergleichsprobe mit bekanntem Gehalt und eine Aufnahme ohne Folie.\n\n**5) Empfehlung an den Hersteller**\n- **Farbreinheit:** F hat 24 nm, G hat 36 nm. F liefert das deutlich reinere Grün, G ist 50 % breiter.\n- **Energie:** F braucht 100 kWh, G 112 kWh. G braucht auf 2000 h also 12 kWh bzw. 12 % mehr.\n- **Cadmium in F:** 1,6 mg / 20 g = 1,6/20 000 = **0,008 %**. Das liegt unter dem Grenzwert von 0,01 %, schöpft ihn aber zu 80 % aus.\n\nIch empfehle **Folie G**. Das Entwicklungsziel ist ein Bildschirm ohne Cadmium. F hält zwar den Grenzwert ein, enthält aber trotzdem giftiges Cadmium. Dafür nehme ich ein weniger reines Grün und 12 % mehr Energiebedarf in Kauf. Die Angabe „ohne Cadmium“ stammt vom Hersteller; unsere Messung stützt sie nur bis zur Grenze von 0,002 %.\n\n**Falls doch F eingesetzt wird:** Die Geräte werden gekennzeichnet, zurückgenommen und die Folien getrennt gesammelt und fachgerecht entsorgt, nicht im Hausmüll. Der Nutzen ist, dass das Cadmium nicht durch Verbrennen oder Deponieren in die Umwelt gelangt und beim Recycling nicht andere Stoffe verunreinigt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 40 von 40 Punkten: bestanden\n\n**„Abitur D: Farben aus winzigen Kristallen“ ist gemeistert und gespeichert.** Ich habe keinen Punkt abgezogen.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| 1a | 3/3 | 0,094 eV und 0,0235 eV, Faktor ¼, n = 2 in B |\n| 1b | 6/6 | 60,9 % und 19,6 %, Zuordnung zu B, Aussagekraft eines Einzeltreffers |\n| 2a | 6/6 | C und E₀ getrennt bestimmt, alle drei Proben gegen die Unsicherheit geprüft |\n| 2b | 3/3 | 3,81 nm, Verschiebung zu längeren Wellenlängen |\n| 3 | 5/5 | Schwelle statt Emissionsenergie, Intensität ändert nur die Photonenzahl |\n| 4a | 4/4 | 49,6 pm, Entstehung der Kα-Linie |\n| 4b | 3/3 | Dritte Aufnahme mit beiden Grenzen begründet |\n| 4c | 5/5 | Belegtes und Offenes für F und G sauber getrennt |\n| 5 | 5/5 | Vergleich, 0,008 %, Maßnahme, begründete Wahl von G |\n\nBesonders gut war in 4c, dass du bei G zwischen „unter der Nachweisgrenze“ und „cadmiumfrei“ unterschieden hast. In 1b geht dein Hinweis, dass ein Treffer etwa 3 : 1 für A spricht, sogar über die Aufgabe hinaus.\n\n**Eine Anregung aus der Musterlösung (ohne Abzug):** In 4b sind beide K-Kanten gerundete Werte. Deshalb sollte man die Röhrenspannung nicht dicht an 26,7 oder 27,9 kV wählen, sondern mit Abstand zu beiden, zum Beispiel 27,3 kV wie in Material 5.\n\nIst es okay, wenn wir mit „Eine Bewegung vorhersagen: der rollende Wagen“ weitermachen, oder möchtest du noch bei Fragen zu den Quantenpunkten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ccaba718-d35b-5fdb-b33d-35f1e281cad3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccaba718-d35b-5fdb-b33d-35f1e281cad3",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccaba718-d35b-5fdb-b33d-35f1e281cad3",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 3
+   },
+   "seconds": {
+    "coach": 20.7,
+    "learner": 28.1
+   }
+  }
+ ]
+}

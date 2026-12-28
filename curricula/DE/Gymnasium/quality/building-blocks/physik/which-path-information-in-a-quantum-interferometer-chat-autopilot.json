@@ -1,0 +1,1006 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "b913c766-a199-5763-88ce-a27c60b4ba22",
+ "label": "which-path-information-in-a-quantum-interferometer",
+ "title": "Weginformation im Quanteninterferometer",
+ "taskId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+ "contentSha256": "sha256:54517b507a4d16426cf44f05e2002b33dad1cfeff1efb5b2a4c8c30e35694af5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9f71fe8d26c60c89dc20f264169f75aa753c36637d92bc5346b235dbf44b7f27"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c86bfca0",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "dispersion-and-light-pulses",
+   "photon-momentum-in-positron-emission-tomography",
+   "electron-diffraction-by-crystals",
+   "which-path-information-in-a-quantum-interferometer",
+   "spectral-lines-and-missing-orders-in-a-diffraction-grating"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 118,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-c86bfca0/autopilot/walk-autopilot-transcript-118.json",
+   "finalSha256": "sha256:e87d0a3e885fea11d7b7918f5965cebbe60ee82a72bd70d5059cef688b0d0f16",
+   "sha256": "sha256:3c3641ce35241671194369937a321eff267ee61c0112075ceb48c1e2aa59bc64",
+   "bytes": 398998,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 152,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 78,
+   "firstGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+   "chosenBy": "backend",
+   "startedInTurn": 77
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+     "completed": true,
+     "turn": 80,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+     "completed": true,
+     "turn": 85,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 81,
+   "conversation": 9,
+   "stoppedAtGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 82,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9921424341dce65d0ed71449481fb43789bc078beb8a363c45da82d0312256e7",
+    "rubricRevision": "sha256:4cb4fefeb80023ab19e5af8fb174b146fb4e0e13a65c5f3afc85763102ad354f",
+    "fingerprint": "sha256:94793fe43529a4bfc22038deda2df25b3b64df9edc6745bad4659af80f9c1281",
+    "passedAt": "2026-12-28T01:22:30.129824Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 87,
+   "taskCoverage": 1,
+   "handedInTurn": 88,
+   "evaluatedInTurn": 88,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 88,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 88,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9921424341dce65d0ed71449481fb43789bc078beb8a363c45da82d0312256e7",
+    "rubricRevision": "sha256:4cb4fefeb80023ab19e5af8fb174b146fb4e0e13a65c5f3afc85763102ad354f",
+    "fingerprint": "sha256:94793fe43529a4bfc22038deda2df25b3b64df9edc6745bad4659af80f9c1281",
+    "passedAt": "2026-12-28T01:22:30.129824Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+   "toTitle": "Linsenaugen im Tierreich physikalisch vergleichen",
+   "to": {
+    "block": "limits-of-resolution-of-the-eye-and-optical-instruments",
+    "unitId": "d37e056f-45b7-5514-9257-711fbf38583e"
+   },
+   "turn": 88,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 77,
+   "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 87,
+   "goalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 88,
+   "goalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:19:13.188Z",
+   "endedAt": "2026-12-28T01:20:03.128Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:20:04.210Z",
+   "endedAt": "2026-12-28T01:22:37.663Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "52b6722a-b3b2-5d2d-a507-0215532b0422": "Quanteninterferometer mit Phasen und Weginformation deuten",
+  "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf": "Das Messproblem in der Quantenphysik",
+  "b07a3e61-260a-597a-93b2-ebe0a8bbed0b": "Ein Elektron, zwei Wege und eine Kamera",
+  "8fe0ebf1-8256-53d2-9b01-fdb945e57a59": "Linsenaugen im Tierreich physikalisch vergleichen",
+  "26698992-f388-5f74-8aae-beed6560e266": "Elektronenbeugung an Kristallen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.7248,
+  "learnerUsd": 0.1414,
+  "totalUsd": 0.8662
+ },
+ "startedAt": "2026-12-28T01:19:13.188Z",
+ "finishedAt": "2026-12-28T01:22:37.663Z",
+ "transcript": [
+  {
+   "index": 77,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ein Ring in vier Aufnahmen**\n\n*Wellenlänge aus dem Ring:* Bei kleinen Winkeln ist r/L = tan 2θ ≈ 2θ, und Bragg in 1. Ordnung gibt λ = 2d·sin θ ≈ d·2θ. Also λ = d·r/L = 200 pm · r / 150 mm.\n\n*Impuls aus der Spannung:* Aus e·U = p²/(2mₑ) folgt p = √(2·mₑ·e·U).\n\n| Aufnahme | U laut Protokoll | λ aus Ring | p aus U (10⁻²³ kg m/s) | p·λ (10⁻³⁴ J s) |\n|---|---|---|---|---|\n| 1 | 1,6 kV | 30,7 pm | 2,16 | 6,62 |\n| 2 | 2,5 kV | 24,5 pm | 2,70 | 6,62 |\n| 3 | 3,6 kV | 23,2 pm | 3,24 | **7,52** |\n| 4 | 4,9 kV | 17,6 pm | 3,78 | 6,65 |\n\n*Zusammenhang:* Bei den Aufnahmen 1, 2 und 4 ist p·λ konstant und etwa gleich h. Also gilt λ = h/p, λ ist umgekehrt proportional zu p. Die Abweichungen unter 0,5 % liegen innerhalb der Ablesegenauigkeit (0,2 mm sind etwa 1 bis 1,5 %).\n\n*Falscher Eintrag:* Aufnahme 3 weicht um etwa 13 % ab. Aus dem Ring folgt:\np = h/λ = 6,63·10⁻³⁴ J s / 23,2·10⁻¹² m = 2,86·10⁻²³ kg m/s\nU = p²/(2mₑe) ≈ **2,8 kV** (statt 3,6 kV)\n\n*Warum der Ring nach innen wandert:* Bei höherer Spannung bekommt jedes Elektron mehr kinetische Energie e·U, also einen größeren Impuls und damit eine kleinere Wellenlänge λ = h/p. Der Netzebenenabstand d ist fest. Damit die Bedingung für konstruktive Interferenz 2d·sin θ = λ erfüllt ist, muss θ kleiner sein. Die Ablenkung 2θ wird kleiner und damit auch r = L·tan 2θ.\n\n**B. Die verlorene Angabe zur Folie**\n\nDer Winkel zwischen Strahl und Netzebene ist direkt der Bragg-Winkel θ = 4°.\n\n2d·sin θ = n·λ, also d = n·λ/(2·sin θ)\n\nMit n = 2: d = 2 · 18 pm / (2 · sin 4°) = 18 pm / 0,0698 ≈ **258 pm**\n\nOhne die Ordnung ist d **nicht eindeutig** bestimmbar. Es gilt dann d = n · 18 pm/(2·sin 4°) = n · 129 pm:\n\n- n = 1: d = 129 pm\n- n = 2: d = 258 pm\n- n = 3: d = 387 pm\n\nAlle diese Abstände erzeugen bei 18 pm ein Maximum unter genau 4°. Man hat eine Gleichung mit zwei Unbekannten, n und d.\n\n**C. Die Stimme zum Schirmbild**\n\n*Deutung der Rechnung:* −9 mm und +9 mm sind die beiden Stellen, an denen die gerade Linie durch die Mitte **denselben** Ring schneidet. Ihr Abstand ist der Durchmesser 18 mm, die Hälfte davon der Radius 9 mm. Die Rechnung ist richtig, der Text ist falsch: Es sind nicht zwei Ringe, und es wird kein mittlerer Radius zweier Ringe berechnet. Das Vorzeichen gibt nur die Seite an.\n\n*Tonspur:* „Wir sehen in der Mitte den Fleck der nicht abgelenkten Elektronen und um ihn herum einen Ring. Eine Linie durch die Mitte trifft diesen Ring zweimal, links und rechts. Der halbe Abstand dieser beiden Stellen ist der Ringradius von 9 mm.“\n\n*Aufbau und Funktion:*\n1. Eine geheizte Kathode gibt Elektronen ab.\n2. Die Spannung U zwischen Kathode und durchbohrter Anode beschleunigt sie (Energie e·U) und legt so Impuls und Wellenlänge fest. Eine Fokussierelektrode bündelt sie zu einem schmalen Strahl.\n3. Der Strahl trifft auf die dünne Folie aus vielen kleinen Kristallen. Ihre Netzebenen wirken als Beugungsgitter.\n4. Auf dem Leuchtschirm erzeugt jedes auftreffende Elektron einen Lichtpunkt. Viele Punkte zusammen ergeben das sichtbare Bild.\n5. Alles befindet sich in einem evakuierten Glaskolben, damit die Elektronen nicht an Gasmolekülen gestreut werden.\n\n*Warum außerhalb des Zentralflecks ein Ring entsteht:* Konstruktive Interferenz gibt es nur, wenn eine Netzebene so zum Strahl steht, dass 2d·sin θ = n·λ erfüllt ist. λ und d sind fest, also liegt auch der Ablenkwinkel 2θ fest. Die *Richtung*, in die um die Strahlachse abgelenkt wird, hängt davon ab, wie der jeweilige Kristall gedreht ist. Weil die Kristalle zufällig orientiert sind, kommen alle Drehlagen um die Achse vor. Die abgelenkten Strahlen bilden deshalb einen Kegel mit dem halben Öffnungswinkel 2θ. Der flache Schirm steht senkrecht zur Achse und schneidet den Kegel in einem Kreis mit r = L·tan 2θ. Einzelne Elektronen treffen als Punkte auf, ihre Häufigkeit ist auf diesem Kreis besonders groß.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung ist die Prüfung **„Elektronenbeugung an Kristallen“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 4 / 4 | Alle Werte für λ und p stimmen. Über p · λ ≈ h hast du λ = h/p belegt, Aufnahme 3 als Fehleintrag erkannt und etwa 2,8 kV bestimmt. Die Kette von der höheren Spannung zum kleineren Ring ist vollständig. |\n| **B** | 4 / 4 | d ≈ 258 pm ist richtig. Ohne die Ordnung legt das Maximum nur d/n ≈ 129 pm fest, was du mit mehreren möglichen Abständen gezeigt hast. |\n| **C** | 4 / 4 | Du hast die zwei Maxima als gegenüberliegende Punkte *eines* Rings erkannt und die Rechnung als halben Durchmesser gedeutet. Tonspur, Aufbau und Begründung der Ringform sind schlüssig. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In A hast du zusätzlich die Abweichungen mit der Ablesegenauigkeit verglichen. Genau das macht den Ausreißer bei Aufnahme 3 (etwa 13 %) überzeugend.\n\nAls nächstes Thema steht **„Quanteninterferometer mit Phasen und Weginformation deuten“** an. Ist es in Ordnung, dorthin weiterzugehen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "26698992-f388-5f74-8aae-beed6560e266",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26698992-f388-5f74-8aae-beed6560e266",
+      "expectedStateVersion": 44,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26698992-f388-5f74-8aae-beed6560e266",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 17.9
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quanteninterferometer mit Phasen und Weginformation deuten\n\n**Das Rätsel:** 1000 Photonen fliegen *einzeln* durch ein Interferometer mit zwei Wegen. Ein Regler verstellt auf einem Weg die Phase φ.\n\n- Bei φ = 0 klickt nur der Detektor D₀.\n- Bei φ = π klickt nur der Detektor D₁.\n- Wird bei jedem Photon der Weg gespeichert, klickt jeder Detektor etwa 500-mal, egal wie der Regler steht.\n\n**Der Aufbau:** Ein erster Strahlteiler eröffnet einen oberen und einen unteren Weg. Spiegel führen beide zu einem zweiten Strahlteiler, und von dort führt jeder Weg zu beiden Detektoren. Der Phasenschieber sitzt im oberen Weg. Alle Bauteile sind ideal.\n\n**Die Zeigerregel** (sie wird vorgegeben, nicht hergeleitet):\n\n1. Der Eingangszeiger hat die Länge 1 und zeigt nach rechts.\n2. An jedem Strahlteiler behält jeder weiterlaufende Zeiger das 1/√2-Fache seiner Länge.\n3. Der Phasenschieber dreht den oberen Zeiger um φ.\n4. Nur der Beitrag vom unteren Weg zu D₁ wird umgekehrt.\n5. Ohne gespeicherten Weg addierst du an jedem Ausgang beide Zeiger. Das Quadrat der Länge der Summe ist die Wahrscheinlichkeit.\n\n**Dein erster Schritt:** Verfolge beide Zeiger bis zu den Detektoren. Warum klickt bei **φ = 0** nur D₀? Eine erste Idee reicht.\n\nWenn du lieber zuerst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei φ = 0 haben beide Zeiger an jedem Detektor die Länge 1/√2 · 1/√2 = 1/2; bei D₀ zeigen beide nach rechts und addieren sich zu 1 (Wahrscheinlichkeit 1² = 1). Bei D₁ ist der untere Zeiger umgedreht, sodass sie sich zu 0 auslöschen und dort nichts klickt.",
+   "coach": [
+    "Genau richtig. Beide Zeiger haben die Länge 1/2. Bei D₀ verstärken sie sich vollständig (P₀ = 1), bei D₁ löschen sie sich aus (P₁ = 0).\n\nJetzt wendest du die Regel auf eine neue Situation an.\n\n### Die geheizte Glasfaser\n\nEin Interferometer besteht aus zwei Glasfasern. Ein Bauteil am Anfang verteilt einzelne Photonen auf die geheizte und die kalte Faser. Ein gleiches Bauteil am Ende verbindet beide Fasern mit den Detektoren **L** und **R**. Beide Bauteile arbeiten wie ideale Strahlteiler. Es gilt diese Zeigerregel:\n\n- Der Eingangszeiger hat die Länge 1 und zeigt nach rechts.\n- An jedem Bauteil behält jeder weiterlaufende Zeiger das 1/√2-Fache seiner Länge.\n- Das Heizen dreht den Zeiger der geheizten Faser um φ gegen den Uhrzeigersinn.\n- Nur der Beitrag der geheizten Faser zu R wird am zweiten Bauteil umgekehrt.\n- Ohne Wegmarkierung ist das Quadrat der Länge der Zeigersumme die Wahrscheinlichkeit.\n\n**a)** Das Heizen wirkt wie ein Umweg von einer Viertel Wellenlänge. Gib φ an. Gib für jeden Detektor beide Zeiger an und berechne P_L und P_R.\n\n**b)** Bei einer anderen Heizleistung ist P_R = 0,90. Welche Werte von φ mit 0 ≤ φ < 2π passen dazu?\n\n**c)** Nun speichert ein Gerät bei jedem Photon zuverlässig die Faser, ohne es zu schlucken. Niemand liest den Speicher. Berechne P_L und P_R für die Einstellungen aus b). Erkläre, warum das Heizen nichts mehr ändert.\n\n**d)** In einer Messreihe kommen 500 von 1000 Photonen bei L an. Jemand folgert: „Also war der Weg markiert.“ Finde den Fehler. Schlage eine weitere Messung vor, die mehr verrät.\n\nAchte darauf, dass hier die **geheizte** Faser bei R umgekehrt wird. Du kannst alles auf einmal oder Schritt für Schritt lösen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Eine Viertel Wellenlänge Umweg entspricht einem Viertel einer vollen Drehung, also φ = 2π/4 = π/2.\n\nJeder Zeiger hat am Detektor die Länge 1/√2 · 1/√2 = 1/2.\n\n- Bei L zeigt der kalte Zeiger nach rechts und der geheizte nach oben.\n- Bei R zeigt der kalte nach rechts und der geheizte nach unten (nach oben gedreht, dann umgekehrt).\n\nDie Zeiger stehen jeweils senkrecht zueinander, also gilt mit Pythagoras P = (1/2)² + (1/2)² = 1/2. Damit ist **P_L = P_R = 0,5**. Probe: Die Summe ist 1.\n\n**b)** Bei R ist die Summe 1/2 · (1 − cos φ) waagerecht und −1/2 · sin φ senkrecht.\n\nP_R = 1/4 · [(1 − cos φ)² + sin²φ] = (1 − cos φ)/2\n\nAus (1 − cos φ)/2 = 0,90 folgt cos φ = −0,80. Also ist **φ₁ ≈ 2,50 rad (143,1°)** und **φ₂ = 2π − φ₁ ≈ 3,79 rad (216,9°)**. Dazu gehört P_L = 0,10.\n\n**c)** Mit gespeicherter Faser darf ich die Zeiger nicht mehr addieren. Ich quadriere jeden einzeln und addiere dann die Wahrscheinlichkeiten:\n\nP_L = P_R = (1/2)² + (1/2)² = **0,5**, für beide Werte von φ.\n\nDas Heizen dreht nur die Richtung eines Zeigers, nicht seine Länge. Die Richtung zählt nur, wenn die beiden Zeiger addiert werden. Weil die Information über die Faser im Gerät vorhanden ist, sind die beiden Möglichkeiten unterscheidbar und es gibt keine Interferenz. Ob jemand den Speicher liest, ist dafür egal.\n\n**d)** Der Fehler: 500 von 1000 heißt nicht unbedingt, dass der Weg markiert war. Auch ohne Markierung kommt bei φ = π/2 oder 3π/2 P_L = 0,5 heraus, wie in a). Eine einzelne Einstellung kann die beiden Fälle also nicht unterscheiden.\n\nZusätzliche Messung: Die Phase um π/2 gegenüber vorher verstellen und wieder 1000 Photonen schicken.\n\n- Ohne Markierung mit anfangs φ = π/2 oder 3π/2 kommen dann bei L ungefähr 0 oder 1000 an (ideal genau).\n- Mit Markierung bleiben es etwa 500, mit zufälligen Schwankungen.\n\nNoch besser ist es, φ in mehreren Schritten durchzufahren. Ohne Markierung schwankt P_L = (1 + cos φ)/2 zwischen 1 und 0, mit Markierung bleibt die Kurve flach.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **Zeiger und Wahrscheinlichkeiten:** Du hast die Amplituden durch beide Teiler verfolgt und die Umkehr bei R richtig auf die geheizte Faser angewendet.\n- **Phasenabhängigkeit:** Beide Lösungen in b) stimmen, ebenso P_L = 0,10 als Gegenstück.\n- **Weginformation:** Du hast klar begründet, dass die Phase nur beim Addieren der Zeiger zählt und dass es nicht darauf ankommt, ob jemand den Speicher liest.\n- **Schluss aus Messdaten:** Du hast erkannt, dass eine 50:50-Verteilung bei nur einer Einstellung nichts beweist, und eine passende Zusatzmessung vorgeschlagen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt **„Das Messproblem in der Quantenphysik“**.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Interferometer?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zum Quanteninterferometer ist gespeichert.\n\nWenn du später weitermachst, wähle auf [skillpilot.com](https://skillpilot.com/) am besten wieder **„Lernen starten“**, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "b913c766-a199-5763-88ce-a27c60b4ba22",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die Lernkarte geübt und bewertet. Wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Das Messproblem in der Quantenphysik\n\nDu kennst das Interferometer aus der letzten Lektion. Jetzt laufen drei Reihen mit je 1000 gleich präparierten Photonen hindurch (Modellwerte). Der Phasenschieber steht auf 0. Ein ideales Wegmessgerät meldet „oben“ oder „unten“ und lässt das Photon weiterlaufen.\n\n| Reihe | gemessen wird | Ergebnis |\n|---|---|---|\n| 1 | nur der Ausgang | 1000 bei $D_0$, 0 bei $D_1$ |\n| 2 | der Weg, sofort danach noch einmal der Weg | 503 oben, 497 unten, die Wiederholung stimmt immer überein |\n| 3 | der Weg, danach der Ausgang | 498 bei $D_0$, 502 bei $D_1$ |\n\n**Was hat die Wegmessung deiner Meinung nach mit den Photonen gemacht?** Hat sie nur abgelesen, was schon feststand? Begründe mit den Reihen.\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Messung hat nicht nur abgelesen: Hätte der Weg schon vorher festgestanden, dürfte das Ablesen nichts ändern, aber ohne Wegmessung landen alle 1000 bei $D_0$ (Reihe 1), mit Wegmessung nur noch 498 gegen 502 (Reihe 3). Erst durch die Messung scheint das Photon auf einen Weg festgelegt zu sein, und dabei bleibt es dann auch (Reihe 2).",
+   "coach": [
+    "Genau, das trägt: Ohne Wegmessung kommt bei $D_1$ nichts an, mit ihr etwa die Hälfte. Die Messung hat also den Zustand geändert. Und Reihe 2 zeigt, dass der neue Zustand bei sofortiger Wiederholung erhalten bleibt. Man sagt, die Messung **präpariert** den Zustand.\n\nDen Übergang in der Rechnung, von „beide Wege“ zu „nur noch der gemessene Weg“, nennt man **Kollaps der Wellenfunktion**.\n\nJetzt zwei neue Situationen dazu:\n\n**1. Ein schlechteres Gerät.** Wieder wird bei 1000 Photonen der Weg zweimal direkt nacheinander gemessen. Das erste Gerät ist ideal und meldet 504-mal „oben“ und 496-mal „unten“. Das zweite ist fehlerhaft und widerspricht dem ersten in 30 Fällen.\nWoher kommt die Aufteilung 504 zu 496, woher kommen die 30 Widersprüche? Was davon würde sich mit besseren Geräten ändern?\n\n**2. Eine Behauptung.** Jemand sagt: „Reihe 3 beweist, dass die Wellenfunktion bei der Messung wirklich schlagartig zusammenbricht.“\nStimmt das? Denk daran, wie du in der letzten Lektion mit den Spuren des Weges gerechnet hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schlechteres Gerät**\n\n- **504 zu 496:** Das ist quantenmechanischer Zufall. Für jedes Photon ist die Wahrscheinlichkeit für „oben“ und „unten“ je ½, zu erwarten sind also 500 zu 500. Die typische Schwankung ist √(1000 · ½ · ½) ≈ 16, da passt eine Abweichung von 4 gut. Mit besseren Geräten ändert sich daran nichts. Bei einer neuen Reihe käme eine etwas andere Aufteilung heraus, aber welches Photon wo landet, bliebe unvorhersagbar.\n- **30 Widersprüche:** Das sind Gerätefehler, also 30/1000 = 3 %. Ein ideales Gerät würde direkt danach immer dasselbe melden (Reihe 2). Mit besseren Geräten würde diese Zahl gegen 0 gehen.\n\n**2. Die Behauptung**\n\nIch glaube, sie stimmt nicht. Reihe 3 kann man auch ohne Kollaps ausrechnen: Das Messgerät speichert eine Spur „oben“ oder „unten“. Photon und Gerät werden dann zusammen beschrieben.\n\n- Sind die Spuren vollständig unterscheidbar, addiert man am Ausgang nicht die Amplituden, sondern die Wahrscheinlichkeiten.\n- Jeder Weg trägt zu jedem Ausgang eine Amplitude mit Betrag ½ bei.\n- P(D0) = (½)² + (½)² = ½, und P(D1) = ½.\n\nDas passt zu 498 zu 502. Der Interferenzterm fällt also schon durch die Spur weg, ohne dass etwas schlagartig zusammenbrechen muss. Reihe 3 zeigt deshalb nur, dass die Wegmessung die Interferenz zerstört. Ob es den Kollaps „wirklich“ gibt, entscheidet sie nicht.\n\nEine Frage habe ich noch: Mit der Spur allein verstehe ich aber nicht, warum bei einem einzelnen Photon genau *ein* Ergebnis herauskommt, also „oben“ und nicht beides. Ist das das eigentliche Messproblem?",
+   "coach": [
+    "**Beides ist richtig, und damit ist „Das Messproblem in der Quantenphysik“ gemeistert und gespeichert.**\n\n- Du hast den quantenmechanischen Zufall sauber von Gerätefehlern getrennt. Mit der Schwankung von etwa 16 hast du das auch quantitativ belegt.\n- Du hast gezeigt, dass Reihe 3 ohne Kollaps herauskommt und deshalb nicht entscheiden kann, ob es ihn wirklich gibt.\n\n**Zu deiner Frage:** Ja, genau das ist der Kern des Messproblems. Die Spur erklärt, warum die Interferenz verschwindet. In der gemeinsamen Beschreibung von Photon und Gerät stehen danach aber immer noch **beide** Möglichkeiten: „Photon oben und Gerät zeigt oben“ sowie „Photon unten und Gerät zeigt unten“. Die Rechnung liefert dafür Wahrscheinlichkeiten, sagt aber nicht, wie daraus das eine Ergebnis wird, das du siehst.\n\nDie Deutungen antworten darauf verschieden:\n\n- **Kollaps als realer Vorgang:** Einer der beiden Zweige verschwindet tatsächlich. Modelle, die dafür ein eigenes physikalisches Gesetz ansetzen, sagen teils winzige Abweichungen voraus und sind damit im Prinzip testbar.\n- **Kollaps als neues Wissen:** Der Zustand beschreibt nur, was man erwarten kann. Das Ergebnis aktualisiert diese Erwartung.\n- **Viele-Welten-Deutung:** Beide Ergebnisse treten ein, in getrennten Zweigen. Du erlebst jeweils nur einen.\n\nKeine davon ist allgemein akzeptiert.\n\nIn diesem Abschnitt ist jetzt **1 Lernkarte** fällig. Die wäre der nächste Schritt, danach suchen wir das nächste Thema aus. **Ist das für dich okay, oder möchtest du noch bei deiner Frage bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist, dann suchen wir das nächste Thema aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "b913c766-a199-5763-88ce-a27c60b4ba22",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die Lernkarte geübt und bewertet. Wir können das nächste Thema aussuchen.",
+   "coach": [
+    "Ich habe das nächste Thema geöffnet und zeige dir jetzt die Aufgabe.\n\nDein aktives Lernziel: Ein Elektron, zwei Wege und eine Kamera\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Du bearbeitest alle Teile allein und gibst sie **einmal zusammen** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen. Wenn du lieber erst ein anderes Thema machen möchtest, sag Bescheid.\n\n---\n\nEin Team plant am Computer ein Interferometer für einzelne Elektronen. Alle Daten gehören zu dieser erdachten Simulation. Das Schema zeigt den Aufbau:\n\n$$\nQ\\longrightarrow T_1\\overset{W_1}{\\underset{W_2}{\\rightrightarrows}}T_2\\longrightarrow\\{D_1,D_2\\}\n$$\n\n$Q$ ist die Elektronenquelle. Dünne Kristalle dienen als Strahlteiler $T_1$ und $T_2$. Dazwischen liegen der obere Weg $W_1$ und der untere Weg $W_2$. Vom zweiten Teiler führt jeder Weg zu beiden Detektoren $D_1$ und $D_2$. Der obere Weg ist um $33{,}6\\,\\mathrm{pm}$ länger als der untere. Dieser Umweg und das Verhalten der Teiler sind im Modell bei jeder Spannung gleich. Kein Elektron geht verloren.\n\nFür die Elektronen gilt diese Zeigerregel:\n\n- Der Eingangszeiger hat die Länge $1$ und zeigt nach rechts.\n- Misst man direkt hinter dem ersten Teiler, findet man $36\\,\\%$ der Elektronen oben und $64\\,\\%$ unten. Beide Zeiger zeigen dort nach rechts.\n- Auf dem Umweg dreht sich der obere Zeiger je Wellenlänge einmal ganz herum. Sonst drehen sich beide Zeiger unterwegs gleich weit. Diese gemeinsame Drehung darfst du weglassen.\n- Am zweiten Teiler geht jeder Zeiger mit dem $1/\\sqrt2$-Fachen seiner Länge zu jedem Detektor. Nur der Beitrag vom unteren Weg zu $D_2$ wird umgekehrt.\n- Sind die Wege nicht unterscheidbar, ist das Quadrat der Länge der Zeigersumme die Nachweiswahrscheinlichkeit.\n\nKonstanten: $h=6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $m_e=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$, $e=1{,}60\\cdot10^{-19}\\,\\mathrm C$. Rechne nichtrelativistisch.\n\n**A.** Zur Probe trifft der Strahl zuerst auf eine Graphitfolie aus vielen winzigen Kristallen. Die Beschleunigungsspannung beträgt $3{,}0\\,\\mathrm{kV}$. Auf einem flachen Schirm $150\\,\\mathrm{mm}$ hinter der Folie entsteht ein Ring mit dem Radius $15{,}8\\,\\mathrm{mm}$. Er gehört zur ersten Ordnung am Netzebenenabstand $213\\,\\mathrm{pm}$. Danach laufen Elektronen mit derselben Spannung durch das Interferometer. Die Wege sind nicht markiert. Bestimme aus dem Ring die Wellenlänge und zeige deinen Rechenweg. Verfolge dann beide Zeiger im Schema von $T_1$ bis zu jedem Detektor. Gib für jeden Detektor Länge und Richtung beider Zeiger an. Berechne daraus die Nachweiswahrscheinlichkeiten an $D_1$ und $D_2$. Ein einzelnes Elektron trifft nun $D_2$. Begründe, ob dieser Treffer seinen Weg verrät.\n\n**B.** Das Team erhöht die Spannung langsam von $3{,}0\\,\\mathrm{kV}$ aus. Die Wege sind weiter nicht markiert. Bei welcher Spannung erreicht die Nachweiswahrscheinlichkeit an $D_1$ zum ersten Mal ihren größtmöglichen Wert? Begründe deinen Weg. Gib auch diesen größten Wert an.\n\n**C.** Eine schwache Lampe beleuchtet nun beide Wege mit Licht der Wellenlänge $500\\,\\mathrm{nm}$. Im Modell streut jedes Elektron genau ein Photon. Eine Kamera speichert für jedes gestreute Photon zuverlässig, ob es vom oberen oder vom unteren Weg kam. Niemand sieht die Aufnahmen an. Die Elektronen erreichen weiterhin $D_1$ und $D_2$. Jemand sagt: „Das Photon gibt dem Elektron nur einen winzigen Stoß. Also bleibt die Verteilung auf die beiden Detektoren so wie ohne Lampe.“ Den größten Stoß bekommt ein Elektron, wenn das Photon genau zurückfliegt. Berechne dafür den übertragenen Impuls als Bruchteil des Elektronenimpulses bei $3{,}0\\,\\mathrm{kV}$. Die Wellenlänge des Lichts darfst du dabei als unverändert ansehen. Bestimme die Nachweiswahrscheinlichkeiten an $D_1$ und $D_2$ mit Lampe und Kamera, für $3{,}0\\,\\mathrm{kV}$ und für andere Spannungen. Beurteile damit den Schluss der Person.\n\n**D.** Jetzt beleuchtet die Lampe nur noch den oberen Weg. Wäre nur dieser Weg offen, würde jedes Elektron einen Lichtblitz in der Kamera auslösen. Wäre nur der untere offen, gäbe es nie einen Blitz. Von $1000$ gleich präparierten Elektronen bei $3{,}0\\,\\mathrm{kV}$ lösen $640$ keinen Blitz aus. Eine zweite Lampe mit Kamera direkt dahinter arbeitet genauso. Auch sie zeigt bei diesen $640$ Elektronen nie einen Blitz. Die Detektoren $D_1$ und $D_2$ sind dieselben wie vorher. Eine Kontrolle hat gezeigt, dass sie jedes Elektron am richtigen Ausgang zählen. Zwei Kommentare liegen vor:\n\n- Erster Kommentar: „Bei den $640$ Elektronen wurde kein Photon gestreut. Ihr Zustand ist also derselbe wie ohne Lampe. Wenn $D_1$ bei ihnen anders anspricht als ohne Lampe, liest der Detektor ungenau ab.“\n- Zweiter Kommentar: „Der Versuch beweist, dass der Zeiger des oberen Wegs beim fehlenden Blitz wirklich verschwindet.“\n\nDeine Aufgaben zu D:\n\n- Berechne, wie viele der $640$ Elektronen an $D_1$ zu erwarten sind.\n- Rechne einmal mit dem Zustand ohne Lampe und einmal mit dem Zustand, der zum fehlenden Blitz passt.\n- Beurteile damit den ersten Kommentar.\n- Beurteile auch den zweiten Kommentar und begründe dein Urteil kurz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe0ebf1-8256-53d2-9b01-fdb945e57a59"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 36.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wellenlänge und Interferometer ohne Lampe**\n\n*Wellenlänge aus dem Ring:*\n- Der Ring entsteht unter dem Winkel 2θ: tan 2θ = 15,8/150 = 0,1053, also 2θ = 6,01° und θ = 3,01°.\n- Bragg, 1. Ordnung: λ = 2d·sin θ = 2 · 213 pm · sin 3,01° ≈ **22,3 pm**.\n- Kontrolle: λ = h/√(2·mₑ·e·U) = 22,4 pm bei 3,0 kV. Das passt.\n\n*Zeiger:*\n- Nach T₁: oben Länge √0,36 = 0,6, unten √0,64 = 0,8, beide nach rechts.\n- Umweg: 33,6 pm / 22,4 pm = 1,50 Wellenlängen. Der obere Zeiger dreht sich 1½-mal und zeigt nach links.\n- Nach T₂ (jeweils mal 1/√2):\n\n| Detektor | Beitrag oben | Beitrag unten | Summe | Wahrscheinlichkeit |\n|---|---|---|---|---|\n| D₁ | 0,424 nach links | 0,566 nach rechts | 0,141 nach rechts | **0,02** |\n| D₂ | 0,424 nach links | 0,566 nach links (umgekehrt) | 0,990 nach links | **0,98** |\n\nDie Summe ist 1, das passt.\n\n*Treffer bei D₂:* Er verrät den Weg nicht. Die Wege sind nicht markiert, und zur Wahrscheinlichkeit 0,98 tragen beide Zeiger gemeinsam bei. Man kann den Treffer keinem der beiden Wege zuordnen.\n\n**B. Spannung für das Maximum an D₁**\n\n- D₁ ist am größten, wenn beide Zeiger dort in dieselbe Richtung zeigen. Der obere muss also nach rechts zeigen: 33,6 pm = n·λ.\n- Mit steigender Spannung wird λ kleiner und n = 33,6 pm/λ wächst stetig von 1,5 aus. Die erste ganze Zahl ist n = 2, also λ = 16,8 pm.\n- U = h²/(2·mₑ·e·λ²) = (6,63·10⁻³⁴)² / (2 · 9,11·10⁻³¹ · 1,60·10⁻¹⁹ · (16,8·10⁻¹²)²) V ≈ **5,34 kV**\n- Größter Wert: P(D₁) = (0,424 + 0,566)² = **0,98**.\n\n**C. Lampe an beiden Wegen**\n\n- Elektron: p = h/λₑ. Photon beim Zurückfliegen: Δp = 2h/λ_L.\n- Δp/p = 2λₑ/λ_L = 2 · 22,4 pm / 500 000 pm ≈ **9,0·10⁻⁵** (etwa 0,009 %).\n- Mit Kamera sind die Wege unterscheidbar. Deshalb addiere ich die Wahrscheinlichkeiten statt der Zeiger:\n  - P(D₁) = 0,424² + 0,566² = 0,18 + 0,32 = **0,50**\n  - P(D₂) = **0,50**\n- Das gilt bei 3,0 kV und bei jeder anderen Spannung, weil die Richtung der Zeiger nicht mehr eingeht.\n\n*Urteil:* Der Schluss ist falsch. Der Stoß ist zwar winzig, aber darauf kommt es nicht an. Entscheidend ist, dass die Weginformation gespeichert ist. Dadurch fällt die Interferenz weg, und aus 0,02 zu 0,98 wird 0,50 zu 0,50. Ob jemand die Aufnahmen ansieht, spielt keine Rolle.\n\n**D. Lampe nur am oberen Weg**\n\nEin fehlender Blitz bedeutet: unterer Weg, denn oben gäbe es immer einen Blitz. Dazu passen auch die Zahlen, 640 von 1000 entsprechen 64 %.\n\n- **Mit dem Zustand ohne Lampe:** 640 · 0,02 = 12,8, also etwa **13** an D₁.\n- **Mit dem Zustand zum fehlenden Blitz** (nur unterer Zeiger, auf Länge 1 gebracht): P(D₁) = (1/√2)² = 0,5, also 640 · 0,5 = **320** an D₁.\n\n*Erster Kommentar:* Er ist falsch. Dass kein Photon gestreut wurde, heißt nicht, dass nichts passiert ist. Weil die Lampe oben sicher geblitzt hätte, ist das Ausbleiben selbst ein Messergebnis und legt den Weg fest. Der Zustand ist deshalb ein anderer als ohne Lampe. Die zweite Lampe bestätigt das, denn auch sie blitzt nie. Die Detektoren sind kontrolliert. Etwa 320 statt 13 Treffer an D₁ sind also zu erwarten und kein Ablesefehler.\n\n*Zweiter Kommentar:* Das beweist der Versuch nicht. Man kann Elektron, Lampe und Kamera auch gemeinsam beschreiben, mit den zwei Möglichkeiten „oben mit Blitz“ und „unten ohne Blitz“. Beide sind unterscheidbar, also gibt es keine Interferenz. Betrachtet man nur die Fälle ohne Blitz, bleibt der untere Beitrag übrig, und es ergeben sich dieselben 50 % an D₁, ohne dass ein Zeiger real verschwinden muss. Das Weglassen des oberen Zeigers ist eine richtige Rechenregel. Ob dabei physikalisch etwas zusammenbricht, hängt von der Deutung ab, und diese Messdaten entscheiden das nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Ein Elektron, zwei Wege und eine Kamera“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | λ ≈ 22,3 pm aus dem Ring, Zeigerlängen aus den Wurzeln der Weganteile, Richtungen richtig, 0,02 und 0,98. Der Treffer verrät den Weg nicht. |\n| **B** | 3 / 3 | Zwei Wellenlängen als erste ganze Zahl oberhalb von 1,5, daraus 5,34 kV und der Höchstwert 0,98. |\n| **C** | 3 / 3 | Stoßanteil 9,0·10⁻⁵, 0,50 zu 0,50 bei jeder Spannung. Richtig erkannt: Die gespeicherte Spur zählt, nicht die Stärke des Stoßes. |\n| **D** | 3 / 3 | Der fehlende Blitz ist ein Messergebnis, 320 statt 13. Beide Kommentare sind begründet zurückgewiesen. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Dort steht die Kleinwinkelnäherung λ ≈ d·r/L = 22,4 pm. Dein Weg mit 2θ ist genauer und zählt genauso.\n- **B:** Kürzer geht es über das Verhältnis: Weil U ∝ 1/λ² ist, gilt U ≈ 3,0 kV · (22,4/16,8)² ≈ 5,3 kV.\n- **D:** Auch die Rechnung ohne Kollaps liefert die 320: 1000 · 0,64 · ½. Das stützt dein Urteil zum zweiten Kommentar mit einer Zahl.\n- **Ergänzung:** Selbst mit Lampe und Kamera an beiden Wegen verrät ein Detektortreffer allein den Weg nicht. Das tut erst die Aufnahme.\n\nAls Nächstes käme „Linsenaugen im Tierreich physikalisch vergleichen“. **Sollen wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+      "expectedStateVersion": 50,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b07a3e61-260a-597a-93b2-ebe0a8bbed0b",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe0ebf1-8256-53d2-9b01-fdb945e57a59",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 24.7
+   }
+  }
+ ]
+}
