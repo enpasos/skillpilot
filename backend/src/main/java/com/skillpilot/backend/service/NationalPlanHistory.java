@@ -25,7 +25,8 @@ final class NationalPlanHistory {
         return "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced".equals(landscapeId)
                 || "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a".equals(landscapeId)
                 || "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0".equals(landscapeId)
-                || "08a43a1b-d97e-522c-9dfa-c950a493364e".equals(landscapeId);
+                || "08a43a1b-d97e-522c-9dfa-c950a493364e".equals(landscapeId)
+                || "605bdaf6-32d5-56fd-8d92-5a80c2fd2901".equals(landscapeId);
     }
 
     /** A view can mention inactive prerequisites. Keep only the previously plannable goals lost in this profile. */
@@ -33,14 +34,21 @@ final class NationalPlanHistory {
         private static final Map<String, Set<String>> LOST = readGoalIds("former-national-plan-targets-20261217");
     }
 
+    /** The goals a view without a Land no longer plans although its earlier course did. */
+    static Set<String> formerTargets(String view) {
+        return FormerOffers.LOST.getOrDefault(view, Set.of());
+    }
+
     static boolean formerlyPlannable(Set<String> views, String id) {
-        return views.stream().anyMatch(view -> FormerOffers.LOST.getOrDefault(view, Set.of()).contains(id));
+        return views.stream().anyMatch(view -> formerTargets(view).contains(id));
     }
 
     /**
      * The older tasks of grades 5 to 13 that have left the course without a Land since 25 December 2026, by subject, and
      * the collections that held nothing else, by their address in each view of that course. So are dissolved folders:
      * a course that holds their sections still reads them ({@link CompositionViewService#sectionsOfDissolvedFolder}).
+     * Economics had no view for the upper stage before 28 December 2026: a plan named the clusters of the catalog there,
+     * so those that hold nothing any more stand here by their goal ID.
      */
     private static final class WithdrawnTasks {
         private static final Map<String, Set<String>> BY_SUBJECT = readGoalIds("withdrawn-national-tasks-20261225");
@@ -91,8 +99,9 @@ final class NationalPlanHistory {
     static void update(LearnerLearningPlan plan, List<Block> previous, List<Block> edited,
             LearnerService learners, ObjectMapper json) {
         var held = earlierBlocks(previous, read(plan, json));
-        var earlier = LearnerService.learningPlanCapturedSelections(
-                learners.withCurrentSectionFoci(plan.getLearner(), plan.getLandscapeId(), held));
+        // An edit starts from the plan as it reads today, without the sections and tasks that have left the course.
+        var earlier = LearnerService.learningPlanCapturedSelections(LearnerLearningPlanService.runtimePlanBlocks(
+                learners, plan.getLearner(), plan.getLandscapeId(), held));
         var retained = new ArrayList<EarlierSelection>();
         LearnerService.learningPlanCapturedSelections(edited).forEach((focus, goals) -> {
             var allowed = earlier.get(focus);

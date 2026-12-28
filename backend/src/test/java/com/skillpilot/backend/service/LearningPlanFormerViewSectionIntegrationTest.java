@@ -39,6 +39,7 @@ class LearningPlanFormerViewSectionIntegrationTest {
     static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
+    static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
     static final String FREE_FALL = "09029573-864f-40ca-bf8a-cee7bf6dcb73";
     static final String CURRENT_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
     static final String FORMER_VIEW = "merged:de-he-gym-physics-lk+de-he-gym-physics-gk";
@@ -350,6 +351,38 @@ class LearningPlanFormerViewSectionIntegrationTest {
         // A new learner of the same course is not offered it.
         assertThat(learners.getPlanningScope(subjectLearner(BIOLOGY, land, stage, "GK"), BIOLOGY).scopeAtomicGoalIds())
                 .doesNotContain(goal);
+    }
+
+    /**
+     * Three Länder have no Economics view of their own for the lower stage. They read the course without a Land there,
+     * also since the common course of 28 December 2026. A plan keeps the section and every goal the Land teaches in it.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"DE-HB", "DE-RP", "DE-SL"})
+    void anEconomicsPlanOfALandKeepsItsSectionOfTheCourseWithoutALand(String land) throws Exception {
+        String section = "composition:de-de-gym-seki-economics:structure:economics-seki";
+        String id = subjectLearner(ECONOMICS, land, "SekI", "GK");
+        LocalDate day = LocalDate.now(BERLIN);
+        // A view of the Land's own would hold the same section.
+        String current = learners.withCurrentSectionFoci(learnerRepository.findById(id).orElseThrow(), ECONOMICS,
+                chemistryPlan(0L, section, List.of(), day).blocks()).getFirst().goalId();
+        List<String> goals = List.copyOf(learners.getLearningPlanFocusAtomicGoalIds(id, ECONOMICS, List.of(current)));
+        String offered = goals.getFirst();
+        assertThat(plans.upsert(id, ECONOMICS, chemistryPlan(0L, section, List.of(offered), day), day).stale()).isFalse();
+        LearnerLearningPlan stored = planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, ECONOMICS).orElseThrow();
+        stored.setBlocksJson(stored.getBlocksJson().replace(current, section)
+                .replace("\"" + offered + "\"", json.writeValueAsString(goals).replace("[", "").replace("]", "")));
+        stored.setNationalCourseHistory(null);
+        planRepository.saveAndFlush(stored);
+
+        var read = plans.getPlan(id, ECONOMICS, day);
+
+        assertThat(read.stale()).isFalse();
+        assertThat(read.nextEligibleGoal()).isNotNull();
+        assertThat(read.blocks()).singleElement().satisfies(block -> {
+            assertThat(block.goalId()).isEqualTo(current);
+            assertThat(block.atomicGoalIds()).containsExactlyInAnyOrderElementsOf(goals);
+        });
     }
 
     private static String chemistrySection(String land, String course) {
