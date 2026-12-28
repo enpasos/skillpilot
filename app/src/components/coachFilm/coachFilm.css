@@ -17,8 +17,11 @@
 .film-line[data-who="narrator"] { justify-content: center; }
 .film-line[data-who="narrator"] .film-says { border-radius: 24px; color: #26323d; background: rgb(255 255 255 / 92%); font: 700 clamp(26px, 2.4vw, 38px)/1.2 'Caveat', 'Segoe Print', cursive; text-align: center; }
 
-.film-controls { position: absolute; left: 50%; bottom: 16px; display: flex; align-items: center; gap: 10px; width: min(calc(100% - 32px), 720px); padding: 4px 18px 4px 6px; border-radius: 26px; background: rgb(255 255 255 / 88%); box-shadow: 0 6px 20px -8px rgb(38 50 61 / 45%); transform: translateX(-50%); }
-.film-toggle, .film-close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #26323d; cursor: pointer; }
+.film-controls { position: absolute; left: 50%; bottom: 16px; display: flex; align-items: center; gap: 10px; width: min(calc(100% - 32px), 720px); padding: 4px 6px; border-radius: 26px; background: rgb(255 255 255 / 88%); box-shadow: 0 6px 20px -8px rgb(38 50 61 / 45%); transform: translateX(-50%); }
+.film-toggle, .film-sound, .film-close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #26323d; cursor: pointer; }
+.film-sound { flex: none; margin-left: -4px; }
+.film-sound:hover { color: #92400e; }
+.film-sound[data-on="false"] { color: #92400e; background: #ffe3a3; }
 .film-toggle { flex: none; color: #3b2500; background: linear-gradient(180deg, #ffd45e, #f5a30b); }
 .film-close { position: absolute; right: 14px; top: 12px; background: rgb(255 255 255 / 88%); box-shadow: 0 6px 20px -8px rgb(38 50 61 / 45%); }
 .film-close:hover { color: #92400e; background: #fff; }
@@ -40,6 +43,8 @@
 
 .dark .film { color: #eef2f6; background: #1d282d; }
 .dark .film-title, .dark .film-controls, .dark .film-close, .dark .film-line[data-who="narrator"] .film-says { color: #eef2f6; background: rgb(35 46 53 / 90%); }
+.dark .film-sound { color: #eef2f6; }
+.dark .film-sound[data-on="false"] { color: #3b2500; }
 .dark .film-title > strong { color: #fde08a; }
 .dark .film-track > button::before { background: #55636f; }
 .dark .film-end { background: radial-gradient(60% 55% at 50% 46%, rgb(29 40 45 / 95%), rgb(29 40 45 / 60%) 60%, transparent); }

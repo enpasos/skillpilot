@@ -1,7 +1,7 @@
 import { clamp, ease, mix, share } from '../landingStory/storyPath'
 import { faint, FONT, GOLD, GREEN, HAND, paperPlane } from '../landingStory/storySprites'
 import type { StoryPoint } from '../landingStory/storyWorld'
-import { LINES, NOTES } from './filmScript'
+import { NOTES, type FilmTimeline } from './filmScript'
 
 export const INK = '#25408f', SOFT = '#4a5866', BLUE = '#1f6fb2', AMBER = '#b45309', CORAL = '#dd4b39'
 
@@ -39,38 +39,31 @@ const line = (x: number) => 3 * x - 12
 export const onGraph = ({ graph }: PaperPlan, x: number, y: number): StoryPoint => ({ x: graph.x + x * 2 * SQUARE, y: graph.y - y * SQUARE / 2 })
 export const startPoint = (plan: PaperPlan) => onGraph(plan, 0, -12), zeroPoint = (plan: PaperPlan) => onGraph(plan, 4, 0)
 
-/** The moments of the pictures, taken from the lines that are spoken with them. */
-const { tries, finished, point, value, aha, again, right, credit, alina, mistake, empty } = LINES
-export const MOMENTS = {
-  axes: point.at - .5, drawn: point.at + .7, marked: point.at + 1.9, planeComes: value.until - .6, takeOff: aha.at + .5, landing: aha.at + 4.5,
-  solved: again.until - .6, leaving: right.until - 1.4, basket: right.until + 1.2, rideStart: credit.until - 2.2, ride: mistake.until - 1.2, rideEnd: empty.until - .9,
-} as const
-
-/** How many minutes the bike has been on its way. */
-export const minutesAt = (time: number) => 20 * ease(share(time, MOMENTS.rideStart, credit.until + .2)) + 130 * ease(share(time, MOMENTS.ride, MOMENTS.rideEnd))
-const euros = (minutes: number) => 27 - .18 * minutes
-const onHill = ({ hill }: PaperPlan, minutes: number): StoryPoint => ({ x: hill.x + minutes * hill.minute, y: hill.y - clamp(euros(minutes), 0, 27) * hill.euro })
-const WHEELBASE = 124, WHEEL = 37
-/** The front wheel stands at the minute that has been reached. */
-export function bikeAt(plan: PaperPlan, time: number) {
-  const { minute, bike } = plan.hill, minutes = minutesAt(time), front = onHill(plan, minutes), rear = onHill(plan, minutes - WHEELBASE * bike / minute)
-  const angle = Math.atan2(front.y - rear.y, front.x - rear.x)
-  return { minutes, front, angle, scale: bike, x: (front.x + rear.x) / 2, y: (front.y + rear.y) / 2 }
-}
-/** The paper plane sits in the basket. */
-export function basketAt(plan: PaperPlan, time: number): StoryPoint & { angle: number } {
-  const { x, y, angle, scale } = bikeAt(plan, time), [dx, dy] = [74 * scale, -152 * scale]
-  return { x: x + dx * Math.cos(angle) - dy * Math.sin(angle), y: y + dx * Math.sin(angle) + dy * Math.cos(angle), angle: angle - .3 }
-}
-
 /** Something appears a little too large and settles. */
 export const pop = (age: number) => age <= 0 ? 0 : 1 - Math.exp(-7 * age) * Math.cos(9 * age)
 
 type Writing = { text: string; x: number; y: number; from: number; until: number; tone: string; gone?: number }
 
-export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de' | 'en') {
-  const notes = NOTES[language]
+const WHEELBASE = 124, WHEEL = 37
+export type FilmPaper = ReturnType<typeof createFilmPaper>
+export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de' | 'en', { lines: spoken, moments }: FilmTimeline) {
+  const notes = NOTES[language], { tries, finished, point, value, aha, again, right, credit, alina, mistake } = spoken
   let plan = WIDE
+
+  /** How many minutes the bike has been on its way. */
+  const minutesAt = (time: number) => 20 * ease(share(time, moments.rideStart, credit.until + .2)) + 130 * ease(share(time, moments.ride, moments.rideEnd))
+  const euros = (minutes: number) => 27 - .18 * minutes
+  const onHill = (minutes: number): StoryPoint => ({ x: plan.hill.x + minutes * plan.hill.minute, y: plan.hill.y - clamp(euros(minutes), 0, 27) * plan.hill.euro })
+  /** The front wheel stands at the minute that has been reached. */
+  const bikeAt = (time: number) => {
+    const { minute, bike } = plan.hill, minutes = minutesAt(time), front = onHill(minutes), rear = onHill(minutes - WHEELBASE * bike / minute)
+    return { minutes, front, angle: Math.atan2(front.y - rear.y, front.x - rear.x), scale: bike, x: (front.x + rear.x) / 2, y: (front.y + rear.y) / 2 }
+  }
+  /** The paper plane sits in the basket. */
+  const basketAt = (time: number): StoryPoint & { angle: number } => {
+    const { x, y, angle, scale } = bikeAt(time), [dx, dy] = [74 * scale, -152 * scale]
+    return { x: x + dx * Math.cos(angle) - dy * Math.sin(angle), y: y + dx * Math.sin(angle) + dy * Math.cos(angle), angle: angle - .3 }
+  }
 
   const hand = (size: number, weight = 600) => `${weight} ${size}px ${HAND}`
   const path = (points: readonly StoryPoint[], tone: string, thick: number) => {
@@ -101,18 +94,18 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
 
   /** What Mia writes, in the order in which she writes it. */
   const writings = (): Writing[] => {
-    const { x, lines, extra } = plan.column, gone = again.at - .7
+    const { x, lines, extra } = plan.column, gone = again.at - .7, from = (part: number) => again.at + (again.until - again.at) * part
     return [
       { text: 'f(x) = 3x − 12', x, y: lines[0], from: -2, until: -1, tone: INK },
-      { text: 'f(0) = 3 · 0 − 12', x, y: lines[1], from: tries.at + .3, until: tries.until, tone: INK, gone },
-      { text: '= −12', x: x + 118, y: lines[2], from: finished.at, until: finished.at + 1, tone: INK, gone },
-      { text: notes.wrong, x, y: lines[3], from: finished.at + 1.2, until: finished.until - .4, tone: INK, gone },
-      { text: 'f(x) = 0', x, y: lines[4], from: value.at + 1.7, until: value.until - .5, tone: AMBER, gone },
-      { text: '3x − 12 = 0', x, y: lines[1], from: again.at, until: again.at + 2.3, tone: INK },
-      { text: '| + 12', x: x + extra, y: lines[1], from: again.at + 2.7, until: again.at + 3.4, tone: INK },
-      { text: '3x = 12', x: x + 78, y: lines[2], from: again.at + 3.7, until: again.at + 4.7, tone: INK },
-      { text: '| : 3', x: x + extra, y: lines[2], from: again.at + 4.9, until: again.at + 5.4, tone: INK },
-      { text: 'x = 4', x: x + 112, y: lines[3], from: again.at + 5.7, until: MOMENTS.solved, tone: INK },
+      { text: 'f(0) = 3 · 0 − 12', x, y: lines[1], from: tries.at + .2, until: tries.until, tone: INK, gone },
+      { text: '= −12', x: x + 118, y: lines[2], from: finished.at, until: finished.at + .7, tone: INK, gone },
+      { text: notes.wrong, x, y: lines[3], from: finished.at + .85, until: finished.until - .35, tone: INK, gone },
+      { text: 'f(x) = 0', x, y: lines[4], from: moments.noted, until: value.until - .3, tone: AMBER, gone },
+      { text: '3x − 12 = 0', x, y: lines[1], from: again.at, until: from(.32), tone: INK },
+      { text: '| + 12', x: x + extra, y: lines[1], from: from(.375), until: from(.47), tone: INK },
+      { text: '3x = 12', x: x + 78, y: lines[2], from: from(.51), until: from(.65), tone: INK },
+      { text: '| : 3', x: x + extra, y: lines[2], from: from(.68), until: from(.75), tone: INK },
+      { text: 'x = 4', x: x + 112, y: lines[3], from: from(.79), until: moments.solved, tone: INK },
     ]
   }
   const widthOf = (words: string) => { context.font = hand(plan.column.size); return context.measureText(words).width }
@@ -159,13 +152,13 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
       text(entry.text, entry.x, entry.y, size, entry.tone)
       context.restore()
     }
-    const wrong = ease(share(time, finished.until - .4, finished.until)), length = widthOf(notes.wrong)
+    const wrong = ease(share(time, finished.until - .35, finished.until)), length = widthOf(notes.wrong)
     context.save(); context.globalAlpha *= leaving
     if (wrong > 0) for (const down of [16, 27]) path([{ x, y: lines[3] + down }, { x: x + length * wrong, y: lines[3] + down - 5 }], INK, 4)
-    const crossed = ease(share(time, value.at + .9, value.at + 1.5))
+    const crossed = ease(share(time, moments.crossed, moments.crossed + .5))
     if (crossed > 0) path([{ x: x - 10, y: lines[3] - 10 }, { x: mix(x - 10, x + length + 12, crossed), y: mix(lines[3] - 10, lines[3] - 42, crossed) }], CORAL, 7)
     context.restore()
-    const golden = ease(share(time, MOMENTS.solved, MOMENTS.solved + .8)), solution = { x: x + 100, y: lines[3] + 22 }, wide = widthOf('x = 4') + 24
+    const golden = ease(share(time, moments.solved, moments.solved + .8)), solution = { x: x + 100, y: lines[3] + 22 }, wide = widthOf('x = 4') + 24
     if (golden > 0) for (const [thick, tone] of [[18, faint('#ffd45e', .45)], [7, GOLD]] as const) path([solution, { x: solution.x + wide * golden, y: solution.y - 6 * golden }], tone, thick)
     const praised = pop(time - right.at)
     if (praised > 0) {
@@ -178,17 +171,17 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
 
   /** The squares become a coordinate system. */
   const drawGraph = (time: number) => {
-    const grown = ease(share(time, MOMENTS.axes, MOMENTS.axes + 1.3))
+    const grown = ease(share(time, moments.axes, moments.axes + 1.3))
     if (grown <= 0) return
     const at = (x: number, y: number) => onGraph(plan, x, y), zero = at(0, 0), first = startPoint(plan), found = zeroPoint(plan)
     const glow = (from: StoryPoint, to: StoryPoint, strength: number) => { if (strength > 0) for (const [thick, alpha] of [[34, .2], [17, .4]] as const) path([from, to], faint('#ffd45e', alpha * strength), thick) }
     const [left, right_, top, low] = [at(-.8, 0), at(6.5, 0), at(0, 7), at(0, -14.6)]
-    glow(top, low, share(time, point.at + 2.6, point.at + 3.1) * (1 - share(time, value.at, value.at + .6)))
-    glow(left, right_, share(time, MOMENTS.landing - 1.1, MOMENTS.landing - .5) * (1 - share(time, again.at - 1, again.at)))
+    glow(top, low, share(time, moments.side, moments.side + .5) * (1 - share(time, value.at, value.at + .6)))
+    glow(left, right_, share(time, moments.landing - 1.1, moments.landing - .5) * (1 - share(time, again.at - 1, again.at)))
     const reach = (to: StoryPoint) => ({ x: mix(zero.x, to.x, grown), y: mix(zero.y, to.y, grown) }), [a, b, c, d] = [left, right_, top, low].map(reach)
     path([a, b], SOFT, 4); path([c, d], SOFT, 4)
     path([{ x: b.x - 18, y: b.y - 11 }, b, { x: b.x - 18, y: b.y + 11 }], SOFT, 4); path([{ x: c.x - 11, y: c.y + 18 }, c, { x: c.x + 11, y: c.y + 18 }], SOFT, 4)
-    const labels = share(time, MOMENTS.axes + 1, MOMENTS.axes + 1.5)
+    const labels = share(time, moments.axes + 1, moments.axes + 1.5)
     if (labels > 0) {
       context.save(); context.globalAlpha *= labels
       text('x', right_.x + 2, right_.y + 46, 48, SOFT); text('y', top.x - 42, top.y + 22, 48, SOFT)
@@ -196,21 +189,21 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
       for (const y of [4, -4, -8]) { const place = at(0, y); path([{ x: place.x - 8, y: place.y }, { x: place.x + 8, y: place.y }], SOFT, 3); text(String(y).replace('-', '−'), place.x - 18, place.y + 12, 40, SOFT, 'right') }
       context.restore()
     }
-    const drawn = ease(share(time, MOMENTS.drawn, MOMENTS.drawn + 1.3))
+    const drawn = ease(share(time, moments.drawn, moments.drawn + 1.3))
     if (drawn > 0) path([at(-.6, line(-.6)), at(mix(-.6, 6.1, drawn), line(mix(-.6, 6.1, drawn)))], BLUE, 8)
     // The result of the calculation is a point of the line, though not the one that Mia is looking for.
-    const { x, lines } = plan.column, tall = plan === TALL, result = { x: x + 118 + (tall ? -18 : widthOf('= −12') + 14), y: lines[2] - 26 }, sent = ease(share(time, MOMENTS.marked - .9, MOMENTS.marked)), kept = 1 - share(time, value.at + .4, value.at + 1)
+    const { x, lines } = plan.column, tall = plan === TALL, result = { x: x + 118 + (tall ? -18 : widthOf('= −12') + 14), y: lines[2] - 26 }, sent = ease(share(time, moments.marked - .9, moments.marked)), kept = 1 - share(time, value.at + .4, value.at + 1)
     if (sent > 0 && kept > 0) {
       const bend = tall ? { x: -150, y: (result.y + first.y) / 2 } : { x: first.x - 110, y: result.y - 20 }
       const curve = Array.from({ length: 31 }, (_, index) => { const t = index / 30 * sent, u = 1 - t; return { x: u * u * result.x + 2 * u * t * bend.x + t * t * first.x, y: u * u * result.y + 2 * u * t * bend.y + t * t * first.y } })
       context.save(); context.globalAlpha *= kept; context.setLineDash([2, 17]); path(curve, GOLD, 9); context.restore()
     }
-    const shown = pop(time - MOMENTS.marked), calm = 1 - share(time, value.until, value.until + 1)
+    const shown = pop(time - moments.marked), calm = 1 - share(time, value.until, value.until + 1)
     if (shown > 0) {
       dot(first, (30 + 5 * Math.sin(time * 5)) * Math.min(1, shown) * calm, faint('#ffd45e', .5)); dot(first, 14 * shown, AMBER); dot(first, 7 * shown, '#fff3c9')
       text('(0 | −12)', first.x + 34, first.y + 30, 58, AMBER, 'left', shown)
     }
-    const unknown = pop(time - MOMENTS.landing - .5), known = pop(time - MOMENTS.solved - .3)
+    const unknown = pop(time - moments.landing - .5), known = pop(time - moments.solved - .3)
     if (unknown > 0) {
       const tone = known > 0 ? GREEN : AMBER
       dot(found, 36 * Math.min(1, unknown), faint(known > 0 ? '#69db7c' : '#ffd45e', .4)); dot(found, 14 * unknown, tone); dot(found, 7 * unknown, '#fff')
@@ -226,7 +219,7 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
     context.beginPath(); context.roundRect(x, y, wide, high, high * .42); context.fill(); context.stroke()
   }
   const drawBike = (time: number) => {
-    const { x, y, angle, minutes, scale } = bikeAt(plan, time), turned = minutes * plan.hill.minute / scale / WHEEL
+    const { x, y, angle, minutes, scale } = bikeAt(time), turned = minutes * plan.hill.minute / scale / WHEEL
     context.save(); context.translate(x, y); context.rotate(angle); context.scale(scale, scale)
     context.fillStyle = 'rgb(38 50 61 / 16%)'; context.beginPath(); context.ellipse(0, 1, 98, 7, 0, 0, Math.PI * 2); context.fill()
     const [back, front] = [-WHEELBASE / 2, WHEELBASE / 2]
@@ -242,7 +235,7 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
     path([{ x: -48, y: -108 }, { x: -14, y: -106 }], '#26323d', 11); path([{ x: 32, y: -128 }, { x: 14, y: -134 }], '#26323d', 7)
     path([{ x: crank.x - 13 * Math.cos(turned * .5), y: crank.y - 13 * Math.sin(turned * .5) }, { x: crank.x + 13 * Math.cos(turned * .5), y: crank.y + 13 * Math.sin(turned * .5) }], '#26323d', 5)
     context.restore()
-    if (time >= MOMENTS.basket) { const place = basketAt(plan, time); context.save(); context.translate(place.x, place.y); context.rotate(place.angle); context.scale(scale, scale); paperPlane(context); context.restore() }
+    if (time >= moments.basket) { const place = basketAt(time); context.save(); context.translate(place.x, place.y); context.rotate(place.angle); context.scale(scale, scale); paperPlane(context); context.restore() }
     context.save(); context.translate(x, y); context.rotate(angle); context.scale(scale, scale)
     context.fillStyle = '#c98f4e'; context.strokeStyle = '#8f5f2b'; context.lineWidth = 3
     context.beginPath(); context.moveTo(44, -142); context.lineTo(106, -142); context.lineTo(97, -100); context.lineTo(52, -100); context.closePath(); context.fill(); context.stroke()
@@ -253,8 +246,8 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
   }
   /** The credit for the bike runs down like a hill. */
   const drawHill = (time: number) => {
-    if (time < MOMENTS.leaving) return
-    const { x, y, minute } = plan.hill, small = plan === TALL, top = onHill(plan, 0), end = onHill(plan, 150), edge = x - 170 * (small ? .72 : 1), far = end.x + (small ? 90 : 130)
+    if (time < moments.leaving) return
+    const { x, y, minute } = plan.hill, small = plan === TALL, top = onHill(0), end = onHill(150), edge = x - 170 * (small ? .72 : 1), far = end.x + (small ? 90 : 130)
     const grass = context.createLinearGradient(0, top.y, 0, y)
     grass.addColorStop(0, 'rgb(47 158 68 / 30%)'); grass.addColorStop(1, 'rgb(47 158 68 / 9%)')
     context.fillStyle = grass; context.beginPath(); context.moveTo(edge, y); context.lineTo(edge, top.y); context.lineTo(top.x, top.y); context.lineTo(end.x, end.y); context.fill()
@@ -264,7 +257,7 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
     path([top, end], BLUE, 8)
     for (const minutes of [50, 100]) { const at = x + minutes * minute; path([{ x: at, y: y - 8 }, { x: at, y: y + 8 }], SOFT, 3); text(String(minutes), at, y + 48, 44, SOFT, 'center') }
     text('min', far, y - 24, 44, SOFT, 'right'); text('€', x - 16, top.y - (small ? 160 : 145), 48, SOFT, 'right')
-    const { minutes, front, angle, scale, ...bike } = bikeAt(plan, time), asked = share(time, alina.at + 1.4, alina.at + 1.8) * (1 - share(time, mistake.at, mistake.at + .4))
+    const { minutes, front, angle, scale, ...bike } = bikeAt(time), asked = share(time, moments.claimed, moments.claimed + .4) * (1 - share(time, mistake.at, mistake.at + .4))
     if (asked > 0) dot({ x: x - 40, y: top.y + 36 }, 44 + 4 * Math.sin(time * 5), faint('#ffd45e', .6 * asked))
     text('27', x - 40, top.y + 52, 60, AMBER, 'center')
     if (small) text(notes.bike, edge + 8, y + 130, 56, BLUE)
@@ -280,7 +273,7 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
       context.fillStyle = tone; context.beginPath(); context.roundRect(-96, -34, 192, 68, 34); context.fill(); context.shadowColor = 'transparent'
       context.font = `700 36px ${FONT}`; context.fillStyle = '#3b2500'; context.textAlign = 'center'; context.textBaseline = 'middle'; context.fillText(notes.credit(euros(minutes)), 0, 2); context.restore()
     }
-    const says = pop(time - alina.at) * (1 - ease(share(time, MOMENTS.ride - .3, MOMENTS.ride + .3)))
+    const says = pop(time - alina.at) * (1 - ease(share(time, moments.ride - .3, moments.ride + .3)))
     if (says > 0) {
       const corner = small ? { x: x + 160, y: top.y - 330 } : { x: x + 520, y: 66 }
       context.font = hand(small ? 62 : 70); const wide = context.measureText(notes.alina).width + 70
@@ -290,19 +283,20 @@ export function createFilmPaper(context: CanvasRenderingContext2D, language: 'de
       dot({ x: wide + 42, y: 128 }, 34, '#9b5de5'); context.font = `700 32px ${FONT}`; context.fillStyle = '#fff'; context.textAlign = 'center'; context.textBaseline = 'middle'; context.fillText('A', wide + 42, 130)
       context.restore()
     }
-    const begins = ease(share(time, mistake.until - 1.7, mistake.until - 1))
+    const begins = ease(share(time, moments.begins, moments.begins + .6))
     ring({ x: x - 40, y: top.y + 34 }, 56, 42, begins, CORAL)
-    if (begins > 0) text(notes.start, x - (small ? 6 : 24), top.y - 26, small ? 56 : 70, CORAL, 'right', pop(time - mistake.until + 1.2))
-    const over = pop(time - MOMENTS.rideEnd)
+    if (begins > 0) text(notes.start, x - (small ? 6 : 24), top.y - 26, small ? 56 : 70, CORAL, 'right', pop(time - moments.begins - .4))
+    const over = pop(time - moments.rideEnd)
     if (over > 0) { dot(end, 32 * Math.min(1, over), faint('#69db7c', .45)); dot(end, 14 * over, GREEN); dot(end, 7 * over, '#fff'); text(notes.empty, end.x - (small ? 60 : 0), y + (small ? 130 : 90), 84, GREEN, 'center', over) }
   }
 
   return {
+    basketAt, bikeAt,
     set(next: PaperPlan) { plan = next },
     /** Paints the paper between these edges, as it is at that moment. */
     draw(time: number, left: number, top: number, right: number, bottom: number) {
       drawSquares(left, top, right, bottom)
-      const kept = 1 - share(time, MOMENTS.basket, MOMENTS.basket + .8)
+      const kept = 1 - share(time, moments.basket, moments.basket + .8)
       if (kept > 0) { context.save(); context.globalAlpha *= kept; drawColumn(time); drawGraph(time); context.restore() }
       drawHill(time)
     },

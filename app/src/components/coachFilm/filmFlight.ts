@@ -4,18 +4,22 @@ import { clamp, DONE, ease, mix, NEXT_LANDING, NEXT_START, REACHED, share, TOTAL
 import { faint, FONT, HAND, paperPlane } from '../landingStory/storySprites'
 import { createStage } from '../landingStory/storyStage'
 import type { StoryPoint } from '../landingStory/storyWorld'
-import { basketAt, bikeAt, createFilmPaper, MOMENTS, pop, startPoint, TALL, WIDE, zeroPoint, type Camera } from './filmPaper'
-import { FILM_END, LINES, NOTES, sceneAt, SCENES, SCRIPT, type FilmLineName } from './filmScript'
+import { createFilmPaper, pop, startPoint, TALL, WIDE, zeroPoint, type Camera } from './filmPaper'
+import { LINE_NAMES, NOTES, type FilmLineName, type FilmTimeline } from './filmScript'
+import type { FilmSound } from './filmSound'
 
 export interface FilmFlight {
   play: () => void
   pause: () => void
   /** Goes on, or stands still, from this second. */
   seek: (seconds: number) => void
+  now: () => number
   destroy: () => void
 }
 interface FilmOptions {
   language: 'de' | 'en'
+  timeline: FilmTimeline
+  sound: FilmSound
   nextStep: string
   onLine: (line: FilmLineName | null) => void
   onScene: (scene: number) => void
@@ -23,24 +27,26 @@ interface FilmOptions {
   track: () => HTMLElement | null
 }
 
-const { tries, finished, asks, notYet, point, saved, next, bringItOn, aha } = LINES
-const OPENS = tries.at - 1.6, SHOT = finished.until + .45, CLOSES = SCENES[5]
-/** The film borrows the flight over the map from the story of the start page: its moments, and the seconds of the story. */
-const MAP_START = 10.8, MAP_END: readonly (readonly [number, number])[] = [[CLOSES, DONE], [saved.at, REACHED], [next.at - .3, NEXT_START], [next.until - .2, NEXT_LANDING + .1], [bringItOn.at + .5, NEXT_LANDING + .4], [FILM_END, TOTAL - 1.2]]
-const mapTime = (time: number) => {
-  if (time < CLOSES) return MAP_START + Math.min(time, OPENS + 1.4)
-  const index = Math.max(1, MAP_END.findIndex(([at]) => at >= time)), [from, to] = [MAP_END[index - 1], MAP_END[index]]
-  return mix(from[1], to[1], share(time, from[0], to[0]))
-}
-const paperOpen = (time: number) => time < CLOSES ? ease(share(time, OPENS, OPENS + 1.1)) : 1 - ease(share(time, CLOSES, CLOSES + 1.1))
+/** The film borrows the flight over the map from the story of the start page, from this second of the story on. */
+const MAP_START = 10.8
 
 const bend = (a: StoryPoint, b: StoryPoint, c: StoryPoint, t: number): StoryPoint => ({ x: (1 - t) ** 2 * a.x + 2 * (1 - t) * t * b.x + t * t * c.x, y: (1 - t) ** 2 * a.y + 2 * (1 - t) * t * b.y + t * t * c.y })
 /** The photo in the chat: its place in the phone and the part of the paper that it shows. */
+/** The pictures wait this many seconds for the voices, then they go on without them. */
+const PATIENCE = 4
 const PHOTO = { x: -96, y: 112, width: 330, height: 250 }, CROP = 800
 
 /** Plays the film. Everything follows from one time, so that it can stop and jump. */
-export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep, onLine, onScene, onEnd, track }: FilmOptions): FilmFlight {
-  let time = 0, plan = WIDE, scale = 1, centre: StoryPoint = { x: 0, y: 0 }, owed = 0, line: FilmLineName | null = null, scene = -1, wanted = false, ready = false
+export function createFilmFlight(canvas: HTMLCanvasElement, { language, timeline, sound, nextStep, onLine, onScene, onEnd, track }: FilmOptions): FilmFlight {
+  const { lines, moments, scenes, end } = timeline, { tries, finished, asks, notYet, point, saved, next, bringItOn, aha } = lines, closes = scenes[5]
+  const mapEnd: readonly (readonly [number, number])[] = [[closes, DONE], [saved.at, REACHED], [next.at - .4, NEXT_START], [next.until - .2, NEXT_LANDING + .1], [bringItOn.at + .3, NEXT_LANDING + .4], [end, TOTAL - 1.2]]
+  const mapTime = (now: number) => {
+    if (now < closes) return MAP_START + Math.min(now, moments.opens + 1.4)
+    const index = Math.max(1, mapEnd.findIndex(([at]) => at >= now)), [from, to] = [mapEnd[index - 1], mapEnd[index]]
+    return mix(from[1], to[1], share(now, from[0], to[0]))
+  }
+  const paperOpen = (now: number) => now < closes ? ease(share(now, moments.opens, moments.opens + 1.1)) : 1 - ease(share(now, closes, closes + 1.1))
+  let time = 0, plan = WIDE, scale = 1, centre: StoryPoint = { x: 0, y: 0 }, owed = 0, line: FilmLineName | null = null, scene = -1, wanted = false, ready = false, waited = 0
   const stage = createStage(canvas, {
     measured() {
       map.measure()
@@ -50,33 +56,36 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
     },
     themed() { map.paint(); map.sharpen() },
     tick(seconds) {
-      const before = time
-      time = Math.min(FILM_END, time + seconds)
+      const before = time, heard = sound.heard()
+      if (heard === 'waiting' && waited < PATIENCE) waited += seconds
+      else if (typeof heard === 'number') { waited = 0; time = Math.abs(heard - time) > .3 ? heard : Math.max(time, time + seconds + (heard - time) * Math.min(1, seconds * 4)) } else time += seconds
+      time = Math.min(end, time)
       scatter(before, seconds)
-      if (time >= FILM_END) { stage.pause(); wanted = false; onEnd() }
+      if (time >= end) { stage.pause(); sound.pause(); wanted = false; onEnd() }
     },
     draw: () => draw(),
+    seen(visible) { if (visible && wanted) sound.play(time); else sound.pause() },
   })
-  const { context } = stage, paper = createFilmPaper(context, language), dust = createStoryDust(context)
+  const { context } = stage, paper = createFilmPaper(context, language, timeline), dust = createStoryDust(context)
   const map = createStoryMap(stage, { language, nextStep, focus: () => ({ x: .5, y: stage.height > stage.width ? .42 : .44 }) })
 
   const cameraAt = (now: number): Camera => {
     const between = (a: Camera, b: Camera, part: number): Camera => ({ x: mix(a.x, b.x, part), y: mix(a.y, b.y, part), zoom: a.zoom * (b.zoom / a.zoom) ** part })
     if (now < notYet.until) return between(plan.closer, plan.close, ease(share(now, tries.until - 1, finished.until - 1)))
-    if (now < MOMENTS.leaving) return between(plan.close, plan.whole, ease(share(now, notYet.until + .3, point.at + .3)))
-    return between(plan.whole, plan.second, ease(share(now, MOMENTS.leaving + .3, MOMENTS.basket)))
+    if (now < moments.leaving) return between(plan.close, plan.whole, ease(share(now, notYet.until + .3, point.at + .3)))
+    return between(plan.whole, plan.second, ease(share(now, moments.leaving + .3, moments.basket)))
   }
 
   /** The paper plane shows the way from the wrong point to the right one, and flies on to the next problem. */
   const planeAt = (now: number): StoryPoint | null => {
-    if (now < MOMENTS.planeComes || now >= MOMENTS.basket) return null
+    if (now < moments.planeComes || now >= moments.basket) return null
     const first = startPoint(plan), found = zeroPoint(plan), rest = { x: first.x - 58, y: first.y + 22 }, seat = { x: found.x - 74, y: found.y - 66 }, sway = 4 * Math.sin(now * 2.4)
-    if (now < MOMENTS.takeOff) return bend({ x: first.x - 900, y: first.y + 420 }, { x: first.x - 420, y: first.y + 330 }, { x: rest.x, y: rest.y + sway }, ease(share(now, MOMENTS.planeComes, aha.at)))
-    if (now < MOMENTS.leaving) {
-      const part = ease(share(now, MOMENTS.takeOff, MOMENTS.landing))
+    if (now < moments.takeOff) return bend({ x: first.x - 900, y: first.y + 420 }, { x: first.x - 420, y: first.y + 330 }, { x: rest.x, y: rest.y + sway }, ease(share(now, moments.planeComes, aha.at)))
+    if (now < moments.leaving) {
+      const part = ease(share(now, moments.takeOff, moments.landing))
       return { x: mix(rest.x, seat.x, part), y: mix(rest.y, seat.y, part) - 46 * Math.sin(part * Math.PI) + sway }
     }
-    const basket = basketAt(plan, MOMENTS.basket), part = ease(share(now, MOMENTS.leaving, MOMENTS.basket))
+    const basket = paper.basketAt(moments.basket), part = ease(share(now, moments.leaving, moments.basket))
     return bend(seat, { x: mix(seat.x, basket.x, .55), y: Math.min(seat.y, basket.y) - 330 }, basket, part)
   }
   const drawPlane = () => {
@@ -100,13 +109,13 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
   const scatter = (before: number, seconds: number) => {
     if (paperOpen(time) < 1) map.scatter(mapTime(before), mapTime(time), seconds)
     const plane = planeAt(time), earlier = planeAt(time - .05), flying = plane && earlier && Math.hypot(plane.x - earlier.x, plane.y - earlier.y) > 5
-    const riding = time > MOMENTS.ride && time < MOMENTS.rideEnd
+    const riding = time > moments.ride && time < moments.rideEnd
     for (owed = Math.min(40, owed + seconds * (flying ? 60 : riding ? 34 : 9)); owed >= 1; owed--) {
       if (plane) dust.sprinkle(plane, 16, flying ? 40 : 30)
-      else if (riding) { const { front } = bikeAt(plan, time); dust.sprinkle({ x: front.x - 60, y: front.y - 8 }, 26, 46) }
+      else if (riding) { const { front } = paper.bikeAt(time); dust.sprinkle({ x: front.x - 60, y: front.y - 8 }, 26, 46) }
     }
     const found = zeroPoint(plan)
-    for (const [moment, place, count, speed] of [[MOMENTS.marked, startPoint(plan), 30, 130], [MOMENTS.landing, found, 40, 170], [MOMENTS.solved + .3, found, 80, 300], [MOMENTS.rideEnd, { x: plan.hill.x + 150 * plan.hill.minute, y: plan.hill.y }, 90, 320]] as const)
+    for (const [moment, place, count, speed] of [[moments.marked, startPoint(plan), 30, 130], [moments.landing, found, 40, 170], [moments.solved + .3, found, 80, 300], [moments.rideEnd, { x: plan.hill.x + 150 * plan.hill.minute, y: plan.hill.y }, 90, 320]] as const)
       if (before < moment && time >= moment) dust.sprinkle(place, 30, speed, count)
     dust.settle(seconds)
   }
@@ -117,7 +126,7 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
     context.setTransform(ratio * size, 0, 0, ratio * size, ratio * (at.x - from.x * size), ratio * (at.y - from.y * size))
     paper.draw(time, from.x + (left - at.x) / size, from.y + (top - at.y) / size, from.x + (left + wide - at.x) / size, from.y + (top + high - at.y) / size)
   }
-  const words = (language === 'de' ? notYet.de : notYet.en).split(' ')
+  const words = notYet.text.split(' ')
   /** The chat in units of the phone, whose upper middle is the origin. */
   const drawPhone = () => {
     const body = (inset: number, radius: number, tone: string) => { context.fillStyle = tone; context.beginPath(); context.roundRect(-270 + inset, inset, 540 - 2 * inset, 1300, radius); context.fill() }
@@ -131,9 +140,9 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
     const font = `500 27px ${FONT}`, strong = `700 27px ${FONT}`
     from(time - asks.at, { x: 234, y: 428 }, () => {
       context.font = font
-      const wide = context.measureText(asks[language]).width + 40
+      const wide = context.measureText(asks.text).width + 40
       context.fillStyle = '#ffe3a3'; context.beginPath(); context.roundRect(234 - wide, 376, wide, 52, [22, 22, 6, 22]); context.fill()
-      context.fillStyle = '#3b2500'; context.fillText(asks[language], 254 - wide, 403)
+      context.fillStyle = '#3b2500'; context.fillText(asks.text, 254 - wide, 403)
     })
     if (time >= asks.until && time < notYet.at) from(time - asks.until, { x: -234, y: 500 }, () => {
       context.fillStyle = '#e3ecf8'; context.beginPath(); context.roundRect(-234, 446, 92, 50, [22, 22, 22, 6]); context.fill()
@@ -145,7 +154,7 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
       let x = 0, row = 0
       words.forEach((word, index) => { context.font = index < 3 ? strong : font; const wide = context.measureText(word).width; if (x + wide > 372) { x = 0; row++ } rows.push({ word, x, row }); x += wide + space })
       context.fillStyle = '#e3ecf8'; context.beginPath(); context.roundRect(-234, 446, 412, 34 + (row + 1) * 36, [22, 22, 22, 6]); context.fill()
-      const pace = (notYet.until - notYet.at - 1.2) / words.length
+      const pace = (notYet.until - notYet.at - .9) / words.length
       rows.forEach((entry, index) => { const seen = share(time, notYet.at + .15 + index * pace, notYet.at + .5 + index * pace); context.fillStyle = faint(index < 3 ? '#1f4f86' : '#26323d', seen); context.font = index < 3 ? strong : font; context.fillText(entry.word, -214 + entry.x, 482 + entry.row * 36) })
     })
   }
@@ -158,7 +167,7 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
     dust.draw(({ x, y }) => ({ x: centre.x + (x - camera.x) * size, y: centre.y + (y - camera.y) * size, near: .4 + .8 * scale }))
     if (time < finished.until - .2 || time > notYet.until + 1.2) return
     // Mia takes a photo of the paper, and it flies into the chat.
-    const away = ease(share(time, SHOT + .3, SHOT + 1.15)) * (1 - ease(share(time, notYet.until, notYet.until + 1))), up = ease(share(time, SHOT + .1, SHOT + 1)) * (1 - ease(share(time, notYet.until - .1, notYet.until + .8)))
+    const away = ease(share(time, moments.shot + .3, moments.shot + 1.15)) * (1 - ease(share(time, notYet.until, notYet.until + 1))), up = ease(share(time, moments.shot + .1, moments.shot + 1)) * (1 - ease(share(time, notYet.until - .1, notYet.until + .8)))
     if (away > 0) {
       const { phone } = plan, unit = scale * phone.scale, origin = { x: centre.x + (phone.x - plan.width / 2) * scale, y: centre.y + (phone.y - plan.height / 2) * scale }
       context.fillStyle = `rgb(58 40 16 / ${.42 * up})`; context.fillRect(0, 0, width, height)
@@ -173,21 +182,21 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
       paintPaper(from, at, size * (small.width / CROP / size) ** away, box.x, box.y, box.width, box.height)
       context.restore()
     }
-    const framed = ease(share(time, finished.until - .2, SHOT)) * (time < SHOT + .12 ? 1 : 0)
+    const framed = ease(share(time, finished.until - .2, moments.shot)) * (time < moments.shot + .12 ? 1 : 0)
     if (framed > 0) {
       const inset = mix(Math.min(width, height) * .02, Math.min(width, height) * .08, framed), arm = Math.min(width, height) * .09, [left, top, far, low] = [inset, inset, width - inset, height - inset]
       context.globalAlpha = framed; context.strokeStyle = '#26323d'; context.lineWidth = 5; context.lineCap = 'round'; context.lineJoin = 'round'
       for (const [x, y, dx, dy] of [[left, top, 1, 1], [far, top, -1, 1], [left, low, 1, -1], [far, low, -1, -1]] as const) { context.beginPath(); context.moveTo(x, y + dy * arm); context.lineTo(x, y); context.lineTo(x + dx * arm, y); context.stroke() }
       context.globalAlpha = 1
     }
-    if (time >= SHOT && time < SHOT + .4) { context.fillStyle = `rgb(255 255 255 / ${.75 * (1 - share(time, SHOT, SHOT + .4))})`; context.fillRect(0, 0, width, height) }
+    if (time >= moments.shot && time < moments.shot + .4) { context.fillStyle = `rgb(255 255 255 / ${.75 * (1 - share(time, moments.shot, moments.shot + .4))})`; context.fillRect(0, 0, width, height) }
   }
 
   const tell = () => {
-    const index = SCRIPT.findIndex(([, entry], place) => time >= entry.at && time < Math.min(entry.until + .9, SCRIPT[place + 1]?.[1].at ?? Infinity)), spoken = index < 0 ? null : SCRIPT[index][0], current = sceneAt(time)
+    const spoken = LINE_NAMES.find((name, index) => time >= lines[name].at && time < Math.min(lines[name].until + .8, lines[LINE_NAMES[index + 1]]?.at ?? Infinity)) ?? null, current = scenes.filter(start => time >= start).length - 1
     if (spoken !== line) { line = spoken; onLine(line) }
     if (current !== scene) { scene = current; onScene(scene) }
-    track()?.style.setProperty('--film-progress', share(time, SCENES[scene], SCENES[scene + 1] ?? FILM_END).toFixed(3))
+    track()?.style.setProperty('--film-progress', share(time, scenes[scene], scenes[scene + 1] ?? end).toFixed(3))
   }
   const draw = () => {
     const view = map.viewAt(mapTime(time)), open = paperOpen(time)
@@ -199,6 +208,7 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
     tell()
   }
 
+  const start = () => { waited = 0; stage.play(); sound.play(time) }
   map.paint()
   stage.begin()
   draw()
@@ -206,20 +216,21 @@ export function createFilmFlight(canvas: HTMLCanvasElement, { language, nextStep
   void Promise.race([Promise.all([document.fonts.load(`600 90px ${HAND}`), map.load()]), new Promise(resolve => setTimeout(resolve, 2500))]).catch(() => undefined).then(() => {
     if (stage.signal.aborted) return
     ready = true
-    if (wanted) stage.play()
+    if (wanted) start()
     else stage.refresh()
   })
 
   return {
-    play() { wanted = true; if (time >= FILM_END) time = 0; if (ready) stage.play() },
-    pause() { wanted = false; stage.pause() },
+    play() { wanted = true; if (time >= end) time = 0; if (ready) start() },
+    pause() { wanted = false; stage.pause(); sound.pause() },
     seek(seconds) {
       dust.clear(); map.clear(); owed = 0
       // A still picture has its dust too.
       for (time = Math.max(0, seconds - 1.2); time < seconds - .04; time += .04) scatter(time - .04, .04)
-      time = clamp(seconds, 0, FILM_END)
+      time = clamp(seconds, 0, end)
       draw()
     },
+    now: () => time,
     destroy: stage.destroy,
   }
 }
