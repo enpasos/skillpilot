@@ -180,6 +180,8 @@ for (const fileName of canonicalFiles) {
     c2paNotDetectedUrls: [],
   }
   visualizationRows[fileName] = row
+  // The English edition of an image is a file of its own. Its register names the tool and the reviewer of each one.
+  const english = { count: 0, fileExtensions: {}, c2paDetected: 0 }
 
   for (const goal of goals) {
     for (const link of goal.resourceLinks ?? []) {
@@ -208,8 +210,17 @@ for (const fileName of canonicalFiles) {
 
       if (hasC2paStructure(publicPath)) row.c2paDetected += 1
       else row.c2paNotDetectedUrls.push(link.url)
+
+      if (typeof link.urlEn !== 'string') continue
+      const englishPath = expectFile(`app/public${link.urlEn}`)
+      if (englishPath === null) continue
+      const englishExtension = path.extname(link.urlEn).toLowerCase().replace('.', '')
+      english.count += 1
+      english.fileExtensions[englishExtension] = (english.fileExtensions[englishExtension] ?? 0) + 1
+      if (hasC2paStructure(englishPath)) english.c2paDetected += 1
     }
   }
+  if (english.count > 0) row.englishEditions = english
   row.c2paNotDetectedUrls.sort((left, right) => left.localeCompare(right, 'en'))
 }
 expectRows(
@@ -387,6 +398,7 @@ console.log(
   `AI transparency inventory check passed: ${total(subjectRows.map((row) => row.canonicalGoalCount))} canonical goals, `
   + `${total(subjectRows.map((row) => row.count))} visualizations, `
   + `${total(subjectRows.map((row) => row.c2paDetected))} with C2PA container markers, `
+  + `${total(subjectRows.map((row) => row.englishEditions?.count ?? 0))} English editions, `
   + `${new Set([
     ...inventory.artifactClasses.narrativeIllustrations.collections
       .flatMap((collection) => collection.runtimeFiles),

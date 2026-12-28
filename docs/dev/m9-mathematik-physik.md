@@ -140,6 +140,8 @@ Danach folgen für beide Fächer `reportGoalSourceRationaleCoverage.ts`, `report
 
 **Ersetzt ein Paket Bilder der Mathematik**, kommen zwei Nachweise dazu: das Weitergabeprotokoll mit `scripts/generate_curriculum_package_redistribution_review.py --generate` und, falls sich das Publikationsprofil v1.3 ändert, die Quellenprüfung mit `scripts/generate_curriculum_source_verification_review.py --publication-candidate-v13 --update`. Der komplette Paketlauf `scripts/run_curriculum_release_model_conformance.sh` zeigt, ob beide stimmen.
 
+**Jedes neue oder geänderte Lernzielbild bringt seine englische Fassung mit** (Product Owner, 28. Dezember 2026). Wie sie entsteht, von wem sie geprüft und wie sie eingetragen wird, steht unter [English editions of the goal images](../qa-ci/goal-image-editions.md).
+
 **Die Abnahme des Bausteins ist die unabhängige Prüfung seiner Aufgabe.** Eine neue Physikaufgabe braucht deshalb keinen eigenen Prüfordner mehr. Ohne bestätigte Abnahme weist `testPhysicsAssessmentProjection.ts` sie zurück. Derselbe Test verlangt in beiden Sprachen dieselben Formeln, auch dieselben Formelzeichen.
 
 **Worauf die Leser achten sollen**, haben die ersten Pakete gezeigt. Aufgabe und Bewertung müssen dasselbe verlangen. Eine sonst richtige Antwort mit der typischen Fehlvorstellung darf nicht bestehen. Jeder Rechenweg der Aufgabe kommt vorher in einer Lektion oder Übung vor. Kein Teil der Aufgabe ist ein Beispiel mit anderen Zahlen.

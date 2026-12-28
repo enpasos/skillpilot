@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 from generate_physics_partial_orders import calendar_barrier, course_seeds, partial_order
+from goals_before_english_images import goals_before_english_images
 from math_course_predecessor import former_math_requires, math_course_editions
 from physics_course_predecessor import catalog_before_physics_course, former_physics_requires
 
@@ -240,7 +241,7 @@ class CircuitProjection:
 
         def read_catalog(subject):
             path = root / f"curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
-            return json.loads(path.read_text())
+            return goals_before_english_images(json.loads(path.read_text()), root)
 
         def replay(subject, catalog, earlier):
             prior = earlier["goals"]

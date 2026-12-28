@@ -33,6 +33,7 @@ import {
   checkViewLearningUnits, inProfileMergeOrder, projectSourceViewUnits, projectSourceViewUnitsBoth, repositoryUnitMaterials, taskUnitGraphFacts,
 } from './lib/viewLearningUnits'
 import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 import { physicsViewAtPathA } from './lib/physicsCircuitPredecessor'
 import { physicsBeforeCourse } from './lib/physicsCoursePredecessor'
@@ -1020,7 +1021,7 @@ const viewDir = (subjectFolder: string) => resolve(root, 'curricula/DE/Gymnasium
 // The Hessian sections did not change. Check the bus task against both sets of prerequisites.
 const bus = '0c44524c-f617-5076-8acf-729cd5515c14'
 const math = landscapes.find(item => item.goals.some(goal => goal.id === bus))!
-const previousMath = replayMathCoursePrerequisites(projectOutLearningUnits(math),
+const previousMath = replayMathCoursePrerequisites(goalsBeforeEnglishImages(projectOutLearningUnits(math)),
   read('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
 const previousCatalog = new UnitGraph(landscapes.map(item => item === math ? previousMath : item))
 let views = 0

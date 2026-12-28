@@ -12,14 +12,17 @@ export function localizedVideoPaths(routes: readonly VideoRoute[] = publicVideoR
   return paths
 }
 
+export interface VideoFile {
+  url: string
+  open: string
+  poster?: string
+  tracks?: { src: string; srcLang: LabelLanguage; label: string }[]
+}
 export interface PublicVideo {
   title: string
   description: string
-  url: string
-  open: string
-  chapter?: { label: string; time: number }
-  poster?: string
-  tracks?: { src: string; srcLang: LabelLanguage; label: string }[]
+  /** `null` when the page draws its film itself. */
+  file: VideoFile | null
 }
 
 const playerCopy = {
@@ -40,37 +43,29 @@ const learningMapCopy = {
 
 const coachingCopy = {
   de: {
-    title: 'Lineare Algebra mit dem Lerncoach',
-    description: 'Schau zu, wie ein Lernender mit seinem Coach ein Gleichungssystem löst und seine handschriftliche Prüfungslösung abgibt. Auf der Lernkarte siehst du seinen Fortschritt.',
-    chapter: { label: 'Zum Lerngespräch', time: 98.383 },
+    title: 'Ach so! Eine Lernszene mit dem Coach',
+    description: 'Mia sucht eine Nullstelle und macht einen Fehler, den fast alle einmal machen. Ihr Coach verrät die Lösung nicht, und genau das hilft ihr.',
   },
   en: {
-    title: 'Learning linear algebra with a coach',
-    description: 'Watch a learner work through a system of equations with their coach and hand in a handwritten solution to the assessment. See their progress on the learning map.',
-    chapter: { label: 'Jump to the coaching conversation', time: 90.467 },
+    title: 'Oh, I see! A learning scene with the coach',
+    description: 'Mia is looking for a zero and makes a mistake that almost everyone makes once. Her coach does not give the answer away, and that is just what helps her.',
   },
 }
 
 export function getPublicVideo(route: VideoRoute, language: LabelLanguage): PublicVideo {
+  if (route === '/coaching') return { ...coachingCopy[language], file: null }
   if (route === '/presentation') {
     const { title, description } = getSkillPilotOverviewCopy(language).formats.video
-    return {
-      ...playerCopy[language],
-      title,
-      description,
-      url: `/whitepaper/SkillPilot_Whitepaper_${language}.mp4`,
-    }
+    return { title, description, file: { ...playerCopy[language], url: `/whitepaper/SkillPilot_Whitepaper_${language}.mp4` } }
   }
-
-  const coaching = route === '/coaching' ? coachingCopy[language] : undefined
-  const directory = coaching ? 'coaching/linear-algebra' : 'learning-map/physics-he-g9-lk'
-  const asset = `/media/${directory}/${language}`
+  const asset = `/media/learning-map/physics-he-g9-lk/${language}`
   return {
-    ...playerCopy[language],
-    ...(coaching ?? learningMapCopy[language]),
-    chapter: coaching?.chapter,
-    url: `${asset}.mp4`,
-    poster: `${asset}.webp`,
-    tracks: [{ src: `${asset}.vtt`, srcLang: language, label: language === 'de' ? 'Deutsch' : 'English' }],
+    ...learningMapCopy[language],
+    file: {
+      ...playerCopy[language],
+      url: `${asset}.mp4`,
+      poster: `${asset}.webp`,
+      tracks: [{ src: `${asset}.vtt`, srcLang: language, label: language === 'de' ? 'Deutsch' : 'English' }],
+    },
   }
 }

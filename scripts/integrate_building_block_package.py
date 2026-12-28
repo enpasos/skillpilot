@@ -35,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from curriculum_learning_units import project_out_learning_units  # noqa: E402
+from goals_before_english_images import goals_before_english_images  # noqa: E402
 
 GYM = Path("curricula/DE/Gymnasium")
 SUBJECTS = {
@@ -301,7 +302,7 @@ def main():
                 earlier[goal_id] = fields
         if not earlier:
             del replay["previousImageTextsByGoalId"]
-        replay["currentCatalogSha256WithoutLearningUnits"] = digest(project_out_learning_units(catalog))
+        replay["currentCatalogSha256WithoutLearningUnits"] = digest(project_out_learning_units(goals_before_english_images(catalog, ROOT)))
         path.write_text(encode(replay), encoding="utf8")
     print(f"{len(listed)} closing tasks. The legal check names the new counts of the subject in docs/legal/ai-transparency-inventory.json.")
 

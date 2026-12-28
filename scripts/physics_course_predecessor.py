@@ -17,6 +17,7 @@ from tempfile import TemporaryDirectory
 
 from course_goal_additions import remove_course_goals
 from curriculum_learning_units import project_out_learning_units
+from goals_before_english_images import goals_before_english_images
 
 
 CATALOG = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'
@@ -84,9 +85,9 @@ def _before_assessments(catalog, additions, expected):
 
 
 def _restored(catalog, delta, root):
-    """The catalog without every recorded change of the course."""
+    """The catalog without every recorded change of the course and without the English editions of the images."""
     additions = json.loads((root / TASK_REPLAY).read_text())
-    previous = _before_assessments(catalog, additions, delta['currentCatalogSha256WithoutLearningUnits'])
+    previous = _before_assessments(goals_before_english_images(catalog, root), additions, delta['currentCatalogSha256WithoutLearningUnits'])
     goals = {goal['id']: goal for goal in previous['goals']}
     for goal_id, requires in delta.get('revisedRequiresByGoalId', {}).items():
         goal = goals.get(goal_id, {})
@@ -137,6 +138,7 @@ def renew_replay(root, new_goals=()):
     The digest of the earlier catalog stays: replaying it afterwards proves that nothing else changed.
     """
     catalog, additions, delta = (json.loads((root / path).read_text()) for path in (CATALOG, TASK_REPLAY, GOAL_REPLAY))
+    catalog = goals_before_english_images(catalog, root)
     goals = {goal['id']: goal for goal in catalog['goals']}
     tasks = goals[PHYSICS_ROOT]['contains']
     # New tasks stand behind the last recorded one, at the end of the catalog and of its root.
@@ -167,9 +169,9 @@ def accept_images(root, commit, new_goals):
 
     This is allowed only when nothing else changed: with the former images the recorded digest must result.
     """
-    catalog = json.loads((root / CATALOG).read_text())
+    catalog = goals_before_english_images(json.loads((root / CATALOG).read_text()), root)
     committed = subprocess.run(['git', 'show', f'{commit}:{CATALOG}'], cwd=root, capture_output=True, check=True).stdout
-    former = {goal['id']: _images(goal) for goal in json.loads(committed)['goals']}
+    former = {goal['id']: _images(goal) for goal in goals_before_english_images(json.loads(committed), root)['goals']}
     replaced = []
     for goal in catalog['goals']:
         images, earlier = _images(goal), former.get(goal['id'])
