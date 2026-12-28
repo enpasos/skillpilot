@@ -354,6 +354,9 @@ run_curriculum_frontend_ci() {
   echo "--> Checking Goal Visualization Runtime Assets"
   npm run check:goal-visualization-assets
 
+  echo "--> Checking English Editions of the Goal Images"
+  npm run check:goal-image-editions
+
   echo "--> Checking Goal Visualization QA Freshness"
   npm run check:goal-visualization-qa -- --subjects=mathematik,physik,chemie
 

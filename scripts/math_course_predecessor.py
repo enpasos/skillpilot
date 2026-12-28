@@ -6,6 +6,7 @@ import json
 
 from course_goal_additions import remove_course_goals
 from curriculum_learning_units import project_out_learning_units
+from goals_before_english_images import goals_before_english_images
 
 HARMONIC_ASSESSMENT = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
 Q3_ASSESSMENT_EDITIONS = {
@@ -402,7 +403,7 @@ def catalog_before_math_course(catalog, root):
 def math_course_editions(catalog, root):
     """The Physics replay also needs the edition after the harmonic series but before Path B."""
     delta = json.loads((root / 'app/scripts/config/math-course-prerequisite-replay-20261217.json').read_text())
-    before_path_b = _before_path_b(catalog, delta)
+    before_path_b = _before_path_b(goals_before_english_images(catalog, root), delta)
     previous = deepcopy(before_path_b)
 
     def digest(value):

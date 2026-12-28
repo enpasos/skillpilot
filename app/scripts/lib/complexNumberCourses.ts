@@ -7,6 +7,7 @@ import type { KnowledgeContextIndex } from './knowledgeContext'
 import type { readGoalExercises } from './unitLearningMaterialCatalog'
 import type { ViewUnitConfiguration } from './viewLearningUnits'
 import { concreteExamReadinessIssues } from './concreteExamReadiness'
+import { goalBeforeEnglishImage } from './goalsBeforeEnglishImages'
 import { checkTwoLanguages } from './twoLanguageCheck'
 
 const gym = 'curricula/DE/Gymnasium'
@@ -51,7 +52,7 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
     for (const k of [key(id), ...graph.reach(key(id))].sort()) {
       assert.equal(graph.landscapeId(k), math.landscapeId)
       const g = graph.goal(k)
-      goals[g.id] = sha(JSON.stringify(g))
+      goals[g.id] = sha(JSON.stringify(goalBeforeEnglishImage(g)))
     }
   }
   for (const [id, name, total, threshold, digest] of [
@@ -86,7 +87,7 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
   // or its prerequisites. Include the sections that place this unit in the catalog.
   const placements = new Set([core, extension, previous, deck, matrix, ...covered])
   for (const section of math.goals) {
-    if (section.contains?.some(id => placements.has(id))) goals[section.id] = sha(JSON.stringify(section))
+    if (section.contains?.some(id => placements.has(id))) goals[section.id] = sha(JSON.stringify(goalBeforeEnglishImage(section)))
   }
   const practice = gym + '/materials/mathematik/complex-multiplication.json'
   input(practice)

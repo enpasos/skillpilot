@@ -2406,6 +2406,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Sechs Paare, aber nur vier Gewinne? Zufallsgrößen und ihre Verteilung",
+        "path": "/comics/mathematik/q2-binomialverteilung/zufallsgroesse-und-verteilung",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-01-zufallsgroesse-verteilung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-01-zufallsgroesse-verteilung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Six Pairs, Yet Only Four Payouts? Random Variables and Distributions",
+        "path": "/comics/mathematik/q2-binomialverteilung/zufallsgroesse-und-verteilung/en",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-01-zufallsgroesse-verteilung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-01-zufallsgroesse-verteilung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleicher Schnitt, vierfaches Risiko? Erwartungswert und Standardabweichung",
+        "path": "/comics/mathematik/q2-binomialverteilung/erwartungswert-und-streuung",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-02-erwartungswert-streuung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-02-erwartungswert-streuung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Average, Fourfold Risk? Expected Value and Standard Deviation",
+        "path": "/comics/mathematik/q2-binomialverteilung/erwartungswert-und-streuung/en",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-02-erwartungswert-streuung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-02-erwartungswert-streuung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9b6f4d7d-a804-5666-b7ea-85bb3c73da4a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ein Pfad oder sechs? Warum die Binomialformel mit „$n$ über $k$“ multipliziert",
+        "path": "/comics/mathematik/q2-binomialverteilung/bernoulli-kette-binomialformel",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-03-bernoulli-formel.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-03-bernoulli-formel.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Path or Six? Why the Binomial Formula Multiplies by “$n$ choose $k$”",
+        "path": "/comics/mathematik/q2-binomialverteilung/bernoulli-kette-binomialformel/en",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-03-bernoulli-formel.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-03-bernoulli-formel.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "aa00edfa-cf8d-500e-994f-7e33a5ebd045",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "$F(2)$ oder $F(3)$ abziehen? Trefferbereiche ohne Eins-daneben-Fehler",
+        "path": "/comics/mathematik/q2-binomialverteilung/trefferbereiche-kumuliert",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-04-kumulierte-trefferbereiche.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-04-kumulierte-trefferbereiche.de.thumb.webp"
+      },
+      "en": {
+        "title": "Subtract $F(2)$ or $F(3)$? Binomial Ranges Without Off-by-One Traps",
+        "path": "/comics/mathematik/q2-binomialverteilung/trefferbereiche-kumuliert/en",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-04-kumulierte-trefferbereiche.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-04-kumulierte-trefferbereiche.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "8,004 trotzdem auf 9 aufrunden? Die Dreimal-Mindestens-Aufgabe",
+        "path": "/comics/mathematik/q2-binomialverteilung/dreimal-mindestens-aufgabe",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-05-dreimal-mindestens.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-05-dreimal-mindestens.de.thumb.webp"
+      },
+      "en": {
+        "title": "Round 8.004 Up to 9? Solving “At-Least” Sample-Size Problems",
+        "path": "/comics/mathematik/q2-binomialverteilung/dreimal-mindestens-aufgabe/en",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-05-dreimal-mindestens.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-05-dreimal-mindestens.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "42d300e3-e982-5889-98d7-fc297f10eff1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleicher Mittelwert $\\mu = 9$, aber breiteres Histogramm? Einfluss von $n$ und $p$",
+        "path": "/comics/mathematik/q2-binomialverteilung/histogramm-mittelwert-streuung",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-06-histogramm-mu-sigma.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-06-histogramm-mu-sigma.de.thumb.webp"
+      },
+      "en": {
+        "title": "Same Mean $\\mu = 9$, Yet a Wider Histogram? How $n$ and $p$ Shape Spread",
+        "path": "/comics/mathematik/q2-binomialverteilung/histogramm-mittelwert-streuung/en",
+        "pdfPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-06-histogramm-mu-sigma.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-binomialverteilung/q2-stoch-06-histogramm-mu-sigma.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -2698,6 +2806,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/mathematik/q2-integral-bilanz",
       "en": "/comics/mathematik/q2-integral-bilanz/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "5e2843af-e47b-5861-ac59-359948c496f7",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q2-binomialverteilung",
+      "en": "/comics/mathematik/q2-binomialverteilung/en"
     },
     "coursePaths": {
       "de": "/comics/mathematik",

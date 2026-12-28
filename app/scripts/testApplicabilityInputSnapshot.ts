@@ -102,11 +102,12 @@ test('proof and auditor detect edits after their own import, before lazy compile
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
   const root = mkdtempSync(join(repoRoot, 'tmp', 'proof-code-generation-'))
   try {
-    for (const module of ['prerequisiteReductionProof', 'auditTransitiveMinimality', 'learningUnitLayerProjection']) {
+    const modules = ['prerequisiteReductionProof', 'auditTransitiveMinimality', 'learningUnitLayerProjection', 'lib/goalsBeforeEnglishImages']
+    for (const module of modules) {
       const scripts = join(root, module, 'app', 'scripts')
-      mkdirSync(scripts, { recursive: true })
+      mkdirSync(join(scripts, 'lib'), { recursive: true })
       writeFileSync(join(root, module, 'package.json'), JSON.stringify({ type: 'module' }))
-      for (const name of ['prerequisiteReductionProof', 'auditTransitiveMinimality', 'learningUnitLayerProjection'])
+      for (const name of modules)
         copyFileSync(join(repoRoot, 'app', 'scripts', `${name}.ts`), join(scripts, `${name}.ts`))
       const proofPath = join(scripts, 'prerequisiteReductionProof.ts')
       const changedPath = join(scripts, `${module}.ts`)

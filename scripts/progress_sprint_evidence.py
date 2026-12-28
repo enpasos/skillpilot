@@ -2,9 +2,13 @@
 """Checks of the learning outcomes that the confirmed sprint goals name. Read every file at one revision."""
 
 import ast
+from functools import cache
 import hashlib
 import json
+from pathlib import Path
 import re
+
+from goals_before_english_images import former_english_texts, goal_before_english_image
 
 GYM = "curricula/DE/Gymnasium"
 STATUS = "docs/qa-ci/status/curriculum-quality-status.json"
@@ -29,7 +33,14 @@ RUBRIC = ("Ohne den Kernnachweis oder bei einer ausdrücklich aufrechterhaltenen
           "dazu erhält dieser Teil 0 BE.")
 
 
+@cache
+def former_image_texts():
+    return former_english_texts(Path(__file__).resolve().parents[1])
+
+
 def exam_digest(exam):
+    """The digest of an exam or of a whole goal. The English edition of a goal image has a reading of its own."""
+    exam = goal_before_english_image(exam, former_image_texts())
     return hashlib.sha256(json.dumps(exam, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -782,7 +793,7 @@ def path_a_receipts(read, document):
     if (not isinstance(rows, list) or len(rows) != 14 or len(proof.get("assessments", {})) != 14
             or {r["goalId"] for r in rows} != set(proof["assessments"]) or len(proof.get("lessons", {})) != 42):
         return {}
-    goals = {g["id"]: g for name in ("MATHEMATIK", "PHYSIK")
+    goals = {g["id"]: goal_before_english_image(g, former_image_texts()) for name in ("MATHEMATIK", "PHYSIK")
              for g in document(CATALOG + name + ".de.json").get("goals", [])}
     result = {}
 

@@ -551,7 +551,8 @@ def reject_registered_renderer_downgrade(resources: list[dict[str, Any]]) -> Non
         # new manifest, source or image files at all.
         return
     import curriculum_image_renderer_provenance as renderer
-    for manifest_path, manifest_sha in renderer.TRUSTED_MANIFESTS.items():
+    manifests = {**renderer.TRUSTED_MANIFESTS, **renderer.ENGLISH_MANIFESTS_BY_SUBJECT.get("mathematik", {})}
+    for manifest_path, manifest_sha in manifests.items():
         manifest = json.loads(renderer.trusted_file(REPO_ROOT, manifest_path, manifest_sha))
         registered = {(row["ownerGoalId"], row["artifactPath"]) for row in manifest["records"]}
         overlap = candidates & registered
@@ -1561,8 +1562,14 @@ def validate_review(
     schema: dict[str, Any],
 ) -> list[Diagnostic]:
     diagnostics = schema_diagnostics(review, schema)
-    if not isinstance(review, dict):
-        return sorted(diagnostics)
+    if isinstance(review, dict):
+        diagnostics += source_diagnostics(review, source)
+    return sorted(set(diagnostics))
+
+
+def source_diagnostics(review: dict[str, Any], source: SourceModel) -> list[Diagnostic]:
+    """Everything beyond the schema: the review against the compiled model and the decision policy."""
+    diagnostics: list[Diagnostic] = []
 
     expected_identity = {
         "$schema": SCHEMA_ID,
@@ -1825,7 +1832,7 @@ def validate_review(
                 f"Expected derived summary {expected_summary!r}",
             )
         )
-    return sorted(set(diagnostics))
+    return diagnostics
 
 
 def print_summary(review: dict[str, Any]) -> None:
@@ -2599,10 +2606,20 @@ def run_self_test(
     else:
         raise ReviewError("Self-test failed to reject a stale completed redistribution review")
 
+    halves = set()
     for name, expected_code, mutation in cases:
         candidate = copy.deepcopy(review)
         mutation(candidate)
-        diagnostics = validate_review(candidate, source, schema)
+        # The schema reads the whole ledger for seconds, and only its own cases need it. The first case of each half goes
+        # through the gate itself, which joins both.
+        half = "schema" if expected_code == "SCHEMA" else "source"
+        if half not in halves:
+            halves.add(half)
+            diagnostics = validate_review(candidate, source, schema)
+        elif half == "schema":
+            diagnostics = schema_diagnostics(candidate, schema)
+        else:
+            diagnostics = source_diagnostics(candidate, source)
         codes = {item.code for item in diagnostics}
         if expected_code not in codes:
             raise ReviewError(
