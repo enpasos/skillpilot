@@ -50,12 +50,17 @@ class NationalCourseTargetsTest {
         dependent.setNodeKind("exam");
         dependent.setRequires(List.of("closing"));
         LearningGoal elsewhere = goal("elsewhere");
+        LearningGoal tagged = goal("tagged");
+        LearningGoal listed = goal("listed");
         var definitions = Map.of("reviewed", reviewed, "shared", shared, "closing", exam, "elsewhere", elsewhere,
-                "older", older, "dependent", dependent, "prep", goal("prep"), "foreign", goal("foreign"));
-        var kept = new ArrayList<>(List.of(shared, elsewhere, exam, older, dependent));
+                "older", older, "dependent", dependent, "prep", goal("prep"), "foreign", goal("foreign"),
+                "tagged", tagged, "listed", listed);
+        var kept = new ArrayList<>(List.of(shared, elsewhere, tagged, listed, exam, older, dependent));
         kept.removeIf(goal -> goal.getId().equals(missing));
         var blocks = review.admit(requested, Map.of("landscapeId", "subject", "viewId", "national", "scope", scope,
-                        "rootNodes", List.of(Map.of("kind", "structure", "id", block, "children", entries))),
+                        "rootNodes", List.of(Map.of("kind", "structure", "id", block, "children", entries),
+                                Map.of("kind", "structure", "id", "another", "children", List.of(entry("elsewhere"),
+                                        Map.of("kind", "goalEntry", "goalId", "listed", "projectionRole", "prerequisiteOnly"))))),
                 "reviewed".equals(missing) ? Map.of() : Map.of("reviewed", reviewed), kept);
         var excluded = CourseTaskScope.notOffered(kept, "GK", definitions::get, goal -> true,
                 (goal, course) -> goal != reviewed, blocks);
@@ -97,6 +102,11 @@ class NationalCourseTargetsTest {
         }
         exam.setRequires(List.of("reviewed", "elsewhere"));
         assertThat(offered()).as("a goal of another block that belongs to the course").isTrue();
+        // The tag of the course alone is not enough: a goal of both courses can be taught in the other one only.
+        for (String untaught : List.of("tagged", "listed")) {
+            exam.setRequires(List.of("reviewed", untaught));
+            assertThat(offered()).as(untaught).isFalse();
+        }
     }
 
     @Test

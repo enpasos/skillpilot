@@ -1206,8 +1206,8 @@ function walkTarget(options) {
   options.walk = `${options.course}-${chosen.name}`
   return { walkthrough, read: () => {
     const whole = readCourse(walkthrough)
-    for (const [list, { goalIds }] of [['researchGoalIds', walkthrough.research], ['experimentGoalIds', walkthrough.experiment]]) {
-      const unknown = goalIds.filter(goalId => !whole.goals.has(goalId))
+    for (const [list, { goalIds }] of [['researchGoalIds', walkthrough.research ?? {}], ['experimentGoalIds', walkthrough.experiment ?? {}]]) {
+      const unknown = (goalIds ?? []).filter(goalId => !whole.goals.has(goalId))
       assert.ok(!unknown.length, `The course has no goal ${unknown.join(', ')}, which schoolCourses.${options.course}.${list} names`)
     }
     const view = readView(walkthrough.course, options.course)

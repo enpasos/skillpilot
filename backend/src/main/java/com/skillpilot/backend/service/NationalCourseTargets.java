@@ -47,8 +47,11 @@ record NationalCourseTargets(String landscapeId, String courseProfile, Map<Strin
                 && !CompletionProfileCompiler.isMemory(goal) && !CompletionProfileCompiler.isOrientation(goal);
     }
 
-    /** Regular teaching entries before a possible closing task, including this block's reviewed targets. */
-    record Block(Set<String> teaching, Set<String> reviewed) {}
+    /**
+     * Regular teaching entries before a possible closing task, including this block's reviewed targets, and every
+     * regular target that the course places anywhere ({@code course}).
+     */
+    record Block(Set<String> teaching, Set<String> reviewed, Set<String> course) {}
 
     Map<String, Block> admit(Map<String, String> requested, Map<String, Object> view,
             Map<String, LearningGoal> candidates, List<LearningGoal> kept) {
@@ -63,30 +66,46 @@ record NationalCourseTargets(String landscapeId, String courseProfile, Map<Strin
                 || !"Gymnasium".equals(scope.get("schoolForm"))) return Map.of();
         Set<LearningGoal> admitted = new LinkedHashSet<>();
         Map<String, Block> blocks = new LinkedHashMap<>();
-        admitEntries(view.get("rootNodes"), null, candidates, admitted, blocks);
+        Set<String> placed = new HashSet<>();
+        collectTargets(view.get("rootNodes"), placed);
+        admitEntries(view.get("rootNodes"), null, candidates, admitted, blocks, Set.copyOf(placed));
         kept.addAll(admitted);
         return blocks;
     }
 
+    private static boolean isTargetEntry(Map<?, ?> node) {
+        return "goalEntry".equals(node.get("kind")) && node.get("goalId") instanceof String
+                && (!node.containsKey("projectionRole") || "target".equals(node.get("projectionRole")));
+    }
+
+    private static void collectTargets(Object nodes, Set<String> placed) {
+        if (!(nodes instanceof List<?> list)) return;
+        for (Object raw : list) {
+            if (!(raw instanceof Map<?, ?> node)) continue;
+            if ("structure".equals(node.get("kind"))) collectTargets(node.get("children"), placed);
+            else if (isTargetEntry(node)) placed.add((String) node.get("goalId"));
+        }
+    }
+
     private void admitEntries(Object nodes, Object parent, Map<String, LearningGoal> candidates,
-            Set<LearningGoal> admitted, Map<String, Block> blocks) {
+            Set<LearningGoal> admitted, Map<String, Block> blocks, Set<String> placed) {
         if (!(nodes instanceof List<?> list)) return;
         Set<String> reviewed = new HashSet<>();
         for (Object raw : list) {
             if (!(raw instanceof Map<?, ?> node)) continue;
             if ("structure".equals(node.get("kind"))) {
-                admitEntries(node.get("children"), node.get("id"), candidates, admitted, blocks);
-            } else if ("goalEntry".equals(node.get("kind")) && node.get("goalId") instanceof String id
-                    && candidates.containsKey(id) && parent != null && parent.equals(blockByGoal.get(id))
-                    && (!node.containsKey("projectionRole") || "target".equals(node.get("projectionRole")))) {
+                admitEntries(node.get("children"), node.get("id"), candidates, admitted, blocks, placed);
+            } else if (isTargetEntry(node) && node.get("goalId") instanceof String id
+                    && candidates.containsKey(id) && parent != null && parent.equals(blockByGoal.get(id))) {
                 admitted.add(candidates.get(id));
                 reviewed.add(id);
             }
         }
-        if (!reviewed.isEmpty()) collectBlock(list, reviewed, blocks);
+        if (!reviewed.isEmpty()) collectBlock(list, reviewed, blocks, placed);
     }
 
-    private static void collectBlock(List<?> entries, Set<String> reviewed, Map<String, Block> blocks) {
+    private static void collectBlock(List<?> entries, Set<String> reviewed, Map<String, Block> blocks,
+            Set<String> placed) {
         Set<String> seen = new HashSet<>();
         var targets = new LinkedHashSet<String>();
         for (Object raw : entries) {
@@ -98,6 +117,6 @@ record NationalCourseTargets(String landscapeId, String courseProfile, Map<Strin
         }
         // At least one direct target of this block was just admitted.
         String last = targets.removeLast();
-        blocks.put(last, new Block(Set.copyOf(targets), Set.copyOf(reviewed)));
+        blocks.put(last, new Block(Set.copyOf(targets), Set.copyOf(reviewed), placed));
     }
 }

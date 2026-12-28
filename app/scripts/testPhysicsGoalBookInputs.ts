@@ -2773,7 +2773,7 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
     ['mean-acceleration', film.skillGoalId, 4], ['laws', handover.skillGoalId, 5],
     ['windows', '677a192d-8bbe-57fc-bb7a-1c1ed5fba32b', 4],
     ['stopping', '4a2bf015-052b-4af0-aed7-324259fa1a8a', 4],
-    ['throw', 'fbecbd60-5db3-51e8-94be-d66b066ffa06', 3],
+    ['throw', 'fbecbd60-5db3-51e8-94be-d66b066ffa06', 4],
   ] as const
   const accelerationExercises = registry.goalExercises.splice(-exerciseSpecs.length)
   assert.deepEqual(accelerationExercises, exerciseSpecs.map(([name]) => `DE/Gymnasium/materials/physics/motion-${name}.json`))
@@ -7179,10 +7179,10 @@ assert.equal(widenedExclusions, 36)
 // The older tasks from E1 to Q3 left the national GK and LK, and the Länder keep them. Those of grades 5 to 10 left the
 // national lower stage as well. A lower stage of a Land that holds one now takes it from the full exposure. The others
 // no longer have to leave it out.
-// Ten of them carry both course tags but stood in the national LK only. Nine examine a goal of an LK block, and the
-// collection "Photonenmodell und Fotoeffekt" belonged to the exercises of the LK.
+// Some of them carry both course tags but stood in the national LK only: those that examine a goal of an LK block or of an
+// extension, and the collection "Photonenmodell und Fotoeffekt", which belonged to the exercises of the LK.
 const photonCollection = '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'
-const advancedCourseGoals = new Set(physicsCourse.blocks.filter(({ level }) => level === 'L').flatMap(({ goalIds }) => goalIds))
+const advancedCourseGoals = new Set(physicsCourse.blocks.filter(({ level }) => level === 'L' || level === 'X').flatMap(({ goalIds }) => goalIds))
 const withdrawnInCourses = [['GK', 'LK'], ['LK', 'GK']].flatMap(([course, other]) => [...withdrawnNationalTasks].filter(id => {
   const task = goalById.get(id)
   if (!task || (task.tags?.includes(other) && !task.tags.includes(course))) return false
@@ -7208,7 +7208,28 @@ for (const path of lowerAuthorities) {
 // for four pairs of settings in both courses (2 times 17 lower stages) and the two exam proposals A "Felder und Induktion"
 // in the GK of every Land except Bavaria (2 times 16). No lower stage holds one of them.
 const withdrawnBell = 2 * 17
-assert.deepEqual(withdrawnOccurrences, { held: 2391, leftOut: 2310 + withdrawnBell + 2 * 16 })
+// Since 28 December 2026 the older tasks of the extensions have left as well. All 70 stood in the national LK, one of them
+// also in the GK. The lower stages hold six of them in eight places and no longer have to leave them out in the other 966.
+const withdrawnExtensions = { held: 8, leftOut: 966 }
+// One of them is the task on entanglement that only Mecklenburg-Vorpommern names. Its one lower stage left it out.
+const withdrawnMv = 1
+assert(withdrawnNationalTasks.has(bellMvRoute.goalIds.mv))
+assert.deepEqual(withdrawnOccurrences, {
+  held: 2391 + withdrawnExtensions.held, leftOut: 2310 + withdrawnBell + 2 * 16 + withdrawnExtensions.leftOut,
+})
+// Two counterexamples below take one LK task out of its course. The older task on interference patterns they were measured
+// with has left the LK, so the closing task of the block that teaches its goal takes its part. It does not apply in Bavaria.
+const formerControlTask = goalById.get(kk3aRoute.cause.goalId)!
+assert(withdrawnNationalTasks.has(formerControlTask.id))
+const controlBlocks = physicsCourse.blocks.filter(({ goalIds }) => formerControlTask.requires!.some(id => goalIds.includes(id)))
+assert.equal(controlBlocks.length, 1)
+const controlTaskId = controlBlocks[0].taskId!
+const lowerStagesOf = (goalId: string) => {
+  const lands = physicsApplicabilityReport.goals.find(row => row.goalId === goalId)!.compiledApplicability.jurisdiction ?? []
+  return lowerAuthorities.filter(path => lands.includes(path.split('/').at(-1)!.slice(0, 5).toUpperCase())).length
+}
+const fewerControlPlaces = lowerStagesOf(formerControlTask.id) - lowerStagesOf(controlTaskId)
+assert.equal(fewerControlPlaces, 1)
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -7223,13 +7244,13 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noBell' | 'noMv' | 
   // add 16 GK exposures back to the explicit, independently authored schedule.
   const tagControl = control === 'interference' || control === 'both'
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
-  // The task on joint outcomes is itself one of the withdrawn tasks: a control that leaves it out has nothing left to withdraw there.
-  const leftOut = withdrawnOccurrences.leftOut - (control && control !== 'noMv' ? withdrawnBell : 0)
+  // The tasks on joint outcomes and on entanglement are themselves withdrawn: a control that leaves one of them out has nothing left to withdraw there.
+  const leftOut = withdrawnOccurrences.leftOut - (control === 'noMv' ? withdrawnMv : control ? withdrawnBell : 0)
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
     [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions + nationalGoalExclusions + widenedExclusions
       + lowerCourseExclusions - 3
       - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions)
-      - leftOut,
+      - leftOut + (tagControl ? fewerControlPlaces : 0),
     [selected]: metrics[selected] + 945 + widenedExclusions + 3 * (lowerAuthorities.length - 1) + lowerCourseExclusions
       + gradeTenExclusions,
     [imported]: metrics[imported] + 53 + withdrawnOccurrences.held,
@@ -7428,7 +7449,8 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   // The historical counterfactuals passed under inherited placement. With
   // explicit courses, changing this LK task to GK must fail in both LK views.
   const withoutOwnTask = structuredClone(currentPhysics)
-  const ownTask = withoutOwnTask.goals.find(goal => goal.id === kk3aRoute.cause.goalId)!
+  const ownTask = withoutOwnTask.goals.find(goal => goal.id === controlTaskId)!
+  assert(ownTask.tags!.includes('LK') && !ownTask.tags!.includes('GK'), ownTask.id)
   ownTask.tags = ownTask.tags!.map(tag => tag === 'LK' ? 'GK' : tag)
   assert.deepEqual(measure(withoutOwnTask, 'CQR-104', withoutBell, ownTask.id),
     withPhysicsCourse({ status: 'pass', metrics: kk3aRoute.metricsBefore }, 'interference'))

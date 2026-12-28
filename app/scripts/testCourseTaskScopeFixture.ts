@@ -191,6 +191,22 @@ for (const [subjectName, counts] of [
         assert(!goalInCourse(goal, profile), 'a reviewed teaching target does not change catalog membership')
       }
     }
+    if (subjectName === 'physik' && profile === 'GK') {
+      // This goal carries both course tags, but only an LK block teaches it. A closing exam that asked for it would leave the GK.
+      const gravitationalPotential = 'a42f91a4'
+      const taught = blocks.filter(block => block.goalIds.some(id => id.startsWith(gravitationalPotential)))
+      assert.deepEqual(taught.map(block => block.level), ['L'])
+      const required = taught[0].goalIds.find(id => id.startsWith(gravitationalPotential))!
+      assert(goalInCourse(source.get(required)!, 'GK') && goalInCourse(source.get(required)!, 'LK'))
+      const changed = structuredClone(catalog)
+      changed.goals.find(goal => goal.id === lightDetection)!.requires.push(required)
+      for (const file of ['gym-physics-gk', 'gym-sekii-physics-gk']) {
+        const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-de-${file}.view.json`)
+        const offered = (landscape: SkillLandscape) =>
+          Object.hasOwn(projectSourceViewUnitsBoth(landscape, view, { materials: [], courseProfile: 'GK' }).learner.targetNodeIds, lightDetection)
+        assert(offered(catalog) && !offered(changed), file)
+      }
+    }
     if (!review) continue
     const [id, blockId] = [...expectedPairs][0]
     const base = { schoolForm: 'Gymnasium', stage: 'SekII', courseProfile: profile }

@@ -29,11 +29,21 @@ export const isNationalCourseView = (view: Pick<CompositionView, 'viewId' | 'sco
   view.viewId.startsWith('de-de-gym-') && !view.scope.jurisdiction
 
 /** Goals a national course teaches although their older course tag names only the other course. The backend admits the
- * same pairs for the learner (`NationalCourseTargets`), so these goals are visible in that view. */
-export function admittedNationalGoalIds(view: { viewId?: string; landscapeId?: string; scope?: { courseProfile?: string } }): ReadonlySet<string> {
+ * same pairs for the learner (`NationalCourseTargets`), so these goals are visible in that view: each as a direct target
+ * of the block it was reviewed for, and nowhere else. */
+export function admittedNationalGoalIds(view: { viewId?: string; landscapeId?: string; scope?: { courseProfile?: string }
+  rootNodes?: CompositionViewNode[] }): ReadonlySet<string> {
   const reviewed = reviewedTargets.find(row => row.landscapeId === view.landscapeId
     && row.courseProfile === view.scope?.courseProfile && Object.values(row.views).includes(view.viewId ?? ''))
-  return new Set(Object.keys(reviewed?.blockByGoal ?? {}))
+  const blockByGoal: Record<string, string | undefined> = reviewed?.blockByGoal ?? {}
+  const admitted = new Set<string>()
+  const visit = (nodes: CompositionViewNode[], parentId?: string): void => nodes.forEach(node => {
+    if (node.kind === 'structure') visit(node.children, node.id)
+    else if (node.kind === 'goalEntry' && parentId !== undefined && blockByGoal[node.goalId] === parentId
+      && (node.projectionRole === undefined || node.projectionRole === 'target')) admitted.add(node.goalId)
+  })
+  if (reviewed) visit(view.rootNodes ?? [])
+  return admitted
 }
 
 /** Independently derive each national offer from the course plan. No other view

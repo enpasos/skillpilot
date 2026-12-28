@@ -1023,6 +1023,32 @@ class CourseTaskScopeIntegrationTest {
     }
 
     @Test
+    void everyDeckOfferedInALandKeepsACardThatCounts() throws Exception {
+        // A deck without a counted card could never be passed, and one that was passed before would open again.
+        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        List<String> empty = new java.util.ArrayList<>();
+        int measured = 0;
+        for (String subject : List.of(PHYSICS, MATHEMATICS)) {
+            for (String land : List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV",
+                    "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH")) {
+                for (String course : List.of("GK", "LK")) {
+                    Object projection = projection(learner(subject, land, "CrossStage", null, course));
+                    Set<String> targets = invoke(projection, "targetGoalIds");
+                    for (String id : targets) {
+                        LearningGoal deck = landscapes.getGoalDefinition(id);
+                        if (deck == null || !CompletionProfileCompiler.isMemory(deck)) continue;
+                        measured++;
+                        if (deckCardRelease(target, projection, deck, SrsCardRelease.all())
+                                .countedCards(deckCards(target, deck)).isEmpty()) empty.add(land + " " + course + " " + id);
+                    }
+                }
+            }
+        }
+        assertThat(measured).isGreaterThan(200);
+        assertThat(empty).isEmpty();
+    }
+
+    @Test
     void aCardWhoseCountedOriginsAllLeftTheCourseIsNotCountedAlsoWithAnOriginOutsideTheScope() throws Exception {
         // Lücke 2 of the review: the card's one counted origin leaves the Hessian German Grundkurs with a task the course
         // does not offer, its other origin was outside the scope before. It is neither counted nor released.

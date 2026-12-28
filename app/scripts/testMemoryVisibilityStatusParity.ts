@@ -51,14 +51,16 @@ try {
 
   // A national course also teaches goals that carry only the other course's tag; the backend admits the same pairs.
   const reviewed = nationalCourseTargets.find(row => row.courseProfile === 'LK')!
-  const [admittedId] = Object.keys(reviewed.blockByGoal)
+  const [[admittedId, admittedBlock]] = Object.entries(reviewed.blockByGoal)
   const national = new Map<string, LearningGoal>([
     [admittedId, { id: admittedId, title: 'Admitted goal with the GK tag', tags: ['GK'] } as LearningGoal],
     ['gk', goals.get('gk')!],
   ])
-  const visible = (viewId: string, goalId: string) => {
+  const visible = (viewId: string, goalId: string, block: string | null = admittedBlock, projectionRole?: string) => {
+    const entry = { kind: 'goalEntry', goalId, ...(projectionRole ? { projectionRole } : {}) }
     writeFileSync(viewFile, JSON.stringify({
-      viewId, landscapeId: reviewed.landscapeId, scope: { courseProfile: 'LK' }, rootNodes: [{ kind: 'goalEntry', goalId }],
+      viewId, landscapeId: reviewed.landscapeId, scope: { courseProfile: 'LK' },
+      rootNodes: [block === null ? entry : { kind: 'structure', id: block, label: 'Block', children: [entry] }],
     }))
     const required = [{ goalId, status: 'memory_required', memoryGoalIds: [] }]
     const checked = [
@@ -69,6 +71,10 @@ try {
     return checked[0] === 1
   }
   assert.ok(visible(reviewed.views.CrossStage, admittedId))
+  // The backend admits the goal as a direct target of its reviewed block only.
+  assert.ok(!visible(reviewed.views.CrossStage, admittedId, null))
+  assert.ok(!visible(reviewed.views.CrossStage, admittedId, 'another-block'))
+  assert.ok(!visible(reviewed.views.CrossStage, admittedId, admittedBlock, 'prerequisiteOnly'))
   assert.ok(!visible(reviewed.views.CrossStage, 'gk')) // Another goal with the GK tag stays outside the LK course.
   assert.ok(!visible('de-he-lk', admittedId)) // A Land view admits no goal this way.
   console.log('Memory visibility agrees between standalone checks and curriculum status.')

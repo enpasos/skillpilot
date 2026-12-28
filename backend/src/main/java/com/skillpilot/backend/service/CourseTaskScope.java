@@ -146,8 +146,9 @@ public final class CourseTaskScope {
     }
 
     /**
-     * Coverage identifies the closing exam. Each of its direct requirements is taught in the block itself or belongs to
-     * the course by its own tag, such as a goal of another block that the exam builds on ({@code ownCourse}).
+     * Coverage identifies the closing exam. Each of its direct requirements is taught in the block itself or in another
+     * place of the course: the exam can build on a goal of another block that carries the tag of the course
+     * ({@code ownCourse}). The tag alone is not enough, because a goal of both courses can be taught in only one of them.
      */
     private static boolean closingExam(LearningGoal task, NationalCourseTargets.Block block, Set<String> teaching,
             Set<String> ownCourse) {
@@ -159,7 +160,8 @@ public final class CourseTaskScope {
                 || !block.teaching().equals(new HashSet<>(covered))) return false;
         List<String> required = task.getRequires();
         return required != null && required.size() == new HashSet<>(required).size()
-                && required.stream().allMatch(id -> block.teaching().contains(id) || ownCourse.contains(id))
+                && required.stream().allMatch(id -> block.teaching().contains(id)
+                        || (ownCourse.contains(id) && block.course().contains(id)))
                 && required.stream().anyMatch(block.reviewed()::contains);
     }
 
