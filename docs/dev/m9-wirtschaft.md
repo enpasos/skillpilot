@@ -218,7 +218,7 @@ Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zuge
 - **Texte.** Viele Lernziele waren schwer zu verstehen oder nicht prüfbar. 295 der 299 sind neu formuliert, und die englischen Fassungen sind neu. Jeden Text haben zwei unabhängige Leser geprüft.
 - **18 Lernziele ruhen.** Die meisten sagen dasselbe wie ein anderes.
 - **29 Lernziele zu Politik und Gesellschaft** bekommen ihren Platz im Kurs Politik und Wirtschaft. Sie behalten ihre Kennung und ihr Bild. 23 davon sind klarer formuliert und wurden dafür neu gelesen. In Hessen verlangt das Kerncurriculum einen Teil davon auch in diesem Fach, dort bleiben sie im Lernweg.
-- **26 ältere Aufgaben ruhen,** weil sie ein ruhendes Lernziel prüfen.
+- **25 ältere Aufgaben ruhen,** weil sie ein ruhendes Lernziel prüfen.
 
 Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte Ergebnisse und Lernpläne bleiben gültig.
 
