@@ -8,9 +8,9 @@ It is open source. Anyone can build and share a map for another curriculum, and 
 
 [**Explore a learning map**](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) (no sign-in) · [Quickstart](https://skillpilot.com/quickstart/en) · [Choose a coach](https://skillpilot.com/plugins) · [Documentation](https://enpasos.github.io/skillpilot/) · [Contribute](#contribute)
 
-![A learning map with five goals. Two are mastered: describing linear functions in mathematics and position–time graphs in physics. Both lead to the next step, uniform motion and velocity. Velocity–time graphs and frames of reference come later.](docs/readme/next-step.en.webp)
+[![The whole path to inertial and non-inertial reference frames: 40 learning goals from Year 5 mathematics to upper-school physics, drawn as one bright line with side branches. The label “Next step” moves along the line, and the goals behind it turn green. It stops at describing linear functions, with 32 goals mastered.](docs/readme/learning-path.en.webp)](https://skillpilot.com/path/inertial-and-non-inertial-reference-frames-00245a43)
 
-*An example: you can already describe linear functions in mathematics and draw position–time graphs in physics. Uniform motion needs both, so it is your next step.*
+*An example: 40 learning goals in mathematics and physics lead to inertial frames. The 32 green ones are mastered, so the next step is to describe linear functions. [Open this path](https://skillpilot.com/path/inertial-and-non-inertial-reference-frames-00245a43) without signing in. Every learning goal has one.*
 
 ## Why not just chat?
 
@@ -22,9 +22,11 @@ An AI is good at explaining. But in a plain chat it is up to you to know what to
 
 ## An example
 
-[![A learning session in five steps: The coach explains how to read the components of a vector. The learner solves a problem and gets one sign wrong. The coach explains the slip and asks again. The goal is saved as mastered. The learning map shows the next goal.](docs/readme/learning-session.en.gif)](https://skillpilot.com/quickstart/en)
+![A learning session in five steps: The coach explains how to read the components of a vector. The learner solves a problem and gets one sign wrong. The coach explains the slip and asks again. The goal is saved as mastered. The learning map shows the next goal.](docs/readme/learning-session.en.gif)
 
-*Excerpt from a recorded test session in our Linear Algebra course. Claude is the coach, and the learner is simulated. You learn in the coach’s own chat; the layout here is ours, and waiting time is cut.*
+*Excerpt from a recorded test session in our Linear Algebra course. Claude is the coach, and the learner is simulated. The layout is ours, and waiting time is cut.*
+
+**Real sessions are livelier.** We show a text chat here because it is easy to follow on a page. With Claude, for example, you can talk freely with your coach in voice mode. You can also upload a photo of your handwritten solution, and the coach checks it right away. [This video](https://skillpilot.com/coaching/en) gives you an impression.
 
 Zoomed out, the first part of that course looks like this. Each building block groups a few learning goals around one idea and ends with its own task. The arrows show what builds on what. [Open the map](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) and look around:
 
