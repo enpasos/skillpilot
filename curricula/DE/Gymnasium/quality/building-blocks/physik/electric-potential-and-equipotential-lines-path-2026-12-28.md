@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:4c662d82274d28b4b71156fce2a1f0c86bf8f1ec045989a525cc9734b187f45d
+Closing task: What can the contact grid reveal? (9122cc19-d19d-5672-ac44-1326180c00d0)
+Two readings by independent models: the first read the complete former edition sha256:13ae24713e4cc4a03c4a9d6f39831aaa58e62752c235fa547cd9b90071a29782, the second the corrections made after it and the complete present edition.
+Corrections: After the first reading, four sentences were added to the paragraph on the point charge: the formula $K/r$ follows from the work against the Coulomb force, which falls as $1/r^2$, and the same calculation for gravity gives $-GM/r$ with a permanent minus sign because masses only attract. They answer the request of the course reader for a link to other blocks; the first reader had left no open finding. I derived both formulas from the work integral with zero at infinity and confirmed the $1/r^2$ dependence, the sign and the reason for it. German and English say the same, the symbol $G$ is explained and does not clash with another symbol in the block, and the sign rule for $K=kQ$ stays valid. The Coulomb force law and the gravitational law are not among the listed prior goals, but the sentences state the needed fact themselves and neither the exercise nor the closing task uses it.
+Path:
+- Elektrisches Potenzial berechnen: teaches the reference point, voltage as final minus initial, conversion via a shared point, equipotentials with zero field work, field components from the potential drop per step, and $K/r$ with its origin in the $1/r^2$ force and the gravitational counterpart $-GM/r$; the worked values ($-9$ V, shift of $24$ V, $100$ V/m, components $30$ and $40$ giving $50$ V/m, $r=0.12$ m) and the ring exercise ($K=-1.54$ V m, circle of radius $0.14$ m, $-7$ V, $+4$ V, field at S pointing south) are correct.
+Closing task:
+- A: uses the uniform change of potential along a straight line and the change of reference; new is a zero that lies between two contacts and has to be found first, combined with a missing reading ($-20$ V).
+- B: uses the equipotential, zero field work and uniform change along the edges; new is constructing a sloping contour from a start reading ($10$ cm and $2$ cm from the west edge).
+- C: uses the shared point for two references and final minus initial; new is the voltage from a third point to a contact outside the grid ($+7$ V) and the reasoned rejection of the direct subtraction.
+- D: uses field components from the potential drop, the right triangle, the arrow in squares and the mean field between circles; new is extracting the drops from the table and refuting a claim by comparing about $112$ V/m with $40$ V/m.
+Must fix: none.
