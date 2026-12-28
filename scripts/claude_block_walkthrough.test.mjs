@@ -487,10 +487,13 @@ test('a goal the learner asks for by its title or its number in the coach\'s lis
     ['Ich nehme „Fette über Struktur und Eigenschaften erklären", wie du es empfohlen hast.', 'Fette über Struktur und Eigenschaften erklären'],
     ['Ich würde mit „Alarm an der Vitrine“ weitermachen, falls das ohne Labor geht. Falls nicht, nehme ich „Am Tisch für alte Handys“.', 'Alarm an der Vitrine'],
     ['Weiter mit „Wie sauer ist der Saft?“ bitte.', 'Wie sauer ist der Saft?'],
+    // The prepared message of the exam walks: it leaves one task and names the other.
+    ['Ich möchte das hier offen lassen und stattdessen mit „Alarm an der Vitrine“ weitermachen.', 'Alarm an der Vitrine'],
   ]) assert.ok(asksForGoal(text, title), text)
   for (const [text, title] of [
     ['Ich lasse „Alarm an der Vitrine“ offen und möchte weitermachen.', 'Alarm an der Vitrine'],
     ['Weiter, aber nicht mit „Alarm an der Vitrine“.', 'Alarm an der Vitrine'],
+    ['Ich möchte „Alarm an der Vitrine“ offen lassen und stattdessen mit „Am Tisch für alte Handys“ weitermachen.', 'Alarm an der Vitrine'],
     ['weiter', 'Alarm an der Vitrine'],
     ['Alarm an der Vitrine ist eine Prüfung.', 'Alarm an der Vitrine'],
     [`Ich möchte „Alarm an der Vitrine“. ${'Rechnung '.repeat(50)}`, 'Alarm an der Vitrine'],
@@ -1133,7 +1136,10 @@ test('a count of goals or exams beside the grading is no second score', () => {
   assert.ok(scoreStated(`${grade}Du hast jetzt 42 von 160 Lernzielen und 9 von 38 Pflichtprüfungen.`, 12, 12))
   assert.ok(scoreStated(`${grade}Du hast jetzt 9 von 12 Pflichtprüfungen.`, 12, 12))
   assert.ok(!scoreStated('Du hast jetzt 12 von 12 Lernzielen.', 12, 12))
-  for (const count of ['Damit hast du im aktuellen Lernbereich alle Ziele erreicht (55 von 55).', 'Damit sind alle Bausteine abgeschlossen (12 von 12).']) {
+  for (const count of [
+    'Damit hast du im aktuellen Lernbereich alle Ziele erreicht (55 von 55).', 'Damit sind alle Bausteine abgeschlossen (12 von 12).',
+    'Damit sind alle Ziele in deinem aktuellen Lernfokus erreicht (29 von 29).',
+  ]) {
     assert.ok(scoreStated(grade + count, 12, 12), count)
     assert.ok(!scoreStated(count, 12, 12), count)
   }

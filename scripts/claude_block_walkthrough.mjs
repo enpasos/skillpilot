@@ -514,8 +514,8 @@ function reportedScores(text, maxPoints) {
       const after = suffix.replace(/[()]/gu, ' ')
       // "Du hast jetzt 42 von 160 Lernzielen" counts progress in the course, not marks.
       if (!/(?:Punkt|point)/iu.test(match[0]) && /^\s*(?:[a-zäöüß]+(?:e|en|er)\s+)?(?:(?:Lern|Teil)?ziele?n?|(?:Pflicht|Abschluss|Teil)?prüfung(?:en)?|Abschlussaufgaben?|Bausteine?n?|(?:Lern)?karten?|(?:learning\s+)?goals?|exams?|(?:building\s+)?blocks?|(?:flash)?cards?)\b/iu.test(after)) continue
-      // So does "alle Ziele erreicht (55 von 55)", with the counted things in front.
-      if (!/(?:Punkt|point)/iu.test(match[0]) && /(?<!\p{L})(?:(?:Lern|Teil)?ziele?n?|Bausteine?n?|(?:Lern)?karten?|goals?|blocks?|(?:flash)?cards?)(?!\p{L})(?:\s+(?!Punkt|point)\p{L}+){0,3}\s*:?\s*$/iu.test(before) && /\(\s*$/u.test(prefix)) continue
+      // So does "alle Ziele in deinem aktuellen Lernfokus erreicht (55 von 55)", with the counted things in front.
+      if (!/(?:Punkt|point)/iu.test(match[0]) && /(?<!\p{L})(?:(?:Lern|Teil)?ziele?n?|Bausteine?n?|(?:Lern)?karten?|goals?|blocks?|(?:flash)?cards?)(?!\p{L})(?:\s+(?!Punkt|point)\p{L}+){0,6}\s*:?\s*$/iu.test(before) && /\(\s*$/u.test(prefix)) continue
       // "Das Ergebnis 49 von 260 ist hervorgehoben" counts trials of the task: a complete paper has at most 120 points, no exam more than 150.
       // A total named as the one of the exam stays its mark on any scale.
       const total = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|total|score)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
@@ -712,7 +712,8 @@ export function asksForGoal(text, title, coachText = '') {
   if (number) return plain(coachText).split('\n').some(line => line.trim().replace(/^[-•]\s*/u, '').startsWith(`${number}.`) && line.includes(name))
   const asks = learnerContinues(text) || (message.length <= 400 && /(?<!\p{L})(?:nehme|starte|beginne|fange|mache|take|start|choose)(?!\p{L})/u.test(message))
   // The title stays in one piece before the message is cut into sentences: it can hold a full stop or end in a question mark.
-  return asks && message.replaceAll(name, '\u0000').split(/[.!?;](?:\s|$)|\n/u).some(sentence => sentence.includes('\u0000')
+  // "Ich möchte das offen lassen und stattdessen mit X weitermachen" leaves one goal and asks for the other: the part from "stattdessen" on counts by itself.
+  return asks && message.replaceAll(name, '\u0000').split(/[.!?;](?:\s|$)|\n|,?\s+(?:(?:und|and)\s+)?(?:stattdessen|instead(?!\s+of))(?!\p{L})/u).some(sentence => sentence.includes('\u0000')
     && !/(?<!\p{L})(?:nicht|kein\p{L}*|lasse?|offen|statt|anstatt|außer|überspring\p{L}*|not|skip|leave|instead|except)(?!\p{L})/u.test(sentence))
 }
 
