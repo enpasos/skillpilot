@@ -27,7 +27,7 @@ Review binding: frozen-goal-scoped-prerequisite-reduction-v9; current-or-certifi
 ## Reviewed learning units
 
 - Mathematik · 0/89 units · Abitur learning paths · scope open
-- Physik · 0/85 units · Abitur learning paths · scope open
+- Physik · 1/85 units · Abitur learning paths · scope open
 
 Course coverage is still being established. M8 remains open.
 

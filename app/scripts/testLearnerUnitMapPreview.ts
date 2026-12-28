@@ -167,53 +167,24 @@ for (const file of ['de-he-gk-g8', 'de-he-sekii-gk', 'de-de-gym-sekii-physics-gk
     if (preceding) assert(incoming[0].provenance.some(witness => witness.dependentGoalId === leaf))
   }
 }
-// The courses without a Land keep what is left of their older tasks in practice sections. Several tasks share one unit, which
-// holds the declared predecessors instead of repeating them on its leaves. A single task stands on the board itself and
-// takes over the order of its section. The tasks that have left these courses since 25 December 2026 are not on the map.
-for (const [profile, single, several] of [
-  ['gk', ['physics-q3'], []],
-  ['lk', ['physics-q3'], ['physics-extensions']],
-] as [string, string[], string[]][]) {
+// Every older task has left the courses without a Land since 28 December 2026. It is not on the map, and no section
+// "Weitere Aufgaben" is left behind.
+for (const profile of ['gk', 'lk']) {
   const view = await read(`composition-views/physik/de-de-gym-sekii-physics-${profile}.view.json`) as CompositionView
   const real = learnerTree(projectedPhysics, [view])
   const map = buildLearnerUnitMapProjection({ ...real, ...deriveLearnerUnitMapPreview(real) })
-  const sourceId = (node: string) => `composition:${view.viewId}:structure:${node}`
   const outer = view.rootNodes[0]
   assert(outer.kind === 'structure')
   const stage = outer.children[0]
   assert(stage.kind === 'structure' && stage.id === `physics-sekii-${profile}`)
   for (const leaf of ['716acf20-d882-5152-9735-099876d631b4', 'e0932fef-9e1c-5c95-b00c-7589e76d0e83',
-    'b4175564-4397-5c08-90ba-4f13231a75ec']) {
+    'b4175564-4397-5c08-90ba-4f13231a75ec', 'd0eb16e9-9a52-5237-baca-ad5a14a4c59b']) {
     assert(!real.visibleGoalIds.has(leaf))
     assert.equal(map.entries[leaf], undefined)
   }
-  const found: [string[], string[]] = [[], []]
-  for (const semester of stage.children) {
-    if (semester.kind !== 'structure') continue
-    const group = semester.children.find(node => node.kind === 'structure' && node.id === `${semester.id}-practice`)
-    if (group?.kind !== 'structure') continue
-    const tasks = group.children.flatMap(node => node.kind === 'goalEntry' && node.projectionRole !== 'prerequisiteOnly' ? [node.goalId] : [])
-    found[tasks.length === 1 ? 0 : 1].push(semester.id)
-    const target = tasks.length === 1 ? tasks[0] : sourceId(group.id)
-    for (const leaf of tasks) {
-      assert.equal(map.entries[leaf].kind, 'assessment')
-      assert.deepEqual(map.entryPaths?.[leaf], [map.rootId, sourceId(stage.id), sourceId(semester.id), ...new Set([target, leaf])])
-    }
-    if (tasks.length === 1) {
-      assert.equal(map.entries[sourceId(group.id)], undefined)
-      assert.deepEqual(map.entries[target].sourceSections, [{ id: sourceId(group.id), title: 'Weitere Aufgaben' }])
-    } else {
-      assert.equal(map.entries[target].title, 'Weitere Aufgaben')
-      assert.deepEqual(new Set(map.entries[target].children), new Set(tasks))
-    }
-    // A one-goal predecessor appears as the goal, with its source section as an alias.
-    const expected = semester.childOrder?.after.filter(edge => edge.unit === group.id)
-      .map(edge => map.entryPaths?.[sourceId(edge.after)]?.at(-1))
-    assert(expected?.length)
-    const incoming = (map.scopeRelations?.[sourceId(semester.id)] ?? []).filter(edge => edge.target === target && edge.unitOrder === 'declared')
-    assert.deepEqual(incoming.map(edge => edge.source).sort(), expected.sort(), `${view.viewId}: predecessors of ${group.id}`)
-  }
-  assert.deepEqual(found, [single, several], `${view.viewId}: practice sections with one and with several tasks`)
+  const practice = stage.children.flatMap(semester => semester.kind === 'structure'
+    ? semester.children.filter(node => node.kind === 'structure' && node.id === `${semester.id}-practice`) : [])
+  assert.deepEqual(practice, [], `${view.viewId}: no practice section`)
 }
 const stageKeys = PROVISIONAL_STAGE_PLAN_UNITS.map(stage => stage.key)
 // A folder that only orders the course in time stands once on the map (Product Owner, 19 December 2026).
