@@ -2622,6 +2622,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/mathematik/q2-richtungen-ebenen/q2-geo-06-schnittwinkel-gerade-ebene.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum ausgerechnet $e \\approx 2{,}718$? Wo Höhe gleich Steigung ist",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/e-funktion-steigung-wert",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-01-e-funktion-steigung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-01-e-funktion-steigung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Base $e \\approx 2.718$? Where Height Equals Slope Everywhere",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/e-funktion-steigung-wert/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-01-e-funktion-steigung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-01-e-funktion-steigung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "$+25\\,\\%$ pro Stunde ist nicht $e^{0{,}25t}$! Basiswechsel mit $\\ln(a)$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/basiswechsel-e-schreibweise",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-02-basiswechsel-e-schreibweise.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-02-basiswechsel-e-schreibweise.de.thumb.webp"
+      },
+      "en": {
+        "title": "$+25\\%$ per Hour Is Not $e^{0.25t}$! Switching Bases with $\\ln(a)$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/basiswechsel-e-schreibweise/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-02-basiswechsel-e-schreibweise.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-02-basiswechsel-e-schreibweise.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wie warm ist das Zimmer? Grenztemperatur aus Messdaten knacken",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/begrenztes-wachstum-grenzwert",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-03-begrenztes-wachstum-grenzwert.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-03-begrenztes-wachstum-grenzwert.de.thumb.webp"
+      },
+      "en": {
+        "title": "How Warm Is the Room? Finding the Limit Temperature from Data",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/begrenztes-wachstum-grenzwert/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-03-begrenztes-wachstum-grenzwert.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-03-begrenztes-wachstum-grenzwert.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum dreimal so steil? Die innere Steigung bei $e^{kx}$ und $a^x$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/ableitung-innere-steigung",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-04-ableitung-innere-steigung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-04-ableitung-innere-steigung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Three Times as Steep? Inner Slope for $e^{kx}$ and $a^x$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/ableitung-innere-steigung/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-04-ableitung-innere-steigung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-04-ableitung-innere-steigung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "49f9059a-876c-5051-8146-d008b5cc691c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst hinten, dann uneinholbar: Warum $e^x$ jede Potenz $x^n$ schlägt",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/exponential-schlaegt-potenz",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-05-exponential-schlaegt-potenz.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-05-exponential-schlaegt-potenz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Behind Early, Unstoppable Later: Why $e^x$ Beats Every Power $x^n$",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/exponential-schlaegt-potenz/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-05-exponential-schlaegt-potenz.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-05-exponential-schlaegt-potenz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst Schub, dann Bremse: Produktregel bei gedämpften Signalen",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/produktregel-daempfung",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Push First, Brake Later: Product Rule for Damped Signals",
+        "path": "/comics/mathematik/q1-wachstum-daempfung/produktregel-daempfung/en",
+        "pdfPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-wachstum-daempfung/q1-ana-06-produktregel-daempfung.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -2942,6 +3050,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/mathematik/q2-richtungen-ebenen",
       "en": "/comics/mathematik/q2-richtungen-ebenen/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "d224db2c-5016-52ba-b6ab-5d367b1ed90b",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q1-wachstum-daempfung",
+      "en": "/comics/mathematik/q1-wachstum-daempfung/en"
     },
     "coursePaths": {
       "de": "/comics/mathematik",
