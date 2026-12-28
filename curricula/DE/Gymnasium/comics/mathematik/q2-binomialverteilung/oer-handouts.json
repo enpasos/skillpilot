@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "mathematik",
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "unitSlug": "q2-binomialverteilung",
+  "unitId": "5e2843af-e47b-5861-ac59-359948c496f7",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Mathematik (Gymnasium)",
+    "en": "Mathematics (Gymnasium)"
+  },
+  "courseNote": {
+    "de": "Gymnasiale Oberstufe (Qualifikationsphase)",
+    "en": "German Upper Secondary (Gymnasium)"
+  },
+  "unitTitle": {
+    "de": "Gewinne und Trefferzahlen",
+    "en": "Winnings and success counts"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Mathematik (Gymnasium) · Qualifikationsphase Q2 · Themenpaket „Gewinne und Trefferzahlen“ (Zufallsgrößen & Verteilungen, Erwartungswert & Standardabweichung, Bernoulli-Kette & Binomialformel, kumulierte Trefferbereiche, Dreimal-Mindestens-Aufgaben, Histogramme & Einfluss von n und p)",
+    "en": "SkillPilot Course: Mathematics (Gymnasium) · Qualification Phase Q2 · Topic “Winnings and success counts” (random variables & distributions, expected value & standard deviation, Bernoulli chains & binomial formula, cumulative binomial ranges, inverse sample-size problems, histograms & influence of n and p)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-28",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-28",
+  "educationalLevel": {
+    "de": "Gymnasiale Oberstufe (Qualifikationsphase Q2, Grund- und Leistungskurs)",
+    "en": "Upper secondary (Gymnasium qualification phase Q2, basic and advanced courses)"
+  },
+  "about": {
+    "de": [
+      "Diskrete Zufallsgrößen und Wahrscheinlichkeitsverteilungen in Tabellen und Säulendiagrammen",
+      "Erwartungswert, Varianz und Standardabweichung zur Beurteilung von Mittelwert und Risiko",
+      "Bernoulli-Experimente, Bernoulli-Ketten und Herleitung der Binomialformel",
+      "Kumulierte Binomialwahrscheinlichkeiten $F(k) = P(X \\le k)$ und Intervallwahrscheinlichkeiten",
+      "Inverse Fragestellungen zur Binomialverteilung (Dreimal-Mindestens-Aufgaben nach n)",
+      "Histogramme binomialverteilter Zufallsgrößen mit $\\mu = n\\cdot p$ und $\\sigma = \\sqrt{n\\cdot p\\cdot(1 - p)}$"
+    ],
+    "en": [
+      "Discrete random variables and probability distributions in tables and bar charts",
+      "Expected value, variance, and standard deviation for comparing long-run mean and risk",
+      "Bernoulli trials, Bernoulli chains, and deriving the binomial probability formula",
+      "Cumulative binomial probabilities $F(k) = P(X \\le k)$ and interval probabilities",
+      "Inverse binomial problems (determining minimum trial count n)",
+      "Histograms of binomial distributions with $\\mu = n\\cdot p$ and $\\sigma = \\sqrt{n\\cdot p\\cdot(1 - p)}$"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "zufallsgroesse-und-verteilung",
+      "assetSlug": "q2-stoch-01-zufallsgroesse-verteilung",
+      "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+      "learner": "Lena",
+      "de": {
+        "title": "Sechs Paare, aber nur vier Gewinne? Zufallsgrößen und ihre Verteilung",
+        "goalTitle": "Zufallsgrößen beschreiben und Wahrscheinlichkeitsverteilungen in Tabellen und Diagrammen nutzen",
+        "summary": "Eine Zufallsgröße $X$ ordnet jedem Zufallsergebnis eindeutig eine Zahl $x$ zu (etwa Auszahlung minus Einsatz); führen mehrere Ergebnisse zum selben Wert $x$, addieren sich ihre Wahrscheinlichkeiten zu $P(X = x)$ mit Gesamtsumme $1$!",
+        "coreIdea": "Beim Chip-Spiel ($4\\,\\text{EUR}$ Einsatz) zieht man je einen Chip aus Schale 1 ($\\{1\\,\\text{EUR}, 3\\,\\text{EUR}\\}$) und Schale 2 ($\\{1\\,\\text{EUR}, 3\\,\\text{EUR}, 5\\,\\text{EUR}\\}$). Es entstehen $6$ gleichwahrscheinliche Paare mit je $\\frac{1}{6}$. Die Zufallsgröße $X$ beschreibt den Nettogewinn in Euro (Auszahlungssumme minus $4\\,\\text{EUR}$ Einsatz). Obwohl es $6$ Ergebnisse gibt, treten nur $4$ Werte für $X$ auf: $(1,1)$ liefert $-2\\,\\text{EUR}$ ($\\frac{1}{6}$), $(3,5)$ liefert $+4\\,\\text{EUR}$ ($\\frac{1}{6}$), aber zum Wert $0\\,\\text{EUR}$ führen **zwei** Paare $(1,3)$ und $(3,1)$ und zum Wert $+2\\,\\text{EUR}$ sogar zwei verschieden aufgebaute Paare $(1,5)$ und $(3,3)$. Da in einer Runde nur genau ein Paar eintritt, addiert man jeweils ihre Einzelwahrscheinlichkeiten: $P(X = 0) = \\frac{1}{6} + \\frac{1}{6} = \\frac{2}{6} = \\frac{1}{3}$ und $P(X = 2) = \\frac{2}{6} = \\frac{1}{3}$. Zur Kontrolle gilt stets $\\sum_x P(X = x) = \\frac{1+2+2+1}{6} = 1$.",
+        "stumblingBlock": "„Es gibt doch $6$ gleichwahrscheinliche Chip-Paare! Warum hat die Verteilungstabelle von $X$ dann nur $4$ Spalten – und wieso hat nicht einfach jeder der vier Gewinne die Wahrscheinlichkeit $\\frac{1}{4}$?“",
+        "openQuestion": "Ein fairer Viererwürfel ($\\{1, 2, 3, 4\\}$, je $\\frac{1}{4}$) kostet $2$ Punkte Einsatz pro Wurf: Bei einer geraden Zahl ($2$ oder $4$) werden $5$ Punkte ausgezahlt, bei einer $3$ genau $2$ Punkte und bei einer $1$ nichts ($0$ Punkte). Welche Werte nimmt der Nettogewinn $G$ an, und wie lautet seine Wahrscheinlichkeitsverteilung $P(G = g)$?",
+        "openQuestionAnswer": "Nettogewinn $G = \\text{Auszahlung} - 2$ in Punkten: Wurf $1$ liefert $0 - 2 = -2$ ($P = \\frac{1}{4}$), Wurf $3$ liefert $2 - 2 = 0$ ($P = \\frac{1}{4}$), und die beiden geraden Würfe $2$ sowie $4$ liefern jeweils $5 - 2 = +3$ Punkte ($P = \\frac{1}{4} + \\frac{1}{4} = \\frac{2}{4} = \\frac{1}{2}$). Die Verteilung lautet also $P(G = -2) = \\frac{1}{4}$, $P(G = 0) = \\frac{1}{4}$ und $P(G = 3) = \\frac{1}{2}$ (Summenprobe: $\\frac{1}{4} + \\frac{1}{4} + \\frac{1}{2} = 1$).",
+        "prerequisites": "Ergebnismengen und Pfadaddition bei disjunkten Ergebnissen aus Q1.",
+        "learningPath": {
+          "before": "Mehrstufige Zufallsexperimente und Pfadregeln aus Q1",
+          "current": "Baustein „Vom Zufallsergebnis zur Gewinnverteilung“ · Zufallsgrößen definieren und gleiche Werte zu $P(X = x)$ bündeln",
+          "next": "Comic „Gleicher Schnitt, vierfaches Risiko? Erwartungswert und Standardabweichung“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (in allen 16 Ländern verbindlicher Bestandteil von Grundkurs und Leistungskurs bzw. im bayerischen Pflichtkurs Jgst. 12; im kanonischen SkillPilot-Kurs Q2: Zufallsgrößen beschreiben und Wahrscheinlichkeitsverteilungen in Tabellen und Diagrammen nutzen)",
+        "keywords": [
+          "Zufallsgröße Wahrscheinlichkeitsverteilung Tabelle",
+          "Nettogewinn Auszahlung minus Einsatz",
+          "Säulendiagramm diskrete Verteilung",
+          "Stochastik Oberstufe Q2",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu Zufallsgrößen und Wahrscheinlichkeitsverteilungen: Schülerin Lena untersucht ein Chip-Spiel mit 4 Euro Einsatz und 6 gleichwahrscheinlichen Paaren aus {1, 3} mal {1, 3, 5}; das Zuordnungsbild bündelt (1, 3) und (3, 1) zu X gleich 0 mit 2/6 sowie (1, 5) und (3, 3) zu X gleich 2 mit 2/6 neben X gleich -2 und X gleich 4 mit je 1/6.",
+        "panels": [
+          "Panel 1 – Chip-Spiel mit $4\\,\\text{EUR}$ Einsatz: Schale 1 $\\{1, 3\\}$ und Schale 2 $\\{1, 3, 5\\}$ liefern $6$ Paare zu je $\\frac{1}{6}$.",
+          "Panel 2 – Lenas Frage: Warum entstehen aus $6$ Paaren nur $4$ Spalten – und warum gilt nicht überall $\\frac{1}{4}$?",
+          "Panel 3 – Bündelung & Verteilung: Gleiche Werte von $X$ addieren ihre Chancen ($\\frac{1}{6}, \\frac{2}{6}, \\frac{2}{6}, \\frac{1}{6}$, Summe $1$).",
+          "Panel 4 – Schlussfrage zum fairen Viererwürfel mit $2$ Punkten Einsatz."
+        ]
+      },
+      "en": {
+        "title": "Six Pairs, Yet Only Four Payouts? Random Variables and Distributions",
+        "goalTitle": "Describe random variables and use probability distributions in tables and diagrams",
+        "summary": "A random variable $X$ assigns one definite number $x$ to every outcome (such as payout minus stake); whenever multiple outcomes map to the same value $x$, their probabilities add up to $P(X = x)$ with total sum $1$!",
+        "coreIdea": "In a two-bowl chip game ($4\\,\\text{EUR}$ stake), drawing one chip from Bowl 1 ($\\{1\\,\\text{EUR}, 3\\,\\text{EUR}\\}$) and one from Bowl 2 ($\\{1\\,\\text{EUR}, 3\\,\\text{EUR}, 5\\,\\text{EUR}\\}$) produces $6$ equally likely pairs at $\\frac{1}{6}$ each. Let random variable $X$ measure net gain in euros (payout sum minus $4\\,\\text{EUR}$ stake). Although $6$ pairs exist, $X$ takes only $4$ values: $(1,1)$ gives $-2\\,\\text{EUR}$ ($\\frac{1}{6}$) and $(3,5)$ gives $+4\\,\\text{EUR}$ ($\\frac{1}{6}$), while **two** pairs $(1,3)$ and $(3,1)$ yield $0\\,\\text{EUR}$ and two differently formed pairs $(1,5)$ and $(3,3)$ both yield $+2\\,\\text{EUR}$. Because at most one pair occurs per round, we add their probabilities: $P(X = 0) = \\frac{1}{6} + \\frac{1}{6} = \\frac{2}{6} = \\frac{1}{3}$ and $P(X = 2) = \\frac{2}{6} = \\frac{1}{3}$, checking $\\sum_x P(X = x) = \\frac{1+2+2+1}{6} = 1$.",
+        "stumblingBlock": "“There are $6$ equally likely chip pairs! Why does the distribution table for $X$ have only $4$ columns—and why doesn't each of the four payouts simply have probability $\\frac{1}{4}$?”",
+        "openQuestion": "A fair 4-sided die ($\\{1, 2, 3, 4\\}$, $\\frac{1}{4}$ each) costs a $2$-point stake per roll: even rolls ($2$ or $4$) pay $5$ points, $3$ pays $2$ points, and $1$ pays $0$. What values does net gain $G$ take, and what is its probability distribution $P(G = g)$?",
+        "openQuestionAnswer": "Net gain $G = \\text{payout} - 2$ in points: rolling $1$ gives $0 - 2 = -2$ ($P = \\frac{1}{4}$), rolling $3$ gives $2 - 2 = 0$ ($P = \\frac{1}{4}$), and rolling either $2$ or $4$ gives $5 - 2 = +3$ points ($P = \\frac{1}{4} + \\frac{1}{4} = \\frac{2}{4} = \\frac{1}{2}$). Thus $P(G = -2) = \\frac{1}{4}$, $P(G = 0) = \\frac{1}{4}$, and $P(G = 3) = \\frac{1}{2}$ (sum check: $\\frac{1}{4} + \\frac{1}{4} + \\frac{1}{2} = 1$).",
+        "prerequisites": "Sample spaces and adding probabilities of mutually exclusive outcomes.",
+        "learningPath": {
+          "before": "Multi-stage experiments and path rules from Q1",
+          "current": "Building block “From random outcomes to the distribution of winnings” · Defining $X$ and grouping equal values into $P(X = x)$",
+          "next": "Comic “Same Average, Fourfold Risk? Expected Value and Standard Deviation”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (compulsory across all 16 states in both basic/GK and advanced/LK courses; canonical SkillPilot course Q2: describing random variables and discrete probability distributions in tables and charts)",
+        "keywords": [
+          "discrete random variable probability distribution",
+          "net gain payout minus stake table",
+          "probability bar chart high school",
+          "upper secondary probability worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on discrete random variables and distributions: pupil Lena analyzes a two-bowl chip game with a 4 euro stake and 6 equally likely pairs from {1, 3} by {1, 3, 5}; the diagram groups (1, 3) and (3, 1) into X equals 0 at 2/6 and groups (1, 5) and (3, 3) into X equals 2 at 2/6 alongside X equals -2 and X equals 4 at 1/6 each.",
+        "panels": [
+          "Panel 1 – Chip game ($4\\,\\text{EUR}$ stake): Bowl 1 $\\{1, 3\\}$ and Bowl 2 $\\{1, 3, 5\\}$ produce $6$ pairs at $\\frac{1}{6}$ each.",
+          "Panel 2 – Lena's question: Why do $6$ pairs collapse into $4$ columns—and why isn't every column $\\frac{1}{4}$?",
+          "Panel 3 – Grouping & bar chart: Matching values of $X$ sum their probabilities ($\\frac{1}{6}, \\frac{2}{6}, \\frac{2}{6}, \\frac{1}{6}$, total $1$).",
+          "Panel 4 – Closing question on a fair 4-sided die with a $2$-point stake."
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "erwartungswert-und-streuung",
+      "assetSlug": "q2-stoch-02-erwartungswert-streuung",
+      "goalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+      "learner": "Finn",
+      "de": {
+        "title": "Gleicher Schnitt, vierfaches Risiko? Erwartungswert und Standardabweichung",
+        "goalTitle": "Erwartungswert, Varianz und Standardabweichung einfacher diskreter Zufallsgrößen bestimmen",
+        "summary": "Der Erwartungswert $\\mu = E(X) = \\sum x_i P(X = x_i)$ gibt den langfristigen Durchschnitt (Schwerpunkt; fair bei $\\mu = 0$) an, während die Varianz $\\operatorname{Var}(X) = \\sum (x_i - \\mu)^2 P(X = x_i)$ durch Quadrieren das Auslöschen positiver und negativer Abweichungen verhindert und $\\sigma = \\sqrt{\\operatorname{Var}(X)}$ die Streuung wieder in der ursprünglichen Einheit misst!",
+        "coreIdea": "Rad A zahlt netto $0\\,\\text{EUR}$ oder $+2\\,\\text{EUR}$ mit je $0{,}5$; Rad B führt mit $0{,}8$ zu $-1\\,\\text{EUR}$ und mit $0{,}2$ zu $+9\\,\\text{EUR}$. Beide Räder besitzen exakt denselben Erwartungswert $\\mu_A = 0{,}5\\cdot 0 + 0{,}5\\cdot 2 = 1\\,\\text{EUR}$ und $\\mu_B = 0{,}8\\cdot(-1) + 0{,}2\\cdot 9 = 1\\,\\text{EUR}$. Mittelt man die bloßen Abstände $x_i - \\mu$, ergibt sich bei Rad B $0{,}8\\cdot(-2) + 0{,}2\\cdot(+8) = -1{,}6 + 1{,}6 = 0$ – rund um den Schwerpunkt heben sich Plus und Minus immer auf! Deshalb quadriert die Varianz die Abstände: Bei Rad A folgt $\\operatorname{Var}(X) = 0{,}5\\cdot(-1)^2 + 0{,}5\\cdot 1^2 = 1\\,\\text{EUR}^2$ und $\\sigma_A = \\sqrt{1} = 1\\,\\text{EUR}$. Bei Rad B wiegt der Ausreißer $+9\\,\\text{EUR}$ über $8^2 = 64$ stark: $\\operatorname{Var}(Y) = 0{,}8\\cdot(-2)^2 + 0{,}2\\cdot 8^2 = 3{,}2 + 12{,}8 = 16\\,\\text{EUR}^2$, also $\\sigma_B = \\sqrt{16} = 4\\,\\text{EUR}$ – viermal so starke Streuung in derselben Einheit Euro!",
+        "stumblingBlock": "„Beide Räder liefern doch $\\mu = 1\\,\\text{EUR}$ im Schnitt! Und wenn ich die Abweichungen von $1\\,\\text{EUR}$ einfach mit den Wahrscheinlichkeiten mittle, löschen sich $-1{,}6$ und $+1{,}6$ exakt zu $0$ aus!“",
+        "openQuestion": "Ein Quiz-Rad liefert den Nettogewinn $Z = -1\\,\\text{EUR}$ mit Wahrscheinlichkeit $0{,}9$ und $Z = +9\\,\\text{EUR}$ mit Wahrscheinlichkeit $0{,}1$. 1) Ist das Spiel auf lange Sicht fair ($\\mu = 0\\,\\text{EUR}$)? 2) Wie groß sind Varianz $\\operatorname{Var}(Z)$ und Standardabweichung $\\sigma$?",
+        "openQuestionAnswer": "1) Erwartungswert $\\mu = 0{,}9 \\cdot (-1) + 0{,}1 \\cdot 9 = -0{,}9 + 0{,}9 = 0\\,\\text{EUR}$: Auf lange Sicht gewinnt und verliert niemand im Mittel, das Spiel ist also **fair**. 2) Varianz $\\operatorname{Var}(Z) = 0{,}9 \\cdot (-1 - 0)^2 + 0{,}1 \\cdot (9 - 0)^2 = 0{,}9 \\cdot 1 + 0{,}1 \\cdot 81 = 0{,}9 + 8{,}1 = 9\\,\\text{EUR}^2$. Die Standardabweichung beträgt $\\sigma = \\sqrt{9} = 3\\,\\text{EUR}$.",
+        "prerequisites": "Wahrscheinlichkeitsverteilungen $P(X = x_i)$ aufstellen sowie Quadrieren und Wurzelziehen.",
+        "learningPath": {
+          "before": "Comic „Sechs Paare, aber nur vier Gewinne? Zufallsgrößen und ihre Verteilung“",
+          "current": "Baustein „Erwartungswert und Streuung beim Spielen“ · $\\mu$, $\\operatorname{Var}(X)$ und $\\sigma$ berechnen und als Lage vs. Risiko deuten",
+          "next": "Comic „Ein Pfad oder sechs? Warum die Binomialformel mit ‚n über k‘ multipliziert“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (in allen 16 Ländern im Grundkurs und Leistungskurs bzw. im bayerischen Pflichtkurs Jgst. 12 verankert; im kanonischen SkillPilot-Kurs Q2: Erwartungswert, Varianz und Standardabweichung diskreter Zufallsgrößen bestimmen und deuten)",
+        "keywords": [
+          "Erwartungswert Varianz Standardabweichung erklären",
+          "faires Spiel Erwartungswert null",
+          "warum Abweichungen quadrieren Varianz",
+          "Stochastik Oberstufe Q2",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu Erwartungswert, Varianz und Standardabweichung: Schüler Finn vergleicht Rad A (0 Euro und 2 Euro mit je 0,5) und Rad B (-1 Euro mit 0,8 und 9 Euro mit 0,2), die beide am Schwerpunkt mu gleich 1 Euro balancieren; durch Quadrieren der Abstände ergibt Rad A Varianz 1 und Standardabweichung 1 Euro, Rad B dagegen Varianz 16 und Standardabweichung 4 Euro.",
+        "panels": [
+          "Panel 1 – Zwei Gewinnräder: Rad A ($0\\,\\text{EUR}$ / $+2\\,\\text{EUR}$ je $0{,}5$) vs. Rad B ($-1\\,\\text{EUR}$ mit $0{,}8$, $+9\\,\\text{EUR}$ mit $0{,}2$).",
+          "Panel 2 – Finns Frage: Beide haben $\\mu = 1\\,\\text{EUR}$, und unquadrierte Abweichungen mitteln sich zu $0$!",
+          "Panel 3 – Waagen & Quadrate: $\\operatorname{Var}(X) = 1\\,\\text{EUR}^2 \\Rightarrow \\sigma_A = 1\\,\\text{EUR}$, aber $\\operatorname{Var}(Y) = 16\\,\\text{EUR}^2 \\Rightarrow \\sigma_B = 4\\,\\text{EUR}$.",
+          "Panel 4 – Schlussfrage zum Quiz-Rad ($-1\\,\\text{EUR}$ mit $0{,}9$, $+9\\,\\text{EUR}$ mit $0{,}1$): Fair? $\\operatorname{Var}(Z)$ und $\\sigma$?"
+        ]
+      },
+      "en": {
+        "title": "Same Average, Fourfold Risk? Expected Value and Standard Deviation",
+        "goalTitle": "Determine Expected Value, Variance, and Standard Deviation of Simple Discrete Random Variables",
+        "summary": "Expected value $\\mu = E(X) = \\sum x_i P(X = x_i)$ measures the long-run average (balance point; fair when $\\mu = 0$), while variance $\\operatorname{Var}(X) = \\sum (x_i - \\mu)^2 P(X = x_i)$ squares deviations so positive and negative offsets cannot cancel, and $\\sigma = \\sqrt{\\operatorname{Var}(X)}$ restores the original unit!",
+        "coreIdea": "Wheel A pays net $0\\,\\text{EUR}$ or $+2\\,\\text{EUR}$ with probability $0.5$ each; Wheel B pays $-1\\,\\text{EUR}$ with $0.8$ and $+9\\,\\text{EUR}$ with $0.2$. Both share the exact same expected value $\\mu_A = 0.5\\cdot 0 + 0.5\\cdot 2 = 1\\,\\text{EUR}$ and $\\mu_B = 0.8\\cdot(-1) + 0.2\\cdot 9 = 1\\,\\text{EUR}$. Averaging raw offsets $x_i - \\mu$ on Wheel B gives $0.8\\cdot(-2) + 0.2\\cdot(+8) = -1.6 + 1.6 = 0$—offsets around the center of gravity always cancel! Squaring solves this: Wheel A has $\\operatorname{Var}(X) = 0.5\\cdot(-1)^2 + 0.5\\cdot 1^2 = 1\\,\\text{EUR}^2$ and $\\sigma_A = \\sqrt{1} = 1\\,\\text{EUR}$, whereas Wheel B's $+9\\,\\text{EUR}$ jackpot contributes $8^2 = 64$, giving $\\operatorname{Var}(Y) = 0.8\\cdot(-2)^2 + 0.2\\cdot 8^2 = 3.2 + 12.8 = 16\\,\\text{EUR}^2$ and $\\sigma_B = \\sqrt{16} = 4\\,\\text{EUR}$—four times the spread in euros!",
+        "stumblingBlock": "“Both wheels average $\\mu = 1\\,\\text{EUR}$! And when I weight the raw distances from $1\\,\\text{EUR}$, $-1.6$ and $+1.6$ cancel straight to $0$!”",
+        "openQuestion": "A quiz wheel gives net gain $Z = -1\\,\\text{EUR}$ with probability $0.9$ and $Z = +9\\,\\text{EUR}$ with probability $0.1$. 1) Is the game fair in the long run ($\\mu = 0\\,\\text{EUR}$)? 2) Find variance $\\operatorname{Var}(Z)$ and standard deviation $\\sigma$.",
+        "openQuestionAnswer": "1) Expected value $\\mu = 0.9 \\cdot (-1) + 0.1 \\cdot 9 = -0.9 + 0.9 = 0\\,\\text{EUR}$: neither side gains or loses on average in the long run, so the game is **fair**. 2) Variance $\\operatorname{Var}(Z) = 0.9 \\cdot (-1 - 0)^2 + 0.1 \\cdot (9 - 0)^2 = 0.9 \\cdot 1 + 0.1 \\cdot 81 = 0.9 + 8.1 = 9\\,\\text{EUR}^2$, giving standard deviation $\\sigma = \\sqrt{9} = 3\\,\\text{EUR}$.",
+        "prerequisites": "Discrete probability distributions $P(X = x_i)$, squaring, and square roots.",
+        "learningPath": {
+          "before": "Comic “Six Pairs, Yet Only Four Payouts? Random Variables and Distributions”",
+          "current": "Building block “Expected value and spread in games of chance” · Computing and interpreting $\\mu$, $\\operatorname{Var}(X)$, and $\\sigma$",
+          "next": "Comic “One Path or Six? Why the Binomial Formula Multiplies by ‘n choose k’”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (anchored across all 16 states in both GK and LK; canonical SkillPilot course Q2: computing and interpreting expected value, variance, and standard deviation of discrete random variables)",
+        "keywords": [
+          "expected value variance standard deviation high school",
+          "fair game expected value zero",
+          "why variance squares deviations",
+          "risk and spread probability worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on expected value, variance, and standard deviation: pupil Finn compares Wheel A (0 euros and 2 euros at 0.5 each) with Wheel B (-1 euro at 0.8 and 9 euros at 0.2), both balanced at mean mu equals 1 euro; squaring deviations gives Wheel A variance 1 and spread 1 euro versus Wheel B variance 16 and spread 4 euros.",
+        "panels": [
+          "Panel 1 – Two wheels: Wheel A ($0\\,\\text{EUR}$ / $+2\\,\\text{EUR}$ at $0.5$ each) vs. Wheel B ($-1\\,\\text{EUR}$ at $0.8$, $+9\\,\\text{EUR}$ at $0.2$).",
+          "Panel 2 – Finn's question: Both average $\\mu = 1\\,\\text{EUR}$, and unsquared deviations average to $0$!",
+          "Panel 3 – Number-line balances & squares: $\\operatorname{Var}(X) = 1\\,\\text{EUR}^2 \\Rightarrow \\sigma_A = 1\\,\\text{EUR}$, while $\\operatorname{Var}(Y) = 16\\,\\text{EUR}^2 \\Rightarrow \\sigma_B = 4\\,\\text{EUR}$.",
+          "Panel 4 – Closing question on a quiz wheel ($-1\\,\\text{EUR}$ at $0.9$, $+9\\,\\text{EUR}$ at $0.1$): Fair? $\\operatorname{Var}(Z)$ and $\\sigma$?"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "bernoulli-kette-binomialformel",
+      "assetSlug": "q2-stoch-03-bernoulli-formel",
+      "goalId": "9b6f4d7d-a804-5666-b7ea-85bb3c73da4a",
+      "learner": "Maja",
+      "de": {
+        "title": "Ein Pfad oder sechs? Warum die Binomialformel mit „$n$ über $k$“ multipliziert",
+        "goalTitle": "Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen",
+        "summary": "In einer Bernoulli-Kette ($n$ fest, unabhängige Versuche, konstantes $p$ mit $0 < p < 1$) hat jede einzelne Folge mit $k$ Treffern und $n - k$ Nieten die Pfadwahrscheinlichkeit $p^k(1-p)^{n-k}$ – und weil es genau $\\binom{n}{k}$ disjunkte Trefferplätze gibt, gilt $P(X = k) = \\binom{n}{k}\\cdot p^k\\cdot (1-p)^{n-k}$!",
+        "coreIdea": "Ein Zufalls-Buzzer leuchtet in $n = 4$ unabhängigen Runden jeweils mit $p = \\frac{1}{3}$ grün ($T$, Niete $N$ mit $1 - p = \\frac{2}{3}$). Nach der ersten Pfadregel hat die **eine** spezielle Reihenfolge `TTNN` die Wahrscheinlichkeit $\\left(\\frac{1}{3}\\right)^2\\cdot \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{81}$. Zum Ereignis „genau $2$ Treffer“ ($X = 2$) gehören jedoch alle Folgen mit zwei $T$ und zwei $N$: `TTNN`, `TNTN`, `TNNT`, `NTTN`, `NTNT` und `NNTT`. In jeder dieser $\\binom{4}{2} = 6$ Folgen stehen exakt dieselben vier Faktoren in anderer Reihenfolge, also trägt jeder Pfad $\\frac{4}{81}$. Da sich die $6$ Folgen gegenseitig ausschließen, addiert die zweite Pfadregel sechsmal $\\frac{4}{81}$ zur Formel von Bernoulli: $P(X = 2) = \\binom{4}{2}\\cdot \\left(\\frac{1}{3}\\right)^2\\cdot \\left(\\frac{2}{3}\\right)^2 = 6\\cdot \\frac{4}{81} = \\frac{24}{81} = \\frac{8}{27}$. Wichtig: Zieht man **ohne** Zurücklegen, ändert jeder Zug die Trefferchance $p$ der folgenden Züge – dann liegt keine Bernoulli-Kette vor!",
+        "stumblingBlock": "„Zwei Treffer und zwei Nieten ergeben doch $\\left(\\frac{1}{3}\\right)^2 \\cdot \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{81}$! Warum wird das Ergebnis plötzlich sechsmal so groß – und warum klappt die Formel beim Ziehen ohne Zurücklegen nicht?“",
+        "openQuestion": "Ein Kornsensor prüft $n = 5$ Körner unabhängig voneinander ($p = 0{,}2$ Spezialkorn je Korn, $1 - p = 0{,}8$ Normalkorn). 1) Wie wahrscheinlich ist **nur das erste** Korn ein Spezialkorn (`TNNNN`)? 2) Wie groß ist $P(X = 1)$ für **genau ein** Spezialkorn irgendwo unter den $5$ – und warum bricht die Formel beim Ziehen ohne Zurücklegen zusammen?",
+        "openQuestionAnswer": "1) Für die eine feste Reihenfolge `TNNNN` liefert die erste Pfadregel $0{,}2^1 \\cdot 0{,}8^4 = 0{,}2 \\cdot 0{,}4096 = 0{,}08192$ (rund $8{,}19\\,\\%$). 2) Für $X = 1$ kann das einzelne Spezialkorn an jeder der $\\binom{5}{1} = 5$ Positionen liegen (`TNNNN` bis `NNNNT`); daher gilt $P(X = 1) = \\binom{5}{1} \\cdot 0{,}2^1 \\cdot 0{,}8^4 = 5 \\cdot 0{,}08192 = 0{,}4096$ ($40{,}96\\,\\%$). 3) Ohne Zurücklegen hängt die Trefferchance jedes Zuges von den zuvor gezogenen Stücken ab ($p$ nicht konstant, Züge abhängig).",
+        "prerequisites": "Erste und zweite Pfadregel am Baumdiagramm sowie der Binomialkoeffizient $\\binom{n}{k}$ aus Q1.",
+        "learningPath": {
+          "before": "Comic „Gleicher Schnitt, vierfaches Risiko? Erwartungswert und Standardabweichung“",
+          "current": "Baustein „Von Trefferfolgen zur Binomialformel“ · $P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$ aus Pfadanzahl und Einzelpfad begründen",
+          "next": "Comic „$F(2)$ oder $F(3)$ abziehen? Trefferbereiche ohne Eins-daneben-Fehler“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (in allen 16 Ländern Kernbestandteil von Grundkurs und Leistungskurs bzw. im bayerischen Pflichtkurs Jgst. 12; im kanonischen SkillPilot-Kurs Q2: Bernoulli-Ketten prüfen und die Formel für Binomialwahrscheinlichkeiten begründen und anwenden)",
+        "keywords": [
+          "Formel von Bernoulli herleiten erklären",
+          "Bernoulli-Kette Voraussetzungen mit ohne Zurücklegen",
+          "Binomialverteilung P(X=k) Pfadanzahl",
+          "Stochastik Oberstufe Q2",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zur Herleitung der Binomialformel: Schülerin Maja fragt bei 4 unabhängigen Buzzer-Runden mit Trefferchance 1/3, warum P(X gleich 2) sechsmal so groß ist wie 4/81; die Übersicht zeigt alle 6 Folgen TTNN, TNTN, TNNT, NTTN, NTNT und NNTT mit jeweils (1/3)^2 mal (2/3)^2 gleich 4/81, deren Summe (4 über 2) mal 4/81 gleich 24/81 gleich 8/27 ergibt.",
+        "panels": [
+          "Panel 1 – Bernoulli-Kette ($n = 4$, $p = \\frac{1}{3}$): Gesucht ist $P(X = 2)$ für genau zwei grüne Buzzer-Runden.",
+          "Panel 2 – Majas Frage: Warum reicht $\\left(\\frac{1}{3}\\right)^2\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{81}$ nicht – und warum nicht ohne Zurücklegen?",
+          "Panel 3 – Alle $\\binom{4}{2} = 6$ Folgen: Jede trägt $\\frac{4}{81}$, zusammen $P(X = 2) = 6\\cdot \\frac{4}{81} = \\frac{8}{27}$.",
+          "Panel 4 – Schlussfrage zum Kornsensor ($n = 5$, $p = 0{,}2$): `TNNNN` im Vergleich zu $P(X = 1)$."
+        ]
+      },
+      "en": {
+        "title": "One Path or Six? Why the Binomial Formula Multiplies by “$n$ choose $k$”",
+        "goalTitle": "Justify the binomial point-probability formula using an example",
+        "summary": "In a Bernoulli chain (fixed $n$, independent trials, constant $p$ with $0 < p < 1$), any single sequence of $k$ successes and $n - k$ failures has path probability $p^k(1-p)^{n-k}$—and because $\\binom{n}{k}$ mutually exclusive placements exist, $P(X = k) = \\binom{n}{k}\\cdot p^k\\cdot (1-p)^{n-k}$!",
+        "coreIdea": "A random quiz buzzer flashes green with $p = \\frac{1}{3}$ across $n = 4$ independent rounds ($S$, failure $F$ with $1 - p = \\frac{2}{3}$). By the first path rule, the **single** sequence `SSFF` has probability $\\left(\\frac{1}{3}\\right)^2\\cdot \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{81}$. Yet “exactly $2$ successes” ($X = 2$) includes every ordering of two $S$'s and two $F$'s: `SSFF`, `SFSF`, `SFFS`, `FSSF`, `FSFS`, and `FFSS`. Each of these $\\binom{4}{2} = 6$ sequences multiplies the exact same four factors in a different order, so each carries $\\frac{4}{81}$. Because the $6$ sequences are mutually exclusive, adding them gives the binomial formula: $P(X = 2) = \\binom{4}{2}\\cdot \\left(\\frac{1}{3}\\right)^2\\cdot \\left(\\frac{2}{3}\\right)^2 = 6\\cdot \\frac{4}{81} = \\frac{24}{81} = \\frac{8}{27}$. Watch out: drawing **without** replacement changes $p$ from draw to draw, breaking the Bernoulli assumptions!",
+        "stumblingBlock": "“Two hits and two misses give $\\left(\\frac{1}{3}\\right)^2 \\cdot \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{81}$! Why is $P(X = 2)$ six times larger—and why doesn't this formula work without replacement?”",
+        "openQuestion": "A grain sensor checks $n = 5$ grains independently ($p = 0.2$ special grain each, $1 - p = 0.8$ regular). 1) What is the probability that **only the first** grain is special (`SFFFF`)? 2) What is $P(X = 1)$ for **exactly one** special grain anywhere among the $5$—and why does drawing without replacement break the formula?",
+        "openQuestionAnswer": "1) For the single sequence `SFFFF`, path multiplication gives $0.2^1 \\cdot 0.8^4 = 0.2 \\cdot 0.4096 = 0.08192$ ($8.192\\,\\%$). 2) For $X = 1$, the lone hit can sit in any of $\\binom{5}{1} = 5$ positions (`SFFFF` through `FFFFS`), so $P(X = 1) = \\binom{5}{1} \\cdot 0.2^1 \\cdot 0.8^4 = 5 \\cdot 0.08192 = 0.4096$ ($40.96\\,\\%$). 3) Without replacement, each draw alters the remaining hit rate $p$ (trials are dependent and $p$ is not constant).",
+        "prerequisites": "First and second path rules on tree diagrams plus binomial coefficients $\\binom{n}{k}$ from Q1.",
+        "learningPath": {
+          "before": "Comic “Same Average, Fourfold Risk? Expected Value and Standard Deviation”",
+          "current": "Building block “From trial sequences to the binomial probability formula” · Deriving $P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$",
+          "next": "Comic “Subtract $F(2)$ or $F(3)$? Binomial Ranges Without Off-by-One Traps”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (core GK and LK requirement across all 16 states; canonical SkillPilot course Q2: checking Bernoulli-chain assumptions and justifying and applying the binomial probability formula)",
+        "keywords": [
+          "why binomial formula multiplies by n choose k",
+          "Bernoulli trials with vs without replacement",
+          "deriving binomial distribution formula",
+          "high school binomial probability worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on deriving the binomial formula: pupil Maja asks why P(X equals 2) across 4 independent rounds at p equals 1/3 is six times 4/81; the diagram lists all 6 sequences SSFF, SFSF, SFFS, FSSF, FSFS, and FFSS each equal to (1/3)^2 times (2/3)^2 equals 4/81, totaling (4 choose 2) times 4/81 equals 24/81 equals 8/27.",
+        "panels": [
+          "Panel 1 – Bernoulli chain ($n = 4$, $p = \\frac{1}{3}$): Find $P(X = 2)$ for exactly two green flashes.",
+          "Panel 2 – Maja's question: Why isn't $\\left(\\frac{1}{3}\\right)^2\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{81}$ enough—and why not without replacement?",
+          "Panel 3 – All $\\binom{4}{2} = 6$ sequences: Each carries $\\frac{4}{81}$, summing to $P(X = 2) = 6\\cdot \\frac{4}{81} = \\frac{8}{27}$.",
+          "Panel 4 – Closing question on $n = 5$ grains ($p = 0.2$): `SFFFF` versus $P(X = 1)$."
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "trefferbereiche-kumuliert",
+      "assetSlug": "q2-stoch-04-kumulierte-trefferbereiche",
+      "goalId": "aa00edfa-cf8d-500e-994f-7e33a5ebd045",
+      "learner": "Jonas",
+      "de": {
+        "title": "$F(2)$ oder $F(3)$ abziehen? Trefferbereiche ohne Eins-daneben-Fehler",
+        "goalTitle": "Binomialwahrscheinlichkeiten bestimmen und deuten",
+        "summary": "Die kumulierte Binomialwahrscheinlichkeit $F(k) = P(X \\le k) = \\sum_{j=0}^{k} P(X = j)$ sammelt alle Trefferzahlen von $0$ bis einschließlich $k$: Damit die untere Grenze $a$ im Ereignis bleibt, gilt $P(X \\ge a) = 1 - F(a - 1)$ und $P(a \\le X \\le b) = F(b) - F(a - 1)$!",
+        "coreIdea": "Für $X \\sim B(8; 0{,}4)$ liefert der Rechner aufsummierte Werte wie $F(2) \\approx 0{,}3154$, $F(3) \\approx 0{,}5941$ und $F(5) \\approx 0{,}9502$. Wer bei „mindestens $3$ Treffer“ ($X \\ge 3$) vorschnell $1 - F(3)$ rechnet, zieht $X = 3$ versehentlich mit ab! Ein Blick auf die Zahlenleiste $0, 1, 2, 3, 4, 5, 6, 7, 8$ verhindert jeden Eins-daneben-Fehler: Zu $X \\ge 3$ gehören $\\{3, \\dots, 8\\}$, ausgeschlossen sind nur $\\{0, 1, 2\\}$, also $X \\le 2$: $P(X \\ge 3) = 1 - F(2) \\approx 1 - 0{,}3154 = 0{,}6846$. Genauso umfasst $F(5)$ für das Intervall $3 \\le X \\le 5$ alle Zahlen $0$ bis $5$; damit die $3$ erhalten bleibt, zieht man nur $0$ bis $2$ ab: $P(3 \\le X \\le 5) = F(5) - F(2) \\approx 0{,}9502 - 0{,}3154 = 0{,}6348$. Genauso trennt man „höchstens $3$“ ($X \\le 3 \\to F(3)$) von „weniger als $3$“ ($X < 3 \\iff X \\le 2 \\to F(2)$) und „mehr als $3$“ ($X > 3 \\iff X \\ge 4 \\to 1 - F(3)$).",
+        "stumblingBlock": "„Ziehe ich bei ‚mindestens $3$ Treffer‘ ($X \\ge 3$) und bei ‚von $3$ bis $5$ Treffer‘ ($3 \\le X \\le 5$) nicht einfach $F(3)$ ab – oder schneide ich damit genau die $3$ Treffer aus Versehen weg?“",
+        "openQuestion": "Für $Y \\sim B(10; 0{,}25)$ sind die gerundeten kumulierten Werte $F(1) = 0{,}2440$, $F(2) = 0{,}5256$, $F(3) = 0{,}7759$ und $F(5) = 0{,}9803$ gegeben. Bestimme 1) $P(Y \\ge 3)$ („mindestens $3$ Treffer“) und 2) $P(2 \\le Y \\le 5)$ („von $2$ bis einschließlich $5$ Treffer“)!",
+        "openQuestionAnswer": "1) Zu $Y \\ge 3$ gehören $\\{3, \\dots, 10\\}$; das Gegenereignis lautet $Y \\le 2$, also $P(Y \\ge 3) = 1 - F(2) \\approx 1 - 0{,}5256 = 0{,}4744$ ($47{,}44\\,\\%$). 2) In $F(5)$ stecken $\\{0, 1, 2, 3, 4, 5\\}$; damit $Y = 2$ erhalten bleibt, zieht man nur $\\{0, 1\\}$ in Form von $F(1)$ ab: $P(2 \\le Y \\le 5) = F(5) - F(1) \\approx 0{,}9803 - 0{,}2440 = 0{,}7363$ ($73{,}63\\,\\%$).",
+        "prerequisites": "Formel von Bernoulli $P(X = k)$ sowie Gegenereignis $P(\\overline E) = 1 - P(E)$.",
+        "learningPath": {
+          "before": "Comic „Ein Pfad oder sechs? Warum die Binomialformel mit ‚n über k‘ multipliziert“",
+          "current": "Baustein „Trefferbereiche und ihre Wahrscheinlichkeiten“ · Intervall- und Mindestwahrscheinlichkeiten über $F(k) = P(X \\le k)$ ausdrücken",
+          "next": "Comic „$8{,}004$ trotzdem auf $9$ aufrunden? Die Dreimal-Mindestens-Aufgabe“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (in allen 16 Ländern verbindlicher Bestandteil von Grundkurs und Leistungskurs bzw. im bayerischen Pflichtkurs Jgst. 12; im kanonischen SkillPilot-Kurs Q2: Punkt-, Intervall- und kumulierte Binomialwahrscheinlichkeiten bestimmen und deuten)",
+        "keywords": [
+          "kumulierte Binomialverteilung F(k) Intervall",
+          "mindestens höchstens weniger als Binomialverteilung",
+          "P(a <= X <= b) = F(b) - F(a-1)",
+          "Stochastik Oberstufe Q2",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu kumulierten Binomialwahrscheinlichkeiten an X verteilt nach B(8; 0,4): Schüler Jonas prüft an der Trefferleiste 0 bis 8, warum bei mindestens 3 Treffern und bei 3 bis 5 Treffern nur die Kästchen 0, 1, 2 mit F(2) gleich 0,3154 abgezogen werden, sodass P(X größer gleich 3) gleich 1 minus 0,3154 gleich 0,6846 und P(3 kleiner gleich X kleiner gleich 5) gleich 0,9502 minus 0,3154 gleich 0,6348 folgt.",
+        "panels": [
+          "Panel 1 – Kumulierte Werte zu $X \\sim B(8; 0{,}4)$: $F(1) = 0{,}1064$, $F(2) = 0{,}3154$, $F(3) = 0{,}5941$, $F(5) = 0{,}9502$.",
+          "Panel 2 – Jonas' Frage: Wirft $1 - F(3)$ bzw. $F(5) - F(3)$ nicht die Säule $k = 3$ versehentlich weg?",
+          "Panel 3 – Kästchenleiste $0\\dots 8$: $k = 3$ bleibt drin $\\Rightarrow P(X \\ge 3) = 1 - F(2) = 0{,}6846$ und $P(3 \\le X \\le 5) = F(5) - F(2) = 0{,}6348$.",
+          "Panel 4 – Schlussfrage zu $Y \\sim B(10; 0{,}25)$ für $P(Y \\ge 3)$ und $P(2 \\le Y \\le 5)$."
+        ]
+      },
+      "en": {
+        "title": "Subtract $F(2)$ or $F(3)$? Binomial Ranges Without Off-by-One Traps",
+        "goalTitle": "Determine and interpret binomial probabilities",
+        "summary": "The cumulative binomial probability $F(k) = P(X \\le k) = \\sum_{j=0}^{k} P(X = j)$ totals all counts from $0$ through $k$: to keep lower bound $a$ inside your event, always subtract one step lower: $P(X \\ge a) = 1 - F(a - 1)$ and $P(a \\le X \\le b) = F(b) - F(a - 1)$!",
+        "coreIdea": "For $X \\sim B(8, 0.4)$, cumulative tables list $F(2) \\approx 0.3154$, $F(3) \\approx 0.5941$, and $F(5) \\approx 0.9502$. Writing $1 - F(3)$ for “at least $3$ hits” ($X \\ge 3$) mistakenly discards $X = 3$! Drawing the discrete strip $0, 1, 2, 3, 4, 5, 6, 7, 8$ eliminates off-by-one errors: $X \\ge 3$ keeps $\\{3, \\dots, 8\\}$ and excludes only $\\{0, 1, 2\\}$, which is $X \\le 2$, giving $P(X \\ge 3) = 1 - F(2) \\approx 1 - 0.3154 = 0.6846$. Likewise, for $3 \\le X \\le 5$, $F(5)$ covers $0$ through $5$, so keeping $3$ inside removes only $0$ through $2$: $P(3 \\le X \\le 5) = F(5) - F(2) \\approx 0.9502 - 0.3154 = 0.6348$. By the same strip check, “at most $3$” is $F(3)$, “fewer than $3$” ($X \\le 2$) is $F(2)$, and “more than $3$” ($X \\ge 4$) is $1 - F(3)$.",
+        "stumblingBlock": "“For ‘at least $3$ hits’ ($X \\ge 3$) and ‘from $3$ to $5$ hits’ ($3 \\le X \\le 5$), don't I subtract $F(3)$—or does that accidentally cut off $k = 3$ itself?”",
+        "openQuestion": "For $Y \\sim B(10, 0.25)$, rounded cumulative probabilities are $F(1) = 0.2440$, $F(2) = 0.5256$, $F(3) = 0.7759$, and $F(5) = 0.9803$. Compute 1) $P(Y \\ge 3)$ (“at least $3$ hits”) and 2) $P(2 \\le Y \\le 5)$ (“from $2$ to $5$ hits inclusive”)!",
+        "openQuestionAnswer": "1) $Y \\ge 3$ covers $\\{3, \\dots, 10\\}$, whose complement is $Y \\le 2$: $P(Y \\ge 3) = 1 - F(2) \\approx 1 - 0.5256 = 0.4744$ ($47.44\\,\\%$). 2) $F(5)$ covers $\\{0, 1, 2, 3, 4, 5\\}$; keeping $Y = 2$ inside subtracts only $\\{0, 1\\} = F(1)$: $P(2 \\le Y \\le 5) = F(5) - F(1) \\approx 0.9803 - 0.2440 = 0.7363$ ($73.63\\,\\%$).",
+        "prerequisites": "Binomial point probabilities $P(X = k)$ and complement rule $P(\\overline E) = 1 - P(E)$.",
+        "learningPath": {
+          "before": "Comic “One Path or Six? Why the Binomial Formula Multiplies by ‘n choose k’”",
+          "current": "Building block “How likely is a given range of successes?” · Expressing interval and tail probabilities with $F(k) = P(X \\le k)$",
+          "next": "Comic “Round $8.004$ Up to $9$? Solving ‘At-Least’ Sample-Size Problems”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (compulsory GK and LK topic across all 16 states; canonical SkillPilot course Q2: determining and interpreting point, interval, and cumulative binomial probabilities)",
+        "keywords": [
+          "cumulative binomial probability F(k) intervals",
+          "at least at most off-by-one binomial",
+          "P(a <= X <= b) = F(b) - F(a-1)",
+          "high school binomial CDF worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on cumulative binomial intervals for X distributed as B(8, 0.4): pupil Jonas inspects the outcome strip 0 through 8 to see why both at least 3 hits and 3 to 5 hits drop only boxes 0, 1, 2 via F(2) equals 0.3154, giving P(X at least 3) equals 1 minus 0.3154 equals 0.6846 and P(3 to 5) equals 0.9502 minus 0.3154 equals 0.6348.",
+        "panels": [
+          "Panel 1 – Cumulative table for $X \\sim B(8, 0.4)$: $F(1) = 0.1064$, $F(2) = 0.3154$, $F(3) = 0.5941$, $F(5) = 0.9502$.",
+          "Panel 2 – Jonas's question: Doesn't subtracting $F(3)$ throw away outcome $k = 3$?",
+          "Panel 3 – Strip $0\\dots 8$: Keep $3$ inside $\\Rightarrow P(X \\ge 3) = 1 - F(2) = 0.6846$ and $P(3 \\le X \\le 5) = F(5) - F(2) = 0.6348$.",
+          "Panel 4 – Closing question on $Y \\sim B(10, 0.25)$ for $P(Y \\ge 3)$ and $P(2 \\le Y \\le 5)$."
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "dreimal-mindestens-aufgabe",
+      "assetSlug": "q2-stoch-05-dreimal-mindestens",
+      "goalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+      "learner": "Lena",
+      "de": {
+        "title": "8,004 trotzdem auf 9 aufrunden? Die Dreimal-Mindestens-Aufgabe",
+        "goalTitle": "Inverse Fragestellungen zu Binomialverteilungen lösen",
+        "summary": "Sucht man die kleinste Versuchszahl $n$ für $P(X \\ge 1) \\ge p_{\\min}$, formt man über das Gegenereignis „null Treffer“ zu $1 - (1-p)^n \\ge p_{\\min} \\iff (1-p)^n \\le 1 - p_{\\min}$ um, dreht beim Teilen durch $\\ln(1-p) < 0$ das Ungleichheitszeichen um, rundet **immer auf** und bestätigt das Minimum an $n - 1$ und $n$!",
+        "coreIdea": "Eine Kamera erfasst pro Langzeitfoto unabhängig mit $p = 0{,}25$ eine Sternschnuppe ($1 - p = 0{,}75$). Wie viele Aufnahmen $n$ braucht man **mindestens**, damit mit **mindestens** $90\\,\\%$ Wahrscheinlichkeit **mindestens** ein Treffer gelingt ($P(X \\ge 1) \\ge 0{,}90$)? Direkt über $k = 1, \\dots, n$ zu summieren scheitert an der unbekannten oberen Grenze $n$. Das Gegenereignis „kein einziger Treffer“ ($X = 0$) besteht dagegen aus einem einzigen Pfad $0{,}75^n$: Aus $1 - 0{,}75^n \\ge 0{,}90$ folgt $0{,}75^n \\le 0{,}10$ und mit dem natürlichen Logarithmus $n \\cdot \\ln(0{,}75) \\le \\ln(0{,}10)$. Weil $0{,}75 < 1$ und damit $\\ln(0{,}75) < 0$ negativ ist, kehrt die Division das Zeichen um: $n \\ge \\frac{\\ln(0{,}10)}{\\ln(0{,}75)} \\approx 8{,}004$. Da $P(X \\ge 1)$ mit jedem weiteren Versuch monoton wächst, reicht normales Runden auf $8$ **nicht**: Für $n = 8$ gilt $1 - 0{,}75^8 \\approx 0{,}8999 < 0{,}90$, erst $n = 9$ erreicht $1 - 0{,}75^9 \\approx 0{,}9249 \\ge 0{,}90$!",
+        "stumblingBlock": "„Für $X \\ge 1$ weiß ich doch noch gar nicht, wie viele Summanden bis $n$ dazugehören! Und wenn am Ende $n \\ge 8{,}004$ dasteht – reicht dann nicht $8$?“",
+        "openQuestion": "In Sammelpackungen steckt unabhängig mit $p = 0{,}15$ eine Glitzerkarte ($1 - p = 0{,}85$). Wie viele Packungen $n$ muss man **mindestens** kaufen, damit mit **mindestens $90\\,\\%$** Wahrscheinlichkeit **mindestens eine** Glitzerkarte dabei ist? Weise die Minimalität durch die Probe für $n - 1$ und $n$ nach!",
+        "openQuestionAnswer": "Über das Gegenereignis $X = 0$ gilt $P(X \\ge 1) = 1 - 0{,}85^n \\ge 0{,}90 \\iff 0{,}85^n \\le 0{,}10$. Logarithmieren und Teilen durch $\\ln(0{,}85) < 0$ (Ungleichungszeichen dreht!) liefert $n \\ge \\frac{\\ln(0{,}10)}{\\ln(0{,}85)} \\approx 14{,}17$, aufgerundet also $n = 15$. Nachbarprobe: Für $n = 14$ ist $1 - 0{,}85^{14} \\approx 0{,}8972 < 0{,}90$ noch zu klein, für $n = 15$ gilt $1 - 0{,}85^{15} \\approx 0{,}9126 \\ge 0{,}90$ – damit ist $n = 15$ nachweislich die kleinste Zahl.",
+        "prerequisites": "Gegenereignis $P(X = 0) = (1-p)^n$ in Bernoulli-Ketten sowie Rechnen mit Logarithmen oder Wertetabellen.",
+        "learningPath": {
+          "before": "Comic „$F(2)$ oder $F(3)$ abziehen? Trefferbereiche ohne Eins-daneben-Fehler“",
+          "current": "Baustein „Die nötige Zahl von Versuchen bestimmen“ · Inverse Aufgaben nach $n$ lösen und per Nachbarvergleich begründen",
+          "next": "Comic „Gleicher Mittelwert $\\mu = 9$, aber breiteres Histogramm? Einfluss von $n$ und $p$“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (in allen 16 Ländern klassischer Abitur-Aufgabentyp in Grundkurs und Leistungskurs bzw. im bayerischen Pflichtkurs Jgst. 12; im kanonischen SkillPilot-Kurs Q2: inverse Fragestellungen zu Binomialverteilungen lösen und über die Änderungsrichtung begründen)",
+        "keywords": [
+          "Dreimal Mindestens Aufgabe erklären",
+          "Versuchszahl n bestimmen Binomialverteilung Logarithmus",
+          "1 - (1-p)^n >= 0.90 aufrunden",
+          "Stochastik Oberstufe Abitur Q2",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zur Dreimal-Mindestens-Aufgabe: Schülerin Lena sucht bei p gleich 0,25 die kleinste Aufnahmenzahl n für P(X größer gleich 1) größer gleich 0,90; über das Gegenereignis 1 minus 0,75 hoch n größer gleich 0,90 und Teilen durch das negative ln(0,75) folgt n größer gleich 8,004, wobei das Stufendiagramm zeigt, dass n gleich 8 mit 0,8999 knapp unter 0,90 bleibt und erst n gleich 9 mit 0,9249 die Schwelle überschreitet.",
+        "panels": [
+          "Panel 1 – Kamera mit $p = 0{,}25$: Kleinstes $n$ gesucht für $P(X \\ge 1) \\ge 0{,}90$.",
+          "Panel 2 – Lenas Frage: Wie summiert man ohne bekanntes $n$ – und reicht bei $8{,}004$ nicht $n = 8$?",
+          "Panel 3 – Gegenereignis & Nachbarprobe: $0{,}75^n \\le 0{,}10 \\Rightarrow n \\ge 8{,}004$; $n = 8$ ($89{,}99\\,\\%$ ✗) scheitert knapp, $n = 9$ ($92{,}49\\,\\%$ ✓) klappt.",
+          "Panel 4 – Schlussfrage zu Sammelpackungen ($p = 0{,}15$) für $P(X \\ge 1) \\ge 0{,}90$."
+        ]
+      },
+      "en": {
+        "title": "Round 8.004 Up to 9? Solving “At-Least” Sample-Size Problems",
+        "goalTitle": "Solve inverse problems for binomial distributions",
+        "summary": "To find the smallest trial count $n$ satisfying $P(X \\ge 1) \\ge p_{\\min}$, switch to the zero-hit complement $1 - (1-p)^n \\ge p_{\\min} \\iff (1-p)^n \\le 1 - p_{\\min}$, flip the inequality when dividing by $\\ln(1-p) < 0$, **always round up**, and verify both $n - 1$ and $n$!",
+        "coreIdea": "Each camera exposure independently captures a meteor with $p = 0.25$ ($1 - p = 0.75$). What is the **smallest** number of shots $n$ giving **at least** a $90\\,\\%$ chance of **at least** one hit ($P(X \\ge 1) \\ge 0.90$)? Summing $k = 1, \\dots, n$ directly is awkward because upper limit $n$ is unknown, whereas the complement “zero hits” ($X = 0$) is a single power $0.75^n$: $1 - 0.75^n \\ge 0.90 \\iff 0.75^n \\le 0.10$, so $n \\cdot \\ln(0.75) \\le \\ln(0.10)$. Because $0.75 < 1$ makes $\\ln(0.75) < 0$ negative, dividing flips the inequality: $n \\ge \\frac{\\ln(0.10)}{\\ln(0.75)} \\approx 8.004$. Since $P(X \\ge 1)$ climbs monotonically with $n$, rounding to the nearest integer $8$ **fails**: at $n = 8$, $1 - 0.75^8 \\approx 0.8999 < 0.90$, whereas $n = 9$ reaches $1 - 0.75^9 \\approx 0.9249 \\ge 0.90$!",
+        "stumblingBlock": "“In $X \\ge 1$ I don't even know how many terms go up to $n$! And if solving gives $n \\ge 8.004$—isn't $8$ close enough?”",
+        "openQuestion": "Each sticker pack independently contains a foil card with $p = 0.15$ ($1 - p = 0.85$). What is the **smallest** number of packs $n$ needed for **at least a $90\\,\\%$** chance of getting **at least one** foil card? Verify both $n - 1$ and $n$!",
+        "openQuestionAnswer": "Using complement $X = 0$: $P(X \\ge 1) = 1 - 0.85^n \\ge 0.90 \\iff 0.85^n \\le 0.10$. Taking logarithms and dividing by $\\ln(0.85) < 0$ (which flips $\\le$ to $\\ge$) gives $n \\ge \\frac{\\ln(0.10)}{\\ln(0.85)} \\approx 14.17$, rounding up to $n = 15$. Neighbor check: $n = 14$ gives $1 - 0.85^{14} \\approx 0.8972 < 0.90$ (too low), while $n = 15$ gives $1 - 0.85^{15} \\approx 0.9126 \\ge 0.90$, confirming $n = 15$ is the minimum.",
+        "prerequisites": "Zero-hit complement $P(X = 0) = (1-p)^n$ in Bernoulli chains and solving exponential inequalities with logarithms or tables.",
+        "learningPath": {
+          "before": "Comic “Subtract $F(2)$ or $F(3)$? Binomial Ranges Without Off-by-One Traps”",
+          "current": "Building block “Finding the required number of trials” · Solving inverse binomial problems for $n$ with neighbor verification",
+          "next": "Comic “Same Mean $\\mu = 9$, Yet a Wider Histogram? How $n$ and $p$ Shape Spread”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (classic exam question type across all 16 states in GK and LK; canonical SkillPilot course Q2: solving inverse binomial problems and justifying bounds via monotonicity)",
+        "keywords": [
+          "minimum sample size at least one binomial",
+          "1 - (1-p)^n >= 0.90 logarithm flip",
+          "inverse binomial distribution n problem",
+          "high school probability sample size worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on inverse binomial sample-size problems: pupil Lena finds the smallest number of exposures n at p equals 0.25 for P(X at least 1) at least 0.90; complement 1 minus 0.75^n at least 0.90 and dividing by negative ln(0.75) yields n at least 8.004, while the step plot shows n equals 8 falling short at 0.8999 and n equals 9 crossing 0.90 at 0.9249.",
+        "panels": [
+          "Panel 1 – Meteor camera ($p = 0.25$): Find smallest $n$ with $P(X \\ge 1) \\ge 0.90$.",
+          "Panel 2 – Lena's question: How do we sum up to an unknown $n$—and isn't $8$ close enough for $8.004$?",
+          "Panel 3 – Complement & neighbor check: $0.75^n \\le 0.10 \\Rightarrow n \\ge 8.004$; $n = 8$ ($89.99\\,\\%$ ✗) misses, $n = 9$ ($92.49\\,\\%$ ✓) succeeds.",
+          "Panel 4 – Closing question on sticker packs ($p = 0.15$) for $P(X \\ge 1) \\ge 0.90$."
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "histogramm-mittelwert-streuung",
+      "assetSlug": "q2-stoch-06-histogramm-mu-sigma",
+      "goalId": "42d300e3-e982-5889-98d7-fc297f10eff1",
+      "learner": "Finn",
+      "de": {
+        "title": "Gleicher Mittelwert $\\mu = 9$, aber breiteres Histogramm? Einfluss von $n$ und $p$",
+        "goalTitle": "Einfluss von n und p auf Binomialverteilungen analysieren",
+        "summary": "Für $X \\sim B(n; p)$ liegt der Schwerpunkt des Histogramms bei $\\mu = n \\cdot p$ und die Breite bei $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} = \\sqrt{\\mu \\cdot (1 - p)}$: Bei gleichem Mittelwert $\\mu$ führt eine kleinere Trefferquote $p$ (größeres $1 - p$) zu einer breiteren und – wegen der Gesamtfläche $1$ – flacheren Verteilung!",
+        "coreIdea": "Zwei Basketball-Serien haben exakt denselben Erwartungswert $\\mu = 9$: Serie A wirft $n_1 = 12$-mal aus der Nähe ($p_1 = 0{,}75$, also $12 \\cdot 0{,}75 = 9$), Serie B wirft $n_2 = 25$-mal aus der Distanz ($p_2 = 0{,}36$, also $25 \\cdot 0{,}36 = 9$). Warum sieht das Histogramm von Serie B breiter und flacher aus? Schreibt man die Varianz $\\sigma^2 = n \\cdot p \\cdot (1 - p)$ als $\\sigma^2 = \\mu \\cdot (1 - p)$, erkennt man sofort die Rolle des Nietenfaktors $1 - p$: Bei Serie A gilt $\\sigma_1^2 = 9 \\cdot 0{,}25 = 2{,}25 \\Rightarrow \\sigma_1 = 1{,}5$, bei Serie B dagegen $\\sigma_2^2 = 9 \\cdot 0{,}64 = 5{,}76 \\Rightarrow \\sigma_2 = 2{,}4$! Da jede Säule im Histogramm die Breite $1$ hat, entspricht ihre Fläche genau $P(X = k)$ und alle Säulenflächen zusammen ergeben immer $1$: Verteilt sich dieselbe Fläche $1$ auf mehr relevante Trefferzahlen, muss der Gipfel niedriger werden. Genau bei $p = 0{,}5$ ist das Histogramm achsensymmetrisch.",
+        "stumblingBlock": "„Beide Wurfserien erwarten im Mittel doch exakt $\\mu = 9$ Treffer! Warum streut das Histogramm von Serie B dann sichtbar breiter und hat niedrigere Säulen als Serie A?“",
+        "openQuestion": "Eine binomialverteilte Zufallsgröße $X \\sim B(n; p)$ hat den Erwartungswert $\\mu = 12$ und die Standardabweichung $\\sigma = 3$ (also $\\sigma^2 = 9$). 1) Bestimme aus $\\sigma^2 = \\mu \\cdot (1 - p)$ die Parameter $p$ und $n$. 2) Streut das Histogramm von $Y \\sim B(24; 0{,}5)$ (ebenfalls $\\mu = 12$) schmaler oder breiter als $X$, und welches der beiden ist symmetrisch?",
+        "openQuestionAnswer": "1) Aus $\\sigma^2 = \\mu \\cdot (1 - p)$ folgt $9 = 12 \\cdot (1 - p) \\Rightarrow 1 - p = \\frac{9}{12} = 0{,}75$, also $p = 0{,}25$. Einsetzen in $\\mu = n \\cdot p$ ergibt $12 = n \\cdot 0{,}25 \\Rightarrow n = 48$, also $X \\sim B(48; 0{,}25)$. 2) Für $Y \\sim B(24; 0{,}5)$ gilt $\\mu_Y = 24 \\cdot 0{,}5 = 12$ und $\\sigma_Y = \\sqrt{12 \\cdot 0{,}5} = \\sqrt{6} \\approx 2{,}45 < 3$: $Y$ streut **schmaler** (und hat höhere Gipfelsäulen) als $X$ und ist wegen $p = 0{,}5$ exakt achsensymmetrisch.",
+        "prerequisites": "Erwartungswert und Varianz diskreter Zufallsgrößen sowie die Binomialverteilung $X \\sim B(n; p)$.",
+        "learningPath": {
+          "before": "Comic „$8{,}004$ trotzdem auf $9$ aufrunden? Die Dreimal-Mindestens-Aufgabe“",
+          "current": "Verbindungsbaustein „Wie Trefferzahlen um ihren Mittelwert streuen“ · $\\mu = np$ und $\\sigma = \\sqrt{np(1-p)}$ am Histogramm verknüpfen",
+          "next": "Abschlussaufgabe „Was verrät der Spielbericht?“ und weiter zu Q2/Q3 im SkillPilot-Coach"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (in allen 16 Ländern verbindlicher Bestandteil von Grundkurs und Leistungskurs bzw. im bayerischen Pflichtkurs Jgst. 12; im kanonischen SkillPilot-Kurs Q2: Histogramme binomialverteilter Zufallsgrößen mit $\\mu = np$ und $\\sigma = \\sqrt{np(1-p)}$ analysieren)",
+        "keywords": [
+          "Binomialverteilung Histogramm Erwartungswert Standardabweichung",
+          "mu = n*p und sigma = wurzel(n*p*(1-p))",
+          "Einfluss von n und p auf Histogramm Breite Symmetrie",
+          "Stochastik Oberstufe Q2",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu Histogrammen der Binomialverteilung: Schüler Finn vergleicht Serie A mit B(12; 0,75) und Serie B mit B(25; 0,36), die beide denselben Schwerpunkt mu gleich 9 besitzen; wegen sigma Quadrat gleich mu mal (1 minus p) streut Serie A schmal und hoch mit sigma gleich 1,5, während Serie B mit größerem Nietenfaktor 0,64 breiter und flacher mit sigma gleich 2,4 ausfällt.",
+        "panels": [
+          "Panel 1 – Zwei Serien mit gleichem Mittel $\\mu = 9$: $B(12; 0{,}75)$ vs. $B(25; 0{,}36)$.",
+          "Panel 2 – Finns Frage: Warum ist das zweite Histogramm trotz gleichem $\\mu = 9$ deutlich breiter und flacher?",
+          "Panel 3 – Ausgerichtete Histogramme & $\\sigma^2 = \\mu(1-p)$: $\\sigma_1 = 1{,}5$ vs. $\\sigma_2 = 2{,}4$ bei konstanter Gesamtfläche $1$.",
+          "Panel 4 – Schlussfrage: Aus $\\mu = 12$ und $\\sigma = 3$ die Parameter $p, n$ finden und mit $B(24; 0{,}5)$ vergleichen."
+        ]
+      },
+      "en": {
+        "title": "Same Mean $\\mu = 9$, Yet a Wider Histogram? How $n$ and $p$ Shape Spread",
+        "goalTitle": "Analyze the influence of n and p on binomial distributions",
+        "summary": "For $X \\sim B(n, p)$, the histogram balances at $\\mu = n \\cdot p$ with spread $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} = \\sqrt{\\mu \\cdot (1 - p)}$: at the same mean $\\mu$, a smaller hit rate $p$ (larger $1 - p$) produces a wider—and, because total bar area stays $1$, flatter—distribution!",
+        "coreIdea": "Two basketball series share the exact same expected value $\\mu = 9$: Series A takes $n_1 = 12$ close-range shots ($p_1 = 0.75$, so $12 \\cdot 0.75 = 9$), while Series B takes $n_2 = 25$ long-range shots ($p_2 = 0.36$, so $25 \\cdot 0.36 = 9$). Why is Series B's histogram wider and flatter? Rewriting variance $\\sigma^2 = n \\cdot p \\cdot (1 - p)$ as $\\sigma^2 = \\mu \\cdot (1 - p)$ spotlights the miss factor $1 - p$: Series A gives $\\sigma_1^2 = 9 \\cdot 0.25 = 2.25 \\Rightarrow \\sigma_1 = 1.5$, whereas Series B gives $\\sigma_2^2 = 9 \\cdot 0.64 = 5.76 \\Rightarrow \\sigma_2 = 2.4$! Since each histogram bar has width $1$, its area equals $P(X = k)$ and all bar areas sum to $1$: spreading area $1$ across more outcomes lowers the peak. Exactly when $p = 0.5$, the histogram is symmetric.",
+        "stumblingBlock": "“Both series expect $\\mu = 9$ hits on average! Why does Series B's histogram spread out noticeably wider with shorter bars than Series A?”",
+        "openQuestion": "A binomial random variable $X \\sim B(n, p)$ has mean $\\mu = 12$ and standard deviation $\\sigma = 3$ (so $\\sigma^2 = 9$). 1) Use $\\sigma^2 = \\mu \\cdot (1 - p)$ to determine $p$ and $n$. 2) Is $Y \\sim B(24, 0.5)$ (also $\\mu = 12$) narrower or wider than $X$, and which of the two is symmetric?",
+        "openQuestionAnswer": "1) From $\\sigma^2 = \\mu \\cdot (1 - p)$ we get $9 = 12 \\cdot (1 - p) \\Rightarrow 1 - p = \\frac{9}{12} = 0.75$, so $p = 0.25$. Substituting into $\\mu = n \\cdot p$ gives $12 = n \\cdot 0.25 \\Rightarrow n = 48$, i.e. $X \\sim B(48, 0.25)$. 2) For $Y \\sim B(24, 0.5)$, $\\mu_Y = 24 \\cdot 0.5 = 12$ and $\\sigma_Y = \\sqrt{12 \\cdot 0.5} = \\sqrt{6} \\approx 2.45 < 3$: $Y$ has **narrower** spread (with a taller peak) than $X$, and because $p = 0.5$, $Y$ is symmetric.",
+        "prerequisites": "Expected value and variance of discrete random variables plus the binomial model $X \\sim B(n, p)$.",
+        "learningPath": {
+          "before": "Comic “Round $8.004$ Up to $9$? Solving ‘At-Least’ Sample-Size Problems”",
+          "current": "Connecting block “How the number of successes varies around the mean” · Linking $\\mu = np$ and $\\sigma = \\sqrt{np(1-p)}$ on histograms",
+          "next": "Closing task “What can the game report tell us?” and onward to Q2/Q3 in the SkillPilot Coach"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (compulsory GK and LK topic across all 16 states; canonical SkillPilot course Q2: analyzing binomial histograms using $\\mu = np$ and $\\sigma = \\sqrt{np(1-p)}$)",
+        "keywords": [
+          "binomial histogram mean standard deviation",
+          "mu = np and sigma = sqrt(np(1-p))",
+          "how n and p affect binomial spread symmetry",
+          "high school binomial distribution worksheet",
+          "OER math worksheet high school",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on binomial histograms: pupil Finn compares Series A with B(12, 0.75) and Series B with B(25, 0.36), both centered at mean mu equals 9; because sigma squared equals mu times (1 minus p), Series A stays narrow and tall with sigma equals 1.5 while Series B with larger miss rate 0.64 spreads wider and flatter with sigma equals 2.4.",
+        "panels": [
+          "Panel 1 – Two series sharing mean $\\mu = 9$: $B(12, 0.75)$ vs. $B(25, 0.36)$.",
+          "Panel 2 – Finn's question: Why is the second histogram wider and flatter despite the same $\\mu = 9$?",
+          "Panel 3 – Aligned histograms & $\\sigma^2 = \\mu(1-p)$: $\\sigma_1 = 1.5$ vs. $\\sigma_2 = 2.4$ at constant total area $1$.",
+          "Panel 4 – Closing question: Recover $p, n$ from $\\mu = 12, \\sigma = 3$ and compare with $B(24, 0.5)$."
+        ]
+      }
+    }
+  ]
+}

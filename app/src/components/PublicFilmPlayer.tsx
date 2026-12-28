@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Languages, MessagesSquare, Play } from 'lucide-react'
+import { Languages, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { PublicVideo, VideoRoute } from '../config/publicVideos'
+import type { VideoFile, VideoRoute } from '../config/publicVideos'
 import { BackLink } from './BackLink'
 import type { LabelLanguage } from '../utils/filterLabels'
 import './PublicFilmPlayer.css'
 
 interface PublicFilmPlayerProps {
-  video: PublicVideo
+  title: string
+  file: VideoFile
   route: VideoRoute
   language: LabelLanguage
 }
 
-export function PublicFilmPlayer({ video, route, language }: PublicFilmPlayerProps) {
-  const { chapter } = video
+export function PublicFilmPlayer({ title, file, route, language }: PublicFilmPlayerProps) {
   const film = useRef<HTMLVideoElement>(null)
   const [requiresPlay, setRequiresPlay] = useState(false)
   const [navigationVisible, setNavigationVisible] = useState(true)
@@ -50,10 +50,9 @@ export function PublicFilmPlayer({ video, route, language }: PublicFilmPlayerPro
     return () => { cancelled = true }
   }, [])
 
-  const play = (from?: number) => {
+  const play = () => {
     const element = film.current
     if (!element) return
-    if (from !== undefined) element.currentTime = from
     void element.play().catch((error: DOMException) => {
       if (error.name === 'NotAllowedError') setRequiresPlay(true)
     })
@@ -62,31 +61,24 @@ export function PublicFilmPlayer({ video, route, language }: PublicFilmPlayerPro
   return (
     <main className="film-player" aria-labelledby="film-title"
       onPointerMove={showNavigation} onPointerDownCapture={showNavigation} onFocusCapture={showNavigation}>
-      <h1 id="film-title" className="sr-only">{video.title}</h1>
+      <h1 id="film-title" className="sr-only">{title}</h1>
       <nav className="film-player-bar" data-visible={navigationVisible} aria-label={english ? 'Film navigation' : 'Filmnavigation'}>
         <BackLink className="film-player-back" />
-        {chapter && (
-          <button type="button" aria-label={chapter.label} onClick={() => play(chapter.time)}>
-            <MessagesSquare size={17} aria-hidden="true" />
-            <span className="hidden sm:inline">{chapter.label}</span>
-            <span className="sm:hidden">{english ? 'Coach chat' : 'Lerngespräch'}</span>
-          </button>
-        )}
         <Link to={`${route}/${otherLanguage}`} lang={otherLanguage} hrefLang={otherLanguage}>
           <Languages size={17} aria-hidden="true" />{english ? 'Deutsch' : 'English'}
         </Link>
       </nav>
-      <section className="film-player-screen" aria-label={video.title}>
-        <video ref={film} aria-label={video.title} src={video.url} poster={video.poster}
+      <section className="film-player-screen" aria-label={title}>
+        <video ref={film} aria-label={title} src={file.url} poster={file.poster}
           controls playsInline preload="metadata" onPlay={() => setRequiresPlay(false)}
           onPlaying={showNavigation} onPause={showNavigation} onEnded={showNavigation}>
-          {video.tracks?.map(track => (
+          {file.tracks?.map(track => (
             <track key={track.src} src={track.src} srcLang={track.srcLang} label={track.label} kind="subtitles" />
           ))}
-          <a href={video.url}>{video.open}</a>
+          <a href={file.url}>{file.open}</a>
         </video>
         {requiresPlay && (
-          <button type="button" className="film-player-play" onClick={() => play()}>
+          <button type="button" className="film-player-play" onClick={play}>
             <Play size={22} fill="currentColor" aria-hidden="true" />
             {playLabel}
           </button>

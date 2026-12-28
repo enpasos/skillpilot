@@ -254,6 +254,16 @@ criteria stand in the
   and with reduced motion it waits for a click. After a change measure it in a
   real browser on Windows. `scripts/make_landing_story_pictures.py` renews the
   cards (Product Owner, 28 December 2026).
+- **The learning scene.** The scene "Coach" of the story opens a film of about
+  70 seconds, which `/coaching` shows on its own page. It has no video file:
+  the browser draws it on the map of the story, and only the voices are loaded,
+  after the click and below 500 KB per language. It follows a test conversation
+  with the real coach and says so, and that its voices are generated. Text,
+  voices and pictures follow one timeline (`filmScript.ts`): after a change of
+  the words record the line anew and run `scripts/makeCoachFilmSound.ts`. The
+  voices sound lively, no silence lasts 1.8 seconds, and without sound the
+  film goes on with its words (`testCoachFilm.ts`; Product Owner,
+  28 December 2026).
 - **One way to use the map**, in the Cockpit and without signing in. The
   first click on a box shows its connections, the second one opens it. The
   button in the corner leads back to the level above. The wheel moves the
