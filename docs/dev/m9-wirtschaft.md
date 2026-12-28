@@ -6,18 +6,18 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-**Der Kurs ist gebaut.** Er hat 217 Bausteine mit 379 Lernzielen. Jeder Baustein hat eine Lektion, eine Übung und eine Abschlussaufgabe, alles auf Deutsch und Englisch. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und zehn Kartenstapel mit 67 Karten.
+**Der Kurs ist gebaut.** Er hat 217 Bausteine mit 380 Lernzielen. Jeder Baustein hat eine Lektion, eine Übung und eine Abschlussaufgabe, alles auf Deutsch und Englisch. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und zehn Kartenstapel mit 67 Karten.
 
 **M9 hat noch kein Baustein.** Zwei Leser eines anderen Modells haben jeden Text beim Schreiben geprüft, aber das zählt nicht als Abnahme. Es fehlen für jeden Baustein eine Lesung mit eigener Lösung durch jemanden, der nicht mitgeschrieben hat, und der Durchlauf im Chat. Danach folgen die Belege für die drei Kurse als Ganzes. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
 
 | Kursteil | Bausteine | Lernziele | davon neu |
 | --- | ---: | ---: | ---: |
-| Klassen 8 bis 10 | 52 | 92 | 29 |
+| Klassen 8 bis 10 | 52 | 93 | 30 |
 | E1 und E2 | 31 | 58 | 10 |
 | Grundkurs, Q1 bis Q3 | 58 | 111 | 17 |
 | Leistungskurs-Kern, Q1 bis Q3 | 37 | 55 | 23 |
 | Erweiterungen | 39 | 63 | 1 |
-| **Summe** | **217** | **379** | **80** |
+| **Summe** | **217** | **380** | **81** |
 
 **Das ändert sich für Lernende.** Lernkarte, Vorschläge und Aufgaben folgen jetzt dem Kurs, ohne Land und in allen 16 Ländern. Gespeicherte Ergebnisse, Lernpläne und Kartenstände bleiben gültig.
 
@@ -95,7 +95,7 @@ Die drei Dokumente der Kultusministerkonferenz liegen auch [im Repository](https
 
 **Ein Land nimmt einen Baustein ganz, sobald sein Lehrplan ein Lernziel daraus nennt.** Was der Lehrplan nennt, ist dort Ziel. Die übrigen Lernziele des Bausteins sind Vorbereitung. So bleibt sein Gedanke zusammen, und dieselbe Abschlussaufgabe passt in jedem Land.
 
-Aus dieser Regel schreibt `scripts/land_school_course.py` 45 Ansichten, für jedes Land fünf: die Mittelstufe, die Oberstufe und den ganzen Weg, die beiden letzten je als Grundkurs und als Leistungskurs. Reihenfolge, Ordner und Titel sind überall gleich. Was ein Land über den gemeinsamen Kurs hinaus verlangt, steht am Ende unter „Weitere Themen dieses Landes“. Ältere Aufgaben, die in einem Land gelten, stehen dort als weitere Aufgaben im passenden Halbjahr.
+Aus dieser Regel schreibt `scripts/land_school_course.py` 45 Ansichten, für jedes Land fünf: die Mittelstufe, die Oberstufe und den ganzen Weg, die beiden letzten je als Grundkurs und als Leistungskurs. Reihenfolge, Ordner und Titel sind überall gleich. In Hessen enthält die Mittelstufe nur, was der Lehrplan der Oberstufe an Grundlagen verlangt. Was ein Land über den gemeinsamen Kurs hinaus verlangt, steht am Ende unter „Weitere Themen dieses Landes“. Ältere Aufgaben, die in einem Land gelten, stehen dort als weitere Aufgaben im passenden Halbjahr.
 
 ### Abgleich mit den Vorgaben
 
@@ -180,14 +180,14 @@ Ein Modell hat jeder der 2164 amtlichen Zeilen aus 16 Ländern ihre Themen zugeo
 | 59 | Für ein aktuelles gesamtwirtschaftliches Problem Lösungen entwickeln und erörtern | 5: BB BW BY ST TH |
 | 60 | Das Leitbild der Konsumentensouveränität erklären und prüfen, wie weit Käufer das Angebot bestimmen | 4: BW MV NW SH |
 | 61 | Für eine Konjunkturlage eine geldpolitische Maßnahme wählen und ihre Wirkung auf Wachstum, Beschäftigung und Preise beurteilen | 4: HB SH ST TH |
-| 62 | Grenzen des Wachstums untersuchen und andere Vorstellungen von Wachstum beurteilen, etwa grünes Wachstum und Postwachstum | 6: BB HH MV RP SH SN |
+| 62 | Grenzen des Wachstums untersuchen und andere Vorstellungen von Wachstum beurteilen, etwa grünes Wachstum und Postwachstum | 7: BB HH MV NW RP SH SN |
 | 63 | Die wirtschaftliche Einigung Europas an ihren geschichtlichen Schritten erklären | 4: BE SH SN TH |
 | 64 | Beurteilen, welchen Spielraum die nationale Wirtschafts- und Sozialpolitik bei internationaler Verflechtung behält | 5: BB HE NW SH SN |
 | 65 | Den Einfluss von Nichtregierungsorganisationen auf die Regeln der Weltwirtschaft beurteilen | 5: BW HH NW SH SN |
 
 ### Was die Länder darüber hinaus verlangen
 
-Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zugeordnet, und wo sie sich unterschieden, hat ein dritter entschieden. 1234 Zeilen deckt der Kurs ganz, bei 930 bleibt ein Teil offen. Meist ist das eine Einzelheit, die nur ein oder zwei Länder nennen, oder es gehört in ein anderes Fach. Diese Themen verlangen je drei Länder in der Oberstufe, und noch behandelt sie kein Lernziel:
+Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zugeordnet, und wo sie sich unterschieden, hat ein dritter entschieden. 1235 Zeilen deckt der Kurs ganz, bei 929 bleibt ein Teil offen. Meist ist das eine Einzelheit, die nur ein oder zwei Länder nennen, oder es gehört in ein anderes Fach. Diese Themen verlangen je drei Länder in der Oberstufe, und noch behandelt sie kein Lernziel:
 
 | Bereich | Thema | Länder |
 | --- | --- | --- |
@@ -213,11 +213,11 @@ Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zuge
 
 ## 3. Was sich an den Lernzielen geändert hat
 
-- **80 neue Lernziele.** Vieles, worauf andere Lernziele aufbauen, fehlte: das ökonomische Prinzip, Opportunitätskosten, wie ein Preis entsteht, Umsatz und Gewinn, das Bruttoinlandsprodukt, die Inflationsrate, die Sozialversicherung, komparative Kostenvorteile und die Zahlungsbilanz.
+- **81 neue Lernziele.** Vieles, worauf andere Lernziele aufbauen, fehlte: das ökonomische Prinzip, Opportunitätskosten, wie ein Preis entsteht, Umsatz und Gewinn, das Bruttoinlandsprodukt, die Inflationsrate, die Sozialversicherung, komparative Kostenvorteile und die Zahlungsbilanz.
 - **Voraussetzungen.** Ein Lernziel verlangt nur, was der nächste Schritt wirklich braucht, im Mittel 1,5 andere. Zuvor bauten 81 Lernziele nur auf dem Einstieg des Fachs auf. 256 der 299 schon vorhandenen haben jetzt andere Voraussetzungen. Aus einem anderen Fach wird nichts vorausgesetzt. Die Mathematik, die man braucht, wiederholt die Lektion.
 - **Texte.** Viele Lernziele waren schwer zu verstehen oder nicht prüfbar. 295 der 299 sind neu formuliert, und die englischen Fassungen sind neu. Jeden Text haben zwei unabhängige Leser geprüft.
 - **18 Lernziele ruhen.** Die meisten sagen dasselbe wie ein anderes.
-- **29 Lernziele zu Politik und Gesellschaft** bekommen ihren Platz im Kurs Politik und Wirtschaft. Sie behalten Kennung, Bild und Nachweise. In Hessen verlangt das Kerncurriculum einen Teil davon auch in diesem Fach, dort bleiben sie im Lernweg.
+- **29 Lernziele zu Politik und Gesellschaft** bekommen ihren Platz im Kurs Politik und Wirtschaft. Sie behalten ihre Kennung und ihr Bild. 23 davon sind klarer formuliert und wurden dafür neu gelesen. In Hessen verlangt das Kerncurriculum einen Teil davon auch in diesem Fach, dort bleiben sie im Lernweg.
 - **26 ältere Aufgaben ruhen,** weil sie ein ruhendes Lernziel prüfen.
 
 Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte Ergebnisse und Lernpläne bleiben gültig.
