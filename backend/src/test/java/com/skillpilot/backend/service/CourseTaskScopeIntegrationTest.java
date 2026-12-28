@@ -66,6 +66,8 @@ class CourseTaskScopeIntegrationTest {
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
+    private static final List<String> LAENDER = List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH",
+            "DE-MV", "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH");
     /**
      * "Q2-Klausuraufgaben Physik selbstständig lösen" (GK, LK), a task of "Übungen Q2": requires the Leistungskurs goal
      * WAVE_EQUATION and ten further Leistungskurs goals.
@@ -1004,9 +1006,11 @@ class CourseTaskScopeIntegrationTest {
                         "266b6cf8-d49d-5197-862c-9998fcf179a5"),
                 MATHEMATICS, List.of("4eefbd04-9e49-41ea-a087-9ad6ac71ec5a", "77259806-add7-5fcb-b89c-376e1b0c88d6",
                         "ca708087-71f8-5fae-91c5-b80721a4208f", "bd55594a-3e06-5097-8324-4f2f1349fd2a",
-                        "ffbdd7a9-45c6-54f1-988c-58256ca05eeb"));
+                        "ffbdd7a9-45c6-54f1-988c-58256ca05eeb"),
+                ECONOMICS, landscapes.getById(ECONOMICS).getGoals().stream().filter(CompletionProfileCompiler::isMemory)
+                        .map(LearningGoal::getId).toList());
         List<String> untaught = new java.util.ArrayList<>();
-        for (String subject : List.of(PHYSICS, MATHEMATICS)) {
+        for (String subject : List.of(PHYSICS, MATHEMATICS, ECONOMICS)) {
             for (String land : List.of("DE-NW", "DE-HE", "DE-BY", "DE-SN")) {
                 for (String course : List.of("GK", "LK")) {
                     Object projection = projection(learner(subject, land, "CrossStage", null, course));
@@ -1033,24 +1037,62 @@ class CourseTaskScopeIntegrationTest {
         Object target = AopTestUtils.getUltimateTargetObject(learnerService);
         List<String> empty = new java.util.ArrayList<>();
         int measured = 0;
-        for (String subject : List.of(PHYSICS, MATHEMATICS)) {
-            for (String land : List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV",
-                    "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH")) {
-                for (String course : List.of("GK", "LK")) {
-                    Object projection = projection(learner(subject, land, "CrossStage", null, course));
-                    Set<String> targets = invoke(projection, "targetGoalIds");
-                    for (String id : targets) {
-                        LearningGoal deck = landscapes.getGoalDefinition(id);
-                        if (deck == null || !CompletionProfileCompiler.isMemory(deck)) continue;
-                        measured++;
-                        if (deckCardRelease(target, projection, deck, SrsCardRelease.all())
-                                .countedCards(deckCards(target, deck)).isEmpty()) empty.add(land + " " + course + " " + id);
+        for (String subject : List.of(PHYSICS, MATHEMATICS, ECONOMICS)) {
+            // Economics has a view for each stage in every Land.
+            for (String stage : subject.equals(ECONOMICS) ? List.of("SekI", "SekII", "CrossStage") : List.of("CrossStage")) {
+                for (String land : LAENDER) {
+                    for (String course : List.of("GK", "LK")) {
+                        Object projection = projection(learner(subject, land, stage, null, course));
+                        Set<String> targets = invoke(projection, "targetGoalIds");
+                        for (String id : targets) {
+                            LearningGoal deck = landscapes.getGoalDefinition(id);
+                            if (deck == null || !CompletionProfileCompiler.isMemory(deck)) continue;
+                            measured++;
+                            if (deckCardRelease(target, projection, deck, SrsCardRelease.all())
+                                    .countedCards(deckCards(target, deck)).isEmpty()) {
+                                empty.add(String.join(" ", land, stage, course, id));
+                            }
+                        }
                     }
                 }
             }
         }
         assertThat(measured).isGreaterThan(200);
         assertThat(empty).isEmpty();
+    }
+
+    /**
+     * Since 28 December 2026 a deck of Economics asks a learner of a Land only about goals of their own curriculum. The
+     * state of a card that no longer counts stays stored, and the learner who had passed the deck keeps it passed.
+     */
+    @Test
+    void theStoredStateOfACardOfEconomicsStaysWhenItsGoalIsNotTaughtInTheLand() throws Exception {
+        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        Instant time = Instant.parse("2026-12-01T10:00:00Z");
+        int measured = 0;
+        for (String land : LAENDER) {
+            String id = learner(ECONOMICS, land, "CrossStage", "G9", "GK");
+            Set<String> targets = targets(id);
+            for (LearningGoal deck : landscapes.getById(ECONOMICS).getGoals()) {
+                if (!CompletionProfileCompiler.isMemory(deck) || !targets.contains(deck.getId())) continue;
+                List<String> cards = deckCards(target, deck).stream().map(SrsCard::id).toList();
+                var left = learnerService.getClientState(id, deck.getId()).excludedCardIds();
+                if (left.isEmpty()) continue;
+                measured++;
+                assertThat(cards).as("%s %s", land, deck.getId()).containsAll(left).hasSizeGreaterThan(left.size());
+                Map<String, Object> passed = new LinkedHashMap<>();
+                for (String card : cards) {
+                    passed.put(card, Map.of("id", card, "nextReview", time.toEpochMilli(), "verifiedRecall",
+                            Map.of("status", "passed", "passedAt", time.toString())));
+                }
+                transactions.executeWithoutResult(status -> cardStates.replaceNode(id, deck.getId(), passed, time));
+                var state = learnerService.getClientState(id, deck.getId());
+                assertThat(state.srsState()).as("%s %s", land, deck.getId()).isEqualTo(passed);
+                assertThat(state.excludedCardIds()).isEqualTo(left);
+                assertThat(learnerService.getMastery(id)).containsEntry(deck.getId(), 1.0);
+            }
+        }
+        assertThat(measured).isPositive();
     }
 
     @Test

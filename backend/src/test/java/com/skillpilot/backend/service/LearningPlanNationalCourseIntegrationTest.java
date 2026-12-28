@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.skillpilot.backend.api.LearnerDataDTO;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.SignedLearnerDataDTO;
+import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.curriculumpackage.PackageCompositionViewState;
 import com.skillpilot.backend.domain.LearnerLearningPlan;
 import com.skillpilot.backend.domain.Mastery;
@@ -34,6 +35,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -46,6 +48,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -722,17 +725,23 @@ class LearningPlanNationalCourseIntegrationTest {
     void aLandKeepsTheTasksThatLeftTheCourseWithoutALand(OlderTask example) throws Exception {
         String subject = example.landscape();
         String id = createLearner(subject, false);
-        Map<String, Map<String, Object>> hesse = json.readValue(config(subject, "CrossStage", "GK"), new TypeReference<>() {});
-        hesse.get(ROOT).putAll(Map.of("filterId", "DE-HE", "durationModel", "G9"));
         assertThat(learners.retiredGoalIds(owners.findById(id).orElseThrow(), subject))
                 .contains(example.task(), example.other(), example.section(example.collection()));
-        selectCourse(id, json.writeValueAsString(hesse));
+        selectCourse(id, config("DE-HE", subject, "CrossStage", "GK"));
         // A Land cuts its course by its own curriculum, so its view says which of these tasks it still offers.
         var offered = new LinkedHashSet<>(NationalPlanHistory.withdrawnTasks(subject));
         offered.retainAll(learners.getPlanningScope(id, subject).scopeAtomicGoalIds());
+        var retired = learners.retiredGoalIds(owners.findById(id).orElseThrow(), subject);
+        assertThat(retired).doesNotContainAnyElementsOf(offered);
         assertThat(offered).isNotEmpty();
-        assertThat(learners.retiredGoalIds(owners.findById(id).orElseThrow(), subject))
-                .doesNotContainAnyElementsOf(offered).doesNotContain(example.section(example.collection()));
+        // Only in Economics every Land took over the blocks of the common course. There most older tasks left it, too.
+        if (ECONOMICS.equals(subject)) {
+            assertThat(offered).doesNotContain(example.task());
+            assertThat(retired).contains(example.task());
+            assertThat(retired.contains(example.other())).isNotEqualTo(offered.contains(example.other()));
+        } else {
+            assertThat(retired).doesNotContain(example.section(example.collection()));
+        }
     }
 
     @ParameterizedTest
@@ -1041,35 +1050,29 @@ class LearningPlanNationalCourseIntegrationTest {
         }
     }
 
-    static Stream<Arguments> earlierCoursesOfEconomics() {
-        String gk = "de-de-gym-economics-gk";
-        String lk = "de-de-gym-economics-lk";
-        String both = "merged:" + lk + "+" + gk;
-        return Stream.of(
-                Arguments.of("SekI", "GK", "de-de-gym-seki-economics", "de-de-gym-seki-economics"),
-                // Without a view of its own the upper stage offered the topics of the catalog.
-                Arguments.of("SekII", "GK", null, "de-de-gym-sekii-economics-gk"),
-                Arguments.of("SekII", "LK", null, "de-de-gym-sekii-economics-lk"),
-                Arguments.of("SekII", "GK+LK", null, both.replace("-gym-", "-gym-sekii-")),
-                Arguments.of("CrossStage", "GK", gk, gk), Arguments.of("CrossStage", "LK", lk, lk),
-                Arguments.of("CrossStage", "GK+LK", both, both));
-    }
-
     /**
      * All that a plan of Economics could name before 28 December 2026: every section, every topic of the catalog and
-     * every goal. Only the older tasks leave the plan, and a date goes with its last goal.
+     * every goal. Only the older tasks leave the plan, and a date goes with its last goal. The upper stage alone had no
+     * view, in no Land, and offered the topics of the catalog. Bremen and Rheinland-Pfalz read the lower stage without a
+     * Land.
      */
     @ParameterizedTest
-    @MethodSource("earlierCoursesOfEconomics")
-    void everyEarlierPlanOfEconomicsKeepsItsLearningGoals(String stage, String course, String view, String currentView,
+    @CsvSource({", SekI, GK", ", SekII, GK", ", SekII, LK", ", SekII, GK+LK", ", CrossStage, GK", ", CrossStage, LK",
+            ", CrossStage, GK+LK", "DE-HE, CrossStage, GK", "DE-BY, CrossStage, LK", "DE-NI, CrossStage, GK+LK",
+            "DE-BW, SekI, GK", "DE-HB, SekI, GK", "DE-RP, SekI, GK", "DE-NW, SekII, GK", "DE-SL, SekII, LK",
+            "DE-SN, SekII, GK+LK"})
+    void everyEarlierPlanOfEconomicsKeepsItsLearningGoals(String land, String stage, String course,
             @TempDir Path directory) throws Exception {
-        var previous = previousCourse("wirtschaft", directory);
+        var previous = previousCourse("wirtschaft", land, directory);
         var before = new LearnerService(owners, clientState, masteries, focus, catalog, mapping, decks,
                 previous, json, event -> {}, transactions, storedPlans);
         var oldPlans = new LearnerLearningPlanService(storedPlans, before, json, event -> {}, catalog);
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
         String id = createLearner(ECONOMICS, false);
-        selectCourse(id, config(ECONOMICS, stage, course));
+        selectCourse(id, config(land, ECONOMICS, stage, course));
+        String view = economicsView(previous, land, stage, course);
+        String currentView = economicsView(views, land, stage, course);
+        assertThat(view == null).isEqualTo("SekII".equals(stage));
         var offered = learners.getPlanningScope(id, ECONOMICS).scopeAtomicGoalIds();
         var former = NationalPlanHistory.formerTargets(currentView);
         var withdrawn = NationalPlanHistory.withdrawnTasks(ECONOMICS);
@@ -1094,10 +1097,13 @@ class LearningPlanNationalCourseIntegrationTest {
         assertThat(read.nextEligibleGoal()).isNotNull();
         assertThat(read.blocks().getFirst().atomicGoalIds())
                 .containsExactlyElementsOf(held.stream().filter(leaves.negate()).toList());
-        // A date can name a topic of which today's course has no goal. It goes only when nothing of it is left.
+        // A date can name a topic of which today's course has no goal. It goes only when nothing of it is left. A task of
+        // the topic that the earlier course did not offer can be in today's.
+        Predicate<String> remains = topic -> !topics.get(topic).stream().allMatch(leaves)
+                || catalogGoals(previous, topic).stream().anyMatch(offered::contains);
         assertThat(read.blocks().stream().skip(1)).extracting(LearnerLearningPlanApi.Block::focusGoalIds)
-                .containsExactlyElementsOf(foci.stream().filter(topic -> !topics.get(topic).stream().allMatch(leaves))
-                        .map(topic -> List.of(todaysAddress(topic))).toList());
+                .containsExactlyElementsOf(foci.stream().filter(remains)
+                        .map(topic -> List.of(topic.replace(":" + view + ":", ":" + currentView + ":"))).toList());
         var edit = plans.upsert(id, ECONOMICS, new LearnerLearningPlanApi.UpsertRequest(
                 read.revision(), "Umbenannt", read.blocks()), day);
         assertThat(edit.stale()).isFalse();
@@ -1111,12 +1117,10 @@ class LearningPlanNationalCourseIntegrationTest {
             String learner, String view) {
         var names = new LinkedHashSet<String>();
         if (view != null) {
-            String address = earlierAddress("composition:" + view + ":structure:");
             var sections = new LinkedHashSet<String>();
-            collectSections(json.valueToTree(previous.findViewById(
-                    address.substring("composition:".length(), address.lastIndexOf(":structure:")))), sections);
+            collectSections(json.valueToTree(previous.findViewById(view)), sections);
             assertThat(sections).isNotEmpty();
-            sections.forEach(section -> names.add(address + section));
+            sections.forEach(section -> names.add("composition:" + view + ":structure:" + section));
         }
         for (var goal : catalog.getById(ECONOMICS).getGoals()) if (!LearnerService.isAtomicGoal(goal)) names.add(goal.getId());
         var topics = new LinkedHashMap<String, Set<String>>();
@@ -1125,6 +1129,28 @@ class LearningPlanNationalCourseIntegrationTest {
             if (held != null && !held.isEmpty()) topics.put(name, held);
         }
         return topics;
+    }
+
+    /** Every goal that the catalog has under this topic or under this section of an earlier view. */
+    private Set<String> catalogGoals(CompositionViewService earlier, String topic) {
+        var section = earlier.resolveStructureReference(topic);
+        var goals = new LinkedHashSet<String>();
+        var open = new ArrayDeque<>(section == null ? List.of(topic) : section.referencedGoalIds());
+        while (!open.isEmpty()) {
+            String id = open.removeFirst();
+            if (!goals.add(id)) continue;
+            for (String child : catalog.getGoalDefinition(id).getContains()) open.add(child.substring(child.lastIndexOf(':') + 1));
+        }
+        return goals;
+    }
+
+    /** The view a learner of this Land, stage and course reads, or null where the catalog is the structure. */
+    private static String economicsView(CompositionViewService service, String land, String stage, String course) {
+        var scope = new HashMap<>(Map.of("schoolForm", "Gymnasium", "stage", stage));
+        if (land != null) scope.putAll(Map.of("jurisdiction", land, "durationModel", "G9"));
+        if (!"SekI".equals(stage)) scope.put("courseProfile", course);
+        var view = service.findLearnerScopeView(ECONOMICS, scope);
+        return view == null ? null : (String) view.get("viewId");
     }
 
     private static void collectSections(JsonNode node, Set<String> sections) {
@@ -1138,25 +1164,88 @@ class LearningPlanNationalCourseIntegrationTest {
         boolean tooLong = blocks.stream().map(LearnerLearningPlanApi.Block::focusGoalIds)
                 .anyMatch(foci -> foci != null && foci.stream().anyMatch(address -> address.length() > 255));
         new TransactionTemplate(transactions).executeWithoutResult(status -> {
-            var row = new LearnerLearningPlan();
-            row.setLearner(owners.findById(id).orElseThrow());
-            row.setLandscapeId(ECONOMICS);
-            row.setCurriculumId(ROOT);
-            row.setRevision(1);
-            row.setPlanLabel("Plan");
-            row.setScopeFingerprint("vor dem gemeinsamen Kurs");
-            row.setCapturedAt(java.time.Instant.now());
-            try {
-                row.setBlocksJson(json.writeValueAsString(blocks));
-            } catch (com.fasterxml.jackson.core.JsonProcessingException unreadable) {
-                throw new IllegalStateException(unreadable);
-            }
-            storedPlans.saveAndFlush(row);
+            storeRow(id, blocks);
             var saved = oldPlans.getPlan(id, ECONOMICS, day);
             assertThat(saved.stale()).isEqualTo(tooLong);
             assertThat(saved.blocks()).extracting(LearnerLearningPlanApi.Block::focusGoalIds)
                     .containsExactlyElementsOf(blocks.stream().map(LearnerLearningPlanApi.Block::focusGoalIds).toList());
         });
+    }
+
+    private void storeRow(String id, List<LearnerLearningPlanApi.Block> blocks) {
+        var row = new LearnerLearningPlan();
+        row.setLearner(owners.findById(id).orElseThrow());
+        row.setLandscapeId(ECONOMICS);
+        row.setCurriculumId(ROOT);
+        row.setRevision(1);
+        row.setPlanLabel("Plan");
+        row.setScopeFingerprint("vor dem gemeinsamen Kurs");
+        row.setCapturedAt(java.time.Instant.now());
+        try {
+            row.setBlocksJson(json.writeValueAsString(blocks));
+        } catch (com.fasterxml.jackson.core.JsonProcessingException unreadable) {
+            throw new IllegalStateException(unreadable);
+        }
+        storedPlans.saveAndFlush(row);
+    }
+
+    /**
+     * Every Land lost learning goals with the common course, and some of them no longer apply there at all. The plan that
+     * held one keeps it as a target, also in a backup. Nobody else in this Land and course is offered it.
+     */
+    @ParameterizedTest
+    @CsvSource({"DE-NI, CrossStage, GK", "DE-BE, CrossStage, LK", "DE-HB, SekII, LK", "DE-BB, SekI, GK"})
+    void aGoalThatNoLongerAppliesInTheLandStaysInThePlanThatHeldIt(String land, String stage, String course)
+            throws Exception {
+        String goal = NationalPlanHistory.formerTargets(economicsView(views, land, stage, course)).stream().sorted()
+                .filter(id -> catalog.getGoalDefinition(id).getApplicability().get("jurisdiction") instanceof List<?> laender
+                        && !laender.contains(land)).findFirst().orElseThrow();
+        String id = createLearner(ECONOMICS, false);
+        String other = createLearner(ECONOMICS, false);
+        for (String learner : List.of(id, other)) selectCourse(learner, config(land, ECONOMICS, stage, course));
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var block = new LearnerLearningPlanApi.Block("lernen", "learning", goal, "Lernen",
+                day.minusDays(6), day, null, List.of(goal), List.of(goal), true);
+        storeRow(id, List.of(block));
+        creditPrerequisites(id, goal);
+
+        var read = plans.getPlan(id, ECONOMICS, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).containsExactly(block);
+        assertThat(read.nextEligibleGoal()).isEqualTo(new LearnerLearningPlanApi.NextEligibleGoal(goal));
+        assertThat(plans.resumeExplicitly(id, new LearnerLearningPlanApi.ReconcileRequest(day)).state().activeGoal().id())
+                .isEqualTo(goal);
+        assertThat(learners.getPlanningScope(id, ECONOMICS).scopeAtomicGoalIds()).contains(goal);
+        assertThat(learners.getPlanningScope(other, ECONOMICS).scopeAtomicGoalIds()).doesNotContain(goal);
+        assertThatThrownBy(() -> plans.upsert(other, ECONOMICS,
+                new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(block)), day))
+                .isInstanceOfSatisfying(ResponseStatusException.class,
+                        error -> assertThat(error.getStatusCode().is4xxClientError()).isTrue());
+        learners.importLearner(other, backupRoundTrip(id, false));
+        assertThat(plans.getPlan(other, ECONOMICS, day).stale()).isFalse();
+        assertThat(plans.getPlan(other, ECONOMICS, day).blocks()).containsExactly(block);
+    }
+
+    /** The basic course of a Land lost goals that its advanced course still has. A new plan never brings them back. */
+    @ParameterizedTest
+    @ValueSource(strings = {"DE-BB", "DE-RP"})
+    void aNewPlanOfTheAdvancedCourseOfALandIsNoEarlierPlanOfTheBasicCourse(String land) throws Exception {
+        String id = createLearner(ECONOMICS, false);
+        selectCourse(id, config(land, ECONOMICS, "CrossStage", "LK"));
+        var advanced = learners.getPlanningScope(id, ECONOMICS).scopeAtomicGoalIds();
+        String goal = NationalPlanHistory.formerTargets(economicsView(views, land, "CrossStage", "GK")).stream().sorted()
+                .filter(advanced::contains).findFirst().orElseThrow();
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var block = new LearnerLearningPlanApi.Block("neu", "learning", goal, "Aktuell",
+                day.minusDays(6), day, null, List.of(goal), null, true);
+        assertThat(plans.upsert(id, ECONOMICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(block)), day)
+                .stale()).isFalse();
+        selectCourse(id, config(land, ECONOMICS, "CrossStage", "GK"));
+        assertThat(learners.getPlanningScope(id, ECONOMICS).scopeAtomicGoalIds()).doesNotContain(goal);
+        assertThat(plans.getPlan(id, ECONOMICS, day).nextEligibleGoal()).isNull();
+        selectCourse(id, config(land, ECONOMICS, "CrossStage", "LK"));
+        assertThat(plans.getPlan(id, ECONOMICS, day).stale()).isFalse();
+        assertThat(plans.getPlan(id, ECONOMICS, day).blocks()).containsExactly(block);
     }
 
     /** The stored focus and the active goal stay. The next choice of a focus writes today's address. */
@@ -1186,17 +1275,139 @@ class LearningPlanNationalCourseIntegrationTest {
         // A backup from before the common course names the section by the earlier ID, a new one by today's.
         var today = learners.exportLearner(id);
         assertThat(today.data().plannedGoals()).containsExactly(address);
-        var data = today.data();
-        var earlier = new LearnerDataDTO(data.learner(), data.mastery(), List.of(stored), data.copySources(),
-                data.learningPlans(), data.srsData(), data.verifiedExamPasses());
-        Object service = AopTestUtils.getUltimateTargetObject(learners);
-        String signature = ReflectionTestUtils.invokeMethod(service, "calculateSignature", earlier);
-        for (var backup : List.of(new SignedLearnerDataDTO(earlier, signature), today)) {
+        for (var backup : List.of(withFocus(today, stored), today)) {
             learners.importLearner(other, backup);
             assertThat(focus.findByLearner_SkillpilotId(other)).extracting(PlannedGoal::getGoalId).containsExactly(address);
         }
         learners.setPlannedGoals(id, Set.of(stored));
         assertThat(focus.findByLearner_SkillpilotId(id)).extracting(PlannedGoal::getGoalId).containsExactly(address);
+    }
+
+    private SignedLearnerDataDTO withFocus(SignedLearnerDataDTO backup, String address) {
+        var data = backup.data();
+        var earlier = new LearnerDataDTO(data.learner(), data.mastery(), List.of(address), data.copySources(),
+                data.learningPlans(), data.srsData(), data.verifiedExamPasses());
+        Object service = AopTestUtils.getUltimateTargetObject(learners);
+        String signature = ReflectionTestUtils.invokeMethod(service, "calculateSignature", earlier);
+        return new SignedLearnerDataDTO(earlier, signature);
+    }
+
+    /**
+     * Nearly every section of a Land's earlier view went with the common course. A stored focus on one stays, with the
+     * active goal and the parked entry into a unit, and a backup brings it back. Three Länder read the lower stage
+     * without a Land before: their learners see the same section of the view the Land has now.
+     */
+    @ParameterizedTest
+    @CsvSource({"DE-HE, CrossStage, GK,", "DE-BY, CrossStage, LK,", "DE-NI, CrossStage, GK+LK,",
+            "DE-HB, SekI, GK, de-de-gym-seki-economics", "DE-RP, SekI, GK, de-de-gym-seki-economics",
+            "DE-SL, SekI, GK, de-de-gym-seki-economics"})
+    void aStoredFocusOnASectionThatALandNoLongerHasStays(String land, String stage, String course, String formerView)
+            throws Exception {
+        String view = economicsView(views, land, stage, course);
+        String id = createLearner(ECONOMICS, false);
+        String other = createLearner(ECONOMICS, false);
+        for (String learner : List.of(id, other)) selectCourse(learner, config(land, ECONOMICS, stage, course));
+        var topic = taughtSection(id, formerView == null ? views.formerLandSections(view).keySet()
+                : Set.of("composition:" + view + ":structure:economics-seki"));
+        String section = topic.getKey();
+        String goal = topic.getValue();
+        String stored = formerView == null ? section : section.replace(view, formerView);
+        creditPrerequisites(id, goal);
+        Object service = AopTestUtils.getUltimateTargetObject(learners);
+        new TransactionTemplate(transactions).executeWithoutResult(status -> {
+            var learner = owners.findById(id).orElseThrow();
+            learner.setFollowLearningPlans(false);
+            learner.setActiveGoalId(goal);
+            focus.saveAndFlush(new PlannedGoal(learner, stored));
+            ReflectionTestUtils.invokeMethod(service, "parkUnitEntry", learner, goal, goal);
+            owners.saveAndFlush(learner);
+        });
+
+        assertThat(learners.getPlannedGoals(id)).containsExactly(section);
+        var state = learners.getLearnerState(id);
+        assertThat(state.activeGoal().id()).isEqualTo(goal);
+        assertThat(state.frontier()).isNotEmpty();
+        // Reading writes nothing.
+        assertThat(focus.findByLearner_SkillpilotId(id)).extracting(PlannedGoal::getGoalId).containsExactly(stored);
+        assertThat((Object) ReflectionTestUtils.invokeMethod(service, "pendingUnitEntry", owners.findById(id).orElseThrow()))
+                .isNotNull();
+        var today = learners.exportLearner(id);
+        assertThat(today.data().plannedGoals()).containsExactly(section);
+        for (var backup : List.of(withFocus(today, stored), today)) {
+            learners.importLearner(other, backup);
+            assertThat(learners.getPlannedGoals(other)).containsExactly(section);
+            assertThat(learners.getLearnerState(other).frontier()).isNotEmpty();
+        }
+        // The learner can choose it again as the Cockpit shows it, or as a tab that is still open sends it.
+        for (String choice : List.of(section, stored)) {
+            assertThat(learners.setPlannedGoals(id, Set.of(choice))).containsExactly(section);
+        }
+        if (formerView == null) return;
+        // The view of both stages has this section, too. A focus still goes with a change of the stage, as in every subject.
+        selectCourse(other, config(land, ECONOMICS, "CrossStage", course));
+        new TransactionTemplate(transactions).executeWithoutResult(status -> {
+            focus.deleteAll(focus.findByLearner_SkillpilotId(other));
+            focus.saveAndFlush(new PlannedGoal(owners.findById(other).orElseThrow(), stored));
+        });
+        assertThat(learners.getPlannedGoals(other)).noneMatch(address -> address.endsWith(":economics-seki"));
+    }
+
+    /** The first of these sections in which today's course has a learning goal, with the first goal there. */
+    private Map.Entry<String, String> taughtSection(String learner, Set<String> sections) {
+        var offered = learners.getPlanningScope(learner, ECONOMICS).scopeAtomicGoalIds();
+        for (String section : sections) for (String goal : catalogGoals(views, section)) {
+            var definition = catalog.getGoalDefinition(goal);
+            if (offered.contains(goal) && !CompletionProfileCompiler.isMemory(definition)
+                    && !CompletionProfileCompiler.isAssessment(definition)) return Map.entry(section, goal);
+        }
+        throw new AssertionError("No section with a learning goal of " + learner);
+    }
+
+    /**
+     * The upper stage alone had no view in a Land before the common course. The plan of a learner who now takes only the
+     * upper stage names sections of the view of both stages, and keeps them.
+     */
+    @ParameterizedTest
+    @CsvSource({"DE-HE, GK", "DE-BY, LK", "DE-NI, GK+LK"})
+    void aPlanOfBothStagesContinuesInTheUpperStageOfALand(String land, String course) throws Exception {
+        String view = economicsView(views, land, "CrossStage", course);
+        String upper = economicsView(views, land, "SekII", course);
+        String id = createLearner(ECONOMICS, false);
+        selectCourse(id, config(land, ECONOMICS, "SekII", course));
+        var topic = taughtSection(id, views.formerLandSections(view).keySet());
+        String today = topic.getKey().replace(view, upper);
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        storeRow(id, List.of(new LearnerLearningPlanApi.Block("lernen", "learning", topic.getKey(), "Lernen",
+                day.minusDays(6), day, null, List.of(topic.getValue()), List.of(topic.getKey()), true)));
+        var read = plans.getPlan(id, ECONOMICS, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).containsExactly(new LearnerLearningPlanApi.Block("lernen", "learning", today, "Lernen",
+                day.minusDays(6), day, null, List.of(topic.getValue()), List.of(today), true));
+    }
+
+    /** Many of these sections held older tasks only. A focus on one leads back to the course, as without a Land. */
+    @ParameterizedTest
+    @CsvSource({"DE-HE, CrossStage, GK", "DE-BY, CrossStage, LK", "DE-NI, CrossStage, GK+LK"})
+    void aStoredFocusOnAnEmptiedSectionOfALandLeadsBackToTheCourse(String land, String stage, String course)
+            throws Exception {
+        String view = economicsView(views, land, stage, course);
+        String id = createLearner(ECONOMICS, false);
+        selectCourse(id, config(land, ECONOMICS, stage, course));
+        var offered = learners.getPlanningScope(id, ECONOMICS).scopeAtomicGoalIds();
+        var withdrawn = NationalPlanHistory.withdrawnTasks(ECONOMICS);
+        String section = views.formerLandSections(view).keySet().stream().filter(address -> {
+            var goals = catalogGoals(views, address);
+            return goals.stream().noneMatch(offered::contains) && goals.stream().anyMatch(withdrawn::contains);
+        }).findFirst().orElseThrow();
+        var learner = owners.findById(id).orElseThrow();
+        learner.setFollowLearningPlans(false);
+        learner.setActiveGoalId(catalogGoals(views, section).stream().filter(withdrawn::contains).findFirst().orElseThrow());
+        owners.saveAndFlush(learner);
+        focus.saveAndFlush(new PlannedGoal(learner, section));
+        var state = learners.getLearnerState(id);
+        assertThat(state.activeGoal()).isNull();
+        assertThat(state.frontier()).isNotEmpty();
+        assertThat(learners.getPlannedGoals(id)).isNotEmpty().doesNotContain(section);
     }
 
     @Test
@@ -1262,7 +1473,7 @@ class LearningPlanNationalCourseIntegrationTest {
         return previous;
     }
 
-    private Map<String, String> previousViews(String subject) throws Exception {
+    private Map<String, String> previousViews(String subject, String land) throws Exception {
         String resource = "/curriculum-compatibility/" + subject + switch (subject) {
             case "chemie" -> "-20261223";
             case "biologie" -> "-20261225";
@@ -1271,6 +1482,8 @@ class LearningPlanNationalCourseIntegrationTest {
         } + ".json.gz";
         try (var stream = new GZIPInputStream(getClass().getResourceAsStream(resource))) {
             Map<String, String> files = json.readValue(stream, new TypeReference<>() {});
+            // The history of Economics holds the earlier views of every Land, too.
+            files.keySet().removeIf(name -> !name.startsWith((land == null ? "de-de" : land.toLowerCase(Locale.ROOT)) + "-"));
             // Biology had one view for the lower stage and one for the whole basic course.
             assertThat(files).hasSize("biologie".equals(subject) ? 2 : 5);
             return files;
@@ -1278,9 +1491,15 @@ class LearningPlanNationalCourseIntegrationTest {
     }
 
     private CompositionViewService previousCourse(String subject, Path directory) throws Exception {
-        var files = previousViews(subject);
-        // Economics had no view for the upper stage alone. The history holds what the catalog offered there.
-        if ("wirtschaft".equals(subject)) files.keySet().removeIf(name -> name.contains("-sekii-"));
+        return previousCourse(subject, null, directory);
+    }
+
+    /** The course without a Land, and in Economics that of one Land as well. */
+    private CompositionViewService previousCourse(String subject, String land, Path directory) throws Exception {
+        var files = previousViews(subject, null);
+        if (land != null) files.putAll(previousViews(subject, land));
+        // Where the history only names the tree that applied, Economics had no view of its own.
+        files.values().removeIf(text -> text.contains("\"rootNodesOf\""));
         return course(subject, files, directory);
     }
 
@@ -1288,7 +1507,7 @@ class LearningPlanNationalCourseIntegrationTest {
     private CompositionViewService courseWithOlderTasks(OlderTask example, Path directory) throws Exception {
         Path current = Path.of(curriculum.getDirectory()).resolve("DE/Gymnasium/composition-views").resolve(example.subject());
         var files = new LinkedHashMap<String, String>();
-        for (String name : previousViews(example.subject()).keySet()) {
+        for (String name : previousViews(example.subject(), null).keySet()) {
             var view = json.readTree(Files.readString(current.resolve(name)));
             addOlderTasks(view, example);
             files.put(name, json.writeValueAsString(view));
@@ -1382,9 +1601,15 @@ class LearningPlanNationalCourseIntegrationTest {
     }
 
     private String config(String subject, String stage, String course) throws Exception {
+        return config(null, subject, stage, course);
+    }
+
+    private String config(String land, String subject, String stage, String course) throws Exception {
         boolean lower = "SekI".equals(stage);
+        var root = new LinkedHashMap<String, Object>(Map.of("selected", true, "stage", stage));
+        if (land != null) root.putAll(Map.of("filterId", land, "durationModel", "G9"));
         var config = new LinkedHashMap<String, Object>(Map.of(
-                ROOT, Map.of("selected", true, "stage", stage),
+                ROOT, root,
                 "__skillpilot_stage_scope_sek1__", Map.of("selected", true),
                 "__skillpilot_stage_scope_sek2__", Map.of("selected", true),
                 subject, lower ? Map.of("selected", true) : Map.of("selected", true, "filterId", course),

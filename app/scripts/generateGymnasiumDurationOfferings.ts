@@ -135,8 +135,6 @@ const COURSES_ONLY_WITHOUT_A_LAND = new Set([
   'de-de-gym-biology-lk',
   'de-de-gym-sekii-biology-gk',
   'de-de-gym-sekii-biology-lk',
-  'de-de-gym-sekii-economics-gk',
-  'de-de-gym-sekii-economics-lk',
 ])
 
 const hasRuntimeView = (

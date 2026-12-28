@@ -354,18 +354,19 @@ class LearningPlanFormerViewSectionIntegrationTest {
     }
 
     /**
-     * Three Länder have no Economics view of their own for the lower stage. They read the course without a Land there,
-     * also since the common course of 28 December 2026. A plan keeps the section and every goal the Land teaches in it.
+     * Three Länder had no Economics view of their own for the lower stage and read the course without a Land there. Each
+     * has one since 28 December 2026. A plan from before keeps the section it names, in the Land's own view, and every
+     * goal the Land teaches in it.
      */
     @ParameterizedTest
-    @ValueSource(strings = {"DE-HB", "DE-RP", "DE-SL"})
-    void anEconomicsPlanOfALandKeepsItsSectionOfTheCourseWithoutALand(String land) throws Exception {
-        String section = "composition:de-de-gym-seki-economics:structure:economics-seki";
+    @CsvSource({"DE-HB, economics-seki-root", "DE-HB, economics-seki", "DE-HB, de-de-gym-seki-economics-memory",
+            "DE-RP, economics-seki-root", "DE-RP, economics-seki", "DE-RP, de-de-gym-seki-economics-memory",
+            "DE-SL, economics-seki-root", "DE-SL, economics-seki", "DE-SL, de-de-gym-seki-economics-memory"})
+    void anEconomicsPlanOfALandKeepsItsSectionOfTheCourseWithoutALand(String land, String node) throws Exception {
+        String section = "composition:de-de-gym-seki-economics:structure:" + node;
+        String current = "composition:" + land.toLowerCase(Locale.ROOT) + "-gym-seki-economics:structure:" + node;
         String id = subjectLearner(ECONOMICS, land, "SekI", "GK");
         LocalDate day = LocalDate.now(BERLIN);
-        // A view of the Land's own would hold the same section.
-        String current = learners.withCurrentSectionFoci(learnerRepository.findById(id).orElseThrow(), ECONOMICS,
-                chemistryPlan(0L, section, List.of(), day).blocks()).getFirst().goalId();
         List<String> goals = List.copyOf(learners.getLearningPlanFocusAtomicGoalIds(id, ECONOMICS, List.of(current)));
         String offered = goals.getFirst();
         assertThat(plans.upsert(id, ECONOMICS, chemistryPlan(0L, section, List.of(offered), day), day).stale()).isFalse();

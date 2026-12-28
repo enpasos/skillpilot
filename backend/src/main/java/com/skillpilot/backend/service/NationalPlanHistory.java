@@ -34,7 +34,10 @@ final class NationalPlanHistory {
         private static final Map<String, Set<String>> LOST = readGoalIds("former-national-plan-targets-20261217");
     }
 
-    /** The goals a view without a Land no longer plans although its earlier course did. */
+    /**
+     * The goals a view without a Land no longer plans although its earlier course did, and in Economics the same for the
+     * views of every Land, which took over the common course on 28 December 2026.
+     */
     static Set<String> formerTargets(String view) {
         return FormerOffers.LOST.getOrDefault(view, Set.of());
     }
@@ -48,7 +51,7 @@ final class NationalPlanHistory {
      * the collections that held nothing else, by their address in each view of that course. So are dissolved folders:
      * a course that holds their sections still reads them ({@link CompositionViewService#sectionsOfDissolvedFolder}).
      * Economics had no view for the upper stage before 28 December 2026: a plan named the clusters of the catalog there,
-     * so those that hold nothing any more stand here by their goal ID.
+     * so those that hold nothing any more in some view stand here by their goal ID, for the Länder as well.
      */
     private static final class WithdrawnTasks {
         private static final Map<String, Set<String>> BY_SUBJECT = readGoalIds("withdrawn-national-tasks-20261225");
@@ -56,7 +59,8 @@ final class NationalPlanHistory {
 
     /**
      * What a stored plan of the course without a Land reads as absent, because every block of that course has a closing
-     * task of its own. The tasks remain in the catalog, in the Länder and as passed results.
+     * task of its own. The tasks remain in the catalog, as passed results and in the Länder. Only the Länder of Economics
+     * have the blocks of the common course and read them as absent, too.
      */
     static Set<String> withdrawnTasks(String landscapeId) {
         return landscapeId == null ? Set.of() : WithdrawnTasks.BY_SUBJECT.getOrDefault(landscapeId, Set.of());

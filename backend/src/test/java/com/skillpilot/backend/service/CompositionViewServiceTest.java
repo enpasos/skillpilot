@@ -2,8 +2,11 @@ package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.curriculumpackage.PackageCompositionViewState;
 import com.skillpilot.backend.landscape.LandscapeProperties;
 import com.skillpilot.backend.landscape.LearningGoal;
 import java.io.IOException;
@@ -675,7 +678,8 @@ class CompositionViewServiceTest {
     void findLearnerScopeView_neverServesTheCourseWithoutALandToALand() {
         CompositionViewService service = createService();
         Set<String> withoutView = new TreeSet<>();
-        for (String landscapeId : List.of(CANONICAL_MATH_ID, CANONICAL_PHYSICS_ID, CANONICAL_CHEMISTRY_ID, CANONICAL_BIOLOGY_ID)) {
+        for (String landscapeId : List.of(CANONICAL_MATH_ID, CANONICAL_PHYSICS_ID, CANONICAL_CHEMISTRY_ID, CANONICAL_BIOLOGY_ID,
+                CANONICAL_ECONOMICS_ID)) {
             for (String land : LAENDER) {
                 for (String stage : List.of("SekI", "SekII", "CrossStage")) {
                     for (String course : "SekI".equals(stage) ? List.of("") : List.of("GK", "LK", "GK+LK")) {
@@ -702,45 +706,64 @@ class CompositionViewServiceTest {
                 "DE-SL CrossStage LK", "DE-SL SekII GK", "DE-SL SekII GK+LK", "DE-SL SekII LK");
     }
 
-    /**
-     * Economics without a Land has views for the upper stage alone since 28 December 2026. They never serve a Land: one
-     * without such a view of its own keeps the catalog as the structure. A Land without a view for the lower stage reads
-     * the course without a Land there. Both are as before.
-     */
+    /** Economics without a Land has a view for every stage and course since 28 December 2026. */
     @Test
-    void findLearnerScopeView_servesTheUpperStageOfEconomicsOnlyToLearnersWithoutALand() {
+    void findLearnerScopeView_servesEveryStageOfEconomicsWithoutALand() {
         CompositionViewService service = createService();
         for (String stage : List.of("SekI", "SekII", "CrossStage")) {
             for (String course : "SekI".equals(stage) ? List.of("") : List.of("GK", "LK", "GK+LK")) {
                 Map<String, String> scope = new LinkedHashMap<>(Map.of("schoolForm", "Gymnasium", "stage", stage));
                 if (!course.isEmpty()) scope.put("courseProfile", course);
                 String view = "de-de-gym-" + ("SekII".equals(stage) ? "sekii-economics-" : "economics-");
-                String withoutLand = "SekI".equals(stage) ? "de-de-gym-seki-economics" : "GK+LK".equals(course)
-                        ? "merged:" + view + "lk+" + view + "gk" : view + course.toLowerCase(java.util.Locale.ROOT);
                 assertThat(service.findLearnerScopeView(CANONICAL_ECONOMICS_ID, scope)).as(scope.toString())
-                        .containsEntry("viewId", withoutLand);
-                for (String land : LAENDER) {
-                    for (String duration : List.of("G8", "G9")) {
-                        scope.put("jurisdiction", land);
-                        scope.put("durationModel", duration);
-                        Map<String, Object> match = service.findLearnerScopeView(CANONICAL_ECONOMICS_ID, scope);
-                        if (match == null) {
-                            // Without a view of its own the Land keeps the catalog as the structure.
-                            assertThat(stage).as(scope.toString()).isEqualTo("SekII");
-                            continue;
-                        }
-                        List<?> sources = match.get("mergedFromViewIds") instanceof List<?> ids ? ids : List.of(match.get("viewId"));
-                        assertThat(sources).as(scope.toString()).allSatisfy(id -> {
-                            var source = (Map<?, ?>) service.findViewById(String.valueOf(id)).get("scope");
-                            if (!"SekI".equals(stage) || source.containsKey("jurisdiction")) {
-                                assertThat(source.get("jurisdiction")).isEqualTo(land);
-                            } else {
-                                assertThat(id).isEqualTo(withoutLand);
-                            }
-                        });
-                    }
+                        .containsEntry("viewId", "SekI".equals(stage) ? "de-de-gym-seki-economics" : "GK+LK".equals(course)
+                                ? "merged:" + view + "lk+" + view + "gk" : view + course.toLowerCase(java.util.Locale.ROOT));
+            }
+        }
+    }
+
+    /**
+     * Every Land took over the common course of Economics on 28 December 2026. The sections its earlier view had resolve
+     * by their address, name goals of the catalog and stay out of today's tree; other subjects have none. A package
+     * holds its own views only.
+     */
+    @SuppressWarnings("unchecked")
+    @Test
+    void theSectionsOfAnEarlierEconomicsViewOfALandResolveByTheirAddress() {
+        CompositionViewService service = createService();
+        Map<String, String> scope = new LinkedHashMap<>(Map.of("schoolForm", "Gymnasium", "durationModel", "G9"));
+        for (String land : LAENDER) {
+            scope.put("jurisdiction", land);
+            for (String stage : List.of("SekI", "SekII", "CrossStage")) {
+                scope.put("stage", stage);
+                scope.remove("courseProfile");
+                for (String course : "SekI".equals(stage) ? List.of("") : List.of("GK", "LK", "GK+LK")) {
+                    if (!course.isEmpty()) scope.put("courseProfile", course);
+                    Map<String, Object> view = service.findLearnerScopeView(CANONICAL_ECONOMICS_ID, scope);
+                    String viewId = String.valueOf(view.get("viewId"));
+                    List<String> today = new ArrayList<>();
+                    collectStructureIds((List<Map<String, Object>>) view.get("rootNodes"), today);
+                    Map<String, List<String>> sections = service.formerLandSections(viewId);
+                    assertThat(sections).as(viewId).isNotEmpty();
+                    sections.forEach((address, goals) -> assertThat(service.resolveStructureReference(address)).as(address)
+                            .isNotNull().satisfies(section -> {
+                                assertThat(section.viewId()).isEqualTo(viewId);
+                                assertThat(section.referencedGoalIds()).isEqualTo(goals);
+                                assertThat(section.label()).isNotBlank();
+                                assertThat(today).doesNotContain(section.nodeId());
+                            }));
+                    String former = sections.keySet().iterator().next();
+                    PackageCompositionViewState state = mock(PackageCompositionViewState.class);
+                    when(state.findViewDocumentById(viewId)).thenReturn(view);
+                    CompositionViewService packaged = new CompositionViewService(state);
+                    assertThat(packaged.formerLandSections(viewId)).isEmpty();
+                    assertThat(packaged.resolveStructureReference(former)).isNull();
                 }
             }
+        }
+        for (String viewId : List.of("de-de-gym-economics-gk", "de-he-gym-chemistry-gk", "de-he-gym-seki-math-g9")) {
+            assertThat(service.findViewById(viewId)).as(viewId).isNotNull();
+            assertThat(service.formerLandSections(viewId)).as(viewId).isEmpty();
         }
     }
 

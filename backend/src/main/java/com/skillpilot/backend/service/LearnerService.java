@@ -2430,9 +2430,11 @@ public class LearnerService {
         return first;
     }
 
-    /** Canonical Gymnasium Mathematics and Physics: their decks hold cards of goals that not every Land teaches. */
+    private static final String CANONICAL_ECONOMICS_ID = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
+
+    /** Canonical Gymnasium Mathematics, Physics and Economics: their decks hold cards of goals that not every Land teaches. */
     private static final Set<String> DECKS_WITHIN_CURRICULUM = Set.of(
-            "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a");
+            "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", CANONICAL_ECONOMICS_ID);
 
     private SrsCardScope baseCardScope(GoalProjection projection, String deck, LearningGoal goal, Set<String> cards) {
         var requiredOnly = projection.learningScope() == null ? Set.<String>of()
@@ -4663,7 +4665,7 @@ public class LearnerService {
                     List<String> held = compositionViewService
                             .sectionsOfDissolvedFolder(storedGoalId, projection.learnerViews()).stream()
                             .filter(id -> isProjectedTargetFocus(id, projection)).toList();
-                    projectedGoalIds.addAll(held.isEmpty() ? List.of(storedGoalId) : held);
+                    projectedGoalIds.addAll(held.isEmpty() ? List.of(sectionOfOwnLowerStage(storedGoalId, projection)) : held);
                 }
                 continue;
             }
@@ -4681,6 +4683,18 @@ public class LearnerService {
                 new ArrayList<>(projectedGoalIds),
                 projection.visibleGoals(),
                 projection);
+    }
+
+    /**
+     * Bremen, Rheinland-Pfalz and Saarland read the lower stage of Economics without a Land until each got a view of its
+     * own on 28 December 2026. A focus stored before stays, like one on a dissolved folder, and reads as the section with
+     * the same node ID in that view. The root of a plan reads so in every subject ({@link #withCurrentSectionFoci}). A
+     * focus still goes when the learner changes the stage.
+     */
+    private String sectionOfOwnLowerStage(String id, GoalProjection projection) {
+        return "de-de-gym-seki-economics".equals(compositionViewService.structureReferenceViewId(id))
+                && projection.compositionViewIds().stream().anyMatch(view -> view.endsWith("-gym-seki-economics"))
+                ? currentSectionFocusId(id, CANONICAL_ECONOMICS_ID, projection) : id;
     }
 
     /**
@@ -4753,7 +4767,7 @@ public class LearnerService {
                 return Collections.emptyList();
             }
             CompositionViewService.CompositionStructureResolution resolution =
-                    projectedStructure(focusGoalId, projection);
+                    projectedStructure(sectionOfOwnLowerStage(focusGoalId, projection), projection);
             if (resolution == null
                     || !projection.compositionViewIds().contains(resolution.viewId())) {
                 return Collections.emptyList();
@@ -5492,7 +5506,8 @@ public class LearnerService {
      * The older tasks of grades 5 to 13, and the collections and folders that hold nothing there any more, for a learner
      * of the course without a Land that no longer offers them (25 December 2026,
      * {@link NationalPlanHistory#withdrawnTasks}). They are named one by one: any other correction that takes a goal
-     * out of every course of the Land and stage still outdates a plan. A Land keeps its tasks.
+     * out of every course of the Land and stage still outdates a plan. A Land keeps its tasks, except in Economics, where
+     * every Land took over the blocks of the common course ({@link CompositionViewService#leftOlderTasks}).
      */
     private Set<String> withdrawnNationalTasks(Learner learner, String landscapeId) {
         Set<String> tasks = NationalPlanHistory.withdrawnTasks(landscapeId);
@@ -5502,7 +5517,7 @@ public class LearnerService {
                 || !isUnitAssignmentSubjectSelected(learner, landscapeId)) return Set.of();
         GoalProjection projection = getGoalProjection(learner);
         if (projection.compositionViewIds().stream()
-                .noneMatch(id -> compositionViewService.isNationalCourse(id, () -> landscapeId))) return Set.of();
+                .noneMatch(id -> compositionViewService.leftOlderTasks(id, landscapeId))) return Set.of();
         ProjectionComputationCache cache = transactionProjectionCache();
         if (cache == null) return withdrawnNationalTasks(tasks, landscapeId, projection);
         return cache.withdrawnTasks.computeIfAbsent(projection, ignored -> new HashMap<>())
@@ -5510,12 +5525,24 @@ public class LearnerService {
     }
 
     private Set<String> withdrawnNationalTasks(Set<String> tasks, String landscapeId, GoalProjection projection) {
-        return tasks.stream().filter(id -> {
+        Set<String> withdrawn = tasks.stream().filter(id -> {
             LearningGoal goal = projection.structuralGoals().get(id);
             boolean collection = isCompositionStructureGoalId(id) || goal != null && !isAtomicGoal(goal);
             return collection ? !learningPlanFocusResolves(projection, landscapeId, id)
                     : !projection.targetGoalIds().contains(id);
-        }).collect(Collectors.toSet());
+        }).collect(Collectors.toCollection(HashSet::new));
+        // The list names the emptied sections of the course without a Land. Those of a Land are too many for it: they
+        // are the sections of its earlier tree that name nothing the learner can plan today.
+        Set<String> regular = projection.regularTargetGoalIds();
+        for (String view : projection.compositionViewIds()) {
+            compositionViewService.formerLandSections(view).forEach((section, goals) -> {
+                if (computeScope(goals, projection.structuralGoals(), Map.of()).stream().noneMatch(id -> regular.contains(id)
+                        && isCountedAtomicGoal(projection.structuralGoals().get(id))
+                        && !projection.extensionPreparations().contains(id)
+                        && landscapeId.equals(landscapeService.getLandscapeIdForGoal(id)))) withdrawn.add(section);
+            });
+        }
+        return withdrawn;
     }
 
     /**
@@ -6268,7 +6295,7 @@ public class LearnerService {
         GoalProjection projection = getGoalProjection(learner);
         // Fresh selections in a Land follow today's course. A stored exam can still name a lost topic.
         GoalProjection offered = compositionViewService != null && projection.compositionViewIds().stream()
-                .anyMatch(compositionViewService::hasPreparationHistory)
+                .anyMatch(compositionViewService::hasLandHistory)
                 ? getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum()) : projection;
         LinkedHashSet<String> atoms = new LinkedHashSet<>();
         for (String root : roots) {
@@ -15352,7 +15379,8 @@ public class LearnerService {
     }
 
     /**
-     * A national plan may hold goals that the regrouping moved to another stage or course on 17 December 2026.
+     * A national plan may hold goals that the regrouping moved to another stage or course on 17 December 2026. In
+     * Economics the plan of a Land may too, since the Länder took over the common course on 28 December 2026.
      * Only the learner who still has that selection in the same course keeps those goals. The plain projection
      * used to build new courses and plan choices remains independent of stored plans.
      */
@@ -15367,7 +15395,7 @@ public class LearnerService {
                 || compositionViewService == null || learner.getSkillpilotId() == null) return current;
         boolean regional = resolveProjectionStateFilterId(learner) != null;
         if (current.compositionViewIds().stream().noneMatch(regional
-                ? compositionViewService::hasPreparationHistory
+                ? compositionViewService::hasLandHistory
                 : compositionViewService::hasNationalCourseHistory)) return current;
         var cache = transactionProjectionCache();
         var key = new PlanProjectionKey(learner.getSkillpilotId(), learner.getPersonalCurriculum(),
@@ -15394,9 +15422,11 @@ public class LearnerService {
                 }
             }
         }
-        // A Land keeps only preparations its view still names. Course exclusions remain in force.
+        // A Land keeps only preparations its view still names, and what left with its earlier course of Economics.
+        // Course exclusions remain in force.
         if (regional && !kept.isEmpty()) {
-            kept.retainAll(current.prerequisiteOnlyGoalIds());
+            kept.removeIf(id -> !current.prerequisiteOnlyGoalIds().contains(id) && current.compositionViewIds().stream()
+                    .noneMatch(view -> compositionViewService.wasTargetInLand(view, id)));
             kept.removeAll(current.courseExcludedGoalIds());
             kept.removeAll(current.extensionPreparations());
         } else if (!kept.isEmpty()) {
@@ -16138,7 +16168,8 @@ public class LearnerService {
             var goal = structuralGoals.get(id);
             if (!allGoals.containsKey(id) && isAtomicGoal(goal) && !CompletionProfileCompiler.isAssessment(goal)
                     && !CompletionProfileCompiler.isMemory(goal) && !CompletionProfileCompiler.isOrientation(goal)
-                    && compositionViewIds.stream().anyMatch(view -> compositionViewService.wasPreparation(view, id))) {
+                    && compositionViewIds.stream().anyMatch(view -> compositionViewService.wasPreparation(view, id)
+                            || compositionViewService.wasTargetInLand(view, id))) {
                 allGoals.put(id, goal);
             }
             if (allGoals.containsKey(id)) fallbackGoalIds.add(id);
